@@ -1,0 +1,9 @@
+CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean:42:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Tendsto (Finset ℕ) ℝ (fun x => (base + ∑ i ∈ x, d i) * ∑' (a : { x_1 // x_1 ∉ x }), d ↑a) atTop (𝓝 0)
+but is expected to have type
+  @Tendsto (Finset ℕ) ℝ (originalMetricChartTailPrice e F U z) atTop (𝓝 0)
+CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean:44:21: error(lean.unknownIdentifier): Unknown constant `n✝`
+CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean:44:21: error(lean.unknownIdentifier): Unknown constant `n✝`
+CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean:44:21: error(lean.unknownIdentifier): Unknown constant `n✝`

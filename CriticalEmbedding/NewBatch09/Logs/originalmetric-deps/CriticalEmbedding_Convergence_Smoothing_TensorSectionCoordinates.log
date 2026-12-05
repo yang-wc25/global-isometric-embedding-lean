@@ -1,0 +1,15 @@
+'CriticalEmbedding.Convergence.Smoothing.chartTensorField_eq_maximalCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartTensorField_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.nativeGram_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartTensorField_originalResidual_eqOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartTensorField_originalResidual_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

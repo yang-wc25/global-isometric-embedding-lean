@@ -1,0 +1,5 @@
+'CriticalEmbedding.NewBatch09.PhysicalGramBuffer.mono_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.targetRestrictedGramBuffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.nativeFiniteBlocks_tensorGramSeries_inTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

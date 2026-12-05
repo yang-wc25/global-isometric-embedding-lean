@@ -1,0 +1,16 @@
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean:112:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompleteSpace Z
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean:110:53: error: unsolved goals
+I : Type u_1
+Z : Type u_2
+inst✝ : NormedAddCommGroup Z
+f : I → Z
+b : I → ℝ
+z : Z
+hf : HasSum f z
+hb : Summable b
+hbound : ∀ (i : I), ‖f i‖ ≤ b i
+s : Finset I
+⊢ ‖∑' (b : I), f b - ∑ i ∈ s, f i‖ ≤ ∑' (i : { i // i ∉ s }), b ↑i

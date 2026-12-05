@@ -1,0 +1,34 @@
+[
+  {
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      ".lake/build/lib/lean/CriticalEmbedding/NewBatch09/OriginalMetricGramTail.olean",
+      "CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean"
+    ],
+    "source_sha256": "c99f44f3fb64c8218f13f93146a6f9b018b36835e4ec2ce07c43f30b13256af3",
+    "started_unix": 1796490155.5993445,
+    "seconds": 5.477,
+    "exit": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/originalmetric-strict-04.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "input": null
+  },
+  {
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "--stdin"
+    ],
+    "source_sha256": "c99f44f3fb64c8218f13f93146a6f9b018b36835e4ec2ce07c43f30b13256af3",
+    "started_unix": 1796490161.0767872,
+    "seconds": 2.002,
+    "exit": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/originalmetric-axioms-04.log",
+    "log_sha256": "01fced8e4eb7c83697c3f040f49c4c741d707d59b6621068fdf898b2a78b1677",
+    "input": "import CriticalEmbedding.NewBatch09.OriginalMetricGramTail\nopen CriticalEmbedding.NewBatch09\n#print axioms originalMetricChartTailPrice\n#print axioms originalMetricChartTailPrice_tendsto\n#print axioms originalResidual_maximalChart_tail\n#print axioms originalResidual_finiteBlocks_chart_tail\n"
+  }
+]

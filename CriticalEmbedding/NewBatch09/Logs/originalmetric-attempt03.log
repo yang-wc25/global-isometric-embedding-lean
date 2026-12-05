@@ -1,0 +1,6 @@
+CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean:34:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.NewBatch09.originalMetricChartTailPrice_tendsto`:
+  [ChartedSpace (E n) M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace (E n) M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

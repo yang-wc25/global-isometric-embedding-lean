@@ -1,0 +1,93 @@
+@GlobalEmbedding.Initialization.finiteAtlasCjNorm : {ι : Type u_1} →
+  {E : Type u_2} →
+    {V : Type u_3} →
+      [Fintype ι] →
+        [inst : NormedAddCommGroup E] →
+          [NormedSpace ℝ E] → [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → ℕ → (ι → E → V) → (ι → Set E) → ℝ
+@GlobalEmbedding.Initialization.finiteAtlasCjNorm_le_sum_of_jet_bounds : ∀ {ι : Type u_1} {E : Type u_2} {V : Type u_3}
+  [inst : Fintype ι] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [inst_3 : NormedAddCommGroup V]
+  [inst_4 : NormedSpace ℝ V] (j : ℕ) (u : ι → E → V) (U : ι → Set E) (B : ℕ → ℝ),
+  (∀ (k : ℕ), 0 ≤ B k) →
+    (∀ (i : ι), ∀ k ≤ j, ∀ x ∈ U i, ‖iteratedFDeriv ℝ k (u i) x‖ ≤ B k) →
+      GlobalEmbedding.Initialization.finiteAtlasCjNorm j u U ≤ ∑ k ∈ Finset.range (j + 1), B k
+@finiteObservationAtlas_with_data : ∀ {H : Type u_1} {M : Type u_2} [inst : TopologicalSpace H]
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] [CompactSpace M] {A : Type u_3} (P : M → Set H → A → Prop),
+  (∀ (x : M),
+      ∃ W a, IsOpen W ∧ ↑(chartAt H x) x ∈ W ∧ IsCompact (closure W) ∧ closure W ⊆ (chartAt H x).target ∧ P x W a) →
+    ∃ W a I, IsObservationAtlas W I ∧ ∀ (x : M), P x (W x) (a x)
+@finiteAtlasCjNorm_tendsto_zero_of_jet_prices : ∀ {ι : Type u_1} [inst : Fintype ι] {E : Type u_2} {V : Type u_3}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V]
+  (f : ℕ → ι → E → V) (W : ι → Set E) (b : ι → ℕ → ℕ → ℝ),
+  (∀ (i : ι) (k l : ℕ), 0 ≤ b i k l) →
+    (∀ (i : ι) (k l : ℕ), ∀ y ∈ W i, ‖iteratedFDeriv ℝ k (f l i) y‖ ≤ b i k l) →
+      (∀ (i : ι) (k : ℕ), Filter.Tendsto (b i k) Filter.atTop (nhds 0)) →
+        ∀ (j : ℕ),
+          Filter.Tendsto (fun l => GlobalEmbedding.Initialization.finiteAtlasCjNorm j (f l) W) Filter.atTop (nhds 0)
+@finiteBlocks_originalResidual_finiteAtlasCjNorm_tendsto : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M] [CompactSpace M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (F : M → E (criticalDim n)),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E (criticalDim n))) (↑⊤) F →
+    ∀ (U : ℕ → M → E (criticalDim n)) (t quota : ℕ → ℝ) (B : ℕ → Finset ℕ) (grade : ℕ → ℕ),
+      Filter.Tendsto grade Filter.atTop Filter.atTop →
+        0 ≤ t →
+          Summable quota →
+            (∀ (j : ℕ), ∃! r, j ∈ B r) →
+              (∀ (r : ℕ), ∑ j ∈ B r, t j ≤ quota r) →
+                (∀ (x : M),
+                    ∃ O,
+                      IsOpen O ∧
+                        ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ O ∧
+                          (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O) ∧
+                            ∀ (k : ℕ),
+                              ∃ C,
+                                ∀ (r : ℕ),
+                                  k ≤ grade r →
+                                    ∀ j ∈ B r,
+                                      ∀ y ∈ O,
+                                        ‖iteratedFDerivWithin ℝ k
+                                              (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O y‖ ≤
+                                          C * t j) →
+                  ∃ W I,
+                    IsObservationAtlas W I ∧
+                      ∀ (j : ℕ),
+                        Filter.Tendsto
+                          (fun l =>
+                            GlobalEmbedding.Initialization.finiteAtlasCjNorm j
+                              (fun i y =>
+                                Convergence.Smoothing.chartTensorField (chartAt (E n) ↑i)
+                                    (Installation.originalResidual g fun p => F p + ∑' (m : ℕ), U m p) y -
+                                  Convergence.Smoothing.chartTensorField (chartAt (E n) ↑i)
+                                    (Installation.originalResidual g fun p => F p + ∑ m ∈ Finset.range l, U m p) y)
+                              fun i => W ↑i)
+                          Filter.atTop (nhds 0)
+'GlobalEmbedding.Paper.finiteCjNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Initialization.finiteAtlasCjNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Initialization.finiteAtlasCjNorm_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Initialization.finiteAtlasCjNorm_le_sum_of_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartObservation' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.NewBatch09.IsObservationAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteObservationAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteObservationAtlas_with_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteAtlasJetPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteAtlasJetPrice_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteAtlasJetPrice_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteAtlasCjNorm_le_jet_prices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteAtlasCjNorm_tendsto_zero_of_jet_prices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteBlocks_originalResidual_finiteAtlasCjNorm_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.empty_source_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.empty_atlas_literal_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.zero_order_chart_value_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.zero_order_atlas_price' depends on axioms: [propext, Classical.choice, Quot.sound]

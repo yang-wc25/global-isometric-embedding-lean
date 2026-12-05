@@ -1,0 +1,5 @@
+'CriticalEmbedding.Convergence.metricCrossTerm_apply_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.actual_metric_transfer_apply_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.installed_map_difference' depends on axioms: [propext, Classical.choice, Quot.sound]

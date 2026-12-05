@@ -1,0 +1,72 @@
+[
+  {
+    "module": "GlobalEmbedding.Paper.FiniteCjNorm",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean"
+    ],
+    "queued_unix": 1796490596.6030679,
+    "started_unix": 1796491012.5677955,
+    "finished_unix": 1796491020.3515704,
+    "exit_code": 0,
+    "source_sha256": "1e49311fb45b04b94654ec6598f45e8b42a15d032f9372dace8a7fcfb150de62",
+    "source_unchanged": true,
+    "log": "CriticalEmbedding/NewBatch09/Logs/atlas-limit-first/GlobalEmbedding_Paper_FiniteCjNorm.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build_lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  {
+    "module": "Initialization.Assembly.AtlasCjNorm",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Initialization",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Initialization/Assembly/AtlasCjNorm.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Initialization/Assembly/AtlasCjNorm.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Initialization/Initialization/Assembly/AtlasCjNorm.lean"
+    ],
+    "queued_unix": 1796490596.6030679,
+    "started_unix": 1796491020.3535874,
+    "finished_unix": 1796491026.886677,
+    "exit_code": 0,
+    "source_sha256": "a5d459216ca9453a83caa9e69a111b35be783ea076325c4d90f53e14e4efc662",
+    "source_unchanged": true,
+    "log": "CriticalEmbedding/NewBatch09/Logs/atlas-limit-first/Initialization_Assembly_AtlasCjNorm.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build_lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch09.FiniteAtlasJetLimit",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/FiniteAtlasJetLimit.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/FiniteAtlasJetLimit.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/FiniteAtlasJetLimit.lean"
+    ],
+    "queued_unix": 1796490596.6030679,
+    "started_unix": 1796491026.8882985,
+    "finished_unix": 1796491029.9311593,
+    "exit_code": 0,
+    "source_sha256": "acc1bc6808f9fadc11a3584ccd5610d272450b087ced8776a007fe5c032783f1",
+    "source_unchanged": true,
+    "log": "CriticalEmbedding/NewBatch09/Logs/atlas-limit-first/CriticalEmbedding_NewBatch09_FiniteAtlasJetLimit.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build_lock": "/workspace/shared/critical-lean-build.lock"
+  }
+]

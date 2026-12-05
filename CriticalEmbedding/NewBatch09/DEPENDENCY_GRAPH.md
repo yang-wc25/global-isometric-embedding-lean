@@ -74,6 +74,29 @@ atlas and its price aggregation have been supplied. The elementary example
 `dF=1`, one tail `dU=ε` has Gram change `2ε+ε²`; omitting the reference would
 incorrectly give only `ε²`.
 
+## GS3.12: a single finite observing atlas (registered before implementation)
+
+The latest claims and the actual Convergence/Endpoint/export source were
+checked again at main `bc6d492ec9c5960e8c165b3aa7f051f61dc71361`.
+`Endpoint.FiniteAtlasHeightBudget` already supplies the operation-independent
+native first-derivative price and remains with its owner. The following nodes
+concern the same already specified physical sequence and its actual limit.
+
+| Node | File / owner | Exact inputs and outputs |
+|---|---|---|
+| GS3.12a | `FiniteAtlasJetLimit.lean` / coordinator | A finite type I, actual functions f_l,i, chart observation sets W_i, nonnegative actual jet bounds b_i,k(l), and their limits zero. Directly reuse `GlobalEmbedding.Initialization.finiteAtlasCjNorm` and `finiteAtlasCjNorm_le_sum_of_jet_bounds`; bound the actual C^j norm by the finite sum over i and 0≤k≤j, and prove its limit zero. No redefinition of the supremum norm. |
+| GS3.12b | `CompactObservationAtlas.lean` / bridge | For compact M, select the existing one-buffer-for-all-orders W_x and price a_x for each x, form the actual open source-side chart windows, and apply `isCompact_univ.elim_finite_subcover` once. Output a genuine finite cover with true chart targets and the same all-order prices. The finite index set is independent of derivative order and physical prefix; no Nonempty M premise. |
+| GS3.12c | `CompactMetricJetLimit.lean` / proof | Apply GS3.12a on GS3.12b's fixed finite observing atlas to the same actual original-residual function differences from GS3.11c. For every j prove that literal finiteAtlasCjNorm tends to zero, including order zero. The independently given g, physical F,U and real prefixes are unchanged. |
+| GS4.4 | `AtlasLimitChecks.lean`, `ATLAS_AUDIT.md` / auditor | Strict actual compilation and all public axiom queries; coverage and one-time choice audit; empty M/atlas compatibility and an order-zero regression. |
+
+This observing atlas is selected after the given F,U. Claims about a different
+prescribed atlas require actual transition estimates. These nodes do not
+produce the original Q04 uniform correction data, residual-to-zero estimate,
+or quantitative embedding separation. The direct reused norm export is
+`Initialization.Assembly.AtlasCjNorm` in the pinned globalEmbedding package;
+its input is a finite family of genuine normed-space functions and it has no
+parallelizability, orientation, or connectedness premise.
+
 ## Remaining upstream obligations
 
 The original Q04 producer must construct one actual correction with the joint

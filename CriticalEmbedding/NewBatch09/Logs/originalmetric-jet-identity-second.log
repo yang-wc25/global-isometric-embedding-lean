@@ -1,0 +1,5 @@
+<stdin>:71:8: error(lean.unknownIdentifier): Unknown identifier `iteratedFDerivWithin_fun_sub_apply`
+'CriticalEmbedding.NewBatch09.originalResidual_jet_difference' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

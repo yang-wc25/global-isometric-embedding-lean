@@ -1,0 +1,53 @@
+[
+  {
+    "source": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+    "source_sha256": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+    "source_unchanged": true,
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "CriticalEmbedding/NewBatch09/BilinearSeries.lean"
+    ],
+    "started_unix": 1796489477.2021484,
+    "ended_unix": 1796489482.6203253,
+    "seconds": 5.418,
+    "exit": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/core-strict-BilinearSeries.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+    "source_sha256": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+    "source_unchanged": true,
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "CriticalEmbedding/NewBatch09/GramOperators.lean"
+    ],
+    "started_unix": 1796489868.2531984,
+    "ended_unix": 1796489906.631003,
+    "seconds": 38.378,
+    "exit": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/core-strict-GramOperators.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean",
+    "source_sha256": "12a1f17674b9ecf64f878b2517d6b46e8be7dc6a281654cd72e4df9b7a6b77fb",
+    "source_unchanged": true,
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean"
+    ],
+    "started_unix": 1796490314.8131077,
+    "ended_unix": 1796490379.382309,
+    "seconds": 64.569,
+    "exit": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/core-strict-SymmetricGramSeries.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

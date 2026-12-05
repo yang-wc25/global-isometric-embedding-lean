@@ -1,0 +1,91 @@
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean:156:15: error: don't know how to synthesize implicit argument `i`
+  @iteratedFDerivWithin_fun_sum_apply ℝ DenselyNormedField.toNontriviallyNormedField X inst✝³ inst✝² (X →L[ℝ] X →L[ℝ] ℝ)
+    formNorm CriticalEmbedding.NewBatch09.formSpace✝ O (ℕ × ℕ) (fun p => chartGramTensor u p) (s ×ˢ t) ?m.195 y
+    (IsOpen.uniqueDiffOn hO) hy fun p x => ContDiffWithinAt.of_le (chartGramTensor_contDiffOn hO u hu p y hy) ?m.231
+context:
+X : Type u_1
+H : Type u_2
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℝ H
+O : Set X
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+u : ℕ → X → H
+hu : ∀ (j : ℕ), ContDiffOn ℝ ∞ (u j) O
+a : ℕ → ℕ → ℝ
+ha : ∀ (k : ℕ), Summable (a k)
+ha0 : ∀ (k : ℕ), 0 ≤ a k
+hcost : ∀ (k j : ℕ), ∀ y ∈ O, ‖iteratedFDeriv ℝ k (u j) y‖ ≤ a k j
+k : ℕ
+s t : Finset ℕ
+y : X
+hy : y ∈ O
+f : ℕ × ℕ → X [×k]→L[ℝ] X →L[ℝ] X →L[ℝ] ℝ := ⋯
+hs : Summable fun p => ‖f p‖
+hsum :
+  ∑' (b : ℕ × ℕ), iteratedFDerivWithin ℝ k (chartGramTensor u b) O y =
+    iteratedFDerivWithin ℝ k (fun z => ∑' (p : ℕ × ℕ), chartGramTensor u p z) O y
+⊢ ℕ
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean:158:16: error: don't know how to synthesize implicit argument `m`
+  @ContDiffWithinAt.of_le ℝ DenselyNormedField.toNontriviallyNormedField X inst✝³ inst✝² (X →L[ℝ] X →L[ℝ] ℝ)
+    CriticalEmbedding.NewBatch09.formNorm✝ CriticalEmbedding.NewBatch09.formSpace✝ O (chartGramTensor u p) y ↑?m.195 ∞
+    (chartGramTensor_contDiffOn hO u hu p y hy)
+    (of_eq_true
+      (Eq.trans WithTop.le_coe_top._simp_1
+        (Eq.trans (congrArg Not (WithTop.natCast_ne_top._simp_1 ?m.195)) not_false_eq_true)))
+context:
+X : Type u_1
+H : Type u_2
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℝ H
+O : Set X
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+u : ℕ → X → H
+hu : ∀ (j : ℕ), ContDiffOn ℝ ∞ (u j) O
+a : ℕ → ℕ → ℝ
+ha : ∀ (k : ℕ), Summable (a k)
+ha0 : ∀ (k : ℕ), 0 ≤ a k
+hcost : ∀ (k j : ℕ), ∀ y ∈ O, ‖iteratedFDeriv ℝ k (u j) y‖ ≤ a k j
+k : ℕ
+s t : Finset ℕ
+y : X
+hy : y ∈ O
+f : ℕ × ℕ → X [×k]→L[ℝ] X →L[ℝ] X →L[ℝ] ℝ := ⋯
+hs : Summable fun p => ‖f p‖
+hsum :
+  ∑' (b : ℕ × ℕ), iteratedFDerivWithin ℝ k (chartGramTensor u b) O y =
+    iteratedFDerivWithin ℝ k (fun z => ∑' (p : ℕ × ℕ), chartGramTensor u p z) O y
+p : ℕ × ℕ
+x✝ : p ∈ s ×ˢ t
+⊢ ℕ∞ω
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean:156:7: error: failed to infer `have` declaration type
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean:148:37: error: unsolved goals
+X : Type u_1
+H : Type u_2
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℝ H
+O : Set X
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+u : ℕ → X → H
+hu : ∀ (j : ℕ), ContDiffOn ℝ ∞ (u j) O
+a : ℕ → ℕ → ℝ
+ha : ∀ (k : ℕ), Summable (a k)
+ha0 : ∀ (k : ℕ), 0 ≤ a k
+hcost : ∀ (k j : ℕ), ∀ y ∈ O, ‖iteratedFDeriv ℝ k (u j) y‖ ≤ a k j
+k : ℕ
+s t : Finset ℕ
+y : X
+hy : y ∈ O
+f : ℕ × ℕ → X [×k]→L[ℝ] X →L[ℝ] X →L[ℝ] ℝ := fun p => iteratedFDerivWithin ℝ k (chartGramTensor u p) O y
+hs : Summable fun p => ‖f p‖
+hsum :
+  ∑' (b : ℕ × ℕ), iteratedFDerivWithin ℝ k (chartGramTensor u b) O y =
+    iteratedFDerivWithin ℝ k (fun z => ∑' (p : ℕ × ℕ), chartGramTensor u p z) O y
+⊢ ‖iteratedFDerivWithin ℝ k (fun z => ∑' (p : ℕ × ℕ), chartGramTensor u p z) O y -
+        iteratedFDerivWithin ℝ k (fun z => ∑ p ∈ s ×ˢ t, chartGramTensor u p z) O y‖ ≤
+    tensorGramTailPrice a k s t

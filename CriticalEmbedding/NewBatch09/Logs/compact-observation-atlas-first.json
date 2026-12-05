@@ -1,0 +1,19 @@
+{
+  "source": "CriticalEmbedding/NewBatch09/CompactObservationAtlas.lean",
+  "source_sha256": "7c43adaae043dae0ec5b7fbdfa3c1dcb1ddfdb7e2531957981173c2841935c3e",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch09/CompactObservationAtlas.olean",
+    "CriticalEmbedding/NewBatch09/CompactObservationAtlas.lean"
+  ],
+  "queued_unix": 1796490394.7795894,
+  "started_unix": 1796490965.9733448,
+  "finished_unix": 1796490967.3404646,
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "exit_code": 0,
+  "log": "CriticalEmbedding/NewBatch09/Logs/compact-observation-atlas-first.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

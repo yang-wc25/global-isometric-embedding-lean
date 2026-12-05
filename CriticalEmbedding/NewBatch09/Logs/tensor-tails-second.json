@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "--root=/workspace/scratch/844f8053dda8/repo",
+    "-o",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/TensorGramTails.olean",
+    "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean"
+  ],
+  "queued_unix": 1796489497.0636604,
+  "started_unix": 1796489909.8708398,
+  "finished_unix": 1796489919.305163,
+  "exit_code": 1,
+  "source_sha256": "71eb876805aea5ee216646beeeb30a59df2ac57f938c5d3bdffe95ca3f03364c",
+  "source_unchanged": true,
+  "log_sha256": "8e7a77bf3b3bd089727ad43303a10371f0e8004f352ae276df22fd4a96f2b070",
+  "build_lock": "/workspace/shared/critical-lean-build.lock"
+}

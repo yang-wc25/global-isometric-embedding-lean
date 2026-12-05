@@ -1,0 +1,153 @@
+{
+  "queued_unix": 1796491362.4497232,
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "prerequisite_source_sha256": {
+    "TargetRestrictedGram": "f9173fcd149f2bf3650d85f00da7ba0a5b06608674c79d2d1cfa9e734a81ad97",
+    "OriginalMetricGramTail": "c99f44f3fb64c8218f13f93146a6f9b018b36835e4ec2ce07c43f30b13256af3",
+    "CompactObservationAtlas": "7c43adaae043dae0ec5b7fbdfa3c1dcb1ddfdb7e2531957981173c2841935c3e",
+    "FiniteAtlasJetLimit": "acc1bc6808f9fadc11a3584ccd5610d272450b087ced8776a007fe5c032783f1"
+  },
+  "records": [
+    {
+      "module": "TensorGramTails",
+      "status": "executed",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/TensorGramTails.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/TensorGramTails.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean"
+      ],
+      "source_sha256": "b8f96e08189015deddc266af8ccc1a5cc67ef409f8db6296e142aa0e720a5799",
+      "source_unchanged": true,
+      "started_unix": 1796491818.300586,
+      "finished_unix": 1796491829.1380038,
+      "exit_code": 0,
+      "log": "CriticalEmbedding/NewBatch09/Logs/continuation-dag-first/TensorGramTails.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "PhysicalTensorJetTails",
+      "status": "executed",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/PhysicalTensorJetTails.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/PhysicalTensorJetTails.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/PhysicalTensorJetTails.lean"
+      ],
+      "source_sha256": "e6d214527d62576b41287350d98628a96e796a22971be37ce63c95f001b0b33e",
+      "source_unchanged": true,
+      "started_unix": 1796491829.139896,
+      "finished_unix": 1796491837.215678,
+      "exit_code": 0,
+      "log": "CriticalEmbedding/NewBatch09/Logs/continuation-dag-first/PhysicalTensorJetTails.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "OriginalMetricJetTails",
+      "status": "executed",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/OriginalMetricJetTails.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/OriginalMetricJetTails.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/OriginalMetricJetTails.lean"
+      ],
+      "source_sha256": "93918fde472a536b4f50e15a1773bdf332ea0d2c3f5703f6528d19a5f901734d",
+      "source_unchanged": true,
+      "started_unix": 1796491837.2161813,
+      "finished_unix": 1796491848.501591,
+      "exit_code": 0,
+      "log": "CriticalEmbedding/NewBatch09/Logs/continuation-dag-first/OriginalMetricJetTails.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "CompactMetricJetLimit",
+      "status": "executed",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/CompactMetricJetLimit.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/CompactMetricJetLimit.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/CompactMetricJetLimit.lean"
+      ],
+      "source_sha256": "dff75a2c1d125460c70ea18d7b14cd3772f396c3b114ad09f997392161be834d",
+      "source_unchanged": true,
+      "started_unix": 1796491848.5028949,
+      "finished_unix": 1796491857.0847485,
+      "exit_code": 0,
+      "log": "CriticalEmbedding/NewBatch09/Logs/continuation-dag-first/CompactMetricJetLimit.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "ContinuationChecks",
+      "status": "executed",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ContinuationChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ContinuationChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/ContinuationChecks.lean"
+      ],
+      "source_sha256": "d77fc316afb9fb1bded691f575c26420f3c7f93c5e9f7d921bf2a20914cbc05c",
+      "source_unchanged": true,
+      "started_unix": 1796491857.0855908,
+      "finished_unix": 1796491863.004912,
+      "exit_code": 0,
+      "log": "CriticalEmbedding/NewBatch09/Logs/continuation-dag-first/ContinuationChecks.log",
+      "log_sha256": "ff617a608cb951c6722f9a024ce82363d589d743e9bbb16a2bc48225e8ae4fd2"
+    },
+    {
+      "module": "AtlasLimitChecks",
+      "status": "executed",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/AtlasLimitChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/AtlasLimitChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/AtlasLimitChecks.lean"
+      ],
+      "source_sha256": "fd79fee6dba9f349dd1b3fbc82dc5fb04420fd9da517b36bacd98070a515820c",
+      "source_unchanged": true,
+      "started_unix": 1796491863.0069134,
+      "finished_unix": 1796491865.8706439,
+      "exit_code": 0,
+      "log": "CriticalEmbedding/NewBatch09/Logs/continuation-dag-first/AtlasLimitChecks.log",
+      "log_sha256": "1751537aaa46385a852c64cca68ec0a4669656c3ca40190757bf0c2e16d06d73"
+    }
+  ],
+  "lock_acquired_unix": 1796491818.2995653,
+  "finished_unix": 1796491865.8710644,
+  "passed": true
+}

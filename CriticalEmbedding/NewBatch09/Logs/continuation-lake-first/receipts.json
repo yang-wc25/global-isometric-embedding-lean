@@ -1,0 +1,71 @@
+{
+  "queued_unix": 1796492204.728859,
+  "base_main": "a249026dce380858371e56fe2700fc467569c6f2",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch09/AtlasLimitChecks.lean": "fd79fee6dba9f349dd1b3fbc82dc5fb04420fd9da517b36bacd98070a515820c",
+    "CriticalEmbedding/NewBatch09/BilinearSeries.lean": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+    "CriticalEmbedding/NewBatch09/ChartGramSeries.lean": "d2d90bd6c775a72378eaf47deb8b77e52bcba4cc73c9d192e72f6b572eeac78e",
+    "CriticalEmbedding/NewBatch09/CompactMetricJetLimit.lean": "dff75a2c1d125460c70ea18d7b14cd3772f396c3b114ad09f997392161be834d",
+    "CriticalEmbedding/NewBatch09/CompactObservationAtlas.lean": "7c43adaae043dae0ec5b7fbdfa3c1dcb1ddfdb7e2531957981173c2841935c3e",
+    "CriticalEmbedding/NewBatch09/ContinuationChecks.lean": "d77fc316afb9fb1bded691f575c26420f3c7f93c5e9f7d921bf2a20914cbc05c",
+    "CriticalEmbedding/NewBatch09/FiniteAtlasJetLimit.lean": "acc1bc6808f9fadc11a3584ccd5610d272450b087ced8776a007fe5c032783f1",
+    "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean": "9b7652a69e5a16a78f4642f20b707db05fa2f05bff904fdeac6186b32c6b8bd6",
+    "CriticalEmbedding/NewBatch09/GramOperators.lean": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+    "CriticalEmbedding/NewBatch09/IndependentChecks.lean": "c44c42c2dbdd591bbd6b776b016b6353c21099641ea11d7826bb7bfc5202db8f",
+    "CriticalEmbedding/NewBatch09/NativePhysicalGramSeries.lean": "3f7cca6701997a213ce007580d398139fac2a5946a67042099ceb5c55bbaefcc",
+    "CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean": "c99f44f3fb64c8218f13f93146a6f9b018b36835e4ec2ce07c43f30b13256af3",
+    "CriticalEmbedding/NewBatch09/OriginalMetricJetTails.lean": "93918fde472a536b4f50e15a1773bdf332ea0d2c3f5703f6528d19a5f901734d",
+    "CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean": "d19cfe1e8aa9130966c9450937eea1257220b407999aa174deeca4ad234104d4",
+    "CriticalEmbedding/NewBatch09/PhysicalTensorJetTails.lean": "e6d214527d62576b41287350d98628a96e796a22971be37ce63c95f001b0b33e",
+    "CriticalEmbedding/NewBatch09/RectangularLimits.lean": "242d98f588a381f5bcefd1751800fb615b007a55d8323a5ff1a24ba74fb23508",
+    "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean": "12a1f17674b9ecf64f878b2517d6b46e8be7dc6a281654cd72e4df9b7a6b77fb",
+    "CriticalEmbedding/NewBatch09/TargetRestrictedGram.lean": "f9173fcd149f2bf3650d85f00da7ba0a5b06608674c79d2d1cfa9e734a81ad97",
+    "CriticalEmbedding/NewBatch09/TensorGramSeries.lean": "382b5a5e1ef725b17d1ac4079e73fd0b1d0e9df0a91381c98f6a1fc72c6072ba",
+    "CriticalEmbedding/NewBatch09/TensorGramTails.lean": "b8f96e08189015deddc266af8ccc1a5cc67ef409f8db6296e142aa0e720a5799"
+  },
+  "records": [
+    {
+      "name": "explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.IndependentChecks",
+        "CriticalEmbedding.NewBatch09.ContinuationChecks",
+        "CriticalEmbedding.NewBatch09.AtlasLimitChecks",
+        "CriticalEmbedding"
+      ],
+      "cwd": "/workspace/scratch/844f8053dda8/repo",
+      "started_unix": 1796492694.283905,
+      "finished_unix": 1796492838.3887966,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      },
+      "log": "CriticalEmbedding/NewBatch09/Logs/continuation-lake-first/explicit.log",
+      "log_sha256": "42b0fef06812f5e382e9bc3c934312499cf6dbf0c1d2023e4850e32c1da4f031"
+    },
+    {
+      "name": "default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/844f8053dda8/repo",
+      "started_unix": 1796492838.4101627,
+      "finished_unix": 1796492840.2709582,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      },
+      "log": "CriticalEmbedding/NewBatch09/Logs/continuation-lake-first/default.log",
+      "log_sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d"
+    }
+  ],
+  "scope": "Actual explicit B09 package and unchanged default target; not Theorem 1",
+  "lock_acquired_unix": 1796492694.2798655,
+  "finished_unix": 1796492840.271609,
+  "passed": true
+}

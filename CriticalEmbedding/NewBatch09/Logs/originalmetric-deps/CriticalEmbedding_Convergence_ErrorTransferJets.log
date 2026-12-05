@@ -1,0 +1,25 @@
+'CriticalEmbedding.Convergence.metricCrossTerm_chart_eqOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.metricCrossTerm_chart_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.inducedMetric_chart_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.actual_transfer_chart_eqOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.actual_transfer_chart_jet_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.actual_transfer_chart_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.actual_transfer_chart_weighted_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.actual_transfer_chart_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.inverseChartTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.chartBilinCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.CriticalEmbedding.Convergence.ErrorTransferJets.0.CriticalEmbedding.Convergence.chartDirectional_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.widthRatio_moment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.operation_transfer_scales' depends on axioms: [propext, Classical.choice, Quot.sound]

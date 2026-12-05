@@ -1,0 +1,16 @@
+{
+  "source": "import CriticalEmbedding.NewBatch09.TargetRestrictedGram\n#print axioms CriticalEmbedding.NewBatch09.PhysicalGramBuffer.mono_open\n#print axioms CriticalEmbedding.NewBatch09.targetRestrictedGramBuffer\n#print axioms CriticalEmbedding.NewBatch09.nativeFiniteBlocks_tensorGramSeries_inTarget\n",
+  "source_sha256": "ff5c396a2a70c2a91a55fed635ffe2d2f01201d4b767a2be6841bffc23f1dfa5",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/844f8053dda8/verifier-scratch/CheckTargetAxioms.lean"
+  ],
+  "queued_unix": 1796488358.2444863,
+  "started_unix": 1796489181.1169057,
+  "finished_unix": 1796489183.1435614,
+  "exit_code": 0,
+  "log": "CriticalEmbedding/NewBatch09/Logs/target-restricted-axioms.log",
+  "log_sha256": "9817c3034cb4b08e0e62dbe9f690ab2ef97d445e734d836e7485771fda3e98d6"
+}

@@ -1,0 +1,2396 @@
+{
+  "commit": "dffecdd926d33e462a15c9bd52764ca35ce8d2ea",
+  "parent": "910747cfbfe441fbe38baa953331bd16fd39ca30",
+  "tree": "3114ea6ff900c9527fd8e46de26532dc00b26af4",
+  "force": false,
+  "started_utc": "2026-12-05T16:46:47.760Z",
+  "finished_utc": "2026-12-05T16:46:58.284Z",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/AUDIT.md",
+      "passed": true,
+      "remote_sha": "cd6ac4294941ed5f750b14f7972c44545603bf36",
+      "expected_characters": 8940,
+      "read_characters": 8940,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+      "passed": true,
+      "remote_sha": "520180cbc4e3d9dbfe4739bacf4204abe2b706d4",
+      "expected_characters": 5486,
+      "read_characters": 5486,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/ChartGramSeries.lean",
+      "passed": true,
+      "remote_sha": "7f86cb755c78d0af2fad62436004fa7dc5422b71",
+      "expected_characters": 11512,
+      "read_characters": 11512,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "passed": true,
+      "remote_sha": "e78492e291fb3ee9d0c2512c19aad189d86028e3",
+      "expected_characters": 8814,
+      "read_characters": 8814,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean",
+      "passed": true,
+      "remote_sha": "d8637c078bd5b485dfef3e6d1d4a0c5e4850a52e",
+      "expected_characters": 7190,
+      "read_characters": 7190,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+      "passed": true,
+      "remote_sha": "451a84118134958ab7d790fb54b216c3888a8750",
+      "expected_characters": 5129,
+      "read_characters": 5129,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/IndependentChecks.lean",
+      "passed": true,
+      "remote_sha": "a3c82e4b4dcdfaa11a2160552a13106dd0f4e316",
+      "expected_characters": 6477,
+      "read_characters": 6477,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/b09-independent-full.json",
+      "passed": true,
+      "remote_sha": "badec36f3fcbbd191c8325e2f5f6ded71591fb14",
+      "expected_characters": 1688,
+      "read_characters": 1688,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/b09-independent-full.log",
+      "passed": true,
+      "remote_sha": "2c3fd57fc9ec3003223c10b2a392ef2a975aebc2",
+      "expected_characters": 24341,
+      "read_characters": 24341,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+      "passed": true,
+      "remote_sha": "e9a11b8f64ef608b2c844d65f21a093b5d98b814",
+      "expected_characters": 1140,
+      "read_characters": 1140,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_Convergence_Smoothing_RealGramSmooth.log",
+      "passed": true,
+      "remote_sha": "12ef4f41f18bdc08bb40ce71c14a0c3e636aa124",
+      "expected_characters": 379,
+      "read_characters": 379,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_Foundations_Target.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_Installation_Bridges.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_NewBatch09_BilinearSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_NewBatch09_ChartGramSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/receipts.json",
+      "passed": true,
+      "remote_sha": "c82a906e0442f38caa2fd6677fbd64857f354dc2",
+      "expected_characters": 8625,
+      "read_characters": 8625,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/default-lake-first.json",
+      "passed": true,
+      "remote_sha": "371e4e7693bb461344eb7d85ec1f8ad2db05b5a1",
+      "expected_characters": 378,
+      "read_characters": 378,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/default-lake-first.log",
+      "passed": true,
+      "remote_sha": "8b228657ad6bfd7355dee7f1b6213ce2fbd44ffd",
+      "expected_characters": 1908,
+      "read_characters": 1908,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/CriticalEmbedding_Foundations_Target.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/CriticalEmbedding_Installation_Bridges.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_CenteredNormalHessian.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_GeneralChartContDiff.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_GeneralMaximalChartRangeNeighborhood.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_InducedMetric.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_NormalProjectionGeneralChartDerivative.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_NormalProjectionTangent.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_NormalSpace.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SecondFormSymmetricQuotient.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearDescend.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearDescendEvaluation.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearDescendUnique.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearRelations.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricSquare.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/Mathlib_Analysis_Analytic_IteratedFDeriv.log",
+      "passed": true,
+      "remote_sha": "6dbf33d25e46c3afe0d805577e02cfd24fd08b9c",
+      "expected_characters": 313,
+      "read_characters": 313,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/receipts.json",
+      "passed": true,
+      "remote_sha": "c02d57adc6f9dacb8d9c2333dccf8498b0622dce",
+      "expected_characters": 23875,
+      "read_characters": 23875,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+      "passed": true,
+      "remote_sha": "e9a11b8f64ef608b2c844d65f21a093b5d98b814",
+      "expected_characters": 1140,
+      "read_characters": 1140,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Offline_ChartSeriesLimit.log",
+      "passed": true,
+      "remote_sha": "d5fc09dc613d9cdc269995105cdcf5dc7c50ddbd",
+      "expected_characters": 919,
+      "read_characters": 919,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Offline_ImmersionRescaling.log",
+      "passed": true,
+      "remote_sha": "4d2672591a0299e850ee2eda7e69cba7353935ef",
+      "expected_characters": 1468,
+      "read_characters": 1468,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Offline_MetricLimit.log",
+      "passed": true,
+      "remote_sha": "3f61607db2e15f4b7a676f169b01a0bc01ba0a06",
+      "expected_characters": 630,
+      "read_characters": 630,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+      "passed": true,
+      "remote_sha": "ca285b5a96af7b3450bfb7c0b25455dde7f21ae9",
+      "expected_characters": 992,
+      "read_characters": 992,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Offline_SmoothSeries.log",
+      "passed": true,
+      "remote_sha": "b3f9a3fbe308ae259c2e996f1e0d383205c87dd1",
+      "expected_characters": 498,
+      "read_characters": 498,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_CenteredNormalHessianSymmetry.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralChartPushforward.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralChartRangeNeighborhood.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralChartTangentTransport.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralPushedFieldCoordinates.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralTangentCenteredValue.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralTangentCoordinates.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralTangentTrivialization.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GoodCovector.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_NormalProjectedCovariantHessianGeneral.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_NormalProjectedGeneralMaximalChart.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_PhaseRegular.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_ProjectedHessianChain.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_ProjectedPushforwardDerivative.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_SecondFormChartInvarianceGeneral.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_SymmetricSquareLinearMap.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_TangentSectionExtensionGeneral.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_TrueSecondForm.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_TrueSecondFormEvaluation.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Analysis_Analytic_IteratedFDeriv.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Analysis_Calculus_FDeriv_Symmetric.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Geometry_Manifold_VectorBundle_CovariantDerivative_Basic.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Geometry_Manifold_VectorBundle_LocalFrame.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Geometry_Manifold_VectorBundle_Tensoriality.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Topology_Algebra_Module_TransferInstance.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Topology_Homeomorph_TransferInstance.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Topology_Instances_Shrink.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Topology_VectorBundle_FiniteDimensional.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/receipts.json",
+      "passed": true,
+      "remote_sha": "79c62cf09c770893fd9f1c3aa058189e006e9c1c",
+      "expected_characters": 52413,
+      "read_characters": 52413,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/explicit-lake-first.json",
+      "passed": true,
+      "remote_sha": "e892a39d48d483ade431f4bd48800842192376af",
+      "expected_characters": 682,
+      "read_characters": 682,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/explicit-lake-first.log",
+      "passed": true,
+      "remote_sha": "5e08d91981f112244cb66d5be326fc86e4f7ac9b",
+      "expected_characters": 79324,
+      "read_characters": 79324,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/fullphysical-direct-first.log",
+      "passed": true,
+      "remote_sha": "91cd7df085988b33c9169bf59f842b229cf5db61",
+      "expected_characters": 825,
+      "read_characters": 825,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/fullphysical-direct-second.log",
+      "passed": true,
+      "remote_sha": "91cd7df085988b33c9169bf59f842b229cf5db61",
+      "expected_characters": 825,
+      "read_characters": 825,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/fullphysical-direct-third.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/fullphysical-strict-final.json",
+      "passed": true,
+      "remote_sha": "1c796bc9122da8d1a9877dd66ca08077fb3cecac",
+      "expected_characters": 616,
+      "read_characters": 616,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/fullphysical-strict-final.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+      "passed": true,
+      "remote_sha": "e9a11b8f64ef608b2c844d65f21a093b5d98b814",
+      "expected_characters": 1140,
+      "read_characters": 1140,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_NewBatch09_ChartGramSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_NewBatch09_FullPhysicalGramSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_NewBatch09_NativePhysicalGramSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_NewBatch09_PhysicalGramSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_NewBatch09_TensorGramSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Offline_ImmersionRescaling.log",
+      "passed": true,
+      "remote_sha": "4d2672591a0299e850ee2eda7e69cba7353935ef",
+      "expected_characters": 1468,
+      "read_characters": 1468,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+      "passed": true,
+      "remote_sha": "ca285b5a96af7b3450bfb7c0b25455dde7f21ae9",
+      "expected_characters": 992,
+      "read_characters": 992,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_CenteredNormalHessianSymmetry.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_GoodCovector.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_NormalProjectedCovariantHessianGeneral.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_PhaseRegular.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_SecondFormChartInvarianceGeneral.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_TrueSecondForm.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_TrueSecondFormEvaluation.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/Mathlib_Geometry_Manifold_VectorBundle_CovariantDerivative_Basic.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/Mathlib_Geometry_Manifold_VectorBundle_Tensoriality.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/receipts.json",
+      "passed": true,
+      "remote_sha": "e6b07cae3c3ccdb9ec35beed7d063776712c1dff",
+      "expected_characters": 26421,
+      "read_characters": 26421,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-strict-direct.json",
+      "passed": true,
+      "remote_sha": "d871d4a29a5a63e2a5963356e38b755582f33af1",
+      "expected_characters": 615,
+      "read_characters": 615,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-strict-direct.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Convergence_Checks_BlockBudget.log",
+      "passed": true,
+      "remote_sha": "ef53312506f56cdbbef3541ccb6032319124733d",
+      "expected_characters": 480,
+      "read_characters": 480,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Convergence_Checks_ScaleMargins.log",
+      "passed": true,
+      "remote_sha": "46c0c8f13956eefb1cc66a856893de20c00f9f35",
+      "expected_characters": 116,
+      "read_characters": 116,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+      "passed": true,
+      "remote_sha": "e9a11b8f64ef608b2c844d65f21a093b5d98b814",
+      "expected_characters": 1140,
+      "read_characters": 1140,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_ChartBuffer.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_ChartTransport.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_GradeControl.log",
+      "passed": true,
+      "remote_sha": "9126ea75ab9866a9912aa34d77dd471f4077821f",
+      "expected_characters": 243,
+      "read_characters": 243,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_PhysicalScaling.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Foundations_Target.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Installation_Bridges.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_NewBatch09_ChartGramSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_NewBatch09_PhysicalGramSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_BoundedSquareCutoffSum.log",
+      "passed": true,
+      "remote_sha": "beff167bbf0aaaf25dfe858d70664f2dc72c85b2",
+      "expected_characters": 739,
+      "read_characters": 739,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_BufferedSmoothing.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_BufferedSmoothingJets.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_ChartSeriesLimit.log",
+      "passed": true,
+      "remote_sha": "d5fc09dc613d9cdc269995105cdcf5dc7c50ddbd",
+      "expected_characters": 919,
+      "read_characters": 919,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_CompactParametricIntegral.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_FixedSmoothingKernel.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_ImmersionRescaling.log",
+      "passed": true,
+      "remote_sha": "4d2672591a0299e850ee2eda7e69cba7353935ef",
+      "expected_characters": 1468,
+      "read_characters": 1468,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_IteratedJetNorms.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_KernelDerivativeGain.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_LocalSmoothingDerivatives.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_LocalSmoothingEstimates.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MetricLimit.log",
+      "passed": true,
+      "remote_sha": "3f61607db2e15f4b7a676f169b01a0bc01ba0a06",
+      "expected_characters": 630,
+      "read_characters": 630,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MomentCoefficients.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MomentKernel.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MomentKernelExistence.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+      "passed": true,
+      "remote_sha": "ca285b5a96af7b3450bfb7c0b25455dde7f21ae9",
+      "expected_characters": 992,
+      "read_characters": 992,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_SignedSmoothing.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_SquareCutoffNormalization.log",
+      "passed": true,
+      "remote_sha": "02550f39d269888f10b46b47de3a2f9ee73cdcea",
+      "expected_characters": 1376,
+      "read_characters": 1376,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_TaylorAlongLine.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Paper_BufferedAtlas.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Paper_InverseDerivativeBounds.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Algebra_BigOperators_Group_Finset_Gaps.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_BoundedVariation.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_BumpFunction_Normed.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_Monotone.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_Taylor.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_TaylorIntegral.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Basic.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Dart.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Finite.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Init.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Maps.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Data_FunLike_Fintype.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Data_Sym_Card.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Geometry_Manifold_Algebra_SmoothFunctions.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Covering_DensityTheorem.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Covering_OneDim.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Covering_Vitali.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Function_AbsolutelyContinuous.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_AbsolutelyContinuousFun.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_DerivIntegrable.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_LebesgueDifferentiationThm.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_Slope.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Order_Interval_Finset_Gaps.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Order_Monotone_Extension.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Order_SuccPred_IntervalSucc.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Topology_EMetricSpace_BoundedVariation.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Topology_EMetricSpace_VariationOnFromTo.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Smoothing_WeightedActualInverse.log",
+      "passed": true,
+      "remote_sha": "c3d8b50781bf99e20a30dfb3bb299ffc9cf71492",
+      "expected_characters": 244,
+      "read_characters": 244,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/receipts.json",
+      "passed": true,
+      "remote_sha": "3e2edebf6674d26a7dbf8149effd0b23d7683f6e",
+      "expected_characters": 88568,
+      "read_characters": 88568,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/prepublication-base.json",
+      "passed": true,
+      "remote_sha": "8f8e24f148c65abd9f3a29f4794de574e842a15c",
+      "expected_characters": 50476,
+      "read_characters": 50476,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/rectangular-attempt01.log",
+      "passed": true,
+      "remote_sha": "2a70bd2b377add82b028e77ada5ca09dfb9a38a3",
+      "expected_characters": 343,
+      "read_characters": 343,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/rectangular-final/CriticalEmbedding_NewBatch09_RectangularLimits.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/rectangular-final/receipts.json",
+      "passed": true,
+      "remote_sha": "45e0a426faf3203e3a36fd5c0e454eea073261e3",
+      "expected_characters": 1484,
+      "read_characters": 1484,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/source-scan-attempt01.json",
+      "passed": true,
+      "remote_sha": "3b6ed1b36d8567f7740bc6e98c34a35926bfa704",
+      "expected_characters": 4759,
+      "read_characters": 4759,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/source-scan.json",
+      "passed": true,
+      "remote_sha": "6986af1427454e1c97ae6bb6e09f8bed0722d018",
+      "expected_characters": 4735,
+      "read_characters": 4735,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+      "passed": true,
+      "remote_sha": "e9a11b8f64ef608b2c844d65f21a093b5d98b814",
+      "expected_characters": 1140,
+      "read_characters": 1140,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_NewBatch09_ChartGramSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_NewBatch09_GramOperators.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_NewBatch09_TensorGramSeries.log",
+      "passed": true,
+      "remote_sha": "398232fef8767a8d6edc5068b980cd19ecb10337",
+      "expected_characters": 647,
+      "read_characters": 647,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/GlobalEmbedding_Offline_ImmersionRescaling.log",
+      "passed": true,
+      "remote_sha": "4d2672591a0299e850ee2eda7e69cba7353935ef",
+      "expected_characters": 1468,
+      "read_characters": 1468,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+      "passed": true,
+      "remote_sha": "ca285b5a96af7b3450bfb7c0b25455dde7f21ae9",
+      "expected_characters": 992,
+      "read_characters": 992,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/receipts.json",
+      "passed": true,
+      "remote_sha": "a7c852a97da35e90546cff9e8208fb4dc68dfdad",
+      "expected_characters": 9066,
+      "read_characters": 9066,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-second/CriticalEmbedding_NewBatch09_TensorGramSeries.log",
+      "passed": true,
+      "remote_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-second/receipts.json",
+      "passed": true,
+      "remote_sha": "8103e553c5e9d393f0716aacb615118daefbf607",
+      "expected_characters": 1445,
+      "read_characters": 1445,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/NativePhysicalGramSeries.lean",
+      "passed": true,
+      "remote_sha": "b26a0510c4b20fd659eeeb6c774f33e6dc6356de",
+      "expected_characters": 2176,
+      "read_characters": 2176,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean",
+      "passed": true,
+      "remote_sha": "92ca58166ef88bef3f4a34f6937120ef22b54790",
+      "expected_characters": 10185,
+      "read_characters": 10185,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "passed": true,
+      "remote_sha": "9c8d391c9292f5de94869d9637ef074d391a8b11",
+      "expected_characters": 6437,
+      "read_characters": 6437,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/RectangularLimits.lean",
+      "passed": true,
+      "remote_sha": "66f4732be74413acf868112354b9935752ee016d",
+      "expected_characters": 1995,
+      "read_characters": 1995,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean",
+      "passed": true,
+      "remote_sha": "2c4cace4d3e74ba52309215c3db3cb49381768ee",
+      "expected_characters": 10593,
+      "read_characters": 10593,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/TensorGramSeries.lean",
+      "passed": true,
+      "remote_sha": "87de8ab64daa2734afa3252ccc8c8420750f4fab",
+      "expected_characters": 7765,
+      "read_characters": 7765,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/BUILD_REPORT.md",
+      "passed": true,
+      "remote_sha": "0ebb0a279825e44c6db9acf747637ae5ce0c8571",
+      "expected_characters": 6550,
+      "read_characters": 6550,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/build_local.py",
+      "passed": true,
+      "remote_sha": "0c3638c74e07edeb7cd42794d2d54ebb3054f484",
+      "expected_characters": 8630,
+      "read_characters": 8630,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_sources.py",
+      "passed": true,
+      "remote_sha": "2899a8fd8553d9dc32281a7740ed74e009ff54b9",
+      "expected_characters": 3348,
+      "read_characters": 3348,
+      "isError": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/prepublication-latest.json",
+      "passed": true,
+      "remote_sha": "2b74932541604e1987eaea438829bb9151d37ab7",
+      "expected_characters": 17644,
+      "read_characters": 17644,
+      "isError": false
+    }
+  ],
+  "changed": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/AUDIT.md",
+      "status": "added",
+      "sha": "cd6ac4294941ed5f750b14f7972c44545603bf36"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+      "status": "added",
+      "sha": "520180cbc4e3d9dbfe4739bacf4204abe2b706d4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/ChartGramSeries.lean",
+      "status": "added",
+      "sha": "7f86cb755c78d0af2fad62436004fa7dc5422b71"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "status": "added",
+      "sha": "e78492e291fb3ee9d0c2512c19aad189d86028e3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean",
+      "status": "added",
+      "sha": "d8637c078bd5b485dfef3e6d1d4a0c5e4850a52e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+      "status": "added",
+      "sha": "451a84118134958ab7d790fb54b216c3888a8750"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/IndependentChecks.lean",
+      "status": "added",
+      "sha": "a3c82e4b4dcdfaa11a2160552a13106dd0f4e316"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/b09-independent-full.json",
+      "status": "added",
+      "sha": "badec36f3fcbbd191c8325e2f5f6ded71591fb14"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/b09-independent-full.log",
+      "status": "added",
+      "sha": "2c3fd57fc9ec3003223c10b2a392ef2a975aebc2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+      "status": "added",
+      "sha": "e9a11b8f64ef608b2c844d65f21a093b5d98b814"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_Convergence_Smoothing_RealGramSmooth.log",
+      "status": "added",
+      "sha": "12ef4f41f18bdc08bb40ce71c14a0c3e636aa124"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_Foundations_Target.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_Installation_Bridges.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_NewBatch09_BilinearSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/CriticalEmbedding_NewBatch09_ChartGramSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/chart-first/receipts.json",
+      "status": "added",
+      "sha": "c82a906e0442f38caa2fd6677fbd64857f354dc2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/default-lake-first.json",
+      "status": "added",
+      "sha": "371e4e7693bb461344eb7d85ec1f8ad2db05b5a1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/default-lake-first.log",
+      "status": "added",
+      "sha": "8b228657ad6bfd7355dee7f1b6213ce2fbd44ffd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/CriticalEmbedding_Foundations_Target.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/CriticalEmbedding_Installation_Bridges.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_CenteredNormalHessian.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_GeneralChartContDiff.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_GeneralMaximalChartRangeNeighborhood.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_InducedMetric.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_NormalProjectionGeneralChartDerivative.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_NormalProjectionTangent.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_NormalSpace.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SecondFormSymmetricQuotient.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearDescend.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearDescendEvaluation.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearDescendUnique.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearRelations.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricSquare.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/Mathlib_Analysis_Analytic_IteratedFDeriv.log",
+      "status": "added",
+      "sha": "6dbf33d25e46c3afe0d805577e02cfd24fd08b9c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/receipts.json",
+      "status": "added",
+      "sha": "c02d57adc6f9dacb8d9c2333dccf8498b0622dce"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+      "status": "added",
+      "sha": "e9a11b8f64ef608b2c844d65f21a093b5d98b814"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Offline_ChartSeriesLimit.log",
+      "status": "added",
+      "sha": "d5fc09dc613d9cdc269995105cdcf5dc7c50ddbd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Offline_ImmersionRescaling.log",
+      "status": "added",
+      "sha": "4d2672591a0299e850ee2eda7e69cba7353935ef"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Offline_MetricLimit.log",
+      "status": "added",
+      "sha": "3f61607db2e15f4b7a676f169b01a0bc01ba0a06"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+      "status": "added",
+      "sha": "ca285b5a96af7b3450bfb7c0b25455dde7f21ae9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Offline_SmoothSeries.log",
+      "status": "added",
+      "sha": "b3f9a3fbe308ae259c2e996f1e0d383205c87dd1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_CenteredNormalHessianSymmetry.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralChartPushforward.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralChartRangeNeighborhood.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralChartTangentTransport.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralPushedFieldCoordinates.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralTangentCenteredValue.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralTangentCoordinates.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralTangentTrivialization.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GoodCovector.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_NormalProjectedCovariantHessianGeneral.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_NormalProjectedGeneralMaximalChart.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_PhaseRegular.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_ProjectedHessianChain.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_ProjectedPushforwardDerivative.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_SecondFormChartInvarianceGeneral.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_SymmetricSquareLinearMap.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_TangentSectionExtensionGeneral.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_TrueSecondForm.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_TrueSecondFormEvaluation.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Analysis_Analytic_IteratedFDeriv.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Analysis_Calculus_FDeriv_Symmetric.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Geometry_Manifold_VectorBundle_CovariantDerivative_Basic.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Geometry_Manifold_VectorBundle_LocalFrame.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Geometry_Manifold_VectorBundle_Tensoriality.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Topology_Algebra_Module_TransferInstance.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Topology_Homeomorph_TransferInstance.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Topology_Instances_Shrink.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/Mathlib_Topology_VectorBundle_FiniteDimensional.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/receipts.json",
+      "status": "added",
+      "sha": "79c62cf09c770893fd9f1c3aa058189e006e9c1c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/explicit-lake-first.json",
+      "status": "added",
+      "sha": "e892a39d48d483ade431f4bd48800842192376af"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/explicit-lake-first.log",
+      "status": "added",
+      "sha": "5e08d91981f112244cb66d5be326fc86e4f7ac9b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/fullphysical-direct-first.log",
+      "status": "added",
+      "sha": "91cd7df085988b33c9169bf59f842b229cf5db61"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/fullphysical-direct-second.log",
+      "status": "added",
+      "sha": "91cd7df085988b33c9169bf59f842b229cf5db61"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/fullphysical-direct-third.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/fullphysical-strict-final.json",
+      "status": "added",
+      "sha": "1c796bc9122da8d1a9877dd66ca08077fb3cecac"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/fullphysical-strict-final.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+      "status": "added",
+      "sha": "e9a11b8f64ef608b2c844d65f21a093b5d98b814"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_NewBatch09_ChartGramSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_NewBatch09_FullPhysicalGramSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_NewBatch09_NativePhysicalGramSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_NewBatch09_PhysicalGramSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/CriticalEmbedding_NewBatch09_TensorGramSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Offline_ImmersionRescaling.log",
+      "status": "added",
+      "sha": "4d2672591a0299e850ee2eda7e69cba7353935ef"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+      "status": "added",
+      "sha": "ca285b5a96af7b3450bfb7c0b25455dde7f21ae9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_CenteredNormalHessianSymmetry.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_GoodCovector.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_NormalProjectedCovariantHessianGeneral.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_PhaseRegular.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_SecondFormChartInvarianceGeneral.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_TrueSecondForm.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_TrueSecondFormEvaluation.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/Mathlib_Geometry_Manifold_VectorBundle_CovariantDerivative_Basic.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/Mathlib_Geometry_Manifold_VectorBundle_Tensoriality.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-first/receipts.json",
+      "status": "added",
+      "sha": "e6b07cae3c3ccdb9ec35beed7d063776712c1dff"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-strict-direct.json",
+      "status": "added",
+      "sha": "d871d4a29a5a63e2a5963356e38b755582f33af1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/native-strict-direct.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Convergence_Checks_BlockBudget.log",
+      "status": "added",
+      "sha": "ef53312506f56cdbbef3541ccb6032319124733d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Convergence_Checks_ScaleMargins.log",
+      "status": "added",
+      "sha": "46c0c8f13956eefb1cc66a856893de20c00f9f35"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+      "status": "added",
+      "sha": "e9a11b8f64ef608b2c844d65f21a093b5d98b814"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_ChartBuffer.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_ChartTransport.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_GradeControl.log",
+      "status": "added",
+      "sha": "9126ea75ab9866a9912aa34d77dd471f4077821f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_PhysicalScaling.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Foundations_Target.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Installation_Bridges.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_NewBatch09_ChartGramSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_NewBatch09_PhysicalGramSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_BoundedSquareCutoffSum.log",
+      "status": "added",
+      "sha": "beff167bbf0aaaf25dfe858d70664f2dc72c85b2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_BufferedSmoothing.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_BufferedSmoothingJets.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_ChartSeriesLimit.log",
+      "status": "added",
+      "sha": "d5fc09dc613d9cdc269995105cdcf5dc7c50ddbd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_CompactParametricIntegral.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_FixedSmoothingKernel.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_ImmersionRescaling.log",
+      "status": "added",
+      "sha": "4d2672591a0299e850ee2eda7e69cba7353935ef"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_IteratedJetNorms.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_KernelDerivativeGain.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_LocalSmoothingDerivatives.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_LocalSmoothingEstimates.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MetricLimit.log",
+      "status": "added",
+      "sha": "3f61607db2e15f4b7a676f169b01a0bc01ba0a06"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MomentCoefficients.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MomentKernel.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MomentKernelExistence.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+      "status": "added",
+      "sha": "ca285b5a96af7b3450bfb7c0b25455dde7f21ae9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_SignedSmoothing.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_SquareCutoffNormalization.log",
+      "status": "added",
+      "sha": "02550f39d269888f10b46b47de3a2f9ee73cdcea"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_TaylorAlongLine.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Paper_BufferedAtlas.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Paper_InverseDerivativeBounds.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Algebra_BigOperators_Group_Finset_Gaps.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_BoundedVariation.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_BumpFunction_Normed.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_Monotone.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_Taylor.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_TaylorIntegral.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Basic.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Dart.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Finite.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Init.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Maps.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Data_FunLike_Fintype.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Data_Sym_Card.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Geometry_Manifold_Algebra_SmoothFunctions.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Covering_DensityTheorem.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Covering_OneDim.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Covering_Vitali.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Function_AbsolutelyContinuous.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_AbsolutelyContinuousFun.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_DerivIntegrable.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_LebesgueDifferentiationThm.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_Slope.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Order_Interval_Finset_Gaps.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Order_Monotone_Extension.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Order_SuccPred_IntervalSucc.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Topology_EMetricSpace_BoundedVariation.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Topology_EMetricSpace_VariationOnFromTo.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/Smoothing_WeightedActualInverse.log",
+      "status": "added",
+      "sha": "c3d8b50781bf99e20a30dfb3bb299ffc9cf71492"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-first/receipts.json",
+      "status": "added",
+      "sha": "3e2edebf6674d26a7dbf8149effd0b23d7683f6e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/prepublication-base.json",
+      "status": "added",
+      "sha": "8f8e24f148c65abd9f3a29f4794de574e842a15c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/prepublication-latest.json",
+      "status": "added",
+      "sha": "2b74932541604e1987eaea438829bb9151d37ab7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/rectangular-attempt01.log",
+      "status": "added",
+      "sha": "2a70bd2b377add82b028e77ada5ca09dfb9a38a3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/rectangular-final/CriticalEmbedding_NewBatch09_RectangularLimits.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/rectangular-final/receipts.json",
+      "status": "added",
+      "sha": "45e0a426faf3203e3a36fd5c0e454eea073261e3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/source-scan-attempt01.json",
+      "status": "added",
+      "sha": "3b6ed1b36d8567f7740bc6e98c34a35926bfa704"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/source-scan.json",
+      "status": "added",
+      "sha": "6986af1427454e1c97ae6bb6e09f8bed0722d018"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+      "status": "added",
+      "sha": "e9a11b8f64ef608b2c844d65f21a093b5d98b814"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_NewBatch09_ChartGramSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_NewBatch09_GramOperators.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_NewBatch09_TensorGramSeries.log",
+      "status": "added",
+      "sha": "398232fef8767a8d6edc5068b980cd19ecb10337"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/GlobalEmbedding_Offline_ImmersionRescaling.log",
+      "status": "added",
+      "sha": "4d2672591a0299e850ee2eda7e69cba7353935ef"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+      "status": "added",
+      "sha": "ca285b5a96af7b3450bfb7c0b25455dde7f21ae9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-first/receipts.json",
+      "status": "added",
+      "sha": "a7c852a97da35e90546cff9e8208fb4dc68dfdad"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-second/CriticalEmbedding_NewBatch09_TensorGramSeries.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/tensor-second/receipts.json",
+      "status": "added",
+      "sha": "8103e553c5e9d393f0716aacb615118daefbf607"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/NativePhysicalGramSeries.lean",
+      "status": "added",
+      "sha": "b26a0510c4b20fd659eeeb6c774f33e6dc6356de"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean",
+      "status": "added",
+      "sha": "92ca58166ef88bef3f4a34f6937120ef22b54790"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "status": "added",
+      "sha": "9c8d391c9292f5de94869d9637ef074d391a8b11"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/RectangularLimits.lean",
+      "status": "added",
+      "sha": "66f4732be74413acf868112354b9935752ee016d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean",
+      "status": "added",
+      "sha": "2c4cace4d3e74ba52309215c3db3cb49381768ee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/TensorGramSeries.lean",
+      "status": "added",
+      "sha": "87de8ab64daa2734afa3252ccc8c8420750f4fab"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/BUILD_REPORT.md",
+      "status": "added",
+      "sha": "0ebb0a279825e44c6db9acf747637ae5ce0c8571"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/build_local.py",
+      "status": "added",
+      "sha": "0c3638c74e07edeb7cd42794d2d54ebb3054f484"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_sources.py",
+      "status": "added",
+      "sha": "2899a8fd8553d9dc32281a7740ed74e009ff54b9"
+    }
+  ],
+  "all_readback_passed": true,
+  "only_claimed_paths": true,
+  "expected_files": 183,
+  "changed_files": 183,
+  "all_additions": true
+}

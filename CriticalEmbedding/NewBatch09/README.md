@@ -97,3 +97,51 @@ New branches, force pushes, scheduled reports, wake-ups, and descendant agents
 are forbidden. The same three direct Astra Ultra agents continue. Subsequent
 heavy compiler commands voluntarily use the common
 `/workspace/shared/critical-lean-build.lock` without interrupting another window.
+
+## Verified quantitative tails and a fixed finite observing atlas
+
+The ten additional sources in the second package are OriginalMetricGramTail,
+TargetRestrictedGram, TensorGramTails, PhysicalTensorJetTails,
+OriginalMetricJetTails, ContinuationChecks, FiniteAtlasJetLimit,
+CompactObservationAtlas, CompactMetricJetLimit and AtlasLimitChecks. Each has
+passed a real strict Lean process. The two independent entry points report
+23 and 18 exact axiom results, including four reused norm exports. Across both
+packages, `Verification/validate_continuation.py` matches all 95 public
+definitions/theorems in 20 sources to their actual archived kernel queries,
+with no missing result, changed source, proof placeholder or custom axiom.
+The union of the 99 query results is exactly the standard three axioms.
+
+The quantitative tail uses the augmented sequence with the physical reference
+as term zero. Its two omitted strips contain every ordered pairing and both
+reference interactions. It bounds the full bilinear tensor's actual jets in
+every order, uniformly on one open buffer whose compact closure is inside the
+true chart target. The same independent original metric cancels as a function
+on that buffer before taking the jets of the residual difference.
+
+On compact M the buffers give a genuine source-side open cover, from which one
+finite observing atlas is selected for every derivative order and prefix.
+`finiteBlocks_originalResidual_finiteAtlasCjNorm_tendsto` proves convergence
+of the difference between the actual limit residual and actual finite-prefix
+residual in the pinned export's literal `finiteAtlasCjNorm`, including order
+zero. It permits the empty manifold and empty atlas. The atlas is selected
+after the given physical sequence; a different prescribed atlas needs its own
+transition estimates. This does not assert that either residual is zero.
+
+`CONTINUATION_AUDIT.md` and `ATLAS_AUDIT.md` state the exact mathematical
+boundaries. `Verification/CONTINUATION_BUILD_REPORT.md` records the actual
+commands and failures. The actual explicit three-check-entry Lake build exited
+zero with 3861 jobs in 144.10 seconds; the actual default build exited zero
+with 2608 jobs in 1.86 seconds. `Logs/continuation-lake-first/receipts.json`
+records both, and `Logs/continuation-lake-audit.json` independently matches the
+20 source hashes and all 99 actual Lake axiom results. The complete Lake logs
+retain their module-system migration warnings; no warning-free Lake claim is
+made. The separate strict source checks above also passed.
+
+## Next registered edge
+
+Issue #1 comment 7442410227 and `TRANSFER_PLAN.md` register the separate TR1–4
+edge under `Transfer/`: convert the same outgoing tensor from a fixed finite
+material-chart family to the fixed observer at each point, pay both transition
+slots, and consume the existing block-entry and endpoint interfaces. The
+original Q04/ActualLowGradeStep producers and Endpoint normalization remain
+with their owners. That continuation is outside the frozen 20-source package.

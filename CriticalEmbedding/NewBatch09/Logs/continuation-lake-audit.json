@@ -1,0 +1,563 @@
+{
+  "receipt": "CriticalEmbedding/NewBatch09/Logs/continuation-lake-first/receipts.json",
+  "receipt_sha256": "b9122ac5344e44dfc68df05832ef803545ebc109c6f432d219b41ca34ca28386",
+  "frozen_sources_verified": 20,
+  "sources_sha256": {
+    "CriticalEmbedding/NewBatch09/ChartGramSeries.lean": "d2d90bd6c775a72378eaf47deb8b77e52bcba4cc73c9d192e72f6b572eeac78e",
+    "CriticalEmbedding/NewBatch09/AtlasLimitChecks.lean": "fd79fee6dba9f349dd1b3fbc82dc5fb04420fd9da517b36bacd98070a515820c",
+    "CriticalEmbedding/NewBatch09/BilinearSeries.lean": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+    "CriticalEmbedding/NewBatch09/NativePhysicalGramSeries.lean": "3f7cca6701997a213ce007580d398139fac2a5946a67042099ceb5c55bbaefcc",
+    "CriticalEmbedding/NewBatch09/RectangularLimits.lean": "242d98f588a381f5bcefd1751800fb615b007a55d8323a5ff1a24ba74fb23508",
+    "CriticalEmbedding/NewBatch09/ContinuationChecks.lean": "d77fc316afb9fb1bded691f575c26420f3c7f93c5e9f7d921bf2a20914cbc05c",
+    "CriticalEmbedding/NewBatch09/CompactObservationAtlas.lean": "7c43adaae043dae0ec5b7fbdfa3c1dcb1ddfdb7e2531957981173c2841935c3e",
+    "CriticalEmbedding/NewBatch09/PhysicalTensorJetTails.lean": "e6d214527d62576b41287350d98628a96e796a22971be37ce63c95f001b0b33e",
+    "CriticalEmbedding/NewBatch09/TensorGramSeries.lean": "382b5a5e1ef725b17d1ac4079e73fd0b1d0e9df0a91381c98f6a1fc72c6072ba",
+    "CriticalEmbedding/NewBatch09/GramOperators.lean": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+    "CriticalEmbedding/NewBatch09/TargetRestrictedGram.lean": "f9173fcd149f2bf3650d85f00da7ba0a5b06608674c79d2d1cfa9e734a81ad97",
+    "CriticalEmbedding/NewBatch09/FiniteAtlasJetLimit.lean": "acc1bc6808f9fadc11a3584ccd5610d272450b087ced8776a007fe5c032783f1",
+    "CriticalEmbedding/NewBatch09/TensorGramTails.lean": "b8f96e08189015deddc266af8ccc1a5cc67ef409f8db6296e142aa0e720a5799",
+    "CriticalEmbedding/NewBatch09/CompactMetricJetLimit.lean": "dff75a2c1d125460c70ea18d7b14cd3772f396c3b114ad09f997392161be834d",
+    "CriticalEmbedding/NewBatch09/IndependentChecks.lean": "c44c42c2dbdd591bbd6b776b016b6353c21099641ea11d7826bb7bfc5202db8f",
+    "CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean": "c99f44f3fb64c8218f13f93146a6f9b018b36835e4ec2ce07c43f30b13256af3",
+    "CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean": "d19cfe1e8aa9130966c9450937eea1257220b407999aa174deeca4ad234104d4",
+    "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean": "12a1f17674b9ecf64f878b2517d6b46e8be7dc6a281654cd72e4df9b7a6b77fb",
+    "CriticalEmbedding/NewBatch09/OriginalMetricJetTails.lean": "93918fde472a536b4f50e15a1773bdf332ea0d2c3f5703f6528d19a5f901734d",
+    "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean": "9b7652a69e5a16a78f4642f20b707db05fa2f05bff904fdeac6186b32c6b8bd6"
+  },
+  "runs": {
+    "explicit": {
+      "exit": 0,
+      "jobs": 3861,
+      "seconds": 144.1,
+      "log": "CriticalEmbedding/NewBatch09/Logs/continuation-lake-first/explicit.log",
+      "sha256": "42b0fef06812f5e382e9bc3c934312499cf6dbf0c1d2023e4850e32c1da4f031",
+      "warning_lines": 137
+    },
+    "default": {
+      "exit": 0,
+      "jobs": 2608,
+      "seconds": 1.86,
+      "log": "CriticalEmbedding/NewBatch09/Logs/continuation-lake-first/default.log",
+      "sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d",
+      "warning_lines": 7
+    }
+  },
+  "explicit_per_entrypoint": {
+    "IndependentChecks": {
+      "expected": 58,
+      "reported": 58,
+      "axioms_by_declaration": {
+        "CriticalEmbedding.NewBatch09.bilinear_norm_summable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.bilinear_tsum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.bilinear_rectangle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.bilinear_rectangle_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.bilinear_omitted_norms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.orderedGram": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.orderedGram_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.norm_orderedGram_le_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.gram_mixed_norm_summable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.gram_prefix_expansion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.gram_series_expansion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.chartGramPair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.withReference": [],
+        "CriticalEmbedding.NewBatch09.squarePrefixes_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.hasSum_squarePrefixes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.uniform_squarePrefixes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.compactJetMajorant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.orderedGramJetMajorant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.chartDerivativeSeries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.chartGramSeries_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.chartGramTensor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.chartGramTensor_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.chartGramTensor_contDiffOn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.chartGramTensor_jet_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramJetMajorant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.smooth_tensorGramSeries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.smooth_tensorGramSubseries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGram_squarePrefix_convergence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramSeries_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.smooth_gramSubseries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.smooth_productSubseries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.smooth_productSeries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.smooth_orderedGramSeries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteBlocks_chartGramSeries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.PricedChartJets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.physicalChartPrices": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.physicalDerivativeSeries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.actualSeries_inducedMetric_expansion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteBlocks_tensorGramSeries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.physicalPrefix_tensor_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.PhysicalGramBuffer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.nativeFiniteBlocks_tensorGramSeries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.orderedGram_coordinate_cross_terms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.orderedGram_coordinate_diagonal_insufficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.mixed_rows_withReference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.augmented_prefix_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.symmetricGram": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.symmetricGram_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.symmetricGram_swap_slots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.symmetricGram_self": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.symmetricGram_square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.symmetricGram_prefix_expansion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.symmetricGram_tsum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.symmetricGram_series_expansion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.prescribedGram_residual_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.chart_prescribedGram_residual_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.symmetricGram_coordinate_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.zero_increment_residual_example": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ContinuationChecks": {
+      "expected": 23,
+      "reported": 23,
+      "axioms_by_declaration": {
+        "CriticalEmbedding.NewBatch09.PhysicalGramBuffer.mono_open": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.targetRestrictedGramBuffer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.nativeFiniteBlocks_tensorGramSeries_inTarget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.originalMetricChartTailPrice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.originalMetricChartTailPrice_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.originalResidual_maximalChart_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.originalResidual_finiteBlocks_chart_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramJetPrice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramTailPrice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramTailPrice_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramTailPrice_range_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramJetPrice_summable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramJetPrice_omitted_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramJet_le_explicit_price": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramJet_hasSum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.tensorGramSeries_jet_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteBlocks_physicalTensorJetTails": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.originalResidual_jet_difference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteBlocks_originalResidualJetTails": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.one_increment_gram_change": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.one_increment_exceeds_own_square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.referenceAndOneIncrementPrice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.twoStage_tail_price": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "AtlasLimitChecks": {
+      "expected": 18,
+      "reported": 18,
+      "axioms_by_declaration": {
+        "GlobalEmbedding.Paper.finiteCjNorm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "GlobalEmbedding.Initialization.finiteAtlasCjNorm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "GlobalEmbedding.Initialization.finiteAtlasCjNorm_empty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "GlobalEmbedding.Initialization.finiteAtlasCjNorm_le_sum_of_jet_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.chartObservation": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.IsObservationAtlas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteObservationAtlas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteObservationAtlas_with_data": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteAtlasJetPrice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteAtlasJetPrice_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteAtlasJetPrice_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteAtlasCjNorm_le_jet_prices": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteAtlasCjNorm_tendsto_zero_of_jet_prices": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.finiteBlocks_originalResidual_finiteAtlasCjNorm_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.empty_source_observation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.empty_atlas_literal_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.zero_order_chart_value_sup": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch09.zero_order_atlas_price": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "total_axiom_reports": 99,
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "missing": [],
+  "extra": []
+}

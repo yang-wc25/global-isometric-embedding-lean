@@ -1,0 +1,10 @@
+'CriticalEmbedding.NewBatch09.originalMetricChartTailPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.originalMetricChartTailPrice_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.originalResidual_maximalChart_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.originalResidual_finiteBlocks_chart_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

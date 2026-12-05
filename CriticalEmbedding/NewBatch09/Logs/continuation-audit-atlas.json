@@ -1,0 +1,126 @@
+{
+  "module": "AtlasLimitChecks",
+  "strict_command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "--root=/workspace/scratch/844f8053dda8/repo",
+    "-o",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/AtlasLimitChecks.olean",
+    "-i",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/AtlasLimitChecks.ilean",
+    "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/AtlasLimitChecks.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 2.86,
+  "source_sha256": "fd79fee6dba9f349dd1b3fbc82dc5fb04420fd9da517b36bacd98070a515820c",
+  "raw_log": "CriticalEmbedding/NewBatch09/Logs/continuation-dag-first/AtlasLimitChecks.log",
+  "raw_log_sha256": "1751537aaa46385a852c64cca68ec0a4669656c3ca40190757bf0c2e16d06d73",
+  "producer_sources_sha256": {
+    "FiniteAtlasJetLimit": "acc1bc6808f9fadc11a3584ccd5610d272450b087ced8776a007fe5c032783f1",
+    "CompactObservationAtlas": "7c43adaae043dae0ec5b7fbdfa3c1dcb1ddfdb7e2531957981173c2841935c3e",
+    "CompactMetricJetLimit": "dff75a2c1d125460c70ea18d7b14cd3772f396c3b114ad09f997392161be834d"
+  },
+  "required": 18,
+  "matched": 18,
+  "source_public_names_covered": true,
+  "missing": [],
+  "extra": [],
+  "union_of_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_by_declaration": {
+    "GlobalEmbedding.Paper.finiteCjNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalEmbedding.Initialization.finiteAtlasCjNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalEmbedding.Initialization.finiteAtlasCjNorm_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalEmbedding.Initialization.finiteAtlasCjNorm_le_sum_of_jet_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.chartObservation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.IsObservationAtlas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.finiteObservationAtlas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.finiteObservationAtlas_with_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.finiteAtlasJetPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.finiteAtlasJetPrice_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.finiteAtlasJetPrice_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.finiteAtlasCjNorm_le_jet_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.finiteAtlasCjNorm_tendsto_zero_of_jet_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.finiteBlocks_originalResidual_finiteAtlasCjNorm_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.empty_source_observation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.empty_atlas_literal_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.zero_order_chart_value_sup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch09.zero_order_atlas_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

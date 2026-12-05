@@ -1,0 +1,54 @@
+CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean:42:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Tendsto (Finset ℕ) ℝ
+    (fun x =>
+      (2 * ‖fderiv ℝ (F ∘ ↑e.symm) z‖ + ∑' (i : ℕ), ‖fderiv ℝ (U i ∘ ↑e.symm) z‖ +
+          ∑ x ∈ x, ‖fderiv ℝ (U x ∘ ↑e.symm) z‖) *
+        ∑' (a : { x_1 // x_1 ∉ x }), ‖fderiv ℝ (U ↑a ∘ ↑e.symm) z‖)
+    atTop (𝓝 0)
+but is expected to have type
+  @Tendsto (Finset ℕ) ℝ (originalMetricChartTailPrice e F U z) atTop (𝓝 0)
+CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean:86:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  chartTensorField e (originalResidual g (F + fun y => ∑' (n : ℕ), U n y)) z
+in the target expression
+  ‖chartTensorField e (originalResidual g fun p => F p + ∑' (j : ℕ), U j p) z -
+        chartTensorField e (originalResidual g fun p => F p + ∑ j ∈ s, U j p) z‖ ≤
+    originalMetricChartTailPrice e F U z s
+
+n : ℕ
+M : Type u_1
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace (E n) M
+inst✝ : IsManifold 𝓘(ℝ, E n) ∞ M
+g : ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n))
+F : M → V
+hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, V) ∞ F
+U : ℕ → M → V
+t : ℕ → ℝ
+ht : Summable t
+hc :
+  ∀ (x : M),
+    ∃ W,
+      IsOpen W ∧
+        ↑(extChartAt 𝓘(ℝ, E n) x) x ∈ W ∧
+          (∀ (j : ℕ), ContDiffOn ℝ ∞ (U j ∘ ↑(extChartAt 𝓘(ℝ, E n) x).symm) W) ∧
+            ∀ (k : ℕ),
+              ∃ C J, ∀ j ≥ J, ∀ y ∈ W, ‖iteratedFDerivWithin ℝ k (U j ∘ ↑(extChartAt 𝓘(ℝ, E n) x).symm) W y‖ ≤ C * t j
+e : OpenPartialHomeomorph M (E n)
+he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M
+O : Set (E n)
+hO : IsOpen O
+hOt : O ⊆ e.target
+hb : ∀ (k : ℕ), ∃ C J, ∀ j ≥ J, ∀ y ∈ O, ‖iteratedFDerivWithin ℝ k (U j ∘ ↑e.symm) O y‖ ≤ C * t j
+z : E n
+hz : z ∈ O
+s : Finset ℕ
+hU : ∀ (j : ℕ), ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, V) ∞ (U j)
+hlimit : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, V) ∞ fun y => ∑' (n : ℕ), U n y
+hprefix : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, V) ∞ fun p => ∑ j ∈ s, U j p
+href : ContDiffOn ℝ ∞ (F ∘ ↑e.symm) O
+hlocal : ∀ (j : ℕ), ContDiffOn ℝ ∞ (U j ∘ ↑e.symm) O
+⊢ ‖chartTensorField e (originalResidual g fun p => F p + ∑' (j : ℕ), U j p) z -
+        chartTensorField e (originalResidual g fun p => F p + ∑ j ∈ s, U j p) z‖ ≤
+    originalMetricChartTailPrice e F U z s

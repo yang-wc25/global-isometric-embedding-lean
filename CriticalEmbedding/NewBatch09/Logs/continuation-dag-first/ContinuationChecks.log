@@ -1,0 +1,300 @@
+@PhysicalGramBuffer.mono_open : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : ChartedSpace (E n) M]
+  {F : M → E N} {U : ℕ → M → E N} {x : M} {V W : Set (E n)},
+  PhysicalGramBuffer F U x V → IsOpen V → IsOpen W → W ⊆ V → PhysicalGramBuffer F U x W
+@targetRestrictedGramBuffer : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : ChartedSpace (E n) M]
+  (F : M → E N) (U : ℕ → M → E N) (x : M),
+  (∃ V, IsOpen V ∧ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ V ∧ PhysicalGramBuffer F U x V) →
+    ∃ W,
+      IsOpen W ∧
+        ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ W ∧
+          IsCompact (closure W) ∧
+            closure W ⊆ (extChartAt (modelWithCornersSelf ℝ (E n)) x).target ∧ PhysicalGramBuffer F U x W
+@nativeFiniteBlocks_tensorGramSeries_inTarget : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M] (F : M → E N),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) F →
+    ∀ (U : ℕ → M → E N) (s : { r // 0 < r }) (μ : ℝ),
+      0 ≤ μ →
+        ∀ (t quota : ℕ → ℝ) (B : ℕ → Finset ℕ) (grade : ℕ → ℕ),
+          Filter.Tendsto grade Filter.atTop Filter.atTop →
+            0 ≤ t →
+              Summable quota →
+                (∀ (j : ℕ), ∃! r, j ∈ B r) →
+                  (∀ (r : ℕ), ∑ j ∈ B r, t j ≤ quota r) →
+                    (∀ (x : M),
+                        ∃ material ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+                          x ∈ material.source ∧
+                            ∃ c P O native,
+                              IsOpen P ∧
+                                ↑material x ∈ P ∧
+                                  IsOpen O ∧
+                                    Set.MapsTo (fun z => (↑s)⁻¹ • (z - c)) P O ∧
+                                      (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (native j) O) ∧
+                                        (∀ (j : ℕ),
+                                            Set.EqOn (U j ∘ ↑material.symm)
+                                              (fun z => (↑s * μ) • native j ((↑s)⁻¹ • (z - c))) P) ∧
+                                          ∀ (i : ℕ),
+                                            ∃ C,
+                                              ∀ (r : ℕ),
+                                                i ≤ grade r →
+                                                  ∀ j ∈ B r, ∀ z ∈ O, ‖iteratedFDeriv ℝ i (native j) z‖ ≤ C * t j) →
+                      ∀ (x : M),
+                        ∃ V,
+                          IsOpen V ∧
+                            ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ V ∧
+                              IsCompact (closure V) ∧
+                                closure V ⊆ (extChartAt (modelWithCornersSelf ℝ (E n)) x).target ∧
+                                  PhysicalGramBuffer F U x V
+@originalResidual_maximalChart_tail : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (F : M → E (criticalDim n)),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E (criticalDim n))) (↑⊤) F →
+    ∀ (U : ℕ → M → E (criticalDim n)) (t : ℕ → ℝ),
+      Summable t →
+        (∀ (x : M),
+            ∃ W,
+              IsOpen W ∧
+                ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ W ∧
+                  (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) W) ∧
+                    ∀ (k : ℕ),
+                      ∃ C J,
+                        ∀ j ≥ J,
+                          ∀ y ∈ W,
+                            ‖iteratedFDerivWithin ℝ k (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) W y‖ ≤
+                              C * t j) →
+          ∀ e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+            ∀ {O : Set (E n)},
+              IsOpen O →
+                O ⊆ e.target →
+                  (∀ (k : ℕ), ∃ C J, ∀ j ≥ J, ∀ y ∈ O, ‖iteratedFDerivWithin ℝ k (U j ∘ ↑e.symm) O y‖ ≤ C * t j) →
+                    ∀ {z : E n},
+                      z ∈ O →
+                        ∀ (s : Finset ℕ),
+                          ‖Convergence.Smoothing.chartTensorField e
+                                  (Installation.originalResidual g fun p => F p + ∑' (j : ℕ), U j p) z -
+                                Convergence.Smoothing.chartTensorField e
+                                  (Installation.originalResidual g fun p => F p + ∑ j ∈ s, U j p) z‖ ≤
+                            originalMetricChartTailPrice e F U z s
+@originalResidual_finiteBlocks_chart_tail : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (F : M → E (criticalDim n)),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E (criticalDim n))) (↑⊤) F →
+    ∀ (U : ℕ → M → E (criticalDim n)) (t quota : ℕ → ℝ) (B : ℕ → Finset ℕ) (grade : ℕ → ℕ),
+      Filter.Tendsto grade Filter.atTop Filter.atTop →
+        0 ≤ t →
+          Summable quota →
+            (∀ (j : ℕ), ∃! r, j ∈ B r) →
+              (∀ (r : ℕ), ∑ j ∈ B r, t j ≤ quota r) →
+                (∀ (x : M),
+                    ∃ W,
+                      IsOpen W ∧
+                        ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ W ∧
+                          (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) W) ∧
+                            ∀ (k : ℕ),
+                              ∃ C,
+                                ∀ (r : ℕ),
+                                  k ≤ grade r →
+                                    ∀ j ∈ B r,
+                                      ∀ y ∈ W,
+                                        ‖iteratedFDerivWithin ℝ k
+                                              (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) W y‖ ≤
+                                          C * t j) →
+                  ∀ (x : M),
+                    ∃ O,
+                      IsOpen O ∧
+                        ↑(chartAt (E n) x) x ∈ O ∧
+                          O ⊆ (chartAt (E n) x).target ∧
+                            ∀ z ∈ O,
+                              Filter.Tendsto (originalMetricChartTailPrice (chartAt (E n) x) F U z) Filter.atTop
+                                  (nhds 0) ∧
+                                ∀ (s : Finset ℕ),
+                                  ‖Convergence.Smoothing.chartTensorField (chartAt (E n) x)
+                                          (Installation.originalResidual g fun p => F p + ∑' (j : ℕ), U j p) z -
+                                        Convergence.Smoothing.chartTensorField (chartAt (E n) x)
+                                          (Installation.originalResidual g fun p => F p + ∑ j ∈ s, U j p) z‖ ≤
+                                    originalMetricChartTailPrice (chartAt (E n) x) F U z s
+@tensorGramSeries_jet_tail : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {O : Set X},
+  IsOpen O →
+    ∀ (u : ℕ → X → H),
+      (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (u j) O) →
+        ∀ (a : ℕ → ℕ → ℝ),
+          (∀ (k : ℕ), Summable (a k)) →
+            (∀ (k : ℕ), 0 ≤ a k) →
+              (∀ (k j : ℕ), ∀ y ∈ O, ‖iteratedFDeriv ℝ k (u j) y‖ ≤ a k j) →
+                ∀ (k : ℕ) (s t : Finset ℕ) {y : X},
+                  y ∈ O →
+                    ‖iteratedFDerivWithin ℝ k (fun z => ∑' (p : ℕ × ℕ), chartGramTensor u p z) O y -
+                          iteratedFDerivWithin ℝ k (fun z => ∑ p ∈ s ×ˢ t, chartGramTensor u p z) O y‖ ≤
+                      tensorGramTailPrice a k s t
+@finiteBlocks_physicalTensorJetTails : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M] (F : M → E N),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) F →
+    ∀ (U : ℕ → M → E N) (t quota : ℕ → ℝ) (B : ℕ → Finset ℕ) (grade : ℕ → ℕ),
+      Filter.Tendsto grade Filter.atTop Filter.atTop →
+        0 ≤ t →
+          Summable quota →
+            (∀ (j : ℕ), ∃! r, j ∈ B r) →
+              (∀ (r : ℕ), ∑ j ∈ B r, t j ≤ quota r) →
+                (∀ (x : M),
+                    ∃ O,
+                      IsOpen O ∧
+                        ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ O ∧
+                          (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O) ∧
+                            ∀ (k : ℕ),
+                              ∃ C,
+                                ∀ (r : ℕ),
+                                  k ≤ grade r →
+                                    ∀ j ∈ B r,
+                                      ∀ y ∈ O,
+                                        ‖iteratedFDerivWithin ℝ k
+                                              (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O y‖ ≤
+                                          C * t j) →
+                  ∀ (x : M),
+                    ∃ W a,
+                      IsOpen W ∧
+                        ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ W ∧
+                          IsCompact (closure W) ∧
+                            closure W ⊆ (extChartAt (modelWithCornersSelf ℝ (E n)) x).target ∧
+                              (∀ (k : ℕ), Summable (a k)) ∧
+                                (∀ (k : ℕ), 0 ≤ a k) ∧
+                                  (∀ (k : ℕ),
+                                      Filter.Tendsto
+                                        (fun l => tensorGramTailPrice a k (Finset.range (l + 1)) (Finset.range (l + 1)))
+                                        Filter.atTop (nhds 0)) ∧
+                                    have ref := F ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm;
+                                    have u := fun j => U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm;
+                                    have aug := withReference ref u;
+                                    have gram := fun f y => (orderedGram (fderiv ℝ f y)) (fderiv ℝ f y);
+                                    (∀ (k j : ℕ), ∀ y ∈ W, ‖iteratedFDeriv ℝ k (aug j) y‖ ≤ a k j) ∧
+                                      ∀ (k l : ℕ),
+                                        ∀ y ∈ W,
+                                          ‖iteratedFDerivWithin ℝ k (gram fun z => ref z + ∑' (j : ℕ), u j z) W y -
+                                                iteratedFDerivWithin ℝ k
+                                                  (gram fun z => ref z + ∑ j ∈ Finset.range l, u j z) W y‖ ≤
+                                            tensorGramTailPrice a k (Finset.range (l + 1)) (Finset.range (l + 1))
+@originalResidual_jet_difference : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : ChartedSpace (E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M],
+  ∀ e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+    ∀
+      (g :
+        Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+          (TangentSpace (modelWithCornersSelf ℝ (E n))))
+      (L P : M → E (criticalDim n)),
+      ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E (criticalDim n))) (↑⊤) L →
+        ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E (criticalDim n))) (↑⊤) P →
+          ∀ {W : Set (E n)},
+            IsOpen W →
+              W ⊆ e.target →
+                ∀ (k : ℕ) {z : E n},
+                  z ∈ W →
+                    have gram := fun f y => (orderedGram (fderiv ℝ (f ∘ ↑e.symm) y)) (fderiv ℝ (f ∘ ↑e.symm) y);
+                    iteratedFDerivWithin ℝ k
+                        (fun y =>
+                          Convergence.Smoothing.chartTensorField e (Installation.originalResidual g L) y -
+                            Convergence.Smoothing.chartTensorField e (Installation.originalResidual g P) y)
+                        W z =
+                      iteratedFDerivWithin ℝ k (gram P) W z - iteratedFDerivWithin ℝ k (gram L) W z
+@finiteBlocks_originalResidualJetTails : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (F : M → E (criticalDim n)),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E (criticalDim n))) (↑⊤) F →
+    ∀ (U : ℕ → M → E (criticalDim n)) (t quota : ℕ → ℝ) (B : ℕ → Finset ℕ) (grade : ℕ → ℕ),
+      Filter.Tendsto grade Filter.atTop Filter.atTop →
+        0 ≤ t →
+          Summable quota →
+            (∀ (j : ℕ), ∃! r, j ∈ B r) →
+              (∀ (r : ℕ), ∑ j ∈ B r, t j ≤ quota r) →
+                (∀ (x : M),
+                    ∃ O,
+                      IsOpen O ∧
+                        ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ O ∧
+                          (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O) ∧
+                            ∀ (k : ℕ),
+                              ∃ C,
+                                ∀ (r : ℕ),
+                                  k ≤ grade r →
+                                    ∀ j ∈ B r,
+                                      ∀ y ∈ O,
+                                        ‖iteratedFDerivWithin ℝ k
+                                              (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O y‖ ≤
+                                          C * t j) →
+                  ∀ (x : M),
+                    ∃ W a,
+                      IsOpen W ∧
+                        ↑(chartAt (E n) x) x ∈ W ∧
+                          IsCompact (closure W) ∧
+                            closure W ⊆ (chartAt (E n) x).target ∧
+                              (∀ (k : ℕ), Summable (a k)) ∧
+                                (∀ (k : ℕ), 0 ≤ a k) ∧
+                                  (∀ (k : ℕ),
+                                      Filter.Tendsto
+                                        (fun l => tensorGramTailPrice a k (Finset.range (l + 1)) (Finset.range (l + 1)))
+                                        Filter.atTop (nhds 0)) ∧
+                                    have e := chartAt (E n) x;
+                                    have aug := withReference (F ∘ ↑e.symm) fun j => U j ∘ ↑e.symm;
+                                    (∀ (k j : ℕ), ∀ y ∈ W, ‖iteratedFDeriv ℝ k (aug j) y‖ ≤ a k j) ∧
+                                      ∀ (k l : ℕ),
+                                        ∀ y ∈ W,
+                                          ‖iteratedFDerivWithin ℝ k
+                                                (fun z =>
+                                                  Convergence.Smoothing.chartTensorField e
+                                                      (Installation.originalResidual g fun p => F p + ∑' (j : ℕ), U j p)
+                                                      z -
+                                                    Convergence.Smoothing.chartTensorField e
+                                                      (Installation.originalResidual g fun p =>
+                                                        F p + ∑ j ∈ Finset.range l, U j p)
+                                                      z)
+                                                W y‖ ≤
+                                            tensorGramTailPrice a k (Finset.range (l + 1)) (Finset.range (l + 1))
+'CriticalEmbedding.NewBatch09.PhysicalGramBuffer.mono_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.targetRestrictedGramBuffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.nativeFiniteBlocks_tensorGramSeries_inTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.originalMetricChartTailPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.originalMetricChartTailPrice_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.originalResidual_maximalChart_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.originalResidual_finiteBlocks_chart_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramJetPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramTailPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramTailPrice_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramTailPrice_range_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramJetPrice_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramJetPrice_omitted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramJet_le_explicit_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramJet_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramSeries_jet_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteBlocks_physicalTensorJetTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.originalResidual_jet_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteBlocks_originalResidualJetTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.one_increment_gram_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.one_increment_exceeds_own_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.referenceAndOneIncrementPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.twoStage_tail_price' depends on axioms: [propext, Classical.choice, Quot.sound]

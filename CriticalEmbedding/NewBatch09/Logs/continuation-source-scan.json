@@ -1,0 +1,313 @@
+{
+  "scope": "Twenty frozen Gram/finite-observing-atlas sources only; no Theorem 1 or Transfer claim",
+  "sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/AtlasLimitChecks.lean",
+      "bytes": 2963,
+      "sha256": "fd79fee6dba9f349dd1b3fbc82dc5fb04420fd9da517b36bacd98070a515820c",
+      "git_blob_sha1": "32710dacad472509b73fa52ed8466400a2650cc2",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.empty_source_observation",
+        "CriticalEmbedding.NewBatch09.empty_atlas_literal_norm",
+        "CriticalEmbedding.NewBatch09.zero_order_chart_value_sup",
+        "CriticalEmbedding.NewBatch09.zero_order_atlas_price"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+      "bytes": 5938,
+      "sha256": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+      "git_blob_sha1": "520180cbc4e3d9dbfe4739bacf4204abe2b706d4",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.bilinear_norm_summable",
+        "CriticalEmbedding.NewBatch09.bilinear_rectangle",
+        "CriticalEmbedding.NewBatch09.bilinear_tsum",
+        "CriticalEmbedding.NewBatch09.bilinear_rectangle_tail",
+        "CriticalEmbedding.NewBatch09.bilinear_omitted_norms"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/ChartGramSeries.lean",
+      "bytes": 12295,
+      "sha256": "d2d90bd6c775a72378eaf47deb8b77e52bcba4cc73c9d192e72f6b572eeac78e",
+      "git_blob_sha1": "7f86cb755c78d0af2fad62436004fa7dc5422b71",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.chartGramPair",
+        "CriticalEmbedding.NewBatch09.compactJetMajorant",
+        "CriticalEmbedding.NewBatch09.orderedGramJetMajorant",
+        "CriticalEmbedding.NewBatch09.chartDerivativeSeries",
+        "CriticalEmbedding.NewBatch09.chartGramSeries_eq",
+        "CriticalEmbedding.NewBatch09.withReference",
+        "CriticalEmbedding.NewBatch09.smooth_productSubseries",
+        "CriticalEmbedding.NewBatch09.smooth_productSeries",
+        "CriticalEmbedding.NewBatch09.smooth_gramSubseries",
+        "CriticalEmbedding.NewBatch09.smooth_orderedGramSeries"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/CompactMetricJetLimit.lean",
+      "bytes": 3856,
+      "sha256": "dff75a2c1d125460c70ea18d7b14cd3772f396c3b114ad09f997392161be834d",
+      "git_blob_sha1": "142118eb0a5145396b1e4df7fde79a897e5af876",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.finiteBlocks_originalResidual_finiteAtlasCjNorm_tendsto"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/CompactObservationAtlas.lean",
+      "bytes": 3579,
+      "sha256": "7c43adaae043dae0ec5b7fbdfa3c1dcb1ddfdb7e2531957981173c2841935c3e",
+      "git_blob_sha1": "4a9e50f051bd75ed491be78124fe0bd6900934fd",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.chartObservation",
+        "CriticalEmbedding.NewBatch09.IsObservationAtlas",
+        "CriticalEmbedding.NewBatch09.finiteObservationAtlas",
+        "CriticalEmbedding.NewBatch09.finiteObservationAtlas_with_data"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/ContinuationChecks.lean",
+      "bytes": 4222,
+      "sha256": "d77fc316afb9fb1bded691f575c26420f3c7f93c5e9f7d921bf2a20914cbc05c",
+      "git_blob_sha1": "ad84292f0d9436383ae980e8d4f70fa66200acb1",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.one_increment_gram_change",
+        "CriticalEmbedding.NewBatch09.one_increment_exceeds_own_square",
+        "CriticalEmbedding.NewBatch09.referenceAndOneIncrementPrice",
+        "CriticalEmbedding.NewBatch09.twoStage_tail_price"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/FiniteAtlasJetLimit.lean",
+      "bytes": 3631,
+      "sha256": "acc1bc6808f9fadc11a3584ccd5610d272450b087ced8776a007fe5c032783f1",
+      "git_blob_sha1": "6eeeb297f3bbcaeca0d62f8ff439aa0c5a33d07f",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.finiteAtlasJetPrice",
+        "CriticalEmbedding.NewBatch09.finiteAtlasJetPrice_nonneg",
+        "CriticalEmbedding.NewBatch09.finiteAtlasJetPrice_tendsto",
+        "CriticalEmbedding.NewBatch09.finiteAtlasCjNorm_le_jet_prices",
+        "CriticalEmbedding.NewBatch09.finiteAtlasCjNorm_tendsto_zero_of_jet_prices"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean",
+      "bytes": 7648,
+      "sha256": "9b7652a69e5a16a78f4642f20b707db05fa2f05bff904fdeac6186b32c6b8bd6",
+      "git_blob_sha1": "d8637c078bd5b485dfef3e6d1d4a0c5e4850a52e",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.physicalPrefix_tensor_eq",
+        "CriticalEmbedding.NewBatch09.PhysicalGramBuffer",
+        "CriticalEmbedding.NewBatch09.finiteBlocks_tensorGramSeries"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+      "bytes": 5385,
+      "sha256": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+      "git_blob_sha1": "451a84118134958ab7d790fb54b216c3888a8750",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.orderedGram",
+        "CriticalEmbedding.NewBatch09.orderedGram_apply",
+        "CriticalEmbedding.NewBatch09.norm_orderedGram_le_one",
+        "CriticalEmbedding.NewBatch09.gram_prefix_expansion",
+        "CriticalEmbedding.NewBatch09.gram_mixed_norm_summable",
+        "CriticalEmbedding.NewBatch09.gram_series_expansion"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/IndependentChecks.lean",
+      "bytes": 6598,
+      "sha256": "c44c42c2dbdd591bbd6b776b016b6353c21099641ea11d7826bb7bfc5202db8f",
+      "git_blob_sha1": "a3c82e4b4dcdfaa11a2160552a13106dd0f4e316",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.orderedGram_coordinate_cross_terms",
+        "CriticalEmbedding.NewBatch09.orderedGram_coordinate_diagonal_insufficient",
+        "CriticalEmbedding.NewBatch09.symmetricGram_coordinate_half",
+        "CriticalEmbedding.NewBatch09.zero_increment_residual_example",
+        "CriticalEmbedding.NewBatch09.mixed_rows_withReference",
+        "CriticalEmbedding.NewBatch09.augmented_prefix_eq"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/NativePhysicalGramSeries.lean",
+      "bytes": 2362,
+      "sha256": "3f7cca6701997a213ce007580d398139fac2a5946a67042099ceb5c55bbaefcc",
+      "git_blob_sha1": "b26a0510c4b20fd659eeeb6c774f33e6dc6356de",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.nativeFiniteBlocks_tensorGramSeries"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean",
+      "bytes": 7957,
+      "sha256": "c99f44f3fb64c8218f13f93146a6f9b018b36835e4ec2ce07c43f30b13256af3",
+      "git_blob_sha1": "44eb74d1f9dfc598ffa85bfc6b62bcb6e6cae009",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.originalMetricChartTailPrice",
+        "CriticalEmbedding.NewBatch09.originalMetricChartTailPrice_tendsto",
+        "CriticalEmbedding.NewBatch09.originalResidual_maximalChart_tail",
+        "CriticalEmbedding.NewBatch09.originalResidual_finiteBlocks_chart_tail"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/OriginalMetricJetTails.lean",
+      "bytes": 7180,
+      "sha256": "93918fde472a536b4f50e15a1773bdf332ea0d2c3f5703f6528d19a5f901734d",
+      "git_blob_sha1": "a3e9c0cb15aa740262291d2fde0153c470bdd9f1",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.originalResidual_jet_difference",
+        "CriticalEmbedding.NewBatch09.finiteBlocks_originalResidualJetTails"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean",
+      "bytes": 10858,
+      "sha256": "d19cfe1e8aa9130966c9450937eea1257220b407999aa174deeca4ad234104d4",
+      "git_blob_sha1": "92ca58166ef88bef3f4a34f6937120ef22b54790",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.PricedChartJets",
+        "CriticalEmbedding.NewBatch09.physicalChartPrices",
+        "CriticalEmbedding.NewBatch09.finiteBlocks_chartGramSeries",
+        "CriticalEmbedding.NewBatch09.physicalDerivativeSeries",
+        "CriticalEmbedding.NewBatch09.actualSeries_inducedMetric_expansion"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/PhysicalTensorJetTails.lean",
+      "bytes": 4990,
+      "sha256": "e6d214527d62576b41287350d98628a96e796a22971be37ce63c95f001b0b33e",
+      "git_blob_sha1": "952da47b3cd92b71c3d4665cfd3f73e587b76ccf",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.finiteBlocks_physicalTensorJetTails"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/RectangularLimits.lean",
+      "bytes": 2039,
+      "sha256": "242d98f588a381f5bcefd1751800fb615b007a55d8323a5ff1a24ba74fb23508",
+      "git_blob_sha1": "66f4732be74413acf868112354b9935752ee016d",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.squarePrefixes_tendsto",
+        "CriticalEmbedding.NewBatch09.hasSum_squarePrefixes",
+        "CriticalEmbedding.NewBatch09.uniform_squarePrefixes"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean",
+      "bytes": 11245,
+      "sha256": "12a1f17674b9ecf64f878b2517d6b46e8be7dc6a281654cd72e4df9b7a6b77fb",
+      "git_blob_sha1": "2c4cace4d3e74ba52309215c3db3cb49381768ee",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.symmetricGram",
+        "CriticalEmbedding.NewBatch09.symmetricGram_apply",
+        "CriticalEmbedding.NewBatch09.symmetricGram_swap_slots",
+        "CriticalEmbedding.NewBatch09.symmetricGram_self",
+        "CriticalEmbedding.NewBatch09.symmetricGram_square",
+        "CriticalEmbedding.NewBatch09.symmetricGram_prefix_expansion",
+        "CriticalEmbedding.NewBatch09.symmetricGram_tsum",
+        "CriticalEmbedding.NewBatch09.symmetricGram_series_expansion",
+        "CriticalEmbedding.NewBatch09.prescribedGram_residual_tail",
+        "CriticalEmbedding.NewBatch09.chart_prescribedGram_residual_tail"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/TargetRestrictedGram.lean",
+      "bytes": 4783,
+      "sha256": "f9173fcd149f2bf3650d85f00da7ba0a5b06608674c79d2d1cfa9e734a81ad97",
+      "git_blob_sha1": "e984d9522203d71e95eb217872b116edd5744c57",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.PhysicalGramBuffer.mono_open",
+        "CriticalEmbedding.NewBatch09.targetRestrictedGramBuffer",
+        "CriticalEmbedding.NewBatch09.nativeFiniteBlocks_tensorGramSeries_inTarget"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/TensorGramSeries.lean",
+      "bytes": 8306,
+      "sha256": "382b5a5e1ef725b17d1ac4079e73fd0b1d0e9df0a91381c98f6a1fc72c6072ba",
+      "git_blob_sha1": "87de8ab64daa2734afa3252ccc8c8420750f4fab",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.chartGramTensor",
+        "CriticalEmbedding.NewBatch09.chartGramTensor_apply",
+        "CriticalEmbedding.NewBatch09.chartGramTensor_contDiffOn",
+        "CriticalEmbedding.NewBatch09.chartGramTensor_jet_le",
+        "CriticalEmbedding.NewBatch09.tensorGramJetMajorant",
+        "CriticalEmbedding.NewBatch09.smooth_tensorGramSeries",
+        "CriticalEmbedding.NewBatch09.smooth_tensorGramSubseries",
+        "CriticalEmbedding.NewBatch09.tensorGram_squarePrefix_convergence",
+        "CriticalEmbedding.NewBatch09.tensorGramSeries_eq"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/TensorGramTails.lean",
+      "bytes": 10379,
+      "sha256": "b8f96e08189015deddc266af8ccc1a5cc67ef409f8db6296e142aa0e720a5799",
+      "git_blob_sha1": "714115e839f8ba7cc424da89d47890d5e9b3b4c6",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch09.tensorGramJetPrice",
+        "CriticalEmbedding.NewBatch09.tensorGramTailPrice",
+        "CriticalEmbedding.NewBatch09.tensorGramTailPrice_tendsto",
+        "CriticalEmbedding.NewBatch09.tensorGramTailPrice_range_tendsto",
+        "CriticalEmbedding.NewBatch09.tensorGramJetPrice_summable",
+        "CriticalEmbedding.NewBatch09.tensorGramJetPrice_omitted_le",
+        "CriticalEmbedding.NewBatch09.tensorGramJet_le_explicit_price",
+        "CriticalEmbedding.NewBatch09.tensorGramJet_hasSum",
+        "CriticalEmbedding.NewBatch09.tensorGramSeries_jet_tail"
+      ]
+    }
+  ],
+  "source_count": 20,
+  "public_declaration_count": 95,
+  "query_count": 99,
+  "result_count": 99,
+  "logs": [
+    {
+      "module": "IndependentChecks",
+      "path": "CriticalEmbedding/NewBatch09/Logs/b09-independent-full.log",
+      "sha256": "ff5eb875b1307e8a4bf2e30dc42c3e2c560babd930241b52a730a4d671389214",
+      "queries": 58,
+      "results": 58,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "module": "ContinuationChecks",
+      "path": "CriticalEmbedding/NewBatch09/Logs/continuation-dag-first/ContinuationChecks.log",
+      "sha256": "ff617a608cb951c6722f9a024ce82363d589d743e9bbb16a2bc48225e8ae4fd2",
+      "queries": 23,
+      "results": 23,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "module": "AtlasLimitChecks",
+      "path": "CriticalEmbedding/NewBatch09/Logs/continuation-dag-first/AtlasLimitChecks.log",
+      "sha256": "1751537aaa46385a852c64cca68ec0a4669656c3ca40190757bf0c2e16d06d73",
+      "queries": 18,
+      "results": 18,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "reused_external_queries": [
+    "GlobalEmbedding.Initialization.finiteAtlasCjNorm",
+    "GlobalEmbedding.Initialization.finiteAtlasCjNorm_empty",
+    "GlobalEmbedding.Initialization.finiteAtlasCjNorm_le_sum_of_jet_bounds",
+    "GlobalEmbedding.Paper.finiteCjNorm"
+  ],
+  "public_without_query": [],
+  "public_duplicates": [],
+  "changed_since_strict_checks": [],
+  "forbidden_tokens": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "independent_receipts": [
+    "continuation-audit-all.json",
+    "continuation-audit-atlas.json"
+  ],
+  "passed": true
+}

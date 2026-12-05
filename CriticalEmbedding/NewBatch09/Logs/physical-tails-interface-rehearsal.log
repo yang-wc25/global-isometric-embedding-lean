@@ -1,0 +1,36 @@
+/workspace/scratch/844f8053dda8/verifier-scratch/PhysicalTailRehearsal.lean:31:52: error: Variable name `hO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/844f8053dda8/verifier-scratch/PhysicalTailRehearsal.lean:32:25: error: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/844f8053dda8/verifier-scratch/PhysicalTailRehearsal.lean:33:21: error: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/844f8053dda8/verifier-scratch/PhysicalTailRehearsal.lean:33:48: error: Variable name `ha0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/844f8053dda8/verifier-scratch/PhysicalTailRehearsal.lean:34:5: error: Variable name `hcost` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcost
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/844f8053dda8/verifier-scratch/PhysicalTailRehearsal.lean:35:40: error: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

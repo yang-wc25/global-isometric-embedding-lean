@@ -1,0 +1,18 @@
+{
+  "source": "CriticalEmbedding/NewBatch09/TargetRestrictedGram.lean",
+  "source_sha256": "009fa008ccee7f19cd3e3af06aa97a0e06a140d7b8c75338bd2c328fa466fde3",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch09/TargetRestrictedGram.olean",
+    "CriticalEmbedding/NewBatch09/TargetRestrictedGram.lean"
+  ],
+  "queued_unix": 1796488183.8313575,
+  "started_unix": 1796488264.1276698,
+  "finished_unix": 1796488267.4213085,
+  "exit_code": 1,
+  "log": "CriticalEmbedding/NewBatch09/Logs/target-restricted-first.log",
+  "log_sha256": "fb999014f0ed148bed3a6fb93cc4317a279f0d4447b25c74f7ec0193768aca9e"
+}

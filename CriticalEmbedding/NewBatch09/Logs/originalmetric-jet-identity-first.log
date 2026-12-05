@@ -1,0 +1,40 @@
+<stdin>:43:6: error: failed to synthesize
+  AddCommGroup (E n →L[ℝ] E n →L[ℝ] ℝ)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+<stdin>:53:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  chartTensorField e (originalResidual g L) y
+in the target expression
+  (fun y => chartTensorField e (originalResidual g L) y - chartTensorField e (originalResidual g P) y) y =
+    (fun y => gram P y - gram L y) y
+
+n : ℕ
+M : Type u_1
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace (E n) M
+inst✝ : IsManifold 𝓘(ℝ, E n) ∞ M
+e : OpenPartialHomeomorph M (E n)
+he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M
+g : ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n))
+L P : M → V
+hL : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, V) ∞ L
+hP : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, V) ∞ P
+W : Set (E n)
+hW : IsOpen W
+hWT : W ⊆ e.target
+k : ℕ
+z : E n
+hz : z ∈ W
+gram : (M → V) → E n → E n →L[ℝ] E n →L[ℝ] ℝ :=
+  fun f y => (orderedGram (fderiv ℝ (f ∘ ↑e.symm) y)) (fderiv ℝ (f ∘ ↑e.symm) y)
+hs : ∀ (Q : M → V), ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, V) ∞ Q → ContDiffOn ℝ ∞ (gram Q) W
+y : E n
+hy : y ∈ W
+⊢ (fun y => chartTensorField e (originalResidual g L) y - chartTensorField e (originalResidual g P) y) y =
+    (fun y => gram P y - gram L y) y
+'CriticalEmbedding.NewBatch09.originalResidual_jet_difference' does not depend on any axioms

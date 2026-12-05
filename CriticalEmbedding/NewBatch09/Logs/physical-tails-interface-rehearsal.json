@@ -1,0 +1,17 @@
+{
+  "source": "/workspace/scratch/844f8053dda8/verifier-scratch/PhysicalTailRehearsal.lean",
+  "source_sha256": "31c32ac83f8dcbcb0c3887b52198118cd5454072b750847605069efad1e5c333",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/844f8053dda8/verifier-scratch/PhysicalTailRehearsal.lean"
+  ],
+  "queued_unix": 1796489210.2972505,
+  "started_unix": 1796489757.1503744,
+  "finished_unix": 1796489766.017867,
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "exit_code": 1,
+  "log": "CriticalEmbedding/NewBatch09/Logs/physical-tails-interface-rehearsal.log",
+  "log_sha256": "43dc4201a165a7482371da31c14b04dec95aa4451666f2496145b0cfab8864e7"
+}

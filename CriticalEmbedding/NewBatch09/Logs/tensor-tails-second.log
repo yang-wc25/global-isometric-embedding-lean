@@ -1,0 +1,55 @@
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean:45:41: error: Application type mismatch: The argument
+  tendsto_tsum_compl_atTop_zero (a (k - d + 1))
+has type
+  Tendsto (fun s => ∑' (a_1 : { x // x ∉ s }), a (k - d + 1) ↑a_1) atTop (𝓝 0)
+but is expected to have type
+  HasSum ?m.170 ?m.172
+in the application
+  HasSum.mul (Summable.hasSum (ha (d + 1))) (tendsto_tsum_compl_atTop_zero (a (k - d + 1)))
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean:187:9: error: Application type mismatch: The argument
+  Summable.subtype hs ?m.284
+has type
+  Summable ((fun p => ‖f p‖) ∘ Subtype.val)
+but is expected to have type
+  Summable (fun p => ‖iteratedFDerivWithin ℝ k (chartGramTensor u p) O y‖) ?m.287
+in the application
+  Summable.tsum_le_tsum (fun p => tensorGramJet_le_explicit_price hO u hu a ha0 hcost k p hy)
+    (Summable.subtype hs ?m.284)
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramTails.lean:187:2: error: Tactic `apply` failed: could not unify the conclusion of `LE.le.trans
+  (Summable.tsum_le_tsum (fun p => tensorGramJet_le_explicit_price hO u hu a ha0 hcost k p hy) sorry sorry)`
+  tsum (fun (i : ℕ × ℕ) => ‖iteratedFDerivWithin ℝ k (chartGramTensor u i) O y‖) ?m.287 ≤ ?m.318
+with the goal
+  (tsum fun (i : { x // x ∉ s ×ˢ t }) => ‖f ↑i‖) ≤ tensorGramTailPrice a k s t
+
+Note: The full type of `LE.le.trans
+  (Summable.tsum_le_tsum (fun p => tensorGramJet_le_explicit_price hO u hu a ha0 hcost k p hy) sorry sorry)` is
+  ∑'[?m.287] (i : ℕ × ℕ), tensorGramJetPrice a k i ≤ ?m.318 →
+    ∑'[?m.287] (i : ℕ × ℕ), ‖iteratedFDerivWithin ℝ k (chartGramTensor u i) O y‖ ≤ ?m.318
+
+X : Type u_1
+H : Type u_2
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℝ H
+O : Set X
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+u : ℕ → X → H
+hu : ∀ (j : ℕ), ContDiffOn ℝ ∞ (u j) O
+a : ℕ → ℕ → ℝ
+ha : ∀ (k : ℕ), Summable (a k)
+ha0 : ∀ (k : ℕ), 0 ≤ a k
+hcost : ∀ (k j : ℕ), ∀ y ∈ O, ‖iteratedFDeriv ℝ k (u j) y‖ ≤ a k j
+k : ℕ
+s t : Finset ℕ
+y : X
+hy : y ∈ O
+f : ℕ × ℕ → X [×k]→L[ℝ] X →L[ℝ] X →L[ℝ] ℝ := ⋯
+hs : Summable fun p => ‖f p‖
+hsum :
+  ∑' (b : ℕ × ℕ), iteratedFDerivWithin ℝ k (chartGramTensor u b) O y =
+    iteratedFDerivWithin ℝ k (fun z => ∑' (p : ℕ × ℕ), chartGramTensor u p z) O y
+hfin :
+  iteratedFDerivWithin ℝ k (fun z => ∑ j ∈ s ×ˢ t, chartGramTensor u j z) O y =
+    ∑ j ∈ s ×ˢ t, iteratedFDerivWithin ℝ k (chartGramTensor u j) O y
+⊢ ∑' (i : { x // x ∉ s ×ˢ t }), ‖f ↑i‖ ≤ tensorGramTailPrice a k s t
