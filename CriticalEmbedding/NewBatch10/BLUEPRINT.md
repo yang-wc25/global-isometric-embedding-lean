@@ -1,0 +1,94 @@
+# B10: non-isometric stable splittings and transverse projection
+
+This is **new batch window 10**, independent of the original Endpoint window.
+Startup main: `a862fc21c96dc7041e485a5c4f620df6d0a19391`.
+Only `CriticalEmbedding/NewBatch10/` is owned here. The public DAG is not frozen;
+this fine graph refines Reference `R02.e` / `L29` without changing its ownership.
+
+## Claim history
+
+The initial [claim 7440971080](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7440971080)
+overlapped B02's earlier omitted-point and orthogonal-cancellation claim.
+After reading its complete source and registration, B10 withdrew those nodes in
+comments 7441110350 and
+[authoritative scope 7441122911](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7441122911).
+The exploratory `PuncturedSphereTransport`, `OmittedSpherePoint`, `ComplementFrame`
+and `StableCancellation` drafts are excluded from publication. B02 owns the omitted
+point, smooth orthogonal coordinates, double cancellation and orthogonal tangent
+consumer. B10 consumes its API and handles the non-isometric stable input.
+
+## Source and reuse
+
+The fixed manuscript is `global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff1d`,
+`papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex`, blob
+`c823daa54a9eac94ac2c2fc5926082c84ab415ab`, especially lines 162–174.
+Its full stable splitting is `((TM × auxiliary) × ℝ²) ≃ M × ℝ^(2*n+1)`.
+The manuscript chooses isometric coordinates before cancelling lines. This packet
+starts from an ordinary linear trivialization, orthonormalizes the two named
+columns and projects the actual tangent summand. Transversality preserves
+injectivity, but projection need not preserve the original Gram form.
+
+Existing Lake pins: Lean 4.35.0, Mathlib
+`56a005855ea17e0b0958f73ec801ae140b0a1679`, global-embedding-lean
+`3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b`. No Lake entry or dependency changes.
+Mathlib supplies actual projections, linear maps, smooth norm away from zero,
+rank-one operator calculus and smooth bundle total spaces. The local Janet–Cartan
+and SphereEversion inventory in `REUSE.md` was reviewed; neither supplies the
+global stable splitting or prescribed-metric theorem. In the pinned parallelization
+export, `Paper.IsParallelizable` assumes a full tangent frame. It is not an
+unconditional stable-splitting theorem for arbitrary closed manifolds.
+
+## Fine DAG fixed before implementation
+
+| Node | Dependencies | Concrete output and module |
+|---|---|---|
+| T5a | Mathlib orthogonal projection | `TransverseComplement`: actual `P_u(v)=v-⟨u,v⟩u`, kernel, range, idempotence and smooth operator field. |
+| T5b | T5a; transverse injective linear map | Projection preserves injectivity; a full transverse complement projects onto `u⊥`, giving `projectedStableEquiv`. |
+| T5c | T5a; orthonormal pair | `TwoNormalProjection`: `Q=P_b∘P_a`, precise formula, kernel `ℝa+ℝb`, range `a⊥∩b⊥`, smoothness and transverse injectivity. |
+| T5d | T5b; continuous linear stable equivalence | `ProjectedStableInverse`: explicit inverse from the first component of the original inverse, continuity and smooth parameter evaluation. Verified in the core receipt. |
+| T5e | T5c/d; the same full two-line splitting | `TwoProjectedStableEquiv`: the entire left factor is equivalent to the common perpendicular, with forward map `Q∘e(·,0)` and inverse `(e⁻¹·).fst`. Registered in comment 7441365091; extension in progress, excluded from the core receipt. |
+| T6a | smooth norm off zero and scalar inverse | `SmoothTwoFrame`: normalize the first column, subtract its component from the second and normalize the nonzero residual. |
+| T6b | T6a; pointwise independence | The same output fields are smooth and orthonormal, and span the original two-column plane at every point. |
+| T7a | linear equivalence and summand inclusions | `StableSplitAlgebra`: extract tangent map and columns from one `e`; prove joint injectivity, column independence and transversality. |
+| T7b | T5c, T6b, T7a; tangent total-space smoothness | `ObliqueTangentProjection`: same smooth orthonormal fields and `A'_x=Q_x∘A_x`, total-space smoothness, fiber injectivity and orthogonality. |
+| T7c | T7a–b; zero section and product slices | `StableTrivializationInput`: the one smooth restriction `(x,v,s,t)↦e_x((v,0),(s,t))` supplies all inputs. The auxiliary fiber varies with `x`. |
+| T7d | smooth product-bundle total spaces; T7c | `StableBundleRestriction`: derive restricted smoothness from the genuine full stable bundle's smooth forward map, without a global tangent chart. Verified in the core receipt. |
+| T7e | T7b/c; B02 critical tangent cancellation | `ObliqueTangentCancellation`: for compact `M`, `2≤n` and ambient `E(2*n+1)`, obtain `D_x=(c.synthesis x).adjoint∘Q_x∘A_x` into exactly `E(2*n-1)`. Publication requires B02 on main. |
+| Review | all implemented modules | `Checks`: all public axiom closures, exact Gram error, a genuine oblique example and same-witness consumer. `AUDIT.md` records mathematical boundaries. |
+
+T5 and T6 are independent; T7a is algebraic; T7b joins them; T7c/d produce genuine
+inputs; T7e only consumes B02. In-progress extensions are not verified nodes or
+aggregate imports until their actual compiler receipts are recorded.
+
+## Exact outputs and remaining frontiers
+
+All tangent statements use the actual `TangentBundle`. Empty, disconnected and
+nonorientable sources are permitted. T5–T7d do not require compactness; B02's
+omitted-point consumer does. Neither a global tangent frame nor an isometry of
+the original trivialization is a premise. T7c explicitly assumes a stable
+equivalence and its smooth restriction; it does not prove their existence.
+
+After T7e, reconstruction is `c.synthesis_x(D_xv)=Q_x(A_xv)` and the Gram equality
+is `⟨D_xv,D_xw⟩=⟨Q_xA_xv,Q_xA_xw⟩`. Replacing the right side by the unprojected
+Gram is generally false. The independent three-space example changes squared
+norm from two to one despite an injective joint stable map.
+
+The normal-bundle Euler argument, zero cancellation and stable-splitting existence
+in manuscript lines 95–166 remain with original Reference. Integrating the formal
+injection in lines 176–215 is a separate obligation; `a-n≥2` requires `3≤n` when
+`a=2*n-1`. This packet does not prove Theorem 1 or `Reference.Draft.horizontalStart`.
+The public root at startup imports only the prescribed-metric proposition's definition.
+
+## Verification and publication
+
+Exactly the original three direct B10 workers cover definition/reuse, proof and
+audit. No descendants, other teams or scheduled tasks. Actual Lean commands are
+serialized using `/workspace/shared/critical-lean-build.lock` and `-j 1` after
+the shared resource coordination. Receipts distinguish strict source checks,
+explicit new-module `lake build`, and the default target. Failed, interrupted or
+exploratory runs are never counted as proof. Axiom checks must contain only the
+standard Lean axioms; the exact command, exit code and source hashes are recorded.
+
+Publication uses current main as parent, exact `expected_sha`, `force=false`, only
+this prefix, and complete changed-file readback. Public entries, manifests and
+other claimed paths are untouched. Publication is a checkpoint, not task completion.

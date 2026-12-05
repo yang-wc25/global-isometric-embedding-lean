@@ -1,0 +1,88 @@
+'CriticalEmbedding.NewBatch10.Checks.oblique_gram_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.Checks.twoNormalProjection_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.Checks.oblique_stable_splitting_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection_comp_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection_range_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection_left_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.unitNormalProjection_left_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.projectedStableEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.projectedStableEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_unitNormalProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.twoNormalProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.twoNormalProjection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.twoNormalProjection_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.twoNormalProjection_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.twoNormalProjection_comp_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_twoNormalProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.exists_smooth_orthonormal_twoFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.jointStableMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.jointStableMap_left_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.jointStableMap_columns_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.jointStableMap_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.stableTangentPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.stableFirstColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.stableSecondColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.stable_jointStableMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.stable_jointStableMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.exists_smooth_transverse_tangent_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.stableTangentRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.smooth_stable_columns_and_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.exists_orthogonal_tangent_data_of_stable_trivialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.stableSummandInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_stableSummandInclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_stableTangentRestriction_of_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.stableFst_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.projectedStableEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_projectedStableInverse_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
