@@ -1,0 +1,204 @@
+{
+  "direct_mathlib": {
+    "Mathlib.Analysis.Calculus.ContDiff.Operations": {
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Operations.olean",
+      "object_sha256": "6cf27475bd8fa970082740a9e8313afb983ea146d55b11f8a0741090221c9ce3",
+      "package": "mathlib",
+      "source": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+      "source_git_blob": "c36d516222b580b03d899cddcf972f6447575dc9",
+      "source_sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd"
+    },
+    "Mathlib.Analysis.Calculus.FDeriv.CompCLM": {
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/CompCLM.olean",
+      "object_sha256": "f5f060eb0d748e40f124d04591a83dcbb4394f798c6379283b78e45b07bd1641",
+      "package": "mathlib",
+      "source": "Mathlib/Analysis/Calculus/FDeriv/CompCLM.lean",
+      "source_git_blob": "6c8da1e83ab3c16724395d878ad1cfb8d1c2d2f0",
+      "source_sha256": "b10c028ec8c0f4372cedb132de640d86e6db1f433247a3df4a509cf7ba27707e"
+    },
+    "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional": {
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.olean",
+      "object_sha256": "18641d7118a4d72877e83952fc16f332be5d9df6aeee10ad3cde4ae43aa8884d",
+      "package": "mathlib",
+      "source": "Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean",
+      "source_git_blob": "7c3af8f7d146c991417bc871e7a2abb2c4d27f59",
+      "source_sha256": "2c15803c58ce78c6bfeeaf93ef99f374f5976efc4022528416fb9a612e63a75b"
+    },
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas": {
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean",
+      "object_sha256": "0e3590e3137076cb0c755e2b6393d4b04c92f18295b3e0e87f851eede442b00a",
+      "package": "mathlib",
+      "source": "Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
+      "source_git_blob": "df7fee03d9459669352f630d7631741e9f96314c",
+      "source_sha256": "2b8605db6e6ab3af905c1eeef5e66b3cffe59218ec0a0b7d7569e802d2271b54"
+    },
+    "Mathlib.Topology.Algebra.Module.FiniteDimension": {
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimension.olean",
+      "object_sha256": "479ecab237ecd7355f0569544aa37c46d22d43c79b588b3667efbfb50e6c8dac",
+      "package": "mathlib",
+      "source": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+      "source_git_blob": "14ed5b52791ce6824bdd67e73021ccabdb947644",
+      "source_sha256": "4c37eb90287932214ecf2a1efe28f1ddb8943147e071ceeb1490334b18bf367b"
+    }
+  },
+  "phase1": {
+    "dag_sha256": "c8e767cb3ed16ff7a0876697a0d6398bc3bac449c8100636cd720a5bd8ba141c",
+    "independent_static_review": true,
+    "issue_comment": 7447379886,
+    "issue_comments_read": 480,
+    "last_other_comment_read": 7447354075,
+    "lean_commands_run": 0,
+    "main": "746db21536118418e2227da96600942a32145377",
+    "observed_utc": "2026-12-05T23:11:41.729240+00:00",
+    "phase": "registered-before-production",
+    "production_source_exists": false,
+    "root_read_complete_contract": true,
+    "scope": "surjective_normalBlock_comp_of_surjective_schur_fderiv_comp",
+    "three_original_agents_only": true,
+    "tree": "16485d306b69a88d4a29a50b9c6502452d01864c"
+  },
+  "pins": {
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+  },
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/schur-normal-olean",
+  "prior_intake_sha256": "3e6af2c8d7cf96080c837b0a399b1d9c5639808a1dcaae151f632f35794bd6f0",
+  "prior_scope": "MovingSchur",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "upgrade": {
+    "Upgrade.RankQLegalSchurDerivative": {
+      "build_rows": [
+        "\u26a0 [2621/2626] Built Upgrade.RankQLegalSchurDerivative (3.5s)"
+      ],
+      "lake_trace": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQLegalSchurDerivative.trace",
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQLegalSchurDerivative.olean",
+      "object_sha256": "3efe737bd6bcf86d3ffe99750e82bbba734ac8bd048c4853ecab7726f0942a50",
+      "package": "globalEmbedding",
+      "producer_commands": [
+        {
+          "level": "trace",
+          "message": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQLegalSchurDerivative.lean -o /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQLegalSchurDerivative.olean -i /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQLegalSchurDerivative.ilean -c /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/Upgrade/RankQLegalSchurDerivative.c --setup /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/Upgrade/RankQLegalSchurDerivative.setup.json --json"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQLegalSchurDerivative.lean:68:15: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).\n\nHint: Replace the deprecated name:\n  C\u0335o\u0335n\u0335t\u0335i\u0335n\u0335u\u0335o\u0335u\u0335s\u0335L\u0335i\u0335n\u0335e\u0335a\u0335r\u0335M\u0335a\u0335p\u0335.\u0335a\u0335d\u0335d\u0335_\u0335a\u0335p\u0335p\u0335l\u0335y\u0335a\u0332d\u0332d\u0332_\u0332a\u0332p\u0332p\u0332l\u0332y\u0332"
+        }
+      ],
+      "source": "src/Upgrade/Upgrade/RankQLegalSchurDerivative.lean",
+      "source_git_blob": "0face82e22baafbf5de864c5aacfc40252882f7f",
+      "source_sha256": "457baa6f55afd4b30afd94f4c44231c112bb59a029ed72492fc1e3d6d122f28e",
+      "symlink": "/workspace/scratch/bba1b095a077/proof_notes/schur-normal-olean/Upgrade/RankQLegalSchurDerivative.olean",
+      "trace_sha256": "a7672a29620bc2d19ab91f54bff4c86b1d600c401f91f8829db3a02d2a5a3860"
+    },
+    "Upgrade.RankQSchur": {
+      "build_rows": [],
+      "lake_trace": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchur.trace",
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchur.olean",
+      "object_sha256": "8a0a3bd090f63dbc8988cdafc9b8c06cb224ced4510ac706e0ba56b275ad39b5",
+      "package": "globalEmbedding",
+      "producer_commands": [
+        {
+          "level": "trace",
+          "message": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchur.lean -o /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchur.olean -i /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchur.ilean -c /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/Upgrade/RankQSchur.c --setup /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/Upgrade/RankQSchur.setup.json --json"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchur.lean:34:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQRangeSection_spec`:\n  [FiniteDimensional \u211d W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchur.lean:68:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockN_self`:\n  [FiniteDimensional \u211d W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchur.lean:76:4: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).\n\nHint: Replace the deprecated name:\n  C\u0335o\u0335n\u0335t\u0335i\u0335n\u0335u\u0335o\u0335u\u0335s\u0335L\u0335i\u0335n\u0335e\u0335a\u0335r\u0335M\u0335a\u0335p\u0335.\u0335zero_apply"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchur.lean:80:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockD_self`:\n  [FiniteDimensional \u211d W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchur.lean:88:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockA_contDiff`:\n  [FiniteDimensional \u211d W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchur.lean:91:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockN_contDiff`:\n  [FiniteDimensional \u211d W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchur.lean:94:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockM_contDiff`:\n  [FiniteDimensional \u211d W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchur.lean:97:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockD_contDiff`:\n  [FiniteDimensional \u211d W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+        }
+      ],
+      "source": "src/Upgrade/Upgrade/RankQSchur.lean",
+      "source_git_blob": "e391ae109b2133f9e20354cb6991393d1b5a10a9",
+      "source_sha256": "2966b612b433a02235d9e8840775fd5c4f33d4ef1d917d83cf5bdf1aa062e08a",
+      "symlink": "/workspace/scratch/bba1b095a077/proof_notes/schur-normal-olean/Upgrade/RankQSchur.olean",
+      "trace_sha256": "a765b07aa2e3ac4873799dec9a753b2ba423f972b506f854cb4933e542b492d7"
+    },
+    "Upgrade.RankQSchurDifferential": {
+      "build_rows": [
+        "\u26a0 [2618/2625] Built Upgrade.RankQSchurDifferential (5.6s)"
+      ],
+      "lake_trace": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchurDifferential.trace",
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchurDifferential.olean",
+      "object_sha256": "d5af61d862a6a6164015446c537d473f8189922126107b69f70ee397dce36fe4",
+      "package": "globalEmbedding",
+      "producer_commands": [
+        {
+          "level": "trace",
+          "message": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchurDifferential.lean -o /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchurDifferential.olean -i /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchurDifferential.ilean -c /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/Upgrade/RankQSchurDifferential.c --setup /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/Upgrade/RankQSchurDifferential.setup.json --json"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchurDifferential.lean:29:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQNormalBlock_apply`:\n  [FiniteDimensional \u211d W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+        }
+      ],
+      "source": "src/Upgrade/Upgrade/RankQSchurDifferential.lean",
+      "source_git_blob": "7279736f1729b4392afb2bb94b540fcb339db6d4",
+      "source_sha256": "6c1343f72abb59cca303defe10ad4bbe699c963b478f296d5c2e32f6f03e744f",
+      "symlink": "/workspace/scratch/bba1b095a077/proof_notes/schur-normal-olean/Upgrade/RankQSchurDifferential.olean",
+      "trace_sha256": "02c79fbc703629a897ac545811dd9d4b8d93f7dc8bf472d2045204284503af34"
+    },
+    "Upgrade.RankQSchurRank": {
+      "build_rows": [],
+      "lake_trace": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchurRank.trace",
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchurRank.olean",
+      "object_sha256": "6548a48becf21d8ffd13c07cdaac96212fec22bc567e1887816cb82650a60ddc",
+      "package": "globalEmbedding",
+      "producer_commands": [
+        {
+          "level": "trace",
+          "message": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchurRank.lean -o /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchurRank.olean -i /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchurRank.ilean -c /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/Upgrade/RankQSchurRank.c --setup /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/Upgrade/RankQSchurRank.setup.json --json"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchurRank.lean:56:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQKernelGraph_range_block`:\n  [FiniteDimensional \u211d W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+        },
+        {
+          "level": "warning",
+          "message": "src/Upgrade/Upgrade/RankQSchurRank.lean:65:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQKernelGraph_normal_block`:\n  [FiniteDimensional \u211d W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+        }
+      ],
+      "source": "src/Upgrade/Upgrade/RankQSchurRank.lean",
+      "source_git_blob": "6cee563f4d399342aa682e4e505f1b51308f3f4e",
+      "source_sha256": "91cbbaf38e596082564a1db760216c5643d4c1e98eeac21ecf3ae9c8a6648778",
+      "symlink": "/workspace/scratch/bba1b095a077/proof_notes/schur-normal-olean/Upgrade/RankQSchurRank.olean",
+      "trace_sha256": "b4a6aafd5f25eb51e442c675f90e010488d6266fee53dd34f5a976908e080e31"
+    }
+  },
+  "upstream_raw": "CriticalEmbedding/NewBatch01/Logs/lake-continuation-01/continuation.log",
+  "upstream_raw_sha256": "ae79858bdf34d1bb84cae82078d9c1c8a66a62a168b15a33e590e849dc0ee768"
+}

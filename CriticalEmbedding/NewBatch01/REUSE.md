@@ -281,3 +281,21 @@ This scalar-ray identity does not supply the original physical frame's
 full determinant Hessian or a two-angle polynomial. The published B03
 SCHUR_JET_REUSE_HANDOFF explains that separate interface; original #6 and
 #8 retain the actual full-determinant and sampling producers.
+
+AH36 works inside the invertible pivot domain of a fixed reference B.
+For x in the actual kernel of C, it uses the published B-kernel projection
+of x as one fixed coordinate k. The published graph at C recovers x;
+near C, applying the varying operator to that graph has exactly the
+embedded Schur value as its normal component and zero reference-range
+component. Differentiating this actual germ and projecting to C's
+orthogonal range complement kills the term C applied to the graph's
+derivative. The remaining pointwise identity factors the actual normal
+block through the fixed-reference Schur differential at C. Ambient
+normal-block surjectivity followed by the stated surjectivity along D
+therefore returns a preimage in that same legal packet D. Different
+ranks and rectangular operators are allowed, and no Schur-zero premise
+is used. The published graph and ambient-surjectivity proofs require
+finite-dimensional W, which is explicit; X needs only a real normed-space
+structure. This lemma supplies no high point, geometric direction packet,
+ordinary mark or signed opening. At an ordinary reference the zero equation
+must be reanchored there, rather than borrowed from a higher-corank center.

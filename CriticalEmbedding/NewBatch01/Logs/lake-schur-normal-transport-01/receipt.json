@@ -1,0 +1,135 @@
+{
+  "scope": "CriticalEmbedding.NewBatch01.SchurNormalTransport plus the public target definition; not Theorem 1",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_before": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    "CriticalEmbedding/NewBatch01/SchurNormalTransport/All.lean": {
+      "sha256": "379a7531a960ab59102d553b81123d9ebf6524c3b6720d87c8e057da8dcbd76f",
+      "git_blob": "1d0364570c9d48946b498a196e75ab3cca097668"
+    },
+    "CriticalEmbedding/NewBatch01/SchurNormalTransport/Checks.lean": {
+      "sha256": "487d54c1c9b4f3190b3cc67e6875b93a8761c26cdbbe92ee96b705b991bc462a",
+      "git_blob": "8b133beb731215ebbb3775f1bc93a587df55f4ce"
+    },
+    "CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean": {
+      "sha256": "1e3f4ef82110e4211ee413cb29f09e6ad14b5b5276b0c04feed7b8f2ae890f2f",
+      "git_blob": "98fe4e68a2f0a81901a898bd909664acf835e396"
+    },
+    "CriticalEmbedding.lean": {
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "entries": [
+    {
+      "name": "schur-normal-transport",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch01.SchurNormalTransport.All",
+        "CriticalEmbedding.NewBatch01.SchurNormalTransport.Checks"
+      ],
+      "queued_utc": "2026-12-05T23:16:01.931211+00:00",
+      "lock_acquired_utc": "2026-12-05T23:17:14.803207+00:00",
+      "queue_seconds": 72.87200101801136,
+      "started_utc": "2026-12-05T23:17:14.876368+00:00",
+      "seconds": 17.118471159003093,
+      "exit_code": 0,
+      "batch_index": 0,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/schur-normal-transport.log",
+      "log_sha256": "1c41f39acd9823900ab535dd2368f38412f6007048ba2ee3fb14b84ab5cdf984"
+    },
+    {
+      "name": "default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "queued_utc": "2026-12-05T23:16:01.931211+00:00",
+      "lock_acquired_utc": "2026-12-05T23:17:14.803207+00:00",
+      "queue_seconds": 72.87200101801136,
+      "started_utc": "2026-12-05T23:17:31.996215+00:00",
+      "seconds": 5.467600706004305,
+      "exit_code": 0,
+      "batch_index": 1,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/default.log",
+      "log_sha256": "9bebe61117a28d71bdc6871802f8060ea56aee878b7403f1d85c9b48a5f07fe1"
+    },
+    {
+      "name": "canonical-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/SchurNormalTransport/Checks.lean"
+      ],
+      "queued_utc": "2026-12-05T23:16:01.931211+00:00",
+      "lock_acquired_utc": "2026-12-05T23:17:14.803207+00:00",
+      "queue_seconds": 72.87200101801136,
+      "started_utc": "2026-12-05T23:17:37.467119+00:00",
+      "seconds": 2.656495183997322,
+      "exit_code": 0,
+      "batch_index": 2,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/canonical-axioms.log",
+      "log_sha256": "8439d8a03c7895fcf1832d03d446d394f6ab5cc3639b79c15971481286c706c8"
+    }
+  ],
+  "source_after": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    "CriticalEmbedding/NewBatch01/SchurNormalTransport/All.lean": {
+      "sha256": "379a7531a960ab59102d553b81123d9ebf6524c3b6720d87c8e057da8dcbd76f",
+      "git_blob": "1d0364570c9d48946b498a196e75ab3cca097668"
+    },
+    "CriticalEmbedding/NewBatch01/SchurNormalTransport/Checks.lean": {
+      "sha256": "487d54c1c9b4f3190b3cc67e6875b93a8761c26cdbbe92ee96b705b991bc462a",
+      "git_blob": "8b133beb731215ebbb3775f1bc93a587df55f4ce"
+    },
+    "CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean": {
+      "sha256": "1e3f4ef82110e4211ee413cb29f09e6ad14b5b5276b0c04feed7b8f2ae890f2f",
+      "git_blob": "98fe4e68a2f0a81901a898bd909664acf835e396"
+    },
+    "CriticalEmbedding.lean": {
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "source_unchanged": true
+}

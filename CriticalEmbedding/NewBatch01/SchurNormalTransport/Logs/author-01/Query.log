@@ -1,0 +1,10 @@
+@surjective_normalBlock_comp_of_surjective_schur_fderiv_comp : ∀ {S : Type u_1} {W : Type u_2} {X : Type u_3}
+  [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+  [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X] (B C : S →L[ℝ] W) (D : X →L[ℝ] S →L[ℝ] W),
+  (GlobalEmbedding.Upgrade.rankQBlockA B C).IsInvertible →
+    Function.Surjective ⇑(fderiv ℝ (GlobalEmbedding.Upgrade.rankQSchur B) C ∘SL D) →
+      Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock C ∘SL D)
+'CriticalEmbedding.NewBatch01.surjective_normalBlock_comp_of_surjective_schur_fderiv_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

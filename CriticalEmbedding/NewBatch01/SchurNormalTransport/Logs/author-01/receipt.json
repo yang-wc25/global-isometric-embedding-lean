@@ -1,0 +1,56 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean",
+      "source_sha256": "1e3f4ef82110e4211ee413cb29f09e6ad14b5b5276b0c04feed7b8f2ae890f2f",
+      "pre_source_sha256": "1e3f4ef82110e4211ee413cb29f09e6ad14b5b5276b0c04feed7b8f2ae890f2f",
+      "log": "Source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/schur-normal-olean/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.olean",
+        "CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T23:13:28.434689+00:00",
+      "finish_utc": "2026-12-05T23:13:33.691699+00:00",
+      "elapsed": 5.25701,
+      "exit": 0
+    },
+    {
+      "step": "Query",
+      "input": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/Queries.lean",
+      "source_sha256": "82b575ecfb2bc2d606c46f40ff00382bcabfa2ff80d9efa8f4bed7f64def252e",
+      "pre_source_sha256": "82b575ecfb2bc2d606c46f40ff00382bcabfa2ff80d9efa8f4bed7f64def252e",
+      "log": "Query.log",
+      "sha256": "8439d8a03c7895fcf1832d03d446d394f6ab5cc3639b79c15971481286c706c8",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/Queries.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T23:13:33.691935+00:00",
+      "finish_utc": "2026-12-05T23:13:35.654861+00:00",
+      "elapsed": 1.96294,
+      "exit": 0
+    }
+  ],
+  "dependency_intake_sha256": "a793fd855ea6eaf283df51d1de9b83e47017e4de9e86ad2d85970ca47c358cb2",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/schur-normal-olean",
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.surjective_normalBlock_comp_of_surjective_schur_fderiv_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/schur-normal-olean/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.olean",
+  "object_sha256": "be488d0126839f12b891f580b7f49cb840ad031b1f88468d280a66c40fd8142a"
+}

@@ -1,0 +1,60 @@
+{
+  "scope": "AH36 transport of legal normal surjectivity",
+  "root": "CriticalEmbedding.NewBatch01.SchurNormalTransport.Transport",
+  "source_count": 5,
+  "project_objects": 4,
+  "sources": {
+    "CriticalEmbedding.NewBatch01.SchurNormalTransport.Transport": {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean",
+      "sha256": "1e3f4ef82110e4211ee413cb29f09e6ad14b5b5276b0c04feed7b8f2ae890f2f",
+      "git_blob": "98fe4e68a2f0a81901a898bd909664acf835e396",
+      "receipt_scope": "fresh target with no prebuilt object",
+      "project_imports": [
+        "Upgrade.RankQLegalSchurDerivative"
+      ]
+    },
+    "Upgrade.RankQLegalSchurDerivative": {
+      "path": ".lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQLegalSchurDerivative.lean",
+      "sha256": "457baa6f55afd4b30afd94f4c44231c112bb59a029ed72492fc1e3d6d122f28e",
+      "git_blob": "0face82e22baafbf5de864c5aacfc40252882f7f",
+      "object": "/workspace/scratch/bba1b095a077/proof_notes/upgrade-olean/Upgrade/RankQLegalSchurDerivative.olean",
+      "object_sha256": "5c1b33124f59ab879a64b623bd1b41f9f353c13b3eea93dae065397a373de8a6",
+      "receipt_scope": "pinned published Upgrade source and PC1 object",
+      "project_imports": [
+        "Upgrade.RankQSchurRank",
+        "Upgrade.RankQSchurDifferential"
+      ]
+    },
+    "Upgrade.RankQSchur": {
+      "path": ".lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchur.lean",
+      "sha256": "2966b612b433a02235d9e8840775fd5c4f33d4ef1d917d83cf5bdf1aa062e08a",
+      "git_blob": "e391ae109b2133f9e20354cb6991393d1b5a10a9",
+      "object": "/workspace/scratch/bba1b095a077/proof_notes/upgrade-olean/Upgrade/RankQSchur.olean",
+      "object_sha256": "b661ec9ddfb366331cbdae76ab215d133d0c546b5bdf96d77b93093f01f58f8c",
+      "receipt_scope": "pinned published Upgrade source and PC1 object",
+      "project_imports": []
+    },
+    "Upgrade.RankQSchurDifferential": {
+      "path": ".lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchurDifferential.lean",
+      "sha256": "6c1343f72abb59cca303defe10ad4bbe699c963b478f296d5c2e32f6f03e744f",
+      "git_blob": "7279736f1729b4392afb2bb94b540fcb339db6d4",
+      "object": "/workspace/scratch/bba1b095a077/proof_notes/upgrade-olean/Upgrade/RankQSchurDifferential.olean",
+      "object_sha256": "8ecab98ef31f2fe0e0a4fa6413b5b0e6ab757eae73a9c09e2a6dab1f0a422552",
+      "receipt_scope": "pinned published Upgrade source and PC1 object",
+      "project_imports": [
+        "Upgrade.RankQSchur"
+      ]
+    },
+    "Upgrade.RankQSchurRank": {
+      "path": ".lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchurRank.lean",
+      "sha256": "91cbbaf38e596082564a1db760216c5643d4c1e98eeac21ecf3ae9c8a6648778",
+      "git_blob": "6cee563f4d399342aa682e4e505f1b51308f3f4e",
+      "object": "/workspace/scratch/bba1b095a077/proof_notes/upgrade-olean/Upgrade/RankQSchurRank.olean",
+      "object_sha256": "c44618d9e809f380a59073b74c8efa330f912eb6cde21efcc28302a80da7a31f",
+      "receipt_scope": "pinned published Upgrade source and PC1 object",
+      "project_imports": [
+        "Upgrade.RankQSchur"
+      ]
+    }
+  }
+}

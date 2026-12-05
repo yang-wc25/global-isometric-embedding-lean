@@ -406,3 +406,15 @@ ref update, made against114d1653, succeeded; there was no failed CAS.
 The next release contains only AH35 SchurScaling, one source and one public
 declaration with all author, independent and canonical gates complete.
 AH36 is also fully checked but remains a separate later publication.
+
+SchurScaling is published as88af3ffbaa769c14b3eee9bdd64b9d1f458633aa,
+parent/expected789b3743256e1ef3e0a6d149e00bbe61b5d912f5, force=false,
+with38 complete immutable readbacks and exact full-tree preservation
+(Issue7447575127). The next release contains only AH36
+SchurNormalTransport, one source and one declaration with all author,
+independent and canonical gates complete. Its single given legal packet D
+is unchanged when passing from the fixed-reference Schur differential to
+the actual normal block. A future physical angular-neighborhood consumer
+and a future same-elected native-family assembly remain planning only.
+They have no production in this publication and retain the original
+owners' actual high point, geometry, frame and signed ordinary election.

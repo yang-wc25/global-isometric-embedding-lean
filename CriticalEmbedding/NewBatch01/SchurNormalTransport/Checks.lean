@@ -1,0 +1,10 @@
+import CriticalEmbedding.NewBatch01.SchurNormalTransport.All
+
+set_option pp.deepTerms true
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @surjective_normalBlock_comp_of_surjective_schur_fderiv_comp
+#print axioms surjective_normalBlock_comp_of_surjective_schur_fderiv_comp
+
+end CriticalEmbedding.NewBatch01

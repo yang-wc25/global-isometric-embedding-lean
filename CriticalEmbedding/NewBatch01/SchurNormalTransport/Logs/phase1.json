@@ -1,0 +1,16 @@
+{
+  "phase": "registered-before-production",
+  "issue_comment": 7447379886,
+  "main": "746db21536118418e2227da96600942a32145377",
+  "tree": "16485d306b69a88d4a29a50b9c6502452d01864c",
+  "issue_comments_read": 480,
+  "last_other_comment_read": 7447354075,
+  "dag_sha256": "c8e767cb3ed16ff7a0876697a0d6398bc3bac449c8100636cd720a5bd8ba141c",
+  "production_source_exists": false,
+  "lean_commands_run": 0,
+  "three_original_agents_only": true,
+  "root_read_complete_contract": true,
+  "independent_static_review": true,
+  "scope": "surjective_normalBlock_comp_of_surjective_schur_fderiv_comp",
+  "observed_utc": "2026-12-05T23:11:41.729240+00:00"
+}

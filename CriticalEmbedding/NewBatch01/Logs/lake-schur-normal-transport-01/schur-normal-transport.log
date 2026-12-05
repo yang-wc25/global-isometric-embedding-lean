@@ -1,0 +1,95 @@
+⚠ [2495/2501] Replayed Upgrade.RankQSchur
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean:34:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQRangeSection_spec`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:68:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockN_self`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:76:4: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: src/Upgrade/Upgrade/RankQSchur.lean:80:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockD_self`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:88:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockA_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:91:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockN_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:94:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockM_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:97:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockD_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2496/2501] Replayed Upgrade.RankQSchurRank
+warning: src/Upgrade/Upgrade/RankQSchurRank.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchurRank.lean:56:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQKernelGraph_range_block`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchurRank.lean:65:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQKernelGraph_normal_block`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2497/2501] Replayed Upgrade.RankQSchurDifferential
+warning: src/Upgrade/Upgrade/RankQSchurDifferential.lean:29:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQNormalBlock_apply`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2498/2501] Replayed Upgrade.RankQLegalSchurDerivative
+warning: src/Upgrade/Upgrade/RankQLegalSchurDerivative.lean:68:15: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+✔ [2499/2501] Built CriticalEmbedding.NewBatch01.SchurNormalTransport.Transport (6.3s)
+✔ [2500/2501] Built CriticalEmbedding.NewBatch01.SchurNormalTransport.All (2.1s)
+ℹ [2501/2501] Built CriticalEmbedding.NewBatch01.SchurNormalTransport.Checks (2.2s)
+info: CriticalEmbedding/NewBatch01/SchurNormalTransport/Checks.lean:7:0: @surjective_normalBlock_comp_of_surjective_schur_fderiv_comp : ∀ {S : Type u_1} {W : Type u_2} {X : Type u_3}
+  [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+  [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X] (B C : S →L[ℝ] W) (D : X →L[ℝ] S →L[ℝ] W),
+  (GlobalEmbedding.Upgrade.rankQBlockA B C).IsInvertible →
+    Function.Surjective ⇑(fderiv ℝ (GlobalEmbedding.Upgrade.rankQSchur B) C ∘SL D) →
+      Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock C ∘SL D)
+info: CriticalEmbedding/NewBatch01/SchurNormalTransport/Checks.lean:8:0: 'CriticalEmbedding.NewBatch01.surjective_normalBlock_comp_of_surjective_schur_fderiv_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2501 jobs).

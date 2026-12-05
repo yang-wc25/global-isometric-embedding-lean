@@ -1,0 +1,6 @@
+import CriticalEmbedding.NewBatch01.SchurNormalTransport.Transport
+open CriticalEmbedding.NewBatch01
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+#check @surjective_normalBlock_comp_of_surjective_schur_fderiv_comp
+#print axioms surjective_normalBlock_comp_of_surjective_schur_fderiv_comp

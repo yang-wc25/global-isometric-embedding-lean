@@ -1,0 +1,510 @@
+{
+  "scope": "SchurScaling",
+  "commit": "88af3ffbaa769c14b3eee9bdd64b9d1f458633aa",
+  "parent": "789b3743256e1ef3e0a6d149e00bbe61b5d912f5",
+  "expected_sha": "789b3743256e1ef3e0a6d149e00bbe61b5d912f5",
+  "tree": "df2afc0a4882c8fbad43ecd95f434bd24577562f",
+  "force": false,
+  "cas_success": true,
+  "actual_ref_update_calls": 1,
+  "failed_cas_attempts": 0,
+  "preflight_head_changes_before_git_write": false,
+  "packet_sha256": "29cecc88bda82b40c2ff0a26dd07f394c40eadb7e809c80928d6a37ba780d6d0",
+  "manifest_sha256": "b9a3e4625df9eb3a6acef0ed9501a87d4dde0fc2389cf0d39c3f95d76e736e0d",
+  "independent_payload_review_sha256": "b1ef4c90e76ff619ac4c77f628ed7bdc173ccdce0e3ac3a633247a12c67f9aed",
+  "content_bytes": 178262,
+  "production_sources": 1,
+  "exact_declarations": 1,
+  "gate_receipt_sha256": "79555f81e70179101724d4be316ec9caddb9ea7edae2ce58b5fa467d050c72d3",
+  "gate_input_count": 8,
+  "all_gate_inputs_unchanged": true,
+  "three_actual_gates_exit_zero": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "postfreeze_sync": [],
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "files": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+        "status": "modified",
+        "sha": "ee547ac18f562a1dc3f9127f92671d6f93ec56d8"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+        "status": "modified",
+        "sha": "df146cf703ccedbfe52295cc8090b3754cc3a46c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/canonical-axioms.log",
+        "status": "added",
+        "sha": "6ebe5998d5302ea86c003a6bf13794c05306508c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/default.log",
+        "status": "added",
+        "sha": "e5caa0e29e6021319a2a0fc3941e7eea8ed31347"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/receipt.json",
+        "status": "added",
+        "sha": "9406e6b1aa32eb4e118f22fd7fcb134829540613"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/schur-scaling.log",
+        "status": "added",
+        "sha": "847b6e2899788941bca4e59e8f07460044cd7004"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/publication-789b3743.json",
+        "status": "added",
+        "sha": "165109a290bc36210a9d43207b2f6b6eddd2b48b"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+        "status": "modified",
+        "sha": "c66cf6f18cbbd72d0b9069a948c614dbaf04668c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/All.lean",
+        "status": "added",
+        "sha": "6602faf0d4d283dae1ef005d7a11a4fc384f4c39"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Audit.md",
+        "status": "added",
+        "sha": "6c182a52650b04fca8b576dc13c0d764e7863572"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/BUILD.md",
+        "status": "added",
+        "sha": "abd0d2c0f54108e9f3e683cbf693aaa1c7e089fb"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean",
+        "status": "added",
+        "sha": "8fe203712ac1d5de7ab2fe506ba759612b01d016"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/CLAIM.md",
+        "status": "added",
+        "sha": "be97a4d572ceb9ce8844e7d154c14ff2e8c5b6bf"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Checks.lean",
+        "status": "added",
+        "sha": "29419393379754ec2005a454b97c565e7e8e9c31"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/DAG.md",
+        "status": "added",
+        "sha": "5a8b734985765b0bd079c589aa1e42dffeebb841"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Exports.json",
+        "status": "added",
+        "sha": "6054284c58af7460c4158dfc97ee6f04b17e3710"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/independent/Audit.lean",
+        "status": "added",
+        "sha": "763e2e5305d408940842b4658dd34b78354175d7"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/independent/Audit.log",
+        "status": "added",
+        "sha": "6ebe5998d5302ea86c003a6bf13794c05306508c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/independent/Basic.log",
+        "status": "added",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/independent/graph.json",
+        "status": "added",
+        "sha": "669d129e492edf14fd036a825e4be7cc72dd6b5f"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/independent/receipt.json",
+        "status": "added",
+        "sha": "16796c58ec86a7968d517e466295a468f3b09f7c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/phase1.json",
+        "status": "added",
+        "sha": "0d1c4c269164da4e48cc2d4d526383f4723f2230"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/Queries.lean",
+        "status": "added",
+        "sha": "afc82b06cba1a1e3e5f101faa62fa11b22e3ca25"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/author_runner.py",
+        "status": "added",
+        "sha": "2c346104b30bd0857a433b9bcb26b1100a92f761"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-Basic.lean.txt",
+        "status": "added",
+        "sha": "0606b6add97f224e95fda153060c4afeecee666f"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-Basic.log",
+        "status": "added",
+        "sha": "c53753c49591a3fa3f87cb5b0040c368b78f5787"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-input-intake.json",
+        "status": "added",
+        "sha": "313a0ddb2759b884ff9d9e6db17ba0c10a62fd8c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-receipt.json",
+        "status": "added",
+        "sha": "c4d637ad1be4a88504ecd2ff8013972f13a816d2"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-runner.log",
+        "status": "added",
+        "sha": "64f1b504e437220ebebabe730ec458f1df9654da"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Basic.lean.txt",
+        "status": "added",
+        "sha": "8fe203712ac1d5de7ab2fe506ba759612b01d016"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Basic.log",
+        "status": "added",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Queries.lean.txt",
+        "status": "added",
+        "sha": "afc82b06cba1a1e3e5f101faa62fa11b22e3ca25"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Queries.log",
+        "status": "added",
+        "sha": "77bb8d4f311cbe1729957fdfbf9ecf2ea3114274"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-input-intake.json",
+        "status": "added",
+        "sha": "313a0ddb2759b884ff9d9e6db17ba0c10a62fd8c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-receipt.json",
+        "status": "added",
+        "sha": "28b4255f4caaaac8a79507c1b8e2b5c0a8ca6860"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-runner.log",
+        "status": "added",
+        "sha": "9dac2568ba0549226c1c75eaf53836eb466c87c3"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/REUSE.md",
+        "status": "added",
+        "sha": "529355b7ae82cb7c7abe113dda7f5367cab40263"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+        "status": "modified",
+        "sha": "f101986453c982ec689e788f1090ffd8ae26061b"
+      }
+    ],
+    "exact_packet_paths": true
+  },
+  "full_tree": {
+    "parent_tree": "76c16dfd79a331278d02c6d43cc486ee762bf968",
+    "tree": "df2afc0a4882c8fbad43ecd95f434bd24577562f",
+    "before_blobs": 9849,
+    "after_blobs": 9883,
+    "added": 34,
+    "modified": 4,
+    "all_other_paths_preserved": true
+  },
+  "full_readback": {
+    "count": 38,
+    "all_utf8_equal": true,
+    "all_git_blobs_equal": true,
+    "records": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+        "git_blob": "ee547ac18f562a1dc3f9127f92671d6f93ec56d8",
+        "sha256": "cba5da055ae835125ec3037a2542c7c9c2ccc85b7035ef02b5fb7580059a33a6",
+        "bytes": 23703,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+        "git_blob": "df146cf703ccedbfe52295cc8090b3754cc3a46c",
+        "sha256": "057ef73efdac9ad8b8ea5ea508579a76146ea69ad58f1c2381714ed7de4fea73",
+        "bytes": 31213,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/canonical-axioms.log",
+        "git_blob": "6ebe5998d5302ea86c003a6bf13794c05306508c",
+        "sha256": "6542a6d2551b064c34fe876803d212c523fc79e9a97e9cf879d115b9a86a44b2",
+        "bytes": 654,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/default.log",
+        "git_blob": "e5caa0e29e6021319a2a0fc3941e7eea8ed31347",
+        "sha256": "81a9a5831aa1c222c48c7b4e52f4a02899d78813316d8ca7fef1da516bd1fd53",
+        "bytes": 1859,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/receipt.json",
+        "git_blob": "9406e6b1aa32eb4e118f22fd7fcb134829540613",
+        "sha256": "79555f81e70179101724d4be316ec9caddb9ea7edae2ce58b5fa467d050c72d3",
+        "bytes": 5948,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/schur-scaling.log",
+        "git_blob": "847b6e2899788941bca4e59e8f07460044cd7004",
+        "sha256": "0a81bd6e17f30a9d64780a09a918c0fbe9519423bffbbbbba527d4e2f793a8aa",
+        "bytes": 5447,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/publication-789b3743.json",
+        "git_blob": "165109a290bc36210a9d43207b2f6b6eddd2b48b",
+        "sha256": "40ac2221422c7332d8ccd560020eff5c68d437b30bf4896ebe0b49dd9ae19a0a",
+        "bytes": 23492,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+        "git_blob": "c66cf6f18cbbd72d0b9069a948c614dbaf04668c",
+        "sha256": "ee8bd1faa7578770e9232776c38bd04de3a49bd0493f7305e5039b9494e6df37",
+        "bytes": 23113,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/All.lean",
+        "git_blob": "6602faf0d4d283dae1ef005d7a11a4fc384f4c39",
+        "sha256": "2378ed1e78d2e685ddc89e27354916a7c4fd2de0d8d072f8a1c922faf623dfce",
+        "bytes": 55,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Audit.md",
+        "git_blob": "6c182a52650b04fca8b576dc13c0d764e7863572",
+        "sha256": "e318527f165443b5b0633c6e1a99aa2d74cbfdbf453f548f276167fc15f4e207",
+        "bytes": 3285,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/BUILD.md",
+        "git_blob": "abd0d2c0f54108e9f3e683cbf693aaa1c7e089fb",
+        "sha256": "aca454a227f9c64c2f82f2911c9fbfdf7788d25831d8596e52d35aea407155b2",
+        "bytes": 2770,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean",
+        "git_blob": "8fe203712ac1d5de7ab2fe506ba759612b01d016",
+        "sha256": "7411c3488abe9331205abad25ebd3d3c580d1c39e3f4f7b08031c2b65b9d3848",
+        "bytes": 2421,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/CLAIM.md",
+        "git_blob": "be97a4d572ceb9ce8844e7d154c14ff2e8c5b6bf",
+        "sha256": "8deef9e64502fe35006995d36573158f6f8c39e1f5795867e871efafc59fe28d",
+        "bytes": 618,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Checks.lean",
+        "git_blob": "29419393379754ec2005a454b97c565e7e8e9c31",
+        "sha256": "c17051b9b888e91bb178d83c1a680678a0dc4199f944cf7d2fc4a1f7490a0977",
+        "bytes": 240,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/DAG.md",
+        "git_blob": "5a8b734985765b0bd079c589aa1e42dffeebb841",
+        "sha256": "399b7d8822f66f3a4cbbfbafefbc91964077c25a9fc92c7a6b000f726f5e2a74",
+        "bytes": 6521,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Exports.json",
+        "git_blob": "6054284c58af7460c4158dfc97ee6f04b17e3710",
+        "sha256": "a3f621eda2fd242a1acdfc913d05d9e1a2956ecc9f20906285b8d725bde580a9",
+        "bytes": 1028,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/independent/Audit.lean",
+        "git_blob": "763e2e5305d408940842b4658dd34b78354175d7",
+        "sha256": "e8f1da66454ff8a338e0c94603d824372bc518fad5c27e0ad85a8a85448be8dd",
+        "bytes": 230,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/independent/Audit.log",
+        "git_blob": "6ebe5998d5302ea86c003a6bf13794c05306508c",
+        "sha256": "6542a6d2551b064c34fe876803d212c523fc79e9a97e9cf879d115b9a86a44b2",
+        "bytes": 654,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/independent/Basic.log",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/independent/graph.json",
+        "git_blob": "669d129e492edf14fd036a825e4be7cc72dd6b5f",
+        "sha256": "9cfd9c0b27b27bd69c285b66da7f8892fb051b91e5ad2bdc33a4fc7d2e496409",
+        "bytes": 1145,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/independent/receipt.json",
+        "git_blob": "16796c58ec86a7968d517e466295a468f3b09f7c",
+        "sha256": "1a48fee348b433883add04a0196f679677d66d0f5909195e2b07bc47679d5f80",
+        "bytes": 1955,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/phase1.json",
+        "git_blob": "0d1c4c269164da4e48cc2d4d526383f4723f2230",
+        "sha256": "6989c605fe48acf873e6e744162e6dbb8327a161ab8790f7ff9b85c113fe7d01",
+        "bytes": 607,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/Queries.lean",
+        "git_blob": "afc82b06cba1a1e3e5f101faa62fa11b22e3ca25",
+        "sha256": "a0434a0b00b85b623a52f6cf2c9415c625bf0dd91e24814394f40b1b3bdc836d",
+        "bytes": 195,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/author_runner.py",
+        "git_blob": "2c346104b30bd0857a433b9bcb26b1100a92f761",
+        "sha256": "6fab95604ab755dab1a2d7c73895cbf83dc6702f58b6840910d2a8838dbd9f20",
+        "bytes": 3201,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-Basic.lean.txt",
+        "git_blob": "0606b6add97f224e95fda153060c4afeecee666f",
+        "sha256": "c2158ac40815056a6bdf763a30f0d2688a603334ef6c534821765a4cda28e690",
+        "bytes": 2365,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-Basic.log",
+        "git_blob": "c53753c49591a3fa3f87cb5b0040c368b78f5787",
+        "sha256": "95c38fa4a90563b750c1937aa1490ac6b08c65faf865d95e6ef27164c6ee0b65",
+        "bytes": 856,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-input-intake.json",
+        "git_blob": "313a0ddb2759b884ff9d9e6db17ba0c10a62fd8c",
+        "sha256": "6976b5a9532ee18241008a433c1688e3265de327dbc6c0abe8c9024eaaae1f7f",
+        "bytes": 1708,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-receipt.json",
+        "git_blob": "c4d637ad1be4a88504ecd2ff8013972f13a816d2",
+        "sha256": "eac00d665942121b9e0b414aeeba7357c0a428c58d1a90523249be53e934741b",
+        "bytes": 1451,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-runner.log",
+        "git_blob": "64f1b504e437220ebebabe730ec458f1df9654da",
+        "sha256": "59c3cf01b47b3cd5ee7128ad08cdd77bec9085bf023894b97c22dd45c9aa466d",
+        "bytes": 55,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Basic.lean.txt",
+        "git_blob": "8fe203712ac1d5de7ab2fe506ba759612b01d016",
+        "sha256": "7411c3488abe9331205abad25ebd3d3c580d1c39e3f4f7b08031c2b65b9d3848",
+        "bytes": 2421,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Basic.log",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Queries.lean.txt",
+        "git_blob": "afc82b06cba1a1e3e5f101faa62fa11b22e3ca25",
+        "sha256": "a0434a0b00b85b623a52f6cf2c9415c625bf0dd91e24814394f40b1b3bdc836d",
+        "bytes": 195,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Queries.log",
+        "git_blob": "77bb8d4f311cbe1729957fdfbf9ecf2ea3114274",
+        "sha256": "484818f6f1313a7c8628e26ca102ccd9c01310b30b149394420cb5b7992bb546",
+        "bytes": 683,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-input-intake.json",
+        "git_blob": "313a0ddb2759b884ff9d9e6db17ba0c10a62fd8c",
+        "sha256": "6976b5a9532ee18241008a433c1688e3265de327dbc6c0abe8c9024eaaae1f7f",
+        "bytes": 1708,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-receipt.json",
+        "git_blob": "28b4255f4caaaac8a79507c1b8e2b5c0a8ca6860",
+        "sha256": "0ca04906efb51586cf82839fb1e1a10b7a22850378cadb12c0e0379139e69a5e",
+        "bytes": 3199,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-runner.log",
+        "git_blob": "9dac2568ba0549226c1c75eaf53836eb466c87c3",
+        "sha256": "4f3f11f42a780f54107911525fbb67e90d94702d5873f3062be94fc222d47ac6",
+        "bytes": 70,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/SchurScaling/REUSE.md",
+        "git_blob": "529355b7ae82cb7c7abe113dda7f5367cab40263",
+        "sha256": "3c00ac363f030a91dfaf27db9678eccf24e81379159835e5c5b7b7f683d40d96",
+        "bytes": 1245,
+        "full_text_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+        "git_blob": "f101986453c982ec689e788f1090ffd8ae26061b",
+        "sha256": "44e801a3242f6efa4a3ac0e58c20df9dd43df408dba7f42825011c27f2c8f516",
+        "bytes": 21952,
+        "full_text_equal": true
+      }
+    ]
+  },
+  "main_theorem_proved": false
+}

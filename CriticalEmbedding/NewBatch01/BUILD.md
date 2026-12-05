@@ -277,3 +277,21 @@ it is not substituted by another scope's default output. The single public
 type carries no finite-dimensional or complete target-space assumption.
 Its axiom closure contains only propext, Classical.choice and Quot.sound.
 The root target remains a proposition awaiting the full proof.
+
+SchurScaling was published as `88af3ffbaa769c14b3eee9bdd64b9d1f458633aa`
+with38 complete immutable readbacks and exact compare/full-tree preservation.
+The next one-source, one-name scope is
+[SchurNormalTransport/BUILD.md](SchurNormalTransport/BUILD.md).
+The first strict author source/query, independent fresh source/query and
+all three canonical gates actually exited zero. The author used four
+published pinned Upgrade inputs; the independent five-source graph
+includes those four prerequisites and the one new source. The complete
+510-byte registered public header is unchanged. The canonical explicit
+2501-job build took17.118471159 seconds, default2608-job build5.467600706
+seconds, and fresh strict full-type query2.656495184 seconds, with8
+unchanged project/control inputs. The actual default raw hash is
+9bebe61117a28d71bdc6871802f8060ea56aee878b7403f1d85c9b48a5f07fe1.
+The source and query had no failed author attempt. Its single public
+closure contains only propext, Classical.choice and Quot.sound.
+These gates establish the conditional normal-transport result, while
+the prescribed-metric global embedding theorem remains open.

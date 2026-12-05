@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T23:14:07.929559+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "SchurNormalTransport/Transport": "1e3f4ef82110e4211ee413cb29f09e6ad14b5b5276b0c04feed7b8f2ae890f2f"
+  },
+  "fresh_sources": [
+    "SchurNormalTransport/Transport"
+  ],
+  "independent_graph_sha256": "d95be6887431e8440ef78eb3c82cfb528d4db241a4f43e89d6f4202491697724",
+  "project_source_count": 5,
+  "prerequisite_object_count": 4,
+  "query_sha256": "31a7b55bfa883cc22e379869aad73cce8b66c19b3005ed36288fd65a690e8d1a",
+  "entries": [
+    {
+      "source": "SchurNormalTransport/Transport",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/schur-normal-2k9htw6v/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.olean",
+        "CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean"
+      ],
+      "start_utc": "2026-12-05T23:14:07.997326+00:00",
+      "finish_utc": "2026-12-05T23:14:12.997478+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/schur-normal-2k9htw6v/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T23:14:12.997844+00:00",
+      "finish_utc": "2026-12-05T23:14:14.983115+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "8439d8a03c7895fcf1832d03d446d394f6ab5cc3639b79c15971481286c706c8"
+    }
+  ],
+  "axioms": {
+    "surjective_normalBlock_comp_of_surjective_schur_fderiv_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T23:14:14.983821+00:00"
+}

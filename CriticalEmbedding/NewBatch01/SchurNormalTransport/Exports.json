@@ -1,0 +1,33 @@
+{
+  "scope": "SchurNormalTransport",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean",
+      "bytes": 3623,
+      "sha256": "1e3f4ef82110e4211ee413cb29f09e6ad14b5b5276b0c04feed7b8f2ae890f2f",
+      "git_blob": "98fe4e68a2f0a81901a898bd909664acf835e396",
+      "declarations": [
+        "surjective_normalBlock_comp_of_surjective_schur_fderiv_comp"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/All.lean",
+      "bytes": 68,
+      "sha256": "379a7531a960ab59102d553b81123d9ebf6524c3b6720d87c8e057da8dcbd76f",
+      "git_blob": "1d0364570c9d48946b498a196e75ab3cca097668",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Checks.lean",
+      "bytes": 308,
+      "sha256": "487d54c1c9b4f3190b3cc67e6875b93a8761c26cdbbe92ee96b705b991bc462a",
+      "git_blob": "8b133beb731215ebbb3775f1bc93a587df55f4ce",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}
