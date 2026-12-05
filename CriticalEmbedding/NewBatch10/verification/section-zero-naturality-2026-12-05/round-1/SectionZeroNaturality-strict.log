@@ -1,0 +1,231 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/SectionZeroNaturality.olean', 'CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean']
+CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean:71:66: error: unsolved goals
+𝕜 : Type u_1
+inst✝¹⁷ : NontriviallyNormedField 𝕜
+EB : Type u_2
+inst✝¹⁶ : NormedAddCommGroup EB
+inst✝¹⁵ : NormedSpace 𝕜 EB
+HB : Type u_3
+inst✝¹⁴ : TopologicalSpace HB
+I : ModelWithCorners 𝕜 EB HB
+B : Type u_4
+inst✝¹³ : TopologicalSpace B
+inst✝¹² : ChartedSpace HB B
+F : Type u_5
+inst✝¹¹ : NormedAddCommGroup F
+inst✝¹⁰ : NormedSpace 𝕜 F
+E : B → Type u_6
+inst✝⁹ : (b : B) → AddCommMonoid (E b)
+inst✝⁸ : (b : B) → Module 𝕜 (E b)
+inst✝⁷ : (b : B) → TopologicalSpace (E b)
+inst✝⁶ : TopologicalSpace (TotalSpace F E)
+inst✝⁵ : FiberBundle F E
+inst✝⁴ : VectorBundle 𝕜 F E
+inst✝³ : ContMDiffVectorBundle 1 F E I
+Z : Type u_7
+inst✝² : NormedAddCommGroup Z
+inst✝¹ : NormedSpace 𝕜 Z
+e : Trivialization F TotalSpace.proj
+inst✝ : MemTrivializationAtlas e
+J : (b : B) → E b →L[𝕜] Z
+s : (b : B) → E b
+x : B
+he : x ∈ e.baseSet
+h0 : s x = 0
+hs : MDiffAt (T% s) x
+hJ : (MDiffAt fun z => (J z.proj) z.snd) ⟨x, 0⟩
+K : B × F → TotalSpace F E := fun z => ⟨z.1, (Trivialization.symmL 𝕜 e z.1) z.2⟩
+H : B × F → Z := fun z => (J z.1) ((Trivialization.symmL 𝕜 e z.1) z.2)
+p : B → F := fun b => (↑e ⟨b, s b⟩).2
+q : B → B × F := fun b => (b, p b)
+L : F →L[𝕜] Z := J x ∘SL Trivialization.symmL 𝕜 e x
+ht : e.target ∈ 𝓝 (x, 0)
+hK : MDiffAt K (x, 0)
+hK0 : K (x, 0) = ⟨x, 0⟩
+hH0 : MDiffAt H (x, 0)
+hp : MDiffAt p x
+hp0 : p x = 0
+hHq : MDiffAt H (x, p x)
+hhoriz : (fun b => H (b, p x)) = fun x => 0
+v : TangentSpace I x
+⊢ 0 v = 0
+CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean:74:70: error: unsolved goals
+𝕜 : Type u_1
+inst✝¹⁷ : NontriviallyNormedField 𝕜
+EB : Type u_2
+inst✝¹⁶ : NormedAddCommGroup EB
+inst✝¹⁵ : NormedSpace 𝕜 EB
+HB : Type u_3
+inst✝¹⁴ : TopologicalSpace HB
+I : ModelWithCorners 𝕜 EB HB
+B : Type u_4
+inst✝¹³ : TopologicalSpace B
+inst✝¹² : ChartedSpace HB B
+F : Type u_5
+inst✝¹¹ : NormedAddCommGroup F
+inst✝¹⁰ : NormedSpace 𝕜 F
+E : B → Type u_6
+inst✝⁹ : (b : B) → AddCommMonoid (E b)
+inst✝⁸ : (b : B) → Module 𝕜 (E b)
+inst✝⁷ : (b : B) → TopologicalSpace (E b)
+inst✝⁶ : TopologicalSpace (TotalSpace F E)
+inst✝⁵ : FiberBundle F E
+inst✝⁴ : VectorBundle 𝕜 F E
+inst✝³ : ContMDiffVectorBundle 1 F E I
+Z : Type u_7
+inst✝² : NormedAddCommGroup Z
+inst✝¹ : NormedSpace 𝕜 Z
+e : Trivialization F TotalSpace.proj
+inst✝ : MemTrivializationAtlas e
+J : (b : B) → E b →L[𝕜] Z
+s : (b : B) → E b
+x : B
+he : x ∈ e.baseSet
+h0 : s x = 0
+hs : MDiffAt (T% s) x
+hJ : (MDiffAt fun z => (J z.proj) z.snd) ⟨x, 0⟩
+K : B × F → TotalSpace F E := fun z => ⟨z.1, (Trivialization.symmL 𝕜 e z.1) z.2⟩
+H : B × F → Z := fun z => (J z.1) ((Trivialization.symmL 𝕜 e z.1) z.2)
+p : B → F := fun b => (↑e ⟨b, s b⟩).2
+q : B → B × F := fun b => (b, p b)
+L : F →L[𝕜] Z := J x ∘SL Trivialization.symmL 𝕜 e x
+ht : e.target ∈ 𝓝 (x, 0)
+hK : MDiffAt K (x, 0)
+hK0 : K (x, 0) = ⟨x, 0⟩
+hH0 : MDiffAt H (x, 0)
+hp : MDiffAt p x
+hp0 : p x = 0
+hHq : MDiffAt H (x, p x)
+hhoriz : (fun b => H (b, p x)) = fun x => 0
+dhoriz : ∀ (v : TangentSpace I x), ((mfderiv% fun b => H (b, p x)) x) v = 0
+v : TangentSpace 𝓘(𝕜, F) (p x)
+⊢ L v = L v
+CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean:79:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((mfderiv% fun b => H (b, p x)) x) ?v
+in the target expression
+  ((mfderiv% fun z => H (z, (x, p x).2)) (x, p x).1) v.1 + ((mfderiv% fun z => H ((x, p x).1, z)) (x, p x).2) v.2 =
+    L v.2
+
+𝕜 : Type u_1
+inst✝¹⁷ : NontriviallyNormedField 𝕜
+EB : Type u_2
+inst✝¹⁶ : NormedAddCommGroup EB
+inst✝¹⁵ : NormedSpace 𝕜 EB
+HB : Type u_3
+inst✝¹⁴ : TopologicalSpace HB
+I : ModelWithCorners 𝕜 EB HB
+B : Type u_4
+inst✝¹³ : TopologicalSpace B
+inst✝¹² : ChartedSpace HB B
+F : Type u_5
+inst✝¹¹ : NormedAddCommGroup F
+inst✝¹⁰ : NormedSpace 𝕜 F
+E : B → Type u_6
+inst✝⁹ : (b : B) → AddCommMonoid (E b)
+inst✝⁸ : (b : B) → Module 𝕜 (E b)
+inst✝⁷ : (b : B) → TopologicalSpace (E b)
+inst✝⁶ : TopologicalSpace (TotalSpace F E)
+inst✝⁵ : FiberBundle F E
+inst✝⁴ : VectorBundle 𝕜 F E
+inst✝³ : ContMDiffVectorBundle 1 F E I
+Z : Type u_7
+inst✝² : NormedAddCommGroup Z
+inst✝¹ : NormedSpace 𝕜 Z
+e : Trivialization F TotalSpace.proj
+inst✝ : MemTrivializationAtlas e
+J : (b : B) → E b →L[𝕜] Z
+s : (b : B) → E b
+x : B
+he : x ∈ e.baseSet
+h0 : s x = 0
+hs : MDiffAt (T% s) x
+hJ : (MDiffAt fun z => (J z.proj) z.snd) ⟨x, 0⟩
+K : B × F → TotalSpace F E := fun z => ⟨z.1, (Trivialization.symmL 𝕜 e z.1) z.2⟩
+H : B × F → Z := fun z => (J z.1) ((Trivialization.symmL 𝕜 e z.1) z.2)
+p : B → F := fun b => (↑e ⟨b, s b⟩).2
+q : B → B × F := fun b => (b, p b)
+L : F →L[𝕜] Z := J x ∘SL Trivialization.symmL 𝕜 e x
+ht : e.target ∈ 𝓝 (x, 0)
+hK : MDiffAt K (x, 0)
+hK0 : K (x, 0) = ⟨x, 0⟩
+hH0 : MDiffAt H (x, 0)
+hp : MDiffAt p x
+hp0 : p x = 0
+hHq : MDiffAt H (x, p x)
+hhoriz : (fun b => H (b, p x)) = fun x => 0
+dhoriz : ∀ (v : TangentSpace I x), ((mfderiv% fun b => H (b, p x)) x) v = 0
+dvert : ∀ (v : TangentSpace 𝓘(𝕜, F) (p x)), ((mfderiv% fun w => H (x, w)) (p x)) v = L v
+v : TangentSpace (I.prod 𝓘(𝕜, F)) (x, p x)
+⊢ ((mfderiv% fun z => H (z, (x, p x).2)) (x, p x).1) v.1 + ((mfderiv% fun z => H ((x, p x).1, z)) (x, p x).2) v.2 =
+    L v.2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v
+  has type
+    TangentSpace (I.prod 𝓘(𝕜, F)) (x, p x)
+  but is expected to have type
+    EB × F
+  in the application
+    v.1
+CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean:95:50: error: unsolved goals
+𝕜 : Type u_1
+inst✝¹⁷ : NontriviallyNormedField 𝕜
+EB : Type u_2
+inst✝¹⁶ : NormedAddCommGroup EB
+inst✝¹⁵ : NormedSpace 𝕜 EB
+HB : Type u_3
+inst✝¹⁴ : TopologicalSpace HB
+I : ModelWithCorners 𝕜 EB HB
+B : Type u_4
+inst✝¹³ : TopologicalSpace B
+inst✝¹² : ChartedSpace HB B
+F : Type u_5
+inst✝¹¹ : NormedAddCommGroup F
+inst✝¹⁰ : NormedSpace 𝕜 F
+E : B → Type u_6
+inst✝⁹ : (b : B) → AddCommMonoid (E b)
+inst✝⁸ : (b : B) → Module 𝕜 (E b)
+inst✝⁷ : (b : B) → TopologicalSpace (E b)
+inst✝⁶ : TopologicalSpace (TotalSpace F E)
+inst✝⁵ : FiberBundle F E
+inst✝⁴ : VectorBundle 𝕜 F E
+inst✝³ : ContMDiffVectorBundle 1 F E I
+Z : Type u_7
+inst✝² : NormedAddCommGroup Z
+inst✝¹ : NormedSpace 𝕜 Z
+e : Trivialization F TotalSpace.proj
+inst✝ : MemTrivializationAtlas e
+J : (b : B) → E b →L[𝕜] Z
+s : (b : B) → E b
+x : B
+he : x ∈ e.baseSet
+h0 : s x = 0
+hs : MDiffAt (T% s) x
+hJ : (MDiffAt fun z => (J z.proj) z.snd) ⟨x, 0⟩
+K : B × F → TotalSpace F E := fun z => ⟨z.1, (Trivialization.symmL 𝕜 e z.1) z.2⟩
+H : B × F → Z := fun z => (J z.1) ((Trivialization.symmL 𝕜 e z.1) z.2)
+p : B → F := fun b => (↑e ⟨b, s b⟩).2
+q : B → B × F := fun b => (b, p b)
+L : F →L[𝕜] Z := J x ∘SL Trivialization.symmL 𝕜 e x
+ht : e.target ∈ 𝓝 (x, 0)
+hK : MDiffAt K (x, 0)
+hK0 : K (x, 0) = ⟨x, 0⟩
+hH0 : MDiffAt H (x, 0)
+hp : MDiffAt p x
+hp0 : p x = 0
+hHq : MDiffAt H (x, p x)
+hhoriz : (fun b => H (b, p x)) = fun x => 0
+dhoriz : ∀ (v : TangentSpace I x), ((mfderiv% fun b => H (b, p x)) x) v = 0
+dvert : ∀ (v : TangentSpace 𝓘(𝕜, F) (p x)), ((mfderiv% fun w => H (x, w)) (p x)) v = L v
+dH : ∀ (v : TangentSpace (I.prod 𝓘(𝕜, F)) (x, p x)), (mfderiv% H (x, p x)) v = L v.2
+hq : MDiffAt q x
+dq : mfderiv% q x = (mfderiv% id x).prod (mfderiv% p x)
+hnear : (fun b => (J b) (s b)) =ᶠ[𝓝 x] H ∘ q
+w : TangentSpace I x
+⊢ L (((mfderiv% id x).prod (mfderiv% p x)) w).2 = (J x) ((Trivialization.symmL 𝕜 e x) ((d% p x) w))
+'CriticalEmbedding.NewBatch10.mvfderiv_bundleMap_apply_at_section_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

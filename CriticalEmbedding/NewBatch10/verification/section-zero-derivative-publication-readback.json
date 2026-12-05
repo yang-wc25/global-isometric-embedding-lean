@@ -1,0 +1,528 @@
+{
+  "status": "published-and-fully-read-back",
+  "at": "2026-12-05 22:48:49 UTC",
+  "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+  "branch_name": "main",
+  "expected_sha": "983d15ea009d299b36681396c7c952d5fdad224f",
+  "force": false,
+  "commit": "b6e73956045684e95eb39f74583c9d17338d6565",
+  "tree": "7e8e8888c29f77e7c5b33c00362b11b6a0ed3496",
+  "parent_count": 1,
+  "head_after_readback": "b6e73956045684e95eb39f74583c9d17338d6565",
+  "selected_files": 33,
+  "full_readbacks": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "bytes": 17582,
+      "git_blob_sha1": "dabbfc76aaaf713ea9ddaaa761db26a61b05ea1c",
+      "sha256": "913894fb43fb0826ac65cd072478bdf8941d11dd2bf7d6e32e64e19e0ac427b7",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "bytes": 25509,
+      "git_blob_sha1": "67aebd1a2994ec3e760899b08a45b5950f4713d7",
+      "sha256": "60bcc79feb0b741233332a1cff8fffe3e5311074f5134f245b679f592a7fd318",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean",
+      "bytes": 4231,
+      "git_blob_sha1": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "sha256": "c1463328581026732f544b4bee7cd1ea7df8cd727477a6965df6a425b718d3ee",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean",
+      "bytes": 2393,
+      "git_blob_sha1": "2f60717ed122fc122f8ee0038968694e21e47a9c",
+      "sha256": "443baf903c2f7c43d9b20740202c6bc722abdc9b1bd52563c42393ec44a79018",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativePlan.md",
+      "bytes": 10798,
+      "git_blob_sha1": "487d1f92b8f7697c17a5d97e9e955a87cd15dd2f",
+      "sha256": "11555fb21d452e2edc9262a30f5ee96aeb30f9a40ab5efe2059bee42c69ac6a5",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativeAudit.md",
+      "bytes": 5086,
+      "git_blob_sha1": "9e3511e1ebe08accf29ec6ab27137f70549d8b0e",
+      "sha256": "9a63a115c222b623031e09184f024ab1094987e79fb833e08cd619ed68877b1d",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SECTION_ZERO_DERIVATIVE_RELEASE.md",
+      "bytes": 5891,
+      "git_blob_sha1": "f090ecf06a7eb01b98edcb2ae3aa7819985df886",
+      "sha256": "3e07439d136638b256bf3da9eee85e5d9f23815ca8e8cee36407c060f036f20e",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_section_zero_derivative.py",
+      "bytes": 7890,
+      "git_blob_sha1": "a46688b33f50a8265b86638e4ee661107a7c4762",
+      "sha256": "0033953e6a4b37be8c41bb1bcf7a8dc5818baf4329a64ace6fad737282bdbd05",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BlockParameterReuse.md",
+      "bytes": 6225,
+      "git_blob_sha1": "7724557f0bf2b5b4947e47e72422e417f8c5a950",
+      "sha256": "fca4b63ccfa70e15b4d650de91efa9de95336b8f9693cd87dfe882b83af1e91a",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-phase1.json",
+      "bytes": 3393,
+      "git_blob_sha1": "86a84f0e1dbb851b09aa30a1adb7134aab2310a4",
+      "sha256": "5b229240d78c788bf00dd3b9afb3db4fb75e0419e36ffb71d8c8a0857f92ec71",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-registration.json",
+      "bytes": 2971,
+      "git_blob_sha1": "5eb841d27c60b3e0d41afddf69d1910257b4e0bd",
+      "sha256": "c9378e6991b3cef899d49158406dae67f325c3e442ec50de39c699c41f71e30b",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-audit.json",
+      "bytes": 15534,
+      "git_blob_sha1": "3b4dca5fe2a7da7aeabe9848870c78a0a94b4a96",
+      "sha256": "d93aa856fd9d5c82c1eb9d920928cb703ba22966433c737627922e5b0ee22123",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-prepublication.json",
+      "bytes": 1472,
+      "git_blob_sha1": "9f488da6c62be8c8ddcf4bc830d69acec73545d2",
+      "sha256": "365c877d1807d24772f5fdaa17c1e04034a9e70a443a347b2e9bd89f7b7cbf4c",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/bundle-product-projections-publication-readback.json",
+      "bytes": 19344,
+      "git_blob_sha1": "6aa7d301627c713942e25bc073849f265cb964f7",
+      "sha256": "b18591e242cb03f8ef22a89ba057ba5136fafc36ff29644de43e43d9db30b160",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/bundle-product-projections-packet-audit.json",
+      "bytes": 13826,
+      "git_blob_sha1": "f409ce09f0a49c9e2fde5e5e7d452079944bd689",
+      "sha256": "4e0e35958c2d0618cfcd2a1dd6edc9e96ac1254d1557f200d8a83002402073a9",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-d2df.json",
+      "bytes": 268369,
+      "git_blob_sha1": "415e99165e3840d8272b06751e55ff251ad8d3a8",
+      "sha256": "2c96887feb6c889ccc9063f50c37e007f3992940918b386a804280187fd997ac",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-7fec.json",
+      "bytes": 271970,
+      "git_blob_sha1": "6c191a58aea241b6d954518a4a2f84b436448e2c",
+      "sha256": "dd5e6ec6fd87b8d861d956469fb189a9ff0b466f6bb3e3d43807f1f9cad82151",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-228d.json",
+      "bytes": 273185,
+      "git_blob_sha1": "58347a40bc793a6aa8b78e24cb7aa7e3d0c7ea67",
+      "sha256": "230bdd55692913863070e1b5f43731612a6319f4bb0b5f0fa362286c224b2c40",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-071b.json",
+      "bytes": 276558,
+      "git_blob_sha1": "5265c6cd030550866927d2448fc26a75197e6463",
+      "sha256": "31e66c3b6ff0ab289cb3e34b5fd4942e62914c0573431919b7dadb4289c552f8",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivative-strict.log",
+      "bytes": 2606,
+      "git_blob_sha1": "b563f1ac82f693e0f4118896b9e968b4e7e8714d",
+      "sha256": "14a17b057485bcda56b76eb1a7ad3adcc983a0421bc158e97e7c5b78339424cf",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivative.lean.txt",
+      "bytes": 4217,
+      "git_blob_sha1": "363810feb7e52de8e306ad486e5157056f5ed650",
+      "sha256": "c8e9d26c075d2ca9b44fc5fde30084eaf174a5b8acd1fea7e107bccce38585ca",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivativeChecks.lean.txt",
+      "bytes": 2393,
+      "git_blob_sha1": "2f60717ed122fc122f8ee0038968694e21e47a9c",
+      "sha256": "443baf903c2f7c43d9b20740202c6bc722abdc9b1bd52563c42393ec44a79018",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/published-dependencies.log",
+      "bytes": 127,
+      "git_blob_sha1": "b4e7d2e0b48612dbb59812ff9b6520e36ad3a8aa",
+      "sha256": "b2051b9778615dcc07628c4a637db083d992a64672a48e42244d1f305f6704c5",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/receipt.json",
+      "bytes": 4468,
+      "git_blob_sha1": "709c482fe173503c1283535387681bf2f86636cd",
+      "sha256": "0e9e71b659b0ca855f7390c323148a8ab516beb156a35446e08224aea373854d",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/runner.py.txt",
+      "bytes": 7890,
+      "git_blob_sha1": "a46688b33f50a8265b86638e4ee661107a7c4762",
+      "sha256": "0033953e6a4b37be8c41bb1bcf7a8dc5818baf4329a64ace6fad737282bdbd05",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivative-strict.log",
+      "bytes": 342,
+      "git_blob_sha1": "5ddda346c685988167c4d1c95d7fc7b24bc1b125",
+      "sha256": "8e60e4cf09a582d70d0359d7d02b5567ac9a05986f1f449af21ac1c6f5d63606",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivative.lean.txt",
+      "bytes": 4231,
+      "git_blob_sha1": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "sha256": "c1463328581026732f544b4bee7cd1ea7df8cd727477a6965df6a425b718d3ee",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivativeChecks-strict.log",
+      "bytes": 1515,
+      "git_blob_sha1": "74395fd44081f18a15581021fe3ea071e0527e22",
+      "sha256": "4a4efa967ff1e1e65e9b3d21ce051e89be926466257a36cc503da3d643909073",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivativeChecks.lean.txt",
+      "bytes": 2393,
+      "git_blob_sha1": "2f60717ed122fc122f8ee0038968694e21e47a9c",
+      "sha256": "443baf903c2f7c43d9b20740202c6bc722abdc9b1bd52563c42393ec44a79018",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/lake-build.log",
+      "bytes": 3763,
+      "git_blob_sha1": "ccf077cd0ba384801182903347c167ea4ceeb8da",
+      "sha256": "76fec281e02e36524b5571f80bbf6a1df0a4b6a404b368585632d0e5d1ef1c6b",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/published-dependencies.log",
+      "bytes": 127,
+      "git_blob_sha1": "b4e7d2e0b48612dbb59812ff9b6520e36ad3a8aa",
+      "sha256": "b2051b9778615dcc07628c4a637db083d992a64672a48e42244d1f305f6704c5",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/receipt.json",
+      "bytes": 5628,
+      "git_blob_sha1": "0800f5c367fce3ed6b270a9cb942ef73faf25a85",
+      "sha256": "ec7b2befcf217c25542a9bac2662a8d474d2fd80a6b1b1cf8d6763ca47ce3201",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/runner.py.txt",
+      "bytes": 7890,
+      "git_blob_sha1": "a46688b33f50a8265b86638e4ee661107a7c4762",
+      "sha256": "0033953e6a4b37be8c41bb1bcf7a8dc5818baf4329a64ace6fad737282bdbd05",
+      "full_utf8_equal": true
+    }
+  ],
+  "complete_tree_delta": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "before": "171317e7f5b4c978fc3aa122ef1705313ce514d5",
+      "after": "dabbfc76aaaf713ea9ddaaa761db26a61b05ea1c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "before": "517a3548f8834994706166e71a42eba9fa90acc1",
+      "after": "67aebd1a2994ec3e760899b08a45b5950f4713d7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BlockParameterReuse.md",
+      "before": null,
+      "after": "7724557f0bf2b5b4947e47e72422e417f8c5a950"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SECTION_ZERO_DERIVATIVE_RELEASE.md",
+      "before": null,
+      "after": "f090ecf06a7eb01b98edcb2ae3aa7819985df886"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean",
+      "before": null,
+      "after": "7fb2a520115f6e639464caeda1707d614b0155ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativeAudit.md",
+      "before": null,
+      "after": "9e3511e1ebe08accf29ec6ab27137f70549d8b0e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean",
+      "before": null,
+      "after": "2f60717ed122fc122f8ee0038968694e21e47a9c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativePlan.md",
+      "before": null,
+      "after": "487d1f92b8f7697c17a5d97e9e955a87cd15dd2f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/bundle-product-projections-packet-audit.json",
+      "before": null,
+      "after": "f409ce09f0a49c9e2fde5e5e7d452079944bd689"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/bundle-product-projections-publication-readback.json",
+      "before": null,
+      "after": "6aa7d301627c713942e25bc073849f265cb964f7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-071b.json",
+      "before": null,
+      "after": "5265c6cd030550866927d2448fc26a75197e6463"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-228d.json",
+      "before": null,
+      "after": "58347a40bc793a6aa8b78e24cb7aa7e3d0c7ea67"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-7fec.json",
+      "before": null,
+      "after": "6c191a58aea241b6d954518a4a2f84b436448e2c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-d2df.json",
+      "before": null,
+      "after": "415e99165e3840d8272b06751e55ff251ad8d3a8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivative-strict.log",
+      "before": null,
+      "after": "b563f1ac82f693e0f4118896b9e968b4e7e8714d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivative.lean.txt",
+      "before": null,
+      "after": "363810feb7e52de8e306ad486e5157056f5ed650"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivativeChecks.lean.txt",
+      "before": null,
+      "after": "2f60717ed122fc122f8ee0038968694e21e47a9c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/published-dependencies.log",
+      "before": null,
+      "after": "b4e7d2e0b48612dbb59812ff9b6520e36ad3a8aa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/receipt.json",
+      "before": null,
+      "after": "709c482fe173503c1283535387681bf2f86636cd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/runner.py.txt",
+      "before": null,
+      "after": "a46688b33f50a8265b86638e4ee661107a7c4762"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivative-strict.log",
+      "before": null,
+      "after": "5ddda346c685988167c4d1c95d7fc7b24bc1b125"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivative.lean.txt",
+      "before": null,
+      "after": "7fb2a520115f6e639464caeda1707d614b0155ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivativeChecks-strict.log",
+      "before": null,
+      "after": "74395fd44081f18a15581021fe3ea071e0527e22"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivativeChecks.lean.txt",
+      "before": null,
+      "after": "2f60717ed122fc122f8ee0038968694e21e47a9c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/lake-build.log",
+      "before": null,
+      "after": "ccf077cd0ba384801182903347c167ea4ceeb8da"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/published-dependencies.log",
+      "before": null,
+      "after": "b4e7d2e0b48612dbb59812ff9b6520e36ad3a8aa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/receipt.json",
+      "before": null,
+      "after": "0800f5c367fce3ed6b270a9cb942ef73faf25a85"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/runner.py.txt",
+      "before": null,
+      "after": "a46688b33f50a8265b86638e4ee661107a7c4762"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-audit.json",
+      "before": null,
+      "after": "3b4dca5fe2a7da7aeabe9848870c78a0a94b4a96"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-phase1.json",
+      "before": null,
+      "after": "86a84f0e1dbb851b09aa30a1adb7134aab2310a4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-prepublication.json",
+      "before": null,
+      "after": "9f488da6c62be8c8ddcf4bc830d69acec73545d2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-registration.json",
+      "before": null,
+      "after": "5eb841d27c60b3e0d41afddf69d1910257b4e0bd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_section_zero_derivative.py",
+      "before": null,
+      "after": "a46688b33f50a8265b86638e4ee661107a7c4762"
+    }
+  ],
+  "no_external_changes": true,
+  "no_deletions": true,
+  "parent_blob_count": 8716,
+  "child_blob_count": 8747,
+  "publication_packet": {
+    "packet": "publication-section-zero.json",
+    "expected_sha": "983d15ea009d299b36681396c7c952d5fdad224f",
+    "base_tree_sha": "49a4d142679a178f47f173bec2d2b6aac14937d3",
+    "bytes": 1388262,
+    "codepoints": 1385616,
+    "sha256": "422e57bb15238d588aae44e5b7f53c6a90162a28ad45e48084297e35ae591a93",
+    "file_count": 33,
+    "content_bytes": 1279817
+  },
+  "packet_before_metadata_only_rebase": {
+    "packet": "publication-section-zero-071b.json",
+    "expected_sha": "071b5eebdc848d8769767dbff458191d3d1efea5",
+    "base_tree_sha": "4d7414270f665c31b533274af6941f3b4f4b4787",
+    "bytes": 1388262,
+    "codepoints": 1385616,
+    "sha256": "f57b59ecb5a03b4ed2ee42373e96e5004b36ee6b9ecab37e7551200035be1d49",
+    "file_count": 33,
+    "content_bytes": 1279817
+  },
+  "metadata_only_rebase_payload_unchanged": true,
+  "rebase_parent_delta": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "before": "2ac0d1e8def4318e54873a398512e6f931f2146b",
+      "after": "9d4a59c710224cea276e5e233cfd77cf01919489"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "before": "cd3e0d61be6bd3d643284414984dc34dbccf98ef",
+      "after": "7e6c0b4e00e7a5e5d9840cf519c0dc65d30d68fc"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_FOURIER_HANDOFF.md",
+      "before": null,
+      "after": "2086e97ba94952e0f75eedee31190abdc1385cec"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "before": null,
+      "after": "b1cc3a18ef808f08d79e404d2704a1f8ef6ffa4a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_MANIFEST.json",
+      "before": null,
+      "after": "5a0aa5e31ac4fc1300eb0e0063719ac8a9b55437"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_VERIFICATION.json",
+      "before": null,
+      "after": "2b6d0638f6b92ac6b3ef32c3b5a3ab2f7db5b306"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "before": null,
+      "after": "8679dd1a3b00b03e9bd26b6b0d0086a0fd5f6626"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_REUSE_HANDOFF.md",
+      "before": null,
+      "after": "ce2dd5320d68c02be9a5e2d4f312eed202807878"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/toeplitz-handoff-coordination.json",
+      "before": null,
+      "after": "2550c5a59d21976d6a655320fe0eca6cde94e290"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_TOEPLITZ_HANDOFF.json",
+      "before": null,
+      "after": "e90afacd404455b78698c8dd26cf560c089170c8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "before": "53d7c0798b86f51d372749275fa502130c8b32d2",
+      "after": "341e9e8911ec2aedc02e20a06ee5c2317452d957"
+    }
+  ],
+  "source_sync_receipt": "verification/main-source-sync-983d.json",
+  "independent_packet_audit": {
+    "path": "/workspace/scratch/b4ae3891f810/independent-section-zero-publication-audit.json",
+    "git_blob": "3b371dc82351052b095061cec84a8cc5cc674b7a",
+    "sha256": "eb542e6f86f43dad6b8aaafab4680defc8dba1f2c6cced3830e6b9560e3186a4"
+  },
+  "cas_attempts": [
+    {
+      "expected_sha": "983d15ea009d299b36681396c7c952d5fdad224f",
+      "sha": "b6e73956045684e95eb39f74583c9d17338d6565",
+      "force": false,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      }
+    }
+  ],
+  "claim": 7446739119,
+  "new_public_theorems": 1,
+  "new_public_definitions": 0,
+  "published_distinct_names": 94,
+  "public_theorems_including_four_named_checks": 77,
+  "public_definitions": 17,
+  "prior_i1_joint_scope": 91,
+  "full_theorem_one": "open"
+}

@@ -1,0 +1,26 @@
+# Ambient derivative of a section at a zero
+
+Round 2 verified `CriticalEmbedding.NewBatch10.mvfderiv_bundleMap_apply_at_section_zero`. Let $s$ be a section differentiable at $x$, where $s(x)=0$. Let $J_b:E_b\to Z$ be a continuous linear map on each actual fiber. Assume the total-space evaluation $z\mapsto J_{z.1}(z.2)$ is differentiable at the single point $(x,0)$. In any given atlas chart $e$ over $x$, let $p(b)$ denote the fiber coordinate of $s(b)$. The theorem gives the equality of continuous linear maps $D(Js)_x=J_x\circ e_x^{-1}\circ Dp_x$ from $T_xB$ to $Z$. Together with T14, this identifies the ambient derivative with the image under $J_x$ of the intrinsic derivative at a zero. [Producer](SectionZeroNaturality.lean) · [Published T14](SectionZeroDerivative.lean)
+
+## Hypotheses and proof
+
+The complete native type occupies lines 2–16 of the observer log. Its 18 instance binders include the scalar and model-space structures, the charted base data, the bundle and its $C^1$ structure, the normed target $Z$ and membership of $e$ in the atlas. The model with corners $I$ itself is an ordinary implicit parameter. The actual fibers need an additive commutative monoid, a scalar module and a topology. The differentiability hypotheses concern the section into its actual total space and evaluation at the zero in that space. They apply on a base with corners and require neither a connection nor a differentiable family in an operator norm. [Full native type and axiom report](verification/section-zero-naturality-2026-12-05/round-2/SectionZeroNaturalityChecks-strict.log)
+
+In the chosen chart, set $K(b,w)=(b,e_b^{-1}w)$ and $H(b,w)=J_b(e_b^{-1}w)$. Both are defined globally. Agreement with the inverse chart on its open target makes $K$ differentiable at $(x,0)$, so the evaluation hypothesis gives joint differentiability of $H$ there. The identity $H(b,0)=0$ gives horizontal derivative zero. The vertical derivative is the linear map $w\mapsto J_xe_x^{-1}w$. The map of section coordinates $b\mapsto(b,p(b))$ passes through $(x,0)$, and composition with $H$ agrees locally with $b\mapsto J_b(s(b))$. Applying the chain rule to that germ proves the displayed equality. [Registered proof and hypotheses](SectionZeroNaturalityPlan.md)
+
+The sole anonymous consumer adds injectivity of $J_x$. Since $e_x^{-1}$ is a fiber isomorphism, the ambient derivative is injective exactly when the chart derivative is injective. The observer uses the same $J$, $s$, $e$ and $x$ on both sides. Reference retains the construction of transverse normal sections and the uniform tubular and intersection arguments. The prescribed-metric Theorem 1 remains open. [Consumer](SectionZeroNaturalityChecks.lean) · [Reference obligations](../Reference/LEAF_OBLIGATIONS.md)
+
+## Commands and evidence
+
+| Gate | Round 1 | Round 2 |
+| --- | --- | --- |
+| Lake build of the Mathlib prerequisite | Exit 0, 2504 jobs | Exit 0, 2504 jobs |
+| Strict producer elaboration | Exit 1, four diagnostics | Exit 0, no warnings |
+| Strict observer elaboration | Did not run | Exit 0, no warnings |
+| Lake build of the observer and public root | Did not run | Exit 0, 2610 jobs, seven warning lines |
+
+The first producer failed at lines 71, 74, 79 and 95. Its axiom output from error recovery included `sorryAx`. Round 2 closed the horizontal and vertical applications by reflexivity, combined their equalities explicitly under addition in the product differential, and reduced the final product projection by reflexivity. These four proof edits reconstruct the entire successful producer from its Round 1 snapshot. Both direct strict runs in Round 2 printed exactly `propext`, `Classical.choice` and `Quot.sound`. They used `-j 1 -DwarningAsError=true`. The prerequisite log has zero warnings. The final Lake job count comes from the existing shared build cache. [Round 1 diagnostics](verification/section-zero-naturality-2026-12-05/round-1/SectionZeroNaturality-strict.log) · [Round 2 receipt](verification/section-zero-naturality-2026-12-05/round-2/receipt.json) · [Final Lake log](verification/section-zero-naturality-2026-12-05/round-2/lake-build.log)
+
+Round 2 held the shared compiler lock for its commands from 22:59:57.809001 UTC, and its receipt finalized at 23:00:32.900964 UTC on 5 December 2026. The independent audit compared all 14 files in the two round directories, including six command logs, two receipts, four candidate snapshots and two runner snapshots. It recomputed the seven source and control hashes, three verification-file hashes and the separately pinned Mathlib entry for each round. The five published project and control inputs matched the immutable Git blobs at registration commit `6c92a8c6bca8fa898948870f2af19b1ed4dad5ed`. The registered plan retains its entire 13351-byte prefix and the public header appears verbatim in the verified producer. [Machine-readable audit, native type and four proof edits](verification/section-zero-naturality-audit.json)
+
+At this prepublication checkpoint B10 has 94 published declarations. Publication of this one theorem would bring the total to 95, comprising 78 theorems, including four named checks, and 17 definitions. The historical I1 joint-import receipt covers 91 declarations.

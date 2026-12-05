@@ -1,0 +1,618 @@
+{
+  "status": "verified-awaiting-main-CAS",
+  "at": "2026-12-05T23:05:41.707911+00:00",
+  "head": "68ef0ec26210aa910fc44cb3f0dc6615144e8c1d",
+  "tree": "d5fbafbd0ed4ae67fbd703468c55b9c0ada4f4a1",
+  "comments_reviewed": 478,
+  "last_comment_reviewed": 7447244013,
+  "foreign_delta_since_registration": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "old": "9d4a59c710224cea276e5e233cfd77cf01919489",
+      "new": "68cf1c7fa47a622f022e81558044ffbb270dfb82"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CORRECTION_HANDOFF_MANIFEST.json",
+      "old": null,
+      "new": "669dfd4108501ab52b6bcb5a57f06a0baf393e33"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CORRECTION_HANDOFF_VERIFICATION.json",
+      "old": null,
+      "new": "fb0f50406368bffd60ef1a1040f62e92ff34080a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CUBATURE_NATIVE_REUSE_VERIFICATION.json",
+      "old": null,
+      "new": "65333f574b85247dd1621a2d705b15c1f6707fa5"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "old": "7e6c0b4e00e7a5e5d9840cf519c0dc65d30d68fc",
+      "new": "6e03027bb61c0a027ed64c183c494ad2922723ad"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/INTEGER_CARRIER_PHASE_AVERAGE_AUDIT.md",
+      "old": null,
+      "new": "992c534500bd2c6bd1f9061c3692299e76dc2798"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/INTEGER_CARRIER_PHASE_HANDOFF_REVIEW.md",
+      "old": null,
+      "new": "27e611a779e77c3c08b9370200de5f232506adcf"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/controller-tool-output.txt",
+      "old": null,
+      "new": "4f722921893da1d08477dffdda7751e25dce3b37"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/preflight-failure.json",
+      "old": null,
+      "new": "cfe5e1506a4647c14cee2d32f8b85f95aa49dc0e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/probe.lean.txt",
+      "old": null,
+      "new": "631ba67d2635be4a3101ac647f0ec57b23e0890d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/runner.py.txt",
+      "old": null,
+      "new": "32b36f6eb0a247ca1c18272e86bc02c88384ab64"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/build.log",
+      "old": null,
+      "new": "6c6646555aeb0c8a9b0cab52fc0648dad1c15297"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/probe.lean.txt",
+      "old": null,
+      "new": "631ba67d2635be4a3101ac647f0ec57b23e0890d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/receipt.json",
+      "old": null,
+      "new": "f66124a75b517213626900472a1775336468cb81"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/runner.py.txt",
+      "old": null,
+      "new": "c6ba78dc86448937f62e26e539f0abdfd9f5cf68"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/probe.lean.txt",
+      "old": null,
+      "new": "631ba67d2635be4a3101ac647f0ec57b23e0890d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/query.log",
+      "old": null,
+      "new": "cd62742b677ad92a2a715671c49f43b48616e204"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/receipt.json",
+      "old": null,
+      "new": "79ade2b614bc5ed408409ec2630c337e923aac9e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/runner.py.txt",
+      "old": null,
+      "new": "c6ba78dc86448937f62e26e539f0abdfd9f5cf68"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/probe.lean.txt",
+      "old": null,
+      "new": "c876b3a0de52589fda6aee8adecf76fb9878d3ae"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/query.log",
+      "old": null,
+      "new": "af25b283fab572b17245ebf2e498536990c92d83"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/receipt.json",
+      "old": null,
+      "new": "000a76e4cd0e31d1c7af89704684b97e38ebba30"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/runner.py.txt",
+      "old": null,
+      "new": "c6ba78dc86448937f62e26e539f0abdfd9f5cf68"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/fixed-energy-handoff-coordination.json",
+      "old": null,
+      "new": "65414b1b3223b97f416939c2f35339f82efc649a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/NORMALIZED_CUBATURE_CONDITIONING_AUDIT.md",
+      "old": null,
+      "new": "973e7454c2dbddb2c1d99099d012d7143dc4502a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/NORMALIZED_CUBATURE_HANDOFF_AUDIT.md",
+      "old": null,
+      "new": "00644fd25523c0f6329ee4ea7e998df8a94067bb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/NORMALIZED_CUBATURE_REUSE_HANDOFF.md",
+      "old": null,
+      "new": "d2c6d2ecdc150efac1371b0ba0be4104979baba2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_FIXED_ENERGY_HANDOFF.json",
+      "old": null,
+      "new": "d2c85d9ccf0c5df6b90a0492c661964c77334fd4"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "old": "341e9e8911ec2aedc02e20a06ee5c2317452d957",
+      "new": "b8d9b3808106f5500698822f465ee7ef786f9b17"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "old": "b6089307af59ce3cbf34e5d36d1518ce2169252a",
+      "new": "a6dd2cec516d43a4521d424b268ce125a87034d8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "old": "6defd9ceba67a025e38f63e92c1d565ec8850c67",
+      "new": "25a6630d41142d99e83967c5afd9d7bdff3ae0f6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-moving-schur-01/canonical-axioms.log",
+      "old": null,
+      "new": "554ca63e2c38c4cd83f8cc2e85570d9c41398c6d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-moving-schur-01/default.log",
+      "old": null,
+      "new": "edf47cd0eb65184b406252158a766c3a3bf512be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-moving-schur-01/moving-schur.log",
+      "old": null,
+      "new": "13ba4de2e1ed64148ebd30e22ecce43b45bbc64d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-moving-schur-01/receipt.json",
+      "old": null,
+      "new": "68f02419d6e8827da502a97b6fcb8fca1622f218"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/publication-6c92a8c6.json",
+      "old": null,
+      "new": "38cb59c7bf5d3baefefc37417a5f785eb4f650be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/All.lean",
+      "old": null,
+      "new": "a47f9ea1cf8e456607e9450cec2dfbf2dd1d41f0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Audit.md",
+      "old": null,
+      "new": "e69278b15e462caa73394e7dc57a562716c84bde"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/BUILD.md",
+      "old": null,
+      "new": "c395ab79875228fe2d798e6119a9622b30b1b641"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/CLAIM.md",
+      "old": null,
+      "new": "0a8969e4ea6843263d5cd73a3f0219965a86d3b0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Checks.lean",
+      "old": null,
+      "new": "a19731d6795587b90ebcbf58edc13bd0eb7a5ec9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/DAG.md",
+      "old": null,
+      "new": "be1c8f0a1003b51ca475f3c422ed4b5fbe6a0c7b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Exports.json",
+      "old": null,
+      "new": "346cf12498d9baf186a8f1c73c95ac3330e6e0d1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/Queries.lean",
+      "old": null,
+      "new": "de67cabcf40483434d5b2a9e68711282f709716b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/author-01/Query-input.lean.txt",
+      "old": null,
+      "new": "de67cabcf40483434d5b2a9e68711282f709716b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/author-01/Query.log",
+      "old": null,
+      "new": "a97e3e06a887562676c27c771b4d0ce4f1ec08f9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/author-01/Source-input.lean.txt",
+      "old": null,
+      "new": "bff9fc7e556cd813e5d49913442c70f8398b6e60"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/author-01/Source.log",
+      "old": null,
+      "new": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/author-01/receipt.json",
+      "old": null,
+      "new": "96a6541f6127d94f11f7a62d949f1fade443974c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/canonical-format-review.json",
+      "old": null,
+      "new": "789cd3a7adf3512cd95916d0c2a0ffe6fb9659dc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/dependency-intake.json",
+      "old": null,
+      "new": "87392d97f2eef54fc22f12e67922fa363f4f69d8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/independent/Audit.lean",
+      "old": null,
+      "new": "9528bf44b278975b5612af92ef301b14df596f29"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/independent/Audit.log",
+      "old": null,
+      "new": "f80219960b8b2a3b99f128814d8c0091c4ef4f53"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/independent/Transport.log",
+      "old": null,
+      "new": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/independent/graph.json",
+      "old": null,
+      "new": "13dc822078ede87efd12cdb89776a140581c9f27"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/independent/receipt.json",
+      "old": null,
+      "new": "cd0a9567cbb18b1526707dc9c2d326d8b1c7f03f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/phase1.json",
+      "old": null,
+      "new": "1e7ca8f3502ea656c1411b5c192a6b8ddc9c80f5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/postbuild.json",
+      "old": null,
+      "new": "9e31d31d9dc1e73ad6da7900f3c879dfcf978703"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/REUSE.md",
+      "old": null,
+      "new": "b0456b786b31ca151d6378d2bd02703186c17b82"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Transport.lean",
+      "old": null,
+      "new": "bff9fc7e556cd813e5d49913442c70f8398b6e60"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "old": "23d456d5da9795f3f0e43063b7e0944d4188047a",
+      "new": "442141a4266fbd51f874ecc88d3a1b39d50d8847"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "old": "bcde8ccae81ad57408c05e92fd1a8524790ecba3",
+      "new": "44ca96774a5818a11425fcd8a9126fa272df88ad"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "old": "d44c4c9aea6f454009b25835fb49ccaff1cf8767",
+      "new": "bf61e4cbf3e5c69f6fd111d9f6fe8cedb6afefc0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-0b0.json",
+      "old": null,
+      "new": "f303110c6ada3bf8adcbe4bbade89c35b2158968"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-6c9.json",
+      "old": null,
+      "new": "078d757b17ef31195d754b96d572e2bbc4b77804"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-audit.json",
+      "old": null,
+      "new": "47afafceb69945ada8981f46fa7ef4bdc2e5e21e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/lake.log",
+      "old": null,
+      "new": "00c8d1159702ee177c4510d571cedd0e61fe0060"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/receipts.json",
+      "old": null,
+      "new": "daf2349c76258a209f368c7e04da6176f7bb445c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/runner.py",
+      "old": null,
+      "new": "77e1316a5dbf3aaf9cf925a6469982e950c43002"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/source-snapshots.json",
+      "old": null,
+      "new": "4818d56501a832772da4b99ddfebac8041bf223a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/CompactChartBuffer.lean.txt",
+      "old": null,
+      "new": "344eea765b90351f1d6e530955af9a8d0ed05dc0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/LiftedPhysicalMetricBudget.lean.txt",
+      "old": null,
+      "new": "f50a403f8a12ae791219b19654a7dc1d9ada02df"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/PhysicalChartExtension.lean.txt",
+      "old": null,
+      "new": "34e249d872a47ac25243514b5ed7e613bb2d37e8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/PhysicalChartExtensionChecks.lean.txt",
+      "old": null,
+      "new": "ee1331b77a903b8dd40e778ca406c2014048be44"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/PhysicalChartSupport.lean.txt",
+      "old": null,
+      "new": "2b5b7a5fc51de28cd8ad1281745b97f8cc84ccb6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/lake.log",
+      "old": null,
+      "new": "b07746ac48c55bfafb52da1e3bd77065557d926e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/receipts.json",
+      "old": null,
+      "new": "c9fd6ad2d8eec8b06fa1c7f8d5b613dcc905c31e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/runner.py",
+      "old": null,
+      "new": "77e1316a5dbf3aaf9cf925a6469982e950c43002"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/source-snapshots.json",
+      "old": null,
+      "new": "926ffa733db45ccee76f7d3fc1c0942e3c1aaaba"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/sources/CompactChartBuffer.lean.txt",
+      "old": null,
+      "new": "344eea765b90351f1d6e530955af9a8d0ed05dc0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/sources/LiftedPhysicalMetricBudget.lean.txt",
+      "old": null,
+      "new": "f50a403f8a12ae791219b19654a7dc1d9ada02df"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/sources/PhysicalChartExtension.lean.txt",
+      "old": null,
+      "new": "34e249d872a47ac25243514b5ed7e613bb2d37e8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/sources/PhysicalChartExtensionChecks.lean.txt",
+      "old": null,
+      "new": "3b508b7f16d7662309df29e0aead0ecc30535b99"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/sources/PhysicalChartSupport.lean.txt",
+      "old": null,
+      "new": "2b5b7a5fc51de28cd8ad1281745b97f8cc84ccb6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/strict-CompactChartBuffer.log",
+      "old": null,
+      "new": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/strict-LiftedPhysicalMetricBudget.log",
+      "old": null,
+      "new": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/strict-PhysicalChartExtension.log",
+      "old": null,
+      "new": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/strict-PhysicalChartExtensionChecks.log",
+      "old": null,
+      "new": "e3083087c5560a6a04d4fa806210097cec1fbd3d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/strict-PhysicalChartSupport.log",
+      "old": null,
+      "new": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-lift-source-scan.json",
+      "old": null,
+      "new": "cce5c781944ed607c1455fce39e38a56795a1114"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-tensor-phase1.json",
+      "old": null,
+      "new": "2bf62e5783418c1859237030544c08200e300708"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-tensor-registration.json",
+      "old": null,
+      "new": "6123d2d44a1f27af548d522b367f6e9706fb08e9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-fourteenth-audit.json",
+      "old": null,
+      "new": "fa7dba7259c230e3f335776903541a2da2369f0d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-fourteenth-last-sync.json",
+      "old": null,
+      "new": "7f0ada746c9b017e3041c9343a230c3a649261fd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-fourteenth-preflight.json",
+      "old": null,
+      "new": "6c1141242ca3f7cf7c36e012f8e9687c45e2f851"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-readback-thirteenth.json",
+      "old": null,
+      "new": "4866bb25338528a91faff2592bbd4b1592e68e52"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/CompactChartBuffer.lean",
+      "old": null,
+      "new": "344eea765b90351f1d6e530955af9a8d0ed05dc0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/LiftedPhysicalMetricBudget.lean",
+      "old": null,
+      "new": "f50a403f8a12ae791219b19654a7dc1d9ada02df"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean",
+      "old": null,
+      "new": "34e249d872a47ac25243514b5ed7e613bb2d37e8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtensionChecks.lean",
+      "old": null,
+      "new": "3b508b7f16d7662309df29e0aead0ecc30535b99"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean",
+      "old": null,
+      "new": "2b5b7a5fc51de28cd8ad1281745b97f8cc84ccb6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/PHYSICAL_LIFT_AUDIT.md",
+      "old": null,
+      "new": "674f8de652eca9907e01b2dfbff45797bacd0e8f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/PHYSICAL_TENSOR_PLAN.md",
+      "old": null,
+      "new": "33b0c908d3ce897425c808f485650a8dd1a6e413"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "old": "b59cc4d01ef48fb009b62f8d9964a56743fbdcc5",
+      "new": "28a818bfb7e5f1953338b32e9c595ceb0d4c7f8a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/PHYSICAL_LIFT_BUILD_REPORT.md",
+      "old": null,
+      "new": "eb7d95aeb5a4fcf75c6af98401d5eaa325048fb4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_physical_lift.py",
+      "old": null,
+      "new": "d573a59dd62cf0d2bddf941997ecc5f2b2432a4c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/verify_physical_lift.py",
+      "old": null,
+      "new": "77e1316a5dbf3aaf9cf925a6469982e950c43002"
+    }
+  ],
+  "published_foreign_sources": 1952,
+  "latest_source_sync_receipt": "verification/main-source-sync-68ef.json",
+  "source_sync_receipts": [
+    "verification/main-source-sync-983d.json",
+    "verification/main-source-sync-6c92.json",
+    "verification/main-source-sync-68ef.json"
+  ],
+  "existing_lean_own_control_pin_conflicts": [],
+  "full_recursive_tree_truncated": false,
+  "verified_round2_receipt": {
+    "bytes": 5728,
+    "git_blob_sha1": "4bb986b6d557940f9cd2d67a9bd102f982a93131",
+    "sha256": "4725cfa0f59c1f245ca6f2766d2eb024ca1725cc4b5fa811d2fd7cea73476237"
+  },
+  "independent_math_and_build_audit": {
+    "bytes": 16313,
+    "git_blob_sha1": "94be7bbab261c6275e75c15dbd2b0457ae427558",
+    "sha256": "9f0a90aebef23094c7d9f782d9e5ca51966858e03665299331b35c546078cf3b"
+  },
+  "frozen_groups_unchanged": {
+    "input_hashes": true,
+    "verification_implementation_hashes": true,
+    "pinned_external_entry": true
+  },
+  "actual_gate_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "actual_lake_job_counts": [
+    2504,
+    2610
+  ],
+  "native_standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "native_typeclass_binders": 18,
+  "native_type_lines": 15,
+  "anonymous_consumers": 1,
+  "retained_round1_exits": [
+    0,
+    1
+  ],
+  "retained_round1_unrun_gates": [
+    "strict observer",
+    "final Lake"
+  ],
+  "published_count_before_CAS": 94,
+  "prospective_count_after_CAS": 95,
+  "prospective_theorems_including_four_named_checks": 78,
+  "definitions": 17,
+  "historical_I1_joint_scope": 91,
+  "prior_T14_full_readback": {
+    "bytes": 21630,
+    "git_blob_sha1": "f6f5d97897b695c8ad2e4aef587cf51882a17d4f",
+    "sha256": "29c7dd58da83f26aceb002822f6fab81adb6500cf93a7cbe08a518b94819e112"
+  },
+  "prior_T14_packet_audit": {
+    "bytes": 14283,
+    "git_blob_sha1": "3b371dc82351052b095061cec84a8cc5cc674b7a",
+    "sha256": "eb542e6f86f43dad6b8aaafab4680defc8dba1f2c6cced3830e6b9560e3186a4"
+  },
+  "read_only_normal_application_handoff": {
+    "bytes": 5913,
+    "git_blob_sha1": "60951e3379f30c62fc440125f2ede2baa28a582a",
+    "sha256": "3be0d5038dc893c3a9dd1ce453144c7335ec70f99a665c39b79b474ea84ac07c"
+  },
+  "next_candidate": "Read-only idea to expose the already-proved private T8 normal-total-inclusion theorem; no source change, plan or claim.",
+  "active_compiler": null,
+  "theorem_one": "open"
+}

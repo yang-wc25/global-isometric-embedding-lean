@@ -1,0 +1,2 @@
+COMMAND: ['lake', 'build', 'Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable']
+Build completed successfully (2504 jobs).

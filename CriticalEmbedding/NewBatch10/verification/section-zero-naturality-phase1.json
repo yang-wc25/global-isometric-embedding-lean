@@ -1,0 +1,120 @@
+{
+  "stage": "registered-before-source",
+  "at": "2026-12-05T22:52:58.803962+00:00",
+  "head": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+  "tree": "aed7c57a382b6dd0514f68c977fd210dcef9e575",
+  "comment_count_root": 469,
+  "last_comment_reviewed": 7447087529,
+  "comment_count_workers": 467,
+  "plan": {
+    "bytes": 13351,
+    "sha256": "a9ac9c6d485bbedf6b661c13bd83d1d7979e8acd573da05ea566eb41103490ab",
+    "git_blob_sha1": "6951388d89efc3181a9b1a7edd6c0efeaa52e5fe"
+  },
+  "blueprint": {
+    "bytes": 18467,
+    "sha256": "7a83c4d51dfa9b0662794ca871e1faee0ea784d6ee76f11f07bebad98fca932e",
+    "git_blob_sha1": "915f78937f67dca13524375ecdfef51659947eda"
+  },
+  "absent_source_paths": [
+    "CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean",
+    "CriticalEmbedding/NewBatch10/SectionZeroNaturalityChecks.lean"
+  ],
+  "root_AGENTS_present": false,
+  "claims_paths": [],
+  "external_published_source_sync": {
+    "receipt": "verification/main-source-sync-6c92.json",
+    "exact_count": 1929,
+    "delta_since_own_b6e7": 113,
+    "existing_lean_or_own_or_pin_changes": []
+  },
+  "dependencies": {
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "COORDINATION.md": {
+      "bytes": 2276,
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+      "git_blob_sha1": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e"
+    },
+    "DEPENDENCY_GRAPH.md": {
+      "bytes": 3843,
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+      "git_blob_sha1": "8c5fde763d56c64c73da8037e3c01cedf086f70a"
+    },
+    ".lake/packages/mathlib/Mathlib/Geometry/Manifold/VectorBundle/MDifferentiable.lean": {
+      "bytes": 36249,
+      "sha256": "df11d51c9f68d2cc8cdd94362029b4837ee080adc03a9e17dd339d4008b7aa5a",
+      "git_blob_sha1": "6ebd345b1c7c178610256fda863ec6448dead6cf"
+    },
+    ".lake/packages/mathlib/Mathlib/Geometry/Manifold/VectorBundle/Basic.lean": {
+      "bytes": 34649,
+      "sha256": "0c9db8bde7e36e44d3e0964dca6d77001b294a7053728ed155af61f5a537f0af",
+      "git_blob_sha1": "d92d5ddd8741ccf5cf789d38c5c70db93b435092"
+    },
+    ".lake/packages/mathlib/Mathlib/Geometry/Manifold/MFDeriv/SpecificFunctions.lean": {
+      "bytes": 54799,
+      "sha256": "9318dd4e94e9f996ac1783c7a609bdb4744a7a6a730b2b641ff0eddddfe6dd68",
+      "git_blob_sha1": "eafe5bb6f435f30564af4d5e8818712b77e123fc"
+    },
+    ".lake/packages/mathlib/Mathlib/Geometry/Manifold/MFDeriv/Basic.lean": {
+      "bytes": 62513,
+      "sha256": "bf58fc2f5eb981c0a4a927efd495000199934ae27c36c0525808487e5f7c60ba",
+      "git_blob_sha1": "8a285ae0e6cc144af2d92d93b49fc88e9d094fea"
+    },
+    ".lake/packages/mathlib/Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean": {
+      "bytes": 46097,
+      "sha256": "856146e6f387754f8d7d9d3a169bc687987efd48da226a3ce759243d11818e15",
+      "git_blob_sha1": "b1ec1dd904929e996fe376f7ebbfcdab40246e57"
+    },
+    ".lake/packages/mathlib/Mathlib/Topology/VectorBundle/Basic.lean": {
+      "bytes": 45356,
+      "sha256": "46d087d777ebeb41ba6a240f69d82a583bd220500044045880f05047685fc218",
+      "git_blob_sha1": "1d7abae47792f25c6c5902929043d0e78a8d9b14"
+    }
+  },
+  "new_public_theorems": 1,
+  "new_definitions": 0,
+  "anonymous_consumers": 1,
+  "compiler_commands_run": 0,
+  "plan_initial": {
+    "bytes": 13031,
+    "sha256": "e21b3c3a6116116d76adec262c2811afef38542eca55c89c86cc2cf10e9f3efc",
+    "git_blob_sha1": "b68669382923f5af0e036a49d24140ffa03069da"
+  },
+  "plan_wording_review": {
+    "changes": [
+      "Use global K(b,w)=mk(b,e.symmL b w) and H(b,w)=J_b(e.symmL b w), with inverse-chart equality only on its open target; retain the same mathematical derivative.",
+      "Clarify that original Reference still owns the missing transverse-section and tubular/simple-intersection constructions."
+    ],
+    "complete_lean_blocks_unchanged": true
+  },
+  "main_theorem_one": "open",
+  "registration": {
+    "stage": "registered-before-source",
+    "id": 7447131745,
+    "created_at": "2026-12-05T22:52:59Z",
+    "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7447131745",
+    "head": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+    "tree": "aed7c57a382b6dd0514f68c977fd210dcef9e575",
+    "prior_comments_reviewed": 469,
+    "last_prior_comment_reviewed": 7447087529,
+    "verified_external_sources": 1929,
+    "plan_prefix_bytes": 13351,
+    "plan_prefix_git_blob_sha1": "6951388d89efc3181a9b1a7edd6c0efeaa52e5fe",
+    "plan_prefix_sha256": "a9ac9c6d485bbedf6b661c13bd83d1d7979e8acd573da05ea566eb41103490ab",
+    "full_issue_readback_equal": true
+  }
+}

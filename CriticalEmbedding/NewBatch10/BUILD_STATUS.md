@@ -186,3 +186,11 @@ No fatal mathematical counterexample to the manuscript is established here.
 The oblique Gram example rejects a false adapter strengthening, while the
 manuscript itself chooses isometric coordinates. Publication is a checkpoint
 followed by continued work, not a stopping condition.
+
+## T15 verified ambient derivative at a section zero
+
+Round 2 verified `mvfderiv_bundleMap_apply_at_section_zero` for the actual fiberwise-linear evaluation at the zero of the given differentiable section. The single anonymous observer derives injectivity of the ambient derivative exactly when its coordinate derivative is injective, assuming injectivity of the fiber map at that point. The producer and observer both report exactly `[propext, Classical.choice, Quot.sound]`. The observer printed the complete 15-line public type with 18 typeclass binders. [Producer and observer evidence](SECTION_ZERO_NATURALITY_RELEASE.md)
+
+The shared lock was acquired at 22:59:57.809001 UTC on 5 December 2026 and the round finished at 23:00:32.900964 UTC. All four gates exited zero. The cached prerequisite build reported 2504 jobs, and the strict producer and observer each produced zero warnings. The final explicit observer plus default-target Lake build reported 2610 jobs and seven existing module-system warnings. Seven project/control files, three verifier/plan files and the pinned direct Mathlib entry retained their hashes within each round. Round 1 stopped at the failed producer. The four localized repairs comprise three explicit definitional equalities and a direct addition of the two partial-derivative equations. [Successful receipt](verification/section-zero-naturality-2026-12-05/round-2/receipt.json) · [Failed attempt](verification/section-zero-naturality-2026-12-05/round-1/receipt.json)
+
+T14 publication established 94 public names. Publication of this verified T15 package would yield 95 public names, with 78 theorems including four historical named checks, and 17 definitions. The I1 joint-import result remains scoped to its 91 names. Reference retains the geometry of the transverse normal section and its push-off. The unrestricted Theorem 1 remains open.

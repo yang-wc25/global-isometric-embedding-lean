@@ -1,0 +1,346 @@
+{
+  "decision": "approved_for_cas_against_fixed_parent",
+  "parent": "983d15ea009d299b36681396c7c952d5fdad224f",
+  "base_tree": "49a4d142679a178f47f173bec2d2b6aac14937d3",
+  "branch": "main",
+  "force": false,
+  "packet": "publication-section-zero.json",
+  "packet_utf8_bytes": 1388262,
+  "packet_codepoints": 1385616,
+  "content_bytes": 1279817,
+  "packet_sha256": "422e57bb15238d588aae44e5b7f53c6a90162a28ad45e48084297e35ae591a93",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "before": "171317e7f5b4c978fc3aa122ef1705313ce514d5",
+      "bytes": 17582,
+      "git_blob_sha1": "dabbfc76aaaf713ea9ddaaa761db26a61b05ea1c",
+      "sha256": "913894fb43fb0826ac65cd072478bdf8941d11dd2bf7d6e32e64e19e0ac427b7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "before": "517a3548f8834994706166e71a42eba9fa90acc1",
+      "bytes": 25509,
+      "git_blob_sha1": "67aebd1a2994ec3e760899b08a45b5950f4713d7",
+      "sha256": "60bcc79feb0b741233332a1cff8fffe3e5311074f5134f245b679f592a7fd318"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean",
+      "before": null,
+      "bytes": 4231,
+      "git_blob_sha1": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "sha256": "c1463328581026732f544b4bee7cd1ea7df8cd727477a6965df6a425b718d3ee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean",
+      "before": null,
+      "bytes": 2393,
+      "git_blob_sha1": "2f60717ed122fc122f8ee0038968694e21e47a9c",
+      "sha256": "443baf903c2f7c43d9b20740202c6bc722abdc9b1bd52563c42393ec44a79018"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativePlan.md",
+      "before": null,
+      "bytes": 10798,
+      "git_blob_sha1": "487d1f92b8f7697c17a5d97e9e955a87cd15dd2f",
+      "sha256": "11555fb21d452e2edc9262a30f5ee96aeb30f9a40ab5efe2059bee42c69ac6a5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativeAudit.md",
+      "before": null,
+      "bytes": 5086,
+      "git_blob_sha1": "9e3511e1ebe08accf29ec6ab27137f70549d8b0e",
+      "sha256": "9a63a115c222b623031e09184f024ab1094987e79fb833e08cd619ed68877b1d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SECTION_ZERO_DERIVATIVE_RELEASE.md",
+      "before": null,
+      "bytes": 5891,
+      "git_blob_sha1": "f090ecf06a7eb01b98edcb2ae3aa7819985df886",
+      "sha256": "3e07439d136638b256bf3da9eee85e5d9f23815ca8e8cee36407c060f036f20e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_section_zero_derivative.py",
+      "before": null,
+      "bytes": 7890,
+      "git_blob_sha1": "a46688b33f50a8265b86638e4ee661107a7c4762",
+      "sha256": "0033953e6a4b37be8c41bb1bcf7a8dc5818baf4329a64ace6fad737282bdbd05"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BlockParameterReuse.md",
+      "before": null,
+      "bytes": 6225,
+      "git_blob_sha1": "7724557f0bf2b5b4947e47e72422e417f8c5a950",
+      "sha256": "fca4b63ccfa70e15b4d650de91efa9de95336b8f9693cd87dfe882b83af1e91a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-phase1.json",
+      "before": null,
+      "bytes": 3393,
+      "git_blob_sha1": "86a84f0e1dbb851b09aa30a1adb7134aab2310a4",
+      "sha256": "5b229240d78c788bf00dd3b9afb3db4fb75e0419e36ffb71d8c8a0857f92ec71"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-registration.json",
+      "before": null,
+      "bytes": 2971,
+      "git_blob_sha1": "5eb841d27c60b3e0d41afddf69d1910257b4e0bd",
+      "sha256": "c9378e6991b3cef899d49158406dae67f325c3e442ec50de39c699c41f71e30b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-audit.json",
+      "before": null,
+      "bytes": 15534,
+      "git_blob_sha1": "3b4dca5fe2a7da7aeabe9848870c78a0a94b4a96",
+      "sha256": "d93aa856fd9d5c82c1eb9d920928cb703ba22966433c737627922e5b0ee22123"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-prepublication.json",
+      "before": null,
+      "bytes": 1472,
+      "git_blob_sha1": "9f488da6c62be8c8ddcf4bc830d69acec73545d2",
+      "sha256": "365c877d1807d24772f5fdaa17c1e04034a9e70a443a347b2e9bd89f7b7cbf4c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/bundle-product-projections-publication-readback.json",
+      "before": null,
+      "bytes": 19344,
+      "git_blob_sha1": "6aa7d301627c713942e25bc073849f265cb964f7",
+      "sha256": "b18591e242cb03f8ef22a89ba057ba5136fafc36ff29644de43e43d9db30b160"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/bundle-product-projections-packet-audit.json",
+      "before": null,
+      "bytes": 13826,
+      "git_blob_sha1": "f409ce09f0a49c9e2fde5e5e7d452079944bd689",
+      "sha256": "4e0e35958c2d0618cfcd2a1dd6edc9e96ac1254d1557f200d8a83002402073a9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-d2df.json",
+      "before": null,
+      "bytes": 268369,
+      "git_blob_sha1": "415e99165e3840d8272b06751e55ff251ad8d3a8",
+      "sha256": "2c96887feb6c889ccc9063f50c37e007f3992940918b386a804280187fd997ac"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-7fec.json",
+      "before": null,
+      "bytes": 271970,
+      "git_blob_sha1": "6c191a58aea241b6d954518a4a2f84b436448e2c",
+      "sha256": "dd5e6ec6fd87b8d861d956469fb189a9ff0b466f6bb3e3d43807f1f9cad82151"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-228d.json",
+      "before": null,
+      "bytes": 273185,
+      "git_blob_sha1": "58347a40bc793a6aa8b78e24cb7aa7e3d0c7ea67",
+      "sha256": "230bdd55692913863070e1b5f43731612a6319f4bb0b5f0fa362286c224b2c40"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-071b.json",
+      "before": null,
+      "bytes": 276558,
+      "git_blob_sha1": "5265c6cd030550866927d2448fc26a75197e6463",
+      "sha256": "31e66c3b6ff0ab289cb3e34b5fd4942e62914c0573431919b7dadb4289c552f8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivative-strict.log",
+      "before": null,
+      "bytes": 2606,
+      "git_blob_sha1": "b563f1ac82f693e0f4118896b9e968b4e7e8714d",
+      "sha256": "14a17b057485bcda56b76eb1a7ad3adcc983a0421bc158e97e7c5b78339424cf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivative.lean.txt",
+      "before": null,
+      "bytes": 4217,
+      "git_blob_sha1": "363810feb7e52de8e306ad486e5157056f5ed650",
+      "sha256": "c8e9d26c075d2ca9b44fc5fde30084eaf174a5b8acd1fea7e107bccce38585ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivativeChecks.lean.txt",
+      "before": null,
+      "bytes": 2393,
+      "git_blob_sha1": "2f60717ed122fc122f8ee0038968694e21e47a9c",
+      "sha256": "443baf903c2f7c43d9b20740202c6bc722abdc9b1bd52563c42393ec44a79018"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/published-dependencies.log",
+      "before": null,
+      "bytes": 127,
+      "git_blob_sha1": "b4e7d2e0b48612dbb59812ff9b6520e36ad3a8aa",
+      "sha256": "b2051b9778615dcc07628c4a637db083d992a64672a48e42244d1f305f6704c5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/receipt.json",
+      "before": null,
+      "bytes": 4468,
+      "git_blob_sha1": "709c482fe173503c1283535387681bf2f86636cd",
+      "sha256": "0e9e71b659b0ca855f7390c323148a8ab516beb156a35446e08224aea373854d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/runner.py.txt",
+      "before": null,
+      "bytes": 7890,
+      "git_blob_sha1": "a46688b33f50a8265b86638e4ee661107a7c4762",
+      "sha256": "0033953e6a4b37be8c41bb1bcf7a8dc5818baf4329a64ace6fad737282bdbd05"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivative-strict.log",
+      "before": null,
+      "bytes": 342,
+      "git_blob_sha1": "5ddda346c685988167c4d1c95d7fc7b24bc1b125",
+      "sha256": "8e60e4cf09a582d70d0359d7d02b5567ac9a05986f1f449af21ac1c6f5d63606"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivative.lean.txt",
+      "before": null,
+      "bytes": 4231,
+      "git_blob_sha1": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "sha256": "c1463328581026732f544b4bee7cd1ea7df8cd727477a6965df6a425b718d3ee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivativeChecks-strict.log",
+      "before": null,
+      "bytes": 1515,
+      "git_blob_sha1": "74395fd44081f18a15581021fe3ea071e0527e22",
+      "sha256": "4a4efa967ff1e1e65e9b3d21ce051e89be926466257a36cc503da3d643909073"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivativeChecks.lean.txt",
+      "before": null,
+      "bytes": 2393,
+      "git_blob_sha1": "2f60717ed122fc122f8ee0038968694e21e47a9c",
+      "sha256": "443baf903c2f7c43d9b20740202c6bc722abdc9b1bd52563c42393ec44a79018"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/lake-build.log",
+      "before": null,
+      "bytes": 3763,
+      "git_blob_sha1": "ccf077cd0ba384801182903347c167ea4ceeb8da",
+      "sha256": "76fec281e02e36524b5571f80bbf6a1df0a4b6a404b368585632d0e5d1ef1c6b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/published-dependencies.log",
+      "before": null,
+      "bytes": 127,
+      "git_blob_sha1": "b4e7d2e0b48612dbb59812ff9b6520e36ad3a8aa",
+      "sha256": "b2051b9778615dcc07628c4a637db083d992a64672a48e42244d1f305f6704c5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/receipt.json",
+      "before": null,
+      "bytes": 5628,
+      "git_blob_sha1": "0800f5c367fce3ed6b270a9cb942ef73faf25a85",
+      "sha256": "ec7b2befcf217c25542a9bac2662a8d474d2fd80a6b1b1cf8d6763ca47ce3201"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/runner.py.txt",
+      "before": null,
+      "bytes": 7890,
+      "git_blob_sha1": "a46688b33f50a8265b86638e4ee661107a7c4762",
+      "sha256": "0033953e6a4b37be8c41bb1bcf7a8dc5818baf4329a64ace6fad737282bdbd05"
+    }
+  ],
+  "new_paths": 31,
+  "changed_existing_paths": [
+    "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+    "CriticalEmbedding/NewBatch10/BUILD_STATUS.md"
+  ],
+  "whitelisted_lean": [
+    "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean",
+    "CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean"
+  ],
+  "remote_sync_receipts_checked_against_pinned_complete_trees": {
+    "d2df": 1858,
+    "7fec": 1875,
+    "228d": 1886,
+    "071b": 1906
+  },
+  "previous_T13_readback": {
+    "verified_commit": "def0e8df156ec084e9769f91520b49880c71b391",
+    "matches_both_full_trees": true,
+    "full_content_rows_checked_against_preserved_packet_and_remote_git_blob": 27,
+    "old": 3,
+    "new": 24,
+    "announced_issue_comment": 7446453426,
+    "attached_packet_audit_matches_independent_original": true
+  },
+  "documentation_only_handoff": {
+    "path": "CriticalEmbedding/NewBatch10/BlockParameterReuse.md",
+    "bytes": 6225,
+    "git_blob_sha1": "7724557f0bf2b5b4947e47e72422e417f8c5a950",
+    "sha256": "fca4b63ccfa70e15b4d650de91efa9de95336b8f9693cd87dfe882b83af1e91a"
+  },
+  "proof_audit_file": {
+    "bytes": 15534,
+    "git_blob_sha1": "3b4dca5fe2a7da7aeabe9848870c78a0a94b4a96",
+    "sha256": "d93aa856fd9d5c82c1eb9d920928cb703ba22966433c737627922e5b0ee22123"
+  },
+  "six_gate_exits": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "source_plus_control_count": 7,
+  "implementation_count": 3,
+  "separately_pinned_mathlib_entry": 1,
+  "source_snapshots": 4,
+  "runner_snapshots": 2,
+  "successful_rebuild": "incremental shared cache",
+  "new_theorem": "CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq",
+  "native_typeclass_binders": 17,
+  "native_type_sha256": "87d5dd8bb02e9687844cdd2eca1b016f14a6764817d9d872dabe08c2aea8a489",
+  "native_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "anonymous_bijectivity_consumers": 1,
+  "published_now": 93,
+  "prospective_after_successful_CAS": {
+    "count": 94,
+    "theorem": 77,
+    "named_checks_in_theorems": 4,
+    "definition": 17
+  },
+  "original_I1_joint_count": 91,
+  "global_theorem_one": "open",
+  "registration_to_original_071b_parent": {
+    "changed_external_paths": 73,
+    "existing_lean_changes": 0,
+    "owned_changes": 0
+  },
+  "metadata_only_rebase": {
+    "changed_fields": [
+      "expected_sha",
+      "base_tree_sha"
+    ],
+    "original_packet_sha256": "f57b59ecb5a03b4ed2ee42373e96e5004b36ee6b9ecab37e7551200035be1d49",
+    "original_parent": "071b5eebdc848d8769767dbff458191d3d1efea5",
+    "files_equal": 33,
+    "manifest_file_rows_equal": 33,
+    "complete_remote_tree_071b_to_983d": [
+      "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "CriticalEmbedding/CompactParametrix/DAG.json",
+      "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_FOURIER_HANDOFF.md",
+      "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_MANIFEST.json",
+      "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_VERIFICATION.json",
+      "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_REUSE_HANDOFF.md",
+      "CriticalEmbedding/CompactParametrix/Logs/toeplitz-handoff-coordination.json",
+      "CriticalEmbedding/CompactParametrix/READBACK_TOEPLITZ_HANDOFF.json",
+      "CriticalEmbedding/CompactParametrix/README.md"
+    ],
+    "new_parent_verified_source_controls": 1910,
+    "distinct_candidate_blobs": 27
+  }
+}

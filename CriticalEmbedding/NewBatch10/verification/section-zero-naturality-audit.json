@@ -1,0 +1,339 @@
+{
+  "status": "verified_before_publication",
+  "registered_issue_comment": 7447131745,
+  "registration_main": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+  "registration_plan_prefix": {
+    "bytes": 13351,
+    "sha256": "a9ac9c6d485bbedf6b661c13bd83d1d7979e8acd573da05ea566eb41103490ab",
+    "git_blob_sha1": "6951388d89efc3181a9b1a7edd6c0efeaa52e5fe"
+  },
+  "registered_plan_at_compilation": {
+    "bytes": 14177,
+    "git_blob_sha1": "3286f916bf966029bca36a5646e39a8c67f944f1",
+    "sha256": "626e2e12d75ddd7942eac67369e6a6c5569d4522ce5668a9ad4ffc76078436e7"
+  },
+  "official_public_signature_matches_original_plan_tokens": true,
+  "pinned_published_five_input_byte_readbacks": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "bytes": 1675,
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "all_rounds": [
+    {
+      "round": 1,
+      "status": "failed",
+      "receipt": "section-zero-naturality-2026-12-05/round-1/receipt.json",
+      "receipt_hashes": {
+        "bytes": 4556,
+        "git_blob_sha1": "f347f93737a4335c1b2facb7877904ea28ebefd8",
+        "sha256": "3e449d7b8d8ac21c4d28fb50f797d754d9cba15069449d4dc066a075f87df49d"
+      },
+      "queued_at": "2026-12-05T22:56:39.285275+00:00",
+      "lock_acquired_at": "2026-12-05T22:56:39.286676+00:00",
+      "finished_at": "2026-12-05T22:56:53.937513+00:00",
+      "commands": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable"
+          ],
+          "started_at": "2026-12-05T22:56:39.287034+00:00",
+          "log": "published-dependencies.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T22:56:45.217014+00:00",
+          "bytes": 127,
+          "git_blob_sha1": "b4e7d2e0b48612dbb59812ff9b6520e36ad3a8aa",
+          "sha256": "b2051b9778615dcc07628c4a637db083d992a64672a48e42244d1f305f6704c5",
+          "duration_seconds": 5.92998,
+          "warning_lines": 0,
+          "reported_lake_jobs": 2504
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/SectionZeroNaturality.olean",
+            "CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean"
+          ],
+          "started_at": "2026-12-05T22:56:45.228755+00:00",
+          "log": "SectionZeroNaturality-strict.log",
+          "exit_code": 1,
+          "finished_at": "2026-12-05T22:56:53.931651+00:00",
+          "bytes": 8585,
+          "git_blob_sha1": "2e0aa5b5696e78799486e2b07408e6d5f56208f5",
+          "sha256": "a9e91400d7ab073bec539fa94088fbe0b57aecbd08d12f8f620945ef0dc5d788",
+          "duration_seconds": 8.702896,
+          "warning_lines": 0,
+          "reported_lake_jobs": null,
+          "diagnostics": [
+            "71:66 horizontal zero-map application is definitionally zero",
+            "74:70 vertical linear-map application is definitionally L v",
+            "79:48 rewrite cannot match both dependent partial-derivative expressions",
+            "95:50 final product derivative projection needs definitional reduction"
+          ],
+          "recovery_axioms_excluded": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "candidate_snapshots": {
+        "CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean": {
+          "snapshot": "SectionZeroNaturality.lean.txt",
+          "bytes": 4874,
+          "git_blob_sha1": "2ca51511578867cadc8d4c7c4185900ceccf676e",
+          "sha256": "7a297290535118bee4439149fb4f6b712401c51d5ca12d7f2d314b68ba8c6e63"
+        },
+        "CriticalEmbedding/NewBatch10/SectionZeroNaturalityChecks.lean": {
+          "snapshot": "SectionZeroNaturalityChecks.lean.txt",
+          "bytes": 2010,
+          "git_blob_sha1": "f548ec2323c7e8432007b9e9b33db14c58f969ef",
+          "sha256": "58a268eaad79c0a64236270c4b7eaaf9a39482c7904e9fa256e74860c7e52a12"
+        }
+      },
+      "runner_snapshot": {
+        "snapshot": "runner.py.txt",
+        "bytes": 7968,
+        "git_blob_sha1": "d5c4781c231c7988862e5a1db4b33aa67ec6b82f",
+        "sha256": "62d42cdf6f7b18ff446e4b4de61bd741275c1dca2358f5c1b1fad05c52b0312b"
+      },
+      "inputs_unchanged_in_receipt": true
+    },
+    {
+      "round": 2,
+      "status": "verified",
+      "receipt": "section-zero-naturality-2026-12-05/round-2/receipt.json",
+      "receipt_hashes": {
+        "bytes": 5728,
+        "git_blob_sha1": "4bb986b6d557940f9cd2d67a9bd102f982a93131",
+        "sha256": "4725cfa0f59c1f245ca6f2766d2eb024ca1725cc4b5fa811d2fd7cea73476237"
+      },
+      "queued_at": "2026-12-05T22:59:57.807079+00:00",
+      "lock_acquired_at": "2026-12-05T22:59:57.809001+00:00",
+      "finished_at": "2026-12-05T23:00:32.900964+00:00",
+      "commands": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable"
+          ],
+          "started_at": "2026-12-05T22:59:57.809435+00:00",
+          "log": "published-dependencies.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T23:00:04.238027+00:00",
+          "bytes": 127,
+          "git_blob_sha1": "b4e7d2e0b48612dbb59812ff9b6520e36ad3a8aa",
+          "sha256": "b2051b9778615dcc07628c4a637db083d992a64672a48e42244d1f305f6704c5",
+          "duration_seconds": 6.428592,
+          "warning_lines": 0,
+          "reported_lake_jobs": 2504
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/SectionZeroNaturality.olean",
+            "CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean"
+          ],
+          "started_at": "2026-12-05T23:00:04.252033+00:00",
+          "log": "SectionZeroNaturality-strict.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T23:00:15.426936+00:00",
+          "bytes": 348,
+          "git_blob_sha1": "ec36a88c7eeb57bc0802eedd45b7cfe36e0c25ca",
+          "sha256": "3d8bbe9cb496da5ba2a200eb6f08acf1e0a2b91b48228962260c58ebed3a0b0e",
+          "duration_seconds": 11.174903,
+          "warning_lines": 0,
+          "reported_lake_jobs": null
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/SectionZeroNaturalityChecks.olean",
+            "CriticalEmbedding/NewBatch10/SectionZeroNaturalityChecks.lean"
+          ],
+          "started_at": "2026-12-05T23:00:15.430136+00:00",
+          "log": "SectionZeroNaturalityChecks-strict.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T23:00:22.579076+00:00",
+          "bytes": 1584,
+          "git_blob_sha1": "b209edc5eeca4b8f7aff02c954f390f1dabadc6b",
+          "sha256": "b29a956324b632aaa9027d3c202261aba93218ee021d2da4c0372eb5e0f245ed",
+          "duration_seconds": 7.14894,
+          "warning_lines": 0,
+          "reported_lake_jobs": null
+        },
+        {
+          "command": [
+            "lake",
+            "build",
+            "CriticalEmbedding.NewBatch10.SectionZeroNaturalityChecks",
+            "CriticalEmbedding"
+          ],
+          "started_at": "2026-12-05T23:00:22.579921+00:00",
+          "log": "lake-build.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T23:00:32.899558+00:00",
+          "bytes": 3839,
+          "git_blob_sha1": "61801a8fd813e80b5285b6e2d7d08a0d10e25af3",
+          "sha256": "fb0892dd8498818737e6fd05aa4a8638edbf87d3d470a0a382068fc2182bb64f",
+          "duration_seconds": 10.319637,
+          "warning_lines": 7,
+          "reported_lake_jobs": 2610
+        }
+      ],
+      "candidate_snapshots": {
+        "CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean": {
+          "snapshot": "SectionZeroNaturality.lean.txt",
+          "bytes": 4980,
+          "git_blob_sha1": "dc00dfb06226074bd800fb5e0809fce5a28ac2fe",
+          "sha256": "98bdf881cca05cf1f7a22738cac1d048080c2768b2906495769d5fe925d1e490"
+        },
+        "CriticalEmbedding/NewBatch10/SectionZeroNaturalityChecks.lean": {
+          "snapshot": "SectionZeroNaturalityChecks.lean.txt",
+          "bytes": 2010,
+          "git_blob_sha1": "f548ec2323c7e8432007b9e9b33db14c58f969ef",
+          "sha256": "58a268eaad79c0a64236270c4b7eaaf9a39482c7904e9fa256e74860c7e52a12"
+        }
+      },
+      "runner_snapshot": {
+        "snapshot": "runner.py.txt",
+        "bytes": 7968,
+        "git_blob_sha1": "d5c4781c231c7988862e5a1db4b33aa67ec6b82f",
+        "sha256": "62d42cdf6f7b18ff446e4b4de61bd741275c1dca2358f5c1b1fad05c52b0312b"
+      },
+      "inputs_unchanged_in_receipt": true
+    }
+  ],
+  "final_seven_source_and_control_inputs": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean": {
+      "git_blob_sha1": "dc00dfb06226074bd800fb5e0809fce5a28ac2fe",
+      "sha256": "98bdf881cca05cf1f7a22738cac1d048080c2768b2906495769d5fe925d1e490"
+    },
+    "CriticalEmbedding/NewBatch10/SectionZeroNaturalityChecks.lean": {
+      "git_blob_sha1": "f548ec2323c7e8432007b9e9b33db14c58f969ef",
+      "sha256": "58a268eaad79c0a64236270c4b7eaaf9a39482c7904e9fa256e74860c7e52a12"
+    },
+    "CriticalEmbedding.lean": {
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lake-manifest.json": {
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "final_three_verification_implementation_files": {
+    "CriticalEmbedding/NewBatch10/verify_section_zero_naturality.py": {
+      "git_blob_sha1": "d5c4781c231c7988862e5a1db4b33aa67ec6b82f",
+      "sha256": "62d42cdf6f7b18ff446e4b4de61bd741275c1dca2358f5c1b1fad05c52b0312b"
+    },
+    "CriticalEmbedding/NewBatch10/verify_restriction.py": {
+      "git_blob_sha1": "3ea1664555144bf36db5472ea651e23d6d327284",
+      "sha256": "219413c23f69351bfdd2afb2e2f9cdc6bcf48e2c53548ca05ede3efee05eafa7"
+    },
+    "CriticalEmbedding/NewBatch10/SectionZeroNaturalityPlan.md": {
+      "git_blob_sha1": "3286f916bf966029bca36a5646e39a8c67f944f1",
+      "sha256": "626e2e12d75ddd7942eac67369e6a6c5569d4522ce5668a9ad4ffc76078436e7"
+    }
+  },
+  "pinned_external_entry": {
+    ".lake/packages/mathlib/Mathlib/Geometry/Manifold/VectorBundle/MDifferentiable.lean": {
+      "git_blob_sha1": "6ebd345b1c7c178610256fda863ec6448dead6cf",
+      "sha256": "df11d51c9f68d2cc8cdd94362029b4837ee080adc03a9e17dd339d4008b7aa5a"
+    }
+  },
+  "only_changed_input_between_rounds": "CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean",
+  "proof_diff": "--- round-1/SectionZeroNaturality.lean.txt\n+++ round-2/SectionZeroNaturality.lean.txt\n@@ -72,2 +72,3 @@\n     rw [hhoriz, mfderiv_const]\n+    rfl\n   have dvert (v : TangentSpace 𝓘(𝕜, F) (p x)) :\n@@ -76,5 +77,7 @@\n     rw [L.mfderiv_eq]\n+    rfl\n   have dH (v : TangentSpace (I.prod 𝓘(𝕜, F)) (x, p x)) :\n       mfderiv (I.prod 𝓘(𝕜, F)) 𝓘(𝕜, Z) H (x, p x) v = L v.2 := by\n-    rw [mfderiv_prod_eq_add_apply (v := v) hHq, dhoriz, dvert, zero_add]\n+    exact (mfderiv_prod_eq_add_apply (v := v) hHq).trans\n+      ((congrArg₂ (fun a b : Z ↦ a + b) (dhoriz v.1) (dvert v.2)).trans (zero_add _))\n   have hq : MDifferentiableAt I (I.prod 𝓘(𝕜, F)) q x := mdifferentiableAt_id.prodMk hp\n@@ -94,3 +97,5 @@\n     _ = L ((mfderiv I (I.prod 𝓘(𝕜, F)) q x w).2) := dH _\n-    _ = (J x) (e.symmL 𝕜 x (mvfderiv I p x w)) := by rw [dq]\n+    _ = (J x) (e.symmL 𝕜 x (mvfderiv I p x w)) := by\n+      rw [dq]\n+      rfl\n ",
+  "native_query": {
+    "name": "CriticalEmbedding.NewBatch10.mvfderiv_bundleMap_apply_at_section_zero",
+    "full_native_type": "@CriticalEmbedding.NewBatch10.mvfderiv_bundleMap_apply_at_section_zero : ∀ {𝕜 : Type u_1}\n  [inst : NontriviallyNormedField 𝕜] {EB : Type u_2} [inst_1 : NormedAddCommGroup EB] [inst_2 : NormedSpace 𝕜 EB]\n  {HB : Type u_3} [inst_3 : TopologicalSpace HB] {I : ModelWithCorners 𝕜 EB HB} {B : Type u_4}\n  [inst_4 : TopologicalSpace B] [inst_5 : ChartedSpace HB B] {F : Type u_5} [inst_6 : NormedAddCommGroup F]\n  [inst_7 : NormedSpace 𝕜 F] {E : B → Type u_6} [inst_8 : (b : B) → AddCommMonoid (E b)]\n  [inst_9 : (b : B) → Module 𝕜 (E b)] [inst_10 : (b : B) → TopologicalSpace (E b)]\n  [inst_11 : TopologicalSpace (TotalSpace F E)] [inst_12 : FiberBundle F E] [inst_13 : VectorBundle 𝕜 F E]\n  [ContMDiffVectorBundle 1 F E I] {Z : Type u_7} [inst_15 : NormedAddCommGroup Z] [inst_16 : NormedSpace 𝕜 Z]\n  (e : Trivialization F TotalSpace.proj) [inst_17 : MemTrivializationAtlas e] (J : (b : B) → E b →L[𝕜] Z)\n  (s : (b : B) → E b) {x : B},\n  x ∈ e.baseSet →\n    s x = 0 →\n      MDiffAt (T% s) x →\n        (MDiffAt fun z => (J z.proj) z.snd) ⟨x, 0⟩ →\n          (d% fun b => (J b) (s b)) x = J x ∘SL Trivialization.symmL 𝕜 e x ∘SL (d% fun b => (↑e ⟨b, s b⟩).2) x",
+    "type_lines": [
+      2,
+      16
+    ],
+    "typeclass_binders": 18,
+    "type_text_sha256": "61fc26b75f52a02a1f9f4cff360b51d402713f29ed499afcf8d9747face23747",
+    "pretty_print_option": "pp.deepTerms true",
+    "native_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exact_axiom_reports_in_observer": 1,
+    "anonymous_checked_consumers": 1
+  },
+  "consumer": "Injectivity of the ambient derivative is equivalent to injectivity of the coordinate derivative for this same section and x, assuming only injectivity of J x in addition to the theorem hypotheses. The inverse fiber trivialization is an equivalence at x.",
+  "verification_environment": "Incremental shared Lake cache. All actual exits and both direct strict compilations are recorded above. Job counts describe Lake targets reported per build, not fresh compilation of every dependency.",
+  "new_public_theorems": 1,
+  "new_definitions": 0,
+  "inventory_before_publication": {
+    "all": 94,
+    "theorems": 77,
+    "definitions": 17,
+    "named_checks_in_theorems": 4
+  },
+  "prospective_inventory_after_publication": {
+    "all": 95,
+    "theorems": 78,
+    "definitions": 17,
+    "named_checks_in_theorems": 4
+  },
+  "historical_I1_joint_gate": 91,
+  "theorem_one": "open",
+  "excluded": "The pointwise identity supplies the derivative in a single chart. Global transverse-section and tubular constructions, signed intersections, parity, index, and any enlarged joint-import audit remain separate."
+}
