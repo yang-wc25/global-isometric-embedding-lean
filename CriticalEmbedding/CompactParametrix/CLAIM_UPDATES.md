@@ -688,3 +688,96 @@ reviewed mathematical documents, all ten diagnostic artifacts,
 README and DAG remain byte-identical. Only this note and publication
 metadata change. All484 Issue comments were read, including B05
 UT34 and B01 AH33; their claims remain untouched.
+
+## Generic finite local lemma and the strict exponential criterion
+
+FiniteLocalLemma.lean proves CP24 on an actual probability measure.
+For a finite index set S, measurable events have mass at most
+x(1-x)^D, designated neighborhoods have at most D indices, and
+each event factors against the joint avoidance of every permitted
+nonneighbor block. Then the actual avoidance mass is at least
+(1-x)^|S|. All individual hypotheses are restricted to S; the
+ambient index type need not be finite. The proof multiplies
+insertion bounds on proper finite subsets and never divides by
+a conditioning probability. Empty S, D=0 and x=0 are included.
+
+FiniteLocalLemmaExp.lean proves CP25 using the same law and events.
+The manuscript's strict condition exp(1)*p*(D+1)<1 implies the
+explicit lower bound exp(-|S|/(D+1)). The single parameter choice
+x=1-exp(-1/(D+1)) works for every natural D. No sign assumption
+on p or preselected successful point is added. The independent
+reader extracts a point directly from this positive actual mass.
+
+The two independent readers contain five anonymous applications.
+The CP24 test uses the uniform law on Fin4 x Fin4: one event
+reads the first coordinate and two identical events read the
+second. The latter two are neighbors of one another; together
+they are independent of the first event. Actual joint counting
+gives3/16=(1/4)(3/4), and the true avoidance9/16 exceeds the
+derived1/8. The CP25 test uses two identical singleton events on
+Fin8, checks exp(1)/4<1 using an existing exponential bound,
+and independently computes avoidance7/8. Empty families and
+the extraction of the same actual sample are also checked.
+
+Both producer sources passed strict compilation on their first
+attempts. Fresh native queries print the exact registered heads
+and only propext, Classical.choice and Quot.sound. The CP24
+reader's first Lake build had one redundant-simpa lint; one
+line of proof was repaired and the strict reader then passed.
+The first CP25 Lake gate failed in two reader proof steps:
+a natural-one/real-one conversion and a constant intersection
+identity. The exact failed source, complete output and receipt,
+including its root bad-import messages, remain archived. Only
+those two reader proof steps changed. The corrected strict
+reader and final root build pass without modifying root,
+dependency or owner sources. Final Lake gates complete2712
+and2713 jobs, each retaining seven existing module-format
+warnings; all six strict producer/query/reader stages have
+zero warnings. All tracked input hashes are stable per stage.
+
+The packet adds two public theorems and four source/check
+files, bringing the published auxiliary inventory to73
+declarations and40 files once this release is committed.
+The earlier71-name PublishedChecks observer and all prior
+receipts remain unchanged. The preclaim scope/reuse notes,
+two frozen plans, actual ten-stage records and independent
+reviews are retained. This is a generic input to original
+Correction Q02.05. Its physical laws, events, geometric
+counts, scale limits and one tuple at both widths remain
+with that owner. The full embedding theorem is still open.
+
+CP24 was registered as Issue7447507087 after its two source
+paths were absent and its complete public header was frozen.
+CP25 was registered as Issue7447630298 with both of its paths
+absent, consuming CP24 as a same-packet dependency. Neither
+working source was described as already published. Independent
+scope searches checked the existing Q02.05 consumer and all
+then-current claims before each registration.
+
+Before this preparation, current main70150979e151dd9d48a52cab7bc8f18721a5ced1
+was synchronized from46036e0e in three complete deltas:
+152 paths with33 selected exact copies,30 with12, and104
+with20. The first four locally unavailable historical B01
+blobs were retrieved from their immutable Git commit before
+that synchronization was counted complete. All495 Issue
+comments were read, including B01 AH37, B09 SE and B05's
+analytic torus reader. Existing protected sources, root,
+pins and owner claims remain unchanged. No descendant,
+new team, timer, branch or force update is introduced.
+
+Final publication preflight advanced main from70150979 to
+72434fcd59c7bdb2bf80658d04a458e937236d13 and then
+8cd239c54f3707dfdd32f36b4bae7b37ada637dc before any Git write.
+The complete deltas contain115 and84 paths;25 and26 selected
+source/interface/control files were copied from exact published
+blobs, with zero missing. B10's existing normal-column source
+has its documented8-byte visibility-only edit; it lies outside
+this packet's protected sources and import closures. All
+protected old sources, both new producers/readers, root and
+dependency pins remain identical. The498 Issue comments read
+through7447871540 include B10's generic chord/tangent claim,
+which is disjoint from this packet and the CP26 candidate.
+Only this claim suffix, packet verification and manifest metadata
+were refreshed. The other79 frozen entries, including all four
+Lean files, retain their exact audited contents. No CP26 source,
+claim or candidate document is included in this82-file release.

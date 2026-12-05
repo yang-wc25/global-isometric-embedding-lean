@@ -1,0 +1,59 @@
+{
+  "scope": "Two additional public theorems, not a redefinition of the historical71-name import observer",
+  "previous_public_declarations": 71,
+  "previous_public_source_check_observer_files": 36,
+  "new_public_theorems": 2,
+  "new_public_definitions": 0,
+  "cumulative_public_declarations": 73,
+  "cumulative_public_source_check_observer_files": 40,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemma.lean",
+      "bytes": 4862,
+      "sha256": "2c7de669fa62655fd1646cd25916c3643e1bf3413a5a8a287c20daa1ea450c85",
+      "git_blob": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.lean",
+      "bytes": 3456,
+      "sha256": "4bcafd476a34fee19c29dc660fbe216c79308685cee91c5ac582e41fd59f972d",
+      "git_blob": "4a3896760b2896235a91269d7c41fdc53180fe64"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.lean",
+      "bytes": 2757,
+      "sha256": "d4bdbb51d780db7a2c926130c9aea15bcaf3a18dfc10e7ab436b2baf0140f0f2",
+      "git_blob": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.lean",
+      "bytes": 3678,
+      "sha256": "162ffa59640b2d2894ac31c5ecd3bb0bdceda6d0730b241c7260adf56424e2dd",
+      "git_blob": "9737ef30567f64c878465b876e26e50d7f2156f2"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance",
+      "claim": 7447507087,
+      "header": "theorem finite_local_lemma_avoidance\n    {Ω ι : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (S : Finset ι) (A : ι → Set Ω) (Γ : ι → Finset ι) (D : ℕ) (x : ℝ)\n    (hx : 0 ≤ x) (hx1 : x < 1)\n    (hA : ∀ i ∈ S, MeasurableSet (A i))\n    (hdeg : ∀ i ∈ S, (Γ i).card ≤ D)\n    (hsmall : ∀ i ∈ S, μ.real (A i) ≤ x * (1 - x) ^ D)\n    (hjoint : ∀ i ∈ S, ∀ T : Finset ι, T ⊆ S → i ∉ T →\n      Disjoint (T : Set ι) (Γ i : Set ι) →\n      μ.real (A i ∩ (⋂ j ∈ T, (A j)ᶜ)) =\n        μ.real (A i) * μ.real (⋂ j ∈ T, (A j)ᶜ)) :\n    (1 - x) ^ S.card ≤ μ.real (⋂ j ∈ S, (A j)ᶜ)",
+      "header_sha256_no_final_newline": "3e07ebf450e332b4e7028c49e446584d2761672e5eaefa2d7ddc897d3ec05a9f",
+      "native_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_exp_mul_lt_one",
+      "claim": 7447630298,
+      "header": "theorem finite_local_lemma_avoidance_of_exp_mul_lt_one\n    {Ω ι : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (S : Finset ι) (A : ι → Set Ω) (Γ : ι → Finset ι) (D : ℕ) (p : ℝ)\n    (hA : ∀ i ∈ S, MeasurableSet (A i))\n    (hdeg : ∀ i ∈ S, (Γ i).card ≤ D)\n    (hsmall : ∀ i ∈ S, μ.real (A i) ≤ p)\n    (hp : Real.exp 1 * p * ((D : ℝ) + 1) < 1)\n    (hjoint : ∀ i ∈ S, ∀ T : Finset ι, T ⊆ S → i ∉ T →\n      Disjoint (T : Set ι) (Γ i : Set ι) →\n      μ.real (A i ∩ (⋂ j ∈ T, (A j)ᶜ)) =\n        μ.real (A i) * μ.real (⋂ j ∈ T, (A j)ᶜ)) :\n    Real.exp (-(S.card : ℝ) / ((D : ℝ) + 1)) ≤ μ.real (⋂ j ∈ S, (A j)ᶜ)",
+      "header_sha256_no_final_newline": "0b8fbb6bf455baa16f2c119b16402b1ebbbdce173baaf4f098e39cf6edea3a92",
+      "native_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

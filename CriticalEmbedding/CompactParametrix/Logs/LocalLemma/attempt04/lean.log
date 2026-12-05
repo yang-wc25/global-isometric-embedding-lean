@@ -1,0 +1,15 @@
+@finite_local_lemma_avoidance : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : MeasurableSpace Ω] (μ : Measure Ω)
+  [IsProbabilityMeasure μ] (S : Finset ι) (A : ι → Set Ω) (Γ : ι → Finset ι) (D : ℕ) (x : ℝ),
+  0 ≤ x →
+    x < 1 →
+      (∀ i ∈ S, MeasurableSet (A i)) →
+        (∀ i ∈ S, (Γ i).card ≤ D) →
+          (∀ i ∈ S, μ.real (A i) ≤ x * (1 - x) ^ D) →
+            (∀ i ∈ S,
+                ∀ T ⊆ S,
+                  i ∉ T →
+                    Disjoint ↑T ↑(Γ i) → μ.real (A i ∩ ⋂ j ∈ T, (A j)ᶜ) = μ.real (A i) * μ.real (⋂ j ∈ T, (A j)ᶜ)) →
+              (1 - x) ^ S.card ≤ μ.real (⋂ j ∈ S, (A j)ᶜ)
+'CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

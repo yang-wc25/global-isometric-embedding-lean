@@ -1,0 +1,9 @@
+module
+
+import CriticalEmbedding.CompactParametrix.FiniteLocalLemma
+
+set_option pp.deepTerms true
+set_option pp.universes true in
+#check @CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance
+
+#print axioms CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance

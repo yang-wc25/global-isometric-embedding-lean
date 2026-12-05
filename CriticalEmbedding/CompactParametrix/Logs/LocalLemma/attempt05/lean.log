@@ -1,0 +1,26 @@
+ℹ [1908/1911] Built CriticalEmbedding.CompactParametrix.FiniteLocalLemmaChecks (2.2s)
+info: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.lean:81:0: @finite_local_lemma_avoidance : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : MeasurableSpace Ω] (μ : Measure Ω)
+  [IsProbabilityMeasure μ] (S : Finset ι) (A : ι → Set Ω) (Γ : ι → Finset ι) (D : ℕ) (x : ℝ),
+  0 ≤ x →
+    x < 1 →
+      (∀ i ∈ S, MeasurableSet (A i)) →
+        (∀ i ∈ S, (Γ i).card ≤ D) →
+          (∀ i ∈ S, μ.real (A i) ≤ x * (1 - x) ^ D) →
+            (∀ i ∈ S,
+                ∀ T ⊆ S,
+                  i ∉ T →
+                    Disjoint ↑T ↑(Γ i) → μ.real (A i ∩ ⋂ j ∈ T, (A j)ᶜ) = μ.real (A i) * μ.real (⋂ j ∈ T, (A j)ᶜ)) →
+              (1 - x) ^ S.card ≤ μ.real (⋂ j ∈ S, (A j)ᶜ)
+info: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.lean:82:0: 'CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2668/2698] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2710/2712] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2712 jobs).

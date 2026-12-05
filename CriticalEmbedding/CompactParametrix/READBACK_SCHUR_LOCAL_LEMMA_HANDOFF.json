@@ -1,0 +1,193 @@
+{
+  "commit": "46036e0e7b3177e80ae7e2b70660c2f4256d3c3a",
+  "parent_expected_sha": "16fbb0a8208ea708d248220bb4bcd5cd4e79fa25",
+  "tree": "1ecc684015fa67c132fa3c6c16ccd99167df45ba",
+  "force": false,
+  "cas_success": true,
+  "created_ref_updates": 1,
+  "preflight_head_move_before_any_git_write": true,
+  "full_readback_files": 23,
+  "compare_exact_paths_and_blobs": true,
+  "ahead_by": 1,
+  "behind_by": 0,
+  "git_commit_unique_parent_verified": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/RAW_LABEL_LOCAL_LEMMA_AUDIT.md",
+      "bytes": 8974,
+      "sha256": "a9e7c2094fdd006bfb9de9af948ac10d8ae403cd96afa5b27ff866daefd62e02",
+      "git_blob": "676c0d4b38227897b7c313e6bb01be57a071c7b9",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/RAW_LABEL_LOCAL_LEMMA_REVIEW.md",
+      "bytes": 6328,
+      "sha256": "513917f1c4628407b5ee81a97742a807e8b6a62ebd899f19183bee57504206fa",
+      "git_blob": "d4ada2c82ba9bfb6af5fbfdc21935d2edc800bcd",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FULL_DETERMINANT_SCHUR_JET_AUDIT.md",
+      "bytes": 8569,
+      "sha256": "c25d44558cb03ccbbf93753690a3de896621d17a043685224b9d951a76f27e7a",
+      "git_blob": "6a36ed80cdff47ff94ca5a943d6fced6d21b5afb",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FULL_DETERMINANT_SCHUR_JET_REVIEW.md",
+      "bytes": 7055,
+      "sha256": "f21b12ff74e809c5f70adb4a5272aa6eac321237317f84338d65e1ff491dccca",
+      "git_blob": "29fc7006cb4c5088cae52bee14506f52caeb80c8",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SCHUR_JET_REUSE_HANDOFF.md",
+      "bytes": 7199,
+      "sha256": "81f26ac3ace33427e761796a644149bc8a88a8c1929e80a15d7ec969c0c7a0e4",
+      "git_blob": "d9dba84279119d30ccd55710e54aa996f2f1257e",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/F7_LOCAL_LEMMA_DIAGNOSTIC_VERIFICATION.json",
+      "bytes": 14502,
+      "sha256": "041e0be4ee7ccae34e22212310c4530cc1df7eb50f2b2a47de861d653b98927e",
+      "git_blob": "8fbc034105a1a65f8186440caa07f4d9b2e10ea5",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_CORRECTION_HANDOFF.json",
+      "bytes": 10177,
+      "sha256": "0e90a3d8233ad07c9189b9208701434bb42e7907db5924335754502d507ddb08",
+      "git_blob": "5c6184f767cdeca8c294c531087919505260b147",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/correction-handoff-coordination.json",
+      "bytes": 2997,
+      "sha256": "62912cc0772f2fa5dc2ed32d350025284f024d2b85c8167c5634861587efa29d",
+      "git_blob": "672e27faa13b8c0093ced6f0c9700963810108f2",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/f7_local_lemma/attempt01/lean.log",
+      "bytes": 663,
+      "sha256": "9b1fe1687e9ddf6e6a4edd5298b3349edb289b59be0542c6f29b2c5e046fe551",
+      "git_blob": "2dc1b009c388f9d1afefd17305b27cdaae0d659d",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/f7_local_lemma/attempt01/probe.lean.txt",
+      "bytes": 952,
+      "sha256": "cdbe45d46746d24bc63bb8369536794d7b574c15e823e1ccf810ffe6566c9ea7",
+      "git_blob": "7ddcd679550eca0e6851949cc07f08688e7e2d5e",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/f7_local_lemma/attempt01/receipt.json",
+      "bytes": 20664,
+      "sha256": "6b769b2b60961ac503ab6f63136035ed8fe2563681e56c9b2fa0403de5bee6a4",
+      "git_blob": "a0726719c1f8d82f70c827705e11a974070dd365",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/f7_local_lemma/attempt01/runner.py.txt",
+      "bytes": 4490,
+      "sha256": "7094f54d955630c6fb40f5cb5dcaa2c45e485cfa32202518968f5fa7d4ef560c",
+      "git_blob": "5a006431069db154eb24ac3eabc2af328f8be891",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/f7_local_lemma/attempt02/lean.log",
+      "bytes": 414,
+      "sha256": "3c3fb4554507affe95e9296a502cac550fa3ee37501c974958d4f4d4f434d53c",
+      "git_blob": "069ad7be42ee83c55a5fbd0f99364ef6fca6cae2",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/f7_local_lemma/attempt02/probe.lean.txt",
+      "bytes": 983,
+      "sha256": "60dcc0e5890d5143255f0c3ebb3e1c358d55a5395762e6539a38fbcfea36b630",
+      "git_blob": "d211c1458e2b6ea65927ac3a68cedd84c50156fd",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/f7_local_lemma/attempt02/receipt.json",
+      "bytes": 20645,
+      "sha256": "4eac439942bae599679ddb2592efa37069c106039f7b105baf2e80ab49feacec",
+      "git_blob": "6cfc1a5be1b5c25536eea6195ebfb05e6e79baaf",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/f7_local_lemma/attempt02/runner.py.txt",
+      "bytes": 4490,
+      "sha256": "7094f54d955630c6fb40f5cb5dcaa2c45e485cfa32202518968f5fa7d4ef560c",
+      "git_blob": "5a006431069db154eb24ac3eabc2af328f8be891",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/f7_local_lemma/plan.json",
+      "bytes": 1281,
+      "sha256": "9c65c80f0280c9ec9db2deb5671698bbce9345d3ac45828abd583e4130b6b964",
+      "git_blob": "482e047ec074c6c591f57ee34b99d23b7522c213",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/f7_local_lemma/proposed_source.lean.txt",
+      "bytes": 944,
+      "sha256": "23bd6fa72bfb9eeacd1419b8b2bcfc36a11e5d9e8659f8be4963f2d5b68324f8",
+      "git_blob": "9b14f7de01add30ab00f1d3c1e5865bcc2b55e74",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SCHUR_LOCAL_LEMMA_HANDOFF_VERIFICATION.json",
+      "bytes": 15744,
+      "sha256": "cb8a3a281daa15362e62eb46f7d81f19ec54301fa30edad668b4845bc4268b68",
+      "git_blob": "e87e0ff7cb0a97b3a5fe8981b7842afb908c5ffa",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "bytes": 43693,
+      "sha256": "c832e138318680b00d82f20497dff39e6fc6d187a74cdd95bf6caf0d43741c9a",
+      "git_blob": "54732e979ece2bf8cea5d2a86e1369874d38435e",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "bytes": 32438,
+      "sha256": "1c6e6047a35a67f30bbddcc1bbcb86d49f168ad39f92ef44316693d41701a903",
+      "git_blob": "f4286dd4068acc39de2e4c4ec86894371e43185d",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "bytes": 56395,
+      "sha256": "4522b2750c1266a24361d6c788b8ad1973b051e0b425a05d8ff3262e05c69f77",
+      "git_blob": "7d435e7eb71579e00f41d88b48280fe5ddb4dc4d",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SCHUR_LOCAL_LEMMA_HANDOFF_MANIFEST.json",
+      "bytes": 6357,
+      "sha256": "c3dfd0c41b7ca4e7de61ae5c04714b39e71814215febadad86778773235f95d5",
+      "git_blob": "d68ca04503a802b3547798b291d5f63c0ab21d7d",
+      "full_utf8_readback": true
+    }
+  ],
+  "payload_sha256": "6f856735b45bf39ed270069af0ec39ea55d0abbcfc30926b4e62b2d70e0258d7",
+  "manifest_sha256": "c3dfd0c41b7ca4e7de61ae5c04714b39e71814215febadad86778773235f95d5",
+  "verification_sha256": "cb8a3a281daa15362e62eb46f7d81f19ec54301fa30edad668b4845bc4268b68",
+  "new_project_lean_sources": 0,
+  "new_public_b03_producer_declarations": 0,
+  "scratch_diagnostic_theorems": 3,
+  "new_claims_in_packet": 0,
+  "new_compilation_for_this_metadata_publication": false,
+  "strict_finite_incidence_diagnostic_exit": 0,
+  "diagnostic_axiom_query_count": 3,
+  "diagnostic_standard_axioms_only": true,
+  "own_published_declarations": 71,
+  "own_published_source_check_observer_files": 36,
+  "unchanged_existing_source_inputs": 47,
+  "unchanged_existing_controls": 5,
+  "main_theorem": "open; same actual full determinant two-jet and raw-label geometric election remain with original owners"
+}

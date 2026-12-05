@@ -808,5 +808,53 @@
     "new_project_lean_sources": 0,
     "new_claims_in_packet": 0,
     "owner": "Original SignedPencils P05 and Correction Q02; B01/B07 keep host/sublevel producers"
+  },
+  "cp24": {
+    "node": "NB03.CP24",
+    "claim": 7447507087,
+    "plan": "FINITE_LOCAL_LEMMA_PLAN.md",
+    "phase1": "FINITE_LOCAL_LEMMA_PHASE1.json",
+    "producer": "FiniteLocalLemma.lean",
+    "independent_reader": "FiniteLocalLemmaChecks.lean",
+    "public_theorems": 1,
+    "public_definitions": 0,
+    "status": "verified-awaiting-publication",
+    "application_owner": "Original Correction Q02.05",
+    "verification": "FINITE_LOCAL_LEMMA_VERIFICATION.json",
+    "producer_sha256": "2c7de669fa62655fd1646cd25916c3643e1bf3413a5a8a287c20daa1ea450c85",
+    "standard_axioms_only": true
+  },
+  "cp25": {
+    "node": "NB03.CP25",
+    "claim": 7447630298,
+    "plan": "FINITE_LOCAL_LEMMA_EXP_PLAN.md",
+    "phase1": "FINITE_LOCAL_LEMMA_EXP_PHASE1.json",
+    "producer": "FiniteLocalLemmaExp.lean",
+    "independent_reader": "FiniteLocalLemmaExpChecks.lean",
+    "depends_on": [
+      "NB03.CP24"
+    ],
+    "public_theorems": 1,
+    "public_definitions": 0,
+    "status": "verified-awaiting-publication",
+    "application_owner": "Original Correction Q02.05",
+    "verification": "FINITE_LOCAL_LEMMA_EXP_VERIFICATION.json",
+    "producer_sha256": "d4bdbb51d780db7a2c926130c9aea15bcaf3a18dfc10e7ab436b2baf0140f0f2",
+    "standard_axioms_only": true
+  },
+  "schur_local_lemma_handoff_publication": {
+    "commit": "46036e0e7b3177e80ae7e2b70660c2f4256d3c3a",
+    "readback": "READBACK_SCHUR_LOCAL_LEMMA_HANDOFF.json",
+    "files": 23,
+    "issue": 7447507087
+  },
+  "finite_local_lemma_packet": {
+    "verification": "FINITE_LOCAL_LEMMA_PACKET_VERIFICATION.json",
+    "exports": "FINITE_LOCAL_LEMMA_EXPORTS.json",
+    "new_public_theorems": 2,
+    "new_public_definitions": 0,
+    "new_source_check_files": 4,
+    "original_application_owner": "Correction Q02.05",
+    "postpublication_rebuild": "required and pending"
   }
 }

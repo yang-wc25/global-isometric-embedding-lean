@@ -1,0 +1,50 @@
+✔ [1784/1790] Built CriticalEmbedding.CompactParametrix.FiniteLocalLemmaExp (2.2s)
+✖ [1929/1945] Building CriticalEmbedding.CompactParametrix.FiniteLocalLemmaExpChecks (1.6s)
+trace: .> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/279a81981324/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.lean -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.olean -i /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.ilean -c /workspace/scratch/279a81981324/repo/.lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.c --setup /workspace/scratch/279a81981324/repo/.lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.setup.json --json
+error: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.lean:67:15: Type mismatch
+  h
+has type
+  Real.exp (-↑Finset.univ.card / (↑1 + 1)) ≤ eightLaw.real (⋂ j ∈ Finset.univ, {0}ᶜ)
+but is expected to have type
+  Real.exp (-↑Finset.univ.card / (1 + 1)) ≤ eightLaw.real (⋂ i ∈ Finset.univ, {0}ᶜ)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 1
+  Real.instLE ↦ 2
+error: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.lean:68:98: unsolved goals
+hnorm : ‖Real.exp 1 - 1 - 1‖ ≤ ‖1‖ ^ 2
+hupper : |Real.exp 1 - 1 - 1| ≤ 1
+h : Real.exp (-↑Finset.univ.card / (↑1 + 1)) ≤ eightLaw.real (⋂ j ∈ Finset.univ, {0}ᶜ)
+⊢ ⋂ i, {0}ᶜ = {0}ᶜ
+info: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.lean:73:0: @finite_local_lemma_avoidance_of_exp_mul_lt_one : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : MeasurableSpace Ω]
+  (μ : Measure Ω) [IsProbabilityMeasure μ] (S : Finset ι) (A : ι → Set Ω) (Γ : ι → Finset ι) (D : ℕ) (p : ℝ),
+  (∀ i ∈ S, MeasurableSet (A i)) →
+    (∀ i ∈ S, (Γ i).card ≤ D) →
+      (∀ i ∈ S, μ.real (A i) ≤ p) →
+        Real.exp 1 * p * (↑D + 1) < 1 →
+          (∀ i ∈ S,
+              ∀ T ⊆ S,
+                i ∉ T → Disjoint ↑T ↑(Γ i) → μ.real (A i ∩ ⋂ j ∈ T, (A j)ᶜ) = μ.real (A i) * μ.real (⋂ j ∈ T, (A j)ᶜ)) →
+            Real.exp (-↑S.card / (↑D + 1)) ≤ μ.real (⋂ j ∈ S, (A j)ᶜ)
+info: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.lean:74:0: 'CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_exp_mul_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2670/2713] Ran GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2711/2713] Running CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'GlobalEmbedding.Paper.InducedMetric'
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'Mathlib.Geometry.Manifold.VectorBundle.Riemannian'
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary'
+✖ [2712/2713] Running CriticalEmbedding
+error: CriticalEmbedding.lean: bad import 'CriticalEmbedding.Foundations.Target'
+Some required targets logged failures:
+- CriticalEmbedding.CompactParametrix.FiniteLocalLemmaExpChecks
+- CriticalEmbedding.Foundations.Target
+- CriticalEmbedding
+error: build failed

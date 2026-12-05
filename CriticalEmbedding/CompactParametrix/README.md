@@ -651,3 +651,60 @@ declarations or claimed nodes. Its three diagnostic proof terms
 are archived as text. The project inventory remains71 declarations
 and36 source/check/observer files. The actual embedding theorem
 remains open, and work continues with the same three agents.
+
+## Generic finite local lemma and the strict exponential criterion
+
+FiniteLocalLemma.lean proves CP24 on an actual probability measure.
+For a finite index set S, measurable events have mass at most
+x(1-x)^D, designated neighborhoods have at most D indices, and
+each event factors against the joint avoidance of every permitted
+nonneighbor block. Then the actual avoidance mass is at least
+(1-x)^|S|. All individual hypotheses are restricted to S; the
+ambient index type need not be finite. The proof multiplies
+insertion bounds on proper finite subsets and never divides by
+a conditioning probability. Empty S, D=0 and x=0 are included.
+
+FiniteLocalLemmaExp.lean proves CP25 using the same law and events.
+The manuscript's strict condition exp(1)*p*(D+1)<1 implies the
+explicit lower bound exp(-|S|/(D+1)). The single parameter choice
+x=1-exp(-1/(D+1)) works for every natural D. No sign assumption
+on p or preselected successful point is added. The independent
+reader extracts a point directly from this positive actual mass.
+
+The two independent readers contain five anonymous applications.
+The CP24 test uses the uniform law on Fin4 x Fin4: one event
+reads the first coordinate and two identical events read the
+second. The latter two are neighbors of one another; together
+they are independent of the first event. Actual joint counting
+gives3/16=(1/4)(3/4), and the true avoidance9/16 exceeds the
+derived1/8. The CP25 test uses two identical singleton events on
+Fin8, checks exp(1)/4<1 using an existing exponential bound,
+and independently computes avoidance7/8. Empty families and
+the extraction of the same actual sample are also checked.
+
+Both producer sources passed strict compilation on their first
+attempts. Fresh native queries print the exact registered heads
+and only propext, Classical.choice and Quot.sound. The CP24
+reader's first Lake build had one redundant-simpa lint; one
+line of proof was repaired and the strict reader then passed.
+The first CP25 Lake gate failed in two reader proof steps:
+a natural-one/real-one conversion and a constant intersection
+identity. The exact failed source, complete output and receipt,
+including its root bad-import messages, remain archived. Only
+those two reader proof steps changed. The corrected strict
+reader and final root build pass without modifying root,
+dependency or owner sources. Final Lake gates complete2712
+and2713 jobs, each retaining seven existing module-format
+warnings; all six strict producer/query/reader stages have
+zero warnings. All tracked input hashes are stable per stage.
+
+The packet adds two public theorems and four source/check
+files, bringing the published auxiliary inventory to73
+declarations and40 files once this release is committed.
+The earlier71-name PublishedChecks observer and all prior
+receipts remain unchanged. The preclaim scope/reuse notes,
+two frozen plans, actual ten-stage records and independent
+reviews are retained. This is a generic input to original
+Correction Q02.05. Its physical laws, events, geometric
+counts, scale limits and one tuple at both widths remain
+with that owner. The full embedding theorem is still open.
