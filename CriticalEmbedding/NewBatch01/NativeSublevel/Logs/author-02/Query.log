@@ -1,0 +1,23 @@
+@CriticalEmbedding.NewBatch01.exists_reference_family_tangent_cometric_sublevel_guard : ∀ {D : Type u_1} {E : Type u_2}
+  {F : Type u_3} {Z : Type u_4} {V : Type u_5} {S : Type u_6} {Y : Type u_7} {M : Type u_8}
+  [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [CompleteSpace D] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : NormedSpace ℝ E] [inst_5 : FiniteDimensional ℝ E] [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] [inst_9 : NormedAddCommGroup Z] [inst_10 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [Nontrivial Z] [inst_13 : MeasurableSpace Z] [BorelSpace Z] [inst_15 : NormedAddCommGroup V]
+  [inst_16 : NormedSpace ℝ V] [inst_17 : FiniteDimensional ℝ V] [inst_18 : NormedAddCommGroup S]
+  [inst_19 : InnerProductSpace ℝ S] [inst_20 : FiniteDimensional ℝ S] [inst_21 : NormedAddCommGroup Y]
+  [inst_22 : InnerProductSpace ℝ Y] [inst_23 : TopologicalSpace M] [inst_24 : ChartedSpace V M]
+  [inst_25 : IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M] (R : D × E → F) (σ₀ : Z → E) (Ψ : E → Z) (p₀ : D) (z₀ : Z)
+  {O : Set (D × E)},
+  IsOpen O →
+    (p₀, σ₀ z₀) ∈ O →
+      ContDiffOn ℝ (↑⊤) R O →
+        AnalyticAt ℝ σ₀ z₀ →
+          AnalyticAt ℝ Ψ (σ₀ z₀) →
+            (fun z => R (p₀, σ₀ z)) =ᶠ[nhds z₀] 0 →
+              Ψ ∘ σ₀ =ᶠ[nhds z₀] id →
+                Function.Surjective ⇑(fderiv ℝ (fun x => R (p₀, x)) (σ₀ z₀)) →
+                  Module.finrank ℝ E = Module.finrank ℝ F + Module.finrank ℝ Z → ∀ {B : Set Z}, IsOpen B → ⋯
+'CriticalEmbedding.NewBatch01.exists_reference_family_tangent_cometric_sublevel_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,59 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean",
+  "compatibility_intake_sha256": "b8ef1b1d84582f7848fc2f52a34e86263b2f5c6e80b6df6327ca435402380116",
+  "prior_repaired_objects": {
+    "GramCoefficients/FiniteReadings": "f9970d010cfb75428c00cddc05530b5903445992f25ac368c05f3c063cca989f",
+    "NativeGram/Tangent": "d4c43eec45eb600d66de1e1afbed83f3ff51761578b2ca92dce08d5fab516293"
+  },
+  "other_parent_H19": "cffe8708d25c57229fcff707dbc85e0140d6509bcfafbf1f702eeb60ae353488",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/NativeSublevel/Reference.lean",
+      "source_sha256": "a1ab2aa663ed775af786567d42462652783f81cfaa2094d33d50cd3d5fb7e5ed",
+      "log": "Source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean/CriticalEmbedding/NewBatch01/NativeSublevel/Reference.olean",
+        "CriticalEmbedding/NewBatch01/NativeSublevel/Reference.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T21:26:43.325088+00:00",
+      "finish_utc": "2026-12-05T21:26:47.635513+00:00",
+      "elapsed": 4.31056,
+      "exit": 0
+    },
+    {
+      "step": "Query",
+      "input": "CriticalEmbedding/NewBatch01/NativeSublevel/Logs/ReferenceQueries.lean",
+      "source_sha256": "990e6cea8f1d23f11de5617c586135d3e4393d09d424d5b80b7ac8d3f3866a96",
+      "log": "Query.log",
+      "sha256": "781d0a6fac9e2f662ba006c1352fd67b211a18965a5cd54c56ffc6743f9672a7",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/NativeSublevel/Logs/ReferenceQueries.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T21:26:47.637286+00:00",
+      "finish_utc": "2026-12-05T21:26:50.068720+00:00",
+      "elapsed": 2.43144,
+      "exit": 0
+    }
+  ],
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.exists_reference_family_tangent_cometric_sublevel_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean/CriticalEmbedding/NewBatch01/NativeSublevel/Reference.olean",
+  "object_sha256": "07ecb2f9d2a6dd533fed7d3e151b01dcb5ec18bd0424ce181b98e661be5db69b"
+}

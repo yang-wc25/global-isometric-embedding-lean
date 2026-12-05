@@ -199,3 +199,19 @@ owners retain physical probability laws and geometric openings. Its
 source and all NativeSublevel, ReferenceImmersion and RadialSublevel
 production remain outside NativeGram's publication. The original three
 direct agents continue without descendants or new teams.
+
+NativeGram is published as eafd718ad2232e4f1e6f3e673fba1fb820e0d83c,
+parent/expectedc07e47bcaa459d743976f448033e281dfbf5d911, force=false,
+with43 complete readbacks and full-tree preservation (Issue7446060821).
+The18 intervening CompactParametrix evidence blobs were synchronized
+exactly; none altered Lean source or the83 frozen inputs. NativeSublevel
+is the next one-source/one-name release with all actual gates complete.
+
+AH29 was independently graphed in NativeRadialSublevel/DAG.md and
+registered in7446025945 after431 comments and before Reference.lean
+existed. Only the original reuse_bridge agent implements the native
+same-family consumer. Its original angular guard, metric and chosen
+implicit family remain fixed, with coefficient regularity recovered
+from AH23 rather than added as an input. AH28 and AH29 have actual author
+success but their sources remain outside the current NativeSublevel
+publication; independent and canonical verification are separate gates.

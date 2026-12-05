@@ -1,0 +1,25 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/NativeSublevel/Reference.lean",
+      "source_sha256": "a1ab2aa663ed775af786567d42462652783f81cfaa2094d33d50cd3d5fb7e5ed",
+      "log": "Source.log",
+      "sha256": "86d58db4206a830988e4dbc2313635e3896b2d815b50e9a1361f4a33d8b95712",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/native-sublevel-current-olean/CriticalEmbedding/NewBatch01/NativeSublevel/Reference.olean",
+        "CriticalEmbedding/NewBatch01/NativeSublevel/Reference.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T21:16:15.316712+00:00",
+      "finish_utc": "2026-12-05T21:16:17.295435+00:00",
+      "elapsed": 1.97873,
+      "exit": 1
+    }
+  ]
+}

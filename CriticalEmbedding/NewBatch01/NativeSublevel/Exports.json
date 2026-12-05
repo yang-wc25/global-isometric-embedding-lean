@@ -1,0 +1,33 @@
+{
+  "scope": "NativeSublevel",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeSublevel/Reference.lean",
+      "bytes": 5804,
+      "sha256": "a1ab2aa663ed775af786567d42462652783f81cfaa2094d33d50cd3d5fb7e5ed",
+      "git_blob": "8e1594bb946697214b101f8e84b6efb9147afeea",
+      "declarations": [
+        "exists_reference_family_tangent_cometric_sublevel_guard"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeSublevel/All.lean",
+      "bytes": 61,
+      "sha256": "a20881c72c6dfcc82d2e6713a5c717ed3549845da5d8fde67fe2cb83e73ce48b",
+      "git_blob": "94e68a244e26ae6056f2dfd5cbb0af9e203e6704",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeSublevel/Checks.lean",
+      "bytes": 264,
+      "sha256": "62d581f317b49cd4df1b04516c330b4e4357c7173fa5fdb9563c602f96939ac1",
+      "git_blob": "ff5f27fa665d3b4f56bde1275b8f39880b6f4899",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

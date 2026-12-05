@@ -146,3 +146,14 @@ coefficients after an arbitrary fixed finite linear pullback. No auxiliary
 fiber norm, assumed coefficient regularity, or stress-dual identification
 is introduced. The current canonical entry imports this source together
 with the existing reference-family consumer after the AH21 repair.
+
+AH25 derives its open material guard P' from the smooth marking map and
+the preferred tangent chart at x(p0). It calls AH23 for the literal
+coordinate map A, actual cometric G, positivity and coefficient regularity,
+then AH19 for the same original physical residual and reference chart.
+The original U/W/X, selected implicit family, readout and reference
+identities, nonzero quadratic germs, closed angular guard and uniform
+compact-material sublevel estimates all survive. Chart membership,
+cometric positivity and coefficient smoothness are produced internally.
+The actual residual, its vertical surjectivity and the nonzero reference
+quadratic germs remain explicit physical inputs, not proved endpoints.

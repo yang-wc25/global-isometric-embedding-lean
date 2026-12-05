@@ -105,3 +105,13 @@ explicit jobs, 2608 default jobs and a fresh strict one-name query, all
 exit zero with 83 unchanged inputs. Pass-01 isolated-entry evidence stays
 archived under its original scope. Later NativeSublevel, ReferenceImmersion
 and RadialSublevel production sources are excluded from this publication.
+
+NativeGram was published as `eafd718ad2232e4f1e6f3e673fba1fb820e0d83c`
+with43 full content/blob readbacks and exact compare/full-tree preservation.
+The next one-source, one-name scope has its own actual joint verification
+in [NativeSublevel/BUILD.md](NativeSublevel/BUILD.md): explicit3193 jobs,
+default2608 jobs and a fresh strict one-name query all exited zero with
+84 unchanged inputs. Its original import failure, unchanged production
+source, repaired dependencies and independent three-source check remain
+fully recorded. ReferenceImmersion, RadialSublevel and later radial-family
+sources are separate scopes and are not counted as this declaration.
