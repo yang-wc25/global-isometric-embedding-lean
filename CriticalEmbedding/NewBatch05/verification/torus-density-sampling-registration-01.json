@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-05T23:01:50.147123+00:00",
+  "issue_id": 7447244013,
+  "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7447244013",
+  "body": "【新增 B05 UT32/UT33 先图互补认领｜物理角标量稠密性与目标后量化有限采样】\n\nfresh main 4a3b3b8ad43b76ff82176b7915f7fec29e2fd263/tree2388fa585e240667ad5bcc8e54f873dee21ff53c，Issue已全文续读至7447208183（474条）；6c92→4a3的62外部blob已精确同步，零既有Lean/root/pin/本窗改动，无删除。两个拟建源在本地和远端完整树均不存在。只沿已登记UT31相位桥与原Stress物理Fourier入口补互补叶，不领取原Stress的物理行、同纤维模量或端点装配。\n\nUT32：CriticalEmbedding/NewBatch05/TorusPolynomialDensity.lean，唯一公名exists_torusPolynomial_uniform_approximation，交原theorem_proof。完整TORUS_POLYNOMIAL_DENSITY_PLAN.md SHA33b49fc01c8c718a2506ab51ad9da205cb0eeaf321dafd53afe54b6d172b9e56已由root/原audit全文核对；任意有限P、实际h:C(AngularTorus P,ℝ)、ε>0，∃原表示两张Finsupp系数表p，∀实际θ，|torusPolynomial p θ-h θ|<ε。复用pinned Mathlib多维span_mFourier_closure_eq_top和UT31同typed角homeomorphism，复表c实部作cos、负虚部作sin；两支撑可各自缩小，使用真实sum_mapRange_index，不假support相等。保持同整数频率、同正字符、同严格ε，空P也由同证明覆盖。\n\nUT33：CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean，唯一公名exists_torusPolynomial_sampling，交原reuse_bridge，依赖UT32。完整TORUS_SAMPLING_PLAN.md SHA4c56188a26daef25b2b74fab2c3716851aa0624268c13195a72f7c4c9f356855已经root/原proof/原audit全文核对。给ε,δ>0和M≥0，先∃m、τ:Fin m→原AngularTorus P、p:Fin m→原系数对，再∀实范数空间E、查询θ、样本v、值w：‖v_j‖≤M且近点dist(τ_j)θ<δ时‖v_j-w‖≤ε/2，推出‖Σj torusPolynomial(p_j)θ •v_j-w‖<ε。用实际紧环面有限δ球覆盖、原连续单位分解、UT32以η=ε/[4(m+1)(M+1)]逐权逼近。只在原权非零时调用近点界，两个误差≤ε/2与ε/4；最终权可有符号，不假其和精确1。无Complete/FiniteDim目标、无P非空/纤维同一全局范数/物理modulus的新前提；这些实际输入仍由原Stress负责。\n\nDAG：已严格编译UT31→UT32→UT33；三者未来独立消费与common finite spectrum另先图，不计入第七包冻结49源10查询。两计划均明确吸收B03 FIXED_ENERGY_FOURIER_HANDOFF（e5f73186…）及其1913cbf5…独审，它们自身是零新Lean交接。本条之前UT32/33零源码/零编译；完整数学头不在实施时暗增前提。原三直属持续；根独占main expected_sha/force=false上传与共享锁规定，保留失败及实际#print axioms。无新团队/孙代理/分支/强推/定时或自动唤醒；Theorem1仍开放。",
+  "created_at": "2026-12-05T23:01:42Z",
+  "full_readback_equal": true,
+  "source_paths_absent_at_readback": [
+    "TorusPolynomialDensity.lean",
+    "TorusSamplingWeights.lean"
+  ],
+  "preclaim_sha256": "4d9056c0088293b55bcab0c497df6f8e0c723456c478d5de1f5ce1b0e070c624",
+  "overview_docs_deferred_until_packet7_frozen_publication": true
+}

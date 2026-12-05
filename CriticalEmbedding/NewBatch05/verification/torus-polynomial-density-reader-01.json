@@ -1,0 +1,29 @@
+{
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/TorusPolynomialDensityImport.lean"
+  ],
+  "outer_flock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "9d8aaa67d34f67cab87d757b50bc1f13bd360204335cc333498544834981af66",
+  "reader_sha256": "676146e71e4f09bb1d444cdf31a91d52972ded8e8a2a35ad0b9b565b351f1d64",
+  "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusPolynomialDensityReader-01.lean",
+  "snapshot_sha256": "676146e71e4f09bb1d444cdf31a91d52972ded8e8a2a35ad0b9b565b351f1d64",
+  "object_before": "8af84a0611e4c1239b90a820098efe908ab3e67b1feec513f0d31d3ef1848670",
+  "object_after": "8af84a0611e4c1239b90a820098efe908ab3e67b1feec513f0d31d3ef1848670",
+  "inputs": {
+    "UT31_source": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+    "UT31_object": "61915df152f878bca89605d71c7ed4ae00d3fa22456e2adc738f32b1e2a6c3e7",
+    "plan": "33b49fc01c8c718a2506ab51ad9da205cb0eeaf321dafd53afe54b6d172b9e56"
+  },
+  "inputs_after": {
+    "UT31_source": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+    "UT31_object": "61915df152f878bca89605d71c7ed4ae00d3fa22456e2adc738f32b1e2a6c3e7",
+    "plan": "33b49fc01c8c718a2506ab51ad9da205cb0eeaf321dafd53afe54b6d172b9e56"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 13.385767383006169,
+  "raw_log_sha256": "c8d39cff97eeb728fd0991b581036f2f6748eec758ed60920378d2c30834b58f"
+}

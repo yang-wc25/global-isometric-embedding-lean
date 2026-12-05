@@ -1,0 +1,47 @@
+CriticalEmbedding/NewBatch05/FourierAngleBridge.lean:26:4: error: Type mismatch
+  AddCircle.homeomorphCircle_apply one_ne_zero x
+has type
+  (AddCircle.homeomorphCircle ⋯) x = AddCircle.toCircle x
+but is expected to have type
+  (e x).toCircle = AddCircle.toCircle x
+CriticalEmbedding/NewBatch05/FourierAngleBridge.lean:28:91: error: Application type mismatch: The argument
+  x
+has type
+  UnitAddCircle
+but is expected to have type
+  ℤ
+in the application
+  map_zsmul (AddCircle.equivAddCircle 1 (2 * Real.pi) one_ne_zero ?m.107) x
+CriticalEmbedding/NewBatch05/FourierAngleBridge.lean:28:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FunLike (AddCircle 1 ≃+ AddCircle (2 * Real.pi)) ℤ ?m.87
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/FourierAngleBridge.lean:39:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Coefficients.Continuation.integerRowCharacter ?a) ?θ
+in the target expression
+  ∏ i, (fourier (n i)) (u i) = ↑((Coefficients.Continuation.integerRowCharacter n) fun i => e (u i)).toCircle
+
+P : Type u_1
+inst✝ : Fintype P
+e : AddCircle 1 ≃ₜ AddCircle (2 * Real.pi) := AddCircle.homeomorphAddCircle 1 (2 * Real.pi) ⋯ ⋯
+circle_rescale : ∀ (x : UnitAddCircle), (e x).toCircle = AddCircle.toCircle x
+rescale_zsmul : ∀ (k : ℤ) (x : UnitAddCircle), e (k • x) = k • e x
+circle_sum : ∀ (v : P → Real.Angle) (s : Finset P), ↑(∑ i ∈ s, v i).toCircle = ∏ i ∈ s, ↑(v i).toCircle
+n : P → ℤ
+u : UnitAddTorus P
+⊢ ∏ i, (fourier (n i)) (u i) = ↑((Coefficients.Continuation.integerRowCharacter n) fun i => e (u i)).toCircle
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun i => e (u i)
+  has type
+    P → AddCircle (2 * Real.pi)
+  but is expected to have type
+    P → Real.Angle
+  in the application
+    (Coefficients.Continuation.integerRowCharacter n) fun i => e (u i)
+'CriticalEmbedding.NewBatch05.mFourier_eq_physical_integer_character' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

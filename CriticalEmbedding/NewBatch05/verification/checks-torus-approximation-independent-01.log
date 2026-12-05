@@ -1,0 +1,15 @@
+'CriticalEmbedding.NewBatch05.mFourier_eq_physical_integer_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_torusPolynomial_uniform_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_torusPolynomial_sampling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksTorusApproximation.common_spectrum_fourier_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksTorusApproximation.sampled_family_frequency_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

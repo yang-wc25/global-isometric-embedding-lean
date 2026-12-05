@@ -1,0 +1,12 @@
+@exists_torusPolynomial_sampling : ∀ {P : Type u_2} [inst : Fintype P] (ε δ M : ℝ),
+  0 < ε →
+    0 < δ →
+      0 ≤ M →
+        ∃ m τ p,
+          ∀ (E : Type u_1) [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] (θ : AngularTorus P)
+            (v : Fin m → E) (w : E),
+            (∀ (j : Fin m), ‖v j‖ ≤ M) →
+              (∀ (j : Fin m), dist (τ j) θ < δ → ‖v j - w‖ ≤ ε / 2) → ‖∑ j, torusPolynomial (p j) θ • v j - w‖ < ε
+'CriticalEmbedding.NewBatch05.exists_torusPolynomial_sampling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

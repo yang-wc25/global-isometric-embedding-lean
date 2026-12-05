@@ -1,0 +1,65 @@
+{
+  "start_utc": "2026-12-05T23:09:43.997210+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/independent_review/build/CriticalEmbedding/NewBatch05/ChecksTorusApproximation.olean",
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean"
+  ],
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+  "exit_code": 0,
+  "inputs_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+    "CriticalEmbedding/NewBatch05/FourierAngleBridge.lean": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+    "CriticalEmbedding/NewBatch05/FourierAngleBridge.olean": "61915df152f878bca89605d71c7ed4ae00d3fa22456e2adc738f32b1e2a6c3e7",
+    "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.lean": "9d8aaa67d34f67cab87d757b50bc1f13bd360204335cc333498544834981af66",
+    "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.olean": "8af84a0611e4c1239b90a820098efe908ab3e67b1feec513f0d31d3ef1848670",
+    "CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean": "41b32f25759d6f023ad5bc2d43e3adcd4e937b377baa12e0429116f51b39cc3b",
+    "CriticalEmbedding/NewBatch05/TorusSamplingWeights.olean": "cccfc82af41336063667e928574473f618c048e4d61f9277c37d2857bee6fadf"
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "a57d27e216fb56e698f0ef04a244f111cb5a6ff4b207167a9022c2fb814a726e",
+  "axioms": {
+    "CriticalEmbedding.NewBatch05.mFourier_eq_physical_integer_character": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.exists_torusPolynomial_uniform_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.exists_torusPolynomial_sampling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksTorusApproximation.common_spectrum_fourier_readings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksTorusApproximation.sampled_family_frequency_coefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_queries_verified": true,
+  "elapsed_seconds": 18.964632207003888,
+  "inputs_after_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+    "CriticalEmbedding/NewBatch05/FourierAngleBridge.lean": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+    "CriticalEmbedding/NewBatch05/FourierAngleBridge.olean": "61915df152f878bca89605d71c7ed4ae00d3fa22456e2adc738f32b1e2a6c3e7",
+    "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.lean": "9d8aaa67d34f67cab87d757b50bc1f13bd360204335cc333498544834981af66",
+    "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.olean": "8af84a0611e4c1239b90a820098efe908ab3e67b1feec513f0d31d3ef1848670",
+    "CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean": "41b32f25759d6f023ad5bc2d43e3adcd4e937b377baa12e0429116f51b39cc3b",
+    "CriticalEmbedding/NewBatch05/TorusSamplingWeights.olean": "cccfc82af41336063667e928574473f618c048e4d61f9277c37d2857bee6fadf"
+  },
+  "consumer_object_sha256": "7b358cfabff3b9fd673a559da37426b2a068398fd46011eaf2e7727f32286889"
+}

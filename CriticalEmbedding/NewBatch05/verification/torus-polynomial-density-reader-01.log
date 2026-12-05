@@ -1,0 +1,3 @@
+'CriticalEmbedding.NewBatch05.exists_torusPolynomial_uniform_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

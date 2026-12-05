@@ -96,3 +96,32 @@ including later scopes as historical metadata only. Published query scopes
 now total 175; the ten separately checked local scopes total 182. The main
 theorem remains open. Packet 9's genuine 56-source integration is already
 0; its own publication/readback is the next gate.
+
+## Continued lease: ninth publication, tenth finite Fourier sampling, eleventh regularity
+
+The ninth owned packet is published as `b9bee3773debda321e6c110cda2e4ce3fa0f70e5`,
+sole expected parent `a994be8f5ea5261a788b96f783e41bfbf994c4df`, `force=false`.
+All 50 files were read in full, including three materialized Lean sources;
+the exact 11-target post-readback build passed 4,139 jobs in 9.351137143
+seconds. The ninth scope is 56 sources and the published query total 177.
+
+The tenth scope is 61 sources and five new queries, locally integrated by
+the exact 12-target build (4,152 jobs, 38.513079753 seconds, exit 0).
+The current main was advanced independently by B09 to
+`70150979e151dd9d48a52cab7bc8f18721a5ced1`; all 54 changed foreign files
+were synchronized by their actual Git blobs, with no owned, existing Lean,
+public control or dependency pin changes. Claim comments were read by
+set difference, including the delayed B01 AH37 registration.
+
+The eleventh consumer was registered before either new consumer/aggregate
+source existed, in Issue #1 comment 7447652770, complete plan SHA-256
+`f78f6de5738a45a8a2fbc0b90f54d9d0b5a7d14cbd7bbfdeba16b0adcfcd90c2`.
+UT34 remains under its existing registration 7447415206. Only the original
+three direct agents are active. The eleventh strict reader's second
+attempt succeeds with the same frozen heads, same sampled witness and
+actual first-projection pullback; the first failed attempt is preserved.
+Its source and implementation evidence are excluded from packet 10.
+
+The original Stress held geometric input, prescribed physical norm bounds
+and angular modulus, reference epimorphism, endpoint and Theorem 1 remain
+with their existing owners. This window continues complementary work.

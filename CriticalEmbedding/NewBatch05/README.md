@@ -6,27 +6,28 @@ The mathematical source remains 60a95780c6dbbfca98a43b67b6837965cf17ff1d, TeX bl
 
 ## Current integration boundary
 
-Eight packets are published. The latest is
-`114d165353599d0037fba05597528607898ab4da`, with expected parent
-`46036e0e7b3177e80ae7e2b70660c2f4256d3c3a` and `force=false`.
-All 78 submitted files, totaling 1,482,182 UTF-8 bytes, were read in full
+Nine packets are published. The latest is
+`b9bee3773debda321e6c110cda2e4ce3fa0f70e5`, with expected parent
+`a994be8f5ea5261a788b96f783e41bfbf994c4df` and `force=false`.
+All 50 submitted files, totaling 878,183 UTF-8 bytes, were read in full
 at that immutable commit and compared literally with the frozen content.
 Their Git blobs and the exact owned tree delta match. Independent binary
-reconstruction of 515 tree objects returns the same root tree. After four
-downloaded Lean files were materialized, the same ten-target Lake command
-passed again: 4,136 jobs in 8.018622 seconds, exit 0.
-All 53 published source hashes remained unchanged. The eight published
-scopes contain 175 native axiom queries; the onto-substitution lemma has
+reconstruction of 532 tree objects returns the same root tree. After three
+downloaded Lean files were materialized, the same eleven-target Lake command
+passed again: 4,139 jobs in 9.351137 seconds, exit 0.
+All 56 published source hashes remained unchanged. The nine published
+scopes contain 177 native axiom queries; the onto-substitution lemma has
 an empty closure, and the others use only the standard Lean axioms. These
 are scope query counts, not a claim that the global theorem is proved.
 
 | Subsequent fixed scope | Independent native gate | Actual integration gate | Publication status at this checkpoint |
 | --- | --- | --- | --- |
 | UT28–29, prescribed two-metric floor and actual metric-projection extension | Four queries, whole-file strict attempt 03, exit 0; two substantive numerical consumers | Ten targets, 53 frozen sources, 4,136 jobs, 24.212691 seconds, exit 0 | Published as `114d1653` and fully read back |
-| UT30 and the original material comparison/extension/floor consumer | Two queries, whole-file strict attempt 03, exit 0 | Eleven targets, 56 frozen sources, 4,139 jobs, 67.874713 seconds, exit 0 | Preparing packet 9 |
-| UT31–33, physical Fourier character, scalar density and target-independent finite sampling | Five queries including two consumers, first whole-file strict attempt, 18.964632 seconds, exit 0 | 61-source scope fixed before its separate Lake integration | Preparing packet 10 |
+| UT30 and the original material comparison/extension/floor consumer | Two queries, whole-file strict attempt 03, exit 0 | Eleven targets, 56 frozen sources, 4,139 jobs, 67.874713 seconds, exit 0 | Published as `b9bee377` and fully read back |
+| UT31–33, physical Fourier character, scalar density and target-independent finite sampling | Five queries including two consumers, first whole-file strict attempt, 18.964632 seconds, exit 0 | Twelve targets, 61 frozen sources, 4,152 jobs, 38.513080 seconds, exit 0 | Preparing packet 10 |
+| UT34 and selected analytic weights / smooth sections in the actual pullback | Three queries, whole-file strict reader attempt 02, 33.809971 seconds, exit 0; first failed attempt retained | Later scope; separate canonical integration pending | Registered in comments 7447415206 and 7447652770 |
 
-The ten independently checked local scopes contain 182 native queries.
+The eleven independently checked local scopes contain 185 native queries.
 The eighth consumer keeps the same actual line bundle with two distinct
 metrics and computes the adjoint `9y/4`; its other example computes the
 non-diagonal plane extension `v₀+v₁/2`. The ninth selects the comparison
@@ -38,10 +39,16 @@ Different supports and the required negative imaginary Fourier
 coefficient are preserved. In that fiber the displayed sample and
 variation bounds still have to be supplied.
 
-UT34 is registered in comment 7447415206 with its complete native-angle
-regularity plan. Its source and compilation are a later scope. Smoothness
-of finite sums of actual sampled slow sections already follows directly
-from Mathlib's section operations, as recorded in the reuse review.
+UT34 and the eleventh consumer are later implementation scopes, excluded
+from the tenth publication payload. The eleventh preserves the same
+selected weights and proves their angular analyticity. For given sample
+sections that are smooth in the slow base, it proves the original finite
+coefficient sections and the identical frequency expression smooth in
+the true pullback bundle along the first projection. Its anonymous
+application takes the tenth witness once and retains that expression's
+sample-sum identity and conditional error bound. Pure angular analyticity
+does not promote slow-variable smoothness to analyticity.
+
 The original smooth onto geometric held table, physical common bounds
 and angular modulus, endpoint assembly and the global theorem remain
 open. The root entry defines the target proposition without a proof term.

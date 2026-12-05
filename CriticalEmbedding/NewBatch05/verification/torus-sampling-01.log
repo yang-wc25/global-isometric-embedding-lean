@@ -1,0 +1,9 @@
+CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean:89:38: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean:89:42: error: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CriticalEmbedding.NewBatch05.exists_torusPolynomial_sampling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

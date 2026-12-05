@@ -1,0 +1,208 @@
+{
+  "result": "passed",
+  "utc": "2026-12-05T23:42:50.543084+00:00",
+  "stage": "Independent read-only verification of the frozen first tenth candidate. No build, packaging helper, Git object creation, or publication was performed by this audit.",
+  "candidate_sha256": "b582f19159b086d4083e7ffdc604a8702711103826e7888e9144f33216245db8",
+  "manifest_sha256": "884915d3dfa8184b1e615eef4cdd35acfda60fc695af8b55302763298139f6b3",
+  "prepare_script_sha256": "997020e8d4c02d0d0191a9a492d368f487a33fb81e29de2f174eb657def7588a",
+  "parent": "70150979e151dd9d48a52cab7bc8f18721a5ced1",
+  "parent_tree": "d058f3498ff0f8adda13c91af3e6bb25a529a3f1",
+  "parent_directories_independently_reconstructed": 538,
+  "files": 76,
+  "utf8_bytes": 1305291,
+  "upload_batches": 87,
+  "individual_unicode_fragments": 130,
+  "all_frozen_literal_bytes_git_blobs_sha256_and_reassembled_offsets_verified": true,
+  "allowlist_exact": true,
+  "modified_existing": [
+    "CriticalEmbedding/NewBatch05/CLAIM.md",
+    "CriticalEmbedding/NewBatch05/DEPENDENCIES.md",
+    "CriticalEmbedding/NewBatch05/README.md",
+    "CriticalEmbedding/NewBatch05/VERIFICATION.md"
+  ],
+  "new_files": 72,
+  "pins": {
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "compiler": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "previous_published_packet": {
+    "commit": "b9bee3773debda321e6c110cda2e4ce3fa0f70e5",
+    "tree": "e4253c924dc8f33039fed31595d89312cb23286e",
+    "readback_sha256": "35b0659ebe332bc796ac0b2d4f9084beba60b2a5dc3098c7278f086665ce9fb3",
+    "manifest_entry": {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet9-manifest.json",
+      "bytes": 12554,
+      "git_blob": "126d6efec9a29411faefba4b150b0974f392c536",
+      "sha256": "c095137bde93134d4b8b02ee95ef66cbf96736d3ae19b09fc9160f3d4a54a0b1",
+      "remote_git_blob": "126d6efec9a29411faefba4b150b0974f392c536",
+      "full_utf8_equal": true
+    },
+    "manifest_source_count": 56,
+    "all_56_compared_with_packet9_recursive_tree": true
+  },
+  "ninth_immutable_files_verified_against_reassembled_contents": 50,
+  "ninth_readback_directory_count": 532,
+  "ninth_actual_post_download_integration": {
+    "targets": 11,
+    "frozen_sources": 56,
+    "jobs": 4139,
+    "elapsed_seconds": 9.351137143006781,
+    "exit_code": 0,
+    "raw_log_sha256": "2ad2297243a5971e800e9c590767a97de467f8b7317dc2dfc9826eeffe5401cc"
+  },
+  "sources": {
+    "frozen_scope": 61,
+    "inherited_at_both_trees": 56,
+    "added": [
+      "FourierAngleBridge",
+      "TorusPolynomialDensity",
+      "TorusSamplingWeights",
+      "ChecksTorusApproximation",
+      "AllTorusApproximation"
+    ],
+    "runner_inventory": 62,
+    "before_after_current_all_match": true
+  },
+  "reader_historical_seven_inputs": {
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+    "CriticalEmbedding/NewBatch05/FourierAngleBridge.lean": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+    "CriticalEmbedding/NewBatch05/FourierAngleBridge.olean": "61915df152f878bca89605d71c7ed4ae00d3fa22456e2adc738f32b1e2a6c3e7",
+    "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.lean": "9d8aaa67d34f67cab87d757b50bc1f13bd360204335cc333498544834981af66",
+    "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.olean": "8af84a0611e4c1239b90a820098efe908ab3e67b1feec513f0d31d3ef1848670",
+    "CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean": "41b32f25759d6f023ad5bc2d43e3adcd4e937b377baa12e0429116f51b39cc3b",
+    "CriticalEmbedding/NewBatch05/TorusSamplingWeights.olean": "cccfc82af41336063667e928574473f618c048e4d61f9277c37d2857bee6fadf"
+  },
+  "native_queries_reparsed_from_log": {
+    "CriticalEmbedding.NewBatch05.mFourier_eq_physical_integer_character": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.exists_torusPolynomial_uniform_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.exists_torusPolynomial_sampling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksTorusApproximation.common_spectrum_fourier_readings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksTorusApproximation.sampled_family_frequency_coefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "reader_receipt_sha256": "4041022597e2012cdf899a214407624f8657c0d9753cf5a774d3b1ec92d6983f",
+  "reader_log_sha256": "a57d27e216fb56e698f0ef04a244f111cb5a6ff4b207167a9022c2fb814a726e",
+  "attempts": {
+    "distinct_compiler_commands_with_preserved_sources": 9,
+    "receipt_digest_bound": [
+      {
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/FourierAngleBridge-01.lean",
+        "sha256": "500203216ffe2591934e06de972fe10af69217a0eabee746fd69501c62fe455a",
+        "receipt": "fourier-angle-01.json",
+        "exit_code": 1
+      },
+      {
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/FourierAngleBridge-02.lean",
+        "sha256": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+        "receipt": "fourier-angle-02.json",
+        "exit_code": 0
+      },
+      {
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSamplingWeights-01.lean",
+        "sha256": "0d370435e88e673266360cfac35b831f7c77fdc800d71ba2acbc0104d2251630",
+        "receipt": "torus-sampling-01.json",
+        "exit_code": 1
+      },
+      {
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSamplingWeights-02.lean",
+        "sha256": "41b32f25759d6f023ad5bc2d43e3adcd4e937b377baa12e0429116f51b39cc3b",
+        "receipt": "torus-sampling-02.json",
+        "exit_code": 0
+      },
+      {
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusPolynomialDensity-01.lean",
+        "sha256": "9d8aaa67d34f67cab87d757b50bc1f13bd360204335cc333498544834981af66",
+        "receipt": "torus-polynomial-density-source-01.json",
+        "exit_code": 0
+      },
+      {
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusPolynomialDensityReader-01.lean",
+        "sha256": "676146e71e4f09bb1d444cdf31a91d52972ded8e8a2a35ad0b9b565b351f1d64",
+        "receipt": "torus-polynomial-density-reader-01.json",
+        "exit_code": 0
+      },
+      {
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksTorusApproximation-01.lean",
+        "sha256": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+        "receipt": "checks-torus-approximation-independent-01.json",
+        "exit_code": 0
+      }
+    ],
+    "additional_archived_consumer_sources": [
+      {
+        "source": "CriticalEmbedding/NewBatch05/verification/consumer-sources/FourierAngleAudit-01.lean",
+        "sha256": "49b2f922039ac144ad36506c568f8d451f2588d3f3e291effae27f3f68dbf8db",
+        "receipt": "fourier-angle-independent-01.json",
+        "exit_code": 0,
+        "digest_evidence": "frozen source archive; wrapper records source path, not reader digest"
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch05/verification/consumer-sources/TorusSamplingAudit-01.lean",
+        "sha256": "67ade34ed5dd8f87aa781a26ba4a9f73435f2f16752c2f2d7edf767ce47783b5",
+        "receipt": "torus-sampling-independent-01.json",
+        "exit_code": 0,
+        "digest_evidence": "frozen source archive; wrapper records source path, not reader digest"
+      }
+    ],
+    "retained_nonzero_runs": [
+      "fourier-angle-01.json",
+      "torus-sampling-01.json"
+    ]
+  },
+  "canonical_object_comparison": {
+    "path": "packet10-prebuild-object-transition-01.json",
+    "sha256": "fe70a20a5626ec796121cb047c270232aaff7ae55923e0331216792faa1d7b15",
+    "current_canonical_oleans_and_actual_traces_rehashed": 4,
+    "all_four_canonical_objects_differ_from_the_original_native_objects": true,
+    "same_source_for_each_transition": true,
+    "four_registered_target_commands_and_successful_logs_checked": true
+  },
+  "dependency_verification": "Two pinned Mathlib Fourier prerequisite module sources, actual traces, and successful receipt/log digests checked.",
+  "exact_raw_log_receipt_pairs_rehashed": 17,
+  "tenth_integration": {
+    "command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.NewBatch05.AllTorusApproximation",
+      "CriticalEmbedding.NewBatch05.ChecksTorusApproximation",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialFloor",
+      "CriticalEmbedding.NewBatch05.ChecksMetricOperators",
+      "CriticalEmbedding.NewBatch05.ChecksHomAngle",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialComparison",
+      "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison",
+      "CriticalEmbedding.NewBatch05.ChecksKernelChain",
+      "CriticalEmbedding.NewBatch05.ChecksCancellation",
+      "CriticalEmbedding.NewBatch05.ChecksNext",
+      "CriticalEmbedding.NewBatch05.Checks",
+      "CriticalEmbedding"
+    ],
+    "jobs": 4152,
+    "elapsed_seconds": 38.513079753000056,
+    "exit_code": 0,
+    "raw_log_sha256": "653e4ba37265a24650e5275e7c9094c9c25cc695f7fbaec8e8c15abf5e8bc399"
+  },
+  "later_evidence_boundary": "Only the UT34 phase-one producer plan, preclaim and registration are included. The UT34 implementation, the eleventh reader, all of their snapshots and compiler output, and the eleventh consumer plan/audit are outside this initial candidate. The shared status documents distinguish published nine-scope 177, this tenth scope of five, and the later local eleven-scope total of 185.",
+  "mathematical_scope": "Three torus approximation producers and two native consumers, including the common spectrum with the same Fourier polynomials and the fiberwise finite coefficient identity with its conditional sampling estimate. The paper-specific physical bound, modulus, and full Theorem 1 remain independent obligations.",
+  "tenth_publication_or_post_readback_certified_here": false
+}

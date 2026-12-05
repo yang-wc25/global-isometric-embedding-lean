@@ -1,0 +1,65 @@
+{
+  "utc": "2026-12-05T23:39:22.605853+00:00",
+  "historical_reader_receipt_sha256": "4041022597e2012cdf899a214407624f8657c0d9753cf5a774d3b1ec92d6983f",
+  "actual_integration_receipt_sha256": "6e0fd207636a3f8267d0717ff92c09a0e6a6f3bebef26b81545638e8cdc73c8d",
+  "source_inputs_unchanged": true,
+  "objects": [
+    {
+      "path": "CriticalEmbedding/NewBatch05/FourierAngleBridge.olean",
+      "historical_independent_object_sha256": "61915df152f878bca89605d71c7ed4ae00d3fa22456e2adc738f32b1e2a6c3e7",
+      "current_actual_canonical_object_sha256": "7214afe5780777079a31cc870e84d60f9a3aef85d0deb946d2adde5c206e20aa",
+      "object_bytes_equal": false,
+      "source_sha256": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+      "canonical_trace_sha256": "d1a96dc7d260699f855bbc45e8de443de22343bfa395f412df5f43a3fdd33c5a",
+      "trace_is_actual_lake_output": true,
+      "actual_prebuild_receipt": "packet10-prebuild-fourier-angle-01.json",
+      "actual_prebuild_receipt_sha256": "bf26a46717da97d96e9f4036aad41c328e91246a67e78a7706adea4936b8a174",
+      "actual_prebuild_exit_code": 0,
+      "actual_prebuild_elapsed_seconds": 35.80230225701234,
+      "actual_prebuild_raw_log_sha256": "4f6b3cb7111865234b590488f014af66351d7b2bf4b1cde6d651f30efab76365"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.olean",
+      "historical_independent_object_sha256": "8af84a0611e4c1239b90a820098efe908ab3e67b1feec513f0d31d3ef1848670",
+      "current_actual_canonical_object_sha256": "5304693d6be813d94f2e4f22eeb7ecfc17e1ec67eae64d825d52fd09efb7d2a8",
+      "object_bytes_equal": false,
+      "source_sha256": "9d8aaa67d34f67cab87d757b50bc1f13bd360204335cc333498544834981af66",
+      "canonical_trace_sha256": "ea1902a0e582d4455c9519498e85d2a51152a7be864fb9950aae475bb360165e",
+      "trace_is_actual_lake_output": true,
+      "actual_prebuild_receipt": "packet10-prebuild-density-01.json",
+      "actual_prebuild_receipt_sha256": "412e979f1e39c327c1b4b468d402b836efa9f292ebdfc30a7f2424f9408deb95",
+      "actual_prebuild_exit_code": 0,
+      "actual_prebuild_elapsed_seconds": 32.99367675901158,
+      "actual_prebuild_raw_log_sha256": "100dc3122d92d3e57f2504da0acf43a8f31dd4358506654a1fe364967a65bc0a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/TorusSamplingWeights.olean",
+      "historical_independent_object_sha256": "cccfc82af41336063667e928574473f618c048e4d61f9277c37d2857bee6fadf",
+      "current_actual_canonical_object_sha256": "d5750be002a71e1534ea8751318f0e0af0cd6342c5212db93830539b8bdead1b",
+      "object_bytes_equal": false,
+      "source_sha256": "41b32f25759d6f023ad5bc2d43e3adcd4e937b377baa12e0429116f51b39cc3b",
+      "canonical_trace_sha256": "66dcd62ee3205beff8b132a07a76945a05c9100c6e0a572c825127028899bf75",
+      "trace_is_actual_lake_output": true,
+      "actual_prebuild_receipt": "packet10-prebuild-sampling-01.json",
+      "actual_prebuild_receipt_sha256": "f1888aeab72465bc592f76d472823b7affcc53052e6272286fc5ef54266d7d48",
+      "actual_prebuild_exit_code": 0,
+      "actual_prebuild_elapsed_seconds": 34.13405692001106,
+      "actual_prebuild_raw_log_sha256": "b17e865794d675bebad861df9d7cd6cee2db17460ddbd37d71a5292f98faacf3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.olean",
+      "historical_independent_object_sha256": "7b358cfabff3b9fd673a559da37426b2a068398fd46011eaf2e7727f32286889",
+      "current_actual_canonical_object_sha256": "f035c5485e150466ffabe95cf859b45dbcaa63fda3344182c75c1362ba469ca9",
+      "object_bytes_equal": false,
+      "source_sha256": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+      "canonical_trace_sha256": "f80c7ad562a2ec3c1f0d4d245598df118b4470b2d0298a73c8f89c83b0651ecc",
+      "trace_is_actual_lake_output": true,
+      "actual_prebuild_receipt": "packet10-prebuild-reader-01.json",
+      "actual_prebuild_receipt_sha256": "88fce58b2bea5325ae6a03a26baac7f3884b1e44027c2a36909ba0b4b246bd27",
+      "actual_prebuild_exit_code": 0,
+      "actual_prebuild_elapsed_seconds": 36.273450134991435,
+      "actual_prebuild_raw_log_sha256": "4e7c1b2223c15d7200f66cd3a1d8132cac725f1318725395f215bc384bf8bc5c"
+    }
+  ],
+  "claim": "Historical strict objects and actual canonical Lake objects are measured separately; no byte identity is assumed."
+}

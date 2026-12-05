@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-05T23:07:33.776001+00:00",
+  "parent": "4d3379b332b2ab00283979b8aa3277386fff0542",
+  "plan_sha256": "2400383ae3c71ddf871cf27b9ef8636d75384e0be4d7fb2781c4cd1aa0260a36",
+  "source_paths_absent": [
+    "ChecksTorusApproximation.lean",
+    "AllTorusApproximation.lean"
+  ],
+  "phase": "before_registration_or_reader_source",
+  "claim_body": "【新增 B05 第十组独立消费先图登记｜同一有限谱与真实逐纤维系数】\n\nfresh main4d3379b332b2ab00283979b8aa3277386fff0542/tree8933c31751e5aa746b6a588905571078e15b1a39，Issue478条逐条续读无新重叠。UT31已登记7447007607；UT32/33已登记7447244013且三生产现均完成各自真实严格编译及新进程完整头导入检查。仅由原independent_audit创建 CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean；root另建AllTorusApproximation.lean范围聚合，不更改原团队路径。\n\n完整先图TORUS_APPROXIMATION_PACKET_PLAN.md SHA2400383ae3c71ddf871cf27b9ef8636d75384e0be4d7fb2781c4cd1aa0260a36已root与原proof/reuse逐字交叉核对；reader与聚合源在此时皆不存在。拟5个原生公理查询：UT31/32/33各一和两个独立消费者：\n1. common_spectrum_fourier_readings：任意有限P/J和物理连续观测族，UT32同一组双实表p保留同ε严格逼近；两实际support并到一个S，再由UT31以同角homeomorphism证明原torusPolynomial恰是Σ_{k∈S}(a_k−i b_k)mFourier_k的实部。两表允许不同支撑，正相位不变。\n2. sampled_family_frequency_coefficients：一次UT33先定m/τ/p并定S，再∀任意Y、真正变化的实范数纤维E_y、实际F；a_k(y)=Σ_j p_j.cos(k)•F_y(τ_j)，b同。有限和重排无条件证明同Q_y等于原采样和；只有同fiber/norm中的两个公开样本界与近点界支付后才推严格ε。全头保Y/P空、零纤维及M0；不添加Y拓扑/全局标架/Complete或假跨纤维减法。\n\n不重做producer，不替原Stress构造物理行、共同范数界/角向模量、smooth系数或端点。七个真实输入（3源/对象+reader）逐次绑定，失败快照/完整raw和实际exit均保留；所有5个#print axioms必须原生逐名核对标准Lean公理。第七包CAS已成功，完整660件读回目前328件逐字节及Gitblob通过，后续仍需全部读回和重下载源码Lake；不因发布里程碑停止。原三直属，无新队/孙代理/定时/自动唤醒。主定理开放。"
+}

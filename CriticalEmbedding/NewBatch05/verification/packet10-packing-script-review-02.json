@@ -1,0 +1,98 @@
+{
+  "stage": "Independent static follow-up on the precise canonical prebuild tag implementation. The packing helper was parsed but neither executed nor imported. Raw prebuild files produced by the coordinator were read directly; no Lean, Lake, publishing or new prebuild was run here.",
+  "utc": "2026-12-05T23:26:29.820469+00:00",
+  "review_01_sha256_unchanged": "42955c6eada95277a82872a623daa842013d8063db61ce222b3a0e0ff012969d",
+  "previous_archived_script_sha256": "ace2fc991db167af7922b2f4eef15cf85fad76566b4e45a2df1267e12dc778ac",
+  "revised_script_sha256": "997020e8d4c02d0d0191a9a492d368f487a33fb81e29de2f174eb657def7588a",
+  "changed_function_by_ast_comparison": [
+    "other_evidence"
+  ],
+  "exact_tag_to_module": {
+    "fourier-angle": "FourierAngleBridge",
+    "density": "TorusPolynomialDensity",
+    "sampling": "TorusSamplingWeights",
+    "reader": "ChecksTorusApproximation"
+  },
+  "existing_four_prebuilds_all_strict_source_hash_and_complete_Lake_line_checked": [
+    {
+      "tag": "density",
+      "module": "TorusPolynomialDensity",
+      "receipt": "packet10-prebuild-density-01.json",
+      "receipt_sha256": "412e979f1e39c327c1b4b468d402b836efa9f292ebdfc30a7f2424f9408deb95",
+      "actual_command": [
+        "timeout",
+        "55s",
+        "lake",
+        "build",
+        "+CriticalEmbedding.NewBatch05.TorusPolynomialDensity:leanArts"
+      ],
+      "actual_exit": 0,
+      "source_before_after_current_and_frozen_sha256": "9d8aaa67d34f67cab87d757b50bc1f13bd360204335cc333498544834981af66",
+      "raw_sha256": "100dc3122d92d3e57f2504da0acf43a8f31dd4358506654a1fe364967a65bc0a",
+      "actual_completion_jobs": 3970,
+      "elapsed_seconds": 32.99367675901158
+    },
+    {
+      "tag": "fourier-angle",
+      "module": "FourierAngleBridge",
+      "receipt": "packet10-prebuild-fourier-angle-01.json",
+      "receipt_sha256": "bf26a46717da97d96e9f4036aad41c328e91246a67e78a7706adea4936b8a174",
+      "actual_command": [
+        "timeout",
+        "55s",
+        "lake",
+        "build",
+        "+CriticalEmbedding.NewBatch05.FourierAngleBridge:leanArts"
+      ],
+      "actual_exit": 0,
+      "source_before_after_current_and_frozen_sha256": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+      "raw_sha256": "4f6b3cb7111865234b590488f014af66351d7b2bf4b1cde6d651f30efab76365",
+      "actual_completion_jobs": 3969,
+      "elapsed_seconds": 35.80230225701234
+    },
+    {
+      "tag": "reader",
+      "module": "ChecksTorusApproximation",
+      "receipt": "packet10-prebuild-reader-01.json",
+      "receipt_sha256": "88fce58b2bea5325ae6a03a26baac7f3884b1e44027c2a36909ba0b4b246bd27",
+      "actual_command": [
+        "timeout",
+        "55s",
+        "lake",
+        "build",
+        "+CriticalEmbedding.NewBatch05.ChecksTorusApproximation:leanArts"
+      ],
+      "actual_exit": 0,
+      "source_before_after_current_and_frozen_sha256": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+      "raw_sha256": "4e7c1b2223c15d7200f66cd3a1d8132cac725f1318725395f215bc384bf8bc5c",
+      "actual_completion_jobs": 3975,
+      "elapsed_seconds": 36.273450134991435
+    },
+    {
+      "tag": "sampling",
+      "module": "TorusSamplingWeights",
+      "receipt": "packet10-prebuild-sampling-01.json",
+      "receipt_sha256": "f1888aeab72465bc592f76d472823b7affcc53052e6272286fc5ef54266d7d48",
+      "actual_command": [
+        "timeout",
+        "55s",
+        "lake",
+        "build",
+        "+CriticalEmbedding.NewBatch05.TorusSamplingWeights:leanArts"
+      ],
+      "actual_exit": 0,
+      "source_before_after_current_and_frozen_sha256": "41b32f25759d6f023ad5bc2d43e3adcd4e937b377baa12e0429116f51b39cc3b",
+      "raw_sha256": "b17e865794d675bebad861df9d7cd6cee2db17460ddbd37d71a5292f98faacf3",
+      "actual_completion_jobs": 3974,
+      "elapsed_seconds": 34.13405692001106
+    }
+  ],
+  "scope_review": "Every prebuild log needs a corresponding receipt; unknown receipt tags fail. For each registered tag the exact timeout 55s and its unique Lake leanArts target must match before either evidence file is included. A valid same-target failed attempt may be archived but only a genuine successful attempt with matching frozen/current source and output line satisfies its tag. Four distinct successful tags are required. Both static review filenames are individually allowlisted.",
+  "previous_findings_retained": "The other helper functions are unchanged at the Python AST level. The attested 7+2 actual native attempts, 61-source gate, 5 native names, 7 historical inputs, 12-target final gate, and UT34 implementation exclusion retain their preceding static review.",
+  "actual_final_gate_artifacts_present_at_this_read": {
+    "packet9-manifest.json": true,
+    "packet9-readback-01.json": false,
+    "packet10-lake-01.json": false
+  },
+  "current_approval": "Static revision passed. The four real module prebuild receipts are not the twelve-target packet integration receipt; this audit makes no completion claim for that build or the ninth immutable publication."
+}

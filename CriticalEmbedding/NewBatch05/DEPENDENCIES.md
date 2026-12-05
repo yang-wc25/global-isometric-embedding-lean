@@ -242,3 +242,30 @@ Theorem 1 proof term remain missing upstream; none is replaced by these
 conditional approximation or regularity interfaces.
 
 Packet 8 is now immutable `114d165353599d0037fba05597528607898ab4da`: 53 published sources, four new native queries, 78/78 full readback and actual ten-target post-readback Lake exit 0. This updates the earlier checkpoint without altering its recorded historical state. Packet 9 remains separately scoped to 56 source files.
+
+## Packet 9 published; packet 10 canonical; packet 11 exact pullback consumer
+
+Packet 9 (`b9bee3773debda321e6c110cda2e4ce3fa0f70e5`) has full immutable
+50-file readback and actual 11-target post-readback exit 0. Its chain
+UT26 → UT29 → UT30 retains one original material comparison, one metric
+extension and one restricted adjoint, with a compact positive floor.
+Packet 10 has actual 61-source, 12-target integration exit 0 and is being
+prepared for publication. Its chain is UT27 → UT31 → UT32 → UT33 → two
+same-spectrum / same-sampling-witness consumers, with five native queries.
+
+The complete separately registered eleventh plan is
+`TORUS_SMOOTHNESS_PACKET_PLAN.md` (SHA-256
+`f78f6de5738a45a8a2fbc0b90f54d9d0b5a7d14cbd7bbfdeba16b0adcfcd90c2`,
+Issue #1 comment 7447652770). UT34 supplies the original integer character
+and original pair-of-Finsupp polynomial regularity in the UT27 and
+FreeFiniteProduct atlases. The first consumer keeps UT33's selected
+weights and proves each analytic. The second takes arbitrary given
+samples, weights and finite spectrum; Mathlib's section sum/scalar
+operations produce the slow coefficients, then UT11's actual pullback
+criterion and UT34's angular factors produce the identical jointly smooth
+frequency expression in the fst-pullback bundle. Only selected sample
+sections need slow smoothness. A checked anonymous application uses the
+tenth witness once to combine that regularity with its same-expression
+identity and conditional approximation. The eleventh strict reader passed
+attempt 02 with three standard-axiom closures; canonical integration is
+still pending. It is outside packet 10's implementation payload.

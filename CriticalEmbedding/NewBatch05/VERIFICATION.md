@@ -829,3 +829,46 @@ including later scopes as historical metadata only. Published query scopes
 now total 175; the ten separately checked local scopes total 182. The main
 theorem remains open. Packet 9's genuine 56-source integration is already
 0; its own publication/readback is the next gate.
+
+## Ninth immutable publication and tenth canonical integration checkpoint
+
+Packet 9 is published at `b9bee3773debda321e6c110cda2e4ce3fa0f70e5`, sole parent
+`a994be8f5ea5261a788b96f783e41bfbf994c4df`, tree
+`e4253c924dc8f33039fed31595d89312cb23286e`. One main update used that exact
+expected parent and `force=false`. All 50 submitted files (878,183 UTF-8
+bytes) were fetched at the immutable commit and checked literally and by
+Git blob; the whole tree has exactly the owned 50-file delta. Rebuilding
+532 directory objects from the Git binary format returns the same root.
+The readback receipt SHA-256 is
+`35b0659ebe332bc796ac0b2d4f9084beba60b2a5dc3098c7278f086665ce9fb3`.
+The final manifest SHA-256 is
+`c095137bde93134d4b8b02ee95ef66cbf96736d3ae19b09fc9160f3d4a54a0b1`.
+
+After materializing the three actual downloaded Lean sources, the exact
+11-target post-readback command completed 4,139 jobs in
+9.351137143006781 seconds, exit 0; raw SHA-256
+`2ad2297243a5971e800e9c590767a97de467f8b7317dc2dfc9826eeffe5401cc`.
+The frozen 56 sources match before, after and current. The runner actually
+inventoried 62 files; that inventory is retained without widening the
+published scope. The separately frozen scope receipt SHA-256 is
+`3d4fc7c9dcc4d60e2f68f53e6ee487eb0d8c23a4bbe7be6729bb2395dde25cc7`.
+
+Packet 10 has now passed its actual exact 12-target command: 4,152 jobs,
+38.513079753000056 seconds, exit 0. Raw SHA-256:
+`653e4ba37265a24650e5275e7c9094c9c25cc695f7fbaec8e8c15abf5e8bc399`.
+All 61 previously frozen scope hashes match before, after and current;
+the actual runner inventory is 62. Four separately locked, bounded
+canonical prebuilds each completed successfully, including the five native
+queries in the consumer. The three producer objects and consumer object
+have different bytes from their earlier strict native objects while their
+sources are unchanged. Both actual sets and real Lake traces are recorded
+in `packet10-prebuild-object-transition-01.json`, SHA-256
+`fe70a20a5626ec796121cb047c270232aaff7ae55923e0331216792faa1d7b15`.
+No old object is presented as a later canonical object.
+
+The later eleventh reader has a whole-file strict success on attempt 02
+(33.809970930 seconds), three exact native queries with only the standard
+three axioms, and nine actual direct input hashes equal before and after.
+Attempt 01 failed on actual pullback typeclass inference and remains a
+failure, with its source and complete raw diagnostic output retained.
+This later implementation is outside the tenth publication scope.

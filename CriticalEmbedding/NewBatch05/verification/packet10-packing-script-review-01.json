@@ -1,0 +1,181 @@
+{
+  "stage": "Independent static review of the initial packing script. Its text was parsed and the actual evidence files independently inspected. This audit did not import or execute that script, run Lean or Lake, create a candidate, or modify Git.",
+  "utc": "2026-12-05T23:22:10.317470+00:00",
+  "published_packet9_and_final_packet10_lake_state_on_this_read": {
+    "packet9-manifest.json": false,
+    "packet9-readback-01.json": false,
+    "packet10-lake-01.json": false
+  },
+  "source_schema": {
+    "new_modules": [
+      "FourierAngleBridge",
+      "TorusPolynomialDensity",
+      "TorusSamplingWeights",
+      "ChecksTorusApproximation",
+      "AllTorusApproximation"
+    ],
+    "posted_pre_lake_sources_exact_on_disk": 61,
+    "frozen_pre_lake_scope_sha256": "7bd6f0b365013327f523670dab76377f7cf5e3566b93d4b04b4b647d982be8fe",
+    "prior_pre_lake_sha256": "6db83fc52b97de6048f50a6136e7284f9ecaa7207ccccf7bf294f39f1b2b063a",
+    "new_aggregate_imports_verified": true,
+    "intended_integration_targets_in_order": [
+      "CriticalEmbedding.NewBatch05.AllTorusApproximation",
+      "CriticalEmbedding.NewBatch05.ChecksTorusApproximation",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialFloor",
+      "CriticalEmbedding.NewBatch05.ChecksMetricOperators",
+      "CriticalEmbedding.NewBatch05.ChecksHomAngle",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialComparison",
+      "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison",
+      "CriticalEmbedding.NewBatch05.ChecksKernelChain",
+      "CriticalEmbedding.NewBatch05.ChecksCancellation",
+      "CriticalEmbedding.NewBatch05.ChecksNext",
+      "CriticalEmbedding.NewBatch05.Checks",
+      "CriticalEmbedding"
+    ],
+    "previous_pre_lake_sources": 56
+  },
+  "native_query_count": 5,
+  "complete_native_names": [
+    "CriticalEmbedding.NewBatch05.mFourier_eq_physical_integer_character",
+    "CriticalEmbedding.NewBatch05.exists_torusPolynomial_uniform_approximation",
+    "CriticalEmbedding.NewBatch05.exists_torusPolynomial_sampling",
+    "CriticalEmbedding.NewBatch05.ChecksTorusApproximation.common_spectrum_fourier_readings",
+    "CriticalEmbedding.NewBatch05.ChecksTorusApproximation.sampled_family_frequency_coefficients"
+  ],
+  "exact_closure_in_each_successful_query": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "frozen_historical_seven_inputs": {
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+    "CriticalEmbedding/NewBatch05/FourierAngleBridge.lean": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+    "CriticalEmbedding/NewBatch05/FourierAngleBridge.olean": "61915df152f878bca89605d71c7ed4ae00d3fa22456e2adc738f32b1e2a6c3e7",
+    "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.lean": "9d8aaa67d34f67cab87d757b50bc1f13bd360204335cc333498544834981af66",
+    "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.olean": "8af84a0611e4c1239b90a820098efe908ab3e67b1feec513f0d31d3ef1848670",
+    "CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean": "41b32f25759d6f023ad5bc2d43e3adcd4e937b377baa12e0429116f51b39cc3b",
+    "CriticalEmbedding/NewBatch05/TorusSamplingWeights.olean": "cccfc82af41336063667e928574473f618c048e4d61f9277c37d2857bee6fadf"
+  },
+  "reader_source_object_not_rebound_to_later_canonical_bytes": true,
+  "root_reader_source_review_sha256": "a754682af8ed7f810a641c9ee0a1c35ba1e8e741f6e7667ebf2d46abbe094a15",
+  "import_source_and_compiler_attempts": [
+    {
+      "actual_input_source": "attempt-sources/FourierAngleBridge-01.lean",
+      "source_sha256": "500203216ffe2591934e06de972fe10af69217a0eabee746fd69501c62fe455a",
+      "receipt": "fourier-angle-01.json",
+      "receipt_sha256": "f4e0af32f1121ad046e64cbec9876674e8fd1520ba965ed447d50d84d21521e6",
+      "raw_log_sha256": "900cea9a0665ac3c8bfeedd6ea43c253dfbc210eb7e2f363426f2f1b3b3803b5",
+      "exit_code": 1
+    },
+    {
+      "actual_input_source": "attempt-sources/FourierAngleBridge-02.lean",
+      "source_sha256": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+      "receipt": "fourier-angle-02.json",
+      "receipt_sha256": "3c95f15981f2f529f627c985b8e04b503ac7bf677667166a9b9ccaac735b9db8",
+      "raw_log_sha256": "0d980cea3a1de5aa1fc71bd8b6aa3bf63e16ab335c0946ca19036f786347e80f",
+      "exit_code": 0
+    },
+    {
+      "actual_input_source": "consumer-sources/FourierAngleAudit-01.lean",
+      "source_sha256": "49b2f922039ac144ad36506c568f8d451f2588d3f3e291effae27f3f68dbf8db",
+      "receipt": "fourier-angle-independent-01.json",
+      "receipt_sha256": "354a1270f990861b98fab6a5715c872df96910c78ed915fcff863778d9852402",
+      "raw_log_sha256": "aaccfa72aceb441a1cd17edf76d3077b0149d4355bac442ef92035997ddd89d7",
+      "exit_code": 0
+    },
+    {
+      "actual_input_source": "attempt-sources/TorusPolynomialDensity-01.lean",
+      "source_sha256": "9d8aaa67d34f67cab87d757b50bc1f13bd360204335cc333498544834981af66",
+      "receipt": "torus-polynomial-density-source-01.json",
+      "receipt_sha256": "f9627f826d28479e311bd542197f46e376de545b02dfa14e593caf30cff8bd6d",
+      "raw_log_sha256": "c8d39cff97eeb728fd0991b581036f2f6748eec758ed60920378d2c30834b58f",
+      "exit_code": 0
+    },
+    {
+      "actual_input_source": "attempt-sources/TorusPolynomialDensityReader-01.lean",
+      "source_sha256": "676146e71e4f09bb1d444cdf31a91d52972ded8e8a2a35ad0b9b565b351f1d64",
+      "receipt": "torus-polynomial-density-reader-01.json",
+      "receipt_sha256": "3ac0783772b483ddcc15181232ce1fab1908c6d04a8d6d89325b2843a545909b",
+      "raw_log_sha256": "c8d39cff97eeb728fd0991b581036f2f6748eec758ed60920378d2c30834b58f",
+      "exit_code": 0
+    },
+    {
+      "actual_input_source": "attempt-sources/TorusSamplingWeights-01.lean",
+      "source_sha256": "0d370435e88e673266360cfac35b831f7c77fdc800d71ba2acbc0104d2251630",
+      "receipt": "torus-sampling-01.json",
+      "receipt_sha256": "fae96ffd0d099f3dac542e5a9fef00300f48b411e01295e743daca2b230dcc37",
+      "raw_log_sha256": "5e02d87dc22b315a251f90bc382b52e47da54bdb7867e7aecaabf597e73a990d",
+      "exit_code": 1
+    },
+    {
+      "actual_input_source": "attempt-sources/TorusSamplingWeights-02.lean",
+      "source_sha256": "41b32f25759d6f023ad5bc2d43e3adcd4e937b377baa12e0429116f51b39cc3b",
+      "receipt": "torus-sampling-02.json",
+      "receipt_sha256": "dfc32e7d7728cac52258380002c4ff631b18b03134f32678b6a57a35d5abfed5",
+      "raw_log_sha256": "e742131e8b2c1edcaf0e42975fc9a64d65338c126b911b1743a6234f96aaaa4a",
+      "exit_code": 0
+    },
+    {
+      "actual_input_source": "consumer-sources/TorusSamplingAudit-01.lean",
+      "source_sha256": "67ade34ed5dd8f87aa781a26ba4a9f73435f2f16752c2f2d7edf767ce47783b5",
+      "receipt": "torus-sampling-independent-01.json",
+      "receipt_sha256": "c7d02f7816e9f6dc480db10ef8e952cbfee7e89cda2cdc8a8fca1f5f65b0165f",
+      "raw_log_sha256": "c732791be7d479e33fb587fd3f83b03862773b039f61d71622771d4aa7ca8666",
+      "exit_code": 0
+    },
+    {
+      "actual_input_source": "attempt-sources/ChecksTorusApproximation-01.lean",
+      "source_sha256": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+      "receipt": "checks-torus-approximation-independent-01.json",
+      "receipt_sha256": "4041022597e2012cdf899a214407624f8657c0d9753cf5a774d3b1ec92d6983f",
+      "raw_log_sha256": "a57d27e216fb56e698f0ef04a244f111cb5a6ff4b207167a9022c2fb814a726e",
+      "exit_code": 0
+    }
+  ],
+  "attempt_counts": {
+    "compiler_invocations": 9,
+    "number_of_archived_source_files_in_attempt_sources": 7,
+    "additional_exact_fresh_import_sources_in_consumer_sources": 2,
+    "failures": 2,
+    "successes": 7
+  },
+  "initial_manifest_convention": "The two fresh UT31/UT33 import files, source hashes and actual successful receipts are included, but classified in strict_producer_receipts/consumer-sources. Only the other seven enter matching_attempt_source_snapshots. Nine is the total number of actual compiler invocations across both source locations.",
+  "prior_immutable_publication_gate": "Requires supplied packet-9 commit, receipt success, single parent, force=false, all per-file equalities, exact previous manifest SHA-256/Gitblob/size and presence in the current independently reconstructed Git tree; checks 56 source entries against that manifest, local disk and current tree. If current tree differs, supplying the optional archived packet-9 tree checks its 56 raw Git blobs too; the manifest explicitly records which case applied.",
+  "filtered_ut34_planning_only": [
+    "TORUS_SMOOTHNESS_PLAN.md",
+    "torus-smoothness-preclaim-01.json",
+    "torus-smoothness-registration-01.json"
+  ],
+  "ut34_source_strict_receipts_and_attempts_not_selected": [
+    "TorusSmoothness.lean",
+    "torus-smoothness-source-01.json",
+    "torus-smoothness-source-02.json",
+    "torus-smoothness-reader-01.json",
+    "TorusSmoothness-01.lean",
+    "TorusSmoothness-02.lean",
+    "TorusSmoothnessReader-01.lean"
+  ],
+  "publication_status": "Static producer/consumer evidence passes independent schema and byte checks. No previous ninth-event or tenth-integration success is implied by this review; the actual packing gate must consume the real receipts when available.",
+  "initial_script_sha256": "bdad79d4813fd48b4e5e4064632f5ddffe61d1a3f07601084a70ef92bdb84cf2",
+  "initial_revision_archive": "prepare_packet10_revision1.py",
+  "final_static_script_sha256": "ace2fc991db167af7922b2f4eef15cf85fad76566b4e45a2df1267e12dc778ac",
+  "initial_recommendations": [
+    "Reject wrong-command packet10-lake-NN receipts before adding their raw or JSON to the payload. The initial script can currently package them even though it never uses them as the successful 12-target gate. Preserve same-target failed attempts.",
+    "Make the seven source snapshots plus two supplementary import-source files explicit in the manifest, or list all nine in one table.",
+    "If this static audit is to persist in the future packet, select this exact filename under verification."
+  ],
+  "revision_read_utc": "2026-12-05T23:23:18.843321+00:00",
+  "final_static_findings": {
+    "all_three_initial_findings_resolved": true,
+    "wrong_Lake_target_set": "The exact 12-target check now precedes evidence selection and exit-code handling. A run with any other command is rejected for both failure and success. An eligible failed run remains a historical receipt/raw pair.",
+    "nine_actual_compiler_invocations": "The manifest separately records 7 historical receipt-hash-bound input snapshots plus 2 archived fresh-import source files and asserts 9 distinct actual receipts. The two wrappers record the imported source path while the archive hash is separately frozen; they do not purport to record the import-file digest at execution.",
+    "own_static_audit_selected": "The exact packet10-packing-script-review-01.json is explicitly named; there is no general packet10 verifier prefix here.",
+    "unchanged_scope": "56 precursor sources, 5 new modules, five native names, seven immutable historical input values, 12 integration targets, and UT34 planning only."
+  },
+  "status_at_final_static_read": {
+    "packet9-manifest.json": true,
+    "packet9-readback-01.json": false,
+    "packet10-lake-01.json": false
+  },
+  "conclusion": "Static code and available evidence-schema review passes for the final helper revision. The actual packet-9 publication/readback, the complete packet-10 Lake gate, a generated candidate, its independent byte audit and publication are separate events. This review ran none of them."
+}

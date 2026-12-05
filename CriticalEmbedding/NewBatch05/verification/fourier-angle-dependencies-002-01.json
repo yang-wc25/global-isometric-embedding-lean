@@ -1,0 +1,315 @@
+{
+  "plan_seq": 2,
+  "module": "Mathlib.Analysis.Fourier.AddCircleMulti",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "f506e9bbaf8ee0519b0aa3380f04165af27aafc3014fa92b431fd9e12eb52a23",
+  "queued_utc": "2026-12-05T22:45:35.365525+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:45:35.365555+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "f506e9bbaf8ee0519b0aa3380f04165af27aafc3014fa92b431fd9e12eb52a23",
+  "space_before_workspace": 562819072,
+  "space_before_tmp": 2022219776,
+  "target_before": {},
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Analysis.Fourier.AddCircleMulti:leanArts"
+  ],
+  "global_files_before": 64308,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 5.8439840209903196,
+  "source_sha256_after": "f506e9bbaf8ee0519b0aa3380f04165af27aafc3014fa92b431fd9e12eb52a23",
+  "global_files_after": 64324,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ilean": {
+      "sha256": "af15bfbfa4221f3fff39d4847b551f2ce45a27749d71fc306df29d45f8f9961a",
+      "bytes": 55941
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ilean.hash": {
+      "sha256": "dba82b0bf47cc5467ee7ed0d29c627e9e692bfd9a56ff77c8fdadde79e612634",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ir": {
+      "sha256": "ca3c60b859addb7a63c51f45b2f68c633e22cd494bdf827e1614f2d005dceba4",
+      "bytes": 50216
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ir.hash": {
+      "sha256": "a0fa1b4e1cf11c937f5f0417c0ef4c782a7bac296bfd67bda4566fa5ec2b6f4a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ir.sig": {
+      "sha256": "0c1a308612abf9bb3775cf279c69c930e67768613e9e283919782295b0c7b18f",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ir.sig.hash": {
+      "sha256": "8c67a314b584ca840b82f4adb42268bbc94b78dcdee794551c9a74ed0a0c88c3",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean": {
+      "sha256": "79937de4681f5965f0df4d91015fcbd1acbc0076d43a0240953d3562b0d569c7",
+      "bytes": 270720
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean.hash": {
+      "sha256": "942f86f24ea3d53c0b82bcc890eec04d6f582e7435e1ae4e90f46ffb803df164",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean.private": {
+      "sha256": "3d4612f8ad32075567c0fc965c46528abee4653bec8710f0f23eb73fb733b76b",
+      "bytes": 700288
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean.private.hash": {
+      "sha256": "69635acdbbda319cd0427353752f5e10a95df0476fa1f088e373d4d4c79fd8d5",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean.server": {
+      "sha256": "c0c225b6909ade268017d786a2aa62cd4d1d788a45ddb2b758733c6561fbc4cf",
+      "bytes": 15416
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean.server.hash": {
+      "sha256": "ec01efe3c9db9b29ea5d8859e612845cda5c7b559ec44960e49233a42da74e05",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.trace": {
+      "sha256": "853111faa8940142d63e608e364ec996567cd4a7be12cb02b804a7f8dca67b96",
+      "bytes": 3753
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Fourier/AddCircleMulti.c": {
+      "sha256": "ea2e91501c1abe47bdab6f3a05e230c959f2f239038ccd53a7c26263be8a905a",
+      "bytes": 146912
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Fourier/AddCircleMulti.c.hash": {
+      "sha256": "115ed1f6674f57193d01403875447480c4e056093f2177d7301c92196e7d3297",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Fourier/AddCircleMulti.setup.json": {
+      "sha256": "6fce4944ef769abe3715177931e37dc67854be03b8a68b00bee62c5b4f563554",
+      "bytes": 1582583
+    }
+  },
+  "raw_log_sha256": "61e951ff38c2bcf446da78c5c7b8df20851b8df0fd29b09850c82df6d0e547ee",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Fourier/AddCircleMulti.c": {
+      "before_stat": null,
+      "after_stat": [
+        562926,
+        146912,
+        1796510741245234043,
+        33188
+      ],
+      "sha256_after": "ea2e91501c1abe47bdab6f3a05e230c959f2f239038ccd53a7c26263be8a905a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Fourier/AddCircleMulti.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562933,
+        16,
+        1796510741315663496,
+        33188
+      ],
+      "sha256_after": "115ed1f6674f57193d01403875447480c4e056093f2177d7301c92196e7d3297",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Fourier/AddCircleMulti.setup.json": {
+      "before_stat": null,
+      "after_stat": [
+        562919,
+        1582583,
+        1796510737613863714,
+        33188
+      ],
+      "sha256_after": "6fce4944ef769abe3715177931e37dc67854be03b8a68b00bee62c5b4f563554",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ilean": {
+      "before_stat": null,
+      "after_stat": [
+        562925,
+        55941,
+        1796510741244585453,
+        33188
+      ],
+      "sha256_after": "af15bfbfa4221f3fff39d4847b551f2ce45a27749d71fc306df29d45f8f9961a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562930,
+        16,
+        1796510741315452163,
+        33188
+      ],
+      "sha256_after": "dba82b0bf47cc5467ee7ed0d29c627e9e692bfd9a56ff77c8fdadde79e612634",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ir": {
+      "before_stat": null,
+      "after_stat": [
+        562924,
+        50216,
+        1796510741099786841,
+        33188
+      ],
+      "sha256_after": "ca3c60b859addb7a63c51f45b2f68c633e22cd494bdf827e1614f2d005dceba4",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562932,
+        16,
+        1796510741315516268,
+        33188
+      ],
+      "sha256_after": "a0fa1b4e1cf11c937f5f0417c0ef4c782a7bac296bfd67bda4566fa5ec2b6f4a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ir.sig": {
+      "before_stat": null,
+      "after_stat": [
+        562923,
+        176,
+        1796510741099380048,
+        33188
+      ],
+      "sha256_after": "0c1a308612abf9bb3775cf279c69c930e67768613e9e283919782295b0c7b18f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562931,
+        16,
+        1796510741315476359,
+        33188
+      ],
+      "sha256_after": "8c67a314b584ca840b82f4adb42268bbc94b78dcdee794551c9a74ed0a0c88c3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean": {
+      "before_stat": null,
+      "after_stat": [
+        562920,
+        270720,
+        1796510741081233811,
+        33188
+      ],
+      "sha256_after": "79937de4681f5965f0df4d91015fcbd1acbc0076d43a0240953d3562b0d569c7",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562927,
+        16,
+        1796510741314763802,
+        33188
+      ],
+      "sha256_after": "942f86f24ea3d53c0b82bcc890eec04d6f582e7435e1ae4e90f46ffb803df164",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean.private": {
+      "before_stat": null,
+      "after_stat": [
+        562922,
+        700288,
+        1796510741093233829,
+        33188
+      ],
+      "sha256_after": "3d4612f8ad32075567c0fc965c46528abee4653bec8710f0f23eb73fb733b76b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562929,
+        16,
+        1796510741315333797,
+        33188
+      ],
+      "sha256_after": "69635acdbbda319cd0427353752f5e10a95df0476fa1f088e373d4d4c79fd8d5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean.server": {
+      "before_stat": null,
+      "after_stat": [
+        562921,
+        15416,
+        1796510741084999652,
+        33188
+      ],
+      "sha256_after": "c0c225b6909ade268017d786a2aa62cd4d1d788a45ddb2b758733c6561fbc4cf",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562928,
+        16,
+        1796510741314903890,
+        33188
+      ],
+      "sha256_after": "ec01efe3c9db9b29ea5d8859e612845cda5c7b559ec44960e49233a42da74e05",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.trace": {
+      "before_stat": null,
+      "after_stat": [
+        562934,
+        3753,
+        1796510741315936921,
+        33188
+      ],
+      "sha256_after": "853111faa8940142d63e608e364ec996567cd4a7be12cb02b804a7f8dca67b96",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Fourier/AddCircleMulti.trace",
+    "sha256": "853111faa8940142d63e608e364ec996567cd4a7be12cb02b804a7f8dca67b96",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "75c55319493bb329.ir.sig",
+      "r": "b6217c34349ff963.ir",
+      "o": [
+        "6d1f35cdd7da7c1e.olean",
+        "b8c462bd8b29360d.olean.server",
+        "24efe01934660527.olean.private"
+      ],
+      "m": true,
+      "i": "40944c026c30756a.ilean",
+      "c": "455685fda2241525.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 559931392,
+  "space_after_tmp": 2022219776,
+  "lock_elapsed_seconds": 6.410759695994784,
+  "finished_utc": "2026-12-05T22:45:41.776317+00:00"
+}
