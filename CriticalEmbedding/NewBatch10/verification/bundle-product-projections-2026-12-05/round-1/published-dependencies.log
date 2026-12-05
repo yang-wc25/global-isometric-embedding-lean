@@ -1,0 +1,2 @@
+COMMAND: ['lake', 'build', 'Mathlib.Geometry.Manifold.VectorBundle.Basic']
+Build completed successfully (2490 jobs).

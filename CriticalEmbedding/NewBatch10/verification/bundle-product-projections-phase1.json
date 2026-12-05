@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-05T21:58:28.480516+00:00",
+  "phase": "before-registration-and-production",
+  "plan": {
+    "git_blob_sha1": "5b082fdca8ab74fb3bdc14221056f8ee15cabb45",
+    "sha256": "b184ac9507ffbbaca7b9036bd743aa3c56f8dbe8c7a76e594c562ca3e3288daf",
+    "bytes": 10206
+  },
+  "exact_header_block": "open Bundle Manifold\nopen scoped ContDiff\n\nvariable {𝕜 : Type*} [NontriviallyNormedField 𝕜]\n  {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]\n  {HB : Type*} [TopologicalSpace HB] {I : ModelWithCorners 𝕜 EB HB}\n  {B : Type*} [TopologicalSpace B] [ChartedSpace HB B]\n  {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]\n  {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]\n  {E₁ : B → Type*} {E₂ : B → Type*}\n  [∀ b, Zero (E₁ b)] [∀ b, Zero (E₂ b)]\n  [∀ b, TopologicalSpace (E₁ b)] [∀ b, TopologicalSpace (E₂ b)]\n  [TopologicalSpace (TotalSpace F₁ E₁)] [TopologicalSpace (TotalSpace F₂ E₂)]\n  [FiberBundle F₁ E₁] [FiberBundle F₂ E₂] {k : ℕ∞ω}\n\ntheorem contMDiff_fiberwiseProd_fst :\n    ContMDiff (I.prod 𝓘(𝕜, F₁ × F₂)) (I.prod 𝓘(𝕜, F₁)) k\n      (fun z : TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂) ↦\n        TotalSpace.mk' F₁ (E := E₁) z.proj z.2.1)\n\ntheorem contMDiff_fiberwiseProd_snd :\n    ContMDiff (I.prod 𝓘(𝕜, F₁ × F₂)) (I.prod 𝓘(𝕜, F₂)) k\n      (fun z : TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂) ↦\n        TotalSpace.mk' F₂ (E := E₂) z.proj z.2.2)",
+  "blueprint": {
+    "git_blob_sha1": "79c05c1086c2e9cc15eb7ed46b776f378e64ab8a",
+    "sha256": "1ab339e8985e2c8930c2c789fdbdda9162d28d5545a4b3dbab4adf33ec94d13a",
+    "bytes": 16016
+  },
+  "source_paths_absent": {
+    "BundleProductProjections.lean": true,
+    "BundleProductProjectionsChecks.lean": true
+  },
+  "reviewed_main": "5f3ad6f8a66ccf00af2ca094022773e965c37192",
+  "full_issue_comments_reviewed": 437,
+  "last_comment_reviewed": 7446151134,
+  "source_sync_receipt": "verification/main-source-sync-5f3a.json",
+  "source_sync_notes": "First donor pass verified 1813 of 1816 and lacked three B01 Markdown blobs. They were retrieved in full at the immutable commit, checked against its tree, and materialized. The second full pass verified all 1816 without any missing path.",
+  "root_controls": {
+    "lakefile.lean": {
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "bytes": 360
+    },
+    "lake-manifest.json": {
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "bytes": 3531
+    },
+    "lean-toolchain": {
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "bytes": 25
+    },
+    "CriticalEmbedding.lean": {
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "bytes": 44
+    },
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "bytes": 1675
+    }
+  },
+  "new_proposed_names": 2,
+  "published_names_before_claim": 91,
+  "independent_reviews": [
+    "root",
+    "definitions_bridge",
+    "theorem_proof",
+    "independent_audit"
+  ],
+  "main_theorem": "open",
+  "registration_snapshot_main": "925ca9762631c14ca6eb936233e78ce8e28c92b0",
+  "registration_snapshot_tree": "bb014e0ec81cbd3e706284814cba021de63baa26",
+  "registration_snapshot_source_sync": "verification/main-source-sync-925c.json",
+  "registration_snapshot_source_count": 1826,
+  "additional_comments_reviewed": [
+    7446186305,
+    7446197027
+  ],
+  "registration_snapshot_at": "2026-12-05T21:59:38.070116+00:00",
+  "registration_source_absence_rechecked": true,
+  "full_issue_comments_reviewed_at_registration": 439,
+  "claim_comment_id": 7446221202,
+  "registration_recorded_at": "2026-12-05T22:02:06.003939+00:00"
+}

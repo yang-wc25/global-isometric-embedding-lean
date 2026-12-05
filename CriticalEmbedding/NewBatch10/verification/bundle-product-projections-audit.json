@@ -1,0 +1,233 @@
+{
+  "status": "verified",
+  "issue_comment": 7446221202,
+  "receipt": "bundle-product-projections-2026-12-05/round-1/receipt.json",
+  "receipt_sha256": "539c298750e17c5d6f442a36dbc73a0566360925160526f6d8385ac1e62866ad",
+  "queued_at": "2026-12-05T22:02:43.518478+00:00",
+  "lock_acquired_at": "2026-12-05T22:03:21.742936+00:00",
+  "receipt_finished_at": "2026-12-05T22:03:50.404604+00:00",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "Mathlib.Geometry.Manifold.VectorBundle.Basic"
+      ],
+      "started_at": "2026-12-05T22:03:21.745906+00:00",
+      "log": "published-dependencies.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T22:03:26.581695+00:00",
+      "raw_log_bytes": 117,
+      "raw_log_sha256": "714aa7c0dae9e41da9763dffd5ab4e1c0808a04cca4f5c7ab97a133a934beb7e",
+      "duration_seconds": 4.835789,
+      "warning_lines": 0,
+      "jobs": 2490
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/BundleProductProjections.olean",
+        "CriticalEmbedding/NewBatch10/BundleProductProjections.lean"
+      ],
+      "started_at": "2026-12-05T22:03:26.585105+00:00",
+      "log": "BundleProductProjections-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T22:03:34.648653+00:00",
+      "raw_log_bytes": 457,
+      "raw_log_sha256": "79760157002bae312e5027526d6e1d6ed9d4a991041b1135f01d658b282afdf5",
+      "duration_seconds": 8.063548,
+      "warning_lines": 0
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/BundleProductProjectionsChecks.olean",
+        "CriticalEmbedding/NewBatch10/BundleProductProjectionsChecks.lean"
+      ],
+      "started_at": "2026-12-05T22:03:34.649551+00:00",
+      "log": "BundleProductProjectionsChecks-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T22:03:41.747090+00:00",
+      "raw_log_bytes": 2585,
+      "raw_log_sha256": "2e9b0ef363bb6e630e50295bf2295bf3fb9d5de51367de223a573f2de3cacea8",
+      "duration_seconds": 7.097539,
+      "warning_lines": 0
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch10.BundleProductProjectionsChecks",
+        "CriticalEmbedding"
+      ],
+      "started_at": "2026-12-05T22:03:41.749598+00:00",
+      "log": "lake-build.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T22:03:50.403325+00:00",
+      "raw_log_bytes": 5178,
+      "raw_log_sha256": "c44ae0f1784deaa2c6d165537a35960e4f8461f9436c4927f2392abe71cb1639",
+      "duration_seconds": 8.653727,
+      "warning_lines": 7,
+      "jobs": 2610
+    }
+  ],
+  "declarations": [
+    "CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_fst",
+    "CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_snd"
+  ],
+  "native_axioms": {
+    "CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_fst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "strict_native_types": {
+    "CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_fst": {
+      "full_native_type": "@CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_fst : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]\n  {EB : Type u_2} [inst_1 : NormedAddCommGroup EB] [inst_2 : NormedSpace 𝕜 EB] {HB : Type u_3}\n  [inst_3 : TopologicalSpace HB] {I : ModelWithCorners 𝕜 EB HB} {B : Type u_4} [inst_4 : TopologicalSpace B]\n  [inst_5 : ChartedSpace HB B] {F₁ : Type u_5} [inst_6 : NormedAddCommGroup F₁] [inst_7 : NormedSpace 𝕜 F₁]\n  {F₂ : Type u_6} [inst_8 : NormedAddCommGroup F₂] [inst_9 : NormedSpace 𝕜 F₂] {E₁ : B → Type u_7} {E₂ : B → Type u_8}\n  [inst_10 : (b : B) → Zero (E₁ b)] [inst_11 : (b : B) → Zero (E₂ b)] [inst_12 : (b : B) → TopologicalSpace (E₁ b)]\n  [inst_13 : (b : B) → TopologicalSpace (E₂ b)] [inst_14 : TopologicalSpace (TotalSpace F₁ E₁)]\n  [inst_15 : TopologicalSpace (TotalSpace F₂ E₂)] [inst_16 : FiberBundle F₁ E₁] [inst_17 : FiberBundle F₂ E₂] {k : ℕ∞ω},\n  ContMDiff (I.prod 𝓘(𝕜, F₁ × F₂)) (I.prod 𝓘(𝕜, F₁)) k fun z => ⟨z.proj, z.snd.1⟩",
+      "sha256": "e71316024182761d8b75539bcade320908098253130489cf129ce82fd71a2883",
+      "log_start_line": 2,
+      "log_last_line": 10,
+      "typeclass_binders": 18,
+      "two_fiber_zero_instances": true
+    },
+    "CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_snd": {
+      "full_native_type": "@CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_snd : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]\n  {EB : Type u_2} [inst_1 : NormedAddCommGroup EB] [inst_2 : NormedSpace 𝕜 EB] {HB : Type u_3}\n  [inst_3 : TopologicalSpace HB] {I : ModelWithCorners 𝕜 EB HB} {B : Type u_4} [inst_4 : TopologicalSpace B]\n  [inst_5 : ChartedSpace HB B] {F₁ : Type u_5} [inst_6 : NormedAddCommGroup F₁] [inst_7 : NormedSpace 𝕜 F₁]\n  {F₂ : Type u_6} [inst_8 : NormedAddCommGroup F₂] [inst_9 : NormedSpace 𝕜 F₂] {E₁ : B → Type u_7} {E₂ : B → Type u_8}\n  [inst_10 : (b : B) → Zero (E₁ b)] [inst_11 : (b : B) → Zero (E₂ b)] [inst_12 : (b : B) → TopologicalSpace (E₁ b)]\n  [inst_13 : (b : B) → TopologicalSpace (E₂ b)] [inst_14 : TopologicalSpace (TotalSpace F₁ E₁)]\n  [inst_15 : TopologicalSpace (TotalSpace F₂ E₂)] [inst_16 : FiberBundle F₁ E₁] [inst_17 : FiberBundle F₂ E₂] {k : ℕ∞ω},\n  ContMDiff (I.prod 𝓘(𝕜, F₁ × F₂)) (I.prod 𝓘(𝕜, F₂)) k fun z => ⟨z.proj, z.snd.2⟩",
+      "sha256": "0eb8b791180ad3e95fd119f457a2ecd3c839058721edd0b4f28b683a5f898096",
+      "log_start_line": 12,
+      "log_last_line": 20,
+      "typeclass_binders": 18,
+      "two_fiber_zero_instances": true
+    }
+  },
+  "checks": {
+    "registered_public_theorems": 2,
+    "private_or_public_definitions": 0,
+    "new_named_checks": 0,
+    "anonymous_examples": 1,
+    "consumer": "For a fiber bundle with model ℝ over an arbitrary charted real base and a trivial second fiber modeled on Fin 0 → ℝ, the analytic-order pair of projections returns both original fibers with the same original base point in the Cartesian product of total spaces."
+  },
+  "source_snapshot_hashes": [
+    {
+      "source": "CriticalEmbedding/NewBatch10/BundleProductProjections.lean",
+      "snapshot": "BundleProductProjections.lean.txt",
+      "git_blob_sha1": "3a0fbcd6bc24f0e2cba8140bea9f84a060468d94"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch10/BundleProductProjectionsChecks.lean",
+      "snapshot": "BundleProductProjectionsChecks.lean.txt",
+      "git_blob_sha1": "b5c5ba912afc8d8bbe3ab5daf61bea5b288864ae"
+    }
+  ],
+  "runner_snapshot": {
+    "file": "runner.py.txt",
+    "git_blob_sha1": "8ef44ba1608e201489e1a89a310de981061110c4",
+    "sha256": "50a9648ed099bcd53bfd0289fd4591eabd1802a2b83dceaab3b4c0b4e7ba0706"
+  },
+  "frozen_seven_source_control_inputs": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/NewBatch10/BundleProductProjections.lean": {
+      "git_blob_sha1": "3a0fbcd6bc24f0e2cba8140bea9f84a060468d94",
+      "sha256": "42092b0aee482e49c12106413ee582f49c41a377766702dc30ce9a4b455f0a9a"
+    },
+    "CriticalEmbedding/NewBatch10/BundleProductProjectionsChecks.lean": {
+      "git_blob_sha1": "b5c5ba912afc8d8bbe3ab5daf61bea5b288864ae",
+      "sha256": "009f94ea0abf2980b3e731805d3b6292b4d7e04b706c167c875ea4bd2e007bc4"
+    },
+    "CriticalEmbedding.lean": {
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lake-manifest.json": {
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "separate_three_implementation_files": {
+    "CriticalEmbedding/NewBatch10/verify_bundle_product_projections.py": {
+      "git_blob_sha1": "8ef44ba1608e201489e1a89a310de981061110c4",
+      "sha256": "50a9648ed099bcd53bfd0289fd4591eabd1802a2b83dceaab3b4c0b4e7ba0706"
+    },
+    "CriticalEmbedding/NewBatch10/verify_restriction.py": {
+      "git_blob_sha1": "3ea1664555144bf36db5472ea651e23d6d327284",
+      "sha256": "219413c23f69351bfdd2afb2e2f9cdc6bcf48e2c53548ca05ede3efee05eafa7"
+    },
+    "CriticalEmbedding/NewBatch10/BundleProductProjectionsPlan.md": {
+      "git_blob_sha1": "65fd29810a6a6c65855d8801534d8f6045eaa7fb",
+      "sha256": "80b67a200464b2ac3f181590d569d05ceac4fa1594e32296b917d1439dd9829a"
+    }
+  },
+  "pinned_mathlib_entry": {
+    ".lake/packages/mathlib/Mathlib/Geometry/Manifold/VectorBundle/Basic.lean": {
+      "git_blob_sha1": "d92d5ddd8741ccf5cf789d38c5c70db93b435092",
+      "sha256": "0c9db8bde7e36e44d3e0964dca6d77001b294a7053728ed155af61f5a537f0af"
+    }
+  },
+  "registered_plan": {
+    "phase_one_bytes": 10206,
+    "phase_one_git_blob_sha1": "5b082fdca8ab74fb3bdc14221056f8ee15cabb45",
+    "verification_bytes": 10996,
+    "verification_git_blob_sha1": "65fd29810a6a6c65855d8801534d8f6045eaa7fb"
+  },
+  "direct_remote_five_existing_inputs": {
+    "commit": "925ca9762631c14ca6eb936233e78ce8e28c92b0",
+    "files": {
+      "CriticalEmbedding/Foundations/Target.lean": {
+        "bytes": 1675,
+        "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+      },
+      "CriticalEmbedding.lean": {
+        "bytes": 44,
+        "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+        "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+      },
+      "lake-manifest.json": {
+        "bytes": 3531,
+        "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+        "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+      },
+      "lakefile.lean": {
+        "bytes": 360,
+        "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+        "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      }
+    },
+    "method": "Complete base64 file responses at the registration commit decoded and compared byte-for-byte with the local frozen inputs."
+  },
+  "global_critical_dimension_theorem": "open",
+  "scope": "Two generic projections of the canonical fiberwise product. No actual immersion splitting, orientation local-system identification or normal fields are newly constructed."
+}

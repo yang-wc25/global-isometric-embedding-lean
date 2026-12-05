@@ -1,0 +1,35 @@
+COMMAND: ['lake', 'build', 'CriticalEmbedding.NewBatch10.BundleProductProjectionsChecks', 'CriticalEmbedding']
+ℹ [2492/2495] Built CriticalEmbedding.NewBatch10.BundleProductProjections (1.6s)
+info: CriticalEmbedding/NewBatch10/BundleProductProjections.lean:52:0: 'CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/BundleProductProjections.lean:53:0: 'CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2494/2560] Built CriticalEmbedding.NewBatch10.BundleProductProjectionsChecks (2.3s)
+info: CriticalEmbedding/NewBatch10/BundleProductProjectionsChecks.lean:8:0: @CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_fst : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {EB : Type u_2} [inst_1 : NormedAddCommGroup EB] [inst_2 : NormedSpace 𝕜 EB] {HB : Type u_3}
+  [inst_3 : TopologicalSpace HB] {I : ModelWithCorners 𝕜 EB HB} {B : Type u_4} [inst_4 : TopologicalSpace B]
+  [inst_5 : ChartedSpace HB B] {F₁ : Type u_5} [inst_6 : NormedAddCommGroup F₁] [inst_7 : NormedSpace 𝕜 F₁]
+  {F₂ : Type u_6} [inst_8 : NormedAddCommGroup F₂] [inst_9 : NormedSpace 𝕜 F₂] {E₁ : B → Type u_7} {E₂ : B → Type u_8}
+  [inst_10 : (b : B) → Zero (E₁ b)] [inst_11 : (b : B) → Zero (E₂ b)] [inst_12 : (b : B) → TopologicalSpace (E₁ b)]
+  [inst_13 : (b : B) → TopologicalSpace (E₂ b)] [inst_14 : TopologicalSpace (TotalSpace F₁ E₁)]
+  [inst_15 : TopologicalSpace (TotalSpace F₂ E₂)] [inst_16 : FiberBundle F₁ E₁] [inst_17 : FiberBundle F₂ E₂] {k : ℕ∞ω},
+  ContMDiff (I.prod 𝓘(𝕜, F₁ × F₂)) (I.prod 𝓘(𝕜, F₁)) k fun z => ⟨z.proj, z.snd.1⟩
+info: CriticalEmbedding/NewBatch10/BundleProductProjectionsChecks.lean:9:0: 'CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/BundleProductProjectionsChecks.lean:10:0: @CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_snd : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {EB : Type u_2} [inst_1 : NormedAddCommGroup EB] [inst_2 : NormedSpace 𝕜 EB] {HB : Type u_3}
+  [inst_3 : TopologicalSpace HB] {I : ModelWithCorners 𝕜 EB HB} {B : Type u_4} [inst_4 : TopologicalSpace B]
+  [inst_5 : ChartedSpace HB B] {F₁ : Type u_5} [inst_6 : NormedAddCommGroup F₁] [inst_7 : NormedSpace 𝕜 F₁]
+  {F₂ : Type u_6} [inst_8 : NormedAddCommGroup F₂] [inst_9 : NormedSpace 𝕜 F₂] {E₁ : B → Type u_7} {E₂ : B → Type u_8}
+  [inst_10 : (b : B) → Zero (E₁ b)] [inst_11 : (b : B) → Zero (E₂ b)] [inst_12 : (b : B) → TopologicalSpace (E₁ b)]
+  [inst_13 : (b : B) → TopologicalSpace (E₂ b)] [inst_14 : TopologicalSpace (TotalSpace F₁ E₁)]
+  [inst_15 : TopologicalSpace (TotalSpace F₂ E₂)] [inst_16 : FiberBundle F₁ E₁] [inst_17 : FiberBundle F₂ E₂] {k : ℕ∞ω},
+  ContMDiff (I.prod 𝓘(𝕜, F₁ × F₂)) (I.prod 𝓘(𝕜, F₂)) k fun z => ⟨z.proj, z.snd.2⟩
+info: CriticalEmbedding/NewBatch10/BundleProductProjectionsChecks.lean:11:0: 'CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2580/2610] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2608/2610] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2610 jobs).
