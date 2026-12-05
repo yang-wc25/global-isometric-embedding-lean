@@ -707,7 +707,10 @@
   "additional_mathematical_reviews": {
     "SCHWARTZ_ORDER_AUDIT.md": "backward composition of derivative orders and same-sample/same-displacement obligations; original windows8/9",
     "SIGNED_PENCIL_DIMENSION_AUDIT.md": "actual tautological twist, compact gap restrictions, complex-witness projections and real signed sheets; original6/B04",
-    "scope": "read-only mathematical reviews, no new Lean node or verified fatal flaw"
+    "scope": "read-only mathematical reviews, no new Lean node or verified fatal flaw",
+    "TOEPLITZ_PARITY_INDEX_HANDOFF.md": "D+ parity/index, true joint action, one Hardy factor, and finite-representation characters; original6/B04 assembly remains open",
+    "TOEPLITZ_INDEX_REUSE_HANDOFF.md": "Fixed d2 and cb125 public-versus-working inventory; no new B03 mathematical node",
+    "TOEPLITZ_HANDOFF_AUDIT.md": "Independent mathematical/source audit and exact one-line scratch diagnostic; no owner source mutation"
   },
   "lp_pullback_prepublication": {
     "verification": "LP_PULLBACK_VERIFICATION.json",
@@ -728,5 +731,18 @@
   },
   "lp_pullback_source_commit": "6045657af4aab039070d9a3a529b09b1295f27f3",
   "lp_pullback_source_readback": "READBACK_LP_PULLBACK.json",
-  "lp_pullback_postpublication": "LP_PULLBACK_POST_PUBLICATION_VERIFICATION.json"
+  "lp_pullback_postpublication": "LP_PULLBACK_POST_PUBLICATION_VERIFICATION.json",
+  "published_import_evidence": {
+    "commit": "d2dffa225963a374421b59d943dedcbf3e1c08ac",
+    "readback": "READBACK_PUBLISHED_IMPORT_EVIDENCE.json",
+    "full_readback_files": 16,
+    "issue": 7446479396
+  },
+  "toeplitz_handoff_diagnostic": {
+    "verification": "TOEPLITZ_HANDOFF_VERIFICATION.json",
+    "issue": 7446555484,
+    "diagnostic_exit": 0,
+    "new_b03_declarations": 0,
+    "owner": "B04; final index assembly original6"
+  }
 }

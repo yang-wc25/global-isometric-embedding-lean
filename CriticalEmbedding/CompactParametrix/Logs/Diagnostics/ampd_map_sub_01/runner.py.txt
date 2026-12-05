@@ -1,0 +1,75 @@
+"""Read-only diagnostic against B04's frozen strict05 source; no owner files written."""
+from pathlib import Path
+import datetime, fcntl, hashlib, json, os, re, signal, subprocess, time
+
+work = Path('/workspace/scratch/279a81981324')
+owner = Path('/workspace/scratch/8c259e0f2d13/repo')
+root = work / 'repo'
+out = work / 'bootstrap/probes/ampd_map_sub_01'
+assert not out.exists(), 'never overwrite a diagnostic attempt'
+out.mkdir(parents=True)
+source = owner / 'CriticalEmbedding/NewBatch04/SphereTensorToeplitzAmplifiedCompact.lean'
+data = source.read_bytes()
+sha = lambda b: hashlib.sha256(b).hexdigest()
+assert sha(data) == '499ac1a884759fb1c91b5ced01d21a2f90c1c0a5aa5ddb6e09a785bd271d7846'
+old = b'refine (eo.toLinearEquiv.toLinearMap.map_sub _ _).trans ?_'
+new = b'refine (LinearIsometryEquiv.map_sub eo _ _).trans ?_'
+assert data.count(old) == 1
+probe = out / 'AMPdMapSub.lean'
+probe.write_bytes(data.replace(old, new) + b'\n#print axioms CriticalEmbedding.NewBatch04.sphereTensorToeplitz_amplified_comp_sub_compact\n')
+paths = {source}
+todo = ['CriticalEmbedding.NewBatch04.SphereTensorToeplitzAmplification']
+seen = set()
+while todo:
+    mod = todo.pop()
+    if mod in seen: continue
+    seen.add(mod)
+    p = owner / (mod.replace('.', '/') + '.lean')
+    assert p.is_file(), mod
+    paths.add(p)
+    for line in p.read_text().splitlines():
+        match = re.match(r'\s*(?:public\s+)?import\s+(CriticalEmbedding(?:\.[A-Za-z0-9_]+)*)', line)
+        if match: todo.append(match[1])
+manifest = json.loads((owner / 'lake-manifest.json').read_text())
+lean_paths = [owner / '.lake/build/lib/lean'] + [
+    (owner / '.lake/packages' / p['name'] / '.lake/build/lib/lean').resolve()
+    for p in manifest['packages']]
+objects = [lean_paths[0] / (m.replace('.', '/') + '.olean') for m in seen]
+assert all(p.is_file() for p in objects), 'diagnostic will not rebuild owner dependencies'
+controls = [owner / n for n in ['lakefile.lean', 'lake-manifest.json', 'lean-toolchain']]
+tracked = sorted(paths) + sorted(objects) + controls
+snapshot = lambda: {str(p): sha(p.read_bytes()) for p in tracked}
+bin_dir = Path('/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin')
+assert subprocess.check_output(['git','-C',str(owner/'.lake/packages/mathlib'),'rev-parse','HEAD'],text=True).strip() == '56a005855ea17e0b0958f73ec801ae140b0a1679'
+env = dict(os.environ, LEAN_NUM_THREADS='1', LEAN_PATH=os.pathsep.join(map(str, lean_paths)))
+command = [str(bin_dir / 'lean'), '-j1', '-DwarningAsError=true', str(probe)]
+receipt = {'scope':'Unpublished one-line diagnostic copy only; not a B04 release or a B03 mathematical declaration.',
+ 'owner_source':str(source), 'frozen_owner_sha256':sha(data), 'probe':str(probe),
+ 'probe_sha256':sha(probe.read_bytes()), 'old_line':old.decode(), 'new_line':new.decode(),
+ 'command':command, 'cwd':str(out), 'no_output_artifact_option':True,
+ 'shared_lock':'/workspace/shared/critical-lean-build.lock', 'lease_seconds':29,
+ 'queue_entered':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+ 'project_sources':len(paths), 'imported_project_oleans':len(objects)}
+with (root/'CriticalEmbedding/CompactParametrix/Logs/compile.lock').open('a') as local, Path(receipt['shared_lock']).open('r') as cross:
+    fcntl.flock(local,fcntl.LOCK_EX)
+    fcntl.flock(cross,fcntl.LOCK_EX)
+    before=snapshot()
+    receipt['actual_start']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    print(json.dumps({'status':'started','time':receipt['actual_start'],'probe_sha256':receipt['probe_sha256']}),flush=True)
+    start=time.monotonic()
+    raw=out/'lean.log'
+    with raw.open('w') as stream:
+        proc=subprocess.Popen(command,cwd=out,env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+        try: code=proc.wait(timeout=29)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid,signal.SIGKILL);proc.wait();code=124
+    receipt.update(exit_code=code, seconds=time.monotonic()-start,
+      completed=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+      source_and_object_hashes_before=before, source_and_object_hashes_after=snapshot(),
+      raw_sha256=sha(raw.read_bytes()))
+receipt['owner_inputs_unchanged']=receipt['source_and_object_hashes_before']==receipt['source_and_object_hashes_after']
+receipt['owner_source_still_frozen']=sha(source.read_bytes())==sha(data)
+(out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print(json.dumps({k:receipt[k] for k in ['exit_code','seconds','raw_sha256','owner_inputs_unchanged','owner_source_still_frozen']}),flush=True)
+print(raw.read_text(),end='')
+raise SystemExit(receipt['exit_code'] or (0 if receipt['owner_inputs_unchanged'] else 2))

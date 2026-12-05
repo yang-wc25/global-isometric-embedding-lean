@@ -470,3 +470,39 @@ nodes, B10's Whitney projections, and B01's moving-pencil construction are
 already claimed and remain with their owners. The original three agents
 continue the actual-operator and index-interface review without creating
 another team, descendant, timer or branch. Theorem1 remains open.
+
+## Toeplitz parity/index handoff and one-line diagnostic
+
+TOEPLITZ_PARITY_INDEX_HANDOFF.md and TOEPLITZ_INDEX_REUSE_HANDOFF.md
+identify the even-to-odd Fredholm restriction carrying the fixed vacuum
+index, and distinguish it from the full self-adjoint Dirac operator. The
+actual two compressed symbols share one Hardy factor. Their arrows and
+actions need the same tensor permutations and parity inclusions before
+applying the published finite-tensor trace and composition formulas.
+The source inventory fixes the public and owner-working statuses at
+d2dffa22 and cb125d40; later owner work does not change that dated snapshot.
+TOEPLITZ_HANDOFF_AUDIT.md independently checks the mathematics, 19 public
+source blobs, the working-source records and the diagnostic described below.
+
+B04's fifth amplified-comparison attempt failed in a generic map_sub
+instance inference. A scratch copy of that exact source changed only this
+proof step to LinearIsometryEquiv.map_sub and appended one native query.
+The strict direct-Lean diagnostic ran on 5 December 2026 at22:16:52.214889
+UTC, exited0 in19.809215s, and printed only the standard three axioms.
+All42 owner project sources,41 imported project objects and3 controls
+were unchanged. No owner source or object was written. The copied source
+and runner are archived as text under Logs/Diagnostics/ampd_map_sub_01.
+Issue7446555484 gives the repair to B04 for its own integration and gates;
+this scratch diagnostic is not a B04 release. No B03 mathematical node,
+Lean module or declaration is added. The inventory remains71 declarations
+and36 producer/consumer/observer files. The unconditional main theorem
+is still open, and the original three agents continue the upstream review.
+
+Before this preparation, current main7feced08c68e50c63f8d924df8c46480442fe0b4
+was synchronized after cb125d40: all35 B01 changes were inspected and all14
+selected source/document/control blobs matched. The preceding d2→cb125
+comparison had68 B10/B09 changes and20 selected exact copies. Neither
+changes our47 observation inputs, the five controls, or the original6/B04
+files in the dated handoffs. All453 Issue comments have been reviewed by
+ID differences, including late arrivals and our actual diagnostic notice.
+No new claim, team, descendant, timer, branch or force update is introduced.
