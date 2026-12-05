@@ -1,0 +1,135 @@
+{
+  "scope": "CriticalEmbedding.NewBatch01.SchurScaling plus the public target definition; not Theorem 1",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_before": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    "CriticalEmbedding/NewBatch01/SchurScaling/All.lean": {
+      "sha256": "2378ed1e78d2e685ddc89e27354916a7c4fd2de0d8d072f8a1c922faf623dfce",
+      "git_blob": "6602faf0d4d283dae1ef005d7a11a4fc384f4c39"
+    },
+    "CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean": {
+      "sha256": "7411c3488abe9331205abad25ebd3d3c580d1c39e3f4f7b08031c2b65b9d3848",
+      "git_blob": "8fe203712ac1d5de7ab2fe506ba759612b01d016"
+    },
+    "CriticalEmbedding/NewBatch01/SchurScaling/Checks.lean": {
+      "sha256": "c17051b9b888e91bb178d83c1a680678a0dc4199f944cf7d2fc4a1f7490a0977",
+      "git_blob": "29419393379754ec2005a454b97c565e7e8e9c31"
+    },
+    "CriticalEmbedding.lean": {
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "entries": [
+    {
+      "name": "schur-scaling",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch01.SchurScaling.All",
+        "CriticalEmbedding.NewBatch01.SchurScaling.Checks"
+      ],
+      "queued_utc": "2026-12-05T22:57:50.100108+00:00",
+      "lock_acquired_utc": "2026-12-05T22:57:50.100271+00:00",
+      "queue_seconds": 0.00014750901027582586,
+      "started_utc": "2026-12-05T22:57:50.100697+00:00",
+      "seconds": 22.746989808001672,
+      "exit_code": 0,
+      "batch_index": 0,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/schur-scaling.log",
+      "log_sha256": "0a81bd6e17f30a9d64780a09a918c0fbe9519423bffbbbbba527d4e2f793a8aa"
+    },
+    {
+      "name": "default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "queued_utc": "2026-12-05T22:57:50.100108+00:00",
+      "lock_acquired_utc": "2026-12-05T22:57:50.100271+00:00",
+      "queue_seconds": 0.00014750901027582586,
+      "started_utc": "2026-12-05T22:58:12.857338+00:00",
+      "seconds": 5.693984931000159,
+      "exit_code": 0,
+      "batch_index": 1,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/default.log",
+      "log_sha256": "81a9a5831aa1c222c48c7b4e52f4a02899d78813316d8ca7fef1da516bd1fd53"
+    },
+    {
+      "name": "canonical-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/SchurScaling/Checks.lean"
+      ],
+      "queued_utc": "2026-12-05T22:57:50.100108+00:00",
+      "lock_acquired_utc": "2026-12-05T22:57:50.100271+00:00",
+      "queue_seconds": 0.00014750901027582586,
+      "started_utc": "2026-12-05T22:58:18.553202+00:00",
+      "seconds": 2.9745543969911523,
+      "exit_code": 0,
+      "batch_index": 2,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-schur-scaling-01/canonical-axioms.log",
+      "log_sha256": "6542a6d2551b064c34fe876803d212c523fc79e9a97e9cf879d115b9a86a44b2"
+    }
+  ],
+  "source_after": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    "CriticalEmbedding/NewBatch01/SchurScaling/All.lean": {
+      "sha256": "2378ed1e78d2e685ddc89e27354916a7c4fd2de0d8d072f8a1c922faf623dfce",
+      "git_blob": "6602faf0d4d283dae1ef005d7a11a4fc384f4c39"
+    },
+    "CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean": {
+      "sha256": "7411c3488abe9331205abad25ebd3d3c580d1c39e3f4f7b08031c2b65b9d3848",
+      "git_blob": "8fe203712ac1d5de7ab2fe506ba759612b01d016"
+    },
+    "CriticalEmbedding/NewBatch01/SchurScaling/Checks.lean": {
+      "sha256": "c17051b9b888e91bb178d83c1a680678a0dc4199f944cf7d2fc4a1f7490a0977",
+      "git_blob": "29419393379754ec2005a454b97c565e7e8e9c31"
+    },
+    "CriticalEmbedding.lean": {
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "source_unchanged": true
+}

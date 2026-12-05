@@ -1,0 +1,32 @@
+[
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean",
+      "size": 2365,
+      "sha256": "c2158ac40815056a6bdf763a30f0d2688a603334ef6c534821765a4cda28e690",
+      "git_blob": "0606b6add97f224e95fda153060c4afeecee666f"
+    },
+    "source_snapshot_sha256": "c2158ac40815056a6bdf763a30f0d2688a603334ef6c534821765a4cda28e690",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/tmp/b01-schur-scaling-olean-dn5zu_9u/CriticalEmbedding/NewBatch01/SchurScaling/Basic.olean",
+      "CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean"
+    ],
+    "start_utc": "2026-12-05T22:53:55.716240+00:00",
+    "end_utc": "2026-12-05T22:54:05.791218+00:00",
+    "exit": 1,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-Basic.log",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/first-Basic.log",
+      "size": 856,
+      "sha256": "95c38fa4a90563b750c1937aa1490ac6b08c65faf865d95e6ef27164c6ee0b65",
+      "git_blob": "c53753c49591a3fa3f87cb5b0040c368b78f5787"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true
+  }
+]

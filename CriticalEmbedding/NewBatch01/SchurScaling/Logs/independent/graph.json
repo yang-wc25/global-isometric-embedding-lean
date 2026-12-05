@@ -1,0 +1,26 @@
+{
+  "scope": "AH35 fixed-reference Schur scaling",
+  "root": "CriticalEmbedding.NewBatch01.SchurScaling.Basic",
+  "source_count": 2,
+  "project_objects": 1,
+  "sources": {
+    "CriticalEmbedding.NewBatch01.SchurScaling.Basic": {
+      "path": "CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean",
+      "sha256": "7411c3488abe9331205abad25ebd3d3c580d1c39e3f4f7b08031c2b65b9d3848",
+      "git_blob": "8fe203712ac1d5de7ab2fe506ba759612b01d016",
+      "receipt_scope": "new source with target object excluded",
+      "project_imports": [
+        "Upgrade.RankQSchur"
+      ]
+    },
+    "Upgrade.RankQSchur": {
+      "path": ".lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchur.lean",
+      "sha256": "2966b612b433a02235d9e8840775fd5c4f33d4ef1d917d83cf5bdf1aa062e08a",
+      "git_blob": "e391ae109b2133f9e20354cb6991393d1b5a10a9",
+      "object": "/workspace/scratch/bba1b095a077/proof_notes/upgrade-olean/Upgrade/RankQSchur.olean",
+      "object_sha256": "b661ec9ddfb366331cbdae76ab215d133d0c546b5bdf96d77b93093f01f58f8c",
+      "receipt_scope": "pinned published Upgrade source and PC1 object",
+      "project_imports": []
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchur.lean",
+      "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchur.lean",
+      "size": 5104,
+      "sha256": "2966b612b433a02235d9e8840775fd5c4f33d4ef1d917d83cf5bdf1aa062e08a",
+      "git_blob": "e391ae109b2133f9e20354cb6991393d1b5a10a9"
+    },
+    "object": {
+      "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchur.olean",
+      "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchur.olean",
+      "size": 298712,
+      "sha256": "8a0a3bd090f63dbc8988cdafc9b8c06cb224ced4510ac706e0ba56b275ad39b5",
+      "git_blob": "ad8b5181a34e6c5496c8d9093453f11c48dd7dee"
+    },
+    "producer_trace": {
+      "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchur.trace",
+      "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQSchur.trace",
+      "size": 7233,
+      "sha256": "a765b07aa2e3ac4873799dec9a753b2ba423f972b506f854cb4933e542b492d7",
+      "git_blob": "463216a5943dc049f61abfb5d7d55217b16398b7"
+    },
+    "lake_manifest": {
+      "path": "/workspace/scratch/bba1b095a077/repo/lake-manifest.json",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/lake-manifest.json",
+      "size": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    }
+  }
+]

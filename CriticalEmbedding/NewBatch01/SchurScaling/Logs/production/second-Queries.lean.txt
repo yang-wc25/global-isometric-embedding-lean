@@ -1,0 +1,3 @@
+import CriticalEmbedding.NewBatch01.SchurScaling.Basic
+#check @CriticalEmbedding.NewBatch01.rankQSchur_smul_and_pivot_iff
+#print axioms CriticalEmbedding.NewBatch01.rankQSchur_smul_and_pivot_iff

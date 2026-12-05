@@ -33,7 +33,7 @@ def main() -> None:
                                            'NativeSublevel', 'ReferenceImmersion', 'RadialSublevel',
                                            'RadialFamilySublevel', 'NativeRadialSublevel',
                                            'MovingPencil', 'RadialFamilyImmersion', 'MovingSchur',
-                                           'MovingGram', 'NativeRadialImmersion'],
+                                           'MovingGram', 'NativeRadialImmersion', 'SchurScaling'],
                         default='Continuation')
     args = parser.parse_args()
     assert args.gate_attempt == '01' or args.scope in {'GramCoefficients', 'NativeGram'}
@@ -60,7 +60,8 @@ def main() -> None:
                                      'RadialFamilyImmersion': (1, 1),
                                      'MovingSchur': (1, 1),
                                      'MovingGram': (1, 1),
-                                     'NativeRadialImmersion': (1, 1)}[args.scope]
+                                     'NativeRadialImmersion': (1, 1),
+                                     'SchurScaling': (1, 1)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
                   'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure',
@@ -80,7 +81,8 @@ def main() -> None:
                   'RadialFamilyImmersion': 'radial-family-immersion',
                   'MovingSchur': 'moving-schur',
                   'MovingGram': 'moving-gram',
-                  'NativeRadialImmersion': 'native-radial-immersion'}[args.scope]
+                  'NativeRadialImmersion': 'native-radial-immersion',
+                  'SchurScaling': 'schur-scaling'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -251,6 +253,11 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-42e04f8d.json',
         ]}
+    if args.scope == 'SchurScaling':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-789b3743.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py', '.txt'}:
             selected.add(path)
@@ -309,7 +316,8 @@ def main() -> None:
             assert '/MovingGram/' not in relative
         if args.scope != 'NativeRadialImmersion':
             assert '/NativeRadialImmersion/' not in relative
-        assert '/SchurScaling/' not in relative
+        if args.scope != 'SchurScaling':
+            assert '/SchurScaling/' not in relative
         assert '/NativeRadialMeasure/' not in relative
         assert '/SchurNormalTransport/' not in relative
         assert '/RecenteredSchur/' not in relative
@@ -363,7 +371,7 @@ def main() -> None:
               'moving_schur_excluded': args.scope != 'MovingSchur',
               'moving_gram_excluded': args.scope != 'MovingGram',
               'native_radial_immersion_excluded': args.scope != 'NativeRadialImmersion',
-              'schur_scaling_excluded': True,
+              'schur_scaling_excluded': args.scope != 'SchurScaling',
               'native_radial_measure_excluded': True,
               'schur_normal_transport_excluded': True,
               'recentered_schur_excluded': True,

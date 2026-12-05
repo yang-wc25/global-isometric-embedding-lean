@@ -395,3 +395,14 @@ angular guard retains the same selected family, native cometric and
 ambient readout. The B07 handoff document is a future application only;
 no unpublished HD5/HD6 import enters this source. AH35 and AH36 remain
 separate later production scopes. The same original three agents continue.
+
+NativeRadialImmersion is published as789b3743256e1ef3e0a6d149e00bbe61b5d912f5,
+parent/expected114d165353599d0037fba05597528607898ab4da, force=false,
+with40 complete immutable readbacks and exact full-tree preservation
+(Issue7447529882). The frozen packet survived55 B09,23 B03 and78 B05
+foreign changes with no gate-input or payload intersection. Two fresh-head
+checks observed intervening commits before any Git write. The sole actual
+ref update, made against114d1653, succeeded; there was no failed CAS.
+The next release contains only AH35 SchurScaling, one source and one public
+declaration with all author, independent and canonical gates complete.
+AH36 is also fully checked but remains a separate later publication.

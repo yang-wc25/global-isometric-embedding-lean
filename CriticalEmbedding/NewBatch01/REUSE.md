@@ -268,3 +268,16 @@ instances, which the standalone monotonicity statement does not require.
 The HD5Handoff document records that exact future specialization and the
 published boundary of the external producer; no external private theorem
 or object is imported into this result.
+
+AH35 uses the pinned Upgrade.RankQSchur block definitions and the actual
+total inverse. For a nonzero scalar a, the reference-range automorphism
+u=a*Id multiplies both the pivot block and its normal-source companion.
+The published inverse-of-equivalence-composition identity cancels u with
+its inverse, even when the original pivot is singular. This gives both
+the invertibility equivalence and the exact equality Schur_B(a*C)=a*Schur_B(C)
+with B fixed. The proof allows negative a and a zero-dimensional reference
+range. It introduces no target-space finite dimension or completeness.
+This scalar-ray identity does not supply the original physical frame's
+full determinant Hessian or a two-angle polynomial. The published B03
+SCHUR_JET_REUSE_HANDOFF explains that separate interface; original #6 and
+#8 retain the actual full-determinant and sampling producers.

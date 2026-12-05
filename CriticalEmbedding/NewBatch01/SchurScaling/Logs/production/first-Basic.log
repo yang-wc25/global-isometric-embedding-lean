@@ -1,0 +1,19 @@
+CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean:38:60: error: unsolved goals
+S : Type u_1
+W : Type u_2
+inst✝⁴ : NormedAddCommGroup S
+inst✝³ : NormedSpace ℝ S
+inst✝² : FiniteDimensional ℝ S
+inst✝¹ : NormedAddCommGroup W
+inst✝ : InnerProductSpace ℝ W
+B₀ C : S →L[ℝ] W
+a : ℝ
+ha : a ≠ 0
+u : ↥(↑B₀).range ≃L[ℝ] ↥(↑B₀).range := ContinuousLinearEquiv.smulLeft (Units.mk0 a ha)
+hu : ∀ (x : ↥(↑B₀).range), u x = a • x
+hA : rankQBlockA B₀ (a • C) = ↑u ∘SL rankQBlockA B₀ C
+hN : rankQBlockN B₀ (a • C) = ↑u ∘SL rankQBlockN B₀ C
+hM : rankQBlockM B₀ (a • C) = a • rankQBlockM B₀ C
+hD : rankQBlockD B₀ (a • C) = a • rankQBlockD B₀ C
+y : ↥(↑B₀).ker
+⊢ (rankQBlockA B₀ C).inverse ((rankQBlockN B₀ C) y) = ((rankQBlockA B₀ C).inverse ∘SL rankQBlockN B₀ C) y

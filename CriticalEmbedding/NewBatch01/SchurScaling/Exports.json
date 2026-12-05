@@ -1,0 +1,33 @@
+{
+  "scope": "SchurScaling",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean",
+      "bytes": 2421,
+      "sha256": "7411c3488abe9331205abad25ebd3d3c580d1c39e3f4f7b08031c2b65b9d3848",
+      "git_blob": "8fe203712ac1d5de7ab2fe506ba759612b01d016",
+      "declarations": [
+        "rankQSchur_smul_and_pivot_iff"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurScaling/All.lean",
+      "bytes": 55,
+      "sha256": "2378ed1e78d2e685ddc89e27354916a7c4fd2de0d8d072f8a1c922faf623dfce",
+      "git_blob": "6602faf0d4d283dae1ef005d7a11a4fc384f4c39",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurScaling/Checks.lean",
+      "bytes": 240,
+      "sha256": "c17051b9b888e91bb178d83c1a680678a0dc4199f944cf7d2fc4a1f7490a0977",
+      "git_blob": "29419393379754ec2005a454b97c565e7e8e9c31",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean",
+      "size": 2421,
+      "sha256": "7411c3488abe9331205abad25ebd3d3c580d1c39e3f4f7b08031c2b65b9d3848",
+      "git_blob": "8fe203712ac1d5de7ab2fe506ba759612b01d016"
+    },
+    "source_snapshot_sha256": "7411c3488abe9331205abad25ebd3d3c580d1c39e3f4f7b08031c2b65b9d3848",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/tmp/b01-schur-scaling-olean-j7czzejr/CriticalEmbedding/NewBatch01/SchurScaling/Basic.olean",
+      "CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean"
+    ],
+    "start_utc": "2026-12-05T22:54:16.726731+00:00",
+    "end_utc": "2026-12-05T22:54:19.740243+00:00",
+    "exit": 0,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Basic.log",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Basic.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true,
+    "object": {
+      "path": "/tmp/b01-schur-scaling-olean-j7czzejr/CriticalEmbedding/NewBatch01/SchurScaling/Basic.olean",
+      "realpath": "/tmp/b01-schur-scaling-olean-j7czzejr/CriticalEmbedding/NewBatch01/SchurScaling/Basic.olean",
+      "size": 203408,
+      "sha256": "dc49c51c674d79e905217f07431e0dfc68c1bf416d17f10b2dd4bd9903d6f5b5",
+      "git_blob": "908b3175ea6830d4c8f770ac5454beadc6980c57"
+    }
+  },
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/Queries.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/Queries.lean",
+      "size": 195,
+      "sha256": "a0434a0b00b85b623a52f6cf2c9415c625bf0dd91e24814394f40b1b3bdc836d",
+      "git_blob": "afc82b06cba1a1e3e5f101faa62fa11b22e3ca25"
+    },
+    "source_snapshot_sha256": "a0434a0b00b85b623a52f6cf2c9415c625bf0dd91e24814394f40b1b3bdc836d",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "Queries.lean"
+    ],
+    "start_utc": "2026-12-05T22:54:19.742321+00:00",
+    "end_utc": "2026-12-05T22:54:21.588777+00:00",
+    "exit": 0,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Queries.log",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurScaling/Logs/production/second-Queries.log",
+      "size": 683,
+      "sha256": "484818f6f1313a7c8628e26ca102ccd9c01310b30b149394420cb5b7992bb546",
+      "git_blob": "77bb8d4f311cbe1729957fdfbf9ecf2ea3114274"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true
+  }
+]

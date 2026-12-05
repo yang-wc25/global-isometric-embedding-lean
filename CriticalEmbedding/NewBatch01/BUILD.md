@@ -257,3 +257,23 @@ The future HD5 handoff records exactly which compact material set must
 lie in the newly restricted domain and retains AH29's Borel assumptions.
 B07's unpublished production and later physical laws are not part of these
 checks. The prescribed-metric embedding theorem remains open.
+
+NativeRadialImmersion was published as `789b3743256e1ef3e0a6d149e00bbe61b5d912f5`
+with40 complete immutable readbacks and exact compare/full-tree preservation.
+The unchanged packet was based on the latest main after55 B09,23 B03
+and78 B05 foreign files were synchronized exactly. Two head changes were
+observed before writing Git objects; the sole actual ref update succeeded.
+The full receipt preserves that distinction and all three synchronizations.
+
+The next one-source, one-name scope is
+[SchurScaling/BUILD.md](SchurScaling/BUILD.md). The second author source/query,
+independent fresh source/query and all three canonical gates actually
+exited zero. The initial final-evaluation proof failure and source snapshot
+remain recorded. The canonical explicit2498-job build took22.746989808
+seconds, default2608-job build5.693984931 seconds, and fresh strict query
+2.974554397 seconds, with8 unchanged inputs. The actual default log has
+SHA25681a9a5831aa1c222c48c7b4e52f4a02899d78813316d8ca7fef1da516bd1fd53;
+it is not substituted by another scope's default output. The single public
+type carries no finite-dimensional or complete target-space assumption.
+Its axiom closure contains only propext, Classical.choice and Quot.sound.
+The root target remains a proposition awaiting the full proof.

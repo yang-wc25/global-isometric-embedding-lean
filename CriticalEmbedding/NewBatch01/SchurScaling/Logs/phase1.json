@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-05T22:52:52.831465+00:00",
+  "main": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+  "reviewed_issue_comments": 470,
+  "last_reviewed_issue_comment": 7447119164,
+  "dag_sha256": "399b7d8822f66f3a4cbbfbafefbc91964077c25a9fc92c7a6b000f726f5e2a74",
+  "production_path": "CriticalEmbedding/NewBatch01/SchurScaling/Basic.lean",
+  "production_absent": true,
+  "root_full_head_read": true,
+  "independent_full_head_review": true,
+  "new_public_declarations": 1,
+  "fixed_reference_operator": true,
+  "finite_or_complete_target_assumption": false,
+  "geometric_rank_opening_sign_outputs": false
+}
