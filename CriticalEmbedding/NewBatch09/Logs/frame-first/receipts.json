@@ -1,0 +1,35 @@
+{
+  "queued_unix": 1796497545.1356487,
+  "base_main": "f4314ecd4a9bc2d461dcf3fb2d6040f71d27ec9a",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "FrameShapeRows": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+    "StrengthenedFrameShape": "f044ff39db16842e2b91ce720c0a1439e994980a3521f44b6ca5e9bd7a8014fb",
+    "FrameNormalStrain": "f49de5e3fa0a927b52b05b19537204586cf8b94d6845476a820036dfcc68d2d1",
+    "WeightedFrameStrain": "38651f19958539a8f5a5293bad8f75f61f61350f80a909cc70d6c5d4aae68a7e",
+    "FrameChecks": "214fae134b9d50b69f7f449411b0d9469576ef5bb4bf4950f3c3e41dceb1178d"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.FrameChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796497694.2905464,
+      "finished_unix": 1796497750.3258326,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/frame-first/lake.log",
+      "log_sha256": "c2d7381557af3ca529ce67b6bdfb775fdf9057f5ae55bb4a3c875aff9582f220"
+    }
+  ],
+  "scope": "FR1\u20134 actual normalized shape rows and finite coefficient fields",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "529d4f710d483c3426d44b87f80e6657aded48488b7af0e88acc4636e67c02df",
+  "lock_acquired_unix": 1796497694.2899954,
+  "finished_unix": 1796497750.3272455,
+  "passed": false
+}

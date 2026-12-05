@@ -1,0 +1,26 @@
+{
+  "method": "Direct copies before any correction, matching all original frozen hashes.",
+  "sources": {
+    "FrameShapeRows": {
+      "sha256": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/frame-first/sources/FrameShapeRows.lean.txt"
+    },
+    "StrengthenedFrameShape": {
+      "sha256": "f044ff39db16842e2b91ce720c0a1439e994980a3521f44b6ca5e9bd7a8014fb",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/frame-first/sources/StrengthenedFrameShape.lean.txt"
+    },
+    "FrameNormalStrain": {
+      "sha256": "f49de5e3fa0a927b52b05b19537204586cf8b94d6845476a820036dfcc68d2d1",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/frame-first/sources/FrameNormalStrain.lean.txt"
+    },
+    "WeightedFrameStrain": {
+      "sha256": "38651f19958539a8f5a5293bad8f75f61f61350f80a909cc70d6c5d4aae68a7e",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/frame-first/sources/WeightedFrameStrain.lean.txt"
+    },
+    "FrameChecks": {
+      "sha256": "214fae134b9d50b69f7f449411b0d9469576ef5bb4bf4950f3c3e41dceb1178d",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/frame-first/sources/FrameChecks.lean.txt"
+    }
+  },
+  "runner_sha256": "529d4f710d483c3426d44b87f80e6657aded48488b7af0e88acc4636e67c02df"
+}

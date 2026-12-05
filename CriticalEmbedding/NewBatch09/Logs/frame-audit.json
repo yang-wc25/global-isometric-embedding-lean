@@ -1,0 +1,68 @@
+{
+  "scope": "FR1\u20134",
+  "base_main": "120685f9871f2ea2749b47fc8d7c8286dee0f8dc",
+  "receipt_sha256": "d308c2e67dc4f8049cacfb8c1e0baf49c4e5cc4f28671102ca2158679402dc4a",
+  "runner_sha256": "529d4f710d483c3426d44b87f80e6657aded48488b7af0e88acc4636e67c02df",
+  "sources": {
+    "FrameShapeRows": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+    "StrengthenedFrameShape": "f044ff39db16842e2b91ce720c0a1439e994980a3521f44b6ca5e9bd7a8014fb",
+    "FrameNormalStrain": "f49de5e3fa0a927b52b05b19537204586cf8b94d6845476a820036dfcc68d2d1",
+    "WeightedFrameStrain": "38651f19958539a8f5a5293bad8f75f61f61350f80a909cc70d6c5d4aae68a7e",
+    "FrameChecks": "a300daaa73ac2bc6e1d5ec6c884445ee64b2cb2b7dbfa4a6508c30f094f78bc2"
+  },
+  "processes": {
+    "lake": {
+      "sha256": "ed71ec58c512a6b1b60b5d7dbbf8fc65b0b100cc140912289a46fa93f259b675",
+      "seconds": 7.32,
+      "exit_code": 0,
+      "source_unchanged": true
+    },
+    "strict-FrameShapeRows": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.07,
+      "exit_code": 0,
+      "source_unchanged": true
+    },
+    "strict-StrengthenedFrameShape": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.3,
+      "exit_code": 0,
+      "source_unchanged": true
+    },
+    "strict-FrameNormalStrain": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.15,
+      "exit_code": 0,
+      "source_unchanged": true
+    },
+    "strict-WeightedFrameStrain": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 4.93,
+      "exit_code": 0,
+      "source_unchanged": true
+    },
+    "strict-FrameChecks": {
+      "sha256": "efc74101ace96ecf7ff40fff5b3c0e9d95c54e0eb87bd2b031d029ecf4a2c08c",
+      "seconds": 3.04,
+      "exit_code": 0,
+      "source_unchanged": true
+    }
+  },
+  "lake_jobs": 3770,
+  "public_producers": 10,
+  "regressions": 1,
+  "query_count": 13,
+  "external_queries": [
+    "CriticalEmbedding.Installation.DonorJets.dividedRowError",
+    "CriticalEmbedding.NewBatch08.weighted_finset_sum_jet_le"
+  ],
+  "every_query_reports_all_three": true,
+  "first_failure": {
+    "receipt_sha256": "365a138be6ce44a1605cbb18435827422a47ab8a0c246f7b4db943e168afbe71",
+    "raw_lake_sha256": "c2d7381557af3ca529ce67b6bdfb775fdf9057f5ae55bb4a3c875aff9582f220",
+    "exit_code": 1,
+    "snapshot_manifest_sha256": "e919f8bbb283eea8260fc6076005604aa14b05971662daf0dd7e07fbe16149b4",
+    "recovery_output_excluded": true
+  },
+  "passed": true
+}

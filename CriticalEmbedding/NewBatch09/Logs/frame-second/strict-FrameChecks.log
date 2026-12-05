@@ -1,0 +1,120 @@
+@Installation.DonorJets.dividedRowError : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+    (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+      (EuclideanSpace ℝ (Fin n) → ℝ) →
+        ℝ → ℝ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ
+@normalizedNormalShapeRow : {n N : ℕ} → ℝ → (E n → E N) → (E n → E N) → E n → E n →L[ℝ] E n →L[ℝ] ℝ
+@normalizedNormalShapeRow_apply_eq_dividedRowError : ∀ {n N : ℕ} (μ : ℝ) (F U : E n → E N) (x v w : E n),
+  ((normalizedNormalShapeRow μ F U x) v) w = Installation.DonorJets.dividedRowError F U (fun x => 0) μ 0 v w x
+@normalizedNormalShapeRow_eqOn_hessian : ∀ {n N : ℕ} (μ : ℝ) (F U : E n → E N) {O : Set (E n)},
+  (∀ x ∈ O, U x ∈ Installation.PolarGap.firstJetNormal (fderiv ℝ F x)) →
+    Set.EqOn (normalizedNormalShapeRow μ F U) (fun x => μ⁻¹ • (normalHessianPair (U x)) (fderiv ℝ (fderiv ℝ F) x)) O
+@contDiffOn_normalizedNormalShapeRow : ∀ {n N : ℕ} (μ : ℝ) (F U : E n → E N) {O : Set (E n)},
+  IsOpen O →
+    ∀ (k : ℕ),
+      ContDiffOn ℝ (↑(k + 2)) F O →
+        ContDiffOn ℝ (↑k) U O →
+          (∀ x ∈ O, U x ∈ Installation.PolarGap.firstJetNormal (fderiv ℝ F x)) →
+            ContDiffOn ℝ (↑k) (normalizedNormalShapeRow μ F U) O
+@normalizedNormalShapeRow_frame_apply : ∀ {n N q : ℕ} (μ : ℝ) (F : E n → E N) (frame : E n → E q →L[ℝ] E N)
+  (strength : E n → E q →L[ℝ] E q) (i : Fin q) (x v w : E n),
+  ((normalizedNormalShapeRow μ F (fun y => (frame y) ((strength y) (EuclideanSpace.single i 1))) x) v) w =
+    ((ContinuousLinearMap.adjoint (strength x))
+            ((ContinuousLinearMap.adjoint (frame x)) (((Installation.nativeSecondFormArray F x) v) w))).ofLp
+        i /
+      μ
+@normalizedNormalShapeRow_selfAdjoint_frame_apply : ∀ {n N q : ℕ} (μ : ℝ) (F : E n → E N) (frame : E n → E q →L[ℝ] E N)
+  (strength : E n → E q →L[ℝ] E q) (i : Fin q) (x v w : E n),
+  ContinuousLinearMap.adjoint (strength x) = strength x →
+    ((normalizedNormalShapeRow μ F (fun y => (frame y) ((strength y) (EuclideanSpace.single i 1))) x) v) w =
+      ((strength x) ((ContinuousLinearMap.adjoint (frame x)) (((Installation.nativeSecondFormArray F x) v) w))).ofLp i /
+        μ
+@finite_normal_strain_eqOn : ∀ {n p : ℕ} {ι : Type u_1} (s : Finset ι) (μ : ℝ) (F : E n → E p) (c : ι → E n → ℝ)
+  (U : ι → E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ContDiffOn ℝ 2 F O →
+      (∀ i ∈ s, DifferentiableOn ℝ (c i) O) →
+        (∀ i ∈ s, DifferentiableOn ℝ (U i) O) →
+          (∀ i ∈ s, ∀ y ∈ O, U i y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+            Set.EqOn (fun y => μ⁻¹ • normalMixedTensor F (fun z => ∑ i ∈ s, c i z • U i z) y)
+              (fun y => -2 • ∑ i ∈ s, c i y • normalizedNormalShapeRow μ F (U i) y) O
+@finite_normal_strain_jet_le : ∀ {n p : ℕ} {ι : Type u_1} (s : Finset ι) (μ : ℝ) (F : E n → E p) (c : ι → E n → ℝ)
+  (U : ι → E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ∀ (k : ℕ),
+      ContDiffOn ℝ 2 F O →
+        (∀ i ∈ s, ContDiffOn ℝ (↑(max 1 k)) (c i) O) →
+          (∀ i ∈ s, DifferentiableOn ℝ (U i) O) →
+            (∀ i ∈ s, ∀ y ∈ O, U i y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              (∀ i ∈ s, ContDiffOn ℝ (↑k) (normalizedNormalShapeRow μ F (U i)) O) →
+                ∀ {x : E n},
+                  x ∈ O →
+                    ‖iteratedFDeriv ℝ k (fun y => μ⁻¹ • normalMixedTensor F (fun z => ∑ i ∈ s, c i z • U i z) y) x‖ ≤
+                      2 *
+                        ∑ i ∈ s,
+                          ∑ d ∈ Finset.range (k + 1),
+                            ↑(k.choose d) * ‖iteratedFDeriv ℝ d (c i) x‖ *
+                              ‖iteratedFDeriv ℝ (k - d) (normalizedNormalShapeRow μ F (U i)) x‖
+@finite_normal_strain_weighted_jet_le : ∀ {n p : ℕ} {ι : Type u_1} (s : Finset ι) (μ : ℝ) (F : E n → E p)
+  (c : ι → E n → ℝ) (U : ι → E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ∀ (k : ℕ),
+      ContDiffOn ℝ 2 F O →
+        (∀ i ∈ s, ContDiffOn ℝ (↑(max 1 k)) (c i) O) →
+          (∀ i ∈ s, DifferentiableOn ℝ (U i) O) →
+            (∀ i ∈ s, ∀ y ∈ O, U i y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              (∀ i ∈ s, ContDiffOn ℝ (↑k) (normalizedNormalShapeRow μ F (U i)) O) →
+                ∀ {x : E n},
+                  x ∈ O →
+                    ∀ (δ : ℝ),
+                      0 ≤ δ →
+                        δ ^ k *
+                            ‖iteratedFDeriv ℝ k (fun y => μ⁻¹ • normalMixedTensor F (fun z => ∑ i ∈ s, c i z • U i z) y)
+                                x‖ ≤
+                          2 *
+                            ∑ i ∈ s,
+                              ∑ d ∈ Finset.range (k + 1),
+                                ↑(k.choose d) * (δ ^ d * ‖iteratedFDeriv ℝ d (c i) x‖) *
+                                  (δ ^ (k - d) * ‖iteratedFDeriv ℝ (k - d) (normalizedNormalShapeRow μ F (U i)) x‖)
+@finite_normal_strain_weightedJetBound : ∀ {n p : ℕ} {ι : Type u_1} (s : Finset ι) (μ : ℝ) (F : E n → E p)
+  (c : ι → E n → ℝ) (U : ι → E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ∀ (J : ℕ),
+      ContDiffOn ℝ 2 F O →
+        (∀ i ∈ s, ContDiffOn ℝ (↑(max 1 J)) (c i) O) →
+          (∀ i ∈ s, DifferentiableOn ℝ (U i) O) →
+            (∀ i ∈ s, ∀ y ∈ O, U i y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              (∀ i ∈ s, ContDiffOn ℝ (↑J) (normalizedNormalShapeRow μ F (U i)) O) →
+                ∀ (δ : { r // 0 < r }) (C R : ι → ℝ),
+                  (∀ i ∈ s, Installation.WeightedJetBound J δ O (c i) (C i)) →
+                    (∀ i ∈ s, Installation.WeightedJetBound J δ O (normalizedNormalShapeRow μ F (U i)) (R i)) →
+                      Installation.WeightedJetBound J δ O
+                        (fun y => μ⁻¹ • normalMixedTensor F (fun z => ∑ i ∈ s, c i z • U i z) y)
+                        (2 ^ (J + 1) * ∑ i ∈ s, C i * R i)
+'CriticalEmbedding.Installation.DonorJets.dividedRowError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.weighted_finset_sum_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalizedNormalShapeRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalizedNormalShapeRow_apply_eq_dividedRowError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalizedNormalShapeRow_eqOn_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.contDiffOn_normalizedNormalShapeRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalizedNormalShapeRow_frame_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalizedNormalShapeRow_selfAdjoint_frame_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.finite_normal_strain_eqOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.finite_normal_strain_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.finite_normal_strain_weighted_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.finite_normal_strain_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.empty_frame_normal_strain' depends on axioms: [propext, Classical.choice, Quot.sound]

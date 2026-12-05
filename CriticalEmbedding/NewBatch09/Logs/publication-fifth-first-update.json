@@ -1,0 +1,14 @@
+{
+  "candidate_sha": "6502aa0c41bf6ca96f8ecd496093ca4cbef4af8d",
+  "expected_sha": "b07dac267928fd39705a253f0706a4cfd34c16da",
+  "force": false,
+  "update_result": {
+    "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-05T19:27:31Z. Please include `43D2:3CABC6:970FACC:1BBC7BEB:6B1465A2` when reporting this issue.'}]",
+    "error_code": "UNKNOWN"
+  },
+  "read_after_error_main": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+  "status": "Candidate is not on main; preserve the foreign commit and reconstruct from the latest main without force.",
+  "candidate_comparison_status": "diverged",
+  "candidate_comparison_ahead_by": 1,
+  "candidate_comparison_behind_by": 1
+}

@@ -1,0 +1,17 @@
+{
+  "expected_sha": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+  "base_tree": "94fd2f35002aa01ed0d1851f54738c88899c44c5",
+  "successful_compiler_base": "120685f9871f2ea2749b47fc8d7c8286dee0f8dc",
+  "claims_read_count": 316,
+  "claims_read_through": 7443935520,
+  "intermediate_main": "b74fc0943d1597a7ea45ca996b894b68a3b8a6b0",
+  "first_sync_files": 40,
+  "second_sync_files": 17,
+  "changed_existing_production_inputs": [],
+  "changed_root_lake_pins": [],
+  "scope": "Only five verified FR sources and evidence; five IL candidates excluded. Source and actual kernel evidence remain unchanged. Synchronization is not reported as a new compile.",
+  "previous_observed_main": "fe3b1384bb3308e73c09a433e51007c3d9841a4a",
+  "final_sync_files": 55,
+  "previous_candidate": "6502aa0c41bf6ca96f8ecd496093ca4cbef4af8d",
+  "retry_sync_files": 30
+}

@@ -149,13 +149,28 @@ normality germ, both tensor slots, and the necessary finite-order regularity.
 preserve the successful evidence and earlier failures. Genuine historical
 cross terms and the quadratic self-Gram remain separate upstream obligations.
 
-## FR1–4: fixed continuation, separately unverified
+## FR1–4: verified absolute rows and finite normal fields
 
 `FRAME_NORMAL_PLAN.md`, registered at 7443494826, fixes the actual normalized
 absolute shape rows and finite coefficient sum. It reuses the original donor
 row, actual normal/projection identity, Mathlib scalar derivative estimate,
-and B08's published finite-sum jet bound. Its five candidates are not included
-in the twelve-source fourth package or its verification counts. The general
+and B08's published finite-sum jet bound. The five-source fifth package passed
+actual Lake (3770 jobs), five fresh strict Lean processes, and thirteen exact
+standard-only axiom queries covering eleven public declarations and two reused
+exports. Source and raw output hashes match the original frozen receipt.
+The first failed empty-family check remains fully archived. The general
 strengthened-frame formula uses the adjoint of strength; a self-adjointness
 hypothesis is explicit when writing strength itself. No Hilbert structure is
 invented on the full operator-norm bilinear tensor space.
+
+## IL1–5: registered actual image reconstruction, separately unverified
+
+`IN_IMAGE_PLAN.md` (7443856107) fixes five finer nodes: faithful ordered-slot
+reading, actual finite row synthesis, the existing Gram half-coefficient and
+its regularity, the same generated normal field with exact negative forcing
+strain, and independent verification. The actual entry operator must be
+injective and the forcing must genuinely lie in its image. The candidates
+are excluded from FR's verified source and query counts. The abstract Gram
+identity and smooth inverse are reused, not reconstructed. No off-image
+projection identification, common normal field across distinct column spans,
+uniform inverse budget or global Q04 conclusion follows from this local graph.

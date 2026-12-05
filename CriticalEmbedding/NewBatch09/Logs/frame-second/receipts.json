@@ -1,0 +1,140 @@
+{
+  "queued_unix": 1796497897.225894,
+  "base_main": "120685f9871f2ea2749b47fc8d7c8286dee0f8dc",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "FrameShapeRows": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+    "StrengthenedFrameShape": "f044ff39db16842e2b91ce720c0a1439e994980a3521f44b6ca5e9bd7a8014fb",
+    "FrameNormalStrain": "f49de5e3fa0a927b52b05b19537204586cf8b94d6845476a820036dfcc68d2d1",
+    "WeightedFrameStrain": "38651f19958539a8f5a5293bad8f75f61f61350f80a909cc70d6c5d4aae68a7e",
+    "FrameChecks": "a300daaa73ac2bc6e1d5ec6c884445ee64b2cb2b7dbfa4a6508c30f094f78bc2"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.FrameChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796498449.9568684,
+      "finished_unix": 1796498457.2793398,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/frame-second/lake.log",
+      "log_sha256": "ed71ec58c512a6b1b60b5d7dbbf8fc65b0b100cc140912289a46fa93f259b675"
+    },
+    {
+      "name": "strict-FrameShapeRows",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean"
+      ],
+      "started_unix": 1796498461.1330657,
+      "finished_unix": 1796498474.199765,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/frame-second/strict-FrameShapeRows.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-StrengthenedFrameShape",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/StrengthenedFrameShape.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/StrengthenedFrameShape.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/StrengthenedFrameShape.lean"
+      ],
+      "started_unix": 1796498474.2009244,
+      "finished_unix": 1796498477.503128,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/frame-second/strict-StrengthenedFrameShape.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-FrameNormalStrain",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean"
+      ],
+      "started_unix": 1796498477.5038745,
+      "finished_unix": 1796498489.654034,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/frame-second/strict-FrameNormalStrain.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-WeightedFrameStrain",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/WeightedFrameStrain.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/WeightedFrameStrain.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/WeightedFrameStrain.lean"
+      ],
+      "started_unix": 1796498489.6552074,
+      "finished_unix": 1796498494.5856588,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/frame-second/strict-WeightedFrameStrain.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-FrameChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/FrameChecks.lean"
+      ],
+      "started_unix": 1796498494.5864518,
+      "finished_unix": 1796498497.6304326,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/frame-second/strict-FrameChecks.log",
+      "log_sha256": "efc74101ace96ecf7ff40fff5b3c0e9d95c54e0eb87bd2b031d029ecf4a2c08c"
+    }
+  ],
+  "scope": "FR1\u20134 actual normalized shape rows and finite coefficient fields",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "529d4f710d483c3426d44b87f80e6657aded48488b7af0e88acc4636e67c02df",
+  "lock_acquired_unix": 1796498449.9564576,
+  "finished_unix": 1796498497.6316667,
+  "passed": true
+}

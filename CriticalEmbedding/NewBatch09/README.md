@@ -212,13 +212,45 @@ packages there are 37 Lean sources and 133 public definitions/theorems,
 covered by 147 archived axiom-query results including 14 queries of reused
 exports. These figures do not count proved components of Theorem 1.
 
-## Registered continuation awaiting its own kernel evidence
+## Verified finite normalized shape rows
 
-`FRAME_NORMAL_PLAN.md` (Issue comment 7443494826) fixes FR1–4: actual absolute
-normalized shape rows, their strengthened-frame adjoint formula, and the full
-normal strain of the literal finite coefficient sum. Its five candidates
-and separate incomplete build evidence are excluded from the verified fourth
-package. Their statement pays the two genuine weighted tables and does not
-construct a frame, coefficient field or uniform shape budget. Actual Q04
-joint estimates, same-map residual-to-zero, retained embedding separation
-and Theorem 1 remain open. Publication is not a stopping condition.
+`FRAME_NORMAL_PLAN.md` (Issue comment 7443494826) fixes the five-source fifth
+package, FR1–4. The actual absolute normalized row is the original divided
+donor row with zero model, as a complete two-slot operator. A strengthened
+column gives the coordinate of strength.adjoint applied to frame.adjoint
+of the actual projected Hessian, divided by mu. The explicit self-adjoint
+corollary is required to replace strength.adjoint by strength.
+
+The actual displacement is the literal finite sum of coefficient times
+normal column. Its complete normalized mixed tensor equals minus twice the
+same coefficient-weighted rows. The ordinary and weighted jet estimates
+retain every binomial product. Two genuine WeightedJetBound tables produce
+a whole-open-window grade-J budget `2^(J+1) * sum_i C_i * R_i`. Both factors
+are already weighted, so this result permits every positive delta. No second
+mu inverse is charged after the normalized row has included it.
+
+The actual FrameChecks-plus-root Lake build completed 3770 jobs in 7.32
+seconds with exit zero. Every one of the five sources then passed a fresh
+strict Lean process. Thirteen exact axiom queries cover ten public producer
+declarations, one empty-family regression and two reused exports. All source
+and raw-log hashes match the frozen receipt, and all query results contain
+only the standard three axioms. `FRAME_NORMAL_AUDIT.md` and
+`Verification/FRAME_BUILD_REPORT.md` record the independent verification and
+the complete failed first attempt. Across the five verified packages there
+are 42 Lean sources, 144 public definitions/theorems and 160 archived query
+results, including 16 queries of reused exports. These are package counts,
+not a count of closed dependencies of Theorem 1.
+
+## Registered image-reconstruction continuation
+
+`IN_IMAGE_PLAN.md` (Issue comment 7443856107) fixes IL1–5. It reads every
+ordered unit-basis slot faithfully, uses the existing actual Gram inverse
+to generate coefficients for a forcing genuinely in the actual row image,
+and uses those same coefficients in a finite normal displacement. Its five
+candidates and separate incomplete build evidence are excluded from the
+verified fifth package. An off-image Euclidean projection is not identified
+with the manuscript's chosen stress-metric projection. Image membership,
+actual singular-value reserves and uniform inverse budgets remain explicit
+geometric responsibilities. Actual Q04 joint estimates, same-map
+residual-to-zero, retained embedding separation and Theorem 1 remain open.
+Publication is not a stopping condition.

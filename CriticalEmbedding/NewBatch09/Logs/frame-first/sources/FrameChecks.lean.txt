@@ -1,0 +1,48 @@
+import CriticalEmbedding.NewBatch09.Normal.FrameShapeRows
+import CriticalEmbedding.NewBatch09.Normal.StrengthenedFrameShape
+import CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain
+import CriticalEmbedding.NewBatch09.Normal.WeightedFrameStrain
+
+/-! Independent checks of the absolute divided shape, the adjoint of the
+strength map and the literal finite normal displacement. -/
+
+noncomputable section
+set_option autoImplicit false
+open scoped BigOperators
+
+namespace CriticalEmbedding.NewBatch09
+
+/-- An empty family produces zero actual displacement and zero normalized
+mixed tensor, for every comparison map and every value of the parameter. -/
+theorem empty_frame_normal_strain {n p : ℕ} (μ : ℝ) (F U : E n → E p)
+    (c : E n → ℝ) (x : E n) :
+    μ⁻¹ • normalMixedTensor F (fun y => ∑ _i ∈ (∅ : Finset Unit), c y • U y) x = 0 := by
+  simp [normalMixedTensor]
+
+#check @Installation.DonorJets.dividedRowError
+#check @normalizedNormalShapeRow
+#check @normalizedNormalShapeRow_apply_eq_dividedRowError
+#check @normalizedNormalShapeRow_eqOn_hessian
+#check @contDiffOn_normalizedNormalShapeRow
+#check @normalizedNormalShapeRow_frame_apply
+#check @normalizedNormalShapeRow_selfAdjoint_frame_apply
+#check @finite_normal_strain_eqOn
+#check @finite_normal_strain_jet_le
+#check @finite_normal_strain_weighted_jet_le
+#check @finite_normal_strain_weightedJetBound
+
+#print axioms Installation.DonorJets.dividedRowError
+#print axioms CriticalEmbedding.NewBatch08.weighted_finset_sum_jet_le
+#print axioms normalizedNormalShapeRow
+#print axioms normalizedNormalShapeRow_apply_eq_dividedRowError
+#print axioms normalizedNormalShapeRow_eqOn_hessian
+#print axioms contDiffOn_normalizedNormalShapeRow
+#print axioms normalizedNormalShapeRow_frame_apply
+#print axioms normalizedNormalShapeRow_selfAdjoint_frame_apply
+#print axioms finite_normal_strain_eqOn
+#print axioms finite_normal_strain_jet_le
+#print axioms finite_normal_strain_weighted_jet_le
+#print axioms finite_normal_strain_weightedJetBound
+#print axioms empty_frame_normal_strain
+
+end CriticalEmbedding.NewBatch09
