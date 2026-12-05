@@ -1,0 +1,68 @@
+CriticalEmbedding.NewBatch05.lineRotation_apply_eq_rotation.{u_1} {V : Type u_1} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] (p k : V) (hp : ‖p‖ = 1) (hk : ‖k‖ = 1) (hq : 1 + inner ℝ p k ≠ 0) (x : V) :
+  (CriticalEmbedding.Installation.PulseRotation.lineRotation p k) x =
+    (CriticalEmbedding.Installation.PulseRotation.rotation p k) x
+'CriticalEmbedding.NewBatch05.lineRotation_apply_eq_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch05.lineRotation_natural.{u_1, u_2} {V : Type u_1} {F : Type u_2} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [NormedAddCommGroup F] [InnerProductSpace ℝ F] (J : V →ₗᵢ[ℝ] F) (p k x : V) :
+  J ((CriticalEmbedding.Installation.PulseRotation.lineRotation p k) x) =
+    (CriticalEmbedding.Installation.PulseRotation.lineRotation (J p) (J k)) (J x)
+'CriticalEmbedding.NewBatch05.lineRotation_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch05.lineRotation_symm_apply_eq_reverse_rotation.{u_1} {V : Type u_1} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] (p k : V) (hp : ‖p‖ = 1) (hk : ‖k‖ = 1) (hq : 1 + inner ℝ p k ≠ 0) (x : V) :
+  (CriticalEmbedding.Installation.PulseRotation.lineRotation p k).symm x =
+    (CriticalEmbedding.Installation.PulseRotation.rotation k p) x
+'CriticalEmbedding.NewBatch05.lineRotation_symm_apply_eq_reverse_rotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch05.finiteTransport.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  (u : ℕ → V) : ℕ → V ≃ₗᵢ[ℝ] V
+'CriticalEmbedding.NewBatch05.finiteTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch05.finiteTransport_zero_apply.{u_1} {V : Type u_1} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] (u : ℕ → V) (x : V) : (CriticalEmbedding.NewBatch05.finiteTransport u 0) x = x
+'CriticalEmbedding.NewBatch05.finiteTransport_zero_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch05.finiteTransport_succ_apply.{u_1} {V : Type u_1} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] (u : ℕ → V) (m : ℕ) (x : V) :
+  (CriticalEmbedding.NewBatch05.finiteTransport u (m + 1)) x =
+    (CriticalEmbedding.Installation.PulseRotation.lineRotation (u m) (u (m + 1)))
+      ((CriticalEmbedding.NewBatch05.finiteTransport u m) x)
+'CriticalEmbedding.NewBatch05.finiteTransport_succ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch05.finiteTransport_succ_symm_apply.{u_1} {V : Type u_1} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] (u : ℕ → V) (m : ℕ) (x : V) :
+  (CriticalEmbedding.NewBatch05.finiteTransport u (m + 1)).symm x =
+    (CriticalEmbedding.NewBatch05.finiteTransport u m).symm
+      ((CriticalEmbedding.Installation.PulseRotation.lineRotation (u m) (u (m + 1))).symm x)
+'CriticalEmbedding.NewBatch05.finiteTransport_succ_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch05.finiteTransport_sends.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  (u : ℕ → V) (m : ℕ) (hunit : ∀ j ≤ m, ‖u j‖ = 1) (hden : ∀ j < m, 1 + inner ℝ (u j) (u (j + 1)) ≠ 0) :
+  (CriticalEmbedding.NewBatch05.finiteTransport u m) (u 0) = u m
+'CriticalEmbedding.NewBatch05.finiteTransport_sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch05.finiteTransport_natural.{u_1, u_2} {V : Type u_1} {F : Type u_2} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [NormedAddCommGroup F] [InnerProductSpace ℝ F] (J : V →ₗᵢ[ℝ] F) (u : ℕ → V) (m : ℕ) (x : V) :
+  J ((CriticalEmbedding.NewBatch05.finiteTransport u m) x) =
+    (CriticalEmbedding.NewBatch05.finiteTransport (fun j => J (u j)) m) (J x)
+'CriticalEmbedding.NewBatch05.finiteTransport_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch05.finiteTransport_eq_refl_of_constant.{u_1} {V : Type u_1} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] (u : ℕ → V) (m : ℕ) (h : ∀ j ≤ m, u j = u 0) :
+  CriticalEmbedding.NewBatch05.finiteTransport u m = LinearIsometryEquiv.refl ℝ V
+'CriticalEmbedding.NewBatch05.finiteTransport_eq_refl_of_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch05.finiteTransport_constant.{u_1} {V : Type u_1} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] (p : V) (m : ℕ) :
+  CriticalEmbedding.NewBatch05.finiteTransport (fun x => p) m = LinearIsometryEquiv.refl ℝ V
+'CriticalEmbedding.NewBatch05.finiteTransport_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch05.perpendicularEquiv.{u_1, u_2} {V : Type u_1} {F : Type u_2} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [NormedAddCommGroup F] [InnerProductSpace ℝ F] (Q : V ≃ₗᵢ[ℝ] F) {p : V} {k : F}
+  (h : Q p = k) : ↥(ℝ ∙ p)ᗮ ≃ₗᵢ[ℝ] ↥(ℝ ∙ k)ᗮ
+'CriticalEmbedding.NewBatch05.perpendicularEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch05.perpendicularEquiv_apply.{u_1, u_2} {V : Type u_1} {F : Type u_2} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [NormedAddCommGroup F] [InnerProductSpace ℝ F] (Q : V ≃ₗᵢ[ℝ] F) {p : V} {k : F} (h : Q p = k)
+  (x : ↥(ℝ ∙ p)ᗮ) : ↑((CriticalEmbedding.NewBatch05.perpendicularEquiv Q h) x) = Q ↑x
+'CriticalEmbedding.NewBatch05.perpendicularEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch05.perpendicularEquiv_symm_apply.{u_1, u_2} {V : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [NormedAddCommGroup F] [InnerProductSpace ℝ F] (Q : V ≃ₗᵢ[ℝ] F) {p : V}
+  {k : F} (h : Q p = k) (x : ↥(ℝ ∙ k)ᗮ) : ↑((CriticalEmbedding.NewBatch05.perpendicularEquiv Q h).symm x) = Q.symm ↑x
+'CriticalEmbedding.NewBatch05.perpendicularEquiv_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]

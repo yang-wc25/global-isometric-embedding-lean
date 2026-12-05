@@ -1,0 +1,33 @@
+{
+  "command": [
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch05/TwoStepBridge.olean",
+    "CriticalEmbedding/NewBatch05/TwoStepBridge.lean"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "started_host_utc": "2026-12-05T16:19:05.446306+00:00",
+  "sources_before": {
+    "CriticalEmbedding/NewBatch05/BundleTransport.lean": "9091110c10334e3b9db1e7fe31be0a40c04953b1f4aac8360c373265ccd677e7",
+    "CriticalEmbedding/NewBatch05/Checks.lean": "8d69578e3a0d015188ec97bb354b9ba782666bbafc099112a28a992f295dd603",
+    "CriticalEmbedding/NewBatch05/FiniteTransport.lean": "062dfc99e18c4ba1319c6df56a771a38176b158d469fb3fed24cbc02c1a7986a",
+    "CriticalEmbedding/NewBatch05/PullbackInterval.lean": "5d5e0e50c81d17eb465d99459bd557e118f077af0ae2089a70c728cfc4e0e425",
+    "CriticalEmbedding/NewBatch05/TwoLineElection.lean": "71cffdcd8fa64de0570c2868149d53ca6105ba3249e56a376836073ac9d15758",
+    "CriticalEmbedding/NewBatch05/TwoStepBridge.lean": "c19bba3df7e735e171bc724a7ab9d3c9f3c636b9b204a4a20000301c881dde69",
+    "CriticalEmbedding/NewBatch05/UnitSubdivision.lean": "7f431af5bb8a32e3ca032164a40e7952c8f5aa98204a4832c1a46a00565689c2"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 4.2434489139996,
+  "sources_after": {
+    "CriticalEmbedding/NewBatch05/BundleTransport.lean": "9091110c10334e3b9db1e7fe31be0a40c04953b1f4aac8360c373265ccd677e7",
+    "CriticalEmbedding/NewBatch05/Checks.lean": "8d69578e3a0d015188ec97bb354b9ba782666bbafc099112a28a992f295dd603",
+    "CriticalEmbedding/NewBatch05/FiniteTransport.lean": "062dfc99e18c4ba1319c6df56a771a38176b158d469fb3fed24cbc02c1a7986a",
+    "CriticalEmbedding/NewBatch05/PullbackInterval.lean": "5d5e0e50c81d17eb465d99459bd557e118f077af0ae2089a70c728cfc4e0e425",
+    "CriticalEmbedding/NewBatch05/TwoLineElection.lean": "71cffdcd8fa64de0570c2868149d53ca6105ba3249e56a376836073ac9d15758",
+    "CriticalEmbedding/NewBatch05/TwoStepBridge.lean": "c19bba3df7e735e171bc724a7ab9d3c9f3c636b9b204a4a20000301c881dde69",
+    "CriticalEmbedding/NewBatch05/UnitSubdivision.lean": "7f431af5bb8a32e3ca032164a40e7952c8f5aa98204a4832c1a46a00565689c2"
+  },
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,215 @@
+⚠ [2100/2120] Built CriticalEmbedding.NewBatch05.UnitSubdivision (1.9s)
+warning: CriticalEmbedding/NewBatch05/UnitSubdivision.lean: imports `Mathlib.Topology.UnitInterval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch05/UnitSubdivision.lean: imports `Mathlib.Topology.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2775/2887] Replayed GlobalEmbedding.Paper.PlanarPeriodOneCalculus
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.Analysis.Calculus.Deriv.Shift` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean:79:0: 'GlobalEmbedding.Paper.orbitDeriv_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean:80:0: 'GlobalEmbedding.Paper.orbitMap_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2786/2887] Replayed GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean:101:0: 'GlobalEmbedding.Paper.contDiffOn_compact_parameter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2809/2887] Replayed GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean: imports `Mathlib.Geometry.Manifold.Instances.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean:69:0: 'GlobalEmbedding.Paper.contMDiff_compact_parameter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2846/2887] Replayed GlobalEmbedding.Paper.PlanarOrbitPrimitive
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.Geometry.Manifold.Algebra.SMul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:161:0: 'GlobalEmbedding.Paper.planarOrbitPrimitive_orbitDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:162:0: 'GlobalEmbedding.Paper.planarOrbitPrimitive_average_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:163:0: 'GlobalEmbedding.Paper.planarOrbitPrimitive_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:164:0: 'GlobalEmbedding.Paper.planarPeriodicPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2847/2887] Replayed CriticalEmbedding.Installation.PulsePrimitive
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:162:0: 'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:163:0: 'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:164:0: 'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:165:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:166:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_secondDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:167:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:168:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:169:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2874/2887] Replayed CriticalEmbedding.Installation.PulseWindows
+warning: CriticalEmbedding/Installation/PulseWindows.lean: imports `Mathlib.Analysis.SpecialFunctions.SmoothTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PulseWindows.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PulseWindows.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/PulseWindows.lean:136:0: 'CriticalEmbedding.Installation.PulseWindows.profile_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:137:0: 'CriticalEmbedding.Installation.PulseWindows.profile_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:138:0: 'CriticalEmbedding.Installation.PulseWindows.profile_half_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:139:0: 'CriticalEmbedding.Installation.PulseWindows.profile_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:140:0: 'CriticalEmbedding.Installation.PulseWindows.disjoint_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:141:0: 'CriticalEmbedding.Installation.PulseWindows.exists_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:142:0: 'CriticalEmbedding.Installation.PulseWindows.square_mean_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2878/2888] Replayed CriticalEmbedding.Installation.PulseWindowAcceleration
+warning: CriticalEmbedding/Installation/PulseWindowAcceleration.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:134:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:135:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:136:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_of_no_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:137:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_of_active_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:138:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.only_held_point_on_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:139:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.misses_nonpositive_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:140:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2879/2888] Replayed CriticalEmbedding.Installation.PulseWindowReserve
+info: CriticalEmbedding/Installation/PulseWindowReserve.lean:152:0: 'CriticalEmbedding.Installation.PulseWindowReserve.abs_profile_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowReserve.lean:153:0: 'CriticalEmbedding.Installation.PulseWindowReserve.normalized_rotation_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowReserve.lean:154:0: 'CriticalEmbedding.Installation.PulseWindowReserve.exists_uniform_reserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2881/2888] Built CriticalEmbedding.NewBatch05.PullbackInterval (1.0s)
+warning: CriticalEmbedding/NewBatch05/PullbackInterval.lean: imports `Mathlib.Topology.FiberBundle.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch05/PullbackInterval.lean: imports `Mathlib.Topology.UnitInterval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch05/PullbackInterval.lean: imports `Mathlib.Topology.Order.ProjIcc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch05/PullbackInterval.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2882/2888] Built CriticalEmbedding.Installation.PulseRotation (8.7s)
+warning: CriticalEmbedding/Installation/PulseRotation.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Reflection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PulseRotation.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PulseRotation.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/PulseRotation.lean:141:0: 'CriticalEmbedding.Installation.PulseRotation.denominator_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseRotation.lean:142:0: 'CriticalEmbedding.Installation.PulseRotation.rotation_eq_lineRotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseRotation.lean:143:0: 'CriticalEmbedding.Installation.PulseRotation.rotation_sends_held' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseRotation.lean:144:0: 'CriticalEmbedding.Installation.PulseRotation.rotation_image_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseRotation.lean:145:0: 'CriticalEmbedding.Installation.PulseRotation.rotation_fixes_common_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseRotation.lean:146:0: 'CriticalEmbedding.Installation.PulseRotation.rotation_contDiffAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2883/2888] Built CriticalEmbedding.NewBatch05.FiniteTransport (2.0s)
+⚠ [2884/2890] Built CriticalEmbedding.NewBatch05.BundleTransport (3.7s)
+warning: CriticalEmbedding/NewBatch05/BundleTransport.lean: imports `Mathlib.Topology.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2885/2890] Built CriticalEmbedding.NewBatch05.TwoStepBridge (3.1s)
+⚠ [2887/2892] Built CriticalEmbedding.NewBatch05.Checks (3.3s)
+warning: CriticalEmbedding/NewBatch05/Checks.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch05/Checks.lean:124:0: 'CriticalEmbedding.NewBatch05.exists_uniform_relation_subdivision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:125:0: 'CriticalEmbedding.NewBatch05.exists_positive_inner_subdivision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:126:0: 'CriticalEmbedding.NewBatch05.exists_unit_rotation_subdivision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:129:0: 'CriticalEmbedding.NewBatch05.lineRotation_apply_eq_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:130:0: 'CriticalEmbedding.NewBatch05.lineRotation_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:131:0: 'CriticalEmbedding.NewBatch05.lineRotation_symm_apply_eq_reverse_rotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:132:0: 'CriticalEmbedding.NewBatch05.finiteTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:133:0: 'CriticalEmbedding.NewBatch05.finiteTransport_zero_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:134:0: 'CriticalEmbedding.NewBatch05.finiteTransport_succ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:135:0: 'CriticalEmbedding.NewBatch05.finiteTransport_succ_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:136:0: 'CriticalEmbedding.NewBatch05.finiteTransport_sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:137:0: 'CriticalEmbedding.NewBatch05.finiteTransport_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:138:0: 'CriticalEmbedding.NewBatch05.finiteTransport_eq_refl_of_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:139:0: 'CriticalEmbedding.NewBatch05.finiteTransport_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:140:0: 'CriticalEmbedding.NewBatch05.perpendicularEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:141:0: 'CriticalEmbedding.NewBatch05.perpendicularEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:142:0: 'CriticalEmbedding.NewBatch05.perpendicularEquiv_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:145:0: 'CriticalEmbedding.NewBatch05.continuous_bundle_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:146:0: 'CriticalEmbedding.NewBatch05.continuous_bundle_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:147:0: 'CriticalEmbedding.NewBatch05.continuous_bundle_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:148:0: 'CriticalEmbedding.NewBatch05.continuous_bundle_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:149:0: 'CriticalEmbedding.NewBatch05.continuous_finiteTransport_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:150:0: 'CriticalEmbedding.NewBatch05.continuous_finiteTransport_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:151:0: 'CriticalEmbedding.NewBatch05.finiteBundleTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:152:0: 'CriticalEmbedding.NewBatch05.finiteBundleTransport_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:153:0: 'CriticalEmbedding.NewBatch05.exists_unit_homotopy_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:154:0: 'CriticalEmbedding.NewBatch05.OrthogonalTotalSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:155:0: 'CriticalEmbedding.NewBatch05.perpendicularBundleHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:156:0: 'CriticalEmbedding.NewBatch05.perpendicularBundleHomeomorph_proj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:157:0: 'CriticalEmbedding.NewBatch05.exists_unit_homotopy_complement_homeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:160:0: 'CriticalEmbedding.NewBatch05.exists_two_chord_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:161:0: 'CriticalEmbedding.NewBatch05.exists_two_step_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:162:0: 'CriticalEmbedding.NewBatch05.exists_pullback_interval_unit_homotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:164:0: 'CriticalEmbedding.NewBatch05.Checks.emptyBaseSubdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:165:0: 'CriticalEmbedding.NewBatch05.Checks.trivialBundleTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:166:0: 'CriticalEmbedding.NewBatch05.Checks.adjustStabilizedIsometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch05/Checks.lean:167:0: 'CriticalEmbedding.NewBatch05.Checks.triangleMovesPerpendicular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2889/2899] Built CriticalEmbedding.NewBatch05.All (2.0s)
+⚠ [2892/2899] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2897/2899] Built CriticalEmbedding.Foundations.Target (2.5s)
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2898/2899] Built CriticalEmbedding (1.8s)
+Build completed successfully (2899 jobs).

@@ -1,0 +1,31 @@
+{
+  "source_sha256": "7f431af5bb8a32e3ca032164a40e7952c8f5aa98204a4832c1a46a00565689c2",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/build/CriticalEmbedding/NewBatch05/UnitSubdivision.olean",
+        "CriticalEmbedding/NewBatch05/UnitSubdivision.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 0,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/producer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/Audit.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 0,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/consumer.log",
+      "sha256": "c29375893f98069a476d68315192390eea00f7be68c2d0b5cbc6dce6df2e86cc"
+    }
+  ]
+}

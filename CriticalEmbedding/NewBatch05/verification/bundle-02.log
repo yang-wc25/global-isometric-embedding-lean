@@ -1,0 +1,53 @@
+CriticalEmbedding/NewBatch05/BundleTransport.lean:29:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.NewBatch05.continuous_bundle_add`:
+  [IsContinuousRiemannianBundle F E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsContinuousRiemannianBundle F E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/NewBatch05/BundleTransport.lean:47:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.NewBatch05.continuous_bundle_smul`:
+  [IsContinuousRiemannianBundle F E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsContinuousRiemannianBundle F E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/NewBatch05/BundleTransport.lean:84:22: error: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/NewBatch05/BundleTransport.lean:91:24: error: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/NewBatch05/BundleTransport.lean:92:4: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/NewBatch05/BundleTransport.lean:110:43: error: `Nat.lt.step` has been deprecated: Use `Nat.lt_succ_of_lt` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.step` to `Nat.lt_succ_of_lt x`).
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵l̵t̵.̵s̵t̵e̵p̵N̲a̲t̲.̲l̲t̲_̲s̲u̲c̲c̲_̲o̲f̲_̲l̲t̲
+CriticalEmbedding/NewBatch05/BundleTransport.lean:131:12: error: Type mismatch: After simplification, term
+  hv
+ has type
+  @Continuous X (TotalSpace F E) inst✝ inst✝⁴ fun x => ⟨b x, v x⟩
+but is expected to have type
+  @Continuous X (TotalSpace F E) inst✝ inst✝⁴ fun x => ⟨b x, (LinearIsometryEquiv.refl ℝ (E (b x))).symm (v x)⟩
+CriticalEmbedding/NewBatch05/BundleTransport.lean:146:32: error: `Nat.lt.step` has been deprecated: Use `Nat.lt_succ_of_lt` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.step` to `Nat.lt_succ_of_lt x`).
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵l̵t̵.̵s̵t̵e̵p̵N̲a̲t̲.̲l̲t̲_̲s̲u̲c̲c̲_̲o̲f̲_̲l̲t̲
+CriticalEmbedding/NewBatch05/BundleTransport.lean:225:4: error: unknown free variable `_fvar.72146`
+CriticalEmbedding/NewBatch05/BundleTransport.lean:263:5: error(lean.unknownIdentifier): Unknown identifier `perpendicularBundleHomeomorph`
+
+Note: It is not possible to treat `perpendicularBundleHomeomorph` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CriticalEmbedding/NewBatch05/BundleTransport.lean:281:19: error(lean.unknownIdentifier): Unknown identifier `perpendicularBundleHomeomorph`

@@ -1,0 +1,32 @@
+{
+  "source_sha256": "062dfc99e18c4ba1319c6df56a771a38176b158d469fb3fed24cbc02c1a7986a",
+  "dependency_sha256": "342715a537b5a13ff045ea99b64c5ca9aa4e3664f976bc7042b8bf5707ffc6d2",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/FiniteTransport.olean",
+        "CriticalEmbedding/NewBatch05/FiniteTransport.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 0,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/producer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/Audit.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 0,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/consumer.log",
+      "sha256": "fc9cd7b26a2e4a03965ec9cdb2b0a1c7100c2d1c999a0a1ad4999d687e837cc9"
+    }
+  ]
+}

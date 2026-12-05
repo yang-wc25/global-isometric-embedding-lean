@@ -1,0 +1,17 @@
+【临界维 Lean｜新增批 B05/10｜互补节点独立认领】
+
+本窗为用户新增批 #5，不是原 #5 Stress 续接。现时 main=a862fc21c96dc7041e485a5c4f620df6d0a19391；已核对完整 2986 项树、COORDINATION.md、DEPENDENCY_GRAPH.md、REUSE.md、原十窗 Issue #1 认领/接续及第2页 B01.QD1–QD4。该快照无 AGENTS.md、无 claims/；不重认领原 S01–S04，也不改原团队、目录和租约。
+
+仅新增 CriticalEmbedding/NewBatch05/。互补支撑节点 B05.UT1–UT4（固定 TeX1542–1546，辅助原 S04a 稳定丛消去）：
+UT1 紧基底上真实单位截面同伦的统一有限时间细分，每条边有同一全基底正的非对跖分母；
+UT2 复用 Installation.PulseRotation 的现有单步旋转，按时间顺序构造有限复合、逆及实际正交补的等距同构；
+UT3 在非平凡连续黎曼向量丛上证明实际总空间映射及逆连续、局部坐标相容，不要求全局标架；光滑版本明确要求相应时间片在基底上光滑；
+UT4 精确连接到原一条稳定直线消去的中间步骤，独立检查公理、边界、空基底和同伦相对恒定处的恒等性质。
+不重复原 #5 正在做的 moving-mark incidence/whole-coefficient submersion，不重复原 #7 两反射公式，不占 B01 二次型检测。
+
+同伦存在性、CW/球面连通性、正交化及最终平滑仍为原稳定消去链的独立输入，不能凭本节点宣称整个S04或Theorem1完成。只从实际同伦构造运输，不把所需丛同构作为新axiom/隐藏typeclass。数学源为协调表固定60a95780c6dbbfca98a43b67b6837965cf17ff1d，现时main同路径blob仍c823daa54a9eac94ac2c2fc5926082c84ab415ab。
+
+复用Mathlib56a005855ea17e0b0958f73ec801ae140b0a1679、globalEmbedding3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b；已有lakefile/manifest已接入，局部JanetCartan与SphereEversion按既有复用审计保持来源/许可/编译边界，不新增依赖。自己的DAG/签名先落在本路径；公共DAG冻结前只编独立节点，不改公共入口。
+
+仅3名指定直属gpt-6.2-astra ultra，定义/桥接、证明、独立审查，无孙代理、额外窗口或任何定时任务。工具链与正在恢复的固定依赖只读复用 /workspace/scratch/f5a7ae6d542e；本窗独立源码和构建输出在 /workspace/scratch/b3e2c98215a8。发布由主协调者基于届时最新main、expected_sha、force=false，并逐文件完整读回。此条仅登记认领，尚无本窗成功编译结论。
+

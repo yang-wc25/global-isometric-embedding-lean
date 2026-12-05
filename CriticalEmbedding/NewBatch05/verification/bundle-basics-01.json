@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/b3e2c98215a8/probes/BundleBasics.lean"
+  ],
+  "exit_code": 130,
+  "status": "interrupted by window B05 coordinator; not a successful check",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

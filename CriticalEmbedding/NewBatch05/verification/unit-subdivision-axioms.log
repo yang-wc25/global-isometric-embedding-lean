@@ -1,0 +1,39 @@
+@CriticalEmbedding.NewBatch05.exists_uniform_relation_subdivision : ∀ {B : Type u_1} [inst : TopologicalSpace B]
+  [CompactSpace B] (G : Set ((↑unitInterval × ↑unitInterval) × B)),
+  IsOpen G →
+    (∀ (t : ↑unitInterval) (b : B), ((t, t), b) ∈ G) →
+      ∃ m t,
+        t 0 = 0 ∧
+          t m = 1 ∧
+            Monotone t ∧
+              ∀ (j : ℕ), ∀ s ∈ Set.Icc (t j) (t (j + 1)), ∀ r ∈ Set.Icc (t j) (t (j + 1)), ∀ (b : B), ((s, r), b) ∈ G
+'CriticalEmbedding.NewBatch05.exists_uniform_relation_subdivision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch05.exists_positive_inner_subdivision : ∀ {B : Type u_1} [inst : TopologicalSpace B]
+  [CompactSpace B] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] {E : B → Type u_3}
+  [inst_4 : (b : B) → NormedAddCommGroup (E b)] [inst_5 : (b : B) → InnerProductSpace ℝ (E b)]
+  [inst_6 : TopologicalSpace (Bundle.TotalSpace F E)] [inst_7 : FiberBundle F E] [inst_8 : VectorBundle ℝ F E]
+  [IsContinuousRiemannianBundle F E] (H : ↑unitInterval → (b : B) → E b),
+  (Continuous fun p => Bundle.TotalSpace.mk' F p.2 (H p.1 p.2)) →
+    (∀ (t : ↑unitInterval) (b : B), ‖H t b‖ = 1) →
+      ∃ m t,
+        t 0 = 0 ∧
+          t m = 1 ∧
+            Monotone t ∧
+              ∀ (j : ℕ),
+                ∀ s ∈ Set.Icc (t j) (t (j + 1)), ∀ r ∈ Set.Icc (t j) (t (j + 1)), ∀ (b : B), 0 < inner ℝ (H s b) (H r b)
+'CriticalEmbedding.NewBatch05.exists_positive_inner_subdivision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch05.exists_unit_rotation_subdivision : ∀ {B : Type u_1} [inst : TopologicalSpace B]
+  [CompactSpace B] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] {E : B → Type u_3}
+  [inst_4 : (b : B) → NormedAddCommGroup (E b)] [inst_5 : (b : B) → InnerProductSpace ℝ (E b)]
+  [inst_6 : TopologicalSpace (Bundle.TotalSpace F E)] [inst_7 : FiberBundle F E] [inst_8 : VectorBundle ℝ F E]
+  [IsContinuousRiemannianBundle F E] (H : ↑unitInterval → (b : B) → E b),
+  (Continuous fun p => Bundle.TotalSpace.mk' F p.2 (H p.1 p.2)) →
+    (∀ (t : ↑unitInterval) (b : B), ‖H t b‖ = 1) →
+      ∃ m t, t 0 = 0 ∧ t m = 1 ∧ Monotone t ∧ ∀ j < m, ∀ (b : B), 0 < 1 + inner ℝ (H (t j) b) (H (t (j + 1)) b)
+'CriticalEmbedding.NewBatch05.exists_unit_rotation_subdivision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,31 @@
+{
+  "command": [
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch05/BundleTransport.olean",
+    "CriticalEmbedding/NewBatch05/BundleTransport.lean"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "started_host_utc": "2026-12-05T16:17:17.990095+00:00",
+  "sources_before": {
+    "CriticalEmbedding/NewBatch05/BundleTransport.lean": "61a7d9c7d59a67ffe9b1397d5018b7f4fc41cbffeeafa910f20ef08c8b2f5f87",
+    "CriticalEmbedding/NewBatch05/Checks.lean": "8d69578e3a0d015188ec97bb354b9ba782666bbafc099112a28a992f295dd603",
+    "CriticalEmbedding/NewBatch05/FiniteTransport.lean": "062dfc99e18c4ba1319c6df56a771a38176b158d469fb3fed24cbc02c1a7986a",
+    "CriticalEmbedding/NewBatch05/TwoLineElection.lean": "71cffdcd8fa64de0570c2868149d53ca6105ba3249e56a376836073ac9d15758",
+    "CriticalEmbedding/NewBatch05/TwoStepBridge.lean": "27883e8d4779d5a7bdbc370d8bad360176c1eba3f7390c5f2d30b3ec31232c63",
+    "CriticalEmbedding/NewBatch05/UnitSubdivision.lean": "7f431af5bb8a32e3ca032164a40e7952c8f5aa98204a4832c1a46a00565689c2"
+  },
+  "exit_code": 1,
+  "elapsed_seconds": 4.327135516003182,
+  "sources_after": {
+    "CriticalEmbedding/NewBatch05/BundleTransport.lean": "61a7d9c7d59a67ffe9b1397d5018b7f4fc41cbffeeafa910f20ef08c8b2f5f87",
+    "CriticalEmbedding/NewBatch05/Checks.lean": "8d69578e3a0d015188ec97bb354b9ba782666bbafc099112a28a992f295dd603",
+    "CriticalEmbedding/NewBatch05/FiniteTransport.lean": "062dfc99e18c4ba1319c6df56a771a38176b158d469fb3fed24cbc02c1a7986a",
+    "CriticalEmbedding/NewBatch05/TwoLineElection.lean": "71cffdcd8fa64de0570c2868149d53ca6105ba3249e56a376836073ac9d15758",
+    "CriticalEmbedding/NewBatch05/TwoStepBridge.lean": "27883e8d4779d5a7bdbc370d8bad360176c1eba3f7390c5f2d30b3ec31232c63",
+    "CriticalEmbedding/NewBatch05/UnitSubdivision.lean": "7f431af5bb8a32e3ca032164a40e7952c8f5aa98204a4832c1a46a00565689c2"
+  },
+  "log_sha256": "5c6fff450af966995c3a9d7d7c4df4f3184e7727d6d690ca6f40c5d2169f49ec"
+}

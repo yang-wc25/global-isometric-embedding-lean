@@ -1,0 +1,11 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Installation.PulseRotation",
+    "CriticalEmbedding.NewBatch05.UnitSubdivision"
+  ],
+  "exit_code": 130,
+  "status": "interrupted by window B05 coordinator; not a successful check",
+  "log_sha256": "0f1d916efeeb23523e76bf9b894a8312fb095a7bd2217f3695d8ecc743810c05"
+}

@@ -1,0 +1,19 @@
+@CriticalEmbedding.NewBatch05.exists_pullback_interval_unit_homotopy : ∀ {A : Type u_1} [inst : TopologicalSpace A]
+  {F : Type u_2} {E : A → Type u_3} [inst_1 : (a : A) → Norm (E a)] [inst_2 : TopologicalSpace (Bundle.TotalSpace F E)]
+  (u v : (z : A × ↑unitInterval) → E z.1),
+  (Continuous fun z => Bundle.TotalSpace.mk' F z (u z)) →
+    (Continuous fun z => Bundle.TotalSpace.mk' F z (v z)) →
+      (∀ (z : A × ↑unitInterval), ‖u z‖ = 1) →
+        (∀ (z : A × ↑unitInterval), ‖v z‖ = 1) →
+          ∀ (H₀ : ↑unitInterval → (a : A) → E a),
+            (Continuous fun y => Bundle.TotalSpace.mk' F y.2 (H₀ y.1 y.2)) →
+              (∀ (t : ↑unitInterval) (a : A), ‖H₀ t a‖ = 1) →
+                (∀ (a : A), H₀ 0 a = u (a, 0)) →
+                  (∀ (a : A), H₀ 1 a = v (a, 0)) →
+                    ∃ H,
+                      (Continuous fun y => Bundle.TotalSpace.mk' F y.2 (H y.1 y.2)) ∧
+                        (∀ (t : ↑unitInterval) (z : A × ↑unitInterval), ‖H t z‖ = 1) ∧
+                          (∀ (z : A × ↑unitInterval), H 0 z = u z) ∧ ∀ (z : A × ↑unitInterval), H 1 z = v z
+'CriticalEmbedding.NewBatch05.exists_pullback_interval_unit_homotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

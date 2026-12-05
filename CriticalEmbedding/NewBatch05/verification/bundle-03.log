@@ -1,0 +1,11 @@
+CriticalEmbedding/NewBatch05/BundleTransport.lean:134:12: error: Type mismatch: After simplification, term
+  hv
+ has type
+  @Continuous X (TotalSpace F E) inst✝ inst✝⁴ fun x => ⟨b x, v x⟩
+but is expected to have type
+  @Continuous X (TotalSpace F E) inst✝ inst✝⁴ fun x => ⟨b x, (LinearIsometryEquiv.refl ℝ (E (b x))).symm (v x)⟩
+CriticalEmbedding/NewBatch05/BundleTransport.lean:228:4: error: unknown free variable `_fvar.77297`
+CriticalEmbedding/NewBatch05/BundleTransport.lean:266:5: error(lean.unknownIdentifier): Unknown identifier `perpendicularBundleHomeomorph`
+
+Note: It is not possible to treat `perpendicularBundleHomeomorph` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CriticalEmbedding/NewBatch05/BundleTransport.lean:284:19: error(lean.unknownIdentifier): Unknown identifier `perpendicularBundleHomeomorph`

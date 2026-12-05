@@ -1,0 +1,10 @@
+{
+  "command": [
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/b3e2c98215a8/probes/BundleBasics.lean"
+  ],
+  "exit_code": 130,
+  "status": "interrupted to serialize window B05 compilers under shared host memory pressure; not checked"
+}

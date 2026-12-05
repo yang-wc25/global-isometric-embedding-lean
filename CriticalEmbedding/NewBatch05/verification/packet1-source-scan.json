@@ -1,0 +1,88 @@
+{
+  "verified_source_modules": {
+    "All.lean": {
+      "sha256": "903cf58f8fd29c1587a3d6a11ae13c538c450e0e0f938156c7db3e5792f7296c",
+      "git_blob": "692288ab924e5b6dad960e067f263dff5adba0c0",
+      "forbidden_tokens": []
+    },
+    "UnitSubdivision.lean": {
+      "sha256": "7f431af5bb8a32e3ca032164a40e7952c8f5aa98204a4832c1a46a00565689c2",
+      "git_blob": "5e1ae0968c49d10f59c88f4809b09279cb9066ff",
+      "forbidden_tokens": []
+    },
+    "FiniteTransport.lean": {
+      "sha256": "062dfc99e18c4ba1319c6df56a771a38176b158d469fb3fed24cbc02c1a7986a",
+      "git_blob": "33317e6562cbce7f4c7d639abba7cc900018ba0f",
+      "forbidden_tokens": []
+    },
+    "BundleTransport.lean": {
+      "sha256": "9091110c10334e3b9db1e7fe31be0a40c04953b1f4aac8360c373265ccd677e7",
+      "git_blob": "db20df203ec06990308909fda3365ac59cd4fec5",
+      "forbidden_tokens": []
+    },
+    "TwoStepBridge.lean": {
+      "sha256": "c19bba3df7e735e171bc724a7ab9d3c9f3c636b9b204a4a20000301c881dde69",
+      "git_blob": "40fa64e199f34865eb401f47792ead0420356a11",
+      "forbidden_tokens": []
+    },
+    "PullbackInterval.lean": {
+      "sha256": "e21e9499cbf3a0daf3dd1491b886b35a1bc0be4c6df484361415d7b51fe19e47",
+      "git_blob": "76cd2cb121585ebb898e1b9dc44a94a27c587386",
+      "forbidden_tokens": []
+    },
+    "Checks.lean": {
+      "sha256": "dcc78d4c07f1f9b4812b23fc69d2f9dd6e0f9ce019dab038eaa9357c56549482",
+      "git_blob": "0a0745cd4d697729e803e427e0359b7e7a37d4b9",
+      "forbidden_tokens": []
+    }
+  },
+  "public_axiom_queries": 37,
+  "exact_axiom_sets": {
+    "propext, Classical.choice, Quot.sound": 37
+  },
+  "audited_declarations": [
+    "CriticalEmbedding.NewBatch05.exists_uniform_relation_subdivision",
+    "CriticalEmbedding.NewBatch05.exists_positive_inner_subdivision",
+    "CriticalEmbedding.NewBatch05.exists_unit_rotation_subdivision",
+    "CriticalEmbedding.NewBatch05.lineRotation_apply_eq_rotation",
+    "CriticalEmbedding.NewBatch05.lineRotation_natural",
+    "CriticalEmbedding.NewBatch05.lineRotation_symm_apply_eq_reverse_rotation",
+    "CriticalEmbedding.NewBatch05.finiteTransport",
+    "CriticalEmbedding.NewBatch05.finiteTransport_zero_apply",
+    "CriticalEmbedding.NewBatch05.finiteTransport_succ_apply",
+    "CriticalEmbedding.NewBatch05.finiteTransport_succ_symm_apply",
+    "CriticalEmbedding.NewBatch05.finiteTransport_sends",
+    "CriticalEmbedding.NewBatch05.finiteTransport_natural",
+    "CriticalEmbedding.NewBatch05.finiteTransport_eq_refl_of_constant",
+    "CriticalEmbedding.NewBatch05.finiteTransport_constant",
+    "CriticalEmbedding.NewBatch05.perpendicularEquiv",
+    "CriticalEmbedding.NewBatch05.perpendicularEquiv_apply",
+    "CriticalEmbedding.NewBatch05.perpendicularEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch05.continuous_bundle_add",
+    "CriticalEmbedding.NewBatch05.continuous_bundle_smul",
+    "CriticalEmbedding.NewBatch05.continuous_bundle_sub",
+    "CriticalEmbedding.NewBatch05.continuous_bundle_rotation",
+    "CriticalEmbedding.NewBatch05.continuous_finiteTransport_apply",
+    "CriticalEmbedding.NewBatch05.continuous_finiteTransport_symm_apply",
+    "CriticalEmbedding.NewBatch05.finiteBundleTransport",
+    "CriticalEmbedding.NewBatch05.finiteBundleTransport_proj",
+    "CriticalEmbedding.NewBatch05.exists_unit_homotopy_transport",
+    "CriticalEmbedding.NewBatch05.OrthogonalTotalSpace",
+    "CriticalEmbedding.NewBatch05.perpendicularBundleHomeomorph",
+    "CriticalEmbedding.NewBatch05.perpendicularBundleHomeomorph_proj",
+    "CriticalEmbedding.NewBatch05.exists_unit_homotopy_complement_homeomorph",
+    "CriticalEmbedding.NewBatch05.exists_two_chord_homotopy",
+    "CriticalEmbedding.NewBatch05.exists_two_step_transport",
+    "CriticalEmbedding.NewBatch05.exists_pullback_interval_unit_homotopy",
+    "CriticalEmbedding.NewBatch05.Checks.emptyBaseSubdivision",
+    "CriticalEmbedding.NewBatch05.Checks.trivialBundleTransport",
+    "CriticalEmbedding.NewBatch05.Checks.adjustStabilizedIsometry",
+    "CriticalEmbedding.NewBatch05.Checks.triangleMovesPerpendicular"
+  ],
+  "excluded_uncompiled_sources": [
+    "TwoLineElection.lean",
+    "PullbackTransport.lean"
+  ],
+  "theorem1_proved": false,
+  "scope": "Actual continuous unit-section homotopy transport, perpendicular total-space identification, two chords and pulse pullback interval extension."
+}
