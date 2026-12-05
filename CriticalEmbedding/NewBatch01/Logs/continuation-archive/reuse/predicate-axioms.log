@@ -1,0 +1,32 @@
+@localPredicateChart : {E : Type u_1} →
+  [inst : TopologicalSpace E] →
+    (p q : E → Prop) →
+      (U : Set E) →
+        IsOpen U → (∀ x ∈ U, p x ↔ q x) → (a : E) → a ∈ U → p a → OpenPartialHomeomorph { x // p x } { x // q x }
+'CriticalEmbedding.NewBatch01.localPredicateChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@localPredicateChart_source : ∀ {E : Type u_1} [inst : TopologicalSpace E] (p q : E → Prop) (U : Set E) (hU : IsOpen U)
+  (hiff : ∀ x ∈ U, p x ↔ q x) (a : E) (haU : a ∈ U) (hap : p a),
+  (localPredicateChart p q U hU hiff a haU hap).source = {x | ↑x ∈ U}
+'CriticalEmbedding.NewBatch01.localPredicateChart_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+@localPredicateChart_target : ∀ {E : Type u_1} [inst : TopologicalSpace E] (p q : E → Prop) (U : Set E) (hU : IsOpen U)
+  (hiff : ∀ x ∈ U, p x ↔ q x) (a : E) (haU : a ∈ U) (hap : p a),
+  (localPredicateChart p q U hU hiff a haU hap).target = {y | ↑y ∈ U}
+'CriticalEmbedding.NewBatch01.localPredicateChart_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@localPredicateChart_apply_val : ∀ {E : Type u_1} [inst : TopologicalSpace E] (p q : E → Prop) (U : Set E)
+  (hU : IsOpen U) (hiff : ∀ x ∈ U, p x ↔ q x) (a : E) (haU : a ∈ U) (hap : p a) (x : Subtype p),
+  ↑x ∈ U → ↑(↑(localPredicateChart p q U hU hiff a haU hap) x) = ↑x
+'CriticalEmbedding.NewBatch01.localPredicateChart_apply_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@localPredicateChart_symm_apply_val : ∀ {E : Type u_1} [inst : TopologicalSpace E] (p q : E → Prop) (U : Set E)
+  (hU : IsOpen U) (hiff : ∀ x ∈ U, p x ↔ q x) (a : E) (haU : a ∈ U) (hap : p a) (y : Subtype q),
+  ↑y ∈ U → ↑(↑(localPredicateChart p q U hU hiff a haU hap).symm y) = ↑y
+'CriticalEmbedding.NewBatch01.localPredicateChart_symm_apply_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@localPredicateChart_comp_val_eventuallyEq : ∀ {E : Type u_1} [inst : TopologicalSpace E] (p q : E → Prop) (U : Set E)
+  (hU : IsOpen U) (hiff : ∀ x ∈ U, p x ↔ q x) (a : E) (haU : a ∈ U) (hap : p a) {Z : Type u_2}
+  [inst_1 : TopologicalSpace Z] (σ : Z → Subtype p) {z : Z},
+  ContinuousAt σ z →
+    ↑(σ z) ∈ U → (fun w => ↑(↑(localPredicateChart p q U hU hiff a haU hap) (σ w))) =ᶠ[nhds z] fun w => ↑(σ w)
+'CriticalEmbedding.NewBatch01.localPredicateChart_comp_val_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

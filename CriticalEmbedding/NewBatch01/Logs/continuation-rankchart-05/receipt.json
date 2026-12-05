@@ -1,0 +1,35 @@
+{
+  "scope": "B01 named sources only; not an end-to-end Theorem 1 proof",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+  "entries": [
+    {
+      "source": "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean"
+      ],
+      "started_utc": "2026-12-05T17:20:09.995701+00:00",
+      "queued_utc": "2026-12-05T17:15:43.159329+00:00",
+      "queue_seconds": 266.83637396600534,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX; same shared lock inode",
+      "seconds": 2.536598701000912,
+      "exit_code": 1,
+      "source_before": {
+        "sha256": "4e68a0144709aab63f439618b8efa96c043b129524e65f518a84c06da54c78eb",
+        "git_blob": "8d0a7c660d15c67a8dbdede3c7a21b66dca169fa"
+      },
+      "source_after": {
+        "sha256": "4e68a0144709aab63f439618b8efa96c043b129524e65f518a84c06da54c78eb",
+        "git_blob": "8d0a7c660d15c67a8dbdede3c7a21b66dca169fa"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-05/SubmersionRankChart.log",
+      "log_sha256": "a749d7ac5582707a35c72c80928c5494e33bd099bb8e2219f1411d8f6d33e9d0"
+    }
+  ]
+}

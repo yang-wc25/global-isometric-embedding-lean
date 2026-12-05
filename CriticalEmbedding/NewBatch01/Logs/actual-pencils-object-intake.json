@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.olean",
+      "sha256": "170bbb02e421462cbfe2031b8efa7a5ad3cabd66378829cf7fadc203913017cd",
+      "source_sha256": "6c1eced454d30f4ab53637d067ddbfba649f328dabd7eab692281860408c373c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.olean",
+      "sha256": "1c753f08bc729168723e337d79421393065386ff6117faa6e669ac2cdef6b865",
+      "source_sha256": "b0fed7d3565c5e6763606cde6a9617de4fc1bc632f3344fe144a3ee76b8b0186"
+    }
+  ]
+}

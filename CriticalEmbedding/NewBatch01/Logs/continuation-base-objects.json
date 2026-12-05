@@ -1,0 +1,209 @@
+{
+  "reason": "Complete the project namespace in the private verification path from the already independently verified exact source artifacts",
+  "objects": [
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean.server",
+      "sha256": "558b61fb79e41374658d93b17c0601d93458286a8e1ff00d534720110ca96166"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean",
+      "sha256": "ec6bfe5095ab2907f397502b15c2e6d4374416f72707ab93cbee188b67e407f0"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean.private",
+      "sha256": "1985b39ba93ae285bf9949e0b6edd3bcc836ed6ee133d8efc18fc3984f1ea2b6"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/LowRankCone.olean.private",
+      "sha256": "399f4d441e372a4bc393c646dfd8c001466e9f8eff60155b4c449f1f29cda7d5"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/LowRankCone.olean",
+      "sha256": "bea3d266614956ee3d6d3b47dae27c2e1f5453bcd33b0fc923870bd6ea3df4dd"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/LowRankCone.olean.server",
+      "sha256": "a57d51a1240c2aa1971e87fbed7a00d6ce3de7541c64507ac02fc7d7a60f6b90"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/PolynomialDetection.olean.private",
+      "sha256": "f3757f4d28c837871642afa9a33ce416f6a0fedc3671b0d222643aaa761541e3"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/PolynomialDetection.olean",
+      "sha256": "227fee67dcd66859017384f2cadacf788fac0c21c14cca91eaf6cc59307afcb5"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/PolynomialDetection.olean.server",
+      "sha256": "7dbcb95dad23aa9726a2e844c6889b110aa76153b327d40b99edb47f61086f8e"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean.private",
+      "sha256": "d228bf539541cf47ff02624bb1e178af2b5a6bd12ba29c4616d6b1bb6223c7f0"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean.server",
+      "sha256": "dc733a189b1fd4955bc29f60ef45a901b91e11a93ed416c9041c1afa4a9bfbff"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean",
+      "sha256": "8ad7b081ee6ee62fdcad957b7060e865c0c57b23164d9539408a231626253312"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/AffineQuadratic.olean.server",
+      "sha256": "0fbd488593389f3fdbafab29a0827e31785eab38a7ccf7bb1281033022ab48ea"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/AffineQuadratic.olean.private",
+      "sha256": "1a595821840d59bf5ef56fa890b74a707b64d6a10e73f7d275a8743ee3823959"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/AffineQuadratic.olean",
+      "sha256": "76c964dc336420c9c0540da22e7e46aaa1de8da7c75a46bef5349c88f7b86476"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/CoordinateDetection.olean.private",
+      "sha256": "a535ae867b8ef66ec19d67eccdf4bc89af3815d94f0680680f14c806f909875d"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/CoordinateDetection.olean.server",
+      "sha256": "9c32045c50bea0d8231781b85e8b64908e9074f5ca3d19e7d61cc17c87a5bebe"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/CoordinateDetection.olean",
+      "sha256": "3b7ad1bd12d7580b7fbb83ee7e14de2be9e0c98d95029bb49495108fa31399aa"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean",
+      "sha256": "36ee1cd8a398b5aab433fce731ebc2104bcc38d52c42635493b10cf260212960"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean.private",
+      "sha256": "6c2caae99e88b269b4a50b239acb751375882cf500eb64d9ef92c4dbc5786381"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean.server",
+      "sha256": "e716371caaf9a346e7e0fbba5de303e9ec1a5bd865107e8582aeadd73f8ba148"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/RankClosure.olean",
+      "sha256": "db0eb92bf6f7bca8ea5ee3d2ffe9fcb7ae9a4d6e6727540df4a8581f4e8d0b38"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/RankClosure.olean.server",
+      "sha256": "dee093cc985a099defa81a23c67e0986eeea4c24c0dded9c3de659ae06a4a254"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/RankClosure.olean.private",
+      "sha256": "3c332a1e2d104358ad62e82d1dc64c6e9427741ebdecb9797f13e09ccf276db5"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/RankFactorization.olean",
+      "sha256": "39c038cc5177695056b263e95e3a1a25324e4f9aa3ad56473550c23243141846"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/RankFactorization.olean.private",
+      "sha256": "8bad421d9c86f26e03002f2859ee54363ffd38d9ddeefe381eb289efeb09e01e"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/RankFactorization.olean.server",
+      "sha256": "dbd44ab9f12a14114c727a6bc097a4a053ab0d5e7b5f0b24a0f207dc27430769"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean.private",
+      "sha256": "d9a95914adbcf18e22896eb0b64526fdcc0df8861e1bd688d44d6c26b6e8ff4e"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean",
+      "sha256": "70cdb9248581ebf51a1e3667e49196355a7472ed4ebee517fb1c58cf5d8b0dc3"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean.server",
+      "sha256": "923966404e9d9cfa618ad91146cee5c0ba6753796612fd73ed0776faa229cc6b"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/RankOpen.olean.server",
+      "sha256": "5deeb7c863a2e49555e4140c57d71d49d3e8c9d4695b773141ae376af297f7c9"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/RankOpen.olean",
+      "sha256": "2a81561e6de94f4f39f065cc197ac66ece1aacd2d849cc5fe5bf53e055b15ca1"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/RankOpen.olean.private",
+      "sha256": "b9ccb8713facaca0ed78b9384c585f780a3bdc13527e5738b372e30f335c3e12"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean.private",
+      "sha256": "e07de07f9a02e86631d434ece733a2b60756764e5a12daedb4e396251986e946"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean",
+      "sha256": "96ca076122234bdebdc56ab18c471af26b79ac5f1cad499e705a980dd810d257"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean.server",
+      "sha256": "6c7ac32de22dffeaedc66f3d611c6d024f8bc4ae9a1d531b892df1f4a9a297c1"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean",
+      "sha256": "ff982ca3c0afc3a3bcfa4aff177faa6e916b4b56340394913d69e9d9d7eed674"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean.private",
+      "sha256": "f78772495d92387b54ded03c9e76b905f3c44b8a2460f62fc4123a5581a65833"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean.server",
+      "sha256": "1222002a8139538f22c17ee66a4fa156c8b08ee3fe1ba7a6f330464505197b19"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean.server",
+      "sha256": "4292826b7c6e488023a512b91fa0d98280435b142049ddc4f3965acab207a871"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean",
+      "sha256": "b9a605145489071fb9f03008bd9063c7b212a826adf0becbf327df2d0206e9c4"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean.private",
+      "sha256": "2cac4ebd3a7eea2fa811d706c4d896594d968e4a9be67b7d16d3f7cc7b24a9b6"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean.private",
+      "sha256": "f631e6f1d1f19d15967f3ee765992120b1703f0191366d3045e17b4a86612754"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean",
+      "sha256": "12f7f017f88aa8f8b46bb41b8640a863884284150bfda15884ebc0ff3aebd39e"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean.server",
+      "sha256": "03553a957f5aca25d879f9d6e092fc015278c754398df8c7f87a9303750a01fc"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/Checks.olean.private",
+      "sha256": "e12415948f7a3bba36b2dd83ff6940f7d21eff328bdde6fbeee8eec4bf8161eb"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/Checks.olean",
+      "sha256": "08b4c68bc217a026c2a128c9b467ffb2b1bce5b6f788b88b34ff5054369703ce"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/Checks.olean.server",
+      "sha256": "e1314d1dbb37570c57adaa906eeac1b97862b4b7e379a46ba919a80a1c7aae2a"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/OrdinaryHost.olean.server",
+      "sha256": "eba7e39e86cf73fb63938662e5920d243f9e8c096709c436b2b23bc7a6dba86e"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/OrdinaryHost.olean",
+      "sha256": "06f2449a7f4be5d29a3dc31fa815bfa689f567b6f3251077ba69e67e3568e261"
+    },
+    {
+      "file": ".b01-verified-olean/CriticalEmbedding/NewBatch01/OrdinaryHost.olean.private",
+      "sha256": "ea0f91f6ff723c6041cc75be1784aac43a55aad0181339e03723317fe50178bf"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "scope": "B01 named sources only; not an end-to-end Theorem 1 proof",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+  "entries": [
+    {
+      "source": "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean"
+      ],
+      "started_utc": "2026-12-05T17:29:12.421272+00:00",
+      "queued_utc": "2026-12-05T17:20:58.891363+00:00",
+      "queue_seconds": 493.51425908900273,
+      "lock_acquired_utc": "2026-12-05T17:29:12.406908+00:00",
+      "batch_index": 0,
+      "batch_max_calls": 4,
+      "batch_next_call_budget_seconds": 35,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX; same shared lock inode",
+      "seconds": 2.471307302999776,
+      "exit_code": 0,
+      "source_before": {
+        "sha256": "7f238b653b3861177d7f98c5fa8a97b67908dfb35fa61e33b18d857392634564",
+        "git_blob": "c293eb00d94a1acc9b47e8c278834ebdd278b444"
+      },
+      "source_after": {
+        "sha256": "7f238b653b3861177d7f98c5fa8a97b67908dfb35fa61e33b18d857392634564",
+        "git_blob": "c293eb00d94a1acc9b47e8c278834ebdd278b444"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/SubmersionRankChart.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostProduction.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostProduction.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostProduction.lean"
+      ],
+      "started_utc": "2026-12-05T17:29:14.893583+00:00",
+      "queued_utc": "2026-12-05T17:20:58.891363+00:00",
+      "queue_seconds": 493.51425908900273,
+      "lock_acquired_utc": "2026-12-05T17:29:12.406908+00:00",
+      "batch_index": 1,
+      "batch_max_calls": 4,
+      "batch_next_call_budget_seconds": 35,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX; same shared lock inode",
+      "seconds": 2.1349757710049744,
+      "exit_code": 0,
+      "source_before": {
+        "sha256": "f46aeb820caa8539ee368eea0623b20bfd3605fda1b7fef0f8e8500249e157de",
+        "git_blob": "096e449adae1cbe4dddf6d78b4c40087c94bda06"
+      },
+      "source_after": {
+        "sha256": "f46aeb820caa8539ee368eea0623b20bfd3605fda1b7fef0f8e8500249e157de",
+        "git_blob": "096e449adae1cbe4dddf6d78b4c40087c94bda06"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/OrdinaryHostProduction.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/Continuation/CompactHostJetGuard.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/Continuation/CompactHostJetGuard.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/CompactHostJetGuard.lean"
+      ],
+      "started_utc": "2026-12-05T17:29:17.029698+00:00",
+      "queued_utc": "2026-12-05T17:20:58.891363+00:00",
+      "queue_seconds": 493.51425908900273,
+      "lock_acquired_utc": "2026-12-05T17:29:12.406908+00:00",
+      "batch_index": 2,
+      "batch_max_calls": 4,
+      "batch_next_call_budget_seconds": 35,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX; same shared lock inode",
+      "seconds": 2.2404429230009555,
+      "exit_code": 0,
+      "source_before": {
+        "sha256": "38f2c25baa2332bf15c06085b0f0f7b30002fa6f10236bed0a1f717d9955da41",
+        "git_blob": "0c3eadaebc5690ff0386a724c5fd628f91b10325"
+      },
+      "source_after": {
+        "sha256": "38f2c25baa2332bf15c06085b0f0f7b30002fa6f10236bed0a1f717d9955da41",
+        "git_blob": "0c3eadaebc5690ff0386a724c5fd628f91b10325"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/CompactHostJetGuard.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostJetProduction.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostJetProduction.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostJetProduction.lean"
+      ],
+      "started_utc": "2026-12-05T17:29:19.271128+00:00",
+      "queued_utc": "2026-12-05T17:20:58.891363+00:00",
+      "queue_seconds": 493.51425908900273,
+      "lock_acquired_utc": "2026-12-05T17:29:12.406908+00:00",
+      "batch_index": 3,
+      "batch_max_calls": 4,
+      "batch_next_call_budget_seconds": 35,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX; same shared lock inode",
+      "seconds": 2.752714547001233,
+      "exit_code": 0,
+      "source_before": {
+        "sha256": "42886f28da937fed513b859120ef8f16ae05bc9d75acec8d0c63d92631a1430d",
+        "git_blob": "b310cdf20fc908345ef75c8fba0f102677cf1cef"
+      },
+      "source_after": {
+        "sha256": "42886f28da937fed513b859120ef8f16ae05bc9d75acec8d0c63d92631a1430d",
+        "git_blob": "b310cdf20fc908345ef75c8fba0f102677cf1cef"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/OrdinaryHostJetProduction.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

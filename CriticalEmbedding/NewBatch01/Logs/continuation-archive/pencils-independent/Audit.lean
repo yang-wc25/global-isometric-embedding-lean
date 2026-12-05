@@ -1,0 +1,26 @@
+import CriticalEmbedding.NewBatch01.Continuation.ProjectivePencil
+import CriticalEmbedding.NewBatch01.Continuation.PhysicalPencil
+import CriticalEmbedding.NewBatch01.Continuation.PencilHostProduction
+
+namespace CriticalEmbedding.NewBatch01
+#check @surjective_affine_tangent_of_radial_zero
+#print axioms surjective_affine_tangent_of_radial_zero
+#check @ordinary_test_of_homogeneous_square_pencil
+#print axioms ordinary_test_of_homogeneous_square_pencil
+#check @mixedStressAngularPencil
+#print axioms mixedStressAngularPencil
+#check @mixedStressAngularPencil_apply
+#print axioms mixedStressAngularPencil_apply
+#check @mixedStressRieszPencil
+#print axioms mixedStressRieszPencil
+#check @mixedStressRieszPencil_ker
+#print axioms mixedStressRieszPencil_ker
+#check @ordinary_test_of_physical_mixed_stress_pencil
+#print axioms ordinary_test_of_physical_mixed_stress_pencil
+#check @original_corank_two_iff_schur_rank
+#print axioms original_corank_two_iff_schur_rank
+#check @exists_square_pencil_ordinary_hosts
+#print axioms exists_square_pencil_ordinary_hosts
+#check @exists_square_pencil_host_jet_floor
+#print axioms exists_square_pencil_host_jet_floor
+end CriticalEmbedding.NewBatch01

@@ -1,0 +1,71 @@
+{
+  "scope": "B01 named sources only; not an end-to-end Theorem 1 proof",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+  "entries": [
+    {
+      "source": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.lean"
+      ],
+      "started_utc": "2026-12-05T17:36:27.463788+00:00",
+      "queued_utc": "2026-12-05T17:30:35.865386+00:00",
+      "queue_seconds": 351.5825769630028,
+      "lock_acquired_utc": "2026-12-05T17:36:27.449371+00:00",
+      "batch_index": 0,
+      "batch_max_calls": 2,
+      "batch_next_call_budget_seconds": 35,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX; same shared lock inode",
+      "seconds": 2.3205733530048747,
+      "exit_code": 0,
+      "source_before": {
+        "sha256": "9f96fa906abcde049c77b3fa3975eced26b307cae6ecab75001249345aa50084",
+        "git_blob": "e9750fd5364b6958c90cf0057782c9346e630d21"
+      },
+      "source_after": {
+        "sha256": "9f96fa906abcde049c77b3fa3975eced26b307cae6ecab75001249345aa50084",
+        "git_blob": "e9750fd5364b6958c90cf0057782c9346e630d21"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/continuation-pencil-host-01/OrdinaryHostDimension.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/Continuation/PencilHostProduction.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/Continuation/PencilHostProduction.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/PencilHostProduction.lean"
+      ],
+      "started_utc": "2026-12-05T17:36:29.785500+00:00",
+      "queued_utc": "2026-12-05T17:30:35.865386+00:00",
+      "queue_seconds": 351.5825769630028,
+      "lock_acquired_utc": "2026-12-05T17:36:27.449371+00:00",
+      "batch_index": 1,
+      "batch_max_calls": 2,
+      "batch_next_call_budget_seconds": 35,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX; same shared lock inode",
+      "seconds": 5.710129309998592,
+      "exit_code": 1,
+      "source_before": {
+        "sha256": "49401ef12182f1173123ccef6df7292f127d7e9f5da59f74146f113fa6bed47a",
+        "git_blob": "4d6583d031247b89318810ab36065682b41615ef"
+      },
+      "source_after": {
+        "sha256": "49401ef12182f1173123ccef6df7292f127d7e9f5da59f74146f113fa6bed47a",
+        "git_blob": "4d6583d031247b89318810ab36065682b41615ef"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/continuation-pencil-host-01/PencilHostProduction.log",
+      "log_sha256": "21692244aa12ada3b843fe55cc64c548b0bb9608d9faac9505316cbf85652376"
+    }
+  ]
+}

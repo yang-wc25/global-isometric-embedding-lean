@@ -1,0 +1,119 @@
+@compact_linear_analytic_directional_floor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] [CompleteSpace F] (g : E → F)
+  {K : Set ((F →L[ℝ] ℝ) × E)},
+  IsCompact K →
+    (∀ z ∈ K, AnalyticAt ℝ g z.2) →
+      (∀ z ∈ K, ¬⇑z.1 ∘ g =ᶠ[nhds z.2] 0) →
+        ∃ s N c, 0 < c ∧ ∀ z ∈ K, ∃ j ∈ s, j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (⇑z.1 ∘ g) z.2) fun x => j.2|
+'CriticalEmbedding.NewBatch01.compact_linear_analytic_directional_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@compact_host_quadratic_directional_floor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : ℕ} (σ : E → Fin m → ℝ) {K : Set (((Fin m × Fin m → ℝ) →L[ℝ] ℝ) × E)},
+  IsCompact K →
+    (∀ z ∈ K, AnalyticAt ℝ σ z.2) →
+      (∀ z ∈ K, ¬(fun y => z.1 fun ij => σ y ij.1 * σ y ij.2) =ᶠ[nhds z.2] 0) →
+        ∃ s N c,
+          0 < c ∧
+            ∀ z ∈ K,
+              ∃ j ∈ s,
+                j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (fun y => z.1 fun ij => σ y ij.1 * σ y ij.2) z.2) fun x => j.2|
+'CriticalEmbedding.NewBatch01.compact_host_quadratic_directional_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@quadraticCoefficientFunctional : {m : ℕ} → QuadraticForm ℝ (Fin m → ℝ) → (Fin m × Fin m → ℝ) →L[ℝ] ℝ
+'CriticalEmbedding.NewBatch01.quadraticCoefficientFunctional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@quadraticCoefficientFunctional_apply_outer : ∀ {m : ℕ} (Q : QuadraticForm ℝ (Fin m → ℝ)) (v : Fin m → ℝ),
+  ((quadraticCoefficientFunctional Q) fun ij => v ij.1 * v ij.2) = Q v
+'CriticalEmbedding.NewBatch01.quadraticCoefficientFunctional_apply_outer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+quadraticCoefficientFunctional_injective : ∀ (m : ℕ), Function.Injective quadraticCoefficientFunctional
+'CriticalEmbedding.NewBatch01.quadraticCoefficientFunctional_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@continuous_quadraticCoefficientFunctional : ∀ {m : ℕ} {P : Type u_1} [inst : TopologicalSpace P]
+  (Q : P → QuadraticForm ℝ (Fin m → ℝ)),
+  (∀ (i j : Fin m), Continuous fun p => (Q p).toMatrix' i j) → Continuous fun p => quadraticCoefficientFunctional (Q p)
+'CriticalEmbedding.NewBatch01.continuous_quadraticCoefficientFunctional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@compact_homogeneous_quadratic_jet_floor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : ℕ} {P : Type u_2} [inst_2 : TopologicalSpace P] (Q : P → QuadraticForm ℝ (Fin m → ℝ)) (σ : E → Fin m → ℝ)
+  {K : Set (P × E)},
+  IsCompact K →
+    (∀ (i j : Fin m), Continuous fun p => (Q p).toMatrix' i j) →
+      (∀ z ∈ K, AnalyticAt ℝ σ z.2) →
+        (∀ z ∈ K, ¬(fun x => (Q z.1) (σ x)) =ᶠ[nhds z.2] 0) →
+          ∃ s N c,
+            0 < c ∧ ∀ z ∈ K, ∃ j ∈ s, j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (fun x => (Q z.1) (σ x)) z.2) fun x => j.2|
+'CriticalEmbedding.NewBatch01.compact_homogeneous_quadratic_jet_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+quadraticCoefficientLinearMap : (m : ℕ) → QuadraticForm ℝ (Fin m → ℝ) →ₗ[ℝ] (Fin m × Fin m → ℝ) →L[ℝ] ℝ
+'CriticalEmbedding.NewBatch01.quadraticCoefficientLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+quadraticCoefficientSphere : (m : ℕ) → Set ((Fin m × Fin m → ℝ) →L[ℝ] ℝ)
+'CriticalEmbedding.NewBatch01.quadraticCoefficientSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+isCompact_quadraticCoefficientSphere : ∀ (m : ℕ), IsCompact (quadraticCoefficientSphere m)
+'CriticalEmbedding.NewBatch01.isCompact_quadraticCoefficientSphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@all_unit_quadratics_directional_jet_floor : ∀ {m : ℕ} {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (σ : E → Fin m → ℝ) {K : Set E},
+  IsCompact K →
+    (∀ x ∈ K, AnalyticAt ℝ σ x) →
+      (∀ (Q : QuadraticForm ℝ (Fin m → ℝ)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (σ y)) =ᶠ[nhds x] 0) →
+        ∃ s N c,
+          0 < c ∧
+            ∀ (Q : QuadraticForm ℝ (Fin m → ℝ)),
+              ‖quadraticCoefficientFunctional Q‖ = 1 →
+                ∀ x ∈ K, ∃ j ∈ s, j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (fun y => Q (σ y)) x) fun x => j.2|
+'CriticalEmbedding.NewBatch01.all_unit_quadratics_directional_jet_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+homogeneousCoordinateEquiv : (E : Type u_1) →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] → [FiniteDimensional ℝ E] → (ℝ × E) ≃L[ℝ] Fin (Module.finrank ℝ (ℝ × E)) → ℝ
+'CriticalEmbedding.NewBatch01.homogeneousCoordinateEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@homogeneousCoefficientNorm : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [FiniteDimensional ℝ E] → QuadraticForm ℝ (ℝ × E) → ℝ
+'CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@all_unit_affine_host_jet_floor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {Z : Type u_2} [inst_3 : NormedAddCommGroup Z] [inst_4 : NormedSpace ℝ Z] (σ : Z → E)
+  {K : Set Z},
+  IsCompact K →
+    (∀ x ∈ K, AnalyticAt ℝ σ x) →
+      (∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (1, σ y)) =ᶠ[nhds x] 0) →
+        ∃ s N c,
+          0 < c ∧
+            ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+              homogeneousCoefficientNorm Q = 1 →
+                ∀ x ∈ K, ∃ j ∈ s, j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (fun y => Q (1, σ y)) x) fun x => j.2|
+'CriticalEmbedding.NewBatch01.all_unit_affine_host_jet_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_ordinary_host_jet_floor_neighborhood : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {Z : Type u_2} [inst_3 : NormedAddCommGroup Z] [inst_4 : NormedSpace ℝ Z] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    ∀ (e : OpenPartialHomeomorph Z { x // (S x).rank = r - 2 }) (K : Set Z),
+                      IsCompact K →
+                        K ⊆ e.source →
+                          (∀ x ∈ K, ↑(↑e x) ∈ U) →
+                            (∀ x ∈ K, AnalyticAt ℝ (fun z => ↑(↑e z)) x) →
+                              ∃ s N c,
+                                0 < c ∧
+                                  ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                                    homogeneousCoefficientNorm Q = 1 →
+                                      ∀ x ∈ K,
+                                        ∃ j ∈ s,
+                                          j.1 ≤ N ∧
+                                            c < |(iteratedFDeriv ℝ j.1 (fun y => Q (1, ↑(↑e y))) x) fun x => j.2|
+'CriticalEmbedding.NewBatch01.exists_ordinary_host_jet_floor_neighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,821 @@
+{
+  "commit": "910747cfbfe441fbe38baa953331bd16fd39ca30",
+  "parent": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+  "tree": "48a42f0031dc8661df75aa674f491bef68c28478",
+  "update": {
+    "expected_sha": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+    "force": false,
+    "success": true
+  },
+  "readback": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/AffineQuadratic.lean",
+      "ok": true,
+      "expected_sha": "c764e05874b87a7aee43a02ee17ccd168502ab85",
+      "read_sha": "c764e05874b87a7aee43a02ee17ccd168502ab85",
+      "expected_characters": 2675,
+      "read_characters": 2675
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/All.lean",
+      "ok": true,
+      "expected_sha": "3c8784f853584d7fa390bb40327969181db68ddd",
+      "read_sha": "3c8784f853584d7fa390bb40327969181db68ddd",
+      "expected_characters": 1394,
+      "read_characters": 1394
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/AnalyticRankCone.lean",
+      "ok": true,
+      "expected_sha": "100855a4daddee863ef2b70cffafe8c690565682",
+      "read_sha": "100855a4daddee863ef2b70cffafe8c690565682",
+      "expected_characters": 5701,
+      "read_characters": 5701
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean",
+      "ok": true,
+      "expected_sha": "bcce802fe080239dc4efe64d65b2319b5a3ce80c",
+      "read_sha": "bcce802fe080239dc4efe64d65b2319b5a3ce80c",
+      "expected_characters": 3715,
+      "read_characters": 3715
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Audit.md",
+      "ok": true,
+      "expected_sha": "b0360db3b9a5a9de6d80b8f6117852f8b0c5c287",
+      "read_sha": "b0360db3b9a5a9de6d80b8f6117852f8b0c5c287",
+      "expected_characters": 11647,
+      "read_characters": 11647
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "ok": true,
+      "expected_sha": "4ddf39830bd2b5ad0ca85265e8259878f8b87c55",
+      "read_sha": "4ddf39830bd2b5ad0ca85265e8259878f8b87c55",
+      "expected_characters": 4195,
+      "read_characters": 4195
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "ok": true,
+      "expected_sha": "c58ed585b5726de3f9e8504b21f6982014788ddf",
+      "read_sha": "c58ed585b5726de3f9e8504b21f6982014788ddf",
+      "expected_characters": 1838,
+      "read_characters": 1838
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Checks.lean",
+      "ok": true,
+      "expected_sha": "30cc13fd3534d053bd76b314403d2561ce15458d",
+      "read_sha": "30cc13fd3534d053bd76b314403d2561ce15458d",
+      "expected_characters": 6353,
+      "read_characters": 6353
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CoordinateDetection.lean",
+      "ok": true,
+      "expected_sha": "279695deed53a8ccc0ca339e772ad32f1034dec3",
+      "read_sha": "279695deed53a8ccc0ca339e772ad32f1034dec3",
+      "expected_characters": 1047,
+      "read_characters": 1047
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CoordinateGerm.lean",
+      "ok": true,
+      "expected_sha": "c3a07a470c12aac44523a6f65a221f9d4914c6f2",
+      "read_sha": "c3a07a470c12aac44523a6f65a221f9d4914c6f2",
+      "expected_characters": 5094,
+      "read_characters": 5094
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/DAG.md",
+      "ok": true,
+      "expected_sha": "a915f08835a782c616d670d9ce4fea967ae149f4",
+      "read_sha": "a915f08835a782c616d670d9ce4fea967ae149f4",
+      "expected_characters": 7308,
+      "read_characters": 7308
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/AffineQuadratic.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/AnalyticRankCone.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/AnalyticSubmersion.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/Checks.log",
+      "ok": true,
+      "expected_sha": "1e074e915c175958a92900c07ceadd2e754fb24a",
+      "read_sha": "1e074e915c175958a92900c07ceadd2e754fb24a",
+      "expected_characters": 19180,
+      "read_characters": 19180
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/CoordinateDetection.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/CoordinateGerm.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/LowRankCone.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/OrdinaryHost.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/OrdinaryQuadratic.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/PolynomialDetection.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/ProjectiveQuadratic.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/QuadraticDetection.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/RankClosure.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/RankFactorization.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/RankOpen.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/SchurCoordinateGerm.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/SubmersiveOrdinary.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/axioms.json",
+      "ok": true,
+      "expected_sha": "03809cc7a7ecbf9baea28a1228c3164630fc1ba6",
+      "read_sha": "03809cc7a7ecbf9baea28a1228c3164630fc1ba6",
+      "expected_characters": 5942,
+      "read_characters": 5942
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json",
+      "ok": true,
+      "expected_sha": "9a70c2bb02d62b0018c0af9bc715d54ac70a68e0",
+      "read_sha": "9a70c2bb02d62b0018c0af9bc715d54ac70a68e0",
+      "expected_characters": 18648,
+      "read_characters": 18648
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/cache-analytic-and-target.log",
+      "ok": true,
+      "expected_sha": "27e8cb6a679d7a13fc1892ae2a15374fb946a9c4",
+      "read_sha": "27e8cb6a679d7a13fc1892ae2a15374fb946a9c4",
+      "expected_characters": 854,
+      "read_characters": 854
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/cache-matrix-bilinear.log",
+      "ok": true,
+      "expected_sha": "c3f714c88dc408335ce7f0b57fd99fa6a1260db5",
+      "read_sha": "c3f714c88dc408335ce7f0b57fd99fa6a1260db5",
+      "expected_characters": 414,
+      "read_characters": 414
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/cache-qd-retry.log",
+      "ok": true,
+      "expected_sha": "3dd22f91f3ab5b89f019ceeaa8b50bb2b78b53cb",
+      "read_sha": "3dd22f91f3ab5b89f019ceeaa8b50bb2b78b53cb",
+      "expected_characters": 4964,
+      "read_characters": 4964
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/cache-qd.log",
+      "ok": true,
+      "expected_sha": "66e702694e8edd97cb457b88cd8697bc0a44470a",
+      "read_sha": "66e702694e8edd97cb457b88cd8697bc0a44470a",
+      "expected_characters": 1683,
+      "read_characters": 1683
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/germ-build-01.log",
+      "ok": true,
+      "expected_sha": "fbfea4de6ad6bbe47eca75306a32d2940880dd57",
+      "read_sha": "fbfea4de6ad6bbe47eca75306a32d2940880dd57",
+      "expected_characters": 5417,
+      "read_characters": 5417
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/germ-build-02.log",
+      "ok": true,
+      "expected_sha": "dcdd226f3e1c17ae72a5c04084c3ac0a10445090",
+      "read_sha": "dcdd226f3e1c17ae72a5c04084c3ac0a10445090",
+      "expected_characters": 1989,
+      "read_characters": 1989
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/germ-build-03.log",
+      "ok": true,
+      "expected_sha": "8421f0a6ca3adfc3ea6fb53842856b635dd11d94",
+      "read_sha": "8421f0a6ca3adfc3ea6fb53842856b635dd11d94",
+      "expected_characters": 189,
+      "read_characters": 189
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/independent-rank-factorization.log",
+      "ok": true,
+      "expected_sha": "9d3299692c2b01df4c715bfa2ac3bcbd3bf43f9d",
+      "read_sha": "9d3299692c2b01df4c715bfa2ac3bcbd3bf43f9d",
+      "expected_characters": 385,
+      "read_characters": 385
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-first-packet/default.log",
+      "ok": true,
+      "expected_sha": "a681b09b4f5c5ba0398ccadeea5f3ab71627273d",
+      "read_sha": "a681b09b4f5c5ba0398ccadeea5f3ab71627273d",
+      "expected_characters": 1904,
+      "read_characters": 1904
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-first-packet/extra-check-interrupted.json",
+      "ok": true,
+      "expected_sha": "c6442cafb75e3b9510a046c93f96df33ea39e219",
+      "read_sha": "c6442cafb75e3b9510a046c93f96df33ea39e219",
+      "expected_characters": 652,
+      "read_characters": 652
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-first-packet/packet.log",
+      "ok": true,
+      "expected_sha": "373b672b8f2972e2741fce7d6c782b33de7fee31",
+      "read_sha": "373b672b8f2972e2741fce7d6c782b33de7fee31",
+      "expected_characters": 25564,
+      "read_characters": 25564
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-first-packet/public-entry.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-first-packet/receipt.json",
+      "ok": true,
+      "expected_sha": "9b72324dd4284054c0d3925c98987ba3d70722ea",
+      "read_sha": "9b72324dd4284054c0d3925c98987ba3d70722ea",
+      "expected_characters": 11504,
+      "read_characters": 11504
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-first-packet/target-definition.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict01/CoordinateDetection.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict01/CoordinateGerm.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict01/LowRankCone.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict01/QuadraticDetection.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict01/SchurCoordinateGerm.log",
+      "ok": true,
+      "expected_sha": "140b5811d273461412d654366dc171fe3e0567d0",
+      "read_sha": "140b5811d273461412d654366dc171fe3e0567d0",
+      "expected_characters": 1244,
+      "read_characters": 1244
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict01/receipt.json",
+      "ok": true,
+      "expected_sha": "ad69cfa1ee6f50a94ed66c83a9b89d7ee1d4cfeb",
+      "read_sha": "ad69cfa1ee6f50a94ed66c83a9b89d7ee1d4cfeb",
+      "expected_characters": 5743,
+      "read_characters": 5743
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict02/SchurCoordinateGerm.log",
+      "ok": true,
+      "expected_sha": "017b558b4b6313d357b838d200f0472abd62d1af",
+      "read_sha": "017b558b4b6313d357b838d200f0472abd62d1af",
+      "expected_characters": 686,
+      "read_characters": 686
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict02/receipt.json",
+      "ok": true,
+      "expected_sha": "cf35df22981ca1c677d0cb8626a0c8884400d96e",
+      "read_sha": "cf35df22981ca1c677d0cb8626a0c8884400d96e",
+      "expected_characters": 1404,
+      "read_characters": 1404
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict03/ProjectiveQuadratic.log",
+      "ok": true,
+      "expected_sha": "87b2f0822b9cc92de9733e0b7ae1558a8f2e5a8f",
+      "read_sha": "87b2f0822b9cc92de9733e0b7ae1558a8f2e5a8f",
+      "expected_characters": 237,
+      "read_characters": 237
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict03/SchurCoordinateGerm.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict03/receipt.json",
+      "ok": true,
+      "expected_sha": "afa515fac125a44091b37f80abdf85c0c6cf4f3d",
+      "read_sha": "afa515fac125a44091b37f80abdf85c0c6cf4f3d",
+      "expected_characters": 2505,
+      "read_characters": 2505
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/AnalyticRankCone.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/OrdinaryQuadratic.log",
+      "ok": true,
+      "expected_sha": "36ab100cd8b2111a61b098ad73aa569db32de337",
+      "read_sha": "36ab100cd8b2111a61b098ad73aa569db32de337",
+      "expected_characters": 764,
+      "read_characters": 764
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/ProjectiveQuadratic.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/RankClosure.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/RankFactorization.log",
+      "ok": true,
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "read_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_characters": 0,
+      "read_characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/receipt.json",
+      "ok": true,
+      "expected_sha": "e104ae3f3ce7849642e56421657c09df9adab4d2",
+      "read_sha": "e104ae3f3ce7849642e56421657c09df9adab4d2",
+      "expected_characters": 5742,
+      "read_characters": 5742
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict05/OrdinaryQuadratic.log",
+      "ok": true,
+      "expected_sha": "87c6fbc381f9bb2d4c39ce0086b9c3e4457b7b69",
+      "read_sha": "87c6fbc381f9bb2d4c39ce0086b9c3e4457b7b69",
+      "expected_characters": 488,
+      "read_characters": 488
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lead-strict05/receipt.json",
+      "ok": true,
+      "expected_sha": "62ce5d4afd71fd9e432582cc2255f7a29a9cbd99",
+      "read_sha": "62ce5d4afd71fd9e432582cc2255f7a29a9cbd99",
+      "expected_characters": 1398,
+      "read_characters": 1398
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-AffineQuadratic-01.log",
+      "ok": true,
+      "expected_sha": "4f21a3d3d9899ac689ce727afc71defe9aae4eeb",
+      "read_sha": "4f21a3d3d9899ac689ce727afc71defe9aae4eeb",
+      "expected_characters": 670,
+      "read_characters": 670
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-AffineQuadratic-02.log",
+      "ok": true,
+      "expected_sha": "fa642b652b59698bf7a9594e548282a2f9b0995c",
+      "read_sha": "fa642b652b59698bf7a9594e548282a2f9b0995c",
+      "expected_characters": 627,
+      "read_characters": 627
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-AffineQuadratic-03.log",
+      "ok": true,
+      "expected_sha": "9042b04934d75f638efab15d379317a2f23b4855",
+      "read_sha": "9042b04934d75f638efab15d379317a2f23b4855",
+      "expected_characters": 424,
+      "read_characters": 424
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-AffineQuadratic-04.log",
+      "ok": true,
+      "expected_sha": "6095ea081214d84504de9ddfaba069c56e9848bb",
+      "read_sha": "6095ea081214d84504de9ddfaba069c56e9848bb",
+      "expected_characters": 567,
+      "read_characters": 567
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-AffineQuadratic-05.log",
+      "ok": true,
+      "expected_sha": "45af581394b63b4e210c0a655096524880674971",
+      "read_sha": "45af581394b63b4e210c0a655096524880674971",
+      "expected_characters": 424,
+      "read_characters": 424
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-AnalyticRankCone-01.log",
+      "ok": true,
+      "expected_sha": "39a9ee3faef90a04123553eb6a55dba8110c4f50",
+      "read_sha": "39a9ee3faef90a04123553eb6a55dba8110c4f50",
+      "expected_characters": 948,
+      "read_characters": 948
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-AnalyticRankCone-02.log",
+      "ok": true,
+      "expected_sha": "fefb7a4a6cf0a31eb9b9c7c4d3498ecf658329e1",
+      "read_sha": "fefb7a4a6cf0a31eb9b9c7c4d3498ecf658329e1",
+      "expected_characters": 426,
+      "read_characters": 426
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-AnalyticSubmersion-01.log",
+      "ok": true,
+      "expected_sha": "ecd817b95ea584b59fff036c56ec5f1b1f8cf47a",
+      "read_sha": "ecd817b95ea584b59fff036c56ec5f1b1f8cf47a",
+      "expected_characters": 1143,
+      "read_characters": 1143
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-AnalyticSubmersion-02.log",
+      "ok": true,
+      "expected_sha": "0fdd2fcbb9490e450e5e2c9ec4897eac41717e3e",
+      "read_sha": "0fdd2fcbb9490e450e5e2c9ec4897eac41717e3e",
+      "expected_characters": 893,
+      "read_characters": 893
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-AnalyticSubmersion-03.log",
+      "ok": true,
+      "expected_sha": "28dcca7ce06fec4d9ccda8ed338ff7bf7cc9a01a",
+      "read_sha": "28dcca7ce06fec4d9ccda8ed338ff7bf7cc9a01a",
+      "expected_characters": 430,
+      "read_characters": 430
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-OrdinaryHost-01.log",
+      "ok": true,
+      "expected_sha": "5463facc29a495d0745e2ee6bf184b0071dc378f",
+      "read_sha": "5463facc29a495d0745e2ee6bf184b0071dc378f",
+      "expected_characters": 885,
+      "read_characters": 885
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-OrdinaryHost-02.log",
+      "ok": true,
+      "expected_sha": "64aac67c1aa2d658f64164b2de802af91ab7b89b",
+      "read_sha": "64aac67c1aa2d658f64164b2de802af91ab7b89b",
+      "expected_characters": 418,
+      "read_characters": 418
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-PolynomialDetection-01.log",
+      "ok": true,
+      "expected_sha": "0502bc92a62360f5eba0c62e46e7dbd5e17e8072",
+      "read_sha": "0502bc92a62360f5eba0c62e46e7dbd5e17e8072",
+      "expected_characters": 682,
+      "read_characters": 682
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-PolynomialDetection-02.log",
+      "ok": true,
+      "expected_sha": "c1b988ad3dc0938c6fb76fee53a0c08f8d5de7fd",
+      "read_sha": "c1b988ad3dc0938c6fb76fee53a0c08f8d5de7fd",
+      "expected_characters": 755,
+      "read_characters": 755
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-PolynomialDetection-03.log",
+      "ok": true,
+      "expected_sha": "50599c1f88d17e7f992755840625d798f4936c09",
+      "read_sha": "50599c1f88d17e7f992755840625d798f4936c09",
+      "expected_characters": 432,
+      "read_characters": 432
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-PolynomialDetection-04.log",
+      "ok": true,
+      "expected_sha": "00f6ab659bab905cbbd43ff4c079a013be81d91f",
+      "read_sha": "00f6ab659bab905cbbd43ff4c079a013be81d91f",
+      "expected_characters": 579,
+      "read_characters": 579
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-PolynomialDetection-05.log",
+      "ok": true,
+      "expected_sha": "8f76cef59432e98467c31c57eeb5b7b9520d6f9c",
+      "read_sha": "8f76cef59432e98467c31c57eeb5b7b9520d6f9c",
+      "expected_characters": 432,
+      "read_characters": 432
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-QuadraticDetection-01.log",
+      "ok": true,
+      "expected_sha": "41a046da6de35f6c3b46d50fd0b43d65fb7fde7f",
+      "read_sha": "41a046da6de35f6c3b46d50fd0b43d65fb7fde7f",
+      "expected_characters": 607,
+      "read_characters": 607
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-QuadraticDetection-02.log",
+      "ok": true,
+      "expected_sha": "7a1ef888650e8fd1e304a79a5f2d264b63e6dc01",
+      "read_sha": "7a1ef888650e8fd1e304a79a5f2d264b63e6dc01",
+      "expected_characters": 430,
+      "read_characters": 430
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-QuadraticDetection-03.log",
+      "ok": true,
+      "expected_sha": "03b10311a5d89f0178f6536fe973d60bc2cf9234",
+      "read_sha": "03b10311a5d89f0178f6536fe973d60bc2cf9234",
+      "expected_characters": 430,
+      "read_characters": 430
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-SubmersiveOrdinary-01.log",
+      "ok": true,
+      "expected_sha": "b0a0ac667d8ffab19a1b374275aeb5f5d8864da7",
+      "read_sha": "b0a0ac667d8ffab19a1b374275aeb5f5d8864da7",
+      "expected_characters": 430,
+      "read_characters": 430
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/reuse-final/axioms-strict.log",
+      "ok": true,
+      "expected_sha": "110c9483007e5d6dfc0d1aec38f5cdcb4e520df9",
+      "read_sha": "110c9483007e5d6dfc0d1aec38f5cdcb4e520df9",
+      "expected_characters": 1475,
+      "read_characters": 1475
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/reuse-final/receipt.json",
+      "ok": true,
+      "expected_sha": "9f0ff44e051263b9fe3dbbb0dedc07f4a109c2b8",
+      "read_sha": "9f0ff44e051263b9fe3dbbb0dedc07f4a109c2b8",
+      "expected_characters": 2115,
+      "read_characters": 2115
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/schur-germ-build-01.log",
+      "ok": true,
+      "expected_sha": "200b705364531c1a9f192d9701f60e78992ea919",
+      "read_sha": "200b705364531c1a9f192d9701f60e78992ea919",
+      "expected_characters": 68,
+      "read_characters": 68
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/LowRankCone.lean",
+      "ok": true,
+      "expected_sha": "e5df52ce214e6db1c37a875b48e5daef185f2b9e",
+      "read_sha": "e5df52ce214e6db1c37a875b48e5daef185f2b9e",
+      "expected_characters": 3731,
+      "read_characters": 3731
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OrdinaryHost.lean",
+      "ok": true,
+      "expected_sha": "eb87bea520332062e5bddbf2bc0ff7b30fcff63b",
+      "read_sha": "eb87bea520332062e5bddbf2bc0ff7b30fcff63b",
+      "expected_characters": 4069,
+      "read_characters": 4069
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean",
+      "ok": true,
+      "expected_sha": "05dad170ffc503586fe8e01625077f0a1161db77",
+      "read_sha": "05dad170ffc503586fe8e01625077f0a1161db77",
+      "expected_characters": 3648,
+      "read_characters": 3648
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/PolynomialDetection.lean",
+      "ok": true,
+      "expected_sha": "c25d07ef3f9b20896c890fc70d3c895a66b02a41",
+      "read_sha": "c25d07ef3f9b20896c890fc70d3c895a66b02a41",
+      "expected_characters": 3626,
+      "read_characters": 3626
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean",
+      "ok": true,
+      "expected_sha": "85792952fffe8e111c926ad37e6bdc9ecb6c9c49",
+      "read_sha": "85792952fffe8e111c926ad37e6bdc9ecb6c9c49",
+      "expected_characters": 3171,
+      "read_characters": 3171
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/QuadraticDetection.lean",
+      "ok": true,
+      "expected_sha": "741cef5a29683a5e864aca0c4e3f1a258cbd9cc1",
+      "read_sha": "741cef5a29683a5e864aca0c4e3f1a258cbd9cc1",
+      "expected_characters": 1258,
+      "read_characters": 1258
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "ok": true,
+      "expected_sha": "225727fb1e7e497c0024a204166b74bd97392339",
+      "read_sha": "225727fb1e7e497c0024a204166b74bd97392339",
+      "expected_characters": 2601,
+      "read_characters": 2601
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RankClosure.lean",
+      "ok": true,
+      "expected_sha": "a743caecb1d2ac4016a1f7d5bddaf3c14a25beea",
+      "read_sha": "a743caecb1d2ac4016a1f7d5bddaf3c14a25beea",
+      "expected_characters": 4435,
+      "read_characters": 4435
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RankFactorization.lean",
+      "ok": true,
+      "expected_sha": "630509a2be50a6090836c2ec68d4b919f46ba83d",
+      "read_sha": "630509a2be50a6090836c2ec68d4b919f46ba83d",
+      "expected_characters": 1324,
+      "read_characters": 1324
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RankOpen.lean",
+      "ok": true,
+      "expected_sha": "867ccb124a3f63cbb2627f5ee26dfddf58b7d407",
+      "read_sha": "867ccb124a3f63cbb2627f5ee26dfddf58b7d407",
+      "expected_characters": 2444,
+      "read_characters": 2444
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean",
+      "ok": true,
+      "expected_sha": "090277fe9218ae2bd085558895521b3a80df3233",
+      "read_sha": "090277fe9218ae2bd085558895521b3a80df3233",
+      "expected_characters": 2122,
+      "read_characters": 2122
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SubmersiveOrdinary.lean",
+      "ok": true,
+      "expected_sha": "adb75c2ac6dc347f13ea45d89a496a848e9561c2",
+      "read_sha": "adb75c2ac6dc347f13ea45d89a496a848e9561c2",
+      "expected_characters": 3035,
+      "read_characters": 3035
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/build_packet.py",
+      "ok": true,
+      "expected_sha": "99e14ed088dfcadf49bfe5944aad57e6ff5efe88",
+      "read_sha": "99e14ed088dfcadf49bfe5944aad57e6ff5efe88",
+      "expected_characters": 3788,
+      "read_characters": 3788
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/verify_sources.py",
+      "ok": true,
+      "expected_sha": "5016e72d8e3a2de25567ea60d9a6d22e79b5b66c",
+      "read_sha": "5016e72d8e3a2de25567ea60d9a6d22e79b5b66c",
+      "expected_characters": 3757,
+      "read_characters": 3757
+    }
+  ],
+  "only_owned_path": true
+}

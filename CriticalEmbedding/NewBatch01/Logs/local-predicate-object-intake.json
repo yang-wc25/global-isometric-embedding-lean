@@ -1,0 +1,25 @@
+{
+  "source_sha256": "8746ba0ee4aba2dea8172b0f032a32c6dd33c6004a457122211f43a9f4edcd09",
+  "objects": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.olean",
+      "sha256": "2a403a96d211d930bd68c4258a274dd5a28bb60edd6768f39216ca91b9fe76bd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.olean.private",
+      "sha256": "2fb7521ddc7f7242eede5c178d7a1bbd90b3d50de9918724a78d466d776a8df1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.olean.server",
+      "sha256": "a5145f9b88cfcda2da59dbfd6607790757dc9ce87974575417943a73919e265b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.ir",
+      "sha256": "4c518e7eec4df15e26312fe60a6aac4a68aa0d360801eff8ffc22db951712826"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.ir.sig",
+      "sha256": "24c5ee1145c80240a4cb683d20f5efe20b0975a96da10158296c7aaf08cd45a1"
+    }
+  ]
+}

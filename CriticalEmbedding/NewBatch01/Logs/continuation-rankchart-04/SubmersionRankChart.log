@@ -1,0 +1,58 @@
+CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean:45:24: error: unsolved goals
+E : Type u_1
+F : Type u_2
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : FiniteDimensional ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+S : E → F
+T : E →L[ℝ] F
+h0 : S 0 = 0
+ha : AnalyticAt ℝ S 0
+hd : HasFDerivAt S T 0
+ht : Function.Surjective ⇑T
+A : E ≃L[ℝ] F × (Fin (finrank ℝ ↥(↑T).ker) → ℝ)
+φ : F × (Fin (finrank ℝ ↥(↑T).ker) → ℝ) → E
+ε : ℝ
+hε : 0 < ε
+hA : ∀ (x : E), (A x).1 = T x
+left✝¹ : φ 0 = 0
+left✝ : HasFDerivAt φ (↑A.symm) 0
+hφan : AnalyticOnNhd ℝ φ (Metric.ball 0 ε)
+hR : ∀ z ∈ Metric.ball 0 ε, (S (φ z), (A (φ z)).2) = z
+hL : ∀ᶠ (x : E) in 𝓝 0, φ (S x, (A x).2) = x
+Z : Type (max u_2 0) := F × (Fin (finrank ℝ ↥(↑T).ker) → ℝ)
+H : E → Z := fun x => (S x, (A x).2)
+B : Set Z := Metric.ball 0 ε
+W : Set E := interior {x | H x ∈ B ∧ φ (H x) = x} ∩ {x | AnalyticAt ℝ H x}
+V : Set Z := B ∩ φ ⁻¹' W
+P' : E →L[ℝ] Fin (finrank ℝ ↥(↑T).ker) → ℝ := ContinuousLinearMap.snd ℝ F (Fin (finrank ℝ ↥(↑T).ker) → ℝ) ∘SL ↑A
+hH : AnalyticAt ℝ H 0
+⊢ (0, 0) = 0
+CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean:51:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompleteSpace Z
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean:61:33: error: Type mismatch
+  hx
+has type
+  Membership.mem.{u_1, u_1} W x
+but is expected to have type
+  Membership.mem.{u_2, u_2} (φ ⁻¹' W) (H (φ (H x)))
+CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean:121:4: error: Unused tactic linter: `change (predicateInverse e S he p seed ⟨e x.val, _⟩).val = x.val` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean:174:17: error: Application type mismatch: The argument
+  hg
+has type
+  AnalyticAt.{0, u_4, max u_2 u_3} ℝ (fun y => ↑(g y)) a
+but is expected to have type
+  AnalyticAt.{0, max u_2 u_3, max u_2 u_3} ℝ Subtype.val (g a)
+in the application
+  AnalyticAt.comp hi hg
+CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean:174:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup { z // p z.1 }
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean:175:2: error: No goals to be solved

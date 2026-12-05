@@ -1,0 +1,21 @@
+{
+  "all_verified": true,
+  "query_log_sha256": "7aa1c07a32108a13f873c3703e62ea158a34bc808d891389e92565d07cea88c7",
+  "axioms": {
+    "original_corank_two_iff_schur_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_square_pencil_ordinary_hosts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_square_pencil_host_jet_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

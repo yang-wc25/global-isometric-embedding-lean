@@ -1,0 +1,16 @@
+sha256 eb409b571777d0f5ea658fa1bc44d51672d06a44affb51735af41524f060bf2e
+/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.olean CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean
+start_utc 2026-12-05T17:18:53.349468+00:00
+CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean:72:43: error: Type mismatch: After simplification, term
+  hk
+ has type
+  finrank ℝ ↥(↑(L (e (1, x)))).ker = 2
+but is expected to have type
+  finrank ℝ ↥(↑(B + D x)).ker = 2
+CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean:74:17: error: Type mismatch: After simplification, term
+  hpr
+ has type
+  finrank ℝ ↥(↑(B + D p)).ker = 2
+but is expected to have type
+  finrank ℝ ↥(↑(L (e (1, p)))).ker = 2
+end_utc 2026-12-05T17:18:58.203828+00:00 elapsed_seconds 4.855 exit 1

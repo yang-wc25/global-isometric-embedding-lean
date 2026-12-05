@@ -1,0 +1,185 @@
+sha256 d09ce4e87ee0d96a743320304fb5cbcd41a9deceb94d18443db6ce0fe9af6416 command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "VerifyActualPencil.lean"] cwd /workspace/scratch/bba1b095a077/proof_notes
+start_utc 2026-12-05T17:49:47.712834+00:00
+@analyticAt_rankQSchur : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S]
+  [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W] (B C : S →L[ℝ] W),
+  (GlobalEmbedding.Upgrade.rankQBlockA B C).IsInvertible → AnalyticAt ℝ (GlobalEmbedding.Upgrade.rankQSchur B) C
+'CriticalEmbedding.NewBatch01.analyticAt_rankQSchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+@schurOperatorCoordinates : {S : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup S] →
+      [inst_1 : NormedSpace ℝ S] →
+        [FiniteDimensional ℝ S] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℝ W] →
+              [FiniteDimensional ℝ W] →
+                {r : ℕ} →
+                  (B : S →L[ℝ] W) →
+                    Module.Basis (Fin r) ℝ ↥(↑B).ker →
+                      Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ →
+                        (↥(↑B).ker →L[ℝ] ↥(↑B).rangeᗮ) ≃L[ℝ] Matrix (Fin r) (Fin r) ℝ
+'CriticalEmbedding.NewBatch01.schurOperatorCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rank_schurOperatorCoordinates : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [inst_5 : FiniteDimensional ℝ W] {r : ℕ} (B : S →L[ℝ] W)
+  (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ) (M : ↥(↑B).ker →L[ℝ] ↥(↑B).rangeᗮ),
+  ((schurOperatorCoordinates B b c) M).rank = Module.finrank ℝ ↥(↑M).range
+'CriticalEmbedding.NewBatch01.rank_schurOperatorCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@actual_pencil_rank_eq_add_schur_matrix_rank : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [inst_5 : FiniteDimensional ℝ W] {r : ℕ} (B C : S →L[ℝ] W)
+  (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ),
+  (GlobalEmbedding.Upgrade.rankQBlockA B C).IsInvertible →
+    Module.finrank ℝ ↥(↑C).range =
+      Module.finrank ℝ ↥(↑B).range + ((schurOperatorCoordinates B b c) (GlobalEmbedding.Upgrade.rankQSchur B C)).rank
+'CriticalEmbedding.NewBatch01.actual_pencil_rank_eq_add_schur_matrix_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@actual_pencil_schur_data : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S]
+  [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W]
+  [inst_5 : FiniteDimensional ℝ W] {r : ℕ} {P : Type u_3} [inst_6 : NormedAddCommGroup P] [inst_7 : NormedSpace ℝ P]
+  (B : S →L[ℝ] W) (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ)
+  (D : P →L[ℝ] S →L[ℝ] W),
+  have e := schurOperatorCoordinates B b c;
+  have K := fun x => e (GlobalEmbedding.Upgrade.rankQSchur B (B + D x));
+  K 0 = 0 ∧ AnalyticAt ℝ K 0 ∧ HasFDerivAt K (↑e ∘SL GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) 0
+'CriticalEmbedding.NewBatch01.actual_pencil_schur_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinary_test_of_transverse_operator_pencil : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {r : ℕ} {P : Type u_3} [inst_6 : NormedAddCommGroup P]
+  [inst_7 : NormedSpace ℝ P] [FiniteDimensional ℝ P],
+  4 ≤ r →
+    ∀ (B : S →L[ℝ] W) (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ)
+      (D : P →L[ℝ] S →L[ℝ] W),
+      Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+        ∃ U,
+          IsOpen U ∧
+            0 ∈ U ∧
+              ∀ (O : Set P),
+                IsOpen O →
+                  (∃ x ∈ O ∩ U, Module.finrank ℝ ↥(↑(B + D x)).range = Module.finrank ℝ ↥(↑B).range + (r - 2)) →
+                    ∀ (Q : QuadraticForm ℝ (ℝ × P)),
+                      Q ≠ 0 →
+                        ∃ x ∈ O ∩ U,
+                          Module.finrank ℝ ↥(↑(B + D x)).range = Module.finrank ℝ ↥(↑B).range + (r - 2) ∧ Q (1, x) ≠ 0
+'CriticalEmbedding.NewBatch01.ordinary_test_of_transverse_operator_pencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ordinary_test_of_square_pencil : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {r : ℕ} {P : Type u_3} [inst_6 : NormedAddCommGroup P]
+  [inst_7 : NormedSpace ℝ P] [FiniteDimensional ℝ P],
+  4 ≤ r →
+    ∀ (B : S →L[ℝ] W),
+      Module.finrank ℝ S = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑B).ker = r →
+          ∀ (D : P →L[ℝ] S →L[ℝ] W),
+            Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    ∀ (O : Set P),
+                      IsOpen O →
+                        (∃ x ∈ O ∩ U, Module.finrank ℝ ↥(↑(B + D x)).ker = 2) →
+                          ∀ (Q : QuadraticForm ℝ (ℝ × P)),
+                            Q ≠ 0 → ∃ x ∈ O ∩ U, Module.finrank ℝ ↥(↑(B + D x)).ker = 2 ∧ Q (1, x) ≠ 0
+'CriticalEmbedding.NewBatch01.ordinary_test_of_square_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+@surjective_affine_tangent_of_radial_zero : ∀ {X : Type u_1} {P : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup P] [inst_3 : NormedSpace ℝ P] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] (e : (ℝ × P) ≃L[ℝ] X) (T : X →L[ℝ] Y),
+  Function.Surjective ⇑T → T (e (1, 0)) = 0 → Function.Surjective fun p => T (e (0, p))
+'CriticalEmbedding.NewBatch01.surjective_affine_tangent_of_radial_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ordinary_test_of_homogeneous_square_pencil : ∀ {X : Type u_1} {P : Type u_2} {S : Type u_3} {W : Type u_4}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup P] [inst_3 : NormedSpace ℝ P]
+  [FiniteDimensional ℝ P] [inst_5 : NormedAddCommGroup S] [inst_6 : NormedSpace ℝ S] [inst_7 : FiniteDimensional ℝ S]
+  [inst_8 : NormedAddCommGroup W] [inst_9 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {r : ℕ},
+  4 ≤ r →
+    ∀ (L : X →L[ℝ] S →L[ℝ] W) (e : (ℝ × P) ≃L[ℝ] X),
+      Module.finrank ℝ S = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑(L (e (1, 0)))).ker = r →
+          Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock (L (e (1, 0))) ∘SL L) →
+            ∃ U,
+              IsOpen U ∧
+                0 ∈ U ∧
+                  ∀ (O : Set P),
+                    IsOpen O →
+                      (∃ p ∈ O ∩ U, Module.finrank ℝ ↥(↑(L (e (1, p)))).ker = 2) →
+                        ∀ (Q : QuadraticForm ℝ X),
+                          Q ≠ 0 → ∃ p ∈ O ∩ U, Module.finrank ℝ ↥(↑(L (e (1, p)))).ker = 2 ∧ Q (e (1, p)) ≠ 0
+'CriticalEmbedding.NewBatch01.ordinary_test_of_homogeneous_square_pencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@mixedStressAngularPencil : {V : Type u_1} →
+  {S : Type u_2} →
+    {W : Type u_3} →
+      [inst : NormedAddCommGroup V] →
+        [inst_1 : NormedSpace ℝ V] →
+          [FiniteDimensional ℝ V] →
+            [inst_3 : NormedAddCommGroup S] →
+              [inst_4 : InnerProductSpace ℝ S] →
+                [FiniteDimensional ℝ S] →
+                  [inst_6 : NormedAddCommGroup W] →
+                    [inst_7 : InnerProductSpace ℝ W] →
+                      (S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) →
+                        (C : S →L[ℝ] W) → StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] StrongDual ℝ ↥(↑C).ker
+'CriticalEmbedding.NewBatch01.mixedStressAngularPencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixedStressAngularPencil_apply : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup S]
+  [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S] [inst_6 : NormedAddCommGroup W]
+  [inst_7 : InnerProductSpace ℝ W] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W)
+  (ξ : StrongDual ℝ V), (mixedStressAngularPencil j C) ξ = CriticalEmbedding.Phase1.mixedStressPencil j C ξ
+'CriticalEmbedding.NewBatch01.mixedStressAngularPencil_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixedStressRieszPencil : {V : Type u_1} →
+  {S : Type u_2} →
+    {W : Type u_3} →
+      [inst : NormedAddCommGroup V] →
+        [inst_1 : NormedSpace ℝ V] →
+          [FiniteDimensional ℝ V] →
+            [inst_3 : NormedAddCommGroup S] →
+              [inst_4 : InnerProductSpace ℝ S] →
+                [FiniteDimensional ℝ S] →
+                  [inst_6 : NormedAddCommGroup W] →
+                    [inst_7 : InnerProductSpace ℝ W] →
+                      (S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) →
+                        (C : S →L[ℝ] W) → StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] ↥(↑C).ker
+'CriticalEmbedding.NewBatch01.mixedStressRieszPencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixedStressRieszPencil_ker : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup S]
+  [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S] [inst_6 : NormedAddCommGroup W]
+  [inst_7 : InnerProductSpace ℝ W] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W)
+  (ξ : StrongDual ℝ V),
+  (↑((mixedStressRieszPencil j C) ξ)).ker = (↑(CriticalEmbedding.Phase1.mixedStressPencil j C ξ)).ker
+'CriticalEmbedding.NewBatch01.mixedStressRieszPencil_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinary_test_of_physical_mixed_stress_pencil : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] {P : Type u_4} [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] [FiniteDimensional ℝ P] {r : ℕ},
+  4 ≤ r →
+    ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W),
+      Function.Surjective ⇑C →
+        Module.finrank ℝ S = Module.finrank ℝ W + Module.finrank ℝ V →
+          ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V),
+            Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, 0)))).ker = r →
+              Function.Surjective
+                  ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock ((mixedStressRieszPencil j C) (e (1, 0))) ∘SL
+                      mixedStressRieszPencil j C) →
+                ∃ U,
+                  IsOpen U ∧
+                    0 ∈ U ∧
+                      ∀ (O : Set P),
+                        IsOpen O →
+                          (∃ p ∈ O ∩ U,
+                              Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, p)))).ker =
+                                2) →
+                            ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                              Q ≠ 0 →
+                                ∃ p ∈ O ∩ U,
+                                  Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, p)))).ker =
+                                      2 ∧
+                                    Q (e (1, p)) ≠ 0
+'CriticalEmbedding.NewBatch01.ordinary_test_of_physical_mixed_stress_pencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+end_utc 2026-12-05T17:49:49.933537+00:00 elapsed_seconds 2.221 exit 0

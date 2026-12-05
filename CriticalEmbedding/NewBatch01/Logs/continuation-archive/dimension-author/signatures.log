@@ -1,0 +1,25 @@
+@ordinary_host_dimension_add_four : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {r : ℕ},
+  2 ≤ r →
+    ∀ (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      Function.Surjective ⇑T →
+        Module.finrank ℝ
+              (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) +
+            4 =
+          Module.finrank ℝ E
+'CriticalEmbedding.NewBatch01.ordinary_host_dimension_add_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ordinary_host_dimension_add_five : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {X : Type u_2} [inst_3 : NormedAddCommGroup X] [inst_4 : NormedSpace ℝ X] {r : ℕ},
+  2 ≤ r →
+    ∀ (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      Function.Surjective ⇑T →
+        ∀ (e : (ℝ × E) ≃L[ℝ] X),
+          Module.finrank ℝ
+                (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) +
+              5 =
+            Module.finrank ℝ X
+'CriticalEmbedding.NewBatch01.ordinary_host_dimension_add_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

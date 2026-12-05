@@ -1,0 +1,138 @@
+{
+  "created_utc": "2026-12-05T17:17:17.285069+00:00",
+  "output_root": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans",
+  "entries": [
+    {
+      "source": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean",
+      "sha256": "ab044800a0239c8baf6783e643d0bf2d977fb3f5002e7a9c862c61cb57ab5a90",
+      "bytes": 3850,
+      "git_blob": "8c41be7da9f1f6c160e61022cbc6dbd2200aed16",
+      "objects": {
+        "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean": {
+          "sha256": "cf2e4ebc1a0073dd3f48ef84f46dbd3311d1812ee75028b6c4d6d46ae1865e1d",
+          "bytes": 27744,
+          "git_blob": "2affaeb41b9e2c8a9b2fa8a2ad2e7525522c03cd"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean.private": {
+          "sha256": "93b84dea01a1ff589efd775924d3f0d4d0e8f6a9e82b7db9d08545238e275370",
+          "bytes": 124096,
+          "git_blob": "e6f6db382eb937e6ec7228a93d61d8bdb5a19517"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean.server": {
+          "sha256": "8aaa58b31d36d78a5dfb3c0819968808fd6c081fa392b394817517b065d6ec50",
+          "bytes": 2096,
+          "git_blob": "4e98b68a41a605466d220df7adda64c7a7145b87"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.ir": {
+          "sha256": "8e1861a188913e83b42723c7f1b76f2c4c8672a0bb6c37bc794531c688eff11d",
+          "bytes": 1816,
+          "git_blob": "b81f39e46fcce87b84e62b4f0b9a5446f0cdacad"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.ir.sig": {
+          "sha256": "ca2c1b8634a60d192ad0eecb58ff4e3a5e5e9ccae7fca25aeee5a5dfd7639375",
+          "bytes": 176,
+          "git_blob": "a13ea5a9bd3bef23fc67943d9347c177a63f9517"
+        }
+      }
+    },
+    {
+      "source": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean",
+      "sha256": "f038d5964d17695ed6915a1675882310bed005835c37404c4ead373abf4827d2",
+      "bytes": 6379,
+      "git_blob": "a96c618885316203c51db6f362157b9627b314db",
+      "objects": {
+        "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean": {
+          "sha256": "f985097b4bd0370e6b8f08901be837d464a401f1209b3ea621e8d9560ecd75c9",
+          "bytes": 62496,
+          "git_blob": "06955c0e1b4db9e1402d9f1cf09d413858aa8623"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean.private": {
+          "sha256": "07511578cfaa84e43281789529b8c07dc517fd89c099640b2b25b71098de5bd4",
+          "bytes": 237264,
+          "git_blob": "9a6730d0cbb16c26e98118738615a4ec44384fc5"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean.server": {
+          "sha256": "6ccfdd1065125ab0aa3e58ccafd15491c1b51ee9ec04ed36e12746bef5e9362e",
+          "bytes": 5672,
+          "git_blob": "a2a8862147bbf5f316c93e07415f85bb84e5b436"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.ir": {
+          "sha256": "60023f8d3b28173547b2e8b5dd2edb28448be3b08ac85bae76169f60c31e08cd",
+          "bytes": 2424,
+          "git_blob": "b537747e6addb626ada486478267cce441a5909b"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.ir.sig": {
+          "sha256": "4ec0baa49f3905b6dd88005e949777f813e0eeb4c9fb2cfb507ad1b377a20eca",
+          "bytes": 176,
+          "git_blob": "a00fa0773dbf766acd3e2372bff5b77d073c2775"
+        }
+      }
+    },
+    {
+      "source": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean",
+      "sha256": "0138c5da45c75a214ef6f51d9731736b0b43031ea9f158d2e17b33be62f44f0d",
+      "bytes": 2263,
+      "git_blob": "35d056f0de41208c2c33aa07207121bb59d48330",
+      "objects": {
+        "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean": {
+          "sha256": "12ac8e2af5b3bfba2fe8b976264dd9b14950460659c03757273058aa318d64a7",
+          "bytes": 12552,
+          "git_blob": "803a43edf80394f9a0ca9f1bf0e6555023352a19"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean.private": {
+          "sha256": "93e24285baf8f62b82b96648a4a10651c1426ff871083c58503c001364a54077",
+          "bytes": 90168,
+          "git_blob": "cd3e7edfcd1a3d569050651c13a7fab971e2a2b4"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean.server": {
+          "sha256": "66f256bfe9f6088291fb4342a4178e8c49292fdf31e6347707111a6b8ddc92b6",
+          "bytes": 2168,
+          "git_blob": "ece878f13dfc178daedba2e791a76c5ec949c515"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.ir": {
+          "sha256": "e8e123501ddd2e45cf8cb2a2218c2d663391aba0b4c04a6a0a23816968415e55",
+          "bytes": 1904,
+          "git_blob": "d8ed1df3f82138b4d7cc8050ff39314701c18a3b"
+        },
+        "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.ir.sig": {
+          "sha256": "84303eb32791001098a1b8b02a0c975af91de9bc120b355cf744880627ff531f",
+          "bytes": 176,
+          "git_blob": "28493ae930c8212d875b4689693bd950c63c7dc3"
+        }
+      }
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean",
+      "sha256": "3d89cd8aaddc49d6dd8966473fe86aa55b3d6fd56a006dfbef6f0c046d497186",
+      "bytes": 12273,
+      "git_blob": "557f99a8a59ce60cbc20886462ee7bc061f3bd97",
+      "objects": {
+        "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean": {
+          "sha256": "08d91cebeff222df24d880a2892fb4f0bc7ad366c753582bb884004b08dcb304",
+          "bytes": 186096,
+          "git_blob": "e8076a1b42f4a1e058561538872b7796c459cdd8"
+        },
+        "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean.private": {
+          "sha256": "245d7accfe1cb969c60ab72ad8112dce4121130cc15981a32a7a24f744325567",
+          "bytes": 368144,
+          "git_blob": "f91403f30a19377883f0391eb74c48a16933cf47"
+        },
+        "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean.server": {
+          "sha256": "8355b509c4c0963053e60281ea16bad6e102dfa9d022cc3cac838b46468aaab7",
+          "bytes": 8320,
+          "git_blob": "b7a0e4d26a00772d77fe5b08ea04b959c570634a"
+        },
+        "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.ir": {
+          "sha256": "b0d0b6a0347230a810193835c48b171fba1b60d2da44b1520f8883f45dd9875a",
+          "bytes": 3264,
+          "git_blob": "e6f4f9f3243c91e2b189fe3329aa0486ef02cd4a"
+        },
+        "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.ir.sig": {
+          "sha256": "d91cbbddcc307bc4dcfb9a5f713d1ea88becb3679c1863cdd53862710af1c620",
+          "bytes": 176,
+          "git_blob": "41e33aeac340e41fc114cfc8ed28e30842ed3ed1"
+        }
+      }
+    }
+  ]
+}

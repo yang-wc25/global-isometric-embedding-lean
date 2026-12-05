@@ -1,0 +1,27 @@
+CriticalEmbedding/Coefficients/Continuation/RectangularPivot
+'CriticalEmbedding.Coefficients.Continuation.reconstructRectangularAtPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.rectangularRankIffSchurZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal
+CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:122:8: error: This simp argument is unused:
+  Module.finrank_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Coefficients.Continuation.isOpen_rectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.contDiffOn_rectangularNormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.fderiv_rectangularNormal_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.rectangularNormalChartSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

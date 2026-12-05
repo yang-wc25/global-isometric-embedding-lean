@@ -1,0 +1,70 @@
+{
+  "entries": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-independent/Audit.lean",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/integrated-schur-_dl51yj3/Audit.lean",
+      "sha256": "6185b267c3fef8208f61858708eb43d50552a81c0c4eecf6183793314d1f2ae2",
+      "bytes": 1179
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-independent/Audit.log",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/integrated-schur-_dl51yj3/Audit.log",
+      "sha256": "2d822ebe97613cff2c66989765821fb0c0507ae41986309a35568fea988495aa",
+      "bytes": 11172
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-independent/PhysicalPencil.log",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/integrated-schur-_dl51yj3/PhysicalPencil.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-independent/ProjectivePencil.log",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/integrated-schur-_dl51yj3/ProjectivePencil.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-independent/receipt.json",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/integrated-schur-_dl51yj3/receipt.json",
+      "sha256": "11f998c921be1db6a7911a98e7b4110878d7b62f50428dd890965e9b014a1321",
+      "bytes": 3782
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/independent-metadata/continuation-query-inventory.json",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/continuation-query-inventory.json",
+      "sha256": "26f2a94f1e618ede2cf47e00f6f9978416f1dc26e6fadf6a7474d1a0ccae7f8a",
+      "bytes": 5836
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-producer/VerifyActualPencil.lean",
+      "original_path": "/workspace/scratch/bba1b095a077/proof_notes/VerifyActualPencil.lean",
+      "sha256": "d09ce4e87ee0d96a743320304fb5cbcd41a9deceb94d18443db6ce0fe9af6416",
+      "bytes": 1321
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/proof-attempts/physical-proof-01.log",
+      "original_path": "/workspace/scratch/bba1b095a077/proof_notes/physical-proof-01.log",
+      "sha256": "f22ba1083dcf8d3be66ab87d7e7f6935926d3c4d3bcf080d971cb85711ab2e49",
+      "bytes": 1021
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-producer/physical-proof-02.log",
+      "original_path": "/workspace/scratch/bba1b095a077/proof_notes/physical-proof-02.log",
+      "sha256": "af49b7d48a60cc289d2d9389604e968a87d4f3ee55ef11c01b9425615661f1ca",
+      "bytes": 531
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-producer/physical-strict-batch-02.log",
+      "original_path": "/workspace/scratch/bba1b095a077/proof_notes/physical-strict-batch-02.log",
+      "sha256": "72ec63891884f4a928d00e0f79112431b6f5a41f7b745f64a02fc3ee8143bd66",
+      "bytes": 65
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/main-sync/85d84da3-receipt.json",
+      "original_path": "/workspace/scratch/bba1b095a077/intake/main-sync-85d84da3-receipt.json",
+      "sha256": "33ae6b3830b3f9bfd41f051400fccf6cc13468ac6713b1d8dc2f6531e2593ba4",
+      "bytes": 217553
+    }
+  ]
+}

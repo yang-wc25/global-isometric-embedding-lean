@@ -1,0 +1,61 @@
+{
+  "globalEmbedding_manifest_revision": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "status": "compiled artifact intake associated to live source; final consumers still require their own checks",
+  "entries": [
+    {
+      "source": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchurRank.lean",
+      "source_sha256": "91cbbaf38e596082564a1db760216c5643d4c1e98eeac21ecf3ae9c8a6648778",
+      "objects": [
+        {
+          "path": "Upgrade/RankQSchurRank.olean",
+          "sha256": "c44618d9e809f380a59073b74c8efa330f912eb6cde21efcc28302a80da7a31f",
+          "bytes": 566672
+        }
+      ]
+    },
+    {
+      "source": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQLegalSchurDerivative.lean",
+      "source_sha256": "457baa6f55afd4b30afd94f4c44231c112bb59a029ed72492fc1e3d6d122f28e",
+      "objects": [
+        {
+          "path": "Upgrade/RankQLegalSchurDerivative.olean",
+          "sha256": "5c1b33124f59ab879a64b623bd1b41f9f353c13b3eea93dae065397a373de8a6",
+          "bytes": 344176
+        }
+      ]
+    },
+    {
+      "source": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchur.lean",
+      "source_sha256": "2966b612b433a02235d9e8840775fd5c4f33d4ef1d917d83cf5bdf1aa062e08a",
+      "objects": [
+        {
+          "path": "Upgrade/RankQSchur.olean",
+          "sha256": "b661ec9ddfb366331cbdae76ab215d133d0c546b5bdf96d77b93093f01f58f8c",
+          "bytes": 298536
+        }
+      ]
+    },
+    {
+      "source": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchurDifferential.lean",
+      "source_sha256": "6c1343f72abb59cca303defe10ad4bbe699c963b478f296d5c2e32f6f03e744f",
+      "objects": [
+        {
+          "path": "Upgrade/RankQSchurDifferential.olean",
+          "sha256": "8ecab98ef31f2fe0e0a4fa6413b5b0e6ab757eae73a9c09e2a6dab1f0a422552",
+          "bytes": 465712
+        }
+      ]
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean",
+      "source_sha256": "9c2f94530130df1352f5f3dcc4b669bb14b2c38e7070d614e162f6df7bb74f35",
+      "objects": [
+        {
+          "path": "CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.olean",
+          "sha256": "3a3b15d83dca6c82e0256fdfb23ec6d5c9cbbdab917cdbf24077528d31692ccd",
+          "bytes": 1210864
+        }
+      ]
+    }
+  ]
+}

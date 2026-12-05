@@ -1,0 +1,4 @@
+sha256 6c1eced454d30f4ab53637d067ddbfba649f328dabd7eab692281860408c373c
+/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.olean CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean
+start_utc 2026-12-05T17:28:03.327210+00:00
+end_utc 2026-12-05T17:28:08.340318+00:00 elapsed_seconds 5.015 exit 0

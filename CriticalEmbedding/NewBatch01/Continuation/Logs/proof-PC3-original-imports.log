@@ -1,0 +1,57 @@
+modules 22 missing direct mathlib outputs []
+reused GlobalEmbedding.Paper.FrameGramInvertible /workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameGramInvertible.olean 77ddb4dd7730aa18d1b0209048aba3b3f48eb5e84272f429d215c62b9eafb724
+reused GlobalEmbedding.Paper.NormalProjectionGramFormula /workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionGramFormula.olean 4f61d32f3224b3a55af9ea35d3a887d9a1888248407db43b455948df2e27b50d
+reused GlobalEmbedding.Paper.SmoothFrameNormalProjection /workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean ad8590aca16e689c2a61b536115afaf221aee1221bdfcbee5b8140ea9cf73393
+GlobalEmbedding.Paper.SupportedRadicalClosedIncidence 057ed5ab453f5a0343cdec763193ec477ba73b26d10e5434037c820dbec17cb6
+flock /workspace/shared/critical-lean-build.lock /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.olean GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean
+exit 0
+GlobalEmbedding.Paper.SupportedRankKernelComplementInverse 5081048d92be5dfa6ce4df0ee25c67908850dcf349195507be9ece5b94890ccf
+flock /workspace/shared/critical-lean-build.lock /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.olean GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean
+'GlobalEmbedding.Paper.supportedRankKernelComplementMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelComplementMap_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.supportedRank_adjoint_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRank_adjoint_mem_kernelComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_symm_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_symm_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+GlobalEmbedding.Paper.SupportedKernelRadicalClosed 20d51adb66c3df3c01d21c743c3380c7ac122647c525428dd3a123b1a47b8ec5
+flock /workspace/shared/critical-lean-build.lock /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.olean GlobalEmbedding/Paper/SupportedKernelRadicalClosed.lean
+exit 0
+CriticalEmbedding.Foundations.Phase1.ProjectionInterfaces b02676b89d7c76456a69b4f2712efc35b5a2a374090b8309c2b461d645456956
+flock /workspace/shared/critical-lean-build.lock /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.olean CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.lean
+exit 0
+CriticalEmbedding.Foundations.Phase1.ProjectionDerivative a2f79b96a4b522f824d1c2a80f18a3810b9ce09a8cce5677eb366ab1b1fa0856
+flock /workspace/shared/critical-lean-build.lock /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.olean CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean
+CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean:53:35: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean:109:43: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+exit 0
+reused GlobalEmbedding.Paper.BilinearContraction /workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/BilinearContraction.olean 0ad1780077cbab25f81cd30b6f227b3d9e485d1cbee9627336615424ae23f76e
+reused GlobalEmbedding.Paper.TensorContraction /workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContraction.olean 37f3ab070234332b6f13a70cf483f0a0b8b2c006ea1b317646310eca3e3b488e
+reused GlobalEmbedding.Paper.TensorContractionRelations /workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContractionRelations.olean d4ec47fd0af5b861b69dcb0cbeaa9f65931ad1674351dce4f400a116b2916440
+reused GlobalEmbedding.Paper.QuotientContraction /workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/QuotientContraction.olean 93dab52230bffd9a0294e49ad9df8bf8b6f1fe99c4f0726e2439548b39adced3
+GlobalEmbedding.Paper.ContractionCovectorFamily 8540d9da90be77d5b18b480ff5abbb4d0cd1aeb08245a3d8e10aef5b26cc3d45
+flock /workspace/shared/critical-lean-build.lock /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/GlobalEmbedding/Paper/ContractionCovectorFamily.olean GlobalEmbedding/Paper/ContractionCovectorFamily.lean

@@ -1,0 +1,9 @@
+sha256 afed4789e6cfe8315d7b8e504fc80ad5b2054f270b7476f9993e760fda6d5107
+/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.olean CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean
+CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean:86:4: error: Type mismatch
+  AnalyticAt.comp_of_eq (ContinuousLinearMap.analyticAt ?m.457 (rankQSchur B (B + D 0))) hs rfl
+has type
+  AnalyticAt ℝ (⇑?m.457 ∘ fun x => rankQSchur B (B + D x)) 0
+but is expected to have type
+  AnalyticAt ℝ (fun x => e (rankQSchur B (B + D x))) 0
+exit 1

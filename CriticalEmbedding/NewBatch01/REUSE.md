@@ -14,3 +14,28 @@ The existing root REUSE.md, full source tree, previous ten-window claim history 
 | New batch B07 | Its general nonzero-analytic-germ and compact finite-menu producers are reused by later jet adapters. Duplicate B01 exploratory proofs are excluded. Exact published revisions must be verified before releasing that dependent packet. |
 
 The first isolated packet directly needs only the pinned Mathlib interfaces. The unchanged lakefile and manifest still include the old export for the surrounding project. Restored generated dependency caches use the same revisions; cache restoration is distinct from proof compilation.
+
+## Continuation imports
+
+The second packet directly imports B07's published `AngularWitness` and
+`CompactWitnessCover` from `bc6d492ec9c5960e8c165b3aa7f051f61dc71361`.
+Their complete published bytes matched the actual rebuilt inputs, with Git
+blobs `6e2068b8693af34f9d935a97a5e7a6b2842ed5f2` and
+`cb4d338386e54b3d09e6ef31c8a1b23e1fbc196d`. The B01 adapters supply the
+genuine quadratic coefficient sphere and original host readings; the general
+analytic witness and compact cover proofs remain B07's results.
+
+The actual operator-Schur bridge imports the pinned old export's
+`RankQSchurRank`, `RankQSchurDifferential` and `RankQLegalSchurDerivative`
+interfaces. The mixed-stress consumer imports the original project's real
+`mixedStressPencil` and its physical contraction chain. The independently
+checked manifest in `Continuation/Logs/proof-PC123-closure.json` records 29
+source hashes and 41 compiled artifacts. The rank atlas directly reuses the
+original rectangular pivot, normal and rank proofs, including independent
+row and column minor selection. No competing Schur implementation or new
+package copy was introduced.
+
+All dependencies retain the existing Lake pins. The local source closure and
+canonical Lake results appear in the continuation receipts. Reusing a
+compiled artifact is recorded separately from a fresh strict compilation;
+the final aggregate queries use the canonical Lake build.

@@ -1,0 +1,638 @@
+@compact_linear_analytic_directional_floor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] [CompleteSpace F] (g : E → F)
+  {K : Set ((F →L[ℝ] ℝ) × E)},
+  IsCompact K →
+    (∀ z ∈ K, AnalyticAt ℝ g z.2) →
+      (∀ z ∈ K, ¬⇑z.1 ∘ g =ᶠ[nhds z.2] 0) →
+        ∃ s N c, 0 < c ∧ ∀ z ∈ K, ∃ j ∈ s, j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (⇑z.1 ∘ g) z.2) fun x => j.2|
+'CriticalEmbedding.NewBatch01.compact_linear_analytic_directional_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@compact_host_quadratic_directional_floor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : ℕ} (σ : E → Fin m → ℝ) {K : Set (((Fin m × Fin m → ℝ) →L[ℝ] ℝ) × E)},
+  IsCompact K →
+    (∀ z ∈ K, AnalyticAt ℝ σ z.2) →
+      (∀ z ∈ K, ¬(fun y => z.1 fun ij => σ y ij.1 * σ y ij.2) =ᶠ[nhds z.2] 0) →
+        ∃ s N c,
+          0 < c ∧
+            ∀ z ∈ K,
+              ∃ j ∈ s,
+                j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (fun y => z.1 fun ij => σ y ij.1 * σ y ij.2) z.2) fun x => j.2|
+'CriticalEmbedding.NewBatch01.compact_host_quadratic_directional_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@quadraticCoefficientFunctional : {m : ℕ} → QuadraticForm ℝ (Fin m → ℝ) → (Fin m × Fin m → ℝ) →L[ℝ] ℝ
+'CriticalEmbedding.NewBatch01.quadraticCoefficientFunctional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@quadraticCoefficientFunctional_apply_outer : ∀ {m : ℕ} (Q : QuadraticForm ℝ (Fin m → ℝ)) (v : Fin m → ℝ),
+  ((quadraticCoefficientFunctional Q) fun ij => v ij.1 * v ij.2) = Q v
+'CriticalEmbedding.NewBatch01.quadraticCoefficientFunctional_apply_outer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+quadraticCoefficientFunctional_injective : ∀ (m : ℕ), Function.Injective quadraticCoefficientFunctional
+'CriticalEmbedding.NewBatch01.quadraticCoefficientFunctional_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@continuous_quadraticCoefficientFunctional : ∀ {m : ℕ} {P : Type u_1} [inst : TopologicalSpace P]
+  (Q : P → QuadraticForm ℝ (Fin m → ℝ)),
+  (∀ (i j : Fin m), Continuous fun p => (Q p).toMatrix' i j) → Continuous fun p => quadraticCoefficientFunctional (Q p)
+'CriticalEmbedding.NewBatch01.continuous_quadraticCoefficientFunctional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@compact_homogeneous_quadratic_jet_floor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : ℕ} {P : Type u_2} [inst_2 : TopologicalSpace P] (Q : P → QuadraticForm ℝ (Fin m → ℝ)) (σ : E → Fin m → ℝ)
+  {K : Set (P × E)},
+  IsCompact K →
+    (∀ (i j : Fin m), Continuous fun p => (Q p).toMatrix' i j) →
+      (∀ z ∈ K, AnalyticAt ℝ σ z.2) →
+        (∀ z ∈ K, ¬(fun x => (Q z.1) (σ x)) =ᶠ[nhds z.2] 0) →
+          ∃ s N c,
+            0 < c ∧ ∀ z ∈ K, ∃ j ∈ s, j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (fun x => (Q z.1) (σ x)) z.2) fun x => j.2|
+'CriticalEmbedding.NewBatch01.compact_homogeneous_quadratic_jet_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+quadraticCoefficientLinearMap : (m : ℕ) → QuadraticForm ℝ (Fin m → ℝ) →ₗ[ℝ] (Fin m × Fin m → ℝ) →L[ℝ] ℝ
+'CriticalEmbedding.NewBatch01.quadraticCoefficientLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+quadraticCoefficientSphere : (m : ℕ) → Set ((Fin m × Fin m → ℝ) →L[ℝ] ℝ)
+'CriticalEmbedding.NewBatch01.quadraticCoefficientSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+isCompact_quadraticCoefficientSphere : ∀ (m : ℕ), IsCompact (quadraticCoefficientSphere m)
+'CriticalEmbedding.NewBatch01.isCompact_quadraticCoefficientSphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@all_unit_quadratics_directional_jet_floor : ∀ {m : ℕ} {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (σ : E → Fin m → ℝ) {K : Set E},
+  IsCompact K →
+    (∀ x ∈ K, AnalyticAt ℝ σ x) →
+      (∀ (Q : QuadraticForm ℝ (Fin m → ℝ)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (σ y)) =ᶠ[nhds x] 0) →
+        ∃ s N c,
+          0 < c ∧
+            ∀ (Q : QuadraticForm ℝ (Fin m → ℝ)),
+              ‖quadraticCoefficientFunctional Q‖ = 1 →
+                ∀ x ∈ K, ∃ j ∈ s, j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (fun y => Q (σ y)) x) fun x => j.2|
+'CriticalEmbedding.NewBatch01.all_unit_quadratics_directional_jet_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+homogeneousCoordinateEquiv : (E : Type u_1) →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] → [FiniteDimensional ℝ E] → (ℝ × E) ≃L[ℝ] Fin (Module.finrank ℝ (ℝ × E)) → ℝ
+'CriticalEmbedding.NewBatch01.homogeneousCoordinateEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@homogeneousCoefficientNorm : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [FiniteDimensional ℝ E] → QuadraticForm ℝ (ℝ × E) → ℝ
+'CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@all_unit_affine_host_jet_floor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {Z : Type u_2} [inst_3 : NormedAddCommGroup Z] [inst_4 : NormedSpace ℝ Z] (σ : Z → E)
+  {K : Set Z},
+  IsCompact K →
+    (∀ x ∈ K, AnalyticAt ℝ σ x) →
+      (∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (1, σ y)) =ᶠ[nhds x] 0) →
+        ∃ s N c,
+          0 < c ∧
+            ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+              homogeneousCoefficientNorm Q = 1 →
+                ∀ x ∈ K, ∃ j ∈ s, j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (fun y => Q (1, σ y)) x) fun x => j.2|
+'CriticalEmbedding.NewBatch01.all_unit_affine_host_jet_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_ordinary_host_jet_floor_neighborhood : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {Z : Type u_2} [inst_3 : NormedAddCommGroup Z] [inst_4 : NormedSpace ℝ Z] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    ∀ (e : OpenPartialHomeomorph Z { x // (S x).rank = r - 2 }) (K : Set Z),
+                      IsCompact K →
+                        K ⊆ e.source →
+                          (∀ x ∈ K, ↑(↑e x) ∈ U) →
+                            (∀ x ∈ K, AnalyticAt ℝ (fun z => ↑(↑e z)) x) →
+                              ∃ s N c,
+                                0 < c ∧
+                                  ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                                    homogeneousCoefficientNorm Q = 1 →
+                                      ∀ x ∈ K,
+                                        ∃ j ∈ s,
+                                          j.1 ≤ N ∧
+                                            c < |(iteratedFDeriv ℝ j.1 (fun y => Q (1, ↑(↑e y))) x) fun x => j.2|
+'CriticalEmbedding.NewBatch01.exists_ordinary_host_jet_floor_neighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_compact_affine_host_jet_guard : ∀ {E : Type u_1} {Z : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup Z] [inst_4 : NormedSpace ℝ Z]
+  [FiniteDimensional ℝ Z] {p : E → Prop} (e : OpenPartialHomeomorph Z { x // p x }) (U : Set E),
+  IsOpen U →
+    ∀ z ∈ e.source,
+      ↑(↑e z) ∈ U →
+        AnalyticOnNhd ℝ (fun y => ↑(↑e y)) e.source →
+          (∀ (Q : QuadraticForm ℝ (ℝ × E)),
+              Q ≠ 0 → ∀ y ∈ e.source, ↑(↑e y) ∈ U → ¬(fun w => Q (1, ↑(↑e w))) =ᶠ[nhds y] 0) →
+            ∃ δ s N c,
+              0 < δ ∧
+                IsCompact (Metric.closedBall z δ) ∧
+                  Metric.closedBall z δ ⊆ e.source ∧
+                    (∀ y ∈ Metric.closedBall z δ, ↑(↑e y) ∈ U) ∧
+                      0 < c ∧
+                        ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                          homogeneousCoefficientNorm Q = 1 →
+                            ∀ y ∈ Metric.closedBall z δ,
+                              ∃ j ∈ s, j.1 ≤ N ∧ c < |(iteratedFDeriv ℝ j.1 (fun w => Q (1, ↑(↑e w))) y) fun x => j.2|
+'CriticalEmbedding.NewBatch01.exists_compact_affine_host_jet_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@localPredicateChart : {E : Type u_1} →
+  [inst : TopologicalSpace E] →
+    (p q : E → Prop) →
+      (U : Set E) →
+        IsOpen U → (∀ x ∈ U, p x ↔ q x) → (a : E) → a ∈ U → p a → OpenPartialHomeomorph { x // p x } { x // q x }
+'CriticalEmbedding.NewBatch01.localPredicateChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@localPredicateChart_source : ∀ {E : Type u_1} [inst : TopologicalSpace E] (p q : E → Prop) (U : Set E) (hU : IsOpen U)
+  (hiff : ∀ x ∈ U, p x ↔ q x) (a : E) (haU : a ∈ U) (hap : p a),
+  (localPredicateChart p q U hU hiff a haU hap).source = {x | ↑x ∈ U}
+'CriticalEmbedding.NewBatch01.localPredicateChart_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+@localPredicateChart_target : ∀ {E : Type u_1} [inst : TopologicalSpace E] (p q : E → Prop) (U : Set E) (hU : IsOpen U)
+  (hiff : ∀ x ∈ U, p x ↔ q x) (a : E) (haU : a ∈ U) (hap : p a),
+  (localPredicateChart p q U hU hiff a haU hap).target = {y | ↑y ∈ U}
+'CriticalEmbedding.NewBatch01.localPredicateChart_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@localPredicateChart_apply_val : ∀ {E : Type u_1} [inst : TopologicalSpace E] (p q : E → Prop) (U : Set E)
+  (hU : IsOpen U) (hiff : ∀ x ∈ U, p x ↔ q x) (a : E) (haU : a ∈ U) (hap : p a) (x : Subtype p),
+  ↑x ∈ U → ↑(↑(localPredicateChart p q U hU hiff a haU hap) x) = ↑x
+'CriticalEmbedding.NewBatch01.localPredicateChart_apply_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@localPredicateChart_symm_apply_val : ∀ {E : Type u_1} [inst : TopologicalSpace E] (p q : E → Prop) (U : Set E)
+  (hU : IsOpen U) (hiff : ∀ x ∈ U, p x ↔ q x) (a : E) (haU : a ∈ U) (hap : p a) (y : Subtype q),
+  ↑y ∈ U → ↑(↑(localPredicateChart p q U hU hiff a haU hap).symm y) = ↑y
+'CriticalEmbedding.NewBatch01.localPredicateChart_symm_apply_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@localPredicateChart_comp_val_eventuallyEq : ∀ {E : Type u_1} [inst : TopologicalSpace E] (p q : E → Prop) (U : Set E)
+  (hU : IsOpen U) (hiff : ∀ x ∈ U, p x ↔ q x) (a : E) (haU : a ∈ U) (hap : p a) {Z : Type u_2}
+  [inst_1 : TopologicalSpace Z] (σ : Z → Subtype p) {z : Z},
+  ContinuousAt σ z →
+    ↑(σ z) ∈ U → (fun w => ↑(↑(localPredicateChart p q U hU hiff a haU hap) (σ w))) =ᶠ[nhds z] fun w => ↑(σ w)
+'CriticalEmbedding.NewBatch01.localPredicateChart_comp_val_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ordinary_host_dimension_add_four : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {r : ℕ},
+  2 ≤ r →
+    ∀ (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      Function.Surjective ⇑T →
+        Module.finrank ℝ
+              (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) +
+            4 =
+          Module.finrank ℝ E
+'CriticalEmbedding.NewBatch01.ordinary_host_dimension_add_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ordinary_host_dimension_add_five : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {X : Type u_2} [inst_3 : NormedAddCommGroup X] [inst_4 : NormedSpace ℝ X] {r : ℕ},
+  2 ≤ r →
+    ∀ (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      Function.Surjective ⇑T →
+        ∀ (e : (ℝ × E) ≃L[ℝ] X),
+          Module.finrank ℝ
+                (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) +
+              5 =
+            Module.finrank ℝ X
+'CriticalEmbedding.NewBatch01.ordinary_host_dimension_add_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_produced_ordinary_host_jet_floor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              let P := Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ);
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    ∀ x ∈ U,
+                      (S x).rank = r - 2 →
+                        ∃ e z δ s N c,
+                          0 < δ ∧
+                            z ∈ e.source ∧
+                              ↑(↑e z) = x ∧
+                                IsCompact (Metric.closedBall z δ) ∧
+                                  Metric.closedBall z δ ⊆ e.source ∧
+                                    (∀ y ∈ Metric.closedBall z δ, ↑(↑e y) ∈ U) ∧
+                                      AnalyticOnNhd ℝ (fun y => ↑(↑e y)) e.source ∧
+                                        Module.finrank ℝ P + 4 = Module.finrank ℝ E ∧
+                                          0 < c ∧
+                                            ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                                              homogeneousCoefficientNorm Q = 1 →
+                                                ∀ y ∈ Metric.closedBall z δ,
+                                                  ∃ j ∈ s,
+                                                    j.1 ≤ N ∧
+                                                      c <
+                                                        |(iteratedFDeriv ℝ j.1 (fun w => Q (1, ↑(↑e w))) y) fun x =>
+                                                            j.2|
+'CriticalEmbedding.NewBatch01.exists_produced_ordinary_host_jet_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_analytic_ordinary_hosts : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    ∀ x ∈ U,
+                      (S x).rank = r - 2 →
+                        ∃ e,
+                          (∃ (hx : (S x).rank = r - 2), ⟨x, hx⟩ ∈ e.target) ∧
+                            AnalyticOnNhd ℝ (fun z => ↑(↑e z)) e.source ∧
+                              ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                                Q ≠ 0 → ∀ z ∈ e.source, ↑(↑e z) ∈ U → ¬(fun w => Q (1, ↑(↑e w))) =ᶠ[nhds z] 0
+'CriticalEmbedding.NewBatch01.exists_analytic_ordinary_hosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@original_corank_two_iff_schur_rank : ∀ {V : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [inst_5 : FiniteDimensional ℝ W] {r : ℕ},
+  2 ≤ r →
+    ∀ (B C : V →L[ℝ] W) (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ),
+      (GlobalEmbedding.Upgrade.rankQBlockA B C).IsInvertible →
+        (Module.finrank ℝ ↥(↑C).ker = 2 ↔
+          ((schurOperatorCoordinates B b c) (GlobalEmbedding.Upgrade.rankQSchur B C)).rank = r - 2)
+'CriticalEmbedding.NewBatch01.original_corank_two_iff_schur_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_square_pencil_ordinary_hosts : ∀ {V : Type u_1} {W : Type u_2} {X : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X]
+  [FiniteDimensional ℝ X] {r : ℕ},
+  4 ≤ r →
+    ∀ (B : V →L[ℝ] W),
+      Module.finrank ℝ V = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑B).ker = r →
+          ∀ (D : X →L[ℝ] V →L[ℝ] W),
+            Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+              ∃ d U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) + 4 =
+                        Module.finrank ℝ X ∧
+                      0 ∈ closure {y | Module.finrank ℝ ↥(↑(B + D y)).ker = 2} ∧
+                        ∀ x ∈ U,
+                          Module.finrank ℝ ↥(↑(B + D x)).ker = 2 →
+                            ∃ e,
+                              ∃ z ∈ e.source,
+                                ↑(↑e z) = x ∧
+                                  AnalyticOnNhd ℝ (fun w => ↑(↑e w)) e.source ∧
+                                    ∀ (Q : QuadraticForm ℝ (ℝ × X)),
+                                      Q ≠ 0 → ∀ w ∈ e.source, ↑(↑e w) ∈ U → ¬(fun t => Q (1, ↑(↑e t))) =ᶠ[nhds w] 0
+'CriticalEmbedding.NewBatch01.exists_square_pencil_ordinary_hosts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_square_pencil_host_jet_floor : ∀ {V : Type u_1} {W : Type u_2} {X : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X]
+  [inst_8 : FiniteDimensional ℝ X] {r : ℕ},
+  4 ≤ r →
+    ∀ (B : V →L[ℝ] W),
+      Module.finrank ℝ V = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑B).ker = r →
+          ∀ (D : X →L[ℝ] V →L[ℝ] W),
+            Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+              ∃ d U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) + 4 =
+                        Module.finrank ℝ X ∧
+                      0 ∈ closure {y | Module.finrank ℝ ↥(↑(B + D y)).ker = 2} ∧
+                        ∀ x ∈ U,
+                          Module.finrank ℝ ↥(↑(B + D x)).ker = 2 →
+                            ∃ e z δ s N c,
+                              0 < δ ∧
+                                z ∈ e.source ∧
+                                  ↑(↑e z) = x ∧
+                                    IsCompact (Metric.closedBall z δ) ∧
+                                      Metric.closedBall z δ ⊆ e.source ∧
+                                        (∀ y ∈ Metric.closedBall z δ, ↑(↑e y) ∈ U) ∧
+                                          AnalyticOnNhd ℝ (fun y => ↑(↑e y)) e.source ∧
+                                            0 < c ∧
+                                              ∀ (Q : QuadraticForm ℝ (ℝ × X)),
+                                                homogeneousCoefficientNorm Q = 1 →
+                                                  ∀ y ∈ Metric.closedBall z δ, ∃ j ∈ s, j.1 ≤ N ∧ c < |⋯|
+'CriticalEmbedding.NewBatch01.exists_square_pencil_host_jet_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@analyticAt_rankQSchur : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S]
+  [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W] (B C : S →L[ℝ] W),
+  (GlobalEmbedding.Upgrade.rankQBlockA B C).IsInvertible → AnalyticAt ℝ (GlobalEmbedding.Upgrade.rankQSchur B) C
+'CriticalEmbedding.NewBatch01.analyticAt_rankQSchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+@schurOperatorCoordinates : {S : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup S] →
+      [inst_1 : NormedSpace ℝ S] →
+        [FiniteDimensional ℝ S] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℝ W] →
+              [FiniteDimensional ℝ W] →
+                {r : ℕ} →
+                  (B : S →L[ℝ] W) →
+                    Module.Basis (Fin r) ℝ ↥(↑B).ker →
+                      Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ →
+                        (↥(↑B).ker →L[ℝ] ↥(↑B).rangeᗮ) ≃L[ℝ] Matrix (Fin r) (Fin r) ℝ
+'CriticalEmbedding.NewBatch01.schurOperatorCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rank_schurOperatorCoordinates : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [inst_5 : FiniteDimensional ℝ W] {r : ℕ} (B : S →L[ℝ] W)
+  (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ) (M : ↥(↑B).ker →L[ℝ] ↥(↑B).rangeᗮ),
+  ((schurOperatorCoordinates B b c) M).rank = Module.finrank ℝ ↥(↑M).range
+'CriticalEmbedding.NewBatch01.rank_schurOperatorCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@actual_pencil_rank_eq_add_schur_matrix_rank : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [inst_5 : FiniteDimensional ℝ W] {r : ℕ} (B C : S →L[ℝ] W)
+  (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ),
+  (GlobalEmbedding.Upgrade.rankQBlockA B C).IsInvertible →
+    Module.finrank ℝ ↥(↑C).range =
+      Module.finrank ℝ ↥(↑B).range + ((schurOperatorCoordinates B b c) (GlobalEmbedding.Upgrade.rankQSchur B C)).rank
+'CriticalEmbedding.NewBatch01.actual_pencil_rank_eq_add_schur_matrix_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@actual_pencil_schur_data : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S]
+  [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W]
+  [inst_5 : FiniteDimensional ℝ W] {r : ℕ} {P : Type u_3} [inst_6 : NormedAddCommGroup P] [inst_7 : NormedSpace ℝ P]
+  (B : S →L[ℝ] W) (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ)
+  (D : P →L[ℝ] S →L[ℝ] W),
+  have e := schurOperatorCoordinates B b c;
+  have K := fun x => e (GlobalEmbedding.Upgrade.rankQSchur B (B + D x));
+  K 0 = 0 ∧ AnalyticAt ℝ K 0 ∧ HasFDerivAt K (↑e ∘SL GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) 0
+'CriticalEmbedding.NewBatch01.actual_pencil_schur_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinary_test_of_transverse_operator_pencil : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {r : ℕ} {P : Type u_3} [inst_6 : NormedAddCommGroup P]
+  [inst_7 : NormedSpace ℝ P] [FiniteDimensional ℝ P],
+  4 ≤ r →
+    ∀ (B : S →L[ℝ] W) (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ)
+      (D : P →L[ℝ] S →L[ℝ] W),
+      Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+        ∃ U,
+          IsOpen U ∧
+            0 ∈ U ∧
+              ∀ (O : Set P),
+                IsOpen O →
+                  (∃ x ∈ O ∩ U, Module.finrank ℝ ↥(↑(B + D x)).range = Module.finrank ℝ ↥(↑B).range + (r - 2)) →
+                    ∀ (Q : QuadraticForm ℝ (ℝ × P)),
+                      Q ≠ 0 →
+                        ∃ x ∈ O ∩ U,
+                          Module.finrank ℝ ↥(↑(B + D x)).range = Module.finrank ℝ ↥(↑B).range + (r - 2) ∧ Q (1, x) ≠ 0
+'CriticalEmbedding.NewBatch01.ordinary_test_of_transverse_operator_pencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ordinary_test_of_square_pencil : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {r : ℕ} {P : Type u_3} [inst_6 : NormedAddCommGroup P]
+  [inst_7 : NormedSpace ℝ P] [FiniteDimensional ℝ P],
+  4 ≤ r →
+    ∀ (B : S →L[ℝ] W),
+      Module.finrank ℝ S = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑B).ker = r →
+          ∀ (D : P →L[ℝ] S →L[ℝ] W),
+            Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    ∀ (O : Set P),
+                      IsOpen O →
+                        (∃ x ∈ O ∩ U, Module.finrank ℝ ↥(↑(B + D x)).ker = 2) →
+                          ∀ (Q : QuadraticForm ℝ (ℝ × P)),
+                            Q ≠ 0 → ∃ x ∈ O ∩ U, Module.finrank ℝ ↥(↑(B + D x)).ker = 2 ∧ Q (1, x) ≠ 0
+'CriticalEmbedding.NewBatch01.ordinary_test_of_square_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixedStressAngularPencil : {V : Type u_1} →
+  {S : Type u_2} →
+    {W : Type u_3} →
+      [inst : NormedAddCommGroup V] →
+        [inst_1 : NormedSpace ℝ V] →
+          [FiniteDimensional ℝ V] →
+            [inst_3 : NormedAddCommGroup S] →
+              [inst_4 : InnerProductSpace ℝ S] →
+                [FiniteDimensional ℝ S] →
+                  [inst_6 : NormedAddCommGroup W] →
+                    [inst_7 : InnerProductSpace ℝ W] →
+                      (S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) →
+                        (C : S →L[ℝ] W) → StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] StrongDual ℝ ↥(↑C).ker
+'CriticalEmbedding.NewBatch01.mixedStressAngularPencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixedStressAngularPencil_apply : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup S]
+  [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S] [inst_6 : NormedAddCommGroup W]
+  [inst_7 : InnerProductSpace ℝ W] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W)
+  (ξ : StrongDual ℝ V), (mixedStressAngularPencil j C) ξ = Phase1.mixedStressPencil j C ξ
+'CriticalEmbedding.NewBatch01.mixedStressAngularPencil_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixedStressRieszPencil : {V : Type u_1} →
+  {S : Type u_2} →
+    {W : Type u_3} →
+      [inst : NormedAddCommGroup V] →
+        [inst_1 : NormedSpace ℝ V] →
+          [FiniteDimensional ℝ V] →
+            [inst_3 : NormedAddCommGroup S] →
+              [inst_4 : InnerProductSpace ℝ S] →
+                [FiniteDimensional ℝ S] →
+                  [inst_6 : NormedAddCommGroup W] →
+                    [inst_7 : InnerProductSpace ℝ W] →
+                      (S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) →
+                        (C : S →L[ℝ] W) → StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] ↥(↑C).ker
+'CriticalEmbedding.NewBatch01.mixedStressRieszPencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixedStressRieszPencil_ker : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup S]
+  [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S] [inst_6 : NormedAddCommGroup W]
+  [inst_7 : InnerProductSpace ℝ W] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W)
+  (ξ : StrongDual ℝ V), (↑((mixedStressRieszPencil j C) ξ)).ker = (↑(Phase1.mixedStressPencil j C ξ)).ker
+'CriticalEmbedding.NewBatch01.mixedStressRieszPencil_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinary_test_of_physical_mixed_stress_pencil : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] {P : Type u_4} [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] [FiniteDimensional ℝ P] {r : ℕ},
+  4 ≤ r →
+    ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W),
+      Function.Surjective ⇑C →
+        Module.finrank ℝ S = Module.finrank ℝ W + Module.finrank ℝ V →
+          ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V),
+            Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, 0)))).ker = r →
+              Function.Surjective
+                  ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock ((mixedStressRieszPencil j C) (e (1, 0))) ∘SL
+                      mixedStressRieszPencil j C) →
+                ∃ U,
+                  IsOpen U ∧
+                    0 ∈ U ∧
+                      ∀ (O : Set P),
+                        IsOpen O →
+                          (∃ p ∈ O ∩ U, Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, p)))).ker = 2) →
+                            ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                              Q ≠ 0 →
+                                ∃ p ∈ O ∩ U,
+                                  Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, p)))).ker = 2 ∧
+                                    Q (e (1, p)) ≠ 0
+'CriticalEmbedding.NewBatch01.ordinary_test_of_physical_mixed_stress_pencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@surjective_affine_tangent_of_radial_zero : ∀ {X : Type u_1} {P : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup P] [inst_3 : NormedSpace ℝ P] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] (e : (ℝ × P) ≃L[ℝ] X) (T : X →L[ℝ] Y),
+  Function.Surjective ⇑T → T (e (1, 0)) = 0 → Function.Surjective fun p => T (e (0, p))
+'CriticalEmbedding.NewBatch01.surjective_affine_tangent_of_radial_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ordinary_test_of_homogeneous_square_pencil : ∀ {X : Type u_1} {P : Type u_2} {S : Type u_3} {W : Type u_4}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup P] [inst_3 : NormedSpace ℝ P]
+  [FiniteDimensional ℝ P] [inst_5 : NormedAddCommGroup S] [inst_6 : NormedSpace ℝ S] [inst_7 : FiniteDimensional ℝ S]
+  [inst_8 : NormedAddCommGroup W] [inst_9 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {r : ℕ},
+  4 ≤ r →
+    ∀ (L : X →L[ℝ] S →L[ℝ] W) (e : (ℝ × P) ≃L[ℝ] X),
+      Module.finrank ℝ S = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑(L (e (1, 0)))).ker = r →
+          Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock (L (e (1, 0))) ∘SL L) →
+            ∃ U,
+              IsOpen U ∧
+                0 ∈ U ∧
+                  ∀ (O : Set P),
+                    IsOpen O →
+                      (∃ p ∈ O ∩ U, Module.finrank ℝ ↥(↑(L (e (1, p)))).ker = 2) →
+                        ∀ (Q : QuadraticForm ℝ X),
+                          Q ≠ 0 → ∃ p ∈ O ∩ U, Module.finrank ℝ ↥(↑(L (e (1, p)))).ker = 2 ∧ Q (e (1, p)) ≠ 0
+'CriticalEmbedding.NewBatch01.ordinary_test_of_homogeneous_square_pencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PivotAmbient : ℕ → ℕ → ℕ → Type
+'CriticalEmbedding.NewBatch01.PivotAmbient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PivotRankStratum : ℕ → ℕ → ℕ → Type
+'CriticalEmbedding.NewBatch01.PivotRankStratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pivotRead : {k m n : ℕ} → PivotAmbient k m n →L[ℝ] Coefficients.Continuation.RectPivotData k m n
+'CriticalEmbedding.NewBatch01.pivotRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pivotGraph : {k m n : ℕ} → Coefficients.Continuation.RectPivotData k m n → PivotAmbient k m n
+'CriticalEmbedding.NewBatch01.pivotGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rank_pivotGraph : ∀ {k m n : ℕ} (z : Coefficients.Continuation.RectPivotData k m n),
+  (Matrix.of z.1).det ≠ 0 → Matrix.rank (pivotGraph z) = k
+'CriticalEmbedding.NewBatch01.rank_pivotGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@analyticAt_pivotGraph : ∀ {k m n : ℕ} (z : Coefficients.Continuation.RectPivotData k m n),
+  (Matrix.of z.1).det ≠ 0 → AnalyticAt ℝ pivotGraph z
+'CriticalEmbedding.NewBatch01.analyticAt_pivotGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pivotLift : {k m n : ℕ} → Coefficients.Continuation.RectPivotData k m n → PivotRankStratum k m n
+'CriticalEmbedding.NewBatch01.pivotLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pivotLift_val : ∀ {k m n : ℕ} {z : Coefficients.Continuation.RectPivotData k m n},
+  (Matrix.of z.1).det ≠ 0 → ↑(pivotLift z) = pivotGraph z
+'CriticalEmbedding.NewBatch01.pivotLift_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+open_pivotSource : ∀ (k m n : ℕ), IsOpen {p | (Matrix.of p.1).det ≠ 0}
+'CriticalEmbedding.NewBatch01.open_pivotSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+rankStratumPivotChart : (k m n : ℕ) →
+  OpenPartialHomeomorph (Coefficients.Continuation.RectPivotData k m n) (PivotRankStratum k m n)
+'CriticalEmbedding.NewBatch01.rankStratumPivotChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@analyticAt_rankStratumPivotChart : ∀ {k m n : ℕ} {z : Coefficients.Continuation.RectPivotData k m n},
+  z ∈ (rankStratumPivotChart k m n).source → AnalyticAt ℝ (fun w => ↑(↑(rankStratumPivotChart k m n) w)) z
+'CriticalEmbedding.NewBatch01.analyticAt_rankStratumPivotChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ordinaryPivotReindex : {k r : ℕ} →
+  Fin k ⊕ Fin 2 ≃ Fin r → Fin k ⊕ Fin 2 ≃ Fin r → PivotAmbient k 2 2 ≃L[ℝ] Matrix (Fin r) (Fin r) ℝ
+'CriticalEmbedding.NewBatch01.ordinaryPivotReindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryWithFreeHomeomorph : {k r : ℕ} →
+  Fin k ⊕ Fin 2 ≃ Fin r →
+    Fin k ⊕ Fin 2 ≃ Fin r →
+      (F : Type u_1) → [inst : TopologicalSpace F] → PivotRankStratum k 2 2 × F ≃ₜ { p // p.1.rank = k }
+'CriticalEmbedding.NewBatch01.ordinaryWithFreeHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryPivotChart : {k r : ℕ} →
+  Fin k ⊕ Fin 2 ≃ Fin r →
+    Fin k ⊕ Fin 2 ≃ Fin r →
+      (F : Type u_1) →
+        [inst : TopologicalSpace F] →
+          OpenPartialHomeomorph (Coefficients.Continuation.RectPivotData k 2 2 × F) { p // p.1.rank = k }
+'CriticalEmbedding.NewBatch01.ordinaryPivotChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mem_ordinaryPivotChart_source : ∀ {k r : ℕ} (row col : Fin k ⊕ Fin 2 ≃ Fin r) {F : Type u_1}
+  [inst : TopologicalSpace F] (w : Coefficients.Continuation.RectPivotData k 2 2 × F),
+  w ∈ (ordinaryPivotChart row col F).source ↔ (Matrix.of w.1.1).det ≠ 0
+'CriticalEmbedding.NewBatch01.mem_ordinaryPivotChart_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mem_ordinaryPivotChart_target : ∀ {k r : ℕ} (row col : Fin k ⊕ Fin 2 ≃ Fin r) {F : Type u_1}
+  [inst : TopologicalSpace F] (p : { z // z.1.rank = k }),
+  p ∈ (ordinaryPivotChart row col F).target ↔
+    ((↑p).1.submatrix (fun i => row (Sum.inl i)) fun i => col (Sum.inl i)).det ≠ 0
+'CriticalEmbedding.NewBatch01.mem_ordinaryPivotChart_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@analyticAt_ordinaryPivotChart : ∀ {k r : ℕ} (row col : Fin k ⊕ Fin 2 ≃ Fin r) {F : Type u_1}
+  [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] {w : Coefficients.Continuation.RectPivotData k 2 2 × F},
+  w ∈ (ordinaryPivotChart row col F).source → AnalyticAt ℝ (fun z => ↑(↑(ordinaryPivotChart row col F) z)) w
+'CriticalEmbedding.NewBatch01.analyticAt_ordinaryPivotChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryPivotRead : {k r : ℕ} →
+  Fin k ⊕ Fin 2 ≃ Fin r →
+    Fin k ⊕ Fin 2 ≃ Fin r →
+      (F : Type u_1) →
+        [inst : NormedAddCommGroup F] →
+          [inst_1 : NormedSpace ℝ F] →
+            Matrix (Fin r) (Fin r) ℝ × F →L[ℝ] Coefficients.Continuation.RectPivotData k 2 2 × F
+'CriticalEmbedding.NewBatch01.ordinaryPivotRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryPivotChart_symm_eq : ∀ {k r : ℕ} (row col : Fin k ⊕ Fin 2 ≃ Fin r) {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] (p : { z // z.1.rank = k }),
+  ↑(ordinaryPivotChart row col F).symm p = (ordinaryPivotRead row col F) ↑p
+'CriticalEmbedding.NewBatch01.ordinaryPivotChart_symm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_ordinaryPivotChart : ∀ {k r : ℕ},
+  k + 2 = r →
+    ∀ {F : Type u_1} [inst : TopologicalSpace F] (p : { z // z.1.rank = k }),
+      ∃ row col, p ∈ (ordinaryPivotChart row col F).target
+'CriticalEmbedding.NewBatch01.exists_ordinaryPivotChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_analytic_submersion_openChart : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F]
+  (S : E → F) (T : E →L[ℝ] F),
+  S 0 = 0 →
+    AnalyticAt ℝ S 0 →
+      HasFDerivAt S T 0 →
+        Function.Surjective ⇑T →
+          ∃ A e,
+            (∀ (x : E), (A x).1 = T x) ∧
+              (∀ (x : E), ↑e x = (S x, (A x).2)) ∧
+                0 ∈ e.source ∧ ↑e 0 = 0 ∧ AnalyticOnNhd ℝ (↑e) e.source ∧ AnalyticOnNhd ℝ (↑e.symm) e.target
+'CriticalEmbedding.NewBatch01.exists_analytic_submersion_openChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@predicateInverse : {X : Type u_1} →
+  {Y : Type u_2} →
+    {Z : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace Y] →
+          [inst_2 : TopologicalSpace Z] →
+            (e : OpenPartialHomeomorph X (Y × Z)) →
+              (S : X → Y) →
+                (∀ (x : X), (↑e x).1 = S x) → (p : Y → Prop) → { x // p (S x) } → { z // p z.1 } → { x // p (S x) }
+'CriticalEmbedding.NewBatch01.predicateInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@predicateInverse_val : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] (e : OpenPartialHomeomorph X (Y × Z)) (S : X → Y)
+  (he : ∀ (x : X), (↑e x).1 = S x) (p : Y → Prop) (seed : { x // p (S x) }) (z : { z // p z.1 }),
+  ↑z ∈ e.target → ↑(predicateInverse e S he p seed z) = ↑e.symm ↑z
+'CriticalEmbedding.NewBatch01.predicateInverse_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@submersionPredicateChart : {X : Type u_1} →
+  {Y : Type u_2} →
+    {Z : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace Y] →
+          [inst_2 : TopologicalSpace Z] →
+            (e : OpenPartialHomeomorph X (Y × Z)) →
+              (S : X → Y) →
+                (∀ (x : X), (↑e x).1 = S x) →
+                  (p : Y → Prop) → { x // p (S x) } → OpenPartialHomeomorph { x // p (S x) } { z // p z.1 }
+'CriticalEmbedding.NewBatch01.submersionPredicateChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@submersionPredicateChart_apply : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] (e : OpenPartialHomeomorph X (Y × Z)) (S : X → Y)
+  (he : ∀ (x : X), (↑e x).1 = S x) (p : Y → Prop) (seed x : { x // p (S x) }),
+  ↑(↑(submersionPredicateChart e S he p seed) x) = ↑e ↑x
+'CriticalEmbedding.NewBatch01.submersionPredicateChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@submersionPredicateChart_symm_apply : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] (e : OpenPartialHomeomorph X (Y × Z)) (S : X → Y)
+  (he : ∀ (x : X), (↑e x).1 = S x) (p : Y → Prop) (seed : { x // p (S x) }) (z : { z // p z.1 }),
+  ↑z ∈ e.target → ↑(↑(submersionPredicateChart e S he p seed).symm z) = ↑e.symm ↑z
+'CriticalEmbedding.NewBatch01.submersionPredicateChart_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@analyticAt_submersionPredicate_host : ∀ {E : Type u_1} {F : Type u_2} {G : Type u_3} {P : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedAddCommGroup G] [inst_5 : NormedSpace ℝ G] [inst_6 : NormedAddCommGroup P] [inst_7 : NormedSpace ℝ P]
+  (e : OpenPartialHomeomorph E (F × G)) (S : E → F) (he : ∀ (x : E), (↑e x).1 = S x) (p : F → Prop)
+  (seed : { x // p (S x) }) (g : P → { z // p z.1 }) (a : P),
+  AnalyticAt ℝ (fun y => ↑(g y)) a →
+    ↑(g a) ∈ e.target →
+      AnalyticAt ℝ ↑e.symm ↑(g a) → AnalyticAt ℝ (fun y => ↑(↑(submersionPredicateChart e S he p seed).symm (g y))) a
+'CriticalEmbedding.NewBatch01.analyticAt_submersionPredicate_host' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

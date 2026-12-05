@@ -1,0 +1,149 @@
+{
+  "checks_sha256": "6fdfbd6c83d30542678cf092feee956e8e9749c8db40e0892cf0bf92f270082c",
+  "all_sha256": "38b5f3b52d3f956b2ed95cdcbabeb5971711583eef8766a6881103fee389f10e",
+  "public_source_exports": {
+    "CriticalEmbedding/NewBatch01/FiniteJet.lean": {
+      "sha256": "378cae8a7a6991b1c734349e01742ff25a0559a404adceb6f2fae86c2ad7dfc9",
+      "declarations": [
+        "compact_linear_analytic_directional_floor",
+        "compact_host_quadratic_directional_floor",
+        "quadraticCoefficientFunctional",
+        "quadraticCoefficientFunctional_apply_outer",
+        "quadraticCoefficientFunctional_injective",
+        "continuous_quadraticCoefficientFunctional",
+        "compact_homogeneous_quadratic_jet_floor"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/QuadraticUnitSphere.lean": {
+      "sha256": "bdc3b9dee64eb7931d2e5a3927c1e30a368a0b97960cb330ee23f95c58f095b7",
+      "declarations": [
+        "quadraticCoefficientLinearMap",
+        "quadraticCoefficientSphere",
+        "isCompact_quadraticCoefficientSphere",
+        "all_unit_quadratics_directional_jet_floor"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/HostJetFloor.lean": {
+      "sha256": "007e6881c1dc82ae0c38012ae7267217de0b1ced97559420e3863fc841c7037e",
+      "declarations": [
+        "homogeneousCoordinateEquiv",
+        "homogeneousCoefficientNorm",
+        "all_unit_affine_host_jet_floor",
+        "exists_ordinary_host_jet_floor_neighborhood"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/CompactHostJetGuard.lean": {
+      "sha256": "38f2c25baa2332bf15c06085b0f0f7b30002fa6f10236bed0a1f717d9955da41",
+      "declarations": [
+        "exists_compact_affine_host_jet_guard"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.lean": {
+      "sha256": "8746ba0ee4aba2dea8172b0f032a32c6dd33c6004a457122211f43a9f4edcd09",
+      "declarations": [
+        "localPredicateChart",
+        "localPredicateChart_source",
+        "localPredicateChart_target",
+        "localPredicateChart_apply_val",
+        "localPredicateChart_symm_apply_val",
+        "localPredicateChart_comp_val_eventuallyEq"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.lean": {
+      "sha256": "9f96fa906abcde049c77b3fa3975eced26b307cae6ecab75001249345aa50084",
+      "declarations": [
+        "ordinary_host_dimension_add_four",
+        "ordinary_host_dimension_add_five"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostJetProduction.lean": {
+      "sha256": "42886f28da937fed513b859120ef8f16ae05bc9d75acec8d0c63d92631a1430d",
+      "declarations": [
+        "exists_produced_ordinary_host_jet_floor"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostProduction.lean": {
+      "sha256": "f46aeb820caa8539ee368eea0623b20bfd3605fda1b7fef0f8e8500249e157de",
+      "declarations": [
+        "exists_analytic_ordinary_hosts"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/PencilHostProduction.lean": {
+      "sha256": "e4f09a60b1943abea5a36d0a980fb2e322bfde7d48281d887f9681ada7513b18",
+      "declarations": [
+        "original_corank_two_iff_schur_rank",
+        "exists_square_pencil_ordinary_hosts",
+        "exists_square_pencil_host_jet_floor"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean": {
+      "sha256": "9c2f94530130df1352f5f3dcc4b669bb14b2c38e7070d614e162f6df7bb74f35",
+      "declarations": [
+        "analyticAt_rankQSchur",
+        "schurOperatorCoordinates",
+        "rank_schurOperatorCoordinates",
+        "actual_pencil_rank_eq_add_schur_matrix_rank",
+        "actual_pencil_schur_data",
+        "ordinary_test_of_transverse_operator_pencil",
+        "ordinary_test_of_square_pencil"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.lean": {
+      "sha256": "b0fed7d3565c5e6763606cde6a9617de4fc1bc632f3344fe144a3ee76b8b0186",
+      "declarations": [
+        "mixedStressAngularPencil",
+        "mixedStressAngularPencil_apply",
+        "mixedStressRieszPencil",
+        "mixedStressRieszPencil_ker",
+        "ordinary_test_of_physical_mixed_stress_pencil"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean": {
+      "sha256": "6c1eced454d30f4ab53637d067ddbfba649f328dabd7eab692281860408c373c",
+      "declarations": [
+        "surjective_affine_tangent_of_radial_zero",
+        "ordinary_test_of_homogeneous_square_pencil"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean": {
+      "sha256": "3d89cd8aaddc49d6dd8966473fe86aa55b3d6fd56a006dfbef6f0c046d497186",
+      "declarations": [
+        "PivotAmbient",
+        "PivotRankStratum",
+        "pivotRead",
+        "pivotGraph",
+        "rank_pivotGraph",
+        "analyticAt_pivotGraph",
+        "pivotLift",
+        "pivotLift_val",
+        "open_pivotSource",
+        "rankStratumPivotChart",
+        "analyticAt_rankStratumPivotChart",
+        "ordinaryPivotReindex",
+        "ordinaryWithFreeHomeomorph",
+        "ordinaryPivotChart",
+        "mem_ordinaryPivotChart_source",
+        "mem_ordinaryPivotChart_target",
+        "analyticAt_ordinaryPivotChart",
+        "ordinaryPivotRead",
+        "ordinaryPivotChart_symm_eq",
+        "exists_ordinaryPivotChart"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean": {
+      "sha256": "7f238b653b3861177d7f98c5fa8a97b67908dfb35fa61e33b18d857392634564",
+      "declarations": [
+        "exists_analytic_submersion_openChart",
+        "predicateInverse",
+        "predicateInverse_val",
+        "submersionPredicateChart",
+        "submersionPredicateChart_apply",
+        "submersionPredicateChart_symm_apply",
+        "analyticAt_submersionPredicate_host"
+      ]
+    }
+  },
+  "public_count": 70,
+  "check_count": 70,
+  "axioms_count": 70
+}

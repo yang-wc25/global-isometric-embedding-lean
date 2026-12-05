@@ -1,0 +1,59 @@
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:126:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  toBlocks₂₁ ↑M * ((toBlocks₁₁ ↑M)⁻¹ * toBlocks₁₂ ↑M)
+in the target expression
+  fromBlocks (pivotRead ↑M).1 (pivotRead ↑M).2.1 (pivotRead ↑M).2.2
+      (of (pivotRead ↑M).2.2 * ((of (pivotRead ↑M).1)⁻¹ * of (pivotRead ↑M).2.1)) =
+    ↑M
+
+k m n : ℕ
+M : PivotRankStratum k m n
+hM : M ∈ {M | (toBlocks₁₁ ↑M).det ≠ 0}
+h : toBlocks₂₂ ↑M - toBlocks₂₁ ↑M * ((toBlocks₁₁ ↑M)⁻¹ * toBlocks₁₂ ↑M) = 0
+⊢ fromBlocks (pivotRead ↑M).1 (pivotRead ↑M).2.1 (pivotRead ↑M).2.2
+      (of (pivotRead ↑M).2.2 * ((of (pivotRead ↑M).1)⁻¹ * of (pivotRead ↑M).2.1)) =
+    ↑M
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (pivotRead ↑M).1
+  has type
+    RectBlock k k
+  but is expected to have type
+    Matrix (Fin k) (Fin k) ℝ
+  in the application
+    fromBlocks (pivotRead ↑M).1
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:101:4: error: (kernel) declaration has metavariables 'CriticalEmbedding.NewBatch01.rankStratumPivotChart'
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:139:8: error: (kernel) application type mismatch
+  analyticAt_pivotGraph z hz
+argument has type
+  z ∈ (rankStratumPivotChart k m n).source
+but function has type
+  (of z.1).det ≠ 0 → AnalyticAt ℝ pivotGraph z
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:181:8: error: (kernel) application type mismatch
+  Iff.intro fun h => h.left
+argument has type
+  w ∈ (ordinaryPivotChart row col F).source → w.1 ∈ (rankStratumPivotChart k 2 2).source
+but function has type
+  (w ∈ (ordinaryPivotChart row col F).source → (of w.1.1).det ≠ 0) →
+    ((of w.1.1).det ≠ 0 → w ∈ (ordinaryPivotChart row col F).source) →
+      (w ∈ (ordinaryPivotChart row col F).source ↔ (of w.1.1).det ≠ 0)
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:187:8: error: (kernel) application type mismatch
+  Iff.intro fun h => h.left
+argument has type
+  p ∈ (ordinaryPivotChart row col F).target →
+    ((ordinaryWithFreeHomeomorph row col F).symm p).1 ∈ (rankStratumPivotChart k 2 2).target
+but function has type
+  (p ∈ (ordinaryPivotChart row col F).target →
+      ((↑p).1.submatrix (fun i => row (Sum.inl i)) fun i => col (Sum.inl i)).det ≠ 0) →
+    (((↑p).1.submatrix (fun i => row (Sum.inl i)) fun i => col (Sum.inl i)).det ≠ 0 →
+        p ∈ (ordinaryPivotChart row col F).target) →
+      (p ∈ (ordinaryPivotChart row col F).target ↔
+        ((↑p).1.submatrix (fun i => row (Sum.inl i)) fun i => col (Sum.inl i)).det ≠ 0)
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:209:8: error: (kernel) declaration type mismatch, 'CriticalEmbedding.NewBatch01.ordinaryPivotChart_symm_eq' has type
+  ∀ {k r : ℕ} (row col : Fin k ⊕ Fin 2 ≃ Fin r) {F : Type u_1} [inst : NormedAddCommGroup F] [NormedSpace ℝ F]
+    (p : { z // z.1.rank = k }), ↑(ordinaryPivotChart row col F).symm p = ↑(ordinaryPivotChart row col F).symm p
+but it is expected to have type
+  ∀ {k r : ℕ} (row col : Fin k ⊕ Fin 2 ≃ Fin r) {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F]
+    (p : { z // z.1.rank = k }), ↑(ordinaryPivotChart row col F).symm p = (ordinaryPivotRead row col F) ↑p

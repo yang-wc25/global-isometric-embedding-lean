@@ -1,0 +1,51 @@
+{
+  "source": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean",
+  "source_sha256": "3d89cd8aaddc49d6dd8966473fe86aa55b3d6fd56a006dfbef6f0c046d497186",
+  "source_git_blob": "557f99a8a59ce60cbc20886462ee7bc061f3bd97",
+  "source_unchanged": true,
+  "audit_start_utc": "2026-12-05T17:17:15.751875+00:00",
+  "audit_exit": 0,
+  "audit_command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/bba1b095a077/reuse_notes/AuditRankChart.lean"
+  ],
+  "audit_log_sha256": "a756e68463e3ba7b99773c91b2d1d97c7d4ebba6816b0729766f1514883701e5",
+  "public_declarations": [
+    "PivotAmbient",
+    "PivotRankStratum",
+    "pivotRead",
+    "pivotGraph",
+    "rank_pivotGraph",
+    "analyticAt_pivotGraph",
+    "pivotLift",
+    "pivotLift_val",
+    "open_pivotSource",
+    "rankStratumPivotChart",
+    "analyticAt_rankStratumPivotChart",
+    "ordinaryPivotReindex",
+    "ordinaryWithFreeHomeomorph",
+    "ordinaryPivotChart",
+    "mem_ordinaryPivotChart_source",
+    "mem_ordinaryPivotChart_target",
+    "analyticAt_ordinaryPivotChart",
+    "ordinaryPivotRead",
+    "ordinaryPivotChart_symm_eq",
+    "exists_ordinaryPivotChart"
+  ],
+  "build_log_sha256": "08e99d0b039dddf1c70cd86a295212a0cdb41e6fc9391c0583d4e2e9fb7f57ee",
+  "build_log": "chart-fifth.log",
+  "build_exit": 0,
+  "build_command": [
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean",
+    "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean"
+  ],
+  "build_workdir": "/workspace/scratch/bba1b095a077/repo",
+  "dependency_manifest": "chart-closure.json"
+}

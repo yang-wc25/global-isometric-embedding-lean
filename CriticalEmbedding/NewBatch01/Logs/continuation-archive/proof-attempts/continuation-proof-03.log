@@ -1,0 +1,11 @@
+sha256 e0c8c9e5fb83b83c15474958a17dcf0489c37bd506ab5b48fd188b4c5f3e2db6
+/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.olean CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean
+CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean:87:49: error: Application type mismatch: The argument
+  ContinuousLinearMap.analyticAt ?m.521 ?m.522
+has type
+  AnalyticAt ?m.513 ⇑?m.521 ?m.522
+but is expected to have type
+  AnalyticAt ℝ (fun y => e y) (rankQSchur B (B + D 0))
+in the application
+  AnalyticAt.comp (ContinuousLinearMap.analyticAt ?m.521 ?m.522)
+exit 1

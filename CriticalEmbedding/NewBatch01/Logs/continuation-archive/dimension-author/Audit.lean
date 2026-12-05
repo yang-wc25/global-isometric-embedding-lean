@@ -1,0 +1,12 @@
+module
+
+public import CriticalEmbedding.NewBatch01.Continuation.OrdinaryHostDimension
+
+public section
+
+namespace CriticalEmbedding.NewBatch01
+#check @ordinary_host_dimension_add_four
+#print axioms ordinary_host_dimension_add_four
+#check @ordinary_host_dimension_add_five
+#print axioms ordinary_host_dimension_add_five
+end CriticalEmbedding.NewBatch01

@@ -1,0 +1,83 @@
+@analyticAt_rankQSchur : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S]
+  [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W] (B C : S →L[ℝ] W),
+  (GlobalEmbedding.Upgrade.rankQBlockA B C).IsInvertible → AnalyticAt ℝ (GlobalEmbedding.Upgrade.rankQSchur B) C
+'CriticalEmbedding.NewBatch01.analyticAt_rankQSchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+@schurOperatorCoordinates : {S : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup S] →
+      [inst_1 : NormedSpace ℝ S] →
+        [FiniteDimensional ℝ S] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℝ W] →
+              [FiniteDimensional ℝ W] →
+                {r : ℕ} →
+                  (B : S →L[ℝ] W) →
+                    Module.Basis (Fin r) ℝ ↥(↑B).ker →
+                      Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ →
+                        (↥(↑B).ker →L[ℝ] ↥(↑B).rangeᗮ) ≃L[ℝ] Matrix (Fin r) (Fin r) ℝ
+'CriticalEmbedding.NewBatch01.schurOperatorCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rank_schurOperatorCoordinates : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [inst_5 : FiniteDimensional ℝ W] {r : ℕ} (B : S →L[ℝ] W)
+  (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ) (M : ↥(↑B).ker →L[ℝ] ↥(↑B).rangeᗮ),
+  ((schurOperatorCoordinates B b c) M).rank = Module.finrank ℝ ↥(↑M).range
+'CriticalEmbedding.NewBatch01.rank_schurOperatorCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@actual_pencil_rank_eq_add_schur_matrix_rank : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [inst_5 : FiniteDimensional ℝ W] {r : ℕ} (B C : S →L[ℝ] W)
+  (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ),
+  (GlobalEmbedding.Upgrade.rankQBlockA B C).IsInvertible →
+    Module.finrank ℝ ↥(↑C).range =
+      Module.finrank ℝ ↥(↑B).range + ((schurOperatorCoordinates B b c) (GlobalEmbedding.Upgrade.rankQSchur B C)).rank
+'CriticalEmbedding.NewBatch01.actual_pencil_rank_eq_add_schur_matrix_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@actual_pencil_schur_data : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S]
+  [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W]
+  [inst_5 : FiniteDimensional ℝ W] {r : ℕ} {P : Type u_3} [inst_6 : NormedAddCommGroup P] [inst_7 : NormedSpace ℝ P]
+  (B : S →L[ℝ] W) (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ)
+  (D : P →L[ℝ] S →L[ℝ] W),
+  have e := schurOperatorCoordinates B b c;
+  have K := fun x => e (GlobalEmbedding.Upgrade.rankQSchur B (B + D x));
+  K 0 = 0 ∧ AnalyticAt ℝ K 0 ∧ HasFDerivAt K (↑e ∘SL GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) 0
+'CriticalEmbedding.NewBatch01.actual_pencil_schur_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinary_test_of_transverse_operator_pencil : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {r : ℕ} {P : Type u_3} [inst_6 : NormedAddCommGroup P]
+  [inst_7 : NormedSpace ℝ P] [FiniteDimensional ℝ P],
+  4 ≤ r →
+    ∀ (B : S →L[ℝ] W) (b : Module.Basis (Fin r) ℝ ↥(↑B).ker) (c : Module.Basis (Fin r) ℝ ↥(↑B).rangeᗮ)
+      (D : P →L[ℝ] S →L[ℝ] W),
+      Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+        ∃ U,
+          IsOpen U ∧
+            0 ∈ U ∧
+              ∀ (O : Set P),
+                IsOpen O →
+                  (∃ x ∈ O ∩ U, Module.finrank ℝ ↥(↑(B + D x)).range = Module.finrank ℝ ↥(↑B).range + (r - 2)) →
+                    ∀ (Q : QuadraticForm ℝ (ℝ × P)),
+                      Q ≠ 0 →
+                        ∃ x ∈ O ∩ U,
+                          Module.finrank ℝ ↥(↑(B + D x)).range = Module.finrank ℝ ↥(↑B).range + (r - 2) ∧ Q (1, x) ≠ 0
+'CriticalEmbedding.NewBatch01.ordinary_test_of_transverse_operator_pencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ordinary_test_of_square_pencil : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {r : ℕ} {P : Type u_3} [inst_6 : NormedAddCommGroup P]
+  [inst_7 : NormedSpace ℝ P] [FiniteDimensional ℝ P],
+  4 ≤ r →
+    ∀ (B : S →L[ℝ] W),
+      Module.finrank ℝ S = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑B).ker = r →
+          ∀ (D : P →L[ℝ] S →L[ℝ] W),
+            Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    ∀ (O : Set P),
+                      IsOpen O →
+                        (∃ x ∈ O ∩ U, Module.finrank ℝ ↥(↑(B + D x)).ker = 2) →
+                          ∀ (Q : QuadraticForm ℝ (ℝ × P)),
+                            Q ≠ 0 → ∃ x ∈ O ∩ U, Module.finrank ℝ ↥(↑(B + D x)).ker = 2 ∧ Q (1, x) ≠ 0
+'CriticalEmbedding.NewBatch01.ordinary_test_of_square_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]

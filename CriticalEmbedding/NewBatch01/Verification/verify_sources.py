@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import fcntl
 import hashlib
 import json
 import os
@@ -29,6 +30,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--lean', required=True)
     parser.add_argument('--label', required=True)
+    parser.add_argument('--batch-size', type=int, choices=range(1, 5), default=1,
+                        help='At most four sequential Lean calls under one shared lock')
     parser.add_argument('modules', nargs='+')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
@@ -54,32 +57,55 @@ def main() -> int:
     for name in args.modules:
         if not name.startswith('CriticalEmbedding.NewBatch01.') or '/' in name:
             raise ValueError('Source must lie in the B01 namespace: ' + name)
-        relative = Path(*name.split('.')).with_suffix('.lean')
-        source = root / relative
-        before = digest(source)
-        olean = output / relative.with_suffix('.olean')
-        olean.parent.mkdir(parents=True, exist_ok=True)
-        command = ['flock', '-x', '/workspace/shared/critical-lean-build.lock',
-                   args.lean, '-j1', '-DwarningAsError=true', '-o', str(olean), str(relative)]
-        started = dt.datetime.now(dt.timezone.utc).isoformat()
-        clock = time.monotonic()
-        log = logdir / (name.rsplit('.', 1)[-1] + '.log')
-        with log.open('w') as stream:
-            result = subprocess.run(command, cwd=root, env=env, stdout=stream, stderr=subprocess.STDOUT)
-        entry = {
-            'source': str(relative), 'command': command, 'started_utc': started,
-            'seconds': time.monotonic() - clock, 'exit_code': result.returncode,
-            'source_before': before, 'source_after': digest(source),
-            'log': str(log.relative_to(root)), 'log_sha256': digest(log)['sha256'],
-        }
-        receipt['entries'].append(entry)
-        (logdir / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
-        print(json.dumps({'source': str(relative), 'exit_code': result.returncode,
-                          'seconds': entry['seconds'], 'source_unchanged': before == entry['source_after']}),
-              flush=True)
-        if result.returncode != 0 or before != entry['source_after']:
-            print(log.read_text(), flush=True)
-            return result.returncode or 2
+    index = 0
+    while index < len(args.modules):
+        batch = args.modules[index:index + args.batch_size]
+        lockpath = Path('/workspace/shared/critical-lean-build.lock')
+        queued = dt.datetime.now(dt.timezone.utc).isoformat()
+        queue_clock = time.monotonic()
+        print(json.dumps({'waiting_for_shared_lock': batch}), flush=True)
+        with lockpath.open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            queue_seconds = time.monotonic() - queue_clock
+            batch_clock = time.monotonic()
+            acquired = dt.datetime.now(dt.timezone.utc).isoformat()
+            for offset, name in enumerate(batch):
+                # Let an already-running Lean call finish, but start no further
+                # call once this short shared-lock interval exceeds 35 seconds.
+                if offset and time.monotonic() - batch_clock >= 35:
+                    break
+                relative = Path(*name.split('.')).with_suffix('.lean')
+                source = root / relative
+                olean = output / relative.with_suffix('.olean')
+                olean.parent.mkdir(parents=True, exist_ok=True)
+                command = [args.lean, '-j1', '-DwarningAsError=true', '-o', str(olean), str(relative)]
+                log = logdir / (name.rsplit('.', 1)[-1] + '.log')
+                before = digest(source)
+                started = dt.datetime.now(dt.timezone.utc).isoformat()
+                clock = time.monotonic()
+                print(json.dumps({'checking_source': name, 'source': before}), flush=True)
+                with log.open('w') as stream:
+                    result = subprocess.run(command, cwd=root, env=env, stdout=stream, stderr=subprocess.STDOUT)
+                after = digest(source)
+                seconds = time.monotonic() - clock
+                entry = {
+                    'source': str(relative), 'command': command, 'started_utc': started,
+                    'queued_utc': queued, 'queue_seconds': queue_seconds,
+                    'lock_acquired_utc': acquired, 'batch_index': offset,
+                    'batch_max_calls': args.batch_size, 'batch_next_call_budget_seconds': 35,
+                    'lock': str(lockpath), 'lock_method': 'fcntl.flock LOCK_EX; same shared lock inode',
+                    'seconds': seconds, 'exit_code': result.returncode,
+                    'source_before': before, 'source_after': after,
+                    'log': str(log.relative_to(root)), 'log_sha256': digest(log)['sha256'],
+                }
+                receipt['entries'].append(entry)
+                (logdir / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+                print(json.dumps({'source': str(relative), 'exit_code': result.returncode,
+                                  'seconds': seconds, 'source_unchanged': before == after}), flush=True)
+                if result.returncode != 0 or before != after:
+                    print(log.read_text(), flush=True)
+                    return result.returncode or 2
+                index += 1
     return 0
 
 

@@ -9,3 +9,31 @@ Exactly three direct gpt-6.2-astra ultra agents were started for reuse/definitio
 At the follow-up, main was still the initial SHA and all 29 new comments on page 2 were inspected. The active-scope update is https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7441262309. It records direct reuse of B07's general analytic-jet work while preserving B01's actual Schur-cone and original-coordinate proofs. Subsequent compiler calls join the shared `/workspace/shared/critical-lean-build.lock` queue with one Lean worker; other windows' processes and sources are not changed.
 
 Intake is not a build receipt or a claim of Theorem 1. Actual results are recorded only after the commands complete, in Logs/ and Audit.md. The first packet excludes unfinished or unpublished-dependent jet adapters. Publishing it is not a stopping condition for this window.
+
+## Verified continuation scope
+
+The first packet was published as `910747cfbfe441fbe38baa953331bd16fd39ca30`,
+with all 101 files read back completely at that commit. The receipt is
+`Logs/publication-910747cf.json`. Its original mathematical sources remain
+unchanged. The second packet comprises 14 production sources and 70 exact
+public declarations, frozen in `Continuation/Exports.json`, with its own
+`Continuation/DAG.md`, `Continuation/Audit.md` and `Continuation/BUILD.md`.
+These cover the actual rank atlas, analytic submersion restriction, ordinary
+host production, compact jet guards and the same original operator pencils.
+
+Additional claims and renewals were recorded in Issue 1 at comments
+7441924273 and 7441964339. Before the continuation publication, the lead
+synchronized all observed main changes through
+`85d84da3cae1060f00e0c2e48a00d1539e2d54ba`, comparing 519 additional blobs in
+the last synchronization alone. Those changes did not touch this owned path,
+the public entry or Lake configuration, or the frozen build import closure.
+All claim comments through 7442683587 were read before the subsequent
+complementary AH4/AH5 registrations. The original P05.02.a determinant-Hessian
+producer and the original P05.02.c / Q02.04 physical measure applications
+remain with their existing owners.
+
+`ActualHosts/` is the next work scope, registered separately in Issue 1. Its
+candidate sources, even when individually compiled, are excluded from the
+70-declaration continuation packet. Only the same three original direct
+agents continue. A module build or publication is not an endpoint for this
+window or a proof of the requested embedding theorem.

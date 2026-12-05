@@ -1,0 +1,209 @@
+{
+  "status": "verified source and compiled object intake; not a root proof check",
+  "records": [
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean",
+      "sha256": "cf2e4ebc1a0073dd3f48ef84f46dbd3311d1812ee75028b6c4d6d46ae1865e1d",
+      "bytes": 27744
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean.private",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean.private",
+      "sha256": "93b84dea01a1ff589efd775924d3f0d4d0e8f6a9e82b7db9d08545238e275370",
+      "bytes": 124096
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean.server",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean.server",
+      "sha256": "8aaa58b31d36d78a5dfb3c0819968808fd6c081fa392b394817517b065d6ec50",
+      "bytes": 2096
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.ir",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularPivot.ir",
+      "sha256": "8e1861a188913e83b42723c7f1b76f2c4c8672a0bb6c37bc794531c688eff11d",
+      "bytes": 1816
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.ir.sig",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularPivot.ir.sig",
+      "sha256": "ca2c1b8634a60d192ad0eecb58ff4e3a5e5e9ccae7fca25aeee5a5dfd7639375",
+      "bytes": 176
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean",
+      "sha256": "f985097b4bd0370e6b8f08901be837d464a401f1209b3ea621e8d9560ecd75c9",
+      "bytes": 62496
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean.private",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean.private",
+      "sha256": "07511578cfaa84e43281789529b8c07dc517fd89c099640b2b25b71098de5bd4",
+      "bytes": 237264
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean.server",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean.server",
+      "sha256": "6ccfdd1065125ab0aa3e58ccafd15491c1b51ee9ec04ed36e12746bef5e9362e",
+      "bytes": 5672
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.ir",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.ir",
+      "sha256": "60023f8d3b28173547b2e8b5dd2edb28448be3b08ac85bae76169f60c31e08cd",
+      "bytes": 2424
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.ir.sig",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.ir.sig",
+      "sha256": "4ec0baa49f3905b6dd88005e949777f813e0eeb4c9fb2cfb507ad1b377a20eca",
+      "bytes": 176
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean",
+      "sha256": "12ac8e2af5b3bfba2fe8b976264dd9b14950460659c03757273058aa318d64a7",
+      "bytes": 12552
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean.private",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean.private",
+      "sha256": "93e24285baf8f62b82b96648a4a10651c1426ff871083c58503c001364a54077",
+      "bytes": 90168
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean.server",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean.server",
+      "sha256": "66f256bfe9f6088291fb4342a4178e8c49292fdf31e6347707111a6b8ddc92b6",
+      "bytes": 2168
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.ir",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.ir",
+      "sha256": "e8e123501ddd2e45cf8cb2a2218c2d663391aba0b4c04a6a0a23816968415e55",
+      "bytes": 1904
+    },
+    {
+      "object": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.ir.sig",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.ir.sig",
+      "sha256": "84303eb32791001098a1b8b02a0c975af91de9bc120b355cf744880627ff531f",
+      "bytes": 176
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean",
+      "sha256": "08d91cebeff222df24d880a2892fb4f0bc7ad366c753582bb884004b08dcb304",
+      "bytes": 186096
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean.private",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean.private",
+      "sha256": "245d7accfe1cb969c60ab72ad8112dce4121130cc15981a32a7a24f744325567",
+      "bytes": 368144
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean.server",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean.server",
+      "sha256": "8355b509c4c0963053e60281ea16bad6e102dfa9d022cc3cac838b46468aaab7",
+      "bytes": 8320
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.ir",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.ir",
+      "sha256": "b0d0b6a0347230a810193835c48b171fba1b60d2da44b1520f8883f45dd9875a",
+      "bytes": 3264
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.ir.sig",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.ir.sig",
+      "sha256": "d91cbbddcc307bc4dcfb9a5f713d1ea88becb3679c1863cdd53862710af1c620",
+      "bytes": 176
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.olean",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/published-jet-oleans/CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.olean",
+      "sha256": "409da55a558126dccfbbcca64359d9ce52859017dae1e67a3b1c39f7ae8e1311",
+      "bytes": 351712
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.ir",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/published-jet-oleans/CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.ir",
+      "sha256": "56ee775ba63a90ead81b0b37477336f5342fc1a1ae885b61418f4d4420113a39",
+      "bytes": 1856
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/published-jet-oleans/CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean",
+      "sha256": "4d8a3e5dd50017f37b5596c5cca1977c4ee0ed5e483de3f697d34664f7449ae7",
+      "bytes": 23464
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean.private",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/published-jet-oleans/CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean.private",
+      "sha256": "d606db59e975cc69027b054f93188c625d6ec54c5e2de3bfe0e1d7b572726fe2",
+      "bytes": 99048
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean.server",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/published-jet-oleans/CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean.server",
+      "sha256": "2f0e0caae646f23620b7aaf81d35499407f8348f4b670f662b129b477c76fa5f",
+      "bytes": 2160
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.ir.sig",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/published-jet-oleans/CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.ir.sig",
+      "sha256": "7f8e049ba0d330efd7db9ea3dca492678bceb49e3a95cc37b1bf06e3fefa27ff",
+      "bytes": 176
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/FiniteJet.olean",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/published-jet-oleans/CriticalEmbedding/NewBatch01/FiniteJet.olean",
+      "sha256": "1686ea620bb2ef12b4d90053b06d18a9fe54ea7b19b4c2e7d57df5756d2636d3",
+      "bytes": 453176
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/QuadraticUnitSphere.olean",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/published-jet-oleans/CriticalEmbedding/NewBatch01/QuadraticUnitSphere.olean",
+      "sha256": "673adb24beaef38b7d4178a7b1d6c8af916f40ee647e55a0982c1bb4d9c2f292",
+      "bytes": 359624
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/HostJetFloor.olean",
+      "from": "/workspace/scratch/bba1b095a077/reuse_notes/published-jet-oleans/CriticalEmbedding/NewBatch01/HostJetFloor.olean",
+      "sha256": "598ac731929f665b135996ef6fda7d2c07303e9d9e9bd39a2460a8564ffb2210",
+      "bytes": 311000
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean.private",
+      "from": "/workspace/scratch/bba1b095a077/audit_notes/cont-OrdinaryHostDimension-zo4vplm7/CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean.private",
+      "sha256": "14fd8de65d90618a5fd80e559f1ca9f9360693b2a0c282fec4ff3dc02701ea23",
+      "bytes": 189200
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean",
+      "from": "/workspace/scratch/bba1b095a077/audit_notes/cont-OrdinaryHostDimension-zo4vplm7/CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean",
+      "sha256": "a8e7d2b2f6bd39a4ebf67127ba05e3d7d06386d6409995b3f959591b1035999d",
+      "bytes": 43496
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.ir",
+      "from": "/workspace/scratch/bba1b095a077/audit_notes/cont-OrdinaryHostDimension-zo4vplm7/CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.ir",
+      "sha256": "7fbd101378a5dc08017e4c1a229b1264f288f9a11102e2b51412fddc69cde490",
+      "bytes": 2152
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.ir.sig",
+      "from": "/workspace/scratch/bba1b095a077/audit_notes/cont-OrdinaryHostDimension-zo4vplm7/CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.ir.sig",
+      "sha256": "2d5c17f91d8eab48822e6f2f3a4a984f3b19c20bbea2d14ecf1edaec5404d08a",
+      "bytes": 176
+    },
+    {
+      "object": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean.server",
+      "from": "/workspace/scratch/bba1b095a077/audit_notes/cont-OrdinaryHostDimension-zo4vplm7/CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean.server",
+      "sha256": "96c8605f81190a7a46fcb29c6b82a96d2703bfeb670aed9a8de4a62eef1103e1",
+      "bytes": 2056
+    }
+  ]
+}

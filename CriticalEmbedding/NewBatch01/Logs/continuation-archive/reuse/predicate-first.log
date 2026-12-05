@@ -1,0 +1,15 @@
+CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart
+CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.lean:33:31: error: invalid `▸` notation, expected result type of cast is 
+  f x ∈ {y | ↑y ∈ U}
+however, the equality 
+  Eq.symm (hf x hx)
+of type 
+  ↑x = ↑(f x)
+does not contain the expected result type on either the left or the right hand side
+CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.lean:34:31: error: invalid `▸` notation, expected result type of cast is 
+  g y ∈ {x | ↑x ∈ U}
+however, the equality 
+  Eq.symm (hg y hy)
+of type 
+  ↑y = ↑(g y)
+does not contain the expected result type on either the left or the right hand side

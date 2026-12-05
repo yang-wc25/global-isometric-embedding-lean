@@ -1,0 +1,66 @@
+{
+  "revision": "bc6d492ec9c5960e8c165b3aa7f051f61dc71361",
+  "all_six_sources_and_raw_logs_match": true,
+  "live_exports": [
+    "compact_linear_analytic_directional_floor",
+    "compact_host_quadratic_directional_floor",
+    "quadraticCoefficientFunctional",
+    "quadraticCoefficientFunctional_apply_outer",
+    "quadraticCoefficientFunctional_injective",
+    "continuous_quadraticCoefficientFunctional",
+    "compact_homogeneous_quadratic_jet_floor",
+    "quadraticCoefficientLinearMap",
+    "quadraticCoefficientSphere",
+    "isCompact_quadraticCoefficientSphere",
+    "all_unit_quadratics_directional_jet_floor",
+    "homogeneousCoordinateEquiv",
+    "homogeneousCoefficientNorm",
+    "all_unit_affine_host_jet_floor",
+    "exists_ordinary_host_jet_floor_neighborhood"
+  ],
+  "checked": 15,
+  "distinct_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_records": [
+    {
+      "source": "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean",
+      "sha256": "109a22f449b4ef288a921a9b3366e931182651f82e9076018eeed27a50adfa65",
+      "git_blob": "6e2068b8693af34f9d935a97a5e7a6b2842ed5f2"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean",
+      "sha256": "4ae88d7afd4bc3703a3b3e1fd2cb2b80ed6bf048eb8876f08809b32c207470e6",
+      "git_blob": "cb4d338386e54b3d09e6ef31c8a1b23e1fbc196d"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/FiniteJet.lean",
+      "sha256": "378cae8a7a6991b1c734349e01742ff25a0559a404adceb6f2fae86c2ad7dfc9",
+      "git_blob": "c0fc8b66b7e789075d6a8acc5af436f39712857d"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/QuadraticUnitSphere.lean",
+      "sha256": "bdc3b9dee64eb7931d2e5a3927c1e30a368a0b97960cb330ee23f95c58f095b7",
+      "git_blob": "efea87afaee6c518681b84d462dab1bca2d00a8d"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/HostJetFloor.lean",
+      "sha256": "007e6881c1dc82ae0c38012ae7267217de0b1ced97559420e3863fc841c7037e",
+      "git_blob": "bf81a087a971e9306a68eb0477e6f6e926273f1d"
+    },
+    {
+      "source": "AuditProductionJet.lean",
+      "sha256": "a2717d1ef82d0df49ae2537a83c7731181cda74651345643286bede3667e5d63",
+      "git_blob": "71c3f09dc95903a8d67a1cef55c9b86d7c18ce99"
+    }
+  ],
+  "receipt_sha256": "1f95e496646db051d8ee6c1a78e9eb290a836ba5df930006f046bd495e63fc94",
+  "check_raw_sha256": "2a0bd44bc454ab91fb736cd0cb6c4b946757dfebf4e115e69644538b777f47d7",
+  "old_legacy_source_matches_live": {
+    "FiniteJet": true,
+    "QuadraticUnitSphere": true,
+    "HostJetFloor": true
+  }
+}

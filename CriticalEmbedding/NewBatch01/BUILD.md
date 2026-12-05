@@ -27,3 +27,13 @@ Earlier unsuccessful elaborations and source-hash-specific checks are retained a
 Initial source baseline was `a862fc21c96dc7041e485a5c4f620df6d0a19391`. Before publication, additions under NewBatch08, SignedPencils, NewBatch02, NewBatch05 and NewBatch10 were synchronized from main through `fd305bfd033c7263af928a9a93cc68c01304e10d`, verifying each changed blob against the GitHub compare result. These updates did not alter B01's imported project sources, its pinned package sources, the public target, the lakefile or the manifest. All tested packet hashes remained unchanged. The final write uses a freshly checked current parent, an expected SHA and `force=false`; the resulting commit and full-file readback evidence are recorded in Issue 1 and the next work checkpoint.
 
 The remaining actual pencil/onto derivative, signed opening, analytic host production, finite jets/material-parameter persistence, sublevel estimates, P02 and global construction remain explicit dependencies. See `DAG.md` and `Audit.md` for the exact distinction between the proved local statements and the requested endpoint.
+
+## Subsequent continuation
+
+The first packet's commit and complete 101-file readback are recorded in
+`Logs/publication-910747cf.json`. The historical scope above is preserved.
+The subsequent 14-source, 70-declaration packet has its own exact inventory,
+executed results and remaining gates in [Continuation/BUILD.md](Continuation/BUILD.md).
+It adds actual ordinary-host production and same-pencil consumers under the
+specified transverse high-node hypotheses. This does not produce the high
+node, signed physical opening, material-family uniformity or global embedding.

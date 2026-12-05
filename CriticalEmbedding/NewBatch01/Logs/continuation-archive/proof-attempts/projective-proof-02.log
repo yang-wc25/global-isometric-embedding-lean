@@ -1,0 +1,9 @@
+sha256 2584fc02a7e47cea6d0cf42321ac63397d0e4e8bd8d1cc0e47299ba72ce71c0e
+/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.olean CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean
+CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean:51:4: error: Type mismatch
+  surjective_affine_tangent_of_radial_zero e ?m.368 ?m.369 ?m.370
+has type
+  Function.Surjective fun p => ?m.368 (e (0, p))
+but is expected to have type
+  Function.Surjective fun p => T (e (0, p))
+exit 1

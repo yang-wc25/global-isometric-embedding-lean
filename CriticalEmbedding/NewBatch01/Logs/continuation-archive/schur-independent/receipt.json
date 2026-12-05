@@ -1,0 +1,232 @@
+{
+  "source_sha256": {
+    "RankStratumChart": "3d89cd8aaddc49d6dd8966473fe86aa55b3d6fd56a006dfbef6f0c046d497186",
+    "SubmersionRankChart": "7f238b653b3861177d7f98c5fa8a97b67908dfb35fa61e33b18d857392634564",
+    "OrdinaryHostProduction": "f46aeb820caa8539ee368eea0623b20bfd3605fda1b7fef0f8e8500249e157de"
+  },
+  "query_only_verified_sources": {
+    "CompactHostJetGuard": "38f2c25baa2332bf15c06085b0f0f7b30002fa6f10236bed0a1f717d9955da41",
+    "OrdinaryHostJetProduction": "42886f28da937fed513b859120ef8f16ae05bc9d75acec8d0c63d92631a1430d"
+  },
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "/workspace/shared/critical-lean-build.lock held for this short serial source sequence",
+  "started_utc": "2026-12-05T17:35:35.108316+00:00",
+  "entries": [
+    {
+      "stage": "RankStratumChart",
+      "started_utc": "2026-12-05T17:35:35.108467+00:00",
+      "finished_utc": "2026-12-05T17:35:39.607019+00:00",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/integrated-schur-67fiubmd/CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean"
+      ],
+      "exit_code": 0,
+      "log": "RankStratumChart.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "SubmersionRankChart",
+      "started_utc": "2026-12-05T17:35:39.607616+00:00",
+      "finished_utc": "2026-12-05T17:35:42.191678+00:00",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/integrated-schur-67fiubmd/CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean"
+      ],
+      "exit_code": 0,
+      "log": "SubmersionRankChart.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "OrdinaryHostProduction",
+      "started_utc": "2026-12-05T17:35:42.192073+00:00",
+      "finished_utc": "2026-12-05T17:35:44.271609+00:00",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/integrated-schur-67fiubmd/CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostProduction.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostProduction.lean"
+      ],
+      "exit_code": 0,
+      "log": "OrdinaryHostProduction.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "Audit",
+      "started_utc": "2026-12-05T17:35:44.271953+00:00",
+      "finished_utc": "2026-12-05T17:35:46.655352+00:00",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/integrated-schur-67fiubmd/Audit.lean"
+      ],
+      "exit_code": 0,
+      "log": "Audit.log",
+      "log_sha256": "a1c5e8abd7d7929e08d7f8b8171c4b67cc3887e54c0265746f3d6982368ab4a2"
+    }
+  ],
+  "axioms": {
+    "PivotAmbient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PivotRankStratum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pivotRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pivotGraph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rank_pivotGraph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "analyticAt_pivotGraph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pivotLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pivotLift_val": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "open_pivotSource": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rankStratumPivotChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "analyticAt_rankStratumPivotChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinaryPivotReindex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinaryWithFreeHomeomorph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinaryPivotChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mem_ordinaryPivotChart_source": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mem_ordinaryPivotChart_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "analyticAt_ordinaryPivotChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinaryPivotRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinaryPivotChart_symm_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_ordinaryPivotChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_analytic_submersion_openChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "predicateInverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "predicateInverse_val": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "submersionPredicateChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "submersionPredicateChart_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "submersionPredicateChart_symm_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "analyticAt_submersionPredicate_host": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_analytic_ordinary_hosts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_compact_affine_host_jet_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_produced_ordinary_host_jet_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finished_utc": "2026-12-05T17:35:46.656118+00:00"
+}

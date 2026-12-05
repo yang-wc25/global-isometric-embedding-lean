@@ -1,0 +1,5 @@
+CriticalEmbedding/NewBatch01/Continuation/PencilHostProduction.lean:118:8: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  Eventually.mono (heq w hw) fun t ht' => congrArg (fun v => Q (1, v)) (Eq.symm ht')
+has type
+  (𝓝 w).1 {x | (fun x => Q (1, ↑(↑G x)) = Q (1, ↑(↑e x))) x}
+which does not have the necessary form.

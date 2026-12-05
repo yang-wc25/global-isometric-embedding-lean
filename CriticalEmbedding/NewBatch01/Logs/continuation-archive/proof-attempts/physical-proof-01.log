@@ -1,0 +1,9 @@
+sha256 abf99f0b3b0f13778e3d9f0956b47aac7846003ba8878c5b2dd01d8fd544d79c command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.olean", "CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.lean"] cwd /workspace/scratch/bba1b095a077/repo
+start_utc 2026-12-05T17:40:07.403163+00:00
+CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.lean:58:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.NewBatch01.ordinary_test_of_physical_mixed_stress_pencil`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+end_utc 2026-12-05T17:40:13.349406+00:00 elapsed_seconds 5.946 exit 1

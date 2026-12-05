@@ -1,0 +1,4 @@
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:115:4: error: Unused tactic linter: `change pivotRead (pivotLift z).val = z` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

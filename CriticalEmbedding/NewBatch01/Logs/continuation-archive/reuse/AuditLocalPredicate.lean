@@ -1,0 +1,17 @@
+module
+
+public import CriticalEmbedding.NewBatch01.Continuation.LocalPredicateChart
+
+open CriticalEmbedding.NewBatch01
+#check @localPredicateChart
+#print axioms localPredicateChart
+#check @localPredicateChart_source
+#print axioms localPredicateChart_source
+#check @localPredicateChart_target
+#print axioms localPredicateChart_target
+#check @localPredicateChart_apply_val
+#print axioms localPredicateChart_apply_val
+#check @localPredicateChart_symm_apply_val
+#print axioms localPredicateChart_symm_apply_val
+#check @localPredicateChart_comp_val_eventuallyEq
+#print axioms localPredicateChart_comp_val_eventuallyEq

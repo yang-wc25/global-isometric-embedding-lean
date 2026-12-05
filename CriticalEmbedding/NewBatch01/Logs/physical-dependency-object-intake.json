@@ -1,0 +1,195 @@
+{
+  "status": "read-only exact-source import closure intake, no new proof claim",
+  "rows": [
+    {
+      "path": "GlobalEmbedding/Paper/FrameGramInvertible.olean",
+      "sha256": "77ddb4dd7730aa18d1b0209048aba3b3f48eb5e84272f429d215c62b9eafb724",
+      "source_sha256": "14dfad56289b65c275b4886f7a6eabfd54aea1a02c5235cd7701d4b7bb273590"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/FrameGramInvertible.olean.hash",
+      "sha256": "570714d9c615ede318264866c5d336b54fb3d4fd659527ac9d62cae114e4c402",
+      "source_sha256": "14dfad56289b65c275b4886f7a6eabfd54aea1a02c5235cd7701d4b7bb273590"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/NormalProjectionGramFormula.olean",
+      "sha256": "4f61d32f3224b3a55af9ea35d3a887d9a1888248407db43b455948df2e27b50d",
+      "source_sha256": "9bd89cc4d13fd38f5605bd9964930574bbc04dbe8c96c5f63cb5d228762e0782"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/NormalProjectionGramFormula.olean.hash",
+      "sha256": "9ea1876555baf60ccbbbe17de0be862ff0bcc88a8aa541fe720c24387a352a1b",
+      "source_sha256": "9bd89cc4d13fd38f5605bd9964930574bbc04dbe8c96c5f63cb5d228762e0782"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean",
+      "sha256": "ad8590aca16e689c2a61b536115afaf221aee1221bdfcbee5b8140ea9cf73393",
+      "source_sha256": "95cacce422a45fa21bc72b6d73a6cc40b933476ba830cb5b4e244adb5428d664"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean.hash",
+      "sha256": "9280053572fbf7b4818ec236e61672f9ba955730e690667a09e135334161b2cc",
+      "source_sha256": "95cacce422a45fa21bc72b6d73a6cc40b933476ba830cb5b4e244adb5428d664"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.olean",
+      "sha256": "b6405b714fb5fdd5cbfda8c607b4587a1f6b682f90f5f0b0c4d02bff454c1143",
+      "source_sha256": "057ed5ab453f5a0343cdec763193ec477ba73b26d10e5434037c820dbec17cb6"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.olean",
+      "sha256": "b86ea63e49dc6b76aa51171fba29fdf5936c9b181b9163cf612422e6602b11f2",
+      "source_sha256": "5081048d92be5dfa6ce4df0ee25c67908850dcf349195507be9ece5b94890ccf"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SmoothFrameGramCoefficients.olean",
+      "sha256": "cb5daa65cf8f4c2f32c39891a31f6958d354e69f00fad4bfe419567d7ecfa722",
+      "source_sha256": "457ce261a85635ed1009bf7a03c96f452948c29242d19566a26823fc984911e3"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SupportedKernelRadicalClosed.olean",
+      "sha256": "b77bd4067c1328a8cf7cf87f26e8d7d55a5729aa016307f3ff2df14ff55dd437",
+      "source_sha256": "20d51adb66c3df3c01d21c743c3380c7ac122647c525428dd3a123b1a47b8ec5"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.olean",
+      "sha256": "6e051dad478295ef68a1c73934c9e24d8522a25f15d7f6e0ccdba5b553e09d79",
+      "source_sha256": "b02676b89d7c76456a69b4f2712efc35b5a2a374090b8309c2b461d645456956"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/FreeGramRightInverse.olean",
+      "sha256": "e7f003df036e60abd1713364d0f0265f9fdf7eaa849913f775deb9525f49794b",
+      "source_sha256": "d206a06d4700d1b3727a0d59446c5e8918c6a6567b4f9b05c966da97f1548256"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.olean",
+      "sha256": "1f1d4d31ed0679257bdd15e4302006c32601c9c5a77ef7358a013fab1c2cf3e7",
+      "source_sha256": "a2f79b96a4b522f824d1c2a80f18a3810b9ce09a8cce5677eb366ab1b1fa0856"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/BilinearContraction.olean",
+      "sha256": "0ad1780077cbab25f81cd30b6f227b3d9e485d1cbee9627336615424ae23f76e",
+      "source_sha256": "931aad426bedc5fc30831f20ac8dca8ddee25ca0d0f08291bb573492b6609080"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/BilinearContraction.olean.hash",
+      "sha256": "8acd174d019aa2b09bd933e4eb8c6ca7b82541b08f3473630c3a39f8140e04b3",
+      "source_sha256": "931aad426bedc5fc30831f20ac8dca8ddee25ca0d0f08291bb573492b6609080"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/TensorContraction.olean",
+      "sha256": "37f3ab070234332b6f13a70cf483f0a0b8b2c006ea1b317646310eca3e3b488e",
+      "source_sha256": "5c7839ec607092176800ce9228610aa8b7cdabbc97adbee921f49794a6a76a32"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/TensorContraction.olean.hash",
+      "sha256": "3c46b7abfa8c52cb116266a89a81c0560ede35cae4de5291d5b7a2dd0a8f8bbd",
+      "source_sha256": "5c7839ec607092176800ce9228610aa8b7cdabbc97adbee921f49794a6a76a32"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SymmetricSquare.olean",
+      "sha256": "b819af069fdc0206cddebc712c3d8e80795e187c9fda542e39ef239e84ec2a9e",
+      "source_sha256": "2c0235a313040c1d2b4991264552b5fd42613922dd53d87f6ac42b361348bbef"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SymmetricSquare.olean.hash",
+      "sha256": "9e80f4d5e0335f5cf7c7013230fc0bd4a27330fbef50484e6c8ea28219671ace",
+      "source_sha256": "2c0235a313040c1d2b4991264552b5fd42613922dd53d87f6ac42b361348bbef"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/TensorContractionRelations.olean",
+      "sha256": "d4ec47fd0af5b861b69dcb0cbeaa9f65931ad1674351dce4f400a116b2916440",
+      "source_sha256": "7cca6e276202cf735ec0e51c5f202d94ef581a6e4c78e17764c7b84bf3bb9ca0"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/TensorContractionRelations.olean.hash",
+      "sha256": "ae740aa221740d13f7fbb92ab41d4c0bad9c9020a887aff3d6d0b337936e600d",
+      "source_sha256": "7cca6e276202cf735ec0e51c5f202d94ef581a6e4c78e17764c7b84bf3bb9ca0"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/QuotientContraction.olean",
+      "sha256": "93dab52230bffd9a0294e49ad9df8bf8b6f1fe99c4f0726e2439548b39adced3",
+      "source_sha256": "bde61e0e869bbe13a1a6257fc556931b13be26f6bb0be2b9b336fafdca501b48"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/QuotientContraction.olean.hash",
+      "sha256": "4ef97a4381634fcd961d77b769f118aa4ef35ac47e38bb47175e27390599919b",
+      "source_sha256": "bde61e0e869bbe13a1a6257fc556931b13be26f6bb0be2b9b336fafdca501b48"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SymmetricBilinearRelations.olean",
+      "sha256": "d56396b143f73b34c54b54bac1f2052007dfe2f4ed2cbb7980b74f77b2d33ee2",
+      "source_sha256": "72653572caf5be33e0b6abd8c815433ff91e0da0347437a588e468950666e0ae"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SymmetricBilinearRelations.olean.hash",
+      "sha256": "8d62db3ec5b907c915e3f56d1f7687db7903e4e5f8f6105c01e77b250146ad63",
+      "source_sha256": "72653572caf5be33e0b6abd8c815433ff91e0da0347437a588e468950666e0ae"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SymmetricBilinearDescend.olean",
+      "sha256": "df1e8a14ecf4708e821cd7906decc25365db9e0bd545f2a4ddfcc0232ce1b752",
+      "source_sha256": "cb256270ee9200aa28c521fb776a587a4111f78bae30e024b04ba15d05d63c13"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SymmetricBilinearDescend.olean.hash",
+      "sha256": "fde8af3fb4e0a9c08d04f1d922765015341c95536bf288e683700e6ffcb21664",
+      "source_sha256": "cb256270ee9200aa28c521fb776a587a4111f78bae30e024b04ba15d05d63c13"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SymmetricSquareLinearMap.olean",
+      "sha256": "86def0efcb2aae7e1e4e473831db4a583d4627e9f62a1986b9246146a8e52def",
+      "source_sha256": "df3f5250b73edd8c90738e9030a0943dfa4399f847aed31470c18ba550559976"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SymmetricSquareLinearMap.olean.hash",
+      "sha256": "dcada88afcd791f5fbdb3e0f53fdafb0f301168854d228f257cf4e6c19d04fce",
+      "source_sha256": "df3f5250b73edd8c90738e9030a0943dfa4399f847aed31470c18ba550559976"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean",
+      "sha256": "c7613a4eb457d59616c3b93cd08392c4250e53e21d5c03add0746149f6ec779b",
+      "source_sha256": "b1f6de34ff4f3653aab9555bbb362ef32ce1e0ee8b148d3076b5709434277f9e"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean.hash",
+      "sha256": "ce4a454c4edb209205995114af48d52ac93e34384d077655dc25e9182acd2034",
+      "source_sha256": "b1f6de34ff4f3653aab9555bbb362ef32ce1e0ee8b148d3076b5709434277f9e"
+    },
+    {
+      "path": "GlobalEmbedding/Paper/ContractionCovectorFamily.olean",
+      "sha256": "21121aa804ade0e6c02287b14caae7bc917a9f1ba8aa1aa7702d9700dde8855b",
+      "source_sha256": "8540d9da90be77d5b18b480ff5abbb4d0cd1aeb08245a3d8e10aef5b26cc3d45"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.olean",
+      "sha256": "aa1b2848e9e925db766659a730c2579f61dd01eb5092e55b19f44038a5030778",
+      "source_sha256": "2ebea402b2d9652cd2f3ebab1117e00cd2272850079102207b83649d2057b7f1"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/PhysicalReading.olean",
+      "sha256": "f0787aeed2ede02f4733afdeec0b6a6f9ab910d96b13a8c42618fc56c2b3cf92",
+      "source_sha256": "2757660284ca481c4c87e64745567d92bc4cfb7e82f14cb5211d1aa2a9007dd1"
+    },
+    {
+      "path": "Upgrade/RankQSchur.olean",
+      "sha256": "b661ec9ddfb366331cbdae76ab215d133d0c546b5bdf96d77b93093f01f58f8c",
+      "source_sha256": "2966b612b433a02235d9e8840775fd5c4f33d4ef1d917d83cf5bdf1aa062e08a"
+    },
+    {
+      "path": "Upgrade/RankQSchurRank.olean",
+      "sha256": "c44618d9e809f380a59073b74c8efa330f912eb6cde21efcc28302a80da7a31f",
+      "source_sha256": "91cbbaf38e596082564a1db760216c5643d4c1e98eeac21ecf3ae9c8a6648778"
+    },
+    {
+      "path": "Upgrade/RankQSchurDifferential.olean",
+      "sha256": "8ecab98ef31f2fe0e0a4fa6413b5b0e6ab757eae73a9c09e2a6dab1f0a422552",
+      "source_sha256": "6c1343f72abb59cca303defe10ad4bbe699c963b478f296d5c2e32f6f03e744f"
+    },
+    {
+      "path": "Upgrade/RankQLegalSchurDerivative.olean",
+      "sha256": "5c1b33124f59ab879a64b623bd1b41f9f353c13b3eea93dae065397a373de8a6",
+      "source_sha256": "457baa6f55afd4b30afd94f4c44231c112bb59a029ed72492fc1e3d6d122f28e"
+    }
+  ]
+}

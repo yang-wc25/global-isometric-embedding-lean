@@ -1,0 +1,12 @@
+import CriticalEmbedding.NewBatch01.Continuation.PencilHostProduction
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @original_corank_two_iff_schur_rank
+#print axioms original_corank_two_iff_schur_rank
+#check @exists_square_pencil_ordinary_hosts
+#print axioms exists_square_pencil_ordinary_hosts
+#check @exists_square_pencil_host_jet_floor
+#print axioms exists_square_pencil_host_jet_floor
+
+end CriticalEmbedding.NewBatch01

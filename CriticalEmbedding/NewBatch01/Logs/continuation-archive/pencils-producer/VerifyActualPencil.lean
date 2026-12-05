@@ -1,0 +1,31 @@
+import CriticalEmbedding.NewBatch01.Continuation.PhysicalPencil
+
+open CriticalEmbedding.NewBatch01
+#check @analyticAt_rankQSchur
+#print axioms analyticAt_rankQSchur
+#check @schurOperatorCoordinates
+#print axioms schurOperatorCoordinates
+#check @rank_schurOperatorCoordinates
+#print axioms rank_schurOperatorCoordinates
+#check @actual_pencil_rank_eq_add_schur_matrix_rank
+#print axioms actual_pencil_rank_eq_add_schur_matrix_rank
+#check @actual_pencil_schur_data
+#print axioms actual_pencil_schur_data
+#check @ordinary_test_of_transverse_operator_pencil
+#print axioms ordinary_test_of_transverse_operator_pencil
+#check @ordinary_test_of_square_pencil
+#print axioms ordinary_test_of_square_pencil
+#check @surjective_affine_tangent_of_radial_zero
+#print axioms surjective_affine_tangent_of_radial_zero
+#check @ordinary_test_of_homogeneous_square_pencil
+#print axioms ordinary_test_of_homogeneous_square_pencil
+#check @mixedStressAngularPencil
+#print axioms mixedStressAngularPencil
+#check @mixedStressAngularPencil_apply
+#print axioms mixedStressAngularPencil_apply
+#check @mixedStressRieszPencil
+#print axioms mixedStressRieszPencil
+#check @mixedStressRieszPencil_ker
+#print axioms mixedStressRieszPencil_ker
+#check @ordinary_test_of_physical_mixed_stress_pencil
+#print axioms ordinary_test_of_physical_mixed_stress_pencil

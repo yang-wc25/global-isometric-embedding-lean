@@ -1,0 +1,42 @@
+{
+  "source": "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.lean",
+  "source_sha256": "8746ba0ee4aba2dea8172b0f032a32c6dd33c6004a457122211f43a9f4edcd09",
+  "source_git_blob": "c826b3253a0cdefd1813fb5cc9dc0b4eef6d2d8c",
+  "source_unchanged": true,
+  "audit_start_utc": "2026-12-05T17:29:04.460048+00:00",
+  "audit_exit": 0,
+  "audit_command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/bba1b095a077/reuse_notes/AuditLocalPredicate.lean"
+  ],
+  "audit_log_sha256": "fcbde04d42b0e9e18cc4f5fe763ff81d4cb7db42cd0385203bbbf2abf9ddac5d",
+  "public_declarations": [
+    "localPredicateChart",
+    "localPredicateChart_source",
+    "localPredicateChart_target",
+    "localPredicateChart_apply_val",
+    "localPredicateChart_symm_apply_val",
+    "localPredicateChart_comp_val_eventuallyEq"
+  ],
+  "build_log_sha256": "98c6b9507cf67ccbd3c51710765c4e95cc44134a82854052cc1e49a254969b49",
+  "build_log": "predicate-second.log",
+  "build_command": [
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/bba1b095a077/reuse_notes/chart-oleans/CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.olean",
+    "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.lean"
+  ],
+  "build_exit": 0,
+  "output_hashes": {
+    ".olean": "2a403a96d211d930bd68c4258a274dd5a28bb60edd6768f39216ca91b9fe76bd",
+    ".olean.private": "2fb7521ddc7f7242eede5c178d7a1bbd90b3d50de9918724a78d466d776a8df1",
+    ".olean.server": "a5145f9b88cfcda2da59dbfd6607790757dc9ce87974575417943a73919e265b",
+    ".ir": "4c518e7eec4df15e26312fe60a6aac4a68aa0d360801eff8ffc22db951712826",
+    ".ir.sig": "24c5ee1145c80240a4cb683d20f5efe20b0975a96da10158296c7aaf08cd45a1"
+  }
+}

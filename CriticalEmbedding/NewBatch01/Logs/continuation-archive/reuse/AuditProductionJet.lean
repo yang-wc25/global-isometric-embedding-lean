@@ -1,0 +1,33 @@
+import CriticalEmbedding.NewBatch01.HostJetFloor
+
+open CriticalEmbedding.NewBatch01
+#check @compact_linear_analytic_directional_floor
+#print axioms compact_linear_analytic_directional_floor
+#check @compact_host_quadratic_directional_floor
+#print axioms compact_host_quadratic_directional_floor
+#check @quadraticCoefficientFunctional
+#print axioms quadraticCoefficientFunctional
+#check @quadraticCoefficientFunctional_apply_outer
+#print axioms quadraticCoefficientFunctional_apply_outer
+#check @quadraticCoefficientFunctional_injective
+#print axioms quadraticCoefficientFunctional_injective
+#check @continuous_quadraticCoefficientFunctional
+#print axioms continuous_quadraticCoefficientFunctional
+#check @compact_homogeneous_quadratic_jet_floor
+#print axioms compact_homogeneous_quadratic_jet_floor
+#check @quadraticCoefficientLinearMap
+#print axioms quadraticCoefficientLinearMap
+#check @quadraticCoefficientSphere
+#print axioms quadraticCoefficientSphere
+#check @isCompact_quadraticCoefficientSphere
+#print axioms isCompact_quadraticCoefficientSphere
+#check @all_unit_quadratics_directional_jet_floor
+#print axioms all_unit_quadratics_directional_jet_floor
+#check @homogeneousCoordinateEquiv
+#print axioms homogeneousCoordinateEquiv
+#check @homogeneousCoefficientNorm
+#print axioms homogeneousCoefficientNorm
+#check @all_unit_affine_host_jet_floor
+#print axioms all_unit_affine_host_jet_floor
+#check @exists_ordinary_host_jet_floor_neighborhood
+#print axioms exists_ordinary_host_jet_floor_neighborhood

@@ -1,0 +1,76 @@
+PivotAmbient : ℕ → ℕ → ℕ → Type
+'CriticalEmbedding.NewBatch01.PivotAmbient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PivotRankStratum : ℕ → ℕ → ℕ → Type
+'CriticalEmbedding.NewBatch01.PivotRankStratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pivotRead : {k m n : ℕ} → PivotAmbient k m n →L[ℝ] CriticalEmbedding.Coefficients.Continuation.RectPivotData k m n
+'CriticalEmbedding.NewBatch01.pivotRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pivotGraph : {k m n : ℕ} → CriticalEmbedding.Coefficients.Continuation.RectPivotData k m n → PivotAmbient k m n
+'CriticalEmbedding.NewBatch01.pivotGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rank_pivotGraph : ∀ {k m n : ℕ} (z : CriticalEmbedding.Coefficients.Continuation.RectPivotData k m n),
+  (Matrix.of z.1).det ≠ 0 → Matrix.rank (pivotGraph z) = k
+'CriticalEmbedding.NewBatch01.rank_pivotGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@analyticAt_pivotGraph : ∀ {k m n : ℕ} (z : CriticalEmbedding.Coefficients.Continuation.RectPivotData k m n),
+  (Matrix.of z.1).det ≠ 0 → AnalyticAt ℝ pivotGraph z
+'CriticalEmbedding.NewBatch01.analyticAt_pivotGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pivotLift : {k m n : ℕ} → CriticalEmbedding.Coefficients.Continuation.RectPivotData k m n → PivotRankStratum k m n
+'CriticalEmbedding.NewBatch01.pivotLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pivotLift_val : ∀ {k m n : ℕ} {z : CriticalEmbedding.Coefficients.Continuation.RectPivotData k m n},
+  (Matrix.of z.1).det ≠ 0 → ↑(pivotLift z) = pivotGraph z
+'CriticalEmbedding.NewBatch01.pivotLift_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+open_pivotSource : ∀ (k m n : ℕ), IsOpen {p | (Matrix.of p.1).det ≠ 0}
+'CriticalEmbedding.NewBatch01.open_pivotSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+rankStratumPivotChart : (k m n : ℕ) →
+  OpenPartialHomeomorph (CriticalEmbedding.Coefficients.Continuation.RectPivotData k m n) (PivotRankStratum k m n)
+'CriticalEmbedding.NewBatch01.rankStratumPivotChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@analyticAt_rankStratumPivotChart : ∀ {k m n : ℕ} {z : CriticalEmbedding.Coefficients.Continuation.RectPivotData k m n},
+  z ∈ (rankStratumPivotChart k m n).source → AnalyticAt ℝ (fun w => ↑(↑(rankStratumPivotChart k m n) w)) z
+'CriticalEmbedding.NewBatch01.analyticAt_rankStratumPivotChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ordinaryPivotReindex : {k r : ℕ} →
+  Fin k ⊕ Fin 2 ≃ Fin r → Fin k ⊕ Fin 2 ≃ Fin r → PivotAmbient k 2 2 ≃L[ℝ] Matrix (Fin r) (Fin r) ℝ
+'CriticalEmbedding.NewBatch01.ordinaryPivotReindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryWithFreeHomeomorph : {k r : ℕ} →
+  Fin k ⊕ Fin 2 ≃ Fin r →
+    Fin k ⊕ Fin 2 ≃ Fin r →
+      (F : Type u_1) → [inst : TopologicalSpace F] → PivotRankStratum k 2 2 × F ≃ₜ { p // p.1.rank = k }
+'CriticalEmbedding.NewBatch01.ordinaryWithFreeHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryPivotChart : {k r : ℕ} →
+  Fin k ⊕ Fin 2 ≃ Fin r →
+    Fin k ⊕ Fin 2 ≃ Fin r →
+      (F : Type u_1) →
+        [inst : TopologicalSpace F] →
+          OpenPartialHomeomorph (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F)
+            { p // p.1.rank = k }
+'CriticalEmbedding.NewBatch01.ordinaryPivotChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mem_ordinaryPivotChart_source : ∀ {k r : ℕ} (row col : Fin k ⊕ Fin 2 ≃ Fin r) {F : Type u_1}
+  [inst : TopologicalSpace F] (w : CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F),
+  w ∈ (ordinaryPivotChart row col F).source ↔ (Matrix.of w.1.1).det ≠ 0
+'CriticalEmbedding.NewBatch01.mem_ordinaryPivotChart_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mem_ordinaryPivotChart_target : ∀ {k r : ℕ} (row col : Fin k ⊕ Fin 2 ≃ Fin r) {F : Type u_1}
+  [inst : TopologicalSpace F] (p : { z // z.1.rank = k }),
+  p ∈ (ordinaryPivotChart row col F).target ↔
+    ((↑p).1.submatrix (fun i => row (Sum.inl i)) fun i => col (Sum.inl i)).det ≠ 0
+'CriticalEmbedding.NewBatch01.mem_ordinaryPivotChart_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@analyticAt_ordinaryPivotChart : ∀ {k r : ℕ} (row col : Fin k ⊕ Fin 2 ≃ Fin r) {F : Type u_1}
+  [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F]
+  {w : CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F},
+  w ∈ (ordinaryPivotChart row col F).source → AnalyticAt ℝ (fun z => ↑(↑(ordinaryPivotChart row col F) z)) w
+'CriticalEmbedding.NewBatch01.analyticAt_ordinaryPivotChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryPivotRead : {k r : ℕ} →
+  Fin k ⊕ Fin 2 ≃ Fin r →
+    Fin k ⊕ Fin 2 ≃ Fin r →
+      (F : Type u_1) →
+        [inst : NormedAddCommGroup F] →
+          [inst_1 : NormedSpace ℝ F] →
+            Matrix (Fin r) (Fin r) ℝ × F →L[ℝ] CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F
+'CriticalEmbedding.NewBatch01.ordinaryPivotRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryPivotChart_symm_eq : ∀ {k r : ℕ} (row col : Fin k ⊕ Fin 2 ≃ Fin r) {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] (p : { z // z.1.rank = k }),
+  ↑(ordinaryPivotChart row col F).symm p = (ordinaryPivotRead row col F) ↑p
+'CriticalEmbedding.NewBatch01.ordinaryPivotChart_symm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_ordinaryPivotChart : ∀ {k r : ℕ},
+  k + 2 = r →
+    ∀ {F : Type u_1} [inst : TopologicalSpace F] (p : { z // z.1.rank = k }),
+      ∃ row col, p ∈ (ordinaryPivotChart row col F).target
+'CriticalEmbedding.NewBatch01.exists_ordinaryPivotChart' depends on axioms: [propext, Classical.choice, Quot.sound]

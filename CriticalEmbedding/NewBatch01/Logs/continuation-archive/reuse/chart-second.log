@@ -1,0 +1,14 @@
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:122:22: error: Application type mismatch: The argument
+  hM
+has type
+  M ∈ {M | (toBlocks₁₁ ↑M).det ≠ 0}
+but is expected to have type
+  (of ?m.199.1).det ≠ 0
+in the application
+  pivotLift_val hM
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:118:16: error: unsolved goals
+k m n : ℕ
+M : PivotRankStratum k m n
+hM : M ∈ {M | (toBlocks₁₁ ↑M).det ≠ 0}
+⊢ ↑(pivotLift (pivotRead ↑M)) = ↑M

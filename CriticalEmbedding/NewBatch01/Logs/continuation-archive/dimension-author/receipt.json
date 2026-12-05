@@ -1,0 +1,54 @@
+{
+  "module": "OrdinaryHostDimension",
+  "source_sha256": "9f96fa906abcde049c77b3fa3975eced26b307cae6ecab75001249345aa50084",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "success": true,
+  "axioms": {
+    "ordinary_host_dimension_add_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinary_host_dimension_add_five": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "entries": [
+    {
+      "stage": "source",
+      "command": [
+        "flock",
+        "/workspace/shared/critical-lean-build.lock",
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/cont-OrdinaryHostDimension-zo4vplm7/CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean",
+        "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.lean"
+      ],
+      "started_utc": "2026-12-05T16:52:12.564339+00:00",
+      "finished_utc": "2026-12-05T16:59:19.396192+00:00",
+      "exit_code": 0,
+      "raw_log": "source.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "signatures",
+      "command": [
+        "flock",
+        "/workspace/shared/critical-lean-build.lock",
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/cont-OrdinaryHostDimension-zo4vplm7/Audit.lean"
+      ],
+      "started_utc": "2026-12-05T16:59:19.396290+00:00",
+      "finished_utc": "2026-12-05T17:08:07.300821+00:00",
+      "exit_code": 0,
+      "raw_log": "signatures.log",
+      "log_sha256": "21b2ffc4f2b54c84b478f8425e53976cbfddd9648bd70986847f0a0efbe42c35"
+    }
+  ]
+}

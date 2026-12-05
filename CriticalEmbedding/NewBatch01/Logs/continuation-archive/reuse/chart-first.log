@@ -1,0 +1,123 @@
+CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal
+CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:122:8: warning: This simp argument is unused:
+  Module.finrank_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Coefficients.Continuation.isOpen_rectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.contDiffOn_rectangularNormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.fderiv_rectangularNormal_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.rectangularNormalChartSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover
+'CriticalEmbedding.Coefficients.Continuation.existsInvertibleRectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:67:72: error: Application type mismatch: The argument
+  AnalyticAt.prod hf hg
+has type
+  AnalyticAt.{0, u_1, 0} ℝ (fun x => (f x, g x)) x
+but is expected to have type
+  AnalyticAt.{0, 0, 0} ℝ (Prod.mk (f x)) (g x)
+in the application
+  AnalyticAt.comp (ContinuousLinearMap.analyticAt_bilinear B.toContinuousBilinearMap (f x, g x)) (AnalyticAt.prod hf hg)
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:76:44: error: Application type mismatch: The argument
+  AnalyticAt.comp (ContinuousLinearMap.analyticAt ?m.174 z.2) h₂
+has type
+  AnalyticAt ℝ (⇑?m.174 ∘ fun p => p.2) z
+but is expected to have type
+  AnalyticAt ℝ (fun p => p.2.1) z
+in the application
+  AnalyticAt.comp (ContinuousLinearEquiv.analyticAt (entriesMatrix k n) z.2.1)
+    (AnalyticAt.comp (ContinuousLinearMap.analyticAt ?m.174 z.2) h₂)
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:78:44: error: Application type mismatch: The argument
+  AnalyticAt.comp (ContinuousLinearMap.analyticAt ?m.250 z.2) h₂
+has type
+  AnalyticAt ℝ (⇑?m.250 ∘ fun p => p.2) z
+but is expected to have type
+  AnalyticAt ℝ (fun p => p.2.2) z
+in the application
+  AnalyticAt.comp (ContinuousLinearEquiv.analyticAt (entriesMatrix m k) z.2.2)
+    (AnalyticAt.comp (ContinuousLinearMap.analyticAt ?m.250 z.2) h₂)
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:82:53: error: Application type mismatch: The argument
+  h₁
+has type
+  AnalyticAt ℝ (fun p => of p.1) z
+but is expected to have type
+  AnalyticAt ℝ (⇑of) z.1
+in the application
+  AnalyticAt.comp (analyticOnNhd_inverse (of z.1) hu) h₁
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:94:24: error: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:103:11: error(lean.unknownIdentifier): Unknown identifier `pivotLift`
+
+Note: A private declaration `pivotLift` (from the current module) exists but would need to be public to access here.
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:127:17: error(lean.unknownIdentifier): Unknown identifier `open_pivotSource`
+
+Note: A private declaration `open_pivotSource` (from the current module) exists but would need to be public to access here.
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:128:18: error(lean.unknownIdentifier): Unknown identifier `open_pivotSource`
+
+Note: A private declaration `open_pivotSource` (from the current module) exists but would need to be public to access here.
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:101:4: error: (kernel) declaration has metavariables 'CriticalEmbedding.NewBatch01.rankStratumPivotChart'
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:144:2: error: Type mismatch
+  Eq.symm (pivotLift_val hw)
+has type
+  pivotGraph w = ↑(pivotLift w)
+but is expected to have type
+  pivotGraph w = ↑(↑(rankStratumPivotChart k m n) w)
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:139:8: error: (kernel) application type mismatch
+  analyticAt_pivotGraph z hz
+argument has type
+  z ∈ (rankStratumPivotChart k m n).source
+but function has type
+  (of z.1).det ≠ 0 → AnalyticAt ℝ pivotGraph z
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:170:81: error: unexpected token '/--'; expected ')', ',' or ':'
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:178:5: error(lean.unknownIdentifier): Unknown identifier `ordinaryWithFreeHomeomorph`
+
+Note: A private declaration `ordinaryWithFreeHomeomorph` (from the current module) exists but would need to be public to access here.
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:181:8: error: (kernel) application type mismatch
+  Iff.intro fun h => h.left
+argument has type
+  w ∈ (ordinaryPivotChart row col F).source → w.1 ∈ (rankStratumPivotChart k 2 2).source
+but function has type
+  (w ∈ (ordinaryPivotChart row col F).source → (of w.1.1).det ≠ 0) →
+    ((of w.1.1).det ≠ 0 → w ∈ (ordinaryPivotChart row col F).source) →
+      (w ∈ (ordinaryPivotChart row col F).source ↔ (of w.1.1).det ≠ 0)
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:187:8: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:198:2: error: Type mismatch
+  AnalyticAt.prod
+    (AnalyticAt.comp
+      (ContinuousLinearEquiv.analyticAt (ordinaryPivotReindex row col)
+        (((fun w => ↑(↑(rankStratumPivotChart k 2 2) w)) ∘ Prod.fst) w))
+      (AnalyticAt.comp h (ContinuousLinearMap.analyticAt (ContinuousLinearMap.fst ℝ (RectPivotData k 2 2) F) w)))
+    (ContinuousLinearMap.analyticAt (ContinuousLinearMap.snd ℝ (RectPivotData k 2 2) F) w)
+has type
+  AnalyticAt ℝ
+    (fun x =>
+      ((⇑(ordinaryPivotReindex row col) ∘ (fun w => ↑(↑(rankStratumPivotChart k 2 2) w)) ∘ Prod.fst) x,
+        (ContinuousLinearMap.snd ℝ (RectPivotData k 2 2) F) x))
+    w
+but is expected to have type
+  AnalyticAt ℝ (fun z => ↑(↑(ordinaryPivotChart row col F) z)) w
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:209:0: error: Not a definitional equality: the left-hand side
+  ↑(ordinaryPivotChart row col F).symm p
+is not definitionally equal to the right-hand side
+  (ordinaryPivotRead row col F) ↑p
+CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean:212:81: error: Type mismatch
+  rfl
+has type
+  ?m.33 = ?m.33
+but is expected to have type
+  ↑(ordinaryPivotChart row col F).symm p = (ordinaryPivotRead row col F) ↑p
