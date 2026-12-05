@@ -1,0 +1,24 @@
+{
+  "module": "GlobalEmbedding.Offline.LocalSmoothingDerivatives",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/LocalSmoothingDerivatives.lean",
+  "source_git_blob": "b2f9995f907cc9f82bdf79f9d0f11dc60e62a7ca",
+  "source_sha256_before": "d27918e62d7505cceff9b8e4c19da7864f8b13546f7846b100279a11cf0b10c5",
+  "cwd": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/LocalSmoothingDerivatives.olean",
+    "GlobalEmbedding/Offline/LocalSmoothingDerivatives.lean"
+  ],
+  "started": "2026-12-05T19:13:41.221890+00:00",
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/LocalSmoothingDerivatives.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191341.221730Z-grid-dep-GlobalEmbedding_Offline_LocalSmoothingDerivatives.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:13:46.076902+00:00",
+  "seconds": 4.855,
+  "log_sha256": "640a140d58b7ecc13c5f3642854a6d5cfdf5709a23d75d066eb8075eec08ec28",
+  "source_sha256_after": "d27918e62d7505cceff9b8e4c19da7864f8b13546f7846b100279a11cf0b10c5",
+  "output_sha256": "dbbed03aeaefbb84ccea6ad1561ce0488c33deea753256d4ab45e2a3ab24384c",
+  "companions": {}
+}

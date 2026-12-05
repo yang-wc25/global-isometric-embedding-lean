@@ -123,13 +123,23 @@ entry. Its 28 and 43 exact axiom queries still contained only the standard
 three axioms. See `POST_PUBLICATION_SHOULDER_AUDIT.md` and
 `Validation/PublishedReadback2/` for the actual commands and raw outputs.
 
+The third packet is published at
+[`eba67350ecbc69fc6fc3c4e7a6b63715015ffce9`](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/eba67350ecbc69fc6fc3c4e7a6b63715015ffce9).
+All 136 changed files were read back in full and matched their UTF-8 bytes,
+SHA-256 and Git blobs. The fixed 1,368-file snapshot, including 1,045 Lean
+sources, passed all six actual post-publication commands. Its explicit
+build completed 3,887 jobs in 190.585 seconds; the default build completed
+2,608 jobs. The two fresh strict consumer entries queried exactly 12 and
+8 distinct declarations, all with only standard Lean axioms. See
+`POST_PUBLICATION_CONTINUATION_AUDIT.md` and `Validation/PublishedReadback3/`.
+
 ## Registered continuation and remaining producers
 
 The W6 and W7 contracts in `SAMPLING_MULTIPLIER_PLAN.md`,
 `OBSERVATION_TAIL_PLAN.md`, `OBSERVATION_FAMILY_PLAN.md` and `W7_PLAN.md`
-remain separately staged. They distinguish fixed-site sampled intensities,
+were fixed before implementation. They distinguish fixed-site sampled intensities,
 actual observation-variable multipliers, diagonal sums and full metrics.
-Their future-source names are not included in this W5 checkpoint's count.
+Their declarations are separate from the W5 checkpoint's count.
 The eight W6/W7 production modules now have actual strict receipts for
 twenty declarations. Their two independent check entries have also passed:
 twelve plus eight exact, disjoint axiom queries contain only the standard
@@ -154,8 +164,14 @@ explicit upstream obligations, coordinated with B09's actual shape-row work.
 `NATIVE_GRID_COUNT_PLAN.md` records the actual single-lattice ball count
 and normalized shell sum, directly using the original `nativeGridCenter`.
 The lattice indices are distinct, and this local result does not account
-for repeated windows or cross-chart transport. W8 and the grid-count
-sources have not yet passed their own complete verification gates.
+for repeated windows or cross-chart transport. W8's seven declarations,
+the four grid declarations, two supported-forcing theorems and the two
+one-theorem kernel scopes now have twelve successful strict source commands
+and five independent consumers. They contribute exactly 13 theorems and
+two definitions, with 15 independent axiom queries and 12 mathematical
+examples. Their actual combined Lake gate returned zero with 3,988 jobs
+after 301.88 seconds. `CUTOFF_GRID_INDEPENDENT_AUDIT.md` and
+`Validation/cutoff-grid-checkpoint.json` preserve this exact scope.
 
 The following contracts are isolated from that twenty-declaration scope.
 `FORCING_SUPPORTED_CUTOFF_PLAN.md` uses the original forcing inside the
@@ -169,16 +185,25 @@ two actual centered Schwartz profiles, retaining the half-Hermitian factor
 and the complete doubled-carrier subtraction. Its one-theorem source and
 independent check remain outside the W6/W7 publication scope.
 
-The publication intake is `90cdafb3ad620b7bfffa44d2221b8705de9a9507`;
-328 Issue comments through 7444122538 were reviewed. The latest 28 external
-source/document files since `078f1199` were synchronized by exact Git blob,
+The next intake is `239525aa85eddb4a3c1dcd0d220c53b2c5295433`;
+341 Issue comments through 7444341971 were reviewed. Its 28 external
+source/document changes since `eba67350` were synchronized by exact Git blob,
 with no change to existing Lean sources, the public root, package pins,
 Lake configuration or this owned prefix. The W6, W8 and grid original
 dependency closures are complete. The grid history retains the real failed
 import caused by an omitted module-system output companion; all companions
 were restored under the common lock and the bounded continuation completed.
 The grid producer's first strict run then exposed two pinned-API mismatches
-and an unused tactic; its corrected run is separate from this checkpoint.
+and an unused tactic; the corrected source and its actual finite-intensity
+consumer both passed, followed by four exact independent axiom queries.
+
+The next registered plans are `CONTINUOUS_CENTER_ENVELOPE_PLAN.md`,
+`FORCING_SUPPORTED_CUTOFF_JETS_PLAN.md` and
+`HERMITIAN_CENTER_INTEGRAL_PLAN.md`. They consume the existing Haar dilation,
+the actual moving row inverse and relative stress chart, and the same fixed
+outer cutoff inside one spatial integral. These future Lean scopes are
+excluded from the fifteen-declaration cutoff/grid gate. Integrating a fixed
+observer jet and differentiating the integral remain separate statements.
 
 Production of the global mean, actual positive kernel entries, attained
 coefficient budgets, physical carrier and the common installed map remains

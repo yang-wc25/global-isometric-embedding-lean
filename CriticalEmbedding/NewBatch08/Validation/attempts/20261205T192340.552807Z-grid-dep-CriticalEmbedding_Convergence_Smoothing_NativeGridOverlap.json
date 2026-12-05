@@ -1,0 +1,24 @@
+{
+  "module": "CriticalEmbedding.Convergence.Smoothing.NativeGridOverlap",
+  "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/NativeGridOverlap.lean",
+  "source_git_blob": "1f2c03eb034a24653b1cc560b96ed7a60e96d698",
+  "source_sha256_before": "e232de32d1e47058913f356ca90ee09b56d66bc6e2eb91ac499b1d51a02dca9d",
+  "cwd": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/NativeGridOverlap.olean",
+    "CriticalEmbedding/Convergence/Smoothing/NativeGridOverlap.lean"
+  ],
+  "started": "2026-12-05T19:23:40.553098+00:00",
+  "output": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/NativeGridOverlap.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192340.552807Z-grid-dep-CriticalEmbedding_Convergence_Smoothing_NativeGridOverlap.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:23:44.184173+00:00",
+  "seconds": 3.631,
+  "log_sha256": "11393b744946fd3ff869ed1254513c505786552959b3d3e17abbf307f7a94715",
+  "source_sha256_after": "e232de32d1e47058913f356ca90ee09b56d66bc6e2eb91ac499b1d51a02dca9d",
+  "output_sha256": "e42143746e9d6f83c185eaddfeb179e06d529f93642ae33b2e012cc940ec17b3",
+  "companions": {}
+}

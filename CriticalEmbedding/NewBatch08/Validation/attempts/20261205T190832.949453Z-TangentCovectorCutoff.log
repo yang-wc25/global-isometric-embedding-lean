@@ -1,0 +1,8 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/TangentCovectorCutoff.olean CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PROCESS_EXIT=0

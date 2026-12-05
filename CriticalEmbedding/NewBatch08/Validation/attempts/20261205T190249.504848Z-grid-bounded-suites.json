@@ -1,0 +1,481 @@
+{
+  "target": "CriticalEmbedding.Convergence.Smoothing.NativeGridOverlap",
+  "queued": "2026-12-05T19:02:49.754023+00:00",
+  "previous_receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184603.763128Z-grid-prerequisites.json",
+  "previous_receipt_sha256": "3360545a572a6f990716a68fff31f5104e168a9f3cfdfd0737406019aa2d191b",
+  "previous_log_sha256": "b61a4b26f26f7670608dfa0b49fb3b58e6b1d92a02d41d2e99117bc01fcfa30d",
+  "previous_supervisor_exit": 1,
+  "previous_lean_exits": [
+    0,
+    1
+  ],
+  "diagnosis": "The successful module compiler emitted .olean.server and .olean.private beside the temporary .olean; the former runner renamed only .olean. The next genuine Lean import exited 1 on the missing companion.",
+  "remedy": "Preserve the successful output companions, then compile remaining sources directly at their final private output path.",
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "toolchain": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+  "toolchain_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "max_commands_per_suite": 4,
+  "predicted_seconds_per_command": 12,
+  "do_not_start_next_after_predicted_seconds": 55,
+  "closure": {
+    "CriticalEmbedding.Convergence.Smoothing.ChartSmoothing": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean",
+      "git_blob": "30ca4ee65303de9cf1db071320867e4a7b631e77",
+      "source_sha256": "6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Convolution",
+        "Mathlib.Geometry.Manifold.PartitionOfUnity",
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+        "Mathlib.Topology.MetricSpace.Thickening"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean",
+      "git_blob": "1d523af30e082e00e969081f0b69bf6b0a897260",
+      "source_sha256": "8c9f93f66f899657d235a8bbe9618be94571b5a7bba09c922c6cb9c26b509ff0",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartSmoothing",
+        "Mathlib.Analysis.Normed.Operator.Bilinear",
+        "Mathlib.Geometry.Manifold.VectorBundle.Hom",
+        "Mathlib.Geometry.Manifold.VectorBundle.Tangent"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean",
+      "git_blob": "be5b5404143df24f0f768ecc89c03dae6772f500",
+      "source_sha256": "fd0a8c80135108812576768c86e3f6392300cb53df0b895ae4721d658a4f7424",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing",
+        "Mathlib.Geometry.Manifold.MFDeriv.Atlas",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSmoothing": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean",
+      "git_blob": "c67d06a92f3728d06d1613159273949768d9e8d2",
+      "source_sha256": "a1cb36b16196a81bdfd4ee458a0ffbc0d44d713bf49c344d96c56f6ff67a67f8",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames"
+      ]
+    },
+    "GlobalEmbedding.Offline.MomentCoefficients": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean",
+      "git_blob": "b842e5d2ba968c5c8c5f0f4e4ef81667f8aca54f",
+      "source_sha256": "eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7",
+      "imports": [
+        "Mathlib.LinearAlgebra.Lagrange",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Checks.NearUnitMoments": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean",
+      "git_blob": "212142334112e619a24ca67db5de2d1d6350b266",
+      "source_sha256": "19004a88483a68bba19c5b397be0bdd835dfce58a55ed69f1f7efe480c600305",
+      "imports": [
+        "GlobalEmbedding.Offline.MomentCoefficients",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic.FunProp"
+      ]
+    },
+    "GlobalEmbedding.Offline.MomentKernel": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean",
+      "git_blob": "241438d4ae1923a84c2420952f9640d0973c51d6",
+      "source_sha256": "db461d36a732e77bfd314892fca5e079bd193fdf4bc3b8a8b5f23426542c90e8",
+      "imports": [
+        "GlobalEmbedding.Offline.MomentCoefficients",
+        "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension",
+        "Mathlib.Analysis.Calculus.BumpFunction.Normed",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+        "Mathlib.Analysis.Calculus.ContDiff.WithLp",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Checks.WeightedKernel": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Checks/WeightedKernel.lean",
+      "git_blob": "c2cd1a3ba38fc148712057ee75f435f0f7401634",
+      "source_sha256": "e01fde30e42391c9c89d16ccd9b0ff406c98703efe531f29d3d09c25cee1642d",
+      "imports": [
+        "GlobalEmbedding.Offline.MomentKernel"
+      ]
+    },
+    "GlobalEmbedding.Offline.MomentKernelExistence": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean",
+      "git_blob": "25ad1cf7862c8d2f87aa126fe0d0d4580676ab26",
+      "source_sha256": "7d4bf3bbbf5dcad289df58c45754411e9b7ac32cd81063a73c777224e5fc8698",
+      "imports": [
+        "GlobalEmbedding.Offline.MomentKernel",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Checks.UniformMomentKernel": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Checks/UniformMomentKernel.lean",
+      "git_blob": "b591434ee89436f3405e4685274aa6ac85089f4d",
+      "source_sha256": "3b84f8e0c2ae8dc3908827bca2efc5ecae1eeaee7e4ad3efce6a0b9e00803d5e",
+      "imports": [
+        "CriticalEmbedding.Convergence.Checks.NearUnitMoments",
+        "CriticalEmbedding.Convergence.Checks.WeightedKernel",
+        "GlobalEmbedding.Offline.MomentKernelExistence"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.KernelScaling": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/KernelScaling.lean",
+      "git_blob": "e7f0cdf421fc25d4b55c47721c46f17335fde4ad",
+      "source_sha256": "002f2c0acb7d73026d195a61d82ac6b59ca38c21c71299a203f7b31f08d9cbc0",
+      "imports": [
+        "CriticalEmbedding.Convergence.Checks.UniformMomentKernel"
+      ]
+    },
+    "GlobalEmbedding.Offline.TaylorAlongLine": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean",
+      "git_blob": "a13419280b739291081d41fdb9da871755be3496",
+      "source_sha256": "ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Taylor",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Normed.Module.Multilinear.Basic",
+        "Mathlib.Analysis.Calculus.TaylorIntegral"
+      ]
+    },
+    "GlobalEmbedding.Offline.SignedSmoothing": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/SignedSmoothing.lean",
+      "git_blob": "3e00e8294d4f860b56c2756f01f0fdc43eb6ddae",
+      "source_sha256": "84065f27bcac91ec4d65f879f299237e1b06fd239961387a4fbc824651703cc0",
+      "imports": [
+        "GlobalEmbedding.Offline.MomentKernelExistence",
+        "GlobalEmbedding.Offline.TaylorAlongLine",
+        "Mathlib.Analysis.LocallyConvex.SeparatingDual"
+      ]
+    },
+    "GlobalEmbedding.Offline.KernelDerivativeGain": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/KernelDerivativeGain.lean",
+      "git_blob": "db81bc6e932973c90afc8781964a39ad32c0aaeb",
+      "source_sha256": "7909d4731177c68c5532f71aa3267fd749884a808d3ac3e85c3e3afd92a16c36",
+      "imports": [
+        "GlobalEmbedding.Offline.SignedSmoothing",
+        "Mathlib.Analysis.Calculus.ContDiff.Convolution"
+      ]
+    },
+    "GlobalEmbedding.Offline.CompactParametricIntegral": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean",
+      "git_blob": "4a5b086b5cfff54cd4a49f2414a4d9f824abde3f",
+      "source_sha256": "42132f9f76a02644d6a7635154110f7386a341109452c341703ca93659838712",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Convolution",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ]
+    },
+    "GlobalEmbedding.Offline.LocalSmoothingDerivatives": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/LocalSmoothingDerivatives.lean",
+      "git_blob": "b2f9995f907cc9f82bdf79f9d0f11dc60e62a7ca",
+      "source_sha256": "d27918e62d7505cceff9b8e4c19da7864f8b13546f7846b100279a11cf0b10c5",
+      "imports": [
+        "GlobalEmbedding.Offline.KernelDerivativeGain",
+        "GlobalEmbedding.Offline.CompactParametricIntegral"
+      ]
+    },
+    "GlobalEmbedding.Offline.IteratedJetNorms": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/IteratedJetNorms.lean",
+      "git_blob": "d4ed753e46264187f7d0e43f821cc0c77403a6b4",
+      "source_sha256": "57d90b4c264eeedf21e79a0e5ef59ab7ee4a5a1fee700ac6089d0858878ba72d",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Basic"
+      ]
+    },
+    "GlobalEmbedding.Offline.LocalKernelGain": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/LocalKernelGain.lean",
+      "git_blob": "abd142489413d8310f3a10ac52e2b50c6182cfc5",
+      "source_sha256": "a0b1130e142482c736638e9af95d7b470e010d9f0b4a3565d82d3804dd9b19f2",
+      "imports": [
+        "GlobalEmbedding.Offline.LocalSmoothingDerivatives",
+        "GlobalEmbedding.Offline.IteratedJetNorms"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean",
+      "git_blob": "35daf452174ac0e1fe7da414c207c703fee0de4d",
+      "source_sha256": "d24f1e329237b501cb075d8b1675e625c8d1c9a47fab1785c1c5201f4743545c",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.KernelScaling",
+        "GlobalEmbedding.Offline.LocalKernelGain"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.ChartBounds": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean",
+      "git_blob": "6e67e817e0fa67d193a320e996e69aeeac49a233",
+      "source_sha256": "c20d768c8ef050d88dd48c64ad379b63018fe6df1f5e37fedb051b8db9090c13",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartSmoothing",
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+        "CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.ChartTensorBounds": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean",
+      "git_blob": "1bb481321f3b8890984514bd5b1555987ed2de3d",
+      "source_sha256": "993601764be1d11d637516eada319803896c6f609c1148858e6843806c7c1248",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.ChartBounds"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.ChartTensorLowBounds": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorLowBounds.lean",
+      "git_blob": "54be57d8cc0d2d931e4bd42de67c933231129022",
+      "source_sha256": "07aa45aaf40e3c9175f40bd77bb1f36e44c517ee6af1931c60fd47b2b0055259",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorBounds"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorBounds.lean",
+      "git_blob": "09026e199c804d9350c9967bb8556193a2a89628",
+      "source_sha256": "69f4f9ba84994d8929f36010bbc28f49e87bffefa839178902b9205d00daf746",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorLowBounds"
+      ]
+    },
+    "GlobalEmbedding.Paper.InducedMetric": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean",
+      "git_blob": "e400be1d6a55ae45ca2fcb341842f470d1cb16c5",
+      "source_sha256": "a88ad6c5df846f54a27f8ce75e45d9c9e472cad61c4a541bf2bfe85f43479e90",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Geometry.Manifold.MFDeriv.Basic",
+        "Mathlib.LinearAlgebra.BilinearForm.Hom",
+        "Mathlib.LinearAlgebra.BilinearForm.Properties"
+      ]
+    },
+    "CriticalEmbedding.Foundations.Target": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Foundations/Target.lean",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "source_sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "imports": [
+        "GlobalEmbedding.Paper.InducedMetric",
+        "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+        "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary"
+      ]
+    },
+    "CriticalEmbedding.Installation.Bridges": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/Bridges.lean",
+      "git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "source_sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "imports": [
+        "CriticalEmbedding.Foundations.Target",
+        "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries"
+      ]
+    },
+    "CriticalEmbedding.Installation.NativeResidual": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeResidual.lean",
+      "git_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "source_sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+      "imports": [
+        "CriticalEmbedding.Installation.Bridges",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas"
+      ]
+    },
+    "Initialization.Geometry.CoframeFreezing": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Initialization/Initialization/Geometry/CoframeFreezing.lean",
+      "git_blob": "f1b958be48e7e66bd12c96620c8a38fa65f56d53",
+      "source_sha256": "80880fe325e0d774aa88d6fa9e58c2751e89cf3a06ba0298d1327cf0aa2b84da",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Comp",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Topology.MetricSpace.ProperSpace",
+        "Mathlib.Tactic"
+      ]
+    },
+    "Initialization.Geometry.CenteredRescaling": {
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Initialization/Initialization/Geometry/CenteredRescaling.lean",
+      "git_blob": "6f2ee96b8c6a3aa290261c6144e87381f7d87e6f",
+      "source_sha256": "2b6e5f63414dab106763a2291dbb28d7f87224e8a1ed2effa849248b315843ff",
+      "imports": [
+        "Initialization.Geometry.CoframeFreezing"
+      ]
+    },
+    "CriticalEmbedding.Installation.NativeJets": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeJets.lean",
+      "git_blob": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+      "source_sha256": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69",
+      "imports": [
+        "CriticalEmbedding.Installation.NativeResidual",
+        "Initialization.Geometry.CenteredRescaling",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean",
+      "git_blob": "ab4e4c2e93a09819e4383beb0ae1e8f5ea9ddc39",
+      "source_sha256": "d7e52eb55b95d49939833119b30be1fad9b28babb6468e3bbc1de071904bfe18",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds",
+        "CriticalEmbedding.Installation.NativeJets"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Smoothing.NativeGridOverlap": {
+      "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/NativeGridOverlap.lean",
+      "git_blob": "1f2c03eb034a24653b1cc560b96ed7a60e96d698",
+      "source_sha256": "e232de32d1e47058913f356ca90ee09b56d66bc6e2eb91ac499b1d51a02dca9d",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Int.Interval"
+      ]
+    }
+  },
+  "companion_recovery": [
+    {
+      "from": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.w9tmp.olean.server",
+      "to": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.olean.server",
+      "sha256": "62bebed96e28cffacef8ff49a5c74add6c7d8659be28d1f3ccc36e1a76df24ec"
+    },
+    {
+      "from": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.w9tmp.olean.private",
+      "to": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.olean.private",
+      "sha256": "649ce4b40bdc124959eccf46d19b8a3b12de50d43c9abd52d312ec29308fd13b"
+    },
+    {
+      "from": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.w9tmp.ir",
+      "to": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.ir",
+      "sha256": "aae7cdeee7e221269d1080e316ffd20af94c7447f5a92ab4bf72746af1f25e44"
+    },
+    {
+      "from": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.w9tmp.ir.sig",
+      "to": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.ir.sig",
+      "sha256": "52d6b82d726b3b7afb101a54d801c5302f7c39c490ce8056c1176e9054d4c8e7"
+    }
+  ],
+  "suites": [
+    {
+      "number": 1,
+      "queued": "2026-12-05T19:02:49.756172+00:00",
+      "commands": [
+        {
+          "module": "CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190516.498917Z-grid-dep-CriticalEmbedding_Convergence_Smoothing_ChartTensorSmoothing.json",
+          "receipt_sha256": "cdbc6d429e98bb15bb72d43b67c41592907b3e18bd48963aac6cb01103d34324",
+          "exit_code": 0
+        },
+        {
+          "module": "CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190533.413204Z-grid-dep-CriticalEmbedding_Convergence_Smoothing_ChartTensorFrames.json",
+          "receipt_sha256": "841a5330cd6ea3fb76203893d10e1a47e6f940d52ea2a28b8b56cea9d878541f",
+          "exit_code": 0
+        },
+        {
+          "module": "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSmoothing",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190540.829918Z-grid-dep-CriticalEmbedding_Convergence_Smoothing_MaximalChartTensorSmoothing.json",
+          "receipt_sha256": "2c01ff8df48d85840ab6f0b22a05e55449ec3a886696e174f465d5c09adc053a",
+          "exit_code": 0
+        }
+      ],
+      "acquired": "2026-12-05T19:05:16.495873+00:00",
+      "actual_work_seconds": 45.685,
+      "released": "2026-12-05T19:06:02.180574+00:00"
+    },
+    {
+      "number": 2,
+      "queued": "2026-12-05T19:06:02.181027+00:00",
+      "commands": [
+        {
+          "module": "GlobalEmbedding.Offline.MomentCoefficients",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190910.328630Z-grid-dep-GlobalEmbedding_Offline_MomentCoefficients.json",
+          "receipt_sha256": "8eff9eb13fd33c77194a2553b1e572e7563340ebcb038f47f8fa7f365f48dbd7",
+          "exit_code": 0
+        },
+        {
+          "module": "GlobalEmbedding.Offline.MomentKernel",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190912.738640Z-grid-dep-GlobalEmbedding_Offline_MomentKernel.json",
+          "receipt_sha256": "bc2240e06a149fd8bc6185d4aa69433a763f0a40696973b9bb6ac761d3f28022",
+          "exit_code": 0
+        },
+        {
+          "module": "GlobalEmbedding.Offline.MomentKernelExistence",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190916.584800Z-grid-dep-GlobalEmbedding_Offline_MomentKernelExistence.json",
+          "receipt_sha256": "b140888eac860a70779f83b48351f37bb37587bf10576465c20119282dee8ba0",
+          "exit_code": 0
+        },
+        {
+          "module": "GlobalEmbedding.Offline.TaylorAlongLine",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190919.530788Z-grid-dep-GlobalEmbedding_Offline_TaylorAlongLine.json",
+          "receipt_sha256": "1f006d95fdb411fc1d35effd7f80d4b3fbae8fbe8f2957c24035daaa02e4a581",
+          "exit_code": 0
+        }
+      ],
+      "acquired": "2026-12-05T19:09:10.327294+00:00",
+      "actual_work_seconds": 13.261,
+      "released": "2026-12-05T19:09:23.588564+00:00"
+    },
+    {
+      "number": 3,
+      "queued": "2026-12-05T19:09:23.590283+00:00",
+      "commands": [
+        {
+          "module": "GlobalEmbedding.Offline.SignedSmoothing",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191318.223130Z-grid-dep-GlobalEmbedding_Offline_SignedSmoothing.json",
+          "receipt_sha256": "add78709e8920fadd2ba860214ccc4b9c96311d38900b35dcf88d6c96f58a0cc",
+          "exit_code": 0
+        },
+        {
+          "module": "GlobalEmbedding.Offline.KernelDerivativeGain",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191330.045362Z-grid-dep-GlobalEmbedding_Offline_KernelDerivativeGain.json",
+          "receipt_sha256": "fba9669d0cf4260123ae0b35efc247d6bfd00720e0d6dcc2170d96fd9d71d4af",
+          "exit_code": 0
+        },
+        {
+          "module": "GlobalEmbedding.Offline.CompactParametricIntegral",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191335.749940Z-grid-dep-GlobalEmbedding_Offline_CompactParametricIntegral.json",
+          "receipt_sha256": "110f9d5e43cd540e2fb1c3b42c6c998fc4570554ad17638217dbf562cb403f96",
+          "exit_code": 0
+        },
+        {
+          "module": "GlobalEmbedding.Offline.LocalSmoothingDerivatives",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191341.221730Z-grid-dep-GlobalEmbedding_Offline_LocalSmoothingDerivatives.json",
+          "receipt_sha256": "9d3b79cae48046f58010c77b8fff81cc99afd8f033ed3accd522c7e7e4d54826",
+          "exit_code": 0
+        }
+      ],
+      "acquired": "2026-12-05T19:13:18.220333+00:00",
+      "actual_work_seconds": 27.858,
+      "released": "2026-12-05T19:13:46.078624+00:00"
+    },
+    {
+      "number": 4,
+      "queued": "2026-12-05T19:13:46.079006+00:00",
+      "commands": [
+        {
+          "module": "GlobalEmbedding.Offline.IteratedJetNorms",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192330.363918Z-grid-dep-GlobalEmbedding_Offline_IteratedJetNorms.json",
+          "receipt_sha256": "d65e98f3cf6cddf57f00d2f3162ee614ad374f1f27e9d7e1074b3a95fff786fa",
+          "exit_code": 0
+        },
+        {
+          "module": "CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192334.914259Z-grid-dep-CriticalEmbedding_Convergence_Smoothing_NativeChartTransitions.json",
+          "receipt_sha256": "6411d1330cc78180dc3e8ad5b78a940d1a948c90202cb9cbe2f1754935ea93dc",
+          "exit_code": 0
+        },
+        {
+          "module": "CriticalEmbedding.Convergence.Smoothing.NativeGridOverlap",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192340.552807Z-grid-dep-CriticalEmbedding_Convergence_Smoothing_NativeGridOverlap.json",
+          "receipt_sha256": "aa8b7f6127a5ea5a5771063fb293b2c65e10f8d55d8813e72c62bb24c3077a17",
+          "exit_code": 0
+        }
+      ],
+      "acquired": "2026-12-05T19:23:30.362332+00:00",
+      "actual_work_seconds": 13.823,
+      "released": "2026-12-05T19:23:44.185699+00:00"
+    }
+  ],
+  "initial_pending": [],
+  "exit_code": 0,
+  "target_present": true,
+  "finished": "2026-12-05T19:23:44.186125+00:00"
+}

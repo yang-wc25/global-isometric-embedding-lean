@@ -1,0 +1,32 @@
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.olean CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean
+'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_observed_activeSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.exists_buffered_maximal_tensor_smoothing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalTensorInput_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_observed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorTerm_observed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_chartAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct_coordinates_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalTensorInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

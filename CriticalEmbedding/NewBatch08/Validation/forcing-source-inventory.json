@@ -1,0 +1,65 @@
+{
+  "scope": "forcing",
+  "verification_scope": "Source inventory only; use actual strict compiler and axiom receipts for proof status.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch08.ForcingSupportedCutoff",
+      "path": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoff.lean",
+      "sha256": "01c3d4a42b0d9cb5081d214699fed125a7da0bf0e16c83f5cf2d7ea174e75795",
+      "git_blob": "d6ea2dbf8f51b7296febebaf45a972271129332e",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ProjectedCovectorCutoff",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean",
+            "git_blob": "7608b74db9c6ef05c8f7bde5e0275e83eff46f0f"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "projectedCovectorCoefficient_cutoff_of_forcing_support"
+        },
+        {
+          "kind": "theorem",
+          "name": "norm_projectedCovectorCoefficient_cutoff_le_of_forcing_support"
+        }
+      ],
+      "axiom_queries": [
+        "projectedCovectorCoefficient_cutoff_of_forcing_support",
+        "norm_projectedCovectorCoefficient_cutoff_le_of_forcing_support"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.ForcingSupportedCutoffChecks",
+      "path": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffChecks.lean",
+      "sha256": "07c1bc135964964fd8b649826b478b878ecc1c6ba20b85504eb16ed107e91d6f",
+      "git_blob": "74046959ec17bff1bdf9522af469c54d12bc915d",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ForcingSupportedCutoff",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ForcingSupportedCutoff.lean",
+            "git_blob": "d6ea2dbf8f51b7296febebaf45a972271129332e"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/BumpFunction/InnerProduct.lean",
+            "git_blob": "6506fdd39a9983eb1fbfdcd55663ce28eb0aa254"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "projectedCovectorCoefficient_cutoff_of_forcing_support",
+        "norm_projectedCovectorCoefficient_cutoff_le_of_forcing_support"
+      ],
+      "findings": []
+    }
+  ],
+  "forbidden_source_tokens": []
+}

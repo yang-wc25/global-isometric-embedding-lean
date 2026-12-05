@@ -1,0 +1,24 @@
+{
+  "module": "CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions",
+  "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean",
+  "source_git_blob": "ab4e4c2e93a09819e4383beb0ae1e8f5ea9ddc39",
+  "source_sha256_before": "d7e52eb55b95d49939833119b30be1fad9b28babb6468e3bbc1de071904bfe18",
+  "cwd": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.olean",
+    "CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean"
+  ],
+  "started": "2026-12-05T19:23:34.914318+00:00",
+  "output": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192334.914259Z-grid-dep-CriticalEmbedding_Convergence_Smoothing_NativeChartTransitions.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:23:40.519862+00:00",
+  "seconds": 5.606,
+  "log_sha256": "b739228f295fca0db2b59e1493a532ef560bed5d4bb7205118697a26fea688ca",
+  "source_sha256_after": "d7e52eb55b95d49939833119b30be1fad9b28babb6468e3bbc1de071904bfe18",
+  "output_sha256": "3a4c0e2c53cada568cd6621db8770c0bf0b36e85c7e0ac1a62b380bb070199da",
+  "companions": {}
+}

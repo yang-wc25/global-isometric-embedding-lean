@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-05T19:56:11.302182+00:00",
+  "kind": "Completed immutable readback cache reclamation, not a compiler invocation",
+  "path": "/workspace/scratch/e5761c82051c/readback3/repo/.lake/build",
+  "files": 432,
+  "bytes": 138702769,
+  "all_six_gates_actual_zero": true,
+  "independent_auditor_confirmed_not_using_build": true,
+  "all_source_snapshots_and_raw_logs_retained": true,
+  "verification_sha256": "8d9cb9c634bf2d518ca8f6890c6755c8402263879b176ea1e2b6c10c3f6c4d51",
+  "other_worktrees_touched": false,
+  "current_working_cache_touched": false
+}

@@ -1,0 +1,14 @@
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.olean CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean
+'CriticalEmbedding.Convergence.Smoothing.nativeChart_mem_maximalAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.iteratedFDeriv_nativeTransition_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.exists_nativeTransition_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.exists_finite_nativeTransition_power_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

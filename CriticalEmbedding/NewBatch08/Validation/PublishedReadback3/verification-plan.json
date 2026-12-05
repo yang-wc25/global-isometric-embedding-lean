@@ -1,0 +1,21 @@
+{
+  "commit": "eba67350ecbc69fc6fc3c4e7a6b63715015ffce9",
+  "parent": "7f09751eacbdf986da08e97203586b536aade52b",
+  "tree": "7d9351af253d5a104c7d26d890c2d14333a7757f",
+  "snapshot_files": 1368,
+  "lean_sources": 1045,
+  "snapshot_bytes": 9013424,
+  "first_party_build_initially_absent": true,
+  "all_source_blobs_match_fixed_commit": true,
+  "new_check_counts": [
+    12,
+    8
+  ],
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "recorded_utc": "2026-12-05T19:45:17.317509+00:00",
+  "scope": "W6/W7 published auxiliary declarations only. Exact Theorem1 remains open."
+}

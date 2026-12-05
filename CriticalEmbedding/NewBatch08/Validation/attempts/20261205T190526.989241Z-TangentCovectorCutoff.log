@@ -1,0 +1,114 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/TangentCovectorCutoff.olean CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean:51:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (symmetricBilinearDescend ?β ?hβ) (((symmetricSquareProduct ?m.251) ?v) ?w)
+in the target expression
+  (symmetricBilinearDescend (ContinuousLinearMap.toLinearMap₁₂ (symmetricGram D A)) ⋯)
+      (((symmetricSquareProduct E) v) w) =
+    (inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P c) x) w) +
+        inner ℝ ((fderiv ℝ P x) w) ((fderiv ℝ (coefficient P c) x) v)) /
+      2
+
+S : Type u_1
+E : Type u_2
+V : Type u_3
+inst✝⁸ : NormedAddCommGroup S
+inst✝⁷ : NormedSpace ℝ S
+inst✝⁶ : FiniteDimensional ℝ S
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup V
+inst✝¹ : InnerProductSpace ℝ V
+inst✝ : CompleteSpace V
+j : S ≃ₗ[ℝ] SymmetricSquare E
+P : E → V
+c : E → StrongDual ℝ E
+x v w : E
+D : E →L[ℝ] V := fderiv ℝ P x
+A : E →L[ℝ] V := fderiv ℝ (coefficient P c) x
+⊢ (symmetricBilinearDescend (ContinuousLinearMap.toLinearMap₁₂ (symmetricGram D A)) ⋯)
+      (((symmetricSquareProduct E) v) w) =
+    (inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P c) x) w) +
+        inner ℝ ((fderiv ℝ P x) w) ((fderiv ℝ (coefficient P c) x) v)) /
+      2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    symmetricGram_swap_slots D A
+  has type
+    ∀ (v w : E), @Eq ℝ (((symmetricGram D A) v) w) (((symmetricGram D A) w) v)
+  but is expected to have type
+    ∀ (v w : E),
+      @Eq ℝ (((ContinuousLinearMap.toLinearMap₁₂ (symmetricGram D A)) v) w)
+        (((ContinuousLinearMap.toLinearMap₁₂ (symmetricGram D A)) w) v)
+  in the application
+    symmetricBilinearDescend (ContinuousLinearMap.toLinearMap₁₂ (symmetricGram D A)) ⋯
+CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean:94:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (symmetricBilinearDescend ?β ?hβ) (((symmetricSquareProduct ?m.667) ?v) ?w)
+in the target expression
+  (symmetricBilinearDescend (ContinuousLinearMap.toLinearMap₁₂ G) ⋯) (((symmetricSquareProduct E) v) w) =
+    ((ContinuousLinearMap.toLinearMap₁₂ G) v) w
+
+S : Type u_1
+E : Type u_2
+V : Type u_3
+inst✝⁸ : NormedAddCommGroup S
+inst✝⁷ : NormedSpace ℝ S
+inst✝⁶ : FiniteDimensional ℝ S
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup V
+inst✝¹ : InnerProductSpace ℝ V
+inst✝ : CompleteSpace V
+j : S ≃ₗ[ℝ] SymmetricSquare E
+P : E → V
+c : E → StrongDual ℝ E
+χ : E → ℝ
+x : E
+hP : ContDiffAt ℝ 2 P x
+hc : DifferentiableAt ℝ c x
+hχ : DifferentiableAt ℝ χ x
+hinj : Function.Injective ⇑(fderiv ℝ P x)
+hlift : (coefficient P fun y => χ y • c y) = fun y => χ y • coefficient P c y
+hJ : DifferentiableAt ℝ (coefficient P c) x
+hslot :
+  ∀ (v w : E),
+    inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P fun y => χ y • c y) x) w) =
+      χ x * inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P c) x) w) + (fderiv ℝ χ x) w * (c x) v
+R : StrongDual ℝ S := χ x • tangentCovectorStrain j P c x + mixedStressCovector j (fderiv ℝ χ x) (c x)
+hproduct :
+  ∀ (v w : E),
+    (tangentCovectorStrain j P (fun y => χ y • c y) x) (j.symm (((symmetricSquareProduct E) v) w)) =
+      R (j.symm (((symmetricSquareProduct E) v) w))
+D : E →L[ℝ] V := fderiv ℝ P x
+A : E →L[ℝ] V := fderiv ℝ (coefficient P fun y => χ y • c y) x
+G : E →L[ℝ] E →L[ℝ] ℝ := symmetricGram D A
+v w : E
+⊢ (symmetricBilinearDescend (ContinuousLinearMap.toLinearMap₁₂ G) ⋯) (((symmetricSquareProduct E) v) w) =
+    ((ContinuousLinearMap.toLinearMap₁₂ G) v) w
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    symmetricGram_swap_slots D A
+  has type
+    ∀ (v w : E), @Eq ℝ (((symmetricGram D A) v) w) (((symmetricGram D A) w) v)
+  but is expected to have type
+    ∀ (v w : E), @Eq ℝ (((ContinuousLinearMap.toLinearMap₁₂ G) v) w) (((ContinuousLinearMap.toLinearMap₁₂ G) w) v)
+  in the application
+    symmetricBilinearDescend (ContinuousLinearMap.toLinearMap₁₂ G) ⋯
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain_cutoff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

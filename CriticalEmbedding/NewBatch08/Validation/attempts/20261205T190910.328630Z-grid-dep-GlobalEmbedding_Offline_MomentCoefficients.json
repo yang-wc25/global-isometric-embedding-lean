@@ -1,0 +1,24 @@
+{
+  "module": "GlobalEmbedding.Offline.MomentCoefficients",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean",
+  "source_git_blob": "b842e5d2ba968c5c8c5f0f4e4ef81667f8aca54f",
+  "source_sha256_before": "eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7",
+  "cwd": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentCoefficients.olean",
+    "GlobalEmbedding/Offline/MomentCoefficients.lean"
+  ],
+  "started": "2026-12-05T19:09:10.328695+00:00",
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentCoefficients.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190910.328630Z-grid-dep-GlobalEmbedding_Offline_MomentCoefficients.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:09:12.736580+00:00",
+  "seconds": 2.408,
+  "log_sha256": "9740b1884fc556802a5f21f72c02383f828d6e066bc248863acfc003f0f49bf5",
+  "source_sha256_after": "eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7",
+  "output_sha256": "e77a029f4fd05948f6b245788e52cd7a1a7dcba7fb2b8f409a38d39a36247eca",
+  "companions": {}
+}

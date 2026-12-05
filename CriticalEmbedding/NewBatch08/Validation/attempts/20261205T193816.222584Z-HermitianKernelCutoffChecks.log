@@ -1,0 +1,29 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/HermitianKernelCutoffChecks.olean CriticalEmbedding/NewBatch08/HermitianKernelCutoffChecks.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+@halfHermitianKernel_cutoff_defect_jet_le : ∀ {ι : Type u_1} {E : Type u_2} [inst : Fintype ι]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] {O : Set E},
+  IsOpen O →
+    ∀ {x : E},
+      x ∈ O →
+        ∀ {d ell R A : ℝ},
+          0 < d →
+            d ≤ ell →
+              0 < R →
+                0 ≤ A →
+                  ∀ (p : E) (χ : E → ℝ) (f g : 𝓢(E, EuclideanSpace ℂ ι)) (K N J : ℕ),
+                    ContDiffOn ℝ (↑J) χ O →
+                      Set.EqOn χ (fun x => 1) (O ∩ Metric.ball p R) →
+                        (x ∉ Metric.ball p R → ∀ i ≤ J, ell ^ i * ‖iteratedFDeriv ℝ i (fun y => χ y - 1) x‖ ≤ A) →
+                          ∀ j ≤ J,
+                            have H := fun y =>
+                              1 / 2 * hermitianReal (centeredProfile d p f y) (centeredProfile d p g y);
+                            packetWeight d x p ^ K * (d ^ j * ‖iteratedFDeriv ℝ j (fun y => (χ y - 1) * H y) x‖) ≤
+                              (d / R) ^ N *
+                                (2 ^ J * A *
+                                  (2 ^ J * (schwartzPacketPrice (K + N) J f * schwartzPacketPrice 0 J g) / 2))
+'CriticalEmbedding.NewBatch08.halfHermitianKernel_cutoff_defect_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

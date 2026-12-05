@@ -1,0 +1,18 @@
+{
+  "tag": "multiplier-family-strict",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean"
+  ],
+  "started_utc": "2026-12-05T19:53:47.991581+00:00",
+  "cwd": "/workspace/scratch/e5761c82051c/readback3/repo",
+  "snapshot_hashes_before_match": true,
+  "LEAN_PATH": "/workspace/scratch/e5761c82051c/readback3/repo/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback3/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback3/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback3/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback3/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback3/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback3/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback3/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback3/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback3/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback3/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "exit_code": 0,
+  "seconds": 2.642,
+  "completed_utc": "2026-12-05T19:53:50.633886+00:00",
+  "log_sha256": "61965300fee27759994711bf7981b0bc0c815a526909f47be74a9530b33f40f1",
+  "snapshot_hashes_after_match": true
+}

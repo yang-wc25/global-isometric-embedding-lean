@@ -1,0 +1,24 @@
+{
+  "module": "GlobalEmbedding.Offline.CompactParametricIntegral",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean",
+  "source_git_blob": "4a5b086b5cfff54cd4a49f2414a4d9f824abde3f",
+  "source_sha256_before": "42132f9f76a02644d6a7635154110f7386a341109452c341703ca93659838712",
+  "cwd": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/CompactParametricIntegral.olean",
+    "GlobalEmbedding/Offline/CompactParametricIntegral.lean"
+  ],
+  "started": "2026-12-05T19:13:35.750016+00:00",
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/CompactParametricIntegral.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191335.749940Z-grid-dep-GlobalEmbedding_Offline_CompactParametricIntegral.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:13:41.219288+00:00",
+  "seconds": 5.469,
+  "log_sha256": "c55d06f5603e83827e858ed40d91e3613502c792736bbc59d024f02b12559524",
+  "source_sha256_after": "42132f9f76a02644d6a7635154110f7386a341109452c341703ca93659838712",
+  "output_sha256": "be73d7df721f66326588d46a72f9e61df765e0e61df5a36bd6d8acd6315126dc",
+  "companions": {}
+}

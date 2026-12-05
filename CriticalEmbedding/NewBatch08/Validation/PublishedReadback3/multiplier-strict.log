@@ -1,0 +1,80 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true CriticalEmbedding/NewBatch08/MultiplierChecks.lean
+@sampled_metric_self_eq : ∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup V] [inst_3 : InnerProductSpace ℝ V] {mass t «ω» : ℝ},
+  0 ≤ mass →
+    0 ≤ t →
+      0 ≤ «ω» →
+        ∀ (d : ℝ) (p : E) (f : 𝓢(E, V)) (u v : E),
+          nativeMetricPairOn univ (sampledPacketCoefficient mass t «ω» • centeredPosition d p f)
+              (sampledPacketCoefficient mass t «ω» • centeredPosition d p f) u v =
+            fun x => mass * t * «ω» * nativeMetricPairOn univ (centeredPosition d p f) (centeredPosition d p f) u v x
+@observationMultiplier_velocity_jet_le : ∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {O : Set E},
+  IsOpen O →
+    ∀ {x : E},
+      x ∈ O →
+        ∀ {d ell A : ℝ},
+          0 < d →
+            d ≤ ell →
+              ∀ (p : E) (a : E → ℝ) (f : 𝓢(E, V)) (K k : ℕ),
+                ContDiffOn ℝ (↑(k + 1)) a O →
+                  (∀ i ≤ k + 1, ell ^ i * ‖iteratedFDeriv ℝ i a x‖ ≤ A) →
+                    ∀ j ≤ k,
+                      packetWeight d x p ^ K *
+                          (d ^ j * ‖iteratedFDeriv ℝ j (fderiv ℝ (observationPosition d p a f)) x‖) ≤
+                        2 ^ (k + 1) * A * schwartzPacketPrice K (k + 1) f
+@sampled_metric_diagonal_jet_le_of_shell_counts : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] {d : ℝ},
+  0 < d →
+    ∀ (x u v : E) (p : ι → E) (S : Finset ι) (f : ι → 𝓢(E, V)) (t angularWeight : ι → ℝ) (shell : ι → ℕ) (n K k : ℕ),
+      n < K →
+        ∀ {mass M T W A B : ℝ},
+          0 ≤ mass →
+            0 ≤ M →
+              0 ≤ T →
+                0 ≤ W →
+                  0 ≤ A →
+                    0 ≤ B →
+                      (∀ i ∈ S, 0 ≤ t i ∧ t i ≤ T) →
+                        (∀ i ∈ S, 0 ≤ angularWeight i ∧ angularWeight i ≤ W) →
+                          (∀ i ∈ S, schwartzPacketPrice K (k + 1) (f i) ≤ A) →
+                            (∀ i ∈ S, schwartzPacketPrice 0 (k + 1) (f i) ≤ B) →
+                              (∀ i ∈ S, 2 ^ shell i ≤ packetWeight d x (p i)) →
+                                (∀ (j : ℕ), mass * ↑{i ∈ S | shell i = j}.card ≤ M * (2 ^ n) ^ j) →
+                                  d ^ k *
+                                      ‖iteratedFDeriv ℝ k
+                                          (fun y =>
+                                            ∑ i ∈ S,
+                                              nativeMetricPairOn univ
+                                                (sampledPacketCoefficient mass (t i) (angularWeight i) •
+                                                  centeredPosition d (p i) (f i))
+                                                (sampledPacketCoefficient mass (t i) (angularWeight i) •
+                                                  centeredPosition d (p i) (f i))
+                                                u v y)
+                                          x‖ ≤
+                                    2 * M * 2 ^ k * (T * W) * (A * B) * (‖u‖ * ‖v‖)
+'CriticalEmbedding.NewBatch08.schwartzPacketPrice_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.centeredPosition_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.sampledPacketCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.sampledPacketCoefficient_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.sampledPacketCoefficient_eq_of_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.schwartzPacketPrice_sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.sampled_metric_self_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.observationPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.observationMultiplier_position_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.observationMultiplier_velocity_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.observationMultiplier_velocityWithin_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.sampled_metric_diagonal_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

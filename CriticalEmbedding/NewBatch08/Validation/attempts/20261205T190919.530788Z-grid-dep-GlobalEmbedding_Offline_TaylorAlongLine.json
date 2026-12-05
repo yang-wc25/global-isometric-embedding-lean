@@ -1,0 +1,24 @@
+{
+  "module": "GlobalEmbedding.Offline.TaylorAlongLine",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean",
+  "source_git_blob": "a13419280b739291081d41fdb9da871755be3496",
+  "source_sha256_before": "ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e",
+  "cwd": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/TaylorAlongLine.olean",
+    "GlobalEmbedding/Offline/TaylorAlongLine.lean"
+  ],
+  "started": "2026-12-05T19:09:19.530850+00:00",
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/TaylorAlongLine.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190919.530788Z-grid-dep-GlobalEmbedding_Offline_TaylorAlongLine.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:09:23.587028+00:00",
+  "seconds": 4.056,
+  "log_sha256": "bb7f2c1ea315329c986a69667305d65da309b20dcb51802f311ee4834faac9d6",
+  "source_sha256_after": "ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e",
+  "output_sha256": "7c7bc2b9233b3ef7582c492d4791c5e8f71d42db2a01f174c6e4e22d473b2cc4",
+  "companions": {}
+}

@@ -147,11 +147,11 @@ aggregate gate or a proof of the global theorem.
 | W6f | W6b supplying both velocity families to W3n, with all ordered cross terms | `ObservationMultiplierFamily` strict 0, two theorems |
 | W8a | Actual TangentPrimitive lift, its derivative product rule, and existing symmetric Gram descent | `TangentCovectorCutoff` strict 0, three declarations; prior failures retained |
 | W8b | W8a and the original concrete metric row inverse, retaining the kernel residual | Corrected strict 0, four declarations; the redundant row-target finite-dimensional instance was removed, with the failed receipt retained |
-| G1–G3 | Original translated grid, integer interval counts, actual dyadic shells, then W3s | Original import closure is complete; first strict failure retained and three pinned-API/linter corrections are in their next strict command |
-| G4 | G2's produced shell and spatial mass feeding the same raw finite-intensity W7b | One-theorem direct consumer awaits G1–G3 |
-| W8s | W8b with the original forcing supported in the exact cutoff plateau | `ForcingSupportedCutoff` strict 0, two theorems; separate independent checks and Lake gate |
+| G1–G3 | Original translated grid, integer interval counts, actual dyadic shells, then W3s | Corrected strict 0, three theorems; failed pinned-API/linter attempt retained |
+| G4 | G2's produced shell and spatial mass feeding the same raw finite-intensity W7b | Strict 0, one theorem; independent actual selected-grid consumer passed |
+| W8s | W8b with the original forcing supported in the exact cutoff plateau | Production and independent strict 0, two theorems; separate aggregate gate |
 | W6k | Ordinary kernel jets, open cutoff plateau, and extra decay | `ObservationKernelCutoff` and its independent checks strict 0; separate one-theorem scope |
-| W6h | W4's actual half-Hermitian profile kernel table feeding W6k | `HermitianKernelCutoff` strict 0; its independent checks are a separate one-theorem scope |
+| W6h | W4's actual half-Hermitian profile kernel table feeding W6k | Production and independent strict 0; separate one-theorem scope |
 
 The W6b success is the actual receipt
 `Validation/attempts/20261205T190059.326118Z-ObservationMultiplierJets.json`.
@@ -169,6 +169,37 @@ W8, grid, forcing-support and observation-kernel sources. The actual
 combined Lake gate returned zero after 304.395 seconds with 3887 jobs.
 The ten matching source hashes, twenty independent axiom closures and
 the actual raw-log hash are in `Validation/continuation-checkpoint.json`.
+This scope is now published at `eba67350ecbc69fc6fc3c4e7a6b63715015ffce9`.
+Its fixed 1,368-file post-publication snapshot passed six commands, including
+the 3,887-job actual rebuild and two fresh, disjoint strict query sets.
+
+The next aggregate contains only W8a/W8b/W8s, G1–G4 and W6k/W6h: twelve
+sources, thirteen theorems, two definitions and fifteen independent exact
+axiom queries. All twelve strict source commands have actual zero exits.
+Its combined Lake command returned zero after 301.88 seconds with 3,988
+jobs. The frozen submission is `Validation/cutoff-grid-gate-plan.json`;
+the actual collection is `Validation/cutoff-grid-checkpoint.json`.
+No later scope enters its count.
+
+## Subsequent registered consumers
+
+`CONTINUOUS_CENTER_ENVELOPE_PLAN.md` fixes two declarations for one actual
+Haar center integral. It reuses `scaledMomentKernel_integral` and produces
+the normalized polynomial-envelope mass and a Bochner norm estimate from
+an a.e. pointwise bound. It performs no angular integration.
+
+`FORCING_SUPPORTED_CUTOFF_JETS_PLAN.md` fixes three declarations for the
+literal moving row inverse and moving stress identification. The actual
+relative chart is priced with its own jets. Three existing variable-operator
+Leibniz bounds give the displayed `8^k` coefficient; the unchanged exact
+commutator on the whole open buffer transfers the ordinary jets.
+
+`HERMITIAN_CENTER_INTEGRAL_PLAN.md` fixes one direct consumer of the first
+two Haar statements and W6h. It integrates the actual observer jet over a
+measurable center set using a single fixed outer cutoff and uniform original
+profile prices. The absolute integrability of that jet is an output. Its
+identification with a derivative of the integrated field requires a later
+local domination argument.
 
 W8 preserves the complete cutoff identity before any physical normal-field
 identification. B09 retains the actual normalized normal shape rows and

@@ -1,0 +1,24 @@
+{
+  "module": "GlobalEmbedding.Offline.IteratedJetNorms",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/IteratedJetNorms.lean",
+  "source_git_blob": "d4ed753e46264187f7d0e43f821cc0c77403a6b4",
+  "source_sha256_before": "57d90b4c264eeedf21e79a0e5ef59ab7ee4a5a1fee700ac6089d0858878ba72d",
+  "cwd": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/IteratedJetNorms.olean",
+    "GlobalEmbedding/Offline/IteratedJetNorms.lean"
+  ],
+  "started": "2026-12-05T19:23:30.363981+00:00",
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/IteratedJetNorms.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192330.363918Z-grid-dep-GlobalEmbedding_Offline_IteratedJetNorms.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:23:34.911852+00:00",
+  "seconds": 4.548,
+  "log_sha256": "a0496e328e5b2b048ec12f01820d12911fa47ad1c6ceff7c2f312b74a0659be9",
+  "source_sha256_after": "57d90b4c264eeedf21e79a0e5ef59ab7ee4a5a1fee700ac6089d0858878ba72d",
+  "output_sha256": "0acf0fe9be8b7c309cdad2af52671b7b8a82b05d5639f68a8b70a7d108183c4c",
+  "companions": {}
+}

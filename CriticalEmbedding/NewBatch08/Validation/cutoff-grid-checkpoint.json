@@ -1,0 +1,596 @@
+{
+  "scopes": [
+    "covector",
+    "grid",
+    "forcing",
+    "kernel",
+    "hermitian"
+  ],
+  "recorded_utc": "2026-12-05T20:00:55.784422+00:00",
+  "scope_note": "Registered auxiliary statements only. The exact global Theorem 1 remains open.",
+  "main_theorem_proved": false,
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean": "e88238588f6216cceb32ed00ecbf185ddf4aca6a152337bdb944c8e1a0fd603b",
+    "CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean": "12bf104db9d6aefa317600d50b45bd5f65589a5eab075bebc3c7b4921238e910",
+    "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean": "4757acc4b181c27f889a69a2a1c4f4134d85f2e8669dfe97d23f42e0748b3b53",
+    "CriticalEmbedding/NewBatch08/NativeGridCounting.lean": "4a8f49f34440ce07ffc49121c065c1b0935caf93f9dbefcbd0f50bbcb1f98314",
+    "CriticalEmbedding/NewBatch08/FiniteGuardedGridDiagonal.lean": "f1c1c3e4f9fe34dc15842919cfc6ff6c6048decfeb79a49f6524078b6ba8b8cc",
+    "CriticalEmbedding/NewBatch08/NativeGridCountingChecks.lean": "de8ce146386f30fc4f1ccb3be67593bf9a1940089161e8600d8e84a8240af310",
+    "CriticalEmbedding/NewBatch08/ForcingSupportedCutoff.lean": "01c3d4a42b0d9cb5081d214699fed125a7da0bf0e16c83f5cf2d7ea174e75795",
+    "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffChecks.lean": "07c1bc135964964fd8b649826b478b878ecc1c6ba20b85504eb16ed107e91d6f",
+    "CriticalEmbedding/NewBatch08/ObservationKernelCutoff.lean": "5102a973ed77f19ce7d858d33f6da5cd14010709bdef94bcf242f7c837023d7e",
+    "CriticalEmbedding/NewBatch08/ObservationKernelCutoffChecks.lean": "9e9106f98a76524c57131c6101fda605a7ca73ddee1d9860144f6c34dd30ac0c",
+    "CriticalEmbedding/NewBatch08/HermitianKernelCutoff.lean": "c67768e20819ace3df3cc14fb8d091e2f84299bc32c7e46d45ff0f2c6625373d",
+    "CriticalEmbedding/NewBatch08/HermitianKernelCutoffChecks.lean": "193ad95e7278d5fa61618f5e82dc2f07732ade9d2aba205f761ea08b603def4e"
+  },
+  "public_theorems": 13,
+  "public_definitions": 2,
+  "queried_declarations": [
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.tangentCovectorStrain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.tangentCovectorStrain_product",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.tangentCovectorStrain_cutoff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.projectedCovectorCoefficient",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.projectedCovectorCoefficient_cutoff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.metricRowCoefficient_comp_eq_sub_kernelProjection",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.metricRowCoefficient_residual_eq_kernelProjection",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.nativeGrid_ball_card_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/NativeGridCountingChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.nativeGrid_packet_shell_count",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/NativeGridCountingChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.nativeGrid_packet_sum_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/NativeGridCountingChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.finite_guarded_nativeGrid_metric_diagonal_jet_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/NativeGridCountingChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.projectedCovectorCoefficient_cutoff_of_forcing_support",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.norm_projectedCovectorCoefficient_cutoff_le_of_forcing_support",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.observationKernel_cutoff_defect_jet_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/ObservationKernelCutoffChecks.lean"
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch08.halfHermitianKernel_cutoff_defect_jet_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check": "CriticalEmbedding/NewBatch08/HermitianKernelCutoffChecks.lean"
+    }
+  ],
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "strict_source_receipts": [
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190832.949453Z-TangentCovectorCutoff.json",
+      "receipt_sha256": "2e47fbd7cb5291c436f28a8c75a72eacd12ea7472561dcf203d52f98e7d9f31a",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190832.949453Z-TangentCovectorCutoff.log",
+      "log_sha256": "ab48d6da8f62821b976ef2edc497e63492bb950b03c39e6e3e753a50dacaea21",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/TangentCovectorCutoff.olean",
+        "CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 6.312,
+      "queued_utc": "20261205T190832.949453Z",
+      "started_utc": "2026-12-05T19:11:13.168721+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean": "e88238588f6216cceb32ed00ecbf185ddf4aca6a152337bdb944c8e1a0fd603b"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192329.453423Z-ProjectedCovectorCutoff.json",
+      "receipt_sha256": "3470494a28ece81040f164d16644f237f56bb3beecd2059aa04f33b19c56d3c9",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192329.453423Z-ProjectedCovectorCutoff.log",
+      "log_sha256": "b1e2617cdf6b2dafcc6bfbc92dfaab109b526ad89ddd4fc8bea7465f16400945",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.olean",
+        "CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.549,
+      "queued_utc": "20261205T192329.453423Z",
+      "started_utc": "2026-12-05T19:34:32.466927+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean": "12bf104db9d6aefa317600d50b45bd5f65589a5eab075bebc3c7b4921238e910",
+        "CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean": "e88238588f6216cceb32ed00ecbf185ddf4aca6a152337bdb944c8e1a0fd603b"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194030.157966Z-CovectorCutoffChecks.json",
+      "receipt_sha256": "80127d773225f16a0458f1fb46275000c79ad4f0319b13ccf007e7e5e9704f95",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194030.157966Z-CovectorCutoffChecks.log",
+      "log_sha256": "02d2707886029d1fd685ae3a3dca9f6e3f8cff4dea681f35ded4bf696fab4d5d",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/CovectorCutoffChecks.olean",
+        "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 5.383,
+      "queued_utc": "20261205T194030.157966Z",
+      "started_utc": "2026-12-05T19:41:44.539568+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean": "4757acc4b181c27f889a69a2a1c4f4134d85f2e8669dfe97d23f42e0748b3b53",
+        "CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean": "12bf104db9d6aefa317600d50b45bd5f65589a5eab075bebc3c7b4921238e910",
+        "CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean": "e88238588f6216cceb32ed00ecbf185ddf4aca6a152337bdb944c8e1a0fd603b"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193813.052762Z-NativeGridCounting.json",
+      "receipt_sha256": "11d078e960c250ca797e934bf80d051a9bbc0d7c9c3cf9d7e7d165343837e88e",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193813.052762Z-NativeGridCounting.log",
+      "log_sha256": "1e8f9d66bbba7f7a66975812de802751b55ccc03df0bdc8cfec54c4794d523bd",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/NativeGridCounting.olean",
+        "CriticalEmbedding/NewBatch08/NativeGridCounting.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.73,
+      "queued_utc": "20261205T193813.052762Z",
+      "started_utc": "2026-12-05T19:40:33.574826+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/NativeGridCounting.lean": "4a8f49f34440ce07ffc49121c065c1b0935caf93f9dbefcbd0f50bbcb1f98314",
+        "CriticalEmbedding/NewBatch08/PacketShellSum.lean": "aac0025ec48a47a80a31b197c705bcbb79f98a16cc10e88f91842f039fee9540",
+        "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194054.553745Z-FiniteGuardedGridDiagonal.json",
+      "receipt_sha256": "87b079a7951ace50ff4f3c3b7f9f8e80c88141eca6330721542bd249cd6dc7c1",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194054.553745Z-FiniteGuardedGridDiagonal.log",
+      "log_sha256": "2375a57cf91f66c0d262d3cc82f1944d7210e413746a2c2dad4a00ab21c81567",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteGuardedGridDiagonal.olean",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedGridDiagonal.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.881,
+      "queued_utc": "20261205T194054.553745Z",
+      "started_utc": "2026-12-05T19:43:01.992097+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean": "85a865c03dac3e0b6e489abeb30a5db0fa6571733056f0ab317bad15404c42cb",
+        "CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean": "71c2b0b9e3ba9bf82c3f5a0f692b745eb7b9dbc9a402829e28e6206d4f8da522",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedGridDiagonal.lean": "f1c1c3e4f9fe34dc15842919cfc6ff6c6048decfeb79a49f6524078b6ba8b8cc",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedIntensityBounds.lean": "130710dbdc09a95ee9c784e946cce05fa5fdf3b6e46b08e6025d9cb049f2aac4",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedSampledDiagonal.lean": "4cb62167f1c1778ea2803df3325dcbf23c2c47552ea48ed6b355a1942930270f",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean": "0e1a7d03ea8bc39b829a93af29bbd998eef729b7a52d919e312e1802e2dfe045",
+        "CriticalEmbedding/NewBatch08/GuardedSqrt.lean": "06fda1d13ec911567a4d59492a8437bb3cf439c6496d0c0f0e5de4b92ce81b0d",
+        "CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean": "8db66f68e089332a0d4134051d040cf9c6ef468814369f920811bd19c0d61402",
+        "CriticalEmbedding/NewBatch08/NativeGridCounting.lean": "4a8f49f34440ce07ffc49121c065c1b0935caf93f9dbefcbd0f50bbcb1f98314",
+        "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": "b6193e9786c97b073fd1394d1a4f45fe0c2536c819963e724ab4967c4d580486",
+        "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+        "CriticalEmbedding/NewBatch08/PacketShellSum.lean": "aac0025ec48a47a80a31b197c705bcbb79f98a16cc10e88f91842f039fee9540",
+        "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+        "CriticalEmbedding/NewBatch08/SampledDiagonalJets.lean": "6a21e00341d5414dd7639d440d9faec909e21db649be38c33aebf2075c9854fc",
+        "CriticalEmbedding/NewBatch08/SampledPacketPrices.lean": "c2b694e6a8d865fa60962223b1480b626394c2a5380001624f335e30d1430335",
+        "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "a159b16fecc805a03f8a0691003165024dfef972482061cbb94aa4e844632382",
+        "CriticalEmbedding/NewBatch08/WeightedSampledDiagonalJets.lean": "824d5ee08e531cbaf6a6224448fb7631b1cfa66256435247c809d46bae523e63"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194502.216554Z-NativeGridCountingChecks.json",
+      "receipt_sha256": "2475183e4b26e5486f266ed3a186338a314330251f0ffd4fab67af71cd7aa3ce",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194502.216554Z-NativeGridCountingChecks.log",
+      "log_sha256": "1be5ff390b329658e0b54def3d85587ba77a622c3b37aea48f15db0535556bb5",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/NativeGridCountingChecks.olean",
+        "CriticalEmbedding/NewBatch08/NativeGridCountingChecks.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.561,
+      "queued_utc": "20261205T194502.216554Z",
+      "started_utc": "2026-12-05T19:46:54.819852+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean": "85a865c03dac3e0b6e489abeb30a5db0fa6571733056f0ab317bad15404c42cb",
+        "CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean": "71c2b0b9e3ba9bf82c3f5a0f692b745eb7b9dbc9a402829e28e6206d4f8da522",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedGridDiagonal.lean": "f1c1c3e4f9fe34dc15842919cfc6ff6c6048decfeb79a49f6524078b6ba8b8cc",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedIntensityBounds.lean": "130710dbdc09a95ee9c784e946cce05fa5fdf3b6e46b08e6025d9cb049f2aac4",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedSampledDiagonal.lean": "4cb62167f1c1778ea2803df3325dcbf23c2c47552ea48ed6b355a1942930270f",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean": "0e1a7d03ea8bc39b829a93af29bbd998eef729b7a52d919e312e1802e2dfe045",
+        "CriticalEmbedding/NewBatch08/GuardedSqrt.lean": "06fda1d13ec911567a4d59492a8437bb3cf439c6496d0c0f0e5de4b92ce81b0d",
+        "CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean": "8db66f68e089332a0d4134051d040cf9c6ef468814369f920811bd19c0d61402",
+        "CriticalEmbedding/NewBatch08/NativeGridCounting.lean": "4a8f49f34440ce07ffc49121c065c1b0935caf93f9dbefcbd0f50bbcb1f98314",
+        "CriticalEmbedding/NewBatch08/NativeGridCountingChecks.lean": "de8ce146386f30fc4f1ccb3be67593bf9a1940089161e8600d8e84a8240af310",
+        "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": "b6193e9786c97b073fd1394d1a4f45fe0c2536c819963e724ab4967c4d580486",
+        "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+        "CriticalEmbedding/NewBatch08/PacketShellSum.lean": "aac0025ec48a47a80a31b197c705bcbb79f98a16cc10e88f91842f039fee9540",
+        "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+        "CriticalEmbedding/NewBatch08/SampledDiagonalJets.lean": "6a21e00341d5414dd7639d440d9faec909e21db649be38c33aebf2075c9854fc",
+        "CriticalEmbedding/NewBatch08/SampledPacketPrices.lean": "c2b694e6a8d865fa60962223b1480b626394c2a5380001624f335e30d1430335",
+        "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "a159b16fecc805a03f8a0691003165024dfef972482061cbb94aa4e844632382",
+        "CriticalEmbedding/NewBatch08/WeightedSampledDiagonalJets.lean": "824d5ee08e531cbaf6a6224448fb7631b1cfa66256435247c809d46bae523e63"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193520.018936Z-ForcingSupportedCutoff.json",
+      "receipt_sha256": "a26d75bdc2f82c29604fd012dc31aba2bdbb6519c65d1b2cfa1e7c05bbbf2c3e",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193520.018936Z-ForcingSupportedCutoff.log",
+      "log_sha256": "6c37689d4264d13e6bb77531f7a4fc471efa27a6463ac7261a81a33c3769e0c9",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/ForcingSupportedCutoff.olean",
+        "CriticalEmbedding/NewBatch08/ForcingSupportedCutoff.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.8,
+      "queued_utc": "20261205T193520.018936Z",
+      "started_utc": "2026-12-05T19:39:19.228809+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/ForcingSupportedCutoff.lean": "01c3d4a42b0d9cb5081d214699fed125a7da0bf0e16c83f5cf2d7ea174e75795",
+        "CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean": "12bf104db9d6aefa317600d50b45bd5f65589a5eab075bebc3c7b4921238e910",
+        "CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean": "e88238588f6216cceb32ed00ecbf185ddf4aca6a152337bdb944c8e1a0fd603b"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193948.158436Z-ForcingSupportedCutoffChecks.json",
+      "receipt_sha256": "afb26fc8e967b0e58b293477b2c7dfa27f4e3f3aed9b111f64b765e458687e2e",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193948.158436Z-ForcingSupportedCutoffChecks.log",
+      "log_sha256": "ce1c083214e5e79ddc5e7938c70faf4fac265440130659e1d8b9f6d6adb8ed65",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/ForcingSupportedCutoffChecks.olean",
+        "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffChecks.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.503,
+      "queued_utc": "20261205T193948.158436Z",
+      "started_utc": "2026-12-05T19:41:38.204485+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/ForcingSupportedCutoff.lean": "01c3d4a42b0d9cb5081d214699fed125a7da0bf0e16c83f5cf2d7ea174e75795",
+        "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffChecks.lean": "07c1bc135964964fd8b649826b478b878ecc1c6ba20b85504eb16ed107e91d6f",
+        "CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean": "12bf104db9d6aefa317600d50b45bd5f65589a5eab075bebc3c7b4921238e910",
+        "CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean": "e88238588f6216cceb32ed00ecbf185ddf4aca6a152337bdb944c8e1a0fd603b"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191716.426318Z-ObservationKernelCutoff.json",
+      "receipt_sha256": "8a5b5c7453cac6f85e5a6b33b854759e4263aff938aa5c093d4daef44b1c1479",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191716.426318Z-ObservationKernelCutoff.log",
+      "log_sha256": "8f39736550ca1a86aefa33c12c7fcfb12490ce9e1bf903f4303503ed0b0164db",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/ObservationKernelCutoff.olean",
+        "CriticalEmbedding/NewBatch08/ObservationKernelCutoff.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.514,
+      "queued_utc": "20261205T191716.426318Z",
+      "started_utc": "2026-12-05T19:26:27.238683+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/ObservationKernelCutoff.lean": "5102a973ed77f19ce7d858d33f6da5cd14010709bdef94bcf242f7c837023d7e",
+        "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192641.951449Z-ObservationKernelCutoffChecks.json",
+      "receipt_sha256": "cf54a4c049ae043151796a290e7b83c684bddb407259c825ca0027253750ed05",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192641.951449Z-ObservationKernelCutoffChecks.log",
+      "log_sha256": "3a953a454c4c8c734c161238fc51d8986c34277cdc55cec5ff519b351e494e28",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/ObservationKernelCutoffChecks.olean",
+        "CriticalEmbedding/NewBatch08/ObservationKernelCutoffChecks.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.796,
+      "queued_utc": "20261205T192641.951449Z",
+      "started_utc": "2026-12-05T19:36:10.371281+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/ObservationKernelCutoff.lean": "5102a973ed77f19ce7d858d33f6da5cd14010709bdef94bcf242f7c837023d7e",
+        "CriticalEmbedding/NewBatch08/ObservationKernelCutoffChecks.lean": "9e9106f98a76524c57131c6101fda605a7ca73ddee1d9860144f6c34dd30ac0c",
+        "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193301.668881Z-HermitianKernelCutoff.json",
+      "receipt_sha256": "d511e0f7b1e1b23ffba81ebe1ce3c98a7b4d67e99fde14273084f4b8dc2c3522",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193301.668881Z-HermitianKernelCutoff.log",
+      "log_sha256": "d7899ebd59c03d5c029e0fea8c8b68f775ad76ce6058a7264d820acea8befc55",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/HermitianKernelCutoff.olean",
+        "CriticalEmbedding/NewBatch08/HermitianKernelCutoff.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.122,
+      "queued_utc": "20261205T193301.668881Z",
+      "started_utc": "2026-12-05T19:37:59.622748+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean": "7d1f9a6c3bd48688e7815eb51c1a98d315347a119571bf55730cdf9ff9877ed4",
+        "CriticalEmbedding/NewBatch08/HermitianKernelCutoff.lean": "c67768e20819ace3df3cc14fb8d091e2f84299bc32c7e46d45ff0f2c6625373d",
+        "CriticalEmbedding/NewBatch08/NeutralPacketJets.lean": "13eda0b437783920cf9b3fa15c391c260612bb452202f89e9186ae1e01d7830a",
+        "CriticalEmbedding/NewBatch08/ObservationKernelCutoff.lean": "5102a973ed77f19ce7d858d33f6da5cd14010709bdef94bcf242f7c837023d7e",
+        "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+        "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+        "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "a159b16fecc805a03f8a0691003165024dfef972482061cbb94aa4e844632382"
+      }
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193816.222584Z-HermitianKernelCutoffChecks.json",
+      "receipt_sha256": "f3709b8481693bb6381de309e84e13d7365d0f7658f175387115c354df2534e7",
+      "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193816.222584Z-HermitianKernelCutoffChecks.log",
+      "log_sha256": "00d519725e5be5fdb32ef784482766415c73a2f53b32000e1ebe945425e7e016",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/HermitianKernelCutoffChecks.olean",
+        "CriticalEmbedding/NewBatch08/HermitianKernelCutoffChecks.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.206,
+      "queued_utc": "20261205T193816.222584Z",
+      "started_utc": "2026-12-05T19:40:37.310437+00:00",
+      "current_owned_import_closure_sha256": {
+        "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean": "7d1f9a6c3bd48688e7815eb51c1a98d315347a119571bf55730cdf9ff9877ed4",
+        "CriticalEmbedding/NewBatch08/HermitianKernelCutoff.lean": "c67768e20819ace3df3cc14fb8d091e2f84299bc32c7e46d45ff0f2c6625373d",
+        "CriticalEmbedding/NewBatch08/HermitianKernelCutoffChecks.lean": "193ad95e7278d5fa61618f5e82dc2f07732ade9d2aba205f761ea08b603def4e",
+        "CriticalEmbedding/NewBatch08/NeutralPacketJets.lean": "13eda0b437783920cf9b3fa15c391c260612bb452202f89e9186ae1e01d7830a",
+        "CriticalEmbedding/NewBatch08/ObservationKernelCutoff.lean": "5102a973ed77f19ce7d858d33f6da5cd14010709bdef94bcf242f7c837023d7e",
+        "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+        "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+        "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "a159b16fecc805a03f8a0691003165024dfef972482061cbb94aa4e844632382"
+      }
+    }
+  ],
+  "actual_lake_receipt": {
+    "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194842.006376Z-lake-build.json",
+    "receipt_sha256": "84e484ce06c4136da0a1899df986848011a7f9d9fc05c7cfb899daa3d8edc273",
+    "log": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194842.006376Z-lake-build.log",
+    "log_sha256": "7bcd233787d745bcaf5042f4ba3ec4d79ddd0bff18f29b50e6391de10ae4a13d",
+    "command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.NewBatch08.CovectorCutoffChecks",
+      "CriticalEmbedding.NewBatch08.NativeGridCountingChecks",
+      "CriticalEmbedding.NewBatch08.ForcingSupportedCutoffChecks",
+      "CriticalEmbedding.NewBatch08.ObservationKernelCutoffChecks",
+      "CriticalEmbedding.NewBatch08.HermitianKernelCutoffChecks",
+      "CriticalEmbedding.NewBatch08.MultiplierChecks",
+      "CriticalEmbedding.NewBatch08.MultiplierFamilyChecks",
+      "CriticalEmbedding.NewBatch08.GuardedSqrtChecks",
+      "CriticalEmbedding.NewBatch08.Checks",
+      "CriticalEmbedding"
+    ],
+    "exit_code": 0,
+    "seconds": 301.88,
+    "queued_utc": "20261205T194842.006376Z",
+    "started_utc": "2026-12-05T19:55:30.076796+00:00"
+  },
+  "actual_lake_jobs": 3988,
+  "actual_scoped_attempts_including_failures": [
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190104.447298Z-TangentCovectorCutoff.json",
+      "exit_code": 1,
+      "log_sha256": "b20cd9b34b490c26391f2871fab4427c41d91a035236800071156cd0d12f2672"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190526.989241Z-TangentCovectorCutoff.json",
+      "exit_code": 1,
+      "log_sha256": "f32d374e0a16346a5978e30745f0054d4d51309e2966e7613da2a2eb2e9da0d6"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190832.949453Z-TangentCovectorCutoff.json",
+      "exit_code": 0,
+      "log_sha256": "ab48d6da8f62821b976ef2edc497e63492bb950b03c39e6e3e753a50dacaea21"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191137.634429Z-ProjectedCovectorCutoff.json",
+      "exit_code": 1,
+      "log_sha256": "2caf748755ac08b9077d142a443e30d56c129ba02272ed6effda44febd6f07e5"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191716.426318Z-ObservationKernelCutoff.json",
+      "exit_code": 0,
+      "log_sha256": "8f39736550ca1a86aefa33c12c7fcfb12490ce9e1bf903f4303503ed0b0164db"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192329.453423Z-ProjectedCovectorCutoff.json",
+      "exit_code": 0,
+      "log_sha256": "b1e2617cdf6b2dafcc6bfbc92dfaab109b526ad89ddd4fc8bea7465f16400945"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192356.001573Z-NativeGridCounting.json",
+      "exit_code": 1,
+      "log_sha256": "b97bed338473bc79e5691c1ad000999c505aac701a850abc18b143b576393e98"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T192641.951449Z-ObservationKernelCutoffChecks.json",
+      "exit_code": 0,
+      "log_sha256": "3a953a454c4c8c734c161238fc51d8986c34277cdc55cec5ff519b351e494e28"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193301.668881Z-HermitianKernelCutoff.json",
+      "exit_code": 0,
+      "log_sha256": "d7899ebd59c03d5c029e0fea8c8b68f775ad76ce6058a7264d820acea8befc55"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193507.108042Z-CovectorCutoffChecks.json",
+      "exit_code": 1,
+      "log_sha256": "276769ab9fdde84a62c30b63cf161bff5e8980610bac42a876291e06aaf2286d"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193520.018936Z-ForcingSupportedCutoff.json",
+      "exit_code": 0,
+      "log_sha256": "6c37689d4264d13e6bb77531f7a4fc471efa27a6463ac7261a81a33c3769e0c9"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193813.052762Z-NativeGridCounting.json",
+      "exit_code": 0,
+      "log_sha256": "1e8f9d66bbba7f7a66975812de802751b55ccc03df0bdc8cfec54c4794d523bd"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193816.222584Z-HermitianKernelCutoffChecks.json",
+      "exit_code": 0,
+      "log_sha256": "00d519725e5be5fdb32ef784482766415c73a2f53b32000e1ebe945425e7e016"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T193948.158436Z-ForcingSupportedCutoffChecks.json",
+      "exit_code": 0,
+      "log_sha256": "ce1c083214e5e79ddc5e7938c70faf4fac265440130659e1d8b9f6d6adb8ed65"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194030.157966Z-CovectorCutoffChecks.json",
+      "exit_code": 0,
+      "log_sha256": "02d2707886029d1fd685ae3a3dca9f6e3f8cff4dea681f35ded4bf696fab4d5d"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194054.553745Z-FiniteGuardedGridDiagonal.json",
+      "exit_code": 0,
+      "log_sha256": "2375a57cf91f66c0d262d3cc82f1944d7210e413746a2c2dad4a00ab21c81567"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T194502.216554Z-NativeGridCountingChecks.json",
+      "exit_code": 0,
+      "log_sha256": "1be5ff390b329658e0b54def3d85587ba77a622c3b37aea48f15db0535556bb5"
+    }
+  ],
+  "collector_sha256": "56c7e2d480a4fe949dae0bf7ea451aec0882c439555b58254c38c5ed2a266a43"
+}

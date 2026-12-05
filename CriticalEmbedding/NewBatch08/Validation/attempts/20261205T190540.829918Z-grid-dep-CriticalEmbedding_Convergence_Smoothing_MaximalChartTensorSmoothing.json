@@ -1,0 +1,29 @@
+{
+  "module": "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSmoothing",
+  "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean",
+  "source_git_blob": "c67d06a92f3728d06d1613159273949768d9e8d2",
+  "source_sha256_before": "a1cb36b16196a81bdfd4ee458a0ffbc0d44d713bf49c344d96c56f6ff67a67f8",
+  "cwd": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.olean",
+    "CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean"
+  ],
+  "started": "2026-12-05T19:05:40.830120+00:00",
+  "output": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190540.829918Z-grid-dep-CriticalEmbedding_Convergence_Smoothing_MaximalChartTensorSmoothing.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:06:02.177108+00:00",
+  "seconds": 21.347,
+  "log_sha256": "714ecf8ee05b211cd2e1f6b8797a968a25ae8b988b0dda3755d743c7bc842484",
+  "source_sha256_after": "a1cb36b16196a81bdfd4ee458a0ffbc0d44d713bf49c344d96c56f6ff67a67f8",
+  "output_sha256": "6f8f076715007deec6e5a6bf6777e2bf14108f2c6d008c2648695ceaf0fa0955",
+  "companions": {
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.olean.server": "28c0cf453a8ead24748d29475f69505de334fc75ca4c8b9730efe7402f5fcbe0",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.olean.private": "c4b4091a0ed59956f0c073888e79558fa11badebce6d67719cf3b717f8e75e8e",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.ir": "5dea05902e8f156b2ee9c5e0d3900d3960fedb265955c704a4f0e56899f0efaf",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.ir.sig": "95f3895c4c9dcb2de09db79df4e26b471180c3148ca2eaa255bbe996f149e8cf"
+  }
+}

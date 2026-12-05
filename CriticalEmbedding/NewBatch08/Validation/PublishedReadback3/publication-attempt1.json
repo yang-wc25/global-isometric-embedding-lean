@@ -1,0 +1,24 @@
+{
+  "candidate": "29aef51aee59744ef8a0f7dce803df6f307bbad4",
+  "tree": "0dd61acdb72bcbd886c56de49bd30d337bbf4d5b",
+  "expected_sha": "c84f8c4112ddd864677eb3af7bdbe5b2c76f29e3",
+  "force": false,
+  "update_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-05T19:42:35Z. Please include `E7B1:3C1A7C:9181FF0:1A938184:6B14692A` when reporting this issue.'}]"
+      }
+    ],
+    "structuredContent": {
+      "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-05T19:42:35Z. Please include `E7B1:3C1A7C:9181FF0:1A938184:6B14692A` when reporting this issue.'}]",
+      "error_code": "UNKNOWN"
+    },
+    "isError": true
+  },
+  "head_after": "7f09751eacbdf986da08e97203586b536aade52b",
+  "compare_status": "diverged",
+  "ahead": 1,
+  "behind": 1,
+  "merge_base": "c84f8c4112ddd864677eb3af7bdbe5b2c76f29e3"
+}

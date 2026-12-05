@@ -1,0 +1,66 @@
+{
+  "scope": "hermitian",
+  "verification_scope": "Source inventory only; use actual strict compiler and axiom receipts for proof status.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch08.HermitianKernelCutoff",
+      "path": "CriticalEmbedding/NewBatch08/HermitianKernelCutoff.lean",
+      "sha256": "c67768e20819ace3df3cc14fb8d091e2f84299bc32c7e46d45ff0f2c6625373d",
+      "git_blob": "d63ba3f3cfe6bf8459a14faf80ca214397f32e3d",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ObservationKernelCutoff",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ObservationKernelCutoff.lean",
+            "git_blob": "9626ce2d520e095501f8372c2942fac12d86aaa3"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.NeutralPacketJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/NeutralPacketJets.lean",
+            "git_blob": "d9013ad2190330abddc4d437544626fe2a575014"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "halfHermitianKernel_cutoff_defect_jet_le"
+        }
+      ],
+      "axiom_queries": [
+        "halfHermitianKernel_cutoff_defect_jet_le"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.HermitianKernelCutoffChecks",
+      "path": "CriticalEmbedding/NewBatch08/HermitianKernelCutoffChecks.lean",
+      "sha256": "193ad95e7278d5fa61618f5e82dc2f07732ade9d2aba205f761ea08b603def4e",
+      "git_blob": "328992fe724153e368df3f3275019492a92fda53",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.HermitianKernelCutoff",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/HermitianKernelCutoff.lean",
+            "git_blob": "d63ba3f3cfe6bf8459a14faf80ca214397f32e3d"
+          }
+        },
+        {
+          "module": "Mathlib.Tactic.NormNum",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Tactic/NormNum.lean",
+            "git_blob": "7a839bb5977144ed76659766bc6df8ca25d27ba6"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "halfHermitianKernel_cutoff_defect_jet_le"
+      ],
+      "findings": []
+    }
+  ],
+  "forbidden_source_tokens": []
+}

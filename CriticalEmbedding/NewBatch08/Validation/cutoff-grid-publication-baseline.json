@@ -1,0 +1,766 @@
+{
+  "recorded_utc": "2026-12-05T20:03:07.186963+00:00",
+  "publication_base_main": "c3d6c9fa51784459d99e52f9c9dc6fd025bea538",
+  "publication_base_tree": "0e67e68232bb81ace4356195f433470c8c7fe7ad",
+  "tested_source_main": "eba67350ecbc69fc6fc3c4e7a6b63715015ffce9",
+  "claim_count_read": 350,
+  "claims_through": 7444457374,
+  "published_owned_blobs_unchanged": 301,
+  "first_party_import_closure": [
+    {
+      "path": "CriticalEmbedding.lean",
+      "size": 44,
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean",
+      "size": 4092,
+      "sha256": "19004a88483a68bba19c5b397be0bdd835dfce58a55ed69f1f7efe480c600305",
+      "git_sha": "212142334112e619a24ca67db5de2d1d6350b266"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/UniformMomentKernel.lean",
+      "size": 4177,
+      "sha256": "3b84f8e0c2ae8dc3908827bca2efc5ecae1eeaee7e4ad3efce6a0b9e00803d5e",
+      "git_sha": "b591434ee89436f3405e4685274aa6ac85089f4d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/WeightedKernel.lean",
+      "size": 5853,
+      "sha256": "e01fde30e42391c9c89d16ccd9b0ff406c98703efe531f29d3d09c25cee1642d",
+      "git_sha": "c2cd1a3ba38fc148712057ee75f435f0f7401634"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean",
+      "size": 16545,
+      "sha256": "c20d768c8ef050d88dd48c64ad379b63018fe6df1f5e37fedb051b8db9090c13",
+      "git_sha": "6e67e817e0fa67d193a320e996e69aeeac49a233"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean",
+      "size": 11374,
+      "sha256": "6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5",
+      "git_sha": "30ca4ee65303de9cf1db071320867e4a7b631e77"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean",
+      "size": 33812,
+      "sha256": "993601764be1d11d637516eada319803896c6f609c1148858e6843806c7c1248",
+      "git_sha": "1bb481321f3b8890984514bd5b1555987ed2de3d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean",
+      "size": 11446,
+      "sha256": "fd0a8c80135108812576768c86e3f6392300cb53df0b895ae4721d658a4f7424",
+      "git_sha": "be5b5404143df24f0f768ecc89c03dae6772f500"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorLowBounds.lean",
+      "size": 7332,
+      "sha256": "07aa45aaf40e3c9175f40bd77bb1f36e44c517ee6af1931c60fd47b2b0055259",
+      "git_sha": "54be57d8cc0d2d931e4bd42de67c933231129022"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean",
+      "size": 11421,
+      "sha256": "8c9f93f66f899657d235a8bbe9618be94571b5a7bba09c922c6cb9c26b509ff0",
+      "git_sha": "1d523af30e082e00e969081f0b69bf6b0a897260"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean",
+      "size": 12335,
+      "sha256": "d24f1e329237b501cb075d8b1675e625c8d1c9a47fab1785c1c5201f4743545c",
+      "git_sha": "35daf452174ac0e1fe7da414c207c703fee0de4d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/KernelScaling.lean",
+      "size": 3900,
+      "sha256": "002f2c0acb7d73026d195a61d82ac6b59ca38c21c71299a203f7b31f08d9cbc0",
+      "git_sha": "e7f0cdf421fc25d4b55c47721c46f17335fde4ad"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorBounds.lean",
+      "size": 14123,
+      "sha256": "69f4f9ba84994d8929f36010bbc28f49e87bffefa839178902b9205d00daf746",
+      "git_sha": "09026e199c804d9350c9967bb8556193a2a89628"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean",
+      "size": 21756,
+      "sha256": "a1cb36b16196a81bdfd4ee458a0ffbc0d44d713bf49c344d96c56f6ff67a67f8",
+      "git_sha": "c67d06a92f3728d06d1613159273949768d9e8d2"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean",
+      "size": 7954,
+      "sha256": "d7e52eb55b95d49939833119b30be1fad9b28babb6468e3bbc1de071904bfe18",
+      "git_sha": "ab4e4c2e93a09819e4383beb0ae1e8f5ea9ddc39"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/NativeGridOverlap.lean",
+      "size": 8168,
+      "sha256": "e232de32d1e47058913f356ca90ee09b56d66bc6e2eb91ac499b1d51a02dca9d",
+      "git_sha": "1f2c03eb034a24653b1cc560b96ed7a60e96d698"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean",
+      "size": 13609,
+      "sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb",
+      "git_sha": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean",
+      "size": 2844,
+      "sha256": "a0edef83cada977ba3626ecae74ebe96b2d8950c8082942afccef1f2be49e7c2",
+      "git_sha": "b3f27c7fc5e586db3098567edfd5a4d9116b2d3d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean",
+      "size": 4591,
+      "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9",
+      "git_sha": "94b401601107dfb182d90dab4d37c1236b3ee608"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean",
+      "size": 7704,
+      "sha256": "f1a7912e70436f50f30641d70e0e52bf76b1a5df4f0517db1be01562adfd2641",
+      "git_sha": "266d4c71af33aa8118347f771544cc6be841b191"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean",
+      "size": 7131,
+      "sha256": "3d2d57835d3a8d21560ba0aa470606cab315935ba3c2835012741afe9e903024",
+      "git_sha": "fe61fe37738f8cba097be203bc3d8fd817b5cf47"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/CovectorReading.lean",
+      "size": 5048,
+      "sha256": "fbca7230d53559fe10ccd512bc514000c9eb0525c5f0281d72b8bd8074e6a284",
+      "git_sha": "6f5d00a3c394b6027aa49473654f7ea372383875"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean",
+      "size": 12573,
+      "sha256": "d283b118519f5033c9c30dcac09d0c9ed9841225cd302ff21d846e84ddafb5af",
+      "git_sha": "46ca6a62fe194543458fbf838da46ed028f68409"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean",
+      "size": 5393,
+      "sha256": "2757660284ca481c4c87e64745567d92bc4cfb7e82f14cb5211d1aa2a9007dd1",
+      "git_sha": "f753aa2070d9316f2ee05919d99865fa80a644df"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean",
+      "size": 7949,
+      "sha256": "a2f79b96a4b522f824d1c2a80f18a3810b9ce09a8cce5677eb366ab1b1fa0856",
+      "git_sha": "6fe2daf97f5e5dcd6e0c4b00b23a9fbeff2a3a1f"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean",
+      "size": 8171,
+      "sha256": "2ebea402b2d9652cd2f3ebab1117e00cd2272850079102207b83649d2057b7f1",
+      "git_sha": "5f56cf24f8ada56eb8c2d46603af099b4c4d8a27"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.lean",
+      "size": 3329,
+      "sha256": "b02676b89d7c76456a69b4f2712efc35b5a2a374090b8309c2b461d645456956",
+      "git_sha": "322e090c61218628b4bc96b59eb63418ce9b12d0"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/WeightedPhysicalReading.lean",
+      "size": 5066,
+      "sha256": "735066979222a68c5f27e4df2b86a447a0e0e9e28952306aa3bfa8d980e967b1",
+      "git_sha": "4cc1b2894d95a495adfc2bb0dfd855fe1091189c"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "size": 1675,
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_sha": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Bridges.lean",
+      "size": 2012,
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "git_sha": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorGramJets.lean",
+      "size": 13044,
+      "sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb",
+      "git_sha": "97dee1bec7480f333c73b917f69c924e166e820c"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorJets.lean",
+      "size": 13795,
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+      "git_sha": "29e668e52f224b8ad4033e212ef099b828656be4"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FirstJetClass.lean",
+      "size": 5390,
+      "sha256": "6fff604321590ebb16087876b9d6b61380b2ebfcb37e014d26488005371e776f",
+      "git_sha": "7244acf526f8129dfa3603b443edf4d9bdd30526"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "size": 9101,
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d",
+      "git_sha": "ee71b7160c7c263dea1551c6d3897382b15b3701"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleAcceleration.lean",
+      "size": 10181,
+      "sha256": "f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36",
+      "git_sha": "41869d679da87dfe183982f17dfcdff414c671da"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean",
+      "size": 5543,
+      "sha256": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711",
+      "git_sha": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleJets.lean",
+      "size": 17129,
+      "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65",
+      "git_sha": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleLeakage.lean",
+      "size": 4072,
+      "sha256": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d",
+      "git_sha": "d5b5d89c014033119ac67f8ad1321e4276f11e4f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleRowJets.lean",
+      "size": 7631,
+      "sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2",
+      "git_sha": "bc861bcc98984581db94a247cec1ea49aa149402"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleShapeStep.lean",
+      "size": 13858,
+      "sha256": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad",
+      "git_sha": "92683201e83458e096dbd1f784c6096a1f3b2172"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleStage.lean",
+      "size": 16392,
+      "sha256": "678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2",
+      "git_sha": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleTensor.lean",
+      "size": 7828,
+      "sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1",
+      "git_sha": "03ca5344b957f4e5020dc15469576db74f39078f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeJets.lean",
+      "size": 8767,
+      "sha256": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69",
+      "git_sha": "e08ffb67366489a5eec5ada8facee548b0c22b89"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhaseJets.lean",
+      "size": 12638,
+      "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c",
+      "git_sha": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhysicalCircleJets.lean",
+      "size": 7405,
+      "sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90",
+      "git_sha": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhysicalCircleShape.lean",
+      "size": 6941,
+      "sha256": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268",
+      "git_sha": "511b8e7175b39f3002195d8512b25294618d6453"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidual.lean",
+      "size": 5211,
+      "sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+      "git_sha": "780e21b19e9b278da7e7bb15555e6c6503db21dd"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalStrain.lean",
+      "size": 13779,
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6",
+      "git_sha": "2eb28d55251017c8916909a13f93a99f0f0e5f41"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PolarGap.lean",
+      "size": 6728,
+      "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+      "git_sha": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TangentLift.lean",
+      "size": 8246,
+      "sha256": "c2d47fadfae3eecbaf25c0be6f4092d6a6a23dfb3496ce6a2dd97cd688986292",
+      "git_sha": "432ad3fee4c30cb785c4eb317ce86c9f479ec823"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TangentPrimitive.lean",
+      "size": 8154,
+      "sha256": "4cd8f8917dd173dc9013a082233f9b1f1d8a407908e33b44f35adc1c0b8d777f",
+      "git_sha": "feb7ca3ae510fea9316c65e2463a248034b3bc3d"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformPolar.lean",
+      "size": 7195,
+      "sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+      "git_sha": "4d3ba3fd12e532ac33cec943a949a066abe09da0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+      "size": 5938,
+      "sha256": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+      "git_sha": "520180cbc4e3d9dbfe4739bacf4204abe2b706d4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/ChartGramSeries.lean",
+      "size": 12295,
+      "sha256": "d2d90bd6c775a72378eaf47deb8b77e52bcba4cc73c9d192e72f6b572eeac78e",
+      "git_sha": "7f86cb755c78d0af2fad62436004fa7dc5422b71"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+      "size": 5385,
+      "sha256": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+      "git_sha": "451a84118134958ab7d790fb54b216c3888a8750"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean",
+      "size": 11245,
+      "sha256": "12a1f17674b9ecf64f878b2517d6b46e8be7dc6a281654cd72e4df9b7a6b77fb",
+      "git_sha": "2c4cace4d3e74ba52309215c3db3cb49381768ee"
+    },
+    {
+      "path": "CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean",
+      "size": 31432,
+      "sha256": "280fb51dba4e4e0007f8d27ec4f7df068ee96ac8189036abc3eef80f2c639065",
+      "git_sha": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5"
+    }
+  ],
+  "owned_import_closure": [
+    {
+      "path": "CriticalEmbedding/NewBatch08/Checks.lean",
+      "size": 6878,
+      "sha256": "0a283ec3655916718b3a9bb7fd696da4f9a51f6125d7134a91affa9f62b618b7",
+      "git_sha": "2f3d821bd7df15c7649221bd789009748c16db7d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean",
+      "size": 3417,
+      "sha256": "7d1f9a6c3bd48688e7815eb51c1a98d315347a119571bf55730cdf9ff9877ed4",
+      "git_sha": "b02f6ac0483c5ad1f12f8cc011601353e2d9311e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean",
+      "size": 5332,
+      "sha256": "4757acc4b181c27f889a69a2a1c4f4134d85f2e8669dfe97d23f42e0748b3b53",
+      "git_sha": "1d6b8130cc615150944dbee7a25bd4c79a9ecea6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean",
+      "size": 3871,
+      "sha256": "85a865c03dac3e0b6e489abeb30a5db0fa6571733056f0ab317bad15404c42cb",
+      "git_sha": "644540785c293413d1be0898fab23ee544f6ecdc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean",
+      "size": 2882,
+      "sha256": "71c2b0b9e3ba9bf82c3f5a0f692b745eb7b9dbc9a402829e28e6206d4f8da522",
+      "git_sha": "e057a9f70f2a3dab855a158a97b4874a8b7e1d3f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedGridDiagonal.lean",
+      "size": 4171,
+      "sha256": "f1c1c3e4f9fe34dc15842919cfc6ff6c6048decfeb79a49f6524078b6ba8b8cc",
+      "git_sha": "8592db8e4fe46b7269ee28a7876102be68be3711"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedIntensityBounds.lean",
+      "size": 3049,
+      "sha256": "130710dbdc09a95ee9c784e946cce05fa5fdf3b6e46b08e6025d9cb049f2aac4",
+      "git_sha": "514e7e82a9f31574623fd4d2b2851ab665b6dc88"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSampledDiagonal.lean",
+      "size": 4664,
+      "sha256": "4cb62167f1c1778ea2803df3325dcbf23c2c47552ea48ed6b355a1942930270f",
+      "git_sha": "b61a534a7dc539fd5fd1cab0b1f4935d3dd57038"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean",
+      "size": 12652,
+      "sha256": "0e1a7d03ea8bc39b829a93af29bbd998eef729b7a52d919e312e1802e2dfe045",
+      "git_sha": "108f997c5552566cd3d7ff4961b1db9928fedf11"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.lean",
+      "size": 4163,
+      "sha256": "7f2b135835450912ff52d3d875543912bbd7f1e9d31ae2621edce39b95d619b3",
+      "git_sha": "f1f603107eea1a6c7c3fc5abb8e6eb2d8a0ad21f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteSchwartzOverlap.lean",
+      "size": 4643,
+      "sha256": "d674a62cbec6048d89a50e05beb96bc5412eb6de3b2fc947c2fbd82e7adc6fb8",
+      "git_sha": "4fc005ae2a028474745590dcbe8fe10424347923"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoff.lean",
+      "size": 3797,
+      "sha256": "01c3d4a42b0d9cb5081d214699fed125a7da0bf0e16c83f5cf2d7ea174e75795",
+      "git_sha": "d6ea2dbf8f51b7296febebaf45a972271129332e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffChecks.lean",
+      "size": 2742,
+      "sha256": "07c1bc135964964fd8b649826b478b878ecc1c6ba20b85504eb16ed107e91d6f",
+      "git_sha": "74046959ec17bff1bdf9522af469c54d12bc915d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrt.lean",
+      "size": 7390,
+      "sha256": "06fda1d13ec911567a4d59492a8437bb3cf439c6496d0c0f0e5de4b92ce81b0d",
+      "git_sha": "35b4d6c570ed89861b71600b825c9805f4e080f1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean",
+      "size": 6618,
+      "sha256": "3892fe8c21a44780051f4fc0432cab478dd8f281d2c48731cc84e79f84ab89ed",
+      "git_sha": "13c3213beb1a7dbaabd1e3cd6710bd3e4d4c494a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean",
+      "size": 9760,
+      "sha256": "1e40dba2f4c304257b6f6e7890f650c0bd310e6e5be2f3e5771fd636340c6b95",
+      "git_sha": "bbffbb153295009d58ab5a316dbd782b9194bf9e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean",
+      "size": 5156,
+      "sha256": "8db66f68e089332a0d4134051d040cf9c6ef468814369f920811bd19c0d61402",
+      "git_sha": "54ec896f992fc2fc4514f54b5b1ce7ea2c5dbeb7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.lean",
+      "size": 2956,
+      "sha256": "e7c99009edcd44ede458753b1e0450b98b994f59f55df10f6f820d2dd21e2b23",
+      "git_sha": "00814a0de2c831937522d0782b4eea4c86d4c52c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/HermitianKernelCutoff.lean",
+      "size": 4279,
+      "sha256": "c67768e20819ace3df3cc14fb8d091e2f84299bc32c7e46d45ff0f2c6625373d",
+      "git_sha": "d63ba3f3cfe6bf8459a14faf80ca214397f32e3d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/HermitianKernelCutoffChecks.lean",
+      "size": 3056,
+      "sha256": "193ad95e7278d5fa61618f5e82dc2f07732ade9d2aba205f761ea08b603def4e",
+      "git_sha": "328992fe724153e368df3f3275019492a92fda53"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/MultiplierChecks.lean",
+      "size": 7052,
+      "sha256": "d9facca5453900c75d900954fc227e545f09661a96e6fa74b4c459f804c9a868",
+      "git_sha": "033b9263fff3368d64960dde40b8e0efc427c3a9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean",
+      "size": 2865,
+      "sha256": "8cfa09b2f1dbcebb06ea2ce59ec5b513b3239faf536c74f922b1feb1c63601b3",
+      "git_sha": "b42a4eea5d76b2779454e040d00b1702c944cfb3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/NativeGridCounting.lean",
+      "size": 7156,
+      "sha256": "4a8f49f34440ce07ffc49121c065c1b0935caf93f9dbefcbd0f50bbcb1f98314",
+      "git_sha": "f03fb1c984d70f325b3460de29acb1ed537d3522"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/NativeGridCountingChecks.lean",
+      "size": 5166,
+      "sha256": "de8ce146386f30fc4f1ccb3be67593bf9a1940089161e8600d8e84a8240af310",
+      "git_sha": "ca70021ff4f67e628d80623e6523db66157cd3b0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/NativePacketFamily.lean",
+      "size": 3739,
+      "sha256": "041d4a269fd5ac1a249fbb690793be3d26e157fa9faf9aab9ad68cc40b258d68",
+      "git_sha": "007709ca42aaf068a01bbf6c7520cdaa4be8f64a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/NeutralPacketJets.lean",
+      "size": 4504,
+      "sha256": "13eda0b437783920cf9b3fa15c391c260612bb452202f89e9186ae1e01d7830a",
+      "git_sha": "d9013ad2190330abddc4d437544626fe2a575014"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ObservationCutoffTail.lean",
+      "size": 4728,
+      "sha256": "29a881770d94613f3ea4347ff95777dd9cb57a6b5b24fa45182d36aa447517cb",
+      "git_sha": "24a6bddaedd4d60234a96f0db22c723ae42bff54"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ObservationKernelCutoff.lean",
+      "size": 4765,
+      "sha256": "5102a973ed77f19ce7d858d33f6da5cd14010709bdef94bcf242f7c837023d7e",
+      "git_sha": "9626ce2d520e095501f8372c2942fac12d86aaa3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ObservationKernelCutoffChecks.lean",
+      "size": 2601,
+      "sha256": "9e9106f98a76524c57131c6101fda605a7ca73ddee1d9860144f6c34dd30ac0c",
+      "git_sha": "6de78bc4eaf58ec838ed4ddc973b1b564fbfdb6a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ObservationMultiplierFamily.lean",
+      "size": 7472,
+      "sha256": "430a454eaafb651fdab777fd8ba36171a871aaf57a6c38c7c0cb57027dcc17ca",
+      "git_sha": "390014eb563be72f154c712b5fe113b6a2c56ea6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean",
+      "size": 6069,
+      "sha256": "af30ce4679a40d2253bdbbcc759052da5e22ff0f503dd2106fe70ac2564cb075",
+      "git_sha": "de7cde17369dcabc16c95f1f80745297748ed371"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+      "size": 7021,
+      "sha256": "b6193e9786c97b073fd1394d1a4f45fe0c2536c819963e724ab4967c4d580486",
+      "git_sha": "3e85dcd8156a4a22fc6d3f263970bd0701024540"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/PacketPairJets.lean",
+      "size": 5747,
+      "sha256": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+      "git_sha": "e1bbcb02428826aec8106eb3bb2ecbc47a3fa049"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/PacketShellPairSum.lean",
+      "size": 2820,
+      "sha256": "0d1b9507815e44de85e7f6281665b7db9b93ce6b3e3e4a9c0c4f09d789d1f01f",
+      "git_sha": "a7737b0313202ff9ced6cab77e0cfbf282d46441"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/PacketShellSum.lean",
+      "size": 4489,
+      "sha256": "aac0025ec48a47a80a31b197c705bcbb79f98a16cc10e88f91842f039fee9540",
+      "git_sha": "048c38e889fad2624d53ace649ae9ccb0ad9f89c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/PacketWeights.lean",
+      "size": 5121,
+      "sha256": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+      "git_sha": "32dde9b9d2cae49628f1d5e4805654d19bb94f28"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean",
+      "size": 3806,
+      "sha256": "12bf104db9d6aefa317600d50b45bd5f65589a5eab075bebc3c7b4921238e910",
+      "git_sha": "7608b74db9c6ef05c8f7bde5e0275e83eff46f0f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/SampledDiagonalJets.lean",
+      "size": 5875,
+      "sha256": "6a21e00341d5414dd7639d440d9faec909e21db649be38c33aebf2075c9854fc",
+      "git_sha": "eb92518c8d62fb26744d65c671e316786ac1c653"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/SampledPacketPrices.lean",
+      "size": 4070,
+      "sha256": "c2b694e6a8d865fa60962223b1480b626394c2a5380001624f335e30d1430335",
+      "git_sha": "8c2724ab233c2e87e86af872c5506f783577c6d1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean",
+      "size": 8039,
+      "sha256": "a159b16fecc805a03f8a0691003165024dfef972482061cbb94aa4e844632382",
+      "git_sha": "1847e9616f63450db5e92b2bd33b15f81ccca5da"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean",
+      "size": 5495,
+      "sha256": "e88238588f6216cceb32ed00ecbf185ddf4aca6a152337bdb944c8e1a0fd603b",
+      "git_sha": "07839c63b51b54998bab61be6a883dbeeb2d26a5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/WeightedSampledDiagonalJets.lean",
+      "size": 8594,
+      "sha256": "824d5ee08e531cbaf6a6224448fb7631b1cfa66256435247c809d46bae523e63",
+      "git_sha": "2c47a83212f06a2561c7edfb33b8cd49292ad5a3"
+    }
+  ],
+  "external_import_roots": [
+    "GlobalEmbedding.Offline.LocalKernelGain",
+    "GlobalEmbedding.Offline.MomentCoefficients",
+    "GlobalEmbedding.Offline.MomentKernel",
+    "GlobalEmbedding.Offline.MomentKernelExistence",
+    "GlobalEmbedding.Offline.RepairMetricIdentity",
+    "GlobalEmbedding.Offline.SmoothSeries",
+    "GlobalEmbedding.Paper.ContractionCovectorFamily",
+    "GlobalEmbedding.Paper.FixedChartNormalRange",
+    "GlobalEmbedding.Paper.FrameProjectionGap",
+    "GlobalEmbedding.Paper.FreeGramRightInverse",
+    "GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry",
+    "GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation",
+    "GlobalEmbedding.Paper.IncrementsPositiveReserveAmplitude",
+    "GlobalEmbedding.Paper.InducedMetric",
+    "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+    "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+    "GlobalEmbedding.Paper.SupportedKernelRadicalClosed",
+    "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique",
+    "Initialization.Geometry.CenteredRescaling",
+    "Initialization.Geometry.CoframeFreezing",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.Archimedean.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Algebra.Order.Field.Power",
+    "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+    "Mathlib.Analysis.Calculus.ContDiff.Basic",
+    "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+    "Mathlib.Analysis.Calculus.ContDiff.Comp",
+    "Mathlib.Analysis.Calculus.ContDiff.Convolution",
+    "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries",
+    "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.Deriv.Add",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.Dual",
+    "Mathlib.Analysis.InnerProductSpace.LinearMap",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.Normed.Group.Basic",
+    "Mathlib.Analysis.Normed.Group.Real",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.Analysis.Normed.Operator.Bilinear",
+    "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Analysis.SpecificLimits.Basic",
+    "Mathlib.Basic.Complex.BigOperators",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.Geometry.Manifold.Algebra.LieGroup",
+    "Mathlib.Geometry.Manifold.Algebra.Monoid",
+    "Mathlib.Geometry.Manifold.Algebra.Structures",
+    "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+    "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+    "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "Mathlib.Geometry.Manifold.MFDeriv.Atlas",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+    "Mathlib.Geometry.Manifold.PartitionOfUnity",
+    "Mathlib.Geometry.Manifold.VectorBundle.Hom",
+    "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+    "Mathlib.Geometry.Manifold.VectorBundle.Tangent",
+    "Mathlib.LinearAlgebra.Dual.Lemmas",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.FunProp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Module",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.InfiniteSum.Module",
+    "Mathlib.Topology.Algebra.Module.FiniteDimension",
+    "Mathlib.Topology.Algebra.Support",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Topology.MetricSpace.Thickening",
+    "NormalPolar.ExplicitGapOperator",
+    "Smoothing.WeightedActualGram"
+  ],
+  "actual_package_HEADs": [
+    {
+      "name": "globalEmbedding",
+      "manifest_revision": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "actual_HEAD": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+    },
+    {
+      "name": "mathlib",
+      "manifest_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "actual_HEAD": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "name": "plausible",
+      "manifest_revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "actual_HEAD": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    {
+      "name": "LeanSearchClient",
+      "manifest_revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "actual_HEAD": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    {
+      "name": "importGraph",
+      "manifest_revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "actual_HEAD": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    {
+      "name": "proofwidgets",
+      "manifest_revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "actual_HEAD": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    {
+      "name": "aesop",
+      "manifest_revision": "4a174c490d8707121c4a9290800489f105d85e07",
+      "actual_HEAD": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    {
+      "name": "Qq",
+      "manifest_revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "actual_HEAD": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    {
+      "name": "batteries",
+      "manifest_revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "actual_HEAD": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    {
+      "name": "Cli",
+      "manifest_revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "actual_HEAD": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  ],
+  "root_files_sha256": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "COORDINATION.md": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+    "DEPENDENCY_GRAPH.md": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "lean_binary": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+  "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "paper_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "changed_main_blobs_since_tested_main": 268,
+  "changed_main_intersects_tested_imports": false,
+  "scope": "Fifteen covector/grid/kernel declarations. Continuous-center, moving-chart-jet and integrated-kernel Lean sources are excluded."
+}

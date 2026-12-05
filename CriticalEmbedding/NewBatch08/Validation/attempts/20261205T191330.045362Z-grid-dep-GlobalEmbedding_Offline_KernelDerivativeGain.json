@@ -1,0 +1,24 @@
+{
+  "module": "GlobalEmbedding.Offline.KernelDerivativeGain",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/KernelDerivativeGain.lean",
+  "source_git_blob": "db81bc6e932973c90afc8781964a39ad32c0aaeb",
+  "source_sha256_before": "7909d4731177c68c5532f71aa3267fd749884a808d3ac3e85c3e3afd92a16c36",
+  "cwd": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/KernelDerivativeGain.olean",
+    "GlobalEmbedding/Offline/KernelDerivativeGain.lean"
+  ],
+  "started": "2026-12-05T19:13:30.045668+00:00",
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/KernelDerivativeGain.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T191330.045362Z-grid-dep-GlobalEmbedding_Offline_KernelDerivativeGain.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:13:35.747683+00:00",
+  "seconds": 5.702,
+  "log_sha256": "96d0e81438873911734e4894965537d4e327024cde79482536db6be41bd8e497",
+  "source_sha256_after": "7909d4731177c68c5532f71aa3267fd749884a808d3ac3e85c3e3afd92a16c36",
+  "output_sha256": "19124531acf3a353830b0374a1fb817b5639e450688d40bbf920b36b7e6a0349",
+  "companions": {}
+}

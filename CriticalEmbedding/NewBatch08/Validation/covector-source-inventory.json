@@ -1,0 +1,143 @@
+{
+  "scope": "covector",
+  "verification_scope": "Source inventory only; use actual strict compiler and axiom receipts for proof status.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch08.TangentCovectorCutoff",
+      "path": "CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean",
+      "sha256": "e88238588f6216cceb32ed00ecbf185ddf4aca6a152337bdb944c8e1a0fd603b",
+      "git_blob": "07839c63b51b54998bab61be6a883dbeeb2d26a5",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.Installation.TangentPrimitive",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/TangentPrimitive.lean",
+            "git_blob": "feb7ca3ae510fea9316c65e2463a248034b3bc3d"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Foundations/Phase1/WeightedPhysicalReading.lean",
+            "git_blob": "4cc1b2894d95a495adfc2bb0dfd855fe1091189c"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch09.SymmetricGramSeries",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean",
+            "git_blob": "2c4cace4d3e74ba52309215c3db3cb49381768ee"
+          }
+        },
+        {
+          "module": "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.lean",
+            "git_blob": "67974707230a64d57d6a13178038fae4a0b239b1"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "def",
+          "name": "tangentCovectorStrain"
+        },
+        {
+          "kind": "theorem",
+          "name": "tangentCovectorStrain_product"
+        },
+        {
+          "kind": "theorem",
+          "name": "tangentCovectorStrain_cutoff"
+        }
+      ],
+      "axiom_queries": [
+        "tangentCovectorStrain",
+        "tangentCovectorStrain_product",
+        "tangentCovectorStrain_cutoff"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.ProjectedCovectorCutoff",
+      "path": "CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean",
+      "sha256": "12bf104db9d6aefa317600d50b45bd5f65589a5eab075bebc3c7b4921238e910",
+      "git_blob": "7608b74db9c6ef05c8f7bde5e0275e83eff46f0f",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.TangentCovectorCutoff",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean",
+            "git_blob": "07839c63b51b54998bab61be6a883dbeeb2d26a5"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.Foundations.Phase1.CovectorReading",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Foundations/Phase1/CovectorReading.lean",
+            "git_blob": "6f5d00a3c394b6027aa49473654f7ea372383875"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "metricRowCoefficient_comp_eq_sub_kernelProjection"
+        },
+        {
+          "kind": "theorem",
+          "name": "metricRowCoefficient_residual_eq_kernelProjection"
+        },
+        {
+          "kind": "def",
+          "name": "projectedCovectorCoefficient"
+        },
+        {
+          "kind": "theorem",
+          "name": "projectedCovectorCoefficient_cutoff"
+        }
+      ],
+      "axiom_queries": [
+        "metricRowCoefficient_comp_eq_sub_kernelProjection",
+        "metricRowCoefficient_residual_eq_kernelProjection",
+        "projectedCovectorCoefficient",
+        "projectedCovectorCoefficient_cutoff"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.CovectorCutoffChecks",
+      "path": "CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean",
+      "sha256": "4757acc4b181c27f889a69a2a1c4f4134d85f2e8669dfe97d23f42e0748b3b53",
+      "git_blob": "1d6b8130cc615150944dbee7a25bd4c79a9ecea6",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ProjectedCovectorCutoff",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean",
+            "git_blob": "7608b74db9c6ef05c8f7bde5e0275e83eff46f0f"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.InnerProductSpace.PiL2",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+            "git_blob": "faca794e57c6dbf186f94af4036b58d449d0d0d9"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "tangentCovectorStrain",
+        "tangentCovectorStrain_product",
+        "tangentCovectorStrain_cutoff",
+        "projectedCovectorCoefficient",
+        "projectedCovectorCoefficient_cutoff",
+        "metricRowCoefficient_comp_eq_sub_kernelProjection",
+        "metricRowCoefficient_residual_eq_kernelProjection"
+      ],
+      "findings": []
+    }
+  ],
+  "forbidden_source_tokens": []
+}

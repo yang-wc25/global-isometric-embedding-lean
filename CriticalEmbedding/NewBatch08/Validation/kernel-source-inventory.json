@@ -1,0 +1,73 @@
+{
+  "scope": "kernel",
+  "verification_scope": "Source inventory only; use actual strict compiler and axiom receipts for proof status.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch08.ObservationKernelCutoff",
+      "path": "CriticalEmbedding/NewBatch08/ObservationKernelCutoff.lean",
+      "sha256": "5102a973ed77f19ce7d858d33f6da5cd14010709bdef94bcf242f7c837023d7e",
+      "git_blob": "9626ce2d520e095501f8372c2942fac12d86aaa3",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.Installation.NativeAccelerationJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+            "git_blob": "ee71b7160c7c263dea1551c6d3897382b15b3701"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.PacketWeights",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/PacketWeights.lean",
+            "git_blob": "32dde9b9d2cae49628f1d5e4805654d19bb94f28"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "observationKernel_cutoff_defect_jet_le"
+        }
+      ],
+      "axiom_queries": [
+        "observationKernel_cutoff_defect_jet_le"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.ObservationKernelCutoffChecks",
+      "path": "CriticalEmbedding/NewBatch08/ObservationKernelCutoffChecks.lean",
+      "sha256": "9e9106f98a76524c57131c6101fda605a7ca73ddee1d9860144f6c34dd30ac0c",
+      "git_blob": "6de78bc4eaf58ec838ed4ddc973b1b564fbfdb6a",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ObservationKernelCutoff",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ObservationKernelCutoff.lean",
+            "git_blob": "9626ce2d520e095501f8372c2942fac12d86aaa3"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/BumpFunction/InnerProduct.lean",
+            "git_blob": "6506fdd39a9983eb1fbfdcd55663ce28eb0aa254"
+          }
+        },
+        {
+          "module": "Mathlib.Tactic.NormNum",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Tactic/NormNum.lean",
+            "git_blob": "7a839bb5977144ed76659766bc6df8ca25d27ba6"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "observationKernel_cutoff_defect_jet_le"
+      ],
+      "findings": []
+    }
+  ],
+  "forbidden_source_tokens": []
+}

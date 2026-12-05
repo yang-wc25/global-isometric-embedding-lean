@@ -1,0 +1,29 @@
+{
+  "module": "CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames",
+  "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean",
+  "source_git_blob": "be5b5404143df24f0f768ecc89c03dae6772f500",
+  "source_sha256_before": "fd0a8c80135108812576768c86e3f6392300cb53df0b895ae4721d658a4f7424",
+  "cwd": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.olean",
+    "CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean"
+  ],
+  "started": "2026-12-05T19:05:33.413428+00:00",
+  "output": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190533.413204Z-grid-dep-CriticalEmbedding_Convergence_Smoothing_ChartTensorFrames.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:05:40.828134+00:00",
+  "seconds": 7.415,
+  "log_sha256": "a69132fe0017fe7330a2c82f09a2ce3fd3c4f05fcea42dc66aaf905e65d86c23",
+  "source_sha256_after": "fd0a8c80135108812576768c86e3f6392300cb53df0b895ae4721d658a4f7424",
+  "output_sha256": "884b65287d6b576f966deaabba3d4d0750e7dd781be24710c3c15ad42ee7d798",
+  "companions": {
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.olean.server": "07ac6079b98fe63879954ea558e74ce89972db587c8b55ee995c79de607eb733",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.olean.private": "d894ccbe84d71422874e36ffbda7af64c5166a8e727f97923a08f14e128373d3",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.ir": "0bf4242e2aadf3ff4c0aafb327d68b5cfbf9846535987eec1dbe656ccb137080",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.ir.sig": "cea0cfd5bfd5cb56f1655f33f3fc8cd4a93842469c3abb905bc38cdc2f3368b1"
+  }
+}

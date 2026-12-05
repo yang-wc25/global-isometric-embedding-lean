@@ -1,0 +1,27 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.olean CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean:28:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.NewBatch08.metricRowCoefficient_comp_eq_sub_kernelProjection`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean:63:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.NewBatch08.projectedCovectorCoefficient_cutoff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.NewBatch08.metricRowCoefficient_comp_eq_sub_kernelProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.metricRowCoefficient_residual_eq_kernelProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.projectedCovectorCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.projectedCovectorCoefficient_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

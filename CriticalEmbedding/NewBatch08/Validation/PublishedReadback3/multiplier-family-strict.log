@@ -1,0 +1,206 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean
+@observation_metric_sums_jet_le : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3} {κ : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] (S : Finset ι) (T : Finset κ) {O : Set E},
+  IsOpen O →
+    ∀ {x : E},
+      x ∈ O →
+        ∀ {d ell : ℝ},
+          0 < d →
+            d ≤ ell →
+              ∀ (p : ι → E) (q : κ → E) (a : ι → E → ℝ) (b : κ → E → ℝ) (f : ι → 𝓢(E, V)) (g : κ → 𝓢(E, V)) (K L k : ℕ)
+                (A : ι → ℝ) (B : κ → ℝ) (u v : E),
+                (∀ i ∈ S, ContDiffOn ℝ (↑(k + 1)) (a i) O) →
+                  (∀ j ∈ T, ContDiffOn ℝ (↑(k + 1)) (b j) O) →
+                    (∀ i ∈ S, ∀ r ≤ k + 1, ell ^ r * ‖iteratedFDeriv ℝ r (a i) x‖ ≤ A i) →
+                      (∀ j ∈ T, ∀ r ≤ k + 1, ell ^ r * ‖iteratedFDeriv ℝ r (b j) x‖ ≤ B j) →
+                        d ^ k *
+                            ‖iteratedFDerivWithin ℝ k
+                                (nativeMetricPairOn O (fun y => ∑ i ∈ S, observationPosition d (p i) (a i) (f i) y)
+                                  (fun y => ∑ j ∈ T, observationPosition d (q j) (b j) (g j) y) u v)
+                                O x‖ ≤
+                          ∑ i ∈ S,
+                            ∑ j ∈ T,
+                              2 ^ k *
+                                    (2 ^ (k + 1) * A i * schwartzPacketPrice (K + L) (k + 1) (f i) *
+                                      (2 ^ (k + 1) * B j * schwartzPacketPrice L (k + 1) (g j))) *
+                                  (‖u‖ * ‖v‖) /
+                                (packetWeight d (p i) (q j) ^ L * packetWeight d x (p i) ^ K)
+@observation_metric_sums_jet_le_of_shell_counts : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3} {κ : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] (S : Finset ι) (T : Finset κ) {O : Set E},
+  IsOpen O →
+    ∀ {x : E},
+      x ∈ O →
+        ∀ {d ell : ℝ},
+          0 < d →
+            d ≤ ell →
+              ∀ (p : ι → E) (q : κ → E) (a : ι → E → ℝ) (b : κ → E → ℝ) (f : ι → 𝓢(E, V)) (g : κ → 𝓢(E, V)) (u v : E)
+                (shellA : ι → ℕ) (shellB : ι → κ → ℕ) (n K L k : ℕ),
+                n < K →
+                  n < L →
+                    ∀ {α β M_A M_B A B P Q : ℝ},
+                      0 ≤ α →
+                        0 ≤ β →
+                          0 ≤ M_A →
+                            0 ≤ M_B →
+                              0 ≤ A →
+                                0 ≤ B →
+                                  0 ≤ P →
+                                    0 ≤ Q →
+                                      (∀ i ∈ S, ContDiffOn ℝ (↑(k + 1)) (a i) O) →
+                                        (∀ j ∈ T, ContDiffOn ℝ (↑(k + 1)) (b j) O) →
+                                          (∀ i ∈ S, ∀ r ≤ k + 1, ell ^ r * ‖iteratedFDeriv ℝ r (a i) x‖ ≤ A) →
+                                            (∀ j ∈ T, ∀ r ≤ k + 1, ell ^ r * ‖iteratedFDeriv ℝ r (b j) x‖ ≤ B) →
+                                              (∀ i ∈ S, schwartzPacketPrice (K + L) (k + 1) (f i) ≤ P) →
+                                                (∀ j ∈ T, schwartzPacketPrice L (k + 1) (g j) ≤ Q) →
+                                                  (∀ i ∈ S, 2 ^ shellA i ≤ packetWeight d x (p i)) →
+                                                    (∀ (j : ℕ), α * ↑{i ∈ S | shellA i = j}.card ≤ M_A * (2 ^ n) ^ j) →
+                                                      (∀ i ∈ S, ∀ j ∈ T, 2 ^ shellB i j ≤ packetWeight d (p i) (q j)) →
+                                                        (∀ i ∈ S, ∀ (j : ℕ), ⋯) → α * β * (d ^ k * ⋯) ≤ ⋯ * M_A * M_B
+@observationPosition_sub_one : ∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] (d : ℝ) (p : E) (a : E → ℝ) (f : 𝓢(E, V)),
+  observationPosition d p (fun y => a y - 1) f = observationPosition d p a f - observationPosition d p (fun x => 1) f
+@observationCutoff_velocity_tail_le : ∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {O : Set E},
+  IsOpen O →
+    ∀ {x : E},
+      x ∈ O →
+        ∀ {d ell R A : ℝ},
+          0 < d →
+            d ≤ ell →
+              0 < R →
+                0 ≤ A →
+                  ∀ (p : E) (a : E → ℝ) (f : 𝓢(E, V)) (K N k : ℕ),
+                    ContDiffOn ℝ (↑(k + 1)) a O →
+                      Set.EqOn a (fun x => 1) (O ∩ Metric.ball p R) →
+                        (x ∉ Metric.ball p R → ∀ i ≤ k + 1, ell ^ i * ‖iteratedFDeriv ℝ i (fun y => a y - 1) x‖ ≤ A) →
+                          ∀ j ≤ k,
+                            packetWeight d x p ^ K *
+                                (d ^ j *
+                                  ‖iteratedFDeriv ℝ j
+                                      (fderiv ℝ (observationPosition d p a f - observationPosition d p (fun x => 1) f))
+                                      x‖) ≤
+                              (d / R) ^ N * (2 ^ (k + 1) * A * schwartzPacketPrice (K + N) (k + 1) f)
+@packetWeight_shell_sum_le_of_bucket_weights : ∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : DecidableEq κ] {d : ℝ},
+  0 < d →
+    ∀ (x : E) (p : κ → E) (I : Finset ι) (J : Finset κ) (bucket : ι → κ),
+      (∀ i ∈ I, bucket i ∈ J) →
+        ∀ (angularWeight : ι → ℝ),
+          (∀ i ∈ I, 0 ≤ angularWeight i) →
+            (∀ b ∈ J, ∑ i ∈ I with bucket i = b, angularWeight i ≤ 1) →
+              ∀ (shell : κ → ℕ) (n K : ℕ),
+                n < K →
+                  ∀ {mass M : ℝ},
+                    0 ≤ mass →
+                      0 ≤ M →
+                        (∀ b ∈ J, 2 ^ shell b ≤ packetWeight d x (p b)) →
+                          (∀ (j : ℕ), mass * ↑{b ∈ J | shell b = j}.card ≤ M * (2 ^ n) ^ j) →
+                            mass * ∑ i ∈ I, angularWeight i / packetWeight d x (p (bucket i)) ^ K ≤ 2 * M
+@sampled_metric_diagonal_jet_le_of_bucket_counts : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3} {κ : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : DecidableEq κ] [inst_2 : NormedSpace ℝ E] [inst_3 : NormedAddCommGroup V]
+  [inst_4 : InnerProductSpace ℝ V] {d : ℝ},
+  0 < d →
+    ∀ (x u v : E) (p : κ → E) (I : Finset ι) (J : Finset κ) (bucket : ι → κ),
+      (∀ i ∈ I, bucket i ∈ J) →
+        ∀ (f : ι → 𝓢(E, V)) (t angularWeight : ι → ℝ),
+          (∀ i ∈ I, 0 ≤ angularWeight i) →
+            (∀ b ∈ J, ∑ i ∈ I with bucket i = b, angularWeight i ≤ 1) →
+              ∀ (shell : κ → ℕ) (n K k : ℕ),
+                n < K →
+                  ∀ {mass M T A B : ℝ},
+                    0 ≤ mass →
+                      0 ≤ M →
+                        0 ≤ T →
+                          0 ≤ A →
+                            0 ≤ B →
+                              (∀ i ∈ I, 0 ≤ t i ∧ t i ≤ T) →
+                                (∀ i ∈ I, schwartzPacketPrice K (k + 1) (f i) ≤ A) →
+                                  (∀ i ∈ I, schwartzPacketPrice 0 (k + 1) (f i) ≤ B) →
+                                    (∀ b ∈ J, 2 ^ shell b ≤ packetWeight d x (p b)) →
+                                      (∀ (j : ℕ), mass * ↑{b ∈ J | shell b = j}.card ≤ M * (2 ^ n) ^ j) →
+                                        d ^ k *
+                                            ‖iteratedFDeriv ℝ k
+                                                (fun y =>
+                                                  ∑ i ∈ I,
+                                                    nativeMetricPairOn Set.univ
+                                                      (sampledPacketCoefficient mass (t i) (angularWeight i) •
+                                                        centeredPosition d (p (bucket i)) (f i))
+                                                      (sampledPacketCoefficient mass (t i) (angularWeight i) •
+                                                        centeredPosition d (p (bucket i)) (f i))
+                                                      u v y)
+                                                x‖ ≤
+                                          2 * M * 2 ^ k * T * (A * B) * (‖u‖ * ‖v‖)
+@finite_guarded_intensity_mem_Icc : ∀ {X : Type u_1} {ι : Type u_2} [inst : TopologicalSpace X] (I : Finset ι)
+  (degree : ι → ℕ) (ζ Q e0 : X → ℝ) (r : ι → X → ℝ) (C : ι → ℝ) {S : Set X} {d ell m Z Aq B0 : ℝ},
+  0 < ell →
+    0 ≤ d →
+      d / ell ≤ 1 →
+        0 < m →
+          0 ≤ Z →
+            0 ≤ Aq →
+              0 ≤ B0 →
+                (∀ a ∈ I, 1 ≤ degree a) →
+                  (∀ x ∈ S, e0 x ≠ 0 → ζ x = 1) →
+                    (∀ a ∈ I, ∀ x ∈ S, r a x ≠ 0 → ζ x = 1) →
+                      (∀ x ∈ S ∩ tsupport ζ, m ≤ Q x + e0 x) →
+                        (∀ a ∈ I, ∀ x ∈ S ∩ tsupport ζ, ell ^ degree a * |r a x| ≤ C a) →
+                          d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                            (∀ x ∈ S ∩ tsupport ζ, |ζ x| ≤ Z) →
+                              (∀ x ∈ S ∩ tsupport ζ, |Q x| ≤ Aq) →
+                                (∀ x ∈ S ∩ tsupport ζ, |e0 x| ≤ B0) →
+                                  ∀ x ∈ S,
+                                    guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x ∈
+                                      Set.Icc 0 (Z ^ 2 * Aq + B0 + m / 2)
+@finite_guarded_sampled_metric_diagonal_jet_le_of_bucket_counts : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3}
+  {κ : Type u_4} {β : Type u_5} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [inst_4 : DecidableEq β] {d ell m Z Aq B0 : ℝ},
+  0 < d →
+    0 < ell →
+      d / ell ≤ 1 →
+        0 < m →
+          0 ≤ Z →
+            0 ≤ Aq →
+              0 ≤ B0 →
+                ∀ (x u v : E) (p : β → E) (L : Finset κ) (J : Finset β) (bucket : κ → β),
+                  (∀ i ∈ L, bucket i ∈ J) →
+                    ∀ (f : κ → 𝓢(E, V)) (I : Finset ι) (degree : ι → ℕ) (S : β → Set E) (ζ Q e0 : β → E → ℝ)
+                      (r : β → ι → E → ℝ) (C : ι → ℝ),
+                      (∀ a ∈ I, 1 ≤ degree a) →
+                        (∀ i ∈ L, p (bucket i) ∈ S (bucket i)) →
+                          (∀ b ∈ J, ∀ y ∈ S b, e0 b y ≠ 0 → ζ b y = 1) →
+                            (∀ b ∈ J, ∀ a ∈ I, ∀ y ∈ S b, r b a y ≠ 0 → ζ b y = 1) →
+                              (∀ b ∈ J, ∀ y ∈ S b ∩ tsupport (ζ b), m ≤ Q b y + e0 b y) →
+                                (∀ b ∈ J, ∀ a ∈ I, ∀ y ∈ S b ∩ tsupport (ζ b), ell ^ degree a * |r b a y| ≤ C a) →
+                                  d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                                    (∀ b ∈ J, ∀ y ∈ S b ∩ tsupport (ζ b), |ζ b y| ≤ Z) →
+                                      (∀ b ∈ J, ∀ y ∈ S b ∩ tsupport (ζ b), |Q b y| ≤ Aq) →
+                                        (∀ b ∈ J, ∀ y ∈ S b ∩ tsupport (ζ b), |e0 b y| ≤ B0) →
+                                          ∀ (angularWeight : κ → ℝ),
+                                            (∀ i ∈ L, 0 ≤ angularWeight i) →
+                                              (∀ b ∈ J, ∑ i ∈ L with bucket i = b, angularWeight i ≤ 1) →
+                                                ∀ (shell : β → ℕ) (n K k : ℕ),
+                                                  n < K → ∀ {mass M A B : ℝ}, 0 ≤ mass → 0 ≤ M → 0 ≤ A → ⋯
+'CriticalEmbedding.NewBatch08.observation_metric_sums_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.observation_metric_sums_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.observationPosition_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.observationCutoff_velocity_tail_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.packetWeight_shell_sum_le_of_bucket_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.sampled_metric_diagonal_jet_le_of_bucket_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_guarded_intensity_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_guarded_sampled_metric_diagonal_jet_le_of_bucket_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

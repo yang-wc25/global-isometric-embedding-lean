@@ -1,0 +1,147 @@
+PINNED LEAN /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean
+COMMON_LOCK /workspace/shared/critical-lean-build.lock
+ROOTS ['CriticalEmbedding.Installation.TangentPrimitive', 'CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading', 'CriticalEmbedding.NewBatch09.SymmetricGramSeries', 'GlobalEmbedding.Paper.SymmetricBilinearDescendUnique']
+NATIVE ARTIFACT HASH COMMAND ['/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '--run', '/workspace/scratch/e5761c82051c/intake/W8ArtifactHashes.lean', '/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/FirstJetClass.lean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.olean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.ilean', '/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean', '/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean', '/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.ilean', '/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean', '/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.olean', '/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.ilean', '/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/UniformPolar.lean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean', '/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.olean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.ilean', '/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.olean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.ilean', '/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.lean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.olean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.ilean', '/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.lean', '/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.olean', '/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.ilean', '/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean', '/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.olean', '/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.ilean', '/workspace/scratch/aa5e29f1112f/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/BilinearContraction.olean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/BilinearContraction.ilean', '/workspace/scratch/aa5e29f1112f/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContraction.olean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContraction.ilean', '/workspace/scratch/aa5e29f1112f/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TensorContractionRelations.lean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContractionRelations.olean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContractionRelations.ilean', '/workspace/scratch/aa5e29f1112f/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/QuotientContraction.lean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/QuotientContraction.olean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/QuotientContraction.ilean', '/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ContractionCovectorFamily.lean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ContractionCovectorFamily.olean', '/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ContractionCovectorFamily.ilean', '/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean', '/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.olean', '/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.ilean', '/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean', '/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/PhysicalReading.olean', '/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/PhysicalReading.ilean', '/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/BilinearSeries.lean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/BilinearSeries.olean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/BilinearSeries.ilean', '/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/GramOperators.lean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/GramOperators.olean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/GramOperators.ilean', '/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SmoothSeries.olean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SmoothSeries.ilean', '/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.olean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.ilean', '/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/ChartGramSeries.lean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ChartGramSeries.olean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ChartGramSeries.ilean', '/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/SymmetricGramSeries.olean', '/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/SymmetricGramSeries.ilean']
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/FirstJetClass.lean	aca73a4e8b3e6420
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.olean	b3e6da7b8d2c0759
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.ilean	7461b161eb21ff82
+/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean	9f89fba9db8986ed
+/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean	4ea43a857af2099c
+/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.ilean	1342961286dbbe36
+/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean	bbb330c9f9a96c01
+/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.olean	751566b2ecea0a4e
+/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.ilean	c25c64aa6a088228
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/UniformPolar.lean	61c3f4f2cae764ce
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean	f5bac94e602187e8
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean	354c6e2c1b090b8d
+/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean	a9a4d5c209bc7fe8
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.olean	e19cf4b62e7945d0
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.ilean	e8819332f3a1f636
+/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean	e07fbba219f2749a
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.olean	fce0fb7e955a7fce
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.ilean	4fcb41fc466f7133
+/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.lean	eff7827f982636a1
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.olean	277f258d736c4f82
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.ilean	d611c97ff138d894
+/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.lean	762c46940b4cdce7
+/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.olean	6f0a8a8fadd4117c
+/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.ilean	9837b232e129db42
+/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean	8dad66037d4acb9b
+/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.olean	86e861f855a5d827
+/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.ilean	7db1d5ac9267c849
+/workspace/scratch/aa5e29f1112f/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean	4e2d25f0b9d95873
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/BilinearContraction.olean	f84748ede045fbbe
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/BilinearContraction.ilean	07ba512b561785b1
+/workspace/scratch/aa5e29f1112f/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean	a03476b8a4605ee5
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContraction.olean	b79b03787551818e
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContraction.ilean	002afded4fac3dc5
+/workspace/scratch/aa5e29f1112f/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TensorContractionRelations.lean	7cb03a27444a4f56
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContractionRelations.olean	8391d7562ea62627
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContractionRelations.ilean	dcf4f60fcf9fc9eb
+/workspace/scratch/aa5e29f1112f/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/QuotientContraction.lean	fcecbebbfdf9d49f
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/QuotientContraction.olean	40f39a5d5695074c
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/QuotientContraction.ilean	68cbac03f271cce0
+/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ContractionCovectorFamily.lean	0c4b8c7e7a2282a3
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ContractionCovectorFamily.olean	d4e96bd086ade9dd
+/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ContractionCovectorFamily.ilean	ce25c946ea7e79d1
+/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean	ef212da76dfbd5fe
+/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.olean	b181154fc0444545
+/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.ilean	7ae60c1a8d9e501f
+/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean	24b05ecc9eb7a621
+/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/PhysicalReading.olean	a13498f804f5f731
+/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/PhysicalReading.ilean	9f1fa9b14de3d6a9
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/BilinearSeries.lean	9356501e755674cf
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/BilinearSeries.olean	89df70e3efcc9da1
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/BilinearSeries.ilean	53424f169658522d
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/GramOperators.lean	55fb767bb1c7ec80
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/GramOperators.olean	5ab7ce31b9afa968
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/GramOperators.ilean	aadf0bb07a6a3f84
+/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean	e9fdeea6ac12c15d
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SmoothSeries.olean	25c262864dde23bf
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SmoothSeries.ilean	086f981cc2df123a
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean	2187adb38d8481c1
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.olean	e5825f858900f5a1
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.ilean	29f1a76a53715974
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/ChartGramSeries.lean	719fa1fcfb1ab955
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ChartGramSeries.olean	2d7f91ef188812d3
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ChartGramSeries.ilean	83c1b15fd83288b2
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean	5fdfc72d54e31bf6
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/SymmetricGramSeries.olean	491391e5b8c5c738
+/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/SymmetricGramSeries.ilean	a47bdc269460cbaa
+PROCESS_EXIT=0
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.Installation.FirstJetClass
+CHECKED NONSYNTHETIC LAKE TRACE GlobalEmbedding.Paper.SmoothFrameNormalProjection
+CHECKED NONSYNTHETIC LAKE TRACE GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.Installation.UniformPolar
+CHECKED NONSYNTHETIC LAKE TRACE GlobalEmbedding.Paper.SupportedRadicalClosedIncidence
+CHECKED NONSYNTHETIC LAKE TRACE GlobalEmbedding.Paper.SupportedRankKernelComplementInverse
+CHECKED NONSYNTHETIC LAKE TRACE GlobalEmbedding.Paper.SupportedKernelRadicalClosed
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.Foundations.Phase1.ProjectionInterfaces
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.Foundations.Phase1.ProjectionDerivative
+CHECKED NONSYNTHETIC LAKE TRACE GlobalEmbedding.Paper.BilinearContraction
+CHECKED NONSYNTHETIC LAKE TRACE GlobalEmbedding.Paper.TensorContraction
+CHECKED NONSYNTHETIC LAKE TRACE GlobalEmbedding.Paper.TensorContractionRelations
+CHECKED NONSYNTHETIC LAKE TRACE GlobalEmbedding.Paper.QuotientContraction
+CHECKED NONSYNTHETIC LAKE TRACE GlobalEmbedding.Paper.ContractionCovectorFamily
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.Foundations.Phase1.ProjectionGeometry
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.Foundations.Phase1.PhysicalReading
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.NewBatch09.BilinearSeries
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.NewBatch09.GramOperators
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.Convergence.Smoothing.RealGramSmooth
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.NewBatch09.ChartGramSeries
+CHECKED NONSYNTHETIC LAKE TRACE CriticalEmbedding.NewBatch09.SymmetricGramSeries
+COMMAND=['/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-o', '/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentLift.w8tmp.olean', 'CriticalEmbedding/Installation/TangentLift.lean']
+MODULE=CriticalEmbedding.Installation.TangentLift
+'CriticalEmbedding.Installation.dualTangentLift_mem_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.dualTangentLift_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.norm_dualTangentLift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_dualTangentLift_field_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.contDiffOn_dualTangentLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_uniform_dualTangentLift_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+COMMAND=['/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-o', '/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentPrimitive.w8tmp.olean', 'CriticalEmbedding/Installation/TangentPrimitive.lean']
+MODULE=CriticalEmbedding.Installation.TangentPrimitive
+PROCESS_EXIT=0
+COMMAND=['/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-o', '/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/MetricProjection.w8tmp.olean', 'CriticalEmbedding/Foundations/Phase1/MetricProjection.lean']
+MODULE=CriticalEmbedding.Foundations.Phase1.MetricProjection
+CriticalEmbedding/Foundations/Phase1/MetricProjection.lean:104:49: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+PROCESS_EXIT=0
+COMMAND=['/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-o', '/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/CovectorReading.w8tmp.olean', 'CriticalEmbedding/Foundations/Phase1/CovectorReading.lean']
+MODULE=CriticalEmbedding.Foundations.Phase1.CovectorReading
+CriticalEmbedding/Foundations/Phase1/CovectorReading.lean:85:43: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+CriticalEmbedding/Foundations/Phase1/CovectorReading.lean:76:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.kernel_section_covector_reading`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PROCESS_EXIT=0
+COMMAND=['/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-o', '/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/WeightedPhysicalReading.w8tmp.olean', 'CriticalEmbedding/Foundations/Phase1/WeightedPhysicalReading.lean']
+MODULE=CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading
+PROCESS_EXIT=0
+COMMAND=['/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-o', '/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/SmoothSeries.w8tmp.olean', 'GlobalEmbedding/Offline/SmoothSeries.lean']
+MODULE=GlobalEmbedding.Offline.SmoothSeries
+'GlobalEmbedding.Offline.hasFDerivAt_tsum_on_of_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.summable_iteratedFDerivWithin_on_of_eventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.smooth_series_on_of_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.smooth_series_on_of_eventual_scaled_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+ALL PREREQUISITES READY, EXIT=0

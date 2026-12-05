@@ -1,0 +1,151 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/TangentCovectorCutoff.olean CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean:47:36: error: don't know how to synthesize placeholder for argument `hβ`
+context:
+S : Type u_1
+E : Type u_2
+V : Type u_3
+inst✝⁸ : NormedAddCommGroup S
+inst✝⁷ : NormedSpace ℝ S
+inst✝⁶ : FiniteDimensional ℝ S
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup V
+inst✝¹ : InnerProductSpace ℝ V
+inst✝ : CompleteSpace V
+j : S ≃ₗ[ℝ] SymmetricSquare E
+P : E → V
+c : E → StrongDual ℝ E
+x v w : E
+⊢ ∀ (v w : E),
+    ((ContinuousLinearMap.toLinearMap₁₂ (symmetricGram (fderiv ℝ P x) (fderiv ℝ (coefficient P c) x))) v) w =
+      ((ContinuousLinearMap.toLinearMap₁₂ (symmetricGram (fderiv ℝ P x) (fderiv ℝ (coefficient P c) x))) w) v
+CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean:46:74: error: unsolved goals
+S : Type u_1
+E : Type u_2
+V : Type u_3
+inst✝⁸ : NormedAddCommGroup S
+inst✝⁷ : NormedSpace ℝ S
+inst✝⁶ : FiniteDimensional ℝ S
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup V
+inst✝¹ : InnerProductSpace ℝ V
+inst✝ : CompleteSpace V
+j : S ≃ₗ[ℝ] SymmetricSquare E
+P : E → V
+c : E → StrongDual ℝ E
+x v w : E
+⊢ (tangentCovectorStrain j P c x) (j.symm (((symmetricSquareProduct E) v) w)) =
+    (inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P c) x) w) +
+        inner ℝ ((fderiv ℝ P x) w) ((fderiv ℝ (coefficient P c) x) v)) /
+      2
+CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean:70:15: error: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean:77:18: error: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean:75:53: error: unsolved goals
+S : Type u_1
+E : Type u_2
+V : Type u_3
+inst✝⁸ : NormedAddCommGroup S
+inst✝⁷ : NormedSpace ℝ S
+inst✝⁶ : FiniteDimensional ℝ S
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup V
+inst✝¹ : InnerProductSpace ℝ V
+inst✝ : CompleteSpace V
+j : S ≃ₗ[ℝ] SymmetricSquare E
+P : E → V
+c : E → StrongDual ℝ E
+χ : E → ℝ
+x : E
+hP : ContDiffAt ℝ 2 P x
+hc : DifferentiableAt ℝ c x
+hχ : DifferentiableAt ℝ χ x
+hinj : Function.Injective ⇑(fderiv ℝ P x)
+hlift : (coefficient P fun y => χ y • c y) = fun y => χ y • coefficient P c y
+hJ : DifferentiableAt ℝ (coefficient P c) x
+hslot :
+  ∀ (v w : E),
+    inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P fun y => χ y • c y) x) w) =
+      χ x * inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P c) x) w) + (fderiv ℝ χ x) w * (c x) v
+R : StrongDual ℝ S := χ x • tangentCovectorStrain j P c x + mixedStressCovector j (fderiv ℝ χ x) (c x)
+v w : E
+⊢ χ x * inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P c) x) w) * (1 / 2) +
+          χ x * inner ℝ ((fderiv ℝ P x) w) ((fderiv ℝ (coefficient P c) x) v) * (1 / 2) +
+        (fderiv ℝ χ x) w * (c x) v * (1 / 2) +
+      (fderiv ℝ χ x) v * (c x) w * (1 / 2) =
+    χ x * inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P c) x) w) * (1 / 2) +
+          χ x * inner ℝ ((fderiv ℝ P x) w) ((fderiv ℝ (coefficient P c) x) v) * (1 / 2) +
+        (fderiv ℝ χ x) w * ↑(c x) v * (1 / 2) +
+      (fderiv ℝ χ x) v * ↑(c x) w * (1 / 2)
+CriticalEmbedding/NewBatch08/TangentCovectorCutoff.lean:85:55: error: unsolved goals
+S : Type u_1
+E : Type u_2
+V : Type u_3
+inst✝⁸ : NormedAddCommGroup S
+inst✝⁷ : NormedSpace ℝ S
+inst✝⁶ : FiniteDimensional ℝ S
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup V
+inst✝¹ : InnerProductSpace ℝ V
+inst✝ : CompleteSpace V
+j : S ≃ₗ[ℝ] SymmetricSquare E
+P : E → V
+c : E → StrongDual ℝ E
+χ : E → ℝ
+x : E
+hP : ContDiffAt ℝ 2 P x
+hc : DifferentiableAt ℝ c x
+hχ : DifferentiableAt ℝ χ x
+hinj : Function.Injective ⇑(fderiv ℝ P x)
+hlift : (coefficient P fun y => χ y • c y) = fun y => χ y • coefficient P c y
+hJ : DifferentiableAt ℝ (coefficient P c) x
+hslot :
+  ∀ (v w : E),
+    inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P fun y => χ y • c y) x) w) =
+      χ x * inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (coefficient P c) x) w) + (fderiv ℝ χ x) w * (c x) v
+R : StrongDual ℝ S := χ x • tangentCovectorStrain j P c x + mixedStressCovector j (fderiv ℝ χ x) (c x)
+hproduct :
+  ∀ (v w : E),
+    (tangentCovectorStrain j P (fun y => χ y • c y) x) (j.symm (((symmetricSquareProduct E) v) w)) =
+      R (j.symm (((symmetricSquareProduct E) v) w))
+D : E →L[ℝ] V := fderiv ℝ P x
+A : E →L[ℝ] V := fderiv ℝ (coefficient P fun y => χ y • c y) x
+G : E →L[ℝ] E →L[ℝ] ℝ := symmetricGram D A
+v w : E
+⊢ (tangentCovectorStrain j P (fun y => χ y • c y) x) (j.symm (((symmetricSquareProduct E) v) w)) =
+    ((ContinuousLinearMap.toLinearMap₁₂ G) v) w
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain_cutoff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

@@ -1,0 +1,38 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/NativeGridCounting.olean CriticalEmbedding/NewBatch08/NativeGridCounting.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/NativeGridCounting.lean:25:40: error: Application type mismatch: The argument
+  add_le_add_right (Int.floor_le_floor hlu) 1
+has type
+  1 + ⌊l⌋ ≤ 1 + ⌊u⌋
+but is expected to have type
+  ⌊l⌋ + 1 ≤ ⌊u⌋ + 1
+in the application
+  LE.le.trans (Int.ceil_le_floor_add_one l) (add_le_add_right (Int.floor_le_floor hlu) 1)
+CriticalEmbedding/NewBatch08/NativeGridCounting.lean:74:6: error: Function expected at
+  Finset.prod_le_prod fun x x_1 => Nat.cast_nonneg (?m.471 x)
+but this term has type
+  ∏ i ∈ ?m.458, 0 ≤ ∏ i ∈ ?m.458, ↑(?m.471 i)
+
+Note: Expected a function because this term is being applied to the argument
+  (fun j _ ↦ hinterval j)
+CriticalEmbedding/NewBatch08/NativeGridCounting.lean:122:6: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/NewBatch08/NativeGridCounting.lean:122:10: error: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CriticalEmbedding.NewBatch08.nativeGrid_ball_card_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.nativeGrid_packet_shell_count' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.nativeGrid_packet_sum_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

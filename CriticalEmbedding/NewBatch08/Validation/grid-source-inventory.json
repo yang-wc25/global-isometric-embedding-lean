@@ -1,0 +1,125 @@
+{
+  "scope": "grid",
+  "verification_scope": "Source inventory only; use actual strict compiler and axiom receipts for proof status.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch08.NativeGridCounting",
+      "path": "CriticalEmbedding/NewBatch08/NativeGridCounting.lean",
+      "sha256": "4a8f49f34440ce07ffc49121c065c1b0935caf93f9dbefcbd0f50bbcb1f98314",
+      "git_blob": "f03fb1c984d70f325b3460de29acb1ed537d3522",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.Convergence.Smoothing.NativeGridOverlap",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Convergence/Smoothing/NativeGridOverlap.lean",
+            "git_blob": "1f2c03eb034a24653b1cc560b96ed7a60e96d698"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.PacketShellSum",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/PacketShellSum.lean",
+            "git_blob": "048c38e889fad2624d53ace649ae9ccb0ad9f89c"
+          }
+        },
+        {
+          "module": "Mathlib.Algebra.Order.Archimedean.Basic",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Algebra/Order/Archimedean/Basic.lean",
+            "git_blob": "64f9ab3ccec8034053049e3674a6b7cf3b85f452"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "nativeGrid_ball_card_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "nativeGrid_packet_shell_count"
+        },
+        {
+          "kind": "theorem",
+          "name": "nativeGrid_packet_sum_le"
+        }
+      ],
+      "axiom_queries": [
+        "nativeGrid_ball_card_le",
+        "nativeGrid_packet_shell_count",
+        "nativeGrid_packet_sum_le"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.FiniteGuardedGridDiagonal",
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedGridDiagonal.lean",
+      "sha256": "f1c1c3e4f9fe34dc15842919cfc6ff6c6048decfeb79a49f6524078b6ba8b8cc",
+      "git_blob": "8592db8e4fe46b7269ee28a7876102be68be3711",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.NativeGridCounting",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/NativeGridCounting.lean",
+            "git_blob": "f03fb1c984d70f325b3460de29acb1ed537d3522"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteGuardedSampledDiagonal",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteGuardedSampledDiagonal.lean",
+            "git_blob": "b61a534a7dc539fd5fd1cab0b1f4935d3dd57038"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "finite_guarded_nativeGrid_metric_diagonal_jet_le"
+        }
+      ],
+      "axiom_queries": [
+        "finite_guarded_nativeGrid_metric_diagonal_jet_le"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.NativeGridCountingChecks",
+      "path": "CriticalEmbedding/NewBatch08/NativeGridCountingChecks.lean",
+      "sha256": "de8ce146386f30fc4f1ccb3be67593bf9a1940089161e8600d8e84a8240af310",
+      "git_blob": "ca70021ff4f67e628d80623e6523db66157cd3b0",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.NativeGridCounting",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/NativeGridCounting.lean",
+            "git_blob": "f03fb1c984d70f325b3460de29acb1ed537d3522"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteGuardedGridDiagonal",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteGuardedGridDiagonal.lean",
+            "git_blob": "8592db8e4fe46b7269ee28a7876102be68be3711"
+          }
+        },
+        {
+          "module": "Mathlib.Tactic.NormNum",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Tactic/NormNum.lean",
+            "git_blob": "7a839bb5977144ed76659766bc6df8ca25d27ba6"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "nativeGrid_ball_card_le",
+        "nativeGrid_packet_shell_count",
+        "nativeGrid_packet_sum_le",
+        "finite_guarded_nativeGrid_metric_diagonal_jet_le"
+      ],
+      "findings": []
+    }
+  ],
+  "forbidden_source_tokens": []
+}

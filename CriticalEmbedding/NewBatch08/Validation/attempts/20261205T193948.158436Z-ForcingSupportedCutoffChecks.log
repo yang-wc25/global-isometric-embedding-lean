@@ -1,0 +1,39 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/ForcingSupportedCutoffChecks.olean CriticalEmbedding/NewBatch08/ForcingSupportedCutoffChecks.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+@projectedCovectorCoefficient_cutoff_of_forcing_support : ∀ {S : Type u_1} {E : Type u_2} {V : Type u_3} {W : Type u_4}
+  [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E]
+  [inst_6 : NormedAddCommGroup V] [inst_7 : InnerProductSpace ℝ V] [inst_8 : CompleteSpace V]
+  [inst_9 : NormedAddCommGroup W] [inst_10 : NormedSpace ℝ W] (H : S ≃L[ℝ] StrongDual ℝ S) (B : S →L[ℝ] W)
+  (j : S ≃ₗ[ℝ] SymmetricSquare E) (P : E → V) (c : E → StrongDual ℝ E) (T : E → StrongDual ℝ S) (χ : E → ℝ) (x : E),
+  ContDiffAt ℝ 2 P x →
+    DifferentiableAt ℝ c x →
+      DifferentiableAt ℝ χ x →
+        Function.Injective ⇑(fderiv ℝ P x) →
+          (∀ y ∈ tsupport T, χ y = 1) →
+            projectedCovectorCoefficient H B j P (fun y => χ y • c y) (T x) x -
+                χ x • projectedCovectorCoefficient H B j P c (T x) x =
+              metricRowCoefficient H B (mixedStressCovector j (fderiv ℝ χ x) (c x))
+@norm_projectedCovectorCoefficient_cutoff_le_of_forcing_support : ∀ {S : Type u_1} {E : Type u_2} {V : Type u_3}
+  {W : Type u_4} [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E]
+  [inst_6 : NormedAddCommGroup V] [inst_7 : InnerProductSpace ℝ V] [inst_8 : CompleteSpace V]
+  [inst_9 : NormedAddCommGroup W] [inst_10 : NormedSpace ℝ W] (H : S ≃L[ℝ] StrongDual ℝ S) (B : S →L[ℝ] W)
+  (j : S ≃ₗ[ℝ] SymmetricSquare E) (P : E → V) (c : E → StrongDual ℝ E) (T : E → StrongDual ℝ S) (χ : E → ℝ) (x : E),
+  ContDiffAt ℝ 2 P x →
+    DifferentiableAt ℝ c x →
+      DifferentiableAt ℝ χ x →
+        Function.Injective ⇑(fderiv ℝ P x) →
+          (∀ y ∈ tsupport T, χ y = 1) →
+            ‖projectedCovectorCoefficient H B j P (fun y => χ y • c y) (T x) x -
+                  χ x • projectedCovectorCoefficient H B j P c (T x) x‖ ≤
+              ‖metricRowRightInverse H B‖ * ‖contractionKernelCovectorOperator ↑j‖ * ‖fderiv ℝ χ x‖ * ‖c x‖
+'CriticalEmbedding.NewBatch08.projectedCovectorCoefficient_cutoff_of_forcing_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.norm_projectedCovectorCoefficient_cutoff_le_of_forcing_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

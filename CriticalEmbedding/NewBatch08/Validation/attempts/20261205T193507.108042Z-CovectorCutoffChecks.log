@@ -1,0 +1,112 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/CovectorCutoffChecks.olean CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean:32:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  tangentCovectorStrain j id (fun y => y.ofLp 0 • readY) 0 =
+    mixedStressCovector j (fderiv ℝ (fun x => x.ofLp 0) 0) readY
+but is expected to have type
+  tangentCovectorStrain j id (fun y => y.ofLp 0 • readY) 0 = mixedStressCovector j readX readY
+CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean:25:71: error: unsolved goals
+S : Type u_1
+inst✝² : NormedAddCommGroup S
+inst✝¹ : NormedSpace ℝ S
+inst✝ : FiniteDimensional ℝ S
+j : S ≃ₗ[ℝ] SymmetricSquare TestPlane
+h :
+  tangentCovectorStrain j id (fun y => readX y • readY) 0 =
+    readX 0 • tangentCovectorStrain j id (fun x => readY) 0 + mixedStressCovector j (fderiv ℝ (⇑readX) 0) readY
+he : tangentCovectorStrain j id (fun y => readX y • readY) 0 = mixedStressCovector j readX readY
+⊢ ((contractionKernelQuotientMap ↑(EuclideanSpace.proj 1))
+          ((symmetricSquareQuotient TestPlane) (EuclideanSpace.single 0 1 ⊗ₜ[ℝ] EuclideanSpace.single 1 1))).ofLp
+      0 =
+    2⁻¹
+CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean:35:4: error: This simp argument is unused:
+  contractionKernelQuotientMap_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mixedStressCovector_apply, contractionKernelCovectorEval_apply, readX, readY, axisX, axisY,
+    PiLp.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean:35:70: error: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mixedStressCovector_apply, contractionKernelCovectorEval_apply, contractionKernelQuotientMap_product,
+    readX, readY, axisX, axisY]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean:76:8: error: `ext` did not consume the patterns `w`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean:77:48: error(lean.unknownIdentifier): Unknown identifier `w`
+CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean:63:10: error: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch08/CovectorCutoffChecks.lean:66:10: error: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+@tangentCovectorStrain_product : ∀ {S : Type u_1} {E : Type u_2} {V : Type u_3} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E] [inst_6 : NormedAddCommGroup V]
+  [inst_7 : InnerProductSpace ℝ V] [inst_8 : CompleteSpace V] (j : S ≃ₗ[ℝ] SymmetricSquare E) (P : E → V)
+  (c : E → StrongDual ℝ E) (x v w : E),
+  (tangentCovectorStrain j P c x) (j.symm (((symmetricSquareProduct E) v) w)) =
+    (inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (Installation.TangentPrimitive.coefficient P c) x) w) +
+        inner ℝ ((fderiv ℝ P x) w) ((fderiv ℝ (Installation.TangentPrimitive.coefficient P c) x) v)) /
+      2
+@tangentCovectorStrain_cutoff : ∀ {S : Type u_1} {E : Type u_2} {V : Type u_3} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E] [inst_6 : NormedAddCommGroup V]
+  [inst_7 : InnerProductSpace ℝ V] [inst_8 : CompleteSpace V] (j : S ≃ₗ[ℝ] SymmetricSquare E) (P : E → V)
+  (c : E → StrongDual ℝ E) (χ : E → ℝ) (x : E),
+  ContDiffAt ℝ 2 P x →
+    DifferentiableAt ℝ c x →
+      DifferentiableAt ℝ χ x →
+        Function.Injective ⇑(fderiv ℝ P x) →
+          tangentCovectorStrain j P (fun y => χ y • c y) x =
+            χ x • tangentCovectorStrain j P c x + mixedStressCovector j (fderiv ℝ χ x) (c x)
+@projectedCovectorCoefficient_cutoff : ∀ {S : Type u_1} {E : Type u_2} {V : Type u_3} {W : Type u_4}
+  [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E]
+  [inst_6 : NormedAddCommGroup V] [inst_7 : InnerProductSpace ℝ V] [inst_8 : CompleteSpace V]
+  [inst_9 : NormedAddCommGroup W] [inst_10 : NormedSpace ℝ W] (H : S ≃L[ℝ] StrongDual ℝ S) (B : S →L[ℝ] W)
+  (j : S ≃ₗ[ℝ] SymmetricSquare E) (P : E → V) (c : E → StrongDual ℝ E) (T : StrongDual ℝ S) (χ : E → ℝ) (x : E),
+  ContDiffAt ℝ 2 P x →
+    DifferentiableAt ℝ c x →
+      DifferentiableAt ℝ χ x →
+        Function.Injective ⇑(fderiv ℝ P x) →
+          projectedCovectorCoefficient H B j P (fun y => χ y • c y) T x -
+              χ x • projectedCovectorCoefficient H B j P c T x =
+            metricRowCoefficient H B (mixedStressCovector j (fderiv ℝ χ x) (c x) + ((χ x - 1) / 2) • T)
+@metricRowCoefficient_comp_eq_sub_kernelProjection : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W] (H : S ≃L[ℝ] StrongDual ℝ S)
+  (B : S →L[ℝ] W) (l : StrongDual ℝ S), metricRowCoefficient H B l ∘SL B = l - l ∘SL metricKernelProjection H B
+@metricRowCoefficient_residual_eq_kernelProjection : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W] (H : S ≃L[ℝ] StrongDual ℝ S)
+  (B : S →L[ℝ] W) (l : StrongDual ℝ S), l - metricRowCoefficient H B l ∘SL B = l ∘SL metricKernelProjection H B
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.tangentCovectorStrain_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.projectedCovectorCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.projectedCovectorCoefficient_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.metricRowCoefficient_comp_eq_sub_kernelProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.metricRowCoefficient_residual_eq_kernelProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1
