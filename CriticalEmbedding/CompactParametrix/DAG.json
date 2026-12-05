@@ -714,7 +714,12 @@
     "FIXED_ENERGY_PATH_FIBER_AUDIT.md": "Variable-start/fixed-end homotopy fiber, all-mark selection, and normalization on the same actual held kernel; original Stress remains owner",
     "FIXED_ENERGY_REUSE_HANDOFF.md": "Fixed 7fec inventory and actual smooth convex approximation after continuous election; no nonconvex selection shortcut",
     "FIXED_ENERGY_FOURIER_HANDOFF.md": "Finite angular samples in one actual Hom bundle, common Fourier degree and original-kernel adjoint floor; zero new Lean",
-    "FIXED_ENERGY_HANDOFF_AUDIT.md": "Independent fixed-energy, reuse and Fourier audit; full prior 15-file Toeplitz readback"
+    "FIXED_ENERGY_HANDOFF_AUDIT.md": "Independent fixed-energy, reuse and Fourier audit; full prior 15-file Toeplitz readback",
+    "NORMALIZED_CUBATURE_CONDITIONING_AUDIT.md": "Fixed normalized target law, uniform rectangular inverse and positive weights before contraction; original Q02 owner unchanged",
+    "NORMALIZED_CUBATURE_REUSE_HANDOFF.md": "Actual positive-span and exponential-moment reuse route with real law/strata obligations; no new B03 leaf",
+    "NORMALIZED_CUBATURE_HANDOFF_AUDIT.md": "Independent mathematical/source review, prior 11-file readback and native pinned dependency checks",
+    "INTEGER_CARRIER_PHASE_AVERAGE_AUDIT.md": "Zero-only phase average and true nonzero integer carrier retention; original Q04 boundary",
+    "INTEGER_CARRIER_PHASE_HANDOFF_REVIEW.md": "Independent finite-character alias and unchanged fine-fit review; no paper counterexample"
   },
   "lp_pullback_prepublication": {
     "verification": "LP_PULLBACK_VERIFICATION.json",
@@ -760,5 +765,23 @@
     "new_b03_declarations": 0,
     "new_project_lean_sources": 0,
     "owner": "Original Stress and B05 interfaces; no new node"
+  },
+  "fixed_energy_handoff_publication": {
+    "commit": "983d15ea009d299b36681396c7c952d5fdad224f",
+    "readback": "READBACK_FIXED_ENERGY_HANDOFF.json",
+    "files": 11,
+    "issue": 7446972045
+  },
+  "cubature_native_reuse": {
+    "verification": "CUBATURE_NATIVE_REUSE_VERIFICATION.json",
+    "existing_dependency_axiom_queries": 6,
+    "standard_axioms_only": true,
+    "new_b03_declarations": 0
+  },
+  "correction_handoff": {
+    "verification": "CORRECTION_HANDOFF_VERIFICATION.json",
+    "new_b03_declarations": 0,
+    "new_project_lean_sources": 0,
+    "owner": "Original Correction Q02/Q04; no new mathematical node"
   }
 }

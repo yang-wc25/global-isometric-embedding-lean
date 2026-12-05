@@ -555,3 +555,63 @@ source/document/control blobs synchronized exactly. The four reviewed
 mathematical documents, all47 existing source inputs and five controls
 remain unchanged. The publication parent and manifest are refreshed;
 this introduces no Lean code or additional mathematical claim.
+
+## Normalized cubature and actual integer carrier handoffs
+
+NORMALIZED_CUBATURE_CONDITIONING_AUDIT.md records the fixed normalized
+probability law, rectangular moment right inverse and one positive
+weight rule for every tuple in the product of strata. Physical angle
+contraction is performed afterwards; its inverse conditioning cannot
+be priced as though those coordinates remained normalized. The
+precision P is fixed before h is reduced, and the raw draws, rather
+than the jointly computed weights, define the local-lemma events.
+
+NORMALIZED_CUBATURE_REUSE_HANDOFF.md identifies an existing stronger
+route through globalEmbedding's genuine exponential-moment inverse.
+The actual centered nonconstant moments must first have a strictly
+positive witness in every nonzero direction. The imported stability
+and smooth-inverse theorems then give a common smooth weight function
+on the allowed tuples, normalized to total mass one. The independent
+NORMALIZED_CUBATURE_HANDOFF_AUDIT.md checks the mathematics and native
+evidence. Lake built six missing pinned dependency modules and
+completed2622 jobs in16.447294s with21 existing compatibility warnings.
+The final strict native probe exited0 in2.923588s: eight full signatures,
+six reports containing only the three standard axioms, and zero
+warnings. The controller's first path error and the native attempt's
+unsupported printing options remain archived with their original
+probes; neither failed attempt is reported as a pass.
+
+INTEGER_CARRIER_PHASE_AVERAGE_AUDIT.md and its independent
+INTEGER_CARRIER_PHASE_HANDOFF_REVIEW.md retain the actual signed
+integer labels of every nonzero carrier. Fifth/third-root averaging
+extracts zero exactly through weight four, while the fine labels+2
+and-1 coincide on third roots. Combining those carriers would put
+an unbounded fast oscillation in the slow envelope. The old neutral
+demand is invariant under all auxiliary unit phases; the same fine
+fit and the same successful samples at both widths can remain fixed.
+
+Original Correction retains its Q02 and Q04 construction. These
+handoffs and text-only native records add no project Lean module,
+B03 mathematical declaration or claim. The public inventory remains
+71 declarations and36 producer/consumer/observer files. The actual
+embedding theorem remains open, and the same three agents continue.
+
+Before preparation, main6c92a8c6bca8fa898948870f2af19b1ed4dad5ed was
+synchronized through B10 T14, B09 MC and B01 AH31. The33-file first
+delta supplied9 exact selected copies; the113-file second delta
+supplied27. All foreign paths were checked and no protected Lean
+input, root or pin changed. The473 Issue comments were read through
+7447131962, including the B05 UT31 explicit adoption of the previous
+Fourier handoff, and B01 AH35/B10 T15/B09 TL claims. The latter remain
+with their owners. No new team, descendant, timer, branch or force
+update is introduced. Next read-only work concerns the original
+Q02.05 raw-label independence and finite local-lemma contract.
+
+## Correction publication-parent refresh
+
+The final preflight observed B01 AH32 at0b06e058328e53aabc22b5af213faf7aba4c6810
+after6c92a8c6. No tree, commit or ref update had been attempted. All33
+foreign paths were inspected and all13 selected blobs synchronized
+exactly. The five reviewed documents, native dependency verification
+and its16 archived artifacts,47 protected sources and5 controls remain
+unchanged. Only the publication-parent metadata and this note change.

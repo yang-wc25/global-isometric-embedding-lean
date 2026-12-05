@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/279a81981324/bootstrap/check_cubature_reuse.py", line 54, in <module>
+    before=snapshot(tracked);object_before=snapshot([p for p in global_objects if p.is_file()])
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/279a81981324/bootstrap/check_cubature_reuse.py", line 32, in <lambda>
+    snapshot=lambda ps:{str(p):digest(p) for p in ps}
+                               ^^^^^^^^^
+  File "/workspace/scratch/279a81981324/bootstrap/check_cubature_reuse.py", line 13, in <lambda>
+    digest=lambda p:sha(p.read_bytes())
+                        ^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/279a81981324/repo/CriticalEmbedding/Target.lean'

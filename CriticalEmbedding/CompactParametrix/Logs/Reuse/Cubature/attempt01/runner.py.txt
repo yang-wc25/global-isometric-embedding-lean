@@ -1,0 +1,79 @@
+"""Bounded Lake import preparation and native queries for already pinned reuse assets."""
+from pathlib import Path
+import datetime,fcntl,hashlib,json,os,re,signal,subprocess,sys,time
+
+root=Path('/workspace/scratch/279a81981324');repo=root/'repo'
+packet=repo/'CriticalEmbedding/CompactParametrix'
+tag=sys.argv[1];assert re.fullmatch(r'attempt[0-9][0-9]',tag)
+mode=sys.argv[2] if len(sys.argv)>2 else 'build'
+assert mode in ['build','query']
+out=packet/'Logs/Reuse/Cubature'/tag;assert not out.exists(),'never overwrite an attempt'
+out.mkdir(parents=True)
+sha=lambda b:hashlib.sha256(b).hexdigest()
+digest=lambda p:sha(p.read_bytes())
+package=repo/'.lake/packages/globalEmbedding';src=package/'src/Foundations'
+modules=['GlobalEmbedding.Paper.FinitePositiveSpanStability','GlobalEmbedding.Paper.MatrixExponentialMomentSmoothInverse']
+seen=set();todo=modules.copy();paths=[]
+while todo:
+ n=todo.pop()
+ if n in seen:continue
+ seen.add(n);p=src/(n.replace('.','/')+'.lean');assert p.is_file(),n;paths.append(p.resolve())
+ for line in p.read_text().splitlines():
+  m=re.match(r'\s*(?:public\s+)?import\s+(GlobalEmbedding\.[A-Za-z0-9_.]+)',line)
+  if m:todo.append(m[1])
+pins={'mathlib':'56a005855ea17e0b0958f73ec801ae140b0a1679','globalEmbedding':'3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b'}
+for name,pin in pins.items():
+ assert subprocess.check_output(['git','-C',str(repo/'.lake/packages'/name),'rev-parse','HEAD'],text=True).strip()==pin
+controls=[repo/n for n in ['lakefile.lean','lake-manifest.json','lean-toolchain','CriticalEmbedding.lean','CriticalEmbedding/Target.lean']]
+observation=json.loads((packet/'PUBLISHED_IMPORT_POST_PUBLICATION_VERIFICATION.json').read_text())
+protected=[repo/n for n in observation['project_source_hashes']]
+probe=root/'bootstrap/cubature_reuse_probe.lean'
+tracked=sorted(set(paths+controls+protected+[probe,Path(__file__).resolve()]))
+snapshot=lambda ps:{str(p):digest(p) for p in ps}
+manifest=json.loads((repo/'lake-manifest.json').read_text())
+lean_paths=[repo/'.lake/build/lib/lean']+[(repo/'.lake/packages'/p['name']/'.lake/build/lib/lean').resolve() for p in manifest['packages']]
+global_objects=[(package/'.lake/build/lib/lean'/(n.replace('.','/')+'.olean')).resolve() for n in sorted(seen)]
+bin_dir=Path('/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin')
+env=dict(os.environ,LEAN_NUM_THREADS='1');env['PATH']=str(bin_dir)+os.pathsep+env.get('PATH','');env.pop('LEAN_PATH',None)
+if mode=='build':
+ command=[str(bin_dir/'lake'),'build','--fail-fast']+['+'+n+':olean' for n in modules]
+ cwd=repo
+else:
+ assert all(p.is_file() for p in global_objects),'query requires actual imported objects'
+ command=[str(bin_dir/'lean'),'-j1','-DwarningAsError=true',str(probe)]
+ env['LEAN_PATH']=os.pathsep.join(map(str,lean_paths));cwd=root/'bootstrap'
+receipt={'scope':'Pinned dependency import and native interface/axiom queries only; zero new B03 declarations or project Lean sources.',
+ 'mode':mode,'tag':tag,'pins':pins,'command':command,'cwd':str(cwd),
+ 'global_dependency_sources':len(paths),'protected_source_count':len(protected),'control_count':len(controls),
+ 'probe_sha256':digest(probe),'runner_sha256':digest(Path(__file__)),
+ 'queue_entered':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+ 'shared_lock':'/workspace/shared/critical-lean-build.lock','lease_seconds':29,
+ 'no_own_output_artifact':True,'native_query_count_expected':6,'native_check_count_expected':8}
+with (packet/'Logs/compile.lock').open('a') as local,Path(receipt['shared_lock']).open('r') as shared:
+ fcntl.flock(local,fcntl.LOCK_EX);fcntl.flock(shared,fcntl.LOCK_EX)
+ before=snapshot(tracked);object_before=snapshot([p for p in global_objects if p.is_file()])
+ receipt['actual_start']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+ print(json.dumps({'status':'started','tag':tag,'mode':mode,'actual_start':receipt['actual_start']}),flush=True)
+ begin=time.monotonic();raw=out/(mode+'.log')
+ with raw.open('w') as stream:
+  proc=subprocess.Popen(command,cwd=cwd,env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+  try:code=proc.wait(timeout=29)
+  except subprocess.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL);proc.wait();code=124
+ receipt.update(exit_code=code,seconds=time.monotonic()-begin,
+  completed=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+  source_hashes_before=before,source_hashes_after=snapshot(tracked),
+  dependency_olean_hashes_before=object_before,
+  dependency_olean_hashes_after=snapshot([p for p in global_objects if p.is_file()]),
+  raw_sha256=digest(raw))
+receipt['sources_unchanged']=receipt['source_hashes_before']==receipt['source_hashes_after']
+receipt['objects_unchanged']=receipt['dependency_olean_hashes_before']==receipt['dependency_olean_hashes_after']
+if mode=='query':
+ matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",raw.read_text(),re.S)
+ receipt['native_axiom_queries']={n:[s.strip() for s in a.split(',') if s.strip()] for n,a in matches}
+ receipt['exact_six_standard_queries']=(len(matches)==6 and len(receipt['native_axiom_queries'])==6 and all(set(a)=={'propext','Classical.choice','Quot.sound'} for a in receipt['native_axiom_queries'].values()))
+ receipt['raw_warning_count']=len(re.findall(r'warning:',raw.read_text()))
+(out/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({k:receipt.get(k) for k in ['tag','mode','exit_code','seconds','sources_unchanged','objects_unchanged','raw_sha256','exact_six_standard_queries','raw_warning_count']}),flush=True)
+for line in raw.read_text().splitlines():
+ if 'Built ' in line or 'error:' in line or 'Build completed' in line or 'depends on axioms' in line: print(line,flush=True)
+raise SystemExit(code or (0 if receipt['sources_unchanged'] and (mode=='build' or (receipt['objects_unchanged'] and receipt['exact_six_standard_queries'])) else 2))

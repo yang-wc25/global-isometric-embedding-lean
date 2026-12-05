@@ -1,0 +1,74 @@
+/workspace/scratch/279a81981324/bootstrap/cubature_reuse_probe.lean:4:0: error: Unknown option `pp.depth`
+/workspace/scratch/279a81981324/bootstrap/cubature_reuse_probe.lean:5:0: error: Unknown option `pp.width`
+GlobalEmbedding.Paper.finite_positive_support_margin.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype.{u_1} ι]
+  [Nonempty.{u_1 + 1} ι] [NormedAddCommGroup.{u_2} E] [InnerProductSpace.{0, u_2} ℝ E] [FiniteDimensional.{0, u_2} ℝ E]
+  (v : ι → E) (hpos : ∀ (ξ : E), Ne.{u_2 + 1} ξ 0 → ∃ i, LT.lt.{0} 0 (inner.{0, u_2} ℝ ξ (v i))) :
+  ∃ r, LT.lt.{0} 0 r ∧ ∀ (ξ : E), Eq.{1} (norm.{u_2} ξ) 1 → ∃ i, LE.le.{0} r (inner.{0, u_2} ℝ ξ (v i))
+GlobalEmbedding.Paper.closedBall_subset_convexHull_of_finite_support.{u_1, u_2} {ι : Type u_1} {E : Type u_2}
+  [Fintype.{u_1} ι] [Nonempty.{u_1 + 1} ι] [NormedAddCommGroup.{u_2} E] [InnerProductSpace.{0, u_2} ℝ E]
+  [FiniteDimensional.{0, u_2} ℝ E] (v : ι → E) (r : ℝ)
+  (hmargin : ∀ (ξ : E), Eq.{1} (norm.{u_2} ξ) 1 → ∃ i, LE.le.{0} r (inner.{0, u_2} ℝ ξ (v i))) :
+  Metric.closedBall.{u_2} 0 r ⊆ (convexHull.{0, u_2} ℝ) (Set.range.{u_2, u_1 + 1} v)
+GlobalEmbedding.Paper.finite_positive_span_stable.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype.{u_1} ι]
+  [Nonempty.{u_1 + 1} ι] [NormedAddCommGroup.{u_2} E] [InnerProductSpace.{0, u_2} ℝ E] [FiniteDimensional.{0, u_2} ℝ E]
+  (v : ι → E) (hpos : ∀ (ξ : E), Ne.{u_2 + 1} ξ 0 → ∃ i, LT.lt.{0} 0 (inner.{0, u_2} ℝ ξ (v i))) :
+  ∃ ε r,
+    LT.lt.{0} 0 ε ∧
+      LT.lt.{0} 0 r ∧
+        ∀ (w : ι → E),
+          (∀ (i : ι), LE.le.{0} (norm.{u_2} (HSub.hSub.{u_2, u_2, u_2} (w i) (v i))) ε) →
+            (∀ (ξ : E), Eq.{1} (norm.{u_2} ξ) 1 → ∃ i, LE.le.{0} r (inner.{0, u_2} ℝ ξ (w i))) ∧
+              Metric.closedBall.{u_2} 0 r ⊆ (convexHull.{0, u_2} ℝ) (Set.range.{u_2, u_1 + 1} w)
+GlobalEmbedding.Paper.matrixExponentialMoment.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype.{u_1} ι]
+  [NormedAddCommGroup.{u_2} E] [InnerProductSpace.{0, u_2} ℝ E] (v : ι → E) (x : E) : E
+GlobalEmbedding.Paper.matrixExponentialMomentInverse.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype.{u_1} ι]
+  [NormedAddCommGroup.{u_2} E] [InnerProductSpace.{0, u_2} ℝ E] (v : ι → E) (y : E) : E
+GlobalEmbedding.Paper.matrixExponentialMomentInverse_moment.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype.{u_1} ι]
+  [NormedAddCommGroup.{u_2} E] [InnerProductSpace.{0, u_2} ℝ E] [FiniteDimensional.{0, u_2} ℝ E] [Nonempty.{u_1 + 1} ι]
+  (v : ι → E) (hspan : ∀ (u : E), Ne.{u_2 + 1} u 0 → ∃ i, LT.lt.{0} 0 (inner.{0, u_2} ℝ (v i) u)) (y : E) :
+  Eq.{u_2 + 1}
+    (GlobalEmbedding.Paper.matrixExponentialMoment.{u_1, u_2} v
+      (GlobalEmbedding.Paper.matrixExponentialMomentInverse.{u_1, u_2} v y))
+    y
+GlobalEmbedding.Paper.matrixExponentialMomentInverse_contDiffOn.{u_1, u_2, u_3} {ι : Type u_1} {E : Type u_2}
+  [Fintype.{u_1} ι] [NormedAddCommGroup.{u_2} E] [InnerProductSpace.{0, u_2} ℝ E] [FiniteDimensional.{0, u_2} ℝ E]
+  [Nonempty.{u_1 + 1} ι] {B : Type u_3} [NormedAddCommGroup.{u_3} B] [NormedSpace.{0, u_3} ℝ B]
+  [FiniteDimensional.{0, u_3} ℝ B] (P : Set.{u_3} B) (hP : IsOpen.{u_3} P) (v : B → ι → E) (y : B → E)
+  (hv : ∀ (i : ι), ContDiffOn.{0, u_3, u_2} ℝ (↑Top.top.{0}) (fun p => v p i) P)
+  (hy : ContDiffOn.{0, u_3, u_2} ℝ (↑Top.top.{0}) y P)
+  (hspan :
+    ∀ (p : B),
+      Membership.mem.{u_3, u_3} P p → ∀ (u : E), Ne.{u_2 + 1} u 0 → ∃ i, LT.lt.{0} 0 (inner.{0, u_2} ℝ (v p i) u)) :
+  ContDiffOn.{0, u_3, u_2} ℝ (↑Top.top.{0})
+    (fun p => GlobalEmbedding.Paper.matrixExponentialMomentInverse.{u_1, u_2} (v p) (y p)) P
+GlobalEmbedding.Paper.matrixExponentialMomentInverse_contMDiff.{u_1, u_2, u_3, u_4} {ι : Type u_1} {E : Type u_2}
+  [Fintype.{u_1} ι] [NormedAddCommGroup.{u_2} E] [InnerProductSpace.{0, u_2} ℝ E] [FiniteDimensional.{0, u_2} ℝ E]
+  [Nonempty.{u_1 + 1} ι] {N : Type u_3} {Q : Type u_4} [NormedAddCommGroup.{u_3} N] [NormedSpace.{0, u_3} ℝ N]
+  [FiniteDimensional.{0, u_3} ℝ N] [TopologicalSpace.{u_4} Q] [ChartedSpace.{u_3, u_4} N Q]
+  [IsManifold.{0, u_3, u_3, u_4} (modelWithCornersSelf.{0, u_3} ℝ N) (↑Top.top.{0}) Q] (v : Q → ι → E) (y : Q → E)
+  (hv :
+    ∀ (i : ι),
+      ContMDiff.{0, u_3, u_3, u_4, u_2, u_2, u_2} (modelWithCornersSelf.{0, u_3} ℝ N)
+        (modelWithCornersSelf.{0, u_2} ℝ E) ↑Top.top.{0} fun q => v q i)
+  (hy :
+    ContMDiff.{0, u_3, u_3, u_4, u_2, u_2, u_2} (modelWithCornersSelf.{0, u_3} ℝ N) (modelWithCornersSelf.{0, u_2} ℝ E)
+      (↑Top.top.{0}) y)
+  (hspan : ∀ (q : Q) (u : E), Ne.{u_2 + 1} u 0 → ∃ i, LT.lt.{0} 0 (inner.{0, u_2} ℝ (v q i) u)) :
+  ContMDiff.{0, u_3, u_3, u_4, u_2, u_2, u_2} (modelWithCornersSelf.{0, u_3} ℝ N) (modelWithCornersSelf.{0, u_2} ℝ E)
+    ↑Top.top.{0} fun q => GlobalEmbedding.Paper.matrixExponentialMomentInverse.{u_1, u_2} (v q) (y q)
+'GlobalEmbedding.Paper.finite_positive_support_margin' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'GlobalEmbedding.Paper.closedBall_subset_convexHull_of_finite_support' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'GlobalEmbedding.Paper.finite_positive_span_stable' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'GlobalEmbedding.Paper.matrixExponentialMomentInverse_moment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'GlobalEmbedding.Paper.matrixExponentialMomentInverse_contDiffOn' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'GlobalEmbedding.Paper.matrixExponentialMomentInverse_contMDiff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

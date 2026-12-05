@@ -1,0 +1,22 @@
+import GlobalEmbedding.Paper.FinitePositiveSpanStability
+import GlobalEmbedding.Paper.MatrixExponentialMomentSmoothInverse
+
+set_option pp.depth 1000
+set_option pp.width 120
+set_option pp.universes true
+
+#check GlobalEmbedding.Paper.finite_positive_support_margin
+#check GlobalEmbedding.Paper.closedBall_subset_convexHull_of_finite_support
+#check GlobalEmbedding.Paper.finite_positive_span_stable
+#check GlobalEmbedding.Paper.matrixExponentialMoment
+#check GlobalEmbedding.Paper.matrixExponentialMomentInverse
+#check GlobalEmbedding.Paper.matrixExponentialMomentInverse_moment
+#check GlobalEmbedding.Paper.matrixExponentialMomentInverse_contDiffOn
+#check GlobalEmbedding.Paper.matrixExponentialMomentInverse_contMDiff
+
+#print axioms GlobalEmbedding.Paper.finite_positive_support_margin
+#print axioms GlobalEmbedding.Paper.closedBall_subset_convexHull_of_finite_support
+#print axioms GlobalEmbedding.Paper.finite_positive_span_stable
+#print axioms GlobalEmbedding.Paper.matrixExponentialMomentInverse_moment
+#print axioms GlobalEmbedding.Paper.matrixExponentialMomentInverse_contDiffOn
+#print axioms GlobalEmbedding.Paper.matrixExponentialMomentInverse_contMDiff

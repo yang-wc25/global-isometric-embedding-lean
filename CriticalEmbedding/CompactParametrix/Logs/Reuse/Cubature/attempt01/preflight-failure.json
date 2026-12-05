@@ -1,0 +1,15 @@
+{
+  "scope": "Controller preflight only; no Lake or Lean process was started.",
+  "tag": "attempt01",
+  "mode": "build",
+  "controller_exit_code": 1,
+  "compiler_started": false,
+  "reason": "FileNotFoundError while hashing incorrect hard-coded control path CriticalEmbedding/Target.lean before actual_start and subprocess.Popen",
+  "incorrect_path": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/Target.lean",
+  "source_edits": 0,
+  "query_count": 0,
+  "runner_sha256": "e9a5a70e40df02b5f12550d261411905c5697f47af8080dd1523ec57a0dd613b",
+  "probe_sha256": "0f58af81c74ab18328a2dac5460c91fefae0ee1e199942f2f9efcd5f06e794b2",
+  "tool_session": 41815,
+  "tool_output_collected": true
+}

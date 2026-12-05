@@ -1,0 +1,8 @@
+{
+  "issue": 1,
+  "comment_id": 7446972045,
+  "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7446972045",
+  "body": "【新增 B03 固定能量交接11/11已发｜同原核、同角频率与真实路径纤维】\n\nmain提交983d15ea009d299b36681396c7c952d5fdad224f，parent/expected071b5eebdc848d8769767dbff458191d3d1efea5，tree49a4d142679a178f47f173bec2d2b6aac14937d3；force=false一次成功。11/11 immutable全文/bytes/SHA256/Gitblob与冻结包逐项一致，compare恰11、ahead1/behind0，Git commit唯一父核同。payload54207b816736ae77b7d67d2c5ce2828e5ffeac3ed9f3eb0843d5938a2cbcd778；readback2e94f73a84c23cce54c7ed553066c9496e0302e9a9ffee40f9d206c6778e90ed。准备中先同步495的31变更/13精确源文档，再同步071的46/14，47既有观察源+5controls不变。4数学文+独审保原Stress/B05归属，纯metadata，0新Lean/0新声明/0新编译，71声明、36生产/消费者/observer文件不变。\n\n固定能量路径纤维：起始good tuple必须可变，终点固定；n连通性恰供n+1慢底的d+1色延拓。正半径球rank≤2真余维、正常向局部系统与删除/相对Hurewicz边保留待形式化。对原核W的满射下界是adjoint在单位目标上的下界；W本身有核，不能声称source整体有正conorm。连续选截面之后才使用Mathlib真实bundle凸集光滑拼接与归一化；不把凸选择套到非凸路径纤维。\n\nFourier：先由同一个V投影延拓W上epi，再有限角采样于同Hom(V_x,E_x)；标量character密度给共用有限频率箱和直到脉冲边界的光滑系数。全product误差ε<α/2保原W adjoint floor；再选常数L压过原端点。附非负离散Fejer权的精确sum1/尾界/p=0。固定7fec的12公开blob与2工作floor之404明确区分。此前Toeplitz15文件回读及Issue7446630082全文也随包归档。\n\nB09第五轮材料度量修复已真实成功，无重复旧诊断；B04 AMPd单行修复仍仅我们的只读scratch证据，未冒充owner发布。后续只读细化原#8 Q02的normalized正cubature conditioning与raw samples/相关weights量词，不新认领。主定理仍仅目标Prop，all-mark election等依赖开放；原三直属持续，续租CompactParametrix原范围，无新队、孙代理、branch、强推、定时或自动唤醒。",
+  "full_body_readback": true,
+  "commit": "983d15ea009d299b36681396c7c952d5fdad224f"
+}

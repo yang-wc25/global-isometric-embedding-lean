@@ -1,0 +1,61 @@
+⚠ [2492/2582] Built GlobalEmbedding.Paper.FinitePositiveSpanStability (2.9s)
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Analysis.Convex.Topology` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Analysis.LocallyConvex.Separation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Topology.Order.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2582/2584] Built GlobalEmbedding.Paper.MatrixExponentialMomentCalculus (2.3s)
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentCalculus.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentCalculus.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentCalculus.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentCalculus.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentCalculus.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentCalculus.lean:114:0: 'GlobalEmbedding.Paper.matrixExponentialMoment_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentCalculus.lean:115:0: 'GlobalEmbedding.Paper.matrixExponentialMoment_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentCalculus.lean:116:0: 'GlobalEmbedding.Paper.matrixExponentialPotential_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentCalculus.lean:117:0: 'GlobalEmbedding.Paper.matrixExponentialHessian_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2583/2593] Built GlobalEmbedding.Paper.MatrixExponentialMomentMinimizer (2.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean: imports `Mathlib.Analysis.SpecialFunctions.Exp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean: imports `Mathlib.Analysis.Convex.SpecificFunctions.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean:165:0: 'GlobalEmbedding.Paper.matrixExponentialPotential_existsUnique_minimizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean:166:0: 'GlobalEmbedding.Paper.matrixExponentialPotential_strictConvex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean:167:0: 'GlobalEmbedding.Paper.matrix_finite_exponential_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean:168:0: 'GlobalEmbedding.Paper.matrix_finite_exponential_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean:169:0: 'GlobalEmbedding.Paper.matrixExponentialMoment_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean:170:0: 'GlobalEmbedding.Paper.matrixExponentialMoment_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2593/2599] Built GlobalEmbedding.Paper.BalancedImplicitRecenter (1.0s)
+warning: src/Foundations/GlobalEmbedding/Paper/BalancedImplicitRecenter.lean: imports `Mathlib.Analysis.Calculus.ImplicitContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/BalancedImplicitRecenter.lean:44:0: 'GlobalEmbedding.Paper.balanced_implicit_recenter_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2596/2622] Built GlobalEmbedding.Paper.BalancedImplicitLocalSolution (2.3s)
+info: src/Foundations/GlobalEmbedding/Paper/BalancedImplicitLocalSolution.lean:68:0: 'GlobalEmbedding.Paper.balanced_implicit_local_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2622/2622] Built GlobalEmbedding.Paper.MatrixExponentialMomentSmoothInverse (2.5s)
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean:161:0: 'GlobalEmbedding.Paper.matrixExponentialMomentInverse_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean:162:0: 'GlobalEmbedding.Paper.matrixExponentialMomentInverse_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean:163:0: 'GlobalEmbedding.Paper.matrixExponentialMomentInverse_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean:164:0: 'GlobalEmbedding.Paper.matrixExponentialMomentInverse_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean:165:0: 'GlobalEmbedding.Paper.matrix_exponential_moment_root_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean:166:0: 'GlobalEmbedding.Paper.matrixExponentialHessian_isInvertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean:167:0: 'GlobalEmbedding.Paper.matrix_exponential_moment_root_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2622 jobs).
