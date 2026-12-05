@@ -1,0 +1,64 @@
+@tangent_cometric_on_moving_kernel_chart : ∀ {D : Type u_1} {E : Type u_2} {Z : Type u_3} {V : Type u_4} {S : Type u_5}
+  {Y : Type u_6} {M : Type u_7} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [inst_2 : NormedAddCommGroup E]
+  [inst_3 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_5 : NormedAddCommGroup Z] [inst_6 : NormedSpace ℝ Z]
+  [inst_7 : NormedAddCommGroup V] [inst_8 : NormedSpace ℝ V] [inst_9 : FiniteDimensional ℝ V]
+  [inst_10 : NormedAddCommGroup S] [inst_11 : InnerProductSpace ℝ S] [inst_12 : FiniteDimensional ℝ S]
+  [inst_13 : NormedAddCommGroup Y] [inst_14 : InnerProductSpace ℝ Y] [inst_15 : TopologicalSpace M]
+  [inst_16 : ChartedSpace V M] [inst_17 : IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M]
+  (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (B : D → S →L[ℝ] Y) (p₀ : D)
+  (c : Phase1.KernelAtlasChart B (↥(↑(B p₀)).ker) p₀)
+  (L : D → StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] ↥(↑(B p₀)).ker),
+  ContDiffOn ℝ (↑⊤) L c.domain →
+    (∀ p ∈ c.domain,
+        ∀ (α : StrongDual ℝ V),
+          (L p) α =
+              ↑↑(InnerProductSpace.toDual ℝ ↥(↑(B p₀)).ker).symm ∘SL
+                (Phase1.coordinatePencilOperator j α) (c.inclusion p) ∧
+            (↑((L p) α)).ker = (↑(Phase1.mixedStressPencil j (B p) α)).ker) →
+      ∀ (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)
+        (g :
+          Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ V) (↑⊤) V (TangentSpace (modelWithCornersSelf ℝ V)))
+        (x : D → M) {P : Set D},
+        IsOpen P →
+          p₀ ∈ P →
+            ContMDiffOn (modelWithCornersSelf ℝ D) (modelWithCornersSelf ℝ V) (↑⊤) x P →
+              ∀ (σ : D × Z → E) {U : Set D} {W : Set Z},
+                IsOpen U →
+                  p₀ ∈ U →
+                    ContDiffOn ℝ (↑⊤) σ (U ×ˢ W) →
+                      let Fₜ := TangentSpace (modelWithCornersSelf ℝ V);
+                      have i := x p₀;
+                      have P' := P ∩ x ⁻¹' (trivializationAt V Fₜ i).baseSet;
+                      have A := fun p =>
+                        ContinuousLinearMap.inCoordinates V Fₜ (StrongDual ℝ V) (fun y => StrongDual ℝ (Fₜ y)) i (x p) i
+                          (x p) (g.inner (x p));
+                      have G := fun p =>
+                        LinearMap.BilinMap.toQuadraticMap
+                          (ContinuousLinearMap.toLinearMap₁₂ (Phase1.dualMetricInCoordinates (A p)));
+                      have U₁ := U ∩ c.domain ∩ P';
+                      have ξ := fun q => e (1, σ q);
+                      have a := fun q => (√((G q.1) (ξ q)))⁻¹;
+                      have ν := fun q => a q • ξ q;
+                      IsOpen U₁ ∧
+                        p₀ ∈ U₁ ∧
+                          (∀ p ∈ P', (G p).PosDef ∧ ∀ (ζ : StrongDual ℝ V), (G p) ζ = ζ ((A p).inverse ζ)) ∧
+                            ContDiffOn ℝ (↑⊤) ν (U₁ ×ˢ W) ∧
+                              ContDiffOn ℝ (↑⊤) (fun q => (L q.1) (ξ q)) (U₁ ×ˢ W) ∧
+                                ContDiffOn ℝ (↑⊤) (fun q => (L q.1) (ν q)) (U₁ ×ˢ W) ∧
+                                  ∀ q ∈ U₁ ×ˢ W,
+                                    0 < (G q.1) (ξ q) ∧
+                                      (G q.1) (ν q) = 1 ∧
+                                        (L q.1) (ν q) = a q • (L q.1) (ξ q) ∧
+                                          (L q.1) (ν q) =
+                                              ↑↑(InnerProductSpace.toDual ℝ ↥(↑(B p₀)).ker).symm ∘SL
+                                                (Phase1.coordinatePencilOperator j (ν q)) (c.inclusion q.1) ∧
+                                            (↑((L q.1) (ν q))).ker = (↑(Phase1.mixedStressPencil j (B q.1) (ν q))).ker ∧
+                                              (↑(Phase1.mixedStressPencil j (B q.1) (ν q))).ker =
+                                                  (↑(Phase1.mixedStressPencil j (B q.1) (ξ q))).ker ∧
+                                                (↑((L q.1) (ξ q))).ker =
+                                                    (↑(Phase1.mixedStressPencil j (B q.1) (ξ q))).ker ∧
+                                                  ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                                    Q (ν q) = ((G q.1) (ξ q))⁻¹ * Q (ξ q)
+'CriticalEmbedding.NewBatch01.tangent_cometric_on_moving_kernel_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

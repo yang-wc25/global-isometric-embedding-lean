@@ -357,3 +357,30 @@ It keeps the reference splitting fixed, allows singular nearby pivots
 and requires neither finite dimension nor completeness of the target.
 Physical corank, ordinary openings and signed persistence remain original
 #6's nodes. No AH33, AH34 or AH35 production enters the next AH32 packet.
+
+MovingSchur is published as0b06e058328e53aabc22b5af213faf7aba4c6810,
+parent/expected6c92a8c6bca8fa898948870f2af19b1ed4dad5ed, force=false,
+with33 complete immutable readbacks and exact full-tree preservation
+(Issue7447243205). The next one-source, one-name release contains AH33
+MovingGram. Its author, independent and canonical gates are complete;
+AH34, AH35 and all later production remain excluded from this packet.
+
+AH36's complete SchurNormalTransport/DAG.md was frozen with SHA256
+c8e767cb3ed16ff7a0876697a0d6398bc3bac449c8100636cd720a5bd8ba141c
+before Transport.lean existed. Root and the original three direct agents
+checked the full contract, fixed dependency binders and ownership boundary.
+Fresh main746db21536118418e2227da96600942a32145377 and480 Issue comments
+show no competing claim. The intervening74 B03/B09 and692 B05/B10 blobs
+were synchronized against full immutable trees without existing Lean,
+root-control, pin or own-path changes. Registration7447379886 precedes
+production by the original proof agent. Given invertibility of the fixed
+B-pivot at C and surjectivity of the Schur derivative along D, the single
+conditional theorem transfers surjectivity to C's actual normal block
+along that same D. Different ranks and rectangular operators are allowed.
+Published graph/projection/surjectivity proofs require finite-dimensional
+W, which remains explicit; X needs only a real normed-space structure.
+The actual high-point legal surjectivity and placement of the same ordinary
+mark in its open persistence domain remain original #6's obligations.
+In AH29 the Schur reference must be that ordinary mark to obtain the
+zero germ. No frame, opening, sign, speed or physical rank is produced.
+The same three direct agents continue without descendants or scheduling.

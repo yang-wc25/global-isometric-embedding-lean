@@ -1,0 +1,3 @@
+import CriticalEmbedding.NewBatch01.MovingGram.Family
+#check @CriticalEmbedding.NewBatch01.tangent_cometric_on_moving_kernel_chart
+#print axioms CriticalEmbedding.NewBatch01.tangent_cometric_on_moving_kernel_chart

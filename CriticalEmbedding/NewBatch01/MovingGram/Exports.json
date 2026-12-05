@@ -1,0 +1,33 @@
+{
+  "scope": "MovingGram",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingGram/Family.lean",
+      "bytes": 5647,
+      "sha256": "789812cf1b20050934e252ad3b7ff632d896d441cd69b802ef280497fe1aecc3",
+      "git_blob": "8717b88188ea7e229ed2067fed0105ba8677ab53",
+      "declarations": [
+        "tangent_cometric_on_moving_kernel_chart"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingGram/All.lean",
+      "bytes": 54,
+      "sha256": "929e54d1eeb17b1cbc07d8b6c81ab945862109ce6529e4b5ae965b7ab25f89c5",
+      "git_blob": "de95a254ad1d391804e10ebc06a67b894b92dff5",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingGram/Checks.lean",
+      "bytes": 258,
+      "sha256": "e44a7ecfd0f4d4a222b61665b963825761429d537187511bb6046c5f17f2c327",
+      "git_blob": "b6a6362c9b3ac581e48cf604918842257a661db3",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

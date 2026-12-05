@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-05T22:32:49.952627+00:00",
+  "main": "495cbbc731b7f50b1f2a934a537663915607a289",
+  "reviewed_issue_comments": 461,
+  "last_reviewed_issue_comment": 7446819393,
+  "dag_sha256": "55cf40b151bacdcdaaa67e79c4e1fd6b76079e6e4b9d484cd4a15e2a85b0c253",
+  "production_path": "CriticalEmbedding/NewBatch01/MovingGram/Family.lean",
+  "production_absent": true,
+  "root_full_head_read": true,
+  "peer_full_head_review": true,
+  "independent_full_head_review": true,
+  "new_public_declarations": 1,
+  "keeps_chosen_witnesses": true,
+  "unclaimed_physical_geometry_outputs": []
+}

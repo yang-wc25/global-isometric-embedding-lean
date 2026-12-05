@@ -235,3 +235,19 @@ its affine angle. The original rankQSchur_hasFDerivAt_self transports
 the full two-term derivative to the fixed reference normal block. No
 rank, ordinary-root or normal-surjectivity assertion is derived from
 this chain rule, and all original physical-kernel identities are retained.
+
+AH33 consumes the already selected AH30/AH32 physical kernel chart c and
+pencil L, together with the same marking map, prescribed metric and angular
+family. AH23 constructs the literal native cometric and its coefficient
+regularity on the preferred tangent chart. The material domain is restricted
+to (U intersect c.domain) intersect that chart guard; W and the original
+angular compact guard are unchanged. AH16a supplies the joint normalized
+covector field. Continuous-linear evaluation with the given producer output
+hL proves joint regularity of both raw and unit coordinate operators.
+At each material p, AH11a is explicitly specialized to the actual B(p);
+the same frame identity then equates all four right kernels in Dual(V).
+The unit operator is the actual positive scalar multiple of the raw one,
+and every quadratic reading is retained. No fixed central C is silently
+replaced by B(p), and no second chart or solution branch is selected.
+No physical rank, ordinary root, sign or measure result follows from this
+regularity and kernel comparison alone.

@@ -1,0 +1,16 @@
+{
+  "extra_metadata_reader_failures": [
+    {
+      "exit_code": 1,
+      "cause": "One too few repository path parents; the first attempted source path was missing, with no source/log mutation."
+    },
+    {
+      "exit_code": 1,
+      "cause": "The appendix guard ran before the author BUILD.md was available; no appendix was written."
+    }
+  ],
+  "corrected_explicit_repository_root": "/workspace/scratch/bba1b095a077/repo",
+  "unchanged_inputs_verified": 85,
+  "canonical_receipt_sha256": "0422bc1cc7ea73e2052e4897fb0b66a822a66069260829c73aec1600255344ca",
+  "all_three_Lean_gates_exit_zero": true
+}

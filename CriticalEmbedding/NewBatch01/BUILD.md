@@ -223,3 +223,19 @@ chart. Its separate axiom-output formatting check initially rejected a
 line-wrapped list and was corrected without source or raw-log changes;
 that metadata error is not counted as a failed Lean command. AH33,
 AH34 and the newly registered nonzero-scalar identity remain later scopes.
+
+MovingSchur was published as `0b06e058328e53aabc22b5af213faf7aba4c6810`
+with33 complete immutable readbacks and exact compare/full-tree preservation.
+The next one-source, one-name scope is
+[MovingGram/BUILD.md](MovingGram/BUILD.md). Its first strict author source
+and query, independent114-source/113-prerequisite fresh source and query,
+and all three canonical gates actually exited zero. The canonical explicit
+3187-job build took13.486057768 seconds, default2608-job build1.827036875
+seconds, and fresh strict full-type query3.205551989 seconds, with85 unchanged
+inputs. Its closure contains only propext, Classical.choice and Quot.sound.
+Two root metadata postprocessing errors are retained separately from the
+successful Lean processes. They did not alter source or raw gate evidence.
+The metric, selected physical kernel chart and angular family stay fixed;
+the smaller material domain pays actual chart and normalization conditions.
+AH34, AH35 and the newly registered cross-rank conditional theorem remain
+separate scopes. The prescribed-metric embedding target is still open.

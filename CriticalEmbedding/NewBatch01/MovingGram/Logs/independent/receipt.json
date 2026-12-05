@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T22:35:23.537668+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "MovingGram/Family": "789812cf1b20050934e252ad3b7ff632d896d441cd69b802ef280497fe1aecc3"
+  },
+  "fresh_sources": [
+    "MovingGram/Family"
+  ],
+  "independent_graph_sha256": "00934c0c98d1e025b735b61bea8cd42f0ae9601ff3c9cebe7816fea401f4b550",
+  "project_source_count": 114,
+  "prerequisite_object_count": 113,
+  "query_sha256": "580a16b07770aeea59b389ccfabba26419cb5f12d0ce2c59e299a84e08fae035",
+  "entries": [
+    {
+      "source": "MovingGram/Family",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/moving-gram-djm6pg50/CriticalEmbedding/NewBatch01/MovingGram/Family.olean",
+        "CriticalEmbedding/NewBatch01/MovingGram/Family.lean"
+      ],
+      "start_utc": "2026-12-05T22:35:23.579556+00:00",
+      "finish_utc": "2026-12-05T22:35:30.017017+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/moving-gram-djm6pg50/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T22:35:30.017363+00:00",
+      "finish_utc": "2026-12-05T22:35:32.580347+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "b6de342f3d330a67c1a026824a3902bb432a57fa5eea77ad2b8a0a29b0109d2e"
+    }
+  ],
+  "axioms": {
+    "tangent_cometric_on_moving_kernel_chart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T22:35:32.580933+00:00"
+}

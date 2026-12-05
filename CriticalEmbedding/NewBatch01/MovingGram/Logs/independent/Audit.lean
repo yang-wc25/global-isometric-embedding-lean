@@ -1,0 +1,6 @@
+import CriticalEmbedding.NewBatch01.MovingGram.Family
+open CriticalEmbedding.NewBatch01
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+#check @tangent_cometric_on_moving_kernel_chart
+#print axioms tangent_cometric_on_moving_kernel_chart

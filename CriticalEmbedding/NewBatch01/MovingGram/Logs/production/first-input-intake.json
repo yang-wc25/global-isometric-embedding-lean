@@ -1,0 +1,71 @@
+[
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/MovingPencil/Family.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/MovingPencil/Family.lean",
+      "size": 4729,
+      "sha256": "c6fa73a711fdbe87490980fe07f9895a1d7cbe9f557a84d2454ef039e669dedc",
+      "git_blob": "c2d91bb78703993d043bb0a6fa49e3595757a9ca"
+    },
+    "object": {
+      "path": "/tmp/b01-moving-gram-olean-dgi7dvrh/CriticalEmbedding/NewBatch01/MovingPencil/Family.olean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/MovingPencil/Family.olean",
+      "size": 1062712,
+      "sha256": "0ad534c50a4e44b11a3a1b4247a814877fccea9b5f04dddbe2b8092b4a8b11d1",
+      "git_blob": "d3b57628f859b099ac94caaba436a255216d0bbe"
+    },
+    "producer_receipt": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-moving-pencil-01/receipt.json",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-moving-pencil-01/receipt.json",
+      "size": 17242,
+      "sha256": "54ae002b5e3ad3b5a3b7853bea6dfc5037911f00f246c272d91b9b870c409f58",
+      "git_blob": "47ff08f18d65340993883fd23f9fc5976a393b72"
+    }
+  },
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean",
+      "size": 4979,
+      "sha256": "48298b973c777d2573e7a93a2310bd19318b87fc3734d42e9babef7d1d79af97",
+      "git_blob": "39274e859c1edf45e00ec107ca2e670d8d8e547d"
+    },
+    "object": {
+      "path": "/tmp/b01-moving-gram-olean-dgi7dvrh/CriticalEmbedding/NewBatch01/NativeGram/Tangent.olean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/NativeGram/Tangent.olean",
+      "size": 543304,
+      "sha256": "2b1580e2a9d8c3df8276374628a3a28a344f2130c40206900fcd650c3041db4c",
+      "git_blob": "7c113e85465a16c825eadc81ca116ea5a4a95db6"
+    },
+    "producer_receipt": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-native-gram-02/receipt.json",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-native-gram-02/receipt.json",
+      "size": 38891,
+      "sha256": "4a252922817e39ea344ea32e90c99de04f061a536944933967621cb2d70d8e67",
+      "git_blob": "f932fddb97e59d22b6231c9f29b29f1e62471bb5"
+    }
+  },
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/GramFamily/Smooth.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/GramFamily/Smooth.lean",
+      "size": 3714,
+      "sha256": "13964b0e97272e418220a8e992198f4b82a4a8ec656adc2db0da530bedc898f7",
+      "git_blob": "a835a5d1c517acbb8f59af81a2e32cbde6ae1701"
+    },
+    "object": {
+      "path": "/tmp/b01-moving-gram-olean-dgi7dvrh/CriticalEmbedding/NewBatch01/GramFamily/Smooth.olean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/GramFamily/Smooth.olean",
+      "size": 250720,
+      "sha256": "baf1bead232dcda86c8a6dd78b742f45b010057f409a591011766cfe74d0d911",
+      "git_blob": "6a77af1716f88f241d85d5fe34d991075b07952c"
+    },
+    "producer_receipt": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-gram-family-01/receipt.json",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-gram-family-01/receipt.json",
+      "size": 34496,
+      "sha256": "85630452cb6bcb59b0d5050ba1d9de0e63a229cdfd507fb650e7cf058f7c7aca",
+      "git_blob": "569c197d3b825ad425a1f0d69f422caad93901d2"
+    }
+  }
+]

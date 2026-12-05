@@ -1,0 +1,67 @@
+[
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/MovingGram/Family.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/MovingGram/Family.lean",
+      "size": 5647,
+      "sha256": "789812cf1b20050934e252ad3b7ff632d896d441cd69b802ef280497fe1aecc3",
+      "git_blob": "8717b88188ea7e229ed2067fed0105ba8677ab53"
+    },
+    "source_snapshot_sha256": "789812cf1b20050934e252ad3b7ff632d896d441cd69b802ef280497fe1aecc3",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/tmp/b01-moving-gram-olean-dgi7dvrh/CriticalEmbedding/NewBatch01/MovingGram/Family.olean",
+      "CriticalEmbedding/NewBatch01/MovingGram/Family.lean"
+    ],
+    "start_utc": "2026-12-05T22:34:04.025685+00:00",
+    "end_utc": "2026-12-05T22:34:19.162422+00:00",
+    "exit": 0,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/MovingGram/Logs/production/first-Family.log",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/MovingGram/Logs/production/first-Family.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true,
+    "object": {
+      "path": "/tmp/b01-moving-gram-olean-dgi7dvrh/CriticalEmbedding/NewBatch01/MovingGram/Family.olean",
+      "realpath": "/tmp/b01-moving-gram-olean-dgi7dvrh/CriticalEmbedding/NewBatch01/MovingGram/Family.olean",
+      "size": 926568,
+      "sha256": "b9c419bbaa69a08a16afd6c296a0b00c7e766d35aece042f3be23790769eeeba",
+      "git_blob": "b1ef092f23d631096243e80afa3699103f33c730"
+    }
+  },
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/MovingGram/Logs/production/Queries.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/MovingGram/Logs/production/Queries.lean",
+      "size": 214,
+      "sha256": "d5c498595e87123f8eb1041f346c691c4e4241c37bbf037c622f26da5e16aed3",
+      "git_blob": "3c6a36f69f85a99fd54ade3eb944008a0e9c06a2"
+    },
+    "source_snapshot_sha256": "d5c498595e87123f8eb1041f346c691c4e4241c37bbf037c622f26da5e16aed3",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "Queries.lean"
+    ],
+    "start_utc": "2026-12-05T22:34:19.170080+00:00",
+    "end_utc": "2026-12-05T22:34:21.835857+00:00",
+    "exit": 0,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/MovingGram/Logs/production/first-Queries.log",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/MovingGram/Logs/production/first-Queries.log",
+      "size": 2576,
+      "sha256": "39f830cc961a61e8f8e012a1198586831974562004ae175da3b020c9648376b2",
+      "git_blob": "e7dada36539a339b4fa15326fc8c5a0d8eb79aed"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true
+  }
+]
