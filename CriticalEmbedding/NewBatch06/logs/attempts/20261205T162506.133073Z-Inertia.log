@@ -1,0 +1,19 @@
+QUEUED_UTC: 20261205T162506.133073Z
+START_UTC: 2026-12-05T16:25:21.939254+00:00
+SOURCE: CriticalEmbedding/NewBatch06/Inertia.lean
+SHA256: 588375fd298744022d85556de030514d61323455322fc7d36a87d4c84037c727
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/Inertia.olean CriticalEmbedding/NewBatch06/Inertia.lean
+
+CriticalEmbedding/NewBatch06/Inertia.lean:20:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.291
+FINAL_SOURCE_SHA256: 588375fd298744022d85556de030514d61323455322fc7d36a87d4c84037c727

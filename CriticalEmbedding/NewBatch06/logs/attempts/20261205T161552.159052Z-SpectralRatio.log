@@ -1,0 +1,22 @@
+QUEUED_UTC: 20261205T161552.159052Z
+START_UTC: 2026-12-05T16:15:55.523039+00:00
+SOURCE: CriticalEmbedding/NewBatch06/SpectralRatio.lean
+SHA256: 6978dfdee045aae5f6fd07b1523d9e9863e10ab6a109dd4ab8941e90d6f69369
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.olean CriticalEmbedding/NewBatch06/SpectralRatio.lean
+
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:136:15: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.add`
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:133:38: error: unsolved goals
+a d : ℝ → ℝ
+a' d' t : ℝ
+ha : HasDerivAt a a' t
+hd : HasDerivAt d d' t
+ha0 : a t = 0
+hd0 : 0 < d t
+hsd0 : √(d t) ≠ 0
+harg : a t ^ 2 + d t ≠ 0
+⊢ HasDerivAt (fun s => spectralRatio (a s) (d s)) (2 * a' / √(d t)) t
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.088
+FINAL_SOURCE_SHA256: 6978dfdee045aae5f6fd07b1523d9e9863e10ab6a109dd4ab8941e90d6f69369

@@ -1,0 +1,17 @@
+QUEUED_UTC: 20261205T161754.999936Z
+START_UTC: 2026-12-05T16:17:58.398792+00:00
+SOURCE: CriticalEmbedding/NewBatch06/SpectralRatioSmooth.lean
+SHA256: 5e549bb26cecc702b8c0dadb9cc30bc246e5419389c939ef09a71888ab38930b
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/SpectralRatioSmooth.olean CriticalEmbedding/NewBatch06/SpectralRatioSmooth.lean
+
+CriticalEmbedding/NewBatch06/SpectralRatioSmooth.lean:68:12: error: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=1.93
+FINAL_SOURCE_SHA256: 5e549bb26cecc702b8c0dadb9cc30bc246e5419389c939ef09a71888ab38930b

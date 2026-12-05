@@ -1,0 +1,66 @@
+# New batch 06: actual spectrum and transverse-plane consumers
+
+## Provenance and scope
+
+Initial inspected main: a862fc21c96dc7041e485a5c4f620df6d0a19391.
+The original frame is now published at 6625cb0f0b998ada37c46741b9f28c1e6d3fa75f.
+Mathematical source: global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff1d,
+papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex,
+blob c823daa54a9eac94ac2c2fc5926082c84ab415ab, especially original lines 1946–1957.
+
+Only CriticalEmbedding/NewBatch06/ is owned here. The shared DAG remains unfrozen.
+No root entry, package pin, coordination file, or other team's path is edited.
+Issue #1 comments 7440977130, 7441001905, 7441020276, 7441228044 and 7441385149
+record the evolving scope and exact current interfaces.
+
+All L1–L4 were returned to original window 6 after reading its MaximalRankExtraction.
+T1/T2 frame selection was also removed from publication after original
+HermitianCrossing.exists_positive_crossing_frame appeared. This batch consumes
+the same actual a,c₀,c₁ and does not add the unnecessary hypothesis a ∈ P.
+
+## Frozen helper DAG
+
+| Node | Exact obligation | Dependencies | Source |
+|---|---|---|---|
+| G1 | For actual two-column U, set T=UᴴU and K=UJUᴴ, J=[[0,2i],[-2i,0]]; prove Hermitian K, tr(JT)=4 Im T₀₁, det(JT)=−4det T. | Mathlib matrix, adjoint, Fin 2 | GramSpectrum.lean |
+| G2 | Nonzero spectrum of that K is exactly z²−4az−4d=0; retain the zero factor in its charpoly. | G1, rectangular charpoly identity | GramSpectrum.lean |
+| G3 | For d>0 compute actual signed spectral roots and prove uniqueness among signed real eigenvalues. | G2, square-root inequalities | GramEigenvaluePair.lean |
+| G4 | Prove sqrt R−1/sqrt R=2a/sqrt d and R'=2a'/sqrt d at a=0, allowing d'≠0. | G3, real calculus | SpectralRatio.lean; GramEigenvaluePair.lean |
+| G5 | Prove Cⁿ smoothness on d>0 and persistence of positive derivative on an actual C¹ crossing interval. | G4, ContDiff/Deriv | SpectralRatioSmooth.lean |
+| T3 | From the SAME frame with Saa>0, Sc₀c₀>0, Sac₀=0 and Ja(c₀+tc₁)=t, prove actual determinant positive near 0. | Polynomial continuity and actual readings | TransversePlane.lean |
+| T4 | For symmetric S and alternating J, identify actual complex S+iJ block, determinant, and complex PosDef. | T3, complex matrix positivity | TransversePlane.lean |
+| T5 | Prove independent ordered pair and full A/B restrictions zero on span{a,c₀+tc₁}. | Same-frame A/B/J readings, alternation, T4 | TransversePlaneRestriction.lean |
+| T6 | One common interval supports T4/T5 and positive derivative of R itself; choose arbitrarily small positive t with imaginary cross entry and derivative nonzero. | T5,G5 | TransverseSpectralCurve.lean |
+| I1 | Symmetric real form rank≥2k+1 gives actual (k+1)-dimensional positive subspace for one sign; specialize rank≥9 to dimension≥5. | Signature, radical, rank-nullity | Inertia.lean |
+| G6 | For U=sqrt(B)X, prove actual Gram XᴴBX; simultaneous rectangular pullback preserves nonzero spectrum, signed roots and ratio. | CFC sqrt, G1/G3 | GramTransport.lean |
+| G1c | For SAME symmetric complex H and HX=F, prove Ω=0 and T=(XᴴF−FᴴX)/(2i)=Xᴴ(Im H)X, then identify G6's actual Gram. | G6, matrix adjoint algebra | PhysicalGram.lean (next batch) |
+| I2 | Prove T(conj X,conj F)=−conj T for actual rows; use I1 to choose actual original or conjugated rows with five-dimensional positive subspace. | I1, G1c generic phaseRowGram | ConjugateInertia.lean (next batch) |
+
+G1c fixes phaseRowGram(X,F)=(2*Complex.I)⁻¹ • (XᴴF−FᴴX), for any column
+index κ; only its spectral consumer specializes κ=Fin 2. The square-root
+positivity input is the actual imaginary weight of H, never the desired Gram equality.
+I2 acts on the real bilinear form represented by Re(phaseRowGram X F) and
+must specify original versus entrywise-conjugate rows. It may not replace
+them by an arbitrary matrix. These signatures precede implementation.
+
+## Reused original producer and remaining edges
+
+The original team supplies positive-cone election, independent readings,
+compatibility quadratic, and continuation. A thin consumer may import the
+published frame theorem; no copy of its proof is allowed.
+
+The complex root variable in b+s*conj b is different from real left-plane
+parameter t. The physical pairing identification is not deduced from t≠0 alone.
+Original window 6 retains positive Lagrangian completion, positive Hessian
+graph, true Schur opening, and physical angular production. Our independently
+examined completion formula is only reference material sent to that owner,
+not a Lean result or a claim. P02 and unrestricted global Theorem 1 remain open.
+
+## Verification
+
+Checks.lean and AUDIT.md belong to the independent audit agent. They check
+actual nonzero/degenerate examples, varying determinant at crossing,
+all public signatures, and individual #print axioms. Strict checks use
+-j1 -DwarningAsError=true and the common voluntary compiler lock.
+Failed attempts are retained separately. Both the explicit helper Lake target
+and default target must actually run; default Target is not Theorem 1.

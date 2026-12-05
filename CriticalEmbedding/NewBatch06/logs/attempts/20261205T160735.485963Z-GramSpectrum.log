@@ -1,0 +1,9 @@
+UTC: 20261205T160735.485963Z
+SOURCE: CriticalEmbedding/NewBatch06/GramSpectrum.lean
+SHA256: a7edefa3bcb09e8e0942db69cc05f65309e9974c20ec835f0aed8bf9dc77fd34
+COMMAND: lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/GramSpectrum.olean CriticalEmbedding/NewBatch06/GramSpectrum.lean
+
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=39.086
+FINAL_SOURCE_SHA256: a7edefa3bcb09e8e0942db69cc05f65309e9974c20ec835f0aed8bf9dc77fd34

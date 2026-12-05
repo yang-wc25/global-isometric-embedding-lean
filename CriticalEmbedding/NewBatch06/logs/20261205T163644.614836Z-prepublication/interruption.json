@@ -1,0 +1,7 @@
+{
+  "status": "interrupted while waiting for the explicit Lake step",
+  "exit_status": 130,
+  "completed": ["versions"],
+  "not_started": ["lake-explicit", "lake-default", "strict-axioms"],
+  "reason": "The batch root canceled only its own pending session, then grouped the verification commands under one non-nested lock acquisition to avoid rejoining the long shared queue for every command. No other team's process or lock was modified."
+}

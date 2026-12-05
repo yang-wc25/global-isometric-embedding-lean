@@ -1,0 +1,331 @@
+START_UTC: 2026-12-05T17:00:04.407167+00:00
+CWD: /workspace/scratch/331958c84fb6/repo
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch06/Checks.lean"]
+LEAN_NUM_THREADS=1
+
+CriticalEmbedding.NewBatch06.Checks.markedPair : Matrix (Fin 3) (Fin 2) ℂ
+CriticalEmbedding.NewBatch06.Checks.markedPair_gram : markedPairᴴ * markedPair = !![1, I; -I, 2]
+CriticalEmbedding.NewBatch06.Checks.markedPair_operator :
+  twoColumnOperator markedPair = !![4, 2 * I, 0; -(2 * I), 0, 0; 0, 0, 0]
+CriticalEmbedding.NewBatch06.Checks.degeneratePair :
+  have U := !![1, I];
+  (Uᴴ * U).det = 0 ∧ twoColumnOperator U 0 0 = 4
+CriticalEmbedding.NewBatch06.Checks.markedPair_nonzero_spectrum {z : ℂ} (hz : z ≠ 0) :
+  z ∈ spectrum ℂ (twoColumnOperator markedPair) ↔ z ^ 2 - 4 * z - 4 = 0
+CriticalEmbedding.NewBatch06.Checks.varyingPair (t : ℝ) : Matrix (Fin 2) (Fin 2) ℂ
+CriticalEmbedding.NewBatch06.Checks.varyingPair_cross (t : ℝ) : gramCross (varyingPair t) = t
+CriticalEmbedding.NewBatch06.Checks.varyingPair_det (t : ℝ) : gramDet (varyingPair t) = (1 + t) ^ 2
+CriticalEmbedding.NewBatch06.Checks.varyingPair_ratio_crossing :
+  HasDerivAt (fun t => spectralRatio (gramCross (varyingPair t)) (gramDet (varyingPair t))) 2 0
+'CriticalEmbedding.NewBatch06.Checks.markedPair_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.markedPair_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.degeneratePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.markedPair_nonzero_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.varyingPair_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.varyingPair_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.varyingPair_ratio_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.twoColumnGram.{u_1} {ι : Type u_1} [Fintype ι] (U : Matrix ι (Fin 2) ℂ) :
+  Matrix (Fin 2) (Fin 2) ℂ
+CriticalEmbedding.NewBatch06.twoColumnCoupling : Matrix (Fin 2) (Fin 2) ℂ
+CriticalEmbedding.NewBatch06.twoColumnOperator.{u_1} {ι : Type u_1} (U : Matrix ι (Fin 2) ℂ) : Matrix ι ι ℂ
+CriticalEmbedding.NewBatch06.gramCross.{u_1} {ι : Type u_1} [Fintype ι] (U : Matrix ι (Fin 2) ℂ) : ℝ
+CriticalEmbedding.NewBatch06.gramDet.{u_1} {ι : Type u_1} [Fintype ι] (U : Matrix ι (Fin 2) ℂ) : ℝ
+CriticalEmbedding.NewBatch06.twoColumnOperator_apply.{u_1} {ι : Type u_1} (U : Matrix ι (Fin 2) ℂ) (i j : ι) :
+  twoColumnOperator U i j = 2 * Complex.I * (U i 0 * (starRingEnd ℂ) (U j 1) - U i 1 * (starRingEnd ℂ) (U j 0))
+CriticalEmbedding.NewBatch06.twoColumnOperator_isHermitian.{u_1} {ι : Type u_1} (U : Matrix ι (Fin 2) ℂ) :
+  (twoColumnOperator U).IsHermitian
+CriticalEmbedding.NewBatch06.gramDet_pos_of_posDef.{u_1} {ι : Type u_1} [Fintype ι] (U : Matrix ι (Fin 2) ℂ)
+  (hU : (twoColumnGram U).PosDef) : 0 < gramDet U
+CriticalEmbedding.NewBatch06.gramDet_coe.{u_1} {ι : Type u_1} [Fintype ι] (U : Matrix ι (Fin 2) ℂ) :
+  ↑(gramDet U) = (twoColumnGram U).det
+CriticalEmbedding.NewBatch06.gramDet_pos_iff_posDef.{u_1} {ι : Type u_1} [Fintype ι] (U : Matrix ι (Fin 2) ℂ) :
+  0 < gramDet U ↔ (twoColumnGram U).PosDef
+CriticalEmbedding.NewBatch06.gramTransfer_trace.{u_1} {ι : Type u_1} [Fintype ι] (U : Matrix ι (Fin 2) ℂ) :
+  (twoColumnCoupling * twoColumnGram U).trace = 4 * ↑(gramCross U)
+CriticalEmbedding.NewBatch06.gramTransfer_det.{u_1} {ι : Type u_1} [Fintype ι] (U : Matrix ι (Fin 2) ℂ) :
+  (twoColumnCoupling * twoColumnGram U).det = -4 * ↑(gramDet U)
+CriticalEmbedding.NewBatch06.mem_spectrum_twoColumnOperator_iff.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (U : Matrix ι (Fin 2) ℂ) {z : ℂ} (hz : z ≠ 0) :
+  z ∈ spectrum ℂ (twoColumnOperator U) ↔ z ^ 2 - 4 * ↑(gramCross U) * z - 4 * ↑(gramDet U) = 0
+CriticalEmbedding.NewBatch06.twoColumnOperator_charpoly.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (U : Matrix ι (Fin 2) ℂ) (hι : 2 ≤ Fintype.card ι) :
+  (twoColumnOperator U).charpoly =
+    Polynomial.X ^ (Fintype.card ι - 2) *
+      (Polynomial.X ^ 2 - Polynomial.C (4 * ↑(gramCross U)) * Polynomial.X + Polynomial.C (-4 * ↑(gramDet U)))
+'CriticalEmbedding.NewBatch06.twoColumnOperator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.twoColumnOperator_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.gramDet_pos_of_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.gramDet_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.gramDet_pos_iff_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.gramTransfer_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.gramTransfer_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.mem_spectrum_twoColumnOperator_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.twoColumnOperator_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch06.mem_spectrum_iff_signed_gram_roots.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (U : Matrix ι (Fin 2) ℂ) (hU : (twoColumnGram U).PosDef) {z : ℂ} (hz : z ≠ 0) :
+  z ∈ spectrum ℂ (twoColumnOperator U) ↔
+    z = ↑(spectralPlus (gramCross U) (gramDet U)) ∨ z = ↑(spectralMinus (gramCross U) (gramDet U))
+CriticalEmbedding.NewBatch06.signed_gram_eigenvalues.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (U : Matrix ι (Fin 2) ℂ) (hU : (twoColumnGram U).PosDef) :
+  have p := spectralPlus (gramCross U) (gramDet U);
+  have m := spectralMinus (gramCross U) (gramDet U);
+  0 < p ∧
+    m < 0 ∧
+      ↑p ∈ spectrum ℂ (twoColumnOperator U) ∧
+        ↑m ∈ spectrum ℂ (twoColumnOperator U) ∧ p + m = 4 * gramCross U ∧ p * m = -4 * gramDet U
+CriticalEmbedding.NewBatch06.signed_gram_roots_eq.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (U : Matrix ι (Fin 2) ℂ) (hU : (twoColumnGram U).PosDef) {p m : ℝ} (hp : 0 < p) (hm : m < 0)
+  (hpK : ↑p ∈ spectrum ℂ (twoColumnOperator U)) (hmK : ↑m ∈ spectrum ℂ (twoColumnOperator U)) :
+  p = spectralPlus (gramCross U) (gramDet U) ∧ m = spectralMinus (gramCross U) (gramDet U)
+CriticalEmbedding.NewBatch06.signed_gram_ratio_identity.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (U : Matrix ι (Fin 2) ℂ) (hU : (twoColumnGram U).PosDef) {p m : ℝ} (hp : 0 < p) (hm : m < 0)
+  (hpK : ↑p ∈ spectrum ℂ (twoColumnOperator U)) (hmK : ↑m ∈ spectrum ℂ (twoColumnOperator U)) :
+  √(p / |m|) - 1 / √(p / |m|) = 2 * gramCross U / √(gramDet U)
+CriticalEmbedding.NewBatch06.hasDerivAt_signed_gram_ratio.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  {U : ℝ → Matrix ι (Fin 2) ℂ} {p m : ℝ → ℝ} {t a' d' : ℝ} (ha : HasDerivAt (fun s => gramCross (U s)) a' t)
+  (hd : HasDerivAt (fun s => gramDet (U s)) d' t) (hzero : gramCross (U t) = 0) (hpos : (twoColumnGram (U t)).PosDef)
+  (hbranches :
+    ∀ᶠ (s : ℝ) in nhds t,
+      (twoColumnGram (U s)).PosDef ∧
+        0 < p s ∧
+          m s < 0 ∧ ↑(p s) ∈ spectrum ℂ (twoColumnOperator (U s)) ∧ ↑(m s) ∈ spectrum ℂ (twoColumnOperator (U s))) :
+  HasDerivAt (fun s => p s / |m s|) (2 * a' / √(gramDet (U t))) t
+'CriticalEmbedding.NewBatch06.mem_spectrum_iff_signed_gram_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.signed_gram_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.signed_gram_roots_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.signed_gram_ratio_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.hasDerivAt_signed_gram_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch06.sqrtWeightedColumns.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (B : Matrix ι ι ℂ)
+  (X : Matrix ι (Fin 2) ℂ) : Matrix ι (Fin 2) ℂ
+CriticalEmbedding.NewBatch06.sqrtWeightedColumns_gram.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (B : Matrix ι ι ℂ) (hB : B.PosSemidef) (X : Matrix ι (Fin 2) ℂ) :
+  twoColumnGram (sqrtWeightedColumns B X) = X.conjTranspose * B * X
+CriticalEmbedding.NewBatch06.sqrtWeightedColumns_gramDet_pos.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (B : Matrix ι ι ℂ) (hB : B.PosDef) (X : Matrix ι (Fin 2) ℂ) (hX : Function.Injective X.mulVec) :
+  0 < gramDet (sqrtWeightedColumns B X)
+CriticalEmbedding.NewBatch06.sqrtWeightedColumns_gram_pullback.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [DecidableEq ι] [Fintype κ] [DecidableEq κ] (B : Matrix ι ι ℂ) (hB : B.PosSemidef) (L : Matrix ι κ ℂ)
+  (X : Matrix κ (Fin 2) ℂ) :
+  twoColumnGram (sqrtWeightedColumns B (L * X)) = twoColumnGram (sqrtWeightedColumns (L.conjTranspose * B * L) X)
+CriticalEmbedding.NewBatch06.sqrtWeightedColumns_spectrum_pullback.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [DecidableEq ι] [Fintype κ] [DecidableEq κ] (B : Matrix ι ι ℂ) (hB : B.PosSemidef) (L : Matrix ι κ ℂ)
+  (X : Matrix κ (Fin 2) ℂ) {z : ℂ} (hz : z ≠ 0) :
+  z ∈ spectrum ℂ (twoColumnOperator (sqrtWeightedColumns B (L * X))) ↔
+    z ∈ spectrum ℂ (twoColumnOperator (sqrtWeightedColumns (L.conjTranspose * B * L) X))
+CriticalEmbedding.NewBatch06.sqrtWeightedColumns_signed_ratio_pullback.{u_1, u_2} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (B : Matrix ι ι ℂ) (hB : B.PosSemidef) (L : Matrix ι κ ℂ)
+  (X : Matrix κ (Fin 2) ℂ) (hpair : ((L * X).conjTranspose * B * (L * X)).PosDef) {p m p' m' : ℝ} (hp : 0 < p)
+  (hm : m < 0) (hp' : 0 < p') (hm' : m' < 0) (hpK : ↑p ∈ spectrum ℂ (twoColumnOperator (sqrtWeightedColumns B (L * X))))
+  (hmK : ↑m ∈ spectrum ℂ (twoColumnOperator (sqrtWeightedColumns B (L * X))))
+  (hpK' : ↑p' ∈ spectrum ℂ (twoColumnOperator (sqrtWeightedColumns (L.conjTranspose * B * L) X)))
+  (hmK' : ↑m' ∈ spectrum ℂ (twoColumnOperator (sqrtWeightedColumns (L.conjTranspose * B * L) X))) :
+  p = p' ∧ m = m' ∧ p / |m| = p' / |m'|
+'CriticalEmbedding.NewBatch06.sqrtWeightedColumns_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.sqrtWeightedColumns_gramDet_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.sqrtWeightedColumns_gram_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.sqrtWeightedColumns_spectrum_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.sqrtWeightedColumns_signed_ratio_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.signature_sum_eq_form_rank.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  [FiniteDimensional ℝ X] (S : LinearMap.BilinForm ℝ X) (hS : S.IsSymm) :
+  sigPos (LinearMap.BilinMap.toQuadraticMap S) + sigNeg (LinearMap.BilinMap.toQuadraticMap S) =
+    Module.finrank ℝ ↥(LinearMap.range S)
+CriticalEmbedding.NewBatch06.exists_signed_positive_subspace.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  [FiniteDimensional ℝ X] (S : LinearMap.BilinForm ℝ X) (hS : S.IsSymm) (k : ℕ)
+  (h : 2 * k + 1 ≤ Module.finrank ℝ ↥(LinearMap.range S)) :
+  ∃ ε, (ε = 1 ∨ ε = -1) ∧ ∃ P, k + 1 ≤ Module.finrank ℝ ↥P ∧ ∀ x ∈ P, x ≠ 0 → 0 < ε * (S x) x
+CriticalEmbedding.NewBatch06.exists_five_dimensional_signed_positive_subspace.{u_1} {X : Type u_1} [AddCommGroup X]
+  [Module ℝ X] [FiniteDimensional ℝ X] (S : LinearMap.BilinForm ℝ X) (hS : S.IsSymm)
+  (h : 9 ≤ Module.finrank ℝ ↥(LinearMap.range S)) :
+  ∃ ε, (ε = 1 ∨ ε = -1) ∧ ∃ P, 5 ≤ Module.finrank ℝ ↥P ∧ ∀ x ∈ P, x ≠ 0 → 0 < ε * (S x) x
+'CriticalEmbedding.NewBatch06.signature_sum_eq_form_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_signed_positive_subspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_five_dimensional_signed_positive_subspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.spectralPlus (a d : ℝ) : ℝ
+CriticalEmbedding.NewBatch06.spectralMinus (a d : ℝ) : ℝ
+CriticalEmbedding.NewBatch06.spectralRatio (a d : ℝ) : ℝ
+CriticalEmbedding.NewBatch06.spectral_gap {a d : ℝ} (hd : 0 < d) : |a| < √(a ^ 2 + d)
+CriticalEmbedding.NewBatch06.spectralPlus_pos {a d : ℝ} (hd : 0 < d) : 0 < spectralPlus a d
+CriticalEmbedding.NewBatch06.spectralMinus_neg {a d : ℝ} (hd : 0 < d) : spectralMinus a d < 0
+CriticalEmbedding.NewBatch06.spectral_sum (a d : ℝ) : spectralPlus a d + spectralMinus a d = 4 * a
+CriticalEmbedding.NewBatch06.spectral_product {a d : ℝ} (hd : 0 ≤ d) : spectralPlus a d * spectralMinus a d = -4 * d
+CriticalEmbedding.NewBatch06.spectral_polynomial_factor {a d : ℝ} (hd : 0 ≤ d) (z : ℝ) :
+  z ^ 2 - 4 * a * z - 4 * d = (z - spectralPlus a d) * (z - spectralMinus a d)
+CriticalEmbedding.NewBatch06.spectral_roots_iff {a d z : ℝ} (hd : 0 ≤ d) :
+  z ^ 2 - 4 * a * z - 4 * d = 0 ↔ z = spectralPlus a d ∨ z = spectralMinus a d
+CriticalEmbedding.NewBatch06.spectralRatio_pos {a d : ℝ} (hd : 0 < d) : 0 < spectralRatio a d
+CriticalEmbedding.NewBatch06.spectralRatio_eq_square {a d : ℝ} (hd : 0 < d) :
+  spectralRatio a d = ((a + √(a ^ 2 + d)) / √d) ^ 2
+CriticalEmbedding.NewBatch06.sqrt_spectralRatio {a d : ℝ} (hd : 0 < d) : √(spectralRatio a d) = (a + √(a ^ 2 + d)) / √d
+CriticalEmbedding.NewBatch06.inv_sqrt_spectralRatio {a d : ℝ} (hd : 0 < d) :
+  1 / √(spectralRatio a d) = (√(a ^ 2 + d) - a) / √d
+CriticalEmbedding.NewBatch06.spectralRatio_identity {a d : ℝ} (hd : 0 < d) :
+  √(spectralRatio a d) - 1 / √(spectralRatio a d) = 2 * a / √d
+CriticalEmbedding.NewBatch06.spectralRatio_zero {d : ℝ} (hd : 0 < d) : spectralRatio 0 d = 1
+CriticalEmbedding.NewBatch06.hasDerivAt_spectralRatio_at_zero_cross {a d : ℝ → ℝ} {a' d' t : ℝ} (ha : HasDerivAt a a' t)
+  (hd : HasDerivAt d d' t) (ha0 : a t = 0) (hd0 : 0 < d t) :
+  HasDerivAt (fun s => spectralRatio (a s) (d s)) (2 * a' / √(d t)) t
+CriticalEmbedding.NewBatch06.spectralRatio_deriv_ne_zero {a d : ℝ → ℝ} {a' d' t : ℝ} (ha : HasDerivAt a a' t)
+  (hd : HasDerivAt d d' t) (ha0 : a t = 0) (hd0 : 0 < d t) (ha' : a' ≠ 0) :
+  deriv (fun s => spectralRatio (a s) (d s)) t ≠ 0
+'CriticalEmbedding.NewBatch06.spectral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.spectralPlus_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.spectralMinus_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.spectral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.spectral_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.spectral_polynomial_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.spectral_roots_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.spectralRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.spectralRatio_eq_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.sqrt_spectralRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.inv_sqrt_spectralRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.spectralRatio_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.spectralRatio_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.hasDerivAt_spectralRatio_at_zero_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.spectralRatio_deriv_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch06.contDiffAt_spectralRatio.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a d : E → ℝ} {x : E} {n : WithTop ℕ∞} (ha : ContDiffAt ℝ n a x) (hd : ContDiffAt ℝ n d x) (hd0 : 0 < d x) :
+  ContDiffAt ℝ n (fun y => spectralRatio (a y) (d y)) x
+CriticalEmbedding.NewBatch06.contDiffOn_spectralRatio.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a d : E → ℝ} {s : Set E} {n : WithTop ℕ∞} (ha : ContDiffOn ℝ n a s) (hd : ContDiffOn ℝ n d s)
+  (hd0 : ∀ x ∈ s, 0 < d x) : ContDiffOn ℝ n (fun y => spectralRatio (a y) (d y)) s
+CriticalEmbedding.NewBatch06.eventually_deriv_spectralRatio_pos {a d : ℝ → ℝ} {t : ℝ} (ha : ContDiffAt ℝ 1 a t)
+  (hd : ContDiffAt ℝ 1 d t) (ha0 : a t = 0) (hd0 : 0 < d t) (ha' : 0 < deriv a t) :
+  ∀ᶠ (s : ℝ) in nhds t, 0 < deriv (fun u => spectralRatio (a u) (d u)) s
+CriticalEmbedding.NewBatch06.spectralRatio_affine_crossing_window {d : ℝ → ℝ} (hd : ContDiffAt ℝ 1 d 0)
+  (hd0 : 0 < d 0) : ∃ ε, 0 < ε ∧ ∀ (t : ℝ), |t| < ε → 0 < d t ∧ 0 < deriv (fun s => spectralRatio s (d s)) t
+'CriticalEmbedding.NewBatch06.contDiffAt_spectralRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.contDiffOn_spectralRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.eventually_deriv_spectralRatio_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.spectralRatio_affine_crossing_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.planeDiscriminant.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (S J : LinearMap.BilinForm ℝ X) (a c : X) : ℝ
+CriticalEmbedding.NewBatch06.contDiff_planeDiscriminant_line.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  {n : WithTop ℕ∞} (S J : LinearMap.BilinForm ℝ X) (a c₀ c₁ : X) :
+  ContDiff ℝ n fun t => planeDiscriminant S J a (c₀ + t • c₁)
+CriticalEmbedding.NewBatch06.continuous_planeDiscriminant_line.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (S J : LinearMap.BilinForm ℝ X) (a c₀ c₁ : X) : Continuous fun t => planeDiscriminant S J a (c₀ + t • c₁)
+CriticalEmbedding.NewBatch06.planeDiscriminant_window_of_readings.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (S J : LinearMap.BilinForm ℝ X) {a c₀ c₁ : X} (ha : 0 < (S a) a) (hc : 0 < (S c₀) c₀) (hS₀ : (S a) c₀ = 0)
+  (hJline : ∀ (t : ℝ), (J a) (c₀ + t • c₁) = t) :
+  0 < planeDiscriminant S J a c₀ ∧ ∀ᶠ (t : ℝ) in nhds 0, 0 < planeDiscriminant S J a (c₀ + t • c₁)
+CriticalEmbedding.NewBatch06.restrictedHermitianBlock.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (S J : LinearMap.BilinForm ℝ X) (a c : X) : Matrix (Fin 2) (Fin 2) ℂ
+CriticalEmbedding.NewBatch06.restrictedHermitianBlock_posDef.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (S J : LinearMap.BilinForm ℝ X) (hs : S.IsSymm) (hj : J.IsAlt) {a c : X} (ha : 0 < (S a) a)
+  (hd : 0 < planeDiscriminant S J a c) : (restrictedHermitianBlock S J a c).PosDef
+CriticalEmbedding.NewBatch06.restrictedHermitianBlock_det.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (S J : LinearMap.BilinForm ℝ X) (hs : S.IsSymm) (hj : J.IsAlt) (a c : X) :
+  (restrictedHermitianBlock S J a c).det = ↑(planeDiscriminant S J a c)
+CriticalEmbedding.NewBatch06.positive_hermitian_window_of_readings.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (S J : LinearMap.BilinForm ℝ X) (hS : S.IsSymm) (hJ : J.IsAlt) {a c₀ c₁ : X} (ha : 0 < (S a) a) (hc : 0 < (S c₀) c₀)
+  (hS₀ : (S a) c₀ = 0) (hJline : ∀ (t : ℝ), (J a) (c₀ + t • c₁) = t) :
+  ∀ᶠ (t : ℝ) in nhds 0, (restrictedHermitianBlock S J a (c₀ + t • c₁)).PosDef
+'CriticalEmbedding.NewBatch06.contDiff_planeDiscriminant_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.continuous_planeDiscriminant_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.planeDiscriminant_window_of_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.restrictedHermitianBlock_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.restrictedHermitianBlock_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.positive_hermitian_window_of_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.orderedPairPlane.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X] (a c : X) :
+  Submodule ℝ X
+CriticalEmbedding.NewBatch06.alternating_restrict_orderedPairPlane.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (F : LinearMap.BilinForm ℝ X) (hf : F.IsAlt) {a c : X} (h : (F a) c = 0) :
+  LinearMap.domRestrict₁₂ F (orderedPairPlane a c) (orderedPairPlane a c) = 0
+CriticalEmbedding.NewBatch06.independent_transverse_line.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (J : LinearMap.BilinForm ℝ X) (hj : J.IsAlt) {a c₀ c₁ : X} (ha : a ≠ 0) (hind : LinearIndependent ℝ ![a, c₀])
+  (hJ : ∀ (t : ℝ), (J a) (c₀ + t • c₁) = t) (t : ℝ) : LinearIndependent ℝ ![a, c₀ + t • c₁]
+CriticalEmbedding.NewBatch06.compatible_plane_restrictions_of_readings.{u_1} {X : Type u_1} [AddCommGroup X]
+  [Module ℝ X] (A B J S : LinearMap.BilinForm ℝ X) (hA : A.IsAlt) (hB : B.IsAlt) (hJ : J.IsAlt) (hS : S.IsSymm)
+  {a c₀ c₁ : X} (ha : 0 < (S a) a) (hc : 0 < (S c₀) c₀) (hS₀ : (S a) c₀ = 0)
+  (hread : ∀ (t : ℝ), (A a) (c₀ + t • c₁) = 0 ∧ (B a) (c₀ + t • c₁) = 0 ∧ (J a) (c₀ + t • c₁) = t) :
+  (∀ (t : ℝ),
+      have c := c₀ + t • c₁;
+      have plane := orderedPairPlane a c;
+      LinearIndependent ℝ ![a, c] ∧
+        LinearMap.domRestrict₁₂ A plane plane = 0 ∧
+          LinearMap.domRestrict₁₂ B plane plane = 0 ∧ (restrictedHermitianBlock S J a c 0 1).im = t) ∧
+    ∀ᶠ (t : ℝ) in nhds 0, (restrictedHermitianBlock S J a (c₀ + t • c₁)).PosDef
+'CriticalEmbedding.NewBatch06.alternating_restrict_orderedPairPlane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.independent_transverse_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.compatible_plane_restrictions_of_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.planeSpectralRatio.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (S J : LinearMap.BilinForm ℝ X) (a c₀ c₁ : X) (t : ℝ) : ℝ
+CriticalEmbedding.NewBatch06.planeSpectralRatio_eq.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (S J : LinearMap.BilinForm ℝ X) (hS : S.IsSymm) (hJ : J.IsAlt) {a c₀ c₁ : X}
+  (hline : ∀ (t : ℝ), (J a) (c₀ + t • c₁) = t) (t : ℝ) :
+  planeSpectralRatio S J a c₀ c₁ t = spectralRatio t (planeDiscriminant S J a (c₀ + t • c₁))
+CriticalEmbedding.NewBatch06.transverse_spectral_window_of_readings.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (A B J S : LinearMap.BilinForm ℝ X) (hA : A.IsAlt) (hB : B.IsAlt) (hJ : J.IsAlt) (hS : S.IsSymm) {a c₀ c₁ : X}
+  (ha : 0 < (S a) a) (hc : 0 < (S c₀) c₀) (hS₀ : (S a) c₀ = 0)
+  (hread : ∀ (t : ℝ), (A a) (c₀ + t • c₁) = 0 ∧ (B a) (c₀ + t • c₁) = 0 ∧ (J a) (c₀ + t • c₁) = t) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (t : ℝ),
+        |t| < ε →
+          have c := c₀ + t • c₁;
+          have P := orderedPairPlane a c;
+          LinearIndependent ℝ ![a, c] ∧
+            LinearMap.domRestrict₁₂ A P P = 0 ∧
+              LinearMap.domRestrict₁₂ B P P = 0 ∧
+                (restrictedHermitianBlock S J a c).PosDef ∧
+                  (restrictedHermitianBlock S J a c 0 1).im = t ∧ 0 < deriv (planeSpectralRatio S J a c₀ c₁) t
+CriticalEmbedding.NewBatch06.exists_small_regular_transverse_parameter.{u_1} {X : Type u_1} [AddCommGroup X]
+  [Module ℝ X] (A B J S : LinearMap.BilinForm ℝ X) (hA : A.IsAlt) (hB : B.IsAlt) (hJ : J.IsAlt) (hS : S.IsSymm)
+  {a c₀ c₁ : X} (ha : 0 < (S a) a) (hc : 0 < (S c₀) c₀) (hS₀ : (S a) c₀ = 0)
+  (hread : ∀ (t : ℝ), (A a) (c₀ + t • c₁) = 0 ∧ (B a) (c₀ + t • c₁) = 0 ∧ (J a) (c₀ + t • c₁) = t) {δ : ℝ}
+  (hδ : 0 < δ) :
+  ∃ t,
+    0 < t ∧
+      t < δ ∧
+        (restrictedHermitianBlock S J a (c₀ + t • c₁)).PosDef ∧
+          (restrictedHermitianBlock S J a (c₀ + t • c₁) 0 1).im ≠ 0 ∧ deriv (planeSpectralRatio S J a c₀ c₁) t ≠ 0
+'CriticalEmbedding.NewBatch06.planeSpectralRatio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.transverse_spectral_window_of_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_small_regular_transverse_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.725

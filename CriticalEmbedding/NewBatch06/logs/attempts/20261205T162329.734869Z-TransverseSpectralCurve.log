@@ -1,0 +1,35 @@
+QUEUED_UTC: 20261205T162329.734869Z
+START_UTC: 2026-12-05T16:25:10.238925+00:00
+SOURCE: CriticalEmbedding/NewBatch06/TransverseSpectralCurve.lean
+SHA256: e8ed648a632b0ddf151591332250b44365c41b7d9e4f55aedc47d83df4f8df34
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/TransverseSpectralCurve.olean CriticalEmbedding/NewBatch06/TransverseSpectralCurve.lean
+
+CriticalEmbedding/NewBatch06/TransverseSpectralCurve.lean:27:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (restrictedHermitianBlock S J ?a ?c).det
+in the target expression
+  (have T := restrictedHermitianBlock S J a (c₀ + t • c₁);
+    spectralRatio (T 0 1).im T.det.re) =
+    spectralRatio t (planeDiscriminant S J a (c₀ + t • c₁))
+
+X : Type u_1
+inst✝¹ : AddCommGroup X
+inst✝ : Module ℝ X
+S J : LinearMap.BilinForm ℝ X
+hS : S.IsSymm
+hJ : J.IsAlt
+a c₀ c₁ : X
+hline : ∀ (t : ℝ), (J a) (c₀ + t • c₁) = t
+t : ℝ
+⊢ (have T := restrictedHermitianBlock S J a (c₀ + t • c₁);
+    spectralRatio (T 0 1).im T.det.re) =
+    spectralRatio t (planeDiscriminant S J a (c₀ + t • c₁))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    T 0
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.418
+FINAL_SOURCE_SHA256: e8ed648a632b0ddf151591332250b44365c41b7d9e4f55aedc47d83df4f8df34

@@ -1,0 +1,90 @@
+{
+  "matched": 661,
+  "copied": [
+    "CriticalEmbedding/CompactParametrix/Adjoint.lean",
+    "CriticalEmbedding/CompactParametrix/ClosedRange.lean",
+    "CriticalEmbedding/CompactParametrix/CoreChecks.lean",
+    "CriticalEmbedding/CompactParametrix/Kernel.lean",
+    "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean",
+    "CriticalEmbedding/CompactParametrix/ProjectedCokernel.lean",
+    "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/Audit.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/Checks.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/ConnectedWitness.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/CoordinateMeasure.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/DirectionCoordinates.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/FiniteCover.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/FiniteMenu.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/Measure.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/Packing.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/Persistence.lean",
+    "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean",
+    "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+    "CriticalEmbedding/NewBatch09/ChartGramSeries.lean",
+    "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean",
+    "CriticalEmbedding/NewBatch09/GramOperators.lean",
+    "CriticalEmbedding/NewBatch09/IndependentChecks.lean",
+    "CriticalEmbedding/NewBatch09/NativePhysicalGramSeries.lean",
+    "CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean",
+    "CriticalEmbedding/NewBatch09/RectangularLimits.lean",
+    "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean",
+    "CriticalEmbedding/NewBatch09/TensorGramSeries.lean"
+  ],
+  "missing": [],
+  "scope": "All remote Lean sources and root coordination/configuration files; remote historical non-source logs are not a full local checkout.",
+  "verified_source_head": "bc6d492ec9c5960e8c165b3aa7f051f61dc71361",
+  "head": "d3e8ba0e8e62c52473125ca63c3c8f55901abd39",
+  "all_remote_lean_blobs_unchanged": true,
+  "subsequent_documentation_blobs_verified": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_PLAN.md",
+      "git_blob": "1e87823816f41df427968651aad1155625d03df4"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/CoreChecks-module-final01.json",
+      "git_blob": "9a06d8ded1d2ed9fb0b7e05da4b4f2cfd9fbac82"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/CoreChecks-module-final01.log",
+      "git_blob": "41589123c0524a22b0e096379e6a480add4fa783"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/public-build-prepublication01.json",
+      "git_blob": "30ba22faba7b4c03c08474b760860f22b68f4826"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/public-build-prepublication01.log",
+      "git_blob": "707b33c48fce7b5a9a5780ede148636773cf12d3"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POST_PUBLICATION_AUDIT.md",
+      "git_blob": "06dd973c56cc1ed46ab8c77fa71cf0b6f5ddc679"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POST_PUBLICATION_VERIFICATION.json",
+      "git_blob": "b7aa784e8410ede63c7fde7c01face9dfff0886f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md",
+      "git_blob": "60428e10ab3fd97cde78b3ce151d7eb0882b5f13"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_PACKET1.json",
+      "git_blob": "beb223524d288742e026a3d712f163d730e2ae6d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "git_blob": "f53dee5269ac3d3cc2b1d18cad90c00fefab67f3"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/VERIFICATION.json",
+      "git_blob": "754f2cb7a4cd5fdb0d169488a74951b6b0a4ac7d"
+    }
+  ]
+}

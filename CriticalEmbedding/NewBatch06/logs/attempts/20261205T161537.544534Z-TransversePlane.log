@@ -1,0 +1,21 @@
+QUEUED_UTC: 20261205T161537.544534Z
+START_UTC: 2026-12-05T16:15:37.546155+00:00
+SOURCE: CriticalEmbedding/NewBatch06/TransversePlane.lean
+SHA256: 85c3f8e65480c8d560d18933872d48582e1e6a2f3ca350430fc45da27c0c103b
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/TransversePlane.olean CriticalEmbedding/NewBatch06/TransversePlane.lean
+
+CriticalEmbedding/NewBatch06/TransversePlane.lean:83:47: error: unexpected identifier; expected '}'
+CriticalEmbedding/NewBatch06/TransversePlane.lean:89:8: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch06/TransversePlane.lean:152:36: error: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, d, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal_apply, Matrix.conjTranspose_apply, hpC,
+    Complex.normSq_eq_conj_mul_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=6.576
+FINAL_SOURCE_SHA256: 85c3f8e65480c8d560d18933872d48582e1e6a2f3ca350430fc45da27c0c103b

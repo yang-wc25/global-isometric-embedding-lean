@@ -1,0 +1,82 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/GramSpectrum.lean": "3ebaa668a150966426514c28f4a13d2c350f96906cbe0ddcf68ec58858828720",
+    "CriticalEmbedding/NewBatch06/SpectralRatio.lean": "e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31",
+    "CriticalEmbedding/NewBatch06/GramEigenvaluePair.lean": "20b855252bbe29dc2cecc039cf89d43d819d5368998be332de4e66c6a314d01c",
+    "CriticalEmbedding/NewBatch06/SpectralRatioSmooth.lean": "157ce7b7b0c80cf1b3378f35a4604644a2452728f348118efda4d9082bcac38c",
+    "CriticalEmbedding/NewBatch06/TransversePlane.lean": "2340eba51631cc335b0b06f83e3e33eed298e1d3b382ff75e8c8db9e9c09a563",
+    "CriticalEmbedding/NewBatch06/TransversePlaneRestriction.lean": "497b217acb997bd30b5414c790837c806bf81dc6e782e5c69aac59e94c27d30b",
+    "CriticalEmbedding/NewBatch06/Inertia.lean": "a51c29a7b19eaa0317181f51fa9e9be4d26df0df8a9eb1282a25995679fbd2c1",
+    "CriticalEmbedding/NewBatch06/GramTransport.lean": "a78cb91d29b30d8ce3af81b185732e624e44515088793a6f6af8c43770e7ee09",
+    "CriticalEmbedding/NewBatch06/TransverseSpectralCurve.lean": "63cdc1a0b581126c947e455f76dedae9ba2d7f14c9fdd4a0e3cbcdaf31a66c69",
+    "CriticalEmbedding/NewBatch06/Checks.lean": "201c84ba5d112bc3b7e881fdb242d14990ce6da701f9f15e78f7c707d6a022c3"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/GramSpectrum.lean": "3ebaa668a150966426514c28f4a13d2c350f96906cbe0ddcf68ec58858828720",
+    "CriticalEmbedding/NewBatch06/SpectralRatio.lean": "e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31",
+    "CriticalEmbedding/NewBatch06/GramEigenvaluePair.lean": "20b855252bbe29dc2cecc039cf89d43d819d5368998be332de4e66c6a314d01c",
+    "CriticalEmbedding/NewBatch06/SpectralRatioSmooth.lean": "157ce7b7b0c80cf1b3378f35a4604644a2452728f348118efda4d9082bcac38c",
+    "CriticalEmbedding/NewBatch06/TransversePlane.lean": "2340eba51631cc335b0b06f83e3e33eed298e1d3b382ff75e8c8db9e9c09a563",
+    "CriticalEmbedding/NewBatch06/TransversePlaneRestriction.lean": "497b217acb997bd30b5414c790837c806bf81dc6e782e5c69aac59e94c27d30b",
+    "CriticalEmbedding/NewBatch06/Inertia.lean": "a51c29a7b19eaa0317181f51fa9e9be4d26df0df8a9eb1282a25995679fbd2c1",
+    "CriticalEmbedding/NewBatch06/GramTransport.lean": "a78cb91d29b30d8ce3af81b185732e624e44515088793a6f6af8c43770e7ee09",
+    "CriticalEmbedding/NewBatch06/TransverseSpectralCurve.lean": "63cdc1a0b581126c947e455f76dedae9ba2d7f14c9fdd4a0e3cbcdaf31a66c69",
+    "CriticalEmbedding/NewBatch06/Checks.lean": "201c84ba5d112bc3b7e881fdb242d14990ce6da701f9f15e78f7c707d6a022c3"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.065,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T165227.698309Z-prepublication-grouped/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.Checks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 26.797,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T165227.698309Z-prepublication-grouped/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 6.521,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T165227.698309Z-prepublication-grouped/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/Checks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 3.725,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T165227.698309Z-prepublication-grouped/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 60,
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "First-batch helper targets only. Theorem 1 is not closed."
+}

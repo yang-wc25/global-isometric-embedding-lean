@@ -1,0 +1,43 @@
+# 新增 B06：当前认领与退回记录
+
+本窗是新增 #6，不续接、停止或接管原 #6。唯一写入范围为
+CriticalEmbedding/NewBatch06/。直属恰为原 reuse_bridge、proof、audit 三名
+gpt-6.2-astra ultra，无孙代理、额外窗口、定时任务或自动唤醒。
+
+## 已核对的协调基线
+
+初次已读 main a862fc21c96dc7041e485a5c4f620df6d0a19391 的树、
+COORDINATION.md、DEPENDENCY_GRAPH.md、REUSE.md、COORDINATOR_REVIEW.md
+及 Issue #1 原100条和第二页新增认领。该基线无 AGENTS.md、无 claims/；
+实际台账为 Issue #1。后续持续读新登记和main，已读原 #6 公开提交
+6625cb0f0b998ada37c46741b9f28c1e6d3fa75f。
+原数学版本60a95780c6dbbfca98a43b67b6837965cf17ff1d及
+TeX blob c823daa54a9eac94ac2c2fc5926082c84ab415ab保持一致。
+
+## 当前保留的互补节点
+
+- G1–G6：实际二列 Gram 谱、符号根、比例及导数、光滑性、加权与坐标运输。
+- T3–T6：消费同一已选a,c₀,c₁，证明真实Hermitian正定、整个二平面限制消失与谱比值横截。
+- I1：真实对称型rank≥9 ⇒ 某个符号有五维实际正子空间。
+- G1c/I2：已给定同一H,X,F的相位Gram等式，及共轭同一实际行来实现I1符号分支；不生产H或物理铅笔数据。
+
+精确接口和先后依赖见DAG.md。首包只含已复核G1–G6/T3–T6/I1；
+正在实现的新叶不得计为首包通过。
+
+## 主动排除或退回
+
+- 低秩锥二次检测归B01；原Stress.SphereEvaluation已实现切球双读数。
+- 原初L1–L4全部退回原#6 MaximalRankExtraction，无重复证明发布。
+- T1/T2选帧草稿在原HermitianCrossing出现后移出发布路径，只保留同一帧消费者。
+- 正Lagrangian补全/正Hessian图归原#6；本窗独立验算公式仅作参考移交。
+- B03紧误差Fredholm、B04 Hardy及全部其他组路径/认领保持原归属。
+
+Issue #1记录：7440977130原登记；7441001905、7441020276退回L；
+7441228044退回选帧/登记I1；7441385149细化G1c/I2并移交补全参考。
+
+## 验证与发布
+
+固定Lean4.35.0、Mathlib56a00585、globalEmbedding3f5c2a6，只复用工具链/缓存，
+不改共享配置。保留每次真实失败与成功编译记录，独立#print axioms只允许标准公理。
+根按届时最新main、expected_sha、force=false只发布本路径，逐文件全文读回再实编。
+主入口仍仅Target定义，辅助模块通过不能代表Theorem1完成；发布不是停止条件。

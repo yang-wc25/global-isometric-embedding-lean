@@ -1,0 +1,39 @@
+UTC: 20261205T160838.174434Z
+SOURCE: CriticalEmbedding/NewBatch06/Checks.lean
+SHA256: fca312cada9630f2c82845df278a914b364ef312e8494921470ca5527a249a97
+COMMAND: lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/Checks.olean CriticalEmbedding/NewBatch06/Checks.lean
+
+CriticalEmbedding/NewBatch06/Checks.lean:30:66: error: unsolved goals
+case «0».«0»
+⊢ I * (![-(I * 2), 0] ᵥ* !![1, I; 0, 1; 0, 0]ᴴ) 0 + (![0, I * 2] ᵥ* !![1, I; 0, 1; 0, 0]ᴴ) 0 = 4
+
+case «0».«1»
+⊢ (![0, 2 * I] ᵥ* !![1, I; 0, 1; 0, 0]ᴴ) 1 + I * (![-(2 * I), 0] ᵥ* !![1, I; 0, 1; 0, 0]ᴴ) 1 = 2 * I
+
+case «0».«2»
+⊢ (![0, 2 * I] ᵥ* !![1, I; 0, 1; 0, 0]ᴴ) 2 + I * (![-(2 * I), 0] ᵥ* !![1, I; 0, 1; 0, 0]ᴴ) 2 = 0
+
+case «1».«0»
+⊢ (![-(2 * I), 0] ᵥ* !![1, I; 0, 1; 0, 0]ᴴ) 0 = -(2 * I)
+
+case «1».«1»
+⊢ (![-(2 * I), 0] ᵥ* !![1, I; 0, 1; 0, 0]ᴴ) 1 = 0
+
+case «1».«2»
+⊢ (![-(2 * I), 0] ᵥ* !![1, I; 0, 1; 0, 0]ᴴ) 2 = 0
+CriticalEmbedding/NewBatch06/Checks.lean:46:2: error: unsolved goals
+case right
+⊢ I * (![-(I * 2), 0] ᵥ* !![1, I]ᴴ) 0 + (![0, I * 2] ᵥ* !![1, I]ᴴ) 0 = 4
+'CriticalEmbedding.NewBatch06.Checks.markedPair_nonzero_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.markedPair_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.markedPair_operator' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.degeneratePair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=24.744
+FINAL_SOURCE_SHA256: fca312cada9630f2c82845df278a914b364ef312e8494921470ca5527a249a97

@@ -1,0 +1,15 @@
+QUEUED_UTC: 20261205T161750.085989Z
+START_UTC: 2026-12-05T16:17:50.086880+00:00
+SOURCE: CriticalEmbedding/NewBatch06/TransversePlaneRestriction.lean
+SHA256: fbf3e1f18af9273ffeb8e92d142ae1df46655c7b1909f9130ed1f66fc5f2119e
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/TransversePlaneRestriction.olean CriticalEmbedding/NewBatch06/TransversePlaneRestriction.lean
+
+CriticalEmbedding/NewBatch06/TransversePlaneRestriction.lean:60:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PartialOrder ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.38
+FINAL_SOURCE_SHA256: fbf3e1f18af9273ffeb8e92d142ae1df46655c7b1909f9130ed1f66fc5f2119e

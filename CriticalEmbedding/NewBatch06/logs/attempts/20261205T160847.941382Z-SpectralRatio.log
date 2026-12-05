@@ -1,0 +1,43 @@
+UTC: 20261205T160847.941382Z
+SOURCE: CriticalEmbedding/NewBatch06/SpectralRatio.lean
+SHA256: 0846f16ba2a7ae4b14c468d5df0dbd2ad0c1383c7f16f945cc271afb19ed8b6c
+COMMAND: lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.olean CriticalEmbedding/NewBatch06/SpectralRatio.lean
+
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:61:2: error: linarith failed to find a contradiction
+case h1
+a d : ℝ
+hd : 0 ≤ d
+z : ℝ
+hs : spectralPlus a d + spectralMinus a d = 4 * a
+hp : spectralPlus a d * spectralMinus a d = -4 * d
+a✝ : z ^ 2 - 4 * a * z - 4 * d < (z - spectralPlus a d) * (z - spectralMinus a d)
+⊢ False
+failed
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:116:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 / √(spectralRatio ?m.30 d)
+in the target expression
+  (a + √(a ^ 2 + d)) / √d - 1 / ((a + √(a ^ 2 + d)) / √d) = 2 * a / √d
+
+a d : ℝ
+hd : 0 < d
+⊢ (a + √(a ^ 2 + d)) / √d - 1 / ((a + √(a ^ 2 + d)) / √d) = 2 * a / √d
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:133:43: error(lean.invalidField): Invalid field `sqrt`: The environment does not contain `HasFDerivAtFilter.sqrt`, so it is not possible to project the field `sqrt` from an expression
+  HasFDerivAtFilter.add (HasDerivAt.pow ha 2) hd
+of type
+  HasFDerivAtFilter (a ^ 2 + d)
+    (ContinuousLinearMap.toSpanSingleton ℝ (↑2 * a t ^ (2 - 1) * a') + ContinuousLinearMap.toSpanSingleton ℝ d')
+    (𝓝 t ×ˢ pure t)
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:130:38: error: unsolved goals
+a d : ℝ → ℝ
+a' d' t : ℝ
+ha : HasDerivAt a a' t
+hd : HasDerivAt d d' t
+ha0 : a t = 0
+hd0 : 0 < d t
+hsd0 : √(d t) ≠ 0
+harg : a t ^ 2 + d t ≠ 0
+⊢ HasDerivAt (fun s => spectralRatio (a s) (d s)) (2 * a' / √(d t)) t
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=7.623
+FINAL_SOURCE_SHA256: 0846f16ba2a7ae4b14c468d5df0dbd2ad0c1383c7f16f945cc271afb19ed8b6c

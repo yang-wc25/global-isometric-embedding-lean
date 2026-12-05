@@ -1,0 +1,70 @@
+UTC: 20261205T160758.785303Z
+SOURCE: CriticalEmbedding/NewBatch06/TransversePlane.lean
+SHA256: 054a521f29d88266a840a6bc6f74d956f9fafbb859d2fb98041489d50e879c7f
+COMMAND: lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/TransversePlane.olean CriticalEmbedding/NewBatch06/TransversePlane.lean
+
+CriticalEmbedding/NewBatch06/TransversePlane.lean:70:34: error: Type mismatch
+  Pi.single i ?m.153 2
+has type
+  ?m.148 2
+but is expected to have type
+  ℝ
+CriticalEmbedding/NewBatch06/TransversePlane.lean:127:39: error(lean.invalidField): Invalid field `self`: The environment does not contain `Function.self`, so it is not possible to project the field `self` from an expression
+  hj
+of type `∀ (x : X), (J x) x = 0`
+CriticalEmbedding/NewBatch06/TransversePlane.lean:127:39: error(lean.invalidField): Invalid field `self`: The environment does not contain `Function.self`, so it is not possible to project the field `self` from an expression
+  hj
+of type `∀ (x : X), (J x) x = 0`
+CriticalEmbedding/NewBatch06/TransversePlane.lean:127:39: error(lean.invalidField): Invalid field `self`: The environment does not contain `Function.self`, so it is not possible to project the field `self` from an expression
+  hj
+of type `∀ (x : X), (J x) x = 0`
+CriticalEmbedding/NewBatch06/TransversePlane.lean:127:39: error(lean.invalidField): Invalid field `self`: The environment does not contain `Function.self`, so it is not possible to project the field `self` from an expression
+  hj
+of type `∀ (x : X), (J x) x = 0`
+CriticalEmbedding/NewBatch06/TransversePlane.lean:125:51: error: unsolved goals
+case «0».«0»
+X : Type u_1
+inst✝¹ : AddCommGroup X
+inst✝ : Module ℝ X
+S J : LinearMap.BilinForm ℝ X
+hs : S.IsSymm
+hj : J.IsAlt
+a c : X
+⊢ { re := (S a) a, im := (J a) a } = ↑((S a) a)
+
+case «1».«0»
+X : Type u_1
+inst✝¹ : AddCommGroup X
+inst✝ : Module ℝ X
+S J : LinearMap.BilinForm ℝ X
+hs : S.IsSymm
+hj : J.IsAlt
+a c : X
+⊢ { re := (S c) a, im := (J c) a } = (starRingEnd ℂ) { re := (S c) a, im := (J a) c }
+
+case «1».«1»
+X : Type u_1
+inst✝¹ : AddCommGroup X
+inst✝ : Module ℝ X
+S J : LinearMap.BilinForm ℝ X
+hs : S.IsSymm
+hj : J.IsAlt
+a c : X
+⊢ { re := (S c) c, im := (J c) c } = ↑((S c) c)
+CriticalEmbedding/NewBatch06/TransversePlane.lean:127:56: error: This simp argument is unused:
+  hj.neg_eq a c
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [restrictedHermitianBlock, hj.self, hs.eq a c]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch06/TransversePlane.lean:134:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  StarOrderedRing ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch06/TransversePlane.lean:136:12: error(lean.unknownIdentifier): Unknown constant `Complex.ofReal_pos`
+CriticalEmbedding/NewBatch06/TransversePlane.lean:137:12: error(lean.unknownIdentifier): Unknown constant `Complex.ofReal_pos`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=264.985
+FINAL_SOURCE_SHA256: db6821c7cfeb5ab513705430741a0fa67c0ee9a7f37b0f59fc2d8a3c2f6d580c

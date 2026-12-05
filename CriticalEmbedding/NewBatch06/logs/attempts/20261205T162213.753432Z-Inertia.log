@@ -1,0 +1,19 @@
+QUEUED_UTC: 20261205T162213.753432Z
+START_UTC: 2026-12-05T16:24:56.720571+00:00
+SOURCE: CriticalEmbedding/NewBatch06/Inertia.lean
+SHA256: c254696aae8bf4fbea04b8d8bcb005d7434979388cd29fc0b87df2ac4dc151bc
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/Inertia.olean CriticalEmbedding/NewBatch06/Inertia.lean
+
+CriticalEmbedding/NewBatch06/Inertia.lean:21:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Invertible 2
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch06/Inertia.lean:22:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Invertible 2
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.658
+FINAL_SOURCE_SHA256: c254696aae8bf4fbea04b8d8bcb005d7434979388cd29fc0b87df2ac4dc151bc

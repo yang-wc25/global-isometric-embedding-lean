@@ -1,0 +1,12 @@
+UTC: 20261205T160732.975188Z
+SOURCE: CriticalEmbedding/NewBatch06/Checks.lean
+SHA256: b3e6509d63f437a1759cf646ea2214887403ff19897ab8158ead74707d89d8f5
+COMMAND: lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/Checks.olean CriticalEmbedding/NewBatch06/Checks.lean
+
+'CriticalEmbedding.NewBatch06.Checks.markedPair_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.markedPair_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.Checks.degeneratePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=12.608
+FINAL_SOURCE_SHA256: b3e6509d63f437a1759cf646ea2214887403ff19897ab8158ead74707d89d8f5

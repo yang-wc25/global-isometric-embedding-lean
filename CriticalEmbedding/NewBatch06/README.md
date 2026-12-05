@@ -1,0 +1,71 @@
+# New batch 06: actual two-column spectrum and transverse-plane helpers
+
+This directory supplies independently proved finite-dimensional and calculus
+interfaces for the fixed manuscript's signed-pencil argument. It does not
+contain a proof of the global isometric embedding theorem. In particular,
+the shared root entry still only defines its target proposition.
+
+## First verified source group
+
+| Source | Result |
+|---|---|
+| GramSpectrum | Actual Hermitian UJUᴴ, rectangular nonzero spectrum, characteristic polynomial with ambient zero modes |
+| SpectralRatio | Explicit signed roots, ratio identity, derivative at a crossing with varying determinant |
+| GramEigenvaluePair | Identification with the same operator's actual signed spectral values; no prescribed branch formula hypothesis |
+| SpectralRatioSmooth | Cⁿ regularity on positive determinant and persistence of positive ratio derivative |
+| TransversePlane | Actual S+iJ Hermitian block, determinant, complex positive definiteness from same-frame readings |
+| TransversePlaneRestriction | Independent pair and zero bilinear restrictions on its entire real span |
+| TransverseSpectralCurve | One interval retaining the actual plane tests and positive derivative of R itself |
+| Inertia | Rank≥2k+1 implies a (k+1)-dimensional positive subspace for one sign; rank≥9 specialization |
+| GramTransport | Actual CFC square-root Gram and coordinate pullback invariance of signed spectrum and ratio |
+| Checks | Independent nonzero/degenerate/varying-determinant examples; all public signatures and theorem axioms |
+
+These ten sources contain 15 definitions and 60 proved theorems, including
+seven independent concrete checks. No source in this group contains a
+proof placeholder or custom axiom. Every source hash has a successful strict
+Lean check. The final independent audit printed all 75 public signatures
+and all 60 theorem axiom lists; its union is exactly `propext`,
+`Classical.choice`, `Quot.sound`. See `AUDIT.md` and the original logs it links.
+
+The explicit Lake target, the actual default Lake build, and a fresh strict
+axiom check all completed with exit 0. The explicit target reported 2827 jobs
+and the default target 2608 jobs. Their exact commands, durations, immutable
+source hashes and full outputs are recorded in `VERIFICATION.md` and the
+linked prepublication logs. Pending later consumers are not counted here.
+
+## Reproduce the checks
+
+With the repository's pinned toolchain and dependencies available:
+
+```sh
+python CriticalEmbedding/NewBatch06/verify_first_batch.py
+```
+
+The script runs the explicit `CriticalEmbedding.NewBatch06.Checks` target,
+then the actual default `lake build`, then a fresh strict Lean invocation
+printing every theorem's axioms. It records exact commands, exit statuses,
+all ten source hashes before and after, and the permitted axiom union.
+`--toolchain-bin` may select an already installed matching Lean 4.35.0 binary
+directory. No package or root Lake configuration is changed.
+
+For direct manual checking:
+
+```sh
+lake build CriticalEmbedding.NewBatch06.Checks
+lake build
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/NewBatch06/Checks.lean
+```
+
+## Ownership and integration
+
+`DAG.md` fixes the small dependency graph, `CLAIM.md` records scope changes,
+and `REUSE.md` records direct APIs and the wider reuse inventory. The original
+team's frame selection is reused; the withdrawn duplicate selection is not
+published. Positive Lagrangian completion, positive Gaussian/Hessian
+production, actual ordinary Schur opening and the physical angular curve
+remain with original window 6. The universal real-pencil obstruction and
+the unrestricted embedding theorem are still separate open obligations.
+
+Next-batch files and plans, when present, are not included in the first-group
+counts above. `NEXT.md` gives their precise consumer interfaces and boundaries.
+Their success must be supported by their own actual build and axiom records.

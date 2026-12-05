@@ -1,0 +1,87 @@
+QUEUED_UTC: 20261205T161616.377484Z
+START_UTC: 2026-12-05T16:16:16.755656+00:00
+SOURCE: CriticalEmbedding/NewBatch06/SpectralRatio.lean
+SHA256: fb560941da4ff87cadfad583a57afe09544bf2706c9f6cee7d779834c1af34fb
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.olean CriticalEmbedding/NewBatch06/SpectralRatio.lean
+
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:148:4: error: linarith failed to find a contradiction
+case e'_9.h1
+a d : ℝ → ℝ
+a' d' t : ℝ
+ha : HasDerivAt a a' t
+hd : HasDerivAt d d' t
+ha0 : a t = 0
+hd0 : 0 < d t
+hsd0 : √(d t) ≠ 0
+harg : a t ^ 2 + d t ≠ 0
+hsum : HasDerivAt (a ^ 2 + d) (↑2 * a t ^ (2 - 1) * a' + d') t
+hnum : HasDerivAt (a + fun y => √((a ^ 2 + d) y)) (a' + (↑2 * a t ^ (2 - 1) * a' + d') / (2 * √((a ^ 2 + d) t))) t
+hden : HasDerivAt (fun y => √(d y)) (d' / (2 * √(d t))) t
+hq :
+  HasDerivAt (((a + fun y => √((a ^ 2 + d) y)) / fun y => √(d y)) ^ 2)
+    (↑2 * ((a + fun y => √((a ^ 2 + d) y)) / fun y => √(d y)) t ^ (2 - 1) *
+      (((a' + (↑2 * a t ^ (2 - 1) * a' + d') / (2 * √((a ^ 2 + d) t))) * √(d t) -
+          (a + fun y => √((a ^ 2 + d) y)) t * (d' / (2 * √(d t)))) /
+        √(d t) ^ 2))
+    t
+hs : √(d t) ^ 2 = d t
+a✝ :
+  2 ^ 2 * a' * √(d t) ^ 2 <
+    ↑2 * ((a + fun y => √((a ^ 2 + d) y)) / fun y => √(d y)) t ^ (2 - 1) *
+      (√(d t) ^ 2 * (2 * a' + (a' * ↑2 * 0 ^ (2 - 1) + d') / √((a ^ 2 + d) t)) - d' * (a + fun y => √((a ^ 2 + d) y)) t)
+⊢ False
+failed
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:145:20: error: This simp argument is unused:
+  zero_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha0, zero_add, pow_one, mul_zero, zero_mul, zero_div, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:145:30: error: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha0, zero_pow, pow_one, mul_zero, zero_mul, zero_div, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:145:40: error: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha0, zero_pow, zero_add, mul_zero, zero_mul, zero_div, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:145:49: error: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha0, zero_pow, zero_add, pow_one, zero_mul, zero_div, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:145:59: error: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha0, zero_pow, zero_add, pow_one, mul_zero, zero_div, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:145:69: error: This simp argument is unused:
+  zero_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha0, zero_pow, zero_add, pow_one, mul_zero, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch06/SpectralRatio.lean:145:79: error: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha0, zero_pow, zero_add, pow_one, mul_zero, zero_mul, zero_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.943
+FINAL_SOURCE_SHA256: fb560941da4ff87cadfad583a57afe09544bf2706c9f6cee7d779834c1af34fb

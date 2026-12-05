@@ -1,0 +1,14 @@
+START_UTC: 2026-12-05T16:21:52.799296+00:00
+COMMAND: lake exe cache get Mathlib.LinearAlgebra.QuadraticForm.Signature
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 5 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+
+Downloaded: 1 file(s) [attempted 1/5 = 20%, 9 KB/s][K
+Downloaded: 3 file(s) [attempted 3/5 = 60%, 7 KB/s][K
+Downloaded: 5 file(s) [attempted 5/5 = 100%, 7 KB/s][K
+Still decompressing downloaded files...
+Decompressed 5 file(s)
+Already decompressed 1883 file(s)
+
+EXIT_STATUS=0
