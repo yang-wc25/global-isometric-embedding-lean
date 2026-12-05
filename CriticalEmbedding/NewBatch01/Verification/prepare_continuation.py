@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare only the verified continuation sources and their exact evidence.
+"""Prepare one fixed verified B01 source scope and its exact evidence.
 
 This validates completed gates, but neither writes a Git ref nor certifies the
 prescribed-metric embedding theorem. Future ActualHosts work is excluded.
@@ -24,22 +24,25 @@ def main() -> None:
     parser.add_argument('--baseline-tree', required=True,
                         help='JSON list of already-read remote blob entries')
     parser.add_argument('--output-dir', required=True)
+    parser.add_argument('--scope', choices=['Continuation', 'ActualHosts'], default='Continuation')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
     packet = root / 'CriticalEmbedding/NewBatch01'
-    exports = json.loads((packet / 'Continuation/Exports.json').read_text())
+    exports = json.loads((packet / args.scope / 'Exports.json').read_text())
     production = exports['production_files']
-    assert len(production) == 14
+    source_count, declaration_count = {'Continuation': (14, 70), 'ActualHosts': (7, 12)}[args.scope]
+    gate_label = 'continuation' if args.scope == 'Continuation' else 'actual-hosts'
+    assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
-    assert len(names) == len(set(names)) == 70
+    assert len(names) == len(set(names)) == declaration_count
     for entry in production + exports['entrypoints']:
         data = (root / entry['path']).read_bytes()
         assert digest(data) == {k: entry[k] for k in ['sha256', 'git_blob']}, entry['path']
         assert len(data) == entry['bytes']
         assert not re.search(r'\b(sorry|admit)\b|^\s*(?:(?:private|public|protected)\s+)?axiom\s+',
                              data.decode(), re.M), entry['path']
-    checks = (packet / 'Continuation/Checks.lean').read_text()
+    checks = (packet / args.scope / 'Checks.lean').read_text()
     assert re.findall(r'^namespace (.+)$', checks, re.M) == ['CriticalEmbedding.NewBatch01']
     for pattern in [r'^#check @([\w.]+)', r'^#print axioms ([\w.]+)']:
         queries = [name if name.startswith('CriticalEmbedding.')
@@ -47,9 +50,9 @@ def main() -> None:
                    for name in re.findall(pattern, checks, re.M)]
         assert Counter(queries) == Counter(names)
 
-    gate_path = packet / 'Logs/lake-continuation-01/receipt.json'
+    gate_path = packet / 'Logs' / ('lake-' + gate_label + '-01') / 'receipt.json'
     gates = json.loads(gate_path.read_text())
-    assert [x['name'] for x in gates['entries']] == ['continuation', 'default', 'canonical-axioms']
+    assert [x['name'] for x in gates['entries']] == [gate_label, 'default', 'canonical-axioms']
     assert gates['source_unchanged'] and gates['source_before'] == gates['source_after']
     for path, expected in gates['source_after'].items():
         assert digest((root / path).read_bytes()) == expected, path
@@ -58,7 +61,7 @@ def main() -> None:
         assert entry['exit_code'] == 0
         data = (root / entry['log']).read_bytes()
         assert digest(data)['sha256'] == entry['log_sha256']
-        if entry['name'] in {'continuation', 'canonical-axioms'}:
+        if entry['name'] in {gate_label, 'canonical-axioms'}:
             # Lake may also replay queries from original upstream modules.
             # Compare exact requested names and multiplicities, not total lines.
             matches = [(name, axioms) for name, axioms in re.findall(
@@ -75,11 +78,17 @@ def main() -> None:
         'Logs/publication-910747cf.json', 'Logs/actual-pencils-object-intake.json',
         'Logs/physical-dependency-object-intake.json', 'Logs/local-predicate-object-intake.json',
     ]}
-    for path in (packet / 'Continuation').rglob('*'):
+    if args.scope == 'ActualHosts':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-2a5ffede.json',
+        ]}
+    for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log'}:
             selected.add(path)
     for child in (packet / 'Logs').iterdir():
-        if child.name.startswith('continuation-') or child.name == 'lake-continuation-01':
+        if ((args.scope == 'Continuation' and child.name.startswith('continuation-')) or
+                child.name == 'lake-' + gate_label + '-01'):
             if child.is_file():
                 selected.add(child)
             else:
@@ -91,7 +100,9 @@ def main() -> None:
     for path in sorted(selected):
         relative = str(path.relative_to(root))
         assert relative.startswith('CriticalEmbedding/NewBatch01/')
-        assert '/ActualHosts/' not in relative
+        assert '/HostRefinements/' not in relative
+        if args.scope == 'Continuation':
+            assert '/ActualHosts/' not in relative
         data = path.read_bytes()
         hashes = digest(data)
         if baseline.get(relative) == hashes['git_blob']:
@@ -105,11 +116,13 @@ def main() -> None:
     (result / 'manifest.json').write_text(json.dumps([
         {key: value for key, value in entry.items() if key != 'content'} for entry in files
     ], indent=2) + '\n')
-    review = {'production_sources': 14, 'exact_public_declarations': 70,
+    review = {'scope': args.scope, 'production_sources': source_count,
+              'exact_public_declarations': declaration_count,
               'gates': [{key: entry[key] for key in ['name', 'exit_code', 'seconds', 'log_sha256']}
                         for entry in gates['entries']],
               'changed_files': len(files), 'bytes': sum(entry['bytes'] for entry in files),
-              'actual_hosts_excluded': True, 'main_theorem_proved': False}
+              'actual_hosts_excluded': args.scope == 'Continuation',
+              'host_refinements_excluded': True, 'main_theorem_proved': False}
     (result / 'preparation-review.json').write_text(json.dumps(review, indent=2) + '\n')
     print(json.dumps(review))
 

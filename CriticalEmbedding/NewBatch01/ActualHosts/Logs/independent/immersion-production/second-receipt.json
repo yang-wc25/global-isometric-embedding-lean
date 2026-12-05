@@ -1,0 +1,36 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean",
+    "sha256": "108b918e5cc75f59698847f90ef8777f38613e8b4746965e4948014357bd9f72",
+    "git_blob": "8ac532430b03c9e9211b50141476e040eb53818c",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/immersion-oleans/CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.olean",
+      "CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean"
+    ],
+    "start_utc": "2026-12-05T18:18:49.805629+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "second-OrdinaryImmersion.log",
+    "source_unchanged": true
+  },
+  {
+    "source": "/workspace/scratch/bba1b095a077/reuse_notes/AuditImmersion.lean",
+    "sha256": "b33e0c6ca55c2b30340d4c4949e0ad2a4967cc5b5d7f824d2909f63e734ede22",
+    "git_blob": "6514401c51fc869cca3e1d8511b41ff64cc11da1",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditImmersion.lean"
+    ],
+    "start_utc": "2026-12-05T18:18:52.914087+00:00",
+    "exit": 0,
+    "log_sha256": "73168fc557255f746c5f2b97f7ac21a5f9839c51146ceeb7b9097a13ac5bf114",
+    "log": "second-AuditImmersion.log",
+    "source_unchanged": true
+  }
+]

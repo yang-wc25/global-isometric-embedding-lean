@@ -1,0 +1,142 @@
+{
+  "entries": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-and-projective/Audit.lean",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-unit-menu-nskdn5cw/Audit.lean",
+      "sha256": "0996ee3ff2aadc3edd8ddf79ef3c466754239067bb7842dec0c5612f9709c1b0",
+      "bytes": 595
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-and-projective/Audit.log",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-unit-menu-nskdn5cw/Audit.log",
+      "sha256": "166fbf3ed7692ad0c6752a23ba3f5a66a7401d3b042aadd17ff042bee595da65",
+      "bytes": 6660
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-and-projective/ParametricWitness.log",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-unit-menu-nskdn5cw/ParametricWitness.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-and-projective/UnitJetMenu.log",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-unit-menu-nskdn5cw/UnitJetMenu.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-and-projective/receipt.json",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-unit-menu-nskdn5cw/receipt.json",
+      "sha256": "d307a24fbb5bee359c4f5dd47e357963346601a68c017b0f6cc5912e1831d783",
+      "bytes": 30495
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-and-sublevels/Audit.lean",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-family-duz0bl27/Audit.lean",
+      "sha256": "5098973f0f143e91b82f6372239e5d7bc37e35048bd24441c15f600a3bcf46ce",
+      "bytes": 1041
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-and-sublevels/Audit.log",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-family-duz0bl27/Audit.log",
+      "sha256": "eebccfdbe9692f6027dfdb16bd5ea7592cd3b9476cd01635a0cf5e6ea5d4f463",
+      "bytes": 10362
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-and-sublevels/OrdinaryImmersion.log",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-family-duz0bl27/OrdinaryImmersion.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-and-sublevels/QuadraticFamilySublevel.log",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-family-duz0bl27/QuadraticFamilySublevel.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-and-sublevels/QuadraticSublevel.log",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-family-duz0bl27/QuadraticSublevel.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-and-sublevels/receipt.json",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-family-duz0bl27/receipt.json",
+      "sha256": "c7b351c949e703533649aad3201f3b3d2602fbe22a38f13b42b061821c20666e",
+      "bytes": 4408
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-production/first-ParametricWitness.log",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/unit-menu-logs/first-ParametricWitness.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-production/first-UnitJetMenu.log",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/unit-menu-logs/first-UnitJetMenu.log",
+      "sha256": "8a69c4459ed83b500dba65961ecf45c2141498ab1c6b6cdf4df829fe7cb6044f",
+      "bytes": 946
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-production/first-receipt.json",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/unit-menu-logs/first-receipt.json",
+      "sha256": "46d6ba0c5e7d013884e5cf51f83dcc8fcb914625cce68a3448f87901a8589d31",
+      "bytes": 1709
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-production/second-AuditUnitMenu.log",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/unit-menu-logs/second-AuditUnitMenu.log",
+      "sha256": "7afb51dd8422d97293766e9d8b98b8a4eedae146673b415cb7aa3338ea6b71bb",
+      "bytes": 1156
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-production/second-UnitJetMenu.log",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/unit-menu-logs/second-UnitJetMenu.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/unit-production/second-receipt.json",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/unit-menu-logs/second-receipt.json",
+      "sha256": "f36bdc25ecc8cf50dbc43414a386536b8aa5971d8fa08926d5a8c016a0edc019",
+      "bytes": 1465
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-production/first-OrdinaryImmersion.log",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/immersion-logs/first-OrdinaryImmersion.log",
+      "sha256": "b94d35154694b64cac3be630e98f1b3149ebfa6a15491eebb1b13d4bd2e5b398",
+      "bytes": 3202
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-production/first-receipt.json",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/immersion-logs/first-receipt.json",
+      "sha256": "e8177f55a0c954f98bec72add8990945428ba6e2510a700ff2e63e983d9a4b89",
+      "bytes": 862
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-production/second-AuditImmersion.log",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/immersion-logs/second-AuditImmersion.log",
+      "sha256": "73168fc557255f746c5f2b97f7ac21a5f9839c51146ceeb7b9097a13ac5bf114",
+      "bytes": 2544
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-production/second-OrdinaryImmersion.log",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/immersion-logs/second-OrdinaryImmersion.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/immersion-production/second-receipt.json",
+      "original_path": "/workspace/scratch/bba1b095a077/reuse_notes/immersion-logs/second-receipt.json",
+      "sha256": "ec0f4a0480e6603718bef5e1d76f1538e9f1ac02e826993c21c81a62e3aa7e9d",
+      "bytes": 1492
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/Logs/independent/actual-hosts-query-inventory.json",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/actual-hosts-query-inventory.json",
+      "sha256": "92a866141d1101d28f93a447c151f50027cfa2adfdd5ba40651e3cf94040d189",
+      "bytes": 1760
+    }
+  ]
+}

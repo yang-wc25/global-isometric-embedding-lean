@@ -1,0 +1,20 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean",
+    "sha256": "d8bba4ae6356b90a37ec0fca15e0ab3422dfabe85521e4d58c6a4410d1e99682",
+    "git_blob": "c7ac1ea0fb5fc3528e321cddff1c24c3d59cf312",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/immersion-oleans/CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.olean",
+      "CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean"
+    ],
+    "start_utc": "2026-12-05T18:12:32.142579+00:00",
+    "exit": 1,
+    "log_sha256": "b94d35154694b64cac3be630e98f1b3149ebfa6a15491eebb1b13d4bd2e5b398",
+    "log": "first-OrdinaryImmersion.log",
+    "source_unchanged": true
+  }
+]

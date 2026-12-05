@@ -1,0 +1,35 @@
+{
+  "QuadraticSublevel": {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ActualHosts/QuadraticSublevel.lean",
+    "source_sha256": "d0b8d7d6a7bddc515373f5c9c04e13fe5f304fa14c6dcc379d513be2f600bc35",
+    "olean": "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/ActualHosts/QuadraticSublevel.olean",
+    "olean_sha256": "040eebf6fcc7784b232d6b91cfc6a85d1dbe29007c9b50e932fc92091fb1a23b",
+    "raw_log": "quadratic-sublevel-02.log",
+    "raw_log_sha256": "11701e2755aa18cf07ae0b349605f0b235f69747c6d39714b2e0058b4dd5c499"
+  },
+  "PencilSublevel": {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ActualHosts/PencilSublevel.lean",
+    "source_sha256": "4c81b36c893228db403b1dcf68e487b2b000ef252a0ef1e2d4303220f0540659",
+    "olean": "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/ActualHosts/PencilSublevel.olean",
+    "olean_sha256": "1de56a77e5a9a20656cea94a75854d64d0a249062afbf5f195a07d322ff90b00",
+    "raw_log": "pencil-sublevel-02.log",
+    "raw_log_sha256": "0696b8de2a09da3ac58324f969dafad6a4d53a96842b54a99ba9cbd2317e5aa3"
+  },
+  "QuadraticFamilySublevel": {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ActualHosts/QuadraticFamilySublevel.lean",
+    "source_sha256": "dee66dff236818842ed704c86997e8974f87d7df243cff9205b167a4d93216ad",
+    "olean": "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/ActualHosts/QuadraticFamilySublevel.olean",
+    "olean_sha256": "c3c3c7448cc8fb82b5fa26cb042bbcc5a73b385e020fa1206f7fcd7de77e0f02",
+    "raw_log": "quadratic-family-sublevel-02.log",
+    "raw_log_sha256": "ec322d2661355dffe774edbe699320cfe2d89d31c1a5bc7e5044b58b36792ad5"
+  },
+  "declarations": [
+    "CriticalEmbedding.NewBatch01.all_unit_quadratics_sublevel_bound",
+    "CriticalEmbedding.NewBatch01.all_unit_affine_host_sublevel_bound",
+    "CriticalEmbedding.NewBatch01.exists_square_pencil_host_sublevel_bound",
+    "CriticalEmbedding.NewBatch01.all_unit_quadratics_family_sublevel_bound",
+    "CriticalEmbedding.NewBatch01.all_unit_affine_host_family_sublevel_bound"
+  ],
+  "query_sha256": "a8dbcec17fdd303b55055d6ae25ff6d2ad8c651b2909ed657c66ff40b4ba1cf1",
+  "query_output_sha256": "1b29bcadf1e5d66b060119bdc0735bddcccade356d789777d98a9acdc3f49790"
+}

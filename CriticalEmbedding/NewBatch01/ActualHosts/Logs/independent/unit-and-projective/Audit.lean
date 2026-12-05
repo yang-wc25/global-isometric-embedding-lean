@@ -1,0 +1,12 @@
+import CriticalEmbedding.NewBatch01.ActualHosts.UnitJetMenu
+import CriticalEmbedding.NewBatch01.ActualHosts.Projective
+import CriticalEmbedding.NewBatch01.ActualHosts.MixedStress
+open CriticalEmbedding.NewBatch01
+#check @ordinary_pivot_model_nontrivial
+#print axioms ordinary_pivot_model_nontrivial
+#check @all_unit_affine_host_ray_menu
+#print axioms all_unit_affine_host_ray_menu
+#check @exists_homogeneous_pencil_host_jet_floor
+#print axioms exists_homogeneous_pencil_host_jet_floor
+#check @exists_physical_mixed_stress_host_jet_floor
+#print axioms exists_physical_mixed_stress_host_jet_floor

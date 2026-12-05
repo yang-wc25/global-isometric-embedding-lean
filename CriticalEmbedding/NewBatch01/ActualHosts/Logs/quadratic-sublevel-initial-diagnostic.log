@@ -1,0 +1,16 @@
+sha256 22d9a228023c6dd448a1ff42625a8a0fa7e69e213d7dc62efde5c488478310fb command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/ActualHosts/QuadraticSublevel.olean", "CriticalEmbedding/NewBatch01/ActualHosts/QuadraticSublevel.lean"] cwd /workspace/scratch/bba1b095a077/repo
+start_utc 2026-12-05T18:14:49.817616+00:00
+CriticalEmbedding/NewBatch01/ActualHosts/QuadraticSublevel.lean:60:4: error: Type mismatch: After simplification, term
+  hne Q hQ x hx
+ has type
+  Not ((fun y => Q (σ y)) =ᶠ[𝓝 x] 0)
+but is expected to have type
+  Not (∀ᶠ (y : Z) in 𝓝 x, Q (σ y) = 0)
+CriticalEmbedding/NewBatch01/ActualHosts/QuadraticSublevel.lean:68:2: error: Type mismatch: After simplification, term
+  hbound (quadraticCoefficientFunctional Q) hmem t ht hsmall
+ has type
+  μ {x | x ∈ K ∧ |(quadraticCoefficientFunctional Q) fun ij => σ x ij.1 * σ x ij.2| ≤ t} ≤
+    ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+but is expected to have type
+  μ {x | x ∈ K ∧ |Q (σ x)| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+end_utc 2026-12-05T18:14:53.405749+00:00 elapsed_seconds 3.588 exit 1

@@ -1,0 +1,1272 @@
+{
+  "commit": "2a5ffede6cbd84f8ec5c9e2e9f3b40401895845a",
+  "parent": "503412ca3a8185d22246ae2d2cffee9ab0a7abe5",
+  "tree": "d3b15212750c43247675aca0e0e16bd9d95fd153",
+  "expected_sha": "503412ca3a8185d22246ae2d2cffee9ab0a7abe5",
+  "force": false,
+  "update_success": true,
+  "completed_utc": "2026-12-05 18:21:12 UTC",
+  "owned_prefix": "CriticalEmbedding/NewBatch01/",
+  "files": 137,
+  "full_content_readback_files": 137,
+  "all_git_blobs_equal": true,
+  "compare_exactly_matches_allowlist": true,
+  "production_sources": 14,
+  "public_declarations": 70,
+  "actual_hosts_excluded": true,
+  "gates": {
+    "explicit_lake": {
+      "exit_code": 0,
+      "jobs": 2684
+    },
+    "default_lake": {
+      "exit_code": 0,
+      "jobs": 2608
+    },
+    "fresh_strict_queries": {
+      "exit_code": 0,
+      "count": 70,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "main_theorem_proved": false,
+  "readback": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "sha": "19fba625c325772944fa9dd22718e76d115965d5",
+      "expected_sha": "19fba625c325772944fa9dd22718e76d115965d5",
+      "content_equal": true,
+      "expected_bytes": 4768,
+      "received_characters": 4766,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/main-sync/85d84da3-receipt.json",
+      "sha": "6f5027d913693bba8ef41f8a33c105ee3ee9914f",
+      "expected_sha": "6f5027d913693bba8ef41f8a33c105ee3ee9914f",
+      "content_equal": true,
+      "expected_bytes": 217553,
+      "received_characters": 217553,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "sha": "edd459447c929ee7705a989e9a94140533057258",
+      "expected_sha": "edd459447c929ee7705a989e9a94140533057258",
+      "content_equal": true,
+      "expected_bytes": 3502,
+      "received_characters": 3502,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/All.lean",
+      "sha": "59a61d48b2df80762245d6dd9e926a6247ceb2d9",
+      "expected_sha": "59a61d48b2df80762245d6dd9e926a6247ceb2d9",
+      "content_equal": true,
+      "expected_bytes": 406,
+      "received_characters": 406,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Audit.md",
+      "sha": "9aa8910cb3f11ea4c10fab693cdd3d3b86e1e416",
+      "expected_sha": "9aa8910cb3f11ea4c10fab693cdd3d3b86e1e416",
+      "content_equal": true,
+      "expected_bytes": 15058,
+      "received_characters": 15000,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/BUILD.md",
+      "sha": "453bf5f92b42d29bafaab6da5f1bbb581f5b69e4",
+      "expected_sha": "453bf5f92b42d29bafaab6da5f1bbb581f5b69e4",
+      "content_equal": true,
+      "expected_bytes": 7613,
+      "received_characters": 7610,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Checks.lean",
+      "sha": "444531aecceb3a7b6bda0d6a2203013647cab553",
+      "expected_sha": "444531aecceb3a7b6bda0d6a2203013647cab553",
+      "content_equal": true,
+      "expected_bytes": 6836,
+      "received_characters": 6836,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/CompactHostJetGuard.lean",
+      "sha": "0c3eadaebc5690ff0386a724c5fd628f91b10325",
+      "expected_sha": "0c3eadaebc5690ff0386a724c5fd628f91b10325",
+      "content_equal": true,
+      "expected_bytes": 2071,
+      "received_characters": 1943,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/DAG.md",
+      "sha": "d22e98bae57d8e58f4a8c463f473c4f20ea585f1",
+      "expected_sha": "d22e98bae57d8e58f4a8c463f473c4f20ea585f1",
+      "content_equal": true,
+      "expected_bytes": 5657,
+      "received_characters": 5653,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Exports.json",
+      "sha": "f669c3f5fc881b2aecdf720485a3ac54efc77c3d",
+      "expected_sha": "f669c3f5fc881b2aecdf720485a3ac54efc77c3d",
+      "content_equal": true,
+      "expected_bytes": 7963,
+      "received_characters": 7963,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.lean",
+      "sha": "c826b3253a0cdefd1813fb5cc9dc0b4eef6d2d8c",
+      "expected_sha": "c826b3253a0cdefd1813fb5cc9dc0b4eef6d2d8c",
+      "content_equal": true,
+      "expected_bytes": 3623,
+      "received_characters": 3518,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC1-original-Upgrade.log",
+      "sha": "0249061b5e6ea733d292ff3991d387105b1e26f6",
+      "expected_sha": "0249061b5e6ea733d292ff3991d387105b1e26f6",
+      "content_equal": true,
+      "expected_bytes": 6220,
+      "received_characters": 6122,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC1-strict.log",
+      "sha": "d0232f4237dad51076b6c600102a2b0c23787b3c",
+      "expected_sha": "d0232f4237dad51076b6c600102a2b0c23787b3c",
+      "content_equal": true,
+      "expected_bytes": 361,
+      "received_characters": 361,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC123-14-axioms.log",
+      "sha": "0c3590e93761e5e36318fcd2a044e86c6e757fe2",
+      "expected_sha": "0c3590e93761e5e36318fcd2a044e86c6e757fe2",
+      "content_equal": true,
+      "expected_bytes": 13168,
+      "received_characters": 12265,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC123-closure.json",
+      "sha": "348a26350f26bbd5e6fbf24e42b74dc922d05610",
+      "expected_sha": "348a26350f26bbd5e6fbf24e42b74dc922d05610",
+      "content_equal": true,
+      "expected_bytes": 37016,
+      "received_characters": 37016,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC2-strict.log",
+      "sha": "5192cf606c7cb38541a37303a88ffaca4e49bb66",
+      "expected_sha": "5192cf606c7cb38541a37303a88ffaca4e49bb66",
+      "content_equal": true,
+      "expected_bytes": 467,
+      "received_characters": 467,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC3-original-ContractionCovectorFamily.log",
+      "sha": "b8d9799b59e052633ed590fda10024b33dddb871",
+      "expected_sha": "b8d9799b59e052633ed590fda10024b33dddb871",
+      "content_equal": true,
+      "expected_bytes": 542,
+      "received_characters": 542,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC3-original-PhysicalReading.log",
+      "sha": "b6e4a4109710f720e48353a0d96f78c62e59dd55",
+      "expected_sha": "b6e4a4109710f720e48353a0d96f78c62e59dd55",
+      "content_equal": true,
+      "expected_bytes": 1435,
+      "received_characters": 1427,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC3-original-ProjectionGeometry.log",
+      "sha": "0d165b4a359ded17f1d6cf146da401dec94e3870",
+      "expected_sha": "0d165b4a359ded17f1d6cf146da401dec94e3870",
+      "content_equal": true,
+      "expected_bytes": 511,
+      "received_characters": 511,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC3-original-imports.log",
+      "sha": "e5538b85da368171fb6ac65678186a870ddd46d5",
+      "expected_sha": "e5538b85da368171fb6ac65678186a870ddd46d5",
+      "content_equal": true,
+      "expected_bytes": 6434,
+      "received_characters": 6394,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC3-original-tail.log",
+      "sha": "ada4cec40c9a36ddd3150ee596c9e56fc36d6b95",
+      "expected_sha": "ada4cec40c9a36ddd3150ee596c9e56fc36d6b95",
+      "content_equal": true,
+      "expected_bytes": 287,
+      "received_characters": 287,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC3-pinned-cache.log",
+      "sha": "be1d44973a80ec6239464bb56181f401fb0ee8fb",
+      "expected_sha": "be1d44973a80ec6239464bb56181f401fb0ee8fb",
+      "content_equal": true,
+      "expected_bytes": 2860,
+      "received_characters": 2860,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/Logs/proof-PC3-strict.log",
+      "sha": "38695c6b20245e0d782b1a1b2a38ea35e3a65236",
+      "expected_sha": "38695c6b20245e0d782b1a1b2a38ea35e3a65236",
+      "content_equal": true,
+      "expected_bytes": 531,
+      "received_characters": 531,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.lean",
+      "sha": "e9750fd5364b6958c90cf0057782c9346e630d21",
+      "expected_sha": "e9750fd5364b6958c90cf0057782c9346e630d21",
+      "content_equal": true,
+      "expected_bytes": 2545,
+      "received_characters": 2470,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostJetProduction.lean",
+      "sha": "b310cdf20fc908345ef75c8fba0f102677cf1cef",
+      "expected_sha": "b310cdf20fc908345ef75c8fba0f102677cf1cef",
+      "content_equal": true,
+      "expected_bytes": 2928,
+      "received_characters": 2775,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostProduction.lean",
+      "sha": "096e449adae1cbe4dddf6d78b4c40087c94bda06",
+      "expected_sha": "096e449adae1cbe4dddf6d78b4c40087c94bda06",
+      "content_equal": true,
+      "expected_bytes": 3200,
+      "received_characters": 3043,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/PencilHostProduction.lean",
+      "sha": "9df1350ed80ffd4a41484fd8627d9b1c67d9b3e3",
+      "expected_sha": "9df1350ed80ffd4a41484fd8627d9b1c67d9b3e3",
+      "content_equal": true,
+      "expected_bytes": 8179,
+      "received_characters": 7750,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean",
+      "sha": "520fb3027630c6a309309be178dd6fb69904c5bb",
+      "expected_sha": "520fb3027630c6a309309be178dd6fb69904c5bb",
+      "content_equal": true,
+      "expected_bytes": 8700,
+      "received_characters": 8274,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.lean",
+      "sha": "2d9bb07c1d77c1c5a618f1af993ea20fecd93c24",
+      "expected_sha": "2d9bb07c1d77c1c5a618f1af993ea20fecd93c24",
+      "content_equal": true,
+      "expected_bytes": 4918,
+      "received_characters": 4655,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean",
+      "sha": "87ee75fd60817d830ffd9b312eb66f101a94a7ae",
+      "expected_sha": "87ee75fd60817d830ffd9b312eb66f101a94a7ae",
+      "content_equal": true,
+      "expected_bytes": 3557,
+      "received_characters": 3364,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.lean",
+      "sha": "557f99a8a59ce60cbc20886462ee7bc061f3bd97",
+      "expected_sha": "557f99a8a59ce60cbc20886462ee7bc061f3bd97",
+      "content_equal": true,
+      "expected_bytes": 12273,
+      "received_characters": 11856,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean",
+      "sha": "c293eb00d94a1acc9b47e8c278834ebdd278b444",
+      "expected_sha": "c293eb00d94a1acc9b47e8c278834ebdd278b444",
+      "content_equal": true,
+      "expected_bytes": 7642,
+      "received_characters": 7416,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/FiniteJet.lean",
+      "sha": "c0fc8b66b7e789075d6a8acc5af436f39712857d",
+      "expected_sha": "c0fc8b66b7e789075d6a8acc5af436f39712857d",
+      "content_equal": true,
+      "expected_bytes": 7774,
+      "received_characters": 7370,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostJetFloor.lean",
+      "sha": "bf81a087a971e9306a68eb0477e6f6e926273f1d",
+      "expected_sha": "bf81a087a971e9306a68eb0477e6f6e926273f1d",
+      "content_equal": true,
+      "expected_bytes": 4199,
+      "received_characters": 3956,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/actual-pencils-object-intake.json",
+      "sha": "558515c3e26c57d854e14ff74fcebef423442c85",
+      "expected_sha": "558515c3e26c57d854e14ff74fcebef423442c85",
+      "content_equal": true,
+      "expected_bytes": 558,
+      "received_characters": 558,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/archive-receipt.json",
+      "sha": "9b61f9944768cd802c650bdd455784a53a9537b3",
+      "expected_sha": "9b61f9944768cd802c650bdd455784a53a9537b3",
+      "content_equal": true,
+      "expected_bytes": 15261,
+      "received_characters": 15261,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/dimension-author/Audit.lean",
+      "sha": "ab2f749bdacbe7ab60108ddf9e2258b6ba49eafd",
+      "expected_sha": "ab2f749bdacbe7ab60108ddf9e2258b6ba49eafd",
+      "content_equal": true,
+      "expected_bytes": 351,
+      "received_characters": 351,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/dimension-author/receipt.json",
+      "sha": "d3ede955e5e0adb7b0dfb67b30920effff26dd24",
+      "expected_sha": "d3ede955e5e0adb7b0dfb67b30920effff26dd24",
+      "content_equal": true,
+      "expected_bytes": 1931,
+      "received_characters": 1931,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/dimension-author/signatures.log",
+      "sha": "dcfcbc213ca931a3af97adf0560b0237f9734609",
+      "expected_sha": "dcfcbc213ca931a3af97adf0560b0237f9734609",
+      "content_equal": true,
+      "expected_bytes": 1280,
+      "received_characters": 1191,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/dimension-author/source.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/final-archive-receipt.json",
+      "sha": "9e66e12a445c6d1d5594df6c3203fdb1ffd10a0a",
+      "expected_sha": "9e66e12a445c6d1d5594df6c3203fdb1ffd10a0a",
+      "content_equal": true,
+      "expected_bytes": 3651,
+      "received_characters": 3651,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/independent-metadata/continuation-query-inventory.json",
+      "sha": "298530bc5d8fce0b96a6036d293b20fe38cd27bc",
+      "expected_sha": "298530bc5d8fce0b96a6036d293b20fe38cd27bc",
+      "content_equal": true,
+      "expected_bytes": 5836,
+      "received_characters": 5836,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/independent-metadata/jet-published-independent.json",
+      "sha": "173b50c4b5a72ada484b7445da389d37204d6b42",
+      "expected_sha": "173b50c4b5a72ada484b7445da389d37204d6b42",
+      "content_equal": true,
+      "expected_bytes": 2562,
+      "received_characters": 2562,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/jets-published/AngularWitness.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/jets-published/Checks.log",
+      "sha": "e3a5ac18a99398bd151e40f4dff39235d9c0d15c",
+      "expected_sha": "e3a5ac18a99398bd151e40f4dff39235d9c0d15c",
+      "content_equal": true,
+      "expected_bytes": 7804,
+      "received_characters": 7200,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/jets-published/CompactWitnessCover.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/jets-published/FiniteJet.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/jets-published/HostJetFloor.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/jets-published/QuadraticUnitSphere.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/jets-published/receipt.json",
+      "sha": "b10b74158b72dfaa850d1ea182d6b44e98dcb9d6",
+      "expected_sha": "b10b74158b72dfaa850d1ea182d6b44e98dcb9d6",
+      "content_equal": true,
+      "expected_bytes": 6026,
+      "received_characters": 6026,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/main-sync/503412ca-receipt.json",
+      "sha": "5339185c768c24a69abb367d7ec51b5d86899b9e",
+      "expected_sha": "5339185c768c24a69abb367d7ec51b5d86899b9e",
+      "content_equal": true,
+      "expected_bytes": 27796,
+      "received_characters": 27796,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/main-sync/a2126358-receipt.json",
+      "sha": "c8b3cf60eb4469b4625893c3bb0292687da2d2de",
+      "expected_sha": "c8b3cf60eb4469b4625893c3bb0292687da2d2de",
+      "content_equal": true,
+      "expected_bytes": 22074,
+      "received_characters": 22074,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/main-sync/a85f6b85-receipt.json",
+      "sha": "e1e57d4313bc251a3091187dea2261a230cd2a7a",
+      "expected_sha": "e1e57d4313bc251a3091187dea2261a230cd2a7a",
+      "content_equal": true,
+      "expected_bytes": 96217,
+      "received_characters": 96217,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/main-sync/b4664b32-receipt.json",
+      "sha": "84571ce360a1331573dec57267dfed0e89e9f821",
+      "expected_sha": "84571ce360a1331573dec57267dfed0e89e9f821",
+      "content_equal": true,
+      "expected_bytes": 87216,
+      "received_characters": 87216,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/main-sync/d75ef15b-receipt.json",
+      "sha": "e46a24156d56227d4a3436dee31b9cb908ca52f5",
+      "expected_sha": "e46a24156d56227d4a3436dee31b9cb908ca52f5",
+      "content_equal": true,
+      "expected_bytes": 28661,
+      "received_characters": 28661,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pc1-independent/Audit.lean",
+      "sha": "bfb1899351e187077ce85c01d816c872ab43eea4",
+      "expected_sha": "bfb1899351e187077ce85c01d816c872ab43eea4",
+      "content_equal": true,
+      "expected_bytes": 735,
+      "received_characters": 735,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pc1-independent/receipt.json",
+      "sha": "6cf962dc1688e87046b672de072350e1acff56cb",
+      "expected_sha": "6cf962dc1688e87046b672de072350e1acff56cb",
+      "content_equal": true,
+      "expected_bytes": 2451,
+      "received_characters": 2451,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pc1-independent/signatures.log",
+      "sha": "a2dda5e805af72e314526aeda7abd3b03b9f8216",
+      "expected_sha": "a2dda5e805af72e314526aeda7abd3b03b9f8216",
+      "content_equal": true,
+      "expected_bytes": 6018,
+      "received_characters": 5556,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pc1-independent/source.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-independent/Audit.lean",
+      "sha": "fd5a93e178ac69b9c1ac3b8d67cc4c2b9b240e89",
+      "expected_sha": "fd5a93e178ac69b9c1ac3b8d67cc4c2b9b240e89",
+      "content_equal": true,
+      "expected_bytes": 1179,
+      "received_characters": 1179,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-independent/Audit.log",
+      "sha": "dc232c2a41c52ccee23f13f6f9702390223a6f34",
+      "expected_sha": "dc232c2a41c52ccee23f13f6f9702390223a6f34",
+      "content_equal": true,
+      "expected_bytes": 11172,
+      "received_characters": 10370,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-independent/PhysicalPencil.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-independent/ProjectivePencil.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-independent/receipt.json",
+      "sha": "90adb4b65b1bcebf8e60c14f795ec9c90301fb7c",
+      "expected_sha": "90adb4b65b1bcebf8e60c14f795ec9c90301fb7c",
+      "content_equal": true,
+      "expected_bytes": 3782,
+      "received_characters": 3782,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-producer/VerifyActualPencil.lean",
+      "sha": "0b2742b71d730e8f9641377f557695d69e155a09",
+      "expected_sha": "0b2742b71d730e8f9641377f557695d69e155a09",
+      "content_equal": true,
+      "expected_bytes": 1321,
+      "received_characters": 1321,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-producer/physical-proof-02.log",
+      "sha": "38695c6b20245e0d782b1a1b2a38ea35e3a65236",
+      "expected_sha": "38695c6b20245e0d782b1a1b2a38ea35e3a65236",
+      "content_equal": true,
+      "expected_bytes": 531,
+      "received_characters": 531,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/pencils-producer/physical-strict-batch-02.log",
+      "sha": "48f2ca3401efca3b16d3d3cf0eed4c9a5834c7ef",
+      "expected_sha": "48f2ca3401efca3b16d3d3cf0eed4c9a5834c7ef",
+      "content_equal": true,
+      "expected_bytes": 65,
+      "received_characters": 65,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/proof-attempts/continuation-proof-01.log",
+      "sha": "9143b4e08d29e499f7a38166020ee2560555b628",
+      "expected_sha": "9143b4e08d29e499f7a38166020ee2560555b628",
+      "content_equal": true,
+      "expected_bytes": 2044,
+      "received_characters": 2028,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/proof-attempts/continuation-proof-02.log",
+      "sha": "4f4bc563b2074cf7e8fc6c21897b1832d0eb565b",
+      "expected_sha": "4f4bc563b2074cf7e8fc6c21897b1832d0eb565b",
+      "content_equal": true,
+      "expected_bytes": 710,
+      "received_characters": 702,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/proof-attempts/continuation-proof-03.log",
+      "sha": "10bd02e7b0ded3c058a1d4164e8e873a032071fb",
+      "expected_sha": "10bd02e7b0ded3c058a1d4164e8e873a032071fb",
+      "content_equal": true,
+      "expected_bytes": 742,
+      "received_characters": 738,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/proof-attempts/continuation-proof-04.log",
+      "sha": "d0232f4237dad51076b6c600102a2b0c23787b3c",
+      "expected_sha": "d0232f4237dad51076b6c600102a2b0c23787b3c",
+      "content_equal": true,
+      "expected_bytes": 361,
+      "received_characters": 361,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/proof-attempts/physical-proof-01.log",
+      "sha": "15630cf29719902f591c740dee57d750df4ff2ab",
+      "expected_sha": "15630cf29719902f591c740dee57d750df4ff2ab",
+      "content_equal": true,
+      "expected_bytes": 1021,
+      "received_characters": 1017,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/proof-attempts/projective-proof-01.log",
+      "sha": "20a0eab0e7c6de39123e275593ab570fecfd3af7",
+      "expected_sha": "20a0eab0e7c6de39123e275593ab570fecfd3af7",
+      "content_equal": true,
+      "expected_bytes": 659,
+      "received_characters": 655,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/proof-attempts/projective-proof-02.log",
+      "sha": "6c3b6178fdf3a048771cf23a32b38fe28169a500",
+      "expected_sha": "6c3b6178fdf3a048771cf23a32b38fe28169a500",
+      "content_equal": true,
+      "expected_bytes": 649,
+      "received_characters": 649,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/proof-attempts/projective-proof-03.log",
+      "sha": "75f4f6f77d849c8b07915b9a7ce11347a4545b93",
+      "expected_sha": "75f4f6f77d849c8b07915b9a7ce11347a4545b93",
+      "content_equal": true,
+      "expected_bytes": 966,
+      "received_characters": 942,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/proof-attempts/projective-proof-04.log",
+      "sha": "5192cf606c7cb38541a37303a88ffaca4e49bb66",
+      "expected_sha": "5192cf606c7cb38541a37303a88ffaca4e49bb66",
+      "content_equal": true,
+      "expected_bytes": 467,
+      "received_characters": 467,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/AuditLocalPredicate.lean",
+      "sha": "f755ce44be66b314f2c0274bd51ead40d1cd6648",
+      "expected_sha": "f755ce44be66b314f2c0274bd51ead40d1cd6648",
+      "content_equal": true,
+      "expected_bytes": 613,
+      "received_characters": 613,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/AuditProductionJet.lean",
+      "sha": "71c3f09dc95903a8d67a1cef55c9b86d7c18ce99",
+      "expected_sha": "71c3f09dc95903a8d67a1cef55c9b86d7c18ce99",
+      "content_equal": true,
+      "expected_bytes": 1504,
+      "received_characters": 1504,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/AuditRankChart.lean",
+      "sha": "6414ec3dd5eba00eb9201d9cef02bbe388451b1d",
+      "expected_sha": "6414ec3dd5eba00eb9201d9cef02bbe388451b1d",
+      "content_equal": true,
+      "expected_bytes": 1382,
+      "received_characters": 1382,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/chart-axioms.log",
+      "sha": "e9be4ab89d7d3c0f3a71f03de13c45cbad868d74",
+      "expected_sha": "e9be4ab89d7d3c0f3a71f03de13c45cbad868d74",
+      "content_equal": true,
+      "expected_bytes": 6107,
+      "received_characters": 5833,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/chart-closure.json",
+      "sha": "f0de9f38e0c69be6f749c8f8c10fe33fcfb3f804",
+      "expected_sha": "f0de9f38e0c69be6f749c8f8c10fe33fcfb3f804",
+      "content_equal": true,
+      "expected_bytes": 6811,
+      "received_characters": 6811,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/chart-deps.log",
+      "sha": "8e3ebc547f8d97bbbe07775e5317f65133f3ecfc",
+      "expected_sha": "8e3ebc547f8d97bbbe07775e5317f65133f3ecfc",
+      "content_equal": true,
+      "expected_bytes": 1218,
+      "received_characters": 1218,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/chart-fifth.log",
+      "sha": "39942f3b1a6cbdc0400f44431f041c0657108846",
+      "expected_sha": "39942f3b1a6cbdc0400f44431f041c0657108846",
+      "content_equal": true,
+      "expected_bytes": 59,
+      "received_characters": 59,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/chart-first.log",
+      "sha": "33480dd55d6d489fcdd7bf88b060e23f313fc9d6",
+      "expected_sha": "33480dd55d6d489fcdd7bf88b060e23f313fc9d6",
+      "content_equal": true,
+      "expected_bytes": 6880,
+      "received_characters": 6743,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/chart-fourth.log",
+      "sha": "281e2352fa32279fc5466d2ac55a1777a21a1d54",
+      "expected_sha": "281e2352fa32279fc5466d2ac55a1777a21a1d54",
+      "content_equal": true,
+      "expected_bytes": 293,
+      "received_characters": 293,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/chart-receipt.json",
+      "sha": "8f1482181b55fea293f9adaa68a9505be5247cce",
+      "expected_sha": "8f1482181b55fea293f9adaa68a9505be5247cce",
+      "content_equal": true,
+      "expected_bytes": 1768,
+      "received_characters": 1768,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/chart-second.log",
+      "sha": "52f7b65863895ae96ee2298569e0fddc86156536",
+      "expected_sha": "52f7b65863895ae96ee2298569e0fddc86156536",
+      "content_equal": true,
+      "expected_bytes": 556,
+      "received_characters": 524,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/chart-third.log",
+      "sha": "96fd91f9c7eb37aa66470e8b7d8887ba8cad9f89",
+      "expected_sha": "96fd91f9c7eb37aa66470e8b7d8887ba8cad9f89",
+      "content_equal": true,
+      "expected_bytes": 3797,
+      "received_characters": 3597,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/predicate-axioms.log",
+      "sha": "82378443f1aafb56630fa2e3f4347eeafc1d75cd",
+      "expected_sha": "82378443f1aafb56630fa2e3f4347eeafc1d75cd",
+      "content_equal": true,
+      "expected_bytes": 2568,
+      "received_characters": 2425,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/predicate-first.log",
+      "sha": "599894334a5c2027e0e8e0066104db62eb2b3d5c",
+      "expected_sha": "599894334a5c2027e0e8e0066104db62eb2b3d5c",
+      "content_equal": true,
+      "expected_bytes": 700,
+      "received_characters": 676,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/predicate-receipt.json",
+      "sha": "3646185c9f356653bff687c80813c57e0bd009a9",
+      "expected_sha": "3646185c9f356653bff687c80813c57e0bd009a9",
+      "content_equal": true,
+      "expected_bytes": 1799,
+      "received_characters": 1799,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/reuse/predicate-second.log",
+      "sha": "95bb637aae0491e844e52267e118734ae28d04bd",
+      "expected_sha": "95bb637aae0491e844e52267e118734ae28d04bd",
+      "content_equal": true,
+      "expected_bytes": 172,
+      "received_characters": 172,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/schur-independent/Audit.lean",
+      "sha": "f8448d3db28811c5a13e966f44bb93456eab751d",
+      "expected_sha": "f8448d3db28811c5a13e966f44bb93456eab751d",
+      "content_equal": true,
+      "expected_bytes": 2532,
+      "received_characters": 2532,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/schur-independent/Audit.log",
+      "sha": "85e40bca0e0aa3b4804cd494ea0ae5ed0360d6d4",
+      "expected_sha": "85e40bca0e0aa3b4804cd494ea0ae5ed0360d6d4",
+      "content_equal": true,
+      "expected_bytes": 14666,
+      "received_characters": 13793,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/schur-independent/OrdinaryHostProduction.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/schur-independent/RankStratumChart.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/schur-independent/SubmersionRankChart.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/schur-independent/receipt.json",
+      "sha": "c71534d64d38ef9df1674f3eb0e596ea95c07535",
+      "expected_sha": "c71534d64d38ef9df1674f3eb0e596ea95c07535",
+      "content_equal": true,
+      "expected_bytes": 6669,
+      "received_characters": 6669,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-base-objects.json",
+      "sha": "76655570cd02f19e3809f04c4c9a2c33abf9b4a1",
+      "expected_sha": "76655570cd02f19e3809f04c4c9a2c33abf9b4a1",
+      "content_equal": true,
+      "expected_bytes": 9809,
+      "received_characters": 9809,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/CompactHostJetGuard.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/OrdinaryHostJetProduction.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/OrdinaryHostProduction.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/SubmersionRankChart.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/receipt.json",
+      "sha": "5c7451cc50c1c6ef18fbb04dce94990ea44c741d",
+      "expected_sha": "5c7451cc50c1c6ef18fbb04dce94990ea44c741d",
+      "content_equal": true,
+      "expected_bytes": 6489,
+      "received_characters": 6489,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-pencil-host-01/OrdinaryHostDimension.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-pencil-host-01/PencilHostProduction.log",
+      "sha": "183d7349172191705a3bf4166726a05d73ce61dd",
+      "expected_sha": "183d7349172191705a3bf4166726a05d73ce61dd",
+      "content_equal": true,
+      "expected_bytes": 424,
+      "received_characters": 414,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-pencil-host-01/receipt.json",
+      "sha": "e7601a9c310ccd96c91dc56e055c1ca7a72dd413",
+      "expected_sha": "e7601a9c310ccd96c91dc56e055c1ca7a72dd413",
+      "content_equal": true,
+      "expected_bytes": 3392,
+      "received_characters": 3392,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-pencil-host-02/PencilHostChecks.log",
+      "sha": "a19381ba46b18baac6022cd3acc2c3695af9ae5f",
+      "expected_sha": "a19381ba46b18baac6022cd3acc2c3695af9ae5f",
+      "content_equal": true,
+      "expected_bytes": 4587,
+      "received_characters": 4226,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-pencil-host-02/PencilHostProduction.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-pencil-host-02/axiom-review.json",
+      "sha": "91b48df0fda64e5f853245eece54f25613a72e21",
+      "expected_sha": "91b48df0fda64e5f853245eece54f25613a72e21",
+      "content_equal": true,
+      "expected_bytes": 476,
+      "received_characters": 476,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-pencil-host-02/receipt.json",
+      "sha": "032b6f21e660d3c943483a634e97557d6d18f332",
+      "expected_sha": "032b6f21e660d3c943483a634e97557d6d18f332",
+      "content_equal": true,
+      "expected_bytes": 3372,
+      "received_characters": 3372,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-01/SubmersionRankChart.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-01/interrupted.json",
+      "sha": "4d8d792b55f6558c16e2fbf9729a87f7756bc25e",
+      "expected_sha": "4d8d792b55f6558c16e2fbf9729a87f7756bc25e",
+      "content_equal": true,
+      "expected_bytes": 183,
+      "received_characters": 183,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-02/SubmersionRankChart.log",
+      "sha": "c60170041b49d5fe232eedb71c65727e7595949c",
+      "expected_sha": "c60170041b49d5fe232eedb71c65727e7595949c",
+      "content_equal": true,
+      "expected_bytes": 265,
+      "received_characters": 265,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-02/receipt.json",
+      "sha": "e36d68c0cd3e9edf47ec442fbfca3d3a64306e40",
+      "expected_sha": "e36d68c0cd3e9edf47ec442fbfca3d3a64306e40",
+      "content_equal": true,
+      "expected_bytes": 1541,
+      "received_characters": 1541,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-03/SubmersionRankChart.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true,
+      "expected_bytes": 0,
+      "received_characters": 0,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-03/interrupted.json",
+      "sha": "a6e1a33389859554a357b8526178f065c29143d0",
+      "expected_sha": "a6e1a33389859554a357b8526178f065c29143d0",
+      "content_equal": true,
+      "expected_bytes": 215,
+      "received_characters": 215,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-04/SubmersionRankChart.log",
+      "sha": "cdb057eaaf917fab3da89fa4314335e9c9728ee6",
+      "expected_sha": "cdb057eaaf917fab3da89fa4314335e9c9728ee6",
+      "content_equal": true,
+      "expected_bytes": 2775,
+      "received_characters": 2602,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-04/receipt.json",
+      "sha": "e81eabefe6e9ffcb940f1817970bb9e50a1e5265",
+      "expected_sha": "e81eabefe6e9ffcb940f1817970bb9e50a1e5265",
+      "content_equal": true,
+      "expected_bytes": 1679,
+      "received_characters": 1679,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-05/SubmersionRankChart.log",
+      "sha": "e3d99bbd739c5cf9a1117da05407e07514452390",
+      "expected_sha": "e3d99bbd739c5cf9a1117da05407e07514452390",
+      "content_equal": true,
+      "expected_bytes": 385,
+      "received_characters": 384,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-rankchart-05/receipt.json",
+      "sha": "782c4515e62e07d52e4d31e7ad8e2c2e3ddbd1e4",
+      "expected_sha": "782c4515e62e07d52e4d31e7ad8e2c2e3ddbd1e4",
+      "content_equal": true,
+      "expected_bytes": 1683,
+      "received_characters": 1683,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-reused-objects.json",
+      "sha": "bd1afaf71b03308200c4af8c4399ab5124611a9c",
+      "expected_sha": "bd1afaf71b03308200c4af8c4399ab5124611a9c",
+      "content_equal": true,
+      "expected_bytes": 12130,
+      "received_characters": 12130,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/continuation-upgrade-objects.json",
+      "sha": "7c5ef220d3c461c61c070b2a521f1ab4ad8ff186",
+      "expected_sha": "7c5ef220d3c461c61c070b2a521f1ab4ad8ff186",
+      "content_equal": true,
+      "expected_bytes": 2452,
+      "received_characters": 2452,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-continuation-01/canonical-axioms.log",
+      "sha": "ba521637197f0f319ed512ac85f26ef9117b6c9b",
+      "expected_sha": "ba521637197f0f319ed512ac85f26ef9117b6c9b",
+      "content_equal": true,
+      "expected_bytes": 43508,
+      "received_characters": 40535,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-continuation-01/continuation.log",
+      "sha": "ca7ba482669fe4644032f55adbc29f03900169e1",
+      "expected_sha": "ca7ba482669fe4644032f55adbc29f03900169e1",
+      "content_equal": true,
+      "expected_bytes": 76647,
+      "received_characters": 73446,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-continuation-01/default.log",
+      "sha": "73ad1082b0503e2519e589b45ae66bc5acd0ad5d",
+      "expected_sha": "73ad1082b0503e2519e589b45ae66bc5acd0ad5d",
+      "content_equal": true,
+      "expected_bytes": 1859,
+      "received_characters": 1855,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-continuation-01/exact-axiom-review.json",
+      "sha": "3bb53b60a0a3ca2c57c0c33c69f878cfebf3278e",
+      "expected_sha": "3bb53b60a0a3ca2c57c0c33c69f878cfebf3278e",
+      "content_equal": true,
+      "expected_bytes": 835,
+      "received_characters": 835,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-continuation-01/receipt.json",
+      "sha": "5f17976dea478df9d923348172fc254c97d754b3",
+      "expected_sha": "5f17976dea478df9d923348172fc254c97d754b3",
+      "content_equal": true,
+      "expected_bytes": 22963,
+      "received_characters": 22963,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/local-predicate-object-intake.json",
+      "sha": "bbb4cb6631400f797ac377d818a83af61a87cea5",
+      "expected_sha": "bbb4cb6631400f797ac377d818a83af61a87cea5",
+      "content_equal": true,
+      "expected_bytes": 1027,
+      "received_characters": 1027,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/physical-dependency-object-intake.json",
+      "sha": "2fdae70209ea2f7c99b547b4629dcb2d6ed48e52",
+      "expected_sha": "2fdae70209ea2f7c99b547b4629dcb2d6ed48e52",
+      "content_equal": true,
+      "expected_bytes": 9882,
+      "received_characters": 9882,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/publication-910747cf.json",
+      "sha": "4de281dba5edb6928279f0b5b4858b9611009824",
+      "expected_sha": "4de281dba5edb6928279f0b5b4858b9611009824",
+      "content_equal": true,
+      "expected_bytes": 30591,
+      "received_characters": 30591,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/QuadraticUnitSphere.lean",
+      "sha": "efea87afaee6c518681b84d462dab1bca2d00a8d",
+      "expected_sha": "efea87afaee6c518681b84d462dab1bca2d00a8d",
+      "content_equal": true,
+      "expected_bytes": 3552,
+      "received_characters": 3352,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "sha": "62523dbcda92dc4260db6094acf43b9b97c4c51f",
+      "expected_sha": "62523dbcda92dc4260db6094acf43b9b97c4c51f",
+      "content_equal": true,
+      "expected_bytes": 4009,
+      "received_characters": 4008,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/PencilHostChecks.lean",
+      "sha": "a62d375a1ca912dff1017b9d8e44df046cf74c65",
+      "expected_sha": "a62d375a1ca912dff1017b9d8e44df046cf74c65",
+      "content_equal": true,
+      "expected_bytes": 425,
+      "received_characters": 425,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/build_continuation.py",
+      "sha": "cd0278340143e2148e9931dbbd79976e70246b93",
+      "expected_sha": "cd0278340143e2148e9931dbbd79976e70246b93",
+      "content_equal": true,
+      "expected_bytes": 5446,
+      "received_characters": 5446,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "sha": "50ad6576baff88052194271479be87e1b985ad19",
+      "expected_sha": "50ad6576baff88052194271479be87e1b985ad19",
+      "content_equal": true,
+      "expected_bytes": 6135,
+      "received_characters": 6135,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/verify_sources.py",
+      "sha": "b6b9125e58b444a15567145d7725e02813d53d5d",
+      "expected_sha": "b6b9125e58b444a15567145d7725e02813d53d5d",
+      "content_equal": true,
+      "expected_bytes": 5443,
+      "received_characters": 5443,
+      "encoding": "utf-8"
+    }
+  ]
+}

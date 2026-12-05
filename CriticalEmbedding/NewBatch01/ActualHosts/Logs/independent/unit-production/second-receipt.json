@@ -1,0 +1,36 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ActualHosts/UnitJetMenu.lean",
+    "sha256": "7bf2b04ab70e7f4afdbda3ab8d12a076be4771c0dde2199b9ab2f9d7913c52b6",
+    "git_blob": "6cfc8e7651a56cd1849807d06dabe51f806be2bb",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/unit-menu-oleans/CriticalEmbedding/NewBatch01/ActualHosts/UnitJetMenu.olean",
+      "CriticalEmbedding/NewBatch01/ActualHosts/UnitJetMenu.lean"
+    ],
+    "start_utc": "2026-12-05T17:51:21.515324+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "second-UnitJetMenu.log",
+    "source_unchanged": true
+  },
+  {
+    "source": "/workspace/scratch/bba1b095a077/reuse_notes/AuditUnitMenu.lean",
+    "sha256": "e05ae236e2e3a3cdf4052ef3175b06846c4c1492d0680f6bad64fc852c3fad16",
+    "git_blob": "6940a758bfb17410ad22df92b7229d8a90c68c8d",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditUnitMenu.lean"
+    ],
+    "start_utc": "2026-12-05T17:51:24.783606+00:00",
+    "exit": 0,
+    "log_sha256": "7afb51dd8422d97293766e9d8b98b8a4eedae146673b415cb7aa3338ea6b71bb",
+    "log": "second-AuditUnitMenu.log",
+    "source_unchanged": true
+  }
+]

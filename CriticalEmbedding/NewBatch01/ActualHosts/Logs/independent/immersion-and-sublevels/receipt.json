@@ -1,0 +1,123 @@
+{
+  "start_utc": "2026-12-05T18:25:16.002635+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "OrdinaryImmersion": "108b918e5cc75f59698847f90ef8777f38613e8b4746965e4948014357bd9f72",
+    "QuadraticSublevel": "d0b8d7d6a7bddc515373f5c9c04e13fe5f304fa14c6dcc379d513be2f600bc35",
+    "PencilSublevel": "4c81b36c893228db403b1dcf68e487b2b000ef252a0ef1e2d4303220f0540659",
+    "QuadraticFamilySublevel": "dee66dff236818842ed704c86997e8974f87d7df243cff9205b167a4d93216ad"
+  },
+  "fresh_sources": [
+    "OrdinaryImmersion",
+    "QuadraticSublevel",
+    "QuadraticFamilySublevel"
+  ],
+  "query_only_object": {
+    "PencilSublevel": "1de56a77e5a9a20656cea94a75854d64d0a249062afbf5f195a07d322ff90b00"
+  },
+  "query_sha256": "5098973f0f143e91b82f6372239e5d7bc37e35048bd24441c15f600a3bcf46ce",
+  "entries": [
+    {
+      "source": "OrdinaryImmersion",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/actual-family-duz0bl27/CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.olean",
+        "CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean"
+      ],
+      "start_utc": "2026-12-05T18:25:16.047738+00:00",
+      "finish_utc": "2026-12-05T18:25:18.338975+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "QuadraticSublevel",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/actual-family-duz0bl27/CriticalEmbedding/NewBatch01/ActualHosts/QuadraticSublevel.olean",
+        "CriticalEmbedding/NewBatch01/ActualHosts/QuadraticSublevel.lean"
+      ],
+      "start_utc": "2026-12-05T18:25:18.339209+00:00",
+      "finish_utc": "2026-12-05T18:25:21.343587+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "QuadraticFamilySublevel",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/actual-family-duz0bl27/CriticalEmbedding/NewBatch01/ActualHosts/QuadraticFamilySublevel.olean",
+        "CriticalEmbedding/NewBatch01/ActualHosts/QuadraticFamilySublevel.lean"
+      ],
+      "start_utc": "2026-12-05T18:25:21.343870+00:00",
+      "finish_utc": "2026-12-05T18:25:24.945938+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/actual-family-duz0bl27/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T18:25:24.946203+00:00",
+      "finish_utc": "2026-12-05T18:25:27.235129+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "eebccfdbe9692f6027dfdb16bd5ea7592cd3b9476cd01635a0cf5e6ea5d4f463"
+    }
+  ],
+  "axioms": {
+    "ordinaryImmersionChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinaryImmersionRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinaryImmersionChart_split_derivative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "all_unit_quadratics_sublevel_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "all_unit_affine_host_sublevel_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "all_unit_quadratics_family_sublevel_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "all_unit_affine_host_family_sublevel_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_square_pencil_host_sublevel_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T18:25:27.235857+00:00"
+}

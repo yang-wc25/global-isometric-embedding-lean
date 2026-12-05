@@ -1,0 +1,54 @@
+{
+  "exports": {
+    "Projective": {
+      "names": [
+        "exists_homogeneous_pencil_host_jet_floor"
+      ],
+      "sha256": "fcb76318cf7e5fce04a1d06a4172394a139d68ac4c1198af81ff274f3a6e9f3a"
+    },
+    "MixedStress": {
+      "names": [
+        "exists_physical_mixed_stress_host_jet_floor"
+      ],
+      "sha256": "17b269cb8e4a057533d082befebbaf184885c6d5bff708cf65595dbf1a9e026d"
+    },
+    "UnitJetMenu": {
+      "names": [
+        "ordinary_pivot_model_nontrivial",
+        "all_unit_affine_host_ray_menu"
+      ],
+      "sha256": "7bf2b04ab70e7f4afdbda3ab8d12a076be4771c0dde2199b9ab2f9d7913c52b6"
+    },
+    "OrdinaryImmersion": {
+      "names": [
+        "ordinaryImmersionChart",
+        "ordinaryImmersionRead",
+        "ordinaryImmersionChart_split_derivative"
+      ],
+      "sha256": "108b918e5cc75f59698847f90ef8777f38613e8b4746965e4948014357bd9f72"
+    },
+    "QuadraticSublevel": {
+      "names": [
+        "all_unit_quadratics_sublevel_bound",
+        "all_unit_affine_host_sublevel_bound"
+      ],
+      "sha256": "d0b8d7d6a7bddc515373f5c9c04e13fe5f304fa14c6dcc379d513be2f600bc35"
+    },
+    "PencilSublevel": {
+      "names": [
+        "exists_square_pencil_host_sublevel_bound"
+      ],
+      "sha256": "4c81b36c893228db403b1dcf68e487b2b000ef252a0ef1e2d4303220f0540659"
+    },
+    "QuadraticFamilySublevel": {
+      "names": [
+        "all_unit_quadratics_family_sublevel_bound",
+        "all_unit_affine_host_family_sublevel_bound"
+      ],
+      "sha256": "dee66dff236818842ed704c86997e8974f87d7df243cff9205b167a4d93216ad"
+    }
+  },
+  "count": 12,
+  "query_source_sha256": "dd434e222cf33e83b5e514b3271dbbd60ca48f396bde2a12b57cb3ebb4b11026",
+  "all_source_sha256": "750cf180ac11cffdea69eae1314e64d909d5334d0eff7697768eb01698f9480a"
+}

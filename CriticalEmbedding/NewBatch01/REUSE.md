@@ -39,3 +39,17 @@ All dependencies retain the existing Lake pins. The local source closure and
 canonical Lake results appear in the continuation receipts. Reusing a
 compiled artifact is recorded separately from a fresh strict compilation;
 the final aggregate queries use the canonical Lake build.
+
+## Actual-host consumers
+
+The next packet also directly consumes B07's published `ParametricWitness`
+(Git blob `8bbc22b37c5d427184103281dd9d0146e81c82ba`) for unit-ray menus and
+`UniformAnalyticSublevel` (Git blob
+`f3e466516152ed2493f5220cc031b28b7c71cb2b`) for the actual coordinate measure
+bound. The latter was published in
+`78b81fa5167c954496b28462b5d38e06a164c099`. The genuine quadratic coefficient
+sphere and the original affine or material-host readings are the B01
+specializations; witness normalization, finite derivative boxes, local
+measure estimates and compact uniform sublevel assembly remain B07 proofs.
+All nineteen imported project sources and twenty-three artifacts were
+independently checked against published blobs and actual producer receipts.

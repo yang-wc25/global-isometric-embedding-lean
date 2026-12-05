@@ -1,0 +1,169 @@
+@ordinaryImmersionChart : {E : Type u_1} →
+  {F : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : NormedAddCommGroup F] →
+        {k r : ℕ} →
+          (H : OpenPartialHomeomorph E (Matrix (Fin r) (Fin r) ℝ × F)) →
+            (S : E → Matrix (Fin r) (Fin r) ℝ) →
+              (∀ (x : E), (↑H x).1 = S x) →
+                Fin k ⊕ Fin 2 ≃ Fin r →
+                  Fin k ⊕ Fin 2 ≃ Fin r →
+                    { x // (S x).rank = k } →
+                      OpenPartialHomeomorph (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F)
+                        { x // (S x).rank = k }
+'CriticalEmbedding.NewBatch01.ordinaryImmersionChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryImmersionRead : {E : Type u_1} →
+  {F : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : NormedAddCommGroup F] →
+        [NormedSpace ℝ F] →
+          {k r : ℕ} →
+            OpenPartialHomeomorph E (Matrix (Fin r) (Fin r) ℝ × F) →
+              Fin k ⊕ Fin 2 ≃ Fin r →
+                Fin k ⊕ Fin 2 ≃ Fin r → E → CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F
+'CriticalEmbedding.NewBatch01.ordinaryImmersionRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryImmersionChart_split_derivative : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] {k r : ℕ}
+  (H : OpenPartialHomeomorph E (Matrix (Fin r) (Fin r) ℝ × F)) (S : E → Matrix (Fin r) (Fin r) ℝ)
+  (hfirst : ∀ (x : E), (↑H x).1 = S x) (row col : Fin k ⊕ Fin 2 ≃ Fin r) (seed : { x // (S x).rank = k }),
+  AnalyticOnNhd ℝ (↑H) H.source →
+    AnalyticOnNhd ℝ (↑H.symm) H.target →
+      have e := ordinaryImmersionChart H S hfirst row col seed;
+      have σ := fun u => ↑(↑e u);
+      have Ψ := ordinaryImmersionRead H row col;
+      ∀ u ∈ e.source,
+        σ u ∈ H.source ∧
+          AnalyticAt ℝ σ u ∧
+            AnalyticAt ℝ Ψ (σ u) ∧
+              Ψ ∘ σ =ᶠ[nhds u] id ∧
+                fderiv ℝ Ψ (σ u) ∘SL fderiv ℝ σ u =
+                    ContinuousLinearMap.id ℝ (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F) ∧
+                  Function.Injective ⇑(fderiv ℝ σ u)
+'CriticalEmbedding.NewBatch01.ordinaryImmersionChart_split_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@all_unit_quadratics_sublevel_bound : ∀ {Z : Type u_1} [inst : NormedAddCommGroup Z] [inst_1 : NormedSpace ℝ Z]
+  [FiniteDimensional ℝ Z] [Nontrivial Z] [inst_4 : MeasurableSpace Z] [BorelSpace Z] {m : ℕ}
+  (μ : MeasureTheory.Measure Z) [μ.IsAddHaarMeasure] (σ : Z → Fin m → ℝ) {K : Set Z},
+  IsCompact K →
+    (∀ x ∈ K, AnalyticAt ℝ σ x) →
+      (∀ (Q : QuadraticForm ℝ (Fin m → ℝ)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (σ y)) =ᶠ[nhds x] 0) →
+        ∃ C ε A,
+          0 < C ∧
+            0 < ε ∧
+              0 < A ∧
+                ∀ (Q : QuadraticForm ℝ (Fin m → ℝ)),
+                  ‖quadraticCoefficientFunctional Q‖ = 1 →
+                    ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |Q (σ x)| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch01.all_unit_quadratics_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@all_unit_affine_host_sublevel_bound : ∀ {Z : Type u_1} [inst : NormedAddCommGroup Z] [inst_1 : NormedSpace ℝ Z]
+  [FiniteDimensional ℝ Z] [Nontrivial Z] [inst_4 : MeasurableSpace Z] [BorelSpace Z] {E : Type u_2}
+  [inst_6 : NormedAddCommGroup E] [inst_7 : NormedSpace ℝ E] [inst_8 : FiniteDimensional ℝ E]
+  (μ : MeasureTheory.Measure Z) [μ.IsAddHaarMeasure] (σ : Z → E) {K : Set Z},
+  IsCompact K →
+    (∀ x ∈ K, AnalyticAt ℝ σ x) →
+      (∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (1, σ y)) =ᶠ[nhds x] 0) →
+        ∃ C ε A,
+          0 < C ∧
+            0 < ε ∧
+              0 < A ∧
+                ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                  homogeneousCoefficientNorm Q = 1 →
+                    ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |Q (1, σ x)| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch01.all_unit_affine_host_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@all_unit_quadratics_family_sublevel_bound : ∀ {P : Type u_1} {Z : Type u_2} [inst : NormedAddCommGroup P]
+  [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup Z] [inst_3 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [Nontrivial Z] [inst_6 : MeasurableSpace Z] [BorelSpace Z] {m : ℕ} (μ : MeasureTheory.Measure Z) [μ.IsAddHaarMeasure]
+  (σ : P × Z → Fin m → ℝ) {P₀ : Set P} {K : Set Z} {O : Set (P × Z)},
+  IsCompact P₀ →
+    IsCompact K →
+      IsOpen O →
+        P₀ ×ˢ K ⊆ O →
+          ContDiffOn ℝ (↑⊤) σ O →
+            (∀ p ∈ P₀, ∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p, y)) x) →
+              (∀ (Q : QuadraticForm ℝ (Fin m → ℝ)), Q ≠ 0 → ∀ p ∈ P₀, ∀ x ∈ K, ¬(fun y => Q (σ (p, y))) =ᶠ[nhds x] 0) →
+                ∃ C ε A,
+                  0 < C ∧
+                    0 < ε ∧
+                      0 < A ∧
+                        ∀ p ∈ P₀,
+                          ∀ (Q : QuadraticForm ℝ (Fin m → ℝ)),
+                            ‖quadraticCoefficientFunctional Q‖ = 1 →
+                              ∀ (t : ℝ),
+                                0 < t → t < ε → μ {x | x ∈ K ∧ |Q (σ (p, x))| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch01.all_unit_quadratics_family_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@all_unit_affine_host_family_sublevel_bound : ∀ {P : Type u_1} {Z : Type u_2} [inst : NormedAddCommGroup P]
+  [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup Z] [inst_3 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [Nontrivial Z] [inst_6 : MeasurableSpace Z] [BorelSpace Z] {E : Type u_3} [inst_8 : NormedAddCommGroup E]
+  [inst_9 : NormedSpace ℝ E] [inst_10 : FiniteDimensional ℝ E] (μ : MeasureTheory.Measure Z) [μ.IsAddHaarMeasure]
+  (σ : P × Z → E) {P₀ : Set P} {K : Set Z} {O : Set (P × Z)},
+  IsCompact P₀ →
+    IsCompact K →
+      IsOpen O →
+        P₀ ×ˢ K ⊆ O →
+          ContDiffOn ℝ (↑⊤) σ O →
+            (∀ p ∈ P₀, ∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p, y)) x) →
+              (∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∀ p ∈ P₀, ∀ x ∈ K, ¬(fun y => Q (1, σ (p, y))) =ᶠ[nhds x] 0) →
+                ∃ C ε A,
+                  0 < C ∧
+                    0 < ε ∧
+                      0 < A ∧
+                        ∀ p ∈ P₀,
+                          ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                            homogeneousCoefficientNorm Q = 1 →
+                              ∀ (t : ℝ),
+                                0 < t → t < ε → μ {x | x ∈ K ∧ |Q (1, σ (p, x))| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch01.all_unit_affine_host_family_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_square_pencil_host_sublevel_bound : ∀ {V : Type u_1} {W : Type u_2} {X : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X]
+  [inst_8 : FiniteDimensional ℝ X] {r : ℕ},
+  4 ≤ r →
+    ∀ (B : V →L[ℝ] W),
+      Module.finrank ℝ V = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑B).ker = r →
+          ∀ (D : X →L[ℝ] V →L[ℝ] W),
+            Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+              ∃ d U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ
+                            (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) +
+                          4 =
+                        Module.finrank ℝ X ∧
+                      0 ∈ closure {p | Module.finrank ℝ ↥(↑(B + D p)).ker = 2} ∧
+                        ∀ x ∈ U,
+                          Module.finrank ℝ ↥(↑(B + D x)).ker = 2 →
+                            ∃ e z δ,
+                              0 < δ ∧
+                                z ∈ e.source ∧
+                                  ↑(↑e z) = x ∧
+                                    IsCompact (Metric.closedBall z δ) ∧
+                                      Metric.closedBall z δ ⊆ e.source ∧
+                                        (∀ w ∈ Metric.closedBall z δ, ↑(↑e w) ∈ U) ∧
+                                          AnalyticOnNhd ℝ (fun w => ↑(↑e w)) e.source ∧
+                                            ∀
+                                              (μ :
+                                                MeasureTheory.Measure
+                                                  (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2
+                                                      2 ×
+                                                    (Fin d → ℝ))),
+                                              μ.IsAddHaarMeasure →
+                                                ∃ C ε A,
+                                                  0 < C ∧
+                                                    0 < ε ∧
+                                                      0 < A ∧
+                                                        ∀ (Q : QuadraticForm ℝ (ℝ × X)),
+                                                          homogeneousCoefficientNorm Q = 1 →
+                                                            ∀ (t : ℝ), 0 < t → t < ε → ⋯
+'CriticalEmbedding.NewBatch01.exists_square_pencil_host_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the isolated continuation and query its canonical Lake artifacts.
+"""Build one isolated B01 packet and query its canonical Lake artifacts.
 
 The public default target still defines the requested proposition; these gates
 do not constitute a proof of the prescribed-metric embedding theorem.
@@ -28,6 +28,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--lake', required=True)
     parser.add_argument('--label', required=True)
+    parser.add_argument('--namespace', default='CriticalEmbedding.NewBatch01.Continuation',
+                        choices=['CriticalEmbedding.NewBatch01.Continuation',
+                                 'CriticalEmbedding.NewBatch01.ActualHosts'])
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
     packet = root / 'CriticalEmbedding/NewBatch01'
@@ -47,8 +50,7 @@ def main() -> int:
                     if dependency.startswith('CriticalEmbedding'):
                         visit(dependency)
 
-    for module in ['CriticalEmbedding.NewBatch01.Continuation.All',
-                   'CriticalEmbedding.NewBatch01.Continuation.Checks', 'CriticalEmbedding']:
+    for module in [args.namespace + '.All', args.namespace + '.Checks', 'CriticalEmbedding']:
         visit(module)
     sources.update(root / name for name in ['lean-toolchain', 'lakefile.lean', 'lake-manifest.json'])
     paths = sorted(sources)
@@ -59,17 +61,17 @@ def main() -> int:
     env['PATH'] = str(Path(args.lake).resolve().parent) + os.pathsep + env.get('PATH', '')
     env['LEAN_NUM_THREADS'] = '1'
     receipt = {
-        'scope': 'B01 continuation plus the public target definition; not Theorem 1',
+        'scope': args.namespace + ' plus the public target definition; not Theorem 1',
         'toolchain': subprocess.check_output([str(Path(args.lake).parent / 'lean'), '--version'],
                                              env=env, text=True).strip(),
         'source_before': frozen, 'entries': [],
     }
     jobs = [
-        ('continuation', [args.lake, 'build', 'CriticalEmbedding.NewBatch01.Continuation.All',
-                          'CriticalEmbedding.NewBatch01.Continuation.Checks']),
+        ('continuation' if args.namespace.endswith('.Continuation') else 'actual-hosts',
+         [args.lake, 'build', args.namespace + '.All', args.namespace + '.Checks']),
         ('default', [args.lake, 'build']),
         ('canonical-axioms', [args.lake, 'env', 'lean', '-j1', '-DwarningAsError=true',
-                              'CriticalEmbedding/NewBatch01/Continuation/Checks.lean']),
+                              args.namespace.replace('.', '/') + '/Checks.lean']),
     ]
     index = 0
     while index < len(jobs):

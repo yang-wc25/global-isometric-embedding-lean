@@ -1,0 +1,3 @@
+sha256 dee66dff236818842ed704c86997e8974f87d7df243cff9205b167a4d93216ad command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/ActualHosts/QuadraticFamilySublevel.olean", "CriticalEmbedding/NewBatch01/ActualHosts/QuadraticFamilySublevel.lean"] cwd /workspace/scratch/bba1b095a077/repo
+start_utc 2026-12-05T18:20:27.950080+00:00
+end_utc 2026-12-05T18:20:31.995685+00:00 elapsed_seconds 4.046 exit 0

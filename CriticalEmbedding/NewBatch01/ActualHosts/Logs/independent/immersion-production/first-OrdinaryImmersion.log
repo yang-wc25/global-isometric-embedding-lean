@@ -1,0 +1,62 @@
+CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean:54:20: error: Application type mismatch: The argument
+  u
+has type
+  OpenPartialHomeomorph (RectPivotData k 2 2 × F) { x // (S x).rank = k }
+of sort `Type (max u_2 u_1)` but is expected to have type
+  RectPivotData k 2 2 × F
+of sort `Type u_2` in the application
+  ↑G u
+CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean:54:41: error: Invalid projection: Projections cannot be used on functions, and
+  hu
+has function type `RectPivotData k 2 2 × F → E`
+CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean:55:19: error: Application type mismatch: The argument
+  u
+has type
+  OpenPartialHomeomorph (RectPivotData k 2 2 × F) { x // (S x).rank = k }
+of sort `Type (max u_2 u_1)` but is expected to have type
+  RectPivotData k 2 2 × F
+of sort `Type u_2` in the application
+  σ u
+CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean:55:48: error: Invalid projection: Projections cannot be used on functions, and
+  hu
+has function type `RectPivotData k 2 2 × F → E`
+CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean:56:27: error: Application type mismatch: The argument
+  u
+has type
+  OpenPartialHomeomorph (RectPivotData k 2 2 × F) { x // (S x).rank = k }
+of sort `Type (max u_2 u_1)` but is expected to have type
+  RectPivotData k 2 2 × F
+of sort `Type u_2` in the application
+  AnalyticAt ℝ σ u
+CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean:57:60: error: Application type mismatch: The argument
+  u
+has type
+  OpenPartialHomeomorph (RectPivotData k 2 2 × F) { x // (S x).rank = k }
+of sort `Type (max u_2 u_1)` but is expected to have type
+  RectPivotData k 2 2 × F
+of sort `Type u_2` in the application
+  analyticAt_submersionPredicate_host H S hfirst p seed (↑G) u
+CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean:58:45: error: Invalid projection: Projections cannot be used on functions, and
+  hu
+has function type `RectPivotData k 2 2 × F → E`
+CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean:59:30: error: Application type mismatch: The argument
+  u
+has type
+  OpenPartialHomeomorph (RectPivotData k 2 2 × F) { x // (S x).rank = k }
+of sort `Type (max u_2 u_1)` but is expected to have type
+  RectPivotData k 2 2 × F
+of sort `Type u_2` in the application
+  σ u
+CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean:61:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (OpenPartialHomeomorph (RectPivotData k 2 2 × F) { x // (S x).rank = k })
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean:61:15: error: Application type mismatch: The argument
+  Ψ ∘ σ
+has type
+  RectPivotData k 2 2 × F → RectPivotData k 2 2 × F
+of sort `Type u_2` but is expected to have type
+  OpenPartialHomeomorph (RectPivotData k 2 2 × F) { x // (S x).rank = k } →
+    OpenPartialHomeomorph (RectPivotData k 2 2 × F) { x // (S x).rank = k }
+of sort `Type (max u_1 u_2)` in the application
+  (𝓝 u).EventuallyEq (Ψ ∘ σ)

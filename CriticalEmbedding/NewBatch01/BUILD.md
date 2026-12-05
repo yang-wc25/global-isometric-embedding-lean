@@ -37,3 +37,9 @@ executed results and remaining gates in [Continuation/BUILD.md](Continuation/BUI
 It adds actual ordinary-host production and same-pencil consumers under the
 specified transverse high-node hypotheses. This does not produce the high
 node, signed physical opening, material-family uniformity or global embedding.
+
+The continuation was published as `2a5ffede6cbd84f8ec5c9e2e9f3b40401895845a`,
+with all 137 changed files fully read back and matched. The following
+seven-source, twelve-declaration consumer packet has separate executed
+evidence in [ActualHosts/BUILD.md](ActualHosts/BUILD.md). Its independent
+checks do not change the historical first or second packet counts.

@@ -1,0 +1,15 @@
+import CriticalEmbedding.NewBatch01.ActualHosts.PencilSublevel
+import CriticalEmbedding.NewBatch01.ActualHosts.QuadraticFamilySublevel
+
+open CriticalEmbedding.NewBatch01
+#check @all_unit_quadratics_sublevel_bound
+#print axioms all_unit_quadratics_sublevel_bound
+#check @all_unit_affine_host_sublevel_bound
+#print axioms all_unit_affine_host_sublevel_bound
+#check @exists_square_pencil_host_sublevel_bound
+#print axioms exists_square_pencil_host_sublevel_bound
+
+#check @all_unit_quadratics_family_sublevel_bound
+#print axioms all_unit_quadratics_family_sublevel_bound
+#check @all_unit_affine_host_family_sublevel_bound
+#print axioms all_unit_affine_host_family_sublevel_bound

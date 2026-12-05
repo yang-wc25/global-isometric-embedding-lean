@@ -1,0 +1,44 @@
+@ordinaryImmersionChart : {E : Type u_1} →
+  {F : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : NormedAddCommGroup F] →
+        {k r : ℕ} →
+          (H : OpenPartialHomeomorph E (Matrix (Fin r) (Fin r) ℝ × F)) →
+            (S : E → Matrix (Fin r) (Fin r) ℝ) →
+              (∀ (x : E), (↑H x).1 = S x) →
+                Fin k ⊕ Fin 2 ≃ Fin r →
+                  Fin k ⊕ Fin 2 ≃ Fin r →
+                    { x // (S x).rank = k } →
+                      OpenPartialHomeomorph (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F)
+                        { x // (S x).rank = k }
+'CriticalEmbedding.NewBatch01.ordinaryImmersionChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryImmersionRead : {E : Type u_1} →
+  {F : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : NormedAddCommGroup F] →
+        [NormedSpace ℝ F] →
+          {k r : ℕ} →
+            OpenPartialHomeomorph E (Matrix (Fin r) (Fin r) ℝ × F) →
+              Fin k ⊕ Fin 2 ≃ Fin r →
+                Fin k ⊕ Fin 2 ≃ Fin r → E → CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F
+'CriticalEmbedding.NewBatch01.ordinaryImmersionRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ordinaryImmersionChart_split_derivative : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] {k r : ℕ}
+  (H : OpenPartialHomeomorph E (Matrix (Fin r) (Fin r) ℝ × F)) (S : E → Matrix (Fin r) (Fin r) ℝ)
+  (hfirst : ∀ (x : E), (↑H x).1 = S x) (row col : Fin k ⊕ Fin 2 ≃ Fin r) (seed : { x // (S x).rank = k }),
+  AnalyticOnNhd ℝ (↑H) H.source →
+    AnalyticOnNhd ℝ (↑H.symm) H.target →
+      have e := ordinaryImmersionChart H S hfirst row col seed;
+      have σ := fun u => ↑(↑e u);
+      have Ψ := ordinaryImmersionRead H row col;
+      ∀ u ∈ e.source,
+        σ u ∈ H.source ∧
+          AnalyticAt ℝ σ u ∧
+            AnalyticAt ℝ Ψ (σ u) ∧
+              Ψ ∘ σ =ᶠ[nhds u] id ∧
+                fderiv ℝ Ψ (σ u) ∘SL fderiv ℝ σ u =
+                    ContinuousLinearMap.id ℝ (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F) ∧
+                  Function.Injective ⇑(fderiv ℝ σ u)
+'CriticalEmbedding.NewBatch01.ordinaryImmersionChart_split_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,20 @@
+CriticalEmbedding/NewBatch01/ActualHosts/UnitJetMenu.lean:17:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch01/ActualHosts/UnitJetMenu.lean:70:4: error: Type mismatch: After simplification, term
+  hne (QuadraticMap.comp Q ↑↑χ) hQ' x hx
+ has type
+  Not ((fun y => (QuadraticMap.comp Q ↑↑χ) (1, σ y)) =ᶠ[𝓝 x] 0)
+but is expected to have type
+  Not (∀ᶠ (y : Z) in 𝓝 x, Q (v y) = 0)
+CriticalEmbedding/NewBatch01/ActualHosts/UnitJetMenu.lean:79:9: error: Type mismatch: After simplification, term
+  hQ
+ has type
+  @Eq ℝ (homogeneousCoefficientNorm Q) 1
+but is expected to have type
+  @Eq ℝ ‖quadraticCoefficientFunctional q‖ 1

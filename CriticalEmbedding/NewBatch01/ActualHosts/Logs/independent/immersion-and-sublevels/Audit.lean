@@ -1,0 +1,21 @@
+import CriticalEmbedding.NewBatch01.ActualHosts.OrdinaryImmersion
+import CriticalEmbedding.NewBatch01.ActualHosts.QuadraticSublevel
+import CriticalEmbedding.NewBatch01.ActualHosts.QuadraticFamilySublevel
+import CriticalEmbedding.NewBatch01.ActualHosts.PencilSublevel
+open CriticalEmbedding.NewBatch01
+#check @ordinaryImmersionChart
+#print axioms ordinaryImmersionChart
+#check @ordinaryImmersionRead
+#print axioms ordinaryImmersionRead
+#check @ordinaryImmersionChart_split_derivative
+#print axioms ordinaryImmersionChart_split_derivative
+#check @all_unit_quadratics_sublevel_bound
+#print axioms all_unit_quadratics_sublevel_bound
+#check @all_unit_affine_host_sublevel_bound
+#print axioms all_unit_affine_host_sublevel_bound
+#check @all_unit_quadratics_family_sublevel_bound
+#print axioms all_unit_quadratics_family_sublevel_bound
+#check @all_unit_affine_host_family_sublevel_bound
+#print axioms all_unit_affine_host_family_sublevel_bound
+#check @exists_square_pencil_host_sublevel_bound
+#print axioms exists_square_pencil_host_sublevel_bound

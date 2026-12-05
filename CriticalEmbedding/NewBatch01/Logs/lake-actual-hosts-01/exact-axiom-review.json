@@ -1,0 +1,35 @@
+{
+  "entries": [
+    {
+      "name": "actual-hosts",
+      "exit_code": 0,
+      "seconds": 71.85683833900111,
+      "jobs": [
+        "2931"
+      ],
+      "own_queries": 12,
+      "sha256": "5ae3504824213269a7b019955271394c10ef87de32fef8cd187bd61989861851"
+    },
+    {
+      "name": "default",
+      "exit_code": 0,
+      "seconds": 2.037009722997027,
+      "jobs": [
+        "2608"
+      ],
+      "own_queries": 0,
+      "sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d"
+    },
+    {
+      "name": "canonical-axioms",
+      "exit_code": 0,
+      "seconds": 3.3460056059993804,
+      "jobs": [],
+      "own_queries": 12,
+      "sha256": "8be8938535567a1795ae5737b54a588c555f8fada2b35224bdb5944e4219a3df"
+    }
+  ],
+  "source_unchanged": true,
+  "source_count": 66,
+  "actual_main_theorem_proof": false
+}

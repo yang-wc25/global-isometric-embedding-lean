@@ -1,0 +1,18 @@
+@ordinary_pivot_model_nontrivial : ∀ {r d : ℕ},
+  4 ≤ r → Nontrivial (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ))
+'CriticalEmbedding.NewBatch01.ordinary_pivot_model_nontrivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@all_unit_affine_host_ray_menu : ∀ {E : Type u_1} {Z : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup Z] [inst_4 : NormedSpace ℝ Z]
+  [Nontrivial Z] (σ : Z → E) {K : Set Z},
+  IsCompact K →
+    (∀ x ∈ K, AnalyticAt ℝ σ x) →
+      (∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (1, σ y)) =ᶠ[nhds x] 0) →
+        ∃ s N c,
+          0 < c ∧
+            (∀ j ∈ s, j.1 ≤ N) ∧
+              ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                homogeneousCoefficientNorm Q = 1 →
+                  ∀ x ∈ K, ∃ j ∈ s, c < |iteratedDeriv j.1 (fun t => Q (1, σ (x + t • ↑j.2))) 0|
+'CriticalEmbedding.NewBatch01.all_unit_affine_host_ray_menu' depends on axioms: [propext, Classical.choice, Quot.sound]

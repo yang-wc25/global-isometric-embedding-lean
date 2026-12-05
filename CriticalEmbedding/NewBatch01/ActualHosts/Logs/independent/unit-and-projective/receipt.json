@@ -1,0 +1,697 @@
+{
+  "started_utc": "2026-12-05T18:14:19.135623+00:00",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "dependency_revision": "bc6d492ec9c5960e8c165b3aa7f051f61dc71361",
+  "dependency_git_blob": "8bbc22b37c5d427184103281dd9d0146e81c82ba",
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness": "a6e453f3beba6c6ae2ce1aaae773bd355e14794986720be662bb93e5ec111029",
+    "CriticalEmbedding/NewBatch01/ActualHosts/UnitJetMenu": "7bf2b04ab70e7f4afdbda3ab8d12a076be4771c0dde2199b9ab2f9d7913c52b6"
+  },
+  "additional_queries": {
+    "CriticalEmbedding/NewBatch01/ActualHosts/Projective": [
+      "fcb76318cf7e5fce04a1d06a4172394a139d68ac4c1198af81ff274f3a6e9f3a",
+      "exists_homogeneous_pencil_host_jet_floor"
+    ],
+    "CriticalEmbedding/NewBatch01/ActualHosts/MixedStress": [
+      "17b269cb8e4a057533d082befebbaf184885c6d5bff708cf65595dbf1a9e026d",
+      "exists_physical_mixed_stress_host_jet_floor"
+    ]
+  },
+  "query_sha256": "0996ee3ff2aadc3edd8ddf79ef3c466754239067bb7842dec0c5612f9709c1b0",
+  "dependencies": [
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Checks.olean.private",
+      "sha256": "15197a68a109daa78541b447096624c938e2d913da42fcf8f99c30f7c1a69646"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/AffineQuadratic.olean.server",
+      "sha256": "f97f2ae86845c765f7288f630ae3d03472c4b51b032e0185e96f495fcf9477ac"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/All.olean",
+      "sha256": "855451d82522aba6a650c466d2da09f79a0859f1e20bf09338ad904bdc05383d"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/QuadraticDetection.olean.private",
+      "sha256": "5c7e86410828da6def555d26678e787a7a89c5a84f87127342460ffc8f36e1e5"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Checks.olean",
+      "sha256": "1f9d8467007ab710219f1ab5ab82b645e527d2aca7eb7e8fa29fbcd47c14a207"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/RankOpen.olean.server",
+      "sha256": "0ac85fadb29bb2a3b05404f951a44563567bc1220084a7f2916702a93d4ed8cc"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/HostJetFloor.olean",
+      "sha256": "598ac731929f665b135996ef6fda7d2c07303e9d9e9bd39a2460a8564ffb2210"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean",
+      "sha256": "5ff1ddfd685a4ef421d63e8786ee763221ef0ad161a8beffdf3e16187f74cc4e"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean.server",
+      "sha256": "cf0f0353933a99bcf03430d7fb4a2fb1e845602fd3cceea0b2f12967f922cb58"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/RankOpen.olean",
+      "sha256": "1cb42c7b682a1067c6256fde5cbca6ecc1d46f18ad70f75caed056f6e2902af8"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean.private",
+      "sha256": "0ad415a0aa0622211a8d86602f4ea124334b43ddce2487deb664d876e0ed32ce"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/AnalyticRankCone.olean.private",
+      "sha256": "09d6c2ad08cf16a5626845bbfaee02956f3e6b5f0489f6b4f1d74a12cd522003"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/All.olean.private",
+      "sha256": "86f167e32989ec3e7560c27043bfc7833b95900cf0a2306c074af483a7e076a9"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean.private",
+      "sha256": "b4b0c16cf6adbb5278ce0d0b147b700ee347cd70d6db52e87bce51b9b6a5ee3f"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/RankClosure.olean",
+      "sha256": "aaeaa35cb280d26a17877a3dfeb82ea60cc99c0f7a214a63afd464fbbc2b47a7"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/QuadraticDetection.olean.server",
+      "sha256": "bb94bedad9fc1b44ca0cd1125074119af2bed847570a0e404063d8c3cd986ab6"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean.private",
+      "sha256": "29db2bd0cf46b0eb0c45dc8faf38446747f047f0bf2e79157ecb54882172fcc0"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/CoordinateGerm.olean",
+      "sha256": "79882ac3775c93efdad224c14b5898259c8f29608c35b29d04cd5db9f6bd15a9"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean",
+      "sha256": "516b6cdee69e351321e55c02e4614656b96ae07975f11703ab5ed254e5f2f0d1"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/LowRankCone.olean.private",
+      "sha256": "caac63ad02f13c6c02527060aea16775a30caf4c427f0a2d99e3aa3e49660c09"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/QuadraticUnitSphere.olean",
+      "sha256": "673adb24beaef38b7d4178a7b1d6c8af916f40ee647e55a0982c1bb4d9c2f292"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/CoordinateDetection.olean.private",
+      "sha256": "6fa980a7557185f0c6f6dbfb0bed6ece3d34740b3dee404ad47b5b5cbb8464d9"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean.server",
+      "sha256": "8a0205e56dcae5f5d3cde9181b63c0b9930c7aaec90ae25b658bd8533209c3de"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/RankFactorization.olean",
+      "sha256": "b3c5ed873b3cd33f19f7f88d7efcd5d0e036d5f8924fa91d7c799a80254d8fe8"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean.server",
+      "sha256": "698f5316ade20139828fe5525903ff7af31b37474ad57b3e181b72527f69f50b"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/PolynomialDetection.olean.private",
+      "sha256": "524e94dc5083fc515d59d9065de25ca3bb7e40929a007f6c4527d6324227f59c"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/CoordinateDetection.olean.server",
+      "sha256": "ade4fdf9acbe249ef43b024b076e50183a2728eb0cf814882fa70b736a74b39f"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/RankFactorization.olean.private",
+      "sha256": "21c2045e0b707ca3d507e68e23476938f2729e9832501f2f27b38b7ddccc36b0"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean",
+      "sha256": "b451730b93b9d047d87e4d8d8ee7c0131550dc46fdd7d683caf87dd5c59c2e5c"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/LowRankCone.olean",
+      "sha256": "ed57757c6971ab96545cf20fc7a5ba61d51e00ea6c005db6d92ad4fc7d53310a"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean",
+      "sha256": "d74f7c5ee6526ccf7b577bd00038ef55efecc2073afa3b122cc0e6475cc01973"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/FiniteJet.olean",
+      "sha256": "1686ea620bb2ef12b4d90053b06d18a9fe54ea7b19b4c2e7d57df5756d2636d3"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/QuadraticDetection.olean",
+      "sha256": "0021bdc54b4068c8e5f8ed0249d532cda584395fcc6edca98db8fd9d3197c63d"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/AnalyticRankCone.olean",
+      "sha256": "15aa02795923b1c32b4e674900f4aedd3d78c50a8c54fd603f1577ac5c56fb21"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/RankOpen.olean.private",
+      "sha256": "5adeb6c36cfc17d246c78fb4c19eccbbc2accecff574222bbb93556f54548666"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean",
+      "sha256": "bc924a621802349acbdc14360f2fe724b3ce0162d70480f96c547bca48595fc7"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/AffineQuadratic.olean.private",
+      "sha256": "8b05264010e52141b7e697a642565c297186a0f1cab82fcdd3b4a493c7176e79"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/PolynomialDetection.olean",
+      "sha256": "a50e1d05490b67085234478d326f063eb977e3da6be2cc9c5c9c2c68abe8c66c"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/OrdinaryHost.olean.server",
+      "sha256": "e04c17ce020206dad4c99d737fa32c36b276fed3aa24d1a9fb031b1d4f9d9654"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/OrdinaryHost.olean",
+      "sha256": "49b67912d7a0e8de74774d974a4431527bde1a556a21cc496463c7dd2bba3543"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Checks.olean.server",
+      "sha256": "2336f55f881607d7913099f5d9b6038e8f035c5163bc3d3dddc9dbbfde605c26"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean.server",
+      "sha256": "51b7fbf4e3d0d6a52e20a46b3f33224b43668850c7395a1c336b5bcf929b2938"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/All.olean.server",
+      "sha256": "b0d7c1953e0dee7c56cbb31a589d9c5a5d765d2b0c0965763e229e8a8213bf83"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/CoordinateGerm.olean.private",
+      "sha256": "373cd7eb37e7f817d42b30ac314ab62071b4167e37d361744c54454c29776cf9"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/RankFactorization.olean.server",
+      "sha256": "379c282d1c7f1bde5fa713662e5e22edb292c4db58a154d3bde33893a5e737d7"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean.private",
+      "sha256": "1fab4bc9c8ce027a2c2d9b149d7da235cd3e6a7b0b635af2d2218ba3a02970a7"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/AffineQuadratic.olean",
+      "sha256": "03f3adfdb5860b4ffe6c32905005c8e57fe2d2a9c7b34882b311345c0eb0772d"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean.private",
+      "sha256": "37d34fa113ebd6a4c99409eca16a87bc6830fde53522db2e2615cde513608235"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/RankClosure.olean.server",
+      "sha256": "f64948546ad8be0a0bebaa9455dd3df5468a8950aaefd297df07fcf44541e9fa"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/CoordinateDetection.olean",
+      "sha256": "76d90ca321a5c2f723d0b8bd82b8f9fb12626283cdbf016927287bf593817a3b"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/RankClosure.olean.private",
+      "sha256": "7241b822eb17cef6f43e2adaea7307162e7a035916fbaa40d001f7eef91cc382"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/PolynomialDetection.olean.server",
+      "sha256": "f258d88145e2358b963acabb6426f63d05186a73c38c63831a868cde5db591d2"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/OrdinaryHost.olean.private",
+      "sha256": "e7303d72afb804aa61967d46f0c71680db05cdb50755bc4d67c65fff07c0dc11"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/CoordinateGerm.olean.server",
+      "sha256": "8da9627d6796d9e8cd4b34f20a3e10330e1f015d545b8cf8280bdaba8f30d75f"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/AnalyticRankCone.olean.server",
+      "sha256": "040410574aa33220bafffac7ba8580143c8074aaa9433bb9ed5628783c7c5cb6"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/LowRankCone.olean.server",
+      "sha256": "640c69e777a63f7bee4bbe4d8539048aaa4bbb75e1e5bcba602c9b1418c58617"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean.server",
+      "sha256": "52cef3be340de71d6cb2f8c190051a1ecc18b6dd14c9a43088dc86147d2ce50b"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.olean",
+      "sha256": "409da55a558126dccfbbcca64359d9ce52859017dae1e67a3b1c39f7ae8e1311"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean",
+      "sha256": "4d8a3e5dd50017f37b5596c5cca1977c4ee0ed5e483de3f697d34664f7449ae7"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean.private",
+      "sha256": "d606db59e975cc69027b054f93188c625d6ec54c5e2de3bfe0e1d7b572726fe2"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean.server",
+      "sha256": "2f0e0caae646f23620b7aaf81d35499407f8348f4b670f662b129b477c76fa5f"
+    },
+    {
+      "artifact": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean",
+      "sha256": "12ac8e2af5b3bfba2fe8b976264dd9b14950460659c03757273058aa318d64a7"
+    },
+    {
+      "artifact": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean.server",
+      "sha256": "66f256bfe9f6088291fb4342a4178e8c49292fdf31e6347707111a6b8ddc92b6"
+    },
+    {
+      "artifact": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean.private",
+      "sha256": "93b84dea01a1ff589efd775924d3f0d4d0e8f6a9e82b7db9d08545238e275370"
+    },
+    {
+      "artifact": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean",
+      "sha256": "cf2e4ebc1a0073dd3f48ef84f46dbd3311d1812ee75028b6c4d6d46ae1865e1d"
+    },
+    {
+      "artifact": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean.server",
+      "sha256": "6ccfdd1065125ab0aa3e58ccafd15491c1b51ee9ec04ed36e12746bef5e9362e"
+    },
+    {
+      "artifact": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean.private",
+      "sha256": "07511578cfaa84e43281789529b8c07dc517fd89c099640b2b25b71098de5bd4"
+    },
+    {
+      "artifact": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean.private",
+      "sha256": "93e24285baf8f62b82b96648a4a10651c1426ff871083c58503c001364a54077"
+    },
+    {
+      "artifact": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.olean.server",
+      "sha256": "8aaa58b31d36d78a5dfb3c0819968808fd6c081fa392b394817517b065d6ec50"
+    },
+    {
+      "artifact": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean",
+      "sha256": "f985097b4bd0370e6b8f08901be837d464a401f1209b3ea621e8d9560ecd75c9"
+    },
+    {
+      "artifact": "Upgrade/RankQSchurRank.olean",
+      "sha256": "c44618d9e809f380a59073b74c8efa330f912eb6cde21efcc28302a80da7a31f"
+    },
+    {
+      "artifact": "Upgrade/RankQLegalSchurDerivative.olean",
+      "sha256": "5c1b33124f59ab879a64b623bd1b41f9f353c13b3eea93dae065397a373de8a6"
+    },
+    {
+      "artifact": "Upgrade/RankQSchur.olean",
+      "sha256": "b661ec9ddfb366331cbdae76ab215d133d0c546b5bdf96d77b93093f01f58f8c"
+    },
+    {
+      "artifact": "Upgrade/RankQSchurDifferential.olean",
+      "sha256": "8ecab98ef31f2fe0e0a4fa6413b5b0e6ab757eae73a9c09e2a6dab1f0a422552"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/TensorContraction.olean",
+      "sha256": "37f3ab070234332b6f13a70cf483f0a0b8b2c006ea1b317646310eca3e3b488e"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean",
+      "sha256": "ad8590aca16e689c2a61b536115afaf221aee1221bdfcbee5b8140ea9cf73393"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/ContractionCovectorFamily.olean",
+      "sha256": "21121aa804ade0e6c02287b14caae7bc917a9f1ba8aa1aa7702d9700dde8855b"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SmoothFrameGramCoefficients.olean",
+      "sha256": "cb5daa65cf8f4c2f32c39891a31f6958d354e69f00fad4bfe419567d7ecfa722"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SymmetricBilinearRelations.olean",
+      "sha256": "d56396b143f73b34c54b54bac1f2052007dfe2f4ed2cbb7980b74f77b2d33ee2"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SymmetricBilinearDescend.olean.hash",
+      "sha256": "fde8af3fb4e0a9c08d04f1d922765015341c95536bf288e683700e6ffcb21664"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.olean",
+      "sha256": "b6405b714fb5fdd5cbfda8c607b4587a1f6b682f90f5f0b0c4d02bff454c1143"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.olean",
+      "sha256": "b86ea63e49dc6b76aa51171fba29fdf5936c9b181b9163cf612422e6602b11f2"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean.hash",
+      "sha256": "9280053572fbf7b4818ec236e61672f9ba955730e690667a09e135334161b2cc"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SupportedKernelRadicalClosed.olean",
+      "sha256": "b77bd4067c1328a8cf7cf87f26e8d7d55a5729aa016307f3ff2df14ff55dd437"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/NormalProjectionGramFormula.olean",
+      "sha256": "4f61d32f3224b3a55af9ea35d3a887d9a1888248407db43b455948df2e27b50d"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SymmetricSquareLinearMap.olean",
+      "sha256": "86def0efcb2aae7e1e4e473831db4a583d4627e9f62a1986b9246146a8e52def"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean.hash",
+      "sha256": "ce4a454c4edb209205995114af48d52ac93e34384d077655dc25e9182acd2034"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/TensorContractionRelations.olean",
+      "sha256": "d4ec47fd0af5b861b69dcb0cbeaa9f65931ad1674351dce4f400a116b2916440"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/FrameGramInvertible.olean",
+      "sha256": "77ddb4dd7730aa18d1b0209048aba3b3f48eb5e84272f429d215c62b9eafb724"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/BilinearContraction.olean",
+      "sha256": "0ad1780077cbab25f81cd30b6f227b3d9e485d1cbee9627336615424ae23f76e"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/QuotientContraction.olean",
+      "sha256": "93dab52230bffd9a0294e49ad9df8bf8b6f1fe99c4f0726e2439548b39adced3"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/FreeGramRightInverse.olean",
+      "sha256": "e7f003df036e60abd1713364d0f0265f9fdf7eaa849913f775deb9525f49794b"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/TensorContraction.olean.hash",
+      "sha256": "3c46b7abfa8c52cb116266a89a81c0560ede35cae4de5291d5b7a2dd0a8f8bbd"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SymmetricBilinearRelations.olean.hash",
+      "sha256": "8d62db3ec5b907c915e3f56d1f7687db7903e4e5f8f6105c01e77b250146ad63"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SymmetricBilinearDescend.olean",
+      "sha256": "df1e8a14ecf4708e821cd7906decc25365db9e0bd545f2a4ddfcc0232ce1b752"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/NormalProjectionGramFormula.olean.hash",
+      "sha256": "9ea1876555baf60ccbbbe17de0be862ff0bcc88a8aa541fe720c24387a352a1b"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SymmetricSquare.olean",
+      "sha256": "b819af069fdc0206cddebc712c3d8e80795e187c9fda542e39ef239e84ec2a9e"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/TensorContractionRelations.olean.hash",
+      "sha256": "ae740aa221740d13f7fbb92ab41d4c0bad9c9020a887aff3d6d0b337936e600d"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/BilinearContraction.olean.hash",
+      "sha256": "8acd174d019aa2b09bd933e4eb8c6ca7b82541b08f3473630c3a39f8140e04b3"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SymmetricSquareLinearMap.olean.hash",
+      "sha256": "dcada88afcd791f5fbdb3e0f53fdafb0f301168854d228f257cf4e6c19d04fce"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean",
+      "sha256": "c7613a4eb457d59616c3b93cd08392c4250e53e21d5c03add0746149f6ec779b"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/SymmetricSquare.olean.hash",
+      "sha256": "9e80f4d5e0335f5cf7c7013230fc0bd4a27330fbef50484e6c8ea28219671ace"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/QuotientContraction.olean.hash",
+      "sha256": "4ef97a4381634fcd961d77b769f118aa4ef35ac47e38bb47175e27390599919b"
+    },
+    {
+      "artifact": "GlobalEmbedding/Paper/FrameGramInvertible.olean.hash",
+      "sha256": "570714d9c615ede318264866c5d336b54fb3d4fd659527ac9d62cae114e4c402"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/FiniteJet.olean.private",
+      "sha256": "ff0e5c1c3bf160ee0331b2666cf6b12ba75842ffe0adeaf68797e169b3f6c029"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/FiniteJet.olean.server",
+      "sha256": "4460ffa39f23ee48aff49a938a99024d8278e2595891508ba2089df1a5862afa"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.olean",
+      "sha256": "3a3b15d83dca6c82e0256fdfb23ec6d5c9cbbdab917cdbf24077528d31692ccd"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.olean",
+      "sha256": "2a403a96d211d930bd68c4258a274dd5a28bb60edd6768f39216ca91b9fe76bd"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean.server",
+      "sha256": "8355b509c4c0963053e60281ea16bad6e102dfa9d022cc3cac838b46468aaab7"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.olean.private",
+      "sha256": "2fb7521ddc7f7242eede5c178d7a1bbd90b3d50de9918724a78d466d776a8df1"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/CompactHostJetGuard.olean",
+      "sha256": "c40db0339082f733a11fdf9754f7b983e846cedbfc554c55695436eb1cf22be7"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.olean.server",
+      "sha256": "11f9382e44b453214e0a83cc450a4d9d2dc7e1556a79b5f27abcf1bae8e5f291"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean.private",
+      "sha256": "14fd8de65d90618a5fd80e559f1ca9f9360693b2a0c282fec4ff3dc02701ea23"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostJetProduction.olean",
+      "sha256": "384917aa2f7eba747ff9de894ac221afa4b04258bc2af08b97242d51b281ab8d"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean.private",
+      "sha256": "245d7accfe1cb969c60ab72ad8112dce4121130cc15981a32a7a24f744325567"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean",
+      "sha256": "a8e7d2b2f6bd39a4ebf67127ba05e3d7d06386d6409995b3f959591b1035999d"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/PencilHostProduction.olean",
+      "sha256": "982303cb571cc4ee02a4e4f8019b0e2249f9f078fd77c406a05d1a4e9bb2ad5c"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostProduction.olean",
+      "sha256": "61b81058b5f9b108e8528c65153ad9025ad3e12d1229b1746a11cd586657485b"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostProduction.olean.private",
+      "sha256": "392b3c04480c06e5bce33933c658ebd45df77418d074f42c7110af62f8af422a"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.olean.private",
+      "sha256": "707e0a5f128e4a31ea1ffd2709b92a29d6f4c69926942bb45ab89846122bdded"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/RankStratumChart.olean",
+      "sha256": "08d91cebeff222df24d880a2892fb4f0bc7ad366c753582bb884004b08dcb304"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.olean",
+      "sha256": "a8db9d4f8809a69796d0f178596a6c573bfb8bc4210b2ffc80d20005fb72e291"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.olean",
+      "sha256": "170bbb02e421462cbfe2031b8efa7a5ad3cabd66378829cf7fadc203913017cd"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.olean",
+      "sha256": "1c753f08bc729168723e337d79421393065386ff6117faa6e669ac2cdef6b865"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostDimension.olean.server",
+      "sha256": "96c8605f81190a7a46fcb29c6b82a96d2703bfeb670aed9a8de4a62eef1103e1"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/OrdinaryHostProduction.olean.server",
+      "sha256": "95a60e239ad476b74ed0d8a234c455e777fdb2667e5e5798c6d7720b9721c2ad"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Continuation/LocalPredicateChart.olean.server",
+      "sha256": "a5145f9b88cfcda2da59dbfd6607790757dc9ce87974575417943a73919e265b"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/Verification/PencilHostChecks.olean",
+      "sha256": "f1d8f2010c1de5a724d381c749d4cbc7a181e80636127420643c3b7479547fcd"
+    },
+    {
+      "artifact": "CriticalEmbedding/Foundations/Phase1/PhysicalReading.olean",
+      "sha256": "f0787aeed2ede02f4733afdeec0b6a6f9ab910d96b13a8c42618fc56c2b3cf92"
+    },
+    {
+      "artifact": "CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.olean",
+      "sha256": "aa1b2848e9e925db766659a730c2579f61dd01eb5092e55b19f44038a5030778"
+    },
+    {
+      "artifact": "CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.olean",
+      "sha256": "6e051dad478295ef68a1c73934c9e24d8522a25f15d7f6e0ccdba5b553e09d79"
+    },
+    {
+      "artifact": "CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.olean",
+      "sha256": "1f1d4d31ed0679257bdd15e4302006c32601c9c5a77ef7358a013fab1c2cf3e7"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/FiniteMenu.olean",
+      "sha256": "01f0337ea68449c9e9a19d5a52a11859cfa8a7d861f87256fbec260048cd1481"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.olean",
+      "sha256": "4f4268ecf4a8c9735e31ad1faa5e64cacc83c12baf54022887a83eb60aeb20e1"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/Packing.olean",
+      "sha256": "c7eb6ba53af5495f10c2cedcdd363a409c615a88c90a6710b5ec4c9cd514487b"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/ParametricCover.olean",
+      "sha256": "42bc579c83d55de063960c495c862c078082ca0ceba6db4a4bb33a8efe7fd37e"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.olean",
+      "sha256": "14e9b8cde4abfc7f2b9606c0f7ed4054aa3ea93c170a023a1c08dfed4481b8e0"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/ParametricBoxes.olean",
+      "sha256": "fbf5147fa5f42ee99463cae7571706153f09294970d3f242ad805ea209a98de9"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.olean",
+      "sha256": "9419af9197de30cd8aba6841339895f2ad06f720d390c58a2b8d2a4dd052cc57"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/LocalizedFamily.olean",
+      "sha256": "55a0ac2bce3e6cb6618d8e13bbe2f9589dd48d21c6db8dc4f08ae9202c0a960b"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/UniformAnalyticSublevel.olean",
+      "sha256": "5dadf5fa56c1fd79b307c4535fc8eeafb443cb6e82154a5021cda7048e5d02ec"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/CoordinateMeasure.olean",
+      "sha256": "1a18589254331baa97c51563c70b18b2b8e380a5e9bf6bb6038bb32a70361c72"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/Boxes.olean",
+      "sha256": "876950fc3d34de644dae229de6e41ea7c56d0740b2afe400e9f728014f0d55e8"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/AdaptedBoxes.olean",
+      "sha256": "2f91e6c46ad04d3604ccf77e39a5d8b07664ff0ea9453274436bfc9591d2f313"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/Measure.olean",
+      "sha256": "90be4feb75087f91192d9b3d3a61ec507816d54fc3623e4d1ff24dc73bbe01d9"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.olean",
+      "sha256": "7a5a1c72d3e80adc113f3b6514ad2eabbb31d2a26b315e3b8f3d3cd1c33eca90"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/FiniteCover.olean",
+      "sha256": "8228c394b172a35ec77ac67551f30c5fac71dea0a57246778da234dc64e5619c"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch07/Sublevel/DirectionCoordinates.olean",
+      "sha256": "6c141684979f345a037da628d2700cca2711f72eedd851159d774c5bc703886d"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/ActualHosts/Projective.olean",
+      "sha256": "8b513ad603403c8d540d3ee3d4ba38575fec580552c44d31e71397257bbd0cc1",
+      "source_sha256": "fcb76318cf7e5fce04a1d06a4172394a139d68ac4c1198af81ff274f3a6e9f3a"
+    },
+    {
+      "artifact": "CriticalEmbedding/NewBatch01/ActualHosts/MixedStress.olean",
+      "sha256": "052953e62e089ec2c4c216d2c01c6b6e17ad49d2a5c3645ed3416fc207f3d827",
+      "source_sha256": "17b269cb8e4a057533d082befebbaf184885c6d5bff708cf65595dbf1a9e026d"
+    }
+  ],
+  "entries": [
+    {
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/actual-unit-menu-nskdn5cw/CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness.olean",
+        "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness.lean"
+      ],
+      "start_utc": "2026-12-05T18:14:19.170006+00:00",
+      "finish_utc": "2026-12-05T18:14:21.943794+00:00",
+      "exit_code": 0,
+      "log": "ParametricWitness.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ActualHosts/UnitJetMenu.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/actual-unit-menu-nskdn5cw/CriticalEmbedding/NewBatch01/ActualHosts/UnitJetMenu.olean",
+        "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ActualHosts/UnitJetMenu.lean"
+      ],
+      "start_utc": "2026-12-05T18:14:21.944654+00:00",
+      "finish_utc": "2026-12-05T18:14:25.005378+00:00",
+      "exit_code": 0,
+      "log": "UnitJetMenu.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/workspace/scratch/bba1b095a077/audit_notes/actual-unit-menu-nskdn5cw/Audit.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/actual-unit-menu-nskdn5cw/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T18:14:25.012788+00:00",
+      "finish_utc": "2026-12-05T18:14:26.944771+00:00",
+      "exit_code": 0,
+      "log": "Audit.log",
+      "log_sha256": "166fbf3ed7692ad0c6752a23ba3f5a66a7401d3b042aadd17ff042bee595da65"
+    }
+  ],
+  "all_verified": true,
+  "axioms": {
+    "ordinary_pivot_model_nontrivial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "all_unit_affine_host_ray_menu": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_homogeneous_pencil_host_jet_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_physical_mixed_stress_host_jet_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "finished_utc": "2026-12-05T18:14:26.945935+00:00"
+}

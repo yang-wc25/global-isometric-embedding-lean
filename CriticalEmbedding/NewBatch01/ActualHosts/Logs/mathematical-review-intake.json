@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/AngularOrderAudit.md",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/angular-order-and-dimension.md",
+      "sha256": "844ba70f7468c313d0dba90b105f964a53f6c32dd49a9b80bfe5077d45749f93"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ActualHosts/PersistencePlanReview.md",
+      "original_path": "/workspace/scratch/bba1b095a077/audit_notes/reference-material-persistence.md",
+      "sha256": "2d8cb089824a54c6ee50313ff93280e4dc57f25f2810b21ed6434d1762c1f414"
+    }
+  ]
+}

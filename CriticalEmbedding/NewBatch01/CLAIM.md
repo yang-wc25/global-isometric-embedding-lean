@@ -37,3 +37,13 @@ candidate sources, even when individually compiled, are excluded from the
 70-declaration continuation packet. Only the same three original direct
 agents continue. A module build or publication is not an endpoint for this
 window or a proof of the requested embedding theorem.
+
+The second packet was published as `2a5ffede6cbd84f8ec5c9e2e9f3b40401895845a`,
+parent/expected SHA `503412ca3a8185d22246ae2d2cffee9ab0a7abe5`, with
+`force=false`. All 137 changed files were read back completely and matched
+both content and Git blobs; the compare and full tree matched the allowlist.
+Its publication receipt is `Logs/publication-2a5ffede.json` and Issue comment
+7443051248 records the outcome. The next `ActualHosts/` packet freezes seven
+production files and twelve declarations. Its successors in `HostRefinements/`
+were separately registered at comment 7443107788 and are excluded from that
+twelve-declaration scope.
