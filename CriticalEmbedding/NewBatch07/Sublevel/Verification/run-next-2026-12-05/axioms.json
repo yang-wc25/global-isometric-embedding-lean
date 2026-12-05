@@ -1,0 +1,117 @@
+{
+  "CriticalEmbedding.NewBatch07.Sublevel.abs_poly_coeff_le_of_separated_nodes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.large_fibers_of_prod_measure_lower_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.length_pow_mul_abs_poly_coeff_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.volume_le_rpow_of_poly_coeff_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.volume_polynomial_intervalSublevel_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.polynomial_intervalSublevel_eq_empty_of_degree_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.continuous_bivariatePolynomialEval": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.abs_bivariate_coeff_le_of_separated_nodes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.area_pow_mul_abs_bivariate_coeff_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.area_le_rpow_of_bivariate_coeff_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.volume_bivariate_polynomial_sublevel_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_haar_lipschitz_image_factor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.haar_lipschitz_image_le_self": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_inverse_map_haar_factor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_le_of_map_le_smul": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound_of_germs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_weighted_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

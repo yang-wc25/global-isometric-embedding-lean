@@ -1,0 +1,71 @@
+CriticalEmbedding.NewBatch07.Sublevel.exists_haar_lipschitz_image_factor.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+  (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
+  (hdim : Module.finrank ℝ E = Module.finrank ℝ F) :
+  ∃ κ,
+    0 < κ ∧
+      ∀ (L : NNReal) (g : E → F) (S : Set E), LipschitzOnWith L g S → ν (g '' S) ≤ ↑κ * ↑L ^ Module.finrank ℝ E * μ S
+'CriticalEmbedding.NewBatch07.Sublevel.exists_haar_lipschitz_image_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.haar_lipschitz_image_le_self.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {L : NNReal} {g : E → E} {S : Set E} (hg : LipschitzOnWith L g S) :
+  μ (g '' S) ≤ ↑L ^ Module.finrank ℝ E * μ S
+'CriticalEmbedding.NewBatch07.Sublevel.haar_lipschitz_image_le_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_inverse_map_haar_factor.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+  (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
+  (hdim : Module.finrank ℝ E = Module.finrank ℝ F) :
+  ∃ κ,
+    0 < κ ∧
+      ∀ (L : NNReal) (f : E → F) (g : F → E) (K : Set E),
+        MeasurableSet K →
+          AEMeasurable f (μ.restrict K) →
+            Set.LeftInvOn g f K →
+              LipschitzOnWith L g (f '' K) →
+                MeasureTheory.Measure.map f (μ.restrict K) ≤ (↑κ * ↑L ^ Module.finrank ℝ E) • ν
+'CriticalEmbedding.NewBatch07.Sublevel.exists_inverse_map_haar_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_le_of_map_le_smul.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [MeasurableSpace E] [MeasurableSpace F] (σ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) (f : E → F)
+  (hf : AEMeasurable f σ) (ρ : E → ENNReal) (D : NNReal) (hρ : ρ ≤ᵐ[σ] fun x => ↑D) {C : ENNReal}
+  (hmap : MeasureTheory.Measure.map f σ ≤ C • ν) : MeasureTheory.Measure.map f (σ.withDensity ρ) ≤ (↑D * C) • ν
+'CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_le_of_map_le_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound_of_germs.{u_1, u_2} {E : Type u_1}
+  {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+  (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
+  (hdim : Module.finrank ℝ E = Module.finrank ℝ F) (e : OpenPartialHomeomorph E F) {K : Set E} (hK : IsCompact K)
+  (hKS : K ⊆ e.source) (he : ∀ y ∈ ↑e '' K, ContDiffAt ℝ 1 (↑e.symm) y) :
+  ∃ C, 0 < C ∧ MeasureTheory.Measure.map (↑e) (μ.restrict K) ≤ ↑C • ν
+'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound_of_germs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+  (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
+  (hdim : Module.finrank ℝ E = Module.finrank ℝ F) (e : OpenPartialHomeomorph E F) {K : Set E} (hK : IsCompact K)
+  (hKS : K ⊆ e.source) (he : ContDiffOn ℝ 1 (↑e.symm) e.target) :
+  ∃ C, 0 < C ∧ MeasureTheory.Measure.map (↑e) (μ.restrict K) ≤ ↑C • ν
+'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_weighted_bound.{u_1, u_2} {E : Type u_1}
+  {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+  (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
+  (hdim : Module.finrank ℝ E = Module.finrank ℝ F) (e : OpenPartialHomeomorph E F) {K : Set E} (hK : IsCompact K)
+  (hKS : K ⊆ e.source) (he : ContDiffOn ℝ 1 (↑e.symm) e.target) (ρ : E → NNReal) (hρ : ContinuousOn ρ K) :
+  ∃ C, 0 < C ∧ MeasureTheory.Measure.map (↑e) ((μ.restrict K).withDensity fun x => ↑(ρ x)) ≤ ↑C • ν
+'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_weighted_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

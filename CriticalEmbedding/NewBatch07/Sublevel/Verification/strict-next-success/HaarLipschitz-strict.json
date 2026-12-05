@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 2.535741086001508,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 4.179199459031224e-05,
+  "sha256": "ef065a3079a14c85b3f73c2ee28200ceb407765984871b6fe7923f805c0d279b",
+  "unchanged": true,
+  "output": ""
+}

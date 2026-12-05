@@ -1,0 +1,231 @@
+⚠ [978/1115] Replayed CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1862/1897] Replayed CriticalEmbedding.NewBatch07.Sublevel.CoefficientInterpolation
+warning: CriticalEmbedding/NewBatch07/Sublevel/CoefficientInterpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CoefficientInterpolation.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2243/2389] Replayed CriticalEmbedding.NewBatch07.Sublevel.LargeFibers
+warning: CriticalEmbedding/NewBatch07/Sublevel/LargeFibers.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/LargeFibers.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2478/2640] Replayed CriticalEmbedding.NewBatch07.Sublevel.Interpolation
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Order.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2482/2640] Replayed CriticalEmbedding.NewBatch07.Sublevel.Packing
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Data.Set.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Topology.MetricSpace.CoveringNumbers` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2699/2838] Replayed CriticalEmbedding.NewBatch07.Sublevel.Measure
+warning: CriticalEmbedding/NewBatch07/Sublevel/Measure.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2700/2838] Replayed CriticalEmbedding.NewBatch07.Sublevel.Sublevel
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2715/2838] Replayed CriticalEmbedding.NewBatch07.Sublevel.BivariateCoefficientSublevel
+warning: CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean: imports `Mathlib.Topology.Algebra.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2828/2838] Replayed CriticalEmbedding.NewBatch07.Sublevel.HaarLipschitz
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2829/2838] Replayed CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure
+warning: CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2837/2838] Replayed CriticalEmbedding.NewBatch07.Sublevel.CompactInverseChart
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean: imports `Mathlib.Topology.OpenPartialHomeomorph.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2838/2838] Built CriticalEmbedding.NewBatch07.Sublevel.ChecksNext (2.1s)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:9:0: CriticalEmbedding.NewBatch07.Sublevel.abs_poly_coeff_le_of_separated_nodes {n k : ℕ} {R δ t : ℝ} (p : Polynomial ℝ)
+  (hdeg : p.natDegree ≤ n) (x : Fin (n + 1) → ℝ) (hδ : 0 < δ) (hR : 0 ≤ R) (ht : 0 ≤ t)
+  (hsep : Pairwise fun i j => δ ≤ |x i - x j|) (hx : ∀ (i : Fin (n + 1)), |x i| ≤ R)
+  (hv : ∀ (i : Fin (n + 1)), |Polynomial.eval (x i) p| ≤ t) : |p.coeff k| ≤ ↑(n + 1) * t * (1 + R) ^ n / δ ^ n
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:10:0: 'CriticalEmbedding.NewBatch07.Sublevel.abs_poly_coeff_le_of_separated_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:11:0: CriticalEmbedding.NewBatch07.Sublevel.large_fibers_of_prod_measure_lower_bound.{u_1, u_2} {Y : Type u_1} {X : Type u_2}
+  [MeasurableSpace Y] [MeasurableSpace X] (μ : MeasureTheory.Measure Y) (ν : MeasureTheory.Measure X)
+  [MeasureTheory.SFinite ν] {B : Set Y} {I : Set X} {S : Set (Y × X)} (hS : MeasurableSet S) (hrect : S ⊆ B ×ˢ I)
+  {W H L : ℝ} (hW : 0 < W) (hH : 0 < H) (hL : 0 < L) (hB : μ B ≤ ENNReal.ofReal W) (hI : ν I ≤ ENNReal.ofReal H)
+  (hmass : ENNReal.ofReal L ≤ (μ.prod ν) S) :
+  have G := {y | ENNReal.ofReal (L / (2 * W)) ≤ ν (Prod.mk y ⁻¹' S)};
+  MeasurableSet G ∧ G ⊆ B ∧ ENNReal.ofReal (L / (2 * H)) ≤ μ G
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:12:0: 'CriticalEmbedding.NewBatch07.Sublevel.large_fibers_of_prod_measure_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:13:0: CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant (n : ℕ) (R : ℝ) : ℝ
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:14:0: 'CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:15:0: CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant_pos (n : ℕ) {R : ℝ} (hR : 0 ≤ R) :
+  0 < CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant n R
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:16:0: 'CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:17:0: CriticalEmbedding.NewBatch07.Sublevel.length_pow_mul_abs_poly_coeff_le {n k : ℕ} {R L t : ℝ} {S : Set ℝ}
+  (p : Polynomial ℝ) (hdeg : p.natDegree ≤ n) (hR : 0 ≤ R) (hL : 0 < L) (ht : 0 ≤ t)
+  (hvol : ENNReal.ofReal L ≤ MeasureTheory.volume S) (hS : ∀ x ∈ S, |x| ≤ R ∧ |Polynomial.eval x p| ≤ t) :
+  L ^ n * |p.coeff k| ≤ CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant n R * t
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:18:0: 'CriticalEmbedding.NewBatch07.Sublevel.length_pow_mul_abs_poly_coeff_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:19:0: CriticalEmbedding.NewBatch07.Sublevel.volume_le_rpow_of_poly_coeff_floor {n k : ℕ} {R c t : ℝ} {S : Set ℝ}
+  (p : Polynomial ℝ) (hdeg : p.natDegree ≤ n) (hn : 0 < n) (hR : 0 ≤ R) (hc : 0 < c) (ht : 0 ≤ t)
+  (hcoeff : c ≤ |p.coeff k|) (hS : ∀ x ∈ S, |x| ≤ R ∧ |Polynomial.eval x p| ≤ t) :
+  MeasureTheory.volume S ≤
+    ENNReal.ofReal ((CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant n R / c) ^ (↑n)⁻¹ * t ^ (↑n)⁻¹)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:20:0: 'CriticalEmbedding.NewBatch07.Sublevel.volume_le_rpow_of_poly_coeff_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:21:0: CriticalEmbedding.NewBatch07.Sublevel.volume_polynomial_intervalSublevel_le {n k : ℕ} {R c t : ℝ} (p : Polynomial ℝ)
+  (hdeg : p.natDegree ≤ n) (hn : 0 < n) (hR : 0 ≤ R) (hc : 0 < c) (ht : 0 ≤ t) (hcoeff : c ≤ |p.coeff k|) :
+  MeasureTheory.volume
+      (CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel (fun x => Polynomial.eval x p) (-R) R t) ≤
+    ENNReal.ofReal ((CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant n R / c) ^ (↑n)⁻¹ * t ^ (↑n)⁻¹)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:22:0: 'CriticalEmbedding.NewBatch07.Sublevel.volume_polynomial_intervalSublevel_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:23:0: CriticalEmbedding.NewBatch07.Sublevel.polynomial_intervalSublevel_eq_empty_of_degree_zero {k : ℕ} {R c t : ℝ}
+  (p : Polynomial ℝ) (hdeg : p.natDegree ≤ 0) (hR : 0 ≤ R) (ht : 0 ≤ t) (hcoeff : c ≤ |p.coeff k|) (hcut : t < c) :
+  CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel (fun x => Polynomial.eval x p) (-R) R t = ∅
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:24:0: 'CriticalEmbedding.NewBatch07.Sublevel.polynomial_intervalSublevel_eq_empty_of_degree_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:25:0: CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval (p : Polynomial (Polynomial ℝ)) (z : ℝ × ℝ) : ℝ
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:26:0: 'CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:27:0: CriticalEmbedding.NewBatch07.Sublevel.continuous_bivariatePolynomialEval (p : Polynomial (Polynomial ℝ)) :
+  Continuous (CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval p)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:28:0: 'CriticalEmbedding.NewBatch07.Sublevel.continuous_bivariatePolynomialEval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:29:0: CriticalEmbedding.NewBatch07.Sublevel.abs_bivariate_coeff_le_of_separated_nodes {n i j : ℕ} {Rx Ry δx δy t : ℝ}
+  (p : Polynomial (Polynomial ℝ)) (hdeg : p.natDegree ≤ n) (hinner : (p.coeff j).natDegree ≤ n) (x : Fin (n + 1) → ℝ)
+  (y : Fin (n + 1) → Fin (n + 1) → ℝ) (hδx : 0 < δx) (hδy : 0 < δy) (hRx : 0 ≤ Rx) (hRy : 0 ≤ Ry) (ht : 0 ≤ t)
+  (hsepX : Pairwise fun a b => δx ≤ |x a - x b|) (hsepY : ∀ (a : Fin (n + 1)), Pairwise fun b c => δy ≤ |y a b - y a c|)
+  (hx : ∀ (a : Fin (n + 1)), |x a| ≤ Rx) (hy : ∀ (a b : Fin (n + 1)), |y a b| ≤ Ry)
+  (hv : ∀ (a b : Fin (n + 1)), |CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval p (x a, y a b)| ≤ t) :
+  |(p.coeff j).coeff i| ≤ ↑(n + 1) ^ 2 * t * (1 + Rx) ^ n * (1 + Ry) ^ n / (δx ^ n * δy ^ n)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:30:0: 'CriticalEmbedding.NewBatch07.Sublevel.abs_bivariate_coeff_le_of_separated_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:31:0: CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant (n : ℕ) (Rx Ry : ℝ) : ℝ
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:32:0: 'CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:33:0: CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant_pos (n : ℕ) {Rx Ry : ℝ} (hRx : 0 < Rx)
+  (hRy : 0 < Ry) : 0 < CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n Rx Ry
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:34:0: 'CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:35:0: CriticalEmbedding.NewBatch07.Sublevel.area_pow_mul_abs_bivariate_coeff_le {n i j : ℕ} {Rx Ry L t : ℝ} {S : Set (ℝ × ℝ)}
+  (p : Polynomial (Polynomial ℝ)) (hdeg : p.natDegree ≤ n) (hinner : (p.coeff j).natDegree ≤ n) (hRx : 0 < Rx)
+  (hRy : 0 < Ry) (hL : 0 < L) (ht : 0 ≤ t) (hS : MeasurableSet S) (hrect : S ⊆ Set.Icc (-Rx) Rx ×ˢ Set.Icc (-Ry) Ry)
+  (hmass : ENNReal.ofReal L ≤ (MeasureTheory.volume.prod MeasureTheory.volume) S)
+  (hv : ∀ z ∈ S, |CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval p z| ≤ t) :
+  L ^ (2 * n) * |(p.coeff j).coeff i| ≤
+    CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n Rx Ry * t
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:36:0: 'CriticalEmbedding.NewBatch07.Sublevel.area_pow_mul_abs_bivariate_coeff_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:37:0: CriticalEmbedding.NewBatch07.Sublevel.area_le_rpow_of_bivariate_coeff_floor {n i j : ℕ} {Rx Ry c t : ℝ}
+  {S : Set (ℝ × ℝ)} (p : Polynomial (Polynomial ℝ)) (hdeg : p.natDegree ≤ n) (hinner : (p.coeff j).natDegree ≤ n)
+  (hn : 0 < n) (hRx : 0 < Rx) (hRy : 0 < Ry) (hc : 0 < c) (ht : 0 ≤ t) (hcoeff : c ≤ |(p.coeff j).coeff i|)
+  (hS : MeasurableSet S) (hrect : S ⊆ Set.Icc (-Rx) Rx ×ˢ Set.Icc (-Ry) Ry)
+  (hv : ∀ z ∈ S, |CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval p z| ≤ t) :
+  (MeasureTheory.volume.prod MeasureTheory.volume) S ≤
+    ENNReal.ofReal
+      ((CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n Rx Ry / c) ^ (↑(2 * n))⁻¹ *
+        t ^ (↑(2 * n))⁻¹)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:38:0: 'CriticalEmbedding.NewBatch07.Sublevel.area_le_rpow_of_bivariate_coeff_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:39:0: CriticalEmbedding.NewBatch07.Sublevel.volume_bivariate_polynomial_sublevel_le {n i j : ℕ} {Rx Ry c t : ℝ}
+  (p : Polynomial (Polynomial ℝ)) (hdeg : p.natDegree ≤ n) (hinner : (p.coeff j).natDegree ≤ n) (hn : 0 < n)
+  (hRx : 0 < Rx) (hRy : 0 < Ry) (hc : 0 < c) (ht : 0 ≤ t) (hcoeff : c ≤ |(p.coeff j).coeff i|) :
+  (MeasureTheory.volume.prod MeasureTheory.volume)
+      {z |
+        z ∈ Set.Icc (-Rx) Rx ×ˢ Set.Icc (-Ry) Ry ∧
+          |CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval p z| ≤ t} ≤
+    ENNReal.ofReal
+      ((CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n Rx Ry / c) ^ (↑(2 * n))⁻¹ *
+        t ^ (↑(2 * n))⁻¹)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:40:0: 'CriticalEmbedding.NewBatch07.Sublevel.volume_bivariate_polynomial_sublevel_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:41:0: CriticalEmbedding.NewBatch07.Sublevel.exists_haar_lipschitz_image_factor.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+  (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
+  (hdim : Module.finrank ℝ E = Module.finrank ℝ F) :
+  ∃ κ,
+    0 < κ ∧
+      ∀ (L : NNReal) (g : E → F) (S : Set E), LipschitzOnWith L g S → ν (g '' S) ≤ ↑κ * ↑L ^ Module.finrank ℝ E * μ S
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:42:0: 'CriticalEmbedding.NewBatch07.Sublevel.exists_haar_lipschitz_image_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:43:0: CriticalEmbedding.NewBatch07.Sublevel.haar_lipschitz_image_le_self.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {L : NNReal} {g : E → E} {S : Set E} (hg : LipschitzOnWith L g S) :
+  μ (g '' S) ≤ ↑L ^ Module.finrank ℝ E * μ S
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:44:0: 'CriticalEmbedding.NewBatch07.Sublevel.haar_lipschitz_image_le_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:45:0: CriticalEmbedding.NewBatch07.Sublevel.exists_inverse_map_haar_factor.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+  (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
+  (hdim : Module.finrank ℝ E = Module.finrank ℝ F) :
+  ∃ κ,
+    0 < κ ∧
+      ∀ (L : NNReal) (f : E → F) (g : F → E) (K : Set E),
+        MeasurableSet K →
+          AEMeasurable f (μ.restrict K) →
+            Set.LeftInvOn g f K →
+              LipschitzOnWith L g (f '' K) →
+                MeasureTheory.Measure.map f (μ.restrict K) ≤ (↑κ * ↑L ^ Module.finrank ℝ E) • ν
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:46:0: 'CriticalEmbedding.NewBatch07.Sublevel.exists_inverse_map_haar_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:47:0: CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_le_of_map_le_smul.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [MeasurableSpace E] [MeasurableSpace F] (σ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) (f : E → F)
+  (hf : AEMeasurable f σ) (ρ : E → ENNReal) (D : NNReal) (hρ : ρ ≤ᵐ[σ] fun x => ↑D) {C : ENNReal}
+  (hmap : MeasureTheory.Measure.map f σ ≤ C • ν) : MeasureTheory.Measure.map f (σ.withDensity ρ) ≤ (↑D * C) • ν
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:48:0: 'CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_le_of_map_le_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:49:0: CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound_of_germs.{u_1, u_2} {E : Type u_1}
+  {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+  (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
+  (hdim : Module.finrank ℝ E = Module.finrank ℝ F) (e : OpenPartialHomeomorph E F) {K : Set E} (hK : IsCompact K)
+  (hKS : K ⊆ e.source) (he : ∀ y ∈ ↑e '' K, ContDiffAt ℝ 1 (↑e.symm) y) :
+  ∃ C, 0 < C ∧ MeasureTheory.Measure.map (↑e) (μ.restrict K) ≤ ↑C • ν
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:50:0: 'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound_of_germs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:51:0: CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+  (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
+  (hdim : Module.finrank ℝ E = Module.finrank ℝ F) (e : OpenPartialHomeomorph E F) {K : Set E} (hK : IsCompact K)
+  (hKS : K ⊆ e.source) (he : ContDiffOn ℝ 1 (↑e.symm) e.target) :
+  ∃ C, 0 < C ∧ MeasureTheory.Measure.map (↑e) (μ.restrict K) ≤ ↑C • ν
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:52:0: 'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:53:0: CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_weighted_bound.{u_1, u_2} {E : Type u_1}
+  {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+  (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
+  (hdim : Module.finrank ℝ E = Module.finrank ℝ F) (e : OpenPartialHomeomorph E F) {K : Set E} (hK : IsCompact K)
+  (hKS : K ⊆ e.source) (he : ContDiffOn ℝ 1 (↑e.symm) e.target) (ρ : E → NNReal) (hρ : ContinuousOn ρ K) :
+  ∃ C, 0 < C ∧ MeasureTheory.Measure.map (↑e) ((μ.restrict K).withDensity fun x => ↑(ρ x)) ≤ ↑C • ν
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean:54:0: 'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_weighted_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2838 jobs).

@@ -1,0 +1,9 @@
+[
+  "CoefficientInterpolation",
+  "LargeFibers",
+  "CoefficientSublevel",
+  "BivariateCoefficientSublevel",
+  "HaarLipschitz",
+  "InverseChartMeasure",
+  "CompactInverseChart"
+]

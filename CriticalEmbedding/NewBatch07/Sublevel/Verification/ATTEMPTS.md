@@ -66,3 +66,36 @@ Runtime timestamps in machine receipts are retained exactly as emitted.
 The client-facing UTC clock can differ from the execution host's clock;
 timestamps from distinct clocks are not silently aligned or used to infer
 compiler start times from queue start times.
+
+## Coefficient and chart-measure packets
+
+`attempt-third-initial` preserves successful CoefficientInterpolation and
+actual failed LargeFibers/CoefficientSublevel checks. LargeFibers supplied an
+extra argument to a nonnegativity fact; CoefficientSublevel attempted to use
+an unavailable Subsingleton instance for `Fin (0+1)`. The fixes use `zero_le`
+directly and prove the degree-zero node identity by `Fin.ext` and `i.isLt`.
+
+`attempt-third-retry1` preserves the successful repaired predecessors and the
+first failed bivariate check. That check exposed the required noncomputable
+marker, an inappropriate function-level continuity simplification, redundant
+tactics, and a product-volume rewrite. The final proof uses the actual finite
+sum expression for continuity and explicit product/interval volume identities.
+`attempt-third-retry2` preserves the remaining deprecated-name error; replacing
+`continuous_finset_sum` by the pinned `continuous_finsetSum` closes it without
+disabling warnings. The final bivariate source hash is
+`fe97c18512305964da24709d1063b822b941400043ff84d52a3abec225f46435`.
+
+`attempt-fourth-initial` records successful HaarLipschitz and InverseChartMeasure
+checks and the failed CompactInverseChart check. Its only remaining error was
+a redundant rewrite after unfolding the finite positive constant. Removing
+that rewrite gives the strictly checked source
+`a14789091301a296a4c4f6b3124ab60d9ef2454abad3aae8a701fb83054664aa`.
+
+`strict-next-success` retains actual native strict receipts and complete output
+for the seven mathematical modules and five query modules. ChecksThird,
+ChecksFourth, ChecksNext, AllChecksThird and AllChecksNext query respectively
+16, 7, 23, 104 and 111 exact manifest names, all with the three standard axioms.
+`run-next-2026-12-05/summary.json` is the separate successful 18-command explicit
+Lake/strict gate. The actual 111-root dependency inspection also exited zero;
+its original JSON stdout, parsed report and source hash are archived under
+`dependency-report-111`. No preceding failed check contributes to these counts.

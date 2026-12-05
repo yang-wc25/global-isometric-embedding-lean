@@ -1,0 +1,4 @@
+CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:28:8: error: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um

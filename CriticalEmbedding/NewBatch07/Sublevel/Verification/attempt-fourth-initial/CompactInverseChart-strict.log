@@ -1,0 +1,43 @@
+CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean:60:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(?x + ?y)
+in the target expression
+  ↑κ * ↑L ^ Module.finrank ℝ E ≤ 1 + ↑κ * ↑L ^ Module.finrank ℝ E
+
+E : Type u_1
+F : Type u_2
+inst✝¹¹ : NormedAddCommGroup E
+inst✝¹⁰ : NormedSpace ℝ E
+inst✝⁹ : NormedAddCommGroup F
+inst✝⁸ : NormedSpace ℝ F
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : MeasurableSpace E
+inst✝⁵ : BorelSpace E
+inst✝⁴ : FiniteDimensional ℝ F
+inst✝³ : MeasurableSpace F
+inst✝² : BorelSpace F
+μ : Measure E
+ν : Measure F
+inst✝¹ : μ.IsAddHaarMeasure
+inst✝ : ν.IsAddHaarMeasure
+hdim : Module.finrank ℝ E = Module.finrank ℝ F
+e : OpenPartialHomeomorph E F
+K : Set E
+hK : IsCompact K
+hKS : K ⊆ e.source
+he : ∀ y ∈ ↑e '' K, ContDiffAt ℝ 1 (↑e.symm) y
+κ : ℝ≥0
+left✝ : 0 < κ
+hκ :
+  ∀ (L : ℝ≥0) (f : E → F) (g : F → E) (K : Set E),
+    MeasurableSet K →
+      AEMeasurable f (μ.restrict K) →
+        LeftInvOn g f K →
+          LipschitzOnWith L g (f '' K) → Measure.map f (μ.restrict K) ≤ (↑κ * ↑L ^ Module.finrank ℝ E) • ν
+L : ℝ≥0
+hLip : LipschitzOnWith L (↑e.symm) (↑e '' K)
+hf : AEMeasurable (↑e) (μ.restrict K)
+hleft : LeftInvOn (↑e.symm) (↑e) K
+hmap : Measure.map (↑e) (μ.restrict K) ≤ (↑κ * ↑L ^ Module.finrank ℝ E) • ν
+C : ℝ≥0 := 1 + κ * L ^ Module.finrank ℝ E
+A : Set F
+⊢ ↑κ * ↑L ^ Module.finrank ℝ E ≤ 1 + ↑κ * ↑L ^ Module.finrank ℝ E

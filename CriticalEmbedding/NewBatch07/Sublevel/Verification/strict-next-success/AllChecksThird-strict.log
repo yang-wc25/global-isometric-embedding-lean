@@ -1,0 +1,924 @@
+CriticalEmbedding.NewBatch07.Sublevel.exists_perm_strictMono_nodes {n : ℕ} (x : Fin n → ℝ) (hx : Function.Injective x) :
+  ∃ e, StrictMono (x ∘ ⇑e)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_perm_strictMono_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_of_nodes {a : ℕ} {lo hi : ℝ} {f : ℝ → ℝ}
+  (x : Fin (a + 1) → ℝ) (hx : StrictMono x) (hxI : ∀ (i : Fin (a + 1)), x i ∈ Set.Icc lo hi)
+  (hf : ∀ z ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) f z) (hzero : ∀ (i : Fin (a + 1)), f (x i) = 0) :
+  ∃ z ∈ Set.Icc lo hi, iteratedDeriv a f z = 0
+'CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_of_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_interior {a : ℕ} {lo hi : ℝ} {f : ℝ → ℝ}
+  (x : Fin (a + 1 + 1) → ℝ) (hx : StrictMono x) (hxI : ∀ (i : Fin (a + 1 + 1)), x i ∈ Set.Icc lo hi)
+  (hf : ContDiffOn ℝ (↑a + 1) f (Set.Icc lo hi)) (hzero : ∀ (i : Fin (a + 1 + 1)), f (x i) = 0) :
+  ∃ z ∈ Set.Ioo lo hi, iteratedDeriv (a + 1) f z = 0
+'CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum_interior {a : ℕ} {lo hi : ℝ} {f : ℝ → ℝ}
+  (x : Fin (a + 1 + 1) → ℝ) (hx : StrictMono x) (hxI : ∀ (i : Fin (a + 1 + 1)), x i ∈ Set.Icc lo hi)
+  (hf : ContDiffOn ℝ (↑a + 1) f (Set.Icc lo hi)) :
+  ∃ z ∈ Set.Ioo lo hi,
+    iteratedDeriv (a + 1) f z = ↑(a + 1).factorial * ∑ i, f (x i) / ∏ j ∈ Finset.univ.erase i, (x i - x j)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum {a : ℕ} {lo hi : ℝ} {f : ℝ → ℝ}
+  (x : Fin (a + 1) → ℝ) (hx : StrictMono x) (hxI : ∀ (i : Fin (a + 1)), x i ∈ Set.Icc lo hi)
+  (hf : ∀ z ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) f z) :
+  ∃ z ∈ Set.Icc lo hi, iteratedDeriv a f z = ↑a.factorial * ∑ i, f (x i) / ∏ j ∈ Finset.univ.erase i, (x i - x j)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.packingNumber_le_of_no_separated_nodes.{u_1} {X : Type u_1} [PseudoMetricSpace X]
+  {S : Set X} {a : ℕ} {δ : NNReal}
+  (hno : ¬∃ x, (∀ (i : Fin (a + 1)), x i ∈ S) ∧ Function.Injective x ∧ Pairwise fun i j => ↑δ ≤ dist (x i) (x j)) :
+  Metric.packingNumber δ S ≤ ↑a
+'CriticalEmbedding.NewBatch07.Sublevel.packingNumber_le_of_no_separated_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_finset_closedBall_cover_of_no_separated_nodes.{u_1} {X : Type u_1}
+  [PseudoMetricSpace X] {S : Set X} {a : ℕ} {δ : NNReal}
+  (hno : ¬∃ x, (∀ (i : Fin (a + 1)), x i ∈ S) ∧ Function.Injective x ∧ Pairwise fun i j => ↑δ ≤ dist (x i) (x j)) :
+  ∃ C, ↑C ⊆ S ∧ C.card ≤ a ∧ S ⊆ ⋃ c ∈ C, Metric.closedBall c ↑δ
+'CriticalEmbedding.NewBatch07.Sublevel.exists_finset_closedBall_cover_of_no_separated_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.volume_le_of_no_separated_nodes {S : Set ℝ} {a : ℕ} {δ : ℝ} (hδ : 0 ≤ δ)
+  (hno : ¬∃ x, (∀ (i : Fin (a + 1)), x i ∈ S) ∧ Function.Injective x ∧ Pairwise fun i j => δ ≤ |x i - x j|) :
+  MeasureTheory.volume S ≤ ENNReal.ofReal (2 * ↑a * δ)
+'CriticalEmbedding.NewBatch07.Sublevel.volume_le_of_no_separated_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_length_le {S : Set ℝ} (a : ℕ) {L : ℝ} (hL : 0 < L)
+  (hlength : ENNReal.ofReal L ≤ MeasureTheory.volume S) :
+  ∃ x, (∀ (i : Fin (a + 1)), x i ∈ S) ∧ Function.Injective x ∧ Pairwise fun i j => L / (2 * ↑a + 2) ≤ |x i - x j|
+'CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_length_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_volume {S : Set ℝ} (a : ℕ)
+  (hpos : 0 < MeasureTheory.volume S) (hfin : MeasureTheory.volume S ≠ ⊤) :
+  ∃ x,
+    (∀ (i : Fin (a + 1)), x i ∈ S) ∧
+      Function.Injective x ∧ Pairwise fun i j => MeasureTheory.volume.real S / (2 * ↑a + 2) ≤ |x i - x j|
+'CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.pow_le_abs_node_product {a : ℕ} (x : Fin (a + 1) → ℝ) {δ : ℝ} (hδ : 0 ≤ δ)
+  (hsep : Pairwise fun i j => δ ≤ |x i - x j|) (i : Fin (a + 1)) : δ ^ a ≤ |∏ j ∈ Finset.univ.erase i, (x i - x j)|
+'CriticalEmbedding.NewBatch07.Sublevel.pow_le_abs_node_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.abs_dividedDifference_le {a : ℕ} (x y : Fin (a + 1) → ℝ) {δ t : ℝ} (hδ : 0 < δ)
+  (ht : 0 ≤ t) (hsep : Pairwise fun i j => δ ≤ |x i - x j|) (hval : ∀ (i : Fin (a + 1)), |y i| ≤ t) :
+  |∑ i, y i / ∏ j ∈ Finset.univ.erase i, (x i - x j)| ≤ ↑(a + 1) * t / δ ^ a
+'CriticalEmbedding.NewBatch07.Sublevel.abs_dividedDifference_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.abs_factorial_mul_dividedDifference_le {a : ℕ} (x y : Fin (a + 1) → ℝ) {δ t : ℝ}
+  (hδ : 0 < δ) (ht : 0 ≤ t) (hsep : Pairwise fun i j => δ ≤ |x i - x j|) (hval : ∀ (i : Fin (a + 1)), |y i| ≤ t) :
+  |↑a.factorial * ∑ i, y i / ∏ j ∈ Finset.univ.erase i, (x i - x j)| ≤ ↑a.factorial * ↑(a + 1) * t / δ ^ a
+'CriticalEmbedding.NewBatch07.Sublevel.abs_factorial_mul_dividedDifference_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel (f : ℝ → ℝ) (lo hi t : ℝ) : Set ℝ
+'CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.no_separated_intervalSublevel_nodes {a : ℕ} {lo hi c t δ : ℝ} {f : ℝ → ℝ}
+  (hf : ∀ z ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) f z) (hfloor : ∀ z ∈ Set.Icc lo hi, c ≤ |iteratedDeriv a f z|)
+  (hδ : 0 < δ) (ht : 0 ≤ t) (hgap : ↑a.factorial * ↑(a + 1) * t < c * δ ^ a) :
+  ¬∃ x,
+      (∀ (i : Fin (a + 1)), x i ∈ CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel f lo hi t) ∧
+        Function.Injective x ∧ Pairwise fun i j => δ ≤ |x i - x j|
+'CriticalEmbedding.NewBatch07.Sublevel.no_separated_intervalSublevel_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_of_scale {a : ℕ} {lo hi c t δ : ℝ} {f : ℝ → ℝ}
+  (hf : ∀ z ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) f z) (hfloor : ∀ z ∈ Set.Icc lo hi, c ≤ |iteratedDeriv a f z|)
+  (hδ : 0 < δ) (ht : 0 ≤ t) (hgap : ↑a.factorial * ↑(a + 1) * t < c * δ ^ a) :
+  MeasureTheory.volume (CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel f lo hi t) ≤ ENNReal.ofReal (2 * ↑a * δ)
+'CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_of_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow {a : ℕ} (ha : 0 < a) {lo hi c t : ℝ} {f : ℝ → ℝ}
+  (hc : 0 < c) (ht : 0 < t) (hf : ∀ z ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) f z)
+  (hfloor : ∀ z ∈ Set.Icc lo hi, c ≤ |iteratedDeriv a f z|) :
+  MeasureTheory.volume (CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel f lo hi t) ≤
+    ENNReal.ofReal (2 * ↑a * (2 * ↑a.factorial * ↑(a + 1) * t / c) ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel_eq_empty_of_value_floor {lo hi c t : ℝ} {f : ℝ → ℝ}
+  (hfloor : ∀ z ∈ Set.Icc lo hi, c ≤ |f z|) (ht : t < c) :
+  CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel f lo hi t = ∅
+'CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel_eq_empty_of_value_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_zero {a : ℕ} {lo hi c : ℝ} {f : ℝ → ℝ} (hc : 0 < c)
+  (hf : ∀ z ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) f z) (hfloor : ∀ z ∈ Set.Icc lo hi, c ≤ |iteratedDeriv a f z|) :
+  MeasureTheory.volume (CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel f lo hi 0) = 0
+'CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow_nonneg {a : ℕ} (ha : 0 < a) {lo hi c t : ℝ}
+  {f : ℝ → ℝ} (hc : 0 < c) (ht : 0 ≤ t) (hf : ∀ z ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) f z)
+  (hfloor : ∀ z ∈ Set.Icc lo hi, c ≤ |iteratedDeriv a f z|) :
+  MeasureTheory.volume (CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel f lo hi t) ≤
+    ENNReal.ofReal (2 * ↑a * (2 * ↑a.factorial * ↑(a + 1) * t / c) ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant (a : ℕ) (c : ℝ) : ℝ
+'CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant_pos {a : ℕ} (ha : 0 < a) {c : ℝ} (hc : 0 < c) :
+  0 < CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant a c
+'CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_constant_mul_rpow {a : ℕ} (ha : 0 < a) {lo hi c t : ℝ}
+  {f : ℝ → ℝ} (hc : 0 < c) (ht : 0 ≤ t) (hf : ∀ z ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) f z)
+  (hfloor : ∀ z ∈ Set.Icc lo hi, c ≤ |iteratedDeriv a f z|) :
+  MeasureTheory.volume (CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel f lo hi t) ≤
+    ENNReal.ofReal (CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant a c * t ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_constant_mul_rpow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.prod_measure_le_of_section_le.{u_1, u_2} {Y : Type u_1} {X : Type u_2}
+  [MeasurableSpace Y] [MeasurableSpace X] (μ : MeasureTheory.Measure Y) (ν : MeasureTheory.Measure X)
+  [MeasureTheory.SFinite ν] {B : Set Y} {S : Set (Y × X)} {D : ENNReal} (hS : MeasurableSet S)
+  (hsupp : ∀ p ∈ S, p.1 ∈ B) (hsec : ∀ y ∈ B, ν (Prod.mk y ⁻¹' S) ≤ D) : (μ.prod ν) S ≤ μ B * D
+'CriticalEmbedding.NewBatch07.Sublevel.prod_measure_le_of_section_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_of_section_le.{u_1} {Y : Type u_1} [MeasurableSpace Y]
+  (μ : MeasureTheory.Measure Y) {B : Set Y} (hB : MeasurableSet B) {lo hi t : ℝ} {f : Y × ℝ → ℝ} (hf : Measurable f)
+  {D : ENNReal} (hsec : ∀ y ∈ B, MeasureTheory.volume {x | x ∈ Set.Icc lo hi ∧ |f (y, x)| ≤ t} ≤ D) :
+  (μ.prod MeasureTheory.volume) {p | p ∈ B ×ˢ Set.Icc lo hi ∧ |f p| ≤ t} ≤ μ B * D
+'CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_of_section_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_rpow.{u_1} {Y : Type u_1} [MeasurableSpace Y]
+  (μ : MeasureTheory.Measure Y) {B : Set Y} (hB : MeasurableSet B) {lo hi c t : ℝ} {f : Y × ℝ → ℝ} (hf : Measurable f)
+  {a : ℕ} (ha : 0 < a) (hc : 0 < c) (ht : 0 < t)
+  (hsmooth : ∀ y ∈ B, ∀ x ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) (fun u => f (y, u)) x)
+  (hfloor : ∀ y ∈ B, ∀ x ∈ Set.Icc lo hi, c ≤ |iteratedDeriv a (fun u => f (y, u)) x|) :
+  (μ.prod MeasureTheory.volume) {p | p ∈ B ×ˢ Set.Icc lo hi ∧ |f p| ≤ t} ≤
+    μ B * ENNReal.ofReal (2 * ↑a * (2 * ↑a.factorial * ↑(a + 1) * t / c) ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_rpow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_box_sublevel_constant.{u_1} {Y : Type u_1} [MeasurableSpace Y]
+  (μ : MeasureTheory.Measure Y) {B : Set Y} (hB : MeasurableSet B) (hfin : μ B ≠ ⊤) {lo hi c : ℝ} {f : Y × ℝ → ℝ}
+  (hf : Measurable f) {a : ℕ} (ha : 0 < a) (hc : 0 < c)
+  (hsmooth : ∀ y ∈ B, ∀ x ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) (fun u => f (y, u)) x)
+  (hfloor : ∀ y ∈ B, ∀ x ∈ Set.Icc lo hi, c ≤ |iteratedDeriv a (fun u => f (y, u)) x|) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (t : ℝ),
+        0 < t → (μ.prod MeasureTheory.volume) {p | p ∈ B ×ˢ Set.Icc lo hi ∧ |f p| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_box_sublevel_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_common_power.{u_1, u_2} {X : Type u_1} {ι : Type u_2}
+  [MeasurableSpace X] (μ : MeasureTheory.Measure X) (s : Finset ι) (S : ι → Set X) (C β : ι → ℝ) {α t : ℝ}
+  (hC : ∀ i ∈ s, 0 ≤ C i) (hβ : ∀ i ∈ s, α ≤ β i) (ht : 0 < t) (ht1 : t ≤ 1)
+  (hbound : ∀ i ∈ s, μ (S i) ≤ ENNReal.ofReal (C i * t ^ β i)) :
+  μ (⋃ i ∈ s, S i) ≤ ENNReal.ofReal ((∑ i ∈ s, C i) * t ^ α)
+'CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_common_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_max_order.{u_1, u_2} {X : Type u_1} {ι : Type u_2}
+  [MeasurableSpace X] (μ : MeasureTheory.Measure X) (s : Finset ι) (S : ι → Set X) (C : ι → ℝ) (order : ι → ℕ) {A : ℕ}
+  {t : ℝ} (hC : ∀ i ∈ s, 0 ≤ C i) (horder : ∀ i ∈ s, 0 < order i ∧ order i ≤ A) (ht : 0 < t) (ht1 : t ≤ 1)
+  (hbound : ∀ i ∈ s, μ (S i) ≤ ENNReal.ofReal (C i * t ^ (↑(order i))⁻¹)) :
+  μ (⋃ i ∈ s, S i) ≤ ENNReal.ofReal ((∑ i ∈ s, C i) * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_max_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.measure_le_common_power_of_finite_cover.{u_1, u_2} {X : Type u_1} {ι : Type u_2}
+  [MeasurableSpace X] (μ : MeasureTheory.Measure X) (s : Finset ι) {S : Set X} (localSets : ι → Set X) (C β : ι → ℝ)
+  {α t : ℝ} (hcover : S ⊆ ⋃ i ∈ s, localSets i) (hC : ∀ i ∈ s, 0 ≤ C i) (hβ : ∀ i ∈ s, α ≤ β i) (ht : 0 < t)
+  (ht1 : t ≤ 1) (hbound : ∀ i ∈ s, μ (localSets i) ≤ ENNReal.ofReal (C i * t ^ β i)) :
+  μ S ≤ ENNReal.ofReal ((∑ i ∈ s, C i) * t ^ α)
+'CriticalEmbedding.NewBatch07.Sublevel.measure_le_common_power_of_finite_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_ne_zero_diagonal_iteratedFDeriv.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {f : E → ℝ} {x : E} (hf : AnalyticAt ℝ f x) (hn : ¬∀ᶠ (y : E) in nhds x, f y = 0) :
+  ∃ a e, ((iteratedFDeriv ℝ a f x) fun x => e) ≠ 0
+'CriticalEmbedding.NewBatch07.Sublevel.exists_ne_zero_diagonal_iteratedFDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {f : E → ℝ} {x : E} (hf : AnalyticAt ℝ f x) (a : ℕ) (e : E) :
+  iteratedDeriv a (fun t => f (x + t • e)) 0 = (iteratedFDeriv ℝ a f x) fun x => e
+'CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_iteratedDeriv_ne_zero.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {x : E} [Nontrivial E] (hf : AnalyticAt ℝ f x)
+  (hn : ¬∀ᶠ (y : E) in nhds x, f y = 0) : ∃ a e, ‖e‖ = 1 ∧ iteratedDeriv a (fun t => f (x + t • e)) 0 ≠ 0
+'CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_iteratedDeriv_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_nonzero_order.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {x : E} [Nontrivial E] (hf : AnalyticAt ℝ f x)
+  (hn : ¬∀ᶠ (y : E) in nhds x, f y = 0) :
+  ∃ a e,
+    ‖e‖ = 1 ∧ (∀ j < a, iteratedDeriv j (fun t => f (x + t • e)) 0 = 0) ∧ iteratedDeriv a (fun t => f (x + t • e)) 0 ≠ 0
+'CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_nonzero_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_local_floor.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {x : E} [Nontrivial E] (hf : AnalyticAt ℝ f x)
+  (hn : ¬∀ᶠ (y : E) in nhds x, f y = 0) :
+  ∃ a e c,
+    ‖e‖ = 1 ∧
+      0 < c ∧
+        (∀ j < a, iteratedDeriv j (fun t => f (x + t • e)) 0 = 0) ∧
+          iteratedDeriv a (fun t => f (x + t • e)) 0 ≠ 0 ∧
+            ∀ᶠ (y : E) in nhds x, c ≤ |iteratedDeriv a (fun t => f (y + t • e)) 0|
+'CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_local_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_local_derivative_floor.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {x : E} [Nontrivial E] (hf : AnalyticAt ℝ f x)
+  (hn : ¬∀ᶠ (y : E) in nhds x, f y = 0) :
+  ∃ a e c, ‖e‖ = 1 ∧ 0 < c ∧ ∀ᶠ (y : E) in nhds x, c ≤ |iteratedDeriv a (fun t => f (y + t • e)) 0|
+'CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_local_derivative_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.analytic_germ_nonzero_on_preconnected.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {U : Set E} {f : E → ℝ} {x : E} (hf : AnalyticOnNhd ℝ f U) (hU : IsPreconnected U) (hx : x ∈ U)
+  (hn : ∃ y ∈ U, f y ≠ 0) : ¬∀ᶠ (z : E) in nhds x, f z = 0
+'CriticalEmbedding.NewBatch07.Sublevel.analytic_germ_nonzero_on_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_floor_on_preconnected.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {U : Set E} {f : E → ℝ} {x : E} [Nontrivial E] (hf : AnalyticOnNhd ℝ f U)
+  (hU : IsPreconnected U) (hx : x ∈ U) (hn : ∃ y ∈ U, f y ≠ 0) :
+  ∃ a e c,
+    ‖e‖ = 1 ∧
+      0 < c ∧
+        (∀ j < a, iteratedDeriv j (fun t => f (x + t • e)) 0 = 0) ∧
+          iteratedDeriv a (fun t => f (x + t • e)) 0 ≠ 0 ∧
+            ∀ᶠ (y : E) in nhds x, c ≤ |iteratedDeriv a (fun t => f (y + t • e)) 0|
+'CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_floor_on_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_finite_open_witness_cover.{u_1, u_2} {X : Type u_1} {ι : Type u_2}
+  [TopologicalSpace X] {K : Set X} (hK : IsCompact K) (host : ι → Set X) (v : ι → X → ℝ)
+  (ho : ∀ (i : ι), IsOpen (host i)) (hv : ∀ (i : ι), ContinuousOn (v i) (host i))
+  (hpoint : ∀ x ∈ K, ∃ i, x ∈ host i ∧ v i x ≠ 0) :
+  ∃ s c, 0 < c ∧ (∀ (i : ι), IsOpen (host i ∩ {x | c < |v i x|})) ∧ K ⊆ ⋃ i ∈ s, host i ∩ {x | c < |v i x|}
+'CriticalEmbedding.NewBatch07.Sublevel.exists_finite_open_witness_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_finite_angular_order_menu.{u_1, u_2} {X : Type u_1} {D : Type u_2}
+  [TopologicalSpace X] {K : Set X} (hK : IsCompact K) (host : ℕ × D → Set X) (ray : D → X → ℝ → ℝ)
+  (ho : ∀ (j : ℕ × D), IsOpen (host j))
+  (hv : ∀ (j : ℕ × D), ContinuousOn (fun x => iteratedDeriv j.1 (ray j.2 x) 0) (host j))
+  (hn : ∀ x ∈ K, ∃ j, x ∈ host j ∧ iteratedDeriv j.1 (ray j.2 x) 0 ≠ 0) :
+  ∃ s A c,
+    0 < c ∧
+      (∀ j ∈ s, j.1 ≤ A) ∧
+        (∀ (j : ℕ × D), IsOpen (host j ∩ {x | c < |iteratedDeriv j.1 (ray j.2 x) 0|})) ∧
+          K ⊆ ⋃ j ∈ s, host j ∩ {x | c < |iteratedDeriv j.1 (ray j.2 x) 0|}
+'CriticalEmbedding.NewBatch07.Sublevel.exists_finite_angular_order_menu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn.{u_1} {X : Type u_1}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] {a : ℕ} {U : Set X} {f : X → ℝ} (hU : IsOpen U) (hf : ContDiffOn ℝ (↑a) f U)
+  {x : X} (hx : x ∈ U) (v : X) : iteratedDeriv a (fun t => f (x + t • v)) 0 = (iteratedFDeriv ℝ a f x) fun x => v
+'CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.continuousOn_angular_iteratedDeriv_of_contDiffOn.{u_1, u_2} {P : Type u_1}
+  {E : Type u_2} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup E] [NormedSpace ℝ E] {f : P × E → ℝ}
+  {U : Set (P × E)} {a : ℕ} (hU : IsOpen U) (hf : ContDiffOn ℝ (↑a) f U) (e : E) :
+  ContinuousOn (fun z => iteratedDeriv a (fun t => f (z.1, z.2 + t • e)) 0) U
+'CriticalEmbedding.NewBatch07.Sublevel.continuousOn_angular_iteratedDeriv_of_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_finite_unit_angular_menu_of_smooth_family.{u_1, u_2} {P : Type u_1}
+  {E : Type u_2} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup E] [NormedSpace ℝ E] {f : P × E → ℝ}
+  {U K : Set (P × E)} [Nontrivial E] (hU : IsOpen U) (hf : ContDiffOn ℝ (↑⊤) f U) (hK : IsCompact K) (hKU : K ⊆ U)
+  (ha : ∀ z ∈ K, AnalyticAt ℝ (fun y => f (z.1, y)) z.2) (hn : ∀ z ∈ K, ¬∀ᶠ (y : E) in nhds z.2, f (z.1, y) = 0) :
+  ∃ s A c,
+    0 < c ∧
+      (∀ j ∈ s, j.1 ≤ A) ∧
+        (∀ (j : ℕ × { e // ‖e‖ = 1 }),
+            IsOpen (U ∩ {z | c < |iteratedDeriv j.1 (fun t => f (z.1, z.2 + t • ↑j.2)) 0|})) ∧
+          K ⊆ ⋃ j ∈ s, U ∩ {z | c < |iteratedDeriv j.1 (fun t => f (z.1, z.2 + t • ↑j.2)) 0|}
+'CriticalEmbedding.NewBatch07.Sublevel.exists_finite_unit_angular_menu_of_smooth_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.finite_angular_ray_floor.{u, v, w} {ι : Type w} [Finite ι] {P : ι → Type u}
+  {K : ι → Type v} [(i : ι) → PseudoMetricSpace (P i)] [(i : ι) → TopologicalSpace (K i)]
+  [∀ (i : ι), CompactSpace (K i)] (guard host : (i : ι) → Set (P i)) (order : ι → ℕ) (ray : (i : ι) → P i → K i → ℝ → ℝ)
+  (hguard : ∀ (i : ι), IsCompact (guard i)) (hhost : ∀ (i : ι), IsOpen (host i)) (hsub : ∀ (i : ι), guard i ⊆ host i)
+  (hcont : ∀ (i : ι), ContinuousOn (fun z => iteratedDeriv (order i) (ray i z.1 z.2) 0) (host i ×ˢ Set.univ))
+  (hne : ∀ (i : ι), ∀ x ∈ guard i, ∀ (k : K i), iteratedDeriv (order i) (ray i x k) 0 ≠ 0) :
+  ∃ c > 0,
+    ∃ r > 0,
+      ∀ (i : ι),
+        ∀ x ∈ guard i, ∀ (y : P i), dist y x ≤ r → y ∈ host i ∧ ∀ (k : K i), c < |iteratedDeriv (order i) (ray i y k) 0|
+'CriticalEmbedding.NewBatch07.Sublevel.finite_angular_ray_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_mul_at_first_order {n : ℕ} {x : ℝ} {f ρ : ℝ → ℝ}
+  (hf : ContDiffAt ℝ (↑n) f x) (hρ : ContDiffAt ℝ (↑n) ρ x) (hlower : ∀ j < n, iteratedDeriv j f x = 0) :
+  iteratedDeriv n (ρ * f) x = ρ x * iteratedDeriv n f x
+'CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_mul_at_first_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.positive_mul_preserves_first_order {n : ℕ} {x : ℝ} {f ρ : ℝ → ℝ}
+  (hf : ContDiffAt ℝ (↑n) f x) (hρ : ContDiffAt ℝ (↑n) ρ x) (hpos : 0 < ρ x) (hlower : ∀ j < n, iteratedDeriv j f x = 0)
+  (hfirst : iteratedDeriv n f x ≠ 0) : (∀ j < n, iteratedDeriv j (ρ * f) x = 0) ∧ iteratedDeriv n (ρ * f) x ≠ 0
+'CriticalEmbedding.NewBatch07.Sublevel.positive_mul_preserves_first_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.compact_radial_sublevel_subset.{u_1} {X : Type u_1} [TopologicalSpace X]
+  {K : Set X} (hK : IsCompact K) {ρ : X → ℝ} (hρ : ContinuousOn ρ K) (hpos : ∀ x ∈ K, 0 < ρ x) :
+  ∃ m > 0, (∀ x ∈ K, m ≤ ρ x) ∧ ∀ (f : X → ℝ) (t : ℝ), {x | x ∈ K ∧ |ρ x * f x| ≤ t} ⊆ {x | x ∈ K ∧ |f x| ≤ t / m}
+'CriticalEmbedding.NewBatch07.Sublevel.compact_radial_sublevel_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_measure_factor.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [MeasurableSpace F] [BorelSpace F] [FiniteDimensional ℝ F] (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F)
+  [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure] (e : E ≃L[ℝ] F) : ∃ κ, 0 < κ ∧ ∀ (S : Set F), μ (⇑e ⁻¹' S) = ↑κ * ν S
+'CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_measure_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_image_measure_factor.{u_1, u_2} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {F : Type u_2} [NormedAddCommGroup F]
+  [NormedSpace ℝ F] [MeasurableSpace F] [BorelSpace F] [FiniteDimensional ℝ E] (μ : MeasureTheory.Measure E)
+  (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure] (e : E ≃L[ℝ] F) :
+  ∃ κ, 0 < κ ∧ ∀ (S : Set E), ν (⇑e '' S) = ↑κ * μ S
+'CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_image_measure_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.coordinate_section_shift.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {Y : Type u_2} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (e : E ≃L[ℝ] Y × ℝ) (y : Y) (z s : ℝ) :
+  e.symm (y, z + s) = e.symm (y, z) + s • e.symm (0, 1)
+'CriticalEmbedding.NewBatch07.Sublevel.coordinate_section_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.coordinate_affine_line_jet.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {Y : Type u_2} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (e : E ≃L[ℝ] Y × ℝ) (f : E → ℝ) (a : ℕ)
+  (y : Y) (z : ℝ) :
+  iteratedDeriv a (fun s => f (e.symm (y, z) + s • e.symm (0, 1))) 0 = iteratedDeriv a (fun u => f (e.symm (y, u))) z
+'CriticalEmbedding.NewBatch07.Sublevel.coordinate_affine_line_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_box_sublevel_constant.{u_1, u_2} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {Y : Type u_2} [NormedAddCommGroup Y]
+  [NormedSpace ℝ Y] [MeasurableSpace Y] [BorelSpace Y] [FiniteDimensional ℝ Y] (μ : MeasureTheory.Measure E)
+  (ν : MeasureTheory.Measure Y) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure] (e : E ≃L[ℝ] Y × ℝ) {B : Set Y}
+  (hB : MeasurableSet B) (hfin : ν B ≠ ⊤) {lo hi c : ℝ} {f : E → ℝ} (hf : Measurable f) {a : ℕ} (ha : 0 < a)
+  (hc : 0 < c) (hsmooth : ∀ y ∈ B, ∀ x ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) (fun u => f (e.symm (y, u))) x)
+  (hfloor : ∀ y ∈ B, ∀ x ∈ Set.Icc lo hi, c ≤ |iteratedDeriv a (fun u => f (e.symm (y, u))) x|) :
+  ∃ C, 0 ≤ C ∧ ∀ (t : ℝ), 0 < t → μ {x | x ∈ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi ∧ |f x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_box_sublevel_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_sublevel_constant_of_directional_floor.{u_1, u_2} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {Y : Type u_2} [NormedAddCommGroup Y]
+  [NormedSpace ℝ Y] [MeasurableSpace Y] [BorelSpace Y] [FiniteDimensional ℝ Y] (μ : MeasureTheory.Measure E)
+  (ν : MeasureTheory.Measure Y) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure] (e : E ≃L[ℝ] Y × ℝ) {d : E}
+  (hd : e.symm (0, 1) = d) {B : Set Y} (hB : MeasurableSet B) (hfin : ν B ≠ ⊤) {lo hi c : ℝ} {f : E → ℝ}
+  (hf : Measurable f) {a : ℕ} (ha : 0 < a) (hc : 0 < c)
+  (hsmooth : ∀ p ∈ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi, ContDiffAt ℝ (↑a) f p)
+  (hfloor : ∀ p ∈ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi, c ≤ |iteratedDeriv a (fun s => f (p + s • d)) 0|) :
+  ∃ C, 0 ≤ C ∧ ∀ (t : ℝ), 0 < t → μ {x | x ∈ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi ∧ |f x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_sublevel_constant_of_directional_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {d : E} (hd : d ≠ 0) :
+  ∃ Y e, e.symm (0, 1) = d ∧ ∀ (y : ↥Y) (t : ℝ), e.symm (y, t) = ↑y + t • d
+'CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates_for_sublevels.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {d : E} (hd : d ≠ 0) :
+  ∃ Y e,
+    e.symm (0, 1) = d ∧
+      ∀ (B : Set ↥Y),
+        IsCompact B →
+          ∀ (lo hi c : ℝ),
+            0 < c →
+              ∀ (a : ℕ),
+                0 < a →
+                  ∀ (f : E → ℝ),
+                    Measurable f →
+                      (∀ y ∈ B, ∀ z ∈ Set.Icc lo hi, ContDiffAt ℝ (↑a) f (↑y + z • d)) →
+                        (∀ y ∈ B, ∀ z ∈ Set.Icc lo hi, c ≤ |iteratedDeriv a (fun s => f (↑y + z • d + s • d)) 0|) →
+                          ∃ C,
+                            0 ≤ C ∧
+                              ∀ (t : ℝ),
+                                0 < t →
+                                  μ {x | x ∈ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi ∧ |f x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates_for_sublevels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.setSublevel_eq_empty_of_value_floor.{u_1} {X : Type u_1} {W : Set X} {f : X → ℝ}
+  {c t : ℝ} (hfloor : ∀ x ∈ W, c ≤ |f x|) (ht : t < c) : {x | x ∈ W ∧ |f x| ≤ t} = ∅
+'CriticalEmbedding.NewBatch07.Sublevel.setSublevel_eq_empty_of_value_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_menu_sublevel_bound.{u_1, u_2} {X : Type u_1} {ι : Type u_2}
+  [MeasurableSpace X] (μ : MeasureTheory.Measure X) (s : Finset ι) (K : Set X) (window : ι → Set X) (order : ι → ℕ)
+  (coeff : ι → ℝ) (f : X → ℝ) {c T : ℝ} (hc : 0 < c) (hT : 0 < T) (hcover : K ⊆ ⋃ i ∈ s, window i)
+  (hzero : ∀ i ∈ s, order i = 0 → ∀ x ∈ window i, c ≤ |f x|) (hcoeff : ∀ i ∈ s, 0 < order i → 0 ≤ coeff i)
+  (hpositive :
+    ∀ i ∈ s,
+      0 < order i →
+        ∀ (t : ℝ), 0 < t → t < T → μ {x | x ∈ window i ∧ |f x| ≤ t} ≤ ENNReal.ofReal (coeff i * t ^ (↑(order i))⁻¹)) :
+  ∃ C ε A,
+    0 ≤ C ∧
+      0 < ε ∧
+        0 < A ∧
+          (∀ i ∈ s, order i ≤ A) ∧
+            ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_menu_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_interval_sublevel_bound.{u_1} {ι : Type u_1} (s : Finset ι)
+  (K : Set ℝ) (lo hi : ι → ℝ) (order : ι → ℕ) (f : ℝ → ℝ) {c : ℝ} (hc : 0 < c)
+  (hcover : K ⊆ ⋃ i ∈ s, Set.Icc (lo i) (hi i))
+  (hsmooth : ∀ i ∈ s, 0 < order i → ∀ x ∈ Set.Icc (lo i) (hi i), ContDiffAt ℝ (↑(order i)) f x)
+  (hfloor : ∀ i ∈ s, ∀ x ∈ Set.Icc (lo i) (hi i), c ≤ |iteratedDeriv (order i) f x|) :
+  ∃ C ε A,
+    0 ≤ C ∧
+      0 < ε ∧
+        0 < A ∧
+          (∀ i ∈ s, order i ≤ A) ∧
+            ∀ (t : ℝ), 0 < t → t < ε → MeasureTheory.volume {x | x ∈ K ∧ |f x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_interval_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.Audit.quadratic_on_disjoint_intervals :
+  ∃ x,
+    StrictMono x ∧
+      (∀ (i : Fin 3), x i ∈ Set.Icc (-2) (-1) ∪ Set.Icc 1 2) ∧
+        (Pairwise fun i j => 1 / 6 ≤ |x i - x j|) ∧ 2 = 2 * ∑ i, x i ^ 2 / ∏ j ∈ Finset.univ.erase i, (x i - x j)
+'CriticalEmbedding.NewBatch07.Sublevel.Audit.quadratic_on_disjoint_intervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.Audit.radial_times_quadratic :
+  iteratedDeriv 2 ((fun t => 2 + t) * fun t => t ^ 2) 0 = 4
+'CriticalEmbedding.NewBatch07.Sublevel.Audit.radial_times_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.Audit.moving_linear_ray :
+  ∃ c > 0, ∃ r > 0, ∀ (p : ℝ), dist p 1 ≤ r → ∀ (k : ↑(Set.Icc 0 1)), c < |p + ↑k|
+'CriticalEmbedding.NewBatch07.Sublevel.Audit.moving_linear_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.Audit.zeroth_floor_endpoint : {x | x ∈ Set.Icc 0 1 ∧ |1| ≤ 1} = Set.Icc 0 1
+'CriticalEmbedding.NewBatch07.Sublevel.Audit.zeroth_floor_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_localized_measurable_family.{u_1, u_2} {P : Type u_1} {E : Type u_2}
+  [TopologicalSpace P] [TopologicalSpace E] [MeasurableSpace E] [OpensMeasurableSpace E] {U : Set (P × E)}
+  {f : P × E → ℝ} (hU : IsOpen U) (hf : ContinuousOn f U) :
+  ∃ g,
+    Set.EqOn g f U ∧
+      (∀ (q : P), Measurable fun x => g (q, x)) ∧
+        ∀ (q : P) (x : E), (q, x) ∈ U → (fun y => g (q, y)) =ᶠ[nhds x] fun y => f (q, y)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_localized_measurable_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_compact_box_in_nhds.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {Y : Type u_2} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (e : E ≃L[ℝ] Y × ℝ)
+  {p : E} {U : Set E} (hU : U ∈ nhds p) :
+  ∃ B lo hi, IsCompact B ∧ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi ∈ nhds p ∧ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi ⊆ U
+'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_box_in_nhds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_local_sublevel_estimate_of_directional_floor.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {f : E → ℝ} (hf : Measurable f) {d : E} (hd : d ≠ 0) {a : ℕ}
+  (ha : 0 < a) {c : ℝ} (hc : 0 < c) {p : E} (hsmooth : ∀ᶠ (x : E) in nhds p, ContDiffAt ℝ (↑a) f x)
+  (hfloor : ∀ᶠ (x : E) in nhds p, c ≤ |iteratedDeriv a (fun s => f (x + s • d)) 0|) :
+  ∃ S ∈ nhds p,
+    IsCompact S ∧ ∃ C, 0 ≤ C ∧ ∀ (t : ℝ), 0 < t → μ {x | x ∈ S ∧ |f x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_local_sublevel_estimate_of_directional_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_compact_box_in_nhds.{u_1, u_2, u_3} {P : Type u_1}
+  {E : Type u_2} [TopologicalSpace P] [NormedAddCommGroup E] [NormedSpace ℝ E] {Y : Type u_3} [NormedAddCommGroup Y]
+  [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (e : E ≃L[ℝ] Y × ℝ) {q : P} {p : E} {U : Set (P × E)}
+  (hU : U ∈ nhds (q, p)) :
+  ∃ V B lo hi, V ∈ nhds q ∧ IsCompact B ∧ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi ∈ nhds p ∧ V ×ˢ (⇑e ⁻¹' B ×ˢ Set.Icc lo hi) ⊆ U
+'CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_compact_box_in_nhds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_directional_box_constant.{u_2, u_3} {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {Y : Type u_3} [NormedAddCommGroup Y]
+  [NormedSpace ℝ Y] [MeasurableSpace Y] [BorelSpace Y] [FiniteDimensional ℝ Y] (μ : MeasureTheory.Measure E)
+  (ν : MeasureTheory.Measure Y) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure] (e : E ≃L[ℝ] Y × ℝ) {d : E}
+  (hd : e.symm (0, 1) = d) {B : Set Y} (hB : MeasurableSet B) (hfin : ν B ≠ ⊤) (lo hi : ℝ) {a : ℕ} (ha : 0 < a) {c : ℝ}
+  (hc : 0 < c) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (f : E → ℝ),
+        Measurable f →
+          (∀ p ∈ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi, ContDiffAt ℝ (↑a) f p) →
+            (∀ p ∈ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi, c ≤ |iteratedDeriv a (fun s => f (p + s • d)) 0|) →
+              ∀ (t : ℝ), 0 ≤ t → μ {x | x ∈ ⇑e ⁻¹' B ×ˢ Set.Icc lo hi ∧ |f x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_directional_box_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate_on.{u_1, u_2} {P : Type u_1}
+  {E : Type u_2} [TopologicalSpace P] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [FiniteDimensional ℝ E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (Q : Set P) {f : P → E → ℝ}
+  (hf : ∀ q ∈ Q, Measurable (f q)) {d : E} (hd : d ≠ 0) {a : ℕ} (ha : 0 < a) {c : ℝ} (hc : 0 < c) {q₀ : P} {x₀ : E}
+  (hsmooth : ∀ᶠ (w : P × E) in nhds (q₀, x₀), ContDiffAt ℝ (↑a) (f w.1) w.2)
+  (hfloor : ∀ᶠ (w : P × E) in nhds (q₀, x₀), c ≤ |iteratedDeriv a (fun s => f w.1 (w.2 + s • d)) 0|) :
+  ∃ V S C,
+    V ∈ nhds q₀ ∧
+      S ∈ nhds x₀ ∧
+        IsCompact S ∧
+          0 ≤ C ∧ ∀ q ∈ V, q ∈ Q → ∀ (t : ℝ), 0 < t → μ {x | x ∈ S ∧ |f q x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate.{u_1, u_2} {P : Type u_1} {E : Type u_2}
+  [TopologicalSpace P] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [FiniteDimensional ℝ E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {f : P → E → ℝ}
+  (hf : ∀ (q : P), Measurable (f q)) {d : E} (hd : d ≠ 0) {a : ℕ} (ha : 0 < a) {c : ℝ} (hc : 0 < c) {q₀ : P} {x₀ : E}
+  (hsmooth : ∀ᶠ (w : P × E) in nhds (q₀, x₀), ContDiffAt ℝ (↑a) (f w.1) w.2)
+  (hfloor : ∀ᶠ (w : P × E) in nhds (q₀, x₀), c ≤ |iteratedDeriv a (fun s => f w.1 (w.2 + s • d)) 0|) :
+  ∃ V S C,
+    V ∈ nhds q₀ ∧
+      S ∈ nhds x₀ ∧
+        IsCompact S ∧ 0 ≤ C ∧ ∀ q ∈ V, ∀ (t : ℝ), 0 < t → μ {x | x ∈ S ∧ |f q x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑a)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_finite_menu_bound.{u_1, u_2, u_3} {P : Type u_1} {X : Type u_2}
+  {ι : Type u_3} [MeasurableSpace X] (μ : MeasureTheory.Measure X) (s : Finset ι) (P₀ : Set P) (K : Set X)
+  (V : ι → Set P) (W : ι → Set X) (order : ι → ℕ) (coeff : ι → ℝ) (f : P → X → ℝ) {c T : ℝ} (hc : 0 < c) (hT : 0 < T)
+  (hcover : P₀ ×ˢ K ⊆ ⋃ i ∈ s, V i ×ˢ W i) (hzero : ∀ i ∈ s, order i = 0 → ∀ p ∈ V i, p ∈ P₀ → ∀ x ∈ W i, c ≤ |f p x|)
+  (hcoeff : ∀ i ∈ s, 0 < order i → 0 ≤ coeff i)
+  (hpositive :
+    ∀ i ∈ s,
+      0 < order i →
+        ∀ p ∈ V i,
+          p ∈ P₀ →
+            ∀ (t : ℝ), 0 < t → t < T → μ {x | x ∈ W i ∧ |f p x| ≤ t} ≤ ENNReal.ofReal (coeff i * t ^ (↑(order i))⁻¹)) :
+  ∃ C ε A,
+    C = ∑ i ∈ s with 0 < order i, coeff i ∧
+      ε = min 1 (min c T) ∧
+        A = max 1 (s.sup order) ∧
+          0 ≤ C ∧
+            0 < ε ∧
+              0 < A ∧ ∀ p ∈ P₀, ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f p x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_finite_menu_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_local_witnesses.{u_1, u_2} {P : Type u_1}
+  {X : Type u_2} [TopologicalSpace P] [TopologicalSpace X] [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  (P₀ : Set P) (K : Set X) (hP : IsCompact P₀) (hK : IsCompact K) (f : P → X → ℝ)
+  (hlocal :
+    ∀ p ∈ P₀,
+      ∀ x ∈ K,
+        ∃ V S a c D,
+          V ∈ nhds p ∧
+            S ∈ nhds x ∧
+              0 < c ∧
+                0 ≤ D ∧
+                  (a = 0 → ∀ q ∈ V, ∀ y ∈ S, c ≤ |f q y|) ∧
+                    (0 < a →
+                      ∀ q ∈ V,
+                        q ∈ P₀ → ∀ (t : ℝ), 0 < t → μ {y | y ∈ S ∧ |f q y| ≤ t} ≤ ENNReal.ofReal (D * t ^ (↑a)⁻¹))) :
+  ∃ C ε A,
+    0 < C ∧
+      0 < ε ∧ 0 < A ∧ ∀ p ∈ P₀, ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f p x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_local_witnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E] {f : E → ℝ} {K : Set E}
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (hf : Measurable f) (hK : IsCompact K)
+  (ha : ∀ x ∈ K, AnalyticAt ℝ f x) (hn : ∀ x ∈ K, ¬∀ᶠ (z : E) in nhds x, f z = 0) :
+  ∃ C ε A,
+    0 ≤ C ∧ 0 < ε ∧ 0 < A ∧ ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_on_preconnected.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E]
+  {f : E → ℝ} {K U : Set E} (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (hf : Measurable f) (hK : IsCompact K)
+  (hKU : K ⊆ U) (ha : AnalyticOnNhd ℝ f U) (hU : IsPreconnected U) (hn : ∃ z ∈ U, f z ≠ 0) :
+  ∃ C ε A,
+    0 ≤ C ∧ 0 < ε ∧ 0 < A ∧ ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_on_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_of_open_host.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E]
+  {f : E → ℝ} {K U : Set E} (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (hK : IsCompact K) (hKU : K ⊆ U)
+  (hU : IsOpen U) (ha : AnalyticOnNhd ℝ f U) (hconn : IsPreconnected U) (hn : ∃ z ∈ U, f z ≠ 0) :
+  ∃ C ε A,
+    0 ≤ C ∧ 0 < ε ∧ 0 < A ∧ ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_of_open_host' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets.{u_1, u_2} {P : Type u_1}
+  {E : Type u_2} [TopologicalSpace P] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E]
+  [MeasurableSpace E] [BorelSpace E] {f : P × E → ℝ} {U : Set (P × E)} {P₀ : Set P} {K : Set E}
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (hP : IsCompact P₀) (hK : IsCompact K) (hU : IsOpen U)
+  (hcover : P₀ ×ˢ K ⊆ U) (hslice : ∀ w ∈ U, ContDiffAt ℝ (↑⊤) (fun y => f (w.1, y)) w.2)
+  (hjets : ∀ (a : ℕ) (e : E), ContinuousOn (fun w => iteratedDeriv a (fun t => f (w.1, w.2 + t • e)) 0) U)
+  (hmeas : ∀ p ∈ P₀, Measurable fun y => f (p, y)) (ha : ∀ p ∈ P₀, ∀ x ∈ K, AnalyticAt ℝ (fun y => f (p, y)) x)
+  (hn : ∀ p ∈ P₀, ∀ x ∈ K, ¬∀ᶠ (y : E) in nhds x, f (p, y) = 0) :
+  ∃ C ε A,
+    0 < C ∧
+      0 < ε ∧
+        0 < A ∧ ∀ p ∈ P₀, ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f (p, x)| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets_on_open_host.{u_1, u_2}
+  {P : Type u_1} {E : Type u_2} [TopologicalSpace P] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [Nontrivial E] [MeasurableSpace E] [BorelSpace E] {f : P × E → ℝ} {U : Set (P × E)} {P₀ : Set P} {K : Set E}
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (hP : IsCompact P₀) (hK : IsCompact K) (hU : IsOpen U)
+  (hcover : P₀ ×ˢ K ⊆ U) (hslice : ∀ w ∈ U, ContDiffAt ℝ (↑⊤) (fun y => f (w.1, y)) w.2)
+  (hjets : ∀ (a : ℕ) (e : E), ContinuousOn (fun w => iteratedDeriv a (fun t => f (w.1, w.2 + t • e)) 0) U)
+  (ha : ∀ p ∈ P₀, ∀ x ∈ K, AnalyticAt ℝ (fun y => f (p, y)) x)
+  (hn : ∀ p ∈ P₀, ∀ x ∈ K, ¬∀ᶠ (y : E) in nhds x, f (p, y) = 0) :
+  ∃ C ε A,
+    0 < C ∧
+      0 < ε ∧
+        0 < A ∧ ∀ p ∈ P₀, ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f (p, x)| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets_on_open_host' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound.{u_1, u_2} {P : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup E] [NormedSpace ℝ E] {f : P × E → ℝ} {U : Set (P × E)}
+  [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E] {P₀ : Set P} {K : Set E}
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (hP : IsCompact P₀) (hK : IsCompact K) (hU : IsOpen U)
+  (hcover : P₀ ×ˢ K ⊆ U) (hf : ContDiffOn ℝ (↑⊤) f U) (hmeas : ∀ p ∈ P₀, Measurable fun y => f (p, y))
+  (ha : ∀ p ∈ P₀, ∀ x ∈ K, AnalyticAt ℝ (fun y => f (p, y)) x)
+  (hn : ∀ p ∈ P₀, ∀ x ∈ K, ¬∀ᶠ (y : E) in nhds x, f (p, y) = 0) :
+  ∃ C ε A,
+    0 < C ∧
+      0 < ε ∧
+        0 < A ∧ ∀ p ∈ P₀, ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f (p, x)| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound_of_open_host.{u_1, u_2} {P : Type u_1}
+  {E : Type u_2} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup E] [NormedSpace ℝ E] {f : P × E → ℝ}
+  {U : Set (P × E)} [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E] {P₀ : Set P} {K : Set E}
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (hP : IsCompact P₀) (hK : IsCompact K) (hU : IsOpen U)
+  (hcover : P₀ ×ˢ K ⊆ U) (hf : ContDiffOn ℝ (↑⊤) f U) (ha : ∀ p ∈ P₀, ∀ x ∈ K, AnalyticAt ℝ (fun y => f (p, y)) x)
+  (hn : ∀ p ∈ P₀, ∀ x ∈ K, ¬∀ᶠ (y : E) in nhds x, f (p, y) = 0) :
+  ∃ C ε A,
+    0 < C ∧
+      0 < ε ∧
+        0 < A ∧ ∀ p ∈ P₀, ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f (p, x)| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound_of_open_host' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.shifted_square_curvature (p x : ℝ) : iteratedDeriv 2 (fun y => y ^ 2 - p) x = 2
+'CriticalEmbedding.NewBatch07.Sublevel.shifted_square_curvature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.uniform_sublevel_for_coalescing_roots :
+  ∃ C ε A,
+    0 < C ∧
+      0 < ε ∧
+        0 < A ∧
+          ∀ p ∈ Set.Icc 0 1,
+            ∀ (t : ℝ),
+              0 < t →
+                t < ε →
+                  MeasureTheory.volume {x | x ∈ Set.Icc (-1) 1 ∧ |x ^ 2 - p| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.uniform_sublevel_for_coalescing_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.shifted_square_half_power_sublevel (p : ℝ) {t : ℝ} (ht : 0 ≤ t) :
+  MeasureTheory.volume {x | x ∈ Set.Icc (-1) 1 ∧ |x ^ 2 - p| ≤ t} ≤
+    ENNReal.ofReal (CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant 2 2 * t ^ 2⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.shifted_square_half_power_sublevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.withDensity_sublevel_le_of_ae_bound.{u_1, u_2} {P : Type u_1} {E : Type u_2}
+  [MeasurableSpace E] (μ : MeasureTheory.Measure E) {Q : Set P} {K : Set E} (hK : MeasurableSet K) (ρ : P → E → ENNReal)
+  (D : NNReal) (hρ : ∀ q ∈ Q, ρ q ≤ᵐ[μ.restrict K] fun x => ↑D) (f : P → E → ℝ) {C β ε : ℝ}
+  (hbound : ∀ q ∈ Q, ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f q x| ≤ t} ≤ ENNReal.ofReal (C * t ^ β)) (q : P) :
+  q ∈ Q → ∀ (t : ℝ), 0 < t → t < ε → (μ.withDensity (ρ q)) {x | x ∈ K ∧ |f q x| ≤ t} ≤ ENNReal.ofReal (↑D * C * t ^ β)
+'CriticalEmbedding.NewBatch07.Sublevel.withDensity_sublevel_le_of_ae_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_compact_density_sublevel_factor.{u_1, u_2} {P : Type u_1} {E : Type u_2}
+  [TopologicalSpace P] [TopologicalSpace E] [T2Space E] [MeasurableSpace E] [OpensMeasurableSpace E]
+  (μ : MeasureTheory.Measure E) {Q : Set P} {K : Set E} (hQ : IsCompact Q) (hK : IsCompact K) {ρ : P × E → NNReal}
+  (hρ : ContinuousOn ρ (Q ×ˢ K)) :
+  ∃ D,
+    (∀ q ∈ Q, ∀ x ∈ K, ρ (q, x) ≤ D) ∧
+      ∀ (f : P → E → ℝ) (C β ε : ℝ),
+        (∀ q ∈ Q, ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f q x| ≤ t} ≤ ENNReal.ofReal (C * t ^ β)) →
+          ∀ q ∈ Q,
+            ∀ (t : ℝ),
+              0 < t →
+                t < ε → (μ.withDensity fun x => ↑(ρ (q, x))) {x | x ∈ K ∧ |f q x| ≤ t} ≤ ENNReal.ofReal (↑D * C * t ^ β)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_density_sublevel_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.map_restrict_withDensity_affine_le.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] (K : Set E) (ρ : E → ENNReal) (D : NNReal) (hρ : ρ ≤ᵐ[μ.restrict K] fun x => ↑D) (b : E) {r : ℝ}
+  (hr : r ≠ 0) :
+  MeasureTheory.Measure.map (fun x => b + r • x) ((μ.restrict K).withDensity ρ) ≤
+    (↑D * ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹|) • μ
+'CriticalEmbedding.NewBatch07.Sublevel.map_restrict_withDensity_affine_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_affine_le.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] (ρ : E → ENNReal) (D : NNReal) (hρ : ρ ≤ᵐ[μ] fun x => ↑D) (b : E) {r : ℝ} (hr : r ≠ 0) :
+  MeasureTheory.Measure.map (fun x => b + r • x) (μ.withDensity ρ) ≤
+    (↑D * ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹|) • μ
+'CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_affine_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.positive_multiplier_sublevel_bound.{u_1, u_2} {P : Type u_1} {X : Type u_2}
+  [TopologicalSpace P] [TopologicalSpace X] [MeasurableSpace X] (μ : MeasureTheory.Measure X) (P₀ : Set P) (K : Set X)
+  (hP : IsCompact P₀) (hK : IsCompact K) (ρ : P × X → ℝ) (hρ : ContinuousOn ρ (P₀ ×ˢ K)) (hpos : ∀ z ∈ P₀ ×ˢ K, 0 < ρ z)
+  (f : P → X → ℝ) {C ε β : ℝ} (hC : 0 < C) (hε : 0 < ε)
+  (hbound : ∀ p ∈ P₀, ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f p x| ≤ t} ≤ ENNReal.ofReal (C * t ^ β)) :
+  ∃ m,
+    0 < m ∧
+      (∀ z ∈ P₀ ×ˢ K, m ≤ ρ z) ∧
+        0 < C * m ^ (-β) ∧
+          0 < m * ε ∧
+            ∀ p ∈ P₀,
+              ∀ (t : ℝ),
+                0 < t → t < m * ε → μ {x | x ∈ K ∧ |ρ (p, x) * f p x| ≤ t} ≤ ENNReal.ofReal (C * m ^ (-β) * t ^ β)
+'CriticalEmbedding.NewBatch07.Sublevel.positive_multiplier_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_positive_multiplier.{u_1, u_2} {P : Type u_1}
+  {X : Type u_2} [TopologicalSpace P] [TopologicalSpace X] [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  (P₀ : Set P) (K : Set X) (hP : IsCompact P₀) (hK : IsCompact K) (ρ : P × X → ℝ) (hρ : ContinuousOn ρ (P₀ ×ˢ K))
+  (hpos : ∀ z ∈ P₀ ×ˢ K, 0 < ρ z) (f : P → X → ℝ)
+  (hbound :
+    ∃ C ε A,
+      0 < C ∧
+        0 < ε ∧
+          0 < A ∧ ∀ p ∈ P₀, ∀ (t : ℝ), 0 < t → t < ε → μ {x | x ∈ K ∧ |f p x| ≤ t} ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)) :
+  ∃ C' ε' A,
+    0 < C' ∧
+      0 < ε' ∧
+        0 < A ∧
+          ∀ p ∈ P₀,
+            ∀ (t : ℝ), 0 < t → t < ε' → μ {x | x ∈ K ∧ |ρ (p, x) * f p x| ≤ t} ≤ ENNReal.ofReal (C' * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_positive_multiplier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.exists_normalized_family_sublevel_bound.{u_1, u_2} {P : Type u_1} {E : Type u_2}
+  [TopologicalSpace P] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E]
+  [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {P₀ : Set P} {K : Set E}
+  {U : Set (P × E)} (hP : IsCompact P₀) (hK : IsCompact K) (hU : IsOpen U) (hcover : P₀ ×ˢ K ⊆ U) {f : P × E → ℝ}
+  (hslice : ∀ z ∈ U, ContDiffAt ℝ (↑⊤) (fun y => f (z.1, y)) z.2)
+  (hjets : ∀ (a : ℕ) (e : E), ContinuousOn (fun z => iteratedDeriv a (fun t => f (z.1, z.2 + t • e)) 0) U)
+  (ha : ∀ p ∈ P₀, ∀ x ∈ K, AnalyticAt ℝ (fun y => f (p, y)) x)
+  (hn : ∀ p ∈ P₀, ∀ x ∈ K, ¬∀ᶠ (y : E) in nhds x, f (p, y) = 0) (ρ : P × E → ℝ) (hρ : ContinuousOn ρ (P₀ ×ˢ K))
+  (hpos : ∀ z ∈ P₀ ×ˢ K, 0 < ρ z) (w : P × E → NNReal) (hw : ContinuousOn w (P₀ ×ˢ K)) :
+  ∃ C ε A,
+    0 < C ∧
+      0 < ε ∧
+        0 < A ∧
+          ∀ p ∈ P₀,
+            ∀ (t : ℝ),
+              0 < t →
+                t < ε →
+                  (μ.withDensity fun x => ↑(w (p, x))) {x | x ∈ K ∧ |ρ (p, x) * f (p, x)| ≤ t} ≤
+                    ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_normalized_family_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.abs_poly_coeff_le_of_separated_nodes {n k : ℕ} {R δ t : ℝ} (p : Polynomial ℝ)
+  (hdeg : p.natDegree ≤ n) (x : Fin (n + 1) → ℝ) (hδ : 0 < δ) (hR : 0 ≤ R) (ht : 0 ≤ t)
+  (hsep : Pairwise fun i j => δ ≤ |x i - x j|) (hx : ∀ (i : Fin (n + 1)), |x i| ≤ R)
+  (hv : ∀ (i : Fin (n + 1)), |Polynomial.eval (x i) p| ≤ t) : |p.coeff k| ≤ ↑(n + 1) * t * (1 + R) ^ n / δ ^ n
+'CriticalEmbedding.NewBatch07.Sublevel.abs_poly_coeff_le_of_separated_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.large_fibers_of_prod_measure_lower_bound.{u_1, u_2} {Y : Type u_1} {X : Type u_2}
+  [MeasurableSpace Y] [MeasurableSpace X] (μ : MeasureTheory.Measure Y) (ν : MeasureTheory.Measure X)
+  [MeasureTheory.SFinite ν] {B : Set Y} {I : Set X} {S : Set (Y × X)} (hS : MeasurableSet S) (hrect : S ⊆ B ×ˢ I)
+  {W H L : ℝ} (hW : 0 < W) (hH : 0 < H) (hL : 0 < L) (hB : μ B ≤ ENNReal.ofReal W) (hI : ν I ≤ ENNReal.ofReal H)
+  (hmass : ENNReal.ofReal L ≤ (μ.prod ν) S) :
+  have G := {y | ENNReal.ofReal (L / (2 * W)) ≤ ν (Prod.mk y ⁻¹' S)};
+  MeasurableSet G ∧ G ⊆ B ∧ ENNReal.ofReal (L / (2 * H)) ≤ μ G
+'CriticalEmbedding.NewBatch07.Sublevel.large_fibers_of_prod_measure_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant (n : ℕ) (R : ℝ) : ℝ
+'CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant_pos (n : ℕ) {R : ℝ} (hR : 0 ≤ R) :
+  0 < CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant n R
+'CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.length_pow_mul_abs_poly_coeff_le {n k : ℕ} {R L t : ℝ} {S : Set ℝ}
+  (p : Polynomial ℝ) (hdeg : p.natDegree ≤ n) (hR : 0 ≤ R) (hL : 0 < L) (ht : 0 ≤ t)
+  (hvol : ENNReal.ofReal L ≤ MeasureTheory.volume S) (hS : ∀ x ∈ S, |x| ≤ R ∧ |Polynomial.eval x p| ≤ t) :
+  L ^ n * |p.coeff k| ≤ CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant n R * t
+'CriticalEmbedding.NewBatch07.Sublevel.length_pow_mul_abs_poly_coeff_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.volume_le_rpow_of_poly_coeff_floor {n k : ℕ} {R c t : ℝ} {S : Set ℝ}
+  (p : Polynomial ℝ) (hdeg : p.natDegree ≤ n) (hn : 0 < n) (hR : 0 ≤ R) (hc : 0 < c) (ht : 0 ≤ t)
+  (hcoeff : c ≤ |p.coeff k|) (hS : ∀ x ∈ S, |x| ≤ R ∧ |Polynomial.eval x p| ≤ t) :
+  MeasureTheory.volume S ≤
+    ENNReal.ofReal ((CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant n R / c) ^ (↑n)⁻¹ * t ^ (↑n)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.volume_le_rpow_of_poly_coeff_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.volume_polynomial_intervalSublevel_le {n k : ℕ} {R c t : ℝ} (p : Polynomial ℝ)
+  (hdeg : p.natDegree ≤ n) (hn : 0 < n) (hR : 0 ≤ R) (hc : 0 < c) (ht : 0 ≤ t) (hcoeff : c ≤ |p.coeff k|) :
+  MeasureTheory.volume
+      (CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel (fun x => Polynomial.eval x p) (-R) R t) ≤
+    ENNReal.ofReal ((CriticalEmbedding.NewBatch07.Sublevel.coefficientLengthConstant n R / c) ^ (↑n)⁻¹ * t ^ (↑n)⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.volume_polynomial_intervalSublevel_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.polynomial_intervalSublevel_eq_empty_of_degree_zero {k : ℕ} {R c t : ℝ}
+  (p : Polynomial ℝ) (hdeg : p.natDegree ≤ 0) (hR : 0 ≤ R) (ht : 0 ≤ t) (hcoeff : c ≤ |p.coeff k|) (hcut : t < c) :
+  CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel (fun x => Polynomial.eval x p) (-R) R t = ∅
+'CriticalEmbedding.NewBatch07.Sublevel.polynomial_intervalSublevel_eq_empty_of_degree_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval (p : Polynomial (Polynomial ℝ)) (z : ℝ × ℝ) : ℝ
+'CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.continuous_bivariatePolynomialEval (p : Polynomial (Polynomial ℝ)) :
+  Continuous (CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval p)
+'CriticalEmbedding.NewBatch07.Sublevel.continuous_bivariatePolynomialEval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.abs_bivariate_coeff_le_of_separated_nodes {n i j : ℕ} {Rx Ry δx δy t : ℝ}
+  (p : Polynomial (Polynomial ℝ)) (hdeg : p.natDegree ≤ n) (hinner : (p.coeff j).natDegree ≤ n) (x : Fin (n + 1) → ℝ)
+  (y : Fin (n + 1) → Fin (n + 1) → ℝ) (hδx : 0 < δx) (hδy : 0 < δy) (hRx : 0 ≤ Rx) (hRy : 0 ≤ Ry) (ht : 0 ≤ t)
+  (hsepX : Pairwise fun a b => δx ≤ |x a - x b|) (hsepY : ∀ (a : Fin (n + 1)), Pairwise fun b c => δy ≤ |y a b - y a c|)
+  (hx : ∀ (a : Fin (n + 1)), |x a| ≤ Rx) (hy : ∀ (a b : Fin (n + 1)), |y a b| ≤ Ry)
+  (hv : ∀ (a b : Fin (n + 1)), |CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval p (x a, y a b)| ≤ t) :
+  |(p.coeff j).coeff i| ≤ ↑(n + 1) ^ 2 * t * (1 + Rx) ^ n * (1 + Ry) ^ n / (δx ^ n * δy ^ n)
+'CriticalEmbedding.NewBatch07.Sublevel.abs_bivariate_coeff_le_of_separated_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant (n : ℕ) (Rx Ry : ℝ) : ℝ
+'CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant_pos (n : ℕ) {Rx Ry : ℝ} (hRx : 0 < Rx)
+  (hRy : 0 < Ry) : 0 < CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n Rx Ry
+'CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.area_pow_mul_abs_bivariate_coeff_le {n i j : ℕ} {Rx Ry L t : ℝ} {S : Set (ℝ × ℝ)}
+  (p : Polynomial (Polynomial ℝ)) (hdeg : p.natDegree ≤ n) (hinner : (p.coeff j).natDegree ≤ n) (hRx : 0 < Rx)
+  (hRy : 0 < Ry) (hL : 0 < L) (ht : 0 ≤ t) (hS : MeasurableSet S) (hrect : S ⊆ Set.Icc (-Rx) Rx ×ˢ Set.Icc (-Ry) Ry)
+  (hmass : ENNReal.ofReal L ≤ (MeasureTheory.volume.prod MeasureTheory.volume) S)
+  (hv : ∀ z ∈ S, |CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval p z| ≤ t) :
+  L ^ (2 * n) * |(p.coeff j).coeff i| ≤
+    CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n Rx Ry * t
+'CriticalEmbedding.NewBatch07.Sublevel.area_pow_mul_abs_bivariate_coeff_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.area_le_rpow_of_bivariate_coeff_floor {n i j : ℕ} {Rx Ry c t : ℝ}
+  {S : Set (ℝ × ℝ)} (p : Polynomial (Polynomial ℝ)) (hdeg : p.natDegree ≤ n) (hinner : (p.coeff j).natDegree ≤ n)
+  (hn : 0 < n) (hRx : 0 < Rx) (hRy : 0 < Ry) (hc : 0 < c) (ht : 0 ≤ t) (hcoeff : c ≤ |(p.coeff j).coeff i|)
+  (hS : MeasurableSet S) (hrect : S ⊆ Set.Icc (-Rx) Rx ×ˢ Set.Icc (-Ry) Ry)
+  (hv : ∀ z ∈ S, |CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval p z| ≤ t) :
+  (MeasureTheory.volume.prod MeasureTheory.volume) S ≤
+    ENNReal.ofReal
+      ((CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n Rx Ry / c) ^ (↑(2 * n))⁻¹ *
+        t ^ (↑(2 * n))⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.area_le_rpow_of_bivariate_coeff_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch07.Sublevel.volume_bivariate_polynomial_sublevel_le {n i j : ℕ} {Rx Ry c t : ℝ}
+  (p : Polynomial (Polynomial ℝ)) (hdeg : p.natDegree ≤ n) (hinner : (p.coeff j).natDegree ≤ n) (hn : 0 < n)
+  (hRx : 0 < Rx) (hRy : 0 < Ry) (hc : 0 < c) (ht : 0 ≤ t) (hcoeff : c ≤ |(p.coeff j).coeff i|) :
+  (MeasureTheory.volume.prod MeasureTheory.volume)
+      {z |
+        z ∈ Set.Icc (-Rx) Rx ×ˢ Set.Icc (-Ry) Ry ∧
+          |CriticalEmbedding.NewBatch07.Sublevel.bivariatePolynomialEval p z| ≤ t} ≤
+    ENNReal.ofReal
+      ((CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n Rx Ry / c) ^ (↑(2 * n))⁻¹ *
+        t ^ (↑(2 * n))⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.volume_bivariate_polynomial_sublevel_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

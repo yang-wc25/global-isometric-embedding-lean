@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CoefficientSublevel.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/CoefficientSublevel.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 2.4758108899986837,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 4.3163992813788354e-05,
+  "sha256": "3dd0a41ddf15d96c5bf5d2066ef96f6a7dc73ee765d670758c71766cb6ba8633",
+  "unchanged": true,
+  "output": "CriticalEmbedding/NewBatch07/Sublevel/CoefficientSublevel.lean:114:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Subsingleton (Fin (0 + 1))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n"
+}

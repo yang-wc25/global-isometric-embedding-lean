@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 2.9170515130026615,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 4.35639958595857e-05,
+  "sha256": "1ad9e31472de96f0b4bbffb9aa2c60ba70ed206adee194692db3e805641c415b",
+  "unchanged": true,
+  "output": "CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:28:8: error: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead\n\nHint: Replace the deprecated name:\n  continuous_finset_\u0335s\u0335S\u0332um\n"
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "module": "BivariateCoefficientSublevel",
+    "exit_code": 1
+  },
+  {
+    "module": "ChecksThird",
+    "skipped_due_to_failed_dependency": [
+      "BivariateCoefficientSublevel"
+    ]
+  },
+  {
+    "module": "AllChecksThird",
+    "skipped_due_to_failed_dependency": [
+      "ChecksThird"
+    ]
+  },
+  {
+    "module": "HaarLipschitz",
+    "exit_code": 0
+  },
+  {
+    "module": "InverseChartMeasure",
+    "exit_code": 0
+  },
+  {
+    "module": "CompactInverseChart",
+    "exit_code": 1
+  },
+  {
+    "module": "ChecksFourth",
+    "skipped_due_to_failed_dependency": [
+      "CompactInverseChart"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "module": "LargeFibers",
+    "exit_code": 0
+  },
+  {
+    "module": "CoefficientSublevel",
+    "exit_code": 0
+  },
+  {
+    "module": "BivariateCoefficientSublevel",
+    "exit_code": 1
+  },
+  {
+    "module": "ChecksThird",
+    "skipped_due_to_failed_dependency": [
+      "BivariateCoefficientSublevel"
+    ]
+  },
+  {
+    "module": "AllChecksThird",
+    "skipped_due_to_failed_dependency": [
+      "ChecksThird"
+    ]
+  }
+]

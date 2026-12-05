@@ -1,0 +1,442 @@
+{
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_perm_strictMono_nodes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_of_nodes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_interior": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum_interior": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.packingNumber_le_of_no_separated_nodes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_finset_closedBall_cover_of_no_separated_nodes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.volume_le_of_no_separated_nodes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_length_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_volume": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.pow_le_abs_node_product": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.abs_dividedDifference_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.abs_factorial_mul_dividedDifference_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.no_separated_intervalSublevel_nodes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_of_scale": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel_eq_empty_of_value_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_constant_mul_rpow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.prod_measure_le_of_section_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_of_section_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_rpow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_box_sublevel_constant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_common_power": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_max_order": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.measure_le_common_power_of_finite_cover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_ne_zero_diagonal_iteratedFDeriv": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_iteratedDeriv_ne_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_nonzero_order": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_local_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_local_derivative_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.analytic_germ_nonzero_on_preconnected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_floor_on_preconnected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_finite_open_witness_cover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_finite_angular_order_menu": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.continuousOn_angular_iteratedDeriv_of_contDiffOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_finite_unit_angular_menu_of_smooth_family": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.finite_angular_ray_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_mul_at_first_order": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.positive_mul_preserves_first_order": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.compact_radial_sublevel_subset": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_measure_factor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_image_measure_factor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.coordinate_section_shift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.coordinate_affine_line_jet": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_box_sublevel_constant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_sublevel_constant_of_directional_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates_for_sublevels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.setSublevel_eq_empty_of_value_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_menu_sublevel_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_interval_sublevel_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.Audit.quadratic_on_disjoint_intervals": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.Audit.radial_times_quadratic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.Audit.moving_linear_ray": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.Audit.zeroth_floor_endpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_localized_measurable_family": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_box_in_nhds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_local_sublevel_estimate_of_directional_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_compact_box_in_nhds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_directional_box_constant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate_on": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_finite_menu_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_local_witnesses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_on_preconnected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_of_open_host": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets_on_open_host": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound_of_open_host": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.shifted_square_curvature": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.uniform_sublevel_for_coalescing_roots": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.shifted_square_half_power_sublevel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.withDensity_sublevel_le_of_ae_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_density_sublevel_factor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.map_restrict_withDensity_affine_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_affine_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.positive_multiplier_sublevel_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_positive_multiplier": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_normalized_family_sublevel_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

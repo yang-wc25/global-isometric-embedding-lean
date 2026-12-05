@@ -1,0 +1,7 @@
+CriticalEmbedding/NewBatch07/Sublevel/LargeFibers.lean:52:52: error: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.332
+
+Note: Expected a function because this term is being applied to the argument
+  _

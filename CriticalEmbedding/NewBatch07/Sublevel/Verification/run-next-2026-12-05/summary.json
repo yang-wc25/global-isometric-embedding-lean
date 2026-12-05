@@ -1,0 +1,335 @@
+{
+  "passed": true,
+  "started_utc": "2026-12-05T18:23:12.950710+00:00",
+  "finished_utc": "2026-12-05T18:24:15.844740+00:00",
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch07/Sublevel/CoefficientInterpolation.lean": "fd9e7bd20780188f646cbd041e4a9eb283e954eef2184192165f12a3c75b015d",
+    "CriticalEmbedding/NewBatch07/Sublevel/LargeFibers.lean": "698ad40f67a061b691b49e91e51e254a02b93a26ee37ed1284e5122a2c7de645",
+    "CriticalEmbedding/NewBatch07/Sublevel/CoefficientSublevel.lean": "70a2d92408a6c6c7956b47c4b561035bc2a0fc186d36a8c86538c389cdb4ac7c",
+    "CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean": "fe97c18512305964da24709d1063b822b941400043ff84d52a3abec225f46435",
+    "CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean": "ef065a3079a14c85b3f73c2ee28200ceb407765984871b6fe7923f805c0d279b",
+    "CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean": "8b8253aee345373b591ab7c871bfca5c8b7a6e8cba8621731d80b2b75cf98ce5",
+    "CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean": "a14789091301a296a4c4f6b3124ab60d9ef2454abad3aae8a701fb83054664aa",
+    "CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean": "a48bacd1d44a37b1c447d5977733f349c8db16eff2c9ce2697b07bcdca4e6f03"
+  },
+  "records": [
+    {
+      "label": "lean-version",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 1.53082020200236,
+      "queue_seconds": 4.335399717092514e-05,
+      "log": "lean-version.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-CoefficientInterpolation",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.CoefficientInterpolation"
+      ],
+      "exit_code": 0,
+      "seconds": 3.6153454360028263,
+      "queue_seconds": 2.2813001123722643e-05,
+      "log": "lake-CoefficientInterpolation.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-LargeFibers",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.LargeFibers"
+      ],
+      "exit_code": 0,
+      "seconds": 4.236652261999552,
+      "queue_seconds": 6.22899824520573e-06,
+      "log": "lake-LargeFibers.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-CoefficientSublevel",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.CoefficientSublevel"
+      ],
+      "exit_code": 0,
+      "seconds": 4.198402400994382,
+      "queue_seconds": 5.588000931311399e-06,
+      "log": "lake-CoefficientSublevel.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-BivariateCoefficientSublevel",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.BivariateCoefficientSublevel"
+      ],
+      "exit_code": 0,
+      "seconds": 4.765857209997193,
+      "queue_seconds": 5.719004548154771e-06,
+      "log": "lake-BivariateCoefficientSublevel.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-HaarLipschitz",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.HaarLipschitz"
+      ],
+      "exit_code": 0,
+      "seconds": 4.980357792999712,
+      "queue_seconds": 5.7779980124905705e-06,
+      "log": "lake-HaarLipschitz.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-InverseChartMeasure",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure"
+      ],
+      "exit_code": 0,
+      "seconds": 3.8343012039986206,
+      "queue_seconds": 2.9843999072909355e-05,
+      "log": "lake-InverseChartMeasure.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-CompactInverseChart",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.CompactInverseChart"
+      ],
+      "exit_code": 0,
+      "seconds": 4.24990687600075,
+      "queue_seconds": 6.369999027810991e-06,
+      "log": "lake-CompactInverseChart.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-ChecksNext",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.ChecksNext"
+      ],
+      "exit_code": 0,
+      "seconds": 4.22614165199775,
+      "queue_seconds": 5.918998795095831e-06,
+      "log": "lake-ChecksNext.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-root",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 1.8252115449940902,
+      "queue_seconds": 5.51799894310534e-06,
+      "log": "lake-root.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-CoefficientInterpolation",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CoefficientInterpolation.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/CoefficientInterpolation.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.0150422059959965,
+      "queue_seconds": 8.452996553387493e-06,
+      "log": "strict-CoefficientInterpolation.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-LargeFibers",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/LargeFibers.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/LargeFibers.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.500877282000147,
+      "queue_seconds": 2.2183005057740957e-05,
+      "log": "strict-LargeFibers.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-CoefficientSublevel",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CoefficientSublevel.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/CoefficientSublevel.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.09986510300223,
+      "queue_seconds": 1.698499545454979e-05,
+      "log": "strict-CoefficientSublevel.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-BivariateCoefficientSublevel",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.284116424998501,
+      "queue_seconds": 7.2210023063234985e-06,
+      "log": "strict-BivariateCoefficientSublevel.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-HaarLipschitz",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.587684051002725,
+      "queue_seconds": 1.6443998902104795e-05,
+      "log": "strict-HaarLipschitz.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-InverseChartMeasure",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.6983448550017783,
+      "queue_seconds": 1.7395999748259783e-05,
+      "log": "strict-InverseChartMeasure.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-CompactInverseChart",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.573892980995879,
+      "queue_seconds": 8.021997928153723e-06,
+      "log": "strict-CompactInverseChart.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-ChecksNext",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.6281288120007957,
+      "queue_seconds": 6.989997928030789e-06,
+      "log": "strict-ChecksNext.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    }
+  ],
+  "unchanged": true,
+  "public_declarations": 23,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "root_build_scope": "Current public target proposition; not a proof of Theorem 1"
+}

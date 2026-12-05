@@ -1,0 +1,9 @@
+{
+  "queue_entry_baseline": "2a5ffede6cbd84f8ec5c9e2e9f3b40401895845a",
+  "later_sync_before_execution": "4c15bdc83fef604e1c24cfa37496c17e6ca54516",
+  "later_sync_changed_blobs": 169,
+  "checked_own_sources": 40,
+  "foreign_import_sources_unchanged": true,
+  "foreign_blob_evidence": "../import-closure-4c15bdc.json",
+  "meaning": "This is a working-tree refresh after synchronization, not an immutable 2a5ffed snapshot build. All forty checked own sources were unchanged and all three actual commands succeeded."
+}

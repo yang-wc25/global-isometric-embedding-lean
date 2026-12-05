@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 2.445420128002297,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 3.80160054191947e-05,
+  "sha256": "4867a4586bb0362b634b6a81f7a37fb44f33ee2a228ad591ae6c2b5467890f5f",
+  "unchanged": true,
+  "output": "CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean:60:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u2191(?x + ?y)\nin the target expression\n  \u2191\u03ba * \u2191L ^ Module.finrank \u211d E \u2264 1 + \u2191\u03ba * \u2191L ^ Module.finrank \u211d E\n\nE : Type u_1\nF : Type u_2\ninst\u271d\u00b9\u00b9 : NormedAddCommGroup E\ninst\u271d\u00b9\u2070 : NormedSpace \u211d E\ninst\u271d\u2079 : NormedAddCommGroup F\ninst\u271d\u2078 : NormedSpace \u211d F\ninst\u271d\u2077 : FiniteDimensional \u211d E\ninst\u271d\u2076 : MeasurableSpace E\ninst\u271d\u2075 : BorelSpace E\ninst\u271d\u2074 : FiniteDimensional \u211d F\ninst\u271d\u00b3 : MeasurableSpace F\ninst\u271d\u00b2 : BorelSpace F\n\u03bc : Measure E\n\u03bd : Measure F\ninst\u271d\u00b9 : \u03bc.IsAddHaarMeasure\ninst\u271d : \u03bd.IsAddHaarMeasure\nhdim : Module.finrank \u211d E = Module.finrank \u211d F\ne : OpenPartialHomeomorph E F\nK : Set E\nhK : IsCompact K\nhKS : K \u2286 e.source\nhe : \u2200 y \u2208 \u2191e '' K, ContDiffAt \u211d 1 (\u2191e.symm) y\n\u03ba : \u211d\u22650\nleft\u271d : 0 < \u03ba\nh\u03ba :\n  \u2200 (L : \u211d\u22650) (f : E \u2192 F) (g : F \u2192 E) (K : Set E),\n    MeasurableSet K \u2192\n      AEMeasurable f (\u03bc.restrict K) \u2192\n        LeftInvOn g f K \u2192\n          LipschitzOnWith L g (f '' K) \u2192 Measure.map f (\u03bc.restrict K) \u2264 (\u2191\u03ba * \u2191L ^ Module.finrank \u211d E) \u2022 \u03bd\nL : \u211d\u22650\nhLip : LipschitzOnWith L (\u2191e.symm) (\u2191e '' K)\nhf : AEMeasurable (\u2191e) (\u03bc.restrict K)\nhleft : LeftInvOn (\u2191e.symm) (\u2191e) K\nhmap : Measure.map (\u2191e) (\u03bc.restrict K) \u2264 (\u2191\u03ba * \u2191L ^ Module.finrank \u211d E) \u2022 \u03bd\nC : \u211d\u22650 := 1 + \u03ba * L ^ Module.finrank \u211d E\nA : Set F\n\u22a2 \u2191\u03ba * \u2191L ^ Module.finrank \u211d E \u2264 1 + \u2191\u03ba * \u2191L ^ Module.finrank \u211d E\n"
+}

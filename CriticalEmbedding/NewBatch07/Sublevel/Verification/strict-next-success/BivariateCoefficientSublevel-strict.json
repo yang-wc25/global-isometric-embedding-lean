@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 3.2462313850046485,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 3.9969003410078585e-05,
+  "sha256": "fe97c18512305964da24709d1063b822b941400043ff84d52a3abec225f46435",
+  "unchanged": true,
+  "output": ""
+}

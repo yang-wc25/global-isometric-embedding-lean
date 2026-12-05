@@ -1,0 +1,37 @@
+[
+  {
+    "module": "HaarLipschitz",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_haar_lipschitz_image_factor"
+  },
+  {
+    "module": "HaarLipschitz",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.haar_lipschitz_image_le_self"
+  },
+  {
+    "module": "InverseChartMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_inverse_map_haar_factor"
+  },
+  {
+    "module": "InverseChartMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_le_of_map_le_smul"
+  },
+  {
+    "module": "CompactInverseChart",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound_of_germs"
+  },
+  {
+    "module": "CompactInverseChart",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_bound"
+  },
+  {
+    "module": "CompactInverseChart",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_inverse_chart_weighted_bound"
+  }
+]

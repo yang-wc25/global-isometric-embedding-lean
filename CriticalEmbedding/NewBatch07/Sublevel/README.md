@@ -16,9 +16,84 @@ inventory is **28 modules, 86 theorems and 2 definitions**. `ChecksSecond.lean`
 queries its 26 declarations and `AllChecks.lean` queries all 88. Their strict
 standalone checks passed. The second packet's 28-command explicit Lake and
 strict verification gate also passed with every checked source unchanged.
-Publication and complete remote readback have separate receipts. The
-coefficient-interpolation work described in `COEFFICIENT_BLUEPRINT.md` belongs
-to a subsequent packet and is not included in these counts.
+Publication and complete remote readback have separate receipts. The third
+release combines the coefficient packet (four modules, thirteen theorems and
+three definitions) and chart-measure packet (three modules, seven theorems).
+The checked total is **35 mathematical modules, 106 public theorems and five
+public definitions**. `ChecksNext.lean` queries the 23 new declarations;
+`AllChecksNext.lean` queries all 111. Both strict checks passed. The new
+18-command explicit Lake and strict gate passed with every source unchanged.
+The newly planned uniform-inverse family is outside these checked counts.
+
+## Coefficient bounds and actual large fibers
+
+`abs_poly_coeff_le_of_separated_nodes` controls any coefficient of the actual
+real polynomial from its values at separated nodes. If its degree is at most
+`n`, the `n+1` nodes lie in `[-R,R]`, their separation is at least `δ>0`, and
+the absolute values are at most `t`, then
+
+\[
+ |p_k|\le (n+1)t(1+R)^n/\delta^n.
+\]
+
+The already proved outer-measure node construction gives
+`length_pow_mul_abs_poly_coeff_le`: a set of outer length at least `L>0`
+inside that interval, on which the same polynomial is at most `t`, satisfies
+`L^n*|p_k| ≤ K(n,R)*t`, where
+`K(n,R)=(n+1)*(2n+2)^n*(1+R)^n`. For `n>0` and an actual coefficient floor
+`c>0`, this yields the actual sublevel bound with exponent `1/n`, including
+`t=0`. Degree zero is handled by an empty sublevel below the strict cutoff.
+
+`large_fibers_of_prod_measure_lower_bound` takes an actual measurable set
+`S ⊆ B×I`, bounds `μ B ≤ W`, `ν I ≤ H`, and a lower product measure `L>0`.
+It proves that the actual fibers of measure at least `L/(2W)` form a
+measurable base set of measure at least `L/(2H)`. The proof uses the actual
+product measure and Tonelli integration. It requires no measurable choice
+of interpolation nodes and no Cartesian grid inside S.
+
+`BivariateCoefficientSublevel` represents the two-variable polynomial as
+`Polynomial (Polynomial ℝ)`: inner coefficients use the horizontal variable,
+and the outer variable is vertical. For an actual measurable sublevel in
+`[-Rx,Rx]×[-Ry,Ry]`, a lower area `L`, outer degree at most `n`, and degree
+at most `n` for the selected coefficient polynomial, it proves
+
+\[
+ L^{2n}|p_{j,i}|\le
+ K(n,R_x)K(n,R_y)(4R_x)^n(4R_y)^n\,t.
+\]
+
+An actual nonzero coefficient floor therefore gives exponent `1/(2n)`.
+Horizontal nodes come from the true large-fiber set, while vertical nodes
+may depend on the horizontal node. The theorem does not assume independence
+of two conditional radial coordinates. The concrete determinant's polynomial
+representation and coefficient/Hessian identity remain the original Q02
+owner's inputs; `RADIAL_HANDOFF_AUDIT.md` fixes their exact orientation and
+the cancellation needed for the paper's radial exponent.
+
+## Actual nonlinear coordinate measure bounds
+
+`exists_haar_lipschitz_image_factor` first fixes a positive factor for two
+Haar measures on same-dimensional finite-dimensional real normed spaces,
+then bounds the outer measure of every actual Lipschitz image. It reuses
+Mathlib's Hausdorff image theorem and Haar uniqueness. Different Haar
+normalizations are retained explicitly; the same-space, same-measure variant
+has factor one.
+
+`exists_inverse_map_haar_factor` uses an actual left inverse on a measurable
+guard and its actual Lipschitz constant on the guarded image to prove a
+forward restricted-pushforward bound. Only measurability for the restricted
+source measure is needed. `CompactInverseChart` supplies that inverse
+Lipschitz constant from C¹ germs on the compact image of the given partial
+homeomorphism. A continuous nonnegative density on the same source guard is
+then transported with the same map. Empty guards, zero density and dimension
+zero are admitted, and neither convexity nor connectedness is assumed.
+
+These are fixed-chart results. A constant for every separately chosen chart
+does not give one constant for a varying parameter family. The next graph in
+`UNIFORM_INVERSE_BLUEPRINT.md` makes the sufficient joint inverse regularity
+and the order of those quantifiers explicit. Same-dimensional intrinsic Haar
+comparison also does not identify a lower-dimensional host's sampling law
+with higher-dimensional ambient Haar measure.
 
 ## Uniform normalized-family endpoint
 
@@ -175,6 +250,10 @@ is not claimed to survive multiplication.
 | `WeightedSublevel`, `AffineDensity` | Actual density domination and affine Haar pushforward |
 | `PositiveMultiplierSublevel`, `NormalizedFamilySublevel` | Correct signal rescaling and the combined weighted endpoint |
 | `UniformAudit` | Same-function coalescing-root consumers |
+| `CoefficientInterpolation`, `CoefficientSublevel` | Arbitrary actual polynomial coefficients and their outer-measure sublevels |
+| `LargeFibers`, `BivariateCoefficientSublevel` | True large fibers and two-stage coefficient/area bounds |
+| `HaarLipschitz`, `InverseChartMeasure` | Haar normalization, actual image bounds and restricted pushforward/density transfer |
+| `CompactInverseChart` | Actual inverse C¹ germs produce fixed compact-chart measure constants |
 
 The fixed paper source is
 [`critical-dimension-prescribed-metric.tex`](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex),
@@ -234,11 +313,22 @@ targets, the default root build, and thirteen strict standalone checks.
 queries from the combined check. Every closure in both packets contains only
 `propext`, `Classical.choice` and `Quot.sound`.
 
+For the combined coefficient and chart-measure packet, use the same verifier
+with `Verification/next/modules.json`, `Verification/next/declarations.json`,
+`--check-module ChecksNext` and a separate output directory. The actual final
+run in `run-next-2026-12-05` contains 18 successful commands, eight unchanged
+checked sources and all 23 expected kernel closures. The successful standalone
+checks and all 111 cumulative queries are retained in `strict-next-success`.
+The independent report in that final-run directory checks the exact sources,
+counts, parsed closures and actual dependency edges.
+
 `Verification/DependencyReport.lean` inspects the actual Lean environment and
-the constants used in each declaration's type and proof. Its checked JSON
-report has 88 public roots, 98 reachable local declarations, 127 distinct
-local edges and 1403 external leaves with their defining modules. Every local
-body was available and inspected, including all private and generated helpers.
+the constants used in each declaration's type and proof. Its current checked
+JSON report has 111 public roots, 125 reachable local declarations, 174 distinct
+local edges and 1603 external leaves with their defining modules. Every local
+body was available and inspected, including seven named private and seven
+generated helpers. All 98 local nodes in the earlier 88-root report remain
+identical, field by field; that historical report and its source are preserved.
 The external leaves stop at their original declarations; the separate
 `#print axioms` queries traverse the complete kernel dependency closure.
 The report does not turn the unfinished global graph into a proved theorem.
@@ -250,11 +340,11 @@ still require the original owners' complete proof and a separate release gate.
 
 ## Remaining work
 
-The next auxiliary graph addresses arbitrary polynomial coefficients and
-quantitative large fibers for two successive interpolation steps. It reuses
-the already proved separated-node construction. Its local graph, scope and
-edge cases are fixed in `COEFFICIENT_BLUEPRINT.md`; draft source is not part
-of the 88 checked declarations.
+The next auxiliary graph addresses a common inverse Lipschitz constant and
+one actual measure bound for all parameters in a fixed compact family. Its
+precise signatures and reuse edges were fixed before implementation in
+`UNIFORM_INVERSE_BLUEPRINT.md`. That future source is excluded from the
+111-declaration release until it has its own complete verification gate.
 
 The original geometric owners must still produce the actual ordinary
 analytic host, actual nonvanishing quadratic family, physical continuation,

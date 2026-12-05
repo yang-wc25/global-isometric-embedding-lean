@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 3.06606549800199,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 0.00013558100181398913,
+  "sha256": "a14789091301a296a4c4f6b3124ab60d9ef2454abad3aae8a701fb83054664aa",
+  "unchanged": true,
+  "output": ""
+}

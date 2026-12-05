@@ -1,0 +1,53 @@
+CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:21:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Polynomial.map', which is 'noncomputable'
+CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:28:4: error: Type mismatch: After simplification, term
+  Continuous.add hp hq
+ has type
+  Continuous (bivariatePolynomialEval p + bivariatePolynomialEval q)
+but is expected to have type
+  Continuous (bivariatePolynomialEval (p + q))
+CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:30:4: error: Type mismatch: After simplification, term
+  Continuous.mul (Continuous.comp (Polynomial.continuous q) continuous_fst) (Continuous.pow continuous_snd m)
+ has type
+  Continuous ((fun x => Polynomial.eval x q) ∘ Prod.fst * Prod.snd ^ m)
+but is expected to have type
+  Continuous (bivariatePolynomialEval ((Polynomial.monomial m) q))
+CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:57:21: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:57:36: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:57:40: error: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:158:25: error: unsolved goals
+n i j : ℕ
+Rx Ry c t : ℝ
+S : Set (ℝ × ℝ)
+p : Polynomial (Polynomial ℝ)
+hdeg : p.natDegree ≤ n
+hinner : (p.coeff j).natDegree ≤ n
+hn : 0 < n
+hRx : 0 < Rx
+hRy : 0 < Ry
+hc : 0 < c
+ht : 0 ≤ t
+hcoeff : c ≤ |(p.coeff j).coeff i|
+hS : MeasurableSet S
+hrect : S ⊆ Icc (-Rx) Rx ×ˢ Icc (-Ry) Ry
+hv : ∀ z ∈ S, |bivariatePolynomialEval p z| ≤ t
+⊢ ¬(volume.prod volume) (Icc (-Rx, -Ry) (Rx, Ry)) = ⊤
+CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:158:34: error: This simp argument is unused:
+  Measure.prod_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.volume_Icc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:158:53: error: This simp argument is unused:
+  Real.volume_Icc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Measure.prod_prod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

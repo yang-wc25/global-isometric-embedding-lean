@@ -1,0 +1,89 @@
+{
+  "baseline_main": "2a5ffede6cbd84f8ec5c9e2e9f3b40401895845a",
+  "records": [
+    {
+      "label": "lake-all-and-root",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.AllChecksNext",
+        "CriticalEmbedding"
+      ],
+      "exit_code": 0,
+      "seconds": 7.893128247997083,
+      "log": "lake-all-and-root.log",
+      "log_sha256": "c0b172512446205478c5ac3af6dad68dfb40af77fdb8d916760477175eb60673"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 2.224248359001649,
+      "log": "lake-default.log",
+      "log_sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d"
+    },
+    {
+      "label": "strict-AllChecksNext",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch07/Sublevel/AllChecksNext.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.8671025240037125,
+      "log": "strict-AllChecksNext.log",
+      "log_sha256": "484c61260499ba0d7629127e4dbcf19654e2452f327cfce2020f4567886271b2"
+    }
+  ],
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean": "7c50f4b3365f18dba7f5f5f62dcf042f4ee0d80bd966168588395dd4d455f948",
+    "CriticalEmbedding/NewBatch07/Sublevel/Packing.lean": "06fbfec96e4b503186a3fc3440cbaef8b554665d3b0ae9651ba54d9f349b2629",
+    "CriticalEmbedding/NewBatch07/Sublevel/Measure.lean": "b0fd73fe1278376f28eff030649ad097a99a8427ae77855599babe82526b6a04",
+    "CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean": "43df203b2901a6f0c2a45d68354decc7f4f2a67e8502b6deb209efe5a0fb01ed",
+    "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean": "d6c8bb9f14420eba1f221e40851f56950826554abf29bc1e36cfcd8720667857",
+    "CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean": "dc169dc6af4f283cb5b1d7d047c8bfcb1b62a34b7c076ba7d62afb814e29d6fc",
+    "CriticalEmbedding/NewBatch07/Sublevel/FiniteCover.lean": "8d480196cb521368d90726c60b58cdce2c22f9533f07ba4df4b0a567348b1ad0",
+    "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean": "109a22f449b4ef288a921a9b3366e931182651f82e9076018eeed27a50adfa65",
+    "CriticalEmbedding/NewBatch07/Sublevel/ConnectedWitness.lean": "65f0557b08e66f4570bb983f09eb4b0d7b11d346dd9af76058afd0d6bb5ac2d7",
+    "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean": "4ae88d7afd4bc3703a3b3e1fd2cb2b80ed6bf048eb8876f08809b32c207470e6",
+    "CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness.lean": "a6e453f3beba6c6ae2ce1aaae773bd355e14794986720be662bb93e5ec111029",
+    "CriticalEmbedding/NewBatch07/Sublevel/Persistence.lean": "008acc12f1df9e5971f6aaa8ca5f0a7337d20e8988d1c8e0f4257d1d320746a6",
+    "CriticalEmbedding/NewBatch07/Sublevel/CoordinateMeasure.lean": "1a3d008f52e5fd12c38a99ad04d8b55e24ee9521c09331b24569e123a78d4b72",
+    "CriticalEmbedding/NewBatch07/Sublevel/DirectionCoordinates.lean": "16b4a957cdfd8849f612fa8c5988f1d8b01dabb21d2da96ca84f82abb5f6ecd3",
+    "CriticalEmbedding/NewBatch07/Sublevel/FiniteMenu.lean": "6e471fb89ca88f9ad71f22f4aad61ab8027a56e8ffb554d27c0b466b0fe85cd4",
+    "CriticalEmbedding/NewBatch07/Sublevel/Audit.lean": "ceaf445658de3724fea2a6969a518bd07f5c92b06d60725d6e6a20230c140fb5",
+    "CriticalEmbedding/NewBatch07/Sublevel/LocalizedFamily.lean": "1d083486bc06b0615a410070f6067dec8512fbdcad21deb515c388ef4f1a293b",
+    "CriticalEmbedding/NewBatch07/Sublevel/AdaptedBoxes.lean": "888b9b744335b2251b86c4ed817abc0fa3dcd1e2aea68318e9b0a668b96329cf",
+    "CriticalEmbedding/NewBatch07/Sublevel/ParametricBoxes.lean": "33501e362c04a92ce37406f3a4b986f13a978b9d537a1e942d93e72b19789597",
+    "CriticalEmbedding/NewBatch07/Sublevel/ParametricCover.lean": "a25eedf3fe63209f39f87147b237f987f0204cc7d021c9a7793d7a5f8bc85550",
+    "CriticalEmbedding/NewBatch07/Sublevel/AnalyticSublevel.lean": "c91e071c809595a75ff92b1c465f641502b089a120f330512ab7b9846b96b2d0",
+    "CriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.lean": "455873edd9bcaea4d82a9298e6bf958b06fc1fac8d5915e047d2f42c74053b98",
+    "CriticalEmbedding/NewBatch07/Sublevel/UniformAnalyticSublevel.lean": "72cf7fc9f09af80d948dadae5a834a220b336ebbe59b5e64bfc48bc900a92a26",
+    "CriticalEmbedding/NewBatch07/Sublevel/UniformAudit.lean": "25e5d891be255ffbc4f80e30b3a827dcd6f47c0e581d684501146d5e4f73608c",
+    "CriticalEmbedding/NewBatch07/Sublevel/WeightedSublevel.lean": "163ec9e61e19e921f71ab210c47a8b8498cda3bbe0a079031b1c489aac3977b0",
+    "CriticalEmbedding/NewBatch07/Sublevel/AffineDensity.lean": "97605f7fa0cadd85a4d2b648c0fa80aef2db45ca0b981fc3d31d163eddde083e",
+    "CriticalEmbedding/NewBatch07/Sublevel/PositiveMultiplierSublevel.lean": "3425fee51d16448446335728f31eb2af76d57440e3d79bf2a96fb3a256d28ff1",
+    "CriticalEmbedding/NewBatch07/Sublevel/NormalizedFamilySublevel.lean": "6c8430610c87c292678825fddb31e5a4d105b4ef4beca219769f58034794a9fe",
+    "CriticalEmbedding/NewBatch07/Sublevel/CoefficientInterpolation.lean": "fd9e7bd20780188f646cbd041e4a9eb283e954eef2184192165f12a3c75b015d",
+    "CriticalEmbedding/NewBatch07/Sublevel/LargeFibers.lean": "698ad40f67a061b691b49e91e51e254a02b93a26ee37ed1284e5122a2c7de645",
+    "CriticalEmbedding/NewBatch07/Sublevel/CoefficientSublevel.lean": "70a2d92408a6c6c7956b47c4b561035bc2a0fc186d36a8c86538c389cdb4ac7c",
+    "CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean": "fe97c18512305964da24709d1063b822b941400043ff84d52a3abec225f46435",
+    "CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean": "ef065a3079a14c85b3f73c2ee28200ceb407765984871b6fe7923f805c0d279b",
+    "CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean": "8b8253aee345373b591ab7c871bfca5c8b7a6e8cba8621731d80b2b75cf98ce5",
+    "CriticalEmbedding/NewBatch07/Sublevel/CompactInverseChart.lean": "a14789091301a296a4c4f6b3124ab60d9ef2454abad3aae8a701fb83054664aa",
+    "CriticalEmbedding/NewBatch07/Sublevel/AllChecksNext.lean": "693c762936b0ce266b5d261856f0fa43de6897e139b024ec06aa673086b1f085",
+    "CriticalEmbedding/NewBatch07/Sublevel/ChecksNext.lean": "a48bacd1d44a37b1c447d5977733f349c8db16eff2c9ce2697b07bcdca4e6f03",
+    "CriticalEmbedding/NewBatch07/Sublevel/Checks.lean": "ad3246bb8c406d371f7a2d8fe00646ee56513a83721cccfcbbc94e903cc02304",
+    "CriticalEmbedding/NewBatch07/Sublevel/ChecksSecond.lean": "9df16383f8dd1d8b40287cc0a4e51264bd7066e0f994c13ffac465233b5b9e37",
+    "CriticalEmbedding/NewBatch07/Sublevel/AllChecks.lean": "69832a7199dcfc98fc518618f3b9a866a654212a629b42e0fdfa29c9ab3d10d4"
+  },
+  "unchanged": true,
+  "passed": true,
+  "root_scope": "target proposition, not Theorem 1"
+}

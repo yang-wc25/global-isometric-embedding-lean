@@ -1,11 +1,11 @@
-import CriticalEmbedding.NewBatch07.Sublevel.AllChecks
+import CriticalEmbedding.NewBatch07.Sublevel.AllChecksNext
 import Lean.Elab.Command
 import Lean.Util.FoldConsts
 
 /-!
-# Direct declaration dependencies of the two checked packets
+# Direct declaration dependencies of the checked packets
 
-Run Lean from the repository root. The two public declaration manifests
+Run Lean from the repository root. The public declaration manifests
 identify the search roots. The single JSON object on stdout records constants
 occurring in each checked type and value, including constants on projection
 expressions. Generated and private local constants are followed by their full
@@ -24,7 +24,8 @@ run_cmd do
   let folder := "CriticalEmbedding/NewBatch07/Sublevel/Verification/"
   let mut roots : Array Name := #[]
   let mut rootModules : Std.HashMap Name Name := {}
-  for filename in #["declarations.json", "second/declarations.json"] do
+  for filename in #["declarations.json", "second/declarations.json",
+      "third/declarations.json", "fourth/declarations.json"] do
     let manifest ← ofExcept <| Json.parse (← IO.FS.readFile (folder ++ filename))
     for record in ← ofExcept manifest.getArr? do
       let name := (← ofExcept (record.getObjValAs? String "name")).toName

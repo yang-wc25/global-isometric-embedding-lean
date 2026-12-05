@@ -1,0 +1,21 @@
+[
+  {
+    "module": "CoefficientInterpolation",
+    "exit_code": 0
+  },
+  {
+    "module": "LargeFibers",
+    "exit_code": 1
+  },
+  {
+    "module": "CoefficientSublevel",
+    "exit_code": 1
+  },
+  {
+    "module": "BivariateCoefficientSublevel",
+    "skipped_due_to_failed_dependency": [
+      "CoefficientSublevel",
+      "LargeFibers"
+    ]
+  }
+]

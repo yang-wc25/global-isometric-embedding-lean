@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/NewBatch07/Sublevel/Verification/DependencyReport.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 3.4333842000050936,
+  "source_sha256": "9d8e1344c6fa658cb93560813967ea03c10df4b0f4fe97a535bcf49ebc307e1a",
+  "unchanged": true,
+  "log_sha256": "759958316359e7a9f858897bbeb90b595aa456cd3240bd76e482670edba5d40a",
+  "public_roots": 111,
+  "local_nodes": 125,
+  "unavailable_values": []
+}

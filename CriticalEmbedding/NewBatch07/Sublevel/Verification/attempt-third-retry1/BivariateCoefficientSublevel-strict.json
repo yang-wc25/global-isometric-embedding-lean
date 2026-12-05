@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 3.5745902650014614,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 4.1731997043825686e-05,
+  "sha256": "4932561bbd3d3ca1950c419b46a35ae67c52fc8239c1f4bf7ac5de05180c1c6a",
+  "unchanged": true,
+  "output": "CriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:21:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Polynomial.map', which is 'noncomputable'\nCriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:28:4: error: Type mismatch: After simplification, term\n  Continuous.add hp hq\n has type\n  Continuous (bivariatePolynomialEval p + bivariatePolynomialEval q)\nbut is expected to have type\n  Continuous (bivariatePolynomialEval (p + q))\nCriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:30:4: error: Type mismatch: After simplification, term\n  Continuous.mul (Continuous.comp (Polynomial.continuous q) continuous_fst) (Continuous.pow continuous_snd m)\n has type\n  Continuous ((fun x => Polynomial.eval x q) \u2218 Prod.fst * Prod.snd ^ m)\nbut is expected to have type\n  Continuous (bivariatePolynomialEval ((Polynomial.monomial m) q))\nCriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:57:21: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nCriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:57:36: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nCriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:57:40: error: Unused tactic linter: `ring` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nCriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:158:25: error: unsolved goals\nn i j : \u2115\nRx Ry c t : \u211d\nS : Set (\u211d \u00d7 \u211d)\np : Polynomial (Polynomial \u211d)\nhdeg : p.natDegree \u2264 n\nhinner : (p.coeff j).natDegree \u2264 n\nhn : 0 < n\nhRx : 0 < Rx\nhRy : 0 < Ry\nhc : 0 < c\nht : 0 \u2264 t\nhcoeff : c \u2264 |(p.coeff j).coeff i|\nhS : MeasurableSet S\nhrect : S \u2286 Icc (-Rx) Rx \u00d7\u02e2 Icc (-Ry) Ry\nhv : \u2200 z \u2208 S, |bivariatePolynomialEval p z| \u2264 t\n\u22a2 \u00ac(volume.prod volume) (Icc (-Rx, -Ry) (Rx, Ry)) = \u22a4\nCriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:158:34: error: This simp argument is unused:\n  Measure.prod_prod\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Real.volume_Icc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCriticalEmbedding/NewBatch07/Sublevel/BivariateCoefficientSublevel.lean:158:53: error: This simp argument is unused:\n  Real.volume_Icc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Measure.prod_prod]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+}
