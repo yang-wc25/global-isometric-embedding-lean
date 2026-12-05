@@ -1,0 +1,287 @@
+{
+  "commit": "b74fc0943d1597a7ea45ca996b894b68a3b8a6b0",
+  "parent": "bab014fc980a6f2af239e6cc263ece892078a5d0",
+  "tree": "930f222dd3cd32f593b94fbe11bde632395720a4",
+  "expected_sha": "bab014fc980a6f2af239e6cc263ece892078a5d0",
+  "force": false,
+  "update_success": true,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch06/CLAIM.md",
+      "size": 7990,
+      "sha256": "c08ef28b8cd6aa3197424549939e2e9fb765a92a9c1765b91edb565dd5961a52",
+      "git_blob": "4dfe08c63b8d93a2d089058631ab1e93f3b3baa0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/DAG.md",
+      "size": 10881,
+      "sha256": "10e0edf5d0a6a1533cc9fb222dfbd9430b27d2c497b2e656ce05df92c3d0823a",
+      "git_blob": "a0d26751d5f8e5dfff3826640fd6b869fd8e4288"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/ELECTED_SPECTRAL_CHART_VERIFICATION.md",
+      "size": 4046,
+      "sha256": "856b2fca04ccfe01f75c05927b4f43d6f041a6578900180632eac4ddfa032f00",
+      "git_blob": "3338cac15be90a32fcca9633f9ece5f85f23ef98"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/NEXT.md",
+      "size": 33256,
+      "sha256": "edb026feb7699bead0c00501f0766a402943e3bc6e089394a22242c89d45f910",
+      "git_blob": "f1997ec7a42fc046fe7217e912b83c68707d1e94"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ROOT_SPECTRUM_AUDIT.md",
+      "size": 5114,
+      "sha256": "c9ecb61cf0eda9247faaa12e985ce7ade5582ebec10649d7c2d5056d414e2096",
+      "git_blob": "e19d5b125875c033ab75e60c77d7f06853377e9a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ROOT_SPECTRUM_VERIFICATION.md",
+      "size": 3441,
+      "sha256": "b55a3a16ebcddb9331fac4df1f24a0162af73c671dfd3e69940bb0626a95d666",
+      "git_blob": "709e53c243451ee20e787d7fb9754304235cdd6b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PUBLICATION.md",
+      "size": 9395,
+      "sha256": "16741435cdab30a0cf5438187e62d23dd49b41294a50217c5e689cbe0fc90c96",
+      "git_blob": "6a92224e39c53d5a3259dc8ce5740c55ea914586"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalGramPersistence.lean",
+      "size": 2206,
+      "sha256": "d34501e5ad0e1817f23184dc7e6a68c978572d4cace8919d6552efa08cfb2ed8",
+      "git_blob": "989132fc858bbdafc18a005547dc10e5082214f1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean",
+      "size": 6753,
+      "sha256": "161c3c18078517824064ddf4e10093d17d701e4010f606ef1b829d4b13e060b5",
+      "git_blob": "b13e224753f5e557b58828762403d9ffa0713e0e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalRootSpectrum.lean",
+      "size": 4687,
+      "sha256": "8c3b52e7ca9904ac4ed6ea511ab2cf43ba747548c9bc37ea1537f50c1e879ce4",
+      "git_blob": "0e0836ac8f037513b61f9cf8ebe7f7f573543eea"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalRootSpectrumChecks.lean",
+      "size": 670,
+      "sha256": "43632f317e1ea8dc26afac914dcd4663037fa7cd025ef0cd267d30738956d39c",
+      "git_blob": "64d90c6db220e414a8da3506118f006cc5e268eb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/README.md",
+      "size": 12352,
+      "sha256": "a72be5bf52077348c57c7da75dc65cb482d7191fb16178f4d8492889b66b136f",
+      "git_blob": "6e2fffa6e71b05aef178c2a4f95953030e3d1194"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/lake-default.log",
+      "size": 2098,
+      "sha256": "40c0af269e052ce4b75c47499af9550c559f9b2a1a436c60a71cfdad44577114",
+      "git_blob": "15e7427b7611d1aef9b53f8cd570c53c43f8b5cb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/lake-explicit.log",
+      "size": 31043,
+      "sha256": "2d5fad59df3b98e5f68a4742fd1f04baaf0fdc6899caa28096c3ad0f6a5e1ce2",
+      "git_blob": "6b93a11a300420660cc6b13529ec8609f138546f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/result.json",
+      "size": 3839,
+      "sha256": "163d4526ffe25be4f884ceaddabe2675579ffd821e725eb4b874aab3cce87c27",
+      "git_blob": "4f11a4df24a39ed85413a9fea9f3fb5a4de64494"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/strict-axioms.log",
+      "size": 7032,
+      "sha256": "4b165665a8b1e6b8dded834c98300bf7f60429b5f6bab72493b7def4328d8959",
+      "git_blob": "5913eb191a42904d1ecca5b95fc9a93265a50b19"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/versions.log",
+      "size": 349,
+      "sha256": "2e7d9c1f5d46c07ddf623bb4020917b3242be390b83313dd8def2ea5210c9e28",
+      "git_blob": "37a161d34f9a95a9cd3f63f29e2752e705a5a7b5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/lake-default.log",
+      "size": 2178,
+      "sha256": "2683d2873aee9080f95b7cdba82e326d5afa5d5a8d4bff385c31fea75aecda90",
+      "git_blob": "f87c53dc18e69505fe1a264463603cf906a6778a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/lake-explicit.log",
+      "size": 36396,
+      "sha256": "2f199202d0a8cbeec32898042a946399ad16f1a9aa113978623f71ee338b897e",
+      "git_blob": "8894988067f2a2223d9e9f370fe1c811b0149c69"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/result.json",
+      "size": 3625,
+      "sha256": "7099368bd04f42cae65871b286c6be296efff7b7033e43ab9d06530c3560f713",
+      "git_blob": "43a98a1bff683fe1be1fa2140c0451931d88732a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/strict-axioms.log",
+      "size": 6602,
+      "sha256": "7fa4bd9f8c7cf339aee9b3f40f750deda7ffc5c273f319858bc705179eb438b9",
+      "git_blob": "a6f208d1c79e9f69fbdd664c1c1639ef7cbc2c3c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/versions.log",
+      "size": 378,
+      "sha256": "1c6337b64180f2c5d811491fb769218dae7fc262c13af7ff158a35b0fbfa28a3",
+      "git_blob": "e93795c9b77840556b5f96ed86fc47cae004e0bc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T183926.783535Z-PhysicalRootHessian.log",
+      "size": 2998,
+      "sha256": "c4b47dc46497d26ecac835b5da01caae23a0ae040c450a7eec962f6c607a0ff9",
+      "git_blob": "1698b45a554efa844bf344db77672d1a641dbad9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T184325.732931Z-PhysicalGramPersistence.log",
+      "size": 1713,
+      "sha256": "76587dd831e0d19404cc7acda1b32608ed1e51e44809362f9e95953645bfeedd",
+      "git_blob": "e045f4443f85e9958f7a9eca05ded6ee71e1c9f1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T184710.677083Z-PhysicalRootHessian.log",
+      "size": 1474,
+      "sha256": "12231b9789dc6bf4bdde2d33dbd24c5b603948ce4b5cc8368eb28b5c87214d46",
+      "git_blob": "f383a617a62fba7fd39058b504655c4e3d969735"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T184749.102575Z-PhysicalGramPersistence.log",
+      "size": 1486,
+      "sha256": "5bf99116a3f2b9af4a6b1be8348043605edbdb3c6e58cb0b4393a48efca315b8",
+      "git_blob": "cc39063338b04cc9c87ba81331fc8cb9ca256d5c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T185429.719026Z-PhysicalRootSpectrum.log",
+      "size": 1477,
+      "sha256": "7be0a4be34effc76d9ccf29fa0b64636387c5f6d8910c803dee0789928634a2f",
+      "git_blob": "d4156e9507110035ed9f84abe870f8325a01a33a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/sixth-publication-readback.json",
+      "size": 12170,
+      "sha256": "ab862794ab49a0469a90d456cd3fa9f8f39860e58408287689fd3974de11d695",
+      "git_blob": "c475222d4f8b4b416d533a207e6bae08d73247bf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/verify_physical_root_spectrum.py",
+      "size": 6162,
+      "sha256": "150da7eb242fdf86a37d5b38ab669a827f8ff0dc2d1ae9edb079fe8be84dfd39",
+      "git_blob": "f7d76a563452141b6d6233bdfedc6b68ff56cc6f"
+    }
+  ],
+  "changed_path_comparison": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "exact_changed_paths": true
+  },
+  "full_content_and_blob_readback": {
+    "verified": 29,
+    "failures": []
+  },
+  "snapshot": {
+    "root": "/workspace/scratch/331958c84fb6/intake/readback-b74fc0943d15/repo",
+    "baseline_files": 1215,
+    "cumulative_owned_files": 227,
+    "initial_build_absent": true
+  },
+  "postpublication_build": {
+    "status": "success",
+    "result_path": "CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/result.json",
+    "result_sha256": "cd4077f29ef18f262ace7b7ee1c2125e0e8ff27205948e2d6136bc94afeea0e6",
+    "commands": [
+      {
+        "label": "versions",
+        "command": [
+          "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+          "--version"
+        ],
+        "exit_status": 0,
+        "elapsed_seconds": 0.065,
+        "log": "CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/versions.log"
+      },
+      {
+        "label": "lake-explicit",
+        "command": [
+          "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+          "build",
+          "CriticalEmbedding.NewBatch06.PhysicalRootSpectrumChecks"
+        ],
+        "exit_status": 0,
+        "elapsed_seconds": 79.181,
+        "log": "CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/lake-explicit.log"
+      },
+      {
+        "label": "lake-default",
+        "command": [
+          "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+          "build"
+        ],
+        "exit_status": 0,
+        "elapsed_seconds": 6.294,
+        "log": "CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/lake-default.log"
+      },
+      {
+        "label": "strict-axioms",
+        "command": [
+          "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/NewBatch06/PhysicalRootSpectrumChecks.lean"
+        ],
+        "exit_status": 0,
+        "elapsed_seconds": 2.071,
+        "log": "CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/strict-axioms.log"
+      }
+    ],
+    "source_hashes_unchanged": true,
+    "axioms": {
+      "declaration_count": 4,
+      "signature_count": 4,
+      "declarations": {
+        "CriticalEmbedding.NewBatch06.exists_smooth_hessian_along_physical_root": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.exists_nearby_smooth_physical_root_and_hessian": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.eventually_independent_columns_and_positive_phaseRowGram": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.exists_nearby_physical_root_spectrum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "missing_axiom_names": [],
+      "unexpected_axiom_names": [],
+      "missing_signature_names": [],
+      "unexpected_signature_names": [],
+      "union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forbidden": []
+    }
+  }
+}

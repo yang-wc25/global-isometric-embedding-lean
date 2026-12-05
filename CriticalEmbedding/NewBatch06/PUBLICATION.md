@@ -185,3 +185,29 @@ The complete immutable output is in
 logs/20261205T190936.936090Z-postpublication-34763f9/ and
 sixth-publication-readback.json. This is H4/H5/H6 only; later continued-root,
 regularity and common-parameter-window consumers retain separate checks.
+
+## Seventh group: published, fully read back and rebuilt
+
+Commit `b74fc0943d1597a7ea45ca996b894b68a3b8a6b0` has parent and
+expected_sha `bab014fc980a6f2af239e6cc263ece892078a5d0` and tree
+`930f222dd3cd32f593b94fbe11bde632395720a4`. Its force=false update
+succeeded. All29 changed files were fetched in full with exact UTF-8 and
+Git blob equality; the one-commit comparison equals the owned allowlist.
+
+The actual downloaded snapshot contains1215 verified external baseline
+files and227 cumulative owned files, with an initially absent build
+directory. Its downloaded verifier completed all four actual commands:
+
+| Command | Exit | Elapsed |
+|---|---:|---:|
+| versions | 0 | 0.065 s |
+| lake-explicit | 0 | 79.181 s |
+| lake-default | 0 | 6.294 s |
+| strict-axioms | 0 | 2.071 s |
+
+All four frozen source hashes stayed fixed. Exactly four signatures and
+four transitive axiom reports matched, with only the standard three axioms.
+The complete raw output is in
+logs/20261205T191832.678173Z-postpublication-b74fc09/ and
+seventh-publication-readback.json. Later regularity, common-window and
+physical-reading consumers are not counted in this group's four names.

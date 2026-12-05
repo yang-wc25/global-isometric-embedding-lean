@@ -1,0 +1,16 @@
+import CriticalEmbedding.NewBatch06.PhysicalSpectralSmooth
+import CriticalEmbedding.NewBatch06.PartialDerivativeFloor
+
+/-! Smooth physical eigenvalue branches and uniform bounds for signed partial derivatives. -/
+
+namespace CriticalEmbedding.NewBatch06
+
+#check contDiffAt_physical_signed_spectrum_and_ratio
+#check eventually_partial_deriv_gt_half
+#check eventually_uniform_partial_deriv_gt_on_compact
+
+#print axioms contDiffAt_physical_signed_spectrum_and_ratio
+#print axioms eventually_partial_deriv_gt_half
+#print axioms eventually_uniform_partial_deriv_gt_on_compact
+
+end CriticalEmbedding.NewBatch06

@@ -529,3 +529,78 @@ The original proof direct agent owns this consumer after mainbab014fc
 Git blobs. All307 Issue comments through7443787126 were read. This new
 source is excluded from the seventh four-name and eighth three-name checks.
 No full preassigned time guard is inferred from the local H10 branch.
+
+## H16: compact bounds for the same actual signed spectral values
+
+PhysicalSpectralBounds.lean will contain one public theorem,
+exists_uniform_physical_signed_spectral_bounds. P is any pseudometric
+parameter space, K is any compact subset of real (including empty), and
+p0 is fixed. Let U,V : P x real -> Matrix iota (Fin 2) complex and
+H : P x real -> Matrix iota iota complex be the SAME already chosen maps.
+The sole local input is: eventually in p near p0, for every s in K, U,V
+are jointly continuous at (p,s), H is symmetric, H*U=V, ImH is positive
+semidefinite, and the ACTUAL phaseRowGram(U,V) is positive definite.
+No continuity of H or its square root, preassigned Gram equality, or
+preassigned spectral bound is assumed. H15 supplies these data on its
+returned inner interval without a new root/Hessian choice.
+
+Produce real c,C,rho with 0<c<C and rho>0 such that for every p with
+dist(p,p0)<=rho and every s in the SAME K, the actual weighted columns
+Z=sqrtWeightedColumns(ImH,U) have c<pplus<C and c<abs(pminus)<C,
+pminus<0, and both signed values belong to spectrum(twoColumnOperator Z).
+
+Choose an open host inside the given parameter event. The pointwise G1c
+Gram identity rewrites the actual signed values as continuous scalar
+formulas in T=phaseRowGram(U,V) on host x K. Ordinary sqrt is continuous
+even at zero; no ambient graph germ at the time endpoints is inferred.
+Use K as a compact subtype and the existing
+Installation.UniformMargins.finiteWindowReserve ONCE for four readings:
+pplus, -pminus, 1/(1+abs(pplus)), 1/(1+abs(pminus)), with guard {p0}.
+A common c>0 then bounds both reciprocals; C=1+c+1/c gives the common
+upper bound and automatically c<C even when K is empty. Existing
+signed_gram_eigenvalues supplies membership for the same Z.
+
+The root owns this thin physical consumer after mainb74fc0943d1597a7ea45ca996b894b68a3b8a6b0
+and all314 Issue comments through7443878690 were checked. Its external
+baseline is the1215 already verified blobs, unchanged by the exact29-file
+owned seventh commit. Independent review checked current original P04,
+Correction and Installation interfaces: the compact reserve and shifted
+divisor estimates already exist and are not reproduced here. This supplies
+the actual negative eigenvalue floor for their callers, not arithmetic
+nonresonance on a whole continuous interval or a uniform global Schur family.
+H16 is excluded from the eighth three-name and ninth two-name scopes.
+
+## H17: one closed parameter ball for the complete same physical window
+
+PhysicalRootReserve.lean will contain one public theorem,
+exists_uniform_continued_physical_spectral_reserve. Its type classes and
+EVERY input are exactly H15's X,F,b,p0,X0,F0,a,c0,c1,q,l,t0,r,mu and
+hlt,htr,hmu,hX,hF,hmatch,hzero,hbase,him,hfloor,hcenter. No new physical,
+regularity, rank, compact-ball or arithmetic premise is introduced.
+
+Call H15 once for g,H,L,R,eta and retain its root value, joint root-graph
+uniqueness and central actual-ratio germ/target. H15's same returned event
+projects to U,V continuity, symmetry/interpolation, ImH positive
+semidefiniteness and actual Gram positivity on Icc L R. Apply H16 once to
+these SAME U,V,H and K=Icc L R to obtain c,C,rho1. Use Mathlib's existing
+Metric.nhds_basis_closedBall.mem_iff on H15's original event to get rho2>0.
+Set rho=min(rho1,rho2), with no fresh root, Hessian, time interval, frame or
+center election.
+
+Return the original g,H and central/joint-uniqueness conclusions, then
+L,R,eta,c,C,rho with l<L<t0<R<r, eta>0, 0<c<C and rho>0. For EVERY
+p satisfying dist(p,p0)<=rho, retain H15's same two endpoint margins, all
+its pointwise phase/Gram/actual-spectrum/joint-smoothness properties and
+signed partial derivative >mu/2 on the WHOLE same Icc L R. Add only the
+actual bounds c<lambdaPlus<C and c<abs(lambdaMinus)<C on that interval.
+Retain the unique interior quadratic target time and the same residual
+bound divided by mu/2. This does not claim the selected time is smooth,
+that the closed parameter ball is compact, or that every time satisfies
+arithmetic nonresonance.
+
+The original reuse_bridge direct agent owns this thin consumer after
+main078f11997b6a2493f372d446d44d1f9b1c704a0b,1249 external Git blobs,
+and all321 public comments through7444047860 were checked. The upstream
+same-frame physical-reading gap is separately recorded in
+PHYSICAL_FAMILY_HANDOFF.md and Issue7444055973. H17 is excluded from all
+earlier frozen verification groups, including H16's one-name group.

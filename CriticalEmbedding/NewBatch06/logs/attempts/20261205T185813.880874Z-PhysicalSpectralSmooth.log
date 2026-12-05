@@ -1,0 +1,48 @@
+QUEUED_UTC: 20261205T185813.880874Z
+START_UTC: 2026-12-05T19:04:42.052003+00:00
+SOURCE: CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean
+SHA256: 794f40f35412eef580acffdaf75cf99356b5fee8c493a37000b9b3e41fc2cbcd
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.olean CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean
+
+CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean:40:23: error(lean.invalidField): Invalid field `const_mul`: The environment does not contain `ContDiffWithinAt.match_1.const_mul`, so it is not possible to project the field `const_mul` from an expression
+  ContDiffAt.sub hleft hright
+of type
+  match n with
+  | none =>
+    ∃ u ∈ 𝓝[insert x Set.univ] x,
+      ∃ p,
+        HasFTaylorSeriesUpToOn ω
+            (fun x => ∑ k, (starRingEnd ℂ) (X x k i) * F x k j - ∑ k, (starRingEnd ℂ) (F x k i) * X x k j) p u ∧
+          ∀ (i : ℕ), AnalyticOn ℝ (fun x => p x i) u
+  | some n =>
+    ∀ (m : ℕ),
+      ↑m ≤ n →
+        ∃ u ∈ 𝓝[insert x Set.univ] x,
+          ∃ p,
+            HasFTaylorSeriesUpToOn (↑m)
+              (fun x => ∑ k, (starRingEnd ℂ) (X x k i) * F x k j - ∑ k, (starRingEnd ℂ) (F x k i) * X x k j) p u
+CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean:74:49: error(lean.invalidField): Invalid field `const_mul`: The environment does not contain `ContDiffWithinAt.match_1.const_mul`, so it is not possible to project the field `const_mul` from an expression
+  ContDiffAt.add ha hsq
+of type
+  match n with
+  | none =>
+    ∃ u ∈ 𝓝[insert x Set.univ] x,
+      ∃ p, HasFTaylorSeriesUpToOn ω (fun x => a x + √(a x ^ 2 + d x)) p u ∧ ∀ (i : ℕ), AnalyticOn ℝ (fun x => p x i) u
+  | some n =>
+    ∀ (m : ℕ),
+      ↑m ≤ n → ∃ u ∈ 𝓝[insert x Set.univ] x, ∃ p, HasFTaylorSeriesUpToOn (↑m) (fun x => a x + √(a x ^ 2 + d x)) p u
+CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean:76:50: error(lean.invalidField): Invalid field `const_mul`: The environment does not contain `ContDiffWithinAt.match_1.const_mul`, so it is not possible to project the field `const_mul` from an expression
+  ContDiffAt.sub ha hsq
+of type
+  match n with
+  | none =>
+    ∃ u ∈ 𝓝[insert x Set.univ] x,
+      ∃ p, HasFTaylorSeriesUpToOn ω (fun x => a x - √(a x ^ 2 + d x)) p u ∧ ∀ (i : ℕ), AnalyticOn ℝ (fun x => p x i) u
+  | some n =>
+    ∀ (m : ℕ),
+      ↑m ≤ n → ∃ u ∈ 𝓝[insert x Set.univ] x, ∃ p, HasFTaylorSeriesUpToOn (↑m) (fun x => a x - √(a x ^ 2 + d x)) p u
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.524
+FINAL_SOURCE_SHA256: 794f40f35412eef580acffdaf75cf99356b5fee8c493a37000b9b3e41fc2cbcd

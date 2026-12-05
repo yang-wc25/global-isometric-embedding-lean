@@ -64,3 +64,13 @@ sets. This record certifies prepublication verification only. A main CAS,
 full changed-file readback and a downloaded empty-build snapshot are
 recorded separately after they actually occur. H11-H14 and any later
 consumers are excluded from this group's four-name scope.
+
+## Actual downloaded postpublication verification
+
+The complete29-file readback at b74fc0943d1597a7ea45ca996b894b68a3b8a6b0
+was materialized in a separate1215+227-file snapshot with no local build
+artifacts. The downloaded verifier returned0 for version, explicit Lake,
+default Lake and fresh strict, taking0.065,79.181,6.294 and2.071 seconds.
+All four source hashes and all four exact signature/standard-three axiom
+reports match. Full evidence is in seventh-publication-readback.json and
+logs/20261205T191832.678173Z-postpublication-b74fc09/.

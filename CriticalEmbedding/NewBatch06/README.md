@@ -192,3 +192,20 @@ with only the standard three axioms and unchanged source hashes. See
 PHYSICAL_ROOT_SPECTRUM_VERIFICATION.md, PHYSICAL_ROOT_SPECTRUM_AUDIT.md and
 verify_physical_root_spectrum.py. Later regularity, derivative-floor and
 central-slice consumers are separate scopes and are not counted here.
+
+## Eighth source group: actual regularity and signed derivative floors
+
+PhysicalSpectralSmooth proves that actual weighted signed spectral values
+and their ratio inherit any real C^n order from the physical Gram germ,
+with no smoothness assumption on H or its matrix square root.
+PartialDerivativeFloor proves local persistence of a positive actual
+signed slice derivative, and persistence of a prescribed strict floor
+over one compact central guard. Empty guards remain covered.
+
+The three-source group has actual explicit Lake, default Lake and fresh
+strict exit0, unchanged source hashes and exact three-name standard-three
+axiom reports. See SPECTRAL_REGULARITY_VERIFICATION.md,
+SPECTRAL_REGULARITY_AUDIT.md and verify_spectral_regularity.py.
+PHYSICAL_FAMILY_HANDOFF.md records the still-missing same-frame geometric
+readings needed by the later common physical window; it is a dependency
+record, not a completion claim for the unrestricted theorem.

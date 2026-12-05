@@ -124,3 +124,32 @@ through7443787126 checked;1215 external files verified. Exact inputs, same
 witness quantifiers, new inner interval, retained target and proof reuse
 are fixed in NEXT.md. Production of the actual joint physical/Schur family
 remains upstream. This leaf has not yet been implemented or compiled.
+
+### H16 frozen before implementation, 2026-12-05T19:22:26.222731+00:00
+
+Root only: PhysicalSpectralBounds.lean, one public
+exists_uniform_physical_signed_spectral_bounds. Exact interface and reuse
+of the original four-reading finite reserve are fixed in NEXT.md. Main
+b74fc0943d1597a7ea45ca996b894b68a3b8a6b0 and314 comments through7443878690
+checked. No new compiler queue/team or actual opening/nonresonance claim.
+No production code or successful compilation is counted at this freeze.
+
+### Eighth group actual complete gate
+
+H11/H12/H13 now have actual four-command exit0 at
+logs/20261205T191129.495260Z-spectral-regularity-prepublication. Three
+source hashes stayed fixed, exactly three signatures/axiom queries match,
+and only standard Lean axioms occur. Independent audit SHA
+45c501508d705078e8929ba6a948aa91c7eb85ad76d57a659704121c4d0d8c83.
+The seventh actual downloaded build has also completed all four commands
+with exit0; full raw output and its readback receipt are archived here.
+
+### H17 frozen before implementation, 2026-12-05T19:31:48.816975+00:00
+
+Only PhysicalRootReserve.lean; one public
+exists_uniform_continued_physical_spectral_reserve; original reuse_bridge
+direct agent. All inputs are exactly H15's. Same g/H/interval/target and
+actual spectral prices share one produced positive closed-ball radius.
+Latest synced main078f11997b6a2493f372d446d44d1f9b1c704a0b,1249 external
+files,321 comments through7444047860; upstream gap separately registered.
+No implementation or compilation success is counted at this stage.

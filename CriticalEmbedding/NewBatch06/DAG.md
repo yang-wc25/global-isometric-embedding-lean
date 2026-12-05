@@ -113,3 +113,7 @@ in NEXT.md and is blocked on their actual publication.
 | H14 | Identify the same continued actual weighted ratio and its ordinary derivative with the elected central-plane ratio on a two-sided germ | E2 zero-only curve, actual graph isotropy, G1e | PhysicalRootSlice.lean |
 
 | H15 | Produce one parameter neighborhood and a new inner closed interval with the same actual root/H, fixed quadratic target, signed floor, strict endpoint margins and slice inverse bound | H10, H14, H11, H12, H4, SpectralCenter | PhysicalRootWindow.lean |
+
+| H16 | Uniform positive lower and finite upper bounds for the same actual two spectral values over a compact mark set and a genuine parameter ball | G1c, G3, original finiteWindowReserve, continuous scalar branch formulas | PhysicalSpectralBounds.lean |
+
+| H17 | One genuine closed parameter ball retains the same continued physical spectral window, unique crossing, inverse bound and both signed spectral magnitude bounds | H15 once, H16 once, Mathlib closed-ball neighborhood basis | PhysicalRootReserve.lean |
