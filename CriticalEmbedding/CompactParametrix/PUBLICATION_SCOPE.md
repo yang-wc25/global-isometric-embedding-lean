@@ -27,3 +27,23 @@ CP14's actual complex Euclidean blade model and creation/contraction adjoint are
 ## Post-publication completion
 
 The combined explicit public-consumer and unchanged-root Lake invocation subsequently passed 2628 jobs after the exact published Lean files were materialized from remote readback. All 18 final-package axiom queries passed the allowed-standard-axiom check, with independent source/blob/log review. `READBACK_PACKET1.json`, `POST_PUBLICATION_VERIFICATION.json`, and `POST_PUBLICATION_AUDIT.md` preserve this evidence without rewriting the initial pending history. CP13 and CP14 drafts remain excluded from the first packet.
+
+## Additional character packet (CP13)
+
+The next source allowlist adds exactly `ExteriorScalar.lean`, `ExteriorTrace.lean`,
+and `ExteriorChecks.lean`: four theorems and four independent consumers, verified
+by three strict Lean runs and the actual explicit Lake target plus the unchanged
+root (2665 jobs, exit 0). All four transitive axiom queries in each consumer log
+use only the standard three axioms. The character packet adds no definitions,
+new axioms, default-root proof, or replacement of another owner’s production.
+It raises this directory’s verified public scope to 17 theorems and five
+definitions, 22 declarations in ten Lean source/check files.
+
+Only the explicitly listed character sources, their eight successful raw
+log/receipt files, the independent character audit, machine-readable character
+verification, and updated scope/coordination documents enter this packet.
+CP14–CP16 Lean files remain outside this source allowlist until their own complete
+checks pass. Registration and a proof draft are never counted as a successful run.
+The prior redundant ProjectedChecks rerun was canceled before compilation after
+its actual final-package Lake check had already passed; its cancellation receipt
+is included as an honest resolution of that queue entry.

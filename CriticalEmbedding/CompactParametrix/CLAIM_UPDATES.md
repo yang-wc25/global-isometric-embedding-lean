@@ -20,3 +20,28 @@ CP12 的 ProjectedMaps / ProjectedCokernel 已用原 Mathlib pin 严格 Lean exi
 已重新读取最新 main 6cfacc55d54803ceacdced0d56c8413a591d3cc0、第二页全部37条登记、原组当前P02及B04真实Hardy边界。继续独立认领互补 NB03.CP13（仅本 CompactParametrix/{ExteriorScalar,ExteriorTrace,ExteriorChecks}.lean）：针对TeX1776–1783，直接在 Mathlib 实际外幂 ⋀[K]^q V 上证明标量自同态的诱导map等于 a^q • id；再对有限维V证明负恒等的逐次外幂trace及真实交替trace总和=(2:K)^(finrank K V)。复用 exteriorPower.map/ιMulti/finrank_eq、LinearMap.trace、Nat.sum_range_choose，不假设外幂字符公式，不另造虚表示模型。
 
 精确边界：这只产生同一个实际有限维外因子的字符2^m；原组 tensor index、trace invariance/composition、D+ 的真实Koszul构造与harmonic计算保持原责任；B04所有Hardy shift/compacttail及原组gap λ-series均不重做。细DAG和通用环/域签名先冻结再实现。仍同三直属、同共享编译锁，无新增团队/定时任务；本窗只以最新main CAS发布自己的允许清单并全文读回，Theorem1仍开放，继续推进。
+
+
+---
+
+【B03 CP15 有限Hilbert因子的真实张量识别/完备性｜先认领再实现】
+
+已读截至7442090430的193条Issue登记，并同步main a85f6b858597df6cf839c88da374d5c0c858838d：新增B06/B04/原#6的76份非历史日志源码/文档逐Git blob相等。B04在7442071594正式接受CP14/14e唯一producer，本窗会归档确认；不再并列发布重复K4。CP13实际scalar/trace/四消费者与4项原生公理strict全exit0；CP14a实际Hilbert坐标strict0，Matrix修正版仍在原有唯一共享锁队列，未提前记通过。
+
+下一个互补叶只认领 CompactParametrix/TensorEuclidean.lean 与其Checks（CP15a–c）。固定任意RCLike 𝕜、任意内积空间H、有限指标J，不要求H有限维/可分：构造同一Mathlib实际内积张量 `H ⊗[𝕜] EuclideanSpace 𝕜 J ≃ₗᵢ[𝕜] PiLp 2 (fun _ : J => H)`；纯张量第j坐标严格是 `v j • x`。若H完备，从此真正等距同构导出 `CompleteSpace (H ⊗[𝕜] EuclideanSpace 𝕜 J)`，不给它作额外假设、不注册有冲突的全局instance，J空也包含。用已有piScalarRight + WithLp线性等价、纯张量inner公式和有限PiLp完备性；复用Mathlib adjoint_mapL，不重证其定理。
+
+该边补足CP14实际有限外因子进入Hardy Hilbert tensor时的完备性输入：原#6 FredholmTensorIndex/TensorIndexTrace仍唯一生产kernel/coker/index/trace；B04 K1/K2/K3、N1–N3的实际Koszul和多项式代数插入保持原归属，不生产其球面积分、Hardy识别、harmonic kernel或指数。已只读核对Mathlib pinned56a0058及双方当前源码：现有adjoint_mapL显式要求tensor CompleteSpace，但无上述有限因子同构/完备性生产者。
+
+先在本路径TENSOR_PLAN.md/DAG固化上述精确签名与叶边，再由既有reuse_bridge实施，独审检查一般RCLike、H无限维允许、空J、纯张量与全部axioms；仍只原3直属、单一短锁编译排程，不增加团队/孙代理/自动任务。
+
+---
+
+【B03 CP16 真实有限Hilbert张量的紧性运输｜直接复用B04已发布矩阵叶】
+
+在最新main a249026dce380858371e56fe2700fc467569c6f2及截至7442238727的205条Issue登记查重后，只在CompactParametrix/TensorCompact.lean与Checks追加细叶CP16a–c。它们依赖本窗已冻结CP15，不把未编译CP15记为成功。B04 7442196394已确认CP14/15唯一producer与N3消费方向。
+
+CP16a证明实际rTensor的坐标自然性：任意RCLike 𝕜、内积空间H,H′、有限J、真实T:H→L H′，同一CP15等距坐标满足 `U_H′((T.rTensor E_J)z)(j)=T(U_H(z)(j))`。CP16b对稿件所需的紧端算子T:H→L H，导出实际 `IsCompactOperator (T.rTensor E_J)`，H可无限维且无需complete。实现先经CP15与PiLp.continuousLinearEquiv运输到实际有限函数积，然后**直接消费B04 main已发布的 `isCompactOperator_blockOperator`**于对角T矩阵，不再证明一份有限块紧性。该B04生产者只含同底空间endomorphism，本叶准确沿用，不冒充一般H→H′块定理。
+
+CP16c对任意内积空间G及 `g:E_J→L G`，由CP16b后复合g.lTensor H得到同一 `IsCompactOperator (TensorProduct.mapL T g)`；G无需有限维/完备。消费Mathlib mapL_comp_rTensor 与紧算子复合理想。这样B04真实Hardy shift紧交换子可进入CP14同一外因子和稿件D²紧误差；实际Koszul展开、CAR、harmonic核、Fredholm指数全部仍归B04/原#6，不在本窗重新生产。
+
+reuse与独审已分别只读核验Mathlib和B04/原#6源码无上述tensor紧性producer，且一致要求复用B04矩阵叶。先在TENSOR_PLAN/DAG冻结精确界面，原proof直属实施，独审检查空J/无限维许可/一个实际Hardy commutator消费者。当前仍是root唯一短锁队列92871（CP13 Lake及CP14细叶），不另开编译流、团队、分支或定时任务。

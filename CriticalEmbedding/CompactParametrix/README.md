@@ -29,7 +29,7 @@ For bounded maps T:E→F and S:F→E, the left error is id_E−ST and the right 
 
 ### Verification status for the first source publication
 
-The first source publication is commit `719f2457637a27fa6349e88506932c879bfba1e3`. All 50 changed files were fully read back at that immutable commit and matched both text and Git blob. The seven downloaded Lean sources were materialized before the actual combined Lake invocation, which passed 2628 jobs in 14.963 seconds. Its final packaged consumers printed all 18 declaration closures, using only `propext`, `Classical.choice`, and `Quot.sound` (two declarations need no choice). Independent review rehashed the actual sources and raw log and checked exact declaration coverage. All production sources also have matching strict direct-Lean exit-0 receipts; the separate final analytic consumer rerun passed. The separate algebraic consumer strict rerun remains in its original queue; its final-package Lake consumer already passed. The original `AUDIT.md` retains the honest pending status at initial publication, and `POST_PUBLICATION_AUDIT.md` records the subsequent completion. This auxiliary result does not meet the global theorem's release gate.
+The first source publication is commit `719f2457637a27fa6349e88506932c879bfba1e3`. All 50 changed files were fully read back at that immutable commit and matched both text and Git blob. The seven downloaded Lean sources were materialized before the actual combined Lake invocation, which passed 2628 jobs in 14.963 seconds. Its final packaged consumers printed all 18 declaration closures, using only `propext`, `Classical.choice`, and `Quot.sound` (two declarations need no choice). Independent review rehashed the actual sources and raw log and checked exact declaration coverage. All production sources also have matching strict direct-Lean exit-0 receipts; the separate final analytic consumer rerun passed. The redundant separate algebraic consumer rerun was canceled before it began compiling (exit 130); its final-package Lake consumer had already passed all 13 declarations. The cancellation receipt is archived and is not counted as a success. The original `AUDIT.md` retains the honest pending status at initial publication, and `POST_PUBLICATION_AUDIT.md` records the subsequent completion. This auxiliary result does not meet the global theorem's release gate.
 
 CP12 identifies actual kernels and cokernels after restricting T to the ranges of intertwining idempotents. It is built over an arbitrary field from Mathlib's actual submodule quotients and first isomorphism theorem. The precise signatures and ownership were frozen in `INTERFACES.md` and `DAG.json` before implementation. Its status is recorded separately from the five analytic results.
 
@@ -41,4 +41,28 @@ The existing lakefile directly supplies Mathlib `56a005855ea17e0b0958f73ec801ae1
 
 After detecting concurrent original-window-6 implementations, this team withheld its independently checked full Atkinson, perturbation, invariant/eigenspace, and averaged-parametrix sources from publication. Their overlapping complex specializations count once, through the original owner. `PUBLICATION_SCOPE.md` distinguishes public files from local cross-checks. Publication uses the latest main as parent, `expected_sha` and `force=false`, with full file readback and rechecking of the readback contents.
 
-Remaining upstream obligations include integrating the actual Hardy/Toeplitz compact errors, the Koszul and representation-index calculation, the K-theory obstruction, and the geometric/global convergence chain. CP13 and CP14 are registered continuation work; their source drafts are excluded from this first publication. No auxiliary theorem, conditional interface or default build is represented as completion of Theorem 1.
+Remaining upstream obligations include integrating the actual Hardy/Toeplitz compact errors, the Koszul and representation-index calculation, the K-theory obstruction, and the geometric/global convergence chain. CP13 is now independently verified and added by the separate character packet described below. CP14–CP16 remain registered continuation work whose unverified drafts are excluded from source publication. No auxiliary theorem, conditional interface or default build is represented as completion of Theorem 1.
+
+## Actual exterior-power character (CP13)
+
+The additional sources `ExteriorScalar.lean`, `ExteriorTrace.lean`, and
+`ExteriorChecks.lean` provide four theorems about Mathlib’s actual exterior powers.
+Over a commutative ring the induced scalar action in degree q is a^q times the
+identity. Over any field and finite-dimensional vector space, the induced negative
+identity has trace (-1)^q times the binomial coefficient, and its alternating trace
+is 2 raised to the dimension. The degree-zero, above-dimension, zero-dimensional,
+and characteristic-two cases are separately checked.
+
+All three sources passed strict direct Lean, and the explicit character-check
+Lake target plus the unchanged root passed 2665 jobs on 2026-12-05. Both consumer
+runs queried the exact four theorem names and returned only the standard three
+axioms. `CHARACTER_AUDIT.md` and `CHARACTER_VERIFICATION.json` contain the exact
+commands, raw log and source hashes, boundary cases, and scope. This adds four
+theorems to the previous 18 declarations; it does not close the analytic index
+pairing or Theorem 1.
+
+CP14’s unique ownership, including B04’s agreement to consume this model rather
+than publish its later duplicate, is recorded in `CP14_DEDUP.md`. CP15’s actual
+finite Hilbert tensor equivalence and CP16’s transport of B04’s published compact
+block theorem are frozen in `TENSOR_PLAN.md`; their source drafts remain pending
+actual verification and are not part of the character source allowlist.

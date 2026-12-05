@@ -1,0 +1,33 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +CriticalEmbedding.CompactParametrix.ExteriorChecks:olean CriticalEmbedding
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+SOURCE_HASHES={"CriticalEmbedding/CompactParametrix/ExteriorChecks.lean": "128a09d91b9cc5e5a578af186022d71465a2679299933e1f2106d9612ea9f564", "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2", "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean": "2b889612754c504c2ac5669e97c958335ceffad65a114fc2adb6ffe5e54ff925"}
+✔ [1919/1978] Built CriticalEmbedding.CompactParametrix.ExteriorScalar (1.6s)
+✔ [1976/1978] Built CriticalEmbedding.CompactParametrix.ExteriorTrace (1.5s)
+ℹ [1977/2019] Built CriticalEmbedding.CompactParametrix.ExteriorChecks (1.4s)
+info: CriticalEmbedding/CompactParametrix/ExteriorChecks.lean:45:0: 'CriticalEmbedding.CompactParametrix.exteriorPower_map_smul_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorChecks.lean:46:0: 'CriticalEmbedding.CompactParametrix.exteriorPower_map_neg_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorChecks.lean:47:0: 'CriticalEmbedding.CompactParametrix.trace_exteriorPower_neg_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorChecks.lean:48:0: 'CriticalEmbedding.CompactParametrix.alternating_trace_exteriorPower_neg_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2622/2665] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2663/2665] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2665 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=6.656

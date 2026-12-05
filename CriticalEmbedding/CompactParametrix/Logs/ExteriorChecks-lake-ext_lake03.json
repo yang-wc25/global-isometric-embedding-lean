@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "--fail-fast",
+    "+CriticalEmbedding.CompactParametrix.ExteriorChecks:olean",
+    "CriticalEmbedding"
+  ],
+  "cwd": "/workspace/scratch/279a81981324/repo",
+  "host_started_at": "2026-12-05T17:35:54.517668+00:00",
+  "source_sha256_before": {
+    "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2",
+    "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean": "2b889612754c504c2ac5669e97c958335ceffad65a114fc2adb6ffe5e54ff925",
+    "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean": "128a09d91b9cc5e5a578af186022d71465a2679299933e1f2106d9612ea9f564"
+  },
+  "source_sha256_after": {
+    "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2",
+    "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean": "2b889612754c504c2ac5669e97c958335ceffad65a114fc2adb6ffe5e54ff925",
+    "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean": "128a09d91b9cc5e5a578af186022d71465a2679299933e1f2106d9612ea9f564"
+  },
+  "exit_code": 0,
+  "seconds": 6.655506371003867,
+  "log_sha256": "e20cdf199b3eba5a29fbc7cd18c1b6f308204ff0f0ff7e650fa56dc96cb45636",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "shared_lease_limit_seconds": 30
+}

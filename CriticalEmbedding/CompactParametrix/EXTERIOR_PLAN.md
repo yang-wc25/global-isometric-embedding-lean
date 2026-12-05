@@ -61,4 +61,14 @@ Before writing this assembly, its two intermediate signatures are fixed: `exteri
 
 `ExteriorAlgebra.basis_eq_coe_basis` identifies the qth exterior-power basis, indexed by `Set.powersetCard (Fin m) q`, with the cardinality-q subset of the full blade basis. Orthogonality and the concrete degree inclusion will be specified as a separate fine interface before its implementation; no general completion or total-degree projection is claimed here. In particular B04's Hardy degree projectors remain its own producer.
 
+CP14e is now fixed before its source implementation in root-owned `ExteriorGrades.lean`: `ExteriorDegreeHilbert m q := EuclideanSpace ℂ (Set.powersetCard (Fin m) q)`; the actual degree-q exterior-power basis defines `exteriorDegreeEquiv m q : (⋀[ℂ]^q (Fin m → ℂ)) ≃ₗ[ℂ] ExteriorDegreeHilbert m q`. The map `exteriorDegreeInclusion m q` is a genuine linear isometry into `ExteriorHilbert m`, sending the coordinate indexed by a q-subset to that same full blade coordinate. The commuting-square theorem identifies this inclusion with the actual submodule inclusion of the qth exterior power, and a range theorem identifies exactly its image. Images of distinct degrees have zero inner product. Degree zero and q>m are included without extra assumptions. This adds no Hardy degree projection and no completion/harmonic assertion.
+
 Independent_audit owns `ExteriorHilbertChecks.lean` and `EXTERIOR_AUDIT.md`: check m=0, the empty blade, top-degree creation, both sides of the actual adjoint identity, complex coefficient conjugation, and every public declaration's transitive axioms. Direct strict Lean and explicit Lake checks precede inclusion in a publication allowlist. The genuine Hilbert tensor completion, the same Koszul operator's harmonic kernel, and its Fredholm index remain subsequent obligations.
+
+Implementation refinement after the first CP14e elaboration attempt: Mathlib already
+provides `LinearIsometry.piLpExtendByZero` for the finite subtype embedding.
+It replaces the proposed reconstruction through `isometryOfOrthonormal` while
+preserving every frozen public type and basis law. Its existing single-coordinate
+and off-range-zero lemmas provide the actual inclusion and orthogonality. The
+first attempt's deterministic type-inference timeout is retained in local CP14 logs;
+it is not counted as a successful check.

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python",
+    "repo/CriticalEmbedding/CompactParametrix/verify.py",
+    "ProjectedChecks",
+    "module-final01"
+  ],
+  "session": 62031,
+  "exit_code": 130,
+  "source_command_header_present": false,
+  "cancelled_at_utc": "2026-12-05T17:05:00.635227+00:00",
+  "reason": "Coordinator requested cancellation of this redundant queued standalone run after the actual post-publication Lake build processed all 18 axiom queries. The initial independent strict ProjectedChecks run exited 0. No other compilation or lock was interrupted."
+}

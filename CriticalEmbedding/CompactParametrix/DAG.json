@@ -181,8 +181,8 @@
         "Mathlib exteriorPower.map",
         "Mathlib alternating multilinearity"
       ],
-      "status": "interface_frozen_before_implementation",
-      "publish": false
+      "status": "strict_and_explicit_lake_verified_public_scope",
+      "publish": true
     },
     {
       "id": "NB03.CP13b",
@@ -192,8 +192,8 @@
         "Mathlib exteriorPower.finrank_eq",
         "Mathlib LinearMap.trace"
       ],
-      "status": "interface_frozen_before_implementation",
-      "publish": false
+      "status": "strict_and_explicit_lake_verified_public_scope",
+      "publish": true
     },
     {
       "id": "NB03.CP13c",
@@ -202,8 +202,8 @@
         "NB03.CP13b",
         "Mathlib Nat.sum_range_choose"
       ],
-      "status": "interface_frozen_before_implementation",
-      "publish": false
+      "status": "strict_and_explicit_lake_verified_public_scope",
+      "publish": true
     },
     {
       "id": "NB03.CP14a",
@@ -213,7 +213,7 @@
         "Mathlib EuclideanSpace",
         "Mathlib finite-dimensional linear-map continuity"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "strictly_verified_hilbert_coordinates_publication_pending",
       "publish": false
     },
     {
@@ -221,9 +221,9 @@
       "file": "ExteriorMatrix.lean",
       "dependencies": [
         "Mathlib ExteriorAlgebra.basis_mul_of_disjoint",
-        "Mathlib CliffordAlgebra.contractLeft_\u03b9_mul"
+        "Mathlib CliffordAlgebra.contractLeft_ι_mul"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "actual_matrix_strictly_verified_hilbert_assembly_pending",
       "publish": false
     },
     {
@@ -233,7 +233,7 @@
         "NB03.CP14b",
         "actual signed insertion/deletion coefficients"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "actual_matrix_strictly_verified_hilbert_assembly_pending",
       "publish": false
     },
     {
@@ -243,6 +243,83 @@
         "NB03.CP14a",
         "NB03.CP14c",
         "Mathlib actual matrix-adjoint identity"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP14e",
+      "file": "ExteriorGrades.lean",
+      "dependencies": [
+        "NB03.CP14a",
+        "Mathlib exteriorPower basis coherence",
+        "Mathlib LinearIsometry.piLpExtendByZero"
+      ],
+      "status": "revised_after_recorded_elaboration_failure_not_yet_compiled",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP15a",
+      "file": "TensorEuclidean.lean",
+      "dependencies": [
+        "Mathlib TensorProduct.piScalarRight",
+        "Mathlib tensor inner_tmul",
+        "Mathlib finite PiLp inner product"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP15b",
+      "file": "TensorEuclidean.lean",
+      "dependencies": [
+        "NB03.CP15a",
+        "actual pure-tensor coordinate law"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP15c",
+      "file": "TensorEuclidean.lean",
+      "dependencies": [
+        "NB03.CP15a",
+        "Mathlib finite PiLp completeness",
+        "Mathlib IsometryEquiv.completeSpace"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP16a",
+      "file": "TensorCompact.lean",
+      "dependencies": [
+        "NB03.CP15b",
+        "Mathlib tensor induction",
+        "Mathlib ContinuousLinearMap.rTensor"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP16b",
+      "file": "TensorCompact.lean",
+      "dependencies": [
+        "NB03.CP16a",
+        "NB03.CP15a",
+        "NewBatch04.isCompactOperator_blockOperator",
+        "Mathlib PiLp.continuousLinearEquiv"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP16c",
+      "file": "TensorCompact.lean",
+      "dependencies": [
+        "NB03.CP16b",
+        "Mathlib mapL_comp_rTensor",
+        "compact-operator composition ideal"
       ],
       "status": "interface_frozen_before_implementation",
       "publish": false
@@ -258,11 +335,18 @@
       "from": "NB03.CP12",
       "to": "SignedPencils:P02 actual equivariant kernel/cokernel trace bridge",
       "integration": "new algebraic bridge registered; original trace/sign/tensor definitions retained"
+    },
+    {
+      "from": "NB03.CP15",
+      "to": "actual finite exterior factor in Hardy Hilbert tensor",
+      "integration": "derive tensor completeness and reuse Mathlib tensor adjoint calculus"
     }
   ],
   "scope_update_issue_comment": 7441241780,
   "interface_frozen_utc": "2026-12-05T16:25:00Z",
   "verified_baseline": "6cfacc55d54803ceacdced0d56c8413a591d3cc0",
   "cp13_claim": 7441357131,
-  "cp14_claim": 7441537606
+  "cp14_claim": 7441537606,
+  "cp15_claim": 7442172887,
+  "cp16_claim": 7442251168
 }
