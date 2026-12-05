@@ -330,3 +330,30 @@ handoff/evidence blobs were read and synchronized exactly, with no
 Lean, root-control, pin or current gate-input change. The B03 fixed-energy
 handoff retains the original Stress/B05 ownership and does not claim a
 producer already assigned to this window.
+
+RadialFamilyImmersion is published as6c92a8c6bca8fa898948870f2af19b1ed4dad5ed,
+parent/expected2524ded888a6c3a3631f4db4de50524edc14aa85, force=false,
+with39 complete readbacks and exact full-tree preservation (Issue7447119164).
+The first ref update returned GitHub UNKNOWN. Independent branch/ref reads
+and a divergent comparison showed its old-parent commit was absent from
+main;33 B10 and74 B09 published blobs were then synchronized exactly.
+After the preflight advanced again, a fresh-parent commit and second ref
+update succeeded. Original responses and all recovery observations remain
+in Logs/publication-6c92a8c6.json. The next release contains AH32
+MovingSchur only, with all actual author, independent and canonical gates
+complete. AH33 and AH34 remain separate verified later scopes.
+
+AH35's complete SchurScaling/DAG.md was frozen with SHA256
+399b7d8822f66f3a4cbbfbafefbc91964077c25a9fc92c7a6b000f726f5e2a74
+before Basic.lean existed. Root and the original independent reviewer
+checked the statement, the existing total-inverse API, the native
+upstream instance binders and the complete ownership boundary. Fresh
+main6c92a8c6bca8fa898948870f2af19b1ed4dad5ed and470 Issue comments
+show no competing claim. The newly published B10 block-parameter handoff
+concerns convergence scales, not this fixed-reference operator identity.
+After registration7447130575 only the original reuse_bridge agent implements the
+nonzero scalar pivot equivalence and actual Schur residual equality.
+It keeps the reference splitting fixed, allows singular nearby pivots
+and requires neither finite dimension nor completeness of the target.
+Physical corank, ordinary openings and signed persistence remain original
+#6's nodes. No AH33, AH34 or AH35 production enters the next AH32 packet.

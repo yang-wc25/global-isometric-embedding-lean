@@ -201,3 +201,25 @@ removed or deduplicated. Every source, log, verification graph, active
 moving-pencil/Schur prefix and canonical build artifact was preserved;
 other windows were untouched. Historical hardlinked object prefixes are
 read-only: any future producer must use a fresh output prefix.
+
+RadialFamilyImmersion was published as `6c92a8c6bca8fa898948870f2af19b1ed4dad5ed`
+with39 complete immutable readbacks and exact full-tree preservation.
+Its first ref-update call returned GitHub UNKNOWN. Two independent ref
+reads and commit comparison proved that the old-parent attempt was not
+on main. After synchronizing33 B10 and74 B09 published blobs, including
+a further preflight head change before the second write, the unchanged
+packet was committed against the latest parent and the second update
+succeeded. Logs/publication-6c92a8c6.json retains the raw error, ancestry
+observations, exact foreign synchronization and final39-file readback.
+
+The next one-source, one-name scope is
+[MovingSchur/BUILD.md](MovingSchur/BUILD.md). Its first strict author
+source/query and independent53-source/52-prerequisite fresh source/query
+all exited zero. The canonical explicit2681-job, default2608-job and
+fresh strict full-type query actually exited zero with35 unchanged
+inputs. This is the complete material-plus-angle derivative on the
+stated open pivot domain, retaining the original chosen physical kernel
+chart. Its separate axiom-output formatting check initially rejected a
+line-wrapped list and was corrected without source or raw-log changes;
+that metadata error is not counted as a failed Lean command. AH33,
+AH34 and the newly registered nonzero-scalar identity remain later scopes.

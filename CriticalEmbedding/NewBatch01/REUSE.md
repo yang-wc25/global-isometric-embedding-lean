@@ -224,3 +224,14 @@ fixed-material germ may be composed with the ambient projection. The
 positive-radius open guard then gives the full product-neighborhood
 left-inverse identity. The open domain can be non-product. No two-sided
 ambient inverse, measure comparison or physical sampling law is asserted.
+
+AH32 obtains AH30's actual c,L once, before selecting any affine angular
+identification or center angle. Its literal joint pencil is L(p)(e(1,theta)).
+The pivot domain is the intersection of the material chart product with
+the invertible-block preimage. Relative continuity on that open product
+is sufficient; no global continuity outside the chart is assumed. At
+the center, CLM evaluation differentiates both the material pencil and
+its affine angle. The original rankQSchur_hasFDerivAt_self transports
+the full two-term derivative to the fixed reference normal block. No
+rank, ordinary-root or normal-surjectivity assertion is derived from
+this chain rule, and all original physical-kernel identities are retained.

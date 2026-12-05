@@ -1,0 +1,11 @@
+{
+  "first_postprocessing_exit": 1,
+  "cause": "An exact one-line axiom-list string comparison rejected the actual line-wrapped list. No Lean command failed and BUILD was not yet written.",
+  "same_raw_sha256": "25f6c614947cf00cb35466ff7011aba73e1d013890c64a0692be889633e1e63d",
+  "resolved_by": "Parse comma-separated axiom names and strip whitespace; no source or log changes.",
+  "verified_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

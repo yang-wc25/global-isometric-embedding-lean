@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch01.MovingSchur.Transport
+
+#check @CriticalEmbedding.NewBatch01.exists_central_kernel_mixedStress_joint_schur_data
+#print axioms CriticalEmbedding.NewBatch01.exists_central_kernel_mixedStress_joint_schur_data

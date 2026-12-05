@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-05T22:25:37.693915+00:00",
+  "main": "228db5b7bac1a11cc653fa677eb3756f5f41fd6e",
+  "reviewed_issue_comments": 456,
+  "last_reviewed_issue_comment": 7446632194,
+  "dag_sha256": "a654b434a80d4c7f69add74dcdb6e82d9cf7cc10d3a040c06ae2d45093506937",
+  "production_path": "CriticalEmbedding/NewBatch01/MovingSchur/Transport.lean",
+  "production_absent": true,
+  "root_full_head_read": true,
+  "independent_plan_review": true,
+  "new_public_declarations": 1,
+  "scope": "joint smooth pivot domain and complete material-angle Schur differential; physical rank, onto, ordinary opening and signed persistence remain original owners"
+}

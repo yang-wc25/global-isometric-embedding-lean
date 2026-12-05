@@ -1,0 +1,409 @@
+{
+  "scope": "RadialFamilyImmersion",
+  "commit": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+  "parent": "2524ded888a6c3a3631f4db4de50524edc14aa85",
+  "expected_sha": "2524ded888a6c3a3631f4db4de50524edc14aa85",
+  "tree": "aed7c57a382b6dd0514f68c977fd210dcef9e575",
+  "force": false,
+  "cas_success": true,
+  "ref_update_attempts": 2,
+  "prior_unknown_ref_errors": 1,
+  "reported_expected_sha_mismatch_rejections": 0,
+  "preflight_head_changes_before_second_git_write": true,
+  "first_ref_update_attempt": {
+    "parent": "983d15ea009d299b36681396c7c952d5fdad224f",
+    "commit": "6d8613a5ce6c757454cdd590ca88a8b1becc1dd3",
+    "tree": "22bb0c718f5b2377d075da44ca724094bd04de74",
+    "update_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-05T22:47:27Z. Please include `9342:293BA:16EE019:404B5F5:6B14947F` when reporting this issue.'}]"
+        }
+      ],
+      "structuredContent": {
+        "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-05T22:47:27Z. Please include `9342:293BA:16EE019:404B5F5:6B14947F` when reporting this issue.'}]",
+        "error_code": "UNKNOWN"
+      },
+      "isError": true
+    },
+    "branch_read": {
+      "sha": "b6e73956045684e95eb39f74583c9d17338d6565",
+      "tree": "7e8e8888c29f77e7c5b33c00362b11b6a0ed3496",
+      "parents": [
+        {
+          "sha": "983d15ea009d299b36681396c7c952d5fdad224f",
+          "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/commits/983d15ea009d299b36681396c7c952d5fdad224f",
+          "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/commit/983d15ea009d299b36681396c7c952d5fdad224f"
+        }
+      ]
+    },
+    "ref_read": {
+      "ref": "refs/heads/main",
+      "node_id": "REF_kwDOWG6pJK9yZWZzL2hlYWRzL21haW4",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/refs/heads/main",
+      "object": {
+        "sha": "b6e73956045684e95eb39f74583c9d17338d6565",
+        "type": "commit",
+        "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/b6e73956045684e95eb39f74583c9d17338d6565"
+      }
+    },
+    "compare": {
+      "status": "diverged",
+      "ahead_by": 1,
+      "behind_by": 1,
+      "merge_base": "983d15ea009d299b36681396c7c952d5fdad224f"
+    }
+  },
+  "successful_ref_update_attempt": {
+    "parent": "2524ded888a6c3a3631f4db4de50524edc14aa85",
+    "tree": "aed7c57a382b6dd0514f68c977fd210dcef9e575",
+    "commit": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+    "update_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "success": true
+      },
+      "isError": false
+    }
+  },
+  "packet_sha256": "66d78a7ee3f353295c99b7fe621e875cdf4fb06c36d6ae6745b0eda1f86544b9",
+  "manifest_sha256": "08a2826c12b09ed662a632257d40bdc8f3000f585d301d57f23ab8b277974b46",
+  "independent_payload_review_sha256": "d292a0ee6a7121584afa15d17aedd85240898901d835f545de9aa782064987e3",
+  "content_bytes": 296096,
+  "production_sources": 1,
+  "exact_declarations": 1,
+  "gate_receipt_sha256": "a7503a88f9d77be4f2d321ee8f14897ed58956acd5533fe8a676ebc1b3b0588b",
+  "gate_input_count": 74,
+  "all_gate_inputs_unchanged": true,
+  "three_actual_gates_exit_zero": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prefreeze_sync": {
+    "from": "071b5eebdc848d8769767dbff458191d3d1efea5",
+    "to": "983d15ea009d299b36681396c7c952d5fdad224f",
+    "files": 11,
+    "exact_published_blobs": true
+  },
+  "postfreeze_sync": [
+    {
+      "from": "983d15ea009d299b36681396c7c952d5fdad224f",
+      "to": "b6e73956045684e95eb39f74583c9d17338d6565",
+      "files": 33,
+      "owner": "NewBatch10",
+      "exact_published_blobs": true,
+      "input_overlap": [],
+      "payload_overlap": [],
+      "existing_lean_changes": []
+    },
+    {
+      "from": "b6e73956045684e95eb39f74583c9d17338d6565",
+      "to": "2524ded888a6c3a3631f4db4de50524edc14aa85",
+      "files": 74,
+      "owner": "NewBatch09",
+      "exact_published_blobs": true,
+      "input_overlap": [],
+      "payload_overlap": [],
+      "existing_lean_changes": []
+    }
+  ],
+  "compare": {
+    "files": 39,
+    "new": 34,
+    "modified": 5,
+    "ahead_by": 1,
+    "behind_by": 0,
+    "exact_payload_paths": true
+  },
+  "full_tree": {
+    "parent_blobs": 8819,
+    "child_blobs": 8853,
+    "all_untouched_paths_preserved": true,
+    "exact_patch": true
+  },
+  "full_readback": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "sha": "b6089307af59ce3cbf34e5d36d1518ce2169252a",
+      "sha256": "241e3736d029fc79fb3724db03b9aa74834c041343c5d23fda992eda406dd814",
+      "bytes": 18753,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "sha": "6defd9ceba67a025e38f63e92c1d565ec8850c67",
+      "sha256": "7768836ecdeca2a551dfebf464da9a3e4299896bd48018f9b651c563722fcabb",
+      "bytes": 26240,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/download-cache-reclamation.json",
+      "sha": "26f1fdfb1fbe1e1455dada26cd7f73bf02ffff9c",
+      "sha256": "a9422062ecb3f1f38a9d688c7849078dc4adb7684d3c3aff0f411a59c4f9533e",
+      "bytes": 605,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-immersion-01/canonical-axioms.log",
+      "sha": "2cd1bfe2d0a3c84c7a862d24e549f9ce09f38727",
+      "sha256": "56c1c261105f7defb5454019ad1130ed161f33d39a67e3782e1f86d4aa61dafd",
+      "bytes": 2214,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-immersion-01/default.log",
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d",
+      "bytes": 1859,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-immersion-01/radial-family-immersion.log",
+      "sha": "c6952366f7bf98c8e890b96756c85911d5b246ee",
+      "sha256": "c9b293462ca63fc8cf473546bf7241a376399663f03e1c61c2d45d822625c9ed",
+      "bytes": 36349,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-immersion-01/receipt.json",
+      "sha": "f8d608105f852f438c0a039d8bfdd4d027106897",
+      "sha256": "a7503a88f9d77be4f2d321ee8f14897ed58956acd5533fe8a676ebc1b3b0588b",
+      "bytes": 35048,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-cache-reclamation-summary.json",
+      "sha": "53647e5adca4f48f4e8b1a4a1d99d765864a2b87",
+      "sha256": "71c84dd841dc5a3ef6fc4a1bd8b65da0b112f92d8e4e3efa48648c463751f628",
+      "bytes": 1826,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/publication-071b5eeb.json",
+      "sha": "90afb5dafd06a56a11259ce5c3cfad87ce6922a7",
+      "sha256": "fb93ed1bb78a2028593eb087aa5e8bbc4ddd414a053cb8a582f5f2098958d667",
+      "bytes": 14660,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "sha": "23d456d5da9795f3f0e43063b7e0944d4188047a",
+      "sha256": "37da6f7a8b7f9aaa6bab3dceb2cd167a660e02d8b5b346a85b7f692c89abfbdb",
+      "bytes": 19337,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/All.lean",
+      "sha": "0fe6c603646a50b6b83bb5fa3cc88a146c440770",
+      "sha256": "fcc6a4e4f2a81858809dd12fb534348e1ebac9c3cdc8fd2e726a66ff314f63e1",
+      "bytes": 63,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Audit.md",
+      "sha": "cc48cffab6246cf409a6a4e0fcb33dceb3861f40",
+      "sha256": "9dd991233c3a0c301fbda26a0b25ae6a0a3128151bb14b8045c4f3e01a6fd663",
+      "bytes": 3730,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/BUILD.md",
+      "sha": "02d0e5d2f3ad333e473c6f18dc4c2e70b3378903",
+      "sha256": "df671682be42fad1580c49790bb37d2edd866581d955f1d40f3da0e75da6a52d",
+      "bytes": 2840,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/CLAIM.md",
+      "sha": "85232ffe3a6ab8441304ef0e520332df51210965",
+      "sha256": "2011e6c04c9cbc5fb182a891dd1fc7c1d50c743c471a0b0574f90cc0f684d063",
+      "bytes": 1888,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Checks.lean",
+      "sha": "a689b121ed5e88ad68093dff288f2cdc783dad58",
+      "sha256": "e68215cca41de90e2fac5a33af6c4f27e59bf63d1cd710016344048bd448b2f9",
+      "bytes": 277,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/DAG.md",
+      "sha": "c8d43e327ba232625a830ae6c525ea4ebfa325b5",
+      "sha256": "5bbc0f07b4708b4c81624fc88a6596fce4c4d36ad76efaf1e60a58469a2fa34c",
+      "bytes": 8087,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Exports.json",
+      "sha": "e1ae0695a27b81898111ef68f9452cf7049040eb",
+      "sha256": "8033732561753565a999a81730727dcf2d131eba76487c39a6406c98d7e54d2e",
+      "bytes": 1077,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean",
+      "sha": "cff43201450ed6cc5c4026e1bd40a9029e2f681a",
+      "sha256": "4be643d02ee0f9d74a5926cdb39171ff87228d5b1c4ee29a36391f36e0c9246f",
+      "bytes": 6282,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/independent/Audit.lean",
+      "sha": "026f21d3c28ffa2bbb8ebb324f6c06db291e9a92",
+      "sha256": "a145c10620aa8e6baa2e036707ae60c43c9bcc51248bd9fc9a6d1253306d53f8",
+      "bytes": 266,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/independent/Audit.log",
+      "sha": "2cd1bfe2d0a3c84c7a862d24e549f9ce09f38727",
+      "sha256": "56c1c261105f7defb5454019ad1130ed161f33d39a67e3782e1f86d4aa61dafd",
+      "bytes": 2214,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/independent/Gram.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/independent/graph.json",
+      "sha": "9763016644caf6a0b42d648daaccfef69e13fea4",
+      "sha256": "2665dba9b031fea804dcdb3cafe5a638b6e781788f59c304f190cbe87669ced1",
+      "bytes": 55926,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/independent/receipt.json",
+      "sha": "ecb1a1bbdc83b775205f9f2e4cc3b64062cb41b5",
+      "sha256": "b8c22556fa744ffcf2f4544ac452c3dbab07ff9760bf9af9186c9cc34373d34c",
+      "bytes": 2015,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/Queries.lean",
+      "sha": "540a87116a0de9d6e8fb9785bb74971762432b53",
+      "sha256": "48d72694f29cb20df88fab6b7d195dcf54dfabb2d71cb72c2e57f159d255baca",
+      "bytes": 231,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/first-Gram.lean.txt",
+      "sha": "19d843e05d355a494dae457c2954c89a5ba9ee02",
+      "sha256": "c179e5f4ee2612b2b38c47a08c63e64329f1030da2c03deb335ea1034f58e824",
+      "bytes": 5969,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/first-Gram.log",
+      "sha": "10b0da87efd355a55c3d5aa86566aba5c2a69d7e",
+      "sha256": "950b9fd5200e7e8d43174eccdb10178412792a67ab52320c712351f3766854d1",
+      "bytes": 795,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/first-input-intake.json",
+      "sha": "1afd5662f61debccdb13157c7ce6ea3cf59a90a3",
+      "sha256": "612fbd7d37e6ff42cf7f9d16fb3b768eeb63cf3688dd74c2a15e26614ce94d32",
+      "bytes": 1773,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/first-receipt.json",
+      "sha": "a5fd812f3fc46ef61807338f4f5a29b9fc6fb75d",
+      "sha256": "a34f160e3e8ff64cdd6982b19c2a4dc89f2c7f5c7bdbebf5386e2234b517ff61",
+      "bytes": 1474,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/first-runner.log",
+      "sha": "a45c25dfa75da2e3a7cc0ecde859c44050a1980b",
+      "sha256": "17d67936f4e94b9e1cf73f655c0cadd3253c84fdbbc1482de1f52b6f132e43db",
+      "bytes": 63,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-AuditFamilyImmersion.lean.txt",
+      "sha": "540a87116a0de9d6e8fb9785bb74971762432b53",
+      "sha256": "48d72694f29cb20df88fab6b7d195dcf54dfabb2d71cb72c2e57f159d255baca",
+      "bytes": 231,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-AuditFamilyImmersion.log",
+      "sha": "29b4c7c44b42c5ed92fec5722d929c8776fc65b4",
+      "sha256": "8e673c7fe75160ad06b52e571cde453bd9b91f8583ab285b232472acbbb1590e",
+      "bytes": 2306,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-Gram.lean.txt",
+      "sha": "cff43201450ed6cc5c4026e1bd40a9029e2f681a",
+      "sha256": "4be643d02ee0f9d74a5926cdb39171ff87228d5b1c4ee29a36391f36e0c9246f",
+      "bytes": 6282,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-Gram.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-input-intake.json",
+      "sha": "1afd5662f61debccdb13157c7ce6ea3cf59a90a3",
+      "sha256": "612fbd7d37e6ff42cf7f9d16fb3b768eeb63cf3688dd74c2a15e26614ce94d32",
+      "bytes": 1773,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-receipt.json",
+      "sha": "14cbef6f40049906d6130b066d025f840b245831",
+      "sha256": "dc2aed634c27ca9ec7c27c5d86ad0c5fa67e47e59c65785591b152ce3a38289f",
+      "bytes": 3232,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-runner.log",
+      "sha": "a8d356c91ac2ace64b06455beacf415c78c2548f",
+      "sha256": "6bbf1a6a26d9d7d414c0e951479ff0a8a73a6ef1c8850057d98d4704aa642504",
+      "bytes": 91,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/REUSE.md",
+      "sha": "3f06c0122713d5608ac6e32e13d1fde05b1c3bee",
+      "sha256": "caf28093a99365bf2a31822058367a5a77059cca899bdf4dced18d086d24c699",
+      "bytes": 1931,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/build_continuation.py",
+      "sha": "56da86877b1c41491a5a14df6c6b407e8a8bcb3a",
+      "sha256": "6b06cf03e248d4ebd02472db83365d63250571073f99ef79c6caa479a63f3fac",
+      "bytes": 8688,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "sha": "bcde8ccae81ad57408c05e92fd1a8524790ecba3",
+      "sha256": "08525ad05991eff2acf145f3b485b437878f7583634f5da4dada5c08a2c79fee",
+      "bytes": 19701,
+      "full_text_equal": true
+    }
+  ],
+  "main_theorem_proved": false
+}
+

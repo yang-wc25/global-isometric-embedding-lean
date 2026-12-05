@@ -1,0 +1,38 @@
+@exists_central_kernel_mixedStress_joint_schur_data : ∀ {D : Type u_1} {S : Type u_2} {V : Type u_3} {W : Type u_4}
+  {P : Type u_5} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [inst_2 : NormedAddCommGroup S]
+  [inst_3 : InnerProductSpace ℝ S] [inst_4 : FiniteDimensional ℝ S] [inst_5 : NormedAddCommGroup V]
+  [inst_6 : NormedSpace ℝ V] [inst_7 : FiniteDimensional ℝ V] [inst_8 : NormedAddCommGroup W]
+  [inst_9 : InnerProductSpace ℝ W] [inst_10 : NormedAddCommGroup P] [inst_11 : NormedSpace ℝ P]
+  (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (B : D → S →L[ℝ] W) (p₀ : D) {O : Set D},
+  IsOpen O →
+    p₀ ∈ O →
+      ContDiffOn ℝ (↑⊤) B O →
+        Function.Surjective ⇑(B p₀) →
+          ∃ c L,
+            c.domain ⊆ O ∧
+              c.inclusion p₀ = (↑(B p₀)).ker.subtypeL ∧
+                c.coordinates = (↑(B p₀)).ker.orthogonalProjectionOnto ∧
+                  ContDiffOn ℝ (↑⊤) L c.domain ∧
+                    L p₀ = mixedStressRieszPencil j (B p₀) ∧
+                      (∀ p ∈ c.domain,
+                          ∀ (ξ : StrongDual ℝ V),
+                            (L p) ξ =
+                                ↑↑(InnerProductSpace.toDual ℝ ↥(↑(B p₀)).ker).symm ∘SL
+                                  (Phase1.coordinatePencilOperator j ξ) (c.inclusion p) ∧
+                              (↑((L p) ξ)).ker = (↑(Phase1.mixedStressPencil j (B p) ξ)).ker) ∧
+                        ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (θ₀ : P),
+                          have M := fun w => (L w.1) (e (1, w.2));
+                          have M₀ := M (p₀, θ₀);
+                          have Ω :=
+                            c.domain ×ˢ Set.univ ∩ M ⁻¹' {C | (GlobalEmbedding.Upgrade.rankQBlockA M₀ C).IsInvertible};
+                          have R := fun w => GlobalEmbedding.Upgrade.rankQSchur M₀ (M w);
+                          IsOpen Ω ∧
+                            (p₀, θ₀) ∈ Ω ∧
+                              ContDiffOn ℝ (↑⊤) R Ω ∧
+                                ∀ (δp : D) (δθ : P),
+                                  (fderiv ℝ R (p₀, θ₀)) (δp, δθ) =
+                                    (GlobalEmbedding.Upgrade.rankQNormalBlock M₀)
+                                      (((fderiv ℝ L p₀) δp) (e (1, θ₀)) + (L p₀) (e (0, δθ)))
+'CriticalEmbedding.NewBatch01.exists_central_kernel_mixedStress_joint_schur_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

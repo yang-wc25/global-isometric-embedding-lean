@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T22:28:15.704166+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "MovingSchur/Transport": "1e3f07bb09cc65ec41d0334a0919ffe4dff17f5a04d877cc776530c254965ec0"
+  },
+  "fresh_sources": [
+    "MovingSchur/Transport"
+  ],
+  "independent_graph_sha256": "1bd17fa9ee161c2a8b6655586a2d2141deccdd87f14656591c8aba600eb0997d",
+  "project_source_count": 53,
+  "prerequisite_object_count": 52,
+  "query_sha256": "c22942fe22cc2b8eb2bfceb176d2718e93a586bd7e8341d4f82f0d10e60073e7",
+  "entries": [
+    {
+      "source": "MovingSchur/Transport",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/moving-schur-vxvro7wt/CriticalEmbedding/NewBatch01/MovingSchur/Transport.olean",
+        "CriticalEmbedding/NewBatch01/MovingSchur/Transport.lean"
+      ],
+      "start_utc": "2026-12-05T22:28:15.740608+00:00",
+      "finish_utc": "2026-12-05T22:28:27.261270+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/moving-schur-vxvro7wt/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T22:28:27.261530+00:00",
+      "finish_utc": "2026-12-05T22:28:29.554461+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "8bdec76d5ee360ccb3a4e245b57a5ed4531143a58c21ed9f705025047efa4e6a"
+    }
+  ],
+  "axioms": {
+    "exists_central_kernel_mixedStress_joint_schur_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T22:28:29.555381+00:00"
+}

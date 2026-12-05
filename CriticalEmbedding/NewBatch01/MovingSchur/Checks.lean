@@ -1,0 +1,10 @@
+import CriticalEmbedding.NewBatch01.MovingSchur.All
+
+set_option pp.deepTerms true
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @exists_central_kernel_mixedStress_joint_schur_data
+#print axioms exists_central_kernel_mixedStress_joint_schur_data
+
+end CriticalEmbedding.NewBatch01

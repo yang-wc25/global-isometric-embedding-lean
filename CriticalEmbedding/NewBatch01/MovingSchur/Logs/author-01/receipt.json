@@ -1,0 +1,56 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/MovingSchur/Transport.lean",
+      "source_sha256": "1e3f07bb09cc65ec41d0334a0919ffe4dff17f5a04d877cc776530c254965ec0",
+      "pre_source_sha256": "1e3f07bb09cc65ec41d0334a0919ffe4dff17f5a04d877cc776530c254965ec0",
+      "log": "Source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/moving-schur-olean/CriticalEmbedding/NewBatch01/MovingSchur/Transport.olean",
+        "CriticalEmbedding/NewBatch01/MovingSchur/Transport.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T22:27:05.276510+00:00",
+      "finish_utc": "2026-12-05T22:27:17.739903+00:00",
+      "elapsed": 12.4634,
+      "exit": 0
+    },
+    {
+      "step": "Query",
+      "input": "CriticalEmbedding/NewBatch01/MovingSchur/Logs/Queries.lean",
+      "source_sha256": "daa29ab62a89930b3f4463f9e3f64e1cc559509123a419cc669dcf4883f7e1d3",
+      "pre_source_sha256": "daa29ab62a89930b3f4463f9e3f64e1cc559509123a419cc669dcf4883f7e1d3",
+      "log": "Query.log",
+      "sha256": "3695452f2d6256f5ac8abda908679203dd50162c560b5194cc0a4b1626158bf1",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/MovingSchur/Logs/Queries.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T22:27:17.740552+00:00",
+      "finish_utc": "2026-12-05T22:27:19.900766+00:00",
+      "elapsed": 2.16022,
+      "exit": 0
+    }
+  ],
+  "dependency_intake_sha256": "3e6af2c8d7cf96080c837b0a399b1d9c5639808a1dcaae151f632f35794bd6f0",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/moving-schur-olean",
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.exists_central_kernel_mixedStress_joint_schur_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/moving-schur-olean/CriticalEmbedding/NewBatch01/MovingSchur/Transport.olean",
+  "object_sha256": "b775e09db05b3e4bf4445545655cb33eaf17670f61dd5ea983a8a61c1a930a67"
+}

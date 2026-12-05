@@ -1,0 +1,33 @@
+{
+  "scope": "MovingSchur",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Transport.lean",
+      "bytes": 4622,
+      "sha256": "1e3f07bb09cc65ec41d0334a0919ffe4dff17f5a04d877cc776530c254965ec0",
+      "git_blob": "bff9fc7e556cd813e5d49913442c70f8398b6e60",
+      "declarations": [
+        "exists_central_kernel_mixedStress_joint_schur_data"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/All.lean",
+      "bytes": 58,
+      "sha256": "f5cf32f957e4398649eac0117ad5f5da8e94942970cbccad288ca42f08e573a9",
+      "git_blob": "a47f9ea1cf8e456607e9450cec2dfbf2dd1d41f0",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Checks.lean",
+      "bytes": 281,
+      "sha256": "1995dc6362c041c7c4b2e99194ec73348e19b2d705a8347ede20b9e854cd5809",
+      "git_blob": "a19731d6795587b90ebcbf58edc13bd0eb7a5ec9",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}
