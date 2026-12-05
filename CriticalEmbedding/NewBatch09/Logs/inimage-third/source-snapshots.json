@@ -1,0 +1,26 @@
+{
+  "method": "Direct source and actual sequential-runner snapshots after the real run, before any source correction; every byte hash matches the original receipt.",
+  "sources": {
+    "BilinearEntries": {
+      "sha256": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/inimage-third/sources/BilinearEntries.lean.txt"
+    },
+    "ShapeRowSynthesis": {
+      "sha256": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/inimage-third/sources/ShapeRowSynthesis.lean.txt"
+    },
+    "InImageCoefficients": {
+      "sha256": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/inimage-third/sources/InImageCoefficients.lean.txt"
+    },
+    "InImageNormalStrain": {
+      "sha256": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/inimage-third/sources/InImageNormalStrain.lean.txt"
+    },
+    "InImageChecks": {
+      "sha256": "2781b4b8f746cef26a60dccdbd5eef2e6f8efbf0c5e28c7c75bf528b2b93f376",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/inimage-third/sources/InImageChecks.lean.txt"
+    }
+  },
+  "runner_sha256": "a0f55097d371bd4fe5f5703379ebcb42ae274dadeede3c5e5dab6dd9c518a4c5"
+}

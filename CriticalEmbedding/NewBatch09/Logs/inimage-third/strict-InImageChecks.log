@@ -1,0 +1,89 @@
+bilinearEntries : (n : ℕ) → (E n →L[ℝ] E n →L[ℝ] ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n)
+bilinearEntries_apply : ∀ (n : ℕ) (T : E n →L[ℝ] E n →L[ℝ] ℝ) (i j : Fin n),
+  ((bilinearEntries n) T).ofLp (i, j) = (T (EuclideanSpace.single i 1)) (EuclideanSpace.single j 1)
+bilinearEntries_injective : ∀ (n : ℕ), Function.Injective ⇑(bilinearEntries n)
+@normalRowSynthesis : {n p q : ℕ} → ℝ → (E n → E p) → (Fin q → E n → E p) → E n → E q →L[ℝ] E n →L[ℝ] E n →L[ℝ] ℝ
+@normalRowSynthesis_apply : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p) (x : E n) (e : E q),
+  (normalRowSynthesis μ F U x) e = ∑ i, e.ofLp i • normalizedNormalShapeRow μ F (U i) x
+@normalRowEntryMap : {n p q : ℕ} →
+  ℝ → (E n → E p) → (Fin q → E n → E p) → E n → E q →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n)
+@normalRowEntryMap_apply : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p) (x : E n) (e : E q),
+  (normalRowEntryMap μ F U x) e = (bilinearEntries n) (∑ i, e.ofLp i • normalizedNormalShapeRow μ F (U i) x)
+@contDiffOn_normalRowEntryMap : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p) {O : Set (E n)}
+  {k : WithTop ℕ∞},
+  (∀ (i : Fin q), ContDiffOn ℝ k (normalizedNormalShapeRow μ F (U i)) O) → ContDiffOn ℝ k (normalRowEntryMap μ F U) O
+@halfFrameCoefficient : {E : Type u_1} →
+  {H : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : InnerProductSpace ℝ E] →
+        [FiniteDimensional ℝ E] →
+          [inst_3 : NormedAddCommGroup H] → [inst_4 : InnerProductSpace ℝ H] → [CompleteSpace H] → (E →L[ℝ] H) → H → E
+@twice_map_halfFrameCoefficient : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup H]
+  [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (A : E →L[ℝ] H) (w : H),
+  Function.Injective ⇑A → w ∈ (↑A).range → 2 • A (halfFrameCoefficient A w) = w
+@halfFrameCoefficient_unique : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup H]
+  [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (A : E →L[ℝ] H) (w : H),
+  Function.Injective ⇑A → w ∈ (↑A).range → ∀ {e : E}, 2 • A e = w → e = halfFrameCoefficient A w
+@contDiffOn_halfFrameCoefficient : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup H]
+  [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] {X : Type u_3} [inst_6 : NormedAddCommGroup X]
+  [inst_7 : NormedSpace ℝ X] (A : X → E →L[ℝ] H) (w : X → H) {O : Set X} {k : WithTop ℕ∞},
+  ContDiffOn ℝ k A O →
+    ContDiffOn ℝ k w O →
+      (∀ x ∈ O, Function.Injective ⇑(A x)) → ContDiffOn ℝ k (fun x => halfFrameCoefficient (A x) (w x)) O
+@inImageNormalCoefficient : {n p q : ℕ} →
+  ℝ → (E n → E p) → (Fin q → E n → E p) → (E n → E n →L[ℝ] E n →L[ℝ] ℝ) → E n → E q
+@contDiffOn_inImageNormalCoefficient : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)} {k : WithTop ℕ∞},
+  (∀ (i : Fin q), ContDiffOn ℝ k (normalizedNormalShapeRow μ F (U i)) O) →
+    ContDiffOn ℝ k W O →
+      (∀ x ∈ O, Function.Injective ⇑(normalRowEntryMap μ F U x)) → ContDiffOn ℝ k (inImageNormalCoefficient μ F U W) O
+@twice_normalRowSynthesis_inImageNormalCoefficient : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) (x : E n),
+  Function.Injective ⇑(normalRowEntryMap μ F U x) →
+    (bilinearEntries n) (W x) ∈ (↑(normalRowEntryMap μ F U x)).range →
+      2 • (normalRowSynthesis μ F U x) (inImageNormalCoefficient μ F U W x) = W x
+@inImage_normal_strain_eqOn : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+  IsOpen O →
+    ContDiffOn ℝ 2 F O →
+      (∀ (i : Fin q), DifferentiableOn ℝ (U i) O) →
+        (∀ (i : Fin q), ∀ x ∈ O, U i x ∈ (↑(fderiv ℝ F x)).rangeᗮ) →
+          (∀ (i : Fin q), ContDiffOn ℝ 1 (normalizedNormalShapeRow μ F (U i)) O) →
+            ContDiffOn ℝ 1 W O →
+              (∀ x ∈ O, Function.Injective ⇑(normalRowEntryMap μ F U x)) →
+                (∀ x ∈ O, (bilinearEntries n) (W x) ∈ (↑(normalRowEntryMap μ F U x)).range) →
+                  Set.EqOn
+                    (fun x =>
+                      μ⁻¹ • normalMixedTensor F (fun y => ∑ i, (inImageNormalCoefficient μ F U W y).ofLp i • U i y) x)
+                    (fun x => -W x) O
+'GlobalEmbedding.Paper.frame_gram_inverse_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.smooth_frame_gram_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.bilinearEntries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.bilinearEntries_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.bilinearEntries_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalRowSynthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalRowSynthesis_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalRowEntryMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalRowEntryMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.contDiffOn_normalRowEntryMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.halfFrameCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.twice_map_halfFrameCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.halfFrameCoefficient_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.contDiffOn_halfFrameCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.contDiffOn_inImageNormalCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.twice_normalRowSynthesis_inImageNormalCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_normal_strain_eqOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.zero_dimensional_bilinear_entries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.empty_normal_rows_force_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

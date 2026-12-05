@@ -1,0 +1,22 @@
+{
+  "method": "Direct source and actual sequential-runner snapshots after the real run, before any source correction; every byte hash matches the original receipt.",
+  "sources": {
+    "ShapeRowJetBudgets": {
+      "sha256": "3d6b1a0057bfe321439012cca62d4dab7cf7c9fff1893671afe8027c0ef593b4",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/coefficient-first/sources/ShapeRowJetBudgets.lean.txt"
+    },
+    "HalfCoefficientJets": {
+      "sha256": "91968c6388bdc980b322cf305ffec24ddd33f559a6295003f1e24a1495142a3b",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/coefficient-first/sources/HalfCoefficientJets.lean.txt"
+    },
+    "InImageCoefficientBudgets": {
+      "sha256": "048a93b36fcb9a7d406732c926eff7003945d5cf320f7515c033756dc52532ea",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/coefficient-first/sources/InImageCoefficientBudgets.lean.txt"
+    },
+    "CoefficientBudgetChecks": {
+      "sha256": "f0c713fa2fa13bf330ae7736798218591f7da9d9212c826870d8cc0b1ecc4bb3",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/coefficient-first/sources/CoefficientBudgetChecks.lean.txt"
+    }
+  },
+  "runner_sha256": "a0f55097d371bd4fe5f5703379ebcb42ae274dadeede3c5e5dab6dd9c518a4c5"
+}

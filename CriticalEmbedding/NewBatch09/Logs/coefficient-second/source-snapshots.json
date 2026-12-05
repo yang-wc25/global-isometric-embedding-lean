@@ -1,0 +1,30 @@
+{
+  "scope": "CB1\u20134",
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/ShapeRowJetBudgets.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/coefficient-second/sources/ShapeRowJetBudgets.lean.txt",
+      "sha256": "25a93aea2deef6bdbbd11fcacdf2612542a4343150b8b4199068ded2084c9fcb"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/HalfCoefficientJets.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/coefficient-second/sources/HalfCoefficientJets.lean.txt",
+      "sha256": "91968c6388bdc980b322cf305ffec24ddd33f559a6295003f1e24a1495142a3b"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/InImageCoefficientBudgets.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/coefficient-second/sources/InImageCoefficientBudgets.lean.txt",
+      "sha256": "048a93b36fcb9a7d406732c926eff7003945d5cf320f7515c033756dc52532ea"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/CoefficientBudgetChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/coefficient-second/sources/CoefficientBudgetChecks.lean.txt",
+      "sha256": "f0c713fa2fa13bf330ae7736798218591f7da9d9212c826870d8cc0b1ecc4bb3"
+    }
+  ],
+  "runner": {
+    "source": "CriticalEmbedding/NewBatch09/Verification/verify_coefficient_budgets.py",
+    "snapshot": "CriticalEmbedding/NewBatch09/Logs/coefficient-second/runner.py",
+    "sha256": "2d9741c42c217c7acb04cb536accab2b75de29057e6c4e99940d43b1586694e6"
+  }
+}

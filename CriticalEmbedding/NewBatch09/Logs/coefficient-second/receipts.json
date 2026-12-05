@@ -1,0 +1,118 @@
+{
+  "queued_unix": 1796500383.9347904,
+  "base_main": "239525aa85eddb4a3c1dcd0d220c53b2c5295433",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "ShapeRowJetBudgets": "25a93aea2deef6bdbbd11fcacdf2612542a4343150b8b4199068ded2084c9fcb",
+    "HalfCoefficientJets": "91968c6388bdc980b322cf305ffec24ddd33f559a6295003f1e24a1495142a3b",
+    "InImageCoefficientBudgets": "048a93b36fcb9a7d406732c926eff7003945d5cf320f7515c033756dc52532ea",
+    "CoefficientBudgetChecks": "f0c713fa2fa13bf330ae7736798218591f7da9d9212c826870d8cc0b1ecc4bb3"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.CoefficientBudgetChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796500859.3588881,
+      "finished_unix": 1796500876.549159,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/coefficient-second/lake.log",
+      "log_sha256": "643dff9931c2e50130a66ca708189c0eed7f45c9a15b63c2c78359a52923d3d2"
+    },
+    {
+      "name": "strict-ShapeRowJetBudgets",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ShapeRowJetBudgets.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ShapeRowJetBudgets.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/ShapeRowJetBudgets.lean"
+      ],
+      "started_unix": 1796500882.1064718,
+      "finished_unix": 1796500890.1153579,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/coefficient-second/strict-ShapeRowJetBudgets.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-HalfCoefficientJets",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/HalfCoefficientJets.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/HalfCoefficientJets.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/HalfCoefficientJets.lean"
+      ],
+      "started_unix": 1796500890.1191888,
+      "finished_unix": 1796500893.9677992,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/coefficient-second/strict-HalfCoefficientJets.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-InImageCoefficientBudgets",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InImageCoefficientBudgets.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InImageCoefficientBudgets.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/InImageCoefficientBudgets.lean"
+      ],
+      "started_unix": 1796500893.9688528,
+      "finished_unix": 1796500899.058163,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/coefficient-second/strict-InImageCoefficientBudgets.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-CoefficientBudgetChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/CoefficientBudgetChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/CoefficientBudgetChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/CoefficientBudgetChecks.lean"
+      ],
+      "started_unix": 1796500899.0591593,
+      "finished_unix": 1796500901.4318142,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/coefficient-second/strict-CoefficientBudgetChecks.log",
+      "log_sha256": "8a041b7b60103baf8ac5d293366f0c94e570c18d074b89dc45a44ba40ecd2ac2"
+    }
+  ],
+  "scope": "CB1\u20134 actual row-input tables and generated half-coefficient budgets",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "2d9741c42c217c7acb04cb536accab2b75de29057e6c4e99940d43b1586694e6",
+  "lock_acquired_unix": 1796500859.358272,
+  "finished_unix": 1796500901.432439,
+  "passed": true
+}

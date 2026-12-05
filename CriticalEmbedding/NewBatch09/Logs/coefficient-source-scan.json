@@ -1,0 +1,244 @@
+{
+  "scope": "CB1\u20134",
+  "base_main": "239525aa85eddb4a3c1dcd0d220c53b2c5295433",
+  "sources": {
+    "ShapeRowJetBudgets": {
+      "sha256": "25a93aea2deef6bdbbd11fcacdf2612542a4343150b8b4199068ded2084c9fcb",
+      "public": [
+        "CriticalEmbedding.NewBatch09.bilinearEntries_weightedJetBound",
+        "CriticalEmbedding.NewBatch09.normalRowEntryMap_weightedJetBound"
+      ],
+      "forbidden": []
+    },
+    "HalfCoefficientJets": {
+      "sha256": "91968c6388bdc980b322cf305ffec24ddd33f559a6295003f1e24a1495142a3b",
+      "public": [
+        "CriticalEmbedding.NewBatch09.halfCoefficientJetBudget",
+        "CriticalEmbedding.NewBatch09.halfCoefficientJetBudget_nonneg",
+        "CriticalEmbedding.NewBatch09.halfFrameCoefficient_eq_adjoint_freeGram",
+        "CriticalEmbedding.NewBatch09.halfFrameCoefficient_weightedJetBound"
+      ],
+      "forbidden": []
+    },
+    "InImageCoefficientBudgets": {
+      "sha256": "048a93b36fcb9a7d406732c926eff7003945d5cf320f7515c033756dc52532ea",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound",
+        "CriticalEmbedding.NewBatch09.inImage_normal_strain_with_coefficient_budget"
+      ],
+      "forbidden": []
+    },
+    "CoefficientBudgetChecks": {
+      "sha256": "f0c713fa2fa13bf330ae7736798218591f7da9d9212c826870d8cc0b1ecc4bb3",
+      "public": [
+        "CriticalEmbedding.NewBatch09.halfCoefficientJetBudget_zero_rows",
+        "CriticalEmbedding.NewBatch09.halfCoefficientJetBudget_grade_zero"
+      ],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.bilinearEntries_weightedJetBound",
+    "CriticalEmbedding.NewBatch09.normalRowEntryMap_weightedJetBound",
+    "CriticalEmbedding.NewBatch09.halfCoefficientJetBudget",
+    "CriticalEmbedding.NewBatch09.halfCoefficientJetBudget_nonneg",
+    "CriticalEmbedding.NewBatch09.halfFrameCoefficient_eq_adjoint_freeGram",
+    "CriticalEmbedding.NewBatch09.halfFrameCoefficient_weightedJetBound",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound",
+    "CriticalEmbedding.NewBatch09.inImage_normal_strain_with_coefficient_budget"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 32,
+      "name": "CriticalEmbedding.Installation.WeightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 33,
+      "name": "CriticalEmbedding.Installation.FirstJetClass.firstJets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 34,
+      "name": "GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 35,
+      "name": "GlobalEmbedding.Continuation.actual_adjoint_slow_jets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 36,
+      "name": "GlobalEmbedding.Paper.freeGramRightInverse_adjoint",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 37,
+      "name": "GlobalEmbedding.Paper.scaled_clm_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 38,
+      "name": "CriticalEmbedding.NewBatch09.bilinearEntries_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 39,
+      "name": "CriticalEmbedding.NewBatch09.normalRowEntryMap_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 40,
+      "name": "CriticalEmbedding.NewBatch09.halfCoefficientJetBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 41,
+      "name": "CriticalEmbedding.NewBatch09.halfCoefficientJetBudget_nonneg",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 42,
+      "name": "CriticalEmbedding.NewBatch09.halfFrameCoefficient_eq_adjoint_freeGram",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 43,
+      "name": "CriticalEmbedding.NewBatch09.halfFrameCoefficient_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 44,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 45,
+      "name": "CriticalEmbedding.NewBatch09.inImage_normal_strain_with_coefficient_budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 46,
+      "name": "CriticalEmbedding.NewBatch09.halfCoefficientJetBudget_zero_rows",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 47,
+      "name": "CriticalEmbedding.NewBatch09.halfCoefficientJetBudget_grade_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 10,
+  "query_count": 16,
+  "reused": [
+    "CriticalEmbedding.Installation.FirstJetClass.firstJets",
+    "CriticalEmbedding.Installation.WeightedJetBound",
+    "GlobalEmbedding.Continuation.actual_adjoint_slow_jets",
+    "GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets",
+    "GlobalEmbedding.Paper.freeGramRightInverse_adjoint",
+    "GlobalEmbedding.Paper.scaled_clm_apply"
+  ],
+  "success": {
+    "receipt_sha256": "1df7f669373649958d83f208a6ad2068480875d730340ce1959a6f43e6c36691",
+    "runner_sha256": "2d9741c42c217c7acb04cb536accab2b75de29057e6c4e99940d43b1586694e6",
+    "snapshot_sha256": "2781fac63cd623a79ff2572b9d24d223798a0a624a742ec79d6b948a4e92cb5f",
+    "processes": {
+      "lake": {
+        "sha256": "643dff9931c2e50130a66ca708189c0eed7f45c9a15b63c2c78359a52923d3d2",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 17.19
+      },
+      "strict-ShapeRowJetBudgets": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 8.01
+      },
+      "strict-HalfCoefficientJets": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.85
+      },
+      "strict-InImageCoefficientBudgets": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 5.09
+      },
+      "strict-CoefficientBudgetChecks": {
+        "sha256": "8a041b7b60103baf8ac5d293366f0c94e570c18d074b89dc45a44ba40ecd2ac2",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 2.37
+      }
+    }
+  },
+  "passed": true
+}

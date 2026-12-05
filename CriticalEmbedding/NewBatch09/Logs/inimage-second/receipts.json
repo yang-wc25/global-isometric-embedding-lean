@@ -1,0 +1,35 @@
+{
+  "queued_unix": 1796499378.3028927,
+  "base_main": "5141253d4fad314a0e434eb17ea376110eb2055b",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "BilinearEntries": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2",
+    "ShapeRowSynthesis": "12f8615a26c818de6e06b7ef35cccbbb0e4711aa0c2d17e7bd8be41700d00d06",
+    "InImageCoefficients": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026",
+    "InImageNormalStrain": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+    "InImageChecks": "2781b4b8f746cef26a60dccdbd5eef2e6f8efbf0c5e28c7c75bf528b2b93f376"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.InImageChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796499577.7015767,
+      "finished_unix": 1796499595.1839943,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/inimage-second/lake.log",
+      "log_sha256": "47cdc6973a37159a14b480e6c20c7d3bb8c22596abf8d8a19ba6f379e739d7c5"
+    }
+  ],
+  "scope": "IL1\u20135 actual complete entries, in-image Gram coefficients and generated normal strain",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "d4ecfc9d13fd8bbea2406a84c5ee462364d9e7579b6f96544ddacd5891657c95",
+  "lock_acquired_unix": 1796499577.7006981,
+  "finished_unix": 1796499595.1856053,
+  "passed": false
+}

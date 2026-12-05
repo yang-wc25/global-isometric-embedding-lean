@@ -241,16 +241,70 @@ are 42 Lean sources, 144 public definitions/theorems and 160 archived query
 results, including 16 queries of reused exports. These are package counts,
 not a count of closed dependencies of Theorem 1.
 
-## Registered image-reconstruction continuation
+## Verified actual image reconstruction
 
-`IN_IMAGE_PLAN.md` (Issue comment 7443856107) fixes IL1–5. It reads every
-ordered unit-basis slot faithfully, uses the existing actual Gram inverse
-to generate coefficients for a forcing genuinely in the actual row image,
-and uses those same coefficients in a finite normal displacement. Its five
-candidates and separate incomplete build evidence are excluded from the
-verified fifth package. An off-image Euclidean projection is not identified
-with the manuscript's chosen stress-metric projection. Image membership,
-actual singular-value reserves and uniform inverse budgets remain explicit
-geometric responsibilities. Actual Q04 joint estimates, same-map
+`IN_IMAGE_PLAN.md` (Issue comment 7443856107) fixes IL1–5. Its five-source
+scope in the sixth package reads every ordered unit-basis slot faithfully, forms the
+actual finite row synthesis, and uses the existing Gram inverse to generate
+the half coefficient of a forcing genuinely in that same operator's image.
+The same generated coefficients form the literal finite normal displacement.
+Its complete normalized mixed tensor equals minus the prescribed forcing
+throughout the actual open normality window. Coefficient regularity is
+produced from the actual rows and forcing; it is not supplied independently.
+
+The actual InImageChecks-plus-root Lake build completed 3773 jobs in 27.31
+seconds with exit zero, followed by five fresh strict Lean processes, all
+zero. Sixteen explicit producer types and twenty actual axiom queries cover
+sixteen producers, two zero-dimension/empty-row regressions and two reused
+Gram exports. Every result reports exactly the standard three axioms. The
+independent validator and the root's repeat both exit zero, matching all
+five source hashes, six successful raw outputs and the two failed attempts.
+`IN_IMAGE_AUDIT.md` and `Verification/IN_IMAGE_BUILD_REPORT.md` give the exact
+commands, signatures, evidence and mathematical boundaries.
+
+The successful historical driver froze all 51 then-existing B09 Lean inputs
+while it ran two separate scopes. Its first IL scope passed completely; the
+following CB scope failed; a separate second CB run later passed. The historical
+manifest is an input-stability record, not a claim that 51 sources were newly
+compiled. The released five IL sources and their default static validator
+do not depend on CB. The auditor actually reproduced that validator in a
+temporary minimal IL checkout with no CB file. A separate standalone IL
+runner is provided for future reproduction; the archived successful runner
+remains the unmodified historical combined driver.
+
+Across the six verified packages, including the separate IL and CB scopes
+in this sixth publication, there are 51 Lean sources, 172 public
+definitions/theorems and 196 archived query results, including 24 queries of
+reused exports (query occurrences, not necessarily distinct constants). These are package verification counts, not closed global
+Theorem 1 dependencies. Off-image Euclidean projection is not identified
+with the manuscript's chosen stress metric, and uniqueness for one column
+family does not identify displacements built from different column spans.
+
+## Verified coefficient budgets and registered support continuation
+
+`COEFFICIENT_BUDGET_PLAN.md` (7444112248) fixes CB1–4. It directly reuses the
+original actual inverse-jet and adjoint estimates, produces the true entry
+operator table from full-tensor row tables, and prices the same IL half
+coefficient under an explicit numerical lower reserve. Its second actual
+runtime batch passed Lake (3776 jobs) and four strict processes. The
+independent and root validators each passed; sixteen exact axiom queries
+cover eight producers, two numerical regressions and six reused exports.
+All results contain exactly the standard three axioms. These four verified
+sources enter the sixth release as a distinct scope with their own receipt,
+audit and `Verification/COEFFICIENT_BUILD_REPORT.md`. The failed first
+attempt remains archived. The formula includes the half factor once and
+requires the actual numerical-class lower reserve; pointwise injectivity
+alone does not replace that input.
+
+`SUPPORTED_NORMAL_PLAN.md` (7444448294) fixes SP1–5 before implementation:
+the same generated displacement has closed support inside that of the
+forcing, and a true closed-support buffer permits global Euclidean
+regularity, the same full strain identity and a transfer of an already-paid
+position table at the identical price. It reuses Mathlib's support and
+derivative theorems. Its candidates are separately unverified and excluded
+from this release; the graph has no CB dependency.
+
+Actual image membership, numerical-class reserves, position/velocity
+tables, global localization and means, Q04 joint estimates, same-map
 residual-to-zero, retained embedding separation and Theorem 1 remain open.
 Publication is not a stopping condition.

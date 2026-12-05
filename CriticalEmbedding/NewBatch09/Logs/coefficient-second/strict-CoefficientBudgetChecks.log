@@ -1,0 +1,106 @@
+bilinearEntries_weightedJetBound : ∀ (n J : ℕ) (δ : { r // 0 < r }) {O : Set (E n)},
+  IsOpen O →
+    ∀ (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) (T : ℝ),
+      ContDiffOn ℝ (↑J) W O →
+        Installation.WeightedJetBound J δ O W T →
+          Installation.WeightedJetBound J δ O (fun x => (bilinearEntries n) (W x)) (‖bilinearEntries n‖ * T)
+@normalRowEntryMap_weightedJetBound : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ∀ (J : ℕ) (δ : { r // 0 < r }) (R : Fin q → ℝ),
+      (∀ (i : Fin q), ContDiffOn ℝ (↑J) (normalizedNormalShapeRow μ F (U i)) O) →
+        (∀ (i : Fin q), Installation.WeightedJetBound J δ O (normalizedNormalShapeRow μ F (U i)) (R i)) →
+          Installation.WeightedJetBound J δ O (normalRowEntryMap μ F U) (‖bilinearEntries n‖ * ∑ i, R i)
+halfCoefficientJetBudget : ℕ → ℝ → ℝ → ℝ → ℝ
+halfCoefficientJetBudget_nonneg : ∀ (J : ℕ) (a M W : ℝ), 0 ≤ M → 0 ≤ W → 0 ≤ halfCoefficientJetBudget J a M W
+@halfFrameCoefficient_eq_adjoint_freeGram : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup H]
+  [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (A : E →L[ℝ] H) (w : H),
+  Function.Injective ⇑A →
+    halfFrameCoefficient A w = (1 / 2) • (ContinuousLinearMap.adjoint (GlobalEmbedding.Paper.freeGramRightInverse A)) w
+@halfFrameCoefficient_weightedJetBound : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup H]
+  [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] {D : Type u_3} [inst_6 : NormedAddCommGroup D]
+  [inst_7 : NormedSpace ℝ D] (A : D → E →L[ℝ] H) (w : D → H) {O : Set D},
+  IsOpen O →
+    ContDiffOn ℝ (↑⊤) A O →
+      ContDiffOn ℝ (↑⊤) w O →
+        ∀ (J : ℕ) (δ : { r // 0 < r }) (B a M W : ℝ),
+          0 < a →
+            (∀ x ∈ O, A x ∈ Installation.FirstJetClass.firstJets B a) →
+              Installation.WeightedJetBound J δ O A M →
+                Installation.WeightedJetBound J δ O w W →
+                  ContDiffOn ℝ (↑⊤) (fun x => halfFrameCoefficient (A x) (w x)) O ∧
+                    Installation.WeightedJetBound J δ O (fun x => halfFrameCoefficient (A x) (w x))
+                      (halfCoefficientJetBudget J a M W)
+@inImageNormalCoefficient_weightedJetBound : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+  IsOpen O →
+    ∀ (J : ℕ) (δ : { r // 0 < r }) (B a T : ℝ) (R : Fin q → ℝ),
+      0 < a →
+        (∀ (i : Fin q), ContDiffOn ℝ (↑⊤) (normalizedNormalShapeRow μ F (U i)) O) →
+          ContDiffOn ℝ (↑⊤) W O →
+            (∀ x ∈ O, normalRowEntryMap μ F U x ∈ Installation.FirstJetClass.firstJets B a) →
+              (∀ (i : Fin q), Installation.WeightedJetBound J δ O (normalizedNormalShapeRow μ F (U i)) (R i)) →
+                Installation.WeightedJetBound J δ O W T →
+                  ContDiffOn ℝ (↑⊤) (inImageNormalCoefficient μ F U W) O ∧
+                    Installation.WeightedJetBound J δ O (inImageNormalCoefficient μ F U W)
+                      (halfCoefficientJetBudget J a (‖bilinearEntries n‖ * ∑ i, R i) (‖bilinearEntries n‖ * T))
+@inImage_normal_strain_with_coefficient_budget : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+  IsOpen O →
+    ∀ (J : ℕ) (δ : { r // 0 < r }) (B a T : ℝ) (R : Fin q → ℝ),
+      0 < a →
+        ContDiffOn ℝ 2 F O →
+          (∀ (i : Fin q), DifferentiableOn ℝ (U i) O) →
+            (∀ (i : Fin q), ∀ x ∈ O, U i x ∈ (↑(fderiv ℝ F x)).rangeᗮ) →
+              (∀ (i : Fin q), ContDiffOn ℝ (↑⊤) (normalizedNormalShapeRow μ F (U i)) O) →
+                ContDiffOn ℝ (↑⊤) W O →
+                  (∀ x ∈ O, normalRowEntryMap μ F U x ∈ Installation.FirstJetClass.firstJets B a) →
+                    (∀ (i : Fin q), Installation.WeightedJetBound J δ O (normalizedNormalShapeRow μ F (U i)) (R i)) →
+                      Installation.WeightedJetBound J δ O W T →
+                        (∀ x ∈ O, (bilinearEntries n) (W x) ∈ (↑(normalRowEntryMap μ F U x)).range) →
+                          Installation.WeightedJetBound J δ O (inImageNormalCoefficient μ F U W)
+                              (halfCoefficientJetBudget J a (‖bilinearEntries n‖ * ∑ i, R i)
+                                (‖bilinearEntries n‖ * T)) ∧
+                            Set.EqOn
+                              (fun x =>
+                                μ⁻¹ •
+                                  normalMixedTensor F
+                                    (fun y => ∑ i, (inImageNormalCoefficient μ F U W y).ofLp i • U i y) x)
+                              (fun x => -W x) O
+'CriticalEmbedding.Installation.WeightedJetBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.firstJets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Continuation.actual_adjoint_slow_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.freeGramRightInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.scaled_clm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.bilinearEntries_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalRowEntryMap_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.halfCoefficientJetBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.halfCoefficientJetBudget_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.halfFrameCoefficient_eq_adjoint_freeGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.halfFrameCoefficient_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_normal_strain_with_coefficient_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.halfCoefficientJetBudget_zero_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.halfCoefficientJetBudget_grade_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

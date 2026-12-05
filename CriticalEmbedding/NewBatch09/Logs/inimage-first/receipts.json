@@ -1,0 +1,77 @@
+{
+  "queued_unix": 1796498541.80805,
+  "base_main": "b74fc0943d1597a7ea45ca996b894b68a3b8a6b0",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "BilinearEntries": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2",
+    "ShapeRowSynthesis": "6763da7afa45eeff224e98c2b24209f1967239af20770297f91dfe5f3828de07",
+    "InImageCoefficients": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026",
+    "InImageNormalStrain": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+    "InImageChecks": "2781b4b8f746cef26a60dccdbd5eef2e6f8efbf0c5e28c7c75bf528b2b93f376"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.InImageChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796499218.5324602,
+      "finished_unix": 1796499244.914481,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/inimage-first/lake.log",
+      "log_sha256": "2b317aa7d188b04c8422cd62d4b8b569e3adacb34fe936d179306af531fc0158"
+    },
+    {
+      "name": "strict-BilinearEntries",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean"
+      ],
+      "started_unix": 1796499254.564174,
+      "finished_unix": 1796499257.7800941,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/inimage-first/strict-BilinearEntries.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-ShapeRowSynthesis",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean"
+      ],
+      "started_unix": 1796499257.7811525,
+      "finished_unix": 1796499269.584154,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/inimage-first/strict-ShapeRowSynthesis.log",
+      "log_sha256": "5bd1592f1ee1e0b168189cbfe523714f1f40e7ea9c7a13c2170c17c02c01c288"
+    }
+  ],
+  "scope": "IL1\u20135 actual complete entries, in-image Gram coefficients and generated normal strain",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "d4ecfc9d13fd8bbea2406a84c5ee462364d9e7579b6f96544ddacd5891657c95",
+  "lock_acquired_unix": 1796499218.5317185,
+  "finished_unix": 1796499269.5883195,
+  "passed": false
+}

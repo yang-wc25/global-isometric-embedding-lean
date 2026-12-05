@@ -1,0 +1,26 @@
+{
+  "method": "Direct five-source and runner copies before any correction, all matched to the original frozen hashes.",
+  "sources": {
+    "BilinearEntries": {
+      "sha256": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/inimage-first/sources/BilinearEntries.lean.txt"
+    },
+    "ShapeRowSynthesis": {
+      "sha256": "6763da7afa45eeff224e98c2b24209f1967239af20770297f91dfe5f3828de07",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/inimage-first/sources/ShapeRowSynthesis.lean.txt"
+    },
+    "InImageCoefficients": {
+      "sha256": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/inimage-first/sources/InImageCoefficients.lean.txt"
+    },
+    "InImageNormalStrain": {
+      "sha256": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/inimage-first/sources/InImageNormalStrain.lean.txt"
+    },
+    "InImageChecks": {
+      "sha256": "2781b4b8f746cef26a60dccdbd5eef2e6f8efbf0c5e28c7c75bf528b2b93f376",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/inimage-first/sources/InImageChecks.lean.txt"
+    }
+  },
+  "runner_sha256": "d4ecfc9d13fd8bbea2406a84c5ee462364d9e7579b6f96544ddacd5891657c95"
+}

@@ -1,0 +1,161 @@
+{
+  "scope": "IL1\u20135",
+  "base_main": "eba67350ecbc69fc6fc3c4e7a6b63715015ffce9",
+  "source_sha256": {
+    "BilinearEntries": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2",
+    "ShapeRowSynthesis": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac",
+    "InImageCoefficients": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026",
+    "InImageNormalStrain": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+    "InImageChecks": "2781b4b8f746cef26a60dccdbd5eef2e6f8efbf0c5e28c7c75bf528b2b93f376"
+  },
+  "success": {
+    "receipt_sha256": "8a777db34687909c4b2d1b71169d835f52f7bd1d496243fb12a9208927a244ad",
+    "runner_sha256": "a0f55097d371bd4fe5f5703379ebcb42ae274dadeede3c5e5dab6dd9c518a4c5",
+    "snapshot_manifest_sha256": "67fbd6e489105195acab2bd0421ad667f91e4e5772e17dd706b80ad9a6d8dbd1",
+    "processes": {
+      "lake": {
+        "sha256": "93cd9239e9cd6696426acecdd76edca47c9acfa76f9a3250148d6fb5e1f285fb",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 27.31
+      },
+      "strict-BilinearEntries": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.82
+      },
+      "strict-ShapeRowSynthesis": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 12.03
+      },
+      "strict-InImageCoefficients": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.13
+      },
+      "strict-InImageNormalStrain": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.82
+      },
+      "strict-InImageChecks": {
+        "sha256": "76720f5987cd5d9b2d7b703341f0053d125b2be0faff95375a9411f5845f0227",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.67
+      }
+    }
+  },
+  "failed_attempts": {
+    "inimage-first": {
+      "receipt_sha256": "eaf0053c4d86cdc02fc75a5981f50c357fde7793328b4555682db78f5501a699",
+      "runner_sha256": "d4ecfc9d13fd8bbea2406a84c5ee462364d9e7579b6f96544ddacd5891657c95",
+      "snapshot_manifest_sha256": "12ac5d235e5f30ad1821eadf477af78a98cc825812dd5d9b091bb28ea0949054",
+      "processes": {
+        "lake": {
+          "sha256": "2b317aa7d188b04c8422cd62d4b8b569e3adacb34fe936d179306af531fc0158",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 26.38
+        },
+        "strict-BilinearEntries": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 3.22
+        },
+        "strict-ShapeRowSynthesis": {
+          "sha256": "5bd1592f1ee1e0b168189cbfe523714f1f40e7ea9c7a13c2170c17c02c01c288",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 11.8
+        }
+      }
+    },
+    "inimage-second": {
+      "receipt_sha256": "6ddc7d35f4f5b2c69e97989af6323877e73456d548db17b4463c959d15a859c5",
+      "runner_sha256": "d4ecfc9d13fd8bbea2406a84c5ee462364d9e7579b6f96544ddacd5891657c95",
+      "snapshot_manifest_sha256": "c5497b15f0ba00cf6f5e4a276a929040199f15e8fbb74921044af57e02928d63",
+      "processes": {
+        "lake": {
+          "sha256": "47cdc6973a37159a14b480e6c20c7d3bb8c22596abf8d8a19ba6f379e739d7c5",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 17.48
+        }
+      }
+    }
+  },
+  "lake_jobs": 3773,
+  "public_producers": 16,
+  "regressions": 2,
+  "reused": [
+    "GlobalEmbedding.Paper.frame_gram_inverse_identities",
+    "GlobalEmbedding.Paper.smooth_frame_gram_coefficients"
+  ],
+  "query_count": 20,
+  "every_query_reports_all_three": true,
+  "historical_working_tree": {
+    "count": 51,
+    "manifest_sha256": "40bb520f4ed7a961a6684df8f424e40f76d9121a946ca7a4d43e14f2eac5bedd",
+    "evidence_paths": {
+      "CriticalEmbedding/NewBatch09/AtlasLimitChecks.lean": "CriticalEmbedding/NewBatch09/AtlasLimitChecks.lean",
+      "CriticalEmbedding/NewBatch09/BilinearSeries.lean": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+      "CriticalEmbedding/NewBatch09/ChartGramSeries.lean": "CriticalEmbedding/NewBatch09/ChartGramSeries.lean",
+      "CriticalEmbedding/NewBatch09/CompactMetricJetLimit.lean": "CriticalEmbedding/NewBatch09/CompactMetricJetLimit.lean",
+      "CriticalEmbedding/NewBatch09/CompactObservationAtlas.lean": "CriticalEmbedding/NewBatch09/CompactObservationAtlas.lean",
+      "CriticalEmbedding/NewBatch09/ContinuationChecks.lean": "CriticalEmbedding/NewBatch09/ContinuationChecks.lean",
+      "CriticalEmbedding/NewBatch09/FiniteAtlasJetLimit.lean": "CriticalEmbedding/NewBatch09/FiniteAtlasJetLimit.lean",
+      "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean": "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean",
+      "CriticalEmbedding/NewBatch09/GramOperators.lean": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+      "CriticalEmbedding/NewBatch09/IndependentChecks.lean": "CriticalEmbedding/NewBatch09/IndependentChecks.lean",
+      "CriticalEmbedding/NewBatch09/NativePhysicalGramSeries.lean": "CriticalEmbedding/NewBatch09/NativePhysicalGramSeries.lean",
+      "CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean": "CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean",
+      "CriticalEmbedding/NewBatch09/Normal/ChartNormalStrain.lean": "CriticalEmbedding/NewBatch09/Normal/ChartNormalStrain.lean",
+      "CriticalEmbedding/NewBatch09/Normal/Checks.lean": "CriticalEmbedding/NewBatch09/Normal/Checks.lean",
+      "CriticalEmbedding/NewBatch09/Normal/CoefficientBudgetChecks.lean": "CriticalEmbedding/NewBatch09/Normal/CoefficientBudgetChecks.lean",
+      "CriticalEmbedding/NewBatch09/Normal/FrameChecks.lean": "CriticalEmbedding/NewBatch09/Normal/FrameChecks.lean",
+      "CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean": "CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+      "CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean": "CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+      "CriticalEmbedding/NewBatch09/Normal/HalfCoefficientJets.lean": "CriticalEmbedding/NewBatch09/Normal/HalfCoefficientJets.lean",
+      "CriticalEmbedding/NewBatch09/Normal/HessianPair.lean": "CriticalEmbedding/NewBatch09/Normal/HessianPair.lean",
+      "CriticalEmbedding/NewBatch09/Normal/InImageChecks.lean": "CriticalEmbedding/NewBatch09/Normal/InImageChecks.lean",
+      "CriticalEmbedding/NewBatch09/Normal/InImageCoefficientBudgets.lean": "CriticalEmbedding/NewBatch09/Normal/InImageCoefficientBudgets.lean",
+      "CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean": "CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean",
+      "CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean": "CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+      "CriticalEmbedding/NewBatch09/Normal/InitialShapeStrain.lean": "CriticalEmbedding/NewBatch09/Normal/InitialShapeStrain.lean",
+      "CriticalEmbedding/NewBatch09/Normal/InitialWeightedStrain.lean": "CriticalEmbedding/NewBatch09/Normal/InitialWeightedStrain.lean",
+      "CriticalEmbedding/NewBatch09/Normal/LocalChecks.lean": "CriticalEmbedding/NewBatch09/Normal/LocalChecks.lean",
+      "CriticalEmbedding/NewBatch09/Normal/LocalNormalStrain.lean": "CriticalEmbedding/NewBatch09/Normal/LocalNormalStrain.lean",
+      "CriticalEmbedding/NewBatch09/Normal/LocalShapeRegularity.lean": "CriticalEmbedding/NewBatch09/Normal/LocalShapeRegularity.lean",
+      "CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean": "CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean",
+      "CriticalEmbedding/NewBatch09/Normal/ProjectedChecks.lean": "CriticalEmbedding/NewBatch09/Normal/ProjectedChecks.lean",
+      "CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean": "CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean",
+      "CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean": "CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean",
+      "CriticalEmbedding/NewBatch09/Normal/ShapeRowJetBudgets.lean": "CriticalEmbedding/NewBatch09/Logs/coefficient-first/sources/ShapeRowJetBudgets.lean.txt",
+      "CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean": "CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+      "CriticalEmbedding/NewBatch09/Normal/StrengthenedFrameShape.lean": "CriticalEmbedding/NewBatch09/Normal/StrengthenedFrameShape.lean",
+      "CriticalEmbedding/NewBatch09/Normal/WeightedFrameStrain.lean": "CriticalEmbedding/NewBatch09/Normal/WeightedFrameStrain.lean",
+      "CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean": "CriticalEmbedding/NewBatch09/OriginalMetricGramTail.lean",
+      "CriticalEmbedding/NewBatch09/OriginalMetricJetTails.lean": "CriticalEmbedding/NewBatch09/OriginalMetricJetTails.lean",
+      "CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean": "CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean",
+      "CriticalEmbedding/NewBatch09/PhysicalTensorJetTails.lean": "CriticalEmbedding/NewBatch09/PhysicalTensorJetTails.lean",
+      "CriticalEmbedding/NewBatch09/RectangularLimits.lean": "CriticalEmbedding/NewBatch09/RectangularLimits.lean",
+      "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean": "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean",
+      "CriticalEmbedding/NewBatch09/TargetRestrictedGram.lean": "CriticalEmbedding/NewBatch09/TargetRestrictedGram.lean",
+      "CriticalEmbedding/NewBatch09/TensorGramSeries.lean": "CriticalEmbedding/NewBatch09/TensorGramSeries.lean",
+      "CriticalEmbedding/NewBatch09/TensorGramTails.lean": "CriticalEmbedding/NewBatch09/TensorGramTails.lean",
+      "CriticalEmbedding/NewBatch09/Transfer/BlockResidualBounds.lean": "CriticalEmbedding/NewBatch09/Transfer/BlockResidualBounds.lean",
+      "CriticalEmbedding/NewBatch09/Transfer/Checks.lean": "CriticalEmbedding/NewBatch09/Transfer/Checks.lean",
+      "CriticalEmbedding/NewBatch09/Transfer/FiniteMaterialCharts.lean": "CriticalEmbedding/NewBatch09/Transfer/FiniteMaterialCharts.lean",
+      "CriticalEmbedding/NewBatch09/Transfer/NormalizedChecks.lean": "CriticalEmbedding/NewBatch09/Transfer/NormalizedChecks.lean",
+      "CriticalEmbedding/NewBatch09/Transfer/NormalizedMaterialBounds.lean": "CriticalEmbedding/NewBatch09/Transfer/NormalizedMaterialBounds.lean"
+    }
+  },
+  "passed": true
+}

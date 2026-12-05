@@ -1,0 +1,344 @@
+{
+  "scope": "IL1\u20135",
+  "base_main": "eba67350ecbc69fc6fc3c4e7a6b63715015ffce9",
+  "sources": {
+    "BilinearEntries": {
+      "sha256": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2",
+      "public": [
+        "CriticalEmbedding.NewBatch09.bilinearEntries",
+        "CriticalEmbedding.NewBatch09.bilinearEntries_apply",
+        "CriticalEmbedding.NewBatch09.bilinearEntries_injective"
+      ],
+      "forbidden": []
+    },
+    "ShapeRowSynthesis": {
+      "sha256": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac",
+      "public": [
+        "CriticalEmbedding.NewBatch09.normalRowSynthesis",
+        "CriticalEmbedding.NewBatch09.normalRowSynthesis_apply",
+        "CriticalEmbedding.NewBatch09.normalRowEntryMap",
+        "CriticalEmbedding.NewBatch09.normalRowEntryMap_apply",
+        "CriticalEmbedding.NewBatch09.contDiffOn_normalRowEntryMap"
+      ],
+      "forbidden": []
+    },
+    "InImageCoefficients": {
+      "sha256": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026",
+      "public": [
+        "CriticalEmbedding.NewBatch09.halfFrameCoefficient",
+        "CriticalEmbedding.NewBatch09.twice_map_halfFrameCoefficient",
+        "CriticalEmbedding.NewBatch09.halfFrameCoefficient_unique",
+        "CriticalEmbedding.NewBatch09.contDiffOn_halfFrameCoefficient"
+      ],
+      "forbidden": []
+    },
+    "InImageNormalStrain": {
+      "sha256": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImageNormalCoefficient",
+        "CriticalEmbedding.NewBatch09.contDiffOn_inImageNormalCoefficient",
+        "CriticalEmbedding.NewBatch09.twice_normalRowSynthesis_inImageNormalCoefficient",
+        "CriticalEmbedding.NewBatch09.inImage_normal_strain_eqOn"
+      ],
+      "forbidden": []
+    },
+    "InImageChecks": {
+      "sha256": "2781b4b8f746cef26a60dccdbd5eef2e6f8efbf0c5e28c7c75bf528b2b93f376",
+      "public": [
+        "CriticalEmbedding.NewBatch09.zero_dimensional_bilinear_entries",
+        "CriticalEmbedding.NewBatch09.empty_normal_rows_force_zero"
+      ],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.bilinearEntries",
+    "CriticalEmbedding.NewBatch09.bilinearEntries_apply",
+    "CriticalEmbedding.NewBatch09.bilinearEntries_injective",
+    "CriticalEmbedding.NewBatch09.normalRowSynthesis",
+    "CriticalEmbedding.NewBatch09.normalRowSynthesis_apply",
+    "CriticalEmbedding.NewBatch09.normalRowEntryMap",
+    "CriticalEmbedding.NewBatch09.normalRowEntryMap_apply",
+    "CriticalEmbedding.NewBatch09.contDiffOn_normalRowEntryMap",
+    "CriticalEmbedding.NewBatch09.halfFrameCoefficient",
+    "CriticalEmbedding.NewBatch09.twice_map_halfFrameCoefficient",
+    "CriticalEmbedding.NewBatch09.halfFrameCoefficient_unique",
+    "CriticalEmbedding.NewBatch09.contDiffOn_halfFrameCoefficient",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient",
+    "CriticalEmbedding.NewBatch09.contDiffOn_inImageNormalCoefficient",
+    "CriticalEmbedding.NewBatch09.twice_normalRowSynthesis_inImageNormalCoefficient",
+    "CriticalEmbedding.NewBatch09.inImage_normal_strain_eqOn"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 57,
+      "name": "GlobalEmbedding.Paper.frame_gram_inverse_identities",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 58,
+      "name": "GlobalEmbedding.Paper.smooth_frame_gram_coefficients",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 59,
+      "name": "CriticalEmbedding.NewBatch09.bilinearEntries",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 60,
+      "name": "CriticalEmbedding.NewBatch09.bilinearEntries_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 61,
+      "name": "CriticalEmbedding.NewBatch09.bilinearEntries_injective",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 62,
+      "name": "CriticalEmbedding.NewBatch09.normalRowSynthesis",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 63,
+      "name": "CriticalEmbedding.NewBatch09.normalRowSynthesis_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 64,
+      "name": "CriticalEmbedding.NewBatch09.normalRowEntryMap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 65,
+      "name": "CriticalEmbedding.NewBatch09.normalRowEntryMap_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 66,
+      "name": "CriticalEmbedding.NewBatch09.contDiffOn_normalRowEntryMap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 67,
+      "name": "CriticalEmbedding.NewBatch09.halfFrameCoefficient",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 68,
+      "name": "CriticalEmbedding.NewBatch09.twice_map_halfFrameCoefficient",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 69,
+      "name": "CriticalEmbedding.NewBatch09.halfFrameCoefficient_unique",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 70,
+      "name": "CriticalEmbedding.NewBatch09.contDiffOn_halfFrameCoefficient",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 71,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalCoefficient",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 72,
+      "name": "CriticalEmbedding.NewBatch09.contDiffOn_inImageNormalCoefficient",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 73,
+      "name": "CriticalEmbedding.NewBatch09.twice_normalRowSynthesis_inImageNormalCoefficient",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 74,
+      "name": "CriticalEmbedding.NewBatch09.inImage_normal_strain_eqOn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 75,
+      "name": "CriticalEmbedding.NewBatch09.zero_dimensional_bilinear_entries",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 76,
+      "name": "CriticalEmbedding.NewBatch09.empty_normal_rows_force_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 18,
+  "query_count": 20,
+  "reused": [
+    "GlobalEmbedding.Paper.frame_gram_inverse_identities",
+    "GlobalEmbedding.Paper.smooth_frame_gram_coefficients"
+  ],
+  "success": {
+    "receipt_sha256": "8a777db34687909c4b2d1b71169d835f52f7bd1d496243fb12a9208927a244ad",
+    "runner_sha256": "a0f55097d371bd4fe5f5703379ebcb42ae274dadeede3c5e5dab6dd9c518a4c5",
+    "snapshot_manifest_sha256": "67fbd6e489105195acab2bd0421ad667f91e4e5772e17dd706b80ad9a6d8dbd1",
+    "processes": {
+      "lake": {
+        "sha256": "93cd9239e9cd6696426acecdd76edca47c9acfa76f9a3250148d6fb5e1f285fb",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 27.31
+      },
+      "strict-BilinearEntries": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.82
+      },
+      "strict-ShapeRowSynthesis": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 12.03
+      },
+      "strict-InImageCoefficients": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.13
+      },
+      "strict-InImageNormalStrain": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.82
+      },
+      "strict-InImageChecks": {
+        "sha256": "76720f5987cd5d9b2d7b703341f0053d125b2be0faff95375a9411f5845f0227",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.67
+      }
+    }
+  },
+  "failed_attempts": {
+    "inimage-first": {
+      "receipt_sha256": "eaf0053c4d86cdc02fc75a5981f50c357fde7793328b4555682db78f5501a699",
+      "runner_sha256": "d4ecfc9d13fd8bbea2406a84c5ee462364d9e7579b6f96544ddacd5891657c95",
+      "snapshot_manifest_sha256": "12ac5d235e5f30ad1821eadf477af78a98cc825812dd5d9b091bb28ea0949054",
+      "processes": {
+        "lake": {
+          "sha256": "2b317aa7d188b04c8422cd62d4b8b569e3adacb34fe936d179306af531fc0158",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 26.38
+        },
+        "strict-BilinearEntries": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 3.22
+        },
+        "strict-ShapeRowSynthesis": {
+          "sha256": "5bd1592f1ee1e0b168189cbfe523714f1f40e7ea9c7a13c2170c17c02c01c288",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 11.8
+        }
+      }
+    },
+    "inimage-second": {
+      "receipt_sha256": "6ddc7d35f4f5b2c69e97989af6323877e73456d548db17b4463c959d15a859c5",
+      "runner_sha256": "d4ecfc9d13fd8bbea2406a84c5ee462364d9e7579b6f96544ddacd5891657c95",
+      "snapshot_manifest_sha256": "c5497b15f0ba00cf6f5e4a276a929040199f15e8fbb74921044af57e02928d63",
+      "processes": {
+        "lake": {
+          "sha256": "47cdc6973a37159a14b480e6c20c7d3bb8c22596abf8d8a19ba6f379e739d7c5",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 17.48
+        }
+      }
+    }
+  },
+  "passed": true
+}

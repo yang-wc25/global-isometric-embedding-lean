@@ -163,14 +163,44 @@ strengthened-frame formula uses the adjoint of strength; a self-adjointness
 hypothesis is explicit when writing strength itself. No Hilbert structure is
 invented on the full operator-norm bilinear tensor space.
 
-## IL1–5: registered actual image reconstruction, separately unverified
+## IL1–5: verified actual image reconstruction
 
 `IN_IMAGE_PLAN.md` (7443856107) fixes five finer nodes: faithful ordered-slot
 reading, actual finite row synthesis, the existing Gram half-coefficient and
 its regularity, the same generated normal field with exact negative forcing
 strain, and independent verification. The actual entry operator must be
-injective and the forcing must genuinely lie in its image. The candidates
-are excluded from FR's verified source and query counts. The abstract Gram
-identity and smooth inverse are reused, not reconstructed. No off-image
-projection identification, common normal field across distinct column spans,
-uniform inverse budget or global Q04 conclusion follows from this local graph.
+injective and the forcing must genuinely lie in its image. The five-source
+scope passed actual Lake (3773 jobs), five fresh strict processes, sixteen
+explicit producer signatures and twenty standard-only axiom queries.
+There are eighteen new public declarations including two regressions.
+The default independent validator was actually reproduced without any CB
+source present. Both failed IL attempts and their exact sources remain
+archived; the successful combined driver's later failed CB scope is separate.
+The abstract Gram identity and smooth inverse are reused, not reconstructed.
+No off-image projection identification, common normal field across distinct
+column spans, uniform inverse budget or global Q04 conclusion follows.
+
+## CB1–4: verified quantitative scope in the sixth release
+
+`COEFFICIENT_BUDGET_PLAN.md` (7444112248) fixes the actual tensor-to-entry
+tables, the existing free-Gram-adjoint budget for the same half coefficient,
+the actual shape-row application and independent audit. A genuine common
+positive reserve for the actual entry operator is an explicit input. CB
+consumes IL; its four sources form a separate verified scope in the sixth release.
+Its first actual build failed at a coordinate-projection definitional
+unfolding. The separate second actual batch passed Lake and four strict
+processes; its independent audit and root validator passed sixteen exact
+standard-only queries covering ten public declarations and six reused exports.
+No coefficient budget is inferred from pointwise injectivity alone.
+
+## SP1–5: registered support continuation, separately unverified
+
+`SUPPORTED_NORMAL_PLAN.md` (7444448294) fixes the literal same displacement,
+its zero-forcing and closed-support consequences, arbitrary-order local and
+global Euclidean regularity, full global normal strain and unchanged-price
+extension of a supplied position jet table. The closed support of the actual
+forcing must lie in the actual local window. Existing Mathlib support,
+smoothness and derivative exports are reused directly. SP consumes IL and
+has no CB dependency. Its five candidates are excluded from the sixth
+verified release. No manifold atlas extension or upstream image/reserve
+producer is claimed.
