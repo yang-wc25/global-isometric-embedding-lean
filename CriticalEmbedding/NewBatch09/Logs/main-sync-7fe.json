@@ -1,0 +1,192 @@
+{
+  "base": "cb125d4026b38e85e5de5d439d9d1b0da3f24f5f",
+  "head": "7feced08c68e50c63f8d924df8c46480442fe0b4",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "status": "modified",
+      "sha": "c7671da42391712af4cb244ffbdd19b525697b9c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "status": "modified",
+      "sha": "074e1c7f7f5793389310fe1024ab9f5c4624d2d4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-sublevel-01/canonical-axioms.log",
+      "status": "added",
+      "sha": "3167aa309a63dc1ff8c3d83a0f5de475a6e95d3d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-sublevel-01/default.log",
+      "status": "added",
+      "sha": "13374944f6934f5bd27f1e8fa1ae19644a9f1ec6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-sublevel-01/radial-family-sublevel.log",
+      "status": "added",
+      "sha": "398f1485d0f713306eb6ba72de543ef44a152f7b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-sublevel-01/receipt.json",
+      "status": "added",
+      "sha": "8ae6ca804492b0c048d1e4ebe6e80239c71c7f84"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/publication-0332d60c.json",
+      "status": "added",
+      "sha": "08c31082176639dcb3c3aa9c04d06f04a00e2ed7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "status": "modified",
+      "sha": "dd6491b9d57d4cdb1609b424e6168672d927ef6e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/All.lean",
+      "status": "added",
+      "sha": "9835f2a2d0bea8ffc3d690262aee38f5f077c358"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Audit.md",
+      "status": "added",
+      "sha": "598df61915ffc159382a5f11a28b1a7553dddc9d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/BUILD.md",
+      "status": "added",
+      "sha": "062eb300b0fd725be7c8e789f73b51d82401267b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/CLAIM.md",
+      "status": "added",
+      "sha": "36aafe2c2d9b043a391cf9fd7e14ed03e171aa0a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Checks.lean",
+      "status": "added",
+      "sha": "667438c0f689796c0cf0856c62a127f082bbbe04"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/DAG.md",
+      "status": "added",
+      "sha": "e474c9b291a5f0a4e82e6a1f898aa2e5ac72a310"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Exports.json",
+      "status": "added",
+      "sha": "f8eefd6b2d6c0c9c7596fe2e6c44c91f1c8ed9c0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean",
+      "status": "added",
+      "sha": "3b1bfbab0464f2f1570d45e06e1bc29e91095019"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/GramQueries.lean",
+      "status": "added",
+      "sha": "cf28111b0a795afc7a4ce66d8aa418241ed1f3b3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/author-01/Source-input.lean.txt",
+      "status": "added",
+      "sha": "b0dd7623abf433a3b9295ec3a02e60884b1a53db"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/author-01/Source.log",
+      "status": "added",
+      "sha": "1516823f29c2fb0844c50a1b3893e83ccd4fc276"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/author-01/dependency-intake.json",
+      "status": "added",
+      "sha": "c68e05cf00c0b3af712b0dc3b1da33868fc508be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/author-01/receipt.json",
+      "status": "added",
+      "sha": "86f9eb04b0665df59892ff2d9546c5a00f7fc8de"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/author-02/Query-input.lean.txt",
+      "status": "added",
+      "sha": "cf28111b0a795afc7a4ce66d8aa418241ed1f3b3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/author-02/Query.log",
+      "status": "added",
+      "sha": "2f378c77713d382a1e4bd39865fda1bc85bbc19a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/author-02/Source-input.lean.txt",
+      "status": "added",
+      "sha": "3b1bfbab0464f2f1570d45e06e1bc29e91095019"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/author-02/Source.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/author-02/receipt.json",
+      "status": "added",
+      "sha": "27887f3882d576dcb9281cbc7396b2abab5df1a0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/dependency-intake.json",
+      "status": "added",
+      "sha": "d758e361741500ce8fea7fd4ca9c2c7a15679abd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/independent/Audit.lean",
+      "status": "added",
+      "sha": "d1a5712b40e111592a7248149366e0ac55cbc575"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/independent/Audit.log",
+      "status": "added",
+      "sha": "3256406d7e1b276e2a824f3ab859e49383ddad13"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/independent/Gram.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/independent/graph.json",
+      "status": "added",
+      "sha": "73b66f7a7523f0b9ed022ef675a14348a6857cbb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Logs/independent/receipt.json",
+      "status": "added",
+      "sha": "dd729a8936c0100e81fbd971dda911ada219d268"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/REUSE.md",
+      "status": "added",
+      "sha": "2788decf84240506a2e1939ed0b80c6aeeaddb8c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/build_continuation.py",
+      "status": "modified",
+      "sha": "99255588fa3ef15571bc0b3b680916194d5e13c6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "status": "modified",
+      "sha": "76ba97f9121e3d5b42ccbd0828bd0d2d181c6ef4"
+    }
+  ],
+  "claim_count": 453,
+  "new_claim_ids": [
+    7446534808,
+    7446555484
+  ],
+  "checked_at": "2026-12-05T22:19:58.647615+00:00",
+  "complete": true,
+  "existing_lean_modified": [],
+  "cutoff_history_project_inputs_unchanged": 65,
+  "controls_unchanged": 3,
+  "published_own_non_document_inputs_unchanged": 769
+}

@@ -492,20 +492,56 @@ Across eleven packages there are 78 Lean sources, 205 distinct public
 definitions/theorems and 251 archived axiom-query occurrences, including
 46 queries of reused declarations. These are package verification counts.
 
-## Registered common-cutoff construction
+## Verified common-cutoff construction
 
-`CUTOFF_HISTORY_PLAN.md` (7446351147) freezes four complete heads and five
-production paths before implementation. Mathlib's smooth zero/one
-neighborhood theorem chooses one cutoff from fixed a and closed Q inside
-its target. The same cutoff will construct current/comparison/history
-representatives with true endpoint germs and the actual smoothing price.
-A separate ordinary-forcing-support germ identity preserves the literal
-canonical coefficient and normal field with the same columns and forcing.
-The cutoff need not have compact support, and Q may be empty or unbounded.
-It does not preserve immersion on its transition region; genuine geometric
-data must be used on the original open set intersected with the plateau.
-Only the plan and registration evidence enter the eleventh verified package.
-CF sources and runtime evidence are excluded.
+The twelfth verified package contains CF1–5, registered as 7446351147
+before the five production files were created. Mathlib's existing smooth
+zero/one neighborhood theorem chooses one cutoff and open unit plateau
+from fixed a and closed Q inside its target. The same original cutoff
+operator constructs the actual current/comparison/history fields, their
+global physical difference and both true endpoint germs. The actual
+canonical smoothing is smooth, and its original history price transfers
+on Q without a derivative price for the outer cutoff. This data construction
+allows mu=0. The comparison-germ theorem also allows arbitrary amplitude:
+the same columns and forcing, with comparison germs only on ordinary
+nonzero forcing support, give exactly the same entire coefficient and
+normal-displacement functions.
+
+The first actual batch passed Lake (3948 jobs in 24.91 seconds), then all
+five fresh strict source processes (2.94, 3.43, 4.03, 5.67 and 3.54 seconds).
+All five sources and the runner were archived before the first command;
+65 actual project imports and three controls remained hash-identical at
+every process boundary. Four complete source heads match the registered
+heads, and all eight actual axiom queries report exactly the standard three.
+Two anonymous consumers check a Gaussian's pointwise unit value without
+a neighborhood plateau, and zero forcing with unrelated comparisons.
+The independent validator and root repeat passed. No CF attempt failed.
+See `CUTOFF_HISTORY_AUDIT.md` and
+`Verification/CUTOFF_HISTORY_BUILD_REPORT.md`.
+
+The cutoff need not be compactly supported; Q may be empty or unbounded.
+Geometric assumptions remain on the original open window intersected with
+the true plateau, since the transition region can destroy immersion.
+A noncompact coordinate support also does not automatically produce a
+smooth physical zero extension across a chart boundary.
+
+Across twelve packages there are 83 Lean sources, 209 distinct public
+definitions/theorems and 259 archived axiom-query occurrences, including
+50 queries of reused declarations. These are package verification counts.
+
+## Registered original-metric realization
+
+`MATERIAL_METRIC_PLAN.md` (7446534808) fixes four complete heads and five
+paths before implementation. It will construct an actual smooth positive
+material metric from the same independently given manifold metric using
+the real chart pullback and a [0,1] cutoff. Each point's singleton lower
+bound suffices to package the genuine native Riemannian metric; no positive
+global infimum is added. Its exact readout will identify each physical
+endpoint's complete normalized residual as a true germ, then transport
+the same update's existing weighted budget with the same forcing. The
+actual globally smooth physical increment and its representative germ
+remain inputs. Only this graph and registration evidence enter the twelfth
+verified package; MC production and runtime evidence are excluded.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Global localization and means, Q04 joint

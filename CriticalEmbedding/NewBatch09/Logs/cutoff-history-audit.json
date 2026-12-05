@@ -1,0 +1,81 @@
+{
+  "scope": "CF1\u20135",
+  "base_main": "d2dffa225963a374421b59d943dedcbf3e1c08ac",
+  "success": {
+    "receipt_sha256": "bf672d32c46917d652126c8e57e558f2f02d402954100024de280fd67978a79d",
+    "runner_sha256": "f0e623c5c4079c73546eec05910bf0ec4d9cc999c994c562bf1998f46651579a",
+    "snapshot_manifest_sha256": "5acba79ef71728e859d7a56c87392b34e45a64a3d445152549f614e8cef1c36d",
+    "processes": {
+      "lake": {
+        "sha256": "d888058d146ee6a7c73df614c7ac9d72ac5ffb0dd12825911a5b34c31468d6be",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 24.91
+      },
+      "strict-ClosedObservationCutoff": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 2.94
+      },
+      "strict-CutoffHistoryEndpoints": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.43
+      },
+      "strict-CutoffSmoothingHistory": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.03
+      },
+      "strict-ComparisonGermInvariance": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 5.67
+      },
+      "strict-CutoffHistoryChecks": {
+        "sha256": "58011610ccd43520094f301d565e04329ccf715b8980b72500a8c4f64bbae2bf",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.54
+      }
+    }
+  },
+  "passed": true,
+  "failed_attempts": [],
+  "project_import_files": 65,
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "source_sha256": {
+    "ClosedObservationCutoff": "69e4895899b08be125766b208b47d2751950a939e0205951c47db1491adb158f",
+    "CutoffHistoryEndpoints": "8120585df8416e2a90eb1ef1fc4385f3c44e68b660979376ad884a7771dfc611",
+    "CutoffSmoothingHistory": "d1f79200d392686241e22d8ccdaa651f95546914e6be3e155f6b4c0582a2ad24",
+    "ComparisonGermInvariance": "dcbfc6bcd8f69258a0f16859008a8ed5d477b9377e1b8fb1cf72df0704cedd54",
+    "CutoffHistoryChecks": "723d421701c51fa75b63f2861a9798c07222ed5a95f9743a839088552c40704d"
+  },
+  "pre_command_snapshots": true,
+  "exact_registered_headers": {
+    "exists_chartObservation_cutoff": "f18d329600ab239e755c0544bb3b8db983eb7b6f4a607c301423c3aede2e29bc",
+    "cutoffCoordinateInput_history_endpoints": "48ae32e19727695bb78d017ecb332e4ad63e005655c36d74ff506e7e7340ce1d",
+    "cutoffChartSmoothing_history_data": "ecf50ee8db65682d620582a4f74e7460bbbcfde3f60fa530bd24a0f7fd38f601",
+    "inImageNormalCoefficient_displacement_eq_of_comparison_germs": "df958b4f5fe48cbbab08846a466e6c1c0a5d1295d8c760f89bedb61d3bdcd0b5"
+  },
+  "public_producers": 4,
+  "public_regressions": 0,
+  "anonymous_regressions": 2,
+  "lake_jobs": 3948,
+  "query_count": 8,
+  "every_query_reports_all_three": true,
+  "reused": [
+    "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff",
+    "CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_eq_zero_of_forcing_eq_zero",
+    "exists_contMDiffMap_zero_one_nhds_of_isClosed"
+  ]
+}

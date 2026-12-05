@@ -1,0 +1,20 @@
+{
+  "frozen_at": "2026-12-05T22:16:12.073856+00:00",
+  "plan_sha256": "014e7c46b7f9b316b08e23a0a0d2b9a3960e3a64f69459bbf788e0385ad3bf73",
+  "draft_sha256": "3a1310f17b64118525416f2174cf4277c596feb6005c9b876aea413ff2ec2898",
+  "production_paths": [
+    "CriticalEmbedding/NewBatch09/Normal/CutoffMetricForm.lean",
+    "CriticalEmbedding/NewBatch09/Normal/MaterialChartMetric.lean",
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalMetricHistory.lean",
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalMetricChangeBudget.lean",
+    "CriticalEmbedding/NewBatch09/Normal/MaterialMetricChecks.lean"
+  ],
+  "all_paths_absent": true,
+  "all_four_heads_reviewed_by": [
+    "root",
+    "reuse_bridge",
+    "proof",
+    "audit"
+  ],
+  "registered": false
+}

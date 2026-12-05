@@ -1,0 +1,174 @@
+{
+  "scope": "CF1\u20135",
+  "base_main": "d2dffa225963a374421b59d943dedcbf3e1c08ac",
+  "success": {
+    "receipt_sha256": "bf672d32c46917d652126c8e57e558f2f02d402954100024de280fd67978a79d",
+    "runner_sha256": "f0e623c5c4079c73546eec05910bf0ec4d9cc999c994c562bf1998f46651579a",
+    "snapshot_manifest_sha256": "5acba79ef71728e859d7a56c87392b34e45a64a3d445152549f614e8cef1c36d",
+    "processes": {
+      "lake": {
+        "sha256": "d888058d146ee6a7c73df614c7ac9d72ac5ffb0dd12825911a5b34c31468d6be",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 24.91
+      },
+      "strict-ClosedObservationCutoff": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 2.94
+      },
+      "strict-CutoffHistoryEndpoints": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.43
+      },
+      "strict-CutoffSmoothingHistory": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.03
+      },
+      "strict-ComparisonGermInvariance": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 5.67
+      },
+      "strict-CutoffHistoryChecks": {
+        "sha256": "58011610ccd43520094f301d565e04329ccf715b8980b72500a8c4f64bbae2bf",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.54
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 2,
+  "sources": {
+    "ClosedObservationCutoff": {
+      "sha256": "69e4895899b08be125766b208b47d2751950a939e0205951c47db1491adb158f",
+      "public": [
+        "CriticalEmbedding.NewBatch09.exists_chartObservation_cutoff"
+      ],
+      "forbidden": []
+    },
+    "CutoffHistoryEndpoints": {
+      "sha256": "8120585df8416e2a90eb1ef1fc4385f3c44e68b660979376ad884a7771dfc611",
+      "public": [
+        "CriticalEmbedding.NewBatch09.cutoffCoordinateInput_history_endpoints"
+      ],
+      "forbidden": []
+    },
+    "CutoffSmoothingHistory": {
+      "sha256": "d1f79200d392686241e22d8ccdaa651f95546914e6be3e155f6b4c0582a2ad24",
+      "public": [
+        "CriticalEmbedding.NewBatch09.cutoffChartSmoothing_history_data"
+      ],
+      "forbidden": []
+    },
+    "ComparisonGermInvariance": {
+      "sha256": "dcbfc6bcd8f69258a0f16859008a8ed5d477b9377e1b8fb1cf72df0704cedd54",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_displacement_eq_of_comparison_germs"
+      ],
+      "forbidden": []
+    },
+    "CutoffHistoryChecks": {
+      "sha256": "723d421701c51fa75b63f2861a9798c07222ed5a95f9743a839088552c40704d",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.exists_chartObservation_cutoff",
+    "CriticalEmbedding.NewBatch09.cutoffCoordinateInput_history_endpoints",
+    "CriticalEmbedding.NewBatch09.cutoffChartSmoothing_history_data",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_displacement_eq_of_comparison_germs"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 40,
+      "name": "exists_contMDiffMap_zero_one_nhds_of_isClosed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 41,
+      "name": "CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 42,
+      "name": "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 43,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_eq_zero_of_forcing_eq_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 44,
+      "name": "CriticalEmbedding.NewBatch09.exists_chartObservation_cutoff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 45,
+      "name": "CriticalEmbedding.NewBatch09.cutoffCoordinateInput_history_endpoints",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 46,
+      "name": "CriticalEmbedding.NewBatch09.cutoffChartSmoothing_history_data",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 47,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_displacement_eq_of_comparison_germs",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 4,
+  "query_count": 8,
+  "reused": [
+    "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff",
+    "CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_eq_zero_of_forcing_eq_zero",
+    "exists_contMDiffMap_zero_one_nhds_of_isClosed"
+  ],
+  "lake_jobs": 3948,
+  "every_query_reports_all_three": true
+}

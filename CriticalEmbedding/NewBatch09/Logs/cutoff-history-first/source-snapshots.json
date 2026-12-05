@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/ClosedObservationCutoff.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/ClosedObservationCutoff.lean.txt",
+      "sha256": "69e4895899b08be125766b208b47d2751950a939e0205951c47db1491adb158f"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/CutoffHistoryEndpoints.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/CutoffHistoryEndpoints.lean.txt",
+      "sha256": "8120585df8416e2a90eb1ef1fc4385f3c44e68b660979376ad884a7771dfc611"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/CutoffSmoothingHistory.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/CutoffSmoothingHistory.lean.txt",
+      "sha256": "d1f79200d392686241e22d8ccdaa651f95546914e6be3e155f6b4c0582a2ad24"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/ComparisonGermInvariance.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/ComparisonGermInvariance.lean.txt",
+      "sha256": "dcbfc6bcd8f69258a0f16859008a8ed5d477b9377e1b8fb1cf72df0704cedd54"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/CutoffHistoryChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/CutoffHistoryChecks.lean.txt",
+      "sha256": "723d421701c51fa75b63f2861a9798c07222ed5a95f9743a839088552c40704d"
+    }
+  ],
+  "runner_sha256": "f0e623c5c4079c73546eec05910bf0ec4d9cc999c994c562bf1998f46651579a",
+  "project_input_count": 65,
+  "snapshotted_before_first_command": true
+}

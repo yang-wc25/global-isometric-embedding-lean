@@ -1,0 +1,260 @@
+{
+  "scope": "original31",
+  "base_main": "cb125d4026b38e85e5de5d439d9d1b0da3f24f5f",
+  "manifest_sha256": "fde0496376cee26b84e03f8614c713f7a2fa59aaeb7bda84fec46e68b823d3b6",
+  "serialized_payload_sha256": "e4cc858c50616c9ea3bea92b17707413647c84d6cec691d6f70f5d7be802a179",
+  "serialized_payload_utf8_bytes": 310803,
+  "serialized_payload_codepoints": 307025,
+  "net_file_utf8_bytes": 300695,
+  "net_file_codepoints": 296917,
+  "file_count": 31,
+  "changes": {
+    "added": 29,
+    "modified": 2
+  },
+  "modified_files": [
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+    "CriticalEmbedding/NewBatch09/README.md"
+  ],
+  "lean_source_sha256": {
+    "ClosedObservationCutoff": "69e4895899b08be125766b208b47d2751950a939e0205951c47db1491adb158f",
+    "ComparisonGermInvariance": "dcbfc6bcd8f69258a0f16859008a8ed5d477b9377e1b8fb1cf72df0704cedd54",
+    "CutoffHistoryChecks": "723d421701c51fa75b63f2861a9798c07222ed5a95f9743a839088552c40704d",
+    "CutoffHistoryEndpoints": "8120585df8416e2a90eb1ef1fc4385f3c44e68b660979376ad884a7771dfc611",
+    "CutoffSmoothingHistory": "d1f79200d392686241e22d8ccdaa651f95546914e6be3e155f6b4c0582a2ad24"
+  },
+  "verified_file_digests": {
+    "CriticalEmbedding/NewBatch09/CUTOFF_HISTORY_AUDIT.md": {
+      "sha256": "a70e56dbdef23852a5c65079893be6584c82dea73d54da10e149bd63670f3571",
+      "git_blob": "300f95faff23b62b9460396aaa14f33706761d39",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md": {
+      "sha256": "05a018f785e04c36ad0df99f5d93474a4cf20fb12dde8b0097454f2809504467",
+      "git_blob": "af3802aa19dc2601e814dec5bf5bae1778828e49",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-audit.json": {
+      "sha256": "34f8dadc2cce4e0c48e7a5ffd25b0d8f75b08a30d47cdbfadeb9b17ef809c49f",
+      "git_blob": "ff27bc694e220e856634ebb66e06a7645f18d6b7",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/lake.log": {
+      "sha256": "d888058d146ee6a7c73df614c7ac9d72ac5ffb0dd12825911a5b34c31468d6be",
+      "git_blob": "c207491ce8c7563ca50e6eb256fa3f170ab241eb",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/receipts.json": {
+      "sha256": "bf672d32c46917d652126c8e57e558f2f02d402954100024de280fd67978a79d",
+      "git_blob": "7a1d2b21c5579d21e26f9a92b42f19cfbfafd79e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/runner.py": {
+      "sha256": "f0e623c5c4079c73546eec05910bf0ec4d9cc999c994c562bf1998f46651579a",
+      "git_blob": "274cd2eeeaf1842767b805197ca463547ecafd74",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/source-snapshots.json": {
+      "sha256": "5acba79ef71728e859d7a56c87392b34e45a64a3d445152549f614e8cef1c36d",
+      "git_blob": "d30c0c914c5df2d40ba8e5ece037d3399d167d21",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/ClosedObservationCutoff.lean.txt": {
+      "sha256": "69e4895899b08be125766b208b47d2751950a939e0205951c47db1491adb158f",
+      "git_blob": "9da138022274493c1a9a0fd8a90f2c2b8f04f2c5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/ComparisonGermInvariance.lean.txt": {
+      "sha256": "dcbfc6bcd8f69258a0f16859008a8ed5d477b9377e1b8fb1cf72df0704cedd54",
+      "git_blob": "b7b803f68baa74f1c58925f556a43479150ad78f",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/CutoffHistoryChecks.lean.txt": {
+      "sha256": "723d421701c51fa75b63f2861a9798c07222ed5a95f9743a839088552c40704d",
+      "git_blob": "6016a49ff12d840805ffe1108cba693ead4309be",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/CutoffHistoryEndpoints.lean.txt": {
+      "sha256": "8120585df8416e2a90eb1ef1fc4385f3c44e68b660979376ad884a7771dfc611",
+      "git_blob": "9bb0aa6a51725aab60255ffbe8d78d672bf99c78",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/CutoffSmoothingHistory.lean.txt": {
+      "sha256": "d1f79200d392686241e22d8ccdaa651f95546914e6be3e155f6b4c0582a2ad24",
+      "git_blob": "bc9df1cc069407fbba07349e569f8f83b7201163",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/strict-ClosedObservationCutoff.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/strict-ComparisonGermInvariance.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/strict-CutoffHistoryChecks.log": {
+      "sha256": "58011610ccd43520094f301d565e04329ccf715b8980b72500a8c4f64bbae2bf",
+      "git_blob": "02aa197e02c352bfffac0547958c6ae5cb7530f6",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/strict-CutoffHistoryEndpoints.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/strict-CutoffSmoothingHistory.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/cutoff-history-source-scan.json": {
+      "sha256": "e6f6a59dbd7b3107cf26da30e49c9fca5074a0035b0c74c9e11d202cb8a7af4b",
+      "git_blob": "9c578be76fc261c1b78e4b456c13e95cbf5a2066",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/material-metric-phase1.json": {
+      "sha256": "61056468981bb580d9fed23159ab757e2a419264824c842aea6ffe25acaba4af",
+      "git_blob": "be5dc7bb9192189b2a838f5ad80e07df88521cef",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/material-metric-registration.json": {
+      "sha256": "2f92c094614558d160035b972ff4d8f81c8f9abaef1e2367a0b23e06b115f70a",
+      "git_blob": "42e1903381c0856c4ca2c45d66d25c637988cf20",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/publication-readback-eleventh.json": {
+      "sha256": "00dd085e176e2762f50fa656ab941e0ca9a0bbb623fd65d8dd0afc582507991b",
+      "git_blob": "74b0671f48efacba2a89e53cb06ed64d5bc23794",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/MATERIAL_METRIC_PLAN.md": {
+      "sha256": "014e7c46b7f9b316b08e23a0a0d2b9a3960e3a64f69459bbf788e0385ad3bf73",
+      "git_blob": "7d8e34f02922f146d9d4a74fbe27bc6928af0eae",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/ClosedObservationCutoff.lean": {
+      "sha256": "69e4895899b08be125766b208b47d2751950a939e0205951c47db1491adb158f",
+      "git_blob": "9da138022274493c1a9a0fd8a90f2c2b8f04f2c5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/ComparisonGermInvariance.lean": {
+      "sha256": "dcbfc6bcd8f69258a0f16859008a8ed5d477b9377e1b8fb1cf72df0704cedd54",
+      "git_blob": "b7b803f68baa74f1c58925f556a43479150ad78f",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/CutoffHistoryChecks.lean": {
+      "sha256": "723d421701c51fa75b63f2861a9798c07222ed5a95f9743a839088552c40704d",
+      "git_blob": "6016a49ff12d840805ffe1108cba693ead4309be",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/CutoffHistoryEndpoints.lean": {
+      "sha256": "8120585df8416e2a90eb1ef1fc4385f3c44e68b660979376ad884a7771dfc611",
+      "git_blob": "9bb0aa6a51725aab60255ffbe8d78d672bf99c78",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/CutoffSmoothingHistory.lean": {
+      "sha256": "d1f79200d392686241e22d8ccdaa651f95546914e6be3e155f6b4c0582a2ad24",
+      "git_blob": "bc9df1cc069407fbba07349e569f8f83b7201163",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/README.md": {
+      "sha256": "7a7f53eeebf6784cd052948701564fb0e46f18d31a075fcbdffbabd4203e1e90",
+      "git_blob": "6413f414275ed298fda6aac5f925fb2630d7e3f6",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/CUTOFF_HISTORY_BUILD_REPORT.md": {
+      "sha256": "767334973a3144fda3d218eac3253d6555ee643a7c713b044d45396a9e8975b9",
+      "git_blob": "c3da92591283877bdf05e25f0e955a2488dedc71",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/validate_cutoff_history.py": {
+      "sha256": "d1cf172b61efbfa8659955f188edb90eab16fe3de9c473bfb7244e883f893946",
+      "git_blob": "e4492774198948f9d215fcabaefda7c0a03e63a1",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/verify_cutoff_history.py": {
+      "sha256": "f0e623c5c4079c73546eec05910bf0ec4d9cc999c994c562bf1998f46651579a",
+      "git_blob": "274cd2eeeaf1842767b805197ca463547ecafd74",
+      "status": "added"
+    }
+  },
+  "successful_build_base": "d2dffa225963a374421b59d943dedcbf3e1c08ac",
+  "successful_scope": {
+    "receipt_sha256": "bf672d32c46917d652126c8e57e558f2f02d402954100024de280fd67978a79d",
+    "runner_sha256": "f0e623c5c4079c73546eec05910bf0ec4d9cc999c994c562bf1998f46651579a",
+    "snapshot_manifest_sha256": "5acba79ef71728e859d7a56c87392b34e45a64a3d445152549f614e8cef1c36d",
+    "processes": {
+      "lake": {
+        "sha256": "d888058d146ee6a7c73df614c7ac9d72ac5ffb0dd12825911a5b34c31468d6be",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 24.91
+      },
+      "strict-ClosedObservationCutoff": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 2.94
+      },
+      "strict-CutoffHistoryEndpoints": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.43
+      },
+      "strict-CutoffSmoothingHistory": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.03
+      },
+      "strict-ComparisonGermInvariance": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 5.67
+      },
+      "strict-CutoffHistoryChecks": {
+        "sha256": "58011610ccd43520094f301d565e04329ccf715b8980b72500a8c4f64bbae2bf",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.54
+      }
+    }
+  },
+  "failed_attempts": [],
+  "successful_processes": 6,
+  "exact_registered_headers": {
+    "exists_chartObservation_cutoff": "f18d329600ab239e755c0544bb3b8db983eb7b6f4a607c301423c3aede2e29bc",
+    "cutoffCoordinateInput_history_endpoints": "48ae32e19727695bb78d017ecb332e4ad63e005655c36d74ff506e7e7340ce1d",
+    "cutoffChartSmoothing_history_data": "ecf50ee8db65682d620582a4f74e7460bbbcfde3f60fa530bd24a0f7fd38f601",
+    "inImageNormalCoefficient_displacement_eq_of_comparison_germs": "df958b4f5fe48cbbab08846a466e6c1c0a5d1295d8c760f89bedb61d3bdcd0b5"
+  },
+  "new_public_declarations": 4,
+  "new_axiom_queries": 8,
+  "reused_queries": [
+    "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff",
+    "CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_eq_zero_of_forcing_eq_zero",
+    "exists_contMDiffMap_zero_one_nhds_of_isClosed"
+  ],
+  "anonymous_regressions": 2,
+  "only_standard_three": true,
+  "cumulative": {
+    "lean_sources": 83,
+    "distinct_public": 209,
+    "axiom_queries": 259,
+    "reused_queries": 50
+  },
+  "baseline_own_files": 771,
+  "local_project_inputs": 65,
+  "build_controls": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "material_metric_scope_included": "preimplementation graph, path-absence record and Issue registration only",
+  "passed": true
+}

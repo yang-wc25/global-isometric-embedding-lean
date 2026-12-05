@@ -329,7 +329,7 @@ queries were checked. All 105 project imports and three controls were
 frozen before/after every command. Independent and root validators passed.
 The first parser failure and unchanged proof heads are explicitly archived.
 
-## CF1–5: preimplementation common cutoff and canonical-field invariance
+## CF1–5: verified common cutoff and canonical-field invariance
 
 `CUTOFF_HISTORY_PLAN.md` (7446351147) fixes four complete theorem heads while all five
 production paths are absent. Fresh Issue registration precedes production.
@@ -347,4 +347,24 @@ The cutoff is chosen for fixed a and Q before other compatible data. A
 global cutoff does not preserve immersion or true shape rows on its
 transition region. Existing material geometric hypotheses must be used on
 the actual open plateau intersection. These nodes do not supply common
-geometric floors, Q04 estimates or global manifold gluing.
+geometric floors, Q04 estimates or global manifold gluing. The first finite
+batch passed Lake3948/24.91s and all five fresh strict processes, with
+65 actual project imports and three controls frozen at every boundary.
+All four complete source heads match the plan and eight actual queries
+report only the standard three axioms. Independent and root validators
+passed; two anonymous regressions compiled and there were no CF repairs.
+
+
+## MC1–5: preimplementation same prescribed metric in the material chart
+
+`MATERIAL_METRIC_PLAN.md` (7446534808) fixes four complete heads while five production
+paths are absent. CF1 fixes geometry before g and later fields. The literal
+full chart pullback mixed with the standard form is globally C∞ and
+pointwise positive (MC1); singleton lower bounds package its native metric
+and exact identity-chart readout (MC2). Each actual physical endpoint's
+full original residual then agrees as a true germ (MC3), and the same
+physical update and forcing retain the existing weighted change budget
+(MC4). MC5 independently checks the four signatures and closures.
+No global positive metric floor or automatic source-side gluing is claimed.
+The real globally smooth Nphys and its representative germ remain explicit.
+Fresh claim registration precedes production.

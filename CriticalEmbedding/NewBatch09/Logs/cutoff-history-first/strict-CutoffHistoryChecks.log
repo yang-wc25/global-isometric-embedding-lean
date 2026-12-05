@@ -1,0 +1,113 @@
+@exists_chartObservation_cutoff : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  (a : OpenPartialHomeomorph M (E n)) {Q : Set (E n)},
+  IsClosed Q →
+    Q ⊆ a.target →
+      ∃ ψ V,
+        ContDiff ℝ (↑⊤) ψ ∧
+          tsupport ψ ⊆ a.target ∧
+            IsOpen V ∧ Q ⊆ V ∧ V ⊆ a.target ∧ Set.EqOn ψ (fun x => 1) V ∧ ∀ (z : E n), ψ z ∈ Set.Icc 0 1
+@cutoffCoordinateInput_history_endpoints : ∀ {n p : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M],
+  ∀ a ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+    ∀ (ψ : E n → ℝ),
+      ContDiff ℝ (↑⊤) ψ →
+        tsupport ψ ⊆ a.target →
+          ∀ {G : Set (E n)},
+            IsOpen G →
+              Set.EqOn ψ (fun x => 1) G →
+                ∀ (Fstar Wold SW : M → E p),
+                  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E p)) (↑⊤) Fstar →
+                    ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E p)) (↑⊤) Wold →
+                      ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E p)) (↑⊤) SW →
+                        ∀ (μ : ℝ),
+                          have F := Convergence.Smoothing.cutoffCoordinateInput a ψ (Fstar + μ • Wold);
+                          have Fbar := Convergence.Smoothing.cutoffCoordinateInput a ψ (Fstar + μ • SW);
+                          have Werr := Convergence.Smoothing.cutoffCoordinateInput a ψ (Wold - SW);
+                          ContDiff ℝ (↑⊤) F ∧
+                            ContDiff ℝ (↑⊤) Fbar ∧
+                              ContDiff ℝ (↑⊤) Werr ∧
+                                F - Fbar = μ • Werr ∧
+                                  (∀ x ∈ G, F =ᶠ[nhds x] (Fstar + μ • Wold) ∘ ↑a.symm) ∧
+                                    ∀ x ∈ G, Fbar =ᶠ[nhds x] (Fstar + μ • SW) ∘ ↑a.symm
+@cutoffChartSmoothing_history_data : ∀ {n p : ℕ} {M : Type u_1} {ι : Type u_2} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] (m J : ℕ),
+  J ≤ m →
+    ∀ (part : SmoothPartitionOfUnity ι (modelWithCornersSelf ℝ (E n)) M) (e : ι → OpenPartialHomeomorph M (E n)),
+      (∀ (i : ι), e i ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M) →
+        (part.IsSubordinate fun i => (e i).source) →
+          ∀ (θ : ι → E n → ℝ),
+            (∀ (i : ι), ContDiff ℝ (↑⊤) (θ i)) →
+              (∀ (i : ι), HasCompactSupport (θ i)) →
+                (∀ (i : ι), tsupport (θ i) ⊆ (e i).target) →
+                  ∀ (Wold : M → E p),
+                    ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E p)) (↑⊤) Wold →
+                      ∀ a ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+                        ∀ (ψ : E n → ℝ),
+                          ContDiff ℝ (↑⊤) ψ →
+                            tsupport ψ ⊆ a.target →
+                              ∀ {G Q : Set (E n)},
+                                IsOpen G →
+                                  Set.EqOn ψ (fun x => 1) G →
+                                    Q ⊆ G →
+                                      ∀ (Fstar : M → E p),
+                                        ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E p)) (↑⊤)
+                                            Fstar →
+                                          ∀ (μ : ℝ) (δ : { r // 0 < r }) {b u h ε : ℝ},
+                                            0 < b →
+                                              b ≤ 1 →
+                                                0 < u →
+                                                  0 < h →
+                                                    b = u * h ^ ε →
+                                                      ↑δ / u ≤ h ^ ε →
+                                                        ∀ (L : ℕ) {P D B : ℝ},
+                                                          0 ≤ P →
+                                                            0 ≤ D →
+                                                              0 ≤ B →
+                                                                (∀ z ∈ Q, (part.fintsupport (↑a.symm z)).card ≤ L) →
+                                                                  (∀ z ∈ Q,
+                                                                      ∀ i ∈ part.fintsupport (↑⋯ z),
+                                                                        ∀ k ≤ J + 1, ⋯ ≤ P) →
+                                                                    (∀ z ∈ Q,
+                                                                        ∀ i ∈ part.fintsupport ⋯,
+                                                                          ∀ (k : ℕ), 1 ≤ k → ⋯) →
+                                                                      (∀ z ∈ Q, ∀ i ∈ ⋯, ⋯ ⊆ ⋯) →
+                                                                        (∀ z ∈ Q, ∀ (i : ι), ⋯ → ⋯) →
+                                                                          (∀ z ∈ Q, ∀ (i : ι), ⋯) →
+                                                                            have S :=
+                                                                              Convergence.Smoothing.chartSmoothing
+                                                                                MeasureTheory.volume
+                                                                                (GlobalEmbedding.Offline.scaledMomentKernel
+                                                                                  b
+                                                                                  (Convergence.Smoothing.smoothingKernel
+                                                                                    n m))
+                                                                                part e θ Wold;
+                                                                            have F :=
+                                                                              Convergence.Smoothing.cutoffCoordinateInput
+                                                                                a ψ ⋯;
+                                                                            have Fbar := ⋯;
+                                                                            ⋯
+@inImageNormalCoefficient_displacement_eq_of_comparison_germs : ∀ {n p q : ℕ} (μ : ℝ) (Fbar₁ Fbar₂ : E n → E p)
+  (U : Fin q → E n → E p) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ),
+  (∀ x ∈ Function.support W, Fbar₁ =ᶠ[nhds x] Fbar₂) →
+    inImageNormalCoefficient μ Fbar₁ U W = inImageNormalCoefficient μ Fbar₂ U W ∧
+      inImageNormalDisplacement μ Fbar₁ U W = inImageNormalDisplacement μ Fbar₂ U W
+'exists_contMDiffMap_zero_one_nhds_of_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalCoefficient_eq_zero_of_forcing_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.exists_chartObservation_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.cutoffCoordinateInput_history_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.cutoffChartSmoothing_history_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalCoefficient_displacement_eq_of_comparison_germs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

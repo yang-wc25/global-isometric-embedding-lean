@@ -1,0 +1,269 @@
+{
+  "commit": "cb125d4026b38e85e5de5d439d9d1b0da3f24f5f",
+  "parent": "def0e8df156ec084e9769f91520b49880c71b391",
+  "expected_sha": "def0e8df156ec084e9769f91520b49880c71b391",
+  "force": false,
+  "tree": "d256561e800c2fbb3ee461b24362f559f0387fad",
+  "update_success": true,
+  "entry_count": 41,
+  "full_utf8_and_blob_readback": true,
+  "rows": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/CUTOFF_HISTORY_PLAN.md",
+      "git_blob": "e23be1a63890b9fbf287660bd6d88bef14320799",
+      "full_utf8_match": true,
+      "characters": 15058
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "git_blob": "ad516a5e3c13d9533dc66cd12dec5cbbc5fb95c5",
+      "full_utf8_match": true,
+      "characters": 29929
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-phase1.json",
+      "git_blob": "b705c79ac6f36a7bf7c6e7d48e6402e9517199c6",
+      "full_utf8_match": true,
+      "characters": 1165
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-registration.json",
+      "git_blob": "bc57e51948b0317c8fcce2e278512895fb1fa2c9",
+      "full_utf8_match": true,
+      "characters": 733
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-8a4.json",
+      "git_blob": "f5fd5040e9e2450ec5074d4bdf0135ed55827657",
+      "full_utf8_match": true,
+      "characters": 12626
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-readback-tenth.json",
+      "git_blob": "13b61b5a7fa9ad7f8c8c602aef870fe8dfca3798",
+      "full_utf8_match": true,
+      "characters": 10186
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-audit.json",
+      "git_blob": "05d626ac78976788a193a03d1100e107fe4df820",
+      "full_utf8_match": true,
+      "characters": 3329
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-first/lake.log",
+      "git_blob": "f145a3ca70a91ea93948cf777ae6b23a9613a647",
+      "full_utf8_match": true,
+      "characters": 136138
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-first/receipts.json",
+      "git_blob": "2ee7286b7d5f071e3508e1f3cb53eadfc70f956a",
+      "full_utf8_match": true,
+      "characters": 15766
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-first/runner.py",
+      "git_blob": "9281a6752234ac76db8d01107b62ba79663bfa67",
+      "full_utf8_match": true,
+      "characters": 6590
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-first/source-snapshots.json",
+      "git_blob": "fd85d8904b01be73cba5ed23edfc517df9457b19",
+      "full_utf8_match": true,
+      "characters": 1381
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-first/sources/ChartHistoryGerms.lean.txt",
+      "git_blob": "60a852618ba2ebf24c6de3658c7eb42a858d248a",
+      "full_utf8_match": true,
+      "characters": 2263
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-first/sources/SmoothedMetricChangeBudget.lean.txt",
+      "git_blob": "6caf54168a2ef05448b9ba80b9bdffc116cd60c6",
+      "full_utf8_match": true,
+      "characters": 6306
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-first/sources/SmoothingHistoryBudget.lean.txt",
+      "git_blob": "0333b1b8c0654f2d0ed05aedc91ced7480a186c0",
+      "full_utf8_match": true,
+      "characters": 3998
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-first/sources/SmoothingHistoryChecks.lean.txt",
+      "git_blob": "525e2acc9381e5fe2d70d03b63110cf21c23a30c",
+      "full_utf8_match": true,
+      "characters": 1760
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/lake.log",
+      "git_blob": "a7e867836c29f4e2c5c9dff2822a5c7f3b1c8e3e",
+      "full_utf8_match": true,
+      "characters": 146148
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/receipts.json",
+      "git_blob": "e127964a719b5d16d8647e9ed21de419c4f3ac9b",
+      "full_utf8_match": true,
+      "characters": 19858
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/runner.py",
+      "git_blob": "9281a6752234ac76db8d01107b62ba79663bfa67",
+      "full_utf8_match": true,
+      "characters": 6590
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/source-snapshots.json",
+      "git_blob": "08faa15c253cd4996d184eb5533833946599c0b6",
+      "full_utf8_match": true,
+      "characters": 1385
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/sources/ChartHistoryGerms.lean.txt",
+      "git_blob": "60a852618ba2ebf24c6de3658c7eb42a858d248a",
+      "full_utf8_match": true,
+      "characters": 2263
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/sources/SmoothedMetricChangeBudget.lean.txt",
+      "git_blob": "f94002bbca7070aef242b525a57b2b8d38235922",
+      "full_utf8_match": true,
+      "characters": 6348
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/sources/SmoothingHistoryBudget.lean.txt",
+      "git_blob": "0333b1b8c0654f2d0ed05aedc91ced7480a186c0",
+      "full_utf8_match": true,
+      "characters": 3998
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/sources/SmoothingHistoryChecks.lean.txt",
+      "git_blob": "525e2acc9381e5fe2d70d03b63110cf21c23a30c",
+      "full_utf8_match": true,
+      "characters": 1760
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/strict-ChartHistoryGerms.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/strict-SmoothedMetricChangeBudget.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/strict-SmoothingHistoryBudget.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/strict-SmoothingHistoryChecks.log",
+      "git_blob": "a0f303446b7388b985db0d43b73168deef780fcd",
+      "full_utf8_match": true,
+      "characters": 11029
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-source-scan.json",
+      "git_blob": "dc4a1d5b9187534931e70db55c7dd1b4d3a50217",
+      "full_utf8_match": true,
+      "characters": 5069
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/ChartHistoryGerms.lean",
+      "git_blob": "60a852618ba2ebf24c6de3658c7eb42a858d248a",
+      "full_utf8_match": true,
+      "characters": 2263
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/SmoothedMetricChangeBudget.lean",
+      "git_blob": "f94002bbca7070aef242b525a57b2b8d38235922",
+      "full_utf8_match": true,
+      "characters": 6348
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/SmoothingHistoryBudget.lean",
+      "git_blob": "0333b1b8c0654f2d0ed05aedc91ced7480a186c0",
+      "full_utf8_match": true,
+      "characters": 3998
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/SmoothingHistoryChecks.lean",
+      "git_blob": "525e2acc9381e5fe2d70d03b63110cf21c23a30c",
+      "full_utf8_match": true,
+      "characters": 1760
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "git_blob": "07db75a1edd11193c869a89ef3bbaab6abb8e5bf",
+      "full_utf8_match": true,
+      "characters": 31888
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/SMOOTHING_HISTORY_AUDIT.md",
+      "git_blob": "56837dd0c3ca1b45c16ffd9eafaeaa4ea8902fc8",
+      "full_utf8_match": true,
+      "characters": 7122
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/SMOOTHING_HISTORY_BUILD_REPORT.md",
+      "git_blob": "b8a7f26de79f5dc84c715faea0683a12f6f96dbe",
+      "full_utf8_match": true,
+      "characters": 9895
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_smoothing_history.py",
+      "git_blob": "cd4e7a9b270b6f43c1a89cd143f4939ade372595",
+      "full_utf8_match": true,
+      "characters": 4822
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/verify_smoothing_history.py",
+      "git_blob": "9281a6752234ac76db8d01107b62ba79663bfa67",
+      "full_utf8_match": true,
+      "characters": 6590
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-eleventh-audit.json",
+      "git_blob": "430368c8e0631be64cfb20030351bb771ddc8080",
+      "full_utf8_match": true,
+      "characters": 14480
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-d2d.json",
+      "git_blob": "4bbee9e83b2a286ac6a35fd988b51ae0f8b9acde",
+      "full_utf8_match": true,
+      "characters": 13572
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-eleventh-preflight.json",
+      "git_blob": "5cdaf49899568fc1b84d0710561a530905202996",
+      "full_utf8_match": true,
+      "characters": 690
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-eleventh-last-sync.json",
+      "git_blob": "3121a84d279063f8c70b0e320c1c63a501f48f34",
+      "full_utf8_match": true,
+      "characters": 5821
+    }
+  ],
+  "compare": {
+    "changed_paths_exact": true,
+    "ahead_by": 1,
+    "behind_by": 0,
+    "added": 39,
+    "modified": 2
+  },
+  "original_frozen_payload_sha256": "bd73a3849b1e76f341a9fd2f796514a3224ce8015760f36b9c340200806e7612",
+  "prepublication_independently_reviewed_entries": 40,
+  "last_root_sync_sha256": "5de44a4b8657dc348c284ebcc4f3e9ca7e1d39aedb54342d7bb977e2f4591de9",
+  "no_failed_cas": true
+}
