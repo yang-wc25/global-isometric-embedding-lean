@@ -104,6 +104,16 @@ The first three independently checked packet scopes contain 96 public
 declarations and consumers. This count is not a proof count for the
 global embedding theorem.
 
+The third packet was published as
+`83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5`, with parent/expected SHA
+`99ded0ab9d605ecec736ac23e5939aa28d580608` and `force=false`. Its 60
+complete UTF-8 contents and Git blobs all matched at that immutable
+commit, and the parent/child tree difference was exactly its own 60-path
+allowlist. The same five-target post-readback Lake command then actually
+exited 0: 3,247 jobs in 2.234915 seconds. All 23 published source hashes
+remained equal to their recorded pre-run and post-run values. This build
+reused valid Lake artifacts and is not a forced clean source rebuild.
+
 ## Continuing proof nodes
 
 `DEPENDENCIES.md` and `ROW_CANCELLATION_PLAN.md` fix the subsequent fine
@@ -116,11 +126,12 @@ the fixed second packet.
 UT8 constructs the canonical Riesz right inverse of a surjective scalar
 row, then uses Mathlib's actual right-inverse splitting. UT9 retains the
 same named coordinates in every prefix of a full held epimorphism. The
-proposed finite iteration uses these actual successive kernels with the
+finite iteration uses these actual successive kernels with the
 original restricted metric and the already published nested-kernel
-identifications. The full finite iteration, its precise pullback/model
-identifications, and the manuscript's original held-surjectivity input
-are still open. A condition on a supplied held map is not its existence.
+identifications. The general recurrence is proved in UT14. Its complete
+application to the moving and reference kernel towers is still under
+verification in UT16, and the manuscript's original held-surjectivity
+input remains open. A condition on a supplied held map is not its existence.
 
 Subsequent registered leaves are kept outside that fixed packet:
 UT10 packages the existing inherited smooth inner product on the actual
@@ -142,6 +153,29 @@ atlases before selecting the official metric-induced fiber norms, then
 uses UT15's actual splits, UT14's finite induction and UT12's endpoint
 comparisons. This application is still in progress and is not included in
 the third packet's successful declarations.
+
+UT17 supplies the actual Hom-pullback smoothness comparison needed to
+express the same moving table and the reference row at one fixed pulse
+and angle in their true material and nested-pullback bundles. Its
+four-declaration source and independent import checks have both passed;
+the first three axiom closures are standard-three and the onto theorem
+has no axioms. It does not produce the upstream geometric smooth onto
+table and is outside the fourth packet.
+
+UT10--UT15 now each have actual strict producer successes: respectively
+3, 5, 11, 1, 1 and 7 public declarations. The separate
+`ChecksKernelChain.lean` audit actually passed on strict attempt 03 for
+these 28 declarations and three additional consumers. All 31 queries
+returned exactly the standard three axioms. The six imported sources,
+their six actual objects, and the consumer source stayed unchanged.
+`AllKernelChain.lean` imports only this next fixed producer scope.
+Its six-target Lake integration actually exited 0: 3,269 jobs in
+201.432854 seconds, with all 31 sources in the four packet scopes
+unchanged. UT16--UT20 remain outside it. UT18 has actual strict
+source success for its two uses of the published smoothing theorem
+with an arbitrary independent continuous target metric, including the
+same selected maps packaged as a total-space diffeomorphism. Its joint
+independent audit belongs to the later full-kernel scope.
 
 Three direct Astra Ultra agents only; no descendants, schedules or wake-ups. All code changes are confined to this directory. No custom axiom, admitted proof, or unchecked geometric input is permitted.
 

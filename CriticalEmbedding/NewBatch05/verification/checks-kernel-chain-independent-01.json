@@ -1,0 +1,181 @@
+{
+  "start_utc": "2026-12-05T19:02:46.248429+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/independent_review/build/CriticalEmbedding/NewBatch05/ChecksKernelChain.olean",
+    "CriticalEmbedding/NewBatch05/ChecksKernelChain.lean"
+  ],
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "ab0a953c043d9bf491b15045b895c70d16f12fc113fb1facaedf7eaf6dd4243e",
+  "exit_code": 1,
+  "inputs_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksKernelChain.lean": "ab0a953c043d9bf491b15045b895c70d16f12fc113fb1facaedf7eaf6dd4243e",
+    "CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean": "3408be4d7e1ffe52e9e15429f7ea30e6a09a69c8e6848448b30393e30dbfa4eb",
+    "CriticalEmbedding/NewBatch05/KernelRiemannianStructure.olean": "34657c50f53d9938c9a96c6652fd5230006c067fe1c17e5497a41874321e1d20",
+    "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+    "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.olean": "8f40608b71d0a64a7aba0a54444a2cd2bc403df15adc6edfc0597ffa63a15a45",
+    "CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean": "4019a743de97b84554b2206b51c81389f7731b812953b881e530cc00af5b3bfa",
+    "CriticalEmbedding/NewBatch05/HeldPrefixAtlas.olean": "4965a1b9806b0fa87c8813a255a43eddc0451b4ad9d8154fa199ce69df30422a",
+    "CriticalEmbedding/NewBatch05/PullbackStableEquivalence.lean": "fe8714982b94c6da62270d6b95df017f501df96a2f90acc6bc19e6aa3f01a461",
+    "CriticalEmbedding/NewBatch05/PullbackStableEquivalence.olean": "b74cbacf659ff314ca57bfa3dc53e5ed8ea2fef2b53a55c783b47c3402f311ff",
+    "CriticalEmbedding/NewBatch05/FiniteLineCancellation.lean": "a37f38a9f541d14a3f0df3c8c93cf3986298b6ab560d1e797e6fb9c26c054100",
+    "CriticalEmbedding/NewBatch05/FiniteLineCancellation.olean": "f8c926d06cce48053026a0ac2e10f1907745c33a0efa910464b9e5ac7e2f049f",
+    "CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.lean": "bd40618bb70f131ee7836624ff9ea8dff2d4a1a2a37258e59536e6e0ec1813e3",
+    "CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.olean": "db76ad01ee41a3ea4a63825ce63da80ad28368d8a817205ccceb7af3f4a49c0a"
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "c4f95b0d7edc071974d7ac2003e73fedb8298b321bb85c6e8b79f878b932af77",
+  "axioms": {
+    "CriticalEmbedding.NewBatch05.compatibleSmoothMetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.compatibleSmoothMetric_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.euclideanKernel_inheritedRiemannian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.contMDiff_into_pullback_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.pullbackKernel_param_contMDiff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.pullbackKernelDiffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.pullbackKernelDiffeomorph_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.pullbackKernelDiffeomorph_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop_symm_apply_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixZeroDiffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixFullDiffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixZeroDiffeomorph_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixFullDiffeomorph_apply_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixSuccessorDiffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.continuous_pullback_stable_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.exists_finite_line_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixStableAxis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixStableSplitting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixStableAxis_read": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixStableSplitting_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixStableSplitting_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.heldPrefixStableSplitting_axis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.continuous_heldPrefixStableSplitting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksKernelChain.no_transition_preserves_each_base_point": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_queries_verified": false
+}

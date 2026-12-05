@@ -1,0 +1,26 @@
+CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean:35:25: error: Type mismatch
+  real_inner_comm u v
+has type
+  inner ℝ v u = inner ℝ u v
+but is expected to have type
+  ((innerSL ℝ) u) v = ((innerSL ℝ) v) u
+CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean:80:31: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (L x).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean:87:12: error(lean.unknownIdentifier): Unknown identifier `«AE».totalSpaceTopology`
+CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean:88:12: error(lean.unknownIdentifier): Unknown identifier `«AE».toFiberBundle`
+CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean:89:12: error(lean.unknownIdentifier): Unknown identifier `«AE».toVectorBundle`
+CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean:90:39: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.KernelRiemannianStructure.0.CriticalEmbedding.NewBatch05.termK` has not been implemented
+  K
+CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean:91:10: error(lean.unknownIdentifier): Unknown identifier `«AE».totalSpaceTopology`
+CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean:90:44: error: unsolved goals
+⊢ sorry
+'CriticalEmbedding.NewBatch05.compatibleSmoothMetric' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.compatibleSmoothMetric_inner' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.euclideanKernel_inheritedRiemannian' depends on axioms: [sorryAx]

@@ -1,0 +1,19 @@
+{
+  "source_sha256": "743faf5aef47664c28f1942867a112d5074b266db11f6d2e62e2150fe7c5ff5a",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.olean",
+        "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 1,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/pullback-kernel-01-producer.log",
+      "sha256": "769b86085363b9cceb8188e097d6ff62fee1648a57a86631a9852a6420737058"
+    }
+  ]
+}

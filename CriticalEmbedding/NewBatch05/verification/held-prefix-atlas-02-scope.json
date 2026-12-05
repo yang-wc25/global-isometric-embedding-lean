@@ -1,0 +1,7 @@
+{
+  "source": "CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean",
+  "source_sha256": "4019a743de97b84554b2206b51c81389f7731b812953b881e530cc00af5b3bfa",
+  "actual_exit_code": 0,
+  "all_11_standard_queries": true,
+  "log_sha256": "103c88ad0825581072dad6ce1d8ab842c7d71248e204a05e32baeef04abe7ff7"
+}

@@ -1,0 +1,23 @@
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop_symm_apply_coe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixZeroDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixFullDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixZeroDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixFullDiffeomorph_apply_coe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixSuccessorDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]

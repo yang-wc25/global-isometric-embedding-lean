@@ -34,9 +34,14 @@ UT4 精确连接到原一条稳定直线消去的中间步骤，独立检查公�
 - 7443047829: UT14 finite actual split-sequence cancellation by `Fin.induction`, consuming UT7/UT13 at each successor.
 - 7443140517: UT15 constructs every actual held-prefix stable splitting from the original restricted metric and the same Riesz lift; no stable split is an input.
 - 7443319215: UT16 constructs the full actual held/reference kernel comparison from the two original onto rows and arbitrary independent smooth metric, preserving the original kernel atlases.
+- 7443389187: third packet `83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5`; 60 full submitted UTF-8 contents and Git blobs read back exactly, with exactly the 60 owned paths changed.
+- 7443454413: UT17 compares the same actual row in the pulled-back Hom bundle with its original material Hom lift, for the genuinely fixed material reference slice.
+- 7443504279: UT18 adapts the published smoothing theorem to an arbitrary independent target metric and packages the same selected equivalence as an actual total-space diffeomorphism.
+- 7443624127: UT19 will compose the constructed continuous full-kernel comparison with the independent-metric smoothing adapter on the actual kernel total spaces.
+- 7443721940: UT20 compares the actual Euclidean kernel of the pulled material row with the pulled original Euclidean kernel, and proves canonical smooth pullback composition.
 
 These registrations remain support nodes for original Stress S04a. The
-actual initial held epimorphism, the complete finite iteration and the
+actual initial held epimorphism, the full manuscript specialization of the finite iteration and the
 global target theorem are not claimed proved by these partial packets.
 Only current receipts with successful exits justify each verification
 status in README.md and VERIFICATION.md.

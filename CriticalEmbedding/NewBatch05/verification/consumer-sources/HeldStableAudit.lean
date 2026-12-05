@@ -1,0 +1,17 @@
+import CriticalEmbedding.NewBatch05.HeldPrefixStableSplitting
+
+open CriticalEmbedding.NewBatch05
+#check @heldPrefixStableAxis
+#check @heldPrefixStableSplitting
+#check @heldPrefixStableAxis_read
+#check @heldPrefixStableSplitting_apply
+#check @heldPrefixStableSplitting_symm_apply
+#check @heldPrefixStableSplitting_axis
+#check @continuous_heldPrefixStableSplitting
+#print axioms heldPrefixStableAxis
+#print axioms heldPrefixStableSplitting
+#print axioms heldPrefixStableAxis_read
+#print axioms heldPrefixStableSplitting_apply
+#print axioms heldPrefixStableSplitting_symm_apply
+#print axioms heldPrefixStableSplitting_axis
+#print axioms continuous_heldPrefixStableSplitting

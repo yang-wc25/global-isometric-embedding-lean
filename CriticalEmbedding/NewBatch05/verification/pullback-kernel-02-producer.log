@@ -1,0 +1,20 @@
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:133:50: error: Type mismatch
+  (p y).snd
+has type
+  N (p y).proj
+but is expected to have type
+  V (f (p y).proj)
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:140:27: error: Application type mismatch: The argument
+  Iff.trans (and_congr_right fun x => Iff.symm h₃) (Iff.symm h₄)
+has type
+  ((ContMDiff J IB ∞ fun y => (k y).proj) ∧
+      ContMDiff J (IA.prod 𝓘(ℝ, S)) ∞ fun y => ⟨(Pullback.lift (⇑f) (k y)).proj, ↑(Pullback.lift (⇑f) (k y)).snd⟩) ↔
+    ContMDiff J (IB.prod 𝓘(ℝ, K₂)) ∞ k
+but is expected to have type
+  ((ContMDiff J IB ∞ fun y => (v y).proj) ∧ ContMDiff J (IA.prod 𝓘(ℝ, S)) ∞ fun y => Pullback.lift (⇑f) (v y)) ↔ ?m.1234
+in the application
+  Iff.trans h₂ (Iff.trans (and_congr_right fun x => Iff.symm h₃) (Iff.symm h₄))
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:166:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace K₀ N)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

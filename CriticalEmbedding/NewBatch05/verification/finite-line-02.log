@@ -1,0 +1,4 @@
+CriticalEmbedding/NewBatch05/FiniteLineCancellation.lean:63:76: error: unexpected token 'set_option'; expected 'lemma'
+'CriticalEmbedding.NewBatch05.exists_finite_line_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

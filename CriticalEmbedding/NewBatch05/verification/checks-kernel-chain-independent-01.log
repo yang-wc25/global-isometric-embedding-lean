@@ -1,0 +1,417 @@
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:20:3: error: unexpected token 'I'; expected '_' or identifier
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:33:20: error: Application type mismatch: The argument
+  I
+has type
+  Set ℝ
+but is expected to have type
+  ModelWithCorners ?m.26 ?m.28 ?m.31
+in the application
+  @ContMDiff ?m.26 ?m.27 ?m.28 ?m.29 ?m.30 ?m.31 ?m.32 I
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:33:23: error(lean.unknownIdentifier): Unknown identifier `«I».prod`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:34:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:33:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace B
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:36:47: error: Application type mismatch: The argument
+  I
+has type
+  Set ℝ
+but is expected to have type
+  ModelWithCorners ℝ ?m.89 ?m.90
+in the application
+  @Phase1.bundleKernelPrebundle ?m.89 ?m.90 ?m.91 F E₀ ?m.94 ?m.95 ?m.96 ?m.97 ?m.98 I
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:36:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace B
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:37:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace B
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:38:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace B
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:39:23: error(lean.unknownIdentifier): Unknown identifier `«I».prod`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:39:41: error(lean.unknownIdentifier): Unknown identifier `«I».prod`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:40:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:32:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (V x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:32:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (V x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:35:59: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (V x✝¹) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  V x✝¹
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:40:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (V x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:41:35: error(lean.invalidField): Invalid field notation: Type of
+  z
+is not known; cannot resolve field `proj`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AffineMap.proj`
+  • `ContinuousLinearMap.proj`
+  • `DirectedOn.proj`
+  • `EuclideanSpace.proj`
+  • `FiberBundleCore.proj`
+  • `LinearMap.proj`
+  • `PiLp.proj`
+  • `QuadraticMap.proj`
+  • `VectorBundleCore.proj`
+  • `Asymptotics.IsBigOTVS.proj`
+  • `Asymptotics.IsLittleOTVS.proj`
+  • `TotalSpace.proj`
+  • `Lean.Expr.proj`
+  • `Lean.HeadIndex.proj`
+  • `Tuple.graph.proj`
+  • `Lean.IR.Expr.proj`
+  • `Lean.Meta.Config.proj`
+  • `Lean.Meta.PProdN.proj`
+  • `Lean.Parser.Term.proj`
+  • `Lean.Compiler.LCNF.LetValue.proj`
+  • `Lean.Meta.DSimp.Config.proj`
+  • `Lean.Meta.DiscrTree.Key.proj`
+  • `Lean.Meta.LazyDiscrTree.Key.proj`
+  • `Lean.Meta.RefinedDiscrTree.Key.proj`
+  • `Lean.Meta.Simp.Config.proj`
+  • `Lean.Parser.Sym.DSimp.proj`
+  • `Lean.Compiler.LCNF.UnreachableBranches.Value.proj`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:41:53: error(lean.invalidField): Invalid field notation: Type of
+  z
+is not known; cannot resolve field `proj`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AffineMap.proj`
+  • `ContinuousLinearMap.proj`
+  • `DirectedOn.proj`
+  • `EuclideanSpace.proj`
+  • `FiberBundleCore.proj`
+  • `LinearMap.proj`
+  • `PiLp.proj`
+  • `QuadraticMap.proj`
+  • `VectorBundleCore.proj`
+  • `Asymptotics.IsBigOTVS.proj`
+  • `Asymptotics.IsLittleOTVS.proj`
+  • `TotalSpace.proj`
+  • `Lean.Expr.proj`
+  • `Lean.HeadIndex.proj`
+  • `Tuple.graph.proj`
+  • `Lean.IR.Expr.proj`
+  • `Lean.Meta.Config.proj`
+  • `Lean.Meta.PProdN.proj`
+  • `Lean.Parser.Term.proj`
+  • `Lean.Compiler.LCNF.LetValue.proj`
+  • `Lean.Meta.DSimp.Config.proj`
+  • `Lean.Meta.DiscrTree.Key.proj`
+  • `Lean.Meta.LazyDiscrTree.Key.proj`
+  • `Lean.Meta.RefinedDiscrTree.Key.proj`
+  • `Lean.Meta.Simp.Config.proj`
+  • `Lean.Parser.Sym.DSimp.proj`
+  • `Lean.Compiler.LCNF.UnreachableBranches.Value.proj`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:41:43: error(lean.invalidField): Invalid field notation: Type of
+  z
+is not known; cannot resolve field `snd`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AEMeasurable.snd`
+  • `AddActionHom.snd`
+  • `AddHom.snd`
+  • `AddMonoidHom.snd`
+  • `AffineMap.snd`
+  • `AlgHom.snd`
+  • `Bifunctor.snd`
+  • `ContDiff.snd`
+  • `ContDiffAt.snd`
+  • `ContDiffOn.snd`
+  • `ContDiffWithinAt.snd`
+  • `ContMDiff.snd`
+  • `ContMDiffAt.snd`
+  • `ContMDiffMap.snd`
+  • `ContMDiffWithinAt.snd`
+  • `Continuous.snd`
+  • `ContinuousAddMonoidHom.snd`
+  • `ContinuousAlgHom.snd`
+  • `ContinuousAt.snd`
+  • `ContinuousLinearMap.snd`
+  • `ContinuousMap.snd`
+  • `ContinuousMonoidHom.snd`
+  • `ContinuousOn.snd`
+  • `ContinuousWithinAt.snd`
+  • `Differentiable.snd`
+  • `DifferentiableAt.snd`
+  • `DifferentiableOn.snd`
+  • `DifferentiableWithinAt.snd`
+  • `DirectedOn.snd`
+  • `Exists.snd`
+  • `HasFDerivAt.snd`
+  • `HasFDerivAtFilter.snd`
+  • `HasFDerivWithinAt.snd`
+  • `HasStrictFDerivAt.snd`
+  • `IsBot.snd`
+  • `IsBoundedLinearMap.snd`
+  • `IsMax.snd`
+  • `IsMin.snd`
+  • `IsOfFinAddOrder.snd`
+  • `IsOfFinOrder.snd`
+  • `IsTop.snd`
+  • `LatticeHom.snd`
+  • `LinearMap.snd`
+  • `LinearPMap.snd`
+  • `MDifferentiable.snd`
+  • `MDifferentiableAt.snd`
+  • `MDifferentiableWithinAt.snd`
+  • `MProd.snd`
+  • `Measurable.snd`
+  • `MonoidHom.snd`
+  • `MulActionHom.snd`
+  • `MulHom.snd`
+  • `NonUnitalAlgHom.snd`
+  • `NonUnitalRingHom.snd`
+  • `NonUnitalStarAlgHom.snd`
+  • `OrderHom.snd`
+  • `PProd.snd`
+  • `PSigma.snd`
+  • `Prod.snd`
+  • `RingHom.snd`
+  • `ScottContinuous.snd`
+  • `ScottContinuousOn.snd`
+  • `Sigma.snd`
+  • `Specializes.snd`
+  • `StarAlgHom.snd`
+  • `Submodule.snd`
+  • `WCovBy.snd`
+  • `WithLp.snd`
+  • `fderiv.snd`
+  • `fderivWithin.snd`
+  • `Asymptotics.IsBigOTVS.snd`
+  • `Asymptotics.IsLittleOTVS.snd`
+  • `TotalSpace.snd`
+  • `Convexity.IsAffineMap.snd`
+  • `Filter.Tendsto.snd`
+  • `Finset.Nonempty.snd`
+  • `Function.HasFiniteMulSupport.snd`
+  • `Function.HasFiniteSupport.snd`
+  • `Function.Pullback.snd`
+  • `MeasureTheory.AEStronglyMeasurable.snd`
+  • `MeasureTheory.Integrable.snd`
+  • `MeasureTheory.Measure.snd`
+  • `MeasureTheory.QuasiMeasurePreserving.snd`
+  • `MeasureTheory.StronglyMeasurable.snd`
+  • `Set.Nonempty.snd`
+  • `Lean.Order.PProd.snd`
+  • `Lean.Order.PProd.chain.snd`
+  • `Std.Iterators.Types.Append.snd`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:57:18: error: Application type mismatch: The argument
+  I
+has type
+  Set ℝ
+but is expected to have type
+  ModelWithCorners ?m.24 ?m.26 ?m.29
+in the application
+  @ContMDiff ?m.24 ?m.25 ?m.26 ?m.27 ?m.28 ?m.29 ?m.30 I
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:57:21: error(lean.unknownIdentifier): Unknown identifier `«I».prod`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:58:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:57:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace B
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:59:71: error: Application type mismatch: The argument
+  I
+has type
+  Set ℝ
+but is expected to have type
+  ModelWithCorners ℝ ?m.68 ?m.71
+in the application
+  ContMDiffRiemannianMetric I
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:59:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:56:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (V x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:56:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (V x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:59:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace B
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:57:18: error: Application type mismatch: The argument
+  I
+has type
+  Set ℝ
+but is expected to have type
+  ModelWithCorners ?m.24 ?m.26 ?m.29
+in the application
+  @ContMDiff ?m.24 ?m.25 ?m.26 ?m.27 ?m.28 ?m.29 ?m.30 I
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:57:21: error(lean.unknownIdentifier): Unknown identifier `«I».prod`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:58:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:57:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace B
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:59:71: error: Application type mismatch: The argument
+  I
+has type
+  Set ℝ
+but is expected to have type
+  ModelWithCorners ℝ ?m.68 ?m.71
+in the application
+  ContMDiffRiemannianMetric I
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:59:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:56:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (V ?m.87)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:56:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (V ?m.87)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:56:36: error: Application type mismatch: The argument
+  x
+has type
+  B
+but is expected to have type
+  ?m.80
+in the application
+  V x
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:57:18: error: Application type mismatch: The argument
+  I
+has type
+  Set ℝ
+but is expected to have type
+  ModelWithCorners ?m.24 ?m.26 ?m.29
+in the application
+  @ContMDiff ?m.24 ?m.25 ?m.26 ?m.27 ?m.28 ?m.29 ?m.30 I
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:57:21: error(lean.unknownIdentifier): Unknown identifier `«I».prod`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:58:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:57:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace B
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:59:71: error: Application type mismatch: The argument
+  I
+has type
+  Set ℝ
+but is expected to have type
+  ModelWithCorners ℝ ?m.68 ?m.71
+in the application
+  ContMDiffRiemannianMetric I
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:59:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:56:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (V ?m.87)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:56:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (V ?m.87)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:56:36: error: Application type mismatch: The argument
+  x
+has type
+  B
+but is expected to have type
+  ?m.80
+in the application
+  V x
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:113:80: error(lean.unknownIdentifier): Unknown identifier `G`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:113:9: error: Tactic `rcases` failed: `x✝ : ?m.267` is not an inductive datatype
+'CriticalEmbedding.NewBatch05.compatibleSmoothMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.compatibleSmoothMetric_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.euclideanKernel_inheritedRiemannian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_into_pullback_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.pullbackKernel_param_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.pullbackKernelDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.pullbackKernelDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.pullbackKernelDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop_symm_apply_coe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixZeroDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixFullDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixZeroDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixFullDiffeomorph_apply_coe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixSuccessorDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.continuous_pullback_stable_equivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_finite_line_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableSplitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableAxis_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableSplitting_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableSplitting_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableSplitting_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.continuous_heldPrefixStableSplitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:151:14: error(lean.unknownIdentifier): Unknown constant `empty_table_native_kernel_is_ambient`
+CriticalEmbedding/NewBatch05/ChecksKernelChain.lean:152:14: error(lean.unknownIdentifier): Unknown constant `adjacent_splits_original_readings`
+'CriticalEmbedding.NewBatch05.ChecksKernelChain.no_transition_preserves_each_base_point' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

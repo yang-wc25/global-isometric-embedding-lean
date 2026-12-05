@@ -1,0 +1,5 @@
+'CriticalEmbedding.NewBatch05.compatibleSmoothMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.compatibleSmoothMetric_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.euclideanKernel_inheritedRiemannian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

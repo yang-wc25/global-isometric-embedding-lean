@@ -1,0 +1,88 @@
+CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean:134:55: error: Application type mismatch: The argument
+  hker x
+has type
+  (↑(L x)).ker = ⊤
+of sort `Prop` but is expected to have type
+  Submodule (?m.428 x) ↥(↑(L x)).ker
+of sort `Type u_6` in the application
+  LinearIsometryEquiv.ofTop ↥(↑(L x)).ker ⋯
+CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean:150:48: error: Application type mismatch: The argument
+  hker
+has type
+  ∀ (x : B), (↑(L x)).ker = ⊤
+of sort `Prop` but is expected to have type
+  TotalSpace K fun x => ↥(↑(L x)).ker
+of sort `Type (max u_3 u_6)` in the application
+  (kernelTotalDiffeomorphOfTop S W V T L hL ho) hker
+CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean:157:54: error: Application type mismatch: The argument
+  hker
+has type
+  ∀ (x : B), (↑(L x)).ker = ⊤
+of sort `Prop` but is expected to have type
+  TotalSpace K fun x => ↥(↑(L x)).ker
+of sort `Type (max u_3 u_6)` in the application
+  (kernelTotalDiffeomorphOfTop S W V T L hL ho) hker
+CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean:156:51: error: Application type mismatch: The argument
+  hker
+has type
+  ∀ (x : B), (↑(L x)).ker = ⊤
+of sort `Prop` but is expected to have type
+  TotalSpace K fun x => ↥(↑(L x)).ker
+of sort `Type (max u_3 u_6)` in the application
+  (kernelTotalDiffeomorphOfTop S W V T L hL ho) hker
+CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean:197:4: error: Application type mismatch: The argument
+  fun x => heldPrefixRow_zero_ker (H x)
+has type
+  ∀ (x : B), (↑(heldPrefixRow (H x) ⋯)).ker = ⊤
+of sort `Prop` but is expected to have type
+  TotalSpace K₀ fun x => ↥(↑(heldPrefixRow (H x) ⋯)).ker
+of sort `Type (max u_3 u_5)` in the application
+  (kernelTotalDiffeomorphOfTop F E₀ V (Trivial B E₀) (fun x => heldPrefixRow (H x) ⋯) ⋯ ⋯) ⋯
+CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean:211:0: error: Not a definitional equality: the left-hand side
+  (heldPrefixZeroDiffeomorph H hH ho) z
+is not definitionally equal to the right-hand side
+  ⟨z.proj, ↑z.snd⟩
+CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean:215:88: error: Type mismatch
+  rfl
+has type
+  ?m.341 = ?m.341
+but is expected to have type
+  (heldPrefixZeroDiffeomorph H hH ho) z = ⟨z.proj, ↑z.snd⟩
+CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean:312:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace
+    (TotalSpace (Phase1.KernelAtlasModel F JP) fun x =>
+      ↥(↑(Phase1.NestedRows.joint (fun x => heldPrefixRow (H x) ⋯) (fun x => heldNextRow (H x) hj) x)).ker)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfEq_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.kernelTotalDiffeomorphOfTop_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean:323:14: error(lean.unknownIdentifier): Unknown constant `kernelTotalDiffeomorphOfTop_symm_apply_coe`
+'CriticalEmbedding.NewBatch05.heldPrefixZeroDiffeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixFullDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixZeroDiffeomorph_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixFullDiffeomorph_apply_coe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixSuccessorDiffeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

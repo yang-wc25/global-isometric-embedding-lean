@@ -1,0 +1,12 @@
+{
+  "source": "CriticalEmbedding/NewBatch05/FiniteLineCancellation.lean",
+  "source_sha256": "a37f38a9f541d14a3f0df3c8c93cf3986298b6ab560d1e797e6fb9c26c054100",
+  "all_before_after_current_equal": true,
+  "exit_code": 0,
+  "log_sha256": "975b7720900114957a939bd780bfcaa4b7b555c669546b6ce3ebb20e2f574207",
+  "earlier_failed_attempts": [
+    "finite-line-01",
+    "finite-line-02"
+  ],
+  "failed_recovery_axioms_are_not_success_evidence": true
+}

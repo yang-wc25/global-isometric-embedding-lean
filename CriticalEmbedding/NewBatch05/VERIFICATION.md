@@ -209,3 +209,81 @@ No success is inferred from a failed run's error-recovery axiom output.
 UT10--UT16 are subsequent registered leaves
 and are not part of this fixed third-packet scope. The same first two
 packet sources and audits remain frozen.
+
+## Third-packet immutable readback
+
+Commit `83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5` was published with
+parent/expected SHA `99ded0ab9d605ecec736ac23e5939aa28d580608` and
+`force=false`. `packet3-readback.json` records all 60 complete contents
+and Git blobs matching the immutable commit. The created tree's exact
+60-path change set was checked before the ref update, with no deletion
+or path outside this window; the commit's parent and tree were also
+read back. Its post-readback five-target build actually exited 0 under
+the shared lock: 3,247 jobs in 2.234915 seconds. The raw log SHA256 is
+`b8a5829340184635f6eb7f75dcf30f3417776bc4702c3c26c1f62986e6aa03d3`.
+`packet3-post-readback-lake-scope.json` checks all 23 source hashes
+against the immutable packet, before/after snapshots and current files.
+The result is the actual follow-up Lake build with valid cached artifacts,
+not a claimed forced source rebuild.
+
+## Fourth packet: actual metric, atlas and finite-chain producers
+
+The six new production modules each have successful warning-as-error
+source checks. The agent-produced modules also have their separate
+full-signature native import checks, archived unchanged.
+
+| Production source | Successful strict receipt | Public declarations |
+| --- | --- | ---: |
+| `KernelRiemannianStructure.lean` | `kernel-structure-02.json` | 3 |
+| `PullbackKernelAtlas.lean` | `PullbackKernelAtlas-receipt-03.json` | 5 |
+| `HeldPrefixAtlas.lean` | `held-prefix-atlas-02.json` | 11 |
+| `PullbackStableEquivalence.lean` | `stable-pullback-01.json` | 1 |
+| `FiniteLineCancellation.lean` | `finite-line-03.json` | 1 |
+| `HeldPrefixStableSplitting.lean` | `HeldPrefixStableSplitting-receipt-01.json` | 7 |
+
+The independent reader `ChecksKernelChain.lean` actually exited 0 on
+attempt 03 with `-j1 -DwarningAsError=true`. It queried all 28 producer
+declarations and three substantive external consumers. Every one of the
+31 closures is exactly `propext`, `Classical.choice`, `Quot.sound`.
+All six imported source hashes, six actual imported object hashes and
+the consumer source remained unchanged.
+
+- Consumer source SHA256:
+  `60f565e67de64553eae68f76fc5d71de3334ed760865b5896b02e4f937eb630f`.
+- Independent raw output SHA256:
+  `cff3a0b78f2ae693a5cb51bc66a62ef2a0fed0e685b1c5637d785da287cebabf`.
+- Independent object SHA256:
+  `3d740527c6c3846023eeff5dbf9e234678283b09e6ba5a9a006fb7c74417e0ab`.
+- Frozen mathematical audit SHA256:
+  `2cabe6cb3bc326d77fb5ec294d513b3d6590957a4872b732e9a140482f9653d5`.
+
+The consumers check the actual ambient diffeomorphism of a zero-row
+kernel, the triangular two-row readings of successive Riesz splits
+including the original cross term, and the zero-transition finite
+comparison without a rank inequality. The last still has its explicit
+initial equivalence and actual continuity premises.
+
+Independent attempts 01 and 02 remain archived with their actual failed
+exits. They exposed a local interval-notation collision, preservation of
+the base-model variable in the zero-transition consumer, and four
+`letI`-style errors inside proofs. The producer attempts are likewise
+retained. In particular `finite-line-02` had standard axiom output but
+still failed the file-level documentation parser check; only attempt 03
+is successful. No failed-run axiom output contributes to this count.
+
+The exact six-target integration command is recorded as `packet4-lake-01`:
+
+```sh
+lake build CriticalEmbedding.NewBatch05.AllKernelChain CriticalEmbedding.NewBatch05.ChecksKernelChain CriticalEmbedding.NewBatch05.ChecksCancellation CriticalEmbedding.NewBatch05.ChecksNext CriticalEmbedding.NewBatch05.Checks CriticalEmbedding
+```
+
+This command actually exited 0: 3,269 jobs in 201.432854 seconds. Its
+complete raw log SHA256 is
+`5b73253e3421ceefa3917b2ea2db6d3c14125055e04ace90f01e182f740c32f0`.
+All 31 source hashes in the four packet scopes agree before and after
+the build and with the current files. Upstream module import warnings
+are retained; the separate producer and independent strict checks
+provide the warning-as-error evidence for these declarations.
+This packet excludes UT16--UT20 implementations and their later
+audits. The independent count across the four fixed scopes is 127, not
+a proof of the global target theorem or its incoming geometric data.

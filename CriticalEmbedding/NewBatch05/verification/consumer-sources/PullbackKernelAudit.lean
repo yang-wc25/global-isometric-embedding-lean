@@ -1,0 +1,13 @@
+import CriticalEmbedding.NewBatch05.PullbackKernelAtlas
+
+open CriticalEmbedding.NewBatch05
+#check @contMDiff_into_pullback_iff
+#check @pullbackKernel_param_contMDiff_iff
+#check @pullbackKernelDiffeomorph
+#check @pullbackKernelDiffeomorph_apply
+#check @pullbackKernelDiffeomorph_symm_apply
+#print axioms contMDiff_into_pullback_iff
+#print axioms pullbackKernel_param_contMDiff_iff
+#print axioms pullbackKernelDiffeomorph
+#print axioms pullbackKernelDiffeomorph_apply
+#print axioms pullbackKernelDiffeomorph_symm_apply

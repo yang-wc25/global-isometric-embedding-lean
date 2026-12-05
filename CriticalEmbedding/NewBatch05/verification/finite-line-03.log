@@ -1,0 +1,3 @@
+'CriticalEmbedding.NewBatch05.exists_finite_line_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,140 @@
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:121:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace K₀ N)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:119:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle S (⇑f *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:120:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle S (⇑f *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:126:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle S (⇑f *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:123:71: error: unsolved goals
+EA : Type u_1
+HA : Type u_2
+A : Type u_3
+EB : Type u_4
+HB : Type u_5
+B : Type u_6
+inst✝³² : NormedAddCommGroup EA
+inst✝³¹ : NormedSpace ℝ EA
+inst✝³⁰ : TopologicalSpace HA
+inst✝²⁹ : TopologicalSpace A
+inst✝²⁸ : ChartedSpace HA A
+IA : ModelWithCorners ℝ EA HA
+inst✝²⁷ : NormedAddCommGroup EB
+inst✝²⁶ : NormedSpace ℝ EB
+inst✝²⁵ : TopologicalSpace HB
+inst✝²⁴ : TopologicalSpace B
+inst✝²³ : ChartedSpace HB B
+IB : ModelWithCorners ℝ EB HB
+S : Type u_7
+W : Type u_8
+inst✝²² : NormedAddCommGroup S
+inst✝²¹ : InnerProductSpace ℝ S
+inst✝²⁰ : FiniteDimensional ℝ S
+inst✝¹⁹ : NormedAddCommGroup W
+inst✝¹⁸ : InnerProductSpace ℝ W
+inst✝¹⁷ : FiniteDimensional ℝ W
+V : A → Type u_9
+T : A → Type u_10
+inst✝¹⁶ : (a : A) → NormedAddCommGroup (V a)
+inst✝¹⁵ : (a : A) → NormedSpace ℝ (V a)
+inst✝¹⁴ : (a : A) → NormedAddCommGroup (T a)
+inst✝¹³ : (a : A) → NormedSpace ℝ (T a)
+inst✝¹² : TopologicalSpace (TotalSpace S V)
+inst✝¹¹ : FiberBundle S V
+inst✝¹⁰ : VectorBundle ℝ S V
+inst✝⁹ : TopologicalSpace (TotalSpace W T)
+inst✝⁸ : FiberBundle W T
+inst✝⁷ : VectorBundle ℝ W T
+inst✝⁶ : ContMDiffVectorBundle ∞ S V IA
+inst✝⁵ : ContMDiffVectorBundle ∞ W T IA
+L : (a : A) → V a →L[ℝ] T a
+hL : ContMDiff IA (IA.prod 𝓘(ℝ, S →L[ℝ] W)) ∞ (T% L)
+hs : ∀ (a : A), Function.Surjective ⇑(L a)
+f : C^∞⟮IB, B; IA, A⟯
+EY : Type u_11
+HY : Type u_12
+Y : Type u_13
+inst✝⁴ : NormedAddCommGroup EY
+inst✝³ : NormedSpace ℝ EY
+inst✝² : TopologicalSpace HY
+inst✝¹ : TopologicalSpace Y
+inst✝ : ChartedSpace HY Y
+J : ModelWithCorners ℝ EY HY
+p : Y → TotalSpace K₀ N
+x✝¹ : TopologicalSpace (TotalSpace K₂ fun x => ↥(↑(L x)).ker) := 𝒜.totalSpaceTopology
+x✝ : FiberBundle K₂ fun x => ↥(↑(L x)).ker := 𝒜.toFiberBundle
+⊢ sorry ↔ ContMDiff J (IB.prod 𝓘(ℝ, K₂)) ∞ fun y => ⟨(p y).proj, (p y).snd⟩
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:144:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace K₀ N)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:142:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle S (⇑f *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:143:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle S (⇑f *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:148:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle S (⇑f *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:145:48: error: unsolved goals
+EA : Type u_1
+HA : Type u_2
+A : Type u_3
+EB : Type u_4
+HB : Type u_5
+B : Type u_6
+inst✝²⁷ : NormedAddCommGroup EA
+inst✝²⁶ : NormedSpace ℝ EA
+inst✝²⁵ : TopologicalSpace HA
+inst✝²⁴ : TopologicalSpace A
+inst✝²³ : ChartedSpace HA A
+IA : ModelWithCorners ℝ EA HA
+inst✝²² : NormedAddCommGroup EB
+inst✝²¹ : NormedSpace ℝ EB
+inst✝²⁰ : TopologicalSpace HB
+inst✝¹⁹ : TopologicalSpace B
+inst✝¹⁸ : ChartedSpace HB B
+IB : ModelWithCorners ℝ EB HB
+S : Type u_7
+W : Type u_8
+inst✝¹⁷ : NormedAddCommGroup S
+inst✝¹⁶ : InnerProductSpace ℝ S
+inst✝¹⁵ : FiniteDimensional ℝ S
+inst✝¹⁴ : NormedAddCommGroup W
+inst✝¹³ : InnerProductSpace ℝ W
+inst✝¹² : FiniteDimensional ℝ W
+V : A → Type u_9
+T : A → Type u_10
+inst✝¹¹ : (a : A) → NormedAddCommGroup (V a)
+inst✝¹⁰ : (a : A) → NormedSpace ℝ (V a)
+inst✝⁹ : (a : A) → NormedAddCommGroup (T a)
+inst✝⁸ : (a : A) → NormedSpace ℝ (T a)
+inst✝⁷ : TopologicalSpace (TotalSpace S V)
+inst✝⁶ : FiberBundle S V
+inst✝⁵ : VectorBundle ℝ S V
+inst✝⁴ : TopologicalSpace (TotalSpace W T)
+inst✝³ : FiberBundle W T
+inst✝² : VectorBundle ℝ W T
+inst✝¹ : ContMDiffVectorBundle ∞ S V IA
+inst✝ : ContMDiffVectorBundle ∞ W T IA
+L : (a : A) → V a →L[ℝ] T a
+hL : ContMDiff IA (IA.prod 𝓘(ℝ, S →L[ℝ] W)) ∞ (T% L)
+hs : ∀ (a : A), Function.Surjective ⇑(L a)
+f : C^∞⟮IB, B; IA, A⟯
+x✝¹ : TopologicalSpace (TotalSpace K₂ fun x => ↥(↑(L x)).ker) := 𝒜.totalSpaceTopology
+x✝ : FiberBundle K₂ fun x => ↥(↑(L x)).ker := 𝒜.toFiberBundle
+⊢ sorry
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:156:8: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean:160:8: error: declaration uses `sorry`

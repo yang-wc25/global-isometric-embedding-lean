@@ -1,0 +1,133 @@
+@heldPrefixStableAxis : {G : Type u_1} →
+  {HB : Type u_2} →
+    {B : Type u_3} →
+      {F : Type u_4} →
+        [inst : NormedAddCommGroup G] →
+          [inst_1 : NormedSpace ℝ G] →
+            [inst_2 : TopologicalSpace HB] →
+              {I : ModelWithCorners ℝ G HB} →
+                [inst_3 : TopologicalSpace B] →
+                  [inst_4 : ChartedSpace HB B] →
+                    [inst_5 : NormedAddCommGroup F] →
+                      [inst_6 : InnerProductSpace ℝ F] →
+                        [FiniteDimensional ℝ F] →
+                          {V : B → Type u_5} →
+                            [inst_8 : (x : B) → NormedAddCommGroup (V x)] →
+                              [inst_9 : (x : B) → NormedSpace ℝ (V x)] →
+                                [inst_10 : TopologicalSpace (Bundle.TotalSpace F V)] →
+                                  [inst_11 : FiberBundle F V] →
+                                    [inst_12 : VectorBundle ℝ F V] →
+                                      [ContMDiffVectorBundle (↑⊤) F V I] →
+                                        {q j : ℕ} →
+                                          (H : (x : B) → V x →L[ℝ] EuclideanSpace ℝ (Fin q)) →
+                                            (ContMDiff I
+                                                (I.prod (modelWithCornersSelf ℝ (F →L[ℝ] EuclideanSpace ℝ (Fin q)))) ↑⊤
+                                                fun x => ⟨x, H x⟩) →
+                                              (∀ (x : B), Function.Surjective ⇑(H x)) →
+                                                Bundle.ContMDiffRiemannianMetric I (↑⊤) F V →
+                                                  (hj : j < q) →
+                                                    (x : B) →
+                                                      CriticalEmbedding.Phase1.NestedRows.kernelFiber
+                                                        (fun x => heldPrefixRow (H x) ⋯) x
+@heldPrefixStableSplitting : {G : Type u_1} →
+  {HB : Type u_2} →
+    {B : Type u_3} →
+      {F : Type u_4} →
+        [inst : NormedAddCommGroup G] →
+          [inst_1 : NormedSpace ℝ G] →
+            [inst_2 : TopologicalSpace HB] →
+              {I : ModelWithCorners ℝ G HB} →
+                [inst_3 : TopologicalSpace B] →
+                  [inst_4 : ChartedSpace HB B] →
+                    [inst_5 : NormedAddCommGroup F] →
+                      [inst_6 : InnerProductSpace ℝ F] →
+                        [FiniteDimensional ℝ F] →
+                          {V : B → Type u_5} →
+                            [inst_8 : (x : B) → NormedAddCommGroup (V x)] →
+                              [inst_9 : (x : B) → NormedSpace ℝ (V x)] →
+                                [inst_10 : TopologicalSpace (Bundle.TotalSpace F V)] →
+                                  [inst_11 : FiberBundle F V] →
+                                    [inst_12 : VectorBundle ℝ F V] →
+                                      [ContMDiffVectorBundle (↑⊤) F V I] →
+                                        {q j : ℕ} →
+                                          (H : (x : B) → V x →L[ℝ] EuclideanSpace ℝ (Fin q)) →
+                                            (ContMDiff I
+                                                (I.prod (modelWithCornersSelf ℝ (F →L[ℝ] EuclideanSpace ℝ (Fin q)))) ↑⊤
+                                                fun x => ⟨x, H x⟩) →
+                                              (∀ (x : B), Function.Surjective ⇑(H x)) →
+                                                Bundle.ContMDiffRiemannianMetric I (↑⊤) F V →
+                                                  (hj : j < q) →
+                                                    (x : B) →
+                                                      (CriticalEmbedding.Phase1.NestedRows.kernelFiber
+                                                            (fun x => heldPrefixRow (H x) ⋯) x ×
+                                                          ℝ) ≃L[ℝ]
+                                                        CriticalEmbedding.Phase1.NestedRows.kernelFiber
+                                                          (fun x => heldPrefixRow (H x) ⋯) x
+@heldPrefixStableAxis_read : ∀ {G : Type u_1} {HB : Type u_2} {B : Type u_3} {F : Type u_4}
+  [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G] [inst_2 : TopologicalSpace HB] {I : ModelWithCorners ℝ G HB}
+  [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B] [inst_5 : NormedAddCommGroup F]
+  [inst_6 : InnerProductSpace ℝ F] [inst_7 : FiniteDimensional ℝ F] {V : B → Type u_5}
+  [inst_8 : (x : B) → NormedAddCommGroup (V x)] [inst_9 : (x : B) → NormedSpace ℝ (V x)]
+  [inst_10 : TopologicalSpace (Bundle.TotalSpace F V)] [inst_11 : FiberBundle F V] [inst_12 : VectorBundle ℝ F V]
+  [inst_13 : ContMDiffVectorBundle (↑⊤) F V I] {q j : ℕ} (H : (x : B) → V x →L[ℝ] EuclideanSpace ℝ (Fin q))
+  (hH : ContMDiff I (I.prod (modelWithCornersSelf ℝ (F →L[ℝ] EuclideanSpace ℝ (Fin q)))) ↑⊤ fun x => ⟨x, H x⟩)
+  (ho : ∀ (x : B), Function.Surjective ⇑(H x)) (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) F V) (hj : j < q) (x : B),
+  (heldNextRow (H x) hj) ↑(heldPrefixStableAxis H hH ho g hj x) = 1
+@heldPrefixStableSplitting_apply : ∀ {G : Type u_1} {HB : Type u_2} {B : Type u_3} {F : Type u_4}
+  [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G] [inst_2 : TopologicalSpace HB] {I : ModelWithCorners ℝ G HB}
+  [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B] [inst_5 : NormedAddCommGroup F]
+  [inst_6 : InnerProductSpace ℝ F] [inst_7 : FiniteDimensional ℝ F] {V : B → Type u_5}
+  [inst_8 : (x : B) → NormedAddCommGroup (V x)] [inst_9 : (x : B) → NormedSpace ℝ (V x)]
+  [inst_10 : TopologicalSpace (Bundle.TotalSpace F V)] [inst_11 : FiberBundle F V] [inst_12 : VectorBundle ℝ F V]
+  [inst_13 : ContMDiffVectorBundle (↑⊤) F V I] {q j : ℕ} (H : (x : B) → V x →L[ℝ] EuclideanSpace ℝ (Fin q))
+  (hH : ContMDiff I (I.prod (modelWithCornersSelf ℝ (F →L[ℝ] EuclideanSpace ℝ (Fin q)))) ↑⊤ fun x => ⟨x, H x⟩)
+  (ho : ∀ (x : B), Function.Surjective ⇑(H x)) (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) F V) (hj : j < q) (x : B)
+  (w : CriticalEmbedding.Phase1.NestedRows.kernelFiber (fun x => heldPrefixRow (H x) ⋯) x) (t : ℝ),
+  ↑((heldPrefixStableSplitting H hH ho g hj x) (w, t)) = ↑w + t • ↑(heldPrefixStableAxis H hH ho g hj x)
+@heldPrefixStableSplitting_symm_apply : ∀ {G : Type u_1} {HB : Type u_2} {B : Type u_3} {F : Type u_4}
+  [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G] [inst_2 : TopologicalSpace HB] {I : ModelWithCorners ℝ G HB}
+  [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B] [inst_5 : NormedAddCommGroup F]
+  [inst_6 : InnerProductSpace ℝ F] [inst_7 : FiniteDimensional ℝ F] {V : B → Type u_5}
+  [inst_8 : (x : B) → NormedAddCommGroup (V x)] [inst_9 : (x : B) → NormedSpace ℝ (V x)]
+  [inst_10 : TopologicalSpace (Bundle.TotalSpace F V)] [inst_11 : FiberBundle F V] [inst_12 : VectorBundle ℝ F V]
+  [inst_13 : ContMDiffVectorBundle (↑⊤) F V I] {q j : ℕ} (H : (x : B) → V x →L[ℝ] EuclideanSpace ℝ (Fin q))
+  (hH : ContMDiff I (I.prod (modelWithCornersSelf ℝ (F →L[ℝ] EuclideanSpace ℝ (Fin q)))) ↑⊤ fun x => ⟨x, H x⟩)
+  (ho : ∀ (x : B), Function.Surjective ⇑(H x)) (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) F V) (hj : j < q) (x : B)
+  (v : CriticalEmbedding.Phase1.NestedRows.kernelFiber (fun x => heldPrefixRow (H x) ⋯) x),
+  ↑((heldPrefixStableSplitting H hH ho g hj x).symm v).1 =
+      ↑v - (heldNextRow (H x) hj) ↑v • ↑(heldPrefixStableAxis H hH ho g hj x) ∧
+    ((heldPrefixStableSplitting H hH ho g hj x).symm v).2 = (heldNextRow (H x) hj) ↑v
+@heldPrefixStableSplitting_axis : ∀ {G : Type u_1} {HB : Type u_2} {B : Type u_3} {F : Type u_4}
+  [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G] [inst_2 : TopologicalSpace HB] {I : ModelWithCorners ℝ G HB}
+  [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B] [inst_5 : NormedAddCommGroup F]
+  [inst_6 : InnerProductSpace ℝ F] [inst_7 : FiniteDimensional ℝ F] {V : B → Type u_5}
+  [inst_8 : (x : B) → NormedAddCommGroup (V x)] [inst_9 : (x : B) → NormedSpace ℝ (V x)]
+  [inst_10 : TopologicalSpace (Bundle.TotalSpace F V)] [inst_11 : FiberBundle F V] [inst_12 : VectorBundle ℝ F V]
+  [inst_13 : ContMDiffVectorBundle (↑⊤) F V I] {q j : ℕ} (H : (x : B) → V x →L[ℝ] EuclideanSpace ℝ (Fin q))
+  (hH : ContMDiff I (I.prod (modelWithCornersSelf ℝ (F →L[ℝ] EuclideanSpace ℝ (Fin q)))) ↑⊤ fun x => ⟨x, H x⟩)
+  (ho : ∀ (x : B), Function.Surjective ⇑(H x)) (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) F V) (hj : j < q) (x : B),
+  (heldPrefixStableSplitting H hH ho g hj x) (0, 1) = heldPrefixStableAxis H hH ho g hj x
+@continuous_heldPrefixStableSplitting : ∀ {G : Type u_1} {HB : Type u_2} {B : Type u_3} {F : Type u_4}
+  [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G] [inst_2 : TopologicalSpace HB] {I : ModelWithCorners ℝ G HB}
+  [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B] [inst_5 : NormedAddCommGroup F]
+  [inst_6 : InnerProductSpace ℝ F] [inst_7 : FiniteDimensional ℝ F] {V : B → Type u_5}
+  [inst_8 : (x : B) → NormedAddCommGroup (V x)] [inst_9 : (x : B) → NormedSpace ℝ (V x)]
+  [inst_10 : TopologicalSpace (Bundle.TotalSpace F V)] [inst_11 : FiberBundle F V] [inst_12 : VectorBundle ℝ F V]
+  [inst_13 : ContMDiffVectorBundle (↑⊤) F V I] {q j : ℕ} (H : (x : B) → V x →L[ℝ] EuclideanSpace ℝ (Fin q))
+  (hH : ContMDiff I (I.prod (modelWithCornersSelf ℝ (F →L[ℝ] EuclideanSpace ℝ (Fin q)))) ↑⊤ fun x => ⟨x, H x⟩)
+  (ho : ∀ (x : B), Function.Surjective ⇑(H x)) (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) F V) (hj : j < q),
+  (Continuous fun z => ⟨z.proj, (heldPrefixStableSplitting H hH ho g hj z.proj) z.snd⟩) ∧
+    Continuous fun z => ⟨z.proj, (heldPrefixStableSplitting H hH ho g hj z.proj).symm z.snd⟩
+'CriticalEmbedding.NewBatch05.heldPrefixStableAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableSplitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableAxis_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableSplitting_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableSplitting_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixStableSplitting_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.continuous_heldPrefixStableSplitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

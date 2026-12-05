@@ -307,7 +307,9 @@ spaces, and the same base-preserving homeomorphism with literal fiber
 actions. The model dimension is retained in its actual expression
 `finrank R F - finrank R (EuclideanSpace R (Fin q))` unless an explicit
 transport proves the simplified q expression. Empty bases and q = 0
-remain included. A smooth upgrade can subsequently consume the already
+remain included under the stated uniform rank bound; when q = 0 this
+UT16 bound still requires `dim A < rank E`, although UT14 itself needs
+no transition rank hypothesis in that case. A smooth upgrade can subsequently consume the already
 published qualitative smoothing theorem; it is not counted before its
 actual proof succeeds.
 
@@ -318,3 +320,173 @@ varying zero-pulse slice. The original physical stress metric is
 independent of its quotient norm, so a proof only for a compatible
 ambient norm would be a separately labelled partial result, not this
 independent-metric application.
+
+## UT17: the same material row in the actual pulled-back Hom bundle
+
+Owned implementation: `MaterialRowPullback.lean`, the existing theorem
+agent after frozen UT15. Read-only comparison through Issue comment
+7443426286 and main `0a9f473ff233d8252602e940b5ceeca2d47ff7d8` found no
+other producer of this precise Hom-pullback chart comparison. Original
+`contMDiff_pullback_bundle_row` supplies one direction for reparametrized
+sections; UT11's pullback criterion concerns the actual pullback of a
+bundle, and does not itself identify it with the Hom of the pulled-back
+source. The implementation consumes these interfaces and Mathlib's
+`contMDiffAt_hom_bundle`, actual pullback trivialization and
+`ContinuousLinearMap.inCoordinates_eq`; it constructs no new atlas.
+
+For a smooth map p : X -> M and an arbitrary parameter k : Y -> X,
+let L_y : V_(p(k y)) ->L W be one actual operator family, with W a fixed
+normed model and V the original material vector bundle. Prove that its
+map into `Hom_X(p*V, trivial W)` is smooth exactly when k is smooth and
+the same operators, based at p(k y), define a smooth map into
+`Hom_M(V, trivial W)`. All three bases may have corners. Compactness,
+surjectivity, finite dimension, a metric and a global frame are not
+inputs of this regularity criterion. The two operator-coordinate maps
+agree on the same true source-chart neighborhood; fiber equality alone
+is not used as a substitute for total-space regularity.
+
+The intended immediate applications start with the manuscript's actual
+Z = (M x I) x Theta and p((m,d),theta) = m. With fixed d0 and theta0,
+the material row is H00(m) = H((m,d0),theta0). For A = M x Theta and
+B = A x I, use tau((m,theta),d) = ((m,d),theta), moving row H(tau b)
+and reference row R(m,theta) = H00(m). Apply the regularity criterion to
+the actual nested pullbacks to retain the same operators and vectors.
+Surjectivity follows directly from that of H at these same arguments.
+The abstract angular model must carry its stated genuine smooth
+structure; this leaf does not invent an instance for the manuscript's
+`AngularTorus` alias.
+
+The full geometric hypothesis `H` smooth and onto remains an incoming
+obligation. TeX 768--776 obtains it from aggregate zero outputs and code
+election. The published `Incidence.masterRows_independent_of_zero_outputs`
+is conditional on those inputs, and the original material kernel theorems
+likewise take the actual smooth onto row. This regularity bridge does not
+claim that those geometric inputs have been produced.
+
+The existing stress model already has the required Hilbert tensor
+quotient norm: `StressBundleCore` selects the symmetric-square quotient
+structure and `StressKernel`/`MarkedKernel` select the compatible
+quotient inner product. Its chart-model inner product remains distinct
+from the arbitrary prescribed material metric
+`stressRiemannianMetric g`. A consumer must activate the same existing
+local instances explicitly; no new norm equality is asserted.
+
+## UT18: smooth the same continuous comparison using an independent metric
+
+Owned implementation: `MetricBundleSmoothing.lean`, root coordinator.
+The claims scan through 7443469029 and current main
+`cbe58c89cdbd7a95fc9e9820a1951bf76a8c25e6` found no competing producer.
+This is an adapter for the already published
+`exists_smooth_bundle_isomorphism_of_continuous`, not a second smoothing
+construction. UT16 remains owned by the reuse agent and supplies only its
+continuous full-kernel comparison.
+
+The input is an actual continuous family A_x : U_x equivL W_x between
+two finite-dimensional smooth vector bundles over a compact Hausdorff
+smooth base with corners. The fibers keep their original norms and
+atlases. Give an arbitrary independent `ContinuousRiemannianMetric K W`
+on the target. Only the actual forward evaluation of A is assumed
+continuous, exactly as in the existing smoothing theorem; a separately
+supplied inverse regularity proof is unnecessary.
+
+Explicitly select the official metric-induced target norm and inner
+product locally, preserving its original topology and already fixed
+bundle atlas. Provide the actual continuous-metric witness from the same
+g, call the existing smoothing theorem once, then prove that its same
+selected S and inverse are smooth Hom sections in the original stated
+atlases. The required Hom-topology and instance conversions must pass
+real Lean checking; the stable-equivalence probe alone does not verify
+this stronger regularity conversion. Express the positive-pairing
+conclusion directly as `0 < g.inner x (A_x v) (S_x v)` for nonzero v,
+so no norm compatibility is hidden in the public conclusion.
+
+A second thin consumer packages the same S as a genuine diffeomorphism
+of the original total spaces. Both directions are evaluated with the
+existing smooth Hom-evaluation lemma, and the inverse laws are those of
+that same S. Expose both literal base-preserving actions. Do not assert
+isometry, an arbitrary approximation tolerance or preservation of A
+itself. Empty bases and zero-rank fibers remain allowed.
+
+This supplies the qualitative final smoothing step after UT16 without
+identifying the prescribed physical metric with an unrelated starting
+norm. The actual geometric held table and the fixed-material
+specialization of UT17 remain separate incoming obligations.
+
+## UT19: smooth the constructed full held-kernel comparison
+
+Owned implementation: `SmoothHeldKernelComparison.lean`, root coordinator.
+Its candidate can be prepared against the frozen dependency signatures;
+actual compilation waits for successful UT16 and UT18 dependency checks.
+The read-only claim
+scan through 7443569602 found no competing full-kernel smoothing consumer.
+No separate cancellation or smoothing argument is introduced.
+
+Use exactly UT16's inputs: the actual smooth bundle E over the compact
+boundaryless base A, the closed pulse cylinder A x I, the two original
+smooth onto rows H and R, an independently specified smooth positive
+metric g on E, and `dim A < rank E - q`. The source is the existing
+Euclidean-model kernel atlas of H; the target is the actual pullback
+of the existing Euclidean-model kernel atlas of R. Install both existing
+smooth atlas structures, restrict the same g to ker R by the original
+`euclideanHeldKernelMetric`, and pull that metric back using the
+published `pullbackRiemannianMetric`.
+
+Call UT16 once to obtain the actual continuous comparison. Its forward
+evaluation is the only regularity input needed by UT18, which is called
+once with that actual pulled-back metric. Return the same selected
+smooth fiber equivalences, their same smooth inverse Hom section, and
+one actual total-space diffeomorphism with both literal fiber formulas.
+No continuous comparison, stable split or smooth inverse is an extra
+input; no equality of the auxiliary metric and the old fiber norm is
+assumed. The closed-interval manifold with boundary is the existing
+Mathlib structure. The uniform rank bound remains present also at q=0.
+
+R is still a general reference row over A. A subsequent material
+application must choose precisely the H00 row with both marks fixed,
+and compare ker R with the actual pullback of the fixed kernel over M.
+UT17 supplies operator regularity, not that last kernel-atlas identity;
+the latter must consume UT11, original model recoordination and genuine
+pullback total-space comparisons. No final material identity is claimed
+from pointwise equality alone.
+
+## UT20: the actual fixed material kernel under one or two pullbacks
+
+Owned implementation: `MaterialKernelPullback.lean`, the existing theorem
+agent after frozen UT17. Claims through 7443677611 and the synchronized
+main `34763f93c4340e6be3fc2671ea75a0f039c7e28b` contain no competing
+producer of this exact comparison. This consumes the original Euclidean
+kernel smoothness criterion and UT11, rather than proving a new kernel
+atlas theorem.
+
+For an original smooth onto material row L_m : V_m ->L W with fixed
+inner-product target model W, and a smooth p : X -> M, use the very same
+row L_(p x) on the actual pulled source bundle and the trivial W bundle
+over X. Derive its smoothness by UT17. Compare its existing Euclidean
+kernel atlas with the actual pullback of the original Euclidean kernel
+atlas. The model on both sides is
+`EuclideanSpace R (Fin (finrank R F - finrank R W))`.
+
+For an arbitrary parameterized kernel vector, apply the original
+`euclideanKernel_param_contMDiff_iff` on each end and UT11's
+`contMDiff_into_pullback_iff` to the ambient bundle and to the original
+kernel. These four equivalences compare precisely the same original
+ambient vector and base map. They do not assume that the pullback of a
+trivial-target atlas is definitionally the trivial-target atlas. Package
+the literal maps (x,v) -> (x,v) in both directions as a diffeomorphism,
+and expose the two physical-vector formulas.
+
+Also package the canonical composition of two actual smooth pullbacks:
+`s*(p*V)` and `(p compose s)*V`. Their fibers contain the same elements;
+prove the total-space smoothness by the same pullback parameter
+criterion applied twice. The inverse preserves the same base point and
+fiber element. No metric, compactness, rank inequality, nonempty base
+or supplied comparison is needed for this composition map. Do not
+declare equality of its two topologies without proving regularity.
+
+With p : M x Theta -> M and s : (M x Theta) x I -> M x Theta,
+these actual comparisons identify the reference kernel used by UT16
+with the pullback of the genuinely fixed material ker H00. UT17 has
+already proved the same H00's regularity and onto property from the
+original H with both marks fixed. The geometric production of H is
+still an upstream obligation, and this file does not claim the final
+material application before its maps have actually been composed.
