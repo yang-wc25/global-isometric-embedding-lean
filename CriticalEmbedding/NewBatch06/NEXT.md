@@ -739,3 +739,34 @@ This returns exactly the remaining H24 inputs without another frame or
 right-sign election. P is normed, not assumed complete here. The original
 opening still supplies one identified physical frame and its raw germs.
 This paragraph records a claim/plan only, not compilation or completion.
+
+
+## H31: primitive fixed-material readings to the full same-witness reserve
+
+The original proof direct agent owns FixedMaterialDivisorReserve.lean,
+one theorem exists_fixedMaterial_physical_shifted_divisor_reserve.
+FIXED_MATERIAL_DIVISOR_PLAN.md freezes the complete signature before source
+creation; root and original audit checked its H29 calculation block and
+its entire H24 conclusion. H29(at zero), H30 and H24 are each applied once.
+The supplied H19 certificate is on the very reference matrices calculated
+from the same j/Hmetric/Bhat/Dshape/material basis/reduction/right pair.
+No second election and no separate q/time/spectral realization are allowed.
+Original geometric identification, kernel/nullity and transversality
+remain upstream. This records phase-one registration, not compilation.
+
+Frozen H31 plan SHA256: `792edc9475cf3cd632a3af53e8eab78acf32463ac42a3b4d1c5674b69809bc16`.
+
+
+## H32: actual moving-material first jets supply the same three spectral germs
+
+Original reuse direct agent owns MovingMaterialSpectralInputs.lean, one
+public movingMaterial_spectral_input_germs. The complete frozen contract
+is MOVING_MATERIAL_INPUT_PLAN.md; root and original proof independently
+checked it while the production source was absent. H27 supplies actual
+joint regularity from the literal material partial derivative, H26 once
+on the fixed reference time slice supplies the two actual central tables.
+Six primitive jet/metric/angular/right/stress identities replace any
+assumed hX/hF/hmatch output. The original geometric material kernel and
+right-null identities remain upstream. No duplicate full reserve theorem.
+
+Frozen H32 plan SHA256: `f5196cec61a74a190b3ad6cfad5fca2c568bf216945c886c371ad86dd16154fd`.

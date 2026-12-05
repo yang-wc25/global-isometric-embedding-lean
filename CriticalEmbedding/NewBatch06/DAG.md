@@ -146,3 +146,28 @@ Gram, imaginary pivot, derivative floor and same quadratic ratio.
 One new public theorem in CrossingSpectralInputs.lean; no new definitions
 or independent frame choices. Full contract: CROSSING_SPECTRAL_INPUT_PLAN.md.
 Original geometric family/identity producers remain original-window work.
+
+
+### H31 claimed: raw actual readings to one continued divisor reserve
+
+Primitive joint angular/right/left germs + their original central germs
+-> H29 actual X/F and same-reference input germs at zero
+-> H30 same-certificate positive center inside delta
+-> H24 same g/H/tau and actual weighted spectrum/divisor reserve.
+The H19 certificate is already fixed on the computed reference tables;
+it is not re-elected after the physical family has been given.
+No extra root, frame, or independent compatibility/spectral hypothesis.
+Full preimplementation contract: FIXED_MATERIAL_DIVISOR_PLAN.md.
+
+Frozen H31 plan SHA256: `792edc9475cf3cd632a3af53e8eab78acf32463ac42a3b4d1c5674b69809bc16`.
+
+
+### H32 claimed: moving primitive jets to one central spectral input pair
+
+Joint B(z,x), moving m/H/ξ/r/Q on open O -> H27 actual X/F regularity
++ fixed B₀/D₀/H₀ central jet and same Riesz rows -> H26 once
+-> same computed X₀/F₀ and H30 hX/hF/hmatch at zero.
+Only MovingMaterialSpectralInputs.lean adds a public theorem. No new
+Schur opening, kernel transport or reference-frame election is claimed.
+
+Frozen H32 plan SHA256: `f5196cec61a74a190b3ad6cfad5fca2c568bf216945c886c371ad86dd16154fd`.

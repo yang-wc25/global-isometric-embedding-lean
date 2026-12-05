@@ -1,0 +1,19 @@
+{
+  "source": "CriticalEmbedding/NewBatch06/MixedStressLeftReading.lean",
+  "source_sha256_before": "eaaec4bd624ec69cd2280416c60ff16b6677c7b6e7fff03015a8945222335a43",
+  "source_sha256_after": "eaaec4bd624ec69cd2280416c60ff16b6677c7b6e7fff03015a8945222335a43",
+  "commands": [
+    {
+      "label": "lake-source",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.MixedStressLeftReading"
+      ],
+      "exit_status": 1,
+      "elapsed_seconds": 42.807,
+      "log": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T204957.251229Z-MixedStressLeftReading-lake-strict/lake-source.log"
+    }
+  ],
+  "exit_status": 1
+}

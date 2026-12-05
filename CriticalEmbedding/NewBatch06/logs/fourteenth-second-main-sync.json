@@ -1,0 +1,302 @@
+{
+  "head": "51681b9c78719bddd0a582f88438f776152a0541",
+  "external_files": 1611,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "git_blob": "b39736bbde0c08b599fa9f8705d6fb339a7e8d80",
+      "size": 10103
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "git_blob": "47e5f1d1745c857412d768f0c9db51ad049fe106",
+      "size": 14695
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/All.lean",
+      "git_blob": "8fce749ccd13445f80ee787de3da7697c8b4f79d",
+      "size": 68
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/Audit.md",
+      "git_blob": "8423ba3a45f92a958b8e152df85efe91287bd870",
+      "size": 3426
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/BUILD.md",
+      "git_blob": "288e92e49fdefc9135280eaabd0112e61ac6a8d1",
+      "size": 5259
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/CLAIM.md",
+      "git_blob": "64063a6c10c5a08137990c910e1cd0c96673b6ee",
+      "size": 1062
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/Checks.lean",
+      "git_blob": "57abf3d578acaf52ea88de6893b4994cece8395a",
+      "size": 286
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/DAG.md",
+      "git_blob": "8b33d9076210493cd379e7d4d6090ca5b726e8af",
+      "size": 4342
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "git_blob": "705a1adc379cca31a177342b267ef8c7b6add60c",
+      "size": 2995
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/Logs/FiniteReadingsQueries.lean",
+      "git_blob": "e1850496955ce1c9c807b15410a85273caf0d8e5",
+      "size": 281
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/Logs/independent/Audit.lean",
+      "git_blob": "e442e3bf1c38e5ae494d21c95a28787d5f5a78f9",
+      "size": 256
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/REUSE.md",
+      "git_blob": "bcc39d33cdbada9f14bdbf59f2ab15cd880a74c4",
+      "size": 2814
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "git_blob": "9d2f1b088dd0245036960717e17fab2c9501f3d8",
+      "size": 12075
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/BUILD_STATUS.md",
+      "git_blob": "47a6920baee2b8a16ee3e59a53a7f972532a65f9",
+      "size": 11875
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/DEPENDENCIES.md",
+      "git_blob": "1f4fccad4be89dd3880acc6ec7bb53db9b6350ee",
+      "size": 20501
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HARMONIC_DENSITY_INDEPENDENT_AUDIT.md",
+      "git_blob": "87e8b729604836f30ddd103551867e9c95e8583a",
+      "size": 2860
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HARMONIC_DENSITY_STATUS.md",
+      "git_blob": "c1e7c300e25214e1f762b98a34865f8f8fd44fbe",
+      "size": 6332
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HARMONIC_KERNEL_PLAN.md",
+      "git_blob": "4ec430ed73425c77b11c42366caa052e196e53ea",
+      "size": 5433
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HILBERT_PARITY_PLAN.md",
+      "git_blob": "11588862c6d981e20dbbca337b467649ca52dbc6",
+      "size": 8128
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HardyDerivative.lean",
+      "git_blob": "14b9db25234b2a0d0297d90c0e7c8e62a411c61e",
+      "size": 2352
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HardyDerivativeAxioms.lean",
+      "git_blob": "d407f67440580550ed1e6e9dcfa39d6be0d73041",
+      "size": 143
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HarmonicDensityAll.lean",
+      "git_blob": "a84ef33e576b7e93048c06ecdac5bc4c872bd151",
+      "size": 432
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HarmonicDensityAxioms.lean",
+      "git_blob": "56124ecb831484280e7019e353dc577417a03965",
+      "size": 1561
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HilbertHarmonicKernel.lean",
+      "git_blob": "507661758901b56c6e78c91c4e00a684ce2d59e5",
+      "size": 4892
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HilbertHarmonicKernelAxioms.lean",
+      "git_blob": "0dce5457f2f90a1aff65d561274b8119753aed0d",
+      "size": 230
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HilbertVacuum.lean",
+      "git_blob": "d74f710bf3bd5928d0a6be75bbeed8892be142db",
+      "size": 2676
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HilbertVacuumAxioms.lean",
+      "git_blob": "d3272c96fe5bb4e11b25f39f1d1500c8a9ac134c",
+      "size": 932
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HomotopyWeights.lean",
+      "git_blob": "5eca840b56441671050fb31fd7fdb60c6fa5fde3",
+      "size": 2782
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean",
+      "git_blob": "271c3e92ba28dae2ced336396cb2c486c43b742a",
+      "size": 1109
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/K7A_INDEPENDENT_AUDIT.md",
+      "git_blob": "d4bc088127017b1dac88f63e075f5b22f83dca8f",
+      "size": 2767
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/K7B_INDEPENDENT_AUDIT.md",
+      "git_blob": "2af1bc45457bd88e50a4b86d407d891bc53c0b68",
+      "size": 2266
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/K7C_INDEPENDENT_AUDIT.md",
+      "git_blob": "728571c5f3f62462d1d39e08eecc25501b2b8741",
+      "size": 2562
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/K7D_INDEPENDENT_AUDIT.md",
+      "git_blob": "c40e0f9091357e8f885afa27e9574c42e271956a",
+      "size": 2824
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/K7E_INDEPENDENT_AUDIT.md",
+      "git_blob": "651a969b98e755692c82110d565c37a8ab531447",
+      "size": 2042
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/K7F_INDEPENDENT_AUDIT.md",
+      "git_blob": "e74138e18d29b9e5bfe9181db8cc204bb5789e92",
+      "size": 2984
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/KernelCoordinates.lean",
+      "git_blob": "17073d92781029b8967532708b9af0ba4fd40045",
+      "size": 3143
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/KernelCoordinatesAxioms.lean",
+      "git_blob": "71ce9d3bbdede5a9a3802641cda22b03b82caeda",
+      "size": 403
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/KoszulEnergy.lean",
+      "git_blob": "39de364b1d7b5fca3905913d288dfa718cf0731e",
+      "size": 5222
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/KoszulEnergyAxioms.lean",
+      "git_blob": "c8ac2aabb147e170c9a6503c99d8b28455574937",
+      "size": 153
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/M6A_INDEPENDENT_AUDIT.md",
+      "git_blob": "5d78396eab0f9da227658ccd3149b81fb3336f22",
+      "size": 1687
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/NORMAL_SYMBOL_SPAN_PLAN.md",
+      "git_blob": "09f0d5bc52a59240231d3c93ad9e87cbf492845b",
+      "size": 5229
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/POST_TOEPLITZ_KOSZUL_INDEPENDENT_AUDIT.md",
+      "git_blob": "1e90497b3794d8072ab8ed18cc564951fac9a0f7",
+      "size": 2682
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/PostToeplitzKoszulAxioms.lean",
+      "git_blob": "7346c06fba5810bf87e96af500224761f81727f7",
+      "size": 18522
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/README.md",
+      "git_blob": "6d86055485fb105185cd33cbeb4c19e3a9c5b2d3",
+      "size": 10814
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SPHERE_COORDINATE_DENSITY_PLAN.md",
+      "git_blob": "5d3b794e4d2e14db109e54ea26a2c0bdda81e7bf",
+      "size": 3250
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SPHERE_WORDS_PLAN.md",
+      "git_blob": "135972fa17f088228d9f43a089d647e57ef80209",
+      "size": 7645
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereCoordinateDensity.lean",
+      "git_blob": "cfe10b0c0332a1c927db33f56979bcc5de32598d",
+      "size": 979
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereCoordinateDensityAxioms.lean",
+      "git_blob": "c7d255f6ba03868b9b072983020412065b47698e",
+      "size": 228
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "git_blob": "ca6f9376d907d33f5b0fbd224abf27c86eb9259c",
+      "size": 23534
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/ENTRY_NORM_AUDIT.md",
+      "git_blob": "6cf9527115acf73523a92cdd42459fc4f6073d26",
+      "size": 6256
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/METRIC_EFFECT_PLAN.md",
+      "git_blob": "0242cb01f9cc3b50876ff56959e84932f6044503",
+      "size": 8959
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/BilinearEntryLower.lean",
+      "git_blob": "1682f3d480d4d0df551fc0df2182a7876c60f506",
+      "size": 3430
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/BilinearEntryNorms.lean",
+      "git_blob": "bf441015f9a91c06ae58f065e9b434ec5cf2fc70",
+      "size": 2290
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/EntryNormChecks.lean",
+      "git_blob": "034e2e2aa91f40f22138d7cc44fdff1a2d90728e",
+      "size": 2913
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/ShapeEntryReserve.lean",
+      "git_blob": "1244da0aad8001ab1459836cf755b7e58faa5e5c",
+      "size": 1835
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/ShapeFloorCoefficients.lean",
+      "git_blob": "18f1ab6a86a9404e44db071658e021df06d9263d",
+      "size": 2948
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "git_blob": "d6a4c50f8e28093174c355e44ef30b5d7aea4081",
+      "size": 25772
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/ENTRY_NORM_BUILD_REPORT.md",
+      "git_blob": "f13f49308ddb589a3dd91764117f05f244492772",
+      "size": 10792
+    }
+  ],
+  "claims_read_count": 411,
+  "claims_read_through": 7445492793,
+  "owned_files_unchanged": 427,
+  "root_Lake_pins_unchanged": true,
+  "existing_foreign_Lean_changed": false,
+  "time_utc": "2026-12-05T21:20:34.310491+00:00"
+}

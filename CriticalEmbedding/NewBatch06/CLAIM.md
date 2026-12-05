@@ -267,3 +267,51 @@ Frozen complete plan hash 242ae4cadd2773d794348697717c573a4ca4037906d55b73318008
 was independently reviewed before source creation. Root + the same three
 existing direct agents continue; no descendants, new teams, branches,
 force pushes, scheduled reports or automatic wake-ups.
+
+
+### H31 complementary proof-agent claim (preimplementation)
+
+Only NewBatch06/FixedMaterialDivisorReserve.lean, one public theorem
+exists_fixedMaterial_physical_shifted_divisor_reserve, with owned audit.
+Complete plan independently checked before source creation. Fresh main
+11083a2da31f38a2bfd40eb43c0009b0eda7e1db, all1561 external blobs exact,
+427 owned published files unchanged, 404 comments through7445389020 read.
+Dependency implementation H30 is separate and its first real type error
+and retry are recorded. The same three direct agents continue; no new
+team, descendant, branch, force push, schedule or automatic wake.
+
+Frozen H31 plan SHA256: `792edc9475cf3cd632a3af53e8eab78acf32463ac42a3b4d1c5674b69809bc16`.
+
+
+## H28–H30 actual input gate complete
+
+Three proved conditional bridges / four checked sources: physical Riesz
+left reading, actual fixed-material input germs, and same-certificate
+quadratic spectral inputs. Actual versions/explicit Lake/default Lake/
+strict native queries all exit 0 (0.064/17.155/5.761/2.388 seconds); only
+standard axioms. All real first failures and pre-Lean storage failures
+are retained. See PHYSICAL_INPUTS_VERIFICATION.md. H31 has first strict
+0/4.832s, but its new combined release check is not yet complete.
+The global target is still a proposition definition, not a proof.
+
+
+### H32 complementary reuse-agent claim (preimplementation)
+
+Only NewBatch06/MovingMaterialSpectralInputs.lean and owned verification,
+one public movingMaterial_spectral_input_germs. The complete plan and
+three-layer reuse DAG were checked before source creation. Latest main
+51681b9c78719bddd0a582f88438f776152a0541:1611 external blobs verified,
+427 published owned paths unchanged,411 comments through7445492793 read.
+Same three direct agents; no descendants/new team/branch/force/schedules.
+
+Frozen H32 plan SHA256: `f5196cec61a74a190b3ad6cfad5fca2c568bf216945c886c371ad86dd16154fd`.
+
+
+## H28–H31 complete same-material release gate
+
+The four new declarations now pass the real six-source combined gate.
+See PHYSICAL_MATERIAL_VERIFICATION.md and its exact source/signature/
+standard-axiom logs. H31 uses the same H29 raw data, one H30 center and
+all H24 witnesses; no second election or independent spectral surrogate.
+The original three-name gate and all first failures are preserved.
+H32 is handled separately; the unrestricted main theorem remains open.

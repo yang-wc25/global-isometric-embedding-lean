@@ -1,0 +1,17 @@
+QUEUED_UTC: 20261205T210414.861539Z
+START_UTC: 2026-12-05T21:06:18.581221+00:00
+SOURCE: CriticalEmbedding/NewBatch06/CrossingSpectralInputs.lean
+SHA256: c49c7fec380c31d255606e64e5abf0d82e5fcf38b401455473024e800c01a98a
+LEAN_PATH: /tmp/critical-newbatch06-331958c84fb6/primary-build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/CrossingSpectralInputs.olean CriticalEmbedding/NewBatch06/CrossingSpectralInputs.lean
+
+CriticalEmbedding/NewBatch06/CrossingSpectralInputs.lean:54:4: error: Type mismatch
+  Tendsto.prodMk tendsto_const_nhds tendsto_id
+has type
+  Tendsto (fun x => (?m.493, id x)) ?m.504 (𝓝 ?m.493 ×ˢ ?m.504)
+but is expected to have type
+  Tendsto (fun s => (p₀, s)) (𝓝 0) (𝓝 (p₀, 0))
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.118
+FINAL_SOURCE_SHA256: c49c7fec380c31d255606e64e5abf0d82e5fcf38b401455473024e800c01a98a

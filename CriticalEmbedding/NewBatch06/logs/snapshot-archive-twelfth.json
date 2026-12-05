@@ -1,0 +1,41 @@
+{
+  "time_utc": "2026-12-05T21:23:30.189265+00:00",
+  "snapshot": "7170a6bf73ce656de91a95354f95de7cc25feb16",
+  "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-7170a6bf73ce.zip",
+  "archive_sha256": "035c3f82cabcd3df15b90f022e931aafefa892decccd95ecfb6552dea4ae8fb5",
+  "archive_bytes": 5123065,
+  "regular_files": 1908,
+  "source_bytes": 14414208,
+  "symlinks": [
+    {
+      "path": "repo/.lake/build",
+      "type": "symlink",
+      "target": "/tmp/critical-newbatch06-331958c84fb6/post-7170a6b-retry-build"
+    },
+    {
+      "path": "repo/.lake/packages",
+      "type": "symlink",
+      "target": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages"
+    }
+  ],
+  "all_file_hashes_and_link_targets_verified": true,
+  "expanded_snapshot_removed": true,
+  "completed_generated_cache_reclaimed": [
+    {
+      "path": "/tmp/critical-newbatch06-331958c84fb6/failed-post-7170a6b-build",
+      "files": 482,
+      "bytes": 117632726,
+      "inventory": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-7170a6bf73ce-failed-post-7170a6b-build-inventory.json",
+      "inventory_sha256": "8895b0a37758e6de766a61b5f5df91dddb8bf878160f9cbfd8d665d68957988f"
+    },
+    {
+      "path": "/tmp/critical-newbatch06-331958c84fb6/post-7170a6b-retry-build",
+      "files": 536,
+      "bytes": 134898526,
+      "inventory": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-7170a6bf73ce-post-7170a6b-retry-build-inventory.json",
+      "inventory_sha256": "e72d4198966f308464617c12cfb6005321d4274cc06f531c403d88ae28c387ca"
+    }
+  ],
+  "primary_sources_raw_logs_packages_and_other_windows_unchanged": true,
+  "current_verified_snapshot": "/workspace/scratch/331958c84fb6/intake/readback-45d03991ff27/repo"
+}

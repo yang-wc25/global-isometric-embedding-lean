@@ -1,0 +1,6 @@
+Runner session 20288 exited 1 before launching Lake.
+Command: python intake/run_lake_source.py CriticalEmbedding/NewBatch06/MixedStressLeftReading.lean
+Source SHA256: d49179025584782a34049eaa767f41c23bd43629dc372227a55ac87feda15e9d
+Observed tool stderr: OSError: [Errno 28] No space left on device
+Location: intake/run_lake_source.py:24, f.flush() of lake-source.log header.
+No Lean exit code was produced. The empty lake-source.log has been retained.

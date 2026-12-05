@@ -1,0 +1,63 @@
+QUEUED_UTC: 20261205T204957.864331Z
+START_UTC: 2026-12-05T20:52:06.772493+00:00
+SOURCE: CriticalEmbedding/NewBatch06/FixedMaterialSpectralInputs.lean
+SHA256: f6b4dda896b26e906699b3f98cb02864638ca45810c24f5671d7e72c1e8ebad9
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/FixedMaterialSpectralInputs.olean CriticalEmbedding/NewBatch06/FixedMaterialSpectralInputs.lean
+
+CriticalEmbedding/NewBatch06/FixedMaterialSpectralInputs.lean:71:43: error: Type mismatch
+  (hz ν).left
+has type
+  ContDiffAt ℝ ∞
+    (fun y =>
+      (fun p ν i h =>
+          (e.coord i)
+            (((contractionKernelCovectorOperator ↑j) (r p ν))
+              ((fun p h => ↑((InnerProductSpace.toDual ℝ ↥(↑Bhat).ker).symm (left p h))) p h)))
+        y ν)
+    x✝
+but is expected to have type
+  ContDiffAt ℝ ∞
+    (fun y =>
+      (Fintype.linearCombination ℝ fun ν i h =>
+          (e.coord i)
+            (((contractionKernelCovectorOperator ↑j) (r y ν))
+              ↑((InnerProductSpace.toDual ℝ ↥(↑Bhat).ker).symm (left y h))))
+        (Pi.single ν 1))
+    x✝
+CriticalEmbedding/NewBatch06/FixedMaterialSpectralInputs.lean:72:38: error: Type mismatch
+  (hz ν).right
+has type
+  ContDiffAt ℝ ∞
+    (fun y =>
+      (fun p ν i h =>
+          (metricRowCoefficient Hmetric Bhat (mixedStressCovector j (ξ p) (r p ν)))
+            ((Dshape (e i)) ((fun p h => ↑((InnerProductSpace.toDual ℝ ↥(↑Bhat).ker).symm (left p h))) p h)))
+        y ν)
+    x✝
+but is expected to have type
+  ContDiffAt ℝ ∞
+    (fun y =>
+      (Fintype.linearCombination ℝ fun ν i h =>
+          (metricRowCoefficient Hmetric Bhat (mixedStressCovector j (ξ y) (r y ν)))
+            ((Dshape (e i)) ↑((InnerProductSpace.toDual ℝ ↥(↑Bhat).ker).symm (left y h))))
+        (Pi.single ν 1))
+    x✝
+CriticalEmbedding/NewBatch06/FixedMaterialSpectralInputs.lean:70:35: error: This simp argument is unused:
+  Fintype.linearCombination_apply_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [physicalRightColumns, one_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch06/FixedMaterialSpectralInputs.lean:70:75: error: This simp argument is unused:
+  one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [physicalRightColumns, Fintype.linearCombination_apply_single]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.485
+FINAL_SOURCE_SHA256: f6b4dda896b26e906699b3f98cb02864638ca45810c24f5671d7e72c1e8ebad9

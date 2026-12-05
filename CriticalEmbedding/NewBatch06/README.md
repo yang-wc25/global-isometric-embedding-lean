@@ -258,3 +258,25 @@ identities; the moving-material consumer derives true material partial
 regularity from the original joint shape. PHYSICAL_READINGS_VERIFICATION.md
 and PHYSICAL_READINGS_AUDIT.md retain precise hypotheses and geometric
 identification boundaries. H28/H29 and globalTheorem1 are outside this scope.
+
+
+## H28–H30 actual input gate complete
+
+Three proved conditional bridges / four checked sources: physical Riesz
+left reading, actual fixed-material input germs, and same-certificate
+quadratic spectral inputs. Actual versions/explicit Lake/default Lake/
+strict native queries all exit 0 (0.064/17.155/5.761/2.388 seconds); only
+standard axioms. All real first failures and pre-Lean storage failures
+are retained. See PHYSICAL_INPUTS_VERIFICATION.md. H31 has first strict
+0/4.832s, but its new combined release check is not yet complete.
+The global target is still a proposition definition, not a proof.
+
+
+## H28–H31 complete same-material release gate
+
+The four new declarations now pass the real six-source combined gate.
+See PHYSICAL_MATERIAL_VERIFICATION.md and its exact source/signature/
+standard-axiom logs. H31 uses the same H29 raw data, one H30 center and
+all H24 witnesses; no second election or independent spectral surrogate.
+The original three-name gate and all first failures are preserved.
+H32 is handled separately; the unrestricted main theorem remains open.

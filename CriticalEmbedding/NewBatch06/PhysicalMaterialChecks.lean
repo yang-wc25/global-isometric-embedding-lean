@@ -1,0 +1,18 @@
+import CriticalEmbedding.NewBatch06.FixedMaterialDivisorReserve
+import CriticalEmbedding.NewBatch06.PhysicalInputChecks
+
+/-! Joint type and axiom checks for the material readings, spectral inputs and physical divisor reserve. -/
+
+namespace CriticalEmbedding.NewBatch06
+
+#check mixedStressRiesz_left_reading
+#check fixedMaterial_spectral_input_germs
+#check exists_spectral_inputs_of_physical_crossing
+#check exists_fixedMaterial_physical_shifted_divisor_reserve
+
+#print axioms mixedStressRiesz_left_reading
+#print axioms fixedMaterial_spectral_input_germs
+#print axioms exists_spectral_inputs_of_physical_crossing
+#print axioms exists_fixedMaterial_physical_shifted_divisor_reserve
+
+end CriticalEmbedding.NewBatch06

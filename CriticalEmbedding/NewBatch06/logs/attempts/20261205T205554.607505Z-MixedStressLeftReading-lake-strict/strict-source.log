@@ -1,0 +1,8 @@
+START_UTC: 2026-12-05T20:55:59.833368+00:00
+CWD: /workspace/scratch/331958c84fb6/repo
+SOURCE_SHA256: d49179025584782a34049eaa767f41c23bd43629dc372227a55ac87feda15e9d
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch06/MixedStressLeftReading.lean"]
+
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.879

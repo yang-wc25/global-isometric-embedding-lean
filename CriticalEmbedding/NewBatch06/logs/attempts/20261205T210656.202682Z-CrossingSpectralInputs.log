@@ -1,0 +1,11 @@
+QUEUED_UTC: 20261205T210656.202682Z
+START_UTC: 2026-12-05T21:12:57.270282+00:00
+SOURCE: CriticalEmbedding/NewBatch06/CrossingSpectralInputs.lean
+SHA256: b07e531d6d0f9acd1227f7f018bbfb7bc2ec00c1e2b915bf4325b6039c611ee5
+LEAN_PATH: /tmp/critical-newbatch06-331958c84fb6/primary-build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/CrossingSpectralInputs.olean CriticalEmbedding/NewBatch06/CrossingSpectralInputs.lean
+
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.832
+FINAL_SOURCE_SHA256: b07e531d6d0f9acd1227f7f018bbfb7bc2ec00c1e2b915bf4325b6039c611ee5

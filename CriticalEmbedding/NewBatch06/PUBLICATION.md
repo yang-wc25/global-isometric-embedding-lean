@@ -358,3 +358,34 @@ This validates the seven new results and three established consumers in
 this release scope. The unrestricted PrescribedMetricTarget / Theorem 1
 is still unproved; the default target's proposition definition is not a
 proof of that theorem.
+
+
+## Thirteenth publication: downloaded empty-build verification passed
+
+Commit `45d03991ff271ea8a7619afaffdba39ebe4a971e`, exact parent/expected SHA
+`dba769b24b3f0da4dfdc4e3f36ea91ba9aaad533`, tree
+`9f1ebbd0e6721289573c68dc09c5089b3e26d85f`; non-force CAS succeeded.
+All 48 changed files were fully read back as identical UTF-8 and Git blobs.
+Both complete parent/child trees and compare give exactly the 48 owned
+paths (ahead 1, behind 0). The independent payload audit SHA256 is
+`4e6436f5dc9d85ac57453566b6f12e7f391eddc443841d2381285e6447e24f37`.
+Payload SHA256 `f3a0a966dbd7d47a6c635f46b6a7472b56202a11b9c3ee950561846b09603b35`,
+465195 content bytes / 486541 serialized bytes.
+
+The actual downloaded snapshot has 1549 verified external files and 427
+verified owned files. It was assembled from the prior downloaded bytes
+and new full remote readback, excluding unpublished local production.
+The project build path was initially absent; a new empty target on `/tmp`
+was created and linked before the actual downloaded verifier was run.
+Logs: `logs/20261205T210807.566206Z-postpublication-45d0399/`.
+Versions / explicit Lake / default Lake / strict native queries all exit 0,
+with elapsed 0.117 / 77.430 / 7.937 / 2.381 seconds. All four source hashes
+match before and after. Three full signatures and three actual axiom
+queries contain only Classical.choice, Quot.sound and propext.
+Result SHA256: `9b63788c3c91db7a9f2f94431f833fc76e174a467f5a2546c6bcea1d7a9ace50`.
+
+This validates H25 fixed-material regularity, H26 the actual central
+reference identities and H27 the moving-material partial-derivative
+regularity. Original physical kernel sections, actual right-null data,
+trivialization identities and the full unrestricted Theorem 1 remain
+upstream obligations. H28/H29/H30 were only plans in this source packet.

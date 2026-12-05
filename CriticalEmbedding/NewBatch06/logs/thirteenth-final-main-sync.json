@@ -1,0 +1,103 @@
+{
+  "head": "dba769b24b3f0da4dfdc4e3f36ea91ba9aaad533",
+  "verified_files": 1549,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "git_blob": "b4254da8395c91860c7414ea3f95bf39d5c4bc9d",
+      "size": 28892
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "git_blob": "03bb57d6684398cd1ce21785f2c905487bf64607",
+      "size": 27560
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TARGET_SIGNATURE_AUDIT.md",
+      "git_blob": "ae7ec99f4513e1e91cb8b6db5527f8354f0dcacd",
+      "size": 10479
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TARGET_SIGNATURE_PACKET_AUDIT.md",
+      "git_blob": "d950e69af6f471b82f84248f23eb00fc12eb67d6",
+      "size": 2534
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "git_blob": "7afc7fdd35b566f0cdf2a137d2ff7fb3f2b3ab9b",
+      "size": 8916
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "git_blob": "dd86c55fcf5626c93c2c00dc7add4c278f4cd2ea",
+      "size": 13624
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "git_blob": "fb099bbfe4a4c2267b51d7cd2d757a99fc372316",
+      "size": 10946
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/All.lean",
+      "git_blob": "6c8a94abca3ccc921d67a3bac0e91a5344bb73ed",
+      "size": 59
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/Audit.md",
+      "git_blob": "dff5a7a6fddadf2a7a2cfea007c9684b97282a61",
+      "size": 3180
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/BUILD.md",
+      "git_blob": "cefc605fd75c4643defb3e968a3400f9dfe34acc",
+      "size": 2879
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/CLAIM.md",
+      "git_blob": "7057ec8474f65b2ab513fa291592c23b242f2de9",
+      "size": 1320
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/Checks.lean",
+      "git_blob": "954fb61b43bacc448c22c098390fa2d9d7b75248",
+      "size": 253
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/DAG.md",
+      "git_blob": "865c30c2d689f36e8ef18a8dd29552ba3965b67f",
+      "size": 6169
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/Gram.lean",
+      "git_blob": "38237481664c4bb00410c4d99d8b58e3d2070327",
+      "size": 6111
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/Handoff.md",
+      "git_blob": "492c667ab2ea824a3a3eb5898f1ed371f00b405e",
+      "size": 10595
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/Logs/independent/Audit.lean",
+      "git_blob": "54fdfd50040fdf6049ade3d64ce03cecc0c9a9ef",
+      "size": 213
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/Logs/production/Queries.lean",
+      "git_blob": "54fdfd50040fdf6049ade3d64ce03cecc0c9a9ef",
+      "size": 213
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/REUSE.md",
+      "git_blob": "e9013218fd45553591ab5392f0e888e4693dd770",
+      "size": 1678
+    }
+  ],
+  "claims_read_count": 401,
+  "claims_read_through": 7445340693,
+  "time_utc": "2026-12-05T21:05:39.001970+00:00",
+  "frozen_payload_unchanged": true,
+  "owned_published_tree_unchanged": true,
+  "root_Lake_pins_unchanged": true,
+  "existing_foreign_Lean_changed": false
+}

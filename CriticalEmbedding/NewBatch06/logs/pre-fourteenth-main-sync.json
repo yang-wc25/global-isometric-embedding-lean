@@ -1,0 +1,87 @@
+{
+  "head": "11083a2da31f38a2bfd40eb43c0009b0eda7e1db",
+  "external_files": 1561,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "git_blob": "b146ed403f02b376d1b382ca920f4cbdf4a5c368",
+      "size": 9450
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "git_blob": "aaa7dd508926ba3aff899589da57bc88a0232c4d",
+      "size": 14115
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "git_blob": "42825baf1d30fa2062b418072e309d9e0596fa34",
+      "size": 11402
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/All.lean",
+      "git_blob": "d82c948b8f626bdb862afbe950c6f1e2b873b23b",
+      "size": 57
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/Audit.md",
+      "git_blob": "cf126fd3478d1cb5a630b79ba21928a96a3617ae",
+      "size": 3035
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/BUILD.md",
+      "git_blob": "3331ad3a52bf1e7d34ed1e6377d41960328d2061",
+      "size": 2600
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/CLAIM.md",
+      "git_blob": "618d2825c8bf1d0beb7b7f19311feafb5a5e0424",
+      "size": 844
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/Checks.lean",
+      "git_blob": "3e417e49f989ec998c4e81cbfa18fa215fc85826",
+      "size": 227
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/ChecksGram.lean",
+      "git_blob": "d38c3ed0e27c99a7d5ce61e9c864aab1baf2db20",
+      "size": 228
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/DAG.md",
+      "git_blob": "80d788104f02bec909beea8fac48e080a4675e8d",
+      "size": 4102
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/Gram.lean",
+      "git_blob": "8440c51ffb32cdc15263947c8d48db5dac0f2902",
+      "size": 7111
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/Logs/independent/Audit.lean",
+      "git_blob": "55259985b7f6d715ffda9fd0180b43db192ee068",
+      "size": 187
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/Logs/strict-01/Checks.lean",
+      "git_blob": "d38c3ed0e27c99a7d5ce61e9c864aab1baf2db20",
+      "size": 228
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/Logs/strict-01/Source.lean",
+      "git_blob": "8440c51ffb32cdc15263947c8d48db5dac0f2902",
+      "size": 7111
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/REUSE.md",
+      "git_blob": "faf4731d5304d3d62a2d6d8068780ec3f6e5463d",
+      "size": 1522
+    }
+  ],
+  "claims_read_count": 404,
+  "claims_read_through": 7445389020,
+  "owned_files_unchanged": 427,
+  "root_Lake_pins_unchanged": true,
+  "existing_foreign_Lean_changed": false,
+  "time_utc": "2026-12-05T21:10:13.939811+00:00"
+}
