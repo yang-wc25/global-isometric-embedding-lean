@@ -1,0 +1,29 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean",
+  "compatibility_intake_sha256": "aab072cae7d9cd6c49fd6ed36a3fe1eebbe8266d7324ab39b34e99663b5042c9",
+  "prior_repaired_objects": {},
+  "other_parent_H19": null,
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "source_sha256": "adca7e299a04857abce1b031a4fedad9fc05b80fbe655d3696da388fd0493c9d",
+      "log": "Source.log",
+      "sha256": "02ab7d3e1e35cc5304a05a6b6130177812b05b9a9adcc19d5d01b66104f191fb",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean/CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.olean",
+        "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T21:20:58.749239+00:00",
+      "finish_utc": "2026-12-05T21:21:01.325604+00:00",
+      "elapsed": 2.57637,
+      "exit": 1
+    }
+  ]
+}

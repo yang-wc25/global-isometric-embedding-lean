@@ -1,0 +1,167 @@
+{
+  "scope": "CriticalEmbedding.NewBatch01.GramCoefficients plus the public target definition; not Theorem 1",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_before": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    "CriticalEmbedding/NewBatch01/FiniteJet.lean": {
+      "sha256": "378cae8a7a6991b1c734349e01742ff25a0559a404adceb6f2fae86c2ad7dfc9",
+      "git_blob": "c0fc8b66b7e789075d6a8acc5af436f39712857d"
+    },
+    "CriticalEmbedding/NewBatch01/GramCoefficients/All.lean": {
+      "sha256": "34dd5d0672b23d8094ab64c419650ef8d006b92fcde5de80ef29fe06651497be",
+      "git_blob": "8fce749ccd13445f80ee787de3da7697c8b4f79d"
+    },
+    "CriticalEmbedding/NewBatch01/GramCoefficients/Checks.lean": {
+      "sha256": "21e2d4c3bc21fff0e3046f1146e25b0864fd1e53963758e7e1b9c2afd28b3aef",
+      "git_blob": "b987f9e8f5dda7716ecb8cbb6b36cc45dd276db3"
+    },
+    "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean": {
+      "sha256": "5f2c0c1e0b2978cd7447adc49f4c73578e72c467019cafac7ae6371f06d3eeb8",
+      "git_blob": "0485b268a6d46205f3b0310fdb84311d46b9060a"
+    },
+    "CriticalEmbedding/NewBatch01/QuadraticUnitSphere.lean": {
+      "sha256": "bdc3b9dee64eb7931d2e5a3927c1e30a368a0b97960cb330ee23f95c58f095b7",
+      "git_blob": "efea87afaee6c518681b84d462dab1bca2d00a8d"
+    },
+    "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean": {
+      "sha256": "109a22f449b4ef288a921a9b3366e931182651f82e9076018eeed27a50adfa65",
+      "git_blob": "6e2068b8693af34f9d935a97a5e7a6b2842ed5f2"
+    },
+    "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean": {
+      "sha256": "4ae88d7afd4bc3703a3b3e1fd2cb2b80ed6bf048eb8876f08809b32c207470e6",
+      "git_blob": "cb4d338386e54b3d09e6ef31c8a1b23e1fbc196d"
+    },
+    "CriticalEmbedding.lean": {
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "entries": [
+    {
+      "name": "gram-coefficients",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch01.GramCoefficients.All",
+        "CriticalEmbedding.NewBatch01.GramCoefficients.Checks"
+      ],
+      "queued_utc": "2026-12-05T21:25:22.010661+00:00",
+      "lock_acquired_utc": "2026-12-05T21:26:23.644898+00:00",
+      "queue_seconds": 61.63424282499909,
+      "started_utc": "2026-12-05T21:26:23.646001+00:00",
+      "seconds": 11.994229790994723,
+      "exit_code": 0,
+      "batch_index": 0,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-gram-coefficients-02/gram-coefficients.log",
+      "log_sha256": "f2492f98e23e7de7d2325d9606b420bf14271fa3999f867ce2e5e6f6a6003b69"
+    },
+    {
+      "name": "default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "queued_utc": "2026-12-05T21:25:22.010661+00:00",
+      "lock_acquired_utc": "2026-12-05T21:26:23.644898+00:00",
+      "queue_seconds": 61.63424282499909,
+      "started_utc": "2026-12-05T21:26:35.641163+00:00",
+      "seconds": 2.079871506000927,
+      "exit_code": 0,
+      "batch_index": 1,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-gram-coefficients-02/default.log",
+      "log_sha256": "fbf7bb678f5fdfc9b2fae198def61dac5a21d59a5e90a327e3e4ca3a57794860"
+    },
+    {
+      "name": "canonical-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/GramCoefficients/Checks.lean"
+      ],
+      "queued_utc": "2026-12-05T21:25:22.010661+00:00",
+      "lock_acquired_utc": "2026-12-05T21:26:23.644898+00:00",
+      "queue_seconds": 61.63424282499909,
+      "started_utc": "2026-12-05T21:26:37.723526+00:00",
+      "seconds": 2.586782136997499,
+      "exit_code": 0,
+      "batch_index": 2,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-gram-coefficients-02/canonical-axioms.log",
+      "log_sha256": "a6a7ebe0981069ba6879783636bf1bc68162943c93683d50d37dbed396aa2f18"
+    }
+  ],
+  "source_after": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    "CriticalEmbedding/NewBatch01/FiniteJet.lean": {
+      "sha256": "378cae8a7a6991b1c734349e01742ff25a0559a404adceb6f2fae86c2ad7dfc9",
+      "git_blob": "c0fc8b66b7e789075d6a8acc5af436f39712857d"
+    },
+    "CriticalEmbedding/NewBatch01/GramCoefficients/All.lean": {
+      "sha256": "34dd5d0672b23d8094ab64c419650ef8d006b92fcde5de80ef29fe06651497be",
+      "git_blob": "8fce749ccd13445f80ee787de3da7697c8b4f79d"
+    },
+    "CriticalEmbedding/NewBatch01/GramCoefficients/Checks.lean": {
+      "sha256": "21e2d4c3bc21fff0e3046f1146e25b0864fd1e53963758e7e1b9c2afd28b3aef",
+      "git_blob": "b987f9e8f5dda7716ecb8cbb6b36cc45dd276db3"
+    },
+    "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean": {
+      "sha256": "5f2c0c1e0b2978cd7447adc49f4c73578e72c467019cafac7ae6371f06d3eeb8",
+      "git_blob": "0485b268a6d46205f3b0310fdb84311d46b9060a"
+    },
+    "CriticalEmbedding/NewBatch01/QuadraticUnitSphere.lean": {
+      "sha256": "bdc3b9dee64eb7931d2e5a3927c1e30a368a0b97960cb330ee23f95c58f095b7",
+      "git_blob": "efea87afaee6c518681b84d462dab1bca2d00a8d"
+    },
+    "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean": {
+      "sha256": "109a22f449b4ef288a921a9b3366e931182651f82e9076018eeed27a50adfa65",
+      "git_blob": "6e2068b8693af34f9d935a97a5e7a6b2842ed5f2"
+    },
+    "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean": {
+      "sha256": "4ae88d7afd4bc3703a3b3e1fd2cb2b80ed6bf048eb8876f08809b32c207470e6",
+      "git_blob": "cb4d338386e54b3d09e6ef31c8a1b23e1fbc196d"
+    },
+    "CriticalEmbedding.lean": {
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "source_unchanged": true
+}

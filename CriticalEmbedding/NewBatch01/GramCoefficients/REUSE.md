@@ -34,3 +34,5 @@ yields the coefficient hypothesis in the reference-family estimates.
 Positive definiteness and the identification of the physical Gram form
 remain inputs of those estimates. [Gram family](../GramFamily/Smooth.lean) ·
 [Reference-family estimate](../ReferenceSublevel/Gram.lean)
+
+The joint-import repair moves the existing inverse-of-two instance inside the sole proof. It creates no additional global auxiliary declaration, changes no public premise or conclusion, and leaves FiniteJet and QuadraticUnitSphere untouched. The permanent canonical query imports both published leaves in the original failing order. The independent combined native-cometric/reference-family consumer was rebuilt from new objects, so compatibility is checked on the real dependency graph rather than inferred from isolated source success.

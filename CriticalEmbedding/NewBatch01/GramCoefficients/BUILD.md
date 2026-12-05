@@ -1,15 +1,19 @@
 # Finite Gram readings
 
+The section below records the version published at `799d5b714f471e911dccd84754a02b352d8ce600`.
+The later joint-import repair is documented in the final section and in
+[Compatibility.md](Compatibility.md). Historical receipts remain unchanged.
+
 One production source exports one theorem,
 `CriticalEmbedding.NewBatch01.contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings`.
-The final author build used Lean 4.35.0, `-j1 -DwarningAsError=true` and the
+The formal author-05 build of that version used Lean 4.35.0, `-j1 -DwarningAsError=true` and the
 published producer's objects for `FiniteJet` and its two B07 dependencies.
-The frozen source has SHA256
+That published source has SHA256
 `7a20afdb885c99bfc0e6bd51f43caf68d8eee141b1b0b30bcbf68aa6aa7c0fd6`
 and Git blob `705a1adc379cca31a177342b267ef8c7b6add60c`.
 [Production source](FiniteReadings.lean) · [Dependency intake](Logs/dependency-intake.json)
 
-| Final author gate | Seconds | Result | Output SHA256 |
+| Published version author gate | Seconds | Result | Output SHA256 |
 |---|---:|---|---|
 | Compile the frozen source against its published dependencies | 2.97309 | exit 0, empty diagnostics | object `6584ab3885b188ada42df88a6d5cb4e85836110fcd8b05c5bfe27ce23066832a` |
 | Import that object and run the exact signature and axiom queries | 1.93503 | exit 0, one theorem, three standard axioms | raw log `e903e80f803ecd76b05331cfd07b82bf9b3df2860a952790e3673e11e403e7b1` |
@@ -67,3 +71,53 @@ these historical inputs are not counted as production declarations.
 These are successful cached Lake builds and fresh strict queries, not a
 clean rebuild of all dependencies. The native tangent-cometric producer
 and radial measure successors are separate scopes and are excluded.
+
+## Verified joint-import repair
+
+The actual AH25 failure found a duplicate anonymous top-level local instance
+when AH21 and QuadraticUnitSphere were imported together. Both earlier
+individual entries had passed, but their logs do not cover this joint entry.
+The retained original failing source has SHA256
+`a1ab2aa663ed775af786567d42462652783f81cfaa2094d33d50cd3d5fb7e5ed`
+and its raw error has SHA256
+`86d58db4206a830988e4dbc2313635e3896b2d815b50e9a1361f4a33d8b95712`.
+The files are copied exactly in `Logs/compatibility-original/`.
+
+The repaired AH21 source has SHA256
+`5f2c0c1e0b2978cd7447adc49f4c73578e72c467019cafac7ae6371f06d3eeb8`
+and Git blob `0485b268a6d46205f3b0310fdb84311d46b9060a`. Its entire public
+theorem header is unchanged. It replaces only the anonymous top-level
+instance by the same instance in a proof-local `let`. Author attempt 06
+used `letI` and exited 1 under the strict style check; its source, raw and
+receipt are retained. Attempt 07 compiled the final source in 2.91915
+seconds and checked the original FiniteReadings-then-QuadraticUnitSphere
+import order in 1.98870 seconds, both exit 0. Receipt 07 has SHA256
+`6be9ff50414776b774076978ed885b95da70999b7f5559ee73ac6f6e6810cecd`.
+
+Independent verification rebuilt AH21, the unchanged native-cometric source
+and the actual AH25 combined consumer from a fresh directory, then queried
+all three exact declarations in that combined environment. All four commands
+exited 0, about 20.24 seconds together, using 106 sources and 103 prerequisite
+objects. The receipt has SHA256
+`2bb4e6d872cb66894b2c7c5d4fc9b1566dd34e3ee08e66e28f128e15fe559c73`,
+and the raw three-query output has SHA256
+`68c24a0e9b3c6dcbe1cbf4cbe625e688a70f48f031a1bb4b36450ad305504efd`.
+All three closures contain only the standard Lean axioms. The independent
+source-header comparison covers the deeply nested AH25 conclusions that
+the default pretty-printer abbreviates. AH23 and AH25 are workspace
+integration evidence here; neither is added to this repair's production
+exports or claimed as a newly published declaration. The combined query
+source is retained as a `.lean.txt` evidence snapshot.
+
+The canonical Checks now permanently imports the published QuadraticUnitSphere
+after AH21. The new explicit build completed 2482 jobs in 11.994229791
+seconds, the default build 2608 jobs in 2.079871506 seconds, and the fresh
+strict native query in 2.586782137 seconds; all exited 0. All 12 inputs were
+unchanged. The new receipt `../Logs/lake-gram-coefficients-02/receipt.json`
+has SHA256 `4a1cc5e6919e0dabb81012566529ff27bbb2e73af66eadda4e70a1908233a377`.
+The explicit raw log has SHA256
+`f2492f98e23e7de7d2325d9606b420bf14271fa3999f867ce2e5e6f6a6003b69`.
+The exact native output remains
+`a6a7ebe0981069ba6879783636bf1bc68162943c93683d50d37dbed396aa2f18`,
+with only `propext`, `Classical.choice` and `Quot.sound`. This repairs
+compatibility without changing the theorem statement or adding axioms.

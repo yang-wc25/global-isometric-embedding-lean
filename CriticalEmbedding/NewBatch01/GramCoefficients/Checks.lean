@@ -1,4 +1,5 @@
 import CriticalEmbedding.NewBatch01.GramCoefficients.All
+import CriticalEmbedding.NewBatch01.QuadraticUnitSphere
 
 namespace CriticalEmbedding.NewBatch01
 

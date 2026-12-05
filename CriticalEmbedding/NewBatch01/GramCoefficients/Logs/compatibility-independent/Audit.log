@@ -1,0 +1,53 @@
+@contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings : ∀ {P : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : AddCommMonoid H] [inst_3 : Module ℝ H] {m : ℕ}
+  {n : WithTop ℕ∞} (G : P → QuadraticForm ℝ H) (T : (Fin m → ℝ) →ₗ[ℝ] H) {O : Set P},
+  have b := fun i => T (Pi.single i 1);
+  ContDiffOn ℝ n (fun p => quadraticCoefficientFunctional (QuadraticMap.comp (G p) T)) O ↔
+    (∀ (i : Fin m), ContDiffOn ℝ n (fun p => (G p) (b i)) O) ∧
+      ∀ (i j : Fin m), i < j → ContDiffOn ℝ n (fun p => (G p) (b i + b j)) O
+'CriticalEmbedding.NewBatch01.contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@tangentChart_cometric_posDef_and_contDiffOn_coefficients : ∀ {P : Type u_1} {V : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace V M]
+  [inst_7 : IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M]
+  (g : Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ V) (↑⊤) V (TangentSpace (modelWithCornersSelf ℝ V)))
+  (i : M) (x : P → M) {O : Set P},
+  ContMDiffOn (modelWithCornersSelf ℝ P) (modelWithCornersSelf ℝ V) (↑⊤) x O →
+    Set.MapsTo x O (trivializationAt V (TangentSpace (modelWithCornersSelf ℝ V)) i).baseSet →
+      ∀ {m : ℕ} (T : (Fin m → ℝ) →ₗ[ℝ] StrongDual ℝ V),
+        let F := TangentSpace (modelWithCornersSelf ℝ V);
+        have A := fun p =>
+          ContinuousLinearMap.inCoordinates V F (StrongDual ℝ V) (fun y => StrongDual ℝ (F y)) i (x p) i (x p)
+            (g.inner (x p));
+        have G := fun p =>
+          LinearMap.BilinMap.toQuadraticMap
+            (ContinuousLinearMap.toLinearMap₁₂ (CriticalEmbedding.Phase1.dualMetricInCoordinates (A p)));
+        (∀ p ∈ O, (G p).PosDef ∧ ∀ (ξ : StrongDual ℝ V), (G p) ξ = ξ ((A p).inverse ξ)) ∧
+          ContDiffOn ℝ (↑⊤) (fun p => quadraticCoefficientFunctional ((G p).comp T)) O
+'CriticalEmbedding.NewBatch01.tangentChart_cometric_posDef_and_contDiffOn_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_reference_family_tangent_cometric_sublevel_guard : ∀ {D : Type u_1} {E : Type u_2} {F : Type u_3} {Z : Type u_4}
+  {V : Type u_5} {S : Type u_6} {Y : Type u_7} {M : Type u_8} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D]
+  [CompleteSpace D] [inst_3 : NormedAddCommGroup E] [inst_4 : NormedSpace ℝ E] [inst_5 : FiniteDimensional ℝ E]
+  [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_9 : NormedAddCommGroup Z]
+  [inst_10 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Nontrivial Z] [inst_13 : MeasurableSpace Z] [BorelSpace Z]
+  [inst_15 : NormedAddCommGroup V] [inst_16 : NormedSpace ℝ V] [inst_17 : FiniteDimensional ℝ V]
+  [inst_18 : NormedAddCommGroup S] [inst_19 : InnerProductSpace ℝ S] [inst_20 : FiniteDimensional ℝ S]
+  [inst_21 : NormedAddCommGroup Y] [inst_22 : InnerProductSpace ℝ Y] [inst_23 : TopologicalSpace M]
+  [inst_24 : ChartedSpace V M] [inst_25 : IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M] (R : D × E → F) (σ₀ : Z → E)
+  (Ψ : E → Z) (p₀ : D) (z₀ : Z) {O : Set (D × E)},
+  IsOpen O →
+    (p₀, σ₀ z₀) ∈ O →
+      ContDiffOn ℝ (↑⊤) R O →
+        AnalyticAt ℝ σ₀ z₀ →
+          AnalyticAt ℝ Ψ (σ₀ z₀) →
+            (fun z => R (p₀, σ₀ z)) =ᶠ[nhds z₀] 0 →
+              Ψ ∘ σ₀ =ᶠ[nhds z₀] id →
+                Function.Surjective ⇑(fderiv ℝ (fun x => R (p₀, x)) (σ₀ z₀)) →
+                  Module.finrank ℝ E = Module.finrank ℝ F + Module.finrank ℝ Z → ∀ {B : Set Z}, IsOpen B → ⋯
+'CriticalEmbedding.NewBatch01.exists_reference_family_tangent_cometric_sublevel_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

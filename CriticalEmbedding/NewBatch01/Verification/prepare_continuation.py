@@ -24,13 +24,15 @@ def main() -> None:
     parser.add_argument('--baseline-tree', required=True,
                         help='JSON list of already-read remote blob entries')
     parser.add_argument('--output-dir', required=True)
+    parser.add_argument('--gate-attempt', choices=['01', '02'], default='01')
     parser.add_argument('--scope', choices=['Continuation', 'ActualHosts', 'HostRefinements',
                                            'PencilGeometry', 'UnitImmersion', 'UnitMeasure',
                                            'GramFamily', 'FamilySublevel', 'ReferenceFamily',
                                            'ReferenceSublevel', 'RadialImmersion',
-                                           'GramCoefficients'],
+                                           'GramCoefficients', 'RadialMeasure'],
                         default='Continuation')
     args = parser.parse_args()
+    assert args.gate_attempt == '01' or args.scope == 'GramCoefficients'
     root = Path(__file__).resolve().parents[3]
     packet = root / 'CriticalEmbedding/NewBatch01'
     exports = json.loads((packet / args.scope / 'Exports.json').read_text())
@@ -42,7 +44,8 @@ def main() -> None:
                                      'ReferenceFamily': (2, 2),
                                      'ReferenceSublevel': (1, 1),
                                      'RadialImmersion': (1, 1),
-                                     'GramCoefficients': (1, 1)}[args.scope]
+                                     'GramCoefficients': (1, 1),
+                                     'RadialMeasure': (1, 1)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
                   'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure',
@@ -50,7 +53,8 @@ def main() -> None:
                   'ReferenceFamily': 'reference-family',
                   'ReferenceSublevel': 'reference-sublevel',
                   'RadialImmersion': 'radial-immersion',
-                  'GramCoefficients': 'gram-coefficients'}[args.scope]
+                  'GramCoefficients': 'gram-coefficients',
+                  'RadialMeasure': 'radial-measure'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -69,7 +73,7 @@ def main() -> None:
                    for name in re.findall(pattern, checks, re.M)]
         assert Counter(queries) == Counter(names)
 
-    gate_path = packet / 'Logs' / ('lake-' + gate_label + '-01') / 'receipt.json'
+    gate_path = packet / 'Logs' / ('lake-' + gate_label + '-' + args.gate_attempt) / 'receipt.json'
     gates = json.loads(gate_path.read_text())
     assert [x['name'] for x in gates['entries']] == [gate_label, 'default', 'canonical-axioms']
     assert gates['source_unchanged'] and gates['source_before'] == gates['source_after']
@@ -155,12 +159,20 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-11083a2d.json',
         ]}
+        if args.gate_attempt == '02':
+            selected.discard(packet / 'Logs/publication-11083a2d.json')
+            selected.add(packet / 'Logs/publication-799d5b71.json')
+    if args.scope == 'RadialMeasure':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-799d5b71.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py', '.txt'}:
             selected.add(path)
     for child in (packet / 'Logs').iterdir():
         if ((args.scope == 'Continuation' and child.name.startswith('continuation-')) or
-                child.name == 'lake-' + gate_label + '-01'):
+                child.name == 'lake-' + gate_label + '-' + args.gate_attempt):
             if child.is_file():
                 selected.add(child)
             else:
@@ -188,7 +200,8 @@ def main() -> None:
             assert '/RadialImmersion/' not in relative
         if args.scope != 'GramCoefficients':
             assert '/GramCoefficients/' not in relative
-        assert '/RadialMeasure/' not in relative
+        if args.scope != 'RadialMeasure':
+            assert '/RadialMeasure/' not in relative
         assert '/NativeGram/' not in relative
         assert '/RadialSublevel/' not in relative
         assert '/NativeSublevel/' not in relative
@@ -213,7 +226,8 @@ def main() -> None:
     (result / 'manifest.json').write_text(json.dumps([
         {key: value for key, value in entry.items() if key != 'content'} for entry in files
     ], indent=2) + '\n')
-    review = {'scope': args.scope, 'production_sources': source_count,
+    review = {'scope': args.scope, 'gate_attempt': args.gate_attempt,
+              'production_sources': source_count,
               'exact_public_declarations': declaration_count,
               'gates': [{key: entry[key] for key in ['name', 'exit_code', 'seconds', 'log_sha256']}
                         for entry in gates['entries']],
@@ -230,7 +244,7 @@ def main() -> None:
               'reference_sublevel_excluded': args.scope != 'ReferenceSublevel',
               'radial_immersion_excluded': args.scope != 'RadialImmersion',
               'gram_coefficients_excluded': args.scope != 'GramCoefficients',
-              'radial_measure_excluded': True,
+              'radial_measure_excluded': args.scope != 'RadialMeasure',
               'native_gram_excluded': True,
               'radial_sublevel_excluded': True,
               'native_sublevel_excluded': True,

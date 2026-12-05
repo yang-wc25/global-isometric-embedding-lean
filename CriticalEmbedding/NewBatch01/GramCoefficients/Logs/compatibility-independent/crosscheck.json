@@ -1,0 +1,33 @@
+{
+  "independent_receipt_sha256": "2bb4e6d872cb66894b2c7c5d4fc9b1566dd34e3ee08e66e28f128e15fe559c73",
+  "independent_graph_sha256": "ac7cdad7e019c32a2d046361dbfa10eddf509633b2dffc7c767af69f7d5fa557",
+  "independent_query_sha256": "f8f3ef18f9c7dfa7848f264b8bba93885bef41e20426758599476d6ad5c9867b",
+  "independent_raw_sha256": "68c24a0e9b3c6dcbe1cbf4cbe625e688a70f48f031a1bb4b36450ad305504efd",
+  "complete_public_AH21_type_unchanged": true,
+  "complete_public_AH25_conclusion_and_inputs_match_preimplementation_DAG": true,
+  "targets": [
+    {
+      "module": "GramCoefficients/FiniteReadings",
+      "source_sha256": "5f2c0c1e0b2978cd7447adc49f4c73578e72c467019cafac7ae6371f06d3eeb8",
+      "new_independent_object_sha256": "f9970d010cfb75428c00cddc05530b5903445992f25ac368c05f3c063cca989f",
+      "matching_author_receipt": "repo/CriticalEmbedding/NewBatch01/GramCoefficients/Logs/author-07/receipt.json",
+      "matching_author_receipt_sha256": "6be9ff50414776b774076978ed885b95da70999b7f5559ee73ac6f6e6810cecd"
+    },
+    {
+      "module": "NativeGram/Tangent",
+      "source_sha256": "48298b973c777d2573e7a93a2310bd19318b87fc3734d42e9babef7d1d79af97",
+      "new_independent_object_sha256": "d4c43eec45eb600d66de1e1afbed83f3ff51761578b2ca92dce08d5fab516293",
+      "matching_author_receipt": "repo/CriticalEmbedding/NewBatch01/NativeGram/Logs/author-03/receipt.json",
+      "matching_author_receipt_sha256": "5b4869b43936e6eb114bc7292bf7f8344e56efcbc39574df28f3d39788a41c58"
+    },
+    {
+      "module": "NativeSublevel/Reference",
+      "source_sha256": "a1ab2aa663ed775af786567d42462652783f81cfaa2094d33d50cd3d5fb7e5ed",
+      "new_independent_object_sha256": "07ecb2f9d2a6dd533fed7d3e151b01dcb5ec18bd0424ce181b98e661be5db69b",
+      "matching_author_receipt": "repo/CriticalEmbedding/NewBatch01/NativeSublevel/Logs/author-02/receipt.json",
+      "matching_author_receipt_sha256": "c45fa6de81ed9fa69ad5852380ae84b4e9e75c7b77aee6128a11e8d772b91088"
+    }
+  ],
+  "old_error_raw_sha256": "86d58db4206a830988e4dbc2313635e3896b2d815b50e9a1361f4a33d8b95712",
+  "scope": "Operational integration evidence for the three compiled targets. Publication of AH23 and AH25 is a separate action. Lean uses its default presentation depth in the raw query. The live AH25 statement was compared through the final bound against the preimplementation DAG."
+}

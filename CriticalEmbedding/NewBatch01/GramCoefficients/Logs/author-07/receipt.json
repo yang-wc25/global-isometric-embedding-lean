@@ -1,0 +1,56 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean",
+  "compatibility_intake_sha256": "b8ef1b1d84582f7848fc2f52a34e86263b2f5c6e80b6df6327ca435402380116",
+  "prior_repaired_objects": {},
+  "other_parent_H19": null,
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "source_sha256": "5f2c0c1e0b2978cd7447adc49f4c73578e72c467019cafac7ae6371f06d3eeb8",
+      "log": "Source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean/CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.olean",
+        "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T21:24:13.623799+00:00",
+      "finish_utc": "2026-12-05T21:24:16.542951+00:00",
+      "elapsed": 2.91915,
+      "exit": 0
+    },
+    {
+      "step": "Query",
+      "input": "CriticalEmbedding/NewBatch01/GramCoefficients/Logs/FiniteReadingsCoimport.lean",
+      "source_sha256": "ba831bd3669f608a7186f087f3d1a9c042421d4b31cb6f15ad445bbba37f124d",
+      "log": "Query.log",
+      "sha256": "e903e80f803ecd76b05331cfd07b82bf9b3df2860a952790e3673e11e403e7b1",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/GramCoefficients/Logs/FiniteReadingsCoimport.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T21:24:16.543028+00:00",
+      "finish_utc": "2026-12-05T21:24:18.531712+00:00",
+      "elapsed": 1.9887,
+      "exit": 0
+    }
+  ],
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean/CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.olean",
+  "object_sha256": "f9970d010cfb75428c00cddc05530b5903445992f25ac368c05f3c063cca989f"
+}

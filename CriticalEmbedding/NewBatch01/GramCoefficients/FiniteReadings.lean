@@ -9,8 +9,6 @@ open scoped ContDiff
 
 namespace CriticalEmbedding.NewBatch01
 
-local instance : Invertible (2 : ℝ) := invertibleOfNonzero two_ne_zero
-
 /-- The regularity of the coefficient functional of a pulled-back quadratic
 family is equivalent to regularity on each axis and each unordered pair of
 distinct axes. The linear map into the physical space can be degenerate. -/
@@ -22,6 +20,7 @@ theorem contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings
     ContDiffOn ℝ n (fun p => quadraticCoefficientFunctional ((G p).comp T)) O ↔
       (∀ i, ContDiffOn ℝ n (fun p => G p (b i)) O) ∧
       (∀ i j, i < j → ContDiffOn ℝ n (fun p => G p (b i + b j)) O) := by
+  let : Invertible (2 : ℝ) := invertibleOfNonzero two_ne_zero
   let axis (i : Fin m) : Fin m → ℝ := Pi.single i 1
   let b := fun i => T (axis i)
   let q (p : P) : QuadraticForm ℝ (Fin m → ℝ) := (G p).comp T

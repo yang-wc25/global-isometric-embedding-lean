@@ -1,0 +1,10 @@
+@CriticalEmbedding.NewBatch01.contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings : ∀ {P : Type u_1}
+  {H : Type u_2} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : AddCommMonoid H]
+  [inst_3 : Module ℝ H] {m : ℕ} {n : WithTop ℕ∞} (G : P → QuadraticForm ℝ H) (T : (Fin m → ℝ) →ₗ[ℝ] H) {O : Set P},
+  have b := fun i => T (Pi.single i 1);
+  ContDiffOn ℝ n (fun p => CriticalEmbedding.NewBatch01.quadraticCoefficientFunctional (QuadraticMap.comp (G p) T)) O ↔
+    (∀ (i : Fin m), ContDiffOn ℝ n (fun p => (G p) (b i)) O) ∧
+      ∀ (i j : Fin m), i < j → ContDiffOn ℝ n (fun p => (G p) (b i + b j)) O
+'CriticalEmbedding.NewBatch01.contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

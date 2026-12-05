@@ -1,0 +1,1 @@
+CriticalEmbedding/NewBatch01/NativeSublevel/Reference.lean:1:0: error: import CriticalEmbedding.NewBatch01.QuadraticUnitSphere failed, environment already contains 'CriticalEmbedding.NewBatch01.instInvertibleRealOfNat_criticalEmbedding_1' from CriticalEmbedding.NewBatch01.GramCoefficients.FiniteReadings

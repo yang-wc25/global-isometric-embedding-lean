@@ -26,7 +26,7 @@ theorems, the relevant fixed T is the specified inverse homogeneous
 coordinate equivalence; applications still supply the scalar regularity
 and the separate positive-definiteness evidence required by normalization.
 
-## Independent verification
+## Original single-entry independent verification
 
 The recursive project graph contains four sources, including the target,
 with three prerequisite objects. The fresh prefix uses the canonical
@@ -47,7 +47,7 @@ has SHA-256 `a6a7ebe0981069ba6879783636bf1bc68162943c93683d50d37dbed396aa2f18` a
 SHA-256 `e6799661fbfa3680f2964acdb5d4e81de0a86a90ee3d4821c3fb0b12a6e677b6`.
 
 
-## Aggregate verification
+## Original single-entry aggregate verification
 
 The explicit Lake build completed 2,436 jobs in 8.111 seconds,
 and the default build completed 2,608 jobs in 1.563 seconds.
@@ -57,3 +57,48 @@ Every one of the 1 requested names appears once with the three standard
 axioms in the standalone query. All 11 input SHA-256
 hashes and Git blob identities agree before and after the commands and in
 the independent readback.
+
+## Repair and joint-import verification
+
+The original finite-readings proof exported an anonymous local instance with
+the same generated name as a declaration in `QuadraticUnitSphere`. The
+actual prescribed-metric sublevel consumer encountered the collision while
+loading its native-cometric import and then its reference-sublevel import.
+The repaired finite-readings source has SHA-256
+`5f2c0c1e0b2978cd7447adc49f4c73578e72c467019cafac7ae6371f06d3eeb8`.
+The instance now lives inside the proof. Comparing the original and
+repaired theorem headers gives byte-for-byte equality.
+
+The independent build verified 106 project and pinned package sources
+and 103 prerequisite objects. In a new output directory, Lean 4.35.0
+compiled the repaired finite-readings source, then the unchanged native
+cotangent-metric source against it, then the actual prescribed-metric
+sublevel source with both imports in their original order. A fourth
+command queried all three declarations and their axiom closures. All four
+exited 0. The source logs are empty and each declaration uses exactly
+`Classical.choice`, `Quot.sound` and `propext`. All three objects agree
+byte for byte with the corresponding fresh author builds. The native
+cotangent-metric object also reproduces its earlier digest after recompilation.
+
+The eight unchanged evidence files are in `Logs/compatibility-independent/`.
+The independent receipt has SHA-256
+`2bb4e6d872cb66894b2c7c5d4fc9b1566dd34e3ee08e66e28f128e15fe559c73`.
+The query input is archived as text. The raw query has SHA-256
+`68c24a0e9b3c6dcbe1cbf4cbe625e688a70f48f031a1bb4b36450ad305504efd`.
+Lean's ordinary display folds the last part of the long sublevel signature.
+The full source header through the final Haar estimate matches the
+preimplementation statement character for character. The crosscheck records
+the three object digests and the corresponding author receipts. The
+finite-readings repair retains one public theorem. Its two downstream
+declarations serve as integration witnesses here.
+
+The repaired canonical Lake entry imports the finite-readings aggregate
+and then the published `QuadraticUnitSphere`. The explicit build completed
+2,482 jobs in 11.994 seconds, the default build completed 2,608 jobs in
+2.080 seconds and the separate strict query completed in 2.587 seconds.
+All commands exited 0. The one requested name appeared once with the
+three standard axioms. All 12 source and configuration inputs had the
+same SHA-256 and Git blob identities before and after the commands and
+at independent readback. The repair gate receipt in
+`../Logs/lake-gram-coefficients-02/receipt.json` has SHA-256
+`4a1cc5e6919e0dabb81012566529ff27bbb2e73af66eadda4e70a1908233a377`.
