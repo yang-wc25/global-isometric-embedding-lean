@@ -1,0 +1,10 @@
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:285:6: error: Type mismatch
+  instInnerProductSpaceReal a
+has type
+  @InnerProductSpace ℝ (T j a) Real.instRCLike NormedAddCommGroup.toSeminormedAddCommGroup
+but is expected to have type
+  @InnerProductSpace ℝ (T j a) Real.instRCLike (↑(prefixOperator R j a)).ker.seminormedAddCommGroup
+'CriticalEmbedding.NewBatch05.exists_held_kernel_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

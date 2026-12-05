@@ -1,0 +1,45 @@
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:96:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:97:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:103:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:104:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:107:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:119:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:120:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:125:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:126:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:135:8: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:141:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:142:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

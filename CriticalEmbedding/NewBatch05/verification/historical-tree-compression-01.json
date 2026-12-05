@@ -1,0 +1,68 @@
+{
+  "utc": "2026-12-05T20:01:32.285946+00:00",
+  "operation": "lossless compression of completed own historical GitHub tree downloads",
+  "retained_current_tree": "/workspace/scratch/b3e2c98215a8/remote_current_tree.json",
+  "retained_latest_sync_tree": "/workspace/scratch/b3e2c98215a8/main-sync-19_tree.json",
+  "active_build_and_all_sources_logs_untouched": true,
+  "files": [
+    {
+      "original": "/workspace/scratch/b3e2c98215a8/main-sync-12_tree.json",
+      "compressed": "/workspace/scratch/b3e2c98215a8/main-sync-12_tree.json.gz",
+      "bytes_before": 1744243,
+      "bytes_after": 230602,
+      "original_sha256": "edd67049556bacb9a794d7b854f58923bbe38c1b8f65ed6d08a3594f33da69bd",
+      "exact_roundtrip_verified": true
+    },
+    {
+      "original": "/workspace/scratch/b3e2c98215a8/main-sync-13_tree.json",
+      "compressed": "/workspace/scratch/b3e2c98215a8/main-sync-13_tree.json.gz",
+      "bytes_before": 1783305,
+      "bytes_after": 234712,
+      "original_sha256": "522554ef0739d2a58a6ae847fc821b7a03f9c5733a0109f3293195f0b77f2178",
+      "exact_roundtrip_verified": true
+    },
+    {
+      "original": "/workspace/scratch/b3e2c98215a8/main-sync-14_tree.json",
+      "compressed": "/workspace/scratch/b3e2c98215a8/main-sync-14_tree.json.gz",
+      "bytes_before": 1828964,
+      "bytes_after": 240422,
+      "original_sha256": "e4cdf3da99eb9e0ccf07598f7e7e527c6956254ed4fd4ae185cb1ccb6b0bb025",
+      "exact_roundtrip_verified": true
+    },
+    {
+      "original": "/workspace/scratch/b3e2c98215a8/main-sync-15_tree.json",
+      "compressed": "/workspace/scratch/b3e2c98215a8/main-sync-15_tree.json.gz",
+      "bytes_before": 2209724,
+      "bytes_after": 247062,
+      "original_sha256": "6a7049f8049f4491a2519eafca1e438f2b8cd8a816a5d6b9e7e5df031009a9e9",
+      "exact_roundtrip_verified": true
+    },
+    {
+      "original": "/workspace/scratch/b3e2c98215a8/main-sync-16_tree.json",
+      "compressed": "/workspace/scratch/b3e2c98215a8/main-sync-16_tree.json.gz",
+      "bytes_before": 2223068,
+      "bytes_after": 248547,
+      "original_sha256": "e9bcc600f1b89363af69e1587cebee5fa77b2989d8bcc52fe7c6e78d9a12f31d",
+      "exact_roundtrip_verified": true
+    },
+    {
+      "original": "/workspace/scratch/b3e2c98215a8/main-sync-17_tree.json",
+      "compressed": "/workspace/scratch/b3e2c98215a8/main-sync-17_tree.json.gz",
+      "bytes_before": 2256987,
+      "bytes_after": 252301,
+      "original_sha256": "114d4e78b1a7b2d674140244f9fc9305ab52d9f8a6dbefaca773431092643e60",
+      "exact_roundtrip_verified": true
+    },
+    {
+      "original": "/workspace/scratch/b3e2c98215a8/main-sync-18_tree.json",
+      "compressed": "/workspace/scratch/b3e2c98215a8/main-sync-18_tree.json.gz",
+      "bytes_before": 2285553,
+      "bytes_after": 255520,
+      "original_sha256": "180cea674066545f43fc0c5f7cde99510d48045197c8436ff16fdf69becbfea2",
+      "exact_roundtrip_verified": true
+    }
+  ],
+  "bytes_saved": 12622678,
+  "free_before": 595271680,
+  "free_after": 607891456
+}

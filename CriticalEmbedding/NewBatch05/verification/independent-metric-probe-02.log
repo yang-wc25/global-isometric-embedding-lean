@@ -1,0 +1,12 @@
+../agent_reuse_bridge/IndependentMetricProbe.lean:45:9: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  inst✝⁹
+inferred
+  fun a => instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal a
+../agent_reuse_bridge/IndependentMetricProbe.lean:46:4: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  inst✝⁷
+inferred
+  fun a => instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal a
+'CriticalEmbedding.NewBatch05.PrivateVerification.stable_equivalence_with_independent_metrics' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

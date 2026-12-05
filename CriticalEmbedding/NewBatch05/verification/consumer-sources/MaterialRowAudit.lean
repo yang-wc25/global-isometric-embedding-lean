@@ -1,0 +1,11 @@
+import CriticalEmbedding.NewBatch05.MaterialRowPullback
+
+open CriticalEmbedding.NewBatch05
+#check @contMDiff_pullback_row_iff_material_lift
+#check @contMDiff_pullback_row_iff_pullback_hom
+#print axioms contMDiff_pullback_row_iff_material_lift
+#print axioms contMDiff_pullback_row_iff_pullback_hom
+#check @contMDiff_material_fixed_mark_rows
+#print axioms contMDiff_material_fixed_mark_rows
+#check @material_fixed_mark_rows_surjective
+#print axioms material_fixed_mark_rows_surjective

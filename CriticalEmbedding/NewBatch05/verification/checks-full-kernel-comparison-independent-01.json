@@ -1,0 +1,119 @@
+{
+  "start_utc": "2026-12-05T20:08:18.932089+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/independent_review/build/CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.olean",
+    "CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean"
+  ],
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "6200f549924aa3551d5bf5c3dea33fbf59b9ad5c7a49eeb8b747c58d25ae7186",
+  "exit_code": 1,
+  "inputs_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean": "6200f549924aa3551d5bf5c3dea33fbf59b9ad5c7a49eeb8b747c58d25ae7186",
+    "CriticalEmbedding/NewBatch05/HeldKernelComparison.lean": "2c6a6032e862ddaf21a9dcc6453f69f3453e3408788079fe413c348e174eb0f2",
+    "CriticalEmbedding/NewBatch05/HeldKernelComparison.olean": "fc4c6242411aba902599c63928619c2dd22d8bf4607db298788a0f7f04c85ef2",
+    "CriticalEmbedding/NewBatch05/MaterialRowPullback.lean": "75f8fb2789e9e0d40a15faa2a55feddc39dde78d3003a45b3ffbea093659be9d",
+    "CriticalEmbedding/NewBatch05/MaterialRowPullback.olean": "2ce5b2fcac85768483cefab11d3d1f8de1c354a677183f136b684382db6d502c",
+    "CriticalEmbedding/NewBatch05/MetricBundleSmoothing.lean": "6e01871aacfdd400503322091a989ae96bd77a0fe126879267a66b0b93f57855",
+    "CriticalEmbedding/NewBatch05/MetricBundleSmoothing.olean": "9ea25c51e7eafbf72e124a4db9da4f31a07bcb93215c55965276d2bb4dba8e4b",
+    "CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.lean": "299cbd6c0637118154269858627ea7248ddb2ec8e28d98e6d8a2928f8c04609b",
+    "CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.olean": "67e6e4988cb3561f24ea1c5db460a43b10fa1a2ffe835f651d45f2da656dc14f",
+    "CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean": "190d552ea2b844dc9f08432a67d4b8acd6f47111ac03b3d6b5929cef5c12935a",
+    "CriticalEmbedding/NewBatch05/MaterialKernelPullback.olean": "10d8bce8068a9b50cd100f17809dd4fbb21974dcbddb4735e2183bd05860b6ae"
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "cb28a344872052f612bf6ce6df315ee5dc62c2ab737a658da2a183209d07fef8",
+  "axioms": {
+    "CriticalEmbedding.NewBatch05.exists_held_kernel_comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.contMDiff_pullback_row_iff_material_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.contMDiff_pullback_row_iff_pullback_hom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.contMDiff_material_fixed_mark_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.material_fixed_mark_rows_surjective": [],
+    "CriticalEmbedding.NewBatch05.exists_smooth_bundle_isomorphism_of_metric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.exists_smooth_bundle_diffeomorph_of_metric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.exists_smooth_held_kernel_comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.materialKernelPullback_param_contMDiff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.materialKernelPullbackDiffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.materialKernelPullbackDiffeomorph_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.materialKernelPullbackDiffeomorph_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.pullbackComposition_param_contMDiff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.pullbackCompositionDiffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.pullbackCompositionDiffeomorph_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.pullbackCompositionDiffeomorph_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.metric_smoothing_invertible_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.fixed_kernel_detects_both_marks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_queries_verified": false
+}

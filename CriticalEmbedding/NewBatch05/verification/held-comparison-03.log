@@ -1,0 +1,88 @@
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:261:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace (KernelModel F 0) (prefixFiber R 0))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:260:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace (KernelModel F 0) (prefixFiber H 0))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:240:37: error: unsolved goals
+G : Type u_1
+A : Type u_2
+F : Type u_3
+inst✝¹⁶ : NormedAddCommGroup G
+inst✝¹⁵ : NormedSpace ℝ G
+inst✝¹⁴ : FiniteDimensional ℝ G
+inst✝¹³ : TopologicalSpace A
+inst✝¹² : ChartedSpace G A
+inst✝¹¹ : IsManifold 𝓘(ℝ, G) ∞ A
+inst✝¹⁰ : T2Space A
+inst✝⁹ : CompactSpace A
+inst✝⁸ : NormedAddCommGroup F
+inst✝⁷ : InnerProductSpace ℝ F
+inst✝⁶ : FiniteDimensional ℝ F
+E : A → Type u_4
+inst✝⁵ : (a : A) → NormedAddCommGroup (E a)
+inst✝⁴ : (a : A) → NormedSpace ℝ (E a)
+inst✝³ : TopologicalSpace (TotalSpace F E)
+inst✝² : FiberBundle F E
+inst✝¹ : VectorBundle ℝ F E
+inst✝ : ContMDiffVectorBundle ∞ F E 𝓘(ℝ, G)
+q : ℕ
+g : ContMDiffRiemannianMetric 𝓘(ℝ, G) ∞ F E
+H : (b : A × ↑I) → (Prod.fst *ᵖ E) b →L[ℝ] HeldTarget q
+R : (a : A) → E a →L[ℝ] HeldTarget q
+hH : ContMDiff CylinderModel (CylinderModel.prod 𝓘(ℝ, F →L[ℝ] HeldTarget q)) ∞ (T% H)
+hR : ContMDiff 𝓘(ℝ, G) (𝓘(ℝ, G).prod 𝓘(ℝ, F →L[ℝ] HeldTarget q)) ∞ (T% R)
+ho : ∀ (b : A × ↑I), Function.Surjective ⇑(H b)
+ro : ∀ (a : A), Function.Surjective ⇑(R a)
+hdim : Module.finrank ℝ G < Module.finrank ℝ F - q
+this✝⁷ : TopologicalSpace (TotalSpace (KernelModel F q) fun b => ↥(↑(H b)).ker) :=
+  (fullEuclidean H hH ho).totalSpaceTopology
+this✝⁶ : TopologicalSpace (TotalSpace (KernelModel F q) fun a => ↥(↑(R a)).ker) :=
+  (fullEuclidean R hR ro).totalSpaceTopology
+M : Fin (q + 1) → Type := fun j => KernelModel F ↑j
+U : Fin (q + 1) → A × ↑I → Type u_4 := fun j => prefixFiber H j
+T : Fin (q + 1) → A → Type u_4 := fun j => prefixFiber R j
+this✝⁵ : (j : Fin (q + 1)) → TopologicalSpace (TotalSpace (M j) (U j)) :=
+  fun j => (prefixEuclidean H hH ho j).totalSpaceTopology
+this✝⁴ : (j : Fin (q + 1)) → FiberBundle (M j) (U j) := fun j => (prefixEuclidean H hH ho j).toFiberBundle
+this✝³ : ∀ (j : Fin (q + 1)), VectorBundle ℝ (M j) (U j) :=
+  fun j => VectorPrebundle.toVectorBundle (prefixEuclidean H hH ho j)
+this✝² : (j : Fin (q + 1)) → TopologicalSpace (TotalSpace (M j) (T j)) :=
+  fun j => (prefixEuclidean R hR ro j).totalSpaceTopology
+this✝¹ : (j : Fin (q + 1)) → FiberBundle (M j) (T j) := fun j => (prefixEuclidean R hR ro j).toFiberBundle
+this✝ : ∀ (j : Fin (q + 1)), VectorBundle ℝ (M j) (T j) :=
+  fun j => VectorPrebundle.toVectorBundle (prefixEuclidean R hR ro j)
+this : ∀ (j : Fin (q + 1)), ContMDiffVectorBundle ∞ (M j) (T j) 𝓘(ℝ, G) := fun j => smoothPrefix R hR ro j
+gH : ContMDiffRiemannianMetric CylinderModel ∞ F (⇑smoothPulseProjection *ᵖ E) :=
+  Phase1.pullbackRiemannianMetric g smoothPulseProjection
+J : (j : Fin q) →
+  (x : A × ↑I) →
+    (Phase1.NestedRows.kernelFiber (fun x => heldPrefixRow (H x) ⋯) x × ℝ) ≃L[ℝ]
+      Phase1.NestedRows.kernelFiber (fun x => heldPrefixRow (H x) ⋯) x :=
+  fun j => heldPrefixStableSplitting H hH ho gH ⋯
+K : (j : Fin q) →
+  (x : A) →
+    (Phase1.NestedRows.kernelFiber (fun x => heldPrefixRow (R x) ⋯) x × ℝ) ≃L[ℝ]
+      Phase1.NestedRows.kernelFiber (fun x => heldPrefixRow (R x) ⋯) x :=
+  fun j => heldPrefixStableSplitting R hR ro g ⋯
+hJ :
+  ∀ (j : Fin q),
+    (Continuous fun z => ⟨z.proj, (heldPrefixStableSplitting H hH ho gH ⋯ z.proj) z.snd⟩) ∧
+      Continuous fun z => ⟨z.proj, (heldPrefixStableSplitting H hH ho gH ⋯ z.proj).symm z.snd⟩
+hK :
+  ∀ (j : Fin q),
+    (Continuous fun z => ⟨z.proj, (heldPrefixStableSplitting R hR ro g ⋯ z.proj) z.snd⟩) ∧
+      Continuous fun z => ⟨z.proj, (heldPrefixStableSplitting R hR ro g ⋯ z.proj).symm z.snd⟩
+⊢ let W := fun a => ↥(↑(R a)).ker;
+  ∃ D,
+    (Continuous fun z => ⟨z.proj, (D z.proj) z.snd⟩) ∧
+      (Continuous fun z => ⟨z.proj, (D z.proj).symm z.snd⟩) ∧
+        ∃ Ψ,
+          (∀ (z : TotalSpace (KernelModel F q) fun b => ↥(↑(H b)).ker), Ψ z = ⟨z.proj, (D z.proj) z.snd⟩) ∧
+            ∀ (z : TotalSpace (KernelModel F q) (Prod.fst *ᵖ W)), Ψ.symm z = ⟨z.proj, (D z.proj).symm z.snd⟩
+'CriticalEmbedding.NewBatch05.exists_held_kernel_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

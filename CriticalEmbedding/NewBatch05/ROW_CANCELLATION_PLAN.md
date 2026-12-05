@@ -490,3 +490,14 @@ already proved the same H00's regularity and onto property from the
 original H with both marks fixed. The geometric production of H is
 still an upstream obligation, and this file does not claim the final
 material application before its maps have actually been composed.
+
+## UT21--22: fixed material target in its actual atlas
+
+The precise two-node continuation is frozen in
+`MATERIAL_COMPARISON_PLAN.md`: UT21 transports the native material
+kernel comparison through a second actual pullback; UT22 consumes
+that comparison, the same UT17 fixed marks and one UT19 selected
+smooth family. These are separate from the UT16--20 independent
+reader scope. They preserve the material base M and both fixed
+marks and leave the physical row producer and original-order base
+comparison as explicit obligations.

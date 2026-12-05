@@ -1,0 +1,25 @@
+import CriticalEmbedding.NewBatch05.MaterialKernelPullback
+
+open CriticalEmbedding.NewBatch05
+#check @materialKernelPullback_param_contMDiff_iff
+#print axioms materialKernelPullback_param_contMDiff_iff
+#check @materialKernelPullbackDiffeomorph
+#print axioms materialKernelPullbackDiffeomorph
+#check @materialKernelPullbackDiffeomorph_apply
+#print axioms materialKernelPullbackDiffeomorph_apply
+#check @materialKernelPullbackDiffeomorph_symm_apply
+#print axioms materialKernelPullbackDiffeomorph_symm_apply
+#check @pullbackComposition_param_contMDiff_iff
+#print axioms pullbackComposition_param_contMDiff_iff
+#check @pullbackCompositionDiffeomorph
+#print axioms pullbackCompositionDiffeomorph
+#check @pullbackCompositionDiffeomorph_apply
+#print axioms pullbackCompositionDiffeomorph_apply
+#check @pullbackCompositionDiffeomorph_symm_apply
+#print axioms pullbackCompositionDiffeomorph_symm_apply
+
+set_option pp.explicit true in
+#check @materialKernelPullbackDiffeomorph
+
+set_option pp.explicit true in
+#check @pullbackCompositionDiffeomorph

@@ -1,0 +1,15 @@
+{
+  "method": "01 restored only by the four recorded letI-to-let edits; exact before/after hashes match immutable original receipts. 02 is the frozen current source. No compiler rerun is claimed.",
+  "sources": [
+    {
+      "attempt": 1,
+      "source_sha256": "eee7d5f0c6b02bb1d8f4a2dce13cbefc0797eac4abcc6d9d5085d837be0596ab",
+      "actual_exit_code": 1
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "6e01871aacfdd400503322091a989ae96bd77a0fe126879267a66b0b93f57855",
+      "actual_exit_code": 0
+    }
+  ]
+}

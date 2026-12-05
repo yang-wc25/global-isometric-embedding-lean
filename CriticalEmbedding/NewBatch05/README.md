@@ -4,6 +4,35 @@ This window supplements, without replacing, the original Stress S04a claim. Its 
 
 The mathematical source remains 60a95780c6dbbfca98a43b67b6837965cf17ff1d, TeX blob c823daa54a9eac94ac2c2fc5926082c84ab415ab, lines 1542–1546. The desired construction takes an actual continuous homotopy of unit sections of one Riemannian vector bundle over a compact base and constructs a continuous fiberwise isometry transporting its endpoints and their perpendicular complements.
 
+## Current integration boundary
+
+Four packets are published and independently checked. The latest is
+`5141253d4fad314a0e434eb17ea376110eb2055b`, with expected parent
+`078f11997b6a2493f372d446d44d1f9b1c704a0b` and `force=false`.
+All 75 full submitted contents and Git blobs were read back at that
+immutable commit; the tree change was exactly the 75 owned paths.
+After eight downloaded Lean files were materialized, the same six-target
+Lake command actually passed again: 3,269 jobs in 2.937378 seconds.
+All 31 published source hashes remained unchanged. This follow-up uses
+valid build artifacts and is not a forced clean source rebuild.
+
+The four published independent scopes contain 127 axiom queries.
+UT16--UT20 also have successful strict source checks, and their joint
+fifth-packet independent reader passed whole-file strict attempt 03:
+16 producer queries and three substantive consumers. Eighteen closures
+are exactly the standard three axioms and the material onto-substitution
+lemma has an empty closure. These five checked scopes total 146 queries.
+The fifth packet's seven-target Lake integration exited 0: 3,276 jobs in
+88.417506 seconds, with all 38 scope sources unchanged.
+UT21 has separately passed its first strict source and four-query
+import check. UT23 passed strict attempt 06 and all six native queries.
+UT22 has also passed strict source and independent import attempt 04.
+These three remain outside the fifth packet, together with the subsequent
+registered UT24 consumer.
+The original smooth onto geometric held table and the global theorem
+remain open; the root entry still defines the target proposition
+without a proof term.
+
 ## Verified first packet
 
 The following five producer modules and their four concrete consumers passed strict Lean 4.35.0 compilation. `Checks.lean` prints the transitive axioms of all 37 public declarations exactly once; every result is exactly `propext`, `Classical.choice`, `Quot.sound`. The raw logs and matching source-hash receipts are in `verification/`; the mathematical and independent kernel review is in `AUDIT.md`.
@@ -129,8 +158,8 @@ same named coordinates in every prefix of a full held epimorphism. The
 finite iteration uses these actual successive kernels with the
 original restricted metric and the already published nested-kernel
 identifications. The general recurrence is proved in UT14. Its complete
-application to the moving and reference kernel towers is still under
-verification in UT16, and the manuscript's original held-surjectivity
+application to the moving and reference kernel towers passed the actual
+strict check in UT16, while the manuscript's original held-surjectivity
 input remains open. A condition on a supplied held map is not its existence.
 
 Subsequent registered leaves are kept outside that fixed packet:
@@ -151,8 +180,10 @@ kernel comparison from the original two smooth onto rows and an arbitrary
 independently prescribed smooth metric. It fixes the original prefix
 atlases before selecting the official metric-induced fiber norms, then
 uses UT15's actual splits, UT14's finite induction and UT12's endpoint
-comparisons. This application is still in progress and is not included in
-the third packet's successful declarations.
+comparisons. This application passed strict attempt 06 with one standard-
+three axiom query. Its abstract indexed-family metric adapter fixes the
+actual original kernel atlases before selecting the independent metric
+norms. It is outside the third and fourth packet scopes.
 
 UT17 supplies the actual Hom-pullback smoothness comparison needed to
 express the same moving table and the reference row at one fixed pulse

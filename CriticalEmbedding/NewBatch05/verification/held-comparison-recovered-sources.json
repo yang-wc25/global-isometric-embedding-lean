@@ -1,0 +1,26 @@
+{
+  "method": "04 recovered from full prior source readback; 05 recovered by reversing the two recorded parenthesis edits; both match immutable before/after receipt hashes. 06 is the frozen successful current source. No compiler rerun is claimed.",
+  "exact_sources": [
+    {
+      "attempt": 4,
+      "source_sha256": "a7814aacb3abbea5083ca5367f1810e2865ca7f7fae6d72e5cad2bce8ee01ba6",
+      "actual_exit_code": 1
+    },
+    {
+      "attempt": 5,
+      "source_sha256": "898e4fd2beb6b1e29a41a75c6cdc1c35030a90067891af8fc344e8c9064fa6d0",
+      "actual_exit_code": 1
+    },
+    {
+      "attempt": 6,
+      "source_sha256": "2c6a6032e862ddaf21a9dcc6453f69f3453e3408788079fe413c348e174eb0f2",
+      "actual_exit_code": 0
+    }
+  ],
+  "missing_exact_failure_sources": [
+    1,
+    2,
+    3
+  ],
+  "missing_scope": "Original raw logs and source hashes remain; no guessed or probe source is presented as these three exact failed inputs."
+}

@@ -1,0 +1,6 @@
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:217:52: error: unexpected token; expected ')', ',' or ':'
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:266:8: error: declaration uses `sorry`
+'CriticalEmbedding.NewBatch05.exists_held_kernel_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

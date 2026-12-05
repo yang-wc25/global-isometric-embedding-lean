@@ -1,0 +1,93 @@
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:126:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (ModelProd C (Phase1.KernelAtlasModel F (EuclideanSpace ℝ (Fin 0))))
+    (TotalSpace (Phase1.KernelAtlasModel F (EuclideanSpace ℝ (Fin 0))) fun x =>
+      ↥(↑((fun x => heldPrefixRow (H x) ⋯) x)).ker)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:128:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace (Phase1.KernelAtlasModel F (HeldTarget ↑0)) fun x => ↥(↑(prefixOperator H 0 x)).ker)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:128:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace (Phase1.KernelAtlasModel F (HeldTarget ↑0)) fun x => ↥(↑(prefixOperator H 0 x)).ker)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:147:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (ModelProd C (Phase1.KernelAtlasModel F (EuclideanSpace ℝ (Fin q))))
+    (TotalSpace (Phase1.KernelAtlasModel F (EuclideanSpace ℝ (Fin q))) fun x =>
+      ↥(↑((fun x => heldPrefixRow (H x) ⋯) x)).ker)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:150:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace
+    (TotalSpace (Phase1.KernelAtlasModel F (HeldTarget ↑(Fin.last q))) fun x =>
+      ↥(↑(prefixOperator H (Fin.last q) x)).ker)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:151:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace
+    (TotalSpace (Phase1.KernelAtlasModel F (HeldTarget ↑(Fin.last q))) fun x =>
+      ↥(↑(prefixOperator H (Fin.last q) x)).ker)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:190:34: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (BaseModel).prod
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:194:49: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.HeldKernelComparison.0.CriticalEmbedding.NewBatch05.termCylinderModel` has not been implemented
+  CylinderModel
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:198:78: error: Invalid argument name `A` for function `smoothPulseProjection`
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:201:88: error: Invalid argument name `A` for function `smoothPulseProjection`
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:203:77: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.HeldKernelComparison.0.CriticalEmbedding.NewBatch05.termCylinderModel` has not been implemented
+  CylinderModel
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:204:37: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.HeldKernelComparison.0.CriticalEmbedding.NewBatch05.termCylinderModel` has not been implemented
+  CylinderModel
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:261:44: error: unexpected token '('; expected ')', ',' or ':'
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:213:20: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.HeldKernelComparison.0.CriticalEmbedding.NewBatch05.termCylinderModel` has not been implemented
+  CylinderModel
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:220:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffVectorBundle ∞ F (Prod.fst *ᵖ E) ?m.236
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:236:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffVectorBundle ∞ F (Prod.fst *ᵖ E) ?m.560
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:234:37: error: unsolved goals
+G : Type u_1
+A : Type u_2
+F : Type u_3
+inst✝¹⁶ : NormedAddCommGroup G
+inst✝¹⁵ : NormedSpace ℝ G
+inst✝¹⁴ : FiniteDimensional ℝ G
+inst✝¹³ : TopologicalSpace A
+inst✝¹² : ChartedSpace G A
+inst✝¹¹ : IsManifold 𝓘(ℝ, G) ∞ A
+inst✝¹⁰ : T2Space A
+inst✝⁹ : CompactSpace A
+inst✝⁸ : NormedAddCommGroup F
+inst✝⁷ : InnerProductSpace ℝ F
+inst✝⁶ : FiniteDimensional ℝ F
+E : A → Type u_4
+inst✝⁵ : (a : A) → NormedAddCommGroup (E a)
+inst✝⁴ : (a : A) → NormedSpace ℝ (E a)
+inst✝³ : TopologicalSpace (TotalSpace F E)
+inst✝² : FiberBundle F E
+inst✝¹ : VectorBundle ℝ F E
+inst✝ : ContMDiffVectorBundle ∞ F E 𝓘(ℝ, G)
+q : ℕ
+g : ContMDiffRiemannianMetric 𝓘(ℝ, G) ∞ F E
+H : (b : A × ↑I) → (Prod.fst *ᵖ E) b →L[ℝ] HeldTarget q
+R : (a : A) → E a →L[ℝ] HeldTarget q
+hH : sorry
+hR : ContMDiff 𝓘(ℝ, G) (𝓘(ℝ, G).prod 𝓘(ℝ, F →L[ℝ] HeldTarget q)) ∞ (T% R)
+ho : ∀ (b : A × ↑I), Function.Surjective ⇑(H b)
+ro : ∀ (a : A), Function.Surjective ⇑(R a)
+hdim : Module.finrank ℝ G < Module.finrank ℝ F - q
+⊢ let W := fun a => ↥(↑(R a)).ker;
+  ∃ D,
+    (Continuous fun z => ⟨z.proj, (D z.proj) z.snd⟩) ∧
+      (Continuous fun z => ⟨z.proj, (D z.proj).symm z.snd⟩) ∧
+        ∃ Ψ,
+          (∀ (z : TotalSpace (KernelModel F q) fun b => ↥(↑(H b)).ker), Ψ z = ⟨z.proj, (D z.proj) z.snd⟩) ∧
+            ∀ (z : TotalSpace (KernelModel F q) (Prod.fst *ᵖ W)), Ψ.symm z = ⟨z.proj, (D z.proj).symm z.snd⟩
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:279:14: error(lean.unknownIdentifier): Unknown constant `exists_held_kernel_comparison`

@@ -1,0 +1,19 @@
+{
+  "source_sha256": "61955a5eef8a4b6268f4eb107cf57b8351923cfdd3fbfdc06129ea0191dcf886",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/MaterialKernelPullback.olean",
+        "CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 1,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/material-kernel-02-producer.log",
+      "sha256": "407c01319505384aac86ef4bcde4995800551400a434c8c0ea913296c5187eaf"
+    }
+  ]
+}

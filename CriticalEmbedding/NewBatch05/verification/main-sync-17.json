@@ -1,0 +1,145 @@
+{
+  "from_commit": "5141253d4fad314a0e434eb17ea376110eb2055b",
+  "to_commit": "90cdafb3ad620b7bfffa44d2221b8705de9a9507",
+  "tree": "cb46ef0dcd72785c88fd9220541d50895a6eb592",
+  "utc": "2026-12-05T19:34:24.581943+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch06/CLAIM.md",
+      "sha": "4c463142a07bbb0ae518c63c523e2d7e28a136d3",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/CLAIM.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/DAG.md",
+      "sha": "85eac9528e5ec1a502b105da5d015307261acad1",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/DAG.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/NEXT.md",
+      "sha": "6f8d81d887dd6f9dd643713f8b6a5c5985ed11a9",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/NEXT.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_FAMILY_HANDOFF.md",
+      "sha": "483347e01621bdc2891fe4e372cea317f819d807",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PHYSICAL_FAMILY_HANDOFF.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ROOT_SPECTRUM_VERIFICATION.md",
+      "sha": "2a7e0c7b37507967bd3b0e104cd4911091235bb2",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PHYSICAL_ROOT_SPECTRUM_VERIFICATION.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PUBLICATION.md",
+      "sha": "0c7273173e49423359699f55f0f746c59b1a6397",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PUBLICATION.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean",
+      "sha": "14646db6ec78ffa3bcdbb589bcd5e10143a6824c",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean",
+      "sha": "667eeb5429d1da29aaf8067f8e5b5c650920c230",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/README.md",
+      "sha": "eec0093b24bd87fc6f4deefc17c66f4e339c7e95",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/README.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/SPECTRAL_REGULARITY_AUDIT.md",
+      "sha": "86ea149160d24e403c2c547b3f286bfdbd8fe450",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/SPECTRAL_REGULARITY_AUDIT.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/SPECTRAL_REGULARITY_VERIFICATION.md",
+      "sha": "b93ad92f0c1fa6b39057a86fe9b4904dde21468a",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/SPECTRAL_REGULARITY_VERIFICATION.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean",
+      "sha": "405b5e31e31c468203225be1910587edb8661bf9",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T191129.495260Z-spectral-regularity-prepublication/lake-default.log",
+      "sha": "4dd382e9631322dd23e3012a85f88377960eee8e",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T191129.495260Z-spectral-regularity-prepublication/lake-default.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T191129.495260Z-spectral-regularity-prepublication/lake-explicit.log",
+      "sha": "adcfa00158da1c4eaa5726b7261021daaca214a1",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T191129.495260Z-spectral-regularity-prepublication/lake-explicit.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T191129.495260Z-spectral-regularity-prepublication/result.json",
+      "sha": "ad354f4d0048b47259ce2a70eae1d37079492f67",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T191129.495260Z-spectral-regularity-prepublication/result.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T191129.495260Z-spectral-regularity-prepublication/strict-axioms.log",
+      "sha": "ce330098eedade17d59d9200235cc96120ab87f3",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T191129.495260Z-spectral-regularity-prepublication/strict-axioms.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T191129.495260Z-spectral-regularity-prepublication/versions.log",
+      "sha": "dad7f761f93dcf72ada62e640b87d30bac674ae7",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T191129.495260Z-spectral-regularity-prepublication/versions.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/lake-default.log",
+      "sha": "970a606da9094dd83057ec29ccef937ee8178754",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/lake-default.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/lake-explicit.log",
+      "sha": "2341f5458706311b48cfb66e127d45a5199f7154",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/lake-explicit.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/result.json",
+      "sha": "2221cc35b0008f9b14c63163ce63be155148a384",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/result.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/strict-axioms.log",
+      "sha": "a8e59bf78a2442d9dfd1a83d2a28c6380fd29d84",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/strict-axioms.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/versions.log",
+      "sha": "99850c035dea529e1bdd11c2fc82293298e1be36",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T191832.678173Z-postpublication-b74fc09/versions.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T185813.880874Z-PhysicalSpectralSmooth.log",
+      "sha": "0f1864f303580c31898c5cf763922d8c2c459631",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T185813.880874Z-PhysicalSpectralSmooth.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T190221.267338Z-PartialDerivativeFloor.log",
+      "sha": "868c08b5db51914c4e0d49e38ee7ef55e34761d1",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T190221.267338Z-PartialDerivativeFloor.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T190815.531304Z-PhysicalSpectralSmooth.log",
+      "sha": "b8807d64b5b476090c2e1a869af5929be0c4a598",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T190815.531304Z-PhysicalSpectralSmooth.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/seventh-publication-readback.json",
+      "sha": "149a36bf89d5663f8571423521a2316373c1617b",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/seventh-publication-readback.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/verify_spectral_regularity.py",
+      "sha": "d9a2c97d8b91f68b409c4a2ec3f9ce5a3b761366",
+      "source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/verify_spectral_regularity.py"
+    }
+  ],
+  "all_git_blobs_match": true,
+  "own_subtree_untouched": true
+}

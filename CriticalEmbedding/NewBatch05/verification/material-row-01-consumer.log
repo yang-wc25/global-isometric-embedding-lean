@@ -1,0 +1,36 @@
+@contMDiff_pullback_row_iff_material_lift : ∀ {EM : Type u_1} {HM : Type u_2} {M : Type u_3} {EX : Type u_4}
+  {HX : Type u_5} {X : Type u_6} [inst : NormedAddCommGroup EM] [inst_1 : NormedSpace ℝ EM]
+  [inst_2 : TopologicalSpace HM] [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace HM M]
+  {IM : ModelWithCorners ℝ EM HM} [inst_5 : NormedAddCommGroup EX] [inst_6 : NormedSpace ℝ EX]
+  [inst_7 : TopologicalSpace HX] [inst_8 : TopologicalSpace X] [inst_9 : ChartedSpace HX X]
+  {IX : ModelWithCorners ℝ EX HX} {F : Type u_7} {W : Type u_8} [inst_10 : NormedAddCommGroup F]
+  [inst_11 : NormedSpace ℝ F] [inst_12 : NormedAddCommGroup W] [inst_13 : NormedSpace ℝ W] {V : M → Type u_9}
+  [inst_14 : (m : M) → AddCommGroup (V m)] [inst_15 : (m : M) → Module ℝ (V m)]
+  [inst_16 : (m : M) → TopologicalSpace (V m)] [inst_17 : TopologicalSpace (Bundle.TotalSpace F V)]
+  [inst_18 : FiberBundle F V] [inst_19 : VectorBundle ℝ F V] {Y : Type u_10} {EY : Type u_11} {HY : Type u_12}
+  [inst_20 : NormedAddCommGroup EY] [inst_21 : NormedSpace ℝ EY] [inst_22 : TopologicalSpace HY]
+  [inst_23 : TopologicalSpace Y] [inst_24 : ChartedSpace HY Y] (J : ModelWithCorners ℝ EY HY)
+  (p : ContMDiffMap IX IM X M ↑⊤) (k : Y → X) (L : (y : Y) → V (p (k y)) →L[ℝ] W),
+  (ContMDiff J (IX.prod (modelWithCornersSelf ℝ (F →L[ℝ] W))) ↑⊤ fun y => ⟨k y, L y⟩) ↔
+    ContMDiff J IX (↑⊤) k ∧ ContMDiff J (IM.prod (modelWithCornersSelf ℝ (F →L[ℝ] W))) ↑⊤ fun y => ⟨p (k y), L y⟩
+@contMDiff_pullback_row_iff_pullback_hom : ∀ {EM : Type u_1} {HM : Type u_2} {M : Type u_3} {EX : Type u_4}
+  {HX : Type u_5} {X : Type u_6} [inst : NormedAddCommGroup EM] [inst_1 : NormedSpace ℝ EM]
+  [inst_2 : TopologicalSpace HM] [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace HM M]
+  {IM : ModelWithCorners ℝ EM HM} [inst_5 : NormedAddCommGroup EX] [inst_6 : NormedSpace ℝ EX]
+  [inst_7 : TopologicalSpace HX] [inst_8 : TopologicalSpace X] [inst_9 : ChartedSpace HX X]
+  {IX : ModelWithCorners ℝ EX HX} {F : Type u_7} {W : Type u_8} [inst_10 : NormedAddCommGroup F]
+  [inst_11 : NormedSpace ℝ F] [inst_12 : NormedAddCommGroup W] [inst_13 : NormedSpace ℝ W] {V : M → Type u_9}
+  [inst_14 : (m : M) → AddCommGroup (V m)] [inst_15 : (m : M) → Module ℝ (V m)]
+  [inst_16 : (m : M) → TopologicalSpace (V m)] [inst_17 : TopologicalSpace (Bundle.TotalSpace F V)]
+  [inst_18 : FiberBundle F V] [inst_19 : VectorBundle ℝ F V] {Y : Type u_10} {EY : Type u_11} {HY : Type u_12}
+  [inst_20 : NormedAddCommGroup EY] [inst_21 : NormedSpace ℝ EY] [inst_22 : TopologicalSpace HY]
+  [inst_23 : TopologicalSpace Y] [inst_24 : ChartedSpace HY Y] (J : ModelWithCorners ℝ EY HY)
+  (p : ContMDiffMap IX IM X M ↑⊤) (k : Y → X) (L : (y : Y) → V (p (k y)) →L[ℝ] W),
+  (ContMDiff J (IX.prod (modelWithCornersSelf ℝ (F →L[ℝ] W))) ↑⊤ fun y => ⟨k y, L y⟩) ↔
+    ContMDiff J (IX.prod (modelWithCornersSelf ℝ (F →L[ℝ] W))) ↑⊤ fun y => ⟨k y, L y⟩
+'CriticalEmbedding.NewBatch05.contMDiff_pullback_row_iff_material_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_pullback_row_iff_pullback_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

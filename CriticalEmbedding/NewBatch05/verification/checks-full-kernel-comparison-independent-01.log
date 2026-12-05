@@ -1,0 +1,237 @@
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:122:31: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (L m).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:146:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.0.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.composedRowSmooth`:
+  [FiniteDimensional ℝ F]
+  [ContMDiffVectorBundle ∞ F V IM]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V IM] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:157:32: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (LC b).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:167:26: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.0.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.termK` has not been implemented
+  K
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:167:79: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.0.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.termK` has not been implemented
+  K
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:168:26: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.0.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.termK` has not been implemented
+  K
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:168:80: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.0.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.termK` has not been implemented
+  K
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:170:21: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.0.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.termKC` has not been implemented
+  KC
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:170:40: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.0.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.termK` has not been implemented
+  K
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:171:42: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.0.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.termK` has not been implemented
+  K
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:172:46: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.0.CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.termKC` has not been implemented
+  KC
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:171:47: error(lean.invalidField): Invalid field notation: Type of
+  z
+is not known; cannot resolve field `proj`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AffineMap.proj`
+  • `ContinuousLinearMap.proj`
+  • `DirectedOn.proj`
+  • `EuclideanSpace.proj`
+  • `FiberBundleCore.proj`
+  • `LinearMap.proj`
+  • `PiLp.proj`
+  • `QuadraticMap.proj`
+  • `VectorBundleCore.proj`
+  • `Asymptotics.IsBigOTVS.proj`
+  • `Asymptotics.IsLittleOTVS.proj`
+  • `TotalSpace.proj`
+  • `Lean.Expr.proj`
+  • `Lean.HeadIndex.proj`
+  • `Tuple.graph.proj`
+  • `Lean.IR.Expr.proj`
+  • `Lean.Meta.Config.proj`
+  • `Lean.Meta.PProdN.proj`
+  • `Lean.Parser.Term.proj`
+  • `Lean.Compiler.LCNF.LetValue.proj`
+  • `Lean.Meta.DSimp.Config.proj`
+  • `Lean.Meta.DiscrTree.Key.proj`
+  • `Lean.Meta.LazyDiscrTree.Key.proj`
+  • `Lean.Meta.RefinedDiscrTree.Key.proj`
+  • `Lean.Meta.Simp.Config.proj`
+  • `Lean.Parser.Sym.DSimp.proj`
+  • `Lean.Compiler.LCNF.UnreachableBranches.Value.proj`
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:171:54: error(lean.invalidField): Invalid field notation: Type of
+  z
+is not known; cannot resolve field `snd`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AEMeasurable.snd`
+  • `AddActionHom.snd`
+  • `AddHom.snd`
+  • `AddMonoidHom.snd`
+  • `AffineMap.snd`
+  • `AlgHom.snd`
+  • `Bifunctor.snd`
+  • `ContDiff.snd`
+  • `ContDiffAt.snd`
+  • `ContDiffOn.snd`
+  • `ContDiffWithinAt.snd`
+  • `ContMDiff.snd`
+  • `ContMDiffAt.snd`
+  • `ContMDiffMap.snd`
+  • `ContMDiffWithinAt.snd`
+  • `Continuous.snd`
+  • `ContinuousAddMonoidHom.snd`
+  • `ContinuousAlgHom.snd`
+  • `ContinuousAt.snd`
+  • `ContinuousLinearMap.snd`
+  • `ContinuousMap.snd`
+  • `ContinuousMonoidHom.snd`
+  • `ContinuousOn.snd`
+  • `ContinuousWithinAt.snd`
+  • `Differentiable.snd`
+  • `DifferentiableAt.snd`
+  • `DifferentiableOn.snd`
+  • `DifferentiableWithinAt.snd`
+  • `DirectedOn.snd`
+  • `Exists.snd`
+  • `HasFDerivAt.snd`
+  • `HasFDerivAtFilter.snd`
+  • `HasFDerivWithinAt.snd`
+  • `HasStrictFDerivAt.snd`
+  • `IsBot.snd`
+  • `IsBoundedLinearMap.snd`
+  • `IsMax.snd`
+  • `IsMin.snd`
+  • `IsOfFinAddOrder.snd`
+  • `IsOfFinOrder.snd`
+  • `IsTop.snd`
+  • `LatticeHom.snd`
+  • `LinearMap.snd`
+  • `LinearPMap.snd`
+  • `MDifferentiable.snd`
+  • `MDifferentiableAt.snd`
+  • `MDifferentiableWithinAt.snd`
+  • `MProd.snd`
+  • `Measurable.snd`
+  • `MonoidHom.snd`
+  • `MulActionHom.snd`
+  • `MulHom.snd`
+  • `NonUnitalAlgHom.snd`
+  • `NonUnitalRingHom.snd`
+  • `NonUnitalStarAlgHom.snd`
+  • `OrderHom.snd`
+  • `PProd.snd`
+  • `PSigma.snd`
+  • `Prod.snd`
+  • `RingHom.snd`
+  • `ScottContinuous.snd`
+  • `ScottContinuousOn.snd`
+  • `Sigma.snd`
+  • `Specializes.snd`
+  • `StarAlgHom.snd`
+  • `Submodule.snd`
+  • `WCovBy.snd`
+  • `WithLp.snd`
+  • `fderiv.snd`
+  • `fderivWithin.snd`
+  • `Asymptotics.IsBigOTVS.snd`
+  • `Asymptotics.IsLittleOTVS.snd`
+  • `TotalSpace.snd`
+  • `Convexity.IsAffineMap.snd`
+  • `Filter.Tendsto.snd`
+  • `Finset.Nonempty.snd`
+  • `Function.HasFiniteMulSupport.snd`
+  • `Function.HasFiniteSupport.snd`
+  • `Function.Pullback.snd`
+  • `MeasureTheory.AEStronglyMeasurable.snd`
+  • `MeasureTheory.Integrable.snd`
+  • `MeasureTheory.Measure.snd`
+  • `MeasureTheory.QuasiMeasurePreserving.snd`
+  • `MeasureTheory.StronglyMeasurable.snd`
+  • `Set.Nonempty.snd`
+  • `Lean.Order.PProd.snd`
+  • `Lean.Order.PProd.chain.snd`
+  • `Std.Iterators.Types.Append.snd`
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:173:12: error: unknown free variable `_fvar.882820`
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:173:12: error: unknown free variable `_fvar.883649`
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:173:12: error: unknown free variable `_fvar.882659`
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:173:12: error: unknown free variable `_fvar.887788`
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:173:12: error: unknown free variable `_fvar.899504`
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:173:12: error: unknown free variable `_fvar.899579`
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:172:66: error: unsolved goals
+EX : Type u_4
+HX : Type u_5
+X : Type u_6
+EB : Type u_7
+HB : Type u_8
+B : Type u_9
+inst✝¹⁴ : NormedAddCommGroup EX
+inst✝¹³ : NormedSpace ℝ EX
+inst✝¹² : TopologicalSpace HX
+inst✝¹¹ : TopologicalSpace X
+inst✝¹⁰ : ChartedSpace HX X
+IX : ModelWithCorners ℝ EX HX
+inst✝⁹ : NormedAddCommGroup EB
+inst✝⁸ : NormedSpace ℝ EB
+inst✝⁷ : TopologicalSpace HB
+inst✝⁶ : TopologicalSpace B
+inst✝⁵ : ChartedSpace HB B
+IB : ModelWithCorners ℝ EB HB
+F : Type u_10
+W : Type u_11
+inst✝⁴ : NormedAddCommGroup F
+inst✝³ : InnerProductSpace ℝ F
+inst✝² : FiniteDimensional ℝ F
+inst✝¹ : NormedAddCommGroup W
+inst✝ : InnerProductSpace ℝ W
+s : C^∞⟮IB, B; IX, X⟯
+⊢ ∃ e, (∀ (z : ?m.819 e), sorry = ⟨sorry, sorry⟩) ∧ ∀ (z : ?m.823 e), sorry = sorry
+'CriticalEmbedding.NewBatch05.exists_held_kernel_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_pullback_row_iff_material_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_pullback_row_iff_pullback_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_material_fixed_mark_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.material_fixed_mark_rows_surjective' does not depend on any axioms
+'CriticalEmbedding.NewBatch05.exists_smooth_bundle_isomorphism_of_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_smooth_bundle_diffeomorph_of_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_smooth_held_kernel_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialKernelPullback_param_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialKernelPullbackDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialKernelPullbackDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialKernelPullbackDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.pullbackComposition_param_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.pullbackCompositionDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.pullbackCompositionDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.pullbackCompositionDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.metric_smoothing_invertible_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksFullKernelComparison.fixed_kernel_detects_both_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean:205:14: error(lean.unknownIdentifier): Unknown constant `composite_material_kernel_matches_twice_pulled`

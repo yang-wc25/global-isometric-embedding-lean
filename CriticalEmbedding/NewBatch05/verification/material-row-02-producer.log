@@ -1,0 +1,3 @@
+CriticalEmbedding/NewBatch05/MaterialRowPullback.lean:162:24: error(lean.unknownIdentifier): Unknown identifier `«IZ».prod`
+CriticalEmbedding/NewBatch05/MaterialRowPullback.lean:166:18: error(lean.unknownIdentifier): Unknown identifier `«IA».prod`
+CriticalEmbedding/NewBatch05/MaterialRowPullback.lean:168:18: error(lean.unknownIdentifier): Unknown identifier `«IB».prod`

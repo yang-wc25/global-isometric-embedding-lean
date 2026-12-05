@@ -39,6 +39,11 @@ UT4 精确连接到原一条稳定直线消去的中间步骤，独立检查公�
 - 7443504279: UT18 adapts the published smoothing theorem to an arbitrary independent target metric and packages the same selected equivalence as an actual total-space diffeomorphism.
 - 7443624127: UT19 will compose the constructed continuous full-kernel comparison with the independent-metric smoothing adapter on the actual kernel total spaces.
 - 7443721940: UT20 compares the actual Euclidean kernel of the pulled material row with the pulled original Euclidean kernel, and proves canonical smooth pullback composition.
+- 7444075086: fourth packet `5141253d4fad314a0e434eb17ea376110eb2055b`; all 75 complete UTF-8 contents and Git blobs matched, with exactly 75 owned paths changed and the expected parent preserved. Its six-target post-readback Lake run also exited 0, with all 31 frozen source hashes unchanged.
+- 7444122538: UT21 transports the native material-kernel comparison through a second actual pullback; UT22 constructs the smooth comparison to the material kernel with both marks fixed. The prior UT16--20 audit scope remains unchanged.
+- 7444192831: UT23 changes the original parameter order by actual ambient and kernel total-space diffeomorphisms, preserving the same physical vector. Its six interfaces are frozen in MATERIAL_ORDER_PLAN.md; only the existing reuse agent implements that source.
+- 7444485147: UT24 returns the same constructed comparison to the original parameter order by composing the actual UT23 source map, one UT22 selected comparison and the inverse UT23/UT20 material target map. Root owns its single source; successful dependency checks precede its compilation.
+- 7444772208: continued the same three direct agents and the registered UT16--24 leaves after synchronizing 303 external blobs to `fc1d8b4a771cf46c84bb29d8101ff95bddcf4d67`; original S04a ReferenceEpi was explicitly left with its existing owner. The read-only affine-covector reuse review is not a new claim or completed proof.
 
 These registrations remain support nodes for original Stress S04a. The
 actual initial held epimorphism, the full manuscript specialization of the finite iteration and the

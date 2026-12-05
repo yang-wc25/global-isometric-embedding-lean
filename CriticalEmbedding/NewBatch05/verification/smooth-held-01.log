@@ -1,0 +1,13 @@
+CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.lean:140:6: error: unexpected token ':='; expected ')', ',' or ':'
+CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.lean:140:4: error: Application type mismatch: The argument
+  I
+has type
+  Set ℝ
+but is expected to have type
+  ContinuousRiemannianMetric ?m.1684 ?m.1702
+in the application
+  exists_smooth_bundle_diffeomorph_of_metric I
+'CriticalEmbedding.NewBatch05.exists_smooth_held_kernel_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

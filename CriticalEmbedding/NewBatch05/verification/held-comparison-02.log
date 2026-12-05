@@ -1,0 +1,91 @@
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:201:0: error: cannot find synthesization order for instance @heldAmbientFiber with type
+  {G : Type u_1} →
+    {A : Type u_2} →
+      {F : Type u_3} →
+        [inst : NormedAddCommGroup G] →
+          [NormedSpace ℝ G] →
+            [inst_2 : TopologicalSpace A] →
+              [ChartedSpace G A] →
+                [inst : NormedAddCommGroup F] →
+                  {E : A → Type u_4} →
+                    [inst_3 : (a : A) → NormedAddCommGroup (E a)] →
+                      [inst_4 : TopologicalSpace (TotalSpace F E)] → [FiberBundle F E] → FiberBundle F (Prod.fst *ᵖ E)
+all remaining arguments have metavariables:
+  NormedAddCommGroup ?G
+  @NormedSpace ℝ ?G Real.normedField NormedAddCommGroup.toSeminormedAddCommGroup
+  @ChartedSpace ?G PseudoMetricSpace.toUniformSpace.toTopologicalSpace A inst✝⁵
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:204:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (Prod.fst *ᵖ E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:207:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (Prod.fst *ᵖ E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:217:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace (F →L[ℝ] HeldTarget q) fun b => (Prod.fst *ᵖ E) b →L[ℝ] HeldTarget q)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:224:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (Prod.fst *ᵖ E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:224:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  VectorBundle ℝ F (Prod.fst *ᵖ E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:224:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffVectorBundle ∞ F (Prod.fst *ᵖ E) ?m.345
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:240:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (Prod.fst *ᵖ E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:240:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  VectorBundle ℝ F (Prod.fst *ᵖ E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:240:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffVectorBundle ∞ F (Prod.fst *ᵖ E) ?m.671
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:238:37: error: unsolved goals
+G : Type u_1
+A : Type u_2
+F : Type u_3
+inst✝¹⁶ : NormedAddCommGroup G
+inst✝¹⁵ : NormedSpace ℝ G
+inst✝¹⁴ : FiniteDimensional ℝ G
+inst✝¹³ : TopologicalSpace A
+inst✝¹² : ChartedSpace G A
+inst✝¹¹ : IsManifold 𝓘(ℝ, G) ∞ A
+inst✝¹⁰ : T2Space A
+inst✝⁹ : CompactSpace A
+inst✝⁸ : NormedAddCommGroup F
+inst✝⁷ : InnerProductSpace ℝ F
+inst✝⁶ : FiniteDimensional ℝ F
+E : A → Type u_4
+inst✝⁵ : (a : A) → NormedAddCommGroup (E a)
+inst✝⁴ : (a : A) → NormedSpace ℝ (E a)
+inst✝³ : TopologicalSpace (TotalSpace F E)
+inst✝² : FiberBundle F E
+inst✝¹ : VectorBundle ℝ F E
+inst✝ : ContMDiffVectorBundle ∞ F E 𝓘(ℝ, G)
+q : ℕ
+g : ContMDiffRiemannianMetric 𝓘(ℝ, G) ∞ F E
+H : (b : A × ↑I) → (Prod.fst *ᵖ E) b →L[ℝ] HeldTarget q
+R : (a : A) → E a →L[ℝ] HeldTarget q
+hH : sorry
+hR : ContMDiff 𝓘(ℝ, G) (𝓘(ℝ, G).prod 𝓘(ℝ, F →L[ℝ] HeldTarget q)) ∞ (T% R)
+ho : ∀ (b : A × ↑I), Function.Surjective ⇑(H b)
+ro : ∀ (a : A), Function.Surjective ⇑(R a)
+hdim : Module.finrank ℝ G < Module.finrank ℝ F - q
+⊢ let W := fun a => ↥(↑(R a)).ker;
+  ∃ D,
+    (Continuous fun z => ⟨z.proj, (D z.proj) z.snd⟩) ∧
+      (Continuous fun z => ⟨z.proj, (D z.proj).symm z.snd⟩) ∧
+        ∃ Ψ,
+          (∀ (z : TotalSpace (KernelModel F q) fun b => ↥(↑(H b)).ker), Ψ z = ⟨z.proj, (D z.proj) z.snd⟩) ∧
+            ∀ (z : TotalSpace (KernelModel F q) (Prod.fst *ᵖ W)), Ψ.symm z = ⟨z.proj, (D z.proj).symm z.snd⟩
+CriticalEmbedding/NewBatch05/HeldKernelComparison.lean:283:14: error(lean.unknownIdentifier): Unknown constant `exists_held_kernel_comparison`

@@ -1,0 +1,79 @@
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:74:19: error(lean.unknownIdentifier): Unknown identifier `hL.comp`
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:94:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace C^∞⟮IX, X; IM, M⟯
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:94:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:95:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace C^∞⟮IX, X; IM, M⟯
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:95:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:95:13: error: Application type mismatch: The argument
+  hL
+has type
+  ContMDiff IM (IM.prod 𝓘(ℝ, F →L[ℝ] W)) ∞ (T% L)
+of sort `Prop` but is expected to have type
+  C^∞⟮?m.473, C^∞⟮IX, X; IM, M⟯; ?m.467, M⟯
+of sort `Type (max 0 (max u_3 u_6) u_3)` in the application
+  materialComparisonRow_smooth F W V L hL
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:117:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace C^∞⟮IX, X; IM, M⟯
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:117:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:118:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace C^∞⟮IX, X; IM, M⟯
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:118:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:118:13: error: Application type mismatch: The argument
+  hL
+has type
+  ContMDiff IM (IM.prod 𝓘(ℝ, F →L[ℝ] W)) ∞ (T% L)
+of sort `Prop` but is expected to have type
+  C^∞⟮?m.432, C^∞⟮IX, X; IM, M⟯; ?m.426, M⟯
+of sort `Type (max 0 (max u_3 u_6) u_3)` in the application
+  materialComparisonRow_smooth F W V L hL
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:134:4: error(lean.unknownIdentifier): Unknown identifier `materialKernelPullbackDiffeomorph`
+
+Note: It is not possible to treat `materialKernelPullbackDiffeomorph` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:139:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace C^∞⟮IX, X; IM, M⟯
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:139:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:140:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace C^∞⟮IX, X; IM, M⟯
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:140:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:141:5: error(lean.unknownIdentifier): Unknown identifier `materialKernelPullbackDiffeomorph`
+
+Note: It is not possible to treat `materialKernelPullbackDiffeomorph` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean:140:13: error: Application type mismatch: The argument
+  hL
+has type
+  ContMDiff IM (IM.prod 𝓘(ℝ, F →L[ℝ] W)) ∞ (T% L)
+of sort `Prop` but is expected to have type
+  C^∞⟮?m.451, C^∞⟮IX, X; IM, M⟯; ?m.445, M⟯
+of sort `Type (max 0 (max u_3 u_6) u_3)` in the application
+  materialComparisonRow_smooth F W V L hL

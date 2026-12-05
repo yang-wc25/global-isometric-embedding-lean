@@ -1,0 +1,3 @@
+'CriticalEmbedding.NewBatch05.PrivateVerification.stable_equivalence_with_independent_metrics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

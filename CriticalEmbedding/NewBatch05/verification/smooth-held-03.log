@@ -1,0 +1,13 @@
+CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.lean:140:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (b : A × ↑I) → AddCommGroup ((⇑smoothHeldProjection *ᵖ (Phase1.NestedRows.kernelFiber R)) b)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.lean:139:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace K fun x => (fun a => ↥(↑(R a)).ker) x.1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.lean:139:9: error: Tactic `rcases` failed: `x✝ : ?m.1779` is not an inductive datatype
+'CriticalEmbedding.NewBatch05.exists_smooth_held_kernel_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

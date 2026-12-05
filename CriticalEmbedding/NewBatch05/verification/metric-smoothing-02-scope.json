@@ -1,0 +1,9 @@
+{
+  "source": "CriticalEmbedding/NewBatch05/MetricBundleSmoothing.lean",
+  "source_sha256": "6e01871aacfdd400503322091a989ae96bd77a0fe126879267a66b0b93f57855",
+  "exit_code": 0,
+  "all_before_after_current_equal": true,
+  "log_sha256": "a9e672c314e40fb539591be000c9b4182f473c09be43344222609795000b5e1a",
+  "public_queries": 2,
+  "earlier_failed_attempt": "metric-smoothing-01"
+}

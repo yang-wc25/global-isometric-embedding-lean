@@ -287,3 +287,95 @@ provide the warning-as-error evidence for these declarations.
 This packet excludes UT16--UT20 implementations and their later
 audits. The independent count across the four fixed scopes is 127, not
 a proof of the global target theorem or its incoming geometric data.
+
+## Fourth-packet immutable readback and actual follow-up build
+
+The fourth packet was published at
+`5141253d4fad314a0e434eb17ea376110eb2055b`, with parent/expected SHA
+`078f11997b6a2493f372d446d44d1f9b1c704a0b` and `force=false`.
+All 75 complete submitted contents and Git blobs matched the immutable
+commit, and its tree difference is exactly the 75 owned paths with no
+deletion. Both parent and tree were read back. The last two preparation
+updates changed only synchronization receipts and the manifest parent;
+the independent reviewer reconstructed each prior frozen candidate to
+verify that fact.
+
+Eight downloaded Lean contents were actually written to their paths.
+All 31 frozen source hashes matched before the same six-target follow-up
+Lake command, which actually exited 0: 3,269 jobs in 2.937378 seconds.
+The exact raw log SHA256 is
+`77021a61d690e25e032fab408e5d79d6921fca32ed2ab431fe1c9998ea931707`.
+The recorded 31-source before/after/current hashes remain equal.
+This used valid existing build artifacts; it is not a claimed forced
+clean source rebuild. The complete receipts are `packet4-readback.json`,
+`packet4-post-readback-lake.json` and its `-scope.json` companion.
+
+## Fifth packet: full held-kernel comparison and actual material pullback
+
+This scope adds precisely five producers, `ChecksFullKernelComparison.lean`,
+and `AllFullKernelComparison.lean` to the 31 frozen sources of packets 1--4.
+UT21--UT24 implementations are excluded from this 38-source scope.
+
+| Producer | Actual successful check | Public native queries |
+| --- | --- | ---: |
+| `HeldKernelComparison` (UT16) | `held-comparison-06`, strict exit 0 | 1 |
+| `MaterialRowPullback` (UT17) | `MaterialRowPullback-receipt-03`, strict source and independent import exit 0 | 4 |
+| `MetricBundleSmoothing` (UT18) | `metric-smoothing-02`, strict exit 0 | 2 |
+| `SmoothHeldKernelComparison` (UT19) | `smooth-held-04`, strict exit 0 | 1 |
+| `MaterialKernelPullback` (UT20) | `MaterialKernelPullback-receipt-03`, strict source and independent import exit 0 | 8 |
+
+The independent aggregate reader's third whole-file strict run exited 0.
+Its exact set comprises the 16 producer declarations and three substantive
+consumers; the packet validator checks all 19 fully qualified names.
+Eighteen closures are exactly `propext`, `Classical.choice`, `Quot.sound`.
+`CriticalEmbedding.NewBatch05.material_fixed_mark_rows_surjective` has an
+empty closure. All five producer sources, their five imported objects and
+the independent reader remained unchanged during that check.
+
+- Reader source SHA256:
+  `c2c929ef1f823561006d2b6e7af8fa73e5753af3916c12eab390a5b6593ac8b6`.
+- Independent audit SHA256:
+  `81c79b3fb6669e0977a133a1c99fd55f7184947567840e53895887b61b5620d0`.
+- Actual stdout SHA256:
+  `4c1709d375596e1450a7df666c34627cecc9a862a95048b677fc160677f9424e`.
+- Independent receipt SHA256:
+  `7b60d647c5d5ed1222330ff687fca3d1d3da1245b2b3ebccdd6d1a006bffc65b`.
+- Independent consumer object SHA256:
+  `c2b2d0602a5894952276d3fa4f37abe078a0c20fae80bc12cf3667a5fc4f8991`.
+
+The consumers prove invertibility throughout every real linear segment
+from the given continuous equivalence to the same smooth approximation,
+test both fixed material marks using one explicit onto row, and identify
+the actual composite-base kernel with the twice-pulled original kernel
+by a diffeomorphism preserving the physical vector in both directions.
+None assumes that the independent target metric induces the original
+model norm. The same selected maps, actual kernel atlases, and closed
+pulse interval are retained.
+
+The reader's attempts 01 and 02 remain whole-file failures, even though
+many printed axiom queries already had standard closures. Exact sources,
+raw logs and receipts for all three reader attempts and all four UT19
+attempts are preserved. UT18 attempt 01 was recovered by reversing its
+four recorded `letI` edits, and its complete bytes match both original
+receipt hashes. UT16 attempts 04 and 05 were likewise recovered and
+matched against their original hashes; complete sources for UT16 attempts
+01--03 were not found. Their original raw logs, actual failure statuses,
+and recorded source hashes remain available. No diagnostic probe is
+substituted for a missing exact source, and recovery is not a compiler
+rerun. The dedicated recovered-source receipts record this distinction.
+
+The five checked independent scopes total 146 native axiom queries.
+The exact seven-target Lake command is:
+
+```text
+lake build CriticalEmbedding.NewBatch05.AllFullKernelComparison CriticalEmbedding.NewBatch05.ChecksFullKernelComparison CriticalEmbedding.NewBatch05.ChecksKernelChain CriticalEmbedding.NewBatch05.ChecksCancellation CriticalEmbedding.NewBatch05.ChecksNext CriticalEmbedding.NewBatch05.Checks CriticalEmbedding
+```
+
+`packet5-lake-01` actually exited 0: 3,276 jobs in 88.417505837 seconds.
+Its raw stdout SHA256 is
+`455881a9b1f8542c72ff3ec33999e59c98e8c45fb2c10fd77e23bffde73dcb0c`.
+All 38 frozen source hashes agree before, after and at the subsequent
+independent validation. Other registered draft files are outside this
+scope and do not enter its producer import.
+The initial geometric held epimorphism, original S04a ReferenceEpi and
+the prescribed-metric main theorem remain open.
