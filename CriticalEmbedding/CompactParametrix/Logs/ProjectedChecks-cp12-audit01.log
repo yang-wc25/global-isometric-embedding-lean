@@ -1,0 +1,31 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ProjectedChecks.olean CriticalEmbedding/CompactParametrix/ProjectedChecks.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=cdd6c98b39573b54997606aa14e526cf3fc44d9c981b0039b8c89869bda37989
+LEAN_PATH=/workspace/scratch/279a81981324/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+'CriticalEmbedding.CompactParametrix.rangeRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.rangeRestriction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.kernelProjection' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.CompactParametrix.kernelProjection_apply' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.CompactParametrix.quotientProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.quotientProjection_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.projectedKernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.projectedKernelEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.projectedKernelEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.ker_mkQ_comp_rangeSubtype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.range_mkQ_comp_rangeSubtype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.projectedCokernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.projectedCokernelEquiv_apply_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=1.988

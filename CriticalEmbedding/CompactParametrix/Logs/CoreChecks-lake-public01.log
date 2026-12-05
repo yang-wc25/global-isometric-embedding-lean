@@ -1,0 +1,31 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +CriticalEmbedding.CompactParametrix.CoreChecks:olean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=a59094cd2175c29c7f247a95d42714b99033740329ecd204461d6f6808565d32
+✔ [2346/2397] Built CriticalEmbedding.CompactParametrix.Kernel (1.9s)
+⚠ [2437/2465] Built CriticalEmbedding.CompactParametrix.ClosedRange (2.8s)
+warning: CriticalEmbedding/CompactParametrix/ClosedRange.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Submodule` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/CompactParametrix/ClosedRange.lean: imports `Mathlib.Analysis.Normed.Module.RCLike.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/CompactParametrix/ClosedRange.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2505/2506] Built CriticalEmbedding.CompactParametrix.Adjoint (2.7s)
+warning: CriticalEmbedding/CompactParametrix/Adjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2506/2506] Built CriticalEmbedding.CompactParametrix.CoreChecks (3.3s)
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:39:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_ker_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:40:0: 'CriticalEmbedding.CompactParametrix.exists_antilipschitz_kerOrthogonal_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:41:0: 'CriticalEmbedding.CompactParametrix.isClosed_range_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:42:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_coker_of_compact_rightError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:43:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_adjoint_ker_of_compact_rightError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2506 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=14.143

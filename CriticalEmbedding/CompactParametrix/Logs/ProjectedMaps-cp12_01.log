@@ -1,0 +1,35 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ProjectedMaps.olean CriticalEmbedding/CompactParametrix/ProjectedMaps.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=cb43859aa8e868725074cc1606b1c36d1964c288b1036b1c9c53248a9796e4e2
+LEAN_PATH=/workspace/scratch/279a81981324/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+CriticalEmbedding/CompactParametrix/ProjectedMaps.lean:20:0: error: Not a definitional equality: the left-hand side
+  ↑((rangeRestriction T p q hcomm) x)
+is not definitionally equal to the right-hand side
+  T ↑x
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+CriticalEmbedding/CompactParametrix/ProjectedMaps.lean:30:0: error: Not a definitional equality: the left-hand side
+  ↑((kernelProjection T p q hcomm) x)
+is not definitionally equal to the right-hand side
+  p ↑x
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+CriticalEmbedding/CompactParametrix/ProjectedMaps.lean:38:0: error: Not a definitional equality: the left-hand side
+  (quotientProjection T p q hcomm) (Submodule.Quotient.mk y)
+is not definitionally equal to the right-hand side
+  Submodule.Quotient.mk (q y)
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+CriticalEmbedding/CompactParametrix/ProjectedMaps.lean:48:34: error(lean.invalidField): Invalid field `mem_range_iff`: The environment does not contain `Eq.mem_range_iff`, so it is not possible to project the field `mem_range_iff` from an expression
+  hp
+of type `p * p = p`
+CriticalEmbedding/CompactParametrix/ProjectedMaps.lean:59:0: error: Not a definitional equality: the left-hand side
+  ↑↑((projectedKernelEquiv T p q hcomm hp) x)
+is not definitionally equal to the right-hand side
+  ↑↑x
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=1.838

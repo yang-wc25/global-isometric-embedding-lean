@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ProjectedChecks.olean",
+    "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+  ],
+  "cwd": "/workspace/scratch/279a81981324/repo",
+  "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/ProjectedChecks.lean",
+  "source_sha256_before": "cdd6c98b39573b54997606aa14e526cf3fc44d9c981b0039b8c89869bda37989",
+  "source_sha256_after": "cdd6c98b39573b54997606aa14e526cf3fc44d9c981b0039b8c89869bda37989",
+  "exit_code": 0,
+  "seconds": 1.9878431690012803,
+  "host_started_at": "2026-12-05T16:29:52.020048+00:00",
+  "log_sha256": "3574d2daaec300e08201a32d14eb89c6cab5ccde78cad3c6a58afde0bc57db37",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "lean_path": [
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean"
+  ],
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "scope": "auxiliary packet; root build alone does not prove Theorem 1"
+}

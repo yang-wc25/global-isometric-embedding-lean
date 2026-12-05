@@ -1,0 +1,34 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/Adjoint.olean",
+    "CriticalEmbedding/CompactParametrix/Adjoint.lean"
+  ],
+  "cwd": "/workspace/scratch/279a81981324/repo",
+  "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Adjoint.lean",
+  "source_sha256_before": "6080b7642f836be8d32978e2e19e9279b5fb1002a6bb9a56f2273b563fb8d937",
+  "source_sha256_after": "6080b7642f836be8d32978e2e19e9279b5fb1002a6bb9a56f2273b563fb8d937",
+  "exit_code": 0,
+  "seconds": 3.14072611300071,
+  "host_started_at": "2026-12-05T16:16:33.129247+00:00",
+  "log_sha256": "a593a9c2b10e73d22371c68734b461e6f336bcc55691b956fbe80922d4b8f84a",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "lean_path": [
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean"
+  ],
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "auxiliary packet; root build alone does not prove Theorem 1"
+}

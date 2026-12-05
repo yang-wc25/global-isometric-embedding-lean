@@ -1,0 +1,25 @@
+# Publication scope and concurrent-owner contraction
+
+The original claim was registered at Issue 1 comment 7440966364 before this team's implementation. A later read of all active claims and the original window 6's live P02 sources found concurrent overlap. Comment 7441241780 records the resulting contraction and the complementary CP12 claim. No original-team file was edited or republished by this team.
+
+## Analytic publication
+
+Production source allowlist: `Kernel.lean`, `ClosedRange.lean`, `Adjoint.lean`, `CoreChecks.lean`. These contain five named mathematical theorems and their independent consumers. Corresponding successful strict logs and receipts are `Kernel-reuse02`, `ClosedRange-proof02`, `Adjoint-direct02`, and `CoreChecks-public01`. An explicit Lake build of the public consumer and the root entry build have separate receipts; neither is a proof of the global embedding theorem.
+
+Documentation, a source-aware serial verification runner, and selected raw verification records are included. The file selection is explicit; no wildcard upload of the local directory is permitted.
+
+## Withheld local cross-checks
+
+`Fredholm.lean`, `Reverse.lean`, `Perturbation.lean`, `Invariant.lean`, `Eigenspace.lean`, `EquivariantParametrix.lean`, and the all-module `Checks.lean` remain local independent audit work. They are not in the publication tree and are not counted as newly supplied production nodes. The independent all-module check had 20 theorem queries plus one definition query, all using only the standard three axioms; that historical count must not be confused with the five endpoints in the analytic publication.
+
+The corresponding production results remain with original window 6 under `SignedPencils/P02/FredholmParametrix`, `FredholmInvolution`, `FredholmSignSectors`, and `FredholmTensorIndex`. Its `FredholmTraceSector` consuming draft and `TensorIndexTrace` work retain the specialized trace and tensor bridges; this packet does not certify the original owner's draft builds. Imports of those results require a confirmed published revision, not a copy of their live workspace.
+
+## Complementary continuation
+
+CP12: `ProjectedMaps.lean` and `ProjectedCokernel.lean` are separately registered, frozen-before-implementation algebraic bridges. Both sources and `ProjectedChecks.lean` now enter the allowlist after independent consumers, strict compilation, and transitive axiom verification: eight theorems and five definitions, 13 declarations in total. Together with the analytic layer, the public mathematical count is 13 theorems and five definitions (18 declarations). Their actual representative-preserving linear equivalences generalize the subquotient identifications to arbitrary fields and intertwining idempotents. They do not duplicate the owner's trace, index-composition, or tensor-index definitions, and are not counted as a second closure of those specialized nodes.
+
+## Registered next node
+
+CP13 actual exterior-power character is frozen in INTERFACES.md and DAG.json under Issue comment 7441357131. Its sources are excluded from the first packet until independently verified.
+
+CP14's actual complex Euclidean blade model and creation/contraction adjoint are separately frozen in EXTERIOR_PLAN.md under Issue comment 7441537606. These drafts likewise remain outside the first source allowlist. All still-queued combined Lake and refreshed consumer checks are explicitly pending; previous successful runs retain their actual source hashes and are not relabeled as those pending runs.

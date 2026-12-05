@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ClosedRange.olean",
+    "CriticalEmbedding/CompactParametrix/ClosedRange.lean"
+  ],
+  "cwd": "/workspace/scratch/279a81981324/repo",
+  "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/ClosedRange.lean",
+  "source_sha256_before": "8523b34db26a65a65d9990830ae192da8d0689ac4837031cddd191f670cd1dce",
+  "source_sha256_after": "8523b34db26a65a65d9990830ae192da8d0689ac4837031cddd191f670cd1dce",
+  "exit_code": 0,
+  "seconds": 4.760560677001195,
+  "host_started_at": "2026-12-05T16:06:32.330551+00:00",
+  "log_sha256": "b81a6456b2c7bb085145a5a4d8af7c9c32fd786f5502407eefab552f7fe3f78b",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "auxiliary packet; root build alone does not prove Theorem 1"
+}

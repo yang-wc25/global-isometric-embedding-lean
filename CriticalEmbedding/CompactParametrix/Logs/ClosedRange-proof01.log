@@ -1,0 +1,13 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake env /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ClosedRange.olean CriticalEmbedding/CompactParametrix/ClosedRange.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=235991f5cb13fe5f7dd3ecb1d5c798bcef7c7fc6d319626d96f82048300eec93
+CriticalEmbedding/CompactParametrix/ClosedRange.lean:53:2: error: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hy0] at hynorm
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.408

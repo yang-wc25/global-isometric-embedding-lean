@@ -1,0 +1,370 @@
+{
+  "source_registration_baseline": "a862fc21c96dc7041e485a5c4f620df6d0a19391",
+  "publication_parent_candidate": "dffecdd926d33e462a15c9bd52764ca35ce8d2ea",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_files": [
+    {
+      "path": "Kernel.lean",
+      "sha256": "38ed4d193f08a8d789bd0ffb6b2b68a1978e0456186dd3d3d730caa53053cbfb",
+      "strict_exit0_receipts": [
+        "Logs/Kernel-reuse02.json"
+      ]
+    },
+    {
+      "path": "ClosedRange.lean",
+      "sha256": "a1a274ec0888e390fe4835db955709aa43c73a59b818bac5d2ec341846554e18",
+      "strict_exit0_receipts": [
+        "Logs/ClosedRange-module01.json"
+      ]
+    },
+    {
+      "path": "Adjoint.lean",
+      "sha256": "7b721b51c920b83353b4fa3a0013b718c241db0f624a542a2d3f448bcdf7ab14",
+      "strict_exit0_receipts": [
+        "Logs/Adjoint-module01.json"
+      ]
+    },
+    {
+      "path": "CoreChecks.lean",
+      "sha256": "a59094cd2175c29c7f247a95d42714b99033740329ecd204461d6f6808565d32",
+      "strict_exit0_receipts": [
+        "Logs/CoreChecks-public01.json"
+      ]
+    },
+    {
+      "path": "ProjectedMaps.lean",
+      "sha256": "eb0dd910934f9234d41bbcd7ffd21d74a094f95c74f2fa9dd1322c0159a1d33c",
+      "strict_exit0_receipts": [
+        "Logs/ProjectedMaps-cp12_02.json"
+      ]
+    },
+    {
+      "path": "ProjectedCokernel.lean",
+      "sha256": "d18fa4e0ea151c944964e870ae18759003f795667a73609315f02ee8e9418ea7",
+      "strict_exit0_receipts": [
+        "Logs/ProjectedCokernel-module01.json"
+      ]
+    },
+    {
+      "path": "ProjectedChecks.lean",
+      "sha256": "cdd6c98b39573b54997606aa14e526cf3fc44d9c981b0039b8c89869bda37989",
+      "strict_exit0_receipts": [
+        "Logs/ProjectedChecks-cp12-audit01.json"
+      ]
+    }
+  ],
+  "production_declarations": [
+    {
+      "name": "CriticalEmbedding.CompactParametrix.finiteDimensional_ker_of_compact_leftError",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.finiteDimensional_coker_of_compact_rightError",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exists_antilipschitz_kerOrthogonal_of_compact_leftError",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.isClosed_range_of_compact_leftError",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.finiteDimensional_adjoint_ker_of_compact_rightError",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.rangeRestriction",
+      "kind": "def"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.rangeRestriction_apply",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.kernelProjection",
+      "kind": "def"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.kernelProjection_apply",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.quotientProjection",
+      "kind": "def"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.quotientProjection_mk",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.projectedKernelEquiv",
+      "kind": "def"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.projectedKernelEquiv_apply",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.projectedKernelEquiv_symm_apply",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.ker_mkQ_comp_rangeSubtype",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.range_mkQ_comp_rangeSubtype",
+      "kind": "theorem"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.projectedCokernelEquiv",
+      "kind": "def"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.projectedCokernelEquiv_apply_mk",
+      "kind": "theorem"
+    }
+  ],
+  "independent_transitive_axioms": {
+    "CriticalEmbedding.CompactParametrix.finiteDimensional_ker_of_compact_leftError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exists_antilipschitz_kerOrthogonal_of_compact_leftError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.isClosed_range_of_compact_leftError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.finiteDimensional_coker_of_compact_rightError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.finiteDimensional_adjoint_ker_of_compact_rightError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.rangeRestriction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.rangeRestriction_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.kernelProjection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.kernelProjection_apply": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.quotientProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.quotientProjection_mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedKernelEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedKernelEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedKernelEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.ker_mkQ_comp_rangeSubtype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.range_mkQ_comp_rangeSubtype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedCokernelEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedCokernelEquiv_apply_mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "independent_audit_scope": "18 named declarations; initial packaging; refreshed final-module consumer reruns pending",
+  "completed_lake_checks": [
+    "root-build-baseline02: exit 0, 2608 jobs",
+    "CoreChecks-lake-public01: exit 0, 2506 jobs"
+  ],
+  "pending": [
+    "refreshed consumers against final module packaging",
+    "combined public-build",
+    "remote immutable-commit readback",
+    "post-readback revalidation"
+  ],
+  "theorem1_proved": false,
+  "withheld_overlap_modules": [
+    "Fredholm",
+    "Reverse",
+    "Perturbation",
+    "Invariant",
+    "Eigenspace",
+    "EquivariantParametrix",
+    "Checks"
+  ],
+  "excluded_unverified_continuation": [
+    "ExteriorScalar",
+    "ExteriorTrace",
+    "ExteriorChecks",
+    "ExteriorHilbert",
+    "ExteriorMatrix",
+    "ExteriorAdjoint",
+    "ExteriorHilbertChecks"
+  ],
+  "attempts": [
+    {
+      "log": "Logs/Adjoint-audit01.log",
+      "completed_receipt": false,
+      "counted_as_success": false
+    },
+    {
+      "log": "Logs/Adjoint-direct02.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 3.14072611300071,
+      "source_sha256": "6080b7642f836be8d32978e2e19e9279b5fb1002a6bb9a56f2273b563fb8d937"
+    },
+    {
+      "log": "Logs/Adjoint-module01.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 2.326519989001099,
+      "source_sha256": "7b721b51c920b83353b4fa3a0013b718c241db0f624a542a2d3f448bcdf7ab14"
+    },
+    {
+      "log": "Logs/ClosedRange-module01.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 2.7418245380031294,
+      "source_sha256": "a1a274ec0888e390fe4835db955709aa43c73a59b818bac5d2ec341846554e18"
+    },
+    {
+      "log": "Logs/ClosedRange-proof01.log",
+      "completed_receipt": true,
+      "exit_code": 1,
+      "seconds": 4.407797002000734,
+      "source_sha256": "235991f5cb13fe5f7dd3ecb1d5c798bcef7c7fc6d319626d96f82048300eec93"
+    },
+    {
+      "log": "Logs/ClosedRange-proof02.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 4.760560677001195,
+      "source_sha256": "8523b34db26a65a65d9990830ae192da8d0689ac4837031cddd191f670cd1dce"
+    },
+    {
+      "log": "Logs/CoreChecks-lake-public01.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 14.143136613005481,
+      "source_sha256": "a59094cd2175c29c7f247a95d42714b99033740329ecd204461d6f6808565d32"
+    },
+    {
+      "log": "Logs/CoreChecks-public01.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 2.6854216729989275,
+      "source_sha256": "a59094cd2175c29c7f247a95d42714b99033740329ecd204461d6f6808565d32"
+    },
+    {
+      "log": "Logs/Kernel-attempt01.log",
+      "completed_receipt": true,
+      "exit_code": 1,
+      "seconds": 4.687927157996455,
+      "source_sha256": "c2c15852bdc291c14d054b69be9c14a84626ca426fb32989b8f68daa4f2c18f3"
+    },
+    {
+      "log": "Logs/Kernel-reuse02.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 3.84860763100005,
+      "source_sha256": "38ed4d193f08a8d789bd0ffb6b2b68a1978e0456186dd3d3d730caa53053cbfb"
+    },
+    {
+      "log": "Logs/ProjectedChecks-cp12-audit01.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 1.9878431690012803,
+      "source_sha256": "cdd6c98b39573b54997606aa14e526cf3fc44d9c981b0039b8c89869bda37989"
+    },
+    {
+      "log": "Logs/ProjectedCokernel-cp12_01.log",
+      "completed_receipt": true,
+      "exit_code": 1,
+      "seconds": 1.5706362630007789,
+      "source_sha256": "0ee87b02ca8394aae6a9338d94f74fb9ac033e769226fadc3295cd1a5d209d31"
+    },
+    {
+      "log": "Logs/ProjectedCokernel-cp12_02.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 2.1493422709972947,
+      "source_sha256": "49c50efe251e2fc8e756d95422de5ffde9194d23f7c6f9540a8560ab924339e6"
+    },
+    {
+      "log": "Logs/ProjectedCokernel-module01.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 1.6833115170011297,
+      "source_sha256": "d18fa4e0ea151c944964e870ae18759003f795667a73609315f02ee8e9418ea7"
+    },
+    {
+      "log": "Logs/ProjectedMaps-cp12_01.log",
+      "completed_receipt": true,
+      "exit_code": 1,
+      "seconds": 1.8376875940011814,
+      "source_sha256": "cb43859aa8e868725074cc1606b1c36d1964c288b1036b1c9c53248a9796e4e2"
+    },
+    {
+      "log": "Logs/ProjectedMaps-cp12_02.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 1.6241238640068332,
+      "source_sha256": "eb0dd910934f9234d41bbcd7ffd21d74a094f95c74f2fa9dd1322c0159a1d33c"
+    },
+    {
+      "log": "Logs/root-build-baseline02.log",
+      "completed_receipt": true,
+      "exit_code": 0,
+      "seconds": 12.958874295996793,
+      "source_sha256": null
+    }
+  ]
+}

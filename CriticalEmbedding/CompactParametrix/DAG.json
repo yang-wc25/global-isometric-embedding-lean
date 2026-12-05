@@ -1,0 +1,268 @@
+{
+  "packet": "new-batch-03-compact-parametrix",
+  "local_frozen": true,
+  "global_graph_frozen": false,
+  "baseline": "a862fc21c96dc7041e485a5c4f620df6d0a19391",
+  "source": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "nodes": [
+    {
+      "id": "NB03.CP1",
+      "file": "Kernel.lean",
+      "dependencies": [
+        "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension"
+      ],
+      "status": "strictly_verified_public_scope",
+      "publish": true
+    },
+    {
+      "id": "NB03.CP2a",
+      "file": "ClosedRange.lean",
+      "dependencies": [
+        "Mathlib compact operator sequential compactness",
+        "Hilbert orthogonal projection"
+      ],
+      "status": "strictly_verified_public_scope",
+      "publish": true
+    },
+    {
+      "id": "NB03.CP2b",
+      "file": "ClosedRange.lean",
+      "dependencies": [
+        "NB03.CP2a"
+      ],
+      "status": "strictly_verified_public_scope",
+      "publish": true
+    },
+    {
+      "id": "NB03.CP3",
+      "file": "Kernel.lean",
+      "dependencies": [
+        "Mathlib.Analysis.Normed.Group.Quotient",
+        "Mathlib compact operator quotient lemmas",
+        "closed range"
+      ],
+      "status": "strictly_verified_public_scope",
+      "publish": true
+    },
+    {
+      "id": "NB03.CP4",
+      "file": "Fredholm.lean",
+      "dependencies": [
+        "NB03.CP1",
+        "NB03.CP2b",
+        "NB03.CP3",
+        "Mathlib.Analysis.Normed.Operator.Fredholm.Basic"
+      ],
+      "status": "strictly_verified_local_audit_withheld_overlap",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP5",
+      "file": "Reverse.lean",
+      "dependencies": [
+        "NB03.CP4",
+        "Mathlib IsFredholm.exists_isQuasiInverse",
+        "finite range implies compact"
+      ],
+      "status": "strictly_verified_local_audit_withheld_overlap",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP6",
+      "file": "Perturbation.lean",
+      "dependencies": [
+        "NB03.CP4",
+        "NB03.CP5",
+        "compact ideal closure under composition and addition"
+      ],
+      "status": "strictly_verified_local_audit_withheld_overlap",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP7",
+      "file": "Perturbation.lean",
+      "dependencies": [
+        "NB03.CP6",
+        "Mathlib IsFredholm.index_continuousAt",
+        "connected real parameter line"
+      ],
+      "status": "strictly_verified_local_audit_withheld_overlap",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP8",
+      "file": "Invariant.lean",
+      "dependencies": [
+        "NB03.CP4",
+        "Mathlib compact operator restriction to closed submodules"
+      ],
+      "status": "strictly_verified_local_audit_withheld_overlap",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP9",
+      "file": "Eigenspace.lean",
+      "dependencies": [
+        "NB03.CP8",
+        "actual closed kernels of U minus sigma id"
+      ],
+      "status": "strictly_verified_local_audit_withheld_overlap",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP10",
+      "file": "Adjoint.lean",
+      "dependencies": [
+        "NB03.CP1",
+        "orthogonal range identity",
+        "compact compression to a closed subspace"
+      ],
+      "status": "strictly_verified_public_scope",
+      "publish": true
+    },
+    {
+      "id": "NB03.CP11",
+      "file": "EquivariantParametrix.lean",
+      "dependencies": [
+        "compact ideal",
+        "bounded involutions"
+      ],
+      "status": "strictly_verified_local_audit_withheld_overlap",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP12a",
+      "file": "ProjectedMaps.lean",
+      "dependencies": [
+        "Mathlib LinearMap.restrict",
+        "Mathlib Submodule.mapQ"
+      ],
+      "status": "strictly_verified_independent_consumers_and_axioms",
+      "publish": true
+    },
+    {
+      "id": "NB03.CP12b",
+      "file": "ProjectedMaps.lean",
+      "dependencies": [
+        "NB03.CP12a",
+        "idempotent p fixes its range"
+      ],
+      "status": "strictly_verified_independent_consumers_and_axioms",
+      "publish": true
+    },
+    {
+      "id": "NB03.CP12c",
+      "file": "ProjectedCokernel.lean",
+      "dependencies": [
+        "NB03.CP12a",
+        "idempotent q fixes its range",
+        "qT=Tp"
+      ],
+      "status": "strictly_verified_independent_consumers_and_axioms",
+      "publish": true
+    },
+    {
+      "id": "NB03.CP12d",
+      "file": "ProjectedCokernel.lean",
+      "dependencies": [
+        "NB03.CP12c",
+        "Mathlib LinearMap.quotKerEquivRange",
+        "Mathlib Submodule.range_mapQ"
+      ],
+      "status": "strictly_verified_independent_consumers_and_axioms",
+      "publish": true
+    },
+    {
+      "id": "NB03.CP13a",
+      "file": "ExteriorScalar.lean",
+      "dependencies": [
+        "Mathlib exteriorPower.map",
+        "Mathlib alternating multilinearity"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP13b",
+      "file": "ExteriorTrace.lean",
+      "dependencies": [
+        "NB03.CP13a",
+        "Mathlib exteriorPower.finrank_eq",
+        "Mathlib LinearMap.trace"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP13c",
+      "file": "ExteriorTrace.lean",
+      "dependencies": [
+        "NB03.CP13b",
+        "Mathlib Nat.sum_range_choose"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP14a",
+      "file": "ExteriorHilbert.lean",
+      "dependencies": [
+        "Mathlib Module.Basis.ExteriorAlgebra",
+        "Mathlib EuclideanSpace",
+        "Mathlib finite-dimensional linear-map continuity"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP14b",
+      "file": "ExteriorMatrix.lean",
+      "dependencies": [
+        "Mathlib ExteriorAlgebra.basis_mul_of_disjoint",
+        "Mathlib CliffordAlgebra.contractLeft_\u03b9_mul"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP14c",
+      "file": "ExteriorMatrix.lean",
+      "dependencies": [
+        "NB03.CP14b",
+        "actual signed insertion/deletion coefficients"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP14d",
+      "file": "ExteriorAdjoint.lean",
+      "dependencies": [
+        "NB03.CP14a",
+        "NB03.CP14c",
+        "Mathlib actual matrix-adjoint identity"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    }
+  ],
+  "outgoing": [
+    {
+      "from": "NB03.CP1/CP2/CP3/CP10",
+      "to": "SignedPencils:P02.03.a",
+      "integration": "one-sided auxiliary endpoints; original owner keeps full Fredholm production"
+    },
+    {
+      "from": "NB03.CP12",
+      "to": "SignedPencils:P02 actual equivariant kernel/cokernel trace bridge",
+      "integration": "new algebraic bridge registered; original trace/sign/tensor definitions retained"
+    }
+  ],
+  "scope_update_issue_comment": 7441241780,
+  "interface_frozen_utc": "2026-12-05T16:25:00Z",
+  "verified_baseline": "6cfacc55d54803ceacdced0d56c8413a591d3cc0",
+  "cp13_claim": 7441357131,
+  "cp14_claim": 7441537606
+}

@@ -1,0 +1,7 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake env /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ClosedRange.olean CriticalEmbedding/CompactParametrix/ClosedRange.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=8523b34db26a65a65d9990830ae192da8d0689ac4837031cddd191f670cd1dce
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.761

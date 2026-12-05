@@ -1,0 +1,44 @@
+# New batch 3: one-sided compact errors and projected subquotients
+
+This independently owned auxiliary directory supplies reusable steps for the pinned manuscript's Toeplitz and equivariant Fredholm arguments. Original window 6 retains `SignedPencils/P02`, its full compact-parametrix theorem, perturbation and sign-index results. This packet does not prove the global embedding theorem.
+
+## Baseline, claims and scope
+
+- Target source baseline: `a862fc21c96dc7041e485a5c4f620df6d0a19391`.
+- Mathematical source: `global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff1d`, `papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex`, blob `c823daa54a9eac94ac2c2fc5926082c84ab415ab`; the compact-error argument starts at lines 1710–1734.
+- Initial claim: [Issue 1 comment 7440966364](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7440966364).
+- Contraction after concurrent-owner review, and new projected-subquotient bridge: [Issue 1 comment 7441241780](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7441241780).
+- Only this new directory is writable by this team. Original owners, new-batch owners, shared definitions, Lake configuration and global graph are unchanged.
+- Exactly three direct gpt-6.2-astra agents with ultra reasoning: definitions/reuse, proofs, and independent audit. No descendants, timers or automatic wakeups.
+
+## Public analytic endpoints
+
+For bounded maps T:E→F and S:F→E, the left error is id_E−ST and the right error is id_F−TS. The spaces can differ and can be infinite dimensional.
+
+| File | Proved conclusion | Actual assumptions |
+| --- | --- | --- |
+| `Kernel.lean` | The actual kernel of T has finite dimension | Compact left error; complete nontrivially normed scalar field |
+| `ClosedRange.lean` | T is bounded below on its actual kernel's orthogonal complement | Compact left error; real or complex inner product spaces |
+| `ClosedRange.lean` | The actual range of T is closed | Previous assumptions and completeness of E |
+| `Kernel.lean` | The actual quotient F/range T has finite dimension | Compact right error and closed range; complete nontrivially normed scalar field |
+| `Adjoint.lean` | The actual kernel of T.adjoint has finite dimension | Compact right error alone; real or complex Hilbert spaces |
+
+`CoreChecks.lean` consumes these results with the same T and S, including both quotient conclusions after interchanging their roles. All five transitive axiom queries return only `propext`, `Classical.choice`, and `Quot.sound`. Exact strict Lean commands, source hashes, exit status and output are recorded under `Logs/`. Root `lake build` is an auxiliary integration check: the unchanged root entry point still declares the target proposition rather than proving Theorem 1.
+
+## Algebraic bridge
+
+### Verification status for the first source publication
+
+Every production source in the first packet has a matching strict Lean exit-0 receipt for its current bytes. The independent analytic and algebraic consumers previously queried all 18 declarations with only standard Lean axioms. The later module-header packaging changes were separately checked on the affected production sources. Reruns of the unchanged consumers against that final packaging, the combined explicit Lake target, and post-publication readback checks are still queued at the time this first packet is prepared; they are not counted as completed checks. The existing recorded root build passed 2608 jobs, and the earlier analytic-consumer Lake build passed 2506 jobs. This is a checked auxiliary-source publication, not the global theorem's release gate.
+
+CP12 identifies actual kernels and cokernels after restricting T to the ranges of intertwining idempotents. It is built over an arbitrary field from Mathlib's actual submodule quotients and first isomorphism theorem. The precise signatures and ownership were frozen in `INTERFACES.md` and `DAG.json` before implementation. Its status is recorded separately from the five analytic results.
+
+The original owner's `FredholmTraceSector` is a consuming draft awaiting CP12 integration; it is not a verified published module. CP12 gives general representative-preserving subquotient equivalences for that interface. No second trace or sign-index definition is added.
+
+## Reuse and publication discipline
+
+The existing lakefile directly supplies Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` and the previous parallelizable global embedding export. The earlier local JanetCartan formalization, parallelization work and adapted SphereEversion assets are inventoried in the root reuse record and the pinned SignedPencils reuse audit; their hypotheses are not substituted for the present global theorem. No dependency pin or import subtree is changed here.
+
+After detecting concurrent original-window-6 implementations, this team withheld its independently checked full Atkinson, perturbation, invariant/eigenspace, and averaged-parametrix sources from publication. Their overlapping complex specializations count once, through the original owner. `PUBLICATION_SCOPE.md` distinguishes public files from local cross-checks. Publication uses the latest main as parent, `expected_sha` and `force=false`, with full file readback and rechecking of the readback contents.
+
+Remaining upstream obligations include integrating the actual Hardy/Toeplitz compact errors, the Koszul and representation-index calculation, the K-theory obstruction, and the geometric/global convergence chain. CP13 and CP14 are registered continuation work; their source drafts are excluded from this first publication. No auxiliary theorem, conditional interface or default build is represented as completion of Theorem 1.
