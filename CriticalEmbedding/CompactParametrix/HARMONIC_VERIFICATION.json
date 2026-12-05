@@ -1,0 +1,79 @@
+{
+  "packet": "energy",
+  "publication_parent": "b74fc0943d1597a7ea45ca996b894b68a3b8a6b0",
+  "status": "strict_and_explicit_joint_lake_verified_before_source_publication",
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean",
+      "source_sha256": "10789bf9973b5215acc9c469ac8675814e7afe3b26d7e62600c5bd5509814a74",
+      "source_git_blob": "211e197ce580390da50bc53e7717071b87498aa1",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/SquareZeroHilbert-degree_post20.json",
+      "strict_log_sha256": "9158505b70b6896fe8a6b41d36057132ca2e62c2a13c451e4d3ea61788e4b202",
+      "strict_exit": 0,
+      "strict_seconds": 2.623800310997467
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean",
+      "source_sha256": "cb1de62cd9cb3290e98f9ecae9eb65c6c5762d97b388550937dfa64b9bc6e175",
+      "source_git_blob": "abdba24f5919d7faef200b9053b169c06ad650b9",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/SquareZeroHilbertChecks-degree_post20.json",
+      "strict_log_sha256": "34506595037990bf75abf811fd046756bcfb1bf07bc52e021473cc83c0885b0e",
+      "strict_exit": 0,
+      "strict_seconds": 2.277040250999562
+    }
+  ],
+  "declaration_names": [
+    "CriticalEmbedding.CompactParametrix.norm_add_adjoint_sq_of_square_zero",
+    "CriticalEmbedding.CompactParametrix.ker_add_adjoint_eq_inf_of_square_zero"
+  ],
+  "declaration_count": 2,
+  "theorem_count": 2,
+  "definition_or_abbreviation_count": 0,
+  "independent_examples": 3,
+  "strict_axioms": {
+    "CriticalEmbedding.CompactParametrix.norm_add_adjoint_sq_of_square_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.ker_add_adjoint_eq_inf_of_square_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_axioms": {
+    "CriticalEmbedding.CompactParametrix.norm_add_adjoint_sq_of_square_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.ker_add_adjoint_eq_inf_of_square_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_receipt": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-parity_energy_lake21.json",
+  "lake_log_sha256": "5d4144cd14fa785058bf715bc93ba5124deb4e8f29492ee1b0ee71c4801d110f",
+  "lake_exit": 0,
+  "lake_jobs": 2684,
+  "lake_seconds": 27.94770589900145,
+  "actual_start": "2026-12-05T19:20:22.007005+00:00",
+  "joint_gate_total_queries": 11,
+  "queries_counted_in_this_packet": 2,
+  "joint_lake_warning_count": 12,
+  "joint_lake_warning_origins": [
+    "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean",
+    "CriticalEmbedding/Foundations/Target.lean",
+    "CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean",
+    "CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean",
+    "src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean"
+  ],
+  "source_revision": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "postpublication_readback": "pending against the actual immutable source commit",
+  "postpublication_recompile": "pending; prepublication output is not relabeled",
+  "theorem1": "open; no concrete Hardy harmonic-kernel or index claim is added"
+}

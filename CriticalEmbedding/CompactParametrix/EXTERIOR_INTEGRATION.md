@@ -15,8 +15,8 @@ whole argument. It does not reassign any original-window or B04 node.
 | Orthogonal projection onto one actual exterior degree | CP17 uses Mathlib `Submodule.starProjection` on CP14e’s actual range | The repaired producer and five independent consumers passed strict Lean and the complete 2920-job combined Lake gate with all seven standard-axiom closures. B04 retains Hardy/total-degree projections and completion. |
 | A Hilbert tensor with that finite factor | CP15 `tensorEuclideanEquivPiLp` | Published in 551883148319e1b8760d36deb85f3b2c50b9b72f and independently rebuilt from full readback. All four declarations have standard axiom closures. Actual tensor completeness is derived from H through the finite-coordinate isometry. |
 | Compact Hardy commutator with an exterior coefficient | CP16 `TensorProduct.mapL` | The producer and four real consumers passed strict Lean and the complete 2920-job combined Lake gate with all three exact standard-axiom closures. It directly consumes B04's published `MatrixBlocks` and actual Hardy `Commutator`. |
-| Same original finite parity representation in full Hilbert coordinates | CP18 consumes original `P02.parityExteriorSpace` and `parityExteriorAction`, CP14e, and existing Pi/index equivalences | Eight signatures were frozen before implementation. Both producers passed strict Lean after only the three bridge file formats were aligned with the original legacy-module boundary. The repaired independent consumers passed strict Lean with all eight standard-axiom queries; explicit Lake remains pending; actual sum/action diagrams retain the same objects and leave sign/trace with the original owner. |
-| Actual projection onto the same finite parity range | CP19 identifies the original filtered sum of CP17 projections with CP18's actual range.starProjection | The exact operator identity passed strict Lean; its repaired independent consumer passed strict Lean and its exact standard-axiom query; the separate explicit Lake gate remains pending. No new projection or generic range/fixed theorem is introduced. |
+| Same original finite parity representation in full Hilbert coordinates | CP18 consumes original `P02.parityExteriorSpace` and `parityExteriorAction`, CP14e, and existing Pi/index equivalences | Eight signatures were frozen before implementation. Both producers passed strict Lean after only the three bridge file formats were aligned with the original legacy-module boundary. The repaired independent consumers passed strict Lean with all eight standard-axiom queries; the joint explicit Lake gate completed2684 jobs; actual sum/action diagrams retain the same objects and leave sign/trace with the original owner. |
+| Actual projection onto the same finite parity range | CP19 identifies the original filtered sum of CP17 projections with CP18's actual range.starProjection | The exact operator identity passed strict Lean; its repaired independent consumer passed strict Lean and its exact standard-axiom query; the joint explicit Lake gate completed2684 jobs. No new projection or generic range/fixed theorem is introduced. |
 | Actual bounded Koszul differential and square modulo compacts | B04/original P02, consuming the preceding interfaces | Not produced or counted by this packet. The actual creation/contraction algebra, shift relations and finite sums must all refer to the same operators. |
 | Harmonic kernel in the full Hilbert space | Algebraic exactness plus genuine finite total-degree projections and density, in the existing upstream scope | Still separate from polynomial exactness and from CP15's completeness proof. |
 
@@ -63,3 +63,12 @@ No new mathematical obstruction or irreparable counterexample is claimed.
 
 This dependency record adds no Lean source, no theorem count, no assumption to
 Theorem 1, and no ownership claim beyond CP13–CP19.
+
+
+CP20's two generic square-zero Hilbert theorems passed strict Lean and the
+2684-job joint explicit Lake gate. B04 requested these exact interfaces in
+7443624618, and 7443667955 registered them before implementation. They do
+not identify the concrete Hardy kernel. The existing
+`fredholm_restrict_of_compact_parametrix` can later consume B04's actual
+`D`, its same compact square error, closed even/odd sectors and genuine
+bidirectional interchange directly. No second restriction theorem is needed.

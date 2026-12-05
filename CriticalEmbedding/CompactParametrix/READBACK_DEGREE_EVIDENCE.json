@@ -1,0 +1,78 @@
+{
+  "commit": "bab014fc980a6f2af239e6cc263ece892078a5d0",
+  "parent_expected_sha": "120685f9871f2ea2749b47fc8d7c8286dee0f8dc",
+  "branch": "main",
+  "force": false,
+  "exact_files": 11,
+  "full_readback": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DEGREE_POST_PUBLICATION_VERIFICATION.json",
+      "git_blob": "48c484d407d3ec0b55770ade2f64852882c2262b",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DEGREE_POST_PUBLICATION_AUDIT.md",
+      "git_blob": "178a6560da9febf81a36fdeb9481af74ffb00fa0",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_DEGREE.json",
+      "git_blob": "5cf254178e03740d5a3678a6259211ae61e4b886",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-degree_post20.log",
+      "git_blob": "d6421d4cd7da44dc4b01b0865091d14829c7e038",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-degree_post20.json",
+      "git_blob": "43f0446942eb20b6e46bff673ad0631dd81dff13",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/degree-postpublication-cache-reset.json",
+      "git_blob": "b3d17abae2a754319437823b0b025224f70280b6",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DEGREE_VERIFICATION.json",
+      "git_blob": "c392b54eecc35018f0ad50553a6a044a8ab5c832",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "git_blob": "e209cfc1cfa3a3ed4501b5484ce42a7ba01a84dc",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "git_blob": "749ef676273b625db0b06a2683cc793aabc75ba1",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md",
+      "git_blob": "acb9557402f3a9e39cd71d63d8962df56aed507c",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "git_blob": "a0867750babdcbd1aa932c5f5ab255a5f6169321",
+      "text_equal": true,
+      "blob_equal": true
+    }
+  ],
+  "changed_allowlist_exact": true,
+  "lean_source_changes": 0,
+  "scope": "Actual postpublication degree evidence; no additional mathematical declarations"
+}

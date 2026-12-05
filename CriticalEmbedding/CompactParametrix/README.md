@@ -175,8 +175,8 @@ strict exit-zero receipts. The first independent consumers printed all nine
 standard-axiom queries, but each returned one due to a dimension-zero consumer
 elaboration failure. Those consumers were repaired without changing any
 production statement. Both repaired consumers subsequently passed strict
-Lean with all nine exact standard-axiom queries. The separate explicit Lake
-gate is pending. `PARITY_PLAN.md` and `PARITY_PROJECTION_PLAN.md` preserve the exact
+Lean with all nine exact standard-axiom queries. Their separate explicit Lake gate completed 2684 jobs successfully; the
+parity sources await their separate source publication. `PARITY_PLAN.md` and `PARITY_PROJECTION_PLAN.md` preserve the exact
 original representation and action. These source files remain outside the
 degree packet and its count.
 
@@ -187,9 +187,42 @@ It adds no normality, finite-dimensionality, closed-range or precomputed
 orthogonality assumption. Both producer and independent consumer passed
 strict Lean, including a nonzero square-zero map on the real Hilbert plane
 and the zero-dimensional complex boundary. Both exact theorem closures use
-only the standard three axioms. Their separate explicit Lake gate is pending,
-and these continuation sources remain excluded from the degree packet.
+only the standard three axioms. Their explicit Lake gate completed 2684 jobs successfully. These sources
+remain excluded from the earlier degree packet and enter the next source
+allowlist below.
 `HARMONIC_REUSE.md` records the existing Mathlib inputs and the independent
 hand calculation of B04's proposed Dirac square, without counting that
 calculation as a Lean result. The actual Hardy harmonic kernel, equivariant
 index and Theorem 1 remain open upstream obligations.
+
+## Square-zero Hilbert energy and kernel (CP20)
+
+`SquareZeroHilbert.lean` proves precisely the norm-square identity for
+`delta + delta.adjoint` and the equality of its actual kernel with the
+intersection of the two actual kernels. `SquareZeroHilbertChecks.lean`
+contains three independent examples: a nonzero square-zero map on the real
+Hilbert plane, a vector excluded from its harmonic kernel, and an arbitrary
+operator on the zero-dimensional complex Hilbert space. The production
+statements allow complete real or complex Hilbert spaces of arbitrary
+dimension and impose only the actual square-zero equation on the bounded
+operator.
+
+Both sources passed strict Lean. The joint explicit Lake gate for these
+consumers and the separately scoped parity consumers completed 2684 jobs
+in 27.948 seconds, with all seven new modules actually built and all fourteen
+project-source hashes stable. Its eleven new declaration queries comprise
+exactly the two CP20 theorems and nine separately counted parity declarations.
+Each closure uses only the standard three axioms. The joint log contains
+twelve module-format warnings: seven from the existing target/metric imports,
+four from original P02 legacy imports and one from the parity consumer's
+Mathlib tactic import. No check or warning was disabled.
+
+The two CP20 files add two theorems and no definitions: the cumulative source
+allowlist becomes 45 theorems and fourteen definitions or abbreviations,
+59 declarations in 24 Lean source/check files. The five parity files are not
+part of this two-source allowlist. `HARMONIC_AUDIT.md` and
+`HARMONIC_VERIFICATION.json` record the exact gates; downloaded-source
+readback and actual postpublication rebuilding remain separate pending steps.
+`HARMONIC_CONSUMER_HANDOFF.md` maps the remaining actual total-degree,
+closed-sector and fixed-vacuum requirements to B04 and original window 6,
+using the existing Mathlib and published Fredholm restriction APIs.

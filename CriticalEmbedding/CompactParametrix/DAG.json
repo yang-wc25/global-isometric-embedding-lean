@@ -390,7 +390,7 @@
         "Mathlib Set.powersetCard.prodEquiv",
         "Mathlib finrank_fin_fun and card_le_univ"
       ],
-      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
+      "status": "strict_and_explicit_lake_verified_before_source_publication",
       "publish": false
     },
     {
@@ -401,7 +401,7 @@
         "NB03.CP14e",
         "Mathlib Pi linear equivalences"
       ],
-      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
+      "status": "strict_and_explicit_lake_verified_before_source_publication",
       "publish": false
     },
     {
@@ -412,7 +412,7 @@
         "NB03.CP14e actual inclusion square",
         "Mathlib LinearIsometry.piLpExtendByZero"
       ],
-      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
+      "status": "strict_and_explicit_lake_verified_before_source_publication",
       "publish": false
     },
     {
@@ -423,7 +423,7 @@
         "Published SignedPencils.P02.parityExteriorAction",
         "Mathlib exteriorPower.coe_map"
       ],
-      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
+      "status": "strict_and_explicit_lake_verified_before_source_publication",
       "publish": false
     },
     {
@@ -435,7 +435,7 @@
         "NB03.CP18c actual isometric inclusion",
         "Mathlib starProjection characterization"
       ],
-      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
+      "status": "strict_and_explicit_lake_verified_before_source_publication",
       "publish": false
     },
     {
@@ -446,8 +446,8 @@
         "Mathlib Pythagorean norm identity",
         "actual bounded differential comp-self equals zero"
       ],
-      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
-      "publish": false
+      "status": "strict_and_explicit_lake_verified_before_source_publication",
+      "publish": true
     },
     {
       "id": "NB03.CP20b",
@@ -456,8 +456,8 @@
         "Mathlib ContinuousLinearMap.ker_self_comp_adjoint",
         "actual square-zero equation and actual kernel"
       ],
-      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
-      "publish": false
+      "status": "strict_and_explicit_lake_verified_before_source_publication",
+      "publish": true
     }
   ],
   "outgoing": [

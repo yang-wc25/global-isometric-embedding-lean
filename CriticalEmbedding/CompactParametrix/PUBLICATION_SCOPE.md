@@ -96,3 +96,21 @@ are uploaded. CP18/19 and CP20 source/check files are excluded; their plans
 may be included without counting their drafts as a result. Actual full remote
 readback and reconstruction of the published sources are separately recorded
 after the source commit exists.
+
+## Square-zero Hilbert packet (CP20)
+
+The source allowlist adds only `SquareZeroHilbert.lean` and
+`SquareZeroHilbertChecks.lean`. Their two theorems, three independent examples,
+two matching strict exit-zero receipts and exact standard-axiom queries are
+independently reviewed. The shared explicit Lake invocation also verifies
+nine separately scoped parity declarations; they do not enter this source
+allowlist or its count. The joint command completed 2684 jobs, actually built
+all seven requested new modules, preserved fourteen project-source hashes
+and reported twelve module-format warnings in the documented legacy imports.
+
+This packet adds two theorems and zero definitions. The cumulative source
+allowlist becomes 59 declarations in 24 Lean files: 45 theorems and fourteen
+definitions or abbreviations. CP18/19 source files still await their own
+publication. Immutable full readback and actual reconstruction of CP20 are
+subsequent gates, not relabeled prepublication checks. The concrete Hardy
+harmonic kernel, sector index and Theorem 1 remain with their original owners.
