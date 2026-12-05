@@ -122,3 +122,6 @@ in NEXT.md and is blocked on their actual publication.
 
 | H20 | Select a smooth time from the same open-window residual certificate | Original smoothAt_implicit_branch, residual continuity, scalar vertical derivative | SmoothBracketTime.lean |
 | H21 | Keep one smooth hitting time and all actual physical spectrum data on a smaller closed ball | H17 once, H20 once, old unique center | PhysicalRootTime.lean |
+
+| H22 | Produce a positive original Q01 Diophantine reserve for every fixed rational translate of sqrt2 | Existing irrational/quadratic facts, Mathlib Liouville and polynomial degree | QuadraticDiophantine.lean |
+| H23 | Uniform original shifted denominator floor from the same fixed ratio and negative magnitude reserve | H22 once, original shiftedCurlFloor_of_diophantine | QuadraticDiophantine.lean |

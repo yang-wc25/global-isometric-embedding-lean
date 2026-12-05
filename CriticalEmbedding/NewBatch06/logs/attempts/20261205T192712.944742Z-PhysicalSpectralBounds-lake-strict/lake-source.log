@@ -1,0 +1,85 @@
+START_UTC: 2026-12-05T19:36:47.304981+00:00
+CWD: /workspace/scratch/331958c84fb6/repo
+SOURCE_SHA256: fd38a8976f19c397a22bde26871aee91ff76557b6c6966c62bf538d964109a6e
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake", "build", "CriticalEmbedding.NewBatch06.PhysicalSpectralBounds"]
+
+⚠ [2372/2380] Replayed CriticalEmbedding.NewBatch06.GramSpectrum
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2817/2821] Replayed CriticalEmbedding.NewBatch06.GramTransport
+warning: CriticalEmbedding/NewBatch06/GramTransport.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2818/2821] Built CriticalEmbedding.Stress.Phase1.TopologyChecks (1.6s)
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:62:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:63:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:64:0: 'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2820/2821] Built CriticalEmbedding.Installation.UniformMargins (1.8s)
+warning: CriticalEmbedding/Installation/UniformMargins.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/UniformMargins.lean:113:0: 'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/UniformMargins.lean:114:0: 'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2821/2821] Building CriticalEmbedding.NewBatch06.PhysicalSpectralBounds (3.4s)
+warning: CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean: imports `Mathlib.Topology.Instances.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean -o /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.olean -i /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.ilean -c /workspace/scratch/331958c84fb6/repo/.lake/build/ir/CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.c --setup /workspace/scratch/331958c84fb6/repo/.lake/build/ir/CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.setup.json --json
+warning: CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean:55:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean:68:31: Application type mismatch: The argument
+  Continuous.continuousAt he
+has type
+  ContinuousAt.{u_1, u_1} e ?m.325
+but is expected to have type
+  ContinuousAt.{0, u_1} (Prod.mk w.1) ↑w.2
+in the application
+  ContinuousAt.comp (ContinuousAt.prodMk h.left h.right.left) (Continuous.continuousAt he)
+error: CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean:95:6: Type mismatch: After simplification, term
+  ContinuousOn.neg hmcont
+ has type
+  ContinuousOn neg (O ×ˢ univ)
+but is expected to have type
+  ContinuousOn (fun w => -neg w) (O ×ˢ univ)
+error: CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean:96:6: Type mismatch: After simplification, term
+  ContinuousOn.div continuousOn_const (ContinuousOn.add continuousOn_const (ContinuousOn.abs hpcont)) fun w x =>
+    ne_of_gt
+      (add_pos_of_pos_of_nonneg
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl (Nat.ble 1 1)))
+        (abs_nonneg (pos w)))
+ has type
+  ContinuousOn ((fun x => ?m.1182) / ((fun x => 1) + fun x => |pos x|)) (O ×ˢ univ)
+but is expected to have type
+  ContinuousOn (fun w => (1 + |pos w|)⁻¹) (O ×ˢ univ)
+error: CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean:99:6: Type mismatch: After simplification, term
+  ContinuousOn.div continuousOn_const (ContinuousOn.add continuousOn_const (ContinuousOn.abs hmcont)) fun w x =>
+    ne_of_gt
+      (add_pos_of_pos_of_nonneg
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl (Nat.ble 1 1)))
+        (abs_nonneg (neg w)))
+ has type
+  ContinuousOn ((fun x => ?m.1255) / ((fun x => 1) + fun x => |neg x|)) (O ×ˢ univ)
+but is expected to have type
+  ContinuousOn (fun w => (1 + |neg w|)⁻¹) (O ×ˢ univ)
+error: CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean:125:24: Unknown identifier `p₀`
+Some required targets logged failures:
+- CriticalEmbedding.NewBatch06.PhysicalSpectralBounds
+error: build failed
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=12.847

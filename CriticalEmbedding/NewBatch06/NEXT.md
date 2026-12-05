@@ -656,3 +656,11 @@ SMOOTH_TIME_PLAN.md. H20 is one generic residual-to-smooth-time consumer
 of the existing original implicit API; H21 calls H17 once and H20 once,
 retaining all physical witnesses and returning half the old ball radius.
 Only the existing original reuse_bridge and root own these two sources.
+
+## H22/H23: arithmetic reserve at the fixed quadratic target
+
+QUADRATIC_DIOPHANTINE_PLAN.md fixes two complete signatures in the sole
+QuadraticDiophantine.lean file. The original proof direct agent consumes
+Mathlib Liouville and the original shiftedCurlFloor theorem directly.
+The same epsilon depends only on fixed q and precedes all parameters and
+occupations; actual physical nonresonance is claimed only at hitting times.

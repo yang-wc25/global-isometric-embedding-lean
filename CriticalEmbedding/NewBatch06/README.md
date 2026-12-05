@@ -219,3 +219,12 @@ floor, unique target time and residual bound on a fixed inner interval.
 Their exact two-name complete build and independent audit are documented
 in PHYSICAL_ROOT_WINDOW_VERIFICATION.md. No joint geometric X/F producer
 or global theorem proof is supplied by these conditional consumers.
+
+## Uniform physical spectral magnitudes
+
+PhysicalSpectralBounds obtains common positive lower and finite upper
+bounds for both signed values of the actual weighted operator on a compact
+time set and one closed parameter ball. Its one-name/two-source complete
+gate and preserved initial failure are documented in
+PHYSICAL_SPECTRAL_BOUNDS_VERIFICATION.md. The exact existing compact
+reserve is reused once; no regularity of H or its square root is added.

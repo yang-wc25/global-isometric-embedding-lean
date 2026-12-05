@@ -50,3 +50,14 @@ retain separate proof, build and publication scopes.
 Run verify_physical_root_window.py with --toolchain-bin when needed. CAS,
 complete readback and the downloaded empty-build verification are recorded
 only after those actions actually finish.
+
+## Actual publication and downloaded rebuild
+
+At `3f9eb1faca0aa9a9734f0cdad00ed13659d7f339`, all32 published files
+were fully read back, with exact contents, Git blobs and path comparison.
+The independent downloaded snapshot had no initial build outputs and
+returned versions0, explicit Lake0 (100.161 s), default Lake0 (5.833 s)
+and fresh strict0 (2.020 s). The same three source hashes and exact two
+signature/axiom queries matched; no nonstandard axiom occurred. Full raw
+output and ninth-publication-readback.json are retained. The post result
+SHA-256 is `913aedcba251c6e638d6729fb976f1943e53d00adaa1c3fb2ed7bddf638fe6d9`.

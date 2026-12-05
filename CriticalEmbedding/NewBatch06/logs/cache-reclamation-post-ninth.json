@@ -1,0 +1,18 @@
+{
+  "created_at": "2026-12-05T20:04:54.847335+00:00",
+  "path": "/workspace/scratch/331958c84fb6/intake/readback-3f9eb1faca0a/repo/.lake/build",
+  "scope": "Regenerable outputs of completed own ninth downloaded verification only; all source bytes and all raw logs retained.",
+  "successful_result_sha256": "913aedcba251c6e638d6729fb976f1943e53d00adaa1c3fb2ed7bddf638fe6d9",
+  "measured_bytes": 89810235,
+  "all_raw_logs_match_primary_archive": true,
+  "disk_before": {
+    "total": 20957446144,
+    "used": 19401334784,
+    "free": 465592320
+  },
+  "disk_after": {
+    "total": 20957446144,
+    "used": 19310436352,
+    "free": 556490752
+  }
+}

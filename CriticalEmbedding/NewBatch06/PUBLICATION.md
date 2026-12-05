@@ -237,3 +237,31 @@ The complete raw output is in
 logs/20261205T193438.390022Z-postpublication-90cdafb/ and
 eighth-publication-readback.json. Later same-root windows, actual spectral
 reserves and the physical-family producer are outside this three-name scope.
+
+## Ninth group: published, fully read back and rebuilt
+
+Commit `3f9eb1faca0aa9a9734f0cdad00ed13659d7f339` has parent and
+expected_sha `239525aa85eddb4a3c1dcd0d220c53b2c5295433` and tree
+`1cd753133d0ea1a909b1e34dcb7cbf94e302c05e`. Its force=false update
+succeeded, with no failed CAS attempt. All32 changed files were fetched
+in full, with exact UTF-8 and Git blob equality. The one-commit comparison
+contains exactly the32 owned paths. The independently audited payload
+SHA-256 is `631432259b9950d09c7fb3790d3f7933c9197214426a9fe16c1134732237570a`.
+
+The actual downloaded snapshot contains1326 verified external baseline
+files and274 cumulative owned files, starting without build outputs.
+Its downloaded verifier completed all four actual commands:
+
+| Command | Exit | Elapsed |
+|---|---:|---:|
+| versions | 0 | 0.066 s |
+| lake-explicit | 0 | 100.161 s |
+| lake-default | 0 | 5.833 s |
+| strict-axioms | 0 | 2.020 s |
+
+All three source hashes stayed fixed. Exactly two complete signatures and
+two transitive axiom queries matched, with only the standard three axioms.
+Full evidence is in ninth-publication-readback.json and
+logs/20261205T195452.103737Z-postpublication-3f9eb1f/. This verifies H14/H15
+only. Later physical bounds, root reserves, complete frame certificates,
+smooth times and arithmetic conditions keep separate exact-name scopes.

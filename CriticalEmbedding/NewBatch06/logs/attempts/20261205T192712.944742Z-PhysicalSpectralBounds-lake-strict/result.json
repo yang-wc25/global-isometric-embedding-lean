@@ -1,0 +1,19 @@
+{
+  "source": "CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean",
+  "source_sha256_before": "fd38a8976f19c397a22bde26871aee91ff76557b6c6966c62bf538d964109a6e",
+  "source_sha256_after": "fd38a8976f19c397a22bde26871aee91ff76557b6c6966c62bf538d964109a6e",
+  "commands": [
+    {
+      "label": "lake-source",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.PhysicalSpectralBounds"
+      ],
+      "exit_status": 1,
+      "elapsed_seconds": 12.847,
+      "log": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T192712.944742Z-PhysicalSpectralBounds-lake-strict/lake-source.log"
+    }
+  ],
+  "exit_status": 1
+}

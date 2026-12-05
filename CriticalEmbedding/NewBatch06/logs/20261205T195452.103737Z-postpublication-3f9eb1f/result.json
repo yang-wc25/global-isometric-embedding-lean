@@ -1,0 +1,85 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalRootSlice.lean": "f7e1be66f3adad3b6113dda4ade4f298567a24b8f2652ac5fb4aba6c8c06369b",
+    "CriticalEmbedding/NewBatch06/PhysicalRootWindow.lean": "6175d0a2ed2f927b098fd1c384cdc7d8662ebf2f8a13560c96ecde100abb1882",
+    "CriticalEmbedding/NewBatch06/PhysicalRootWindowChecks.lean": "c44d4b274c8fb34a87c2d432c700c9c9951a1162e7c93e5257e49c333161e600"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalRootSlice.lean": "f7e1be66f3adad3b6113dda4ade4f298567a24b8f2652ac5fb4aba6c8c06369b",
+    "CriticalEmbedding/NewBatch06/PhysicalRootWindow.lean": "6175d0a2ed2f927b098fd1c384cdc7d8662ebf2f8a13560c96ecde100abb1882",
+    "CriticalEmbedding/NewBatch06/PhysicalRootWindowChecks.lean": "c44d4b274c8fb34a87c2d432c700c9c9951a1162e7c93e5257e49c333161e600"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.066,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T195452.103737Z-postpublication-3f9eb1f/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.PhysicalRootWindowChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 100.161,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T195452.103737Z-postpublication-3f9eb1f/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 5.833,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T195452.103737Z-postpublication-3f9eb1f/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/PhysicalRootWindowChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.02,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T195452.103737Z-postpublication-3f9eb1f/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 2,
+    "signature_count": 2,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.continuedPhysicalRatio_baseSlice_germ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_uniform_continued_physical_ratio_bracket": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "Central ratio germ and compact-time spectral bracket on the same physical root and Hessian."
+}

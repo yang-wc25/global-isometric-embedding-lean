@@ -177,3 +177,19 @@ logs/20261205T194525.190212Z-physical-root-window-prepublication. All three
 source hashes stayed fixed; exactly two signatures/axiom queries matched
 with only the standard three axioms. Independent audit SHA
 eb56d487841a9505b032bce728c8ad4c233b02c93018c68017f2bd7b98785794.
+
+### H22/H23 frozen before implementation, 2026-12-05T20:00:34.710248+00:00
+
+Only QuadraticDiophantine.lean, two public theorems, original proof direct
+agent. Complete signatures/reuse/quantifier bounds fixed in
+QUADRATIC_DIOPHANTINE_PLAN.md; mainc3d6c9fa51784459d99e52f9c9dc6fd025bea538,
+1344 external blobs,348 comments through7444410132 checked. No new build
+or proof is counted; original Q01 inverse construction stays upstream.
+
+### Tenth source group actual complete gate
+
+H16 has four actual exit0 commands in
+logs/20261205T195031.589203Z-physical-spectral-bounds-prepublication. Two
+source hashes stayed fixed; the exact one signature/axiom query matched
+with only the standard three axioms. Independent audit SHA
+c33ebff9992f4a6b6c9843f761fce885bd6c76fec10f74eb0ae99365e7b06401.
