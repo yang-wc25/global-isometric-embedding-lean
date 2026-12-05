@@ -97,6 +97,9 @@ The exact contracts were frozen in NEXT.md before their implementation.
 | H7 | Given the same actual continued root, produce one positive Hessian on its smooth chart columns | R5 definitions, H2, two-column skew symmetry | PhysicalRootHessian.lean |
 | H8 | Produce the physical root once, then its same-column Hessian, retaining joint local root uniqueness | R5, H7 | PhysicalRootHessian.lean |
 | H9 | Same continuous position columns retain independence and actual Gram positivity under the same interpolating H | Original position pivot, Mathlib LI.eventually, G1c | PhysicalGramPersistence.lean |
+| H10 | The same continued root and Hessian have actual positive Gram and the same weighted signed spectrum and ratio | H8, H9, G1c, G3 | PhysicalRootSpectrum.lean |
+| H11 | Actual signed values and ratio inherit any real C^n regularity from the physical Gram germ, without regularity of H or its square root | G1c, G4/G5, finite Gram/determinant polynomials | PhysicalSpectralSmooth.lean |
+| H12/H13 | Joint C^1 gives continuity of the actual signed slice derivative and a prescribed strict floor on one point or a compact central guard | Mathlib fderiv_succ, compact product neighborhood API | PartialDerivativeFloor.lean |
 
 R1/R2/R3/E1 are the fourth verified group. R4/E2/R5/H1-H2/H3 are a separate
 fifth verification group. H4/H5 are later consumers and their success is

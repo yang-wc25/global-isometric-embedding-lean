@@ -374,3 +374,80 @@ determinant-open or compact-unit-sphere positivity proof is introduced.
 The reuse_bridge agent owns this leaf after the current main99ded0ab sync
 and Issue review through7443319215. It is separate from H7/H8 and can be
 applied to their already chosen g,H without selecting either again.
+
+## H10: the same continued root, positive columns and actual signed spectrum
+
+PhysicalRootSpectrum.lean will have one public theorem with exactly the H8
+inputs: the four actual evaluated families are smooth near x0, the base
+compatibility entry is zero, Im T01 is nonzero, and the base actual Gram is
+positive definite. Call H8 once to obtain g,H. Apply H9 to these SAME chart
+columns U,V and SAME H; its sole continuity assumption follows from the
+returned U smoothness, and g(x0)=0 identifies its base Gram with the input.
+
+On a common neighborhood return all H8 conclusions, including joint local
+root uniqueness and norm(g)<1, plus actual U.col independence and actual
+T=phaseRowGram(U,V) positive definiteness. Set
+Z=sqrtWeightedColumns(phaseImaginaryWeight H,U). The exact existing Gram
+identity gives twoColumnGram(Z)=T. Directly consume gramDet_pos_of_posDef,
+signed_gram_eigenvalues and spectralRatio_pos to identify p>0>m as actual
+spectral values of twoColumnOperator(Z), with positive determinant and
+positive ratio p/abs(m)=spectralRatio(Im T01, Re det T).
+
+The proof agent owns this consumer after Issue #1 review through7443454413
+and public main44cbd33. Neither g nor H is selected again. Nearby Gram
+positivity, a right basis, smoothness of the square root, physical speed
+floors and an actual Schur family are not extra inputs. The last two are
+still separate upstream obligations; no derivative estimate is claimed here.
+H10 is outside the frozen fifth and sixth groups.
+
+## H11: regularity of the actual signed spectral values without a regular square root
+
+PhysicalSpectralSmooth.lean will prove one theorem for arbitrary n : NatInfOmega,
+including zero, finite orders, infinity and analytic order. Let X,F be the
+actual complex two-column families on a real normed parameter space and H
+any matrix-valued function. Assume X,F are C^n at x0, and near x0 the same H
+is symmetric, interpolates H*X=F and has positive semidefinite imaginary weight.
+Assume Re det(phaseRowGram(X(x0),F(x0)))>0. For the SAME actual
+Z(x)=sqrtWeightedColumns(phaseImaginaryWeight(H(x)),X(x)), the signed values
+p(x)=spectralPlus(gramCross Z(x),gramDet Z(x)), m(x)=spectralMinus(...), and
+p(x)/abs(m(x)) are C^n at x0.
+
+G1c identifies the actual Gram with the physical phaseRowGram in a neighborhood.
+Its entries and the real part of its two-by-two determinant are real polynomials
+in X,F, including the real-linear conjugation. The strict determinant hypothesis
+makes the scalar square-root arguments nonzero. The two existing branch formulas
+and contDiffAt_spectralRatio therefore give regularity, transported through the
+same Gram germ. H and its CFC square root have no regularity premise. Neither a
+new operator nor alternative eigenvalue branch is substituted.
+
+The root owns this leaf after public maincbe58c89 sync and Issue review through
+7443504279; the independent audit found no same generic physical regularity
+exit in the original published or live P04 sources. The determinant premise
+is necessary: the actual diagonal family X(s)=diag(1,s), H=iI, F=iX has
+signed values +/-2|s| and a discontinuous totalized ratio at s=0. This is a
+boundary example for this auxiliary statement, not a flaw in Theorem 1.
+H11 is outside the three-source/four-theorem H7-H10 verification group.
+
+## H12/H13: the actual signed partial derivative and its stable margin
+
+PartialDerivativeFloor.lean will have two public theorems for f : P x real -> real,
+where P is any real normed space. Write D(p,t)=deriv(fun s => f(p,s))(t).
+H12 assumes joint C^1 at (p0,t0) and D(p0,t0)>0; it returns, in a product
+neighborhood of that point, the actual signed inequality D(p0,t0)/2<D(p,t).
+H13 takes any compact K in real, joint C^1 at each (p0,t) for t in K, and
+the strict bound mu<D(p0,t) throughout K. It returns one p0-neighborhood
+on which mu<D(p,t) holds for EVERY t in the SAME K. Empty K is retained.
+If the known central bound is only D>=mu>0, the theorem applies at mu/2;
+f(p,t)=(mu-p)t shows that retaining the old nonstrict floor is not justified.
+
+Use Mathlib ContDiffAt.fderiv_succ with the actual curried slice and evaluation
+point to get continuity of its Frechet derivative, then evaluate at 1 to get
+continuity of D. This avoids adding an inner-product or finite-dimensional
+condition on P and does not reproduce Installation's angular derivative
+formula. For the compact guard use the existing IsCompact.nhdsSet_prod_eq
+and neighborhood filter APIs, without a second tube or finite-cover proof.
+The original general reserve and B07 absolute-value floor producers remain
+unchanged. These two consumers do not construct a physical Schur family or
+its central derivative data. The reuse_bridge agent owns them after main
+f4314ecd synchronization and Issue review through7443569602; all previous
+frozen groups exclude H12/H13.

@@ -1,0 +1,130 @@
+START_UTC: 2026-12-05T18:58:12.271461+00:00
+CWD: /workspace/scratch/331958c84fb6/intake/readback-44cbd33f690d/repo
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch06/PhysicalRealizationChecks.lean"]
+LEAN_NUM_THREADS=1
+
+CriticalEmbedding.NewBatch06.physical_right_pair_linearIndependent_of_rank_pos.{u_1, u_2, u_3} {ι : Type u_1}
+  {κ : Type u_2} [Fintype ι] [Fintype κ] [DecidableEq κ] {W : Type u_3} [AddCommGroup W] [Module ℝ W]
+  (X F : W →ₗ[ℝ] Matrix ι κ ℝ) (b₁ b₂ : W)
+  (hrank :
+    0 < ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank) :
+  LinearIndependent ℝ ![b₁, b₂]
+'CriticalEmbedding.NewBatch06.physical_right_pair_linearIndependent_of_rank_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.exists_physical_right_election.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {W : Type u_3}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] [AddCommGroup W] [Module ℝ W] (X F : W →ₗ[ℝ] Matrix ι κ ℝ) (b₁ b₂ : W)
+  (hrank : 9 ≤ ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank)
+  (hgood :
+    ∃ g,
+      LinearIndependent ℝ fun i =>
+        (physicalReadingForms (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂)) i) g)
+  {δ : ℝ} (hδ : 0 < δ) :
+  ∃ d,
+    (d = b₂ ∨ d = -b₂) ∧
+      ∃ a c₀ c₁,
+        have X' := columnsOfRealImag (X b₁) (X d);
+        have F' := columnsOfRealImag (F b₁) (F d);
+        have S := physicalRealForm X' F';
+        have J := physicalImagForm X' F';
+        have R := planeSpectralRatio S J a c₀ c₁;
+        0 < planeDiscriminant S J a c₀ ∧
+          (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+            ∃ l r q η t,
+              0 < l ∧
+                l < r ∧
+                  r < δ ∧
+                    0 < η ∧
+                      0 < quadraticSurd q ∧
+                        R l + η < quadraticSurd q ∧
+                          quadraticSurd q + η < R r ∧
+                            t ∈ Set.Ioo l r ∧
+                              R t = quadraticSurd q ∧
+                                (∀ s ∈ Set.Icc l r, R s = quadraticSurd q ↔ s = t) ∧
+                                  (∀ s ∈ Set.Icc l r,
+                                      |s - t| ≤ |R s - quadraticSurd q| / (1 / √(planeDiscriminant S J a c₀))) ∧
+                                    ∀ τ ∈ Set.Icc l r,
+                                      have c := c₀ + τ • c₁;
+                                      have U := physicalRightColumns (restrictPhysicalLeftPair X a c) ![b₁, d];
+                                      have V := physicalRightColumns (restrictPhysicalLeftPair F a c) ![b₁, d];
+                                      have slope := ↑(-4 * τ);
+                                      phaseCompatibilityMatrix U V = 0 ∧
+                                        (phaseRowGram U V).PosDef ∧
+                                          (phaseRowGram U V 0 1).im = τ ∧
+                                            1 / √(planeDiscriminant S J a c₀) < deriv R τ ∧
+                                              HasDerivAt (physicalCompatibilityCurve U V) slope 0 ∧
+                                                slope ≠ 0 ∧ ∀ (z : ℂ), physicalCompatibilityCurve U V z = 0 ↔ z = 0
+'CriticalEmbedding.NewBatch06.exists_physical_right_election' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch06.eventually_contDiffAt_rightPhysicalTable.{u_1, u_2, u_3} {E : Type u_1} {W : Type u_2}
+  {ι : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [AddCommGroup W] [Module ℝ W] [Fintype ι]
+  (X F : E → W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W) (x₀ : E)
+  (hX : ∀ (v : Fin 2), ∀ᶠ (x : E) in nhds x₀, ContDiffAt ℝ (↑⊤) (fun y => (X y) (b v)) x)
+  (hF : ∀ (v : Fin 2), ∀ᶠ (x : E) in nhds x₀, ContDiffAt ℝ (↑⊤) (fun y => (F y) (b v)) x) (i j : Fin 2) :
+  ∀ᶠ (x : E) in nhds x₀, ContDiffAt ℝ (↑⊤) (fun y => rightPhysicalTable (X y) (F y) b i j) x
+CriticalEmbedding.NewBatch06.exists_nearby_smooth_physical_compatibility_root.{u_1, u_2, u_3} {E : Type u_1}
+  {W : Type u_2} {ι : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [AddCommGroup W] [Module ℝ W] [Fintype ι]
+  (X F : E → W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W) (x₀ : E)
+  (hX : ∀ (v : Fin 2), ∀ᶠ (x : E) in nhds x₀, ContDiffAt ℝ (↑⊤) (fun y => (X y) (b v)) x)
+  (hF : ∀ (v : Fin 2), ∀ᶠ (x : E) in nhds x₀, ContDiffAt ℝ (↑⊤) (fun y => (F y) (b v)) x)
+  (hroot :
+    ((physicalRightColumns (X x₀) b).transpose * physicalRightColumns (F x₀) b -
+          (physicalRightColumns (F x₀) b).transpose * physicalRightColumns (X x₀) b)
+        0 1 =
+      0)
+  (him : (phaseRowGram (physicalRightColumns (X x₀) b) (physicalRightColumns (F x₀) b) 0 1).im ≠ 0) :
+  ∃ g,
+    g x₀ = 0 ∧
+      (∀ᶠ (x : E) in nhds x₀, ContDiffAt ℝ (↑⊤) g x) ∧
+        (∀ᶠ (x : E) in nhds x₀,
+            physicalCompatibilityCurve (physicalRightColumns (X x) b) (physicalRightColumns (F x) b) (g x) = 0) ∧
+          ∀ᶠ (w : E × ℂ) in nhds (x₀, 0),
+            physicalCompatibilityCurve (physicalRightColumns (X w.1) b) (physicalRightColumns (F w.1) b) w.2 = 0 ↔
+              g w.1 = w.2
+'CriticalEmbedding.NewBatch06.eventually_contDiffAt_rightPhysicalTable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_nearby_smooth_physical_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.exists_physical_hessian.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq ι] [DecidableEq κ] (X F : Matrix ι κ ℂ) (hT : (phaseRowGram X F).PosDef)
+  (hΩ : phaseCompatibilityMatrix X F = 0) : ∃ H, H.transpose = H ∧ H * X = F ∧ (phaseImaginaryWeight H).PosDef
+CriticalEmbedding.NewBatch06.exists_smooth_physical_hessian.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq ι] [DecidableEq κ] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (X F : E → Matrix ι κ ℂ) (e₀ : E) (hX : ∀ᶠ (e : E) in nhds e₀, ContDiffAt ℝ (↑⊤) X e)
+  (hF : ∀ᶠ (e : E) in nhds e₀, ContDiffAt ℝ (↑⊤) F e)
+  (hΩ : ∀ᶠ (e : E) in nhds e₀, phaseCompatibilityMatrix (X e) (F e) = 0) (hT : (phaseRowGram (X e₀) (F e₀)).PosDef) :
+  ∃ H,
+    ∀ᶠ (e : E) in nhds e₀,
+      ContDiffAt ℝ (↑⊤) H e ∧ (H e).transpose = H e ∧ H e * X e = F e ∧ (phaseImaginaryWeight (H e)).PosDef
+'CriticalEmbedding.NewBatch06.exists_physical_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_smooth_physical_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch06.exists_smooth_weighted_physical_pair_on_interval.{u_1, u_2} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (X F : Matrix ι κ ℂ) (a c₀ c₁ : κ → ℝ) {l r t : ℝ}
+  (ht : t ∈ Set.Ioo l r)
+  (hwindow :
+    ∀ s ∈ Set.Icc l r,
+      have P := realPairColumns a (c₀ + s • c₁);
+      phaseCompatibilityMatrix (X * P) (F * P) = 0 ∧ (phaseRowGram (X * P) (F * P)).PosDef) :
+  ∃ H,
+    (∀ᶠ (s : ℝ) in nhds t,
+        have P := realPairColumns a (c₀ + s • c₁);
+        have U := weightedPhysicalPair (H s) X a (c₀ + s • c₁);
+        have p := spectralPlus (gramCross U) (gramDet U);
+        have m := spectralMinus (gramCross U) (gramDet U);
+        ContDiffAt ℝ (↑⊤) H s ∧
+          (H s).transpose = H s ∧
+            H s * (X * P) = F * P ∧
+              (phaseImaginaryWeight (H s)).PosDef ∧
+                0 < p ∧ m < 0 ∧ ↑p ∈ spectrum ℂ (twoColumnOperator U) ∧ ↑m ∈ spectrum ℂ (twoColumnOperator U)) ∧
+      have actual := fun s =>
+        have U := weightedPhysicalPair (H s) X a (c₀ + s • c₁);
+        spectralRatio (gramCross U) (gramDet U);
+      have plane := planeSpectralRatio (physicalRealForm X F) (physicalImagForm X F) a c₀ c₁;
+      actual =ᶠ[nhds t] plane ∧ deriv actual t = deriv plane t
+'CriticalEmbedding.NewBatch06.exists_smooth_weighted_physical_pair_on_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.024

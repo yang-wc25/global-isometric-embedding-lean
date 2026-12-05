@@ -122,3 +122,36 @@ The complete downloaded build evidence is archived in
 `fourth-publication-readback.json`. This is the physical compatibility and
 plane-election checkpoint only; later realization and opened-root consumers
 continue with separate exact verification scopes.
+
+## Fifth group: published, fully read back and rebuilt
+
+The fifth commit is `44cbd33f690da29e857d2129bd506921b178a64b`, parent and
+expected_sha `0a9f473ff233d8252602e940b5ceeca2d47ff7d8`, tree
+`c0da96777867ac8a438dec2cc65fcaea68b0b4bb`. Its force=false update succeeded.
+All 37 changed files were downloaded in full, with matching exact UTF-8
+contents and Git blobs. The compare API reports one commit and precisely
+the 37-path owned allowlist.
+
+An earlier candidate's update returned a GraphQL service error. Reading main
+and comparing histories showed that another owner's commit had advanced
+from the expected parent, and that the candidate had not entered main.
+The new external sources were synchronized and the tree/commit rebuilt on
+that observed parent. The failed attempt and complete observed comparison
+are retained in logs/fifth-publication-first-cas-attempt.json; no force push
+or branch was used.
+
+The actual downloaded snapshot contains 1157 verified public baseline files
+and 182 cumulative owned files, starting without a local build directory.
+Its downloaded verifier ran the following actual commands:
+
+| Command | Exit | Elapsed |
+|---|---:|---:|
+| lean --version | 0 | 0.065 s |
+| lake build CriticalEmbedding.NewBatch06.PhysicalRealizationChecks | 0 | 102.378 s |
+| lake build | 0 | 5.838 s |
+| strict Lean PhysicalRealizationChecks | 0 | 2.024 s |
+
+All six source hashes stayed fixed. The seven exact signatures and axiom
+lists matched again, with only the three standard axioms. Full evidence is
+in fifth-publication-readback.json and
+logs/20261205T184822.467048Z-postpublication-44cbd33/.

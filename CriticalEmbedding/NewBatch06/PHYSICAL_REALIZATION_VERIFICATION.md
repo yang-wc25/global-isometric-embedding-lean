@@ -82,3 +82,16 @@ The original Schur opening and initial physical rank/reading production,
 uniform physical speed estimates, and the unrestricted embedding theorem
 remain separate obligations. The shared root still defines its target
 proposition rather than proving Theorem 1.
+
+## Completed publication and downloaded verification
+
+Commit44cbd33f690da29e857d2129bd506921b178a64b changed exactly 37 owned
+files, all downloaded with exact content and Git-blob matches. Its separate
+downloaded snapshot contains 1157 verified public baseline files and 182
+cumulative owned readbacks, with an initially absent local build directory.
+The actual version, explicit Lake, default Lake and fresh strict commands
+all exited 0 in 0.065, 102.378, 5.838 and 2.024 seconds respectively. The
+six source hashes were unchanged and all seven exact signatures and standard
+axiom sets matched again. Complete raw evidence is in
+fifth-publication-readback.json and
+logs/20261205T184822.467048Z-postpublication-44cbd33/.

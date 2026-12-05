@@ -1,0 +1,92 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/InnerSpectralBracket.lean": "69002b897e827048edd25a1d1cbca0fb5e8a8bd6e2cb9db7cac2d1facb38e7a1",
+    "CriticalEmbedding/NewBatch06/PhysicalSpectralWindow.lean": "506b8a3c4871ad15d155b20c4c774557fc6e7bd1f173576b0ee938f22dbaeac2",
+    "CriticalEmbedding/NewBatch06/ElectedPhysicalSpectralChart.lean": "2261ab7ca4c1cdae151a8b0f10250dea41bbbb280ff39ed55a80e8bd201bcf6d",
+    "CriticalEmbedding/NewBatch06/ElectedSpectralChartChecks.lean": "55f9629cf04e1cf84cac2bcd2092a5d7c28ecb8f9c62a86d5d3e2382e8d35665"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/InnerSpectralBracket.lean": "69002b897e827048edd25a1d1cbca0fb5e8a8bd6e2cb9db7cac2d1facb38e7a1",
+    "CriticalEmbedding/NewBatch06/PhysicalSpectralWindow.lean": "506b8a3c4871ad15d155b20c4c774557fc6e7bd1f173576b0ee938f22dbaeac2",
+    "CriticalEmbedding/NewBatch06/ElectedPhysicalSpectralChart.lean": "2261ab7ca4c1cdae151a8b0f10250dea41bbbb280ff39ed55a80e8bd201bcf6d",
+    "CriticalEmbedding/NewBatch06/ElectedSpectralChartChecks.lean": "55f9629cf04e1cf84cac2bcd2092a5d7c28ecb8f9c62a86d5d3e2382e8d35665"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.065,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T184655.714641Z-elected-spectral-chart-prepublication/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.ElectedSpectralChartChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 11.616,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T184655.714641Z-elected-spectral-chart-prepublication/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.821,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T184655.714641Z-elected-spectral-chart-prepublication/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/ElectedSpectralChartChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.972,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T184655.714641Z-elected-spectral-chart-prepublication/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 3,
+    "signature_count": 3,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.exists_inner_closed_bracket_at_same_center": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_physical_spectral_window_at_center": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_elected_physical_spectral_chart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "Inner bracket, weighted physical ratio, and the elected right chart on the same interval."
+}

@@ -155,3 +155,23 @@ The H in PhysicalSpectralRealization is valid on a neighborhood of the
 specified interior point. The subsequent inner-bracket and elected-chart
 consumers provide their own verification; their interval conclusions are
 not attributed to this fifth group.
+
+## Sixth source group: the elected chart and the same closed spectral window
+
+| Source | Result |
+|---|---|
+| InnerSpectralBracket | Shrink a closed bracket into a neighborhood of its existing center, keeping that center and constructing new strict margins |
+| PhysicalSpectralWindow | One produced H realizes the actual signed spectrum and ratio throughout the new closed interval, with the same center and quantitative inverse bound |
+| ElectedPhysicalSpectralChart | One right election and one physical window retain the original right pair, common sign, left frame and quadratic center; the actual right chart and actual weighted spectrum coexist on that interval |
+| ElectedSpectralChartChecks | Check all three exact public signatures and transitive axiom lists |
+
+The three production theorems and four checked source files passed the
+complete explicit Lake, default Lake and fresh strict sequence. All three
+exact axiom lists contain only the standard three axioms. The independent
+audit, full command receipts and reproduction script are
+`ELECTED_SPECTRAL_CHART_AUDIT.md`, `ELECTED_SPECTRAL_CHART_VERIFICATION.md`
+and `verify_elected_spectral_chart.py`.
+
+Physical-root continuation, Gram persistence and the spectrum after that
+continuation are a later verification group. Their validity is not inferred
+from this same-center election checkpoint.
