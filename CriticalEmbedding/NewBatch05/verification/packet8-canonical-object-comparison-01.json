@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-05T23:17:35.224296+00:00",
+  "historical_reader_receipt_sha256": "3b7927a0cfc4b6f00b6aabd3aa5b559f760d94e68a43985416e8c19399bd8e94",
+  "actual_integration_receipt_sha256": "3a038cf18fd41d83cb0e9b3f7ed4bf13895187d47194fbbea01df584aadd3d7f",
+  "source_inputs_unchanged": true,
+  "objects": [
+    {
+      "path": "CriticalEmbedding/NewBatch05/PrescribedMetricFloor.olean",
+      "historical_independent_object_sha256": "716d5743641fd6e449b15c511ed627dceb83981fe5dd1703adce8df5209746d7",
+      "current_actual_canonical_object_sha256": "658541adb37fc6769f318e9908191bb5e283e85d824aff0a03dffdbcd5465bf6",
+      "object_bytes_equal": false,
+      "source_sha256": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+      "canonical_trace_sha256": "2a3d5dc645f6d26a80b822f18084a8b1d7931f5ff72a717130986c5287813849",
+      "trace_is_actual_lake_output": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/MetricKernelExtension.olean",
+      "historical_independent_object_sha256": "230dce621493b919d580600e3703ad9273eb6d17a7846b2d6d8e896d66023a5f",
+      "current_actual_canonical_object_sha256": "4d9a2316ab3dfcfe1bf6b7dd4679b91182ca5607f16f78e1ab9a930783eb128f",
+      "object_bytes_equal": false,
+      "source_sha256": "4e596f4a01d7fa123b241e7279ae7c514ab854af49ab52693d3f7a662084f26c",
+      "canonical_trace_sha256": "20f45b4f3d0d34b2a1d8265df45b703c1ad0c811665c2ba0d778e08dde88c71b",
+      "trace_is_actual_lake_output": true
+    }
+  ],
+  "claim": "Historical independent objects and later actual Lake-produced objects are recorded separately; no byte identity is assumed."
+}

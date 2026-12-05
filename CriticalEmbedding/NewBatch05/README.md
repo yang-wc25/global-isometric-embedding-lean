@@ -6,72 +6,46 @@ The mathematical source remains 60a95780c6dbbfca98a43b67b6837965cf17ff1d, TeX bl
 
 ## Current integration boundary
 
-Six packets are published and independently checked. The latest is
-`733bfa5bdec9e204b0dea2564f4fed6877e9a47b`, with expected parent
-`68fdb24509ff610194b2356d2b1e81c59b97f8b8` and `force=false`.
-All 101 full submitted contents and Git blobs were read back at that
-immutable commit; the tree change was exactly the 101 owned paths.
-After six downloaded Lean files were materialized, the same eight-target
-Lake command actually passed again: 3,282 jobs in 2.303604 seconds.
-All 44 published source hashes remained unchanged. This follow-up uses
-valid build artifacts and is not a forced clean source rebuild.
+Seven packets are published. The latest is
+`4d3379b332b2ab00283979b8aa3277386fff0542`, with expected parent
+`68ef0ec26210aa910fc44cb3f0dc6615144e8c1d` and `force=false`.
+All 660 submitted files, totaling 8,766,861 UTF-8 bytes, were read in full
+at that immutable commit and compared literally with the frozen content.
+Their Git blobs and the exact owned tree delta match. Independent binary
+reconstruction of 498 tree objects returns the same root tree. After five
+downloaded Lean files were materialized, the same nine-target Lake command
+passed again: 4,124 jobs in 8.497012 seconds, exit 0. All 49 published
+source hashes remained unchanged. The seven published scopes contain 171
+native axiom queries; the onto-substitution lemma has an empty closure,
+and the others use only the standard Lean axioms. These are scope query
+counts, not a claim that the global embedding theorem has been proved.
 
-The four published independent scopes contain 127 axiom queries.
-UT16--UT20 also have successful strict source checks, and their joint
-fifth-packet independent reader passed whole-file strict attempt 03:
-16 producer queries and three substantive consumers. Eighteen closures
-are exactly the standard three axioms and the material onto-substitution
-lemma has an empty closure. These five checked scopes total 146 queries.
-The fifth packet's seven-target Lake integration exited 0: 3,276 jobs in
-88.417506 seconds, with all 38 scope sources unchanged.
-UT21 has separately passed its first strict source and four-query
-import check. UT23 passed strict attempt 06 and all six native queries.
-UT22 has also passed strict source and independent import attempt 04.
-UT24 passed strict attempt 03, retaining the same underlying equivalence
-across the proved product-model equality. The four-module material reader
-passed whole-file strict attempt 05: twelve producer names and three
-substantive consumers, all fifteen native closures exactly the standard
-three axioms. Its nine source/object inputs remained unchanged. These
-six independently checked scopes contain 161 native queries. The sixth
-packet's 44-source, eight-target Lake run exited 0: 3,282 jobs in
-191.817015 seconds, with all 44 before/after/current hashes equal.
-UT25 and UT26 have separate strict successes for the original Hom-section
-criterion and the same original-order comparison's two Hom sections;
-they are excluded from the sixth packet. UT27's five angle-atlas interfaces
-passed strict attempt 03 with five standard-three native axiom closures.
-The independent ten-query Hom/angle reader passed whole-file strict
-attempt 02 in 33.342837 seconds. All ten native closures are exactly the
-standard three axioms. Its eleven producer, support and reader identities
-remained unchanged. Its canonical nine-target Lake integration passed:
-4,124 jobs in 10.720708 seconds, with all 49 scope sources unchanged.
-Publication and readback remain separate subsequent steps. The first
-strict attempt remains a recorded failure.
-UT28's two-metric restricted adjoint and physical floor passed strict
-producer attempt 02 and a separate import test with source and target
-equal to the same original bundle. UT29's actual metric-projection
-extension passed strict producer attempt 02. Each successful query uses
-only the standard three axioms, and each full public statement matches
-its pre-implementation plan. The separately planned four-query numerical reader passed whole-file
-strict attempt 03 in 7.317677 seconds. All four native closures are the
-standard three, with all five input identities unchanged. The same-line
-example keeps both independent metrics and computes the actual adjoint
-9y/4; the non-diagonal plane example computes the same metric extension
-as v₀+v₁/2. These two producers and that reader are outside the seventh
-Hom/angle scope. Their eighth Lake integration and publication are pending.
-UT30 has passed strict producer attempt 02 and a separate import test,
-selecting the same adjoint before global regularity and rank hypotheses
-and obtaining a single positive floor on a compact parameter product.
-Its ninth two-query material consumer, planned before implementation in
-`MATERIAL_FLOOR_PACKET_PLAN.md`, passed whole-file strict attempt 03 in
-39.118858 seconds. Both native closures use the standard three axioms,
-and all seven input identities were unchanged. Its single comparison
-precedes every given reference row; its same extension and adjoint retain
-the physical pairing and a single lower bound on all parameters. These
-three new independent scopes bring the local total to 177, with their
-Lake integrations and publications still pending.
-The original smooth onto geometric held table and the global theorem
-remain open; the root entry still defines the target proposition
-without a proof term.
+| Subsequent fixed scope | Independent native gate | Actual integration gate | Publication status at this checkpoint |
+| --- | --- | --- | --- |
+| UT28–29, prescribed two-metric floor and actual metric-projection extension | Four queries, whole-file strict attempt 03, exit 0; two substantive numerical consumers | Ten targets, 53 frozen sources, 4,136 jobs, 24.212691 seconds, exit 0 | Preparing packet 8 |
+| UT30 and the original material comparison/extension/floor consumer | Two queries, whole-file strict attempt 03, exit 0 | Eleven targets, 56 frozen sources, 4,139 jobs, 67.874713 seconds, exit 0 | Preparing packet 9 |
+| UT31–33, physical Fourier character, scalar density and target-independent finite sampling | Five queries including two consumers, first whole-file strict attempt, 18.964632 seconds, exit 0 | 61-source scope fixed before its separate Lake integration | Preparing packet 10 |
+
+The ten independently checked local scopes contain 182 native queries.
+The eighth consumer keeps the same actual line bundle with two distinct
+metrics and computes the adjoint `9y/4`; its other example computes the
+non-diagonal plane extension `v₀+v₁/2`. The ninth selects the comparison
+before every given reference row, then keeps the same metric extension
+and restricted adjoint with a global positive physical floor. The tenth
+uses one finite frequency set for each observation family and one set of
+sampling weights before the target fiber and query are introduced.
+Different supports and the required negative imaginary Fourier
+coefficient are preserved. In that fiber the displayed sample and
+variation bounds still have to be supplied.
+
+UT34 is registered in comment 7447415206 with its complete native-angle
+regularity plan. Its source and compilation are a later scope. Smoothness
+of finite sums of actual sampled slow sections already follows directly
+from Mathlib's section operations, as recorded in the reuse review.
+The original smooth onto geometric held table, physical common bounds
+and angular modulus, endpoint assembly and the global theorem remain
+open. The root entry defines the target proposition without a proof term.
+No theorem signature is weakened to conceal those missing constructions.
 
 ## Verified first packet
 

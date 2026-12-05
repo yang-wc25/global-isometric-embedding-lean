@@ -1,0 +1,17 @@
+CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean:170:10: error: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.NewBatch05.exists_prescribed_metric_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.smooth_metric_kernel_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMetricOperators.same_fiber_two_metric_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMetricOperators.nondiagonal_metric_kernel_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

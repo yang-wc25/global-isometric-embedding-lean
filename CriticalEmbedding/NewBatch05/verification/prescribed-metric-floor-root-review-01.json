@@ -1,0 +1,18 @@
+{
+  "reviewed_utc": "2026-12-05T21:59:36.301433+00:00",
+  "source_sha256": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+  "receipt_sha256": "872b0971af2d48807ce727648017b8677efc77db00aa90fff6273f5822cac5cd",
+  "source_exit_code": 0,
+  "raw_log_sha256": "bdaf63a7ad56154233cd03cf23094285579bf6a9bc15cfc0809ac54c1ba3be96",
+  "object_sha256": "716d5743641fd6e449b15c511ed627dceb83981fe5dd1703adce8df5209746d7",
+  "full_public_statement_matches_frozen_plan_modulo_whitespace": true,
+  "current_seven_dependency_sources_objects_traces_match_recorded_inputs": true,
+  "native_query_count": 1,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "reader_scope_not_yet_checked": true,
+  "first_failed_run_retained": "prescribed-metric-floor-source-01.json"
+}

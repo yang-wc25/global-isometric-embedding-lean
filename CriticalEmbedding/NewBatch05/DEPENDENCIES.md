@@ -209,3 +209,34 @@ checks follow the complete phase1 plan; no extra homeomorphism, character
 or public instance is introduced. Scalar uniform density and the later
 sampling estimate remain separately planned. Physical bundle estimates
 and the enlarged endpoint retain the original Stress owner.
+
+## Registered continuation after the published Hom/angle packet
+
+`UT27 (actual angle atlas) → UT34 (native row/cos/sin/polynomial regularity)`
+is a separate leaf from `UT31 (same physical Fourier character) → UT32
+(scalar uniform density) → UT33 (target-independent sampling)`. The latter
+chain has three actual strict producer/import successes. Its independent
+consumer adds one finite spectrum for a whole finite observation family
+and explicit actual-fiber vector coefficients for one set of samples and
+weights chosen before every target/query. The five-query reader passed its
+first whole-file strict run; all seven source/object inputs were identical.
+The complete contracts precede implementation in
+`FOURIER_ANGLE_BRIDGE_PLAN.md`, `TORUS_POLYNOMIAL_DENSITY_PLAN.md`,
+`TORUS_SAMPLING_PLAN.md`, and `TORUS_APPROXIMATION_PACKET_PLAN.md`.
+
+UT34's `TORUS_SMOOTHNESS_PLAN.md` uses the existing circle-valued smooth-map
+group and UT27's same diffeomorphism; it does not infer smoothness from
+UT31's homeomorphism or create a global angle Lie-group instance. Its
+registration is 7447415206. The slow coefficient step needs no public
+producer: Mathlib `ContMDiff.const_smul_section` and `ContMDiff.sum_section`
+already apply to the exact sampled sections in their original bundle.
+`SAMPLED_COEFFICIENT_SECTION_REUSE.md` records the complete interface.
+Only the angular functions are asserted at analytic order; the joint
+section can use only the order available for its slow coefficients.
+
+Packet 7 (49 sources) is published and read back. Packet 8 (53 sources)
+and packet 9 (56 sources) have actual ten/eleven-target Lake successes.
+The 61-source packet-10 scope is separately frozen. Physical common bounds
+and angular modulus, original onto held-table existence and the final
+Theorem 1 proof term remain missing upstream; none is replaced by these
+conditional approximation or regularity interfaces.

@@ -1,0 +1,50 @@
+{
+  "start_utc": "2026-12-05T22:02:06.022566+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/independent_review/build/CriticalEmbedding/NewBatch05/ChecksMetricOperators.olean",
+    "CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean"
+  ],
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "b4bbda63e18d02494f65ca056ebee8c6a2fa4c1224eac557dbdce65ca68b7673",
+  "exit_code": 1,
+  "inputs_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean": "b4bbda63e18d02494f65ca056ebee8c6a2fa4c1224eac557dbdce65ca68b7673",
+    "CriticalEmbedding/NewBatch05/PrescribedMetricFloor.lean": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+    "CriticalEmbedding/NewBatch05/PrescribedMetricFloor.olean": "716d5743641fd6e449b15c511ed627dceb83981fe5dd1703adce8df5209746d7",
+    "CriticalEmbedding/NewBatch05/MetricKernelExtension.lean": "4e596f4a01d7fa123b241e7279ae7c514ab854af49ab52693d3f7a662084f26c",
+    "CriticalEmbedding/NewBatch05/MetricKernelExtension.olean": "230dce621493b919d580600e3703ad9273eb6d17a7846b2d6d8e896d66023a5f"
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "98ecd64e0d5105e2e63362af8e4e62d421fc1ae27ce0c4437a71f48d80c8503d",
+  "axioms": {
+    "CriticalEmbedding.NewBatch05.exists_prescribed_metric_kernel_adjoint_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.smooth_metric_kernel_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMetricOperators.same_fiber_two_metric_adjoint_floor": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMetricOperators.nondiagonal_metric_kernel_extension": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_queries_verified": false,
+  "elapsed_seconds": 7.152962648004177
+}

@@ -1,0 +1,80 @@
+{
+  "module": "CriticalEmbedding.Foundations.Phase1.KernelLift",
+  "command": [
+    "lake",
+    "--no-cache",
+    "build",
+    "+CriticalEmbedding.Foundations.Phase1.KernelLift:leanArts"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "started_utc": "2026-12-05T21:54:11.270129+00:00",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "runtime_version_exit": 0,
+  "runtime_version_output": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+  "source_expected_git_blob": "d35287772137295745ffe73082429163b1705761",
+  "baseline_commit": "eee0302663d4934380f7cd3889fb1510be69f28b",
+  "source_and_protected_objects_before": {
+    "CriticalEmbedding/Foundations/Phase1/KernelLift.lean": "8f4a67042fd79264d090a6d72d151a13e3705fe2a929383d1cc1cd3579ce9294",
+    "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean": "bb0903442376116681da63193b13e3970b56067402b2ed3abdc5cb5143fbdd7b",
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.olean": "af126832afc3f0a8bafa5b366c58cea70791736d1d93144bc3d121b37a1f0891",
+    "CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.lean": "bf627421f79baaeb8df41a9330bd36b80a7f7c6ee820f9861256281b3632eeae",
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.olean": "4bc983c4274129cc6099e65b1005994bccb16b5ad1cb31bd8f829ad5a17ba34b",
+    "CriticalEmbedding/Foundations/Phase1/ModelTransport.lean": "2c559858b8c09a73f8f3f50006e5fdda29087dce83c6905f17119db7ac824ea9",
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ModelTransport.olean": "7eab4737e26c133d16b6dad4cb1bd92ba3c459a6d9b46ae4eb9fc218a679f5e5",
+    "CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean": "329a20e1f1adb57a6345eedbc67d3ad950a87bbfc585ec8525d625033b9fab8c",
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.olean": "e1bad00254f43006752bf03ea6c432a70b1316e8f6b2682c2dbaeff4b52c847c"
+  },
+  "target_existed_before": false,
+  "exit_code": 0,
+  "elapsed_seconds": 10.225718075998884,
+  "log_sha256": "ebc19a8e0c8f307807c65c8f7d578268f974e9a7352b5269e9f9e252068d1ca5",
+  "source_and_protected_objects_after": {
+    "CriticalEmbedding/Foundations/Phase1/KernelLift.lean": "8f4a67042fd79264d090a6d72d151a13e3705fe2a929383d1cc1cd3579ce9294",
+    "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean": "bb0903442376116681da63193b13e3970b56067402b2ed3abdc5cb5143fbdd7b",
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.olean": "af126832afc3f0a8bafa5b366c58cea70791736d1d93144bc3d121b37a1f0891",
+    "CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.lean": "bf627421f79baaeb8df41a9330bd36b80a7f7c6ee820f9861256281b3632eeae",
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.olean": "4bc983c4274129cc6099e65b1005994bccb16b5ad1cb31bd8f829ad5a17ba34b",
+    "CriticalEmbedding/Foundations/Phase1/ModelTransport.lean": "2c559858b8c09a73f8f3f50006e5fdda29087dce83c6905f17119db7ac824ea9",
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ModelTransport.olean": "7eab4737e26c133d16b6dad4cb1bd92ba3c459a6d9b46ae4eb9fc218a679f5e5",
+    "CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean": "329a20e1f1adb57a6345eedbc67d3ad950a87bbfc585ec8525d625033b9fab8c",
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.olean": "e1bad00254f43006752bf03ea6c432a70b1316e8f6b2682c2dbaeff4b52c847c"
+  },
+  "source_and_protected_objects_unchanged": true,
+  "produced_artifacts": {
+    ".lake/build/ir/CriticalEmbedding/Foundations/Phase1/KernelLift.c": {
+      "sha256": "1179bee93c925ade30c11f820bf4e937c461658f8aa7b54710eee3d235e42a3b",
+      "bytes": 391606
+    },
+    ".lake/build/ir/CriticalEmbedding/Foundations/Phase1/KernelLift.c.hash": {
+      "sha256": "8cfda750a6470288adc972621d3d913cf0e0e7e3a282193934de9ea8cc667b31",
+      "bytes": 16
+    },
+    ".lake/build/ir/CriticalEmbedding/Foundations/Phase1/KernelLift.setup.json": {
+      "sha256": "a70eca311d0110778129ce9c6ef20b9ee0ab69041f6bf9e02fb6b0d23f7be3c2",
+      "bytes": 1789739
+    },
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/KernelLift.ilean": {
+      "sha256": "77828c2f65ea9237503ebb98895086c986a521d10e186bb2ab2e5df3b92831b5",
+      "bytes": 19156
+    },
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/KernelLift.ilean.hash": {
+      "sha256": "dbd92278489386853d9d5881375d48d5644f350e2be82c6c76fe295e162ffdd5",
+      "bytes": 16
+    },
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/KernelLift.olean": {
+      "sha256": "9229af36c1c2cbbf6652a70a9ba03f89dd37477a140f00fe64a84013e4409beb",
+      "bytes": 819624
+    },
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/KernelLift.olean.hash": {
+      "sha256": "7ee35cde5ce4917dc0a5705b66b503f895165e4d679287b7e4425246e2a99d7e",
+      "bytes": 16
+    },
+    ".lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/KernelLift.trace": {
+      "sha256": "5787ca13291d8de36dc0bc3d9f49edc7542a5ffc6b150678613ff1ccc8f9f683",
+      "bytes": 6701
+    }
+  },
+  "target_exists_after": true,
+  "target_sha256": "9229af36c1c2cbbf6652a70a9ba03f89dd37477a140f00fe64a84013e4409beb",
+  "trace_created_by_actual_lake": true
+}

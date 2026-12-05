@@ -1,0 +1,58 @@
+{
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/PrescribedMetricFloor.olean",
+    "CriticalEmbedding/NewBatch05/PrescribedMetricFloor.lean"
+  ],
+  "outer_flock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+  "reader_sha256": "2f30573f3ca424165d61c4e0e64c89ed015e65aaf5bc52a67ac666ef8065ae08",
+  "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/PrescribedMetricFloor-02.lean",
+  "snapshot_sha256": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+  "object_before": null,
+  "object_after": "716d5743641fd6e449b15c511ed627dceb83981fe5dd1703adce8df5209746d7",
+  "inputs": {
+    "KernelSurjectivityPersistence": {
+      "source_sha256": "99b4e9f91eedb2f872faf7686b18cdb4325463d759a709f60d6996992e96c027",
+      "olean_sha256": "ab66cf42010539c84f47794f9942e728477e937177e772ca869dd30e4e5cec72",
+      "lake_trace_sha256": "ff95a66ab33e5a84eedf5963b0d3f907d1724bcad697c78098616b4acdc55493"
+    },
+    "LocalKernelSurjectivity": {
+      "source_sha256": "67ef7b2e7916d39f1687574aba610a07269b4e24f013166ca687e26cbfdd99cb",
+      "olean_sha256": "176d5871094d6ee9071918629cd2875dadbf8c7d2de5085ab5adbf2b225fd65c",
+      "lake_trace_sha256": "15fb92e85d76742757353b1eb130aa4d6f248b2c509ff286c127d59b744d577e"
+    },
+    "QuantitativeKernelSurjectivity": {
+      "source_sha256": "aeef5d2c57761e8dce5cf77db6b8eb8d33a459806c262e880142e81fc356ae44",
+      "olean_sha256": "6f219009b571101b1fa3e9d9dda5846369cc4f14c4179cced3acce3321957aa2",
+      "lake_trace_sha256": "8b7b4fd7b8683fe15603eeec6158bcfb163b97927f4a5ac0fc810b1197900b74"
+    },
+    "LocalQuantitativeKernel": {
+      "source_sha256": "415e9b419d5b70e530a1606bce096fa0fc7772dd7c4ef63e3c118cc91844fc15",
+      "olean_sha256": "17046bf871e94ccd308864b269d65f59d52c97cdee5aeb436ef52dc06590fe8f",
+      "lake_trace_sha256": "5fe038d33225f6b3a5ad79a79b0d743f1d2b06775f6f039cf30e35de0761d5dc"
+    },
+    "BundleKernelEstimates": {
+      "source_sha256": "da8be52dde2a98bd836a95427e4f464320e22a40dd55b4229c60d447922cc4b1",
+      "olean_sha256": "c865d3fc49917ed0c7db676cf56c108aa6a6038798667cd250e3105b8df7de3c",
+      "lake_trace_sha256": "824dd8b2d38932ef50a968ea5cd73b0a61bb9b29edf2f7a235771380c1d4ba90"
+    },
+    "MovingKernelAdjointFloor": {
+      "source_sha256": "37ed1f53a03404ae452a668ffbba9cc8f1330b2022c850b93f18f6e6d10243d8",
+      "olean_sha256": "0545f6a9e013e46f63bc466182baee50dc6a438634a67e0f3d546d6667d42df7",
+      "lake_trace_sha256": "9ce983641fe96c6be77ad581c82dff47ccc14d33d7657a2068fab04996eb7d03"
+    },
+    "BundleKernelConorm": {
+      "source_sha256": "d105ef6e1029ddb2eb82c581fcc1ac1a9aa7db8b0fcedb6f49adaa5dec45a206",
+      "olean_sha256": "9ed5fc818533c2528195c7705c41e4b74fa067d3733bd64c204c9ddf2d6f0866",
+      "lake_trace_sha256": "b26d76ebd2147408660b6bc2c9feec2c95eb9149abc695025766a7da3c0d87ab"
+    }
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 4.422468250995735,
+  "raw_log_sha256": "bdaf63a7ad56154233cd03cf23094285579bf6a9bc15cfc0809ac54c1ba3be96"
+}

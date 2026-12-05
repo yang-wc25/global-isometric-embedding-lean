@@ -1,0 +1,36 @@
+{
+  "status": "read-only pre-claim source review",
+  "plan_sha256": "663366a28dd3e832e11d2a0a2dab2ef5bdf8193e89af8822b1b9a6fddd8882e6",
+  "baseline_commit": "eafd718ad2232e4f1e6f3e673fba1fb820e0d83c",
+  "source_exists": false,
+  "reference_count": 6,
+  "all_references_exist": true,
+  "direct_proposed_sources": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.lean",
+      "sha256": "bf627421f79baaeb8df41a9330bd36b80a7f7c6ee820f9861256281b3632eeae",
+      "published_git_blob": "f3b0a255a7df16af815b95c3e3f392cf74357e99"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelLift.lean",
+      "sha256": "8f4a67042fd79264d090a6d72d151a13e3705fe2a929383d1cc1cd3579ce9294",
+      "published_git_blob": "d35287772137295745ffe73082429163b1705761"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ModelTransport.lean",
+      "sha256": "2c559858b8c09a73f8f3f50006e5fdda29087dce83c6905f17119db7ac824ea9",
+      "published_git_blob": "8c514bbaaed0283f7aa5168b61a13a684c306974"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean",
+      "sha256": "329a20e1f1adb57a6345eedbc67d3ad950a87bbfc585ec8525d625033b9fab8c",
+      "published_git_blob": "06da10951982e7ff2da758e7a4a885805b2dc170"
+    }
+  ],
+  "missing_original_modules": [
+    "CriticalEmbedding.Foundations.Phase1.KernelLift"
+  ],
+  "overlap_with_torus_recovery": [],
+  "overlap_with_prescribed_floor_recovery": [],
+  "implementation_authorized": false
+}

@@ -1,0 +1,12 @@
+CriticalEmbedding/NewBatch05/PrescribedMetricFloor.lean:80:4: error: Type mismatch: After simplification, term
+  hp k y
+ has type
+  @LE.le ℝ Real.instLE (κ * √(inner ℝ y y))
+    √(inner ℝ ((ContinuousLinearMap.adjoint (A (p, k) ∘SL (↑(H (p, k))).ker.subtypeL)) y)
+        ((ContinuousLinearMap.adjoint (A (p, k) ∘SL (↑(H (p, k))).ker.subtypeL)) y))
+but is expected to have type
+  @LE.le ℝ Real.instLE (κ * √(((gE.inner (p, k)) y) y)) √(((gV.inner (p, k)) ↑((D (p, k)) y)) ↑((D (p, k)) y))
+'CriticalEmbedding.NewBatch05.exists_prescribed_metric_kernel_adjoint_floor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

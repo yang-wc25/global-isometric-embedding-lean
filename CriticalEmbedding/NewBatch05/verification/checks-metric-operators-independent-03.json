@@ -1,0 +1,49 @@
+{
+  "start_utc": "2026-12-05T22:05:40.313860+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/independent_review/build/CriticalEmbedding/NewBatch05/ChecksMetricOperators.olean",
+    "CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean"
+  ],
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "f99c2f2e168cb5d8ba511625e32b69544153b9760fca1e96736915c6d47e476f",
+  "exit_code": 0,
+  "inputs_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean": "f99c2f2e168cb5d8ba511625e32b69544153b9760fca1e96736915c6d47e476f",
+    "CriticalEmbedding/NewBatch05/PrescribedMetricFloor.lean": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+    "CriticalEmbedding/NewBatch05/PrescribedMetricFloor.olean": "716d5743641fd6e449b15c511ed627dceb83981fe5dd1703adce8df5209746d7",
+    "CriticalEmbedding/NewBatch05/MetricKernelExtension.lean": "4e596f4a01d7fa123b241e7279ae7c514ab854af49ab52693d3f7a662084f26c",
+    "CriticalEmbedding/NewBatch05/MetricKernelExtension.olean": "230dce621493b919d580600e3703ad9273eb6d17a7846b2d6d8e896d66023a5f"
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "0d1b7d2545abe92768b5194de82d8e2902804a69cb000cc6cb94beb5a9163b0a",
+  "axioms": {
+    "CriticalEmbedding.NewBatch05.exists_prescribed_metric_kernel_adjoint_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.smooth_metric_kernel_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMetricOperators.same_fiber_two_metric_adjoint_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMetricOperators.nondiagonal_metric_kernel_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_queries_verified": true,
+  "elapsed_seconds": 7.317676931997994,
+  "consumer_object_sha256": "d365cf66a60715fa80f9ebd7aa46cfd63f36049ce8d87cf33732ef40126e98af"
+}

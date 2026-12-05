@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-05T23:14:51.030898+00:00",
+  "script_sha256": "8c7bd0d7f5e28727e2fc4c3a5e6daf87a5cbdcf6d6c8545a3f1dc486cb4ce426",
+  "change": "bind preceding manifest to its actual immutable readback entry SHA256/Gitblob/bytes and commit; preserve latest tree equality; explicitly reject later implementation paths",
+  "native_and_scoped_lake_evidence_changed": false,
+  "helper_execution_not_yet_done": true
+}

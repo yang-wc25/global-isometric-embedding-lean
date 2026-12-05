@@ -1,0 +1,3 @@
+'CriticalEmbedding.NewBatch05.exists_prescribed_metric_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,19 @@
+{
+  "reviewed_utc": "2026-12-05T22:00:54.993791+00:00",
+  "source_sha256": "4e596f4a01d7fa123b241e7279ae7c514ab854af49ab52693d3f7a662084f26c",
+  "object_sha256": "230dce621493b919d580600e3703ad9273eb6d17a7846b2d6d8e896d66023a5f",
+  "source_receipt_sha256": "a6a004d418a574fc38c0765871046e686998377b869d9e4257a7972320e949d0",
+  "raw_log_sha256": "4c886c643e224c3a74a2e37159f50102fee10f1020e9057830ef81b8a830db7d",
+  "source_exit_code": 0,
+  "elapsed_seconds": 5.614959074999206,
+  "full_public_statement_matches_frozen_plan_modulo_whitespace": true,
+  "query_name": "CriticalEmbedding.NewBatch05.smooth_metric_kernel_extension",
+  "native_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "independent_joint_reader_pending": true,
+  "first_failure_retained": "metric-kernel-extension-01.json",
+  "first_failure_reason": "intro introduced the let-bound atlas/projection in the goal; explicit let reduction added before introducing the actual kernel map; public statement unchanged"
+}

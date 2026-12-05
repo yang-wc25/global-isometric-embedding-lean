@@ -1,0 +1,1 @@
+'CriticalEmbedding.NewBatch05.smooth_metric_kernel_extension' depends on axioms: [propext, Classical.choice, Quot.sound]

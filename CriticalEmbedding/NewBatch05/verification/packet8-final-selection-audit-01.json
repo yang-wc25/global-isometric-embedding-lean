@@ -1,0 +1,197 @@
+{
+  "result": "passed",
+  "audit_utc": "2026-12-05T23:19:15.192142+00:00",
+  "scope": "Frozen initial packet 8 before this audit and the two initial metadata copies enter any candidate. Independent local read-only verification apart from these three audit products. No helper, Lean, Lake or Git action was run.",
+  "candidate_sha256": "bdab5befae91450a24fc8c572f9629757e2ceb5ec8b9a2640198acb1e268976c",
+  "manifest_sha256": "10dd61f9a9d170c81b00d02e00d1b8a9e67483e203647b098f01520137e8ac29",
+  "packing_script_sha256": "8c7bd0d7f5e28727e2fc4c3a5e6daf87a5cbdcf6d6c8545a3f1dc486cb4ce426",
+  "initial_candidate_copy": "packet8-initial-candidate-01.json",
+  "initial_manifest_copy": "packet8-initial-manifest-01.json",
+  "parent": "746db21536118418e2227da96600942a32145377",
+  "parent_tree": "16485d306b69a88d4a29a50b9c6502452d01864c",
+  "file_count": 73,
+  "utf8_bytes": 1404767,
+  "batches": 94,
+  "unicode_fragments": 133,
+  "all_utf8_hash_and_git_blob_and_sent_bytes_verified": true,
+  "changed_existing": [
+    "CriticalEmbedding/NewBatch05/CLAIM.md",
+    "CriticalEmbedding/NewBatch05/DEPENDENCIES.md",
+    "CriticalEmbedding/NewBatch05/README.md",
+    "CriticalEmbedding/NewBatch05/VERIFICATION.md"
+  ],
+  "new_files": 69,
+  "changed_path_set_equals_independently_reconstructed_owned_allowlist": true,
+  "previous_published_packet_7": {
+    "commit": "4d3379b332b2ab00283979b8aa3277386fff0542",
+    "tree": "8933c31751e5aa746b6a588905571078e15b1a39",
+    "manifest_sha256": "604be182a0a5321e4af3a5dd40ede209c9235b719b1d9c5ef050f86a049f1e9d",
+    "manifest_git_blob": "e12116e5f4dee12e6c2d5bbe3b6884e2d712f70a",
+    "readback_receipt_sha256": "b8646cd151fa27c41e8f9130104d504c3ec0ac92ef32e0dd8b477dc76643bda3",
+    "immutable_entry_bytes": 13052,
+    "all_660_readback_entries_match_frozen_prior_candidate": true,
+    "post_download_nine_target_exit": 0,
+    "post_download_log_sha256": "acc5e2e4f2830b53e6fbc40c3d0a55b02b02adb7fbec7ab471ab2fba12db8046"
+  },
+  "base_sync": {
+    "external_paths_matched_to_tree_and_local_git_blob": 32,
+    "only_own_delta_in_candidate": true
+  },
+  "source_scope": {
+    "inherited": 49,
+    "new_modules": [
+      "AllMetricOperators",
+      "ChecksMetricOperators",
+      "MetricKernelExtension",
+      "PrescribedMetricFloor"
+    ],
+    "total": 53,
+    "before_after_current_and_all_three_scopes_equal": true,
+    "raw_runner_inventory_keys": 60,
+    "runner_inventory_extra_paths": [
+      "CriticalEmbedding/NewBatch05/AllMaterialFloor.lean",
+      "CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean",
+      "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean",
+      "CriticalEmbedding/NewBatch05/CompactMetricFloor.lean",
+      "CriticalEmbedding/NewBatch05/FourierAngleBridge.lean",
+      "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.lean",
+      "CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean"
+    ],
+    "extra_keys_scope": "Historical inventory hashes only. The scoped target list and 53 production hashes exclude the later implementation modules."
+  },
+  "independent_metric_reader": {
+    "native_verified_queries": {
+      "CriticalEmbedding.NewBatch05.exists_prescribed_metric_kernel_adjoint_floor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CriticalEmbedding.NewBatch05.smooth_metric_kernel_extension": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CriticalEmbedding.NewBatch05.ChecksMetricOperators.same_fiber_two_metric_adjoint_floor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CriticalEmbedding.NewBatch05.ChecksMetricOperators.nondiagonal_metric_kernel_extension": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "input_hashes_at_native_attempt": {
+      "CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean": "f99c2f2e168cb5d8ba511625e32b69544153b9760fca1e96736915c6d47e476f",
+      "CriticalEmbedding/NewBatch05/PrescribedMetricFloor.lean": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+      "CriticalEmbedding/NewBatch05/PrescribedMetricFloor.olean": "716d5743641fd6e449b15c511ed627dceb83981fe5dd1703adce8df5209746d7",
+      "CriticalEmbedding/NewBatch05/MetricKernelExtension.lean": "4e596f4a01d7fa123b241e7279ae7c514ab854af49ab52693d3f7a662084f26c",
+      "CriticalEmbedding/NewBatch05/MetricKernelExtension.olean": "230dce621493b919d580600e3703ad9273eb6d17a7846b2d6d8e896d66023a5f"
+    },
+    "native_attempt_receipt_sha256": "3b7927a0cfc4b6f00b6aabd3aa5b559f760d94e68a43985416e8c19399bd8e94",
+    "native_raw_log_sha256": "0d1b7d2545abe92768b5194de82d8e2902804a69cb000cc6cb94beb5a9163b0a",
+    "five_historical_inputs_verified": true,
+    "numerical_consumers": "The given source/target pairings 4xy and 9xy yield the actual adjoint 9y/4. The prescribed planar Gram form with off-diagonal 1 yields the same ambient extension v0+v1/2."
+  },
+  "attempts": [
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/PrescribedMetricFloor-01.lean",
+      "sha256": "93bd09b251db480560873fdb1f519c2d9ac0a8f2c3ac1305d1b45bf7d7d84b75",
+      "receipt": "prescribed-metric-floor-source-01.json",
+      "exit_code": 1
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/PrescribedMetricFloor-02.lean",
+      "sha256": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+      "receipt": "prescribed-metric-floor-source-02.json",
+      "exit_code": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/PrescribedMetricFloorReader-01.lean",
+      "sha256": "2f30573f3ca424165d61c4e0e64c89ed015e65aaf5bc52a67ac666ef8065ae08",
+      "receipt": "prescribed-metric-floor-reader-01.json",
+      "exit_code": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/MetricKernelExtension-01.lean",
+      "sha256": "0dc73f2595007bc5484f550d130f67b538bc744797310e340d0172e1ddd2bc4a",
+      "receipt": "metric-kernel-extension-01.json",
+      "exit_code": 1
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/MetricKernelExtension-02.lean",
+      "sha256": "4e596f4a01d7fa123b241e7279ae7c514ab854af49ab52693d3f7a662084f26c",
+      "receipt": "metric-kernel-extension-02.json",
+      "exit_code": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMetricOperators-01.lean",
+      "sha256": "b4bbda63e18d02494f65ca056ebee8c6a2fa4c1224eac557dbdce65ca68b7673",
+      "receipt": "checks-metric-operators-independent-01.json",
+      "exit_code": 1
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMetricOperators-02.lean",
+      "sha256": "b68047c338bd782f476552a02a89cc5b842f5fa0d58fe991e575116f59a4b066",
+      "receipt": "checks-metric-operators-independent-02.json",
+      "exit_code": 1
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMetricOperators-03.lean",
+      "sha256": "f99c2f2e168cb5d8ba511625e32b69544153b9760fca1e96736915c6d47e476f",
+      "receipt": "checks-metric-operators-independent-03.json",
+      "exit_code": 0
+    }
+  ],
+  "raw_receipt_log_pairs_rehashed": 21,
+  "integration": {
+    "actual_targets": [
+      "CriticalEmbedding.NewBatch05.AllMetricOperators",
+      "CriticalEmbedding.NewBatch05.ChecksMetricOperators",
+      "CriticalEmbedding.NewBatch05.ChecksHomAngle",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialComparison",
+      "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison",
+      "CriticalEmbedding.NewBatch05.ChecksKernelChain",
+      "CriticalEmbedding.NewBatch05.ChecksCancellation",
+      "CriticalEmbedding.NewBatch05.ChecksNext",
+      "CriticalEmbedding.NewBatch05.Checks",
+      "CriticalEmbedding"
+    ],
+    "jobs": 4136,
+    "elapsed_seconds": 24.2126906360063,
+    "exit": 0,
+    "log_sha256": "5b99007ccb5b6606392074894fa4fdfe863aeacb5b334214cb15ba6d9fca1507"
+  },
+  "later_implementation_modules_excluded": [
+    "AllMaterialFloor",
+    "AllTorusApproximation",
+    "ChecksMaterialFloor",
+    "ChecksTorusApproximation",
+    "CompactMetricFloor",
+    "FourierAngleBridge",
+    "TorusPolynomialDensity",
+    "TorusSamplingWeights",
+    "TorusSmoothness"
+  ],
+  "documented_checkpoint": "Seven published scopes total 171. Scopes 8 and 9 have their own successful integration at this checkpoint. Packet 10 has five independent queries, and its separate integration was pending at this checkpoint. All ten local scopes total 182. The seven published scopes, current packet 8, and later work are distinguished. The global theorem remains open.",
+  "publication_not_tested_by_this_prepublication_audit": true,
+  "separate_comparisons_created_after_frozen_candidate": [
+    {
+      "packet": 8,
+      "metadata": "packet8-canonical-object-comparison-01.json",
+      "sha256": "38d1d69567eb9ea793b973c9396e700f51f71db2425d952bd6c0ca10c8c986c6",
+      "compared_objects": 2,
+      "all_actual_canonical_hashes_differ_from_historical_native": true,
+      "all_source_and_real_trace_hashes_verified": true
+    },
+    {
+      "packet": 9,
+      "metadata": "packet9-canonical-object-comparison-01.json",
+      "sha256": "d607facfce4e454bf2a27f4ff8230b201c93aade0e09bb28a11510bd836d7820",
+      "compared_objects": 3,
+      "all_actual_canonical_hashes_differ_from_historical_native": true,
+      "all_source_and_real_trace_hashes_verified": true
+    }
+  ]
+}

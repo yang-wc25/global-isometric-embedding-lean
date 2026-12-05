@@ -1,0 +1,73 @@
+⚠ [2482/2509] Replayed CriticalEmbedding.Stress.Phase1.FiberInterface
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Algebra.Module.LinearMap.End` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Algebra.Module.Submodule.Ker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:60:0: 'CriticalEmbedding.Stress.Phase1.restrictedRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compression_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:62:0: 'CriticalEmbedding.Stress.Phase1.mem_signedKernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2483/2509] Replayed CriticalEmbedding.Stress.KernelSurjectivity
+warning: CriticalEmbedding/Stress/KernelSurjectivity.lean: imports `Mathlib.Algebra.Module.LinearMap.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/KernelSurjectivity.lean:85:0: 'CriticalEmbedding.Stress.surjective_prod_iff_held_kernel' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivity.lean:86:0: 'CriticalEmbedding.Stress.ambientCompression_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivity.lean:87:0: 'CriticalEmbedding.Stress.surjective_held_ambientCompression_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2486/2509] Replayed CriticalEmbedding.Stress.KernelSurjectivityPersistence
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean: imports `Mathlib.Analysis.Normed.Operator.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:131:0: 'CriticalEmbedding.Stress.isOpen_surjective_finite_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:132:0: 'CriticalEmbedding.Stress.eventually_surjective_on_held_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:133:0: 'CriticalEmbedding.Stress.exists_interval_surjective_same_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2487/2509] Replayed CriticalEmbedding.Stress.LocalKernelSurjectivity
+info: CriticalEmbedding/Stress/LocalKernelSurjectivity.lean:104:0: 'CriticalEmbedding.Stress.held_kernel_surjective_iff_in_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/LocalKernelSurjectivity.lean:105:0: 'CriticalEmbedding.Stress.eventually_surjective_on_held_kernel_of_local_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2488/2509] Replayed CriticalEmbedding.Stress.QuantitativeKernelSurjectivity
+warning: CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean:115:0: 'CriticalEmbedding.Stress.exists_bounded_preimages_near_surjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean:116:0: 'CriticalEmbedding.Stress.exists_uniform_preimage_bound_of_compact_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean:117:0: 'CriticalEmbedding.Stress.exists_uniform_held_kernel_preimage_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2489/2509] Replayed CriticalEmbedding.Stress.LocalQuantitativeKernel
+info: CriticalEmbedding/Stress/LocalQuantitativeKernel.lean:156:0: 'CriticalEmbedding.Stress.held_kernel_preimage_bound_in_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/LocalQuantitativeKernel.lean:157:0: 'CriticalEmbedding.Stress.exists_uniform_held_kernel_bound_of_local_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2501/2509] Replayed CriticalEmbedding.Stress.BundleKernelEstimates
+warning: CriticalEmbedding/Stress/BundleKernelEstimates.lean: imports `Mathlib.Topology.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/BundleKernelEstimates.lean:94:0: 'CriticalEmbedding.Stress.exists_uniform_bundle_held_kernel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2518/2521] Replayed CriticalEmbedding.Stress.MovingKernelAdjointFloor
+warning: CriticalEmbedding/Stress/MovingKernelAdjointFloor.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/MovingKernelAdjointFloor.lean:64:0: 'CriticalEmbedding.Stress.adjoint_floor_of_bounded_preimages' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/MovingKernelAdjointFloor.lean:65:0: 'CriticalEmbedding.Stress.exists_uniform_moving_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2520/2521] Replayed CriticalEmbedding.Stress.BundleKernelConorm
+warning: CriticalEmbedding/Stress/BundleKernelConorm.lean: imports `Mathlib.Topology.VectorBundle.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/BundleKernelConorm.lean:54:0: 'CriticalEmbedding.Stress.exists_uniform_bundle_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2521/2521] Built CriticalEmbedding.NewBatch05.PrescribedMetricFloor (4.6s)
+info: CriticalEmbedding/NewBatch05/PrescribedMetricFloor.lean:87:0: 'CriticalEmbedding.NewBatch05.exists_prescribed_metric_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2521 jobs).

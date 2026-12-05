@@ -1,0 +1,100 @@
+CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean:17:0: error: `Z₁`: universes `u_1`, `u_2` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean:83:26: error: linarith failed to find a contradiction
+D : (z : PUnit.{u_2 + 1} × PUnit.{u_1 + 1}) → Line z →L[ℝ] ↥(↑(lineHeld z)).ker
+hpair :
+  ∀ (z : PUnit.{u_2 + 1} × PUnit.{u_1 + 1}) (y : Line z) (w : ↥(↑(lineHeld z)).ker),
+    ((lineMetric4.inner z) ↑((D z) y)) ↑w = ((lineMetric9.inner z) y) ((lineRow z) ↑w)
+hcenter :
+  ∀ (p₀ : PUnit.{u_2 + 1}),
+    (∀ (k : PUnit.{u_1 + 1}), ContinuousAt (fun z => ⟨z, lineHeld z⟩) (p₀, k)) →
+      (∀ (k : PUnit.{u_1 + 1}), ContinuousAt (fun z => ⟨z, lineRow z⟩) (p₀, k)) →
+        (∀ (k : PUnit.{u_1 + 1}),
+            Function.Surjective ⇑(lineHeld (p₀, k)) ∧
+              Function.Surjective ⇑((↑(lineRow (p₀, k))).domRestrict (↑(lineHeld (p₀, k))).ker)) →
+          ∃ κ,
+            0 < κ ∧
+              ∀ᶠ (p : PUnit.{u_2 + 1}) in 𝓝 p₀,
+                ∀ (k : PUnit.{u_1 + 1}) (y : Line (p, k)),
+                  κ * √(((lineMetric9.inner (p, k)) y) y) ≤
+                    √(((lineMetric4.inner (p, k)) ↑((D (p, k)) y)) ↑((D (p, k)) y))
+hD : ∀ (z : Z₁) (y : Line z), ↑((D z) y) = 9 / 4 * y
+κ : ℝ
+hk : 0 < κ
+hfloor :
+  ∀ᶠ (p : PUnit.{u_2 + 1}) in 𝓝 PUnit.unit,
+    ∀ (k : PUnit.{u_1 + 1}) (y : Line (p, k)),
+      κ * √(((lineMetric9.inner (p, k)) y) y) ≤ √(((lineMetric4.inner (p, k)) ↑((D (p, k)) y)) ↑((D (p, k)) y))
+hbound : ∀ (z : Z₁) (y : Line z), κ * √(((lineMetric9.inner z) y) y) ≤ √(((lineMetric4.inner z) ↑((D z) y)) ↑((D z) y))
+z : Z₁ := (PUnit.unit, PUnit.unit)
+h : κ * √9 ≤ √81 / √4
+a✝ : 3 / 2 < κ
+⊢ False
+failed
+CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean:101:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (F₂ →L⋆[ℝ] F₂ →L[ℝ] ℝ) (F₂ →L[ℝ] F₂ →L[ℝ] ℝ) ?m.122
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean:122:8: error: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean:145:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean:146:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean:147:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean:161:4: error: 'change' tactic failed, pattern
+  inner ℝ (v - p) (EuclideanSpace.single 0 1) +
+      (v.ofLp 0 - p.ofLp 0 + (v.ofLp 1 - p.ofLp 1)) *
+        ((EuclideanSpace.single 0 1).ofLp 0 + (EuclideanSpace.single 0 1).ofLp 1) =
+    0
+is not definitionally equal to target
+  ((planeMetric.inner b)
+        (v -
+          ↑(((fun z => (Phase1.bundleMetricProjection planeMetric ℝ planeHeld z).codRestrict (↑(planeHeld z)).ker ⋯) b)
+              v)))
+      ↑w =
+    0
+CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean:177:12: error: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.NewBatch05.exists_prescribed_metric_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.smooth_metric_kernel_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMetricOperators.same_fiber_two_metric_adjoint_floor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMetricOperators.nondiagonal_metric_kernel_extension' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

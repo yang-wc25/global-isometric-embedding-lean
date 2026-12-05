@@ -760,3 +760,55 @@ The original-module warnings remain in the raw output. The independent
 new-source strict checks and their actual native closures are separate
 evidence. Main-only publication and full immutable readback follow this
 completed integration gate; the manuscript theorem remains unproved.
+
+## Checkpoint 2026-12-05T23:16:27.594566+00:00: actual packet 7 readback and later fixed gates
+
+Packet 7 commit `4d3379b332b2ab00283979b8aa3277386fff0542`, single parent
+`68ef0ec26210aa910fc44cb3f0dc6615144e8c1d`, tree
+`8933c31751e5aa746b6a588905571078e15b1a39`, was installed with expected_sha
+and force=false. Its 660 submitted contents (8,766,861 bytes) were fetched
+from that immutable commit in full, compared literally, and each Git blob
+was recomputed. The delta consists of exactly those owned files. All 498
+recursive Git tree byte streams were independently reconstructed. Receipt
+`packet7-readback-01.json` SHA256 is
+`b8646cd151fa27c41e8f9130104d504c3ec0ac92ef32e0dd8b477dc76643bda3`.
+Five fetched source contents were materialized before the exact nine-target
+post-readback build: 4,124 jobs, 8.497012071995414 seconds, exit 0; raw SHA
+`acc5e2e4f2830b53e6fbc40c3d0a55b02b02adb7fbec7ab471ab2fba12db8046`.
+All 49 scoped hashes are equal before/after/current. The actual runner
+inventory had 60 local files; later files remain outside that scope.
+
+The exact packet-8 ten-target command completed 4,136 jobs in
+24.2126906360063 seconds, exit 0, with 53 scoped hashes equal. Raw SHA
+`5b99007ccb5b6606392074894fa4fdfe863aeacb5b334214cb15ba6d9fca1507`.
+The exact packet-9 eleven-target command completed 4,139 jobs in
+67.8747134150035 seconds, exit 0, with 56 scoped hashes equal. Raw SHA
+`af43a25768cdfc505c64f9cd1ffedae3367eb3b593c41ad9520a83c13f8c84d2`.
+Both retain their real 60-file environment inventories and preexisting
+module warnings. Neither integration result alone establishes publication.
+The packet-8/9 builders now also bind the previous manifest to the exact
+immutable readback entry and reject later implementation paths explicitly.
+
+UT31 source attempt 02 and independent import 01 exited 0 in
+15.110506131008151 and 13.969551521993708 seconds. Attempt 01 remains a
+real failure. UT32 source/import attempt 01 both exited 0 in
+13.05980524799088 and 13.385767383006169 seconds; each printed the same
+standard-three closure, so their equal raw-log hash is expected. UT33
+attempt 01 remained a whole-file failure from the redundant tactic after
+field_simp. Attempt 02 and independent import 01 exited 0 in
+20.741713536990574 and 14.668304749007802 seconds. The same weights are
+actually consumed in the Fin 0/M=0 boundary at real and complex targets.
+
+The five-query packet-10 reader's sole attempt exited 0 in
+18.964632207 seconds. Source SHA
+`fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c`;
+raw SHA `a57d27e216fb56e698f0ef04a244f111cb5a6ff4b207167a9022c2fb814a726e`;
+receipt SHA `4041022597e2012cdf899a214407624f8657c0d9753cf5a774d3b1ec92d6983f`.
+Three actual native source/object pairs plus the reader were unchanged.
+All five fully qualified queries have exactly the standard three axioms.
+The two complete headers match the pre-implementation plan byte for byte.
+`AUDIT_TORUS_APPROXIMATION.md` SHA is
+`d21c34a23c54e45c0b3065f982cc496c2605e2a8bc248837c16bc7fa32d4a6e0`.
+The 61-source integration is separate. These ten local independent scopes
+total 182 queries, while seven published scopes total 171 at this checkpoint.
+The root target proposition still has no proof term.

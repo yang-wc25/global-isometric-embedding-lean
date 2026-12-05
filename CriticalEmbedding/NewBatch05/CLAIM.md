@@ -63,3 +63,19 @@ status in README.md and VERIFICATION.md.
 - 7446748742: continuing B05 lease, without a new producer claim. The seventh, eighth and ninth independent readers passed their actual strict runs with 10, 4 and 2 standard-three queries. These bring the local independent count to 177; only the earlier 161 are published at this checkpoint. The original torus dependency closure is restored and its real canonical Lake traces are being generated in short shared-lock runs before the three planned integrations and main-only publications.
 
 - 7447007607: UT31, only FourierAngleBridge.lean and mFourier_eq_physical_integer_character. The full typed phase1 header and period/sign/empty-index graph were frozen in FOURIER_ANGLE_BRIDGE_PLAN.md (2407e97eafdf76b0c10ab051765587c8dd07d3c72e2f1a9a91a7535b5bedd7c6) and independently read before source creation. It reuses the original circle rescaling, finite-product homeomorphism and integer character. The existing reuse-bridge agent implements this equality; scalar approximation and the physical endpoint are outside its contract. The latest B03 fixed-energy Fourier handoff is incorporated as source inventory, not duplicated as a new physical claim.
+
+## Checkpoint 2026-12-05T23:16:27.594566+00:00: packet 7 published; UT32–34 complementary claims
+
+Packet 7 is immutable commit `4d3379b332b2ab00283979b8aa3277386fff0542`,
+parent/expected `68ef0ec26210aa910fc44cb3f0dc6615144e8c1d`, force=false.
+All 660 owned contents were read back; the 49-source, nine-target post-readback
+Lake command returned 0. No foreign path was changed.
+
+- [7447244013](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7447244013): UT32 `TorusPolynomialDensity.lean` (original theorem_proof) and UT33 `TorusSamplingWeights.lean` (original reuse_bridge), with their complete pre-implementation plans and empty source paths at registration. Both now have actual strict source and fresh import successes.
+- [7447322751](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7447322751): original independent_audit's `ChecksTorusApproximation.lean` and the root aggregation `AllTorusApproximation.lean`; two complete consumer contracts, five native queries, exact seven-input independent check. First strict attempt exited 0.
+- [7447415206](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7447415206): UT34 `TorusSmoothness.lean`, sole `contMDiff_integerRowCharacter_and_torusPolynomial`, original theorem_proof; source absent at full claim readback. The exact original angle and product atlases remain explicit. This is outside packets 8–10.
+
+These claims retain the original Stress ownership of physical rows, common
+physical bounds and angular modulus, reference epimorphism and endpoint.
+Only the original three direct agents are active; there are no descendant
+agents, schedules, wake-ups, new branches or force pushes.
