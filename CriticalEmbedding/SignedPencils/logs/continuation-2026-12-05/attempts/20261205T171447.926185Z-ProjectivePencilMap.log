@@ -1,0 +1,16 @@
+UTC: 20261205T171447.926185Z
+QUEUED_UTC: 20261205T171447.926185Z
+STARTED_UTC: 2026-12-05T17:19:53.273535+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectivePencilMap.lean
+SHA256: fb45f8dee839288c54a8f272d70ee12dfa834830384f0624d64d22d983cf7314
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectivePencilMap.olean CriticalEmbedding/SignedPencils/P02/ProjectivePencilMap.lean
+
+'CriticalEmbedding.SignedPencils.P02.continuous_projectivePencilMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectivePencilMap_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.041

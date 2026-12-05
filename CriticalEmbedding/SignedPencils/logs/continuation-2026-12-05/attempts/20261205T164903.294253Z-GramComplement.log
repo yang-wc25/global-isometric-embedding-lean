@@ -1,0 +1,39 @@
+UTC: 20261205T164903.294253Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/GramComplement.lean
+SHA256: eb1b1a09a9807f1e398dacbadebbc322281a62af8af370848d6e5005adabd425
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/GramComplement.olean CriticalEmbedding/SignedPencils/P02/GramComplement.lean
+
+CriticalEmbedding/SignedPencils/P02/GramComplement.lean:47:81: error: unsolved goals
+case neg
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+n : ℕ
+hE : finrank ℝ E = n
+hF : finrank ℝ F = n
+k : Fin n
+T : E →L[ℝ] F
+hg : (↑T).singularValues ↑k < (↑T).singularValues (↑k - 1)
+b : Basis (Fin n) ℝ E := gramBasis T hE
+hs : (↑(pencilAdjoint T)).singularValues = (↑T).singularValues
+hg' : (↑(pencilAdjoint T)).singularValues ↑k < (↑(pencilAdjoint T)).singularValues (↑k - 1)
+i : Fin n
+hv : (pencilGram (pencilAdjoint T)) (T (b i)) = (↑(pencilAdjoint T)).singularValues ↑i ^ 2 • T (b i)
+hL : (gramSmallProjector k (pencilAdjoint T)) (T (b i)) = if i < k then 0 else T (b i)
+h✝ : ¬i < k
+⊢ T ((⋯.eigenvectorBasis hE) i) = T (b i)
+'CriticalEmbedding.SignedPencils.P02.gramSmallProjector_orthogonal_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramComplementEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.547

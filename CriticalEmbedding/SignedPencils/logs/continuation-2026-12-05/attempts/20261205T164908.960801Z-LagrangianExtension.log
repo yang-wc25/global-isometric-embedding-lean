@@ -1,0 +1,16 @@
+UTC: 20261205T164908.960801Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean
+SHA256: 2a0b2e22865a31df3c999d155c80aa1722b55dd7e8b63cd87635f5b669c34369
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/LagrangianExtension.olean CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean
+
+CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean:108:19: error: expected token
+'CriticalEmbedding.SignedPencils.P04.exists_larger_positive_isotropic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_positive_lagrangian_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean:116:14: error(lean.unknownIdentifier): Unknown constant `exists_positive_interpolating_hessian`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.533

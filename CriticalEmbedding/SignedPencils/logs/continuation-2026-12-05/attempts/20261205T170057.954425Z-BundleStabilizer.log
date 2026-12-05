@@ -1,0 +1,27 @@
+UTC: 20261205T170057.954425Z
+QUEUED_UTC: 20261205T170057.954425Z
+STARTED_UTC: 2026-12-05T17:10:00.012531+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean
+SHA256: 60e73f0d776cc33be13618af11695f820ba695cdf4efff976c132a661b2a1eed
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleStabilizer.olean CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean
+
+CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean:36:83: error: Application type mismatch: The argument
+  S
+has type
+  (X × A) ≃ₗ[ℂ] Y × A
+but is expected to have type
+  ?m.69 × A →ₗ[ℂ] ?m.68 × A
+in the application
+  stabilizedLinearMap J L S
+CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean:55:20: error(lean.unknownIdentifier): Unknown identifier `stabilizedLinearMap_leftInverse`
+CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean:56:20: error(lean.unknownIdentifier): Unknown identifier `stabilizedLinearMap_leftInverse`
+'CriticalEmbedding.SignedPencils.P02.stabilizedLinearEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_stabilizedLinearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.558

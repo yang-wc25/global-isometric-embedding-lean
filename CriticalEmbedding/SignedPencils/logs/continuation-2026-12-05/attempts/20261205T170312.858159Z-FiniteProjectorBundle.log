@@ -1,0 +1,52 @@
+UTC: 20261205T170312.858159Z
+QUEUED_UTC: 20261205T170312.858159Z
+STARTED_UTC: 2026-12-05T17:13:53.955964+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean
+SHA256: 216d7b8d8d6824c0bbb94eaf610c43a4a88e37b68e9e6b0e2ae83f22dd64d538
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.olean CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean
+
+CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean:75:45: error(lean.invalidField): Invalid field `clm_comp`: The environment does not contain `Continuous.clm_comp`, so it is not possible to project the field `clm_comp` from an expression
+  g.continuous_forward
+of type `Continuous g.forward`
+CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean:76:47: error(lean.invalidField): Invalid field `clm_comp`: The environment does not contain `Continuous.clm_comp`, so it is not possible to project the field `clm_comp` from an expression
+  f.continuous_backward
+of type `Continuous f.backward`
+CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean:82:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Q.projection ?b ∘SL g.symm.forward ?b
+in the target expression
+  g.forward b ∘SL Q.projection b ∘SL g.backward b = R.projection b
+
+B : Type u
+inst✝ : TopologicalSpace B
+P Q R : FiniteProjectorBundle B
+f : P.Iso Q
+g : Q.Iso R
+b : B
+⊢ g.forward b ∘SL Q.projection b ∘SL g.backward b = R.projection b
+CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean:95:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DFunLike (P.space →L[ℂ] Q.space) ↥(↑(P.projection b)).range ?m.77
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean:96:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DFunLike (Q.space →L[ℂ] P.space) ↥(↑(Q.projection b)).range ?m.135
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean:97:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DFunLike (P.space →L[ℂ] P.space) ↥(↑(P.projection b)).range ?m.163
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean:99:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DFunLike (Q.space →L[ℂ] Q.space) ↥(↑(Q.projection b)).range ?m.174
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.trans' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.fiberEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.257

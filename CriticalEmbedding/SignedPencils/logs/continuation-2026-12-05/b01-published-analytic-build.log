@@ -1,0 +1,10 @@
+QUEUED_UTC=2026-12-05T17:21:04.616553+00:00
+STARTED_UTC=2026-12-05T17:29:22.024470+00:00
+SOURCE_SHA256=de30340b5e54b38c9c3e642338200f99bfc60aeb61c2ac16fbf640804e69f2db
+COMMAND=lake build CriticalEmbedding.NewBatch01.AnalyticSubmersion
+
+✔ [2459/2459] Built CriticalEmbedding.NewBatch01.AnalyticSubmersion (2.5s)
+Build completed successfully (2459 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=5.308

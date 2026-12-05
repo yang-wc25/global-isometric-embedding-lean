@@ -1,0 +1,11 @@
+UTC: 20261205T172001.786830Z
+QUEUED_UTC: 20261205T172001.786830Z
+STARTED_UTC: 2026-12-05T17:28:58.746774+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/FullRankGap.lean
+SHA256: 117c114851ba2dae8a61b11cdcba4767c5b906de6cec3f509ca9272dfb62dee3
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FullRankGap.olean CriticalEmbedding/SignedPencils/P02/FullRankGap.lean
+
+'CriticalEmbedding.SignedPencils.P02.fullRankGapEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.79

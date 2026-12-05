@@ -1,0 +1,16 @@
+UTC: 20261205T171940.615880Z
+QUEUED_UTC: 20261205T171940.615880Z
+STARTED_UTC: 2026-12-05T17:28:26.449452+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectorImageHomeomorph.lean
+SHA256: 2c61f4e5cc41e2dcc7c4ef0c429477f9872a8372135b8800654fc087bf7dd77c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectorImageHomeomorph.olean CriticalEmbedding/SignedPencils/P02/ProjectorImageHomeomorph.lean
+
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.totalHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.image_local_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.35

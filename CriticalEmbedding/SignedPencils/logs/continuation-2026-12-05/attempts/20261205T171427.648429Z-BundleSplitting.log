@@ -1,0 +1,25 @@
+UTC: 20261205T171427.648429Z
+QUEUED_UTC: 20261205T171427.648429Z
+STARTED_UTC: 2026-12-05T17:19:17.814766+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean
+SHA256: 86c3fe51069a6d5845c767e2fb1ca5798423a96074e8e71101023ee8c31ecc02
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleSplitting.olean CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean
+
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:87:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.continuous_bundleEmbedding`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.SignedPencils.P02.bundleRetraction_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_bundleEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_bundleRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.626

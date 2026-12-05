@@ -1,0 +1,19 @@
+UTC: 20261205T171940.636079Z
+QUEUED_UTC: 20261205T171940.636079Z
+STARTED_UTC: 2026-12-05T17:28:29.802789+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean
+SHA256: e9ef1989f9bca4b0404a632311744de9460a58c1f40f1e61bc9b608c7715165c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleSplitting.olean CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean
+
+'CriticalEmbedding.SignedPencils.P02.bundleRetraction_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_bundleEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_bundleRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.446

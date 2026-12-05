@@ -1,0 +1,13 @@
+UTC: 20261205T172926.312139Z
+QUEUED_UTC: 20261205T172926.312139Z
+STARTED_UTC: 2026-12-05T17:33:49.598873+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/StableTrivialization.lean
+SHA256: 23e2af8c2252db28213c5f3c666d22de37ec8aef68cfd805ef9a9d5a3e44d074
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/StableTrivialization.olean CriticalEmbedding/SignedPencils/P02/StableTrivialization.lean
+
+'CriticalEmbedding.SignedPencils.P02.common_stabilizer_to_finite_trivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.545

@@ -1,0 +1,83 @@
+UTC: 20261205T162422.907065Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean
+SHA256: 2356e484af6771e370157efa0775b0d30b375172afd7ac3d9e479d789e8fdc28
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.olean CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean
+
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:41:54: error: Type mismatch: After simplification, term
+  mem_signSector.mp (↑x).property
+ has type
+  @Eq E (A ↑↑x) ↑↑x
+but is expected to have type
+  @Eq E ↑((kernelAction T (↑A) (↑B) h) ⟨↑↑x, ⋯⟩) ↑↑x
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:43:4: error: Type mismatch: After simplification, term
+  congrArg Subtype.val
+    (fixed_of_mem_positiveProjector (kernelAction T (↑A) (↑B) h) (fun x => Subtype.ext (ha ↑x)) y.property)
+ has type
+  (kernelAction T (↑A) (↑B) h) ↑y = ↑y
+but is expected to have type
+  A ↑↑y = ↑↑y
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:64:55: error(lean.unknownIdentifier): Unknown identifier `hb`
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:78:57: error(lean.unknownIdentifier): Unknown identifier `ha`
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:80:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑T x
+in the target expression
+  2⁻¹ • (T x + B (T x)) = ↑y
+
+case mp
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℂ E
+inst✝ : InnerProductSpace ℂ F
+T : E →L[ℂ] F
+A : E →L[ℂ] E
+B : F →L[ℂ] F
+h : ∀ (x : E), T (A x) = B (T x)
+y : ↥(signSector B 1)
+hy : y ∈ (cokernelFixedMap T A B h).ker
+hy' : (↑T).range.mkQ ↑y = 0
+x : E
+hx : ↑T x = ↑y
+⊢ 2⁻¹ • (T x + B (T x)) = ↑y
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:93:10: error: Function expected at
+  cokernelFixedMap_ker T A B h
+but this term has type
+  (cokernelFixedMap T A B h).ker = (↑(signRestriction T A B h 1)).range
+
+Note: Expected a function because this term is being applied to the argument
+  ha
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:95:51: error(lean.unknownIdentifier): Unknown identifier `ha`
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:96:51: error(lean.unknownIdentifier): Unknown identifier `hb`
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:100:32: error(lean.unknownIdentifier): Unknown identifier `ha`
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:88:61: error: unsolved goals
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℂ E
+inst✝ : InnerProductSpace ℂ F
+T : E →L[ℂ] F
+A : E →L[ℂ] E
+B : F →L[ℂ] F
+h : ∀ (x : E), T (A x) = B (T x)
+hT : T.IsFredholm
+this✝ : FiniteDimensional ℂ ↥(↑T).ker := hT.finite_ker
+this : (↑T).range.CoFG := hT.finite_coker
+he :
+  (↥(signSector B 1) ⧸ (↑(signRestriction T A B h 1)).range) ≃ₗ[ℂ]
+    ↥(LinearMap.range (involutionPositiveProjector (cokernelAction T (↑A) (↑B) h)))
+hA : ↑A ^ 2 = 1
+hB : ↑B ^ 2 = 1
+⊢ ↑(2 * ↑(Module.finrank ℂ ↥(LinearMap.range (involutionPositiveProjector (kernelAction T (↑A) (↑B) h)))) -
+          ↑(Module.finrank ℂ ↥(↑T).ker)) -
+      ↑(2 * ↑(Module.finrank ℂ ↥(LinearMap.range (involutionPositiveProjector (cokernelAction T (↑A) (↑B) h)))) -
+          ↑(Module.finrank ℂ (F ⧸ (↑T).range))) =
+    ↑(2 * (↑(signRestriction T A B h 1)).index - (↑T).index)
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_fixed_index' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.187

@@ -1,0 +1,10 @@
+{
+  "source_commit": "a85f6b858597df6cf839c88da374d5c0c858838d",
+  "published_snapshot": "/workspace/scratch/f5a7ae6d542e/published-a85f6b8",
+  "full_content_readback_files": 152,
+  "materialized_matching_blobs": 1277,
+  "missing_historical_nonsource_files": 2705,
+  "missing_lean_or_lake_sources": [],
+  "shared_dependencies": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages",
+  "build_cache_seed": "Copied previously built objects; published selected files will each be directly elaborated again."
+}

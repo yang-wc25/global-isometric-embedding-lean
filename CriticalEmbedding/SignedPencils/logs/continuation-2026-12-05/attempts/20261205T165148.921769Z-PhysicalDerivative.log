@@ -1,0 +1,22 @@
+UTC: 20261205T165148.921769Z
+QUEUED_UTC: 20261205T165148.921769Z
+STARTED_UTC: 2026-12-05T16:58:43.002767+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/PhysicalDerivative.lean
+SHA256: 63d24d89c53b9894e159ff39f6ef2978a258629a12a6ca560c9caceea1e251a7
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PhysicalDerivative.olean CriticalEmbedding/SignedPencils/P04/PhysicalDerivative.lean
+
+CriticalEmbedding/SignedPencils/P04/PhysicalDerivative.lean:50:56: error: unexpected token 'omit'; expected 'lemma'
+CriticalEmbedding/SignedPencils/P04/PhysicalDerivative.lean:83:57: error: unexpected token 'omit'; expected 'lemma'
+'CriticalEmbedding.SignedPencils.P04.existsUnique_normalLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.physicalDerivative_of_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.existsUnique_physicalNormalLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.kernel_row_change_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.654

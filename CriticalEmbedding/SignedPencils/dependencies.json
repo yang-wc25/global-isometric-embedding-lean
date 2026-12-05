@@ -6,7 +6,7 @@
   "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
   "tex_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
   "owned_path": "CriticalEmbedding/SignedPencils/",
-  "blueprint_sha256": "9083241f2d76f3e78096eaad03c54d51ef9f0d4535e7d1508def0c3386b1cd4a",
+  "blueprint_sha256": "304f2dc1884eeabe99ae6d9122306359179f6cb87c84d97c33c871d364ce2db7",
   "notes": [
     "P05 is only a proposed split of the original coarse P03; the public DAG is unchanged.",
     "Parent nodes summarize all children. Only leaf edges express proof order; do not infer an order from the parent numbering.",
@@ -432,8 +432,21 @@
       "dependencies": [],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.trans",
+        "CriticalEmbedding.SignedPencils.P02.exists_finite_trivial_splitting",
+        "CriticalEmbedding.SignedPencils.P02.complementary_projectors",
+        "CriticalEmbedding.SignedPencils.P02.common_stabilizer_to_finite_trivial",
+        "CriticalEmbedding.SignedPencils.P02.bundleProjectorModel",
+        "CriticalEmbedding.SignedPencils.P02.bundleEquivProjectorIso",
+        "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.classOf_eq_iff"
+      ],
+      "evidence_manifests": [
+        "continuation-batch-3.json"
+      ],
+      "continuation_note": "Actual finite projector bundles, genuine continuous isomorphisms and direct-sum monoid, true finite geometric complements and replacement of a given common stabilizer by a finite trivial one are proved. Actual group equality-to-stabilizer remains a subsequent consumer."
     },
     {
       "id": "P02.01.b",
@@ -446,8 +459,19 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.complexTautologicalLine",
+        "CriticalEmbedding.SignedPencils.P02.tautologicalSphereFrame",
+        "CriticalEmbedding.SignedPencils.P02.tautologicalSphereFrame_neg",
+        "CriticalEmbedding.SignedPencils.P02.continuous_tautologicalSphereFrame",
+        "CriticalEmbedding.SignedPencils.P02.continuous_tautologicalSphereFrame_inverse"
+      ],
+      "evidence_manifests": [
+        "continuation-batch-3.json"
+      ],
+      "continuation_note": "The actual complex sign line and continuous antipodal pullback frames are constructed. A true stable equivariant symbol and its analytic use still need the actual stable-isomorphism producer."
     },
     {
       "id": "P02.02",
@@ -554,12 +578,16 @@
         "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor",
         "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index",
         "CriticalEmbedding.SignedPencils.P02.tensorKernelEquiv",
-        "CriticalEmbedding.SignedPencils.P02.tensorCokernelEquiv"
+        "CriticalEmbedding.SignedPencils.P02.tensorCokernelEquiv",
+        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_fixed_index",
+        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_add_compact",
+        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_comp"
       ],
-      "continuation_note": "The Hilbert-space compact-parametrix criterion, actual invariant-sector Fredholm/index operations, and actual finite Hilbert tensor amplification are proved. Canonical kernel and cokernel tensor equivalences do not assume amplified Fredholmness. Concrete Hardy/Koszul operators and the stable-bundle symbol remain upstream producers.",
+      "continuation_note": "Actual invariant-sector kernel/cokernel comparison consumes published B03 CP12 and proves the same Fredholm trace composition and compact-perturbation laws, in addition to the earlier compact-parametrix and tensor theorems. Concrete Hardy/Koszul and stable-symbol producers remain open.",
       "evidence_manifests": [
         "continuation-batch-1.json",
-        "continuation-batch-2.json"
+        "continuation-batch-2.json",
+        "continuation-batch-3.json"
       ]
     },
     {
@@ -614,12 +642,16 @@
         "CriticalEmbedding.SignedPencils.P02.linearIndexTrace_lTensor",
         "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_lTensor",
         "CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum",
-        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line"
+        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line",
+        "CriticalEmbedding.SignedPencils.P02.trace_parityExteriorAction",
+        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_comp",
+        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_add_compact"
       ],
-      "continuation_note": "The actual kernel/cokernel involution trace is integral; tensor and finite-sum trace formulas are proved, and the genuine constant-line/zero-adjoint-kernel hypotheses give trace one. The actual Koszul harmonic-space identification and RP stable-bundle-to-symbol producer remain open; no conditional trace lemma supplies them.",
+      "continuation_note": "Actual exterior parity sums and actual equivariant Fredholm trace operations are proved. The CP13 scalar character has a published producer, but the concrete Koszul harmonic spaces, stable symbol and full compact composition square must still be attached.",
       "evidence_manifests": [
         "continuation-batch-1.json",
-        "continuation-batch-2.json"
+        "continuation-batch-2.json",
+        "continuation-batch-3.json"
       ]
     },
     {
@@ -656,11 +688,21 @@
         "CriticalEmbedding.SignedPencils.P02.continuousOn_projectiveSmallProjector",
         "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_rank",
         "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_local_chart",
-        "CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection"
+        "CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection",
+        "CriticalEmbedding.SignedPencils.P02.tautologicalTensorEquiv",
+        "CriticalEmbedding.SignedPencils.P02.projectivePencilMap_tensor",
+        "CriticalEmbedding.SignedPencils.P02.gramComplementEquiv",
+        "CriticalEmbedding.SignedPencils.P02.continuousOn_projectiveComplementInverse",
+        "CriticalEmbedding.SignedPencils.P02.projectiveComplement_inverse_maps",
+        "CriticalEmbedding.SignedPencils.P02.complexifyMap_rank",
+        "CriticalEmbedding.SignedPencils.P02.continuous_complexifyMap",
+        "CriticalEmbedding.SignedPencils.P02.projectiveTensorProjector_split",
+        "CriticalEmbedding.SignedPencils.P02.fullRankGapEquiv"
       ],
-      "continuation_note": "Actual arbitrary-ambient pencils on the selected finite test plane give the projective gap cover. The coordinate small-eigenvalue projector is continuous, idempotent, of exact rank and locally charted, including the separate full-rank gap. The source still needs its genuine tautological tensor and the same-pencil continuous complementary inverse, complexification and bundle identification; those subsequent files are excluded from batch 2.",
+      "continuation_note": "Actual tautological tensor source, same-pencil descended map, continuous complementary inverse, full-rank fiber isomorphism and true complexification are proved. Small/large source projectors add to the full twisted projector. Assembly into the same geometric K-class and actual exterior-power identity remains subsequent work.",
       "evidence_manifests": [
-        "continuation-batch-2.json"
+        "continuation-batch-2.json",
+        "continuation-batch-3.json"
       ]
     },
     {
@@ -1017,8 +1059,20 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P03.weakReadingFamily_extend",
+        "CriticalEmbedding.SignedPencils.P03.physicalNormalFamily_linearIndependent",
+        "CriticalEmbedding.SignedPencils.P03.physicalNormalFamily_gram_posDef",
+        "CriticalEmbedding.SignedPencils.P03.weakNormal_gram_posDef",
+        "CriticalEmbedding.SignedPencils.P03.exists_normalizing_reframe",
+        "CriticalEmbedding.SignedPencils.P03.span_reading_reframe"
+      ],
+      "evidence_manifests": [
+        "continuation-batch-3.json"
+      ],
+      "continuation_note": "Actual dependent right-kernel families preserve each group direction and the same held W,C. Quotient independence appends the actual family; full physical Grams and invertible real normalization are proved. The geometric group election and installed multiplier speed bounds are separate producers."
     },
     {
       "id": "P04.01",
@@ -1052,8 +1106,18 @@
         "S04"
       ],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.existsUnique_normalLift",
+        "CriticalEmbedding.SignedPencils.P04.physicalDerivative_of_kernel",
+        "CriticalEmbedding.SignedPencils.P04.existsUnique_physicalNormalLift",
+        "CriticalEmbedding.SignedPencils.P04.kernel_row_change_derivative"
+      ],
+      "evidence_manifests": [
+        "continuation-batch-3.json"
+      ],
+      "continuation_note": "Unique true normal lifts and actual measurement-derivative pairings are proved for the same kernel section; the moving row-change contribution vanishes. Published Foundations projection/chart identities are reused. The full physical master and residual cubic decomposition remains open."
     },
     {
       "id": "P04.01.b",
@@ -1222,12 +1286,14 @@
       "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
       "checked_declarations": [
         "CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch",
-        "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root"
+        "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root",
+        "CriticalEmbedding.SignedPencils.P04.exists_smooth_schur_family_lift"
       ],
-      "continuation_note": "Batch 1 gives ContDiffAt infinity at the mark. Batch 2 supplies one common neighborhood with a genuinely smooth and locally unique root of the actual compatibility contraction tables. The same-frame prescribed Schur opening, sign and full physical floors still require their producers.",
+      "continuation_note": "The real compatibility root has one common smooth neighborhood, and published B01 smooth submersion now lifts actual center-line-zero Schur families. The prescribed rank block with the same selected left/right planes, genuine angular motion and physical floors remain distinct developing producers.",
       "evidence_manifests": [
         "continuation-batch-1.json",
-        "continuation-batch-2.json"
+        "continuation-batch-2.json",
+        "continuation-batch-3.json"
       ]
     },
     {
@@ -1251,11 +1317,21 @@
         "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_transpose",
         "CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates",
         "CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot",
-        "CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph"
+        "CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph",
+        "CriticalEmbedding.SignedPencils.P04.exists_positive_lagrangian_extension",
+        "CriticalEmbedding.SignedPencils.P04.exists_positive_interpolating_hessian",
+        "CriticalEmbedding.SignedPencils.P04.exists_marked_position_pivot",
+        "CriticalEmbedding.SignedPencils.P04.exists_marked_phase_hessian",
+        "CriticalEmbedding.SignedPencils.P04.exists_smooth_positive_graph_on_pivot",
+        "CriticalEmbedding.SignedPencils.P04.exists_smooth_marked_phase_hessian",
+        "CriticalEmbedding.SignedPencils.P04.quadraticPhase_first_derivative",
+        "CriticalEmbedding.SignedPencils.P04.quadraticPhase_hessian",
+        "CriticalEmbedding.SignedPencils.P04.quadraticPhase_im_pos"
       ],
-      "continuation_note": "The actual positive marked Gram and compatibility equations yield a positive isotropic span; its conjugate double is symplectically nondegenerate. A given half-dimensional extension has a unique positive symmetric graph. The explicit correction solves the same interpolation equations and imaginary positivity is open. The true half-dimensional extension and one common smooth graph are subsequent files and are not included in batch 2.",
+      "continuation_note": "The actual positive isotropic span is genuinely extended to a positive Lagrangian. The same marks admit a common smooth symmetric positive-imaginary interpolating matrix. Explicit quadratic phases have their true first and second derivatives. Same elected matrix/physical opening attachment remains a subsequent consumer.",
       "evidence_manifests": [
-        "continuation-batch-2.json"
+        "continuation-batch-2.json",
+        "continuation-batch-3.json"
       ]
     },
     {
@@ -1778,6 +1854,21 @@
     "batch_manifest": "continuation-batch-1.json",
     "public_theorem_count": 86,
     "integration_status": "independent owned-path proofs; public DAG and interfaces remain unfrozen",
-    "main_theorem_proved": false
+    "main_theorem_proved": false,
+    "batch_manifests": [
+      "continuation-batch-1.json",
+      "continuation-batch-2.json",
+      "continuation-batch-3.json"
+    ],
+    "third_batch": {
+      "base_main": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+      "production_files": 30,
+      "explicit_public_declarations": 142,
+      "public_theorems": 92,
+      "structure_fields": 15,
+      "named_instances": 4,
+      "exact_axiom_queries": 161,
+      "aggregate_check": "complete_33_of_33_actual_exit0; exact_161_axiom_queries; only_standard_three; source_hashes_unchanged"
+    }
   }
 }

@@ -1,0 +1,373 @@
+UTC: 2026-12-05T17:55:19.368750+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/ContinuationBatch3Audit.lean
+
+'CriticalEmbedding.SignedPencils.P02.exteriorParityTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.parityExteriorSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.parityExteriorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.trace_parityExteriorAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_fixed_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_add_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.refl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.projection_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.fiberEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.IsoClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.space' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.normedGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.normedModule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.continuous_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.backward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.continuous_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.continuous_backward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.left_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.right_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.source_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.target_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.instSetoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.bundleEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.bundleRetraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.bundleRetraction_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_bundleEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_bundleRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.splitBundleTotalSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.splitBundleHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.stabilizedLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.stabilizedLinearMap_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.stabilizedLinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_stabilizedLinearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.exists_finite_trivial_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.splittingProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_splittingProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.splittingProjector_isIdempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.splittingProjector_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.splittingProjector_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.isCompl_embedding_range_retraction_ker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complementary_projectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.retraction_kernel_local_charts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.imageTotal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.totalHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.image_local_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.common_stabilizer_to_finite_trivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.bundleProjectorModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.bundleEquivProjectorIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.directSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.trivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.zeroBundle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.directSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.ofAmbientEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.classOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.classOf_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.classOf_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.instAddIsoClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.instZeroIsoClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.instAddCommMonoidIsoClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexTautologicalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_complexTautologicalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexTautologicalProjection_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexTautologicalLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tautologicalSphereFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tautologicalSphereFrame_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_tautologicalSphereFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_tautologicalSphereFrame_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramSmallProjector_orthogonal_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.pencilAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.pencilAdjoint_singularValues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramSmallProjector_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gram_add_small_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tautologicalEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tautologicalEmbed_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tautologicalEmbed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tensorLineProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tensorLineProjector_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_tensorLineProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tensorLineRangeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tensorLineRangeEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tensorLineProjector_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveTensorProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_projectiveTensorProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tautologicalTensorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveTensorSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramComplementInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_pencilAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramComplementInverse_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramComplementInverse_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuousOn_gramComplementInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramSmallProjector_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramComplementInverse_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectivePencilMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_projectivePencilMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectivePencilMap_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fullRankGapEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveComplementInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuousOn_projectiveComplementInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveComplement_inverse_maps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.ComplexCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexCoordinatesEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexifyMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexifyMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexifyMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexifyMap_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexifyMap_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_complexifyMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexifyProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveTensorProjector_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveTensorProjector_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveTensorProjector_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveTensorProjector_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.PhasePositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.PhaseIsotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_larger_positive_isotropic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_positive_lagrangian_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_positive_interpolating_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.markedPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.markedCovector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.markedPhaseGram_eq_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_marked_position_pivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_marked_phase_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_positive_graph_on_pivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.marked_transpose_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_marked_phase_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_schur_family_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.existsUnique_normalLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.physicalDerivative_of_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.existsUnique_physicalNormalLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.kernel_row_change_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_first_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.readingRiesz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.readingRiesz_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.weakNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.weakNormal_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.weakNormal_gram_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.physicalNormals_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.physicalNormals_gram_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.span_reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.span_reading_reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.exists_normalizing_reframe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.weakReadingFamily_extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.physicalNormalFamily_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.physicalNormalFamily_gram_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.984

@@ -1,0 +1,17 @@
+UTC: 20261205T171105.541120Z
+QUEUED_UTC: 20261205T171105.541120Z
+STARTED_UTC: 2026-12-05T17:17:30.239152+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean
+SHA256: 5436b88cfee57ca38e5ffc24e0524eec5b43f644e5a6e5dd5ecdcbacf6087e59
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.olean CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean
+
+CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:98:25: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_positive_graph_on_pivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.698

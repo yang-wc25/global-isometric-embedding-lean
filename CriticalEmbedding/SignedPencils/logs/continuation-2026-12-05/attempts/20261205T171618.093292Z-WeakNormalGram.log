@@ -1,0 +1,19 @@
+UTC: 20261205T171618.093292Z
+QUEUED_UTC: 20261205T171618.093292Z
+STARTED_UTC: 2026-12-05T17:26:41.072106+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean
+SHA256: 121c6518d42b1e1d172a6c1f97f7abbb87a69b7cb86a6619e54e866dd09d8f49
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P03/WeakNormalGram.olean CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean
+
+'CriticalEmbedding.SignedPencils.P03.readingRiesz_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.weakNormal_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.weakNormal_gram_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.physicalNormals_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.physicalNormals_gram_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.385

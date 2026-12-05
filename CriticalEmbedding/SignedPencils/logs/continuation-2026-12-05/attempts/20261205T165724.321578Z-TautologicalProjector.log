@@ -1,0 +1,31 @@
+UTC: 20261205T165724.321578Z
+QUEUED_UTC: 20261205T165724.321578Z
+STARTED_UTC: 2026-12-05T17:03:34.817701+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean
+SHA256: 7638f523a7bff13c405e7e12e04f5682efa078507684eafa3909c0af6e18758c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/TautologicalProjector.olean CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean
+
+CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean:117:10: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean:111:91: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean:105:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CriticalEmbedding.SignedPencils.P02.tautologicalTensorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveTensorSmall' does not depend on any axioms
+'CriticalEmbedding.SignedPencils.P02.tensorLineRangeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_projectiveTensorProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=18.315

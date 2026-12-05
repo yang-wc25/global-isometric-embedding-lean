@@ -1,0 +1,31 @@
+UTC: 20261205T170333.034793Z
+QUEUED_UTC: 20261205T170333.034793Z
+STARTED_UTC: 2026-12-05T17:14:04.254803+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean
+SHA256: bb85ad7042ddb66eef38c7201afee2d7068158f810a119221231eb6443a8ad4d
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleSplitting.olean CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean
+
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:64:8: warning: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.SignedPencils.P02.BundleSplitting.0.CriticalEmbedding.SignedPencils.P02.continuous_bundleEmbedding_coord`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:92:8: warning: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.SignedPencils.P02.BundleSplitting.0.CriticalEmbedding.SignedPencils.P02.continuous_bundleRetraction_coord`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.SignedPencils.P02.bundleRetraction_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_bundleEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_bundleRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.561

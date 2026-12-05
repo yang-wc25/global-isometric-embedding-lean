@@ -1,0 +1,21 @@
+UTC: 20261205T170114.907644Z
+QUEUED_UTC: 20261205T170114.907644Z
+STARTED_UTC: 2026-12-05T17:10:03.598282+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean
+SHA256: fbdda31ebaefc5f8f71b48d834a95bc01c55d7424be93068e25078856183bd80
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.olean CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean
+
+CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:80:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:44:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_positive_graph_on_pivot' does not depend on any axioms
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=18.67

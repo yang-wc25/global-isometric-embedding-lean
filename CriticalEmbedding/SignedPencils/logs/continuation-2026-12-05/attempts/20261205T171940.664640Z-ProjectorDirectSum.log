@@ -1,0 +1,29 @@
+UTC: 20261205T171940.664640Z
+QUEUED_UTC: 20261205T171940.664640Z
+STARTED_UTC: 2026-12-05T17:28:44.004383+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean
+SHA256: c7e8b6b11158099455c7862dd29d63381163d9babd39d20a3a98baf0baaacb3c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.olean CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean
+
+CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean:21:56: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  x
+has type `P.1` which does not have the necessary form.
+CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean:22:43: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  x
+has type `P.1` which does not have the necessary form.
+CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean:92:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Zero (IsoClass B)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean:89:44: error: could not synthesize default value for field 'nsmul_zero' of 'AddCommMonoid' using tactics
+CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean:89:44: error: could not synthesize default value for field 'nsmul_succ' of 'AddCommMonoid' using tactics
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.classOf_add' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.classOf_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.093

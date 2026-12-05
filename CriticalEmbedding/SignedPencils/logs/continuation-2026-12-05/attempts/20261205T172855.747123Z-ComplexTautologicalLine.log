@@ -1,0 +1,21 @@
+UTC: 20261205T172855.747123Z
+QUEUED_UTC: 20261205T172855.747123Z
+STARTED_UTC: 2026-12-05T17:33:32.065628+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean
+SHA256: 6a2804b4df639a91963adc15acc171c66f6d990315a57a501dce607e1692e0cb
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.olean CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean
+
+'CriticalEmbedding.SignedPencils.P02.complexTautologicalLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tautologicalSphereFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tautologicalSphereFrame_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_tautologicalSphereFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_tautologicalSphereFrame_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.649

@@ -1,0 +1,54 @@
+UTC: 20261205T165037.951638Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean
+SHA256: 5afba1e69c787618f4f5adb1c426c5f0efd9ed76f81b3da2a433002e7e618f09
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/TautologicalProjector.olean CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean
+
+CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean:22:33: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tautologicalEmbed_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean:50:38: error: unsolved goals
+V : Type u_1
+E : Type u_2
+inst✝³ : NormedAddCommGroup V
+inst✝² : InnerProductSpace ℝ V
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+u : ↑(sphere 0 1)
+P : E →L[ℝ] E
+Y : Submodule ℝ (V →L[ℝ] E) := (↑(tensorLineProjector (↑u) P)).range
+w : E
+⊢ (tautologicalEmbed ↑u) (P w) = ↑(tautologicalEmbed ↑u) (↑P w)
+CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean:113:10: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean:111:91: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean:105:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CriticalEmbedding.SignedPencils.P02.tautologicalTensorEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveTensorSmall' does not depend on any axioms
+'CriticalEmbedding.SignedPencils.P02.tensorLineRangeEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_projectiveTensorProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=17.396

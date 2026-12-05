@@ -1,0 +1,3151 @@
+{
+  "stage": "batch2-postpublication",
+  "base_main": "bc6d492ec9c5960e8c165b3aa7f051f61dc71361",
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "files": [
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/SingularGap.lean",
+      "sha256": "84c630e7fc216cc99326645f7509a0d97f7223c9ad34b8f5fd585207fd10b132",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161955.186121Z-SingularGap.log",
+      "attempt_sha256": "77e3911f85f172186ae17d9beacc34aaa6fcc5ffafac907d1e84803093d209fc",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.singularGap",
+        "CriticalEmbedding.SignedPencils.P02.singularGap_zero_iff",
+        "CriticalEmbedding.SignedPencils.P02.singularGap_at_corank",
+        "CriticalEmbedding.SignedPencils.P02.compactClosedSingularGapCover"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean",
+      "sha256": "1242e76e9d8c79ad045222a283c89eae9675898945878cea8b74e2b59fdd6cf1",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162027.491453Z-SingularValueContinuity.log",
+      "attempt_sha256": "9856cbbf46d8552a4cad06df14524da79a7a46bbad1049bcdecf4b0d4bf8c095",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue",
+        "CriticalEmbedding.SignedPencils.P02.continuous_singularValue"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean",
+      "sha256": "65a9318271fabf160a044c6a343865957d1d7a1f92f64aca8f1afccb5452d413",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T163022.535085Z-SingularAdjoint.log",
+      "attempt_sha256": "7bb8c380a4bd76011ef410b1c081be458fda8ce04ac423b40073a914f5d667be",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.singularValues_adjoint_of_finrank_eq"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean",
+      "sha256": "3b3c8d9ea8f5176706ab5ac231d9f76e01bf76e7421c45e961fd34debf852b92",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T163154.656030Z-SpectralGapProjector.log",
+      "attempt_sha256": "639b03c28d3ec902c6c7864d69a0017813e52c7d67ada262ff2d8838ce70bc46",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.unit_of_diagonal_ne_zero",
+        "CriticalEmbedding.SignedPencils.P02.clusterProjector",
+        "CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_eigenvector",
+        "CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_basis",
+        "CriticalEmbedding.SignedPencils.P02.continuous_clusterProjector"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean",
+      "sha256": "f457e27ca74b38c98b5799997dfdb43a06f0fa44197683375322ccf097370ca1",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T163339.874042Z-GramSpectralProjector.log",
+      "attempt_sha256": "0e16841561bee6bd2c95686ac16551040d124913f37711c898e612b4df1958d1",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.pencilGram",
+        "CriticalEmbedding.SignedPencils.P02.continuous_pencilGram",
+        "CriticalEmbedding.SignedPencils.P02.gramBasis",
+        "CriticalEmbedding.SignedPencils.P02.gram_apply_basis",
+        "CriticalEmbedding.SignedPencils.P02.gramSmallProjector",
+        "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_apply_eigenvector",
+        "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_apply_basis",
+        "CriticalEmbedding.SignedPencils.P02.continuousOn_gramSmallProjector",
+        "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_rank"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.lean",
+      "sha256": "fa66e7937818fa9fc54f569817bf3a4a628eabfce90f208f4da4c9d9fc5c6568",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T163633.120084Z-ProjectiveGapCover.log",
+      "attempt_sha256": "681d661d2d0769d1749ff95b564a5835ce01924e36a4a3153990074e53f20813",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.antipodalSetoid",
+        "CriticalEmbedding.SignedPencils.P02.ProjectiveTestPlane",
+        "CriticalEmbedding.SignedPencils.P02.projectiveTestPlaneEquiv",
+        "CriticalEmbedding.SignedPencils.P02.projectiveQuotientOpen",
+        "CriticalEmbedding.SignedPencils.P02.singularValues_neg",
+        "CriticalEmbedding.SignedPencils.P02.projectiveSingularValue",
+        "CriticalEmbedding.SignedPencils.P02.continuous_projectiveSingularValue",
+        "CriticalEmbedding.SignedPencils.P02.projectiveGapCover"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/TestPlaneGapCover.lean",
+      "sha256": "c63615121e35efabbaf3b60189cba9c1f36cda02a2031852cc73078570c77a75",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162823.707292Z-TestPlaneGapCover.log",
+      "attempt_sha256": "b0aab20ef8afb7ac09504d661a00253a014569e38f54a50b007c968510e3c2ca",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.PencilCoordinates",
+        "CriticalEmbedding.SignedPencils.P02.coordinatePencil",
+        "CriticalEmbedding.SignedPencils.P02.coordinatePencil_rank",
+        "CriticalEmbedding.SignedPencils.P02.testPlaneGapCover"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectorCharts.lean",
+      "sha256": "0f6b6fafc8e0a44b8e533492b60bbdf82da64a1b59fa094eec022ce47a555158",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164627.168871Z-ProjectorCharts.log",
+      "attempt_sha256": "754583db37025b563683cce7c6638f10e1d17f526861eeaceac6e5e06c3b7407",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.projector_local_chart"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectiveSmallBundle.lean",
+      "sha256": "f707fed3bf940cc7a43c3ab9bd6d59a01e4f303edd9be8569de4d42a35631282",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T163124.718607Z-ProjectiveSmallBundle.log",
+      "attempt_sha256": "65dac408ed4ce37191461d4ebcc8c147830b61e906c3c5cd66d329bc79effa45",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.projectiveGram",
+        "CriticalEmbedding.SignedPencils.P02.continuous_projectiveGram",
+        "CriticalEmbedding.SignedPencils.P02.projectiveCut",
+        "CriticalEmbedding.SignedPencils.P02.isOpen_projectiveCut",
+        "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector",
+        "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_mk",
+        "CriticalEmbedding.SignedPencils.P02.continuousOn_projectiveSmallProjector",
+        "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_rank",
+        "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_local_chart"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean",
+      "sha256": "2cd8919fd423f8c8da3fa7ded94293676ac72c50a5977f7bfd51622b14680e69",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164913.787709Z-ProjectiveUnitSection.log",
+      "attempt_sha256": "8f5f15fcd88533881a015e58815866af0711c54cadde670f91a5eaf9b3c15065",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.projectiveLineVector",
+        "CriticalEmbedding.SignedPencils.P02.continuous_projectiveLineVector",
+        "CriticalEmbedding.SignedPencils.P02.projectiveUnitChart",
+        "CriticalEmbedding.SignedPencils.P02.isOpen_projectiveUnitChart",
+        "CriticalEmbedding.SignedPencils.P02.mem_projectiveUnitChart_self",
+        "CriticalEmbedding.SignedPencils.P02.projectiveUnitSection",
+        "CriticalEmbedding.SignedPencils.P02.continuous_projectiveUnitSection",
+        "CriticalEmbedding.SignedPencils.P02.projectiveUnitSection_represents",
+        "CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean",
+      "sha256": "2fe3906ab0063dc437978567ba888a1602ab781060399bb253df64d6e905a169",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162130.940114Z-TensorIndexAlgebra.log",
+      "attempt_sha256": "d80feeae96e4a18c44f85dd80989502eda23ccd1947a5f17435dc37b8908bd6a",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.tensorKernelEquiv",
+        "CriticalEmbedding.SignedPencils.P02.tensorCokernelEquiv",
+        "CriticalEmbedding.SignedPencils.P02.index_lTensor",
+        "CriticalEmbedding.SignedPencils.P02.finiteRange_lTensor"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/TensorIndexTrace.lean",
+      "sha256": "da7af2ffe40d8c8031e0a0cf12cdc14414552ca87f90f8954e63391cbe58cfb9",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162532.004879Z-TensorIndexTrace.log",
+      "attempt_sha256": "23415911cba944433722a014229039b2be808c3ea754251b8d46d3a9cdb31c59",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.linearKernelAction",
+        "CriticalEmbedding.SignedPencils.P02.linearCokernelAction",
+        "CriticalEmbedding.SignedPencils.P02.linearIndexTrace",
+        "CriticalEmbedding.SignedPencils.P02.tensor_intertwines",
+        "CriticalEmbedding.SignedPencils.P02.linearIndexTrace_lTensor"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean",
+      "sha256": "60750d47b6cbe7805ef0fe86c6133aad66b5c970713f59cfe4876776d50ee1d9",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162743.409539Z-FredholmTensorIndex.log",
+      "attempt_sha256": "4df4900a8cd3a4e1004999b68f309edd5f0aafdec8305dfb255fd280ea1dd730",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor",
+        "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index",
+        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_lTensor"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean",
+      "sha256": "68cdaf17cbdf0fb61ee7d673b72ef15b5c50f1882487932f1d0217a7f3484762",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165120.643750Z-FiniteSumTrace.log",
+      "attempt_sha256": "67775b19e4b286416e465645737792c316f078320779c2062d91c2caa898f5ea",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean",
+      "sha256": "ea52073ff5e9376828fa2f7bfb47bea785e2c5afda11938c14387e43147e5555",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165142.339749Z-FredholmUnitIndex.log",
+      "attempt_sha256": "503a8146497af77e85b4be2b3fba5a69c169a41dd327d1e90589d99f47bdb4f9",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean",
+      "sha256": "518d96103a84f3f4b62d6fe788843e7862125d2124bfcdf1215b66199c7aad27",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162505.362801Z-PositivePhaseGraph.log",
+      "attempt_sha256": "5101f39c5f5bbeb3085356da65945548470cbbbe4d1cfde91bbaee12130fa39e",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.phaseHermitianValue",
+        "CriticalEmbedding.SignedPencils.P04.phaseSymplectic",
+        "CriticalEmbedding.SignedPencils.P04.positive_position_injective",
+        "CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean",
+      "sha256": "d2c52be6f15bcf6949813f78ee84e13d02dc05dbc99e13946cf93741a8fd25e8",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162628.054073Z-PhaseOrthogonal.log",
+      "attempt_sha256": "9eb9139a3b7981e9446c19e64b7494e797e06e1842e0d24ab03712e7023081d1",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.phaseForm",
+        "CriticalEmbedding.SignedPencils.P04.phaseForm_apply",
+        "CriticalEmbedding.SignedPencils.P04.phaseForm_skew",
+        "CriticalEmbedding.SignedPencils.P04.phaseForm_isAlt",
+        "CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate",
+        "CriticalEmbedding.SignedPencils.P04.phaseForm_star_self",
+        "CriticalEmbedding.SignedPencils.P04.phaseHermitianValue_star",
+        "CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero",
+        "CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean",
+      "sha256": "44fba2d28753395ef427b37481ce53919f769fc5f1ef59a50ff5f9fda8772126",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T163320.728889Z-ConjugatePlane.log",
+      "attempt_sha256": "b5e8693f5512ef6aa6d2a38da63b98ce444619d4a9bcae7c5a5dec9a72e8b92b",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.conjugatePhaseSpace",
+        "CriticalEmbedding.SignedPencils.P04.mem_conjugatePhaseSpace",
+        "CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace",
+        "CriticalEmbedding.SignedPencils.P04.phaseForm_conjugate",
+        "CriticalEmbedding.SignedPencils.P04.phaseValue_zero_of_star_pair_zero",
+        "CriticalEmbedding.SignedPencils.P04.conjugate_closed_double",
+        "CriticalEmbedding.SignedPencils.P04.doubled_phase_separating",
+        "CriticalEmbedding.SignedPencils.P04.phaseValue_add_of_orthogonal",
+        "CriticalEmbedding.SignedPencils.P04.phaseValue_smul"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean",
+      "sha256": "f0321af84f7fd069a7777c02724c325bd90af22a3f1492d45596792e9039449e",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165054.401552Z-MarkedPhaseSpan.log",
+      "attempt_sha256": "42f35d797a1aeaedd322aecb57a3aa4d7f1edfb3b48c0912f696c2a12fdfc588",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.markedPhaseGram",
+        "CriticalEmbedding.SignedPencils.P04.markedPhaseGram_pairing",
+        "CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean",
+      "sha256": "58acc92d8e408f0559bac37d7ce0bfbe46e22dfc5ec37c89ce5edf5d36b00517",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164351.016875Z-SymmetricInterpolation.log",
+      "attempt_sha256": "40178b02a78e0550b45dde262545b20afae09491fba00fcf25f160079fc29c45",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.symmetricCorrection",
+        "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_transpose",
+        "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_mul",
+        "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_zero",
+        "CriticalEmbedding.SignedPencils.P04.phase_residual_compatible",
+        "CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates",
+        "CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean",
+      "sha256": "ccaf98f91507b38c7b3c652beea02e1fc2e9ac00ff868b04a6f50c231cc10e47",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164338.647038Z-PositiveGraphNeighborhood.log",
+      "attempt_sha256": "497cf3233eced7eeda3d4088bff17aabc407a012c8ce8fe9886a932a5be4dfc9",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.imagGraphValue",
+        "CriticalEmbedding.SignedPencils.P04.imagGraphValue_smul",
+        "CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean",
+      "sha256": "58d56d8318d77806ccfc9365721ab9f9d74fd1b970bf1df886f0dc2382c7f1f2",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164558.653834Z-SmoothImplicitPatch.log",
+      "attempt_sha256": "32366a6a783287f8060e30bef0354186107bc4f05732be4696d866cb3df79e3a",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.smoothAt_implicit_branch",
+        "CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean",
+      "sha256": "5d8bb2097d3e60fc18c32df72ccc0fca3fe8e06a8d7db830ffa766582f99273b",
+      "successful_attempt": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165545.639777Z-CompatibilityNeighborhood.log",
+      "attempt_sha256": "63066f43a30831ffc20d2cfcfba78585846c8066e772a6eae9153e6797ae439a",
+      "public_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_root_coefficients",
+        "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/ContinuationBatch2Audit.lean",
+      "sha256": "2d9cf4a2cd91bbcc7e88cf69fcb683d139ee983d1d85c403d83bdfbcbb3e2968"
+    }
+  ],
+  "results": [
+    {
+      "name": "lake-build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/lake-build.log",
+      "axioms": []
+    },
+    {
+      "name": "lake-build-selected",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.SignedPencils.P02.SingularGap",
+        "CriticalEmbedding.SignedPencils.P02.SingularValueContinuity",
+        "CriticalEmbedding.SignedPencils.P02.SingularAdjoint",
+        "CriticalEmbedding.SignedPencils.P02.SpectralGapProjector",
+        "CriticalEmbedding.SignedPencils.P02.GramSpectralProjector",
+        "CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover",
+        "CriticalEmbedding.SignedPencils.P02.TestPlaneGapCover",
+        "CriticalEmbedding.SignedPencils.P02.ProjectorCharts",
+        "CriticalEmbedding.SignedPencils.P02.ProjectiveSmallBundle",
+        "CriticalEmbedding.SignedPencils.P02.ProjectiveUnitSection",
+        "CriticalEmbedding.SignedPencils.P02.TensorIndexAlgebra",
+        "CriticalEmbedding.SignedPencils.P02.TensorIndexTrace",
+        "CriticalEmbedding.SignedPencils.P02.FredholmTensorIndex",
+        "CriticalEmbedding.SignedPencils.P02.FiniteSumTrace",
+        "CriticalEmbedding.SignedPencils.P02.FredholmUnitIndex",
+        "CriticalEmbedding.SignedPencils.P04.PositivePhaseGraph",
+        "CriticalEmbedding.SignedPencils.P04.PhaseOrthogonal",
+        "CriticalEmbedding.SignedPencils.P04.ConjugatePlane",
+        "CriticalEmbedding.SignedPencils.P04.MarkedPhaseSpan",
+        "CriticalEmbedding.SignedPencils.P04.SymmetricInterpolation",
+        "CriticalEmbedding.SignedPencils.P04.PositiveGraphNeighborhood",
+        "CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch",
+        "CriticalEmbedding.SignedPencils.P04.CompatibilityNeighborhood",
+        "CriticalEmbedding.SignedPencils.ContinuationBatch2Audit"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/lake-build-selected.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.compactClosedCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularGap_at_corank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.compactClosedSingularGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_singularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularValues_adjoint_of_finrank_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_eigenvector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_basis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_clusterProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuousOn_gramSmallProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveTestPlaneEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_projectiveSingularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignedPencilScratch.finiteDimensional_testPlane_of_finrank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.testPlaneGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projector_local_chart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_local_chart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.index_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.finiteRange_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.linearIndexTrace_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.trace_involution",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_virtual_trace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_isInt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_fredholmIndexTrace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.positive_position_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.doubled_phase_separating",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseValue_add_of_orthogonal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseValue_smul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.markedPhaseGram_pairing",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.smoothAt_implicit_branch",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.compatibility_simple_root",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_root_coefficients",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularGap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularGap_zero_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularGap_at_corank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.compactClosedSingularGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_singularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularValues_adjoint_of_finrank_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.unit_of_diagonal_ne_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.clusterProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_eigenvector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_basis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_clusterProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.pencilGram",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_pencilGram",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramBasis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gram_apply_basis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramSmallProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_apply_eigenvector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_apply_basis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuousOn_gramSmallProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.antipodalSetoid",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.ProjectiveTestPlane",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveTestPlaneEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveQuotientOpen",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularValues_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSingularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_projectiveSingularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.PencilCoordinates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.coordinatePencil",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.coordinatePencil_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.testPlaneGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projector_local_chart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveGram",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_projectiveGram",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveCut",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.isOpen_projectiveCut",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_mk",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuousOn_projectiveSmallProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_local_chart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveLineVector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_projectiveLineVector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveUnitChart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.isOpen_projectiveUnitChart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.mem_projectiveUnitChart_self",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveUnitSection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_projectiveUnitSection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveUnitSection_represents",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.tensorKernelEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.tensorCokernelEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.index_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.finiteRange_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.linearKernelAction",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.linearCokernelAction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.linearIndexTrace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.tensor_intertwines",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.linearIndexTrace_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseHermitianValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseSymplectic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.positive_position_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_skew",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_isAlt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_star_self",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseHermitianValue_star",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.conjugatePhaseSpace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.mem_conjugatePhaseSpace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_conjugate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseValue_zero_of_star_pair_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.conjugate_closed_double",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.doubled_phase_separating",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseValue_add_of_orthogonal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseValue_smul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.markedPhaseGram",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.markedPhaseGram_pairing",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.symmetricCorrection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_transpose",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phase_residual_compatible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.imagGraphValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.imagGraphValue_smul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.smoothAt_implicit_branch",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_root_coefficients",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01-SingularGap",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/SingularGap.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/01-SingularGap.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularGap_at_corank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.compactClosedSingularGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02-SingularValueContinuity",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/02-SingularValueContinuity.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_singularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03-SingularAdjoint",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/03-SingularAdjoint.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularValues_adjoint_of_finrank_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04-SpectralGapProjector",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/04-SpectralGapProjector.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_eigenvector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_basis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_clusterProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05-GramSpectralProjector",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/05-GramSpectralProjector.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuousOn_gramSmallProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06-ProjectiveGapCover",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/06-ProjectiveGapCover.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveTestPlaneEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_projectiveSingularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07-TestPlaneGapCover",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/TestPlaneGapCover.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/07-TestPlaneGapCover.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.testPlaneGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08-ProjectorCharts",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/ProjectorCharts.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/08-ProjectorCharts.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projector_local_chart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "09-ProjectiveSmallBundle",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/ProjectiveSmallBundle.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/09-ProjectiveSmallBundle.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_local_chart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "10-ProjectiveUnitSection",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/10-ProjectiveUnitSection.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11-TensorIndexAlgebra",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/11-TensorIndexAlgebra.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.index_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.finiteRange_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "12-TensorIndexTrace",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/TensorIndexTrace.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/12-TensorIndexTrace.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.linearIndexTrace_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "13-FredholmTensorIndex",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/13-FredholmTensorIndex.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "14-FiniteSumTrace",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/14-FiniteSumTrace.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "15-FredholmUnitIndex",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/15-FredholmUnitIndex.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "16-PositivePhaseGraph",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/16-PositivePhaseGraph.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.positive_position_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "17-PhaseOrthogonal",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/17-PhaseOrthogonal.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "18-ConjugatePlane",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/18-ConjugatePlane.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.doubled_phase_separating",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseValue_add_of_orthogonal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseValue_smul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "19-MarkedPhaseSpan",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/19-MarkedPhaseSpan.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.markedPhaseGram_pairing",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "20-SymmetricInterpolation",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/20-SymmetricInterpolation.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "21-PositiveGraphNeighborhood",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/21-PositiveGraphNeighborhood.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "22-SmoothImplicitPatch",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/22-SmoothImplicitPatch.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.smoothAt_implicit_branch",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "23-CompatibilityNeighborhood",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/23-CompatibilityNeighborhood.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_root_coefficients",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "24-ContinuationBatch2Audit",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/ContinuationBatch2Audit.lean"
+      ],
+      "status": 0,
+      "log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/24-ContinuationBatch2Audit.log",
+      "axioms": [
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularGap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularGap_zero_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularGap_at_corank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.compactClosedSingularGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_singularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularValues_adjoint_of_finrank_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.unit_of_diagonal_ne_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.clusterProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_eigenvector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_basis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_clusterProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.pencilGram",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_pencilGram",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramBasis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gram_apply_basis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramSmallProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_apply_eigenvector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_apply_basis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuousOn_gramSmallProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.gramSmallProjector_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.antipodalSetoid",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.ProjectiveTestPlane",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveTestPlaneEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveQuotientOpen",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.singularValues_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSingularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_projectiveSingularValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.PencilCoordinates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.coordinatePencil",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.coordinatePencil_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.testPlaneGapCover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projector_local_chart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveGram",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_projectiveGram",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveCut",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.isOpen_projectiveCut",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_mk",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuousOn_projectiveSmallProjector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_local_chart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveLineVector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_projectiveLineVector",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveUnitChart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.isOpen_projectiveUnitChart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.mem_projectiveUnitChart_self",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveUnitSection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.continuous_projectiveUnitSection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.projectiveUnitSection_represents",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.tensorKernelEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.tensorCokernelEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.index_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.finiteRange_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.linearKernelAction",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.linearCokernelAction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.linearIndexTrace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.tensor_intertwines",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.linearIndexTrace_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_lTensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseHermitianValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseSymplectic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.positive_position_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_skew",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_isAlt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_star_self",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseHermitianValue_star",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.conjugatePhaseSpace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.mem_conjugatePhaseSpace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseForm_conjugate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseValue_zero_of_star_pair_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.conjugate_closed_double",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.doubled_phase_separating",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseValue_add_of_orthogonal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phaseValue_smul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.markedPhaseGram",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.markedPhaseGram_pairing",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.symmetricCorrection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_transpose",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.phase_residual_compatible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.imagGraphValue",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.imagGraphValue_smul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.smoothAt_implicit_branch",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_root_coefficients",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ]
+}

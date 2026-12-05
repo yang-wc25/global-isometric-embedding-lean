@@ -1,0 +1,12 @@
+QUEUED_UTC=20261205T174116.571106Z
+STARTED_UTC=2026-12-05T17:50:07.345801+00:00
+COMMAND=lake exe cache get Mathlib.Analysis.InnerProductSpace.StarOrder
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 23 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/23 = 4%, 2 KB/s][KDownloaded: 3 file(s) [attempted 3/23 = 13%, 7 KB/s][KDownloaded: 19 file(s) [attempted 19/23 = 82%, 4 KB/s][KDownloaded: 23 file(s) [attempted 23/23 = 100%, 4 KB/s][K
+Still decompressing downloaded files...
+Decompressed 23 file(s)
+Already decompressed 3099 file(s)
+
+EXIT_STATUS=0

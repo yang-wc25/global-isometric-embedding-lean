@@ -1,0 +1,16 @@
+UTC: 20261205T172921.065426Z
+QUEUED_UTC: 20261205T172921.065426Z
+STARTED_UTC: 2026-12-05T17:33:39.970479+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectiveComplement.lean
+SHA256: 4ef2223bf74e7e5c9aa5056db7f690d7305c2321be57fdae5b0355f73f21f947
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectiveComplement.olean CriticalEmbedding/SignedPencils/P02/ProjectiveComplement.lean
+
+'CriticalEmbedding.SignedPencils.P02.continuousOn_projectiveComplementInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveComplement_inverse_maps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=6.299

@@ -1,0 +1,10 @@
+UTC: 2026-12-05T17:53:38.031201+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean
+
+'CriticalEmbedding.SignedPencils.P02.stabilizedLinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_stabilizedLinearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.228

@@ -1,0 +1,16 @@
+UTC: 20261205T170418.056477Z
+QUEUED_UTC: 20261205T170418.056477Z
+STARTED_UTC: 2026-12-05T17:14:17.724974+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean
+SHA256: 96df8ad621f4056b559f6035967be47baadd175456e9b4b0d0f025c2730c1014
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/TautologicalProjector.olean CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean
+
+'CriticalEmbedding.SignedPencils.P02.tautologicalTensorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveTensorSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tensorLineRangeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_projectiveTensorProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=6.402

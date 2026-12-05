@@ -1,0 +1,12 @@
+UTC: 2026-12-05T17:53:26.734231+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean
+
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.fiberEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.38

@@ -1,0 +1,12 @@
+UTC: 20261205T165254.307272Z
+QUEUED_UTC: 20261205T165254.307272Z
+STARTED_UTC: 2026-12-05T17:00:10.430954+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean
+SHA256: 3f13582ea537c4d815a71dfcc0ede058f87ab20d1ad42f2cf66941932cd9d61e
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.olean CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean
+
+CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean:24:4: error: unknown free variable `_fvar.3629`
+CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean:52:14: error(lean.unknownIdentifier): Unknown constant `CriticalEmbedding.SignedPencils.P02.splitBundleHomeomorph`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.042

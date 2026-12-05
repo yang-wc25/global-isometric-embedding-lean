@@ -1,0 +1,41 @@
+UTC: 20261205T171557.388640Z
+QUEUED_UTC: 20261205T171557.388640Z
+STARTED_UTC: 2026-12-05T17:26:28.839753+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.lean
+SHA256: 828311178324c9cfdd0081662494f2252cf2db2733cda62b002ff901d77086f3
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.olean CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.lean
+
+CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.lean:50:41: error(lean.invalidField): Invalid field `rangeRestrict_surjective`: The environment does not contain `LinearMap.rangeRestrict_surjective`, so it is not possible to project the field `rangeRestrict_surjective` from an expression
+  f
+of type `E →ₗ[ℝ] F`
+CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.lean:85:47: error(lean.unknownIdentifier): Unknown identifier `map_smul_of_tower`
+CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.lean:81:19: error: unsolved goals
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : NormedSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+t : ℝ
+T : E →L[ℝ] F
+x✝ : Fin (finrank ℝ F)
+w : ℂ ⊗[ℝ] E
+⊢ (complexCoordinatesEquiv F) (t • (LinearMap.baseChange ℂ ↑T) w) x✝ =
+    ↑t * (complexCoordinatesEquiv F) ((LinearMap.baseChange ℂ ↑T) w) x✝
+'CriticalEmbedding.SignedPencils.P02.complexifyMap_rank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_complexifyMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexifyProjector' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=6.148

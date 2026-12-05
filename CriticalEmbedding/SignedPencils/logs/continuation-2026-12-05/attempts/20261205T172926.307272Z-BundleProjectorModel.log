@@ -1,0 +1,12 @@
+UTC: 20261205T172926.307272Z
+QUEUED_UTC: 20261205T172926.307272Z
+STARTED_UTC: 2026-12-05T17:33:46.270835+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleProjectorModel.lean
+SHA256: 267d8b0ca34c05ab71994b535236162ebf352b91409725aff791797d5bac4cd0
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleProjectorModel.olean CriticalEmbedding/SignedPencils/P02/BundleProjectorModel.lean
+
+'CriticalEmbedding.SignedPencils.P02.bundleProjectorModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.bundleEquivProjectorIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.325

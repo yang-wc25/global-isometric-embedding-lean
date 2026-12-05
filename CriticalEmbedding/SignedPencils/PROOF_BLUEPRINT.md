@@ -319,3 +319,52 @@ The exact internal Lean import edges are recorded in `continuation-import-edges-
 - P04.03.b: the actual compatibility quadratic and nonzero crossing derivative → one common smooth implicit branch and local uniqueness. The prescribed same-frame Schur block and physical floors are retained upstream obligations.
 
 The first still-unclosed geometric passage in fixed source order is TeX 1651–1657: actual topological bundle-group equality must yield a common stabilizing bundle, then finite trivial stabilization. No arbitrary commutative-ring assumption replaces that producer. The gap-bundle/exterior identity and closed-cover nilpotence also remain genuine geometric obligations. The public DAG and shared interfaces remain unfrozen.
+
+
+## Third continuation: genuine geometric and physical producers
+
+The 30 frozen production files in `continuation-batch-3.json` have actual
+matching-SHA individual Lean successes. The aggregate audit and complete
+publication checks are recorded separately; no pending command is evidence
+of success. The original mathematical dependency graph remains unfrozen.
+
+- P02.01.a: actual finite projector isomorphisms and their direct-sum monoid;
+  actual compact-bundle splitting by finite charts/partition of unity;
+  genuine finite complement and replacement of a given common stabilizer
+  by a finite trivial one. The actual group equality must still produce
+  that stabilizer in the subsequent group-completion consumer.
+- P02.01.b: actual complex tautological projection and continuous antipodal
+  pullback frame. A true equivariant stable symbol and its Toeplitz consumer
+  are subsequent producers, not fields of this line model.
+- P02.04.a: literal real tautological tensor source, its continuous projector,
+  same-pencil descended map and same-pencil continuous complementary inverse;
+  genuine complex scalar extension and preserved image dimension. The
+  small/large projectors add to the full twisted projector, not the identity
+  on its larger ambient Hom space. Actual bundle classes/exterior powers
+  remain connected obligations.
+- P02.03.a/d: actual invariant-sector kernel/cokernel equivalences from
+  B03 CP12 give the same Fredholm trace's compact and composition identities.
+  Actual exterior parity sums are constructed; the separately published
+  CP13 character and the genuine Hardy/Koszul operator identification remain
+  separate consumers/producers.
+- P03.02.d: each actual group keeps its own direction and right kernel while
+  all readings use the same W,C; quotient independence extends the common
+  family. True full-normal Gram normalization preserves the same spans.
+  Election on the signed sheet is still required.
+- P04.01.a: one unique actual normal lift supplies all derivative pairings
+  for the same onto measurement and kernel section; the moving row-change
+  term vanishes there. The complete physical master/residual cubic table
+  still comes from the actual installed source.
+- P04.03.b/c: actual B01 submersion lifts prescribed center-line-zero Schur
+  families; genuine positive Lagrangian completion and the explicit pivot
+  correction yield one common smooth marked Hessian neighborhood. The
+  original selected physical block, its same left/right frames and speed
+  floors are distinct from this generic lifting/graph construction.
+
+The actual speed condition in TeX1954 uses TeX2213–2216 and 2551–2552:
+`E_* A_C e` is bounded below through its preserved weak projection.
+`PHYSICAL_SPEED_PLAN.md` records the exact local comparison and its still
+required installation inputs. An unweighted positive Gram is insufficient
+when the limiting multiplier degenerates. Matrix-to-phase attachment,
+actual K-ring operations, exterior identities and the closed-cover tensor
+complex are developing files outside the third frozen manifest.

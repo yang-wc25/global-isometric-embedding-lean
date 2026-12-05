@@ -1,0 +1,17 @@
+UTC: 2026-12-05T17:53:59.722326+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean
+
+'CriticalEmbedding.SignedPencils.P02.complexTautologicalLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tautologicalSphereFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.tautologicalSphereFrame_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_tautologicalSphereFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_tautologicalSphereFrame_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.559

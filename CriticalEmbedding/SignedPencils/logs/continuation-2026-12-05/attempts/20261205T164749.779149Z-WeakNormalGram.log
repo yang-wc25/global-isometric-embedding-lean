@@ -1,0 +1,9 @@
+UTC: 20261205T164749.779149Z
+SOURCE: CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean
+SHA256: 19c0f342a29d56700fb26c0aecd0859f47fb14e6acd152214100c424cec1b94f
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P03/WeakNormalGram.olean CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean
+
+CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean:1:0: error: object file '/workspace/scratch/f5a7ae6d542e/repo/.lake/build/lib/lean/CriticalEmbedding/SignedPencils/Checks/WeakReadingLinear.olean' of module CriticalEmbedding.SignedPencils.Checks.WeakReadingLinear does not exist
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=0.767

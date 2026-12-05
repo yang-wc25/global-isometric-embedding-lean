@@ -1,0 +1,10 @@
+UTC: 2026-12-05T17:54:04.283096+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/GramComplement.lean
+
+'CriticalEmbedding.SignedPencils.P02.gramSmallProjector_orthogonal_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=5.245

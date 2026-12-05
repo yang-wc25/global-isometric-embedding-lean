@@ -1,0 +1,32 @@
+UTC: 20261205T171940.662583Z
+QUEUED_UTC: 20261205T171940.662583Z
+STARTED_UTC: 2026-12-05T17:28:39.157888+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleComplement.lean
+SHA256: 5973b5674082f20f65081bca1339197845a3b4a9b59e1915b41e409d66208e58
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleComplement.olean CriticalEmbedding/SignedPencils/P02/BundleComplement.lean
+
+'CriticalEmbedding.SignedPencils.P02.exists_finite_trivial_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_splittingProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.splittingProjector_isIdempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.splittingProjector_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.splittingProjector_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.isCompl_embedding_range_retraction_ker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complementary_projectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.retraction_kernel_local_charts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.824

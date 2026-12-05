@@ -1,0 +1,77 @@
+UTC: 20261205T171022.895000Z
+QUEUED_UTC: 20261205T171022.895000Z
+STARTED_UTC: 2026-12-05T17:17:21.019141+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean
+SHA256: 06cf0791b83b0c1a2a7037c0dc88ed9aa625724651c9f5e19420d9dc8a84da00
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.olean CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean
+
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:86:66: error: don't know how to synthesize placeholder for argument `h`
+context:
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℂ E
+inst✝ : InnerProductSpace ℂ F
+T : E →L[ℂ] F
+A : E →L[ℂ] E
+B : F →L[ℂ] F
+h : ∀ (x : E), T (A x) = B (T x)
+ha : ∀ (x : E), A (A x) = x
+hb : ∀ (y : F), B (B y) = y
+hT : T.IsFredholm
+this✝ : FiniteDimensional ℂ ↥(↑T).ker := ⋯
+this : (↑T).range.CoFG := ⋯
+p : Module.End ℂ E := ⋯
+q : Module.End ℂ F := ⋯
+hA : ↑A ^ 2 = 1
+hB : ↑B ^ 2 = 1
+hp : IsIdempotentElem (involutionPositiveProjector ↑A)
+hq : IsIdempotentElem (involutionPositiveProjector ↑B)
+hc : q ∘ₗ ↑T = ↑T ∘ₗ p
+hu : CompactParametrix.kernelProjection (↑T) p q hc = involutionPositiveProjector (kernelAction T (↑A) (↑B) h)
+hv : CompactParametrix.quotientProjection (↑T) p q hc = involutionPositiveProjector (cokernelAction T (↑A) (↑B) h)
+R : ↥(LinearMap.range p) →ₗ[ℂ] ↥(LinearMap.range q) := ⋯
+⊢ ∀ x ∈ signSector A 1, ↑T x ∈ signSector B 1
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:61:61: error: unsolved goals
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℂ E
+inst✝ : InnerProductSpace ℂ F
+T : E →L[ℂ] F
+A : E →L[ℂ] E
+B : F →L[ℂ] F
+h : ∀ (x : E), T (A x) = B (T x)
+ha : ∀ (x : E), A (A x) = x
+hb : ∀ (y : F), B (B y) = y
+hT : T.IsFredholm
+this✝ : FiniteDimensional ℂ ↥(↑T).ker := hT.finite_ker
+this : (↑T).range.CoFG := hT.finite_coker
+p : Module.End ℂ E := involutionPositiveProjector ↑A
+q : Module.End ℂ F := involutionPositiveProjector ↑B
+hA : ↑A ^ 2 = 1
+hB : ↑B ^ 2 = 1
+hp : IsIdempotentElem (involutionPositiveProjector ↑A)
+hq : IsIdempotentElem (involutionPositiveProjector ↑B)
+hc : q ∘ₗ ↑T = ↑T ∘ₗ p
+hu : CompactParametrix.kernelProjection (↑T) p q hc = involutionPositiveProjector (kernelAction T (↑A) (↑B) h)
+hv : CompactParametrix.quotientProjection (↑T) p q hc = involutionPositiveProjector (cokernelAction T (↑A) (↑B) h)
+R : ↥(LinearMap.range p) →ₗ[ℂ] ↥(LinearMap.range q) := CompactParametrix.rangeRestriction (↑T) p q hc
+⊢ fredholmIndexTrace T (↑A) (↑B) h = ↑(2 * signIndex T A B h 1 - (↑T).index)
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_fixed_index' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_add_compact' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.14

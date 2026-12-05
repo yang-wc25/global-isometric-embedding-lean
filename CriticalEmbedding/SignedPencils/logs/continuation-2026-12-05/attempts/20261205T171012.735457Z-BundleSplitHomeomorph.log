@@ -1,0 +1,11 @@
+UTC: 20261205T171012.735457Z
+QUEUED_UTC: 20261205T171012.735457Z
+STARTED_UTC: 2026-12-05T17:17:17.289509+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean
+SHA256: afd5ce959ba3c96bf0447cd32c4467f0ea24754a2e06dc415913bf514989388c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.olean CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean
+
+'CriticalEmbedding.SignedPencils.P02.splitBundleHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.726

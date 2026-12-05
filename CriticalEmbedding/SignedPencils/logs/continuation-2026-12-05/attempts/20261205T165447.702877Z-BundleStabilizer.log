@@ -1,0 +1,44 @@
+UTC: 20261205T165447.702877Z
+QUEUED_UTC: 20261205T165447.702877Z
+STARTED_UTC: 2026-12-05T17:00:24.653010+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean
+SHA256: 116b38e83a0764c3c97ace57f10957f012b85e7f5788e946e2762071c211d485
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleStabilizer.olean CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean
+
+CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean:36:52: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Prod.symm`, so it is not possible to project the field `symm` from an expression
+  S
+of type `X × A ≃ₗ[ℂ] Y × A`
+CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean:36:83: error: Application type mismatch: The argument
+  S
+has type
+  X × A ≃ₗ[ℂ] Y × A
+but is expected to have type
+  ?m.69 × A →ₗ[ℂ] ?m.68 × A
+in the application
+  stabilizedLinearMap J L S
+CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean:54:2: warning: `LinearEquiv.ofLinear` has been deprecated: Use `LinearEquiv.ofLinearMap` instead
+
+Hint: Replace the deprecated name:
+  LinearEquiv.ofLinearM̲a̲p̲
+CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean:54:78: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Prod.symm`, so it is not possible to project the field `symm` from an expression
+  S
+of type `X × A ≃ₗ[ℂ] Y × A`
+CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean:55:20: error(lean.unknownIdentifier): Unknown identifier `stabilizedLinearMap_leftInverse`
+CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean:56:20: error(lean.unknownIdentifier): Unknown identifier `stabilizedLinearMap_leftInverse`
+CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean:70:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.continuous_stabilizedLinearMap`:
+  [TopologicalSpace FY]
+  [TopologicalSpace FA]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace FY] [TopologicalSpace FA] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.SignedPencils.P02.stabilizedLinearEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_stabilizedLinearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.644

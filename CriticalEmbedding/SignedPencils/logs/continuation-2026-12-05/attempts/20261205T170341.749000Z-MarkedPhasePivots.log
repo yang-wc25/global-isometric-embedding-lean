@@ -1,0 +1,33 @@
+UTC: 20261205T170341.749000Z
+QUEUED_UTC: 20261205T170341.749000Z
+STARTED_UTC: 2026-12-05T17:14:11.216698+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean
+SHA256: cac697c97957a3263ed866f9634cd7c47eb06c5c43ffde7183921a714196568b
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.olean CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean
+
+CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:21:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.markedPhaseGram_eq_matrix`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:59:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.exists_marked_phase_hessian`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.SignedPencils.P04.markedPhaseGram_eq_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_marked_position_pivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_marked_phase_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.43

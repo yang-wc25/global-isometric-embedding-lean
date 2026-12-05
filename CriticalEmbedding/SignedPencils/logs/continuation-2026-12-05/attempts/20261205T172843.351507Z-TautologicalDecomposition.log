@@ -1,0 +1,13 @@
+UTC: 20261205T172843.351507Z
+QUEUED_UTC: 20261205T172843.351507Z
+STARTED_UTC: 2026-12-05T17:33:27.415703+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/TautologicalDecomposition.lean
+SHA256: d602f4bb9167f98031ee31de17821086edf115f04e928ee254c900ac132557cd
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/TautologicalDecomposition.olean CriticalEmbedding/SignedPencils/P02/TautologicalDecomposition.lean
+
+'CriticalEmbedding.SignedPencils.P02.projectiveTensorProjector_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.648

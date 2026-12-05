@@ -1,0 +1,26 @@
+UTC: 20261205T171748.408932Z
+QUEUED_UTC: 20261205T171748.408932Z
+STARTED_UTC: 2026-12-05T17:27:05.825256+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean
+SHA256: 91679fe4d07354419ed8c7f18fb24015bda9f35923bdbcc8dea8efecee51fa97
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.olean CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean
+
+CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean:15:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.marked_transpose_compatible`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean:29:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PartialOrder ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_marked_phase_hessian' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.925

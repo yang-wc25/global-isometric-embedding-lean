@@ -1,0 +1,16 @@
+UTC: 20261205T171419.757545Z
+QUEUED_UTC: 20261205T171419.757545Z
+STARTED_UTC: 2026-12-05T17:19:10.478757+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean
+SHA256: c327deee641172aed92a1df9d74f3351971ea4e36298aa1a84c81826b05247b8
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.olean CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean
+
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.fiberEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.227

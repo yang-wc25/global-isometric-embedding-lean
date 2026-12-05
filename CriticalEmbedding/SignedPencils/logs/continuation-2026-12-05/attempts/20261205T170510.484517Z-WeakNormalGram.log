@@ -1,0 +1,39 @@
+UTC: 20261205T170510.484517Z
+QUEUED_UTC: 20261205T170510.484517Z
+STARTED_UTC: 2026-12-05T17:15:37.648576+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean
+SHA256: 19c0f342a29d56700fb26c0aecd0859f47fb14e6acd152214100c424cec1b94f
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P03/WeakNormalGram.olean CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean
+
+CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean:31:8: error: Function expected at
+  InnerProductSpace.toDual_symm_apply
+but this term has type
+  ⟪(InnerProductSpace.toDual ?m.21 ?m.22).symm ?m.28, ?m.27⟫_?m.21 = ?m.28 ?m.27
+
+Note: Expected a function because this term is being applied to the argument
+  ell.toContinuousLinearMap
+CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean:66:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P03.physicalNormals_linearIndependent`:
+  [FiniteDimensional ℝ E]
+  [Finite ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [Finite ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.SignedPencils.P03.readingRiesz_inner' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.weakNormal_inner' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.weakNormal_gram_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.physicalNormals_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.physicalNormals_gram_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.193

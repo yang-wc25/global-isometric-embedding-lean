@@ -36,12 +36,12 @@ finite dimensionality of the image, avoiding a misleading infinite-space
 ## First unclosed geometric passage
 
 At fixed TeX 1651–1657, equality in **the actual** Grothendieck group of complex
-vector bundles must give a common bundle stabilizer. That stabilizer must
-be embedded as a summand of a finite trivial bundle, producing an actual
-isomorphism `N lambda_C ⊕ 1^s ≃ 1^(N+s)` on the compact projective model.
-Pullback and the fiberwise polar must then produce the equivariant unitary
-symbol. The existing algebraic Grothendieck-group API does not by itself
-construct this topological monoid, the complement, or the pullback symbol.
+vector bundles must give a common bundle stabilizer. The third frozen batch
+now constructs a true finite trivial complement from actual finite charts
+and a partition of unity, and replaces a given common auxiliary bundle by
+that finite trivial stabilizer. The initial equality-to-stabilizer passage
+and the subsequent genuine equivariant symbol remain developing producers;
+no arbitrary-ring or bundle-isomorphism assumption supplies them.
 
 Later, the strict singular-value gaps must produce actual locally continuous
 spectral subbundles and a complementary bundle isomorphism. The closed-cover
@@ -114,3 +114,10 @@ dependencies without altering the theorem's quantifiers or target dimension.
 The next frozen source and dependency inventory is in `CONTINUATION_BATCH_2.md`.
 The first batch's 124-file readback and complete 26-command postpublication
 success are now recorded in `logs/continuation-2026-12-05/batch1-publication-receipt.json`.
+
+The third frozen source inventory is in `CONTINUATION_BATCH_3.md` and
+`continuation-batch-3.json`. It continues with actual tautological tensors,
+continuous complementary inverses, complexification, finite geometric
+complements, true normal Grams and smooth positive marked Hessians.
+Second-batch immutable readback and 26-command postpublication success are
+recorded in `logs/continuation-2026-12-05/batch2-publication-receipt.json`.

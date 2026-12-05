@@ -1,0 +1,59 @@
+UTC: 20261205T162634.916285Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean
+SHA256: 408890947b025aeda5684d903c79ae7ae7348eb4eef4a9f291da3799ec9a994c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.olean CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean
+
+CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean:130:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fredholmIndexTrace (U ∘SL T) ↑A ↑C ?m.252
+in the target expression
+  fredholmIndexTrace (U ∘SL T) ↑A ↑C ⋯ = fredholmIndexTrace U (↑B) (↑C) hu + fredholmIndexTrace T (↑A) (↑B) h
+
+E : Type u_1
+F : Type u_2
+inst✝⁸ : NormedAddCommGroup E
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : InnerProductSpace ℂ E
+inst✝⁵ : InnerProductSpace ℂ F
+T : E →L[ℂ] F
+A : E →L[ℂ] E
+B : F →L[ℂ] F
+h : ∀ (x : E), T (A x) = B (T x)
+ha : ∀ (x : E), A (A x) = x
+hb : ∀ (y : F), B (B y) = y
+inst✝⁴ : CompleteSpace E
+inst✝³ : CompleteSpace F
+G : Type u_3
+inst✝² : NormedAddCommGroup G
+inst✝¹ : InnerProductSpace ℂ G
+inst✝ : CompleteSpace G
+U : F →L[ℂ] G
+C : G →L[ℂ] G
+hu : ∀ (y : F), U (B y) = C (U y)
+hc : ∀ (z : G), C (C z) = z
+hT : T.IsFredholm
+hU : U.IsFredholm
+⊢ fredholmIndexTrace (U ∘SL T) ↑A ↑C ⋯ = fredholmIndexTrace U (↑B) (↑C) hu + fredholmIndexTrace T (↑A) (↑B) h
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Eq.trans (congrArg (⇑U) ((fun x => h x) x)) ((fun y => hu y) (T x))
+  has type
+    @Eq G (U (T (A x))) (C (U (T x)))
+  but is expected to have type
+    @Eq G ((U ∘SL T) (↑A x)) (C (U (T x)))
+  in the application
+    congrArg Eq (Eq.trans (congrArg (⇑U) ((fun x => h x) x)) ((fun y => hu y) (T x)))
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_fixed_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_add_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.627

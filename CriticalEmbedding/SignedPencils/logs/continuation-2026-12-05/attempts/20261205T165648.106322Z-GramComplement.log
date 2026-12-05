@@ -1,0 +1,14 @@
+UTC: 20261205T165648.106322Z
+QUEUED_UTC: 20261205T165648.106322Z
+STARTED_UTC: 2026-12-05T17:03:07.820230+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/GramComplement.lean
+SHA256: e10a0b1211b20806a69e615597c2b97af84ca8e4ed480c67c38225d4bc2b5811
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/GramComplement.olean CriticalEmbedding/SignedPencils/P02/GramComplement.lean
+
+'CriticalEmbedding.SignedPencils.P02.gramSmallProjector_orthogonal_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=5.497

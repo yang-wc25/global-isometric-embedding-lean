@@ -1,0 +1,16 @@
+UTC: 2026-12-05T17:54:58.582857+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P04/PhysicalDerivative.lean
+
+'CriticalEmbedding.SignedPencils.P04.existsUnique_normalLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.physicalDerivative_of_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.existsUnique_physicalNormalLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.kernel_row_change_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.185

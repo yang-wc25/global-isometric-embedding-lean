@@ -1,0 +1,47 @@
+UTC: 20261205T165312.833009Z
+QUEUED_UTC: 20261205T165312.833009Z
+STARTED_UTC: 2026-12-05T17:00:18.263296+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean
+SHA256: 0aeee96f08def43a1dc23c2f66ba3aef7537b42eba3f0f9ff5254d596517c380
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.olean CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean
+
+CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean:31:34: error(lean.unknownIdentifier): Unknown constant `Set.image_range`
+CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean:31:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  span ℝ (⇑(Fintype.linearCombination ℝ b) '' Set.range fun x => A (Pi.single x 1)) = span ℝ (Set.range b)
+but is expected to have type
+  span ℝ (Set.range (reframe b A)) = span ℝ (Set.range b)
+CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean:38:34: error(lean.unknownIdentifier): Unknown constant `Set.image_range`
+CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean:38:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  span ℝ (⇑T '' Set.range (reframe b A)) = span ℝ (⇑T '' Set.range b)
+but is expected to have type
+  span ℝ (Set.range (⇑T ∘ reframe b A)) = span ℝ (Set.range (⇑T ∘ b))
+CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean:62:12: warning: This simp argument is unused:
+  Basis.equivFun_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean:62:33: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Basis.equivFun_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.SignedPencils.P03.span_reframe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.span_reading_reframe' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.exists_normalizing_reframe' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.44

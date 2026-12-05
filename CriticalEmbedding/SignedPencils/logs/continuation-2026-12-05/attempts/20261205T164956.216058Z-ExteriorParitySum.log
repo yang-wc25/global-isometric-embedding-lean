@@ -1,0 +1,21 @@
+UTC: 20261205T164956.216058Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean
+SHA256: f98de7b80a7d7ff356e1bc4bb1db8a22bd0026b337a4df25ea4cbd4b3d4e940c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.olean CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean
+
+CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean:30:40: error: unsolved goals
+V : Type u_1
+inst✝² : AddCommGroup V
+inst✝¹ : Module ℂ V
+inst✝ : FiniteDimensional ℂ V
+evenPart : Bool
+⊢ ∑ i, (LinearMap.trace ℂ ↥(⋀[ℂ]^↑↑i V)) (exteriorPower.map (↑↑i) (-LinearMap.id)) =
+    ∑ a ∈ Finset.range (Module.finrank ℂ V + 1) with decide (Even a) = evenPart,
+      (LinearMap.trace ℂ ↥(⋀[ℂ]^a V)) (exteriorPower.map a (-LinearMap.id))
+'CriticalEmbedding.SignedPencils.P02.trace_parityExteriorAction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.033

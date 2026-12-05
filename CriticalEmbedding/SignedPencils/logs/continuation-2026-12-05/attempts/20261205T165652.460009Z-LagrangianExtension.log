@@ -1,0 +1,19 @@
+UTC: 20261205T165652.460009Z
+QUEUED_UTC: 20261205T165652.460009Z
+STARTED_UTC: 2026-12-05T17:03:13.318775+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean
+SHA256: ebc6f9a614895505db8a696ff583a08b442fba4bf1c225f28f1ce4c7d69352d1
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/LagrangianExtension.olean CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean
+
+'CriticalEmbedding.SignedPencils.P04.exists_larger_positive_isotropic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_positive_lagrangian_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_positive_interpolating_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.796

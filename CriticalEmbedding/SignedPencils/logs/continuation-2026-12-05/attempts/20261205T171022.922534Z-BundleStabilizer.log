@@ -1,0 +1,14 @@
+UTC: 20261205T171022.922534Z
+QUEUED_UTC: 20261205T171022.922534Z
+STARTED_UTC: 2026-12-05T17:17:26.162211+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean
+SHA256: 5c422b04eb55e04d0d23455136b178846f78dbba81bee2997eb69a78dba1f3fd
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleStabilizer.olean CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean
+
+'CriticalEmbedding.SignedPencils.P02.stabilizedLinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_stabilizedLinearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.075

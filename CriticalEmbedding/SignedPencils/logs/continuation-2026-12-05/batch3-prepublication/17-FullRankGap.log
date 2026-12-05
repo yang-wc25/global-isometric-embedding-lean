@@ -1,0 +1,7 @@
+UTC: 2026-12-05T17:54:24.022991+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/FullRankGap.lean
+
+'CriticalEmbedding.SignedPencils.P02.fullRankGapEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.181

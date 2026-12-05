@@ -1,0 +1,9 @@
+UTC: 2026-12-05T17:53:48.699992+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/StableTrivialization.lean
+
+'CriticalEmbedding.SignedPencils.P02.common_stabilizer_to_finite_trivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.28

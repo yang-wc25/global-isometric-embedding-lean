@@ -1,0 +1,11 @@
+QUEUED_UTC=2026-12-05T17:42:34.510979+00:00
+STARTED_UTC=2026-12-05T17:51:27.229690+00:00
+SOURCE_SHA256=2b889612754c504c2ac5669e97c958335ceffad65a114fc2adb6ffe5e54ff925
+COMMAND=lake build CriticalEmbedding.CompactParametrix.ExteriorTrace
+
+✔ [1920/1976] Built CriticalEmbedding.CompactParametrix.ExteriorScalar (1.7s)
+✔ [1976/1976] Built CriticalEmbedding.CompactParametrix.ExteriorTrace (1.3s)
+Build completed successfully (1976 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.836

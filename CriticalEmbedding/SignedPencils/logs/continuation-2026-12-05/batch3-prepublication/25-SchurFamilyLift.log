@@ -1,0 +1,17 @@
+UTC: 2026-12-05T17:54:55.958636+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P04/SchurFamilyLift.lean
+
+CriticalEmbedding/SignedPencils/P04/SchurFamilyLift.lean:24:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_schur_family_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.621

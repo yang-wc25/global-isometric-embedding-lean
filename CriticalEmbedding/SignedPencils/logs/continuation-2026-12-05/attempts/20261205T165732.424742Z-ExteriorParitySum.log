@@ -1,0 +1,13 @@
+UTC: 20261205T165732.424742Z
+QUEUED_UTC: 20261205T165732.424742Z
+STARTED_UTC: 2026-12-05T17:04:53.273644+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean
+SHA256: 284abb58520db0f913bf55b62a73c743269c411e2556ff617cb79e0394a7ceec
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.olean CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean
+
+'CriticalEmbedding.SignedPencils.P02.trace_parityExteriorAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.486

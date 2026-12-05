@@ -1,0 +1,20 @@
+UTC: 20261205T172001.781696Z
+QUEUED_UTC: 20261205T172001.781696Z
+STARTED_UTC: 2026-12-05T17:28:51.750466+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectiveComplement.lean
+SHA256: 82588fc56396d59234d62a32be07e58125b04161bafe00ec4d3df556c8e61de5
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectiveComplement.olean CriticalEmbedding/SignedPencils/P02/ProjectiveComplement.lean
+
+CriticalEmbedding/SignedPencils/P02/ProjectiveComplement.lean:57:64: error(lean.invalidField): Invalid field `ker_eq_range_one_sub`: The environment does not contain `Eq.ker_eq_range_one_sub`, so it is not possible to project the field `ker_eq_range_one_sub` from an expression
+  hP
+of type `↑P * ↑P = ↑P`
+'CriticalEmbedding.SignedPencils.P02.continuousOn_projectiveComplementInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveComplement_inverse_maps' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=6.996

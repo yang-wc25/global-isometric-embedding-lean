@@ -1,0 +1,17 @@
+UTC: 20261205T171749.373542Z
+QUEUED_UTC: 20261205T171749.373542Z
+STARTED_UTC: 2026-12-05T17:27:08.751039+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean
+SHA256: c38d4b69948b565287a81ef942b933b92fe8aa4cdbcd9b8fb5ff18bed4042cbc
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.olean CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean
+
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_fixed_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_add_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.178

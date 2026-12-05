@@ -1,0 +1,40 @@
+UTC: 20261205T170043.452004Z
+QUEUED_UTC: 20261205T170043.452004Z
+STARTED_UTC: 2026-12-05T17:09:52.464519+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean
+SHA256: 28dbd96592546283bef757aca12caedb868c0ebde0b0366990ac4d3e40d11866
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.olean CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean
+
+CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean:42:4: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.234 = ?m.234
+with the goal
+  splitFromKernel J L (splitToKernel J L h z) = z
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.234.2 = ?m.234.2 → ?m.234 = ?m.234
+
+B : Type u_1
+F : Type u_2
+W : Type u_3
+inst✝⁶ : TopologicalSpace B
+inst✝⁵ : TopologicalSpace F
+inst✝⁴ : NormedAddCommGroup W
+inst✝³ : NormedSpace ℂ W
+E : B → Type u_4
+inst✝² : (b : B) → AddCommGroup (E b)
+inst✝¹ : (b : B) → Module ℂ (E b)
+inst✝ : TopologicalSpace (TotalSpace F E)
+J : (b : B) → E b →ₗ[ℂ] W
+L : (b : B) → W →ₗ[ℂ] E b
+hJ : Continuous fun z => (z.proj, (J z.proj) z.snd)
+hL : Continuous fun z => TotalSpace.mk' F z.1 ((L z.1) z.2)
+h : ∀ (b : B), L b ∘ₗ J b = LinearMap.id
+z : B × W
+⊢ splitFromKernel J L (splitToKernel J L h z) = z
+'CriticalEmbedding.SignedPencils.P02.splitBundleHomeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.98

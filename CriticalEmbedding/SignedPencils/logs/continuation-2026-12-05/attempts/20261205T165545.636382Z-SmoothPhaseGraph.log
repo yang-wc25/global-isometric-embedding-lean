@@ -1,0 +1,39 @@
+UTC: 20261205T165545.636382Z
+QUEUED_UTC: 20261205T165545.636382Z
+STARTED_UTC: 2026-12-05T17:00:38.999149+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean
+SHA256: 74c75224442eae0230938c39025209762c8cf36135feedd3b63a0222f509fbb2
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.olean CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean
+
+CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:16:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup (Matrix j k ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:48:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup (Matrix ι κ ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:48:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup (Matrix ι κ ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:53:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup (Matrix ι ι ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:60:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup (Matrix ι κ ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:68:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup (Matrix ι ι ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:82:4: error: No goals to be solved
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_positive_graph_on_pivot' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.488

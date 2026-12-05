@@ -1,0 +1,20 @@
+UTC: 20261205T172645.492303Z
+QUEUED_UTC: 20261205T172645.492303Z
+STARTED_UTC: 2026-12-05T17:31:30.314687+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean
+SHA256: 1892dec3f1388b5a76c5e64edb2cca20c7a6510c8a57aacf946ae68fabc89e72
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/QuadraticPhase.olean CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean
+
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_first_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.686

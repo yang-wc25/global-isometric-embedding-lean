@@ -1,0 +1,130 @@
+UTC: 20261205T165627.889048Z
+QUEUED_UTC: 20261205T165627.889048Z
+STARTED_UTC: 2026-12-05T17:02:43.079677+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean
+SHA256: d947d7f3d7e1240de60d28b9c7ca493b660e6bc9431376d440cbd18309e76a9b
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/BundleSplitting.olean CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean
+
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:79:45: error: Application type mismatch: The argument
+  hy
+has type
+  y ∈ (fun z => z.proj) ⁻¹' e.baseSet
+of sort `Prop` but is expected to have type
+  Type ?u.201
+of sort `Type (?u.201 + 1)` in the application
+  @Trivialization.continuousLinearMapAt_apply_of_mem hy
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:81:37: error(lean.unknownIdentifier): Unknown constant `isClosed_tsupport.isOpen_compl.mem_nhds`
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:83:4: error: 'change' tactic failed, pattern
+  Eq.{1} 0 (weight ρ i y.proj • ?m.371)
+is not definitionally equal to target
+  Eq.{u_2 + 1} 0 ((bundleEmbedding center ρ y.proj) y.snd i)
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:114:49: error(lean.unknownIdentifier): Unknown constant `isClosed_tsupport.isOpen_compl.mem_nhds`
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:117:51: error: Application type mismatch: The argument
+  hy
+has type
+  y ∈ Prod.fst ⁻¹' ?m.458
+but is expected to have type
+  ?m.520 ∉ tsupport ?m.519
+in the application
+  image_eq_zero_of_notMem_tsupport hy
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:111:2: error: unsolved goals
+B : Type u_1
+F : Type u_2
+inst✝⁹ : TopologicalSpace B
+inst✝⁸ : NormedAddCommGroup F
+inst✝⁷ : NormedSpace ℂ F
+E : B → Type u_3
+inst✝⁶ : (x : B) → AddCommGroup (E x)
+inst✝⁵ : (x : B) → Module ℂ (E x)
+inst✝⁴ : (x : B) → TopologicalSpace (E x)
+inst✝³ : TopologicalSpace (TotalSpace F E)
+inst✝² : FiberBundle F E
+inst✝¹ : VectorBundle ℂ F E
+ι : Type u_4
+inst✝ : Fintype ι
+center : ι → B
+ρ : PartitionOfUnity ι B
+hρ : ρ.IsSubordinate fun i => (chart center i).baseSet
+i : ι
+e : Trivialization F TotalSpace.proj := chart center i
+hw :
+  Continuous[instTopologicalSpaceProd, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] fun z =>
+    weight ρ i z.1 • z.2 i
+z : B × (ι → F)
+hs : z.1 ∉ tsupport ⇑(ρ i)
+hz : Continuous[instTopologicalSpaceProd, inst✝³] fun y => zeroSection F E y.1
+y : B × (ι → F)
+hy : y ∈ Prod.fst ⁻¹' ?m.458
+⊢ 0 = √((ρ i) y.1) • (Trivialization.symmL ℂ e y.1) (y.2 i)
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:132:44: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  FiberBundle.continuousAt_totalSpace ?m.199
+of type
+  ∀ (f : ?m.200 → TotalSpace ?m.199 ?m.204) {x₀ : ?m.200},
+    ContinuousAt f x₀ ↔
+      ContinuousAt (fun x => (f x).proj) x₀ ∧
+        ContinuousAt (fun x => (↑(trivializationAt ?m.199 ?m.204 (f x₀).proj) (f x)).2) x₀
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:142:52: error: Application type mismatch: The argument
+  hy
+has type
+  y ∈ Prod.fst ⁻¹' e.baseSet
+of sort `Prop` but is expected to have type
+  Type ?u.261
+of sort `Type (?u.261 + 1)` in the application
+  @Trivialization.continuousLinearMapAt_apply_of_mem hy
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:144:2: error: Tactic `rfl` failed: The left-hand side
+  ∑ i, (↑e (TotalSpace.mk' F y.1 (u i y))).2
+is not definitionally equal to the right-hand side
+  (↑e
+      (TotalSpace.mk' F y.1
+        (∑ d, (↑(Trivialization.symmL ℂ (chart center d) y.1) ∘ₗ (weight ρ d y.1 • LinearMap.proj d)) y.2))).2
+
+B : Type u_1
+F : Type u_2
+inst✝⁹ : TopologicalSpace B
+inst✝⁸ : NormedAddCommGroup F
+inst✝⁷ : NormedSpace ℂ F
+E : B → Type u_3
+inst✝⁶ : (x : B) → AddCommGroup (E x)
+inst✝⁵ : (x : B) → Module ℂ (E x)
+inst✝⁴ : (x : B) → TopologicalSpace (E x)
+inst✝³ : TopologicalSpace (TotalSpace F E)
+inst✝² : FiberBundle F E
+inst✝¹ : VectorBundle ℂ F E
+ι : Type u_4
+inst✝ : Fintype ι
+center : ι → B
+ρ : PartitionOfUnity ι B
+hρ : ρ.IsSubordinate fun i => (chart center i).baseSet
+u : ι → (z : B × (ι → F)) → E z.1 := fun i z => (Trivialization.symmL ℂ (chart center i) z.1) (weight ρ i z.1 • z.2 i)
+hu : ∀ (i : ι), Continuous[instTopologicalSpaceProd, inst✝³] fun z => TotalSpace.mk' F z.1 (u i z)
+z : B × (ι → F)
+e : Trivialization F TotalSpace.proj := trivializationAt F E z.1
+he : ∀ (i : ι), ContinuousAt (fun y => (↑e (TotalSpace.mk' F y.1 (u i y))).2) z
+hs : ContinuousAt (fun y => ∑ i, (↑e (TotalSpace.mk' F y.1 (u i y))).2) z
+y : B × (ι → F)
+hy : y ∈ Prod.fst ⁻¹' e.baseSet
+⊢ ∑ i, (↑e (TotalSpace.mk' F y.1 (u i y))).2 =
+    (↑e
+        (TotalSpace.mk' F y.1
+          (∑ d, (↑(Trivialization.symmL ℂ (chart center d) y.1) ∘ₗ (weight ρ d y.1 • LinearMap.proj d)) y.2))).2
+CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean:143:4: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← e.continuousLinearMapAt_apply_of_mem hy, bundleRetraction, LinearMap.sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.SignedPencils.P02.bundleRetraction_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_bundleEmbedding' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_bundleRetraction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.929

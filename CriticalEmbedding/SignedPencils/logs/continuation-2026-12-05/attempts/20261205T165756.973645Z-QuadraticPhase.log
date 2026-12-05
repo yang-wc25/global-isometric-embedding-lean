@@ -1,0 +1,54 @@
+UTC: 20261205T165756.973645Z
+QUEUED_UTC: 20261205T165756.973645Z
+STARTED_UTC: 2026-12-05T17:05:01.565220+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean
+SHA256: 4cae26bc13cd2ecd084dc3f0dbb5087ea6d1231c1cc2c431b7e9700f6181c0f5
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/QuadraticPhase.olean CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean
+
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:21:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.instRCLike', which is 'noncomputable'
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:33:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.clm_apply (ContinuousLinearMap.hasFDerivAt H) (hasFDerivAt_id x)
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    NormedSpace.complexToReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun y => (H y) (id y))
+    (H x + H.flip (id x)) x
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ Complex.addCommGroup NormedSpace.complexToReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun y => (H y) y) (H x + H.flip x) x
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:41:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.add (ContinuousLinearMap.hasFDerivAt (Complex.ofRealCLM ∘SL ξ)) (HasFDerivAt.const_smul hquad (1 / 2))
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    NormedSpace.complexToReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (⇑(Complex.ofRealCLM ∘SL ξ) + (1 / 2) • fun y => (H y) y) (Complex.ofRealCLM ∘SL ξ + H x) x
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ Complex.addCommGroup NormedSpace.complexToReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (quadraticPhase ξ H) (Complex.ofRealCLM ∘SL ξ + H x) x
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:56:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.fderiv h
+ has type
+  @Eq (E →L[ℝ] E →L[ℝ] ℂ) (fderiv ℝ ((fun x => Complex.ofRealCLM ∘SL ξ) + ⇑H) x) H
+but is expected to have type
+  @Eq (E →L[ℝ] E →L[ℝ] ℂ) (fderiv ℝ (fun y => Complex.ofRealCLM ∘SL ξ + H y) x) H
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_first_derivative' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hessian' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.229

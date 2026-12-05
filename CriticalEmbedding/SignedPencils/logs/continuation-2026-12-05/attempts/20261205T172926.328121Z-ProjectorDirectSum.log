@@ -1,0 +1,16 @@
+UTC: 20261205T172926.328121Z
+QUEUED_UTC: 20261205T172926.328121Z
+STARTED_UTC: 2026-12-05T17:33:53.151746+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean
+SHA256: cb50d3e2244c717a6009831af2381500545c4f7eed1778f1cd46f7f558adc06e
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.olean CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean
+
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.classOf_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.classOf_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.192

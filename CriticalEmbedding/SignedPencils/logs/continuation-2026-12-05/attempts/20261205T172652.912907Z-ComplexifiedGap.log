@@ -1,0 +1,15 @@
+UTC: 20261205T172652.912907Z
+QUEUED_UTC: 20261205T172652.912907Z
+STARTED_UTC: 2026-12-05T17:31:35.001242+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.lean
+SHA256: fff2a1fc19c2c79d019c9ecc453c5ad8d83356ffca02a411b44ff500ae46afda
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.olean CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.lean
+
+'CriticalEmbedding.SignedPencils.P02.complexifyMap_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_complexifyMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.complexifyProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=6.566

@@ -1,0 +1,68 @@
+{
+  "head": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+  "base": "af9b4fe67dd755247e8c2466f095686384d8de0a",
+  "total_changed_blobs": 21,
+  "recovered_source_documents_configs": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CHARACTER_AUDIT.md",
+      "git_blob": "3bd6b23a3dd7c719bcdac258b478f8b195b2d1d6",
+      "sha256": "d6eaff0636960fef4121bb00642d6d8079c7fcf1f8209e99f78c3adf1dda16ea"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CHARACTER_VERIFICATION.json",
+      "git_blob": "06372850345e9f771ef71132cd903f0ee5ba23a0",
+      "sha256": "a75a7cf5a17e676a4e2e2508d0b119d3055b75c4a7c62d185f44aa8181000d40"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "git_blob": "ec1473ed6960c063c5f77fe58da81ec0aed82236",
+      "sha256": "709e16901efdc1660f5dfdfe798cd3078e06cfd99a7e133ee12d50e39ada0538"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CP14_DEDUP.md",
+      "git_blob": "7a422fa22fad00e31cfd04831d28c60e83b8b36a",
+      "sha256": "208e6d13810ca65e9e8f7c2b2fa427a379cad6ee6049dcf1d318a9469456257e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "git_blob": "3b16aca9f37440c7fe68c104e1e733af58bd42a5",
+      "sha256": "bb2a38779d61e9f8117fb4de618714be71434f1afcd123b8246213dd639dd957"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_PLAN.md",
+      "git_blob": "676df0e1c3e132181d4ac68809f965fddff66340",
+      "sha256": "dd57c987b31f4b5614362288ece31ec0deffd845859153bb95bbe111f406e232"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean",
+      "git_blob": "6a9e14bffdeac4a21115edb08d3e414e7d17001e",
+      "sha256": "128a09d91b9cc5e5a578af186022d71465a2679299933e1f2106d9612ea9f564"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean",
+      "git_blob": "9ee82c0ffa86b9145b753b8b6d5b21aad8f16c03",
+      "sha256": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean",
+      "git_blob": "973307eeca0f6ebb5192980d3613005ba7e17448",
+      "sha256": "2b889612754c504c2ac5669e97c958335ceffad65a114fc2adb6ffe5e54ff925"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md",
+      "git_blob": "7eec54303bb7a6acb27aedbdd8752e8e8989419c",
+      "sha256": "f16f83d6bdc33de4bcbab6e6d80ef7421bf8aeeec1dd01f75c9219fbe9cb6edd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "git_blob": "53709cd67ecbf924616b227c288f0be1b59e186a",
+      "sha256": "67e42d5f1103d6fe63740f2767f19663485bd94a8f02458ec833f16e7c4382bb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TENSOR_PLAN.md",
+      "git_blob": "4a6bf1b8ce393a36c34ad361980bf795018b2e93",
+      "sha256": "9878867518284b73b1e73f954ca4761e71282819941d68f8bcd5d8e3c70c8d29"
+    }
+  ],
+  "public_files_or_owned_files_changed": false
+}

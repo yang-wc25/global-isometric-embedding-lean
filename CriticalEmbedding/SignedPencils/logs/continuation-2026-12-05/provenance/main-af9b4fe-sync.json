@@ -1,0 +1,143 @@
+{
+  "head": "af9b4fe67dd755247e8c2466f095686384d8de0a",
+  "base": "a85f6b858597df6cf839c88da374d5c0c858838d",
+  "total_changed_blobs": 196,
+  "recovered_source_documents_configs": [
+    {
+      "path": "CriticalEmbedding/NewBatch02/ADAPTER_AUDIT.md",
+      "git_blob": "6dfc35c08b128cf668d41c75020b6d345964eeb8",
+      "sha256": "c3da69293c5061f084d8c3683aaf5a0ed16e3da631c29da412b32870fe84c339"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/API_ADAPTER_DAG.md",
+      "git_blob": "d50de8fa50015127f7208a4b84b9ab24a783bc3d",
+      "sha256": "16301268679b3fe60018bf7a766ed8e7adc3478fbaa2cb82751a79d79c44f915"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/AUDIT.md",
+      "git_blob": "4cacc2e9d943881d0de5d41e52c21190e8e53cea",
+      "sha256": "24501ed72d0f9ecb5b9cb50a5173cefcb1b5d2adece34477912f6d6046dbc6da"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/CONTINUOUS_STABLE_ADAPTER_DAG.md",
+      "git_blob": "87e8a690b2392d925649ddd05687f6b3abb73098",
+      "sha256": "b384dfe6c54685ac0efe3c1e9284b986df18a151fa3ba85f94f4486dbceb2228"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/Checks/ImmersionAdapterAxioms.lean",
+      "git_blob": "4fec54b88a1f13c02e9be628c1ab270cebe8ee9b",
+      "sha256": "4e65e65f5915ecd13d3f69d3904a9c7c60e643cb463519ea84d9d545fc6951cc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean",
+      "git_blob": "2ee35dfd252e7b4e493875295e3a54ce7016cf25",
+      "sha256": "f5436d3de05580b355333257a8c2415fe637534766b8446c92f8dc708a6003f0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/FORMAL_INPUT_ADAPTER_AUDIT.md",
+      "git_blob": "f46c89e467c78b3bb6a2577a127db973c75b6315",
+      "sha256": "a673eb09c324a94be78a3d351c6aeae9cfbe96c0cc97dbd8112cfd617ec34ceb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/FullImmersionRelation.lean",
+      "git_blob": "846c6405e575e6429ad5b84d80899d5ee77b52fb",
+      "sha256": "af9a79160bdd7f980f30aeb4b9b0f7bcd00d8ce7109cb4fccc33481a8a8ae484"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/ImmersionAdapter.lean",
+      "git_blob": "0c441d726403a93f74c3376bd774727088063148",
+      "sha256": "4c2773cf1bef51f2407187f59480a7936cc7d030f8da9a1a08f51cec748170ad"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/Logs/README.md",
+      "git_blob": "5efcf5bbac097dc7d466e894b03601487a99e41f",
+      "sha256": "6dddcf040432224bdb232ac5ca263ed155584e91ce4c10cb80b5984d0fdd8e2d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean",
+      "git_blob": "35ce305e612138d8e09218f89b9e3733990ba485",
+      "sha256": "a7617ee9cec23fd51df2e21b147eff57ab169ff44014c33b98fa9bcdb58be31d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/README.md",
+      "git_blob": "77b40cdae79c230b133c6c0876bcdd5b00906259",
+      "sha256": "52ed4afc120f142b2e911595d5d8db53e456e5c66b430884f1db95392b282eb1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/TangentHomSection.lean",
+      "git_blob": "25809bbbceff605ea4875bdc4be43e4d390ef70b",
+      "sha256": "f1f1c2bc42784e1e86eb187e31e8094d719b672d93de8dfef195f7208d035184"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/CLAIM.md",
+      "git_blob": "e2d4b8481d026e339df25c06635dc492cfecd51b",
+      "sha256": "52f161a6c160788226cbffa04c59d80e15abfb7bba1604a4e33c6fb52165ba08"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/CONTINUATION_AUDIT.md",
+      "git_blob": "a752c812c73f47b41d03ae2befb37e39cf768c86",
+      "sha256": "a24a550853be6bd17374ef088c17e4647b0b12178f10273738f7fbb1f939d5ff"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/CONTINUATION_VERIFICATION.md",
+      "git_blob": "f73dbff72964ad8e573833d1e2e75b9a03b3e912",
+      "sha256": "4a1711b59a691b5e37c9216e05e723ae096d3691015a548f1f3e758e6b4008c9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/ConjugateInertia.lean",
+      "git_blob": "e8abf62eb17cc38a776a7bbbfb7e163d4430029e",
+      "sha256": "18dc0f4b0f30f3fae91f554c55b11daf7d098f353c821d5554ed7a059077797c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/ContinuationChecks.lean",
+      "git_blob": "d67f4942dbbc7d7c0f677fb278e4cbb3566e4070",
+      "sha256": "9a1ccfcab99fa5349beee76e19a8d1c471759f661ad0db8a508960540d6abe47"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/DAG.md",
+      "git_blob": "d924a60c25950c823bfd4c9fe34d3d5f5af4a305",
+      "sha256": "c104cb39aa1f618ae9984dbfc056ae10afd59bcc3fef9ff06c7524d38f3d7003"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/NEXT.md",
+      "git_blob": "cec680fbd31067a58cb6024449cafac0b50c49c6",
+      "sha256": "d84e4ee25e136836c222beb7e731f10711366089e98fc7923f588bd138e11a16"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PUBLICATION.md",
+      "git_blob": "f1d90167a25556dca38b4469ef20bfda8b3ffcfd",
+      "sha256": "9ccded6e6b4f03180404ead5cce8c06f7eb51349bdd142a7062a9a6bd8c16dd9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalGram.lean",
+      "git_blob": "3edb960d764b1677df311a55251b1e2071cb6867",
+      "sha256": "e8aaab0d933f01baa02bf80deafe80bc2eb9ff9f8ebfe88d2880bc82b9622720"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalPairRestriction.lean",
+      "git_blob": "95582061c85a68ffdd7bc42492b2d60770e4eae8",
+      "sha256": "4a39735583550801cfd25fe5ad7feff95f36dbf9c5647a8f40930e5ad21f7f1e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean",
+      "git_blob": "cbf5823163e987b9ec3fc940c276271f23bfb845",
+      "sha256": "75e20907afbc5a52ea511f3fa47e18a4528c907889ed5fe9c1e527a24935babc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/README.md",
+      "git_blob": "896e022f28a56756b7361bde48b46e563ad06919",
+      "sha256": "c1ca6b80ca323d096fd3f125269b9f9cdb2ec96f3991eb943545a9d9bfd677bb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/SelectedFrame.lean",
+      "git_blob": "e9947f0cf1da1cf2c27e5a053483504437069063",
+      "sha256": "f10be2faba914522f1f63e5ffa3079fc388b431add8b4fc4931568394007ff9a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/VERIFICATION.md",
+      "git_blob": "214e560848da20db45397abbd82f8f8702c06231",
+      "sha256": "4ce24177cf5068060be8d74f8cbaf337bfe7efbac2d1948af3524bf75d2cbc0f"
+    }
+  ],
+  "public_files_or_owned_files_changed": false
+}

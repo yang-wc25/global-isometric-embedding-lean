@@ -1,0 +1,19 @@
+UTC: 20261205T172625.255959Z
+QUEUED_UTC: 20261205T172625.255959Z
+STARTED_UTC: 2026-12-05T17:31:26.219262+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P03/WeakNormalFamily.lean
+SHA256: 92510e7d0ad7305f89a8f24226ff60d3246bd94224df52bb6a2b9f5893764cd0
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P03/WeakNormalFamily.olean CriticalEmbedding/SignedPencils/P03/WeakNormalFamily.lean
+
+'CriticalEmbedding.SignedPencils.P03.weakReadingFamily_extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.physicalNormalFamily_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.physicalNormalFamily_gram_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.095

@@ -1,0 +1,26 @@
+UTC: 20261205T170151.890874Z
+QUEUED_UTC: 20261205T170151.890874Z
+STARTED_UTC: 2026-12-05T17:10:25.894060+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean
+SHA256: 2fc904d3488f90b0dfebaed819960a52796884b07e074f86a43367c66f49c1e8
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.olean CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean
+
+CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean:31:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (Submodule ℝ X) (span ℝ (Set.range fun x => (Fintype.linearCombination ℝ b) (A (Pi.single x 1))))
+    (span ℝ (Set.range b))
+but is expected to have type
+  @Eq (Submodule ℝ X) (span ℝ (Set.range (reframe b A))) (span ℝ (Set.range b))
+'CriticalEmbedding.SignedPencils.P03.span_reframe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.span_reading_reframe' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.exists_normalizing_reframe' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.697

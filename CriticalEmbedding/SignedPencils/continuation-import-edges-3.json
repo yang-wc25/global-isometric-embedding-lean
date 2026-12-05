@@ -1,0 +1,664 @@
+{
+  "base_main": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+  "public_dag_frozen": false,
+  "modules": [
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ExteriorParitySum",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.FiniteSumTrace",
+        "Mathlib.LinearAlgebra.ExteriorPower.Basis",
+        "Mathlib.Analysis.Complex.Basic"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.FiniteSumTrace",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "f9a92798c0fc0507ec4eb6d0c7c77fa75416a6d5"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.ExteriorPower.Basis",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.FredholmTraceSector",
+      "imports": [
+        "CriticalEmbedding.CompactParametrix.ProjectedCokernel",
+        "CriticalEmbedding.SignedPencils.P02.FredholmInvolution",
+        "CriticalEmbedding.SignedPencils.P02.FredholmSignSectors",
+        "Mathlib.Tactic.Module"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.CompactParametrix.ProjectedCokernel",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "14af8e07743ba539a9593c0b31e01670ff261ca4"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.FredholmInvolution",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "d200cb5b758a5b57c54fc9adf88a34a93d3fc81d"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.FredholmSignSectors",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "77f1f0d61f71efafb84929fb83cc4af810f0adc6"
+        },
+        {
+          "module": "Mathlib.Tactic.Module",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle",
+      "imports": [
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.LinearAlgebra.Projection"
+      ],
+      "producers": [
+        {
+          "module": "Mathlib.Analysis.Normed.Module.FiniteDimension",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Projection",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.BundleSplitting",
+      "imports": [
+        "Mathlib.Topology.VectorBundle.Basic",
+        "Mathlib.Topology.PartitionOfUnity",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "producers": [
+        {
+          "module": "Mathlib.Topology.VectorBundle.Basic",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Topology.PartitionOfUnity",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.BundleSplitHomeomorph",
+      "imports": [
+        "Mathlib.Topology.VectorBundle.Basic",
+        "Mathlib.Analysis.Complex.Basic"
+      ],
+      "producers": [
+        {
+          "module": "Mathlib.Topology.VectorBundle.Basic",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.BundleStabilizer",
+      "imports": [
+        "Mathlib.Topology.VectorBundle.Constructions",
+        "Mathlib.Analysis.Complex.Basic"
+      ],
+      "producers": [
+        {
+          "module": "Mathlib.Topology.VectorBundle.Constructions",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.BundleComplement",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.BundleSplitting",
+        "CriticalEmbedding.SignedPencils.P02.ProjectorCharts",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.LinearAlgebra.Projection"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.BundleSplitting",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.ProjectorCharts",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "128645edb71f71458cef2585ff68b152edac4d39"
+        },
+        {
+          "module": "Mathlib.Analysis.Normed.Module.FiniteDimension",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Projection",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ProjectorImageHomeomorph",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle",
+        "CriticalEmbedding.SignedPencils.P02.ProjectorCharts"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.ProjectorCharts",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "128645edb71f71458cef2585ff68b152edac4d39"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.StableTrivialization",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.BundleComplement",
+        "CriticalEmbedding.SignedPencils.P02.BundleStabilizer"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.BundleComplement",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.BundleStabilizer",
+          "status": "same_verified_batch"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.BundleProjectorModel",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.BundleComplement",
+        "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.BundleComplement",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle",
+          "status": "same_verified_batch"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ProjectorDirectSum",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle",
+        "Mathlib.Topology.Algebra.Module.Equiv.Prod"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "Mathlib.Topology.Algebra.Module.Equiv.Prod",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ComplexTautologicalLine",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle",
+        "CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover",
+        "Mathlib.Analysis.InnerProductSpace.LinearMap"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "fa13442940172cbd640a234775e8479f300b0f45"
+        },
+        {
+          "module": "Mathlib.Analysis.InnerProductSpace.LinearMap",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.GramComplement",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.GramSpectralProjector",
+        "CriticalEmbedding.SignedPencils.P02.SingularAdjoint"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.GramSpectralProjector",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "4bbbd3c47e785b193facc0659beb937bdeeb6005"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.SingularAdjoint",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "3c4ef24fed2d68cb73479dfe4b89c6adf1b6d62b"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.TautologicalProjector",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.ProjectiveSmallBundle",
+        "Mathlib.LinearAlgebra.TensorProduct.Associator"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.ProjectiveSmallBundle",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "37d3b57a88de0ab0c28cb567ab9e93b461f4367b"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.TensorProduct.Associator",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.GramComplementInverse",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.GramComplement",
+        "CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.GramComplement",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "fa13442940172cbd640a234775e8479f300b0f45"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ProjectivePencilMap",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.TautologicalProjector"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.TautologicalProjector",
+          "status": "same_verified_batch"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.FullRankGap",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.ProjectivePencilMap"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.ProjectivePencilMap",
+          "status": "same_verified_batch"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ProjectiveComplement",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.GramComplementInverse",
+        "CriticalEmbedding.SignedPencils.P02.ProjectivePencilMap",
+        "Mathlib.LinearAlgebra.Projection"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.GramComplementInverse",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.ProjectivePencilMap",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Projection",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ComplexifiedGap",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.ProjectorCharts",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.TensorProduct.Basis",
+        "Mathlib.RingTheory.Flat.Basic"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.ProjectorCharts",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "128645edb71f71458cef2585ff68b152edac4d39"
+        },
+        {
+          "module": "Mathlib.Analysis.InnerProductSpace.PiL2",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.TensorProduct.Basis",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.RingTheory.Flat.Basic",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.TautologicalDecomposition",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.TautologicalProjector"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P02.TautologicalProjector",
+          "status": "same_verified_batch"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.LagrangianExtension",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.ConjugatePlane",
+        "Mathlib.LinearAlgebra.BilinearForm.Orthogonal",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.Data.Nat.Find"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P04.ConjugatePlane",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "5474974682456b2c0fe50ef8b8671e5e695deeca"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.BilinearForm.Orthogonal",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Data.Nat.Find",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.MarkedPhasePivots",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.MarkedPhaseSpan",
+        "CriticalEmbedding.SignedPencils.P04.LagrangianExtension",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P04.MarkedPhaseSpan",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "33fb9b170c534f64ea3174dc6b1b74e08e6a92c2"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P04.LagrangianExtension",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Matrix.ToLin",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.SmoothPhaseGraph",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.SymmetricInterpolation",
+        "CriticalEmbedding.SignedPencils.P04.PositiveGraphNeighborhood",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Matrix.Normed"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P04.SymmetricInterpolation",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "0a824b4e9bfa6044887cf92cf278cd562acdf861"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P04.PositiveGraphNeighborhood",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "ba44a32172e7c37a5f077efb9c8f1a8adb4c6764"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.ContDiff.Operations",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Matrix.Normed",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.MarkedPhaseNeighborhood",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.MarkedPhasePivots",
+        "CriticalEmbedding.SignedPencils.P04.SmoothPhaseGraph"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.P04.MarkedPhasePivots",
+          "status": "same_verified_batch"
+        },
+        {
+          "module": "CriticalEmbedding.SignedPencils.P04.SmoothPhaseGraph",
+          "status": "same_verified_batch"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.SchurFamilyLift",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.AnalyticSubmersion",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.NewBatch01.AnalyticSubmersion",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "bcce802fe080239dc4efe64d65b2319b5a3ce80c"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.ContDiff.Operations",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.PhysicalDerivative",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ],
+      "producers": [
+        {
+          "module": "Mathlib.Analysis.InnerProductSpace.Dual",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Normed.Module.FiniteDimension",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Mul",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.QuadraticPhase",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Calculus.FDeriv.CompCLM"
+      ],
+      "producers": [
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.ContDiff.Operations",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P03.WeakNormalGram",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.Checks.WeakReadingLinear",
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.Checks.WeakReadingLinear",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "45959e1d48f9418bc6d949db23e1d3c029cc710c"
+        },
+        {
+          "module": "Mathlib.Analysis.InnerProductSpace.Dual",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.Analysis.Normed.Module.FiniteDimension",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P03.NormalFrameNormalization",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination"
+      ],
+      "producers": [
+        {
+          "module": "Mathlib.Analysis.InnerProductSpace.PiL2",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Dimension.Constructions",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+          "status": "pinned_dependency"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P03.WeakNormalFamily",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.Checks.WeakReadingLinear",
+        "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+        "Mathlib.LinearAlgebra.Dimension.Constructions"
+      ],
+      "producers": [
+        {
+          "module": "CriticalEmbedding.SignedPencils.Checks.WeakReadingLinear",
+          "status": "published_main",
+          "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+          "git_blob": "45959e1d48f9418bc6d949db23e1d3c029cc710c"
+        },
+        {
+          "module": "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+          "status": "pinned_dependency"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Dimension.Constructions",
+          "status": "pinned_dependency"
+        }
+      ]
+    }
+  ]
+}

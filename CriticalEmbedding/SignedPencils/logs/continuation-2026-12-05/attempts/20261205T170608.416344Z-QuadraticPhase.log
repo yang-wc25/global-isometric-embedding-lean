@@ -1,0 +1,87 @@
+UTC: 20261205T170608.416344Z
+QUEUED_UTC: 20261205T170608.416344Z
+STARTED_UTC: 2026-12-05T17:15:44.617679+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean
+SHA256: 4885393b710e44e06418a650746664151a784a6ae4a2c046f3dafa3a4aa9e51a
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/QuadraticPhase.olean CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean
+
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:44:22: warning: This simp argument is unused:
+  quadraticPhase
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hhalf, Pi.add_apply, Pi.smul_apply, ContinuousLinearMap.comp_apply, Complex.ofRealCLM_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:44:38: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hhalf, quadraticPhase, Pi.smul_apply, ContinuousLinearMap.comp_apply, Complex.ofRealCLM_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:44:52: warning: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hhalf, quadraticPhase, Pi.add_apply, ContinuousLinearMap.comp_apply, Complex.ofRealCLM_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:45:6: warning: This simp argument is unused:
+  ContinuousLinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hhalf, quadraticPhase, Pi.add_apply, Pi.smul_apply, Complex.ofRealCLM_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:45:38: warning: This simp argument is unused:
+  Complex.ofRealCLM_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hhalf, quadraticPhase, Pi.add_apply, Pi.smul_apply, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:34:64: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:35:6: warning: Unused tactic linter: `simp only [id_eq, ContinuousLinearMap.comp_id]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:43:43: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:35:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:43:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:59:53: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:59:28: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:59:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:73:0: error: Unexpected name `CriticalEmbedding.SignedPencils.P04` after `end`: The current section is unnamed
+
+Hint: Delete the name `CriticalEmbedding.SignedPencils.P04` to end the current unnamed scope; outer named scopes can then be closed using additional `end` command(s):
+  end ̵C̵r̵i̵t̵i̵c̵a̵l̵E̵m̵b̵e̵d̵d̵i̵n̵g̵.̵S̵i̵g̵n̵e̵d̵P̵e̵n̵c̵i̵l̵s̵.̵P̵0̵4̵
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_first_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.742
