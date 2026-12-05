@@ -1,0 +1,7 @@
+[
+  "UniformInverseLipschitz",
+  "UniformInverseMeasure",
+  "HausdorffEmbedding",
+  "HausdorffPushforward",
+  "CompactImmersedMeasure"
+]

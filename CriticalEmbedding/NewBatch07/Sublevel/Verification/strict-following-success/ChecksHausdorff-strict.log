@@ -1,0 +1,82 @@
+@CriticalEmbedding.NewBatch07.Sublevel.exists_hausdorff_image_factor_of_haar : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]
+  [BorelSpace E] [inst_5 : EMetricSpace F] [inst_6 : MeasurableSpace F] [inst_7 : BorelSpace F]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ∃ κ,
+    0 < κ ∧
+      ∀ (L : NNReal) (f : E → F) (S : Set E),
+        LipschitzOnWith L f S →
+          (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) (f '' S) ≤ ↑κ * ↑L ^ Module.finrank ℝ E * μ S
+'CriticalEmbedding.NewBatch07.Sublevel.exists_hausdorff_image_factor_of_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.exists_haar_factor_of_hausdorff_image_left_inverse : ∀ {E : Type u_1}
+  {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [BorelSpace E] [inst_5 : EMetricSpace F] [inst_6 : MeasurableSpace F]
+  [inst_7 : BorelSpace F] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ∃ κ,
+    0 < κ ∧
+      ∀ (L : NNReal) (f : E → F) (g : F → E) (S : Set E),
+        Set.LeftInvOn g f S →
+          LipschitzOnWith L g (f '' S) →
+            μ S ≤ ↑κ * ↑L ^ Module.finrank ℝ E * (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) (f '' S)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_haar_factor_of_hausdorff_image_left_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.exists_haar_hausdorff_pushforward_factors : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]
+  [BorelSpace E] [inst_5 : EMetricSpace F] [inst_6 : MeasurableSpace F] [inst_7 : BorelSpace F]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ∃ a b,
+    0 < a ∧
+      0 < b ∧
+        ∀ (Lf Lg : NNReal) (f : E → F) (g : F → E) (K : Set E),
+          MeasurableSet K →
+            Set.LeftInvOn g f K →
+              LipschitzOnWith Lf f K →
+                LipschitzOnWith Lg g (f '' K) →
+                  MeasureTheory.Measure.map f (μ.restrict K) ≤
+                      (↑a * ↑Lg ^ Module.finrank ℝ E) •
+                        (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)).restrict (f '' K) ∧
+                    (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)).restrict (f '' K) ≤
+                      (↑b * ↑Lf ^ Module.finrank ℝ E) • MeasureTheory.Measure.map f (μ.restrict K)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_haar_hausdorff_pushforward_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_hausdorff_measure_bounds : ∀ {E : Type u_1}
+  {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [BorelSpace E] [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace ℝ F]
+  [inst_7 : MeasurableSpace F] [inst_8 : BorelSpace F] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (f : E → F)
+  (g : F → E) {K : Set E},
+  IsCompact K →
+    (∀ x ∈ K, ContDiffAt ℝ 1 f x) →
+      (∀ y ∈ f '' K, ContDiffAt ℝ 1 g y) →
+        Set.LeftInvOn g f K →
+          ∃ C D,
+            0 < C ∧
+              0 < D ∧
+                MeasureTheory.Measure.map f (μ.restrict K) ≤
+                    ↑C • (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)).restrict (f '' K) ∧
+                  (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)).restrict (f '' K) ≤
+                    ↑D • MeasureTheory.Measure.map f (μ.restrict K)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_hausdorff_measure_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_weighted_hausdorff_bound : ∀ {E : Type u_1}
+  {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [BorelSpace E] [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace ℝ F]
+  [inst_7 : MeasurableSpace F] [inst_8 : BorelSpace F] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (f : E → F)
+  (g : F → E) {K : Set E},
+  IsCompact K →
+    (∀ x ∈ K, ContDiffAt ℝ 1 f x) →
+      (∀ y ∈ f '' K, ContDiffAt ℝ 1 g y) →
+        Set.LeftInvOn g f K →
+          ∀ (ρ : E → NNReal),
+            ContinuousOn ρ K →
+              ∃ C,
+                0 < C ∧
+                  MeasureTheory.Measure.map f ((μ.restrict K).withDensity fun x => ↑(ρ x)) ≤
+                    ↑C • (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)).restrict (f '' K)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_weighted_hausdorff_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

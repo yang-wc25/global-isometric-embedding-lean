@@ -1,0 +1,42 @@
+{
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_lipschitz_on_compact_images": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_measure_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_weighted_measure_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_hausdorff_image_factor_of_haar": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_haar_factor_of_hausdorff_image_left_inverse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_haar_hausdorff_pushforward_factors": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_hausdorff_measure_bounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_weighted_hausdorff_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

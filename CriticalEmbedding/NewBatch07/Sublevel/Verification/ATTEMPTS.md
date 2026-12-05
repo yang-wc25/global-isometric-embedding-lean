@@ -99,3 +99,39 @@ ChecksFourth, ChecksNext, AllChecksThird and AllChecksNext query respectively
 Lake/strict gate. The actual 111-root dependency inspection also exited zero;
 its original JSON stdout, parsed report and source hash are archived under
 `dependency-report-111`. No preceding failed check contributes to these counts.
+
+## Uniform inverse and intrinsic Hausdorff packets
+
+`attempt-fifth-initial` preserves the actual first CH4 failure. A final
+`LipschitzOnWith.comp` expression selected different inherited extended-metric
+structure records. The corrected source applies the same compact-graph
+Lipschitz inequality directly to two points in a fixed parameter slice and
+simplifies their product distances. The statement and chosen constant are
+unchanged. The dependent measure source and query were skipped in the failed
+batch; they were not reported as attempted successes.
+
+The corrected UniformInverseLipschitz, UniformInverseMeasure and ChecksFifth
+then passed strict compilation, and the three exact queries had only standard
+axioms. Their original successful receipts are retained in
+`strict-fifth-initial-success` as well as the combined successful archive.
+
+`attempt-sixth-initial` contains successful HausdorffEmbedding and
+HausdorffPushforward checks and the real CompactImmersedMeasure failure.
+Three comparisons of finite positive constants needed explicit coercion of
+NNReal addition, multiplication and powers to ENNReal. Adding the existing
+coercion identities fixed the type inference; no regularity assumption,
+measure inequality, constant or theorem conclusion was changed.
+
+The corrected compact source and all aggregate queries passed. The separate
+`run-following-2026-12-05/summary.json` records the completed fourteen-command
+explicit Lake/strict gate for all five modules and the eight new declarations.
+The 119-query source and its dependency inspector also passed, with no
+nonstandard axiom or missing local proof body.
+
+`postpublication-99ded0a` is an actual isolated verification of the previous
+release, not a relabelled prepublication run. Its 1175 files were materialized
+from frozen, fully read-back owned bytes and immutable-tree-matched baseline
+sources before the build directory existed. All five commands exited zero,
+all files remained unchanged, and its 111-query raw output equals the
+prepublication output byte for byte. These source/build facts do not claim
+that the unfinished global theorem has been assembled.

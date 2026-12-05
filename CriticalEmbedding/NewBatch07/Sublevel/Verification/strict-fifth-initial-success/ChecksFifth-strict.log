@@ -1,0 +1,56 @@
+@CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_lipschitz_on_compact_images : ∀ {P : Type u_1}
+  {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup E]
+  [inst_3 : NormedSpace ℝ E] [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace ℝ F] {Q : Set P} {K : Set E},
+  IsCompact Q →
+    IsCompact K →
+      ∀ (f : P × E → F),
+        ContinuousOn f (Q ×ˢ K) →
+          ∀ (G : P × F → E),
+            (∀ p ∈ Q, ∀ x ∈ K, ContDiffAt ℝ 1 G (p, f (p, x))) →
+              ∃ L, ∀ p ∈ Q, LipschitzOnWith L (fun y => G (p, y)) ((fun x => f (p, x)) '' K)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_lipschitz_on_compact_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_measure_bound : ∀ {P : Type u_1} {E : Type u_2}
+  {F : Type u_3} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup E]
+  [inst_3 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E] [BorelSpace E]
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_10 : MeasurableSpace F]
+  [BorelSpace F] (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure],
+  Module.finrank ℝ E = Module.finrank ℝ F →
+    ∀ {Q : Set P} {K : Set E},
+      IsCompact Q →
+        IsCompact K →
+          ∀ (f : P × E → F),
+            ContinuousOn f (Q ×ˢ K) →
+              ∀ (G : P × F → E),
+                (∀ p ∈ Q, ∀ x ∈ K, ContDiffAt ℝ 1 G (p, f (p, x))) →
+                  (∀ p ∈ Q, ∀ x ∈ K, G (p, f (p, x)) = x) →
+                    ∃ C, 0 < C ∧ ∀ p ∈ Q, MeasureTheory.Measure.map (fun x => f (p, x)) (μ.restrict K) ≤ ↑C • ν
+'CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_measure_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_weighted_measure_bound : ∀ {P : Type u_1}
+  {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup E]
+  [inst_3 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E] [BorelSpace E]
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_10 : MeasurableSpace F]
+  [BorelSpace F] (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure F) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure],
+  Module.finrank ℝ E = Module.finrank ℝ F →
+    ∀ {Q : Set P} {K : Set E},
+      IsCompact Q →
+        IsCompact K →
+          ∀ (f : P × E → F),
+            ContinuousOn f (Q ×ˢ K) →
+              ∀ (G : P × F → E),
+                (∀ p ∈ Q, ∀ x ∈ K, ContDiffAt ℝ 1 G (p, f (p, x))) →
+                  (∀ p ∈ Q, ∀ x ∈ K, G (p, f (p, x)) = x) →
+                    ∀ (ρ : P × E → NNReal),
+                      ContinuousOn ρ (Q ×ˢ K) →
+                        ∃ C,
+                          0 < C ∧
+                            ∀ p ∈ Q,
+                              MeasureTheory.Measure.map (fun x => f (p, x))
+                                  ((μ.restrict K).withDensity fun x => ↑(ρ (p, x))) ≤
+                                ↑C • ν
+'CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_weighted_measure_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

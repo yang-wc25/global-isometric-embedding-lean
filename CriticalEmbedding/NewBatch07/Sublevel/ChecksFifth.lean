@@ -1,0 +1,10 @@
+import CriticalEmbedding.NewBatch07.Sublevel.UniformInverseMeasure
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_lipschitz_on_compact_images
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_lipschitz_on_compact_images
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_measure_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_measure_bound
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_weighted_measure_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_weighted_measure_bound

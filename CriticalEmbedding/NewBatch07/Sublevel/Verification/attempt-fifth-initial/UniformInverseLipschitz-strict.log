@@ -1,0 +1,8 @@
+CriticalEmbedding/NewBatch07/Sublevel/UniformInverseLipschitz.lean:42:2: error: Type mismatch: After simplification, term
+  LipschitzOnWith.comp hLip (LipschitzWith.lipschitzOnWith (LipschitzWith.prodMk_left p)) hmaps
+ has type
+  @LipschitzOnWith F E MetricSpace.toEMetricSpace.toPseudoEMetricSpace PseudoMetricSpace.toPseudoEMetricSpace L
+    (G ∘ Prod.mk p) ((fun x => f (p, x)) '' K)
+but is expected to have type
+  @LipschitzOnWith F E MetricSpace.toEMetricSpace.toPseudoEMetricSpace MetricSpace.toEMetricSpace.toPseudoEMetricSpace L
+    (fun y => G (p, y)) ((fun x => f (p, x)) '' K)

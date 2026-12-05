@@ -1,0 +1,15 @@
+⚠ [2717/2778] Replayed CriticalEmbedding.NewBatch07.Sublevel.HausdorffEmbedding
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffEmbedding.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffEmbedding.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2718/2778] Replayed CriticalEmbedding.NewBatch07.Sublevel.HausdorffPushforward
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffPushforward.lean: imports `Mathlib.MeasureTheory.Integral.IntegrableOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2719/2778] Replayed CriticalEmbedding.NewBatch07.Sublevel.HaarLipschitz
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2720/2778] Replayed CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure
+warning: CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2778/2778] Built CriticalEmbedding.NewBatch07.Sublevel.CompactImmersedMeasure (2.1s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactImmersedMeasure.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactImmersedMeasure.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactImmersedMeasure.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2778 jobs).

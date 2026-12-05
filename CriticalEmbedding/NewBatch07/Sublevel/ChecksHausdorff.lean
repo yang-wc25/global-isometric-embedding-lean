@@ -1,0 +1,16 @@
+import CriticalEmbedding.NewBatch07.Sublevel.CompactImmersedMeasure
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_hausdorff_image_factor_of_haar
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_hausdorff_image_factor_of_haar
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_haar_factor_of_hausdorff_image_left_inverse
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_haar_factor_of_hausdorff_image_left_inverse
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_haar_hausdorff_pushforward_factors
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_haar_hausdorff_pushforward_factors
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_hausdorff_measure_bounds
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_hausdorff_measure_bounds
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_weighted_hausdorff_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_weighted_hausdorff_bound

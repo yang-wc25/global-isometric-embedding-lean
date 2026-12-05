@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/UniformInverseMeasure.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/UniformInverseMeasure.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 2.6629015090002213,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 3.905799530912191e-05,
+  "sha256": "adeaa5ac00be1fc434d0ab3dbe994cfe2b11dead2209f4abf7566fc31dc2c4af",
+  "unchanged": true,
+  "output": ""
+}

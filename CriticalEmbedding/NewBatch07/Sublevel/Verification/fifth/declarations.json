@@ -1,0 +1,17 @@
+[
+  {
+    "module": "UniformInverseLipschitz",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_lipschitz_on_compact_images"
+  },
+  {
+    "module": "UniformInverseMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_measure_bound"
+  },
+  {
+    "module": "UniformInverseMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_inverse_family_weighted_measure_bound"
+  }
+]

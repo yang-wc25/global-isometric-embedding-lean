@@ -1,0 +1,6 @@
+⚠ [2717/2718] Replayed CriticalEmbedding.NewBatch07.Sublevel.HausdorffEmbedding
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffEmbedding.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffEmbedding.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2718/2718] Built CriticalEmbedding.NewBatch07.Sublevel.HausdorffPushforward (2.1s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffPushforward.lean: imports `Mathlib.MeasureTheory.Integral.IntegrableOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2718 jobs).

@@ -1,0 +1,32 @@
+[
+  {
+    "module": "UniformInverseLipschitz",
+    "exit_code": 0
+  },
+  {
+    "module": "UniformInverseMeasure",
+    "exit_code": 0
+  },
+  {
+    "module": "ChecksFifth",
+    "exit_code": 0
+  },
+  {
+    "module": "HausdorffEmbedding",
+    "exit_code": 0
+  },
+  {
+    "module": "HausdorffPushforward",
+    "exit_code": 0
+  },
+  {
+    "module": "CompactImmersedMeasure",
+    "exit_code": 1
+  },
+  {
+    "module": "ChecksHausdorff",
+    "skipped_due_to_failed_dependency": [
+      "CompactImmersedMeasure"
+    ]
+  }
+]

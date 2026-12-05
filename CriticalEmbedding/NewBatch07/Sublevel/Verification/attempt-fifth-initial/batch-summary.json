@@ -1,0 +1,18 @@
+[
+  {
+    "module": "UniformInverseLipschitz",
+    "exit_code": 1
+  },
+  {
+    "module": "UniformInverseMeasure",
+    "skipped_due_to_failed_dependency": [
+      "UniformInverseLipschitz"
+    ]
+  },
+  {
+    "module": "ChecksFifth",
+    "skipped_due_to_failed_dependency": [
+      "UniformInverseMeasure"
+    ]
+  }
+]

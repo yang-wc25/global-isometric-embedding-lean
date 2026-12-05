@@ -1,0 +1,27 @@
+[
+  {
+    "module": "HausdorffEmbedding",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_hausdorff_image_factor_of_haar"
+  },
+  {
+    "module": "HausdorffEmbedding",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_haar_factor_of_hausdorff_image_left_inverse"
+  },
+  {
+    "module": "HausdorffPushforward",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_haar_hausdorff_pushforward_factors"
+  },
+  {
+    "module": "CompactImmersedMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_hausdorff_measure_bounds"
+  },
+  {
+    "module": "CompactImmersedMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_weighted_hausdorff_bound"
+  }
+]

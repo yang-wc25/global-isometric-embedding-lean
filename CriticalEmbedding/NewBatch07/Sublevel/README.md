@@ -23,7 +23,12 @@ The checked total is **35 mathematical modules, 106 public theorems and five
 public definitions**. `ChecksNext.lean` queries the 23 new declarations;
 `AllChecksNext.lean` queries all 111. Both strict checks passed. The new
 18-command explicit Lake and strict gate passed with every source unchanged.
-The newly planned uniform-inverse family is outside these checked counts.
+The fourth release adds the five uniform-inverse and intrinsic-Hausdorff
+modules, with eight public theorems. The checked total is now **40 mathematical
+modules, 114 public theorems and five definitions**. `AllChecksFollowing.lean`
+queries all 119, and the new packet's fourteen-command explicit Lake/strict
+gate passed. The subsequent actual ordinary-host consumers and polynomial
+specialization graph are outside these checked counts.
 
 ## Coefficient bounds and actual large fibers
 
@@ -88,12 +93,70 @@ homeomorphism. A continuous nonnegative density on the same source guard is
 then transported with the same map. Empty guards, zero density and dimension
 zero are admitted, and neither convexity nor connectedness is assumed.
 
-These are fixed-chart results. A constant for every separately chosen chart
-does not give one constant for a varying parameter family. The next graph in
-`UNIFORM_INVERSE_BLUEPRINT.md` makes the sufficient joint inverse regularity
-and the order of those quantifiers explicit. Same-dimensional intrinsic Haar
-comparison also does not identify a lower-dimensional host's sampling law
-with higher-dimensional ambient Haar measure.
+These three results concern a fixed chart. A constant for every separately
+chosen chart does not give one constant for a varying parameter family.
+The next two modules provide an actual source of a common constant.
+
+## Common inverse families and intrinsic Hausdorff measure
+
+`exists_uniform_inverse_lipschitz_on_compact_images` uses a real normed
+parameter space P, compact Q and K, and the actual continuous family
+`f : P × E → F` on `Q × K`. If the given inverse reading `G : P × F → E`
+has a joint C¹ germ at every `(p,f(p,x))` on that product, then a single
+Lipschitz constant works for `G(p,·)` on every actual `f(p,K)`. The proof
+forms the compact graph of the given family and uses local C¹ regularity
+there before choosing any individual parameter. P,E,F may be infinite
+dimensional in this function-level result.
+
+`exists_uniform_inverse_family_measure_bound` adds finite-dimensional,
+same-dimensional E,F with Haar measures and the actual guarded identities
+`G(p,f(p,x))=x`. It produces one finite positive constant **before**
+`∀ p∈Q` for the actual restricted pushforwards. The weighted variant takes
+the same continuous nonnegative density on `Q × K`, obtains a common compact
+upper bound and retains the same map and guard. Joint C¹ is an explicit
+sufficient condition here; fiberwise C¹ and joint continuity alone do not
+imply the claimed uniformity. No parameter measure or finite-dimensional
+parameter space is required.
+
+`HausdorffEmbedding` and `HausdorffPushforward` address positive codimension.
+For `d = finrank ℝ E`, Haar measure μ on E and an arbitrary Borel extended
+metric target F, they compare actual images with **d-dimensional Hausdorff
+measure on F**. If f is Lf-Lipschitz on a measurable K and its actual left
+inverse g is Lg-Lipschitz on `f '' K`, let
+
+\[
+ P=(\mu|_K)\mathbin{\mathrm{map}}f,
+ \qquad M=\mathcal H_F^d|_{f(K)}.
+\]
+
+Positive finite normalization factors a,b are fixed from the domain Haar
+measure before f,g,K,Lf,Lg, and the proved inequalities are
+
+\[
+ P\le aL_g^d M,\qquad M\le bL_f^d P.
+\]
+
+The inverse constant controls the pushforward upper bound; the forward
+constant controls the image-area upper bound. F needs neither a Haar measure
+nor finite dimension, and its Hausdorff measure need not be sigma-finite.
+The set-level bounds use arbitrary outer-measure sets. The measure statement
+uses the actual image restriction even when that image is not separately
+assumed measurable.
+
+`exists_compact_immersed_hausdorff_measure_bounds` produces both Lipschitz
+constants from C¹ germs of the given f on compact K and of the given g on
+the actual compact image. Here F is real normed but can still be infinite
+dimensional. Its weighted variant gives the one-sided bound for a continuous
+nonnegative source density. The reverse weighted bound is not asserted from
+mere positivity or an upper density bound. Dimension zero, empty guards,
+zero Lipschitz constants and zero densities are retained.
+
+The paper's sampling law is a selected smooth coordinate density pushed
+forward by its actual affine scaling and chart. Normalizing intrinsic
+Hausdorff area does not automatically give that same law. The actual density,
+stratum identities and different-label joint distribution remain explicit
+geometric inputs. `FOLLOWUP_BLUEPRINT.md` fixes the next same-chart consumer
+of B01's actual ordinary parametrization; it does not select a different chart.
 
 ## Uniform normalized-family endpoint
 
@@ -254,6 +317,9 @@ is not claimed to survive multiplication.
 | `LargeFibers`, `BivariateCoefficientSublevel` | True large fibers and two-stage coefficient/area bounds |
 | `HaarLipschitz`, `InverseChartMeasure` | Haar normalization, actual image bounds and restricted pushforward/density transfer |
 | `CompactInverseChart` | Actual inverse C¹ germs produce fixed compact-chart measure constants |
+| `UniformInverseLipschitz`, `UniformInverseMeasure` | One actual compact-family inverse constant and same-parameter measure bounds |
+| `HausdorffEmbedding`, `HausdorffPushforward` | Intrinsic-dimensional outer image and restricted pushforward comparisons |
+| `CompactImmersedMeasure` | Actual forward/inverse C¹ germs produce two-sided intrinsic-area comparisons |
 
 The fixed paper source is
 [`critical-dimension-prescribed-metric.tex`](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex),
@@ -322,6 +388,14 @@ checks and all 111 cumulative queries are retained in `strict-next-success`.
 The independent report in that final-run directory checks the exact sources,
 counts, parsed closures and actual dependency edges.
 
+The following five-module packet uses `Verification/following/modules.json`,
+`Verification/following/declarations.json` and `--check-module ChecksFollowing`.
+`run-following-2026-12-05` records all fourteen actual successful commands and
+six unchanged sources. `strict-following-success` preserves the five native
+source checks, separate three- and five-item queries, the eight-item query,
+and all 119 cumulative queries. Its failed predecessors remain separately
+archived and are not counted as successful gates.
+
 `Verification/DependencyReport.lean` inspects the actual Lean environment and
 the constants used in each declaration's type and proof. Its current checked
 JSON report has 111 public roots, 125 reachable local declarations, 174 distinct
@@ -329,6 +403,10 @@ local edges and 1603 external leaves with their defining modules. Every local
 body was available and inspected, including seven named private and seven
 generated helpers. All 98 local nodes in the earlier 88-root report remain
 identical, field by field; that historical report and its source are preserved.
+`DependencyReport119.lean` is the separate inspector for the next packet. Its
+actual report has 119 public roots and 134 reachable local declarations with
+no unavailable local proof or definition body. The older inspectors and
+their original reports are retained without rewriting their counts.
 The external leaves stop at their original declarations; the separate
 `#print axioms` queries traverse the complete kernel dependency closure.
 The report does not turn the unfinished global graph into a proved theorem.
@@ -340,11 +418,14 @@ still require the original owners' complete proof and a separate release gate.
 
 ## Remaining work
 
-The next auxiliary graph addresses a common inverse Lipschitz constant and
-one actual measure bound for all parameters in a fixed compact family. Its
-precise signatures and reuse edges were fixed before implementation in
-`UNIFORM_INVERSE_BLUEPRINT.md`. That future source is excluded from the
-111-declaration release until it has its own complete verification gate.
+The next graph directly consumes B01's actual ordinary chart and ambient
+left inverse to obtain the same-image intrinsic measure bounds on a given
+compact guard. A separate algebraic graph exposes two variables of a
+multivariate polynomial, preserves their actual outer/inner evaluation order,
+and proves invariance under the remaining coordinates when the selected
+coefficient degrees exhaust the total-degree budget. Both graphs were fixed
+before implementation in `FOLLOWUP_BLUEPRINT.md`; their draft sources are
+excluded from the 119-declaration release.
 
 The original geometric owners must still produce the actual ordinary
 analytic host, actual nonvanishing quadratic family, physical continuation,

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/UniformInverseLipschitz.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/UniformInverseLipschitz.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 2.052036487002624,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 3.791600465774536e-05,
+  "sha256": "3713dddcf75c95912bcc691e3ac1f339938853665e1c7b9d1a1e73f349f1fd04",
+  "unchanged": true,
+  "output": "CriticalEmbedding/NewBatch07/Sublevel/UniformInverseLipschitz.lean:42:2: error: Type mismatch: After simplification, term\n  LipschitzOnWith.comp hLip (LipschitzWith.lipschitzOnWith (LipschitzWith.prodMk_left p)) hmaps\n has type\n  @LipschitzOnWith F E MetricSpace.toEMetricSpace.toPseudoEMetricSpace PseudoMetricSpace.toPseudoEMetricSpace L\n    (G \u2218 Prod.mk p) ((fun x => f (p, x)) '' K)\nbut is expected to have type\n  @LipschitzOnWith F E MetricSpace.toEMetricSpace.toPseudoEMetricSpace MetricSpace.toEMetricSpace.toPseudoEMetricSpace L\n    (fun y => G (p, y)) ((fun x => f (p, x)) '' K)\n"
+}

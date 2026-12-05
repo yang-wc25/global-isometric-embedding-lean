@@ -1,0 +1,133 @@
+{
+  "commit": "99ded0ab9d605ecec736ac23e5939aa28d580608",
+  "snapshot": "/workspace/scratch/1af1dc6bf3b0/readback-99ded0a",
+  "initial_local_build_empty": true,
+  "started_utc": "2026-12-05T18:53:17.224280+00:00",
+  "records": [
+    {
+      "label": "lean-version",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 2.6070401840042905,
+      "log": "lean-version.log",
+      "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+    },
+    {
+      "label": "explicit-all-and-root",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.AllChecksNext",
+        "CriticalEmbedding"
+      ],
+      "exit_code": 0,
+      "seconds": 91.33424459600064,
+      "log": "explicit-all-and-root.log",
+      "sha256": "0dcd6cd7c8a70edadbe5c8606766c535c83d7bc7db5fde680287920f62ee1ec9"
+    },
+    {
+      "label": "default-root",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 1.8940756840020185,
+      "log": "default-root.log",
+      "sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d"
+    },
+    {
+      "label": "strict-public-entry",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.6483259919987177,
+      "log": "strict-public-entry.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "strict-AllChecksNext",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch07/Sublevel/AllChecksNext.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.4260156250020373,
+      "log": "strict-AllChecksNext.log",
+      "sha256": "484c61260499ba0d7629127e4dbcf19654e2452f327cfce2020f4567886271b2"
+    }
+  ],
+  "passed": true,
+  "expected_snapshot_files": 1175,
+  "global_theorem_proved": false,
+  "dependency_pins": [
+    {
+      "name": "globalEmbedding",
+      "expected": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "actual": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+    },
+    {
+      "name": "mathlib",
+      "expected": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "actual": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "name": "plausible",
+      "expected": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "actual": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "actual": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    {
+      "name": "importGraph",
+      "expected": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "actual": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    {
+      "name": "proofwidgets",
+      "expected": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "actual": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    {
+      "name": "aesop",
+      "expected": "4a174c490d8707121c4a9290800489f105d85e07",
+      "actual": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    {
+      "name": "Qq",
+      "expected": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "actual": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    {
+      "name": "batteries",
+      "expected": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "actual": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    {
+      "name": "Cli",
+      "expected": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "actual": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  ],
+  "unchanged_snapshot_files": 1175,
+  "public_declarations": 111,
+  "finished_utc": "2026-12-05T18:54:59.178046+00:00"
+}
