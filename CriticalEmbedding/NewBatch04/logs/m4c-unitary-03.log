@@ -1,0 +1,7 @@
+CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean:47:48: error(lean.unknownIdentifier): Unknown identifier `sphereHardySpace_complete`
+
+Note: A private declaration `sphereHardySpace_complete` (from the current module) exists but would need to be public to access here.
+CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean:58:8: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean:55:16: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean:63:8: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean:60:16: error: declaration uses `sorry`

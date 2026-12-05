@@ -1,0 +1,20 @@
+@CriticalEmbedding.NewBatch04.sphereHardyProjection : {m : ℕ} →
+  (hm : 0 < m) →
+    ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm)) →L[ℂ]
+      ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm))
+@CriticalEmbedding.NewBatch04.sphereToeplitz : {m : ℕ} →
+  (hm : 0 < m) →
+    C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ) →L[ℂ]
+      CriticalEmbedding.NewBatch04.SphereHardySpace hm →L[ℂ] CriticalEmbedding.NewBatch04.SphereHardySpace hm
+@CriticalEmbedding.NewBatch04.sphereToeplitz_apply : ∀ {m : ℕ} (hm : 0 < m)
+  (f : C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)) (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  ↑(((CriticalEmbedding.NewBatch04.sphereToeplitz hm) f) v) =
+    (CriticalEmbedding.NewBatch04.sphereHardyProjection hm)
+      (((CriticalEmbedding.NewBatch04.sphereSymbolMultiplier hm) f) ↑v)
+@CriticalEmbedding.NewBatch04.sphereToeplitz_norm_le : ∀ {m : ℕ} (hm : 0 < m)
+  (f : C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)),
+  ‖(CriticalEmbedding.NewBatch04.sphereToeplitz hm) f‖ ≤ ‖f‖
+'CriticalEmbedding.NewBatch04.sphereHardyProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereToeplitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereToeplitz_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereToeplitz_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]

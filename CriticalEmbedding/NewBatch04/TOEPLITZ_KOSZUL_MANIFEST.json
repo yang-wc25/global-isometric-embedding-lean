@@ -1,0 +1,102 @@
+{
+  "preceding_commit": "c84f8c4112ddd864677eb3af7bdbe5b2c76f29e3",
+  "production_modules": 8,
+  "public_declarations": 30,
+  "prior_public_declarations": 239,
+  "cumulative_public_declarations_after_this_packet": 269,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch04/PolynomialSphereEvaluation.lean",
+      "sha256": "ae57343aefe3e990d1c7473446526a355aa7e3d7d5e5a389d9067d426dfbd429",
+      "public_declarations": 7,
+      "strict_receipt": "logs/m4a-evaluation-02.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/PolynomialSphereGram.lean",
+      "sha256": "9320a185ce2e6871f2bfbaa41c6cd4a0727d69fe4ffba3a371583eab6fde9a2e",
+      "public_declarations": 3,
+      "strict_receipt": "logs/m4b-gram-02.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean",
+      "sha256": "16b068f7fd540104b3ba839133f7d742cc0410f05d001bf477ce2252f71b93ee",
+      "public_declarations": 7,
+      "strict_receipt": "logs/m4c-unitary-04.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereMultipliers.lean",
+      "sha256": "22c82acf41374e8b1a90eb0b7ee0e419a7914ab4404a3754e98726f1d1b45e78",
+      "public_declarations": 3,
+      "strict_receipt": "logs/m5a-multipliers-02.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereToeplitz.lean",
+      "sha256": "4ddf0f304736056499d2fcef87bd1fa984d8e0e7d9b95a457aa035bad4742270",
+      "public_declarations": 4,
+      "strict_receipt": "logs/m5b-toeplitz-02.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereCoordinateShift.lean",
+      "sha256": "d7d4caec568d7f4feb5a207a219856dc9df07b29ddf51b274bfefc33b8fe33ef",
+      "public_declarations": 3,
+      "strict_receipt": "logs/m5c-shift-01.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/KoszulSquare.lean",
+      "sha256": "c91a1a3473238698356552d5871587b19f9f3ffea0d51b320faaa9c61ff25cf3",
+      "public_declarations": 2,
+      "strict_receipt": "logs/k6a-square02.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/KoszulCompact.lean",
+      "sha256": "f1fb36ea22ff7041853e7ad243a463e08e5e392f4a3bd8bb119477d4760bb86b",
+      "public_declarations": 1,
+      "strict_receipt": "logs/k6b-compact-05.json"
+    }
+  ],
+  "public_target_file": "TOEPLITZ_KOSZUL_AXIOM_TARGETS.json",
+  "source_native_audits": [
+    {
+      "count": 17,
+      "targets": "POLYNOMIAL_SPHERE_AXIOM_TARGETS.json",
+      "receipt": "logs/m4-axioms-04.json"
+    },
+    {
+      "count": 10,
+      "targets": "SPHERE_TOEPLITZ_AXIOM_TARGETS.json",
+      "receipt": "logs/m5-axioms-01.json"
+    },
+    {
+      "count": 2,
+      "targets": "KOSZUL_SQUARE_AXIOM_TARGETS.json",
+      "receipt": "logs/k6a-axioms02.json"
+    },
+    {
+      "count": 1,
+      "targets": "KOSZUL_COMPACT_AXIOM_TARGETS.json",
+      "receipt": "logs/k6b-axioms-05.json"
+    }
+  ],
+  "upstream_tensor_compact_commit": "221eb7596850b2416b6cf672b6581335b1846b23",
+  "upstream_source_readback": "CP16_CP17_REUSE.json",
+  "postpublication_previous_packet": "READBACK_SPHERE_KOSZUL.json",
+  "combined_validation_status": "passed",
+  "main_theorem_proved": false,
+  "local_elaboration_option": {
+    "source": "KoszulCompact.lean",
+    "scope": "the single public theorem",
+    "maxRecDepth": 2048,
+    "evidence": "logs/k6b-elaboration-evidence.json"
+  },
+  "excluded_implementations": [
+    "HomotopyWeights",
+    "HardyDerivative",
+    "completed homotopy and vacuum kernel",
+    "continuous Toeplitz compact semicommutators",
+    "parity Fredholm index and real pencil"
+  ],
+  "combined_build_receipt": "logs/toeplitz-koszul-build01.json",
+  "combined_axioms_receipt": "logs/toeplitz-koszul-axioms01.json",
+  "combined_exact_targets": 30,
+  "only_standard_axioms": true
+}

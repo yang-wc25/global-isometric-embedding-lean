@@ -1,0 +1,23 @@
+CriticalEmbedding/NewBatch04/PolynomialSphereEvaluation.lean:37:38: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.algebraMap_apply`
+CriticalEmbedding/NewBatch04/PolynomialSphereEvaluation.lean:33:60: error: unsolved goals
+m : ℕ
+α : Fin m →₀ ℕ
+c : ℂ
+u : ComplexUnitSphere m
+⊢ ((algebraMap ℂ C(ComplexUnitSphere m, ℂ)) c) u * ∏ i, (↑u).ofLp i ^ α i = c * ∏ x, (↑u).ofLp x ^ α x
+CriticalEmbedding/NewBatch04/PolynomialSphereEvaluation.lean:37:70: error: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousMap.mul_apply, ContinuousMap.algebraMap_apply, mul_one, ContinuousMap.prod_apply,
+    ContinuousMap.pow_apply, sphereCoordinate_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/PolynomialSphereEvaluation.lean:37:83: error: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousMap.mul_apply, ContinuousMap.algebraMap_apply, smul_eq_mul, ContinuousMap.prod_apply,
+    ContinuousMap.pow_apply, sphereCoordinate_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

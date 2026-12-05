@@ -1,0 +1,25 @@
+CriticalEmbedding/NewBatch04/SphereToeplitz.lean:34:18: error: Application type mismatch: The argument
+  ContinuousLinearMap.compL ℂ H ↥A ↥A
+has type
+  (↥A →L[ℂ] ↥A) →L[ℂ]
+    @ContinuousLinearMap ℂ ℂ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℂ) (H →L[ℂ] ↥A)
+      ContinuousLinearMap.topologicalSpace ContinuousLinearMap.addCommMonoid (H →L[ℂ] ↥A)
+      ContinuousLinearMap.topologicalSpace ContinuousLinearMap.addCommMonoid ContinuousLinearMap.module
+      ContinuousLinearMap.module
+but is expected to have type
+  ?m.95 →SL[?m.102]
+    @ContinuousLinearMap ?m.93 ?m.94 Field.toSemifield.toSemiring Field.toSemifield.toSemiring ?m.101
+      (↥(sphereHardySubmodule hm) →L[ℂ] ↥(Lp ℂ 2 (complexSphereProbability hm))) ContinuousLinearMap.topologicalSpace
+      ContinuousLinearMap.addCommGroup.toAddCommMonoid ?m.97 ?m.112 AddCommGroup.toAddCommMonoid ?m.107 ?m.111
+in the application
+  (ContinuousLinearMap.compL ℂ H ↥A ↥A).flip
+CriticalEmbedding/NewBatch04/SphereToeplitz.lean:38:0: error: Not a definitional equality: the left-hand side
+  ↑(((sphereToeplitz hm) f) v)
+is not definitionally equal to the right-hand side
+  (sphereHardyProjection hm) (((sphereSymbolMultiplier hm) f) ↑v)
+CriticalEmbedding/NewBatch04/SphereToeplitz.lean:41:70: error: Type mismatch
+  rfl
+has type
+  ?m.27 = ?m.27
+but is expected to have type
+  ↑(((sphereToeplitz hm) f) v) = (sphereHardyProjection hm) (((sphereSymbolMultiplier hm) f) ↑v)

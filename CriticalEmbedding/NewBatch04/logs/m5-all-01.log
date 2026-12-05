@@ -1,0 +1,5 @@
+✔ [3148/3151] Built CriticalEmbedding.NewBatch04.SphereMultipliers (2.9s)
+✔ [3149/3151] Built CriticalEmbedding.NewBatch04.SphereToeplitz (4.4s)
+✔ [3150/3151] Built CriticalEmbedding.NewBatch04.SphereCoordinateShift (2.8s)
+✔ [3151/3151] Built CriticalEmbedding.NewBatch04.SphereToeplitzAll (1.4s)
+Build completed successfully (3151 jobs).

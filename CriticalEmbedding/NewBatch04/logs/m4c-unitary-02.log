@@ -1,0 +1,16 @@
+CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean:47:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompleteSpace (SphereHardySpace hm)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean:56:94: error: unsolved goals
+m : ℕ
+hm : 0 < m
+p : KoszulPolynomial m
+⊢ (sorry ()) ((sphereHardyPolynomialMap hm) p) = (polynomialHardy m) p
+CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean:57:8: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean:61:101: error: unsolved goals
+m : ℕ
+hm : 0 < m
+p : KoszulPolynomial m
+⊢ (sorry ()).symm ((polynomialHardy m) p) = (sphereHardyPolynomialMap hm) p
+CriticalEmbedding/NewBatch04/SphereHardyUnitary.lean:62:8: error: declaration uses `sorry`

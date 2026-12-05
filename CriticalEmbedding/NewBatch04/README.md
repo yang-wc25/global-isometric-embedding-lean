@@ -72,16 +72,16 @@ of Theorem 1. `verify.py` is a logged, serial wrapper with a shared voluntary
 compile lock. It records source hashes, exact commands, exit codes and raw
 output; interrupted or failed attempts are not counted as successful checks.
 
-## First open connections
+## Current open connections
 
-The coefficient Hilbert model still needs an actual unitary identification
-with the closure of holomorphic polynomials in sphere L². The current core
-does not yet construct general continuous-symbol Toeplitz compression or its
-uniform norm estimate. The H5 follow-on uses original window 6's published
-compact-commutator calculus for actual finite scalar and matrix polynomials.
-The K1/K2 plan describes actual polynomial exterior-algebra calculations;
-it keeps their Hilbert transport, adjoints and harmonic-kernel conclusion
-separate. See `KOSZUL_PLAN.md` and the independent `Audit.md`.
+The later packets below prove the actual unitary from the sphere polynomial
+closure, continuous-symbol Toeplitz compression and its norm bound, and the
+bounded Hilbert Koszul differential and compact Dirac square. The remaining
+Toeplitz bridge identifies general mixed symbols and passes their compact
+errors to arbitrary continuous symbols. The actual completed harmonic kernel
+still needs its own proof. H5 already consumes original window 6's published
+compact-commutator calculus for finite scalar and matrix polynomials.
+See `TOEPLITZ_KOSZUL_STATUS.md` and the separate K7 plans.
 
 Fredholm index theory, the bundle obstruction, the real-pencil theorem, and
 the global geometric assembly retain their explicit open dependencies.
@@ -114,8 +114,8 @@ primitives in their actual homogeneous span; strong Hardy degree exhaustion;
 and actual complex/product Gaussian monomial moments. Its entry is
 `CriticalEmbedding.NewBatch04.BridgeAll`. Exact scope, independent audit and
 command evidence are in `BRIDGE_STATUS.md`, `BRIDGE_INDEPENDENT_AUDIT.md` and
-`BRIDGE_MANIFEST.json`. Sphere L² completion and the harmonic-kernel proof
-remain further dependencies.
+`BRIDGE_MANIFEST.json`. M4 below supplies its sphere L² completion;
+the harmonic-kernel proof remains a further dependency.
 
 The second packet is published at
 `503412ca3a8185d22246ae2d2cffee9ab0a7abe5`; all 77 changed files were read back
@@ -145,3 +145,31 @@ their own preimplementation plans, `POLYNOMIAL_SPHERE_PLAN.md` and
 `KOSZUL_SQUARE_PLAN.md`, and are excluded from the 48-declaration packet.
 The harmonic-kernel and equivariant index bridges, real-pencil theorem,
 and global geometric construction remain open.
+
+## Actual Hardy completion, Toeplitz operators, and compact square
+
+The fifth eight-source packet has 30 verified public declarations: M4's
+17 actual evaluation/Gram/unitary declarations, M5's 10 multiplier and
+orthogonal-compression declarations, K6a's two exact square identities,
+and K6b's actual compact square error. Its joint target
+`CriticalEmbedding.NewBatch04.ToeplitzKoszulAll` and the existing root entry
+completed 3244 jobs with exit 0. A fresh strict native query returned
+precisely all 30 names with standard axioms only. This raises the cumulative
+verified declaration count to 269; it does not close Theorem 1.
+
+The sphere Hardy space is the same polynomial-image closure in the actual
+probability L² space. Its constructed complex linear isometry equivalence
+intertwines compressed coordinate multiplication with the original normalized
+coefficient shifts. Every continuous-symbol compression has norm at most
+the symbol's sup norm. The same Dirac operator has genuinely compact
+`D²-I`, proved with the negative `j,i` commutator error and B03's immutable
+CP16 tensor producer. `TOEPLITZ_KOSZUL_MANIFEST.json`,
+`TOEPLITZ_KOSZUL_STATUS.md` and the independent audit give the full scope.
+
+The fourth packet is published at
+`c84f8c4112ddd864677eb3af7bdbe5b2c76f29e3`. Its isolated post-publication
+build and all 239 cumulative native queries passed; all 1316 fixed file
+hashes match. `READBACK_SPHERE_KOSZUL.json` preserves the original failed
+audit-wrapper attempt as well as its successful corrected query. New K7
+production files are excluded from the fifth packet; their precise plans
+and continuing ownership are in `DEPENDENCIES.md`.

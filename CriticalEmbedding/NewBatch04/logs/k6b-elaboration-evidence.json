@@ -1,0 +1,36 @@
+{
+  "declaration": "CriticalEmbedding.NewBatch04.isCompactOperator_hilbertKoszulDirac_square_sub_id",
+  "source_sha256": "f1fb36ea22ff7041853e7ad243a463e08e5e392f4a3bd8bb119477d4760bb86b",
+  "declaration_scoped_options": {
+    "maxRecDepth": 2048
+  },
+  "strict_arguments": [
+    "-j",
+    "1",
+    "-DwarningAsError=true"
+  ],
+  "scope": "Elaboration of the single theorem consuming isCompactOperator_mapL_euclidean at the Hardy and exterior spaces.",
+  "previous_attempts": [
+    "k6b-build01",
+    "k6b-compact-02",
+    "k6b-compact-03",
+    "k6b-compact-04"
+  ],
+  "verification": {
+    "k6b-compact-05": {
+      "receipt_sha256": "23d51f583910d677dca9aacfa0e9c70a7efda49e0763c09bf9a6280782ad33b8",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0
+    },
+    "k6b-build-05": {
+      "receipt_sha256": "34a50121568154044cdf495399a6a9cf98ae721affac2b0c160a9ef460aa0272",
+      "raw_sha256": "9f93ea2f862778c7c235e280462772fc7e05c7c87aaf61c3d9e573d1a7ac7f6e",
+      "exit_code": 0
+    },
+    "k6b-axioms-05": {
+      "receipt_sha256": "906cdb15f872444e59837ec7bff0cf109d131b1f247cd695442ffd236e3483bd",
+      "raw_sha256": "8e4298eb5c1112e990df6f3c55ee7f17ac7147c42e6b5f6c63aa8e44bdb09880",
+      "exit_code": 0
+    }
+  }
+}

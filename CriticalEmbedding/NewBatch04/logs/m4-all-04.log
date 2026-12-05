@@ -1,0 +1,5 @@
+✔ [2938/3075] Built CriticalEmbedding.NewBatch04.PolynomialSphereEvaluation (1.9s)
+✔ [3145/3147] Built CriticalEmbedding.NewBatch04.PolynomialSphereGram (1.9s)
+✔ [3146/3147] Built CriticalEmbedding.NewBatch04.SphereHardyUnitary (2.4s)
+✔ [3147/3147] Built CriticalEmbedding.NewBatch04.PolynomialSphereAll (1.4s)
+Build completed successfully (3147 jobs).

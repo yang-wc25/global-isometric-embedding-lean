@@ -1,0 +1,19 @@
+[
+  "CriticalEmbedding.NewBatch04.sphereCoordinate",
+  "CriticalEmbedding.NewBatch04.sphereCoordinate_apply",
+  "CriticalEmbedding.NewBatch04.spherePolynomialContinuous",
+  "CriticalEmbedding.NewBatch04.spherePolynomialContinuous_monomial",
+  "CriticalEmbedding.NewBatch04.spherePolynomialLp",
+  "CriticalEmbedding.NewBatch04.spherePolynomialLp_apply",
+  "CriticalEmbedding.NewBatch04.spherePolynomialLp_coeFn",
+  "CriticalEmbedding.NewBatch04.spherePolynomialLp_inner",
+  "CriticalEmbedding.NewBatch04.spherePolynomialLp_norm",
+  "CriticalEmbedding.NewBatch04.spherePolynomialLp_injective",
+  "CriticalEmbedding.NewBatch04.sphereHardySubmodule",
+  "CriticalEmbedding.NewBatch04.SphereHardySpace",
+  "CriticalEmbedding.NewBatch04.sphereHardyPolynomialMap",
+  "CriticalEmbedding.NewBatch04.sphereHardyPolynomialMap_denseRange",
+  "CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary",
+  "CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary_polynomial",
+  "CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary_symm_polynomial"
+]

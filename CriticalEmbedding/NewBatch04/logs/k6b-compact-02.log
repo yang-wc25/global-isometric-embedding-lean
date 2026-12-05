@@ -1,0 +1,9 @@
+CriticalEmbedding/NewBatch04/KoszulCompact.lean:28:9: error: Application type mismatch: The argument
+  K
+has type
+  @Submodule ℂ (HardyKoszulSpace m →L[ℂ] HardyKoszulSpace m) Complex.instSemiring ContinuousLinearMap.addCommMonoid
+    ContinuousLinearMap.module
+but is expected to have type
+  @Submodule ?m.78 ?m.79 Ring.toSemiring AddCommGroup.toAddCommMonoid ?m.82
+in the application
+  @Submodule.neg_mem ?m.78 ?m.79 ?m.80 ?m.81 ?m.82 K

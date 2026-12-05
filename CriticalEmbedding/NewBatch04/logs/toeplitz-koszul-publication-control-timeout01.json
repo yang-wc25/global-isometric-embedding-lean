@@ -1,0 +1,16 @@
+{
+  "label": "toeplitz-koszul-publication-control-timeout01",
+  "selected_parent_sha": "fc1d8b4a771cf46c84bb29d8101ff95bddcf4d67",
+  "build_label": "toeplitz-koszul-publish01-r1",
+  "build_exit_code": 0,
+  "foreground_process_exit_code": 124,
+  "foreground_state": {
+    "phase": "decision_timeout",
+    "label": "toeplitz-koszul-publish01-r1",
+    "parent_sha": "fc1d8b4a771cf46c84bb29d8101ff95bddcf4d67",
+    "end_utc": "2026-12-05T20:19:52.505829+00:00"
+  },
+  "reason": "The large candidate JSON read was truncated and could not be parsed before the bounded decision interval expired. No GitHub tree, commit or ref mutation had been attempted.",
+  "recovery": "Load the five additional candidate entries separately, preserve the 111-entry independently reviewed base, revalidate all current source hashes against the actual successful build and fixed published/candidate bytes, and require the same freshly read main for compare-and-swap.",
+  "standard_build_and_native_results_unchanged": true
+}

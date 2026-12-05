@@ -66,11 +66,12 @@ The old export endpoint assumes extra geometry and is not used to prove the new
 global target. Mathlib is reused at exact declarations, not via an asserted
 axiom or unchecked typeclass.
 
-The coefficient Hilbert model still needs an independently justified unitary
-identification with the closure of sphere holomorphic polynomials. This batch's
-operator lemma does not itself prove that identification, Toeplitz multiplication
-modulo compact operators, equivariant Fredholm index theory, the Koszul index,
-projective K-theory divisibility, the real-pencil theorem, or Theorem 1.
+The coefficient-to-sphere unitary prerequisite is proved in the separate M4
+packet below, using the same actual monomial normalization and probability
+measure. The original operator lemma alone did not prove that bridge.
+General continuous-symbol compact errors, equivariant Fredholm index,
+the Koszul harmonic kernel, projective K-theory divisibility, the
+real-pencil theorem and Theorem 1 retain their own proof obligations.
 
 ## Verification policy
 
@@ -148,3 +149,82 @@ published result for its actual operator and total-degree harmonic analysis;
 it does not duplicate those generic leaves. CP16 tensor compactness and
 CP17–19 exterior degree/parity remain B03's unique modules. Original window
 6 retains the final parity/Fredholm/index and real-pencil assembly.
+
+## K7 bottom leaves, frozen before implementation
+
+The latest fresh intake for these two leaves is main
+`c3d6c9fa51784459d99e52f9c9dc6fd025bea538`: all 1028 foreign source/control
+entries match published Git blobs, the 324 published B04 paths are unchanged,
+and the complete 347 Issue comments were inspected through `7444394110`.
+There is no AGENTS.md or claims directory in that fixed tree. The original
+three direct agents continue; no additional agent or scheduled process is used.
+
+| Leaf | Public declarations and actual output | Dependencies and producer |
+|---|---|---|
+| K7a `HomotopyWeights.lean` | Eight names: the real totalized weight `(k+m-1)/(k+q)`, its nonnegative/upper bounds for positive m, vacuum zero, and the actual Hardy weighted diagonal with its apply/single/norm formulas | Existing H1 `weightedDiagonal`; original reuse agent; full interfaces in HOMOTOPY_WEIGHTS_PLAN.md |
+| K7b `HardyDerivative.lean` | One name: the actual partial derivative of every polynomial monomial is `(k+(m-1))` times the true Hardy adjoint on its normalized coefficient image | N1/N2 normalization and H1 adjoint single formulas; original proof agent; full interface in HARDY_DERIVATIVE_PLAN.md |
+
+The degree `k` is the input Hardy exponent degree. The weight bounds permit
+every natural exterior-degree index q. Positive m is required for those
+bounds and the diagonal operator; the scalar definition and its vacuum-zero
+formula include m=0. A coordinate j itself excludes m=0 in K7b. Neither
+leaf asserts that unnormalized differentiation is bounded. The actual
+tensor homotopy, its identity on the completed space, its vacuum projection
+and harmonic-kernel result require separate downstream proofs.
+
+B03's newly registered CP21 is the unique producer of the generic actual
+Hölder L-infinity/L2 multiplier adjoint. B04's later sphere Toeplitz work
+will consume it; these two K7 leaves do not reproduce that producer.
+
+K7c is the separately frozen HILBERT_VACUUM_PLAN.md: six declarations in
+`HilbertVacuum.lean`, owned by the root. They define the same constant single
+tensored with the actual exterior unit, prove norm one, and prove that the
+actual differential, its true adjoint and their Dirac sum kill that vector.
+The sixth declaration, added before production code, gives its exact empty-blade
+tensor coordinate formula for reuse by K7e. All six include m=0.
+The initial fresh main was c3d6c9fa51784459d99e52f9c9dc6fd025bea538;
+Issue comments were rechecked through 7444457374 (350 total). This is the
+vacuum inclusion only; the reverse harmonic-kernel inclusion is still open.
+
+## Direct test-vector route to the harmonic kernel
+
+The independent mathematical review identified an alternative that avoids
+proving commutation of total-degree projections. K7a/b continue independently.
+The following next two leaves were fixed in full plans before source code.
+Fresh main 65098f81cc11a8cfa7ca03aca12137fb846bb605 has 1040 verified foreign
+source/control entries and the same 324 published B04 paths. All 353 Issue
+comments were read through 7444485147. No original or new-window producer
+was found for these concrete Hardy statements.
+
+| Leaf | Exact output and dependency chain | Owner |
+|---|---|---|
+| K7d `KoszulEnergy.lean`, one declaration | For every coefficient single and actual q-form, `(k+m) D² y = (k+q) y + δδ* y`; K6a exact square + H4 scaled commutator + K1 actual number/CAR + K5 true adjoint | Original proof agent; KOSZUL_ENERGY_PLAN.md |
+| K7e `KernelCoordinates.lean`, two declarations | Actual first-slot inner product is the CP15 coefficient, and vanishing of all positive-total-degree test coefficients reconstructs the scalar multiple of the same vacuum; CP15 + K7c exact coordinate formula | Original reuse agent; KERNEL_COORDINATE_PLAN.md |
+
+K7d uses complex scalar casts and retains its actual exterior-power membership
+premise; q is not bounded artificially. Its positive δδ* term and the j,i
+commutator order are fixed. K7e is valid for all m, including zero; its
+vanishing-coefficient premise is explicit and must be produced by the later
+Dirac-kernel theorem. That later theorem pairs K7d with a harmonic vector and
+uses B03 CP20; it is not yet claimed as proved by the coordinate lemma.
+The existing B03 CP22 actual Hilbert/algebraic grading projection bridge is
+not duplicated. Original window 6 retains the final Fredholm/index use.
+
+## Fifth packet: exact completion and compact-error boundary
+
+The fifth packet imports M4a/b/c, M5a/b/c and K6a/b, exactly eight sources
+and 30 public declarations. M5 and K6b were registered at 7443830079:
+SPHERE_TOEPLITZ_PLAN.md fixes the actual Holder multiplier, orthogonal
+compression, norm bound and coordinate intertwining; KOSZUL_COMPACT_PLAN.md
+fixes genuine compactness of the same Dirac square error. The immutable
+CP16/17 sources at 221eb7596850b2416b6cf672b6581335b1846b23 were read in full
+with exact local/remote bytes and Git blobs, recorded in CP16_CP17_REUSE.json.
+M4 + M5 sends the same sphere coordinate to the original Hardy shift;
+K6a + H4 + CP16 proves compactness without any compactness premise.
+TOEPLITZ_KOSZUL_MANIFEST.json records all actual strict/native/combined gates.
+
+K7a/b are registered at 7444410132, K7c initially at 7444471375 and its
+six-name refinement with K7d/e at 7444515495. All plans preceded production.
+Their implementations and later kernel result are excluded from the fifth
+30-declaration packet. The five plans included here are design and ownership
+records, not additional mathematical completion claims.

@@ -1,0 +1,5 @@
+module
+
+public import CriticalEmbedding.NewBatch04.KoszulCompact
+
+#print axioms CriticalEmbedding.NewBatch04.isCompactOperator_hilbertKoszulDirac_square_sub_id

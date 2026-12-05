@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-05T19:56:13.833277+00:00",
+  "commit": "c84f8c4112ddd864677eb3af7bdbe5b2c76f29e3",
+  "removed_only": "/workspace/scratch/8c259e0f2d13/readback_sphere_c84f8c4/.lake/build",
+  "bytes_of_rebuildable_files": 72207874,
+  "immutable_source_files_preserved": 1316,
+  "all_source_hashes_and_logs_preserved": true,
+  "build_exit_code": 0,
+  "native_query_exit_code": 0,
+  "native_targets": 239,
+  "independent_audit": "POST_SPHERE_KOSZUL_INDEPENDENT_AUDIT.md",
+  "available_bytes_before": 679444480,
+  "available_bytes_after": 753565696
+}

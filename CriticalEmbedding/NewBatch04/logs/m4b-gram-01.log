@@ -1,0 +1,38 @@
+CriticalEmbedding/NewBatch04/PolynomialSphereGram.lean:29:4: error: Type mismatch: After simplification, term
+  sphereMonomial_gram hm ((hardyExponentEquiv m) α) ((hardyExponentEquiv m) β)
+ has type
+  @Eq ℂ
+    (∫ (u : ComplexUnitSphere m),
+      complexMonomial ((hardyExponentEquiv m) β) ↑u *
+        star (complexMonomial ((hardyExponentEquiv m) α) ↑u) ∂complexSphereProbability hm)
+    (if (hardyExponentEquiv m) α = (hardyExponentEquiv m) β then ↑(hardyMonomialNorm ((hardyExponentEquiv m) α) ^ 2)
+    else 0)
+but is expected to have type
+  @Eq ℂ
+    (∫ (x : ComplexUnitSphere m),
+      complexMonomial ((hardyExponentEquiv m) β) ↑x *
+        (starRingEnd ℂ) (complexMonomial ((hardyExponentEquiv m) α) ↑x) ∂complexSphereProbability hm)
+    (if (hardyExponentEquiv m) α = (hardyExponentEquiv m) β then ↑(hardyMonomialNorm ((hardyExponentEquiv m) α) ^ 2)
+    else 0)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.mulAux ↦ 23
+CriticalEmbedding/NewBatch04/PolynomialSphereGram.lean:33:2: error: unsolved goals
+case pos
+m : ℕ
+hm : 0 < m
+α : Fin m →₀ ℕ
+hl :
+  inner ℂ ((spherePolynomialLp hm) ((MvPolynomial.monomial α) 1))
+      ((spherePolynomialLp hm) ((MvPolynomial.monomial α) 1)) =
+    if (hardyExponentEquiv m) α = (hardyExponentEquiv m) α then ↑(hardyMonomialNorm ((hardyExponentEquiv m) α) ^ 2)
+    else 0
+⊢ ↑(hardyMonomialNorm ((hardyExponentEquiv m) α)) * ↑(hardyMonomialNorm ((hardyExponentEquiv m) α)) =
+    ↑|hardyMonomialNorm ((hardyExponentEquiv m) α)| * ↑|hardyMonomialNorm ((hardyExponentEquiv m) α)|
+CriticalEmbedding/NewBatch04/PolynomialSphereGram.lean:34:10: error: This simp argument is unused:
+  RCLike.inner_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

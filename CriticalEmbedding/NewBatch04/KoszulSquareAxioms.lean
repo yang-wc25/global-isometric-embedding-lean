@@ -1,0 +1,6 @@
+module
+
+public import CriticalEmbedding.NewBatch04.KoszulSquare
+
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square_sub_id

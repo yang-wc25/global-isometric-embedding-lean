@@ -1,0 +1,14 @@
+module
+
+public import CriticalEmbedding.NewBatch04.SphereToeplitzAll
+
+#print axioms CriticalEmbedding.NewBatch04.sphereSymbolMultiplier
+#print axioms CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_coeFn
+#print axioms CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_norm_le
+#print axioms CriticalEmbedding.NewBatch04.sphereHardyProjection
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz_apply
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz_norm_le
+#print axioms CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_coordinate_polynomial
+#print axioms CriticalEmbedding.NewBatch04.sphereCoordinateMultiplier_mem
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz_coordinate_intertwines

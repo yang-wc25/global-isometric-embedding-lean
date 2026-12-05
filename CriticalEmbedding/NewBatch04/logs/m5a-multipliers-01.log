@@ -1,0 +1,13 @@
+CriticalEmbedding/NewBatch04/SphereMultipliers.lean:32:2: error: Type mismatch: After simplification, term
+  hu
+ has type
+  @Eq ℂ
+    (↑↑(ContinuousLinearMap.holder 2 (ContinuousLinearMap.mul ℂ ℂ)
+            ((ContinuousMap.toLp ∞ (complexSphereProbability hm) ℂ) f) v)
+      u)
+    (f u * ↑↑v u)
+but is expected to have type
+  @Eq ℂ (↑↑(((sphereSymbolMultiplier hm) f) v) u) (f u * ↑↑v u)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.mulAux ↦ 6

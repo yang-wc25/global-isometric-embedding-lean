@@ -1,0 +1,21 @@
+module
+
+public import CriticalEmbedding.NewBatch04.PolynomialSphereAll
+
+#print axioms CriticalEmbedding.NewBatch04.sphereCoordinate
+#print axioms CriticalEmbedding.NewBatch04.sphereCoordinate_apply
+#print axioms CriticalEmbedding.NewBatch04.spherePolynomialContinuous
+#print axioms CriticalEmbedding.NewBatch04.spherePolynomialContinuous_monomial
+#print axioms CriticalEmbedding.NewBatch04.spherePolynomialLp
+#print axioms CriticalEmbedding.NewBatch04.spherePolynomialLp_apply
+#print axioms CriticalEmbedding.NewBatch04.spherePolynomialLp_coeFn
+#print axioms CriticalEmbedding.NewBatch04.spherePolynomialLp_inner
+#print axioms CriticalEmbedding.NewBatch04.spherePolynomialLp_norm
+#print axioms CriticalEmbedding.NewBatch04.spherePolynomialLp_injective
+#print axioms CriticalEmbedding.NewBatch04.sphereHardySubmodule
+#print axioms CriticalEmbedding.NewBatch04.SphereHardySpace
+#print axioms CriticalEmbedding.NewBatch04.sphereHardyPolynomialMap
+#print axioms CriticalEmbedding.NewBatch04.sphereHardyPolynomialMap_denseRange
+#print axioms CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary
+#print axioms CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary_polynomial
+#print axioms CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary_symm_polynomial

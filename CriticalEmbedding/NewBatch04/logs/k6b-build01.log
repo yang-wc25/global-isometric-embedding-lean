@@ -1,0 +1,27 @@
+✔ [2884/2886] Built CriticalEmbedding.CompactParametrix.TensorCompact (3.2s)
+✔ [2885/2886] Built CriticalEmbedding.NewBatch04.KoszulSquare (6.2s)
+✖ [2886/2886] Building CriticalEmbedding.NewBatch04.KoszulCompact (2.7s)
+trace: .> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/8c259e0f2d13/repo/CriticalEmbedding/NewBatch04/KoszulCompact.lean -o /workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch04/KoszulCompact.olean -i /workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch04/KoszulCompact.ilean -c /workspace/scratch/8c259e0f2d13/repo/.lake/build/ir/CriticalEmbedding/NewBatch04/KoszulCompact.c --setup /workspace/scratch/8c259e0f2d13/repo/.lake/build/ir/CriticalEmbedding/NewBatch04/KoszulCompact.setup.json --json
+error: CriticalEmbedding/NewBatch04/KoszulCompact.lean:26:2: Tactic `apply` failed: could not unify the conclusion of `@Submodule.neg_mem`
+  -?x ∈ ?p
+with the goal
+  -∑ i,
+        ∑ j,
+          TensorProduct.mapL (hardyCommutator j i)
+            (exteriorHilbertOperator (exteriorContract i) ∘SL exteriorHilbertOperator (exteriorCreate j)) ∈
+    compactOperator (RingHom.id ℂ) (HardyKoszulSpace m) (HardyKoszulSpace m)
+
+Note: The full type of `@Submodule.neg_mem` is
+  ∀ {R : Type ?u.29} {M : Type ?u.28} [inst : Ring R] [inst_1 : AddCommGroup M] {module_M : Module R M}
+    (p : Submodule R M) {x : M}, x ∈ p → -x ∈ p
+
+m : ℕ
+hm : 0 < m
+⊢ -∑ i,
+        ∑ j,
+          TensorProduct.mapL (hardyCommutator j i)
+            (exteriorHilbertOperator (exteriorContract i) ∘SL exteriorHilbertOperator (exteriorCreate j)) ∈
+    compactOperator (RingHom.id ℂ) (HardyKoszulSpace m) (HardyKoszulSpace m)
+Some required targets logged failures:
+- CriticalEmbedding.NewBatch04.KoszulCompact
+error: build failed

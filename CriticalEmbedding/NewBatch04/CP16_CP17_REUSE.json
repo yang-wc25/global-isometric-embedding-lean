@@ -1,0 +1,98 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "221eb7596850b2416b6cf672b6581335b1846b23",
+  "checked_utc": "2026-12-05T19:14:18.618054+00:00",
+  "verification": "Independent full-file base64 fetch at fixed commit. All decoded remote bytes equal local source. SHA-1 over the Git blob length header and bytes matches the remote blob ID. Each local SHA-256 was independently recomputed. Source review only.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "git_blob": "06042ad14a97db47f1f176f7895c84b46881668d",
+      "sha256": "d6f0c2caeb87cb9c9d7816effd983984b08c50e1b336a55471923f5082c36ccd",
+      "bytes": 4916,
+      "full_remote_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean",
+      "git_blob": "38dcdcf579dba6a6c0134c740fa6fcf72a5d6241",
+      "sha256": "d90e8733ac277928dbe3672e106e2ea005814eeb818ba314e91d0ec6d730fa22",
+      "bytes": 2526,
+      "full_remote_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean",
+      "git_blob": "57a30499f6dd8f8333b7963dc84eb8622861eb26",
+      "sha256": "bac4d4d9358452e85c2639b3aaecd4fbe4f389a6832594ae5fd6fde2cac89af1",
+      "bytes": 4852,
+      "full_remote_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean",
+      "git_blob": "a4c506534279bd4980b6f63d9ab9137090b7c59e",
+      "sha256": "dff546507fa6fe598603b33755a03ba0580a12d0fe769b0e871319967ac17a4f",
+      "bytes": 2992,
+      "full_remote_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorCompact.lean",
+      "git_blob": "5e4f8ba97ba1a73b2a246783726a80b1dd09dafa",
+      "sha256": "5af72a49bcb0471eb09287f4a64342a199c65682f25aa22d1ff163a0d0ab8e70",
+      "bytes": 3853,
+      "full_remote_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean",
+      "git_blob": "746b368d80c0f9e76c705798bd0731ffe7102065",
+      "sha256": "613ee30e4adb9f15c055403a6551e24d0bde7591c91edf295c4a7be6f1c04c1d",
+      "bytes": 2134,
+      "full_remote_content_equal": true
+    }
+  ],
+  "total_bytes": 21273,
+  "public_namespace": "CriticalEmbedding.CompactParametrix",
+  "public_production_names_in_order": {
+    "ExteriorGrades": [
+      "ExteriorDegreeHilbert",
+      "exteriorDegreeEquiv",
+      "exteriorDegreeEquiv_basis",
+      "exteriorDegreeInclusion",
+      "exteriorDegreeInclusion_basis",
+      "exteriorDegreeInclusion_single",
+      "exteriorDegreeInclusion_comp",
+      "exteriorDegreeInclusion_apply_equiv",
+      "exteriorDegreeInclusion_range",
+      "inner_exteriorDegreeInclusion_eq_zero"
+    ],
+    "ExteriorHilbertProjection": [
+      "exteriorHilbertDegreeProjection",
+      "exteriorHilbertDegreeProjection_apply",
+      "exteriorHilbertDegreeProjection_range",
+      "exteriorHilbertDegreeProjection_adjoint",
+      "exteriorHilbertDegreeProjection_idempotent",
+      "exteriorHilbertDegreeProjection_comp_of_ne",
+      "sum_exteriorHilbertDegreeProjection"
+    ],
+    "TensorCompact": [
+      "tensorEuclideanEquivPiLp_rTensor_apply",
+      "isCompactOperator_rTensor_euclidean",
+      "isCompactOperator_mapL_euclidean"
+    ]
+  },
+  "checks": "Each companion check source queries exactly the public names in its producer, in source order. This artifact records source equivalence and mathematical scope. It does not attest an independent compiler run.",
+  "CP14e": {
+    "domain": "The actual degree-q exterior power over ℂ uses its blade basis. The Hilbert degree coordinates are EuclideanSpace ℂ (Set.powersetCard (Fin m) q).",
+    "range": "The degree inclusion, extended by zero on other blade coordinates, has range equal to the image of the genuine exterior-power submodule under exteriorHilbertEquiv. Distinct degree images are orthogonal."
+  },
+  "CP16": {
+    "parameters": "[RCLike 𝕜], [NormedAddCommGroup H], [InnerProductSpace 𝕜 H], [Fintype J]. The arbitrary target G of the right map has a normed additive group and inner product. The compact left map is an endomorphism T : H →L[𝕜] H. No completeness or dimension hypothesis on H or G.",
+    "mapL": "isCompactOperator_mapL_euclidean (𝕜 := 𝕜) (H := H) (J := J) hT g proves IsCompactOperator (TensorProduct.mapL T g) for any bounded g : EuclideanSpace 𝕜 J →L[𝕜] G.",
+    "boundary": "The finite right index may be empty. For the exterior factor when m=0, Finset (Fin 0) instead has exactly one element, the empty blade. TensorCompactChecks.lean also instantiates the actual B04 Hardy commutator without introducing a new public declaration."
+  },
+  "CP17": {
+    "definition": "exteriorHilbertDegreeProjection m q is the starProjection onto the range of exteriorDegreeInclusion m q on the full finite exterior Hilbert space.",
+    "coordinates": "exteriorHilbertDegreeProjection_apply m q x s equals if s.card = q then x s else 0.",
+    "properties": "The exact range is the mapped genuine exterior power. The projections are self-adjoint, idempotent, and distinct degrees have zero composition. Their sum for q in Finset.range (m+1) is the identity.",
+    "boundaries": "For m=0 the space has a vacuum coordinate and projection q=0 is the identity. For q>m the projection is zero. Both boundary equalities occur as examples in ExteriorHilbertProjectionChecks.lean, not separate named public lemmas.",
+    "consumer": "For total degree d use indices q≤min(d,m) when pairing with Hardy P_(d-q). This prevents truncated natural subtraction from assigning spurious P_0 terms to q>d. A total-degree tensor projection is a later consumer."
+  },
+  "fourth_base_scope": "This reuse record is outside the fourth-packet candidate."
+}

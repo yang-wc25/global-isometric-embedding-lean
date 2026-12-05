@@ -1,0 +1,12 @@
+[
+  "CriticalEmbedding.NewBatch04.sphereSymbolMultiplier",
+  "CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_coeFn",
+  "CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_norm_le",
+  "CriticalEmbedding.NewBatch04.sphereHardyProjection",
+  "CriticalEmbedding.NewBatch04.sphereToeplitz",
+  "CriticalEmbedding.NewBatch04.sphereToeplitz_apply",
+  "CriticalEmbedding.NewBatch04.sphereToeplitz_norm_le",
+  "CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_coordinate_polynomial",
+  "CriticalEmbedding.NewBatch04.sphereCoordinateMultiplier_mem",
+  "CriticalEmbedding.NewBatch04.sphereToeplitz_coordinate_intertwines"
+]

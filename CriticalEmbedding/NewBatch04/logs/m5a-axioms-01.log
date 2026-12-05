@@ -1,0 +1,17 @@
+@CriticalEmbedding.NewBatch04.sphereSymbolMultiplier : {m : ℕ} →
+  (hm : 0 < m) →
+    C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ) →L[ℂ]
+      ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm)) →L[ℂ]
+        ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm))
+@CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_coeFn : ∀ {m : ℕ} (hm : 0 < m)
+  (f : C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ))
+  (v : ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm))),
+  ↑↑(((CriticalEmbedding.NewBatch04.sphereSymbolMultiplier hm) f)
+          v) =ᵐ[CriticalEmbedding.NewBatch04.complexSphereProbability hm]
+    fun u => f u * ↑↑v u
+@CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_norm_le : ∀ {m : ℕ} (hm : 0 < m)
+  (f : C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)),
+  ‖(CriticalEmbedding.NewBatch04.sphereSymbolMultiplier hm) f‖ ≤ ‖f‖
+'CriticalEmbedding.NewBatch04.sphereSymbolMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]

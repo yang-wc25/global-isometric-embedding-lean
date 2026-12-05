@@ -46,12 +46,14 @@ approximation; compact Hardy commutators; constant/one-variable checks; exact
 sphere relation; word identities; finite rectangular block multiplication and
 compact errors; pointwise symbol multiplication order and sphere/disk audits.
 
-Open: actual sphere-L² unitary; general Toeplitz compression and its uniform
-norm estimate; completed Koszul Hilbert operators and harmonic-kernel proof;
-equivariant index and bundle obstruction; the real-pencil geometric producer;
-global construction of the same smooth isometric embedding in exact critical
-dimension. Theorem 1 is not proved. No fatal mathematical contradiction has
-been established.
+The separate later packets now also prove the actual sphere-L² unitary,
+continuous-symbol Toeplitz compression and its norm bound, the bounded
+complete Koszul Hilbert differential and adjoint, and its compact Dirac
+square error. Open: general continuous-symbol compact Toeplitz errors;
+the actual harmonic kernel; equivariant index and bundle obstruction;
+the real-pencil geometric producer; and the global construction of the
+same smooth isometric embedding in exact critical dimension. Theorem 1
+is not proved. No fatal mathematical contradiction has been established.
 
 The H5 adapter/finite-polynomial consumers and K1/K2 sources are separate
 continuing work, outside this core's claimed 88-target verification scope.
@@ -131,3 +133,36 @@ M4 and K6 implementations are separate ongoing work. The exact Dirac
 compact error, actual harmonic kernel, parity/index/bundle obstruction,
 real-pencil theorem and global geometric chain remain open. No main
 theorem or fatal counterexample is claimed.
+
+## Fifth packet and fourth immutable reproduction
+
+All eight M4/M5/K6 source files have actual hash-matched strict receipts.
+Their independent native groups contain 17, 10, 2 and 1 exact names.
+The joint ToeplitzKoszulAll plus root Lake invocation completed 3244 jobs
+in 4.094 seconds with exit 0 at 20:03:49 UTC on 2026-12-05. The separate
+strict native query completed in 2.399 seconds with exit 0 at 20:03:51 UTC;
+all 30 expected declarations have exactly the three standard axioms.
+The two commands tracked 39 and 38 project sources respectively, unchanged
+before and after. Raw logs, failed attempts and machine receipts remain
+under logs, with the exact producer manifest and independent audit in
+TOEPLITZ_KOSZUL_MANIFEST.json and TOEPLITZ_KOSZUL_INDEPENDENT_AUDIT.md.
+
+K6b's theorem alone uses local maxRecDepth=2048 for elaboration. The
+actual statement, warning-as-error checks, immutable CP16 reuse and native
+axiom trace are unchanged in strength. Its four preceding failed attempts
+are preserved and not counted as successful verification.
+
+The fixed fourth commit c84f8c4112ddd864677eb3af7bdbe5b2c76f29e3 was
+reproduced from 992 foreign and 324 cumulative B04 files. Starting with
+an empty local build, the actual cumulative build completed 3244 jobs,
+exit 0, in 96.662 seconds. Its additional query initially failed only
+because a module-style wrapper imported legacy ContinuationAll. The
+corrected plain-import wrapper then checked all 239 ordered public names,
+exit 0 in 3.331 seconds, using only standard axioms. The two query inputs
+and raw failures remain explicitly distinguished; no original published
+source changed. The full 1316-file inventory still matches both hashes.
+READBACK_SPHERE_KOSZUL.json and its independent audit record these results.
+
+The actual harmonic kernel, continuous Toeplitz compact-error extension,
+parity/index, real-pencil assembly and exact global Theorem 1 remain open.
+K7 source implementations are not part of the fifth 30-name scope.

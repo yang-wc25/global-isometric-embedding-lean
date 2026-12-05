@@ -1,0 +1,22 @@
+CriticalEmbedding/NewBatch04/KoszulSquare.lean:45:8: error: failed to synthesize
+  ZeroHomClass ((HardyKoszulSpace m →L[ℂ] HardyKoszulSpace m) ≃ₗᵢ⋆[ℂ] HardyKoszulSpace m →L[ℂ] HardyKoszulSpace m) ?m.76
+    ?m.77
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch04/KoszulSquare.lean:50:70: error: unsolved goals
+m : ℕ
+⊢ ContinuousLinearMap.adjoint (hilbertKoszulDelta m) ∘SL hilbertKoszulDelta m +
+      hilbertKoszulDelta m ∘SL ContinuousLinearMap.adjoint (hilbertKoszulDelta m) =
+    hilbertKoszulDelta m ∘SL ContinuousLinearMap.adjoint (hilbertKoszulDelta m) +
+      ContinuousLinearMap.adjoint (hilbertKoszulDelta m) ∘SL hilbertKoszulDelta m
+CriticalEmbedding/NewBatch04/KoszulSquare.lean:79:12: error: typeclass instance problem is stuck
+  Module ?m.238 ?m.241
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, and fourth type arguments to `Module` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.

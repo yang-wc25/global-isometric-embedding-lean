@@ -1,0 +1,4 @@
+'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square_sub_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

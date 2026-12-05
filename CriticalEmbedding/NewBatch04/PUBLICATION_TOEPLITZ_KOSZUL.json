@@ -1,0 +1,32 @@
+{
+  "parent_sha": "fc1d8b4a771cf46c84bb29d8101ff95bddcf4d67",
+  "force": false,
+  "publication_branch": "main",
+  "public_declarations": 30,
+  "production_modules": 8,
+  "prior_public_declarations": 239,
+  "cumulative_public_declarations_after_this_packet": 269,
+  "owned_prefix": "CriticalEmbedding/NewBatch04/",
+  "combined_build_receipt": "logs/toeplitz-koszul-build01.json",
+  "combined_axioms_receipt": "logs/toeplitz-koszul-axioms01.json",
+  "final_parent_build_receipt": "logs/toeplitz-koszul-publish01-r1.json",
+  "final_parent_build_exit_code": 0,
+  "final_import_closure_unchanged": true,
+  "source_sync_file": "TOEPLITZ_KOSZUL_SOURCE_SYNC.json",
+  "native_axiom_targets": 30,
+  "only_standard_axioms": true,
+  "fourth_commit_postpublication_receipt": "READBACK_SPHERE_KOSZUL.json",
+  "excluded_production": [
+    "HomotopyWeights",
+    "HardyDerivative",
+    "HilbertVacuum",
+    "KoszulEnergy",
+    "completed harmonic kernel",
+    "continuous Toeplitz compact semicommutators"
+  ],
+  "main_theorem_proved": false,
+  "foreground_control_process_exit_code": 124,
+  "foreground_control_final_phase": "decision_timeout",
+  "foreground_control_receipt": "logs/toeplitz-koszul-publication-control-timeout01.json",
+  "publication_uses_revalidated_successful_build_at_same_main": true
+}
