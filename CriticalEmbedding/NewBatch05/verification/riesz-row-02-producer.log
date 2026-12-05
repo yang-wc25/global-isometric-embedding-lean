@@ -1,0 +1,43 @@
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:89:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace S fun x => V (id x))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:143:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:144:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:154:46: error: Application type mismatch: The argument
+  ContMDiffAt.fst ?m.855
+has type
+  ContMDiffAt ?m.848 ?m.830 ?m.852 (fun x => (?m.853 x).1) ?m.854
+but is expected to have type
+  ContMDiffAt J 𝓘(ℝ, Kₘ) ∞
+    (fun x => (↑(trivializationAt Kₘ (fun x => ↥(↑(l x)).ker) ⟨p.proj, p.snd.1⟩.proj) ⟨x.proj, x.snd.1⟩).2) p
+in the application
+  ⟨hπ p, ContMDiffAt.fst ?m.855⟩
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:156:15: error: Type mismatch
+  ContMDiffAt.snd ?m.952
+has type
+  ContMDiffAt ?m.945 ?m.936 ?m.949 (fun x => (?m.950 x).2) ?m.951
+but is expected to have type
+  ContMDiffAt J 𝓘(ℝ, ℝ) ∞ (fun z => z.snd.2) p
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:171:60: error: Application type mismatch: The argument
+  κ z
+has type
+  ↥(↑(l z.proj)).ker
+but is expected to have type
+  ?m.1305 z.proj
+in the application
+  ⟨z.proj, κ z⟩

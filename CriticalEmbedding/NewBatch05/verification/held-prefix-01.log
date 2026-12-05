@@ -1,0 +1,63 @@
+CriticalEmbedding/NewBatch05/HeldRowPrefixes.lean:129:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+  a - c ≥ 1
+  a - d ≥ 1
+where
+ a := ↑q
+ b := ↑↑i
+ c := ↑↑⟨j, hj⟩
+ d := ↑↑(Fin.castLE ⋯ i)
+CriticalEmbedding/NewBatch05/HeldRowPrefixes.lean:183:52: error(lean.unknownIdentifier): Unknown identifier `hH`
+CriticalEmbedding/NewBatch05/HeldRowPrefixes.lean:187:2: error: Type mismatch: After simplification, term
+  contMDiffAt_const
+ has type
+  ContMDiffAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin q) →L[ℝ] K) ∞ (fun x => P) x
+but is expected to have type
+  ContMDiffAt I 𝓘(ℝ, ?m.242 →L[ℝ] K) ∞
+    (fun x_1 => P ∘SL Trivialization.symmL ℝ (trivializationAt ?m.242 (fun b => EuclideanSpace ℝ (Fin q)) x) x_1) x
+CriticalEmbedding/NewBatch05/HeldRowPrefixes.lean:199:33: error(lean.unknownIdentifier): Unknown identifier `hH`
+CriticalEmbedding/NewBatch05/HeldRowPrefixes.lean:205:33: error(lean.unknownIdentifier): Unknown identifier `hH`
+'CriticalEmbedding.NewBatch05.heldPrefixProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixProjection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixProjection_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixProjection_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixProjection_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldNextRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldNextRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.mem_heldPrefixRow_ker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldNextRow_on_prefix_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_succ_ker' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixNestedIsometry' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixNestedIsometry_coe' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_zero_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_full_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_heldPrefixRow' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_heldNextRow' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

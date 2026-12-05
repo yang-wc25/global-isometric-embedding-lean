@@ -1,0 +1,394 @@
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:33:17: error: failed to set `[local reducible]` for `electedNormed`, recall that `[reducible]` affects the term indexing data structures used by `simp` and type class resolution
+
+Note: Use `set_option allowUnsafeReducibility true` to override reducibility status validation
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:33:17: error: failed to set `[local reducible]` for `electedInner`, recall that `[reducible]` affects the term indexing data structures used by `simp` and type class resolution
+
+Note: Use `set_option allowUnsafeReducibility true` to override reducibility status validation
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:41:17: error: failed to set `[local reducible]` for `electedFiber`, recall that `[reducible]` affects the term indexing data structures used by `simp` and type class resolution
+
+Note: Use `set_option allowUnsafeReducibility true` to override reducibility status validation
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:41:17: error: failed to set reducibility status, `electedVector` is not a definition
+
+Note: Use `set_option allowUnsafeReducibility true` to override reducibility status validation
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:53:37: error(lean.invalidField): Invalid field `mpr`: The environment does not contain `Function.mpr`, so it is not possible to project the field `mpr` from an expression
+  @continuousAt_hom_bundle ?m.112 ?m.113 ?m.114 ?m.115 ?m.116 ?m.117 ?m.118 ?m.119 ?m.120 ?m.121 ?m.122 ?m.123 ?m.124
+    ?m.125 ?m.126 ?m.127 ?m.128 ?m.129 ?m.130 ?m.131 ?m.132 ?m.133 ?m.134 ?m.135 ?m.136 ?m.137 ?m.138 ?m.139 ?m.140
+    ?m.141 ?m.142 ?m.143
+of type
+  ∀
+    (f :
+      ?m.142 →
+        @TotalSpace ?m.117
+          (@ContinuousLinearMap ?m.112 ?m.114
+            (@CommSemiring.toSemiring ?m.112
+              (@Semifield.toCommSemiring ?m.112
+                (@Field.toSemifield ?m.112
+                  (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+            (@CommSemiring.toSemiring ?m.114
+              (@Semifield.toCommSemiring ?m.114
+                (@Field.toSemifield ?m.114
+                  (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+            ?m.116 ?m.118
+            (@UniformSpace.toTopologicalSpace ?m.118
+              (@PseudoMetricSpace.toUniformSpace ?m.118
+                (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.118
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119))))
+            (@AddCommGroup.toAddCommMonoid ?m.118 (@NormedAddCommGroup.toAddCommGroup ?m.118 ?m.119)) ?m.125
+            (@UniformSpace.toTopologicalSpace ?m.125
+              (@PseudoMetricSpace.toUniformSpace ?m.125
+                (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.125
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126))))
+            (@AddCommGroup.toAddCommMonoid ?m.125 (@NormedAddCommGroup.toAddCommGroup ?m.125 ?m.126))
+            (@NormedSpace.toModule ?m.112 ?m.118 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+              (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119) ?m.120)
+            (@NormedSpace.toModule ?m.114 ?m.125 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)
+              (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126) ?m.127))
+          fun x =>
+          @ContinuousLinearMap ?m.112 ?m.114
+            (@CommSemiring.toSemiring ?m.112
+              (@Semifield.toCommSemiring ?m.112
+                (@Field.toSemifield ?m.112
+                  (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+            (@CommSemiring.toSemiring ?m.114
+              (@Semifield.toCommSemiring ?m.114
+                (@Field.toSemifield ?m.114
+                  (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+            ?m.116 (?m.121 x) (?m.133 x) (@AddCommGroup.toAddCommMonoid (?m.121 x) (?m.122 x)) (?m.128 x) (?m.136 x)
+            (@AddCommGroup.toAddCommMonoid (?m.128 x) (?m.129 x)) (?m.123 x) (?m.130 x))
+    {x₀ : ?m.142},
+    Iff
+      (@ContinuousAt ?m.142
+        (@TotalSpace ?m.117
+          (@ContinuousLinearMap ?m.112 ?m.114
+            (@CommSemiring.toSemiring ?m.112
+              (@Semifield.toCommSemiring ?m.112
+                (@Field.toSemifield ?m.112
+                  (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+            (@CommSemiring.toSemiring ?m.114
+              (@Semifield.toCommSemiring ?m.114
+                (@Field.toSemifield ?m.114
+                  (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+            ?m.116 ?m.118
+            (@UniformSpace.toTopologicalSpace ?m.118
+              (@PseudoMetricSpace.toUniformSpace ?m.118
+                (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.118
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119))))
+            (@AddCommGroup.toAddCommMonoid ?m.118 (@NormedAddCommGroup.toAddCommGroup ?m.118 ?m.119)) ?m.125
+            (@UniformSpace.toTopologicalSpace ?m.125
+              (@PseudoMetricSpace.toUniformSpace ?m.125
+                (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.125
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126))))
+            (@AddCommGroup.toAddCommMonoid ?m.125 (@NormedAddCommGroup.toAddCommGroup ?m.125 ?m.126))
+            (@NormedSpace.toModule ?m.112 ?m.118 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+              (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119) ?m.120)
+            (@NormedSpace.toModule ?m.114 ?m.125 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)
+              (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126) ?m.127))
+          fun x =>
+          @ContinuousLinearMap ?m.112 ?m.114
+            (@CommSemiring.toSemiring ?m.112
+              (@Semifield.toCommSemiring ?m.112
+                (@Field.toSemifield ?m.112
+                  (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+            (@CommSemiring.toSemiring ?m.114
+              (@Semifield.toCommSemiring ?m.114
+                (@Field.toSemifield ?m.114
+                  (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+            ?m.116 (?m.121 x) (?m.133 x) (@AddCommGroup.toAddCommMonoid (?m.121 x) (?m.122 x)) (?m.128 x) (?m.136 x)
+            (@AddCommGroup.toAddCommMonoid (?m.128 x) (?m.129 x)) (?m.123 x) (?m.130 x))
+        ?m.143
+        (@topologicalSpaceTotalSpace ?m.112 ?m.113 ?m.114 ?m.115 ?m.116 ?m.117 ?m.118 ?m.119 ?m.120 ?m.121 ?m.122 ?m.123
+          ?m.124 ?m.125 ?m.126 ?m.127 ?m.128 ?m.129 ?m.130 ?m.131 ?m.132 ?m.133 ?m.134 ?m.135 ?m.136 ?m.137 ?m.138
+          ?m.139 ?m.140 ?m.141)
+        f x₀)
+      (And
+        (@ContinuousAt ?m.142 ?m.117 ?m.143 ?m.132
+          (fun x =>
+            @TotalSpace.proj ?m.117
+              (@ContinuousLinearMap ?m.112 ?m.114
+                (@CommSemiring.toSemiring ?m.112
+                  (@Semifield.toCommSemiring ?m.112
+                    (@Field.toSemifield ?m.112
+                      (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                (@CommSemiring.toSemiring ?m.114
+                  (@Semifield.toCommSemiring ?m.114
+                    (@Field.toSemifield ?m.114
+                      (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                ?m.116 ?m.118
+                (@UniformSpace.toTopologicalSpace ?m.118
+                  (@PseudoMetricSpace.toUniformSpace ?m.118
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.118
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119))))
+                (@AddCommGroup.toAddCommMonoid ?m.118 (@NormedAddCommGroup.toAddCommGroup ?m.118 ?m.119)) ?m.125
+                (@UniformSpace.toTopologicalSpace ?m.125
+                  (@PseudoMetricSpace.toUniformSpace ?m.125
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.125
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126))))
+                (@AddCommGroup.toAddCommMonoid ?m.125 (@NormedAddCommGroup.toAddCommGroup ?m.125 ?m.126))
+                (@NormedSpace.toModule ?m.112 ?m.118 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119) ?m.120)
+                (@NormedSpace.toModule ?m.114 ?m.125 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126) ?m.127))
+              (fun x =>
+                @ContinuousLinearMap ?m.112 ?m.114
+                  (@CommSemiring.toSemiring ?m.112
+                    (@Semifield.toCommSemiring ?m.112
+                      (@Field.toSemifield ?m.112
+                        (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                  (@CommSemiring.toSemiring ?m.114
+                    (@Semifield.toCommSemiring ?m.114
+                      (@Field.toSemifield ?m.114
+                        (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                  ?m.116 (?m.121 x) (?m.133 x) (@AddCommGroup.toAddCommMonoid (?m.121 x) (?m.122 x)) (?m.128 x)
+                  (?m.136 x) (@AddCommGroup.toAddCommMonoid (?m.128 x) (?m.129 x)) (?m.123 x) (?m.130 x))
+              (f x))
+          x₀)
+        (@ContinuousAt ?m.142
+          (@ContinuousLinearMap ?m.112 ?m.114
+            (@CommSemiring.toSemiring ?m.112
+              (@Semifield.toCommSemiring ?m.112
+                (@Field.toSemifield ?m.112
+                  (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+            (@CommSemiring.toSemiring ?m.114
+              (@Semifield.toCommSemiring ?m.114
+                (@Field.toSemifield ?m.114
+                  (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+            ?m.116 ?m.118
+            (@UniformSpace.toTopologicalSpace ?m.118
+              (@PseudoMetricSpace.toUniformSpace ?m.118
+                (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.118
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119))))
+            (@AddCommGroup.toAddCommMonoid ?m.118 (@NormedAddCommGroup.toAddCommGroup ?m.118 ?m.119)) ?m.125
+            (@UniformSpace.toTopologicalSpace ?m.125
+              (@PseudoMetricSpace.toUniformSpace ?m.125
+                (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.125
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126))))
+            (@AddCommGroup.toAddCommMonoid ?m.125 (@NormedAddCommGroup.toAddCommGroup ?m.125 ?m.126))
+            (@NormedSpace.toModule ?m.112 ?m.118 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+              (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119) ?m.120)
+            (@NormedSpace.toModule ?m.114 ?m.125 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)
+              (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126) ?m.127))
+          ?m.143
+          (@topologicalSpace ?m.112 ?m.114 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+            (@NontriviallyNormedField.toNormedField ?m.114 ?m.115) ?m.116 ?m.118 ?m.125
+            (@NormedAddCommGroup.toAddCommGroup ?m.118 ?m.119)
+            (@NormedSpace.toModule ?m.112 ?m.118 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+              (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119) ?m.120)
+            (@NormedAddCommGroup.toAddCommGroup ?m.125 ?m.126)
+            (@NormedSpace.toModule ?m.114 ?m.125 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)
+              (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126) ?m.127)
+            (@UniformSpace.toTopologicalSpace ?m.118
+              (@PseudoMetricSpace.toUniformSpace ?m.118
+                (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.118
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119))))
+            (@UniformSpace.toTopologicalSpace ?m.125
+              (@PseudoMetricSpace.toUniformSpace ?m.125
+                (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.125
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126))))
+            ⋯)
+          (fun x =>
+            @inCoordinates ?m.117 ?m.118 ?m.121 (fun x => @AddCommGroup.toAddCommMonoid (?m.121 x) (?m.122 x)) ?m.119
+              ?m.132 ?m.133 ?m.112 ?m.114 ?m.113 ?m.115 ?m.116 ?m.117 ?m.132 ?m.120 ?m.123 ?m.124 ?m.125 ?m.126 ?m.127
+              ?m.128 (fun x => @AddCommGroup.toAddCommMonoid (?m.128 x) (?m.129 x)) ?m.130 ?m.131 ?m.134 ?m.135 ?m.136
+              ?m.137 ?m.138
+              (@TotalSpace.proj ?m.117
+                (@ContinuousLinearMap ?m.112 ?m.114
+                  (@CommSemiring.toSemiring ?m.112
+                    (@Semifield.toCommSemiring ?m.112
+                      (@Field.toSemifield ?m.112
+                        (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                  (@CommSemiring.toSemiring ?m.114
+                    (@Semifield.toCommSemiring ?m.114
+                      (@Field.toSemifield ?m.114
+                        (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                  ?m.116 ?m.118
+                  (@UniformSpace.toTopologicalSpace ?m.118
+                    (@PseudoMetricSpace.toUniformSpace ?m.118
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.118
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119))))
+                  (@AddCommGroup.toAddCommMonoid ?m.118 (@NormedAddCommGroup.toAddCommGroup ?m.118 ?m.119)) ?m.125
+                  (@UniformSpace.toTopologicalSpace ?m.125
+                    (@PseudoMetricSpace.toUniformSpace ?m.125
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.125
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126))))
+                  (@AddCommGroup.toAddCommMonoid ?m.125 (@NormedAddCommGroup.toAddCommGroup ?m.125 ?m.126))
+                  (@NormedSpace.toModule ?m.112 ?m.118 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119) ?m.120)
+                  (@NormedSpace.toModule ?m.114 ?m.125 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126) ?m.127))
+                (fun x =>
+                  @ContinuousLinearMap ?m.112 ?m.114
+                    (@CommSemiring.toSemiring ?m.112
+                      (@Semifield.toCommSemiring ?m.112
+                        (@Field.toSemifield ?m.112
+                          (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                    (@CommSemiring.toSemiring ?m.114
+                      (@Semifield.toCommSemiring ?m.114
+                        (@Field.toSemifield ?m.114
+                          (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                    ?m.116 (?m.121 x) (?m.133 x) (@AddCommGroup.toAddCommMonoid (?m.121 x) (?m.122 x)) (?m.128 x)
+                    (?m.136 x) (@AddCommGroup.toAddCommMonoid (?m.128 x) (?m.129 x)) (?m.123 x) (?m.130 x))
+                (f x₀))
+              (@TotalSpace.proj ?m.117
+                (@ContinuousLinearMap ?m.112 ?m.114
+                  (@CommSemiring.toSemiring ?m.112
+                    (@Semifield.toCommSemiring ?m.112
+                      (@Field.toSemifield ?m.112
+                        (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                  (@CommSemiring.toSemiring ?m.114
+                    (@Semifield.toCommSemiring ?m.114
+                      (@Field.toSemifield ?m.114
+                        (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                  ?m.116 ?m.118
+                  (@UniformSpace.toTopologicalSpace ?m.118
+                    (@PseudoMetricSpace.toUniformSpace ?m.118
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.118
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119))))
+                  (@AddCommGroup.toAddCommMonoid ?m.118 (@NormedAddCommGroup.toAddCommGroup ?m.118 ?m.119)) ?m.125
+                  (@UniformSpace.toTopologicalSpace ?m.125
+                    (@PseudoMetricSpace.toUniformSpace ?m.125
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.125
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126))))
+                  (@AddCommGroup.toAddCommMonoid ?m.125 (@NormedAddCommGroup.toAddCommGroup ?m.125 ?m.126))
+                  (@NormedSpace.toModule ?m.112 ?m.118 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119) ?m.120)
+                  (@NormedSpace.toModule ?m.114 ?m.125 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126) ?m.127))
+                (fun x =>
+                  @ContinuousLinearMap ?m.112 ?m.114
+                    (@CommSemiring.toSemiring ?m.112
+                      (@Semifield.toCommSemiring ?m.112
+                        (@Field.toSemifield ?m.112
+                          (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                    (@CommSemiring.toSemiring ?m.114
+                      (@Semifield.toCommSemiring ?m.114
+                        (@Field.toSemifield ?m.114
+                          (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                    ?m.116 (?m.121 x) (?m.133 x) (@AddCommGroup.toAddCommMonoid (?m.121 x) (?m.122 x)) (?m.128 x)
+                    (?m.136 x) (@AddCommGroup.toAddCommMonoid (?m.128 x) (?m.129 x)) (?m.123 x) (?m.130 x))
+                (f x))
+              (@TotalSpace.proj ?m.117
+                (@ContinuousLinearMap ?m.112 ?m.114
+                  (@CommSemiring.toSemiring ?m.112
+                    (@Semifield.toCommSemiring ?m.112
+                      (@Field.toSemifield ?m.112
+                        (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                  (@CommSemiring.toSemiring ?m.114
+                    (@Semifield.toCommSemiring ?m.114
+                      (@Field.toSemifield ?m.114
+                        (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                  ?m.116 ?m.118
+                  (@UniformSpace.toTopologicalSpace ?m.118
+                    (@PseudoMetricSpace.toUniformSpace ?m.118
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.118
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119))))
+                  (@AddCommGroup.toAddCommMonoid ?m.118 (@NormedAddCommGroup.toAddCommGroup ?m.118 ?m.119)) ?m.125
+                  (@UniformSpace.toTopologicalSpace ?m.125
+                    (@PseudoMetricSpace.toUniformSpace ?m.125
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.125
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126))))
+                  (@AddCommGroup.toAddCommMonoid ?m.125 (@NormedAddCommGroup.toAddCommGroup ?m.125 ?m.126))
+                  (@NormedSpace.toModule ?m.112 ?m.118 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119) ?m.120)
+                  (@NormedSpace.toModule ?m.114 ?m.125 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126) ?m.127))
+                (fun x =>
+                  @ContinuousLinearMap ?m.112 ?m.114
+                    (@CommSemiring.toSemiring ?m.112
+                      (@Semifield.toCommSemiring ?m.112
+                        (@Field.toSemifield ?m.112
+                          (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                    (@CommSemiring.toSemiring ?m.114
+                      (@Semifield.toCommSemiring ?m.114
+                        (@Field.toSemifield ?m.114
+                          (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                    ?m.116 (?m.121 x) (?m.133 x) (@AddCommGroup.toAddCommMonoid (?m.121 x) (?m.122 x)) (?m.128 x)
+                    (?m.136 x) (@AddCommGroup.toAddCommMonoid (?m.128 x) (?m.129 x)) (?m.123 x) (?m.130 x))
+                (f x₀))
+              (@TotalSpace.proj ?m.117
+                (@ContinuousLinearMap ?m.112 ?m.114
+                  (@CommSemiring.toSemiring ?m.112
+                    (@Semifield.toCommSemiring ?m.112
+                      (@Field.toSemifield ?m.112
+                        (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                  (@CommSemiring.toSemiring ?m.114
+                    (@Semifield.toCommSemiring ?m.114
+                      (@Field.toSemifield ?m.114
+                        (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                  ?m.116 ?m.118
+                  (@UniformSpace.toTopologicalSpace ?m.118
+                    (@PseudoMetricSpace.toUniformSpace ?m.118
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.118
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119))))
+                  (@AddCommGroup.toAddCommMonoid ?m.118 (@NormedAddCommGroup.toAddCommGroup ?m.118 ?m.119)) ?m.125
+                  (@UniformSpace.toTopologicalSpace ?m.125
+                    (@PseudoMetricSpace.toUniformSpace ?m.125
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.125
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126))))
+                  (@AddCommGroup.toAddCommMonoid ?m.125 (@NormedAddCommGroup.toAddCommGroup ?m.125 ?m.126))
+                  (@NormedSpace.toModule ?m.112 ?m.118 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119) ?m.120)
+                  (@NormedSpace.toModule ?m.114 ?m.125 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126) ?m.127))
+                (fun x =>
+                  @ContinuousLinearMap ?m.112 ?m.114
+                    (@CommSemiring.toSemiring ?m.112
+                      (@Semifield.toCommSemiring ?m.112
+                        (@Field.toSemifield ?m.112
+                          (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                    (@CommSemiring.toSemiring ?m.114
+                      (@Semifield.toCommSemiring ?m.114
+                        (@Field.toSemifield ?m.114
+                          (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                    ?m.116 (?m.121 x) (?m.133 x) (@AddCommGroup.toAddCommMonoid (?m.121 x) (?m.122 x)) (?m.128 x)
+                    (?m.136 x) (@AddCommGroup.toAddCommMonoid (?m.128 x) (?m.129 x)) (?m.123 x) (?m.130 x))
+                (f x))
+              (@TotalSpace.snd ?m.117
+                (@ContinuousLinearMap ?m.112 ?m.114
+                  (@CommSemiring.toSemiring ?m.112
+                    (@Semifield.toCommSemiring ?m.112
+                      (@Field.toSemifield ?m.112
+                        (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                  (@CommSemiring.toSemiring ?m.114
+                    (@Semifield.toCommSemiring ?m.114
+                      (@Field.toSemifield ?m.114
+                        (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                  ?m.116 ?m.118
+                  (@UniformSpace.toTopologicalSpace ?m.118
+                    (@PseudoMetricSpace.toUniformSpace ?m.118
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.118
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119))))
+                  (@AddCommGroup.toAddCommMonoid ?m.118 (@NormedAddCommGroup.toAddCommGroup ?m.118 ?m.119)) ?m.125
+                  (@UniformSpace.toTopologicalSpace ?m.125
+                    (@PseudoMetricSpace.toUniformSpace ?m.125
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace ?m.125
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126))))
+                  (@AddCommGroup.toAddCommMonoid ?m.125 (@NormedAddCommGroup.toAddCommGroup ?m.125 ?m.126))
+                  (@NormedSpace.toModule ?m.112 ?m.118 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.118 ?m.119) ?m.120)
+                  (@NormedSpace.toModule ?m.114 ?m.125 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup ?m.125 ?m.126) ?m.127))
+                (fun x =>
+                  @ContinuousLinearMap ?m.112 ?m.114
+                    (@CommSemiring.toSemiring ?m.112
+                      (@Semifield.toCommSemiring ?m.112
+                        (@Field.toSemifield ?m.112
+                          (@NormedField.toField ?m.112 (@NontriviallyNormedField.toNormedField ?m.112 ?m.113)))))
+                    (@CommSemiring.toSemiring ?m.114
+                      (@Semifield.toCommSemiring ?m.114
+                        (@Field.toSemifield ?m.114
+                          (@NormedField.toField ?m.114 (@NontriviallyNormedField.toNormedField ?m.114 ?m.115)))))
+                    ?m.116 (?m.121 x) (?m.133 x) (@AddCommGroup.toAddCommMonoid (?m.121 x) (?m.122 x)) (?m.128 x)
+                    (?m.136 x) (@AddCommGroup.toAddCommMonoid (?m.128 x) (?m.129 x)) (?m.123 x) (?m.130 x))
+                (f x)))
+          x₀))
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:54:2: error: No goals to be solved
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:122:17: error: failed to set `[local reducible]` for `electedNormed`, recall that `[reducible]` affects the term indexing data structures used by `simp` and type class resolution
+
+Note: Use `set_option allowUnsafeReducibility true` to override reducibility status validation
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:122:17: error: failed to set `[local reducible]` for `electedInner`, recall that `[reducible]` affects the term indexing data structures used by `simp` and type class resolution
+
+Note: Use `set_option allowUnsafeReducibility true` to override reducibility status validation
+'CriticalEmbedding.NewBatch05.exists_elected_line_cancellation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

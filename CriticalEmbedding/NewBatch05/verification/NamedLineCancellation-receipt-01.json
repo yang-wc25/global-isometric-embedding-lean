@@ -1,0 +1,19 @@
+{
+  "source_sha256": "fdf20755f913b4e3c9fcaf238d4ac2e2f001a964ab66c788ab5911a5b7bd4766",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/NamedLineCancellation.olean",
+        "CriticalEmbedding/NewBatch05/NamedLineCancellation.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 1,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/named-line-01-producer.log",
+      "sha256": "df0226908502d3ebeec4f9683eef2b53caab7b7939a5b436c15bb7e05ef94de6"
+    }
+  ]
+}

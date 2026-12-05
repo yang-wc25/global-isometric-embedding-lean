@@ -1,0 +1,50 @@
+'CriticalEmbedding.NewBatch05.exists_named_line_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_elected_line_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRow_pair_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRowLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRowLift_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRowSplitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRowSplitting_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRowSplitting_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_rieszRowLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_rieszRowSplitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixProjection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixProjection_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixProjection_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixProjection_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldNextRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldNextRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.mem_heldPrefixRow_ker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldNextRow_on_prefix_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_succ_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixNestedIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixNestedIsometry_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_zero_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.heldPrefixRow_full_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_heldPrefixRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_heldNextRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksCancellation.riesz_split_recovers_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksCancellation.original_rows_at_both_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksCancellation.inverse_prefix_keeps_all_row_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksCancellation.continuous_sections_of_two_kernels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,30 @@
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:36:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑f *ᵖ E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:39:6: error: No goals to be solved
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:144:74: error: unexpected token ':='; expected ')', ',' or ':'
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:136:52: error: Application type mismatch: The argument
+  f
+has type
+  C(A × ↑I, A)
+of sort `Type u_2` but is expected to have type
+  Type ?u.516
+of sort `Type (?u.516 + 1)` in the application
+  @VectorBundle.pullback f
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:141:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (x : A × ↑I) → NormedAddCommGroup ((Prod.fst *ᵖ E) x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:144:72: error: Application type mismatch: The argument
+  Prod.fst *ᵖ E
+has type
+  A × ↑I → Type u_6
+but is expected to have type
+  (x : A × ↑I) → (U x × ℝ) ≃L[ℝ] ?m.687 x
+in the application
+  normalized_stable_axis (Prod.fst *ᵖ E)
+'CriticalEmbedding.NewBatch05.exists_elected_line_cancellation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,110 @@
+@rieszRow_pair_pos : ∀ {EB : Type u_1} {HB : Type u_2} {B : Type u_3} {S : Type u_4} [inst : NormedAddCommGroup EB]
+  [inst_1 : NormedSpace ℝ EB] [inst_2 : TopologicalSpace HB] {I : ModelWithCorners ℝ EB HB}
+  [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B] [inst_5 : NormedAddCommGroup S] [inst_6 : NormedSpace ℝ S]
+  [inst_7 : FiniteDimensional ℝ S] {V : B → Type u_5} [inst_8 : (x : B) → NormedAddCommGroup (V x)]
+  [inst_9 : (x : B) → NormedSpace ℝ (V x)] [inst_10 : TopologicalSpace (Bundle.TotalSpace S V)]
+  [inst_11 : FiberBundle S V] [inst_12 : VectorBundle ℝ S V] (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) S V)
+  (L : (x : B) → V x →L[ℝ] ℝ),
+  (∀ (x : B), Function.Surjective ⇑(L x)) → ∀ (x : B), 0 < (L x) (CriticalEmbedding.NewBatch05.rieszRowDual✝ g L x)
+@rieszRowLift : {EB : Type u_1} →
+  {HB : Type u_2} →
+    {B : Type u_3} →
+      {S : Type u_4} →
+        [inst : NormedAddCommGroup EB] →
+          [inst_1 : NormedSpace ℝ EB] →
+            [inst_2 : TopologicalSpace HB] →
+              {I : ModelWithCorners ℝ EB HB} →
+                [inst_3 : TopologicalSpace B] →
+                  [inst_4 : ChartedSpace HB B] →
+                    [inst_5 : NormedAddCommGroup S] →
+                      [inst_6 : NormedSpace ℝ S] →
+                        [FiniteDimensional ℝ S] →
+                          {V : B → Type u_5} →
+                            [inst_8 : (x : B) → NormedAddCommGroup (V x)] →
+                              [inst_9 : (x : B) → NormedSpace ℝ (V x)] →
+                                [inst_10 : TopologicalSpace (Bundle.TotalSpace S V)] →
+                                  [inst_11 : FiberBundle S V] →
+                                    [inst_12 : VectorBundle ℝ S V] →
+                                      Bundle.ContMDiffRiemannianMetric I (↑⊤) S V →
+                                        ((x : B) → V x →L[ℝ] ℝ) → (x : B) → V x
+@rieszRowLift_read : ∀ {EB : Type u_1} {HB : Type u_2} {B : Type u_3} {S : Type u_4} [inst : NormedAddCommGroup EB]
+  [inst_1 : NormedSpace ℝ EB] [inst_2 : TopologicalSpace HB] {I : ModelWithCorners ℝ EB HB}
+  [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B] [inst_5 : NormedAddCommGroup S] [inst_6 : NormedSpace ℝ S]
+  [inst_7 : FiniteDimensional ℝ S] {V : B → Type u_5} [inst_8 : (x : B) → NormedAddCommGroup (V x)]
+  [inst_9 : (x : B) → NormedSpace ℝ (V x)] [inst_10 : TopologicalSpace (Bundle.TotalSpace S V)]
+  [inst_11 : FiberBundle S V] [inst_12 : VectorBundle ℝ S V] (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) S V)
+  (L : (x : B) → V x →L[ℝ] ℝ), (∀ (x : B), Function.Surjective ⇑(L x)) → ∀ (x : B), (L x) (rieszRowLift g L x) = 1
+@rieszRowSplitting : {EB : Type u_1} →
+  {HB : Type u_2} →
+    {B : Type u_3} →
+      {S : Type u_4} →
+        [inst : NormedAddCommGroup EB] →
+          [inst_1 : NormedSpace ℝ EB] →
+            [inst_2 : TopologicalSpace HB] →
+              {I : ModelWithCorners ℝ EB HB} →
+                [inst_3 : TopologicalSpace B] →
+                  [inst_4 : ChartedSpace HB B] →
+                    [inst_5 : NormedAddCommGroup S] →
+                      [inst_6 : NormedSpace ℝ S] →
+                        [FiniteDimensional ℝ S] →
+                          {V : B → Type u_5} →
+                            [inst_8 : (x : B) → NormedAddCommGroup (V x)] →
+                              [inst_9 : (x : B) → NormedSpace ℝ (V x)] →
+                                [inst_10 : TopologicalSpace (Bundle.TotalSpace S V)] →
+                                  [inst_11 : FiberBundle S V] →
+                                    [inst_12 : VectorBundle ℝ S V] →
+                                      Bundle.ContMDiffRiemannianMetric I (↑⊤) S V →
+                                        (L : (x : B) → V x →L[ℝ] ℝ) →
+                                          (∀ (x : B), Function.Surjective ⇑(L x)) →
+                                            (x : B) → (↥(↑(L x)).ker × ℝ) ≃L[ℝ] V x
+@rieszRowSplitting_apply : ∀ {EB : Type u_1} {HB : Type u_2} {B : Type u_3} {S : Type u_4}
+  [inst : NormedAddCommGroup EB] [inst_1 : NormedSpace ℝ EB] [inst_2 : TopologicalSpace HB]
+  {I : ModelWithCorners ℝ EB HB} [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B]
+  [inst_5 : NormedAddCommGroup S] [inst_6 : NormedSpace ℝ S] [inst_7 : FiniteDimensional ℝ S] {V : B → Type u_5}
+  [inst_8 : (x : B) → NormedAddCommGroup (V x)] [inst_9 : (x : B) → NormedSpace ℝ (V x)]
+  [inst_10 : TopologicalSpace (Bundle.TotalSpace S V)] [inst_11 : FiberBundle S V] [inst_12 : VectorBundle ℝ S V]
+  (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) S V) (L : (x : B) → V x →L[ℝ] ℝ)
+  (hs : ∀ (x : B), Function.Surjective ⇑(L x)) (x : B) (z : ↥(↑(L x)).ker × ℝ),
+  (rieszRowSplitting g L hs x) z = ↑z.1 + z.2 • rieszRowLift g L x
+@rieszRowSplitting_symm_apply : ∀ {EB : Type u_1} {HB : Type u_2} {B : Type u_3} {S : Type u_4}
+  [inst : NormedAddCommGroup EB] [inst_1 : NormedSpace ℝ EB] [inst_2 : TopologicalSpace HB]
+  {I : ModelWithCorners ℝ EB HB} [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B]
+  [inst_5 : NormedAddCommGroup S] [inst_6 : NormedSpace ℝ S] [inst_7 : FiniteDimensional ℝ S] {V : B → Type u_5}
+  [inst_8 : (x : B) → NormedAddCommGroup (V x)] [inst_9 : (x : B) → NormedSpace ℝ (V x)]
+  [inst_10 : TopologicalSpace (Bundle.TotalSpace S V)] [inst_11 : FiberBundle S V] [inst_12 : VectorBundle ℝ S V]
+  (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) S V) (L : (x : B) → V x →L[ℝ] ℝ)
+  (hs : ∀ (x : B), Function.Surjective ⇑(L x)) (x : B) (v : V x),
+  ↑((rieszRowSplitting g L hs x).symm v).1 = v - (L x) v • rieszRowLift g L x ∧
+    ((rieszRowSplitting g L hs x).symm v).2 = (L x) v
+@contMDiff_rieszRowLift : ∀ {EB : Type u_1} {HB : Type u_2} {B : Type u_3} {S : Type u_4} [inst : NormedAddCommGroup EB]
+  [inst_1 : NormedSpace ℝ EB] [inst_2 : TopologicalSpace HB] {I : ModelWithCorners ℝ EB HB}
+  [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B] [inst_5 : NormedAddCommGroup S] [inst_6 : NormedSpace ℝ S]
+  [inst_7 : FiniteDimensional ℝ S] {V : B → Type u_5} [inst_8 : (x : B) → NormedAddCommGroup (V x)]
+  [inst_9 : (x : B) → NormedSpace ℝ (V x)] [inst_10 : TopologicalSpace (Bundle.TotalSpace S V)]
+  [inst_11 : FiberBundle S V] [inst_12 : VectorBundle ℝ S V] (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) S V)
+  (L : (x : B) → V x →L[ℝ] ℝ),
+  (ContMDiff I (I.prod (modelWithCornersSelf ℝ (StrongDual ℝ S))) ↑⊤ fun x => ⟨x, L x⟩) →
+    (∀ (x : B), Function.Surjective ⇑(L x)) →
+      ContMDiff I (I.prod (modelWithCornersSelf ℝ S)) ↑⊤ fun x => ⟨x, rieszRowLift g L x⟩
+@contMDiff_rieszRowSplitting : ∀ {EB : Type u_1} {HB : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup EB]
+  [inst_1 : NormedSpace ℝ EB] [inst_2 : TopologicalSpace HB] {I : ModelWithCorners ℝ EB HB}
+  [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace HB B] {F : Type u_4} [inst_5 : NormedAddCommGroup F]
+  [inst_6 : InnerProductSpace ℝ F] [inst_7 : FiniteDimensional ℝ F] {E : B → Type u_5}
+  [inst_8 : (x : B) → NormedAddCommGroup (E x)] [inst_9 : (x : B) → NormedSpace ℝ (E x)]
+  [inst_10 : TopologicalSpace (Bundle.TotalSpace F E)] [inst_11 : FiberBundle F E] [inst_12 : VectorBundle ℝ F E]
+  [inst_13 : ContMDiffVectorBundle (↑⊤) F E I] (m : Bundle.ContMDiffRiemannianMetric I (↑⊤) F E)
+  (l : (x : B) → E x →L[ℝ] ℝ) (hl : ContMDiff I (I.prod (modelWithCornersSelf ℝ (StrongDual ℝ F))) ↑⊤ fun x => ⟨x, l x⟩)
+  (ho : ∀ (x : B), Function.Surjective ⇑(l x)),
+  (ContMDiff (I.prod (modelWithCornersSelf ℝ (CriticalEmbedding.Phase1.KernelAtlasModel F ℝ × ℝ)))
+      (I.prod (modelWithCornersSelf ℝ F)) ↑⊤ fun z => ⟨z.proj, (rieszRowSplitting m l ho z.proj) z.snd⟩) ∧
+    ContMDiff (I.prod (modelWithCornersSelf ℝ F))
+      (I.prod (modelWithCornersSelf ℝ (CriticalEmbedding.Phase1.KernelAtlasModel F ℝ × ℝ))) ↑⊤ fun z =>
+      ⟨z.proj, (rieszRowSplitting m l ho z.proj).symm z.snd⟩
+'CriticalEmbedding.NewBatch05.rieszRow_pair_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRowLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRowLift_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRowSplitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRowSplitting_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.rieszRowSplitting_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_rieszRowLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_rieszRowSplitting' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -26,6 +26,14 @@ UT4 精确连接到原一条稳定直线消去的中间步骤，独立检查公�
 - 7441850794: UT6 true one-line cancellation, directly reusing B10's published transverse-complement algebra.
 - 7442090430: UT7 election followed by two actual one-line cancellations into the same pullback target.
 - 7442195655: UT8 canonical Riesz scalar-row splitting and UT9 the same held table's named prefixes; fine plan written first in ROW_CANCELLATION_PLAN.md.
+- 7442576477: second packet `3e8dce032a5906c03f7683e16dccb92a7dda1db9`; 69 complete submitted contents and Git blobs read back exactly.
+- 7442634641: UT10 inherited smooth Riemannian structure for the existing actual Euclidean-model kernel, preserving its ambient norm.
+- 7442762766: UT11 actual kernel-atlas pullback comparison, with the same ambient vectors and genuine total-space smoothness both ways.
+- 7442798140: UT12 actual equal-kernel, zero/full-prefix and successor-prefix total-space comparisons by the existing ambient smoothness criteria.
+- 7442936832: UT13 continuous pullback of the same actual stable fiber equivalence and inverse.
+- 7443047829: UT14 finite actual split-sequence cancellation by `Fin.induction`, consuming UT7/UT13 at each successor.
+- 7443140517: UT15 constructs every actual held-prefix stable splitting from the original restricted metric and the same Riesz lift; no stable split is an input.
+- 7443319215: UT16 constructs the full actual held/reference kernel comparison from the two original onto rows and arbitrary independent smooth metric, preserving the original kernel atlases.
 
 These registrations remain support nodes for original Stress S04a. The
 actual initial held epimorphism, the complete finite iteration and the

@@ -1,0 +1,18 @@
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:42:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑f *ᵖ E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:45:6: error: No goals to be solved
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:149:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (Prod.fst *ᵖ E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:152:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (Prod.fst *ᵖ E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:152:9: error: Tactic `rcases` failed: `x✝ : ?m.700` is not an inductive datatype
+'CriticalEmbedding.NewBatch05.exists_elected_line_cancellation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,37 @@
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:58:6: error: Type mismatch
+  ContinuousAt.comp
+    (ContinuousOn.continuousAt (Trivialization.continuousOn_symm e)
+      (IsOpen.mem_nhds (IsOpen.prod e.open_baseSet isOpen_univ)
+        (have this := ⟨hb, mem_univ (b, v).2⟩;
+        this)))
+    ?m.335
+has type
+  ContinuousAt.{u_3, max u_2 u_4} ((fun z => ⟨z.1, e.symm z.1 z.2⟩) ∘ Prod.mk b) v
+but is expected to have type
+  ContinuousAt.{u_2, max u_4 u_2} (fun z => ⟨z, e.symm z v⟩) b
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:60:8: error: Application type mismatch: The argument
+  ContinuousAt.prodMk continuousAt_id continuousAt_const
+has type
+  ContinuousAt (fun x => (id x, ?m.334)) ?m.333
+but is expected to have type
+  ContinuousAt (Prod.mk b) v
+in the application
+  ContinuousAt.comp
+    (ContinuousOn.continuousAt (Trivialization.continuousOn_symm e)
+      (IsOpen.mem_nhds (IsOpen.prod e.open_baseSet isOpen_univ)
+        (have this := ⟨hb, mem_univ (b, v).2⟩;
+        this)))
+    (ContinuousAt.prodMk continuousAt_id continuousAt_const)
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:64:2: error: Type mismatch: After simplification, term
+  inCoordinates_apply_eq₂ hz hz (mem_univ z)
+ has type
+  @Eq ℝ (((inCoordinates F V (F →L[ℝ] ℝ) (fun x => V x →L[ℝ] ℝ) b z b z (innerSL ℝ)) v) w)
+    (((innerSL ℝ) (((trivializationAt F E (f b)).pullback f).symm z v))
+      (((trivializationAt F E (f b)).pullback f).symm z w))
+but is expected to have type
+  @Eq ℝ (((inCoordinates F (⇑f *ᵖ E) (F →L[ℝ] ℝ) (fun x => (⇑f *ᵖ E) x →L[ℝ] ℝ) b z b z (innerSL ℝ)) v) w)
+    (inner ℝ (e.symm z v) (e.symm z w))
+'CriticalEmbedding.NewBatch05.exists_elected_line_cancellation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

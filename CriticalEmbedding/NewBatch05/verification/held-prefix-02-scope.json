@@ -1,0 +1,191 @@
+{
+  "validation_tag": "held-prefix-02",
+  "actual_exit_code": 0,
+  "scope": [
+    {
+      "path": "CriticalEmbedding/NewBatch05/HeldRowPrefixes.lean",
+      "source_sha256": "38d57fd9737b1c50ea96cdee7a2b7c727c89c3aa0defa942b58f2a8dad8a1394",
+      "exact": true
+    }
+  ],
+  "axiom_queries": [
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixProjection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixProjection_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixExtension",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixProjection_extension",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixProjection_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixProjection_comp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldNextRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixRow_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldNextRow_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixRow_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.mem_heldPrefixRow_ker_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldNextRow_on_prefix_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixRow_succ_ker",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixNestedIsometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixNestedIsometry_coe",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixRow_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixRow_zero_ker",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixRow_full",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.heldPrefixRow_full_ker",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.contMDiff_heldPrefixRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch05.contMDiff_heldNextRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "log_sha256": "f7823289362624a96897953eb4d4bba28dbc15e873827dc0935bf925f485903f",
+  "elapsed_seconds": 6.06098853200092
+}

@@ -1,0 +1,31 @@
+{
+  "source_sha256": "0e28e558afa67efea86eba130e4d0db1b5015ddcfa00ecfab82d8debbc8a73b0",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/RieszRowSplitting.olean",
+        "CriticalEmbedding/NewBatch05/RieszRowSplitting.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 0,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-row-03-producer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/RieszRowAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 0,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-row-03-consumer.log",
+      "sha256": "700153c9b48553c9dc845d3316f4dcb3ced5f8753b1b1680414f91e4254d9ca0"
+    }
+  ]
+}

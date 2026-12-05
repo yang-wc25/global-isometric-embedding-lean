@@ -1,0 +1,226 @@
+[
+  {
+    "mod": "CriticalEmbedding.Foundations.Phase1.BundleSmooth",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleSmooth.olean",
+      "CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean"
+    ],
+    "returncode": 0,
+    "sha256": "c60c7f56d12473e5c45e66c91167a49da345620896781a88bfd69780fee694c7",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Foundations.Phase1.BundleSmooth.log"
+  },
+  {
+    "mod": "CriticalEmbedding.Foundations.Phase1.BundleHomOperations",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.olean",
+      "CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean"
+    ],
+    "returncode": 0,
+    "sha256": "4c1b35a086b524a290761b4ed97ed590cd744b81fc031e26ca8eb16f9b93de71",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Foundations.Phase1.BundleHomOperations.log"
+  },
+  {
+    "mod": "CriticalEmbedding.Foundations.Phase1.BundleMetricFlat",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.olean",
+      "CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean"
+    ],
+    "returncode": 0,
+    "sha256": "2395c9c3f1c27363f9cd1266ff29a03622e83bdf8deb70a05fa22e705cb66627",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Foundations.Phase1.BundleMetricFlat.log"
+  },
+  {
+    "mod": "GlobalEmbedding.Paper.SupportedKernelBlockChart",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedKernelBlockChart.olean",
+      "GlobalEmbedding/Paper/SupportedKernelBlockChart.lean"
+    ],
+    "returncode": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-GlobalEmbedding.Paper.SupportedKernelBlockChart.log"
+  },
+  {
+    "mod": "GlobalEmbedding.Paper.SupportedRankKernelComplementInverse",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.olean",
+      "GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean"
+    ],
+    "returncode": 0,
+    "sha256": "afabed54e145fc8edf5fe5f4ca73692473261027abb62c6e2d8f09b70c8a277b",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-GlobalEmbedding.Paper.SupportedRankKernelComplementInverse.log"
+  },
+  {
+    "mod": "GlobalEmbedding.Paper.SupportedRankKernelGraphVariation",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.olean",
+      "GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean"
+    ],
+    "returncode": 0,
+    "sha256": "552c874d4f94e5f4c480cc3366de0fef54afc3af922ffb66c793a43808cd73d7",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-GlobalEmbedding.Paper.SupportedRankKernelGraphVariation.log"
+  },
+  {
+    "mod": "GlobalEmbedding.Paper.SupportedKernelParametrization",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedKernelParametrization.olean",
+      "GlobalEmbedding/Paper/SupportedKernelParametrization.lean"
+    ],
+    "returncode": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-GlobalEmbedding.Paper.SupportedKernelParametrization.log"
+  },
+  {
+    "mod": "CriticalEmbedding.Foundations.Phase1.KernelBundle",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/KernelBundle.olean",
+      "CriticalEmbedding/Foundations/Phase1/KernelBundle.lean"
+    ],
+    "returncode": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Foundations.Phase1.KernelBundle.log"
+  },
+  {
+    "mod": "CriticalEmbedding.Foundations.Phase1.KernelAtlas",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/KernelAtlas.olean",
+      "CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean"
+    ],
+    "returncode": 0,
+    "sha256": "a06ade691ab3b09248b58a46850ea9280c1375eb8ba42cd3f3c7b01bef2c392c",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Foundations.Phase1.KernelAtlas.log"
+  },
+  {
+    "mod": "Mathlib.Topology.Algebra.Module.Equiv.Submodule",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/Equiv/Submodule.olean",
+      "Mathlib/Topology/Algebra/Module/Equiv/Submodule.lean"
+    ],
+    "returncode": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-Mathlib.Topology.Algebra.Module.Equiv.Submodule.log"
+  },
+  {
+    "mod": "CriticalEmbedding.Foundations.Phase1.BundleKernel",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleKernel.olean",
+      "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean"
+    ],
+    "returncode": 0,
+    "sha256": "ced95070b21469f9a19a1c26d0aa83ce382162167ae83a547660e26c70b23bb0",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Foundations.Phase1.BundleKernel.log"
+  },
+  {
+    "mod": "CriticalEmbedding.Foundations.Phase1.ModelTransport",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ModelTransport.olean",
+      "CriticalEmbedding/Foundations/Phase1/ModelTransport.lean"
+    ],
+    "returncode": 0,
+    "sha256": "41f1c786a7c06a6a7a94132dd05e07d4133e6c4093eeb2043efe1d08d65c2163",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Foundations.Phase1.ModelTransport.log"
+  },
+  {
+    "mod": "CriticalEmbedding.Foundations.Phase1.KernelSubbundle",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.olean",
+      "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean"
+    ],
+    "returncode": 0,
+    "sha256": "3ad41d079fe8ebadd513ae64b5171a650a423748683a3e7e9531967bd5262577",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Foundations.Phase1.KernelSubbundle.log"
+  },
+  {
+    "mod": "CriticalEmbedding.Stress.Phase1.FiberInterface",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/Phase1/FiberInterface.olean",
+      "CriticalEmbedding/Stress/Phase1/FiberInterface.lean"
+    ],
+    "returncode": 0,
+    "sha256": "7a98751cf5f947eac439e54891a1fe0a4fb9963dc30a2eb591111fb38d967700",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Stress.Phase1.FiberInterface.log"
+  },
+  {
+    "mod": "CriticalEmbedding.Stress.KernelSurjectivity",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/KernelSurjectivity.olean",
+      "CriticalEmbedding/Stress/KernelSurjectivity.lean"
+    ],
+    "returncode": 0,
+    "sha256": "177a637d1faba5b4abc6a64e3ee229701a0c4a883b8ed3f29740c8a7f76bc4c9",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Stress.KernelSurjectivity.log"
+  },
+  {
+    "mod": "CriticalEmbedding.Foundations.Phase1.NestedKernel",
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+    "argv": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernel.olean",
+      "CriticalEmbedding/Foundations/Phase1/NestedKernel.lean"
+    ],
+    "returncode": 0,
+    "sha256": "78f1d53afb4b425ac10f977f025985f826d478a39f88307158eac1747f2ddb2d",
+    "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/riesz-dep-CriticalEmbedding.Foundations.Phase1.NestedKernel.log"
+  }
+]

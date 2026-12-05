@@ -65,6 +65,45 @@ closeness under arbitrary positive scalar multiplication, and the actual
 bijectivity of the straight segment from the original equivalence to the
 same selected smooth equivalence.
 
+The second packet was published as
+`3e8dce032a5906c03f7683e16dccb92a7dda1db9`, with parent/expected SHA
+`78b81fa5167c954496b28462b5d38e06a164c099` and `force=false`. All 69
+submitted UTF-8 contents and Git blobs matched a complete readback at the
+immutable commit. The same four explicit Lake targets then actually
+passed again: 3,224 jobs in 2.900633 seconds, with all 17 released source
+hashes unchanged. The raw post-readback log SHA256 is
+`33a87c7f2830b7d854325c907fb3fcff009623bd26b5533125c0998b63d380e1`.
+
+## Third packet: four producers and an independent 36-query audit
+
+The four production sources below have actual warning-as-error successes.
+`ChecksCancellation.lean` independently compiled on its first run and
+queried all 32 public producer declarations plus four external consumers.
+Every one of its 36 axiom closures is exactly the standard three axioms.
+The four imported source hashes and the four actual imported object
+hashes stayed unchanged. The explicit five-target Lake integration
+actually exited 0: 3,247 jobs in 56.312874 seconds. All 23 source hashes
+in the first three packet scopes remained unchanged.
+
+| Source | Actual result | Inputs that remain explicit |
+| --- | --- | --- |
+| `NamedLineCancellation.lean` | One fiber equivalence to the actual perpendicular bundle and the same two total-space actions | Actual stable equivalence and its inverse; actual ambient isometry carrying the normalized named axis to the target axis |
+| `ElectedLineCancellation.lean` | One unstabilized fiber equivalence and actual total-space homeomorphism, with both formulas | Two actual continuous stable splittings into one smooth reference pullback; `dim(base)+1 < rank(reference)` |
+| `RieszRowSplitting.lean` | Canonical row-normalized metric dual, same split equivalence and smooth inverse total-space map | Same actual scalar row is smooth and onto; an independently specified smooth positive metric |
+| `HeldRowPrefixes.lean` | Same named prefix rows, actual residual-row surjectivity and nested-kernel identity, with smoothness | Same full held table is supplied and onto; smoothness is required only for the smooth conclusions |
+
+The external consumers test both directions of the same Riesz split and
+orthogonality in the prescribed metric, zero/full row endpoints including
+`q=0`, the inverse nested identification on every ambient vector and
+every further scalar row, and mutually inverse maps on continuous
+sections of two actual kernels. They do not assume a global frame or an
+isometric initial stable map. The mathematical audit is frozen in
+`AUDIT_ROW_CANCELLATION.md`.
+
+The first three independently checked packet scopes contain 96 public
+declarations and consumers. This count is not a proof count for the
+global embedding theorem.
+
 ## Continuing proof nodes
 
 `DEPENDENCIES.md` and `ROW_CANCELLATION_PLAN.md` fix the subsequent fine
@@ -82,6 +121,27 @@ original restricted metric and the already published nested-kernel
 identifications. The full finite iteration, its precise pullback/model
 identifications, and the manuscript's original held-surjectivity input
 are still open. A condition on a supplied held map is not its existence.
+
+Subsequent registered leaves are kept outside that fixed packet:
+UT10 packages the existing inherited smooth inner product on the actual
+Euclidean-model kernel; UT11 compares the kernel atlas under genuine
+pullback; UT12 compares the original zero, full and successor prefix
+total spaces on the same ambient vectors. UT13 pulls back the same
+stable equivalence and its inverse; UT14 performs finite cancellation
+of an actual split sequence; UT15 constructs the held-prefix stable
+splittings from the same Riesz lifts. Each reuses the original
+Foundations atlas, metric, model transport and parameter smoothness
+criteria. The closed pulse interval already has a Mathlib manifold with
+boundary structure; its geometric held row still needs its own proved
+smoothness in the actual product model.
+
+UT16 is registered separately to construct the full actual held/reference
+kernel comparison from the original two smooth onto rows and an arbitrary
+independently prescribed smooth metric. It fixes the original prefix
+atlases before selecting the official metric-induced fiber norms, then
+uses UT15's actual splits, UT14's finite induction and UT12's endpoint
+comparisons. This application is still in progress and is not included in
+the third packet's successful declarations.
 
 Three direct Astra Ultra agents only; no descendants, schedules or wake-ups. All code changes are confined to this directory. No custom axiom, admitted proof, or unchecked geometric input is permitted.
 

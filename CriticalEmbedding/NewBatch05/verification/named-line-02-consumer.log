@@ -1,0 +1,22 @@
+@CriticalEmbedding.NewBatch05.exists_named_line_cancellation : ∀ {B : Type u_1} {S : Type u_2} {F : Type u_3}
+  [inst : TopologicalSpace B] [inst_1 : NormedAddCommGroup S] [inst_2 : NormedSpace ℝ S] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace ℝ F] {U : B → Type u_4} {V : B → Type u_5} [inst_5 : (x : B) → NormedAddCommGroup (U x)]
+  [inst_6 : (x : B) → NormedSpace ℝ (U x)] [inst_7 : (x : B) → NormedAddCommGroup (V x)]
+  [inst_8 : (x : B) → InnerProductSpace ℝ (V x)] [inst_9 : TopologicalSpace (Bundle.TotalSpace S U)]
+  [inst_10 : FiberBundle S U] [VectorBundle ℝ S U] [inst_12 : TopologicalSpace (Bundle.TotalSpace F V)]
+  [inst_13 : FiberBundle F V] [inst_14 : VectorBundle ℝ F V] [IsContinuousRiemannianBundle F V]
+  (J : (x : B) → (U x × ℝ) ≃L[ℝ] V x),
+  (Continuous fun z => ⟨z.proj, (J z.proj) z.snd⟩) →
+    (Continuous fun z => ⟨z.proj, (J z.proj).symm z.snd⟩) →
+      ∀ (k : (x : B) → V x) (Q : (x : B) → V x ≃ₗᵢ[ℝ] V x),
+        (Continuous fun z => ⟨z.proj, (Q z.proj) z.snd⟩) →
+          (Continuous fun z => ⟨z.proj, (Q z.proj).symm z.snd⟩) →
+            (∀ (x : B), (Q x) (‖(J x) (0, 1)‖⁻¹ • (J x) (0, 1)) = k x) →
+              ∃ C Ψ,
+                (∀ (x : B) (w : U x),
+                    ↑((C x) w) = (CriticalEmbedding.NewBatch10.unitNormalProjection (k x)) ((Q x) ((J x) (w, 0)))) ∧
+                  (∀ (x : B) (z : ↥(ℝ ∙ k x)ᗮ), (C x).symm z = ((J x).symm ((Q x).symm ↑z)).1) ∧
+                    (∀ (z : Bundle.TotalSpace S U), ↑(Ψ z) = ⟨z.proj, ↑((C z.proj) z.snd)⟩) ∧
+                      ∀ (z : CriticalEmbedding.NewBatch05.OrthogonalTotalSpace k),
+                        Ψ.symm z = ⟨(↑z).proj, (C (↑z).proj).symm ⟨(↑z).snd, ⋯⟩⟩
+'CriticalEmbedding.NewBatch05.exists_named_line_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]

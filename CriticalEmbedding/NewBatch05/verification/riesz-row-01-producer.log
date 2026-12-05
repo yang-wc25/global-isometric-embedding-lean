@@ -1,0 +1,683 @@
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:25:31: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (bundleMetricFlat g x).symm
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:30:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.RieszRowSplitting.0.CriticalEmbedding.NewBatch05.termU` has not been implemented
+  u
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:31:32: error(lean.unknownIdentifier): Unknown identifier `g`
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:31:37: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.RieszRowSplitting.0.CriticalEmbedding.NewBatch05.termU` has not been implemented
+  u
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:31:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace ?m.76 V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:31:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle ?m.76 V
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:31:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  VectorBundle ℝ ?m.76 V
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:31:69: error(lean.unknownIdentifier): Unknown identifier `g`
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:42:40: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.RieszRowSplitting.0.CriticalEmbedding.NewBatch05.termU` has not been implemented
+  u
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:42:50: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.RieszRowSplitting.0.CriticalEmbedding.NewBatch05.termU` has not been implemented
+  u
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:45:9: error: Function expected at
+  rieszRowLift ?m.73 L
+but this term has type
+  ?m.69 L
+
+Note: Expected a function because this term is being applied to the argument
+  x
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:45:22: error: Application type mismatch: The argument
+  g
+has type
+  ContMDiffRiemannianMetric I ∞ S V
+but is expected to have type
+  (x : (x : B) → V x →L[ℝ] ℝ) → ?m.69 x →L[ℝ] ℝ
+in the application
+  rieszRowLift g
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:49:42: error: Function expected at
+  rieszRowLift ?m.100 L
+but this term has type
+  ?m.96 L
+
+Note: Expected a function because this term is being applied to the argument
+  x
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:49:55: error: Application type mismatch: The argument
+  g
+has type
+  ContMDiffRiemannianMetric I ∞ S V
+but is expected to have type
+  (x : (x : B) → V x →L[ℝ] ℝ) → ?m.96 x →L[ℝ] ℝ
+in the application
+  rieszRowLift g
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:52:48: error: Application type mismatch: The argument
+  L
+has type
+  (x : B) → V x →L[ℝ] ℝ
+of sort `Type (max (max u_3 0) u_5)` but is expected to have type
+  ℝ
+of sort `Type` in the application
+  (rieszRowLinearLift g) L
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:54:31: error(lean.unknownIdentifier): Unknown identifier `g`
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:61:75: error: Application type mismatch: The argument
+  L
+has type
+  (x : B) → V x →L[ℝ] ℝ
+of sort `Type (max (max u_3 0) u_5)` but is expected to have type
+  ℝ
+of sort `Type` in the application
+  (rieszRowLinearLift g) L
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:62:36: error: Application type mismatch: The argument
+  x
+has type
+  B
+of sort `Type u_3` but is expected to have type
+  ℝ
+of sort `Type` in the application
+  rieszRow_rightInverse ?m.156 ?m.158 ?m.159 x
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:62:33: error: Application type mismatch: The argument
+  hs
+has type
+  ∀ (x : B), Function.Surjective ⇑(L x)
+of sort `Prop` but is expected to have type
+  ?m.150
+of sort `Type ?u.109` in the application
+  rieszRow_rightInverse ?m.156 ?m.158 hs
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:66:4: error: Function expected at
+  (rieszRowSplitting ?m.83 ?m.85 ?m.86) ?m.90
+but this term has type
+  ?m.79 ?m.86
+
+Note: Expected a function because this term is being applied to the argument
+  z
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:66:55: error: Function expected at
+  rieszRowLift ?m.106 L
+but this term has type
+  ?m.102 L
+
+Note: Expected a function because this term is being applied to the argument
+  x
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:66:68: error: Application type mismatch: The argument
+  g
+has type
+  ContMDiffRiemannianMetric I ∞ S V
+but is expected to have type
+  (x : (x : B) → V x →L[ℝ] ℝ) → ?m.102 x →L[ℝ] ℝ
+in the application
+  rieszRowLift g
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:71:68: error: Function expected at
+  rieszRowLift ?m.74 L
+but this term has type
+  ?m.70 L
+
+Note: Expected a function because this term is being applied to the argument
+  x
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:71:6: error(lean.invalidField): Invalid field notation: Type of
+  (rieszRowSplitting ?m.100 ?m.102 ?m.103) ?m.107
+is not known; cannot resolve field `symm`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `symm`
+  • `AddCommute.symm`
+  • `AddCon.symm`
+  • `AddEquiv.symm`
+  • `AffineEquiv.symm`
+  • `AffineIsometryEquiv.symm`
+  • `AlgEquiv.symm`
+  • `And.symm`
+  • `AntisymmRel.symm`
+  • `Associated.symm`
+  • `BEq.symm`
+  • `Codisjoint.symm`
+  • `Commute.symm`
+  • `Con.symm`
+  • `ContinuousAddEquiv.symm`
+  • `ContinuousAffineEquiv.symm`
+  • `ContinuousAlgEquiv.symm`
+  • `ContinuousLinearEquiv.symm`
+  • `ContinuousMulEquiv.symm`
+  • `Diffeomorph.symm`
+  • `DilationEquiv.symm`
+  • `Disjoint.symm`
+  • `Eq.symm`
+  • `Equiv.symm`
+  • `Equivalence.symm`
+  • `HEq.symm`
+  • `Homeomorph.symm`
+  • `Iff.symm`
+  • `Inseparable.symm`
+  • `InvImage.symm`
+  • `IsAddConj.symm`
+  • `IsBoundedBilinearMap.symm`
+  • `IsChain.symm`
+  • `IsCompl.symm`
+  • `IsConj.symm`
+  • `IsCoprime.symm`
+  • `IsMaxAntichain.symm`
+  • `IsMaxChain.symm`
+  • `IsRelPrime.symm`
+  • `IsometryEquiv.symm`
+  • `Joined.symm`
+  • `JoinedIn.symm`
+  • `LinearEquiv.symm`
+  • `LinearIsometryEquiv.symm`
+  • `ModelWithCorners.symm`
+  • `MulEquiv.symm`
+  • `Ne.symm`
+  • `OpenPartialHomeomorph.symm`
+  • `Or.symm`
+  • `OrderAddMonoidIso.symm`
+  • `OrderIso.symm`
+  • `OrderMonoidIso.symm`
+  • `OrderRingIso.symm`
+  • `PartialEquiv.symm`
+  • `PartialEquivBEq.symm`
+  • `PartialHomeomorph.symm`
+  • `Path.symm`
+  • `RelEmbedding.symm`
+  • `RelIso.symm`
+  • `RingCon.symm`
+  • `RingEquiv.symm`
+  • `RingHomInvPair.symm`
+  • `SModEq.symm`
+  • `SMulCommClass.symm`
+  • `SameRay.symm`
+  • `SeparatedNhds.symm`
+  • `SetRel.symm`
+  • `Setoid.symm`
+  • `Specializes.symm`
+  • `StarAlgEquiv.symm`
+  • `StarMulEquiv.symm`
+  • `StarRingEquiv.symm`
+  • `Structomorph.symm`
+  • `StructureGroupoid.symm`
+  • `Subtype.symm`
+  • `UniformEquiv.symm`
+  • `UniformSpace.symm`
+  • `VAddCommClass.symm`
+  • `unitInterval.symm`
+  • `AddCommGroup.ModEq.symm`
+  • `AddConGen.Rel.symm`
+  • `AffineSubspace.Parallel.symm`
+  • `Algebra.IsPushout.symm`
+  • `Array.Perm.symm`
+  • `Asymptotics.IsBigO.symm`
+  • `Asymptotics.IsBigOTVS.symm`
+  • `Asymptotics.IsBigOWith.symm`
+  • `Asymptotics.IsEquivalent.symm`
+  • `Asymptotics.IsLittleO.symm`
+  • `Asymptotics.IsLittleOTVS.symm`
+  • `Asymptotics.IsTheta.symm`
+  • `Asymptotics.IsThetaTVS.symm`
+  • `ContMDiffRiemannianMetric.symm`
+  • `ContinuousRiemannianMetric.symm`
+  • `Pretrivialization.symm`
+  • `RiemannianMetric.symm`
+  • `Trivialization.symm`
+  • `CompositionSeries.Equivalent.symm`
+  • `ConGen.Rel.symm`
+  • `Convexity.IsConvexCombComm.symm`
+  • `ENNReal.HolderConjugate.symm`
+  • `ENNReal.HolderTriple.symm`
+  • `Equiv.subsingleton.symm`
+  • `EventuallyEq.symm`
+  • `EventuallyEqSet.symm`
+  • `Function.Commute.symm`
+  • `Int.ModEq.symm`
+  • `List.Disjoint.symm`
+  • `List.IsRotated.symm`
+  • `List.Perm.symm`
+  • `Matrix.IsDetpBalanced.symm`
+  • `NNReal.HolderConjugate.symm`
+  • `NNReal.HolderTriple.symm`
+  • `Nat.Coprime.symm`
+  • `Nat.ModEq.symm`
+  • `OpenPartialHomeomorph.IsImage.symm`
+  • `OpenPartialHomeomorph.MDifferentiable.symm`
+  • `PartialEquiv.IsImage.symm`
+  • `QuadraticMap.IsOrtho.symm`
+  • `Real.HolderConjugate.symm`
+  • `Real.HolderTriple.symm`
+  • `Relation.EqvGen.symm`
+  • `Relation.Join.symm`
+  • `Relation.SymmGen.symm`
+  • `Relator.BiTotal.symm`
+  • `Relator.LeftTotal.symm`
+  • `Relator.RightTotal.symm`
+  • `RingConGen.Rel.symm`
+  • `Set.BijOn.symm`
+  • `Set.EqOn.symm`
+  • `Set.InvOn.symm`
+  • `Std.Symm.symm`
+  • `Submodule.IsOrtho.symm`
+  • `Submodule.IsTopCompl.symm`
+  • `Sym2.Rel.symm`
+  • `UniformSpace.Core.symm`
+  • `Vector.Perm.symm`
+  • `AddConGen.Rel.below.symm`
+  • `ConGen.Rel.below.symm`
+  • `Equiv.Perm.Disjoint.symm`
+  • `Equiv.Perm.SameCycle.symm`
+  • `Equiv.Perm.subtypeCongr.symm`
+  • `Lean.Parser.Tactic.symm`
+  • `Relation.EqvGen.below.symm`
+  • `RingConGen.Rel.below.symm`
+  • `Std.BundledIterM.Equiv.symm`
+  • `Std.DHashMap.Equiv.symm`
+  • `Std.DTreeMap.Equiv.symm`
+  • `Std.HashMap.Equiv.symm`
+  • `Std.HashSet.Equiv.symm`
+  • `Std.Iter.Equiv.symm`
+  • `Std.IterM.Equiv.symm`
+  • `Std.TreeMap.Equiv.symm`
+  • `Std.TreeSet.Equiv.symm`
+  • `Lean.Meta.SolveByElim.ApplyRulesConfig.symm`
+  • `Mathlib.Tactic.ClickSuggestions.GrwLemma.symm`
+  • `Mathlib.Tactic.ClickSuggestions.RwKey.symm`
+  • `Mathlib.Tactic.ClickSuggestions.RwLemma.symm`
+  • `Mathlib.Tactic.LibraryRewrite.Rewrite.symm`
+  • `Mathlib.Tactic.LibraryRewrite.RewriteInterface.symm`
+  • `Mathlib.Tactic.LibraryRewrite.RewriteLemma.symm`
+  • `Std.DHashMap.Raw.Equiv.symm`
+  • `Std.Do.SPred.bientails.symm`
+  • `Std.HashMap.Raw.Equiv.symm`
+  • `Std.DTreeMap.Internal.Impl.BalancedAtRoot.symm`
+  • `Std.DTreeMap.Internal.Impl.Equiv.symm`
+  • `Std.DTreeMap.Internal.Impl.SameKeys.symm`
+  • `Lean.Meta.Grind.Arith.Linear.RingEqCnstrProof.symm`
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:72:7: error(lean.invalidField): Invalid field notation: Type of
+  (rieszRowSplitting ?m.119 ?m.121 ?m.122) ?m.128
+is not known; cannot resolve field `symm`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `symm`
+  • `AddCommute.symm`
+  • `AddCon.symm`
+  • `AddEquiv.symm`
+  • `AffineEquiv.symm`
+  • `AffineIsometryEquiv.symm`
+  • `AlgEquiv.symm`
+  • `And.symm`
+  • `AntisymmRel.symm`
+  • `Associated.symm`
+  • `BEq.symm`
+  • `Codisjoint.symm`
+  • `Commute.symm`
+  • `Con.symm`
+  • `ContinuousAddEquiv.symm`
+  • `ContinuousAffineEquiv.symm`
+  • `ContinuousAlgEquiv.symm`
+  • `ContinuousLinearEquiv.symm`
+  • `ContinuousMulEquiv.symm`
+  • `Diffeomorph.symm`
+  • `DilationEquiv.symm`
+  • `Disjoint.symm`
+  • `Eq.symm`
+  • `Equiv.symm`
+  • `Equivalence.symm`
+  • `HEq.symm`
+  • `Homeomorph.symm`
+  • `Iff.symm`
+  • `Inseparable.symm`
+  • `InvImage.symm`
+  • `IsAddConj.symm`
+  • `IsBoundedBilinearMap.symm`
+  • `IsChain.symm`
+  • `IsCompl.symm`
+  • `IsConj.symm`
+  • `IsCoprime.symm`
+  • `IsMaxAntichain.symm`
+  • `IsMaxChain.symm`
+  • `IsRelPrime.symm`
+  • `IsometryEquiv.symm`
+  • `Joined.symm`
+  • `JoinedIn.symm`
+  • `LinearEquiv.symm`
+  • `LinearIsometryEquiv.symm`
+  • `ModelWithCorners.symm`
+  • `MulEquiv.symm`
+  • `Ne.symm`
+  • `OpenPartialHomeomorph.symm`
+  • `Or.symm`
+  • `OrderAddMonoidIso.symm`
+  • `OrderIso.symm`
+  • `OrderMonoidIso.symm`
+  • `OrderRingIso.symm`
+  • `PartialEquiv.symm`
+  • `PartialEquivBEq.symm`
+  • `PartialHomeomorph.symm`
+  • `Path.symm`
+  • `RelEmbedding.symm`
+  • `RelIso.symm`
+  • `RingCon.symm`
+  • `RingEquiv.symm`
+  • `RingHomInvPair.symm`
+  • `SModEq.symm`
+  • `SMulCommClass.symm`
+  • `SameRay.symm`
+  • `SeparatedNhds.symm`
+  • `SetRel.symm`
+  • `Setoid.symm`
+  • `Specializes.symm`
+  • `StarAlgEquiv.symm`
+  • `StarMulEquiv.symm`
+  • `StarRingEquiv.symm`
+  • `Structomorph.symm`
+  • `StructureGroupoid.symm`
+  • `Subtype.symm`
+  • `UniformEquiv.symm`
+  • `UniformSpace.symm`
+  • `VAddCommClass.symm`
+  • `unitInterval.symm`
+  • `AddCommGroup.ModEq.symm`
+  • `AddConGen.Rel.symm`
+  • `AffineSubspace.Parallel.symm`
+  • `Algebra.IsPushout.symm`
+  • `Array.Perm.symm`
+  • `Asymptotics.IsBigO.symm`
+  • `Asymptotics.IsBigOTVS.symm`
+  • `Asymptotics.IsBigOWith.symm`
+  • `Asymptotics.IsEquivalent.symm`
+  • `Asymptotics.IsLittleO.symm`
+  • `Asymptotics.IsLittleOTVS.symm`
+  • `Asymptotics.IsTheta.symm`
+  • `Asymptotics.IsThetaTVS.symm`
+  • `ContMDiffRiemannianMetric.symm`
+  • `ContinuousRiemannianMetric.symm`
+  • `Pretrivialization.symm`
+  • `RiemannianMetric.symm`
+  • `Trivialization.symm`
+  • `CompositionSeries.Equivalent.symm`
+  • `ConGen.Rel.symm`
+  • `Convexity.IsConvexCombComm.symm`
+  • `ENNReal.HolderConjugate.symm`
+  • `ENNReal.HolderTriple.symm`
+  • `Equiv.subsingleton.symm`
+  • `EventuallyEq.symm`
+  • `EventuallyEqSet.symm`
+  • `Function.Commute.symm`
+  • `Int.ModEq.symm`
+  • `List.Disjoint.symm`
+  • `List.IsRotated.symm`
+  • `List.Perm.symm`
+  • `Matrix.IsDetpBalanced.symm`
+  • `NNReal.HolderConjugate.symm`
+  • `NNReal.HolderTriple.symm`
+  • `Nat.Coprime.symm`
+  • `Nat.ModEq.symm`
+  • `OpenPartialHomeomorph.IsImage.symm`
+  • `OpenPartialHomeomorph.MDifferentiable.symm`
+  • `PartialEquiv.IsImage.symm`
+  • `QuadraticMap.IsOrtho.symm`
+  • `Real.HolderConjugate.symm`
+  • `Real.HolderTriple.symm`
+  • `Relation.EqvGen.symm`
+  • `Relation.Join.symm`
+  • `Relation.SymmGen.symm`
+  • `Relator.BiTotal.symm`
+  • `Relator.LeftTotal.symm`
+  • `Relator.RightTotal.symm`
+  • `RingConGen.Rel.symm`
+  • `Set.BijOn.symm`
+  • `Set.EqOn.symm`
+  • `Set.InvOn.symm`
+  • `Std.Symm.symm`
+  • `Submodule.IsOrtho.symm`
+  • `Submodule.IsTopCompl.symm`
+  • `Sym2.Rel.symm`
+  • `UniformSpace.Core.symm`
+  • `Vector.Perm.symm`
+  • `AddConGen.Rel.below.symm`
+  • `ConGen.Rel.below.symm`
+  • `Equiv.Perm.Disjoint.symm`
+  • `Equiv.Perm.SameCycle.symm`
+  • `Equiv.Perm.subtypeCongr.symm`
+  • `Lean.Parser.Tactic.symm`
+  • `Relation.EqvGen.below.symm`
+  • `RingConGen.Rel.below.symm`
+  • `Std.BundledIterM.Equiv.symm`
+  • `Std.DHashMap.Equiv.symm`
+  • `Std.DTreeMap.Equiv.symm`
+  • `Std.HashMap.Equiv.symm`
+  • `Std.HashSet.Equiv.symm`
+  • `Std.Iter.Equiv.symm`
+  • `Std.IterM.Equiv.symm`
+  • `Std.TreeMap.Equiv.symm`
+  • `Std.TreeSet.Equiv.symm`
+  • `Lean.Meta.SolveByElim.ApplyRulesConfig.symm`
+  • `Mathlib.Tactic.ClickSuggestions.GrwLemma.symm`
+  • `Mathlib.Tactic.ClickSuggestions.RwKey.symm`
+  • `Mathlib.Tactic.ClickSuggestions.RwLemma.symm`
+  • `Mathlib.Tactic.LibraryRewrite.Rewrite.symm`
+  • `Mathlib.Tactic.LibraryRewrite.RewriteInterface.symm`
+  • `Mathlib.Tactic.LibraryRewrite.RewriteLemma.symm`
+  • `Std.DHashMap.Raw.Equiv.symm`
+  • `Std.Do.SPred.bientails.symm`
+  • `Std.HashMap.Raw.Equiv.symm`
+  • `Std.DTreeMap.Internal.Impl.BalancedAtRoot.symm`
+  • `Std.DTreeMap.Internal.Impl.Equiv.symm`
+  • `Std.DTreeMap.Internal.Impl.SameKeys.symm`
+  • `Lean.Meta.Grind.Arith.Linear.RingEqCnstrProof.symm`
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:72:33: error: Application type mismatch: The argument
+  x
+has type
+  B
+but is expected to have type
+  ↥(↑(?m.119 ?m.122)).ker × ℝ
+in the application
+  (rieszRowSplitting ?m.119 ?m.121 ?m.122) x
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:78:65: error: Function expected at
+  rieszRowLift ?m.162 L
+but this term has type
+  ?m.158 L
+
+Note: Expected a function because this term is being applied to the argument
+  x
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:78:78: error: Application type mismatch: The argument
+  g
+has type
+  ContMDiffRiemannianMetric I ∞ S V
+but is expected to have type
+  (x : (x : B) → V x →L[ℝ] ℝ) → ?m.158 x →L[ℝ] ℝ
+in the application
+  rieszRowLift g
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:124:31: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (l x).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:132:12: error(lean.unknownIdentifier): Unknown identifier `«A».totalSpaceTopology`
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:133:12: error(lean.unknownIdentifier): Unknown identifier `«A».toFiberBundle`
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:135:35: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.RieszRowSplitting.0.CriticalEmbedding.NewBatch05.termK` has not been implemented
+  K
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:135:66: error: Function expected at
+  (rieszRowSplitting ?m.265 ?m.267 ?m.268) ?m.275
+but this term has type
+  ?m.261 ?m.268
+
+Note: Expected a function because this term is being applied to the argument
+  z.snd
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:137:63: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.RieszRowSplitting.0.CriticalEmbedding.NewBatch05.termK` has not been implemented
+  K
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:138:9: error(lean.invalidField): Invalid field notation: Type of
+  (rieszRowSplitting ?m.356 ?m.358 ?m.359) ?m.366
+is not known; cannot resolve field `symm`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `symm`
+  • `AddCommute.symm`
+  • `AddCon.symm`
+  • `AddEquiv.symm`
+  • `AffineEquiv.symm`
+  • `AffineIsometryEquiv.symm`
+  • `AlgEquiv.symm`
+  • `And.symm`
+  • `AntisymmRel.symm`
+  • `Associated.symm`
+  • `BEq.symm`
+  • `Codisjoint.symm`
+  • `Commute.symm`
+  • `Con.symm`
+  • `ContinuousAddEquiv.symm`
+  • `ContinuousAffineEquiv.symm`
+  • `ContinuousAlgEquiv.symm`
+  • `ContinuousLinearEquiv.symm`
+  • `ContinuousMulEquiv.symm`
+  • `Diffeomorph.symm`
+  • `DilationEquiv.symm`
+  • `Disjoint.symm`
+  • `Eq.symm`
+  • `Equiv.symm`
+  • `Equivalence.symm`
+  • `HEq.symm`
+  • `Homeomorph.symm`
+  • `Iff.symm`
+  • `Inseparable.symm`
+  • `InvImage.symm`
+  • `IsAddConj.symm`
+  • `IsBoundedBilinearMap.symm`
+  • `IsChain.symm`
+  • `IsCompl.symm`
+  • `IsConj.symm`
+  • `IsCoprime.symm`
+  • `IsMaxAntichain.symm`
+  • `IsMaxChain.symm`
+  • `IsRelPrime.symm`
+  • `IsometryEquiv.symm`
+  • `Joined.symm`
+  • `JoinedIn.symm`
+  • `LinearEquiv.symm`
+  • `LinearIsometryEquiv.symm`
+  • `ModelWithCorners.symm`
+  • `MulEquiv.symm`
+  • `Ne.symm`
+  • `OpenPartialHomeomorph.symm`
+  • `Or.symm`
+  • `OrderAddMonoidIso.symm`
+  • `OrderIso.symm`
+  • `OrderMonoidIso.symm`
+  • `OrderRingIso.symm`
+  • `PartialEquiv.symm`
+  • `PartialEquivBEq.symm`
+  • `PartialHomeomorph.symm`
+  • `Path.symm`
+  • `RelEmbedding.symm`
+  • `RelIso.symm`
+  • `RingCon.symm`
+  • `RingEquiv.symm`
+  • `RingHomInvPair.symm`
+  • `SModEq.symm`
+  • `SMulCommClass.symm`
+  • `SameRay.symm`
+  • `SeparatedNhds.symm`
+  • `SetRel.symm`
+  • `Setoid.symm`
+  • `Specializes.symm`
+  • `StarAlgEquiv.symm`
+  • `StarMulEquiv.symm`
+  • `StarRingEquiv.symm`
+  • `Structomorph.symm`
+  • `StructureGroupoid.symm`
+  • `Subtype.symm`
+  • `UniformEquiv.symm`
+  • `UniformSpace.symm`
+  • `VAddCommClass.symm`
+  • `unitInterval.symm`
+  • `AddCommGroup.ModEq.symm`
+  • `AddConGen.Rel.symm`
+  • `AffineSubspace.Parallel.symm`
+  • `Algebra.IsPushout.symm`
+  • `Array.Perm.symm`
+  • `Asymptotics.IsBigO.symm`
+  • `Asymptotics.IsBigOTVS.symm`
+  • `Asymptotics.IsBigOWith.symm`
+  • `Asymptotics.IsEquivalent.symm`
+  • `Asymptotics.IsLittleO.symm`
+  • `Asymptotics.IsLittleOTVS.symm`
+  • `Asymptotics.IsTheta.symm`
+  • `Asymptotics.IsThetaTVS.symm`
+  • `ContMDiffRiemannianMetric.symm`
+  • `ContinuousRiemannianMetric.symm`
+  • `Pretrivialization.symm`
+  • `RiemannianMetric.symm`
+  • `Trivialization.symm`
+  • `CompositionSeries.Equivalent.symm`
+  • `ConGen.Rel.symm`
+  • `Convexity.IsConvexCombComm.symm`
+  • `ENNReal.HolderConjugate.symm`
+  • `ENNReal.HolderTriple.symm`
+  • `Equiv.subsingleton.symm`
+  • `EventuallyEq.symm`
+  • `EventuallyEqSet.symm`
+  • `Function.Commute.symm`
+  • `Int.ModEq.symm`
+  • `List.Disjoint.symm`
+  • `List.IsRotated.symm`
+  • `List.Perm.symm`
+  • `Matrix.IsDetpBalanced.symm`
+  • `NNReal.HolderConjugate.symm`
+  • `NNReal.HolderTriple.symm`
+  • `Nat.Coprime.symm`
+  • `Nat.ModEq.symm`
+  • `OpenPartialHomeomorph.IsImage.symm`
+  • `OpenPartialHomeomorph.MDifferentiable.symm`
+  • `PartialEquiv.IsImage.symm`
+  • `QuadraticMap.IsOrtho.symm`
+  • `Real.HolderConjugate.symm`
+  • `Real.HolderTriple.symm`
+  • `Relation.EqvGen.symm`
+  • `Relation.Join.symm`
+  • `Relation.SymmGen.symm`
+  • `Relator.BiTotal.symm`
+  • `Relator.LeftTotal.symm`
+  • `Relator.RightTotal.symm`
+  • `RingConGen.Rel.symm`
+  • `Set.BijOn.symm`
+  • `Set.EqOn.symm`
+  • `Set.InvOn.symm`
+  • `Std.Symm.symm`
+  • `Submodule.IsOrtho.symm`
+  • `Submodule.IsTopCompl.symm`
+  • `Sym2.Rel.symm`
+  • `UniformSpace.Core.symm`
+  • `Vector.Perm.symm`
+  • `AddConGen.Rel.below.symm`
+  • `ConGen.Rel.below.symm`
+  • `Equiv.Perm.Disjoint.symm`
+  • `Equiv.Perm.SameCycle.symm`
+  • `Equiv.Perm.subtypeCongr.symm`
+  • `Lean.Parser.Tactic.symm`
+  • `Relation.EqvGen.below.symm`
+  • `RingConGen.Rel.below.symm`
+  • `Std.BundledIterM.Equiv.symm`
+  • `Std.DHashMap.Equiv.symm`
+  • `Std.DTreeMap.Equiv.symm`
+  • `Std.HashMap.Equiv.symm`
+  • `Std.HashSet.Equiv.symm`
+  • `Std.Iter.Equiv.symm`
+  • `Std.IterM.Equiv.symm`
+  • `Std.TreeMap.Equiv.symm`
+  • `Std.TreeSet.Equiv.symm`
+  • `Lean.Meta.SolveByElim.ApplyRulesConfig.symm`
+  • `Mathlib.Tactic.ClickSuggestions.GrwLemma.symm`
+  • `Mathlib.Tactic.ClickSuggestions.RwKey.symm`
+  • `Mathlib.Tactic.ClickSuggestions.RwLemma.symm`
+  • `Mathlib.Tactic.LibraryRewrite.Rewrite.symm`
+  • `Mathlib.Tactic.LibraryRewrite.RewriteInterface.symm`
+  • `Mathlib.Tactic.LibraryRewrite.RewriteLemma.symm`
+  • `Std.DHashMap.Raw.Equiv.symm`
+  • `Std.Do.SPred.bientails.symm`
+  • `Std.HashMap.Raw.Equiv.symm`
+  • `Std.DTreeMap.Internal.Impl.BalancedAtRoot.symm`
+  • `Std.DTreeMap.Internal.Impl.Equiv.symm`
+  • `Std.DTreeMap.Internal.Impl.SameKeys.symm`
+  • `Lean.Meta.Grind.Arith.Linear.RingEqCnstrProof.symm`
+CriticalEmbedding/NewBatch05/RieszRowSplitting.lean:138:35: error: Application type mismatch: The argument
+  z.proj
+has type
+  B
+but is expected to have type
+  ↥(↑(?m.356 ?m.359)).ker × ℝ
+in the application
+  (rieszRowSplitting ?m.356 ?m.358 ?m.359) z.proj

@@ -129,3 +129,83 @@ release gate. The first entry still has no inhabitant proving the target.
 `NamedLineCancellation`, `ElectedLineCancellation`, `RieszRowSplitting`
 and `HeldRowPrefixes` are subsequent registered leaves. Their sources and
 future checks do not enlarge this second packet's 23-query count.
+
+## Second-packet immutable readback and follow-up build
+
+Publication commit: `3e8dce032a5906c03f7683e16dccb92a7dda1db9`.
+Parent/expected SHA: `78b81fa5167c954496b28462b5d38e06a164c099`.
+The non-forced reference update succeeded. `packet2-readback.json`
+records 69 of 69 full contents and Git blobs matching at that exact
+commit, including the unmodified carriage returns in an upstream cache
+log. No path outside this window was changed by the publication.
+
+`packet2-post-readback-lake` actually ran the same four-target command
+and exited 0: 3,224 jobs, 2.900633 seconds. Its complete output SHA256 is
+`33a87c7f2830b7d854325c907fb3fcff009623bd26b5533125c0998b63d380e1`.
+The accompanying `packet2-post-readback-lake-scope.json` checks all 17
+released source hashes against both the pre-run and post-run snapshots.
+The build reused valid Lake artifacts where available; this result is
+reported as the actual follow-up Lake build, not as a forced source
+recompilation. The independent strict source/import evidence above
+remains the proof verification.
+
+## Third-packet production and integration evidence
+
+- `NamedLineCancellation-receipt-02.json`: actual strict source and
+  separate full-signature/axiom consumer exit 0. Source SHA256
+  `581c1edea66f1213814745d15588c5dcd05d2ced7fbd34a63875fe30a26eb29f`.
+- `RieszRowSplitting-receipt-03.json`: actual strict source and separate
+  eight-declaration full-signature/axiom consumer exit 0. Source SHA256
+  `0e28e558afa67efea86eba130e4d0db1b5015ddcfa00ecfab82d8debbc8a73b0`.
+  The independent output SHA256 is
+  `700153c9b48553c9dc845d3316f4dcb3ced5f8753b1b1680414f91e4254d9ca0`.
+- `held-prefix-02.json`: actual strict source exit 0 in 6.060989 seconds,
+  with 22 public native axiom queries, all exactly the standard three.
+  Source SHA256
+  `38d57fd9737b1c50ea96cdee7a2b7c727c89c3aa0defa942b58f2a8dad8a1394`;
+  log SHA256
+  `f7823289362624a96897953eb4d4bba28dbc15e873827dc0935bf925f485903f`.
+  The matching scope receipt checks before/after/current source equality.
+
+Earlier failed named-line, Riesz-row and prefix attempts are retained.
+`elected-cancel-07` subsequently exited 0 in 7.834114 seconds with source
+SHA256 `6b4b84ffddee752c72bcb22b3c65cc57ffd3b2ee251bcbdbd4927fa9d185c63d`.
+Its native query returned exactly the standard three axioms; raw log
+SHA256 `411ef3d6c7a684044ffecde31a9477635474c48e40c0429055766ebcb99a8d30`.
+Attempts 01--06 are archived with their actual failures. The final
+pullback-metric helper uses the actual original bilinear witness in the
+same pulled-back chart, resolving the previously unequal instance paths.
+
+The independent `ChecksCancellation.lean` run actually exited 0 on its
+first attempt. `checks-cancellation-independent-01.json` verifies all
+32 producer queries and four independent consumers exactly, with
+unchanged hashes for the four imported sources and their four genuine
+imported objects. All 36 closures are exactly the standard three axioms.
+
+- Independent source SHA256:
+  `9ec714dddb16ee403da78cb2323edb17f30909828aa7f52c375b1f830218b556`.
+- Complete independent log SHA256:
+  `f7013174a173ea5238d799653883770a8cd8e93cc0422a0d00e629b09542e90c`.
+- Independent object SHA256:
+  `2e49564918687903c644c368c61fc60c380d15c528a0fbc07c72291f388381f5`.
+- Frozen mathematical audit SHA256:
+  `ba626c361091de1cfce988996816da39f54c1aee7eae6a920c1bf23f692589ea`.
+
+The exact integration command, recorded as `packet3-lake-01`, is:
+
+```sh
+lake build CriticalEmbedding.NewBatch05.AllCancellation CriticalEmbedding.NewBatch05.ChecksCancellation CriticalEmbedding.NewBatch05.ChecksNext CriticalEmbedding.NewBatch05.Checks CriticalEmbedding
+```
+
+This command actually exited 0: 3,247 jobs in 56.312874 seconds. The
+complete raw output SHA256 is
+`720943f250350e906da84c1a7bd42e7e69c3e63ff10ba636f8db225a065d20ca`.
+All 23 source hashes in the three packet scopes agree before and after
+the build and with the current files. Upstream module-system import
+warnings remain in the output; separate strict source and consumer
+successes provide the warning-as-error checks for the new declarations.
+
+No success is inferred from a failed run's error-recovery axiom output.
+UT10--UT16 are subsequent registered leaves
+and are not part of this fixed third-packet scope. The same first two
+packet sources and audits remain frozen.

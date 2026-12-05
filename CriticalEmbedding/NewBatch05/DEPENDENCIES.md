@@ -49,9 +49,16 @@ The first packet was published at `f031f662a4ca2418646b3135811335f1051aa077`; al
 | UT5h2 | Continuous actual bundle injection to a smooth Hom section satisfying those same directional tests | `smooth-bundle-02` strict exit 0; UT5h1, original supported spanning sections, actual source chart and Mathlib convex selection |
 | UT5h3 | Same smooth equivalence and its smooth inverse for equal-rank input equivalences | `smooth-bundle-02` strict exit 0; existing `Phase1.contMDiff_bundle_inverse`; qualitative equivalence |
 | UT6 | Actual one-line cancellation between nontrivial bundles, preserving the same fiber CLE and inverse on total spaces | `NamedLineCancellation.lean` strict source and independent consumer exit 0; belongs to the subsequent packet |
-| UT7 | Elect and cancel two actual stable splittings into the same pulse target | Registered 7442090430; separate `ElectedLineCancellation.lean` verification in progress |
-| UT8 | Actual canonical Riesz right inverse and smooth scalar-row kernel splitting | Registered 7442195655 before implementation; `RieszRowSplitting.lean` |
-| UT9 | Prefixes and next residual rows of the same full held operator | Registered 7442195655 before implementation; `HeldRowPrefixes.lean` |
+| UT7 | Elect and cancel two actual stable splittings into the same pulse target | `elected-cancel-07` strict source exit 0; standard three axioms; no supplied transport or pullback-metric premise |
+| UT8 | Actual canonical Riesz right inverse and smooth scalar-row kernel splitting | Strict producer and independent eight-query reader exited 0; standard three axioms; `RieszRowSplitting.lean` |
+| UT9 | Prefixes and next residual rows of the same full held operator | `held-prefix-02` strict exit 0, all 22 public queries standard; `HeldRowPrefixes.lean` |
+| UT10 | The inherited smooth metric class on the actual Euclidean-model kernel, with unchanged norm | `kernel-structure-02` strict exit 0, three standard-axiom queries; subsequent packet only |
+| UT11 | Actual kernel atlas under pullback, with a genuine diffeomorphism preserving the original vector | Strict producer and five-query independent import exit 0; subsequent packet only |
+| UT12 | Actual equal-kernel, zero/full-prefix and successor-prefix total-space identifications | `held-prefix-atlas-02` strict exit 0, eleven standard-axiom queries; subsequent packet only |
+| UT13 | Same stable equivalence and inverse on actual product-of-pullback total spaces | `stable-pullback-01` strict exit 0, one standard-axiom query; subsequent packet only |
+| UT14 | Finite sequence of actual unstabilized comparisons, with one same final equivalence and inverse | Registered 7443047829; `Fin.induction`, UT7 and UT13; explicit initial comparison and actual stable maps remain inputs |
+| UT15 | Each actual held-prefix stable split and both actual Euclidean-model total-space actions | Registered 7443140517; UT8/UT9/UT12 plus original metric restriction and model change; verification pending |
+| UT16 | Full actual held/reference kernel comparison from the original rows and arbitrary independent smooth metric | Registered 7443319215; fixed original prefix atlases, explicit metric-induced norms, UT15/UT14/UT12; implementation in progress |
 
 UT6 takes a continuous stabilized `J_x : (U_x × ℝ) ≃L V_x`, its continuous inverse, a section `k`, and an actual continuous fiber isometry `Q` carrying normalized `J_x(0,1)` to `k_x`. It constructs `C_x : U_x ≃L k_xᗮ` and a base-preserving homeomorphism from `TotalSpace U` to the actual perpendicular total space. Its forward action is the projection of `Q J(w,0)` and its inverse is the first component of `J⁻¹ Q⁻¹`. The unit norm and continuity of `k` follow from these inputs. The rank-based producer supplies `Q` in the intended pulse application. The initial stabilized data, identifications of the remaining canonical summands and the full finite iteration remain separate obligations.
 

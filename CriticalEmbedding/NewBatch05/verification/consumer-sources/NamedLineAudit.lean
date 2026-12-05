@@ -1,0 +1,3 @@
+import CriticalEmbedding.NewBatch05.NamedLineCancellation
+#check @CriticalEmbedding.NewBatch05.exists_named_line_cancellation
+#print axioms CriticalEmbedding.NewBatch05.exists_named_line_cancellation

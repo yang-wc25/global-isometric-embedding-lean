@@ -1,0 +1,14 @@
+CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean:68:6: error: Type mismatch: After simplification, term
+  inCoordinates_apply_eq₂ hz hz (mem_univ z)
+ has type
+  @Eq ℝ (((inCoordinates F (⇑f *ᵖ E) (F →L[ℝ] ℝ) (fun x => (⇑f *ᵖ E) x →L[ℝ] ℝ) b z b z (g (f z))) v) w)
+    (((g (f z)) (((trivializationAt F E (f b)).pullback f).symm z v))
+      (((trivializationAt F E (f b)).pullback f).symm z w))
+but is expected to have type
+  @Eq ℝ (((inCoordinates F (⇑f *ᵖ E) (F →L[ℝ] ℝ) (fun x => (⇑f *ᵖ E) x →L[ℝ] ℝ) b z b z (g (f z))) v) w)
+    (((g (f z)) (((trivializationAt F E (f b)).pullback f).symm z v))
+      (((trivializationAt F E (f b)).pullback f).symm z w))
+'CriticalEmbedding.NewBatch05.exists_elected_line_cancellation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
