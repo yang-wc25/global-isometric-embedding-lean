@@ -115,3 +115,13 @@ default2608 jobs and a fresh strict one-name query all exited zero with
 source, repaired dependencies and independent three-source check remain
 fully recorded. ReferenceImmersion, RadialSublevel and later radial-family
 sources are separate scopes and are not counted as this declaration.
+
+NativeSublevel was published as `5f3ad6f8a66ccf00af2ca094022773e965c37192`
+with30 full readbacks and exact compare/full-tree preservation. The next
+one-source, one-name scope is
+[ReferenceImmersion/BUILD.md](ReferenceImmersion/BUILD.md), whose actual
+strict author, independent and canonical verification all succeeded.
+The canonical explicit2083-job, default2608-job and fresh one-name gates
+all exited zero with8 unchanged inputs. It is a same-family neighborhood
+restriction; it does not select a different implicit solution branch.
+The later radial sublevel and native radial sources remain separate.

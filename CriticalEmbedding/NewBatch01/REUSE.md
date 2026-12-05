@@ -157,3 +157,13 @@ compact-material sublevel estimates all survive. Chart membership,
 cometric positivity and coefficient smoothness are produced internally.
 The actual residual, its vertical surjectivity and the nonzero reference
 quadratic germs remain explicit physical inputs, not proved endpoints.
+
+AH26 reuses Mathlib analytic change-of-center and ordinary product
+continuity to restrict the domains of the already selected smooth family
+and its original readout. The same family maps the smaller product into
+an open set where the readout is analytic. The actual left-inverse germs
+then give the split differential and injectivity of every fixed-material
+angular slice. Only completeness of the analytic target model is needed;
+there is no finite-dimensional or nontrivial-angular assumption in this
+restriction lemma. A later consumer must explicitly shrink its compact
+angular guard if the new readout neighborhood requires it.

@@ -30,7 +30,7 @@ def main() -> None:
                                            'GramFamily', 'FamilySublevel', 'ReferenceFamily',
                                            'ReferenceSublevel', 'RadialImmersion',
                                            'GramCoefficients', 'RadialMeasure', 'NativeGram',
-                                           'NativeSublevel'],
+                                           'NativeSublevel', 'ReferenceImmersion'],
                         default='Continuation')
     args = parser.parse_args()
     assert args.gate_attempt == '01' or args.scope in {'GramCoefficients', 'NativeGram'}
@@ -48,7 +48,8 @@ def main() -> None:
                                      'GramCoefficients': (1, 1),
                                      'RadialMeasure': (1, 1),
                                      'NativeGram': (1, 1),
-                                     'NativeSublevel': (1, 1)}[args.scope]
+                                     'NativeSublevel': (1, 1),
+                                     'ReferenceImmersion': (1, 1)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
                   'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure',
@@ -59,7 +60,8 @@ def main() -> None:
                   'GramCoefficients': 'gram-coefficients',
                   'RadialMeasure': 'radial-measure',
                   'NativeGram': 'native-gram',
-                  'NativeSublevel': 'native-sublevel'}[args.scope]
+                  'NativeSublevel': 'native-sublevel',
+                  'ReferenceImmersion': 'reference-immersion'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -183,6 +185,11 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-eafd718a.json',
         ]}
+    if args.scope == 'ReferenceImmersion':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-5f3ad6f8.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py', '.txt'}:
             selected.add(path)
@@ -224,7 +231,8 @@ def main() -> None:
         assert '/RadialSublevel/' not in relative
         if args.scope != 'NativeSublevel':
             assert '/NativeSublevel/' not in relative
-        assert '/ReferenceImmersion/' not in relative
+        if args.scope != 'ReferenceImmersion':
+            assert '/ReferenceImmersion/' not in relative
         assert '/RadialFamilySublevel/' not in relative
         assert '/NativeRadialSublevel/' not in relative
         if args.scope != 'PencilGeometry':
@@ -269,7 +277,7 @@ def main() -> None:
               'native_gram_excluded': args.scope != 'NativeGram',
               'radial_sublevel_excluded': True,
               'native_sublevel_excluded': args.scope != 'NativeSublevel',
-              'reference_immersion_excluded': True,
+              'reference_immersion_excluded': args.scope != 'ReferenceImmersion',
               'radial_family_sublevel_excluded': True,
               'native_radial_sublevel_excluded': True,
               'main_theorem_proved': False}

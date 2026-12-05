@@ -1,0 +1,15 @@
+{
+  "scope": "ReferenceImmersion",
+  "root": "CriticalEmbedding.NewBatch01.ReferenceImmersion.Chart",
+  "source_count": 1,
+  "project_objects": 0,
+  "sources": {
+    "CriticalEmbedding.NewBatch01.ReferenceImmersion.Chart": {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceImmersion/Chart.lean",
+      "sha256": "62e3cc38f5e4149a6fcd11544e547c673e43f7b562bf2d66f117cabc5ba19c79",
+      "git_blob": "8e0a17384b0d71cdedc827a0290cde31ab2d1a87",
+      "receipt_scope": "new-frozen-source",
+      "project_imports": []
+    }
+  }
+}

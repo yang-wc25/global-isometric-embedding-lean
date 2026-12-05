@@ -1,0 +1,35 @@
+@exists_smooth_family_readout_restriction : ∀ {P : Type u_1} {E : Type u_2} {Z : Type u_3} [inst : NormedAddCommGroup P]
+  [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [inst_4 : NormedAddCommGroup Z]
+  [inst_5 : NormedSpace ℝ Z] [CompleteSpace Z] (σ : P × Z → E) (Ψ : E → Z) (p₀ : P) (z₀ : Z) {U : Set P} {W : Set Z}
+  {X : Set E},
+  IsOpen U →
+    p₀ ∈ U →
+      IsOpen W →
+        z₀ ∈ W →
+          IsOpen X →
+            σ (p₀, z₀) ∈ X →
+              ContDiffOn ℝ (↑⊤) σ (U ×ˢ W) →
+                (∀ p ∈ U, ∀ z ∈ W, Ψ (σ (p, z)) = z) →
+                  AnalyticAt ℝ Ψ (σ (p₀, z₀)) →
+                    ∃ U' W' X',
+                      IsOpen U' ∧
+                        p₀ ∈ U' ∧
+                          U' ⊆ U ∧
+                            IsOpen W' ∧
+                              z₀ ∈ W' ∧
+                                W' ⊆ W ∧
+                                  IsOpen X' ∧
+                                    σ (p₀, z₀) ∈ X' ∧
+                                      X' ⊆ X ∧
+                                        AnalyticOnNhd ℝ Ψ X' ∧
+                                          Set.MapsTo σ (U' ×ˢ W') X' ∧
+                                            ContDiffOn ℝ (↑⊤) σ (U' ×ˢ W') ∧
+                                              ∀ p ∈ U',
+                                                ∀ z ∈ W',
+                                                  ContDiffAt ℝ (↑⊤) (fun y => σ (p, y)) z ∧
+                                                    ContDiffAt ℝ (↑⊤) Ψ (σ (p, z)) ∧
+                                                      (Ψ ∘ fun y => σ (p, y)) =ᶠ[nhds z] id ∧
+                                                        ⋯ ∘SL ⋯ = ContinuousLinearMap.id ℝ Z ∧ Function.Injective ⇑⋯
+'CriticalEmbedding.NewBatch01.exists_smooth_family_readout_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

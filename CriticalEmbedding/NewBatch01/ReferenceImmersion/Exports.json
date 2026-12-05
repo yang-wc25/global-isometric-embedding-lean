@@ -1,0 +1,33 @@
+{
+  "scope": "ReferenceImmersion",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceImmersion/Chart.lean",
+      "bytes": 3817,
+      "sha256": "62e3cc38f5e4149a6fcd11544e547c673e43f7b562bf2d66f117cabc5ba19c79",
+      "git_blob": "8e0a17384b0d71cdedc827a0290cde31ab2d1a87",
+      "declarations": [
+        "exists_smooth_family_readout_restriction"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceImmersion/All.lean",
+      "bytes": 61,
+      "sha256": "d6da370deda06aecbc3a93f67c83866bdbf675c94435f2c489d0e59ee23c4013",
+      "git_blob": "239d62c3b372a7e8853a4bbf0eb9eade2cff35dd",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceImmersion/Checks.lean",
+      "bytes": 238,
+      "sha256": "295969d40525223ab8ded5d7eef078ca87a816ff3883f3eb6e6d153aeb822b37",
+      "git_blob": "b3b5c220417fe3e904315924d49da706025c3c1b",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

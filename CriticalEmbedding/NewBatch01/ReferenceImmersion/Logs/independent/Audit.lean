@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch01.ReferenceImmersion.Chart
+open CriticalEmbedding.NewBatch01
+#check @exists_smooth_family_readout_restriction
+#print axioms exists_smooth_family_readout_restriction

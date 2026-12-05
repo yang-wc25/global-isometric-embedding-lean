@@ -1,0 +1,8 @@
+import CriticalEmbedding.NewBatch01.ReferenceImmersion.All
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @exists_smooth_family_readout_restriction
+#print axioms exists_smooth_family_readout_restriction
+
+end CriticalEmbedding.NewBatch01

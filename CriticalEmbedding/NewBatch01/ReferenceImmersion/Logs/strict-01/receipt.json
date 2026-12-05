@@ -1,0 +1,94 @@
+{
+  "scope": "AH26 only; not the embedding theorem",
+  "source_before": {
+    "CriticalEmbedding/NewBatch01/ReferenceImmersion/Chart.lean": {
+      "sha256": "62e3cc38f5e4149a6fcd11544e547c673e43f7b562bf2d66f117cabc5ba19c79",
+      "git_blob": "8e0a17384b0d71cdedc827a0290cde31ab2d1a87"
+    },
+    "CriticalEmbedding/NewBatch01/ReferenceImmersion/ChecksChart.lean": {
+      "sha256": "6e0d9f5bc9fafd0749e760b723743f13aa09fdb52c298ccb54b46f74da81b38b",
+      "git_blob": "b3883a8ce982a14bfa03f529031dd8955aec07f3"
+    },
+    "lake-manifest.json": {
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "entries": [
+    {
+      "name": "Chart",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ReferenceImmersion/Chart.olean",
+        "CriticalEmbedding/NewBatch01/ReferenceImmersion/Chart.lean"
+      ],
+      "queued_utc": "2026-12-05T21:14:37.931197+00:00",
+      "lock_acquired_utc": "2026-12-05T21:16:17.301281+00:00",
+      "queue_seconds": 99.37008171300113,
+      "seconds": 3.4117946940023103,
+      "exit_code": 0,
+      "log": "CriticalEmbedding/NewBatch01/ReferenceImmersion/Logs/strict-01/Chart.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ChecksChart",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/ReferenceImmersion/ChecksChart.lean"
+      ],
+      "queued_utc": "2026-12-05T21:14:37.931197+00:00",
+      "lock_acquired_utc": "2026-12-05T21:16:17.301281+00:00",
+      "queue_seconds": 99.37008171300113,
+      "seconds": 2.7019855070029735,
+      "exit_code": 0,
+      "log": "CriticalEmbedding/NewBatch01/ReferenceImmersion/Logs/strict-01/ChecksChart.log",
+      "log_sha256": "c578f0f6a92d9d532cf0197f20ad987269dd8766f04bd603f2680cb66045ae9c"
+    }
+  ],
+  "source_after": {
+    "CriticalEmbedding/NewBatch01/ReferenceImmersion/Chart.lean": {
+      "sha256": "62e3cc38f5e4149a6fcd11544e547c673e43f7b562bf2d66f117cabc5ba19c79",
+      "git_blob": "8e0a17384b0d71cdedc827a0290cde31ab2d1a87"
+    },
+    "CriticalEmbedding/NewBatch01/ReferenceImmersion/ChecksChart.lean": {
+      "sha256": "6e0d9f5bc9fafd0749e760b723743f13aa09fdb52c298ccb54b46f74da81b38b",
+      "git_blob": "b3883a8ce982a14bfa03f529031dd8955aec07f3"
+    },
+    "lake-manifest.json": {
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "source_unchanged": true,
+  "output_olean": {
+    "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ReferenceImmersion/Chart.olean",
+    "sha256": "227c17e3808ae950914ca23bdce4309745201dbe7665dd5bf842d8314a2dd23a",
+    "git_blob": "9082cacdd18866fbdf1eca8b925f3fdc7b589666"
+  }
+}

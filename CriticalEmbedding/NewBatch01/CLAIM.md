@@ -215,3 +215,13 @@ implicit family remain fixed, with coefficient regularity recovered
 from AH23 rather than added as an input. AH28 and AH29 have actual author
 success but their sources remain outside the current NativeSublevel
 publication; independent and canonical verification are separate gates.
+
+NativeSublevel is published as5f3ad6f8a66ccf00af2ca094022773e965c37192,
+parent/expectedd27e58e0c43097fbafc3a45e097700489014530b, force=false,
+with30 full readbacks and complete-tree preservation (Issue7446151134).
+The87 B04 and29 B10 intervening published blobs were synchronized exactly,
+without existing Lean modifications or any84-input/payload intersection.
+A preflight head change triggered a full delta review before the one
+successful CAS. The next ReferenceImmersion scope is the single AH26
+same-family restriction already registered in7445443473. Its three actual
+canonical gates are complete; all subsequent radial production is excluded.

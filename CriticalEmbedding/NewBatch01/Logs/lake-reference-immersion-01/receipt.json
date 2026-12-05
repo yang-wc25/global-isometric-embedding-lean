@@ -1,0 +1,135 @@
+{
+  "scope": "CriticalEmbedding.NewBatch01.ReferenceImmersion plus the public target definition; not Theorem 1",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_before": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    "CriticalEmbedding/NewBatch01/ReferenceImmersion/All.lean": {
+      "sha256": "d6da370deda06aecbc3a93f67c83866bdbf675c94435f2c489d0e59ee23c4013",
+      "git_blob": "239d62c3b372a7e8853a4bbf0eb9eade2cff35dd"
+    },
+    "CriticalEmbedding/NewBatch01/ReferenceImmersion/Chart.lean": {
+      "sha256": "62e3cc38f5e4149a6fcd11544e547c673e43f7b562bf2d66f117cabc5ba19c79",
+      "git_blob": "8e0a17384b0d71cdedc827a0290cde31ab2d1a87"
+    },
+    "CriticalEmbedding/NewBatch01/ReferenceImmersion/Checks.lean": {
+      "sha256": "295969d40525223ab8ded5d7eef078ca87a816ff3883f3eb6e6d153aeb822b37",
+      "git_blob": "b3b5c220417fe3e904315924d49da706025c3c1b"
+    },
+    "CriticalEmbedding.lean": {
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "entries": [
+    {
+      "name": "reference-immersion",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch01.ReferenceImmersion.All",
+        "CriticalEmbedding.NewBatch01.ReferenceImmersion.Checks"
+      ],
+      "queued_utc": "2026-12-05T21:30:50.686264+00:00",
+      "lock_acquired_utc": "2026-12-05T21:30:50.686447+00:00",
+      "queue_seconds": 0.00016838900046423078,
+      "started_utc": "2026-12-05T21:30:50.686843+00:00",
+      "seconds": 8.17043081799784,
+      "exit_code": 0,
+      "batch_index": 0,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-reference-immersion-01/reference-immersion.log",
+      "log_sha256": "edff58e6a7abe4b928421c63abe93b002aa8c8d89926b6f4a9c9028692655764"
+    },
+    {
+      "name": "default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "queued_utc": "2026-12-05T21:30:50.686264+00:00",
+      "lock_acquired_utc": "2026-12-05T21:30:50.686447+00:00",
+      "queue_seconds": 0.00016838900046423078,
+      "started_utc": "2026-12-05T21:30:58.857892+00:00",
+      "seconds": 2.090280807999079,
+      "exit_code": 0,
+      "batch_index": 1,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-reference-immersion-01/default.log",
+      "log_sha256": "9bebe61117a28d71bdc6871802f8060ea56aee878b7403f1d85c9b48a5f07fe1"
+    },
+    {
+      "name": "canonical-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/ReferenceImmersion/Checks.lean"
+      ],
+      "queued_utc": "2026-12-05T21:30:50.686264+00:00",
+      "lock_acquired_utc": "2026-12-05T21:30:50.686447+00:00",
+      "queue_seconds": 0.00016838900046423078,
+      "started_utc": "2026-12-05T21:31:00.948973+00:00",
+      "seconds": 2.809368202004407,
+      "exit_code": 0,
+      "batch_index": 2,
+      "lock": "/workspace/shared/critical-lean-build.lock",
+      "lock_method": "fcntl.flock LOCK_EX",
+      "log": "CriticalEmbedding/NewBatch01/Logs/lake-reference-immersion-01/canonical-axioms.log",
+      "log_sha256": "c578f0f6a92d9d532cf0197f20ad987269dd8766f04bd603f2680cb66045ae9c"
+    }
+  ],
+  "source_after": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    "CriticalEmbedding/NewBatch01/ReferenceImmersion/All.lean": {
+      "sha256": "d6da370deda06aecbc3a93f67c83866bdbf675c94435f2c489d0e59ee23c4013",
+      "git_blob": "239d62c3b372a7e8853a4bbf0eb9eade2cff35dd"
+    },
+    "CriticalEmbedding/NewBatch01/ReferenceImmersion/Chart.lean": {
+      "sha256": "62e3cc38f5e4149a6fcd11544e547c673e43f7b562bf2d66f117cabc5ba19c79",
+      "git_blob": "8e0a17384b0d71cdedc827a0290cde31ab2d1a87"
+    },
+    "CriticalEmbedding/NewBatch01/ReferenceImmersion/Checks.lean": {
+      "sha256": "295969d40525223ab8ded5d7eef078ca87a816ff3883f3eb6e6d153aeb822b37",
+      "git_blob": "b3b5c220417fe3e904315924d49da706025c3c1b"
+    },
+    "CriticalEmbedding.lean": {
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "source_unchanged": true
+}
