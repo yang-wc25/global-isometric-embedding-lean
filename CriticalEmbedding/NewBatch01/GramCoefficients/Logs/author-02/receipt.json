@@ -1,0 +1,25 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "source_sha256": "22cb9870e5ba23ef44cb31b596a2aee2fc964b6052f2b0aa48778734b9004183",
+      "log": "Source.log",
+      "sha256": "6a3d3359c13dc1850afafaa355f963e7f569e37d7059d393d535108d895acbda",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.olean",
+        "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T20:41:34.946413+00:00",
+      "finish_utc": "2026-12-05T20:41:37.288173+00:00",
+      "elapsed": 2.34176,
+      "exit": 1
+    }
+  ]
+}

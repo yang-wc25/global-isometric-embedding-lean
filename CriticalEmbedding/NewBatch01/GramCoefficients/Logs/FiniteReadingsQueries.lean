@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch01.GramCoefficients.FiniteReadings
+
+#check @CriticalEmbedding.NewBatch01.contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings
+#print axioms CriticalEmbedding.NewBatch01.contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings

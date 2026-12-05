@@ -1,0 +1,47 @@
+{
+  "scope": "GramCoefficients",
+  "root": "CriticalEmbedding.NewBatch01.GramCoefficients.FiniteReadings",
+  "source_count": 4,
+  "project_objects": 3,
+  "sources": {
+    "CriticalEmbedding.NewBatch01.FiniteJet": {
+      "path": "CriticalEmbedding/NewBatch01/FiniteJet.lean",
+      "sha256": "378cae8a7a6991b1c734349e01742ff25a0559a404adceb6f2fae86c2ad7dfc9",
+      "git_blob": "c0fc8b66b7e789075d6a8acc5af436f39712857d",
+      "receipt_scope": "unit-measure",
+      "project_imports": [
+        "CriticalEmbedding.NewBatch07.Sublevel.AngularWitness",
+        "CriticalEmbedding.NewBatch07.Sublevel.CompactWitnessCover"
+      ],
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/FiniteJet.olean",
+      "object_sha256": "9b4145588f7f9fe4e1714085d9a1a314f8d8c37dc6e0df2bb71a610b01012037"
+    },
+    "CriticalEmbedding.NewBatch01.GramCoefficients.FiniteReadings": {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "git_blob": "705a1adc379cca31a177342b267ef8c7b6add60c",
+      "sha256": "7a20afdb885c99bfc0e6bd51f43caf68d8eee141b1b0b30bcbf68aa6aa7c0fd6",
+      "receipt_scope": "new-frozen-source",
+      "project_imports": [
+        "CriticalEmbedding.NewBatch01.FiniteJet"
+      ]
+    },
+    "CriticalEmbedding.NewBatch07.Sublevel.AngularWitness": {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean",
+      "sha256": "109a22f449b4ef288a921a9b3366e931182651f82e9076018eeed27a50adfa65",
+      "git_blob": "6e2068b8693af34f9d935a97a5e7a6b2842ed5f2",
+      "receipt_scope": "unit-measure",
+      "project_imports": [],
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.olean",
+      "object_sha256": "da754f88219def96ab4495904b517fc5dc87b4927d09dcfb36af862189f6ab9f"
+    },
+    "CriticalEmbedding.NewBatch07.Sublevel.CompactWitnessCover": {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean",
+      "sha256": "4ae88d7afd4bc3703a3b3e1fd2cb2b80ed6bf048eb8876f08809b32c207470e6",
+      "git_blob": "cb4d338386e54b3d09e6ef31c8a1b23e1fbc196d",
+      "receipt_scope": "unit-measure",
+      "project_imports": [],
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean",
+      "object_sha256": "7cc8fbd985b19384eeb6b194699e69b23f952cd893efda1ff69305d837f7eeb6"
+    }
+  }
+}

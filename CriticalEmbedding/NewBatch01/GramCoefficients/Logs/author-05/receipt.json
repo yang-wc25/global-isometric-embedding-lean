@@ -1,0 +1,52 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "source_sha256": "7a20afdb885c99bfc0e6bd51f43caf68d8eee141b1b0b30bcbf68aa6aa7c0fd6",
+      "log": "Source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/finite-readings-current-olean/CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.olean",
+        "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T20:46:09.821120+00:00",
+      "finish_utc": "2026-12-05T20:46:12.794213+00:00",
+      "elapsed": 2.97309,
+      "exit": 0
+    },
+    {
+      "step": "Query",
+      "input": "CriticalEmbedding/NewBatch01/GramCoefficients/Logs/FiniteReadingsQueries.lean",
+      "source_sha256": "d7458565d376b1a17c193e425ed0fec8f84a46a8f6bae40bc8434854001af6a5",
+      "log": "Query.log",
+      "sha256": "e903e80f803ecd76b05331cfd07b82bf9b3df2860a952790e3673e11e403e7b1",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/GramCoefficients/Logs/FiniteReadingsQueries.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T20:46:12.794290+00:00",
+      "finish_utc": "2026-12-05T20:46:14.729308+00:00",
+      "elapsed": 1.93503,
+      "exit": 0
+    }
+  ],
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/finite-readings-current-olean/CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.olean",
+  "object_sha256": "6584ab3885b188ada42df88a6d5cb4e85836110fcd8b05c5bfe27ce23066832a"
+}

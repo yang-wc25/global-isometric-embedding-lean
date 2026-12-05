@@ -27,7 +27,8 @@ def main() -> None:
     parser.add_argument('--scope', choices=['Continuation', 'ActualHosts', 'HostRefinements',
                                            'PencilGeometry', 'UnitImmersion', 'UnitMeasure',
                                            'GramFamily', 'FamilySublevel', 'ReferenceFamily',
-                                           'ReferenceSublevel', 'RadialImmersion'],
+                                           'ReferenceSublevel', 'RadialImmersion',
+                                           'GramCoefficients'],
                         default='Continuation')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
@@ -40,14 +41,16 @@ def main() -> None:
                                      'GramFamily': (2, 2), 'FamilySublevel': (1, 1),
                                      'ReferenceFamily': (2, 2),
                                      'ReferenceSublevel': (1, 1),
-                                     'RadialImmersion': (1, 1)}[args.scope]
+                                     'RadialImmersion': (1, 1),
+                                     'GramCoefficients': (1, 1)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
                   'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure',
                   'GramFamily': 'gram-family', 'FamilySublevel': 'family-sublevel',
                   'ReferenceFamily': 'reference-family',
                   'ReferenceSublevel': 'reference-sublevel',
-                  'RadialImmersion': 'radial-immersion'}[args.scope]
+                  'RadialImmersion': 'radial-immersion',
+                  'GramCoefficients': 'gram-coefficients'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -147,8 +150,13 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-dba769b2.json',
         ]}
+    if args.scope == 'GramCoefficients':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-11083a2d.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
-        if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py'}:
+        if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py', '.txt'}:
             selected.add(path)
     for child in (packet / 'Logs').iterdir():
         if ((args.scope == 'Continuation' and child.name.startswith('continuation-')) or
@@ -178,9 +186,13 @@ def main() -> None:
             assert '/ReferenceSublevel/' not in relative
         if args.scope != 'RadialImmersion':
             assert '/RadialImmersion/' not in relative
-        assert '/GramCoefficients/' not in relative
+        if args.scope != 'GramCoefficients':
+            assert '/GramCoefficients/' not in relative
         assert '/RadialMeasure/' not in relative
         assert '/NativeGram/' not in relative
+        assert '/RadialSublevel/' not in relative
+        assert '/NativeSublevel/' not in relative
+        assert '/ReferenceImmersion/' not in relative
         if args.scope != 'PencilGeometry':
             assert '/RadialHosts/' not in relative
             assert '/ImmersedPencils/' not in relative
@@ -217,9 +229,12 @@ def main() -> None:
               'reference_family_excluded': args.scope != 'ReferenceFamily',
               'reference_sublevel_excluded': args.scope != 'ReferenceSublevel',
               'radial_immersion_excluded': args.scope != 'RadialImmersion',
-              'gram_coefficients_excluded': True,
+              'gram_coefficients_excluded': args.scope != 'GramCoefficients',
               'radial_measure_excluded': True,
               'native_gram_excluded': True,
+              'radial_sublevel_excluded': True,
+              'native_sublevel_excluded': True,
+              'reference_immersion_excluded': True,
               'main_theorem_proved': False}
     (result / 'preparation-review.json').write_text(json.dumps(review, indent=2) + '\n')
     print(json.dumps(review))

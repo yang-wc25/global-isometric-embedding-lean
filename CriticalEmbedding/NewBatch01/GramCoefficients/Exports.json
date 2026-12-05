@@ -1,0 +1,35 @@
+{
+  "scope": "GramCoefficients",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "bytes": 2995,
+      "sha256": "7a20afdb885c99bfc0e6bd51f43caf68d8eee141b1b0b30bcbf68aa6aa7c0fd6",
+      "git_blob": "705a1adc379cca31a177342b267ef8c7b6add60c",
+      "declarations": [
+        "contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/All.lean",
+      "bytes": 68,
+      "sha256": "34dd5d0672b23d8094ab64c419650ef8d006b92fcde5de80ef29fe06651497be",
+      "git_blob": "8fce749ccd13445f80ee787de3da7697c8b4f79d",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/Checks.lean",
+      "bytes": 286,
+      "sha256": "e0e601d7acf4d4ee49b270aff09041d36830557684cb823198e16ad8354c2b6b",
+      "git_blob": "57abf3d578acaf52ea88de6893b4994cece8395a",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "radial_measure_excluded": true,
+  "native_gram_excluded": true,
+  "main_theorem_proved": false
+}

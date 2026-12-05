@@ -1,0 +1,7 @@
+CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean:30:19: error(lean.invalidField): Invalid field `clm_apply`: The environment does not contain `Function.clm_apply`, so it is not possible to project the field `clm_apply` from an expression
+  h
+of type
+  ∀ x ∈ O, ContDiffWithinAt ℝ n (fun p => quadraticCoefficientFunctional (QuadraticMap.comp (G p) T)) O x
+CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean:36:39: error(lean.invalidField): Invalid field `toMatrix'`: The environment does not contain `QuadraticMap.toMatrix'`, so it is not possible to project the field `toMatrix'` from an expression
+  q p
+of type `QuadraticMap ℝ (Fin m → ℝ) ℝ`

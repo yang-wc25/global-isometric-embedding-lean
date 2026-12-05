@@ -1,0 +1,8 @@
+CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean:24:43: error: Application type mismatch: The argument
+  1
+has type
+  ℝ
+but is expected to have type
+  ?m.83 i i
+in the application
+  Pi.single i 1

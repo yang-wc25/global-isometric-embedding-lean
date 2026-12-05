@@ -1,0 +1,10 @@
+CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean:46:8: error: Type mismatch
+  ContDiffOn.smul contDiffOn_const (ContDiffOn.sub (ContDiffOn.sub (hp i j hij) (hd i)) (hd j))
+has type
+  ContDiffOn ℝ n
+    ((fun x => ?m.319) • fun x =>
+      (G x) ((fun i => T (Pi.single i 1)) i + (fun i => T (Pi.single i 1)) j) - (G x) ((fun i => T (Pi.single i 1)) i) -
+        (G x) ((fun i => T (Pi.single i 1)) j))
+    O
+but is expected to have type
+  ContDiffOn ℝ n (fun p => ⅟2 • ((G p) (b i + b j) - (G p) (b i) - (G p) (b j))) O

@@ -1,0 +1,48 @@
+{
+  "project_imports": [
+    {
+      "source": "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean",
+      "source_sha256": "109a22f449b4ef288a921a9b3366e931182651f82e9076018eeed27a50adfa65",
+      "git_blob": "6e2068b8693af34f9d935a97a5e7a6b2842ed5f2",
+      "producer_objects": {
+        "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.olean": "409da55a558126dccfbbcca64359d9ce52859017dae1e67a3b1c39f7ae8e1311"
+      }
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean",
+      "source_sha256": "4ae88d7afd4bc3703a3b3e1fd2cb2b80ed6bf048eb8876f08809b32c207470e6",
+      "git_blob": "cb4d338386e54b3d09e6ef31c8a1b23e1fbc196d",
+      "producer_objects": {
+        "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean": "4d8a3e5dd50017f37b5596c5cca1977c4ee0ed5e483de3f697d34664f7449ae7",
+        "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean.private": "d606db59e975cc69027b054f93188c625d6ec54c5e2de3bfe0e1d7b572726fe2",
+        "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean.server": "2f0e0caae646f23620b7aaf81d35499407f8348f4b670f662b129b477c76fa5f",
+        "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.ir": "56ee775ba63a90ead81b0b37477336f5342fc1a1ae885b61418f4d4420113a39",
+        "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.ir.sig": "7f8e049ba0d330efd7db9ea3dca492678bceb49e3a95cc37b1bf06e3fefa27ff"
+      }
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/FiniteJet.lean",
+      "source_sha256": "378cae8a7a6991b1c734349e01742ff25a0559a404adceb6f2fae86c2ad7dfc9",
+      "git_blob": "c0fc8b66b7e789075d6a8acc5af436f39712857d",
+      "producer_objects": {
+        "CriticalEmbedding/NewBatch01/FiniteJet.olean": "1686ea620bb2ef12b4d90053b06d18a9fe54ea7b19b4c2e7d57df5756d2636d3"
+      }
+    }
+  ],
+  "producer_receipt": "CriticalEmbedding/NewBatch01/Logs/continuation-archive/jets-published/receipt.json",
+  "producer_receipt_sha256": "1f95e496646db051d8ee6c1a78e9eb290a836ba5df930006f046bd495e63fc94",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "direct_mathlib_source": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+  "mathlib_source_sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd",
+  "mathlib_source_git_blob": "c36d516222b580b03d899cddcf972f6447575dc9",
+  "mathlib_objects": {
+    "Mathlib/Analysis/Calculus/ContDiff/Operations.olean": "6cf27475bd8fa970082740a9e8313afb983ea146d55b11f8a0741090221c9ce3",
+    "Mathlib/Analysis/Calculus/ContDiff/Operations.olean.private": "61ed31f43580814b93628a769feb448fdbf29a2f2b462b1a831c93100952600e",
+    "Mathlib/Analysis/Calculus/ContDiff/Operations.olean.server": "fc1688e9b7aa7784a0f504359242109fd6a9b8dbf4a78f9a9a2959f18cbefd96",
+    "Mathlib/Analysis/Calculus/ContDiff/Operations.ir": "dd3881e2ee59f62ca46b1e087d1c4338b16765d223babb0c781e2da7fa858f92",
+    "Mathlib/Analysis/Calculus/ContDiff/Operations.ir.sig": "9580df11765e859af66d8ff1bea24300e734f0bea75741dd4978a36d08c552c4"
+  },
+  "author_01_to_04_private_FiniteJet_olean_sha256": "55646abc5f555f882def662c239c359dc47c37a2af99065efa08c56e36b9fb55",
+  "verified_published_prefix": "/workspace/scratch/bba1b095a077/proof_notes/finite-readings-current-olean"
+}

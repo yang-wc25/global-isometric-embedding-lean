@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T20:45:34.830174+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "GramCoefficients/FiniteReadings": "7a20afdb885c99bfc0e6bd51f43caf68d8eee141b1b0b30bcbf68aa6aa7c0fd6"
+  },
+  "fresh_sources": [
+    "GramCoefficients/FiniteReadings"
+  ],
+  "independent_graph_sha256": "4b3296158c141eabad7c4ddd44f1d6855d76bc035fd4e6f9ee219b7f8599b7a2",
+  "project_source_count": 4,
+  "prerequisite_object_count": 3,
+  "query_sha256": "4b634e4d3861e6c7bab3d99fe70b207098ac4001dc02a9153786931bbbf6ed66",
+  "entries": [
+    {
+      "source": "GramCoefficients/FiniteReadings",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/gram-coefficients-yxigaqf4/CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.olean",
+        "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean"
+      ],
+      "start_utc": "2026-12-05T20:45:34.866851+00:00",
+      "finish_utc": "2026-12-05T20:45:37.296104+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/gram-coefficients-yxigaqf4/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T20:45:37.296323+00:00",
+      "finish_utc": "2026-12-05T20:45:39.332888+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "a6a7ebe0981069ba6879783636bf1bc68162943c93683d50d37dbed396aa2f18"
+    }
+  ],
+  "axioms": {
+    "contDiffOn_quadraticCoefficientFunctional_comp_iff_basis_readings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T20:45:39.333430+00:00"
+}
