@@ -1,0 +1,33 @@
+{
+  "window": "New batch 07/10; not original window 07",
+  "claim_issue": 1,
+  "claim_comment": 7440960880,
+  "updates": [
+    7441103261,
+    7441293464,
+    7441483924,
+    7441589154
+  ],
+  "owned_prefix": "CriticalEmbedding/NewBatch07/Sublevel/",
+  "initial_main": "a862fc21c96dc7041e485a5c4f620df6d0a19391",
+  "latest_synced_main": "719f2457637a27fa6349e88506932c879bfba1e3",
+  "latest_synced_tree": "31d301f5b97f40154e427d638514317588763302",
+  "synced_changed_blobs": 668,
+  "changed_public_entry_or_pins": false,
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "paper_git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "direct_agents": [
+    "definitions_reuse",
+    "proof",
+    "independent_audit"
+  ],
+  "descendant_agents": 0,
+  "automations": 0,
+  "global_theorem_proved": false,
+  "first_packet_modules": 16,
+  "first_packet_public_theorems": 60,
+  "first_packet_public_definitions": 2,
+  "verification_passed": true,
+  "verified_public_declarations": 62,
+  "all_36_commands_exit_zero": true
+}

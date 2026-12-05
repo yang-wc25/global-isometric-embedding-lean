@@ -1,0 +1,6 @@
+⚠ [2121/2136] Replayed CriticalEmbedding.NewBatch07.Sublevel.AngularWitness
+warning: CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean: imports `Mathlib.Analysis.Normed.Module.RCLike.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2136/2136] Built CriticalEmbedding.NewBatch07.Sublevel.ParametricWitness (2.4s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2136 jobs).

@@ -1,0 +1,76 @@
+{
+  "passed": false,
+  "started_utc": "2026-12-05T16:28:52.985094+00:00",
+  "finished_utc": "2026-12-05T16:31:54.495700+00:00",
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean": "7c50f4b3365f18dba7f5f5f62dcf042f4ee0d80bd966168588395dd4d455f948",
+    "CriticalEmbedding/NewBatch07/Sublevel/Packing.lean": "06fbfec96e4b503186a3fc3440cbaef8b554665d3b0ae9651ba54d9f349b2629",
+    "CriticalEmbedding/NewBatch07/Sublevel/Measure.lean": "b0fd73fe1278376f28eff030649ad097a99a8427ae77855599babe82526b6a04",
+    "CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean": "43df203b2901a6f0c2a45d68354decc7f4f2a67e8502b6deb209efe5a0fb01ed",
+    "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean": "d6c8bb9f14420eba1f221e40851f56950826554abf29bc1e36cfcd8720667857",
+    "CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean": "dc169dc6af4f283cb5b1d7d047c8bfcb1b62a34b7c076ba7d62afb814e29d6fc",
+    "CriticalEmbedding/NewBatch07/Sublevel/FiniteCover.lean": "8d480196cb521368d90726c60b58cdce2c22f9533f07ba4df4b0a567348b1ad0",
+    "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean": "109a22f449b4ef288a921a9b3366e931182651f82e9076018eeed27a50adfa65",
+    "CriticalEmbedding/NewBatch07/Sublevel/ConnectedWitness.lean": "65f0557b08e66f4570bb983f09eb4b0d7b11d346dd9af76058afd0d6bb5ac2d7",
+    "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean": "4ae88d7afd4bc3703a3b3e1fd2cb2b80ed6bf048eb8876f08809b32c207470e6",
+    "CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness.lean": "a6e453f3beba6c6ae2ce1aaae773bd355e14794986720be662bb93e5ec111029",
+    "CriticalEmbedding/NewBatch07/Sublevel/Persistence.lean": "008acc12f1df9e5971f6aaa8ca5f0a7337d20e8988d1c8e0f4257d1d320746a6",
+    "CriticalEmbedding/NewBatch07/Sublevel/CoordinateMeasure.lean": "1a3d008f52e5fd12c38a99ad04d8b55e24ee9521c09331b24569e123a78d4b72",
+    "CriticalEmbedding/NewBatch07/Sublevel/DirectionCoordinates.lean": "16b4a957cdfd8849f612fa8c5988f1d8b01dabb21d2da96ca84f82abb5f6ecd3",
+    "CriticalEmbedding/NewBatch07/Sublevel/FiniteMenu.lean": "6e471fb89ca88f9ad71f22f4aad61ab8027a56e8ffb554d27c0b466b0fe85cd4",
+    "CriticalEmbedding/NewBatch07/Sublevel/Audit.lean": "ceaf445658de3724fea2a6969a518bd07f5c92b06d60725d6e6a20230c140fb5",
+    "CriticalEmbedding/NewBatch07/Sublevel/Checks.lean": "ad3246bb8c406d371f7a2d8fe00646ee56513a83721cccfcbbc94e903cc02304"
+  },
+  "records": [
+    {
+      "label": "lean-version",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.8444757260003826,
+      "queue_seconds": 4.864199581788853e-05,
+      "log": "lean-version.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-Interpolation",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.Interpolation"
+      ],
+      "exit_code": 0,
+      "seconds": 1.8073256159987068,
+      "queue_seconds": 111.05419170599635,
+      "log": "lake-Interpolation.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-Packing",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.Packing"
+      ],
+      "exit_code": 0,
+      "seconds": 3.117863323997881,
+      "queue_seconds": 64.65080969100381,
+      "log": "lake-Packing.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    }
+  ],
+  "interruption": {
+    "exit_code": 130,
+    "reason": "Own verification process stopped between short commands to replace repeated shared-lock acquisition with one bounded verification batch; prior exit-zero records remain partial results, not a completed gate."
+  }
+}

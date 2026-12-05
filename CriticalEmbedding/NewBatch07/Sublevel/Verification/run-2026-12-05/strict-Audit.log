@@ -1,0 +1,21 @@
+'CriticalEmbedding.NewBatch07.Sublevel.Audit.quadratic_on_disjoint_intervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch07.Sublevel.Audit.radial_times_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch07.Sublevel.Audit.moving_linear_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch07.Sublevel.Audit.zeroth_floor_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch07.Sublevel.finite_angular_ray_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch07.Sublevel.positive_mul_preserves_first_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch07.Sublevel.compact_radial_sublevel_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

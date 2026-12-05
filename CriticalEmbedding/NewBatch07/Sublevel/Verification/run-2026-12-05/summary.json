@@ -1,0 +1,659 @@
+{
+  "passed": true,
+  "started_utc": "2026-12-05T16:46:27.107370+00:00",
+  "finished_utc": "2026-12-05T16:48:26.942702+00:00",
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean": "7c50f4b3365f18dba7f5f5f62dcf042f4ee0d80bd966168588395dd4d455f948",
+    "CriticalEmbedding/NewBatch07/Sublevel/Packing.lean": "06fbfec96e4b503186a3fc3440cbaef8b554665d3b0ae9651ba54d9f349b2629",
+    "CriticalEmbedding/NewBatch07/Sublevel/Measure.lean": "b0fd73fe1278376f28eff030649ad097a99a8427ae77855599babe82526b6a04",
+    "CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean": "43df203b2901a6f0c2a45d68354decc7f4f2a67e8502b6deb209efe5a0fb01ed",
+    "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean": "d6c8bb9f14420eba1f221e40851f56950826554abf29bc1e36cfcd8720667857",
+    "CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean": "dc169dc6af4f283cb5b1d7d047c8bfcb1b62a34b7c076ba7d62afb814e29d6fc",
+    "CriticalEmbedding/NewBatch07/Sublevel/FiniteCover.lean": "8d480196cb521368d90726c60b58cdce2c22f9533f07ba4df4b0a567348b1ad0",
+    "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean": "109a22f449b4ef288a921a9b3366e931182651f82e9076018eeed27a50adfa65",
+    "CriticalEmbedding/NewBatch07/Sublevel/ConnectedWitness.lean": "65f0557b08e66f4570bb983f09eb4b0d7b11d346dd9af76058afd0d6bb5ac2d7",
+    "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean": "4ae88d7afd4bc3703a3b3e1fd2cb2b80ed6bf048eb8876f08809b32c207470e6",
+    "CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness.lean": "a6e453f3beba6c6ae2ce1aaae773bd355e14794986720be662bb93e5ec111029",
+    "CriticalEmbedding/NewBatch07/Sublevel/Persistence.lean": "008acc12f1df9e5971f6aaa8ca5f0a7337d20e8988d1c8e0f4257d1d320746a6",
+    "CriticalEmbedding/NewBatch07/Sublevel/CoordinateMeasure.lean": "1a3d008f52e5fd12c38a99ad04d8b55e24ee9521c09331b24569e123a78d4b72",
+    "CriticalEmbedding/NewBatch07/Sublevel/DirectionCoordinates.lean": "16b4a957cdfd8849f612fa8c5988f1d8b01dabb21d2da96ca84f82abb5f6ecd3",
+    "CriticalEmbedding/NewBatch07/Sublevel/FiniteMenu.lean": "6e471fb89ca88f9ad71f22f4aad61ab8027a56e8ffb554d27c0b466b0fe85cd4",
+    "CriticalEmbedding/NewBatch07/Sublevel/Audit.lean": "ceaf445658de3724fea2a6969a518bd07f5c92b06d60725d6e6a20230c140fb5",
+    "CriticalEmbedding/NewBatch07/Sublevel/Checks.lean": "ad3246bb8c406d371f7a2d8fe00646ee56513a83721cccfcbbc94e903cc02304"
+  },
+  "records": [
+    {
+      "label": "lean-version",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.753411469006096,
+      "queue_seconds": 5.7263998314738274e-05,
+      "log": "lean-version.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-Interpolation",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.Interpolation"
+      ],
+      "exit_code": 0,
+      "seconds": 1.964939723999123,
+      "queue_seconds": 2.6279005396645516e-05,
+      "log": "lake-Interpolation.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-Packing",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.Packing"
+      ],
+      "exit_code": 0,
+      "seconds": 1.7320007829985116,
+      "queue_seconds": 5.628004146274179e-06,
+      "log": "lake-Packing.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-Measure",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.Measure"
+      ],
+      "exit_code": 0,
+      "seconds": 4.279168048000429,
+      "queue_seconds": 5.879002856090665e-06,
+      "log": "lake-Measure.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-DifferenceBound",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound"
+      ],
+      "exit_code": 0,
+      "seconds": 2.562590479996288,
+      "queue_seconds": 5.997993866913021e-06,
+      "log": "lake-DifferenceBound.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-Sublevel",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.Sublevel"
+      ],
+      "exit_code": 0,
+      "seconds": 4.184271302001434,
+      "queue_seconds": 5.718000466004014e-06,
+      "log": "lake-Sublevel.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-Boxes",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.Boxes"
+      ],
+      "exit_code": 0,
+      "seconds": 3.716873507000855,
+      "queue_seconds": 5.63899811822921e-06,
+      "log": "lake-Boxes.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-FiniteCover",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.FiniteCover"
+      ],
+      "exit_code": 0,
+      "seconds": 4.1977862889980315,
+      "queue_seconds": 5.688001692760736e-06,
+      "log": "lake-FiniteCover.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-AngularWitness",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.AngularWitness"
+      ],
+      "exit_code": 0,
+      "seconds": 3.5947921830011182,
+      "queue_seconds": 5.4679985623806715e-06,
+      "log": "lake-AngularWitness.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-ConnectedWitness",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.ConnectedWitness"
+      ],
+      "exit_code": 0,
+      "seconds": 3.2333063069963828,
+      "queue_seconds": 5.598005373030901e-06,
+      "log": "lake-ConnectedWitness.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-CompactWitnessCover",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.CompactWitnessCover"
+      ],
+      "exit_code": 0,
+      "seconds": 3.0148903649969725,
+      "queue_seconds": 5.898997187614441e-06,
+      "log": "lake-CompactWitnessCover.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-ParametricWitness",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.ParametricWitness"
+      ],
+      "exit_code": 0,
+      "seconds": 3.85200722800073,
+      "queue_seconds": 5.899004463572055e-06,
+      "log": "lake-ParametricWitness.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-Persistence",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.Persistence"
+      ],
+      "exit_code": 0,
+      "seconds": 3.616422576997138,
+      "queue_seconds": 0.000101399993582163,
+      "log": "lake-Persistence.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-CoordinateMeasure",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.CoordinateMeasure"
+      ],
+      "exit_code": 0,
+      "seconds": 4.869604213999992,
+      "queue_seconds": 5.809000867884606e-06,
+      "log": "lake-CoordinateMeasure.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-DirectionCoordinates",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.DirectionCoordinates"
+      ],
+      "exit_code": 0,
+      "seconds": 4.090450822004641,
+      "queue_seconds": 2.8160997317172587e-05,
+      "log": "lake-DirectionCoordinates.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-FiniteMenu",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.FiniteMenu"
+      ],
+      "exit_code": 0,
+      "seconds": 4.076436572002422,
+      "queue_seconds": 5.708003300242126e-06,
+      "log": "lake-FiniteMenu.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.Audit"
+      ],
+      "exit_code": 0,
+      "seconds": 4.501011758002278,
+      "queue_seconds": 5.51799894310534e-06,
+      "log": "lake-Audit.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-Checks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.NewBatch07.Sublevel.Checks"
+      ],
+      "exit_code": 0,
+      "seconds": 3.935918674003915,
+      "queue_seconds": 3.130700497422367e-05,
+      "log": "lake-Checks.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "lake-root",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 6.294706093001878,
+      "queue_seconds": 7.301001460291445e-06,
+      "log": "lake-root.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-Interpolation",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/Interpolation.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.759929371997714,
+      "queue_seconds": 2.0200001017656177e-05,
+      "log": "strict-Interpolation.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-Packing",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/Packing.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/Packing.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.2244368599931477,
+      "queue_seconds": 6.529000529553741e-06,
+      "log": "strict-Packing.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-Measure",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/Measure.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/Measure.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.692532939996454,
+      "queue_seconds": 7.41099938750267e-06,
+      "log": "strict-Measure.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-DifferenceBound",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.6128128159980406,
+      "queue_seconds": 1.8127000657841563e-05,
+      "log": "strict-DifferenceBound.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-Sublevel",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/Sublevel.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.4093498879956314,
+      "queue_seconds": 1.9830004021059722e-05,
+      "log": "strict-Sublevel.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-Boxes",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/Boxes.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.1283271799984504,
+      "queue_seconds": 6.900001608300954e-06,
+      "log": "strict-Boxes.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-FiniteCover",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/FiniteCover.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/FiniteCover.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.9488117619985132,
+      "queue_seconds": 1.8266997358296067e-05,
+      "log": "strict-FiniteCover.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-AngularWitness",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.6296728029992664,
+      "queue_seconds": 1.55930028995499e-05,
+      "log": "strict-AngularWitness.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-ConnectedWitness",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/ConnectedWitness.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/ConnectedWitness.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.701964906002104,
+      "queue_seconds": 3.57630051439628e-05,
+      "log": "strict-ConnectedWitness.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-CompactWitnessCover",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.1704357210037415,
+      "queue_seconds": 7.65099684940651e-06,
+      "log": "strict-CompactWitnessCover.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-ParametricWitness",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/ParametricWitness.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.7319770859976416,
+      "queue_seconds": 6.960006430745125e-06,
+      "log": "strict-ParametricWitness.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-Persistence",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/Persistence.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/Persistence.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.6540570099969045,
+      "queue_seconds": 2.3945001885294914e-05,
+      "log": "strict-Persistence.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-CoordinateMeasure",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CoordinateMeasure.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/CoordinateMeasure.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.8612658769998234,
+      "queue_seconds": 1.5222998626995832e-05,
+      "log": "strict-CoordinateMeasure.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-DirectionCoordinates",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/DirectionCoordinates.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/DirectionCoordinates.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.2738455189974047,
+      "queue_seconds": 1.1987998732365668e-05,
+      "log": "strict-DirectionCoordinates.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-FiniteMenu",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/FiniteMenu.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/FiniteMenu.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.633726933003345,
+      "queue_seconds": 7.450995326507837e-06,
+      "log": "strict-FiniteMenu.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/Audit.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/Audit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.784808847005479,
+      "queue_seconds": 1.4891993487253785e-05,
+      "log": "strict-Audit.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    },
+    {
+      "label": "strict-Checks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/Checks.olean",
+        "CriticalEmbedding/NewBatch07/Sublevel/Checks.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.057138140000461,
+      "queue_seconds": 1.5634002920705825e-05,
+      "log": "strict-Checks.log",
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      }
+    }
+  ],
+  "unchanged": true,
+  "public_declarations": 62,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "root_build_scope": "Current public target proposition; not a proof of Theorem 1"
+}

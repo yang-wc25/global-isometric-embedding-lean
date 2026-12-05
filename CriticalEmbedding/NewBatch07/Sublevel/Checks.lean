@@ -1,0 +1,204 @@
+import CriticalEmbedding.NewBatch07.Sublevel.Interpolation
+import CriticalEmbedding.NewBatch07.Sublevel.Packing
+import CriticalEmbedding.NewBatch07.Sublevel.Measure
+import CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound
+import CriticalEmbedding.NewBatch07.Sublevel.Sublevel
+import CriticalEmbedding.NewBatch07.Sublevel.Boxes
+import CriticalEmbedding.NewBatch07.Sublevel.FiniteCover
+import CriticalEmbedding.NewBatch07.Sublevel.AngularWitness
+import CriticalEmbedding.NewBatch07.Sublevel.ConnectedWitness
+import CriticalEmbedding.NewBatch07.Sublevel.CompactWitnessCover
+import CriticalEmbedding.NewBatch07.Sublevel.ParametricWitness
+import CriticalEmbedding.NewBatch07.Sublevel.Persistence
+import CriticalEmbedding.NewBatch07.Sublevel.CoordinateMeasure
+import CriticalEmbedding.NewBatch07.Sublevel.DirectionCoordinates
+import CriticalEmbedding.NewBatch07.Sublevel.FiniteMenu
+import CriticalEmbedding.NewBatch07.Sublevel.Audit
+
+/-! Public declarations and their transitive kernel axiom dependencies. -/
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_perm_strictMono_nodes
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_perm_strictMono_nodes
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_of_nodes
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_of_nodes
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_interior
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_interior
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum_interior
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum_interior
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.packingNumber_le_of_no_separated_nodes
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.packingNumber_le_of_no_separated_nodes
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_finset_closedBall_cover_of_no_separated_nodes
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_finset_closedBall_cover_of_no_separated_nodes
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.volume_le_of_no_separated_nodes
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.volume_le_of_no_separated_nodes
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_length_le
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_length_le
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_volume
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_volume
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.pow_le_abs_node_product
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.pow_le_abs_node_product
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.abs_dividedDifference_le
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.abs_dividedDifference_le
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.abs_factorial_mul_dividedDifference_le
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.abs_factorial_mul_dividedDifference_le
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.no_separated_intervalSublevel_nodes
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.no_separated_intervalSublevel_nodes
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_of_scale
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_of_scale
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel_eq_empty_of_value_floor
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel_eq_empty_of_value_floor
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_zero
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_zero
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow_nonneg
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow_nonneg
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant_pos
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant_pos
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_constant_mul_rpow
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_constant_mul_rpow
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.prod_measure_le_of_section_le
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.prod_measure_le_of_section_le
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_of_section_le
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_of_section_le
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_rpow
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_rpow
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_box_sublevel_constant
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_box_sublevel_constant
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_common_power
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_common_power
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_max_order
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_max_order
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.measure_le_common_power_of_finite_cover
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.measure_le_common_power_of_finite_cover
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_ne_zero_diagonal_iteratedFDeriv
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_ne_zero_diagonal_iteratedFDeriv
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_iteratedDeriv_ne_zero
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_iteratedDeriv_ne_zero
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_nonzero_order
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_nonzero_order
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_local_floor
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_local_floor
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_local_derivative_floor
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_local_derivative_floor
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.analytic_germ_nonzero_on_preconnected
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.analytic_germ_nonzero_on_preconnected
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_floor_on_preconnected
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_floor_on_preconnected
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_finite_open_witness_cover
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_finite_open_witness_cover
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_finite_angular_order_menu
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_finite_angular_order_menu
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.continuousOn_angular_iteratedDeriv_of_contDiffOn
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.continuousOn_angular_iteratedDeriv_of_contDiffOn
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_finite_unit_angular_menu_of_smooth_family
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_finite_unit_angular_menu_of_smooth_family
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.finite_angular_ray_floor
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.finite_angular_ray_floor
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_mul_at_first_order
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_mul_at_first_order
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.positive_mul_preserves_first_order
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.positive_mul_preserves_first_order
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.compact_radial_sublevel_subset
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.compact_radial_sublevel_subset
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_measure_factor
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_measure_factor
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_image_measure_factor
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_image_measure_factor
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.coordinate_section_shift
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.coordinate_section_shift
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.coordinate_affine_line_jet
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.coordinate_affine_line_jet
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_box_sublevel_constant
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_box_sublevel_constant
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_sublevel_constant_of_directional_floor
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_sublevel_constant_of_directional_floor
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates_for_sublevels
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates_for_sublevels
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.setSublevel_eq_empty_of_value_floor
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.setSublevel_eq_empty_of_value_floor
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_menu_sublevel_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_menu_sublevel_bound
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_interval_sublevel_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_interval_sublevel_bound
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.Audit.quadratic_on_disjoint_intervals
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.Audit.quadratic_on_disjoint_intervals
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.Audit.radial_times_quadratic
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.Audit.radial_times_quadratic
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.Audit.moving_linear_ray
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.Audit.moving_linear_ray
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.Audit.zeroth_floor_endpoint
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.Audit.zeroth_floor_endpoint

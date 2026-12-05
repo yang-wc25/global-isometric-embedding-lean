@@ -1,0 +1,312 @@
+[
+  {
+    "module": "Interpolation",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_perm_strictMono_nodes"
+  },
+  {
+    "module": "Interpolation",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_of_nodes"
+  },
+  {
+    "module": "Interpolation",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_zero_interior"
+  },
+  {
+    "module": "Interpolation",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum_interior"
+  },
+  {
+    "module": "Interpolation",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_iteratedDeriv_eq_factorial_sum"
+  },
+  {
+    "module": "Packing",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.packingNumber_le_of_no_separated_nodes"
+  },
+  {
+    "module": "Packing",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_finset_closedBall_cover_of_no_separated_nodes"
+  },
+  {
+    "module": "Measure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.volume_le_of_no_separated_nodes"
+  },
+  {
+    "module": "Measure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_length_le"
+  },
+  {
+    "module": "Measure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_separated_nodes_of_volume"
+  },
+  {
+    "module": "DifferenceBound",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.pow_le_abs_node_product"
+  },
+  {
+    "module": "DifferenceBound",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.abs_dividedDifference_le"
+  },
+  {
+    "module": "DifferenceBound",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.abs_factorial_mul_dividedDifference_le"
+  },
+  {
+    "module": "Sublevel",
+    "kind": "def",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel"
+  },
+  {
+    "module": "Sublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.no_separated_intervalSublevel_nodes"
+  },
+  {
+    "module": "Sublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_of_scale"
+  },
+  {
+    "module": "Sublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow"
+  },
+  {
+    "module": "Sublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.intervalSublevel_eq_empty_of_value_floor"
+  },
+  {
+    "module": "Sublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_zero"
+  },
+  {
+    "module": "Sublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_rpow_nonneg"
+  },
+  {
+    "module": "Sublevel",
+    "kind": "noncomputable def",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant"
+  },
+  {
+    "module": "Sublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.sublevelConstant_pos"
+  },
+  {
+    "module": "Sublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.volume_intervalSublevel_le_constant_mul_rpow"
+  },
+  {
+    "module": "Boxes",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.prod_measure_le_of_section_le"
+  },
+  {
+    "module": "Boxes",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_of_section_le"
+  },
+  {
+    "module": "Boxes",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.box_sublevel_volume_le_rpow"
+  },
+  {
+    "module": "Boxes",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_box_sublevel_constant"
+  },
+  {
+    "module": "FiniteCover",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_common_power"
+  },
+  {
+    "module": "FiniteCover",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.measure_finite_biUnion_le_max_order"
+  },
+  {
+    "module": "FiniteCover",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.measure_le_common_power_of_finite_cover"
+  },
+  {
+    "module": "AngularWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_ne_zero_diagonal_iteratedFDeriv"
+  },
+  {
+    "module": "AngularWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal"
+  },
+  {
+    "module": "AngularWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_iteratedDeriv_ne_zero"
+  },
+  {
+    "module": "AngularWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_nonzero_order"
+  },
+  {
+    "module": "AngularWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_local_floor"
+  },
+  {
+    "module": "AngularWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_local_derivative_floor"
+  },
+  {
+    "module": "ConnectedWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.analytic_germ_nonzero_on_preconnected"
+  },
+  {
+    "module": "ConnectedWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_unit_direction_first_order_floor_on_preconnected"
+  },
+  {
+    "module": "CompactWitnessCover",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_finite_open_witness_cover"
+  },
+  {
+    "module": "CompactWitnessCover",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_finite_angular_order_menu"
+  },
+  {
+    "module": "ParametricWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn"
+  },
+  {
+    "module": "ParametricWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.continuousOn_angular_iteratedDeriv_of_contDiffOn"
+  },
+  {
+    "module": "ParametricWitness",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_finite_unit_angular_menu_of_smooth_family"
+  },
+  {
+    "module": "Persistence",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.finite_angular_ray_floor"
+  },
+  {
+    "module": "Persistence",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.iteratedDeriv_mul_at_first_order"
+  },
+  {
+    "module": "Persistence",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.positive_mul_preserves_first_order"
+  },
+  {
+    "module": "Persistence",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.compact_radial_sublevel_subset"
+  },
+  {
+    "module": "CoordinateMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_measure_factor"
+  },
+  {
+    "module": "CoordinateMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_image_measure_factor"
+  },
+  {
+    "module": "CoordinateMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.coordinate_section_shift"
+  },
+  {
+    "module": "CoordinateMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.coordinate_affine_line_jet"
+  },
+  {
+    "module": "CoordinateMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_box_sublevel_constant"
+  },
+  {
+    "module": "CoordinateMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_sublevel_constant_of_directional_floor"
+  },
+  {
+    "module": "DirectionCoordinates",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates"
+  },
+  {
+    "module": "DirectionCoordinates",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates_for_sublevels"
+  },
+  {
+    "module": "FiniteMenu",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.setSublevel_eq_empty_of_value_floor"
+  },
+  {
+    "module": "FiniteMenu",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_menu_sublevel_bound"
+  },
+  {
+    "module": "FiniteMenu",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_mixed_interval_sublevel_bound"
+  },
+  {
+    "module": "Audit",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.Audit.quadratic_on_disjoint_intervals"
+  },
+  {
+    "module": "Audit",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.Audit.radial_times_quadratic"
+  },
+  {
+    "module": "Audit",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.Audit.moving_linear_ray"
+  },
+  {
+    "module": "Audit",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.Audit.zeroth_floor_endpoint"
+  }
+]
