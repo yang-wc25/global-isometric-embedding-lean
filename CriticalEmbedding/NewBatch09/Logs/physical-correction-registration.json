@@ -1,0 +1,16 @@
+{
+  "registered_at": "2026-12-05 23:09:44 UTC",
+  "base_main": "4d3379b332b2ab00283979b8aa3277386fff0542",
+  "issue": 1,
+  "comment_id": 7447354075,
+  "plan_sha256": "b16f20fa2b983d02031fcf5f1c89ac6799d64e8609b139e115eecde2fbacb0fb",
+  "claim_count_before": 479,
+  "new_comments_read": [
+    7447322751
+  ],
+  "production_paths_absent_at_phase1": true,
+  "production_authorized_after_comment": true,
+  "full_tree_diff_count": 660,
+  "complete_immutable_foreign_sync": true,
+  "shared_team_unchanged": true
+}

@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalTensorSupport.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-tensor-second/sources/PhysicalTensorSupport.lean.txt",
+      "sha256": "2b42b8733075ced42a94c4de00ecabb3d69fbde2fe7353c243a1a2bd66fbcd7a"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalTensorExtension.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-tensor-second/sources/PhysicalTensorExtension.lean.txt",
+      "sha256": "292ff3407e68389edad0dcbb98812588bc03966ad6f1eab29ffe070c23f8139a"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalResidualGerms.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-tensor-second/sources/PhysicalResidualGerms.lean.txt",
+      "sha256": "6223e9f9b7f5159b8ab8962543158832efacc058fa58014bd8ff2471c38d7aab"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/SupportedPhysicalResidual.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-tensor-second/sources/SupportedPhysicalResidual.lean.txt",
+      "sha256": "8bc466c070c9782524bab79cfff318d3e175052b3da6418c1441eb23b78879b5"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalTensorChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-tensor-second/sources/PhysicalTensorChecks.lean.txt",
+      "sha256": "b7f15e7de5f1258740870d064f39622451dfe1ea9cdee7ec555ea2dbcadd21bb"
+    }
+  ],
+  "runner_sha256": "fed398032144a7105c0ea37f04174c0957b120be4f8ff2f795dea3506449688f",
+  "project_input_count": 29,
+  "snapshotted_before_first_command": true
+}

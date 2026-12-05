@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-05 23:15:36 UTC",
+  "parent": "42e04f8d3e2610752de2ac5215747828241dbef6",
+  "original_entries": 52,
+  "frozen_original_payload_sha256": "31f65b7c95f1fdb0784e680bd86e9e19618acda731fce7f185b9a1d35243ca1d",
+  "original_contents_unchanged": true,
+  "actual_physical_tensor_project_inputs_unchanged": 29,
+  "controls_unchanged": 3,
+  "post_audit_sync_record": "CriticalEmbedding/NewBatch09/Logs/publication-fifteenth-last-sync.json",
+  "claim_count": 484,
+  "pc_sources_and_runtime_excluded": true,
+  "publication_policy": {
+    "branch": "main",
+    "expected_sha": "42e04f8d3e2610752de2ac5215747828241dbef6",
+    "force": false
+  }
+}

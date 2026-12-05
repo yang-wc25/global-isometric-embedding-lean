@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-12-05T22:58:18.113708+00:00",
+  "original_plan_sha256": "04f31540b753f517cbe13cc92d255d7d3c51ef153ed76b4b9827bb9df6e342b7",
+  "registered_comment": 7447131962,
+  "first_receipt_sha256": "ea486c5238cae9007f99ae6245de6f761ed5f9bb904efbfbe66f9ae4bf42aaf9",
+  "first_lake_exit": 1,
+  "first_lake_seconds": 30.18339252471924,
+  "public_header_change": "One occurrence IM.prod → (IM).prod in TL2; syntactic notation grouping, original intended model unchanged; not token-identical.",
+  "proof_changes": [
+    "The same second IM.prod → (IM).prod inside TL2 proof",
+    "TL1 if_pos/if_neg → ite_eq_left/ite_eq_right",
+    "TL2 if_pos → ite_eq_left"
+  ],
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalTensorSupport.lean",
+      "first_sha256": "66f8392c82758dc33608e4d0022311935af7c1c2274562c6cd282016b7315ab1",
+      "repaired_sha256": "2b42b8733075ced42a94c4de00ecabb3d69fbde2fe7353c243a1a2bd66fbcd7a",
+      "changed": true
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalTensorExtension.lean",
+      "first_sha256": "feded0049f425e0e7a9daab39dc77c14e7d368de51ec0cd9ca2d77a6374ac589",
+      "repaired_sha256": "292ff3407e68389edad0dcbb98812588bc03966ad6f1eab29ffe070c23f8139a",
+      "changed": true
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalResidualGerms.lean",
+      "first_sha256": "6223e9f9b7f5159b8ab8962543158832efacc058fa58014bd8ff2471c38d7aab",
+      "repaired_sha256": "6223e9f9b7f5159b8ab8962543158832efacc058fa58014bd8ff2471c38d7aab",
+      "changed": false
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/SupportedPhysicalResidual.lean",
+      "first_sha256": "8bc466c070c9782524bab79cfff318d3e175052b3da6418c1441eb23b78879b5",
+      "repaired_sha256": "8bc466c070c9782524bab79cfff318d3e175052b3da6418c1441eb23b78879b5",
+      "changed": false
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalTensorChecks.lean",
+      "first_sha256": "b7f15e7de5f1258740870d064f39622451dfe1ea9cdee7ec555ea2dbcadd21bb",
+      "repaired_sha256": "b7f15e7de5f1258740870d064f39622451dfe1ea9cdee7ec555ea2dbcadd21bb",
+      "changed": false
+    }
+  ],
+  "all_other_source_bytes_unchanged": true
+}

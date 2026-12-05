@@ -1,0 +1,177 @@
+{
+  "scope": "TL1\u20135",
+  "base_main": "68ef0ec26210aa910fc44cb3f0dc6615144e8c1d",
+  "success": {
+    "receipt_sha256": "19745b20577af6ef509621fcc4f69c0b51dd8086c1af1c23ed89e7d0804e8f6a",
+    "runner_sha256": "fed398032144a7105c0ea37f04174c0957b120be4f8ff2f795dea3506449688f",
+    "snapshot_manifest_sha256": "a87e0e673d4660aab0dd19c6ec22e51aa3dc70cd91a9da04ed0f8590554f4720",
+    "processes": {
+      "lake": {
+        "sha256": "46532a03bdd847af31b209af186c063335fd701acfcaf5b0565a0965c572be50",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 22.12
+      },
+      "strict-PhysicalTensorSupport": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 13.35
+      },
+      "strict-PhysicalTensorExtension": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 9.97
+      },
+      "strict-PhysicalResidualGerms": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.72
+      },
+      "strict-SupportedPhysicalResidual": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.25
+      },
+      "strict-PhysicalTensorChecks": {
+        "sha256": "944653fe761791da042884421df27dc6903d2e1e02f860b5b19662f592be45a0",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.05
+      }
+    }
+  },
+  "passed": true,
+  "failed_attempts": {
+    "first": {
+      "receipt_sha256": "ea486c5238cae9007f99ae6245de6f761ed5f9bb904efbfbe66f9ae4bf42aaf9",
+      "runner_sha256": "fed398032144a7105c0ea37f04174c0957b120be4f8ff2f795dea3506449688f",
+      "snapshot_manifest_sha256": "b74af322ce237485c3a5a9248f414085f83e5475b66345a1ffaa11811f6f9e3e",
+      "processes": {
+        "lake": {
+          "sha256": "f6a987ab7020c2a3a491c1ef49ba331a7f741db7785e24729d19ceb6a47ab623",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 30.18
+        }
+      }
+    },
+    "second": {
+      "receipt_sha256": "9933427e53fee2ec1d53df2013b378eff90acb61516c6856672973145e1cac38",
+      "runner_sha256": "fed398032144a7105c0ea37f04174c0957b120be4f8ff2f795dea3506449688f",
+      "snapshot_manifest_sha256": "fef45d0d74b0d59b772c45d7fa6f8b0a21b86d3a2c345bfefe886bcf6cfe87a6",
+      "processes": {
+        "lake": {
+          "sha256": "16337d945ad4cd355fe38d5bdbfdfed668c8f69e9c2d64647582101d4ee0e95a",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 28.85
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "PhysicalTensorSupport": "2b42b8733075ced42a94c4de00ecabb3d69fbde2fe7353c243a1a2bd66fbcd7a",
+    "PhysicalTensorExtension": "292ff3407e68389edad0dcbb98812588bc03966ad6f1eab29ffe070c23f8139a",
+    "PhysicalResidualGerms": "6223e9f9b7f5159b8ab8962543158832efacc058fa58014bd8ff2471c38d7aab",
+    "SupportedPhysicalResidual": "8bc466c070c9782524bab79cfff318d3e175052b3da6418c1441eb23b78879b5",
+    "PhysicalTensorChecks": "f064a03698ba5dc6569e17e96a73e8304d343fef9398a796e1765b5d6b7efe99"
+  },
+  "project_inputs_each_attempt": 29,
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "registered_headers": {
+    "chartSourceTensor_support_and_coordinates": {
+      "original": "9a80dcc11b6f9b802b170783fed0c78838e7caa8a7eb49b841f1726b81166e87",
+      "current": "9a80dcc11b6f9b802b170783fed0c78838e7caa8a7eb49b841f1726b81166e87"
+    },
+    "chartSourceTensor_contMDiff_of_support_buffer": {
+      "original": "4cfeae43fde1122c4de2d9f4f12bc8feeedf713fe517bad6e7c8b0e761e9069c",
+      "current": "bef83f6a3844e53318a2cebd91eddbdccedd8b1677164fd412ef407c98975d13"
+    },
+    "originalResidual_eventuallyEq_of_physical_germ": {
+      "original": "b89d70de363857cee1a73b7ef8991caa2bac666b78695cbfe2468cc958861f06",
+      "current": "b89d70de363857cee1a73b7ef8991caa2bac666b78695cbfe2468cc958861f06"
+    },
+    "chartHistoryTensor_eventuallyEq_of_physical_germ": {
+      "original": "c33cdadb6bb4c2646a04a5f7025759995dcabdfc0cfea111de64c9eb57e62809",
+      "current": "c33cdadb6bb4c2646a04a5f7025759995dcabdfc0cfea111de64c9eb57e62809"
+    },
+    "chartHistoryTensor_update_jets_off_tsupport": {
+      "original": "c3b58298097dcf0b011925ce9d5a1f91b80fdccda99fb661158453f074660c9c",
+      "current": "c3b58298097dcf0b011925ce9d5a1f91b80fdccda99fb661158453f074660c9c"
+    }
+  },
+  "archived_processes": 8,
+  "pre_command_sources": 15,
+  "public_producers": 5,
+  "public_regressions": 0,
+  "anonymous_regressions": 2,
+  "lake_jobs": 3229,
+  "query_count": 10,
+  "reused": [
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorField_eq_maximalCoordinates",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct_contMDiffOn",
+    "Filter.EventuallyEq.mfderiv_eq",
+    "notMem_tsupport_iff_eventuallyEq"
+  ],
+  "exact_axiom_sets": {
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorField_eq_maximalCoordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct_contMDiffOn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filter.EventuallyEq.mfderiv_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "notMem_tsupport_iff_eventuallyEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_support_and_coordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_contMDiff_of_support_buffer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.originalResidual_eventuallyEq_of_physical_germ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartHistoryTensor_eventuallyEq_of_physical_germ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartHistoryTensor_update_jets_off_tsupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

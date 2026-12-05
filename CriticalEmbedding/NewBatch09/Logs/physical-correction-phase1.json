@@ -1,0 +1,27 @@
+{
+  "frozen_at": "2026-12-05T23:08:27.687772+00:00",
+  "base_main": "4d3379b332b2ab00283979b8aa3277386fff0542",
+  "plan_path": "CriticalEmbedding/NewBatch09/PHYSICAL_CORRECTION_PLAN.md",
+  "plan_sha256": "b16f20fa2b983d02031fcf5f1c89ac6799d64e8609b139e115eecde2fbacb0fb",
+  "scratch_heads": {
+    "physical-error-readout-heads.txt": "53f9906a8c04c445d709ebc245652d7b8ad54bfceedd9c00085e33b8cb6caf52",
+    "physical-forcing-budget-heads.txt": "e536cdd8f84aea621bd60f4205ca8c6f2f8f6b441105602eacbd54e6d0745cb9",
+    "physical-correction-assembly-head.txt": "f27ee3494d82fdc60665c4712fe9aa062433989b7060b17e7f647417503ff8ac"
+  },
+  "production_paths_absent": {
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalErrorReadout.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalTargetBudget.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/RawPhysicalChange.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/PlacedPhysicalCorrection.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalCorrectionChecks.lean": true
+  },
+  "reviewed_by": [
+    "root",
+    "reuse_bridge",
+    "proof",
+    "audit"
+  ],
+  "new_public_theorems": 5,
+  "new_public_definitions": 0,
+  "compilation_attempts": 0
+}

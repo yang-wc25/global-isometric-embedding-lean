@@ -399,7 +399,7 @@ logs are archived, with 30 real project inputs and three controls frozen
 at each boundary. Four full types, eight standard-only native queries
 and two independent anonymous consumers passed.
 
-## TL1–5: registered physical tensors and original-residual locality
+## TL1–5: verified physical tensors and original-residual locality
 
 `PHYSICAL_TENSOR_PLAN.md` (7447131962) freezes five complete theorem heads
 while all five production paths are absent. TL1 gives the actual
@@ -415,4 +415,28 @@ examples. These are two independent subgraphs TL1→TL2 and TL3→TL4.
 No new support definition, new physical map choice, diagonal-only tensor
 carrier or point-value replacement for a zero germ is introduced.
 The original metric, tangent slots and normalized residual are preserved.
-Only the graph and registration are included at this publication boundary.
+The third Lake3229/22.12s and five strict processes passed; all eight
+actual processes, fifteen pre-command source copies and three runner
+snapshots are retained. Each round froze 29 actual project inputs and
+three controls. One TL2 public-head product-notation occurrence needed
+explicit parentheses; the original plan and syntax-repair record preserve
+that exact history. The other four heads are token-identical. The first
+two failed attempts remain archived. Five complete types, ten native
+standard-only queries and two off-diagonal/support regressions passed.
+
+## PC1–5: registered actual physical tensor error and whole-target tables
+
+`PHYSICAL_CORRECTION_PLAN.md` (7447354075) fixes five complete heads while
+all five production paths are absent. PC1 gives two original-tensor
+readout/locality leaves. PC2 extends the material support-based table to
+the installation chart's whole target with unchanged L. PC3 restores the
+actual unscaled residual error with price μ²L, including μ=0 via the
+actual updated endpoint. PC4 consumes these leaves, PL4 and TL2 to
+construct the same literal physical increment and forcing section and
+the actual Err/Raw covariant sections. Their physical closed carriers
+lie in the same fixed K. The normalized and raw tables apply on the
+installation target; in every other observer the conclusion is the full
+zero germ and all zero jets outside K. A transition price is still needed
+for estimates inside another chart. The original g and the positive
+residual forcing +μ²T remain unchanged. PC5 audits all five public heads.
+Only the graph, phase-one and Issue registration are included here.

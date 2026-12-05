@@ -1,0 +1,81 @@
+@chartSourceTensor_support_and_coordinates : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M],
+  ∀ a ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+    ∀ (W : E n → Convergence.Smoothing.ChartForm (E n)),
+      have T := fun x => if x ∈ a.source then Convergence.Smoothing.maximalTensorReconstruct a W x else 0;
+      {x | T x ≠ 0} = ↑a.symm '' (a.target ∩ Function.support W) ∧
+        (∀ x ∉ a.source, T x = 0) ∧
+          Set.EqOn (Convergence.Smoothing.maximalTensorCoordinates a T) W a.target ∧
+            Set.EqOn (Convergence.Smoothing.chartTensorField a fun x => ContinuousLinearMap.toLinearMap₁₂ (T x)) W
+              a.target
+@chartSourceTensor_contMDiff_of_support_buffer : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M],
+  ∀ a ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+    ∀ (W : E n → Convergence.Smoothing.ChartForm (E n)),
+      ContDiffOn ℝ (↑⊤) W a.target →
+        ∀ {Q : Set (E n)},
+          tsupport W ⊆ Q →
+            closure (↑a.symm '' Q) ⊆ a.source →
+              have T := fun x => if x ∈ a.source then Convergence.Smoothing.maximalTensorReconstruct a W x else 0;
+              (ContMDiff (modelWithCornersSelf ℝ (E n))
+                  ((modelWithCornersSelf ℝ (E n)).prod (modelWithCornersSelf ℝ (Convergence.Smoothing.ChartForm (E n))))
+                  ↑⊤ fun x => ⟨x, T x⟩) ∧
+                closure {x | T x ≠ 0} ⊆ closure (↑a.symm '' Q) ∧
+                  closure {x | T x ≠ 0} ⊆ a.source ∧
+                    Set.EqOn (Convergence.Smoothing.chartTensorField a fun x => ContinuousLinearMap.toLinearMap₁₂ (T x))
+                      W a.target
+@originalResidual_eventuallyEq_of_physical_germ : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (F₁ F₂ : M → E (criticalDim n)) {x : M},
+  F₁ =ᶠ[𝓝 x] F₂ → ∀ᶠ (y : M) in 𝓝 x, Installation.originalResidual g F₁ y = Installation.originalResidual g F₂ y
+@chartHistoryTensor_eventuallyEq_of_physical_germ : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (μ : ℝ) (F₁ F₂ : M → E (criticalDim n)) (a : OpenPartialHomeomorph M (E n)) {z : E n},
+  z ∈ a.target →
+    F₁ =ᶠ[𝓝 (↑a.symm z)] F₂ → Convergence.chartHistoryTensor g μ F₁ a =ᶠ[𝓝 z] Convergence.chartHistoryTensor g μ F₂ a
+@chartHistoryTensor_update_jets_off_tsupport : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (μ : ℝ) (F N : M → E (criticalDim n)) (a : OpenPartialHomeomorph M (E n)) {z : E n},
+  z ∈ a.target →
+    ↑a.symm z ∉ tsupport N →
+      (∀ᶠ (y : M) in 𝓝 (↑a.symm z),
+          Installation.originalResidual g (F + μ • N) y = Installation.originalResidual g F y) ∧
+        Convergence.chartHistoryTensor g μ (F + μ • N) a =ᶠ[𝓝 z] Convergence.chartHistoryTensor g μ F a ∧
+          ∀ (k : ℕ),
+            iteratedFDeriv ℝ k (Convergence.chartHistoryTensor g μ (F + μ • N) a) z =
+              iteratedFDeriv ℝ k (Convergence.chartHistoryTensor g μ F a) z
+'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartTensorField_eq_maximalCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Filter.EventuallyEq.mfderiv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'notMem_tsupport_iff_eventuallyEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceTensor_support_and_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceTensor_contMDiff_of_support_buffer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.originalResidual_eventuallyEq_of_physical_germ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartHistoryTensor_eventuallyEq_of_physical_germ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartHistoryTensor_update_jets_off_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

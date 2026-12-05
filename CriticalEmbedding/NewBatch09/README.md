@@ -613,7 +613,7 @@ public definitions/theorems and 276 successful consumer axiom-query
 occurrences, including 59 queries of reused declarations. These counts
 do not assert completion of the main theorem.
 
-## Registered physical tensor and residual locality
+## Verified physical tensor and residual locality
 
 `PHYSICAL_TENSOR_PLAN.md` (7447131962) fixes five full theorem heads and
 five absent production paths. The first two construct the genuine
@@ -624,8 +624,54 @@ residual under a physical-map germ, transport it through any genuine
 observing chart target, and prove all-order full-tensor jet equality
 outside the actual physical increment's topological support. The
 dependent section uses its fiberwise nonzero set, not ordinary tsupport
-of the total-space map. Only this plan, phase-one record and registration
-enter the fourteenth package; TL sources and runtime are excluded.
+of the total-space map. The fourteenth package carried only this plan,
+phase-one record and registration. The fifteenth verified package adds
+the five successful sources and all three runtime attempts.
+
+The first Lake exited 1 in 30.18 seconds because the local notation text
+IM.prod was parsed as a qualified identifier. The two occurrences now
+use (IM).prod, including one public-head occurrence. The original plan
+is preserved and the exact intended product model is unchanged; this is
+not described as token-identical. Three deprecated proof names were also
+replaced by their existing nondeprecated names. The second Lake exited 1
+in 28.85 seconds at an anonymous skew-form consumer's unspecified scalar
+type; its projection family now explicitly uses real continuous linear
+maps. Two redundant simplification steps were repaired without disabling
+linters. All original failing sources and logs remain available.
+
+The third Lake built 3,229 jobs in 22.12 seconds. Five fresh strict processes
+passed in 13.35, 9.97, 4.72, 4.25 and 3.05 seconds with no warnings. The
+coordinator's helper archived fifteen source copies and three runners
+before the respective attempts; every one of eight actual process records
+preserved its 29 project inputs and three controls. Independent and root
+validators checked all native outputs, five complete public types and two
+anonymous regressions. Every one of ten query closures contains exactly
+propext, Classical.choice and Quot.sound. The alternating form regression
+has zero diagonal but nonzero ordered off-diagonal entries. The second
+example distinguishes a zero increment value from a zero physical germ.
+See `PHYSICAL_TENSOR_SYNTAX_REPAIR.md`, `PHYSICAL_TENSOR_AUDIT.md` and
+`Verification/PHYSICAL_TENSOR_BUILD_REPORT.md`.
+
+Across fifteen verified packages there are 98 Lean sources, 222 distinct
+public definitions/theorems and 286 successful consumer axiom-query
+occurrences, including 64 queries of reused declarations. These package
+counts do not assert a proof of Theorem 1.
+
+## Registered complete physical correction budget
+
+`PHYSICAL_CORRECTION_PLAN.md` (7447354075) fixes five complete theorem heads
+and five absent source paths. PC1 reads the actual global normalized
+covariant error and transports any physical tensor's zero germ. PC2 uses
+the actual increment and forcing supports to extend a local price to the
+whole installation target. PC3 restores the actual raw error with price
+μ²L, treating zero scale through the actual unchanged endpoint. PC4 joins
+these to the same constructed increment and genuine forcing section,
+proves both real error-carrier closures remain inside the physical buffer,
+and retains every error jet as zero outside it in any observing chart.
+The same L is asserted only in the installation chart. The residual
+forcing has positive sign +μ²T because the residual is g minus Gram.
+Only this plan, phase-one record and registration enter the fifteenth
+package; PC production and runtime are excluded.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Simultaneous global localization and means, Q04 joint

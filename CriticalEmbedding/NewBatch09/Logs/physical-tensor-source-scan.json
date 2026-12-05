@@ -1,0 +1,195 @@
+{
+  "scope": "TL1\u20135",
+  "base_main": "68ef0ec26210aa910fc44cb3f0dc6615144e8c1d",
+  "success": {
+    "receipt_sha256": "19745b20577af6ef509621fcc4f69c0b51dd8086c1af1c23ed89e7d0804e8f6a",
+    "runner_sha256": "fed398032144a7105c0ea37f04174c0957b120be4f8ff2f795dea3506449688f",
+    "snapshot_manifest_sha256": "a87e0e673d4660aab0dd19c6ec22e51aa3dc70cd91a9da04ed0f8590554f4720",
+    "processes": {
+      "lake": {
+        "sha256": "46532a03bdd847af31b209af186c063335fd701acfcaf5b0565a0965c572be50",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 22.12
+      },
+      "strict-PhysicalTensorSupport": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 13.35
+      },
+      "strict-PhysicalTensorExtension": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 9.97
+      },
+      "strict-PhysicalResidualGerms": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.72
+      },
+      "strict-SupportedPhysicalResidual": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.25
+      },
+      "strict-PhysicalTensorChecks": {
+        "sha256": "944653fe761791da042884421df27dc6903d2e1e02f860b5b19662f592be45a0",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.05
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 2,
+  "sources": {
+    "PhysicalTensorSupport": {
+      "sha256": "2b42b8733075ced42a94c4de00ecabb3d69fbde2fe7353c243a1a2bd66fbcd7a",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartSourceTensor_support_and_coordinates"
+      ],
+      "forbidden": []
+    },
+    "PhysicalTensorExtension": {
+      "sha256": "292ff3407e68389edad0dcbb98812588bc03966ad6f1eab29ffe070c23f8139a",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartSourceTensor_contMDiff_of_support_buffer"
+      ],
+      "forbidden": []
+    },
+    "PhysicalResidualGerms": {
+      "sha256": "6223e9f9b7f5159b8ab8962543158832efacc058fa58014bd8ff2471c38d7aab",
+      "public": [
+        "CriticalEmbedding.NewBatch09.originalResidual_eventuallyEq_of_physical_germ",
+        "CriticalEmbedding.NewBatch09.chartHistoryTensor_eventuallyEq_of_physical_germ"
+      ],
+      "forbidden": []
+    },
+    "SupportedPhysicalResidual": {
+      "sha256": "8bc466c070c9782524bab79cfff318d3e175052b3da6418c1441eb23b78879b5",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartHistoryTensor_update_jets_off_tsupport"
+      ],
+      "forbidden": []
+    },
+    "PhysicalTensorChecks": {
+      "sha256": "f064a03698ba5dc6569e17e96a73e8304d343fef9398a796e1765b5d6b7efe99",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_support_and_coordinates",
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_contMDiff_of_support_buffer",
+    "CriticalEmbedding.NewBatch09.originalResidual_eventuallyEq_of_physical_germ",
+    "CriticalEmbedding.NewBatch09.chartHistoryTensor_eventuallyEq_of_physical_germ",
+    "CriticalEmbedding.NewBatch09.chartHistoryTensor_update_jets_off_tsupport"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 65,
+      "name": "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 66,
+      "name": "CriticalEmbedding.Convergence.Smoothing.chartTensorField_eq_maximalCoordinates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 67,
+      "name": "CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct_contMDiffOn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 68,
+      "name": "Filter.EventuallyEq.mfderiv_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 69,
+      "name": "notMem_tsupport_iff_eventuallyEq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 70,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceTensor_support_and_coordinates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 71,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceTensor_contMDiff_of_support_buffer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 72,
+      "name": "CriticalEmbedding.NewBatch09.originalResidual_eventuallyEq_of_physical_germ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 73,
+      "name": "CriticalEmbedding.NewBatch09.chartHistoryTensor_eventuallyEq_of_physical_germ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 74,
+      "name": "CriticalEmbedding.NewBatch09.chartHistoryTensor_update_jets_off_tsupport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 5,
+  "query_count": 10,
+  "reused": [
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorField_eq_maximalCoordinates",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct_contMDiffOn",
+    "Filter.EventuallyEq.mfderiv_eq",
+    "notMem_tsupport_iff_eventuallyEq"
+  ],
+  "lake_jobs": 3229,
+  "every_query_reports_all_three": true
+}
