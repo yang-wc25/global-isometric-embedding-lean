@@ -1,0 +1,75 @@
+{
+  "source_publication_commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+  "readback_file_count": 21,
+  "actual_rebuilt_modules": [
+    "ExteriorScalar",
+    "ExteriorTrace",
+    "ExteriorChecks"
+  ],
+  "actual_postpublication_command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "--fail-fast",
+    "+CriticalEmbedding.CompactParametrix.ExteriorChecks:olean",
+    "CriticalEmbedding"
+  ],
+  "actual_start": "2026-12-05T17:57:36.126136+00:00",
+  "materialized_at": "2026-12-05T17:41:46.457146+00:00",
+  "seconds_after_materialization": 949.66899,
+  "exit_code": 0,
+  "jobs": 2665,
+  "seconds": 9.493568398000207,
+  "log_sha256": "b9d2874be6ae46c2746d22b5af39a4c0322c155f81588d60784328ceea2677d8",
+  "source_records": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean",
+      "git_blob": "9ee82c0ffa86b9145b753b8b6d5b21aad8f16c03",
+      "sha256": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2",
+      "bytes": 1448,
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean",
+      "git_blob": "973307eeca0f6ebb5192980d3613005ba7e17448",
+      "sha256": "2b889612754c504c2ac5669e97c958335ceffad65a114fc2adb6ffe5e54ff925",
+      "bytes": 1724,
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean",
+      "git_blob": "6a9e14bffdeac4a21115edb08d3e414e7d17001e",
+      "sha256": "128a09d91b9cc5e5a578af186022d71465a2679299933e1f2106d9612ea9f564",
+      "bytes": 1879,
+      "text_equal": true,
+      "blob_equal": true
+    }
+  ],
+  "axiom_queries": {
+    "CriticalEmbedding.CompactParametrix.exteriorPower_map_smul_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorPower_map_neg_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.trace_exteriorPower_neg_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.alternating_trace_exteriorPower_neg_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "local_cache_reset_record": "Logs/character-postpublication-cache-reset.json",
+  "raw_log": "Logs/ExteriorChecks-lake-ext_post13.log",
+  "command_receipt": "Logs/ExteriorChecks-lake-ext_post13.json",
+  "scope": "Actual CP13 readback-source reconstruction and unchanged root target. The bundled runner exited nonzero because separate CP14/CP15 continuation checks failed; those failures are not counted as successes. Theorem 1 remains open."
+}

@@ -61,6 +61,16 @@ commands, raw log and source hashes, boundary cases, and scope. This adds four
 theorems to the previous 18 declarations; it does not close the analytic index
 pairing or Theorem 1.
 
+The character publication is commit `541e91e33af26eacbdcdc49251db6d27b56ef945`.
+All 21 files matched complete remote readback. A separate postpublication Lake
+command rebuilt all three downloaded CP13 modules after clearing only their
+local reproducible build artifacts. It passed 2665 jobs in 9.494 seconds, with
+all four standard-axiom closures and unchanged source hashes. Exact evidence and
+independent review are in `CHARACTER_POST_PUBLICATION_VERIFICATION.json` and
+`CHARACTER_POST_PUBLICATION_AUDIT.md`. The containing short verification batch
+also checked separate unfinished continuation files; their recorded failures
+are not counted as CP13 failures or promoted to successes.
+
 CP14’s unique ownership, including B04’s agreement to consume this model rather
 than publish its later duplicate, is recorded in `CP14_DEDUP.md`. CP15’s actual
 finite Hilbert tensor equivalence and CP16’s transport of B04’s published compact

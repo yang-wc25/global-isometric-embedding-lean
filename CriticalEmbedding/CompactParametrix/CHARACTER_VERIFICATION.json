@@ -1,7 +1,7 @@
 {
   "packet": "CP13 actual exterior-power character",
   "publication_parent": "af9b4fe67dd755247e8c2466f095686384d8de0a",
-  "status": "strict_and_explicit_lake_verified_before_source_publication",
+  "status": "published_readback_and_actual_postpublication_rebuild_verified",
   "source_files": [
     {
       "path": "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean",
@@ -92,8 +92,8 @@
   "source_revision": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
   "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "lean": "4.35.0",
-  "postpublication_readback": "pending; must be recorded against actual immutable commit",
-  "postpublication_recompile": "pending; prepublication success is not relabeled as postpublication",
+  "postpublication_readback": "21/21 exact text and Git blob at 541e91e33af26eacbdcdc49251db6d27b56ef945; see READBACK_CHARACTER.json",
+  "postpublication_recompile": "actual rebuild of all three readback modules passed; see CHARACTER_POST_PUBLICATION_VERIFICATION.json",
   "upstream_main_sync": "Latest B06 changes were copied with exact Git blobs; they changed no root, toolchain, manifest, or CP13 import dependency.",
   "excluded_source_nodes": [
     "CP14",
@@ -101,5 +101,8 @@
     "CP16",
     "withheld overlapping Atkinson/index sources"
   ],
-  "theorem1": "open; unchanged root is a target proposition, not a proof"
+  "theorem1": "open; unchanged root is a target proposition, not a proof",
+  "postpublication_exit_code": 0,
+  "postpublication_jobs": 2665,
+  "postpublication_log_sha256": "b9d2874be6ae46c2746d22b5af39a4c0322c155f81588d60784328ceea2677d8"
 }
