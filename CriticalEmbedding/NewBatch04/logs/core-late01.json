@@ -1,0 +1,50 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch04.All",
+    "CriticalEmbedding"
+  ],
+  "start_utc": "2026-12-05T17:04:39.698992+00:00",
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "lock_acquired_utc": "2026-12-05T17:14:24.127622+00:00",
+  "selected_parent_sha": "d75ef15b3be1ffb308fd2a1b7c8320c2634090d1",
+  "source_sha256_before": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/NewBatch04/All.lean": "a644c505179f6acad1e367e30fb3781597e967985deb2e11a6b004555803e179",
+    "CriticalEmbedding/NewBatch04/H5Audit.lean": "b27353f107164ad93c26e8a7b7ba71b3e1ea8815918416a9119b5f3843564194",
+    "CriticalEmbedding/NewBatch04/MatrixBlocks.lean": "c4cbe4f122322a33801bb876f345171ad86028a8f37bf631767fdf99dee574e0",
+    "CriticalEmbedding/NewBatch04/SphereRelation.lean": "da70b033ec67da52d24137b5959eb08a4885c7d792a879e5d4edce2dd766748c",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38",
+    "CriticalEmbedding/NewBatch04/HardyWords.lean": "fa57a2d174f47435be2088f51fc1e2991c527222da5fcdb144bdac0eaedddf4d",
+    "CriticalEmbedding/NewBatch04/Checks.lean": "79de046aa6fedb68587ffb6ae093382910615bc5fcc0da5e90ed1bb9c43947d5",
+    "CriticalEmbedding/NewBatch04/Commutator.lean": "a9417d72e5df0de96a1ef2ad0c16b49f506f20d115da319569930712932c6a8a",
+    "CriticalEmbedding/NewBatch04/CompactDegree.lean": "3c4b4fc7d565a0a167b292a8d0be0fe898a8547c15b1af0da75bfaca9b5ea460",
+    "CriticalEmbedding/NewBatch04/CompactDiagonal.lean": "b80c2fa3981962d95502e44180d3f8b820cf03461c0a176ba56ca267c73f54e3",
+    "CriticalEmbedding/NewBatch04/WeightBounds.lean": "300af070c687d020302a15d12b0b63b8566f091c8e3ffd01f1af9e1746d5f87f"
+  },
+  "command_start_utc": "2026-12-05T17:15:07.610940+00:00",
+  "end_utc": "2026-12-05T17:15:10.137855+00:00",
+  "exit_code": 0,
+  "source_sha256_after": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/NewBatch04/All.lean": "a644c505179f6acad1e367e30fb3781597e967985deb2e11a6b004555803e179",
+    "CriticalEmbedding/NewBatch04/H5Audit.lean": "b27353f107164ad93c26e8a7b7ba71b3e1ea8815918416a9119b5f3843564194",
+    "CriticalEmbedding/NewBatch04/MatrixBlocks.lean": "c4cbe4f122322a33801bb876f345171ad86028a8f37bf631767fdf99dee574e0",
+    "CriticalEmbedding/NewBatch04/SphereRelation.lean": "da70b033ec67da52d24137b5959eb08a4885c7d792a879e5d4edce2dd766748c",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38",
+    "CriticalEmbedding/NewBatch04/HardyWords.lean": "fa57a2d174f47435be2088f51fc1e2991c527222da5fcdb144bdac0eaedddf4d",
+    "CriticalEmbedding/NewBatch04/Checks.lean": "79de046aa6fedb68587ffb6ae093382910615bc5fcc0da5e90ed1bb9c43947d5",
+    "CriticalEmbedding/NewBatch04/Commutator.lean": "a9417d72e5df0de96a1ef2ad0c16b49f506f20d115da319569930712932c6a8a",
+    "CriticalEmbedding/NewBatch04/CompactDegree.lean": "3c4b4fc7d565a0a167b292a8d0be0fe898a8547c15b1af0da75bfaca9b5ea460",
+    "CriticalEmbedding/NewBatch04/CompactDiagonal.lean": "b80c2fa3981962d95502e44180d3f8b820cf03461c0a176ba56ca267c73f54e3",
+    "CriticalEmbedding/NewBatch04/WeightBounds.lean": "300af070c687d020302a15d12b0b63b8566f091c8e3ffd01f1af9e1746d5f87f"
+  },
+  "sources_unchanged": true,
+  "log_sha256": "acd067f44d51dbca9c8e3d99f1ce963f8cd09d673493f3d95e51edf5d1f35ad9"
+}

@@ -1,0 +1,16 @@
+CriticalEmbedding/NewBatch04/L2Operators.lean:46:15: error: Type mismatch
+  lp.norm_single coordinateLine._proof_1 i
+has type
+  ∀ (x : ?m.33 i), ‖lp.single 2 i x‖ = ‖x‖
+but is expected to have type
+  ∀ (x : ℂ), ‖?m.31 x‖ = ‖x‖
+CriticalEmbedding/NewBatch04/L2Operators.lean:51:2: error: 'change' tactic failed, pattern
+  inner ℂ (lp.single 2 (f i) z) (lp.single 2 (f j) t) = ?m.42
+is not definitionally equal to target
+  inner ℂ (((fun i => coordinateLine (f i)) i) z) (((fun i => coordinateLine (f i)) j) t) = 0
+CriticalEmbedding/NewBatch04/L2Operators.lean:61:2: error: Type mismatch
+  OrthogonalFamily.linearIsometry_apply_single (coordinateLines_orthogonal f) z
+has type
+  ⋯.linearIsometry (lp.single 2 i z) = (coordinateLine (f i)) z
+but is expected to have type
+  (coordinateEmbedding f) (lp.single 2 i z) = lp.single 2 (f i) z

@@ -1,0 +1,17 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch04.All"
+  ],
+  "start_utc": "2026-12-05T16:27:06.056528+00:00",
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "source_sha256_before": null,
+  "lock_acquired_utc": "2026-12-05T16:27:13.696863+00:00",
+  "queued_source_sha256": null,
+  "end_utc": "2026-12-05T16:27:20.072763+00:00",
+  "exit_code": 0,
+  "source_sha256_after": null,
+  "log_sha256": "3c48afe22c8a89b37f189c8a416a183671f36419a58799ad6dce7d23d14cca0e"
+}

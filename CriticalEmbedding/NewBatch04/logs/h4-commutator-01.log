@@ -1,0 +1,42 @@
+CriticalEmbedding/NewBatch04/Commutator.lean:72:53: error: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/NewBatch04/Commutator.lean:79:10: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/NewBatch04/Commutator.lean:84:10: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+CriticalEmbedding/NewBatch04/Commutator.lean:84:21: error: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+CriticalEmbedding/NewBatch04/Commutator.lean:92:10: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/NewBatch04/Commutator.lean:96:10: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+CriticalEmbedding/NewBatch04/Commutator.lean:96:21: error: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+CriticalEmbedding/NewBatch04/Commutator.lean:107:6: error: `ext` did not consume the patterns `z`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+CriticalEmbedding/NewBatch04/Commutator.lean:112:49: error(lean.unknownIdentifier): Unknown identifier `z`
+CriticalEmbedding/NewBatch04/Commutator.lean:113:52: error(lean.unknownIdentifier): Unknown identifier `z`
+CriticalEmbedding/NewBatch04/Commutator.lean:114:46: error(lean.unknownIdentifier): Unknown identifier `z`
+CriticalEmbedding/NewBatch04/Commutator.lean:116:44: error(lean.unknownIdentifier): Unknown identifier `z`
+CriticalEmbedding/NewBatch04/Commutator.lean:117:85: error(lean.unknownIdentifier): Unknown identifier `z`

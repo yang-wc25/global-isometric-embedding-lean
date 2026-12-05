@@ -1,0 +1,30 @@
+CriticalEmbedding/NewBatch04/CompactDiagonal.lean:29:6: error: Type mismatch: After simplification, term
+  h i
+ has type
+  ‖↑y i‖ ≤ C * ‖↑x i‖
+but is expected to have type
+  ‖↑y i‖ ≤ ‖↑(C • x) i‖
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLE ↦ 2
+CriticalEmbedding/NewBatch04/CompactDiagonal.lean:42:29: error: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/NewBatch04/CompactDiagonal.lean:44:4: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/NewBatch04/CompactDiagonal.lean:40:63: error: unsolved goals
+ι : Type u_1
+w : ι → ℂ
+s : Finset ι
+x : ↥(L2 ι)
+j : ι
+inst✝ : DecidablePred fun x => x ∈ s
+⊢ (if j ∈ s then w j * { toFun := fun f => ↑f j, map_add' := ⋯, map_smul' := ⋯ } x else 0) =
+    if j ∈ s then w j * ↑x j else 0

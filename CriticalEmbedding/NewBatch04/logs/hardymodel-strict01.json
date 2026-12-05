@@ -1,0 +1,22 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.olean",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean"
+  ],
+  "start_utc": "2026-12-05T16:06:48.778261+00:00",
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "source_sha256_before": "f200bb7288c8c3b20050be130c9a6daba7d2308b8b3067c916e451d556b240a4",
+  "lock_acquired_utc": "2026-12-05T16:06:49.510778+00:00",
+  "end_utc": "2026-12-05T16:06:58.854711+00:00",
+  "exit_code": 1,
+  "source_sha256_after": "f200bb7288c8c3b20050be130c9a6daba7d2308b8b3067c916e451d556b240a4",
+  "log_sha256": "38a5b8d54adff575a7d986fc4884600f6aaaedf447e566956cf303df5855faef"
+}

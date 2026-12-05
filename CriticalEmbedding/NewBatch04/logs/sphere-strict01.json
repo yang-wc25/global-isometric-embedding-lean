@@ -1,0 +1,7 @@
+{
+  "source_sha256_before": "8a4c55cea9f7e76023cf65226e8bd0a0d97dd1e8dfe266b3a17957415b681241",
+  "source_sha256_after": "8a4c55cea9f7e76023cf65226e8bd0a0d97dd1e8dfe266b3a17957415b681241",
+  "command": "lake env lean -j 1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch04/SphereRelation.olean CriticalEmbedding/NewBatch04/SphereRelation.lean",
+  "exit_code": 130,
+  "status": "long first attempt interrupted to release serial build lock; contained no diagnostics"
+}

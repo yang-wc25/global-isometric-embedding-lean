@@ -1,0 +1,47 @@
+CriticalEmbedding/NewBatch04/HardyModel.lean:91:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ↑((ContinuousLinearMap.adjoint (hardyShift j)) y) α = ↑y (raise j α) * ↑(shiftWeight j α)
+but is expected to have type
+  ↑((ContinuousLinearMap.adjoint (hardyShift j)) y) α = ↑(shiftWeight j α) * ↑y (raise j α)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.mulAux ↦ 6
+CriticalEmbedding/NewBatch04/HardyModel.lean:101:10: error: This simp argument is unused:
+  lp.single_apply_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/HardyModel.lean:120:65: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  h
+of type `j = l → False`
+CriticalEmbedding/NewBatch04/HardyModel.lean:124:4: error: Tactic `rfl` failed: equality lhs
+  √((↑m + ↑(degree α))⁻¹ * (↑(α l) + 1)) * √((↑m + ↑(degree α + 1))⁻¹ * (↑(α j) + 1))
+is not definitionally equal to rhs
+  √((↑m + ↑(degree α))⁻¹ * (↑(α j) + 1)) * √((↑m + ↑(degree α + 1))⁻¹ * (↑(raise j α l) + 1))
+
+case neg
+m : ℕ
+j l : Fin m
+α : HardyIndex m
+h : ¬j = l
+hji : 0 ≤ ↑(α j) + 1
+hli : 0 ≤ ↑(α l) + 1
+⊢ √((↑m + ↑(degree α))⁻¹ * (↑(α l) + 1)) * √((↑m + ↑(degree α + 1))⁻¹ * (↑(α j) + 1)) =
+    √((↑m + ↑(degree α))⁻¹ * (↑(α j) + 1)) * √((↑m + ↑(degree α + 1))⁻¹ * (↑(raise j α l) + 1))
+CriticalEmbedding/NewBatch04/HardyModel.lean:123:15: error: This simp argument is unused:
+  Real.sqrt_div hji
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.sqrt_div hli, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/HardyModel.lean:123:34: error: This simp argument is unused:
+  Real.sqrt_div hli
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.sqrt_div hji, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

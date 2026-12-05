@@ -1,0 +1,23 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.olean",
+    "CriticalEmbedding/NewBatch04/MatrixBlocks.lean"
+  ],
+  "start_utc": "2026-12-05T16:12:39.425072+00:00",
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "source_sha256_before": "c0885044fbc3cd541d4b4b19f4b2c8ff220c9fb13002dbcf9987ef42a1b8d71a",
+  "lock_acquired_utc": "2026-12-05T16:14:59.263822+00:00",
+  "queued_source_sha256": "6ff3739f3a64ff244fd0a797b4a12f994a7b5b8c2a3d00f8eeabf2d447a94fc4",
+  "end_utc": "2026-12-05T16:15:09.070329+00:00",
+  "exit_code": 1,
+  "source_sha256_after": "c0885044fbc3cd541d4b4b19f4b2c8ff220c9fb13002dbcf9987ef42a1b8d71a",
+  "log_sha256": "30470dcd23d03480524dd62af6154cd38054c9b126d9a45f693715b64c9eb893"
+}

@@ -1,0 +1,4 @@
+'CriticalEmbedding.NewBatch04.matrixSymbolValue_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.normalMonomial_sphere_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.disk_hol_anti_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.disk_anti_hol_error' depends on axioms: [propext, Classical.choice, Quot.sound]

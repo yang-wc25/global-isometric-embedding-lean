@@ -1,0 +1,13 @@
+module
+
+public import CriticalEmbedding.NewBatch04.L2Operators
+public import CriticalEmbedding.NewBatch04.HardyModel
+public import CriticalEmbedding.NewBatch04.WeightBounds
+public import CriticalEmbedding.NewBatch04.CompactDiagonal
+public import CriticalEmbedding.NewBatch04.CompactDegree
+public import CriticalEmbedding.NewBatch04.Commutator
+public import CriticalEmbedding.NewBatch04.Checks
+public import CriticalEmbedding.NewBatch04.SphereRelation
+public import CriticalEmbedding.NewBatch04.HardyWords
+public import CriticalEmbedding.NewBatch04.MatrixBlocks
+public import CriticalEmbedding.NewBatch04.H5Audit

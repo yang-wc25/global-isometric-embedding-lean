@@ -1,0 +1,26 @@
+✔ [2496/2518] Built CriticalEmbedding.NewBatch04.L2Operators (2.1s)
+✔ [2512/2520] Built CriticalEmbedding.NewBatch04.WeightBounds (1.4s)
+✔ [2516/2524] Built CriticalEmbedding.NewBatch04.CompactDiagonal (2.5s)
+✔ [2517/2524] Built CriticalEmbedding.NewBatch04.HardyModel (3.3s)
+✔ [2518/2524] Built CriticalEmbedding.NewBatch04.MatrixBlocks (2.3s)
+✔ [2519/2524] Built CriticalEmbedding.NewBatch04.HardyWords (2.7s)
+✔ [2520/2524] Built CriticalEmbedding.NewBatch04.SphereRelation (2.6s)
+✔ [2521/2524] Built CriticalEmbedding.NewBatch04.CompactDegree (1.0s)
+✔ [2522/2524] Built CriticalEmbedding.NewBatch04.Commutator (4.1s)
+ℹ [2523/2524] Built CriticalEmbedding.NewBatch04.Checks (2.3s)
+info: CriticalEmbedding/NewBatch04/Checks.lean:72:0: @hardyCommutator_factorization : ∀ {m : ℕ} (j l : Fin m) (hm : 0 < m),
+  hardyCommutator j l = hardyCommutatorFactor j l ∘SL degreeReciprocal m hm
+info: CriticalEmbedding/NewBatch04/Checks.lean:73:0: @isCompactOperator_hardyCommutator : ∀ {m : ℕ} (j l : Fin m), IsCompactOperator ⇑(hardyCommutator j l)
+info: CriticalEmbedding/NewBatch04/Checks.lean:74:0: @hardyCommutator_constant : ∀ {m : ℕ} (j l : Fin m) (z : ℂ),
+  (hardyCommutator j l) (lp.single 2 0 z) = if j = l then lp.single 2 0 ((↑m)⁻¹ * z) else 0
+info: CriticalEmbedding/NewBatch04/Checks.lean:75:0: CriticalEmbedding.NewBatch04.hardyCommutator_fin_one :
+  hardyCommutator 0 0 = lp.singleContinuousLinearMap ℂ (fun x => ℂ) 2 0 ∘SL lp.evalCLM ℂ (fun x => ℂ) 2 0
+info: CriticalEmbedding/NewBatch04/Checks.lean:77:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_scaled_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:78:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:79:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_hardyCommutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:80:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:81:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_fin_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2524/2524] Built CriticalEmbedding.NewBatch04.All (1.6s)
+Build completed successfully (2524 jobs).

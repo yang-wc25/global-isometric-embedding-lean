@@ -1,0 +1,30 @@
+CriticalEmbedding/NewBatch04/L2Operators.lean:25:15: error(lean.unknownIdentifier): Unknown identifier `scalar_norm_le`
+
+Note: A private declaration `scalar_norm_le` (from the current module) exists but would need to be public to access here.
+CriticalEmbedding/NewBatch04/L2Operators.lean:30:8: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch04/L2Operators.lean:41:34: error: This simp argument is unused:
+  lp.single_apply_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weightedDiagonal_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/L2Operators.lean:46:31: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+inst✝ : DecidableEq κ
+i : κ
+⊢ 0 < ?m.34
+CriticalEmbedding/NewBatch04/L2Operators.lean:51:2: error: 'change' tactic failed, pattern
+  inner ℂ (lp.single 2 (f i) z) (lp.single 2 (f j) t) = ?m.42
+is not definitionally equal to target
+  inner ℂ (((fun i => coordinateLine (f i)) i) z) (((fun i => coordinateLine (f i)) j) t) = 0
+CriticalEmbedding/NewBatch04/L2Operators.lean:58:9: error(lean.unknownIdentifier): Unknown identifier `coordinateLines_orthogonal`
+
+Note: A private declaration `coordinateLines_orthogonal` (from the current module) exists but would need to be public to access here.
+CriticalEmbedding/NewBatch04/L2Operators.lean:63:2: error: Type mismatch
+  OrthogonalFamily.linearIsometry_apply_single (coordinateLines_orthogonal f) z
+has type
+  ⋯.linearIsometry (lp.single 2 ?m.36 z) = (coordinateLine (f ?m.36)) z
+but is expected to have type
+  (coordinateEmbedding f) (lp.single 2 i z) = lp.single 2 (f i) z

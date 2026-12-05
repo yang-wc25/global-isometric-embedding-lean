@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "lake",
+    "exe",
+    "cache",
+    "get",
+    "Mathlib.Analysis.InnerProductSpace.l2Space",
+    "Mathlib.Analysis.Normed.Lp.lpHolder",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Data.Pi.Interval",
+    "Mathlib.Analysis.Normed.Operator.Compact.Basic",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "start_utc": "2026-12-05T16:05:45.720932+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-05T16:05:53.630575+00:00",
+  "log_sha256": "978e3b1afe758da3d66f0c0aa6b6f17373d805a51ff34c9b08cf23abaf983f24"
+}

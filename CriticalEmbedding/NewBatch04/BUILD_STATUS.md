@@ -1,0 +1,59 @@
+# Core verification status
+
+## Checked scope
+
+The initial core has eleven production/check modules, plus `All.lean` and
+`Axioms.lean`. All 88 public handwritten definitions and theorems are enumerated
+in `AXIOM_TARGETS.json`. Independent source extraction matched that list exactly.
+Eight private helpers are covered transitively by the exported declarations.
+The source scan found no `sorry`, `admit`, custom axiom, or opaque declaration
+in this core; the actual kernel axiom trace is the decisive check.
+
+## Runtime and actual commands
+
+- Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`.
+- Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+- Existing globalEmbedding export `3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b`.
+- Each of the eleven sources was actually compiled with
+  `lean -j 1 -DwarningAsError=true` or `lake env lean` with the same flags.
+  Source-hash-matched receipts are listed in `CORE_MANIFEST.json`.
+- `lake build CriticalEmbedding.NewBatch04.All` exited 0 with 2525 jobs
+  (`logs/packet-build02.log`). This includes the final H5 audit source.
+- `lake env lean -j 1 -DwarningAsError=true .../Axioms.lean` exited 0.
+  Its full raw output has exactly 88 target results, each using a subset of
+  `{propext, Classical.choice, Quot.sound}` (`logs/axioms-core02.log`).
+- The actual default `lake build` exited 0, 2608 jobs
+  (`logs/default-build01.log`). Existing imported sources replay module-style
+  warnings; those are not warnings in this new core.
+- After main advanced to `6625cb0f0b998ada37c46741b9f28c1e6d3fa75f`, the root
+  configuration and target blobs were checked unchanged and the actual combined
+  `lake build CriticalEmbedding.NewBatch04.All CriticalEmbedding` exited 0
+  (`logs/core-parent6625-build.log`).
+
+The default target only imports the definition of the target proposition. None
+of these commands proves the main global embedding theorem. This isolated
+contribution is not represented as a compilation of all other owners' modules.
+
+Earlier failed source attempts and explicitly interrupted attempts remain in
+the archived core logs. A failed or interrupted command is never included among
+the final successful source-hash-matched checks. All compiler invocations use
+a shared voluntary lock; there is no scheduled job or automatic wake-up.
+
+## Current proof boundary
+
+Proved: actual coefficient Hilbert shifts/adjoints; finite-rank diagonal
+approximation; compact Hardy commutators; constant/one-variable checks; exact
+sphere relation; word identities; finite rectangular block multiplication and
+compact errors; pointwise symbol multiplication order and sphere/disk audits.
+
+Open: actual sphere-L² unitary; general Toeplitz compression and its uniform
+norm estimate; completed Koszul Hilbert operators and harmonic-kernel proof;
+equivariant index and bundle obstruction; the real-pencil geometric producer;
+global construction of the same smooth isometric embedding in exact critical
+dimension. Theorem 1 is not proved. No fatal mathematical contradiction has
+been established.
+
+The H5 adapter/finite-polynomial consumers and K1/K2 sources are separate
+continuing work, outside this core's claimed 88-target verification scope.
+Their graph and published-dependency boundary are explicit in
+`DEPENDENCIES.md` and `KOSZUL_PLAN.md`.

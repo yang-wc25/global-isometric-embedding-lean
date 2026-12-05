@@ -1,0 +1,16 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "build"
+  ],
+  "start_utc": "2026-12-05T16:27:48.317062+00:00",
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "source_sha256_before": null,
+  "lock_acquired_utc": "2026-12-05T16:29:10.119170+00:00",
+  "queued_source_sha256": null,
+  "end_utc": "2026-12-05T16:29:17.982668+00:00",
+  "exit_code": 0,
+  "source_sha256_after": null,
+  "log_sha256": "3eff0d90043bb94eadb5b38f6237b5476860bbea2b15290c616fbe870b782a1f"
+}
