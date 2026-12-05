@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-05T19:56:19.798562+00:00",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "claim": 7444361655,
+  "scope": "Pinned direct polynomial operations, induction, derivations, and positive-characteristic check dependency; compilation remains pending.",
+  "files": {
+    "Mathlib/Algebra/MvPolynomial/Monad.lean": {
+      "bytes": 15157,
+      "git_blob_sha1": "17e3d01068efc276074ac8e95ee06a5b0e62cb25",
+      "sha256": "f9df5a1f13b8b1072a18613113e86142b16158afb486044dafc177c31519d987"
+    },
+    "Mathlib/Algebra/MvPolynomial/PDeriv.lean": {
+      "bytes": 7037,
+      "git_blob_sha1": "5b1bf107a8eeb749d4435ffe64151aa8cc1ad335",
+      "sha256": "87ba4c31d8ac6e018ad37ef91dd3ae8e92ca42e0d65e34f8b9d9da1b54c6a636"
+    },
+    "Mathlib/Algebra/MvPolynomial/Derivation.lean": {
+      "bytes": 6403,
+      "git_blob_sha1": "48c77bd132e7f1d10236094c13acae5d57c3187f",
+      "sha256": "4d677c093d91f44ca12dbbeed5f22f38bb156167693c3bfe895708a82ca96b88"
+    },
+    "Mathlib/Algebra/MvPolynomial/Basic.lean": {
+      "bytes": 41680,
+      "git_blob_sha1": "41581a91eb4057e8e08dd2a4f3b8f29276b058e3",
+      "sha256": "704a2138feea2e2ec33dfd70484a27ed6b580c714294a90b771b7bbf974cee41"
+    },
+    "Mathlib/Data/ZMod/Basic.lean": {
+      "bytes": 49339,
+      "git_blob_sha1": "aa726b1c3b551100c23970554d93064c758bd8b6",
+      "sha256": "f86120453447f00e0c87188381e0e8d15e0d8c85a080c8f8a8ba2da04f5e2f8a"
+    }
+  }
+}

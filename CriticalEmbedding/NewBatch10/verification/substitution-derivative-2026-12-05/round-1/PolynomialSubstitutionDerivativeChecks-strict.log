@@ -1,0 +1,33 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.olean', 'CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean']
+'CriticalEmbedding.NewBatch10.pderiv_bind₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pderiv_bind₁ : ∀ {R : Type u_1} {σ : Type u_2} {τ : Type u_3} [inst : CommSemiring R] [inst_1 : Fintype σ]
+  (f : σ → MvPolynomial τ R) (k : τ) (P : MvPolynomial σ R),
+  (pderiv k) ((bind₁ f) P) = ∑ j, (pderiv k) (f j) * (bind₁ f) ((pderiv j) P)
+CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean:27:11: error: This simp argument is unused:
+  pderiv_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f, pderiv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean:27:23: error: This simp argument is unused:
+  pderiv_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f, pderiv_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean:41:15: error: This simp argument is unused:
+  pderiv_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f, pderiv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean:41:27: error: This simp argument is unused:
+  pderiv_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f, pderiv_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

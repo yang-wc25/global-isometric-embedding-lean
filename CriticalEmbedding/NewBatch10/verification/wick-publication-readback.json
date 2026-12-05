@@ -1,0 +1,291 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "3e63b49e978619294777fbfe4bb9a4aef6423f16",
+  "parent": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+  "expected_sha": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+  "force": false,
+  "tree": "4ade6a4ea621ab184c48e994d8ce99dd58cd0a11",
+  "readback_at": "2026-12-05 19:51:44 UTC",
+  "packet": {
+    "fileCount": 38,
+    "contentBytes": 391892,
+    "packetSha256": "fe44ec5006de44929ee97114610a88fbf90c582f8df42b6768088d77eeafa08a"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "bytes": 12150,
+      "git_blob_sha1": "2d51c5be6718d99553896fad503623b3814b909a",
+      "sha256": "8935b0987bba768dfdd18929c681d6385268216ae773d23442c45b5cd2183596",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "bytes": 9932,
+      "git_blob_sha1": "5d90bf74c7c140549d438d2d764c1b656aa3a432",
+      "sha256": "8782ccba083733da67d1db8c4e0a10b0fe611f901690c0ea39a3b54242e39e3e",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickAudit.md",
+      "bytes": 7437,
+      "git_blob_sha1": "83e3d7d468c23c1d286c1fd1ac782e19c1fc9882",
+      "sha256": "7d6fa3326b0111ed47261a3223c9870bef87f26e637045f9e626063e7f2c3fb5",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickChecks.lean",
+      "bytes": 1910,
+      "git_blob_sha1": "fc5f20ee61c74af59b6defddc6a022cc884e7bbe",
+      "sha256": "d504b53d7e0a222e1489bc7e84907881aedfe97c262b5fcdae600337af2c9b4f",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean",
+      "bytes": 4626,
+      "git_blob_sha1": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "sha256": "3ac3ccebd11c88ba262a9a38bed85368cdcea3440af8436b92bde6607828479a",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickCoordinatesPlan.md",
+      "bytes": 8207,
+      "git_blob_sha1": "86deccd9fb6212efb397fc04675ed2f991bb190d",
+      "sha256": "9f8b6f97506a2e99eea7cb1167bd98b9a3112fb995d28c84378710c02c51a768",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickHandoff.md",
+      "bytes": 7050,
+      "git_blob_sha1": "3ebf73d99de671593bbccd9d9545c8415b2f8781",
+      "sha256": "16ce55bf5a0a183e1465e9fd45043081b3e50492c59254f75387913cb182f1aa",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickOperators.lean",
+      "bytes": 4821,
+      "git_blob_sha1": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98",
+      "sha256": "3bcc973efe465e0f593cbe61d728188ec6f7f77fad5b3b2edc43dc61872a980f",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/WICK_RELEASE.md",
+      "bytes": 6816,
+      "git_blob_sha1": "f0363dd8a80697cb0451e6b8a921c66bdf001584",
+      "sha256": "4b10c9cc2989fc5a997dc85962afb073408685e0cc748f8e2e2a62585ed1f69d",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-eba.json",
+      "bytes": 192215,
+      "git_blob_sha1": "1f3983f47fc723de63904af1955e3cd98481215b",
+      "sha256": "c6f6fd64369a38b6a6e4c15910dd8a646e35cb698d9e1bd4e2f758345ae5c624",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/stabilized-publication-readback.json",
+      "bytes": 18795,
+      "git_blob_sha1": "b7d7289e93c30cb74769236e62ab484634c066cd",
+      "sha256": "ee2d289f762445e3b994d67dfbb3beae0debb265935723b195deacc1a61accd9",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-1/HermiteWickChecks.lean.txt",
+      "bytes": 1910,
+      "git_blob_sha1": "fc5f20ee61c74af59b6defddc6a022cc884e7bbe",
+      "sha256": "d504b53d7e0a222e1489bc7e84907881aedfe97c262b5fcdae600337af2c9b4f",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-1/HermiteWickCoordinates-strict.log",
+      "bytes": 577,
+      "git_blob_sha1": "7013ed7c3be1dde5ca75107d2083f4cdf6b9bc74",
+      "sha256": "51cc853bda36e2d44abaebc54b25671b7831db7575c604cc9d483a87fba084f8",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-1/HermiteWickCoordinates.lean.txt",
+      "bytes": 4626,
+      "git_blob_sha1": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "sha256": "3ac3ccebd11c88ba262a9a38bed85368cdcea3440af8436b92bde6607828479a",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-1/HermiteWickOperators-strict.log",
+      "bytes": 1798,
+      "git_blob_sha1": "41ca864da7642cee54e1597d85418b1efaa09567",
+      "sha256": "f44775c3ee0e938c07f6ca35b1267d4ed389391337cdc2c54b16bac4bc100722",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-1/HermiteWickOperators.lean.txt",
+      "bytes": 4580,
+      "git_blob_sha1": "6f68048bb7c8cbb404096131172ce6d041c54f3d",
+      "sha256": "992d63c73ec4367cfd282b2a8b9ce4c2c200abfebd87bd6614466fa3aa229e61",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-1/published-dependencies.log",
+      "bytes": 7685,
+      "git_blob_sha1": "ccc8156dfd507ef7b975e822ece06e20d27b5122",
+      "sha256": "0e5edc1d27a253199465df59ec83ccee044cb7afa2cc5ebe3299a33eb4baee12",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-1/receipt.json",
+      "bytes": 5224,
+      "git_blob_sha1": "e70e21b5473a7dd5be05f13211e66d9b1b7f7275",
+      "sha256": "87e304e24dd7184cdda889cda9939b47f63abaedac7bbec7e3fd7f7b1d3be341",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-1/verify_wick.py.txt",
+      "bytes": 4774,
+      "git_blob_sha1": "3308ba981631d2292459898de0446bc151a5f4c4",
+      "sha256": "1b35285a2d552bfcd78e88baf0eee8a6af4912642a8c84b69416b36a1682640b",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-2/HermiteWickChecks.lean.txt",
+      "bytes": 1910,
+      "git_blob_sha1": "fc5f20ee61c74af59b6defddc6a022cc884e7bbe",
+      "sha256": "d504b53d7e0a222e1489bc7e84907881aedfe97c262b5fcdae600337af2c9b4f",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-2/HermiteWickCoordinates-strict.log",
+      "bytes": 577,
+      "git_blob_sha1": "7013ed7c3be1dde5ca75107d2083f4cdf6b9bc74",
+      "sha256": "51cc853bda36e2d44abaebc54b25671b7831db7575c604cc9d483a87fba084f8",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-2/HermiteWickCoordinates.lean.txt",
+      "bytes": 4626,
+      "git_blob_sha1": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "sha256": "3ac3ccebd11c88ba262a9a38bed85368cdcea3440af8436b92bde6607828479a",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-2/HermiteWickOperators-strict.log",
+      "bytes": 679,
+      "git_blob_sha1": "ce7cf36445cd4a5fabd8f510a19dbbe4c33a7fc2",
+      "sha256": "1a295203cd0371bdbab92b9226204272cd4faa22d0a7297d58b981b23c2ab7d6",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-2/HermiteWickOperators.lean.txt",
+      "bytes": 4868,
+      "git_blob_sha1": "47a34ce257e1ac1bc3fce494ad4e00cdff58be60",
+      "sha256": "32211b31b0e98ffc0a969b6e71223b1e9901a6ee8db6b40be7a311246444ae72",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-2/published-dependencies.log",
+      "bytes": 7190,
+      "git_blob_sha1": "c855ea4b4c9539bfb3c09cde97138520e55575c2",
+      "sha256": "5a1b218388206adc76bee7dd8b37485cc4bb314700884b46c2f1772425ec1a70",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-2/receipt.json",
+      "bytes": 5872,
+      "git_blob_sha1": "fff4b7eea428a77fb8a30e3f3d57a9f97a0c55ff",
+      "sha256": "db1f93283d6d99bd4a9d485b294fc26c31289f469e66e7e4ca07ced740cd2348",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-3/HermiteWickChecks-strict.log",
+      "bytes": 1672,
+      "git_blob_sha1": "c675054ffc5f0f9aa8254ffed29bcf9d1aa6d41f",
+      "sha256": "9cf44442a3412ad53c4705f1c172c727a0bc814a7097b36a9eb4dd4df2159668",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-3/HermiteWickChecks.lean.txt",
+      "bytes": 1910,
+      "git_blob_sha1": "fc5f20ee61c74af59b6defddc6a022cc884e7bbe",
+      "sha256": "d504b53d7e0a222e1489bc7e84907881aedfe97c262b5fcdae600337af2c9b4f",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-3/HermiteWickCoordinates-strict.log",
+      "bytes": 577,
+      "git_blob_sha1": "7013ed7c3be1dde5ca75107d2083f4cdf6b9bc74",
+      "sha256": "51cc853bda36e2d44abaebc54b25671b7831db7575c604cc9d483a87fba084f8",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-3/HermiteWickCoordinates.lean.txt",
+      "bytes": 4626,
+      "git_blob_sha1": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "sha256": "3ac3ccebd11c88ba262a9a38bed85368cdcea3440af8436b92bde6607828479a",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-3/HermiteWickOperators-strict.log",
+      "bytes": 440,
+      "git_blob_sha1": "478050c73c13eb9f4b0398eaa7de2b37c72525d3",
+      "sha256": "54cd98a7ba1736aae12109e298ec867aadc5cd8e48b34e413362af5fc1abfeaf",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-3/HermiteWickOperators.lean.txt",
+      "bytes": 4821,
+      "git_blob_sha1": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98",
+      "sha256": "3bcc973efe465e0f593cbe61d728188ec6f7f77fad5b3b2edc43dc61872a980f",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-3/lake-build.log",
+      "bytes": 12282,
+      "git_blob_sha1": "668c45dad4b5239808b544bc08c1695f919bd464",
+      "sha256": "f88d98e9a8b4e613a5c2b8741479e92c4c8c9078b4e062b235515758b9046da6",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-3/published-dependencies.log",
+      "bytes": 7190,
+      "git_blob_sha1": "c64de97d73a672be768aceafb9706185e0ba8310",
+      "sha256": "b330d4b0fb36aa6ed625165f2d203a2bb38fb61e598eabbc8f1a5c019d7b4e90",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-3/receipt.json",
+      "bytes": 7462,
+      "git_blob_sha1": "7a9db9164977c20e40dfec2e79f60ac01719cd03",
+      "sha256": "cea106611480cbc8dbcb30971c0873bebc54677435554848bf9de8a954d419e5",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-audit.json",
+      "bytes": 10331,
+      "git_blob_sha1": "4909977c3384b9d69e8accc6ccf2eba8f1242faf",
+      "sha256": "1a5c04b69a4a8f73b2f8fcf206f1bcfb2e06f2c9bed12a31fac2b74385b04fd6",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-published-dependencies.json",
+      "bytes": 4297,
+      "git_blob_sha1": "b2ce37082084cc32f7316420bec6e0e46efd4e69",
+      "sha256": "9062032f1de62f11218b1e728b6463f923b455347e5121aa23abcc5f08dacc8d",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_wick.py",
+      "bytes": 5429,
+      "git_blob_sha1": "2a6d6705b6a7fab919c96fab4bbcd6bd99f99075",
+      "sha256": "53c99bfe9a16d327feff5e55a802bbdeec43c6427adbfc96cd0c386ba440357c",
+      "full_utf8_equal": true
+    }
+  ],
+  "full_readback_count": 38,
+  "exact_tree_delta_count": 37,
+  "unchanged_paths": [
+    "CriticalEmbedding/NewBatch10/HermiteWickCoordinatesPlan.md"
+  ],
+  "deletions": [],
+  "tree_delta_exact": true,
+  "observed_main": "3e63b49e978619294777fbfe4bb9a4aef6423f16",
+  "proof_scope": "Five T9 declarations, all five strict/build gates exit 0, five native axiom closures exactly standard three, 2639 Lake jobs. Original group #8 retains unitary occupation representation and physical inverse; Theorem 1 remains open."
+}

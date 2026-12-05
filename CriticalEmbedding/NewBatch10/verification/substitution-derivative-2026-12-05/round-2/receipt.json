@@ -1,0 +1,133 @@
+{
+  "queued_at": "2026-12-05T20:09:41.045599+00:00",
+  "claim": 7444361655,
+  "scope": "One commutative-semiring substitution chain rule; no unitary specialization or Gaussian inverse.",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "Mathlib.Algebra.MvPolynomial.Monad",
+        "Mathlib.Algebra.MvPolynomial.PDeriv",
+        "Mathlib.Data.ZMod.Basic"
+      ],
+      "started_at": "2026-12-05T20:21:32.678789+00:00",
+      "log": "published-dependencies.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T20:21:35.706866+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.olean",
+        "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.lean"
+      ],
+      "started_at": "2026-12-05T20:21:35.707930+00:00",
+      "log": "PolynomialSubstitutionDerivative-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T20:21:38.231379+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.olean",
+        "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean"
+      ],
+      "started_at": "2026-12-05T20:21:38.231974+00:00",
+      "log": "PolynomialSubstitutionDerivativeChecks-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T20:21:41.541108+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivativeChecks",
+        "CriticalEmbedding"
+      ],
+      "started_at": "2026-12-05T20:21:41.541664+00:00",
+      "log": "lake-build.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T20:21:47.975421+00:00"
+    }
+  ],
+  "input_hashes": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.lean": {
+      "git_blob_sha1": "23ed53006b6862bef48bf9543b2ab370098530ec",
+      "sha256": "a35e2a54416dca1200a702b635383a342360079a149a3a0d5acc36a8d18ef78f"
+    },
+    "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean": {
+      "git_blob_sha1": "5daca116bcfd487e8e64014fdb199192578d63fc",
+      "sha256": "9e883d21ac5ab9d7b37f600eb384ab1dc8c9db0da6adac95e7e164c2235911e7"
+    },
+    "CriticalEmbedding.lean": {
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lake-manifest.json": {
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "runner_hash": {
+    "CriticalEmbedding/NewBatch10/verify_substitution_derivative.py": {
+      "git_blob_sha1": "5caf52f9723e1893a319e5e1d477dc7599eb10c4",
+      "sha256": "63f902165b733914a3654bc389843cbf13c1e851b47f05089bfe656ea38f772b"
+    },
+    "CriticalEmbedding/NewBatch10/verify_restriction.py": {
+      "git_blob_sha1": "3ea1664555144bf36db5472ea651e23d6d327284",
+      "sha256": "219413c23f69351bfdd2afb2e2f9cdc6bcf48e2c53548ca05ede3efee05eafa7"
+    }
+  },
+  "expected_axiom_names": [
+    "CriticalEmbedding.NewBatch10.pderiv_bind\u2081"
+  ],
+  "candidate_source_snapshots": [
+    {
+      "source": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.lean",
+      "snapshot": "PolynomialSubstitutionDerivative.lean.txt",
+      "git_blob_sha1": "23ed53006b6862bef48bf9543b2ab370098530ec"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean",
+      "snapshot": "PolynomialSubstitutionDerivativeChecks.lean.txt",
+      "git_blob_sha1": "5daca116bcfd487e8e64014fdb199192578d63fc"
+    }
+  ],
+  "lock_acquired_at": "2026-12-05T20:21:32.678458+00:00",
+  "inputs_unchanged": true,
+  "axiom_checks": {
+    "CriticalEmbedding.NewBatch10.pderiv_bind\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "nonstandard_axioms": {},
+  "result": "verified",
+  "finished_at": "2026-12-05T20:21:47.976508+00:00"
+}

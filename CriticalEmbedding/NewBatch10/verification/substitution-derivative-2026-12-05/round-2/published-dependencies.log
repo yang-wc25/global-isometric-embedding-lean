@@ -1,0 +1,2 @@
+COMMAND: ['lake', 'build', 'Mathlib.Algebra.MvPolynomial.Monad', 'Mathlib.Algebra.MvPolynomial.PDeriv', 'Mathlib.Data.ZMod.Basic']
+Build completed successfully (1501 jobs).
