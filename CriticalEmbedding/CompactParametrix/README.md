@@ -607,3 +607,47 @@ handoffs and text-only native records add no project Lean module,
 B03 mathematical declaration or claim. The public inventory remains
 71 declarations and36 producer/consumer/observer files. The actual
 embedding theorem remains open, and the same three agents continue.
+
+## Full determinant, Schur jet and raw-label election
+
+FULL_DETERMINANT_SCHUR_JET_AUDIT.md keeps one actual determinant frame
+through the angular second derivative and the radial polynomial.
+At an ordinary double, a complementary determinant floor and a
+bounded right inverse for the Schur derivative give a positive
+Hessian witness; a common frame bound transfers it to the quadratic
+coefficient norm. The five-dimensional pencil example separates
+the rational Schur determinant from the full homogeneous determinant
+on a radial rectangle. It is not asserted to realize physical
+stress data. SCHUR_JET_REUSE_HANDOFF.md identifies B01's actual
+Schur derivative and normalization interfaces and B07's positive
+multiplier theorem. FULL_DETERMINANT_SCHUR_JET_REVIEW.md independently
+checks the calculation and the public source interfaces. Original
+SignedPencils P05.02.a and Correction Q02.04 retain the physical
+two-jet, coefficient and event identifications.
+
+RAW_LABEL_LOCAL_LEMMA_AUDIT.md requires each bad event to be
+independent of the joint avoidance of all its nonneighbors.
+Raw-coordinate product blocks supply that property; pairwise
+event independence does not. The finite-event induction, measurable
+rational exclusions, cluster count and late scale condition are
+recorded, with the actual one-sample construction left to Q02.05.
+RAW_LABEL_LOCAL_LEMMA_REVIEW.md independently checks this contract
+and the preceding 29-file correction handoff readback.
+
+A scratch Lean diagnostic proves three incidence facts for the
+eight lines through the origin in the 49-point plane over F7:
+each line has seven points, distinct lines meet at one point, and
+their union is the entire plane. Uniform-probability values are
+mathematical consequences, not additional native probability
+theorems. The first run failed at the recursion-depth limit and
+its recovered sorryAx output remains archived as a failed gate.
+A local maxRecDepth4096 on the last proof is the only source
+change. The corrected strict run exited0 in2.430201s with zero
+warnings; all three native reports contain only the standard
+three axioms, and all57 tracked inputs remain unchanged.
+
+This packet adds zero project Lean modules, public B03 producer
+declarations or claimed nodes. Its three diagnostic proof terms
+are archived as text. The project inventory remains71 declarations
+and36 source/check/observer files. The actual embedding theorem
+remains open, and work continues with the same three agents.

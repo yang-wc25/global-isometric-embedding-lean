@@ -1,0 +1,286 @@
+{
+  "scope": "Schur full-determinant and raw-label local-lemma handoffs with three finite scratch diagnostics; no new public producer or mathematical node in this packet.",
+  "documents": {
+    "RAW_LABEL_LOCAL_LEMMA_AUDIT.md": "a9e7c2094fdd006bfb9de9af948ac10d8ae403cd96afa5b27ff866daefd62e02",
+    "RAW_LABEL_LOCAL_LEMMA_REVIEW.md": "513917f1c4628407b5ee81a97742a807e8b6a62ebd899f19183bee57504206fa",
+    "FULL_DETERMINANT_SCHUR_JET_AUDIT.md": "c25d44558cb03ccbbf93753690a3de896621d17a043685224b9d951a76f27e7a",
+    "FULL_DETERMINANT_SCHUR_JET_REVIEW.md": "f21b12ff74e809c5f70adb4a5272aa6eac321237317f84338d65e1ff491dccca",
+    "SCHUR_JET_REUSE_HANDOFF.md": "81f26ac3ace33427e761796a644149bc8a88a8c1929e80a15d7ec969c0c7a0e4"
+  },
+  "manuscript_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "manuscript_git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "schur_initial_source_inventory_ref": "4a3b3b8ad43b76ff82176b7915f7fec29e2fd263",
+  "schur_reuse_source_inventory_ref": "4d3379b332b2ab00283979b8aa3277386fff0542",
+  "relative_links_checked": [
+    {
+      "document": "RAW_LABEL_LOCAL_LEMMA_AUDIT.md",
+      "target": "../Correction/Phase1/dependencies.json"
+    },
+    {
+      "document": "RAW_LABEL_LOCAL_LEMMA_AUDIT.md",
+      "target": "NORMALIZED_CUBATURE_CONDITIONING_AUDIT.md"
+    },
+    {
+      "document": "RAW_LABEL_LOCAL_LEMMA_AUDIT.md",
+      "target": "../NewBatch07/Sublevel/MIXED_POWER_BLUEPRINT.md"
+    },
+    {
+      "document": "RAW_LABEL_LOCAL_LEMMA_REVIEW.md",
+      "target": "RAW_LABEL_LOCAL_LEMMA_AUDIT.md"
+    },
+    {
+      "document": "RAW_LABEL_LOCAL_LEMMA_REVIEW.md",
+      "target": "READBACK_CORRECTION_HANDOFF.json"
+    },
+    {
+      "document": "RAW_LABEL_LOCAL_LEMMA_REVIEW.md",
+      "target": "F7_LOCAL_LEMMA_DIAGNOSTIC_VERIFICATION.json"
+    },
+    {
+      "document": "RAW_LABEL_LOCAL_LEMMA_REVIEW.md",
+      "target": "Logs/Diagnostics/f7_local_lemma/attempt01/lean.log"
+    },
+    {
+      "document": "RAW_LABEL_LOCAL_LEMMA_REVIEW.md",
+      "target": "Logs/Diagnostics/f7_local_lemma/attempt02/lean.log"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_AUDIT.md",
+      "target": "../NewBatch01/HostRefinements/QuadraticNormalization.lean"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_AUDIT.md",
+      "target": "../NewBatch01/HostRefinements/MixedStressSublevel.lean"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_AUDIT.md",
+      "target": "../NewBatch01/ActualHosts/QuadraticFamilySublevel.lean"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_AUDIT.md",
+      "target": "../SignedPencils/PROOF_BLUEPRINT.md"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_AUDIT.md",
+      "target": "../NewBatch07/Sublevel/RADIAL_HANDOFF_AUDIT.md"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_AUDIT.md",
+      "target": "../NewBatch07/Sublevel/BivariateCoefficientSublevel.lean"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_AUDIT.md",
+      "target": "../Correction/Phase1/dependencies.json"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_REVIEW.md",
+      "target": "FULL_DETERMINANT_SCHUR_JET_AUDIT.md"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_REVIEW.md",
+      "target": "../NewBatch01/HostRefinements/QuadraticNormalization.lean"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_REVIEW.md",
+      "target": "../NewBatch01/HostRefinements/MixedStressSublevel.lean"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_REVIEW.md",
+      "target": "../NewBatch07/Sublevel/BivariateCoefficientSublevel.lean"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_REVIEW.md",
+      "target": "SCHUR_JET_REUSE_HANDOFF.md"
+    },
+    {
+      "document": "FULL_DETERMINANT_SCHUR_JET_REVIEW.md",
+      "target": "../NewBatch07/Sublevel/PositiveMultiplierSublevel.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../SignedPencils/PROOF_BLUEPRINT.md"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../Correction/Phase1/PROOF_BLUEPRINT.md"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch07/Sublevel/COEFFICIENT_REUSE.md"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch01/Continuation/PencilSchurBlock.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch01/MovingSchur/Transport.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch01/AnalyticSubmersion.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch01/FiniteJet.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch01/HostRefinements/QuadraticNormalization.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch01/HostJetFloor.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch01/ActualHosts/QuadraticSublevel.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch01/NativeSublevel/Reference.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch07/Sublevel/PositiveMultiplierSublevel.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch07/Sublevel/BivariateSpecialization.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../NewBatch07/Sublevel/BivariateCoefficientSublevel.lean"
+    },
+    {
+      "document": "SCHUR_JET_REUSE_HANDOFF.md",
+      "target": "../SignedPencils/P04/SchurFamilyLift.lean"
+    }
+  ],
+  "finite_incidence_diagnostic_verification": "F7_LOCAL_LEMMA_DIAGNOSTIC_VERIFICATION.json",
+  "finite_incidence_diagnostic_verification_sha256": "041e0be4ee7ccae34e22212310c4530cc1df7eb50f2b2a47de861d653b98927e",
+  "finite_incidence_native_result": {
+    "strict_exit": 0,
+    "warnings": 0,
+    "scratch_theorems": 3,
+    "all_three_standard_axioms_only": true,
+    "recorded_inputs_stable": 57,
+    "seconds": 2.430201209994266,
+    "failed_recursion_depth_attempt_preserved": true,
+    "formal_probability_claim": false
+  },
+  "previous_publication": "4a3b3b8ad43b76ff82176b7915f7fec29e2fd263",
+  "previous_publication_parent": "0b06e058328e53aabc22b5af213faf7aba4c6810",
+  "previous_publication_tree": "2388fa585e240667ad5bcc8e54f873dee21ff53c",
+  "previous_readback_files": 29,
+  "previous_readback": "READBACK_CORRECTION_HANDOFF.json",
+  "previous_readback_sha256": "0e90a3d8233ad07c9189b9208701434bb42e7907db5924335754502d507ddb08",
+  "previous_issue": 7447222371,
+  "previous_issue_full_body_readback": true,
+  "publication_foreign_syncs": [
+    {
+      "base": "4a3b3b8ad43b76ff82176b7915f7fec29e2fd263",
+      "head": "4d3379b332b2ab00283979b8aa3277386fff0542",
+      "changed_files": 705,
+      "selected_exact": 33
+    },
+    {
+      "base": "4d3379b332b2ab00283979b8aa3277386fff0542",
+      "head": "746db21536118418e2227da96600942a32145377",
+      "changed_files": 32,
+      "selected_exact": 9
+    },
+    {
+      "base": "746db21536118418e2227da96600942a32145377",
+      "head": "16fbb0a8208ea708d248220bb4bcd5cd4e79fa25",
+      "changed_files": 90,
+      "selected_exact": 27
+    }
+  ],
+  "foreign_large_delta_validation": {
+    "compare_api_files": 300,
+    "compare_was_capped": true,
+    "untruncated_tree_difference_files": 705,
+    "new_files": 699,
+    "modified_files": 6,
+    "removed_files": 0,
+    "owners": {
+      "NewBatch05": 660,
+      "NewBatch09": 45
+    }
+  },
+  "latest_issue_count_read": 484,
+  "public_source_inventory_ref": "4d3379b332b2ab00283979b8aa3277386fff0542",
+  "inventory_scope": "The36 published Lean inputs are identified by immutable Git tree and tracked hashes; seven older unpublished top-level sources and one old nested probe are not counted or modified.",
+  "preparation_failures": "Two early inventory-only assertions used local glob counts instead of the public36 list. Both stopped before document mutation, Lean execution or Git writes; the exact public list now supplies the check.",
+  "new_project_lean_sources": 0,
+  "new_public_b03_producer_declarations": 0,
+  "scratch_diagnostic_theorems": 3,
+  "new_claims_in_packet": 0,
+  "own_published_declarations": 71,
+  "own_published_source_check_observer_files": 36,
+  "unchanged_existing_source_inputs": {
+    "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+    "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+    "CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean": "613ee30e4adb9f15c055403a6551e24d0bde7591c91edf295c4a7be6f1c04c1d",
+    "CriticalEmbedding/NewBatch04/Commutator.lean": "a9417d72e5df0de96a1ef2ad0c16b49f506f20d115da319569930712932c6a8a",
+    "CriticalEmbedding/NewBatch04/CompactDegree.lean": "3c4b4fc7d565a0a167b292a8d0be0fe898a8547c15b1af0da75bfaca9b5ea460",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38",
+    "CriticalEmbedding/NewBatch04/CompactDiagonal.lean": "b80c2fa3981962d95502e44180d3f8b820cf03461c0a176ba56ca267c73f54e3",
+    "CriticalEmbedding/NewBatch04/WeightBounds.lean": "300af070c687d020302a15d12b0b63b8566f091c8e3ffd01f1af9e1746d5f87f",
+    "CriticalEmbedding/CompactParametrix/TensorCompact.lean": "5af72a49bcb0471eb09287f4a64342a199c65682f25aa22d1ff163a0d0ab8e70",
+    "CriticalEmbedding/NewBatch04/MatrixBlocks.lean": "c4cbe4f122322a33801bb876f345171ad86028a8f37bf631767fdf99dee574e0",
+    "CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean": "cb1de62cd9cb3290e98f9ecae9eb65c6c5762d97b388550937dfa64b9bc6e175",
+    "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean": "10789bf9973b5215acc9c469ac8675814e7afe3b26d7e62600c5bd5509814a74",
+    "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean": "eb0dd910934f9234d41bbcd7ffd21d74a094f95c74f2fa9dd1322c0159a1d33c",
+    "CriticalEmbedding/CompactParametrix/ProjectedCokernel.lean": "d18fa4e0ea151c944964e870ae18759003f795667a73609315f02ee8e9418ea7",
+    "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean": "cdd6c98b39573b54997606aa14e526cf3fc44d9c981b0039b8c89869bda37989",
+    "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean": "6d9f5c4cace5ca24a4d040d4f35e4ed995922f4d71c60d17236fe25adc9acef9",
+    "CriticalEmbedding/CompactParametrix/LpPullback.lean": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf",
+    "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+    "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+    "CriticalEmbedding/CompactParametrix/Kernel.lean": "38ed4d193f08a8d789bd0ffb6b2b68a1978e0456186dd3d3d730caa53053cbfb",
+    "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean": "2b889612754c504c2ac5669e97c958335ceffad65a114fc2adb6ffe5e54ff925",
+    "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityTransport.lean": "b8b388c0b96d381e15b4b08c30bf361901f21d46c310b1f70067ea41f548b7b6",
+    "CriticalEmbedding/CompactParametrix/ExteriorParity.lean": "96eba78eb5bf4341b88a46effd2902cf36e49fc2fc8613d3d661247fdb46d483",
+    "CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean": "284abb58520db0f913bf55b62a73c743269c411e2556ff617cb79e0394a7ceec",
+    "CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean": "68cdaf17cbdf0fb61ee7d673b72ef15b5c50f1882487932f1d0217a7f3484762",
+    "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean": "d6f0c2caeb87cb9c9d7816effd983984b08c50e1b336a55471923f5082c36ccd",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean": "d70c6bf095d07244c6fcc41949455019223c51daf6a29c3cd9626f04f5f455a0",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityProjection.lean": "7477853900692ff9f535b9f23a2b42f55916d95815c17868f906ddd2424657ce",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean": "bac4d4d9358452e85c2639b3aaecd4fbe4f389a6832594ae5fd6fde2cac89af1",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean": "4b98cf5441f8eaa03e4222ea9d680224292677e6267e6af57b8c39fc8e896dc3",
+    "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean": "dff546507fa6fe598603b33755a03ba0580a12d0fe769b0e871319967ac17a4f",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean": "18b1b500ba187d741fe6218aac9abdfc99275d3c0bd8b764fefe76e3be3c3a76",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean": "46f824d1585495f77c5b884b01e7f4556f2f188919bb56331cbdccde0b970f22",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean": "d90e8733ac277928dbe3672e106e2ea005814eeb818ba314e91d0ec6d730fa22",
+    "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean": "128a09d91b9cc5e5a578af186022d71465a2679299933e1f2106d9612ea9f564",
+    "CriticalEmbedding/CompactParametrix/CoreChecks.lean": "a59094cd2175c29c7f247a95d42714b99033740329ecd204461d6f6808565d32",
+    "CriticalEmbedding/CompactParametrix/Adjoint.lean": "7b721b51c920b83353b4fa3a0013b718c241db0f624a542a2d3f448bcdf7ab14",
+    "CriticalEmbedding/CompactParametrix/ClosedRange.lean": "a1a274ec0888e390fe4835db955709aa43c73a59b818bac5d2ec341846554e18",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/CompactParametrix/PublishedChecks.lean": "ae0728e8ae28e1a3accb0aa1ec09d4bb6b6b963e8f86936fc0437e46e5a88e15"
+  },
+  "unchanged_existing_controls": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+  },
+  "ownership": "Original SignedPencils P05.02.a and Correction Q02.04/Q02.05 remain with their owners; B01/B07 retain their geometric host and sublevel producers.",
+  "remaining_gap": "The physical full determinant two-jet, its uniform frame/coefficient norm transfer, and actual product-event election are not established by these handoffs. Theorem1 remains open.",
+  "preflight_parent_refresh": {
+    "old_parent": "746db21536118418e2227da96600942a32145377",
+    "new_parent": "16fbb0a8208ea708d248220bb4bcd5cd4e79fa25",
+    "head_advanced_before_any_git_write": true,
+    "new_compiler_run": false
+  }
+}

@@ -1,0 +1,32 @@
+import Mathlib.Data.Finset.Union
+import Mathlib.Data.Fintype.Prod
+
+namespace F7LocalLemmaDiagnostic
+
+private abbrev Point := Fin 7 × Fin 7
+
+/-- Labels below seven give the slopes in the affine plane. Label seven is vertical. -/
+private def line (a : Fin 8) : Finset Point :=
+  if a.val = 7 then
+    Finset.univ.filter fun z => z.1.val = 0
+  else
+    Finset.univ.filter fun z => z.2.val = (a.val * z.1.val) % 7
+
+theorem each_line_card : ∀ a : Fin 8, (line a).card = 7 := by decide
+
+theorem distinct_intersection_card :
+    ∀ a b : Fin 8, a ≠ b → (line a ∩ line b).card = 1 := by decide
+
+theorem lines_cover_plane :
+    (Finset.univ.biUnion line = (Finset.univ : Finset Point)) ∧
+      (Finset.univ : Finset Point).card = 49 := by
+  constructor
+  · apply Finset.eq_univ_of_card
+    decide
+  · decide
+
+#print axioms each_line_card
+#print axioms distinct_intersection_card
+#print axioms lines_cover_plane
+
+end F7LocalLemmaDiagnostic

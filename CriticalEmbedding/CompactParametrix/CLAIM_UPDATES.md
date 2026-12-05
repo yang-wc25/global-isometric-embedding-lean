@@ -615,3 +615,76 @@ foreign paths were inspected and all13 selected blobs synchronized
 exactly. The five reviewed documents, native dependency verification
 and its16 archived artifacts,47 protected sources and5 controls remain
 unchanged. Only the publication-parent metadata and this note change.
+
+## Full determinant, Schur jet and raw-label election
+
+FULL_DETERMINANT_SCHUR_JET_AUDIT.md keeps one actual determinant frame
+through the angular second derivative and the radial polynomial.
+At an ordinary double, a complementary determinant floor and a
+bounded right inverse for the Schur derivative give a positive
+Hessian witness; a common frame bound transfers it to the quadratic
+coefficient norm. The five-dimensional pencil example separates
+the rational Schur determinant from the full homogeneous determinant
+on a radial rectangle. It is not asserted to realize physical
+stress data. SCHUR_JET_REUSE_HANDOFF.md identifies B01's actual
+Schur derivative and normalization interfaces and B07's positive
+multiplier theorem. FULL_DETERMINANT_SCHUR_JET_REVIEW.md independently
+checks the calculation and the public source interfaces. Original
+SignedPencils P05.02.a and Correction Q02.04 retain the physical
+two-jet, coefficient and event identifications.
+
+RAW_LABEL_LOCAL_LEMMA_AUDIT.md requires each bad event to be
+independent of the joint avoidance of all its nonneighbors.
+Raw-coordinate product blocks supply that property; pairwise
+event independence does not. The finite-event induction, measurable
+rational exclusions, cluster count and late scale condition are
+recorded, with the actual one-sample construction left to Q02.05.
+RAW_LABEL_LOCAL_LEMMA_REVIEW.md independently checks this contract
+and the preceding 29-file correction handoff readback.
+
+A scratch Lean diagnostic proves three incidence facts for the
+eight lines through the origin in the 49-point plane over F7:
+each line has seven points, distinct lines meet at one point, and
+their union is the entire plane. Uniform-probability values are
+mathematical consequences, not additional native probability
+theorems. The first run failed at the recursion-depth limit and
+its recovered sorryAx output remains archived as a failed gate.
+A local maxRecDepth4096 on the last proof is the only source
+change. The corrected strict run exited0 in2.430201s with zero
+warnings; all three native reports contain only the standard
+three axioms, and all57 tracked inputs remain unchanged.
+
+This packet adds zero project Lean modules, public B03 producer
+declarations or claimed nodes. Its three diagnostic proof terms
+are archived as text. The project inventory remains71 declarations
+and36 source/check/observer files. The actual embedding theorem
+remains open, and work continues with the same three agents.
+
+Before preparation, main4d3379b332b2ab00283979b8aa3277386fff0542
+was synchronized after4a3b3b8a using complete untruncated recursive
+trees. The compare API exposed300 paths and was detected as capped;
+the complete tree difference is705 files,699 new and6 modified:
+660 B05 and45 B09. All33 selected source/document/control blobs
+matched, with672 historical evidence files omitted locally.
+The next B10 T15 commit746db21536118418e2227da96600942a32145377
+has32 changes and9 selected exact copies. No protected input,
+root or pin changed. All482 Issue comments have been reviewed,
+including B05 UT32/33 and their consumers, B09 PC1-5, B01 AH36,
+and B10 T15. Their scope remains with the existing owners.
+
+The separate question of a complementary generic finite-event
+local lemma is under scope and reuse review. No such node or
+production source is claimed or added by this handoff packet.
+No new team, descendant, timer, branch or force update is used.
+
+## Schur and local-lemma publication-parent refresh
+
+Before any Git write, main advanced from746db215 to
+16fbb0a8208ea708d248220bb4bcd5cd4e79fa25 through B01 AH33 and
+B09 physical tensor placement. All90 foreign changes were
+inspected and27 selected source/document/control blobs matched.
+No existing protected Lean source, root or pin changed. The five
+reviewed mathematical documents, all ten diagnostic artifacts,
+README and DAG remain byte-identical. Only this note and publication
+metadata change. All484 Issue comments were read, including B05
+UT34 and B01 AH33; their claims remain untouched.

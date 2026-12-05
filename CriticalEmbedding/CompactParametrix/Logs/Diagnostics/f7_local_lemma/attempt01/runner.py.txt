@@ -1,0 +1,49 @@
+"""Kernel-only finite incidence diagnostic; no project producer or owner mutation."""
+from pathlib import Path
+import datetime,fcntl,hashlib,json,os,re,signal,subprocess,sys,time
+root=Path('/workspace/scratch/279a81981324');repo=root/'repo';packet=repo/'CriticalEmbedding/CompactParametrix'
+tag=sys.argv[1];assert re.fullmatch('attempt[0-9][0-9]',tag)
+base=packet/'Logs/Diagnostics/f7_local_lemma';out=base/tag;assert not out.exists();out.mkdir()
+sha=lambda b:hashlib.sha256(b).hexdigest();digest=lambda p:sha(p.read_bytes())
+probe=root/'bootstrap/f7_local_lemma_probe.lean';runner=Path(__file__).resolve();source=probe.read_text()
+assert 'native_decide' not in source and not re.search(r'\b(sorry|admit|axiom)\b',source)
+(out/'probe.lean.txt').write_bytes(probe.read_bytes());(out/'runner.py.txt').write_bytes(runner.read_bytes())
+mathlib=(repo/'.lake/packages/mathlib').resolve();pin='56a005855ea17e0b0958f73ec801ae140b0a1679'
+assert subprocess.check_output(['git','-C',str(mathlib),'rev-parse','HEAD'],text=True).strip()==pin
+modules=['Mathlib.Data.Finset.Union','Mathlib.Data.Fintype.Prod']
+math_sources=[mathlib/(n.replace('.','/')+'.lean') for n in modules]
+objects=[mathlib/'.lake/build/lib/lean'/(n.replace('.','/')+'.olean') for n in modules]
+assert all(p.is_file() for p in objects)
+for p in math_sources:assert subprocess.check_output(['git','-C',str(mathlib),'show',pin+':'+p.relative_to(mathlib).as_posix()])==p.read_bytes()
+post=json.loads((packet/'PUBLISHED_IMPORT_POST_PUBLICATION_VERIFICATION.json').read_text())
+protected={**post['project_source_hashes'],**post['controls']}
+for path,h in protected.items():assert digest(repo/path)==h,path
+tracked=sorted(set([repo/p for p in protected]+math_sources+objects+[probe,runner,base/'plan.json']))
+snapshot=lambda:{str(p):digest(p) for p in tracked}
+manifest=json.loads((repo/'lake-manifest.json').read_text())
+paths=[repo/'.lake/build/lib/lean']+[(repo/'.lake/packages'/p['name']/'.lake/build/lib/lean').resolve() for p in manifest['packages']]
+bin_dir=Path('/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin')
+env=dict(os.environ,LEAN_NUM_THREADS='1',LEAN_PATH=os.pathsep.join(map(str,paths)))
+command=[str(bin_dir/'lean'),'-j1','-DwarningAsError=true',str(probe)]
+receipt={'scope':'Three finite scratch diagnostic theorems only; no new project producer, no change to B03 public count71.',
+ 'tag':tag,'command':command,'cwd':str(root/'bootstrap'),'probe_sha256':digest(probe),'runner_sha256':digest(runner),
+ 'mathlib_pin':pin,'queue_entered':datetime.datetime.now(datetime.timezone.utc).isoformat(),'shared_lock':'/workspace/shared/critical-lean-build.lock','lease_seconds':29,'no_output_olean_option':True}
+with (packet/'Logs/compile.lock').open('a') as local,Path(receipt['shared_lock']).open('r') as shared:
+ fcntl.flock(local,fcntl.LOCK_EX);fcntl.flock(shared,fcntl.LOCK_EX)
+ before=snapshot();receipt['actual_start']=datetime.datetime.now(datetime.timezone.utc).isoformat();begin=time.monotonic()
+ print(json.dumps({'status':'started','tag':tag,'actual_start':receipt['actual_start']}),flush=True)
+ raw=out/'lean.log'
+ with raw.open('w') as stream:
+  proc=subprocess.Popen(command,cwd=root/'bootstrap',env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+  try:code=proc.wait(timeout=29)
+  except subprocess.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL);proc.wait();code=124
+ receipt.update(exit_code=code,seconds=time.monotonic()-begin,completed=datetime.datetime.now(datetime.timezone.utc).isoformat(),inputs_before=before,inputs_after=snapshot(),raw_sha256=digest(raw))
+receipt['inputs_unchanged']=receipt['inputs_before']==receipt['inputs_after']
+matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",raw.read_text(),re.S)
+receipt['axioms']={n:[x.strip() for x in a.split(',') if x.strip()] for n,a in matches}
+receipt['three_diagnostic_queries_standard_only']=len(matches)==3 and len(receipt['axioms'])==3 and all(set(x)<= {'propext','Classical.choice','Quot.sound'} for x in receipt['axioms'].values())
+receipt['warnings']=len(re.findall(r'warning:',raw.read_text()))
+(out/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({k:receipt[k] for k in ['exit_code','seconds','inputs_unchanged','raw_sha256','three_diagnostic_queries_standard_only','warnings']}),flush=True)
+print(raw.read_text(),end='')
+raise SystemExit(code or (0 if receipt['inputs_unchanged'] and receipt['three_diagnostic_queries_standard_only'] else 2))

@@ -1,0 +1,234 @@
+{
+  "commit": "4a3b3b8ad43b76ff82176b7915f7fec29e2fd263",
+  "parent_expected_sha": "0b06e058328e53aabc22b5af213faf7aba4c6810",
+  "tree": "2388fa585e240667ad5bcc8e54f873dee21ff53c",
+  "force": false,
+  "cas_success": true,
+  "created_ref_updates": 1,
+  "preflight_head_move_before_any_git_write": true,
+  "full_readback_files": 29,
+  "compare_exact_paths_and_blobs": true,
+  "ahead_by": 1,
+  "behind_by": 0,
+  "git_commit_unique_parent_verified": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/NORMALIZED_CUBATURE_CONDITIONING_AUDIT.md",
+      "bytes": 10070,
+      "sha256": "6096bc63f4433e4828bdb225da6b61fc6596cfa51587abb344dcb5ba0ce8b511",
+      "git_blob": "973e7454c2dbddb2c1d99099d012d7143dc4502a",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/NORMALIZED_CUBATURE_REUSE_HANDOFF.md",
+      "bytes": 7985,
+      "sha256": "e3ae5ebf0646eb2e6b2396dbfb33c7e7ec7a35eea5e03df4af6f329cf68c5142",
+      "git_blob": "d2c6d2ecdc150efac1371b0ba0be4104979baba2",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/NORMALIZED_CUBATURE_HANDOFF_AUDIT.md",
+      "bytes": 11115,
+      "sha256": "b84e06b2867c71e23e27e30c85de707d4ecaf502be081f8afa2b7e61e4dcd1c1",
+      "git_blob": "00644fd25523c0f6329ee4ea7e998df8a94067bb",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/INTEGER_CARRIER_PHASE_AVERAGE_AUDIT.md",
+      "bytes": 8936,
+      "sha256": "1b4d132c682769eea6699a8c21feee56d90ae90ecdb028fe6b7ac5986aceaa3c",
+      "git_blob": "992c534500bd2c6bd1f9061c3692299e76dc2798",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/INTEGER_CARRIER_PHASE_HANDOFF_REVIEW.md",
+      "bytes": 3631,
+      "sha256": "235969fe1c4b053904dfe2646f41d2616e49113eca211b3b48f23c067dc865e3",
+      "git_blob": "27e611a779e77c3c08b9370200de5f232506adcf",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CUBATURE_NATIVE_REUSE_VERIFICATION.json",
+      "bytes": 16237,
+      "sha256": "709a3d936609d95094c56466eed92991ce7e4515bc171e26081bf3eec73bd49d",
+      "git_blob": "65333f574b85247dd1621a2d705b15c1f6707fa5",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_FIXED_ENERGY_HANDOFF.json",
+      "bytes": 4316,
+      "sha256": "2e94f73a84c23cce54c7ed553066c9496e0302e9a9ffee40f9d206c6778e90ed",
+      "git_blob": "d2c85d9ccf0c5df6b90a0492c661964c77334fd4",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/fixed-energy-handoff-coordination.json",
+      "bytes": 2418,
+      "sha256": "5bf2b7057ca60fd6bce2ccc6eb9002b271ffc0cd5596c73e427f64664c814a10",
+      "git_blob": "65414b1b3223b97f416939c2f35339f82efc649a",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/controller-tool-output.txt",
+      "bytes": 1194,
+      "sha256": "88ab098cc92afa901a002be0a3252d738b6aca259f436f876cd229d1111c1293",
+      "git_blob": "4f722921893da1d08477dffdda7751e25dce3b37",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/preflight-failure.json",
+      "bytes": 694,
+      "sha256": "86d91c397d56cd6fc56543f632a70e45cde9e0f92a7e7bfbe1dc42d1e79bf678",
+      "git_blob": "cfe5e1506a4647c14cee2d32f8b85f95aa49dc0e",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/probe.lean.txt",
+      "bytes": 1161,
+      "sha256": "0f58af81c74ab18328a2dac5460c91fefae0ee1e199942f2f9efcd5f06e794b2",
+      "git_blob": "631ba67d2635be4a3101ac647f0ec57b23e0890d",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/runner.py.txt",
+      "bytes": 5879,
+      "sha256": "e9a5a70e40df02b5f12550d261411905c5697f47af8080dd1523ec57a0dd613b",
+      "git_blob": "32b36f6eb0a247ca1c18272e86bc02c88384ab64",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/build.log",
+      "bytes": 9991,
+      "sha256": "973dc3168f036345b147ed6a4fb7232c98242d4421718edb94710f290713cfd4",
+      "git_blob": "6c6646555aeb0c8a9b0cab52fc0648dad1c15297",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/probe.lean.txt",
+      "bytes": 1161,
+      "sha256": "0f58af81c74ab18328a2dac5460c91fefae0ee1e199942f2f9efcd5f06e794b2",
+      "git_blob": "631ba67d2635be4a3101ac647f0ec57b23e0890d",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/receipt.json",
+      "bytes": 22692,
+      "sha256": "c0beaf158abb3b864547a25615f8e416a114e6f90b11d00e117cfffc3b3336b2",
+      "git_blob": "f66124a75b517213626900472a1775336468cb81",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/runner.py.txt",
+      "bytes": 5790,
+      "sha256": "d0ad875b9e07d1f1f35ca46d67da60d8abf4816f67eb3331da35716260a54802",
+      "git_blob": "c6ba78dc86448937f62e26e539f0abdfd9f5cf68",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/probe.lean.txt",
+      "bytes": 1161,
+      "sha256": "0f58af81c74ab18328a2dac5460c91fefae0ee1e199942f2f9efcd5f06e794b2",
+      "git_blob": "631ba67d2635be4a3101ac647f0ec57b23e0890d",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/query.log",
+      "bytes": 5757,
+      "sha256": "abf121dc1ec76ff37c9896e4eea910e756be3432a157a40d3cf8249c8a077258",
+      "git_blob": "cd62742b677ad92a2a715671c49f43b48616e204",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/receipt.json",
+      "bytes": 24953,
+      "sha256": "e2c74f05c4c96e073725f23ac4335093e48d39e9ff6512913562c9703f7155b6",
+      "git_blob": "79ade2b614bc5ed408409ec2630c337e923aac9e",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/runner.py.txt",
+      "bytes": 5790,
+      "sha256": "d0ad875b9e07d1f1f35ca46d67da60d8abf4816f67eb3331da35716260a54802",
+      "git_blob": "c6ba78dc86448937f62e26e539f0abdfd9f5cf68",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/probe.lean.txt",
+      "bytes": 1172,
+      "sha256": "29e6b5a2a4ea53650b6453f0db8bf19af7c00e34ddee14826311824835302975",
+      "git_blob": "c876b3a0de52589fda6aee8adecf76fb9878d3ae",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/query.log",
+      "bytes": 5493,
+      "sha256": "4928551797c733449671ac4b92b3231b9069fb94561a25964bcfc2278f544f36",
+      "git_blob": "af25b283fab572b17245ebf2e498536990c92d83",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/receipt.json",
+      "bytes": 24903,
+      "sha256": "184208936b9f2748a376e5a2ee2b201046924f52bcc2682a5c22de26ea766582",
+      "git_blob": "000a76e4cd0e31d1c7af89704684b97e38ebba30",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/runner.py.txt",
+      "bytes": 5790,
+      "sha256": "d0ad875b9e07d1f1f35ca46d67da60d8abf4816f67eb3331da35716260a54802",
+      "git_blob": "c6ba78dc86448937f62e26e539f0abdfd9f5cf68",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CORRECTION_HANDOFF_VERIFICATION.json",
+      "bytes": 12394,
+      "sha256": "1abfe0ccf958547596498cf554f7956418404e3f06d057d10e87bc9cb6dde848",
+      "git_blob": "fb0f50406368bffd60ef1a1040f62e92ff34080a",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "bytes": 41222,
+      "sha256": "35967851efbb99f143e913d36eaa0d4fbb635ce9937a108f5635f2bc426dfb66",
+      "git_blob": "b8d9b3808106f5500698822f465ee7ef786f9b17",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "bytes": 30910,
+      "sha256": "b3143529e4fe7ab6519a05869b4b0839f1b466b5a9a65170c729532dd37415ec",
+      "git_blob": "6e03027bb61c0a027ed64c183c494ad2922723ad",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "bytes": 52371,
+      "sha256": "c4e66a91c7d88265fad01a11d2f7512687ad63dbe1625ca9b1e229c378c26812",
+      "git_blob": "68cf1c7fa47a622f022e81558044ffbb270dfb82",
+      "full_utf8_readback": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CORRECTION_HANDOFF_MANIFEST.json",
+      "bytes": 7882,
+      "sha256": "a0381d34e218cceea5b7daf392a5cd50216ea7e57a75236bf6a8c4a89e129247",
+      "git_blob": "669dfd4108501ab52b6bcb5a57f06a0baf393e33",
+      "full_utf8_readback": true
+    }
+  ],
+  "payload_sha256": "14fcf5d57d5d0f17201065c1bde06e63dca831573f19a6743126318153cb1733",
+  "manifest_sha256": "a0381d34e218cceea5b7daf392a5cd50216ea7e57a75236bf6a8c4a89e129247",
+  "verification_sha256": "1abfe0ccf958547596498cf554f7956418404e3f06d057d10e87bc9cb6dde848",
+  "new_project_lean_sources": 0,
+  "new_b03_declarations": 0,
+  "new_claims": 0,
+  "new_compilation_for_this_metadata_publication": false,
+  "existing_dependency_build_and_native_checks_recorded": true,
+  "native_query_count": 6,
+  "native_standard_axioms_only": true,
+  "own_published_declarations": 71,
+  "own_published_source_check_observer_files": 36,
+  "unchanged_existing_source_inputs": 47,
+  "unchanged_existing_controls": 5,
+  "main_theorem": "open; actual normalized law/strata, joint election and integer-tagged correction assembly remain original owner obligations"
+}

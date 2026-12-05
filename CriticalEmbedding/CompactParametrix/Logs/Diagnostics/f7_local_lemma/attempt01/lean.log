@@ -1,0 +1,13 @@
+/workspace/scratch/279a81981324/bootstrap/f7_local_lemma_probe.lean:27:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'_private.f7_local_lemma_probe.0.F7LocalLemmaDiagnostic.each_line_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.f7_local_lemma_probe.0.F7LocalLemmaDiagnostic.distinct_intersection_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.f7_local_lemma_probe.0.F7LocalLemmaDiagnostic.lines_cover_plane' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

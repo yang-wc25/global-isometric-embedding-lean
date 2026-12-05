@@ -1,0 +1,28 @@
+{
+  "scope": "Finite incidence diagnostic for the pairwise-independence shortcut in the already written RAW_LABEL_LOCAL_LEMMA_AUDIT.md; not a project producer and not the paper LLL theorem.",
+  "prior_mathematical_audit_sha256": "a9e7c2094fdd006bfb9de9af948ac10d8ae403cd96afa5b27ff866daefd62e02",
+  "types": {
+    "point": "Fin 7 × Fin 7",
+    "label": "Fin 8"
+  },
+  "definition": "labels 0..6: y=a*x mod 7; label7: x=0",
+  "diagnostic_goals": [
+    "∀ a : Fin 8, (line a).card = 7",
+    "∀ a b : Fin 8, a ≠ b → (line a ∩ line b).card = 1",
+    "Finset.univ.biUnion line = Finset.univ ∧ Finset.univ.card = 49"
+  ],
+  "dependencies": [
+    "Mathlib.Data.Finset.Union",
+    "Mathlib.Data.Fintype.Prod"
+  ],
+  "proposed_source_sha256": "23bd6fa72bfb9eeacd1419b8b2bcfc36a11e5d9e8659f8be4963f2d5b68324f8",
+  "initial_source_sha256": "cdbe45d46746d24bc63bb8369536794d7b574c15e823e1ccf810ffe6566c9ea7",
+  "only_precompile_change": "Add module header for the pinned Mathlib module-system interface; theorem bodies and types unchanged.",
+  "compiler_started_at_plan_freeze": false,
+  "public_project_lean_files_added": 0,
+  "public_b03_declarations_added": 0,
+  "diagnostic_theorems": 3,
+  "kernel_decide_only": true,
+  "no_native_decide": true,
+  "same_three_agents": true
+}
