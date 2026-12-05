@@ -1,0 +1,25 @@
+QUEUED_UTC: 20261205T163041.672022Z
+START_UTC: 2026-12-05T16:31:49.106997+00:00
+SOURCE: CriticalEmbedding/NewBatch06/PhysicalGram.lean
+SHA256: 6148d8e4edb01380201403343c092c4d8c521a5e0f2ced0a47733fca72c7d931
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalGram.olean CriticalEmbedding/NewBatch06/PhysicalGram.lean
+
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/NewBatch06/PhysicalGram.lean:22:61: error: unsolved goals
+ι : Type u_1
+H : Matrix ι ι ℂ
+hH : Hᵀ = H
+i j : ι
+hsym : H j i = H i j
+⊢ H i j * Complex.I⁻¹ * (1 / 2) + (starRingEnd ℂ) (H i j) * Complex.I⁻¹ * (-1 / 2) =
+    H i j * Complex.I⁻¹ * (1 / 2) + Complex.I⁻¹ * star (H i j) * (-1 / 2)
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.271
+FINAL_SOURCE_SHA256: 6148d8e4edb01380201403343c092c4d8c521a5e0f2ced0a47733fca72c7d931

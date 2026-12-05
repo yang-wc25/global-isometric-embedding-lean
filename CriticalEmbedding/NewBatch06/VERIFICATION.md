@@ -72,3 +72,9 @@ Later physical Gram/conjugation/restriction and quadratic-bracket consumers
 have separate source groups and audits. Their pending state is never merged
 into the first-group theorem count. Immutable publication/readback receipts
 are recorded separately after the relevant GitHub operations actually succeed.
+
+The first publication has now also completed its isolated full-readback
+verification. All four commands exited 0 with stable source hashes and the
+same 60 standard-axiom closures. See PUBLICATION.md and
+logs/20261205T171218.600047Z-postpublication-d75ef15/result.json for actual
+postpublication commands, durations and the immutable commit identity.

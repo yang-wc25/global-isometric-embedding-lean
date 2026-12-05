@@ -69,3 +69,25 @@ the unrestricted embedding theorem are still separate open obligations.
 Next-batch files and plans, when present, are not included in the first-group
 counts above. `NEXT.md` gives their precise consumer interfaces and boundaries.
 Their success must be supported by their own actual build and axiom records.
+
+## Second verified source group
+
+The physical consumers are now independently checked in `ContinuationChecks`:
+
+| Source | Result |
+|---|---|
+| PhysicalGram | Same H,X,F with HX=F imply the actual symplectic compatibility and weighted Hermitian Gram equality |
+| ConjugateInertia | Realize the inertia sign with simultaneous conjugation of the same physical columns, or one common b₂′=±b₂ |
+| PhysicalPairRestriction | Contract the same large tables by the elected real pair and identify the actual two-column block |
+| QuadraticRatioBracket | Produce an explicitly quadratic irrational, positive endpoint margins and one derivative floor on the same closed noncentral plane interval |
+| SelectedFrame | Directly call the original published frame producer once and retain its witnesses through the spectral window |
+| ContinuationChecks | Two independent actual physical-column examples and all second-group signatures and axiom reports |
+
+This group has seven definitions and 28 theorems, including its two checks.
+All 35 signatures and all 35 transitive axiom lists were individually verified;
+only the same three standard axioms occur. The explicit Lake target, actual
+default Lake build and fresh strict audit also exited 0. See
+`CONTINUATION_AUDIT.md`, `CONTINUATION_VERIFICATION.md` and
+`verify_continuation.py` for exact scope and reproducible evidence.
+The later physical-ratio germ, unique-center and compatibility/election
+consumers remain separately counted; these groups do not prove Theorem 1.

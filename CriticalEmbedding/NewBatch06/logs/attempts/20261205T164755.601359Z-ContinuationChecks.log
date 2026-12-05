@@ -1,0 +1,27 @@
+QUEUED_UTC: 20261205T164755.601359Z
+START_UTC: 2026-12-05T16:56:09.567707+00:00
+SOURCE: CriticalEmbedding/NewBatch06/ContinuationChecks.lean
+SHA256: ed8a91e0a79821c0b9f1bc4eb23d3d3bce4c44f374c21dfb504a247c8a76a564
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/ContinuationChecks.olean CriticalEmbedding/NewBatch06/ContinuationChecks.lean
+
+CriticalEmbedding.NewBatch06.ContinuationChecks.oneColumn_phase_orientation :
+  have X := !![1];
+  have F := !![I];
+  phaseRowGram X F 0 0 = 1 ∧ phaseRowGram (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) 0 0 = -1
+CriticalEmbedding.NewBatch06.ContinuationChecks.imaginary_hessian_two_columns :
+  have H := !![I, 0; 0, I];
+  have X := !![1, I; 0, 1];
+  have F := H * X;
+  have U := sqrtWeightedColumns (phaseImaginaryWeight H) X;
+  twoColumnGram U = phaseRowGram X F ∧ phaseRowGram X F = !![1, I; -I, 2]
+'CriticalEmbedding.NewBatch06.ContinuationChecks.oneColumn_phase_orientation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.ContinuationChecks.imaginary_hessian_two_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.248
+FINAL_SOURCE_SHA256: ed8a91e0a79821c0b9f1bc4eb23d3d3bce4c44f374c21dfb504a247c8a76a564

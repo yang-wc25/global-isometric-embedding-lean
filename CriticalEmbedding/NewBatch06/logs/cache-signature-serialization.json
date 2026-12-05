@@ -1,0 +1,10 @@
+{
+  "path": "CriticalEmbedding/NewBatch06/logs/cache-signature.log",
+  "original_raw_sha256": "0dab8f7a066b0be424b630d473ea0085e59a8169416ede4c264afaaa874ba2eb",
+  "original_raw_git_blob": "d18eab1f80c926feff840ae6fa46bc081256e002",
+  "original_carriage_returns": 3,
+  "uploaded_sha256": "56f74fd870a5266036d05021b34edc680de6c6bc2eb0f5bfa9d3816a952e6f6c",
+  "uploaded_git_blob": "a8f66e1a07bd40dde8abc1244156dc497061fd95",
+  "uploaded_bytes": 599,
+  "note": "The cache-download progress log had carriage returns. Reading its text for the GitHub UTF-8 tree request normalized line endings. All proof sources and final build/axiom logs retained exact bytes. Full readback is compared to the actual submitted UTF-8 payload. The original cache bytes are preserved in base64."
+}

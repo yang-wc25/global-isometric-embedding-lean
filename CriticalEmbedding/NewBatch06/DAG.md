@@ -33,8 +33,11 @@ the same actual a,c₀,c₁ and does not add the unnecessary hypothesis a ∈ P.
 | T6 | One common interval supports T4/T5 and positive derivative of R itself; choose arbitrarily small positive t with imaginary cross entry and derivative nonzero. | T5,G5 | TransverseSpectralCurve.lean |
 | I1 | Symmetric real form rank≥2k+1 gives actual (k+1)-dimensional positive subspace for one sign; specialize rank≥9 to dimension≥5. | Signature, radical, rank-nullity | Inertia.lean |
 | G6 | For U=sqrt(B)X, prove actual Gram XᴴBX; simultaneous rectangular pullback preserves nonzero spectrum, signed roots and ratio. | CFC sqrt, G1/G3 | GramTransport.lean |
-| G1c | For SAME symmetric complex H and HX=F, prove Ω=0 and T=(XᴴF−FᴴX)/(2i)=Xᴴ(Im H)X, then identify G6's actual Gram. | G6, matrix adjoint algebra | PhysicalGram.lean (next batch) |
-| I2 | Prove T(conj X,conj F)=−conj T for actual rows; use I1 to choose actual original or conjugated rows with five-dimensional positive subspace. | I1, G1c generic phaseRowGram | ConjugateInertia.lean (next batch) |
+| G1c | For SAME symmetric complex H and HX=F, prove Ω=0 and T=(XᴴF−FᴴX)/(2i)=Xᴴ(Im H)X, then identify G6's actual Gram. | G6, matrix adjoint algebra | PhysicalGram.lean; second verified group |
+| I2 | Prove T(conj X,conj F)=−conj T for actual rows; use I1 to choose actual original or conjugated rows with five-dimensional positive subspace. | I1, G1c generic phaseRowGram | ConjugateInertia.lean; second verified group |
+| G1d | Restrict the SAME physical tables by the actual real pair; identify its whole phaseRowGram with the Hermitian block and its weighted-column Gram. | G1c, I2, T4, rectangular pullback | PhysicalPairRestriction.lean; second verified group |
+| G7 | Choose a positive explicit quadratic irrational and strict margins inside the SAME noncentral closed plane interval, preserving the actual tests and derivative floor. | T6, G4, rational density, mean-value theorem | QuadraticRatioBracket.lean; second verified group |
+| T7 | Call the original public frame producer ONCE and pass its same witnesses to the spectral-window consumer. | Original HermitianCrossing, T6 | SelectedFrame.lean; second verified group |
 
 G1c fixes phaseRowGram(X,F)=(2*Complex.I)⁻¹ • (XᴴF−FᴴX), for any column
 index κ; only its spectral consumer specializes κ=Fin 2. The square-root
@@ -64,3 +67,9 @@ all public signatures, and individual #print axioms. Strict checks use
 -j1 -DwarningAsError=true and the common voluntary compiler lock.
 Failed attempts are retained separately. Both the explicit helper Lake target
 and default target must actually run; default Target is not Theorem 1.
+
+The first ten-source group is published and readback-built at d75ef15b3be1.
+The second six-source group has actual explicit Lake, default Lake and strict
+35-declaration checks, documented in CONTINUATION_VERIFICATION.md. Further
+G1e/G7b/R1/R2/E1/R3 nodes are separately planned in NEXT.md and must retain
+their individual proof, build and publication status.

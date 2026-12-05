@@ -24,6 +24,13 @@ TeX blob c823daa54a9eac94ac2c2fc5926082c84ab415ab保持一致。
 精确接口和先后依赖见DAG.md。首包只含已复核G1–G6/T3–T6/I1；
 正在实现的新叶不得计为首包通过。
 
+第二包精确边界为 G1c/I2/G1d/G7/T7 与 ContinuationChecks，35项公开声明
+已完成严格公理核验、显式及默认Lake实编，见CONTINUATION_VERIFICATION.md。
+后续G1e/G7b实际谱消费者与唯一中心已各自strict且独审，但本包不混计；
+R1/R2实际兼容桥、E1同一物理表选举、R3左右限制交换继续分别登记/核验。
+R1已Lake/strict通过；R2/E1/R3在第二包准备时仍未报整组完成。
+最新只读查重main a249026d及Issue三页共207条；R3登记7442287052。
+
 ## 主动排除或退回
 
 - 低秩锥二次检测归B01；原Stress.SphereEvaluation已实现切球双读数。

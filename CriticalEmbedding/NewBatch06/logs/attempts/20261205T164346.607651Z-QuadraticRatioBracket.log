@@ -1,0 +1,27 @@
+QUEUED_UTC: 20261205T164346.607651Z
+START_UTC: 2026-12-05T16:55:23.446935+00:00
+SOURCE: CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean
+SHA256: 6af5f2490a22ead4644d65a8c45f882b26496b399ee2bb14a7bd794b009e666f
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/QuadraticRatioBracket.olean CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean
+
+CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean:94:4: error: Type mismatch: After simplification, term
+  HasDerivAt.deriv
+    (hasDerivAt_spectralRatio_at_zero_cross (hasDerivAt_id 0)
+      (DifferentiableAt.hasDerivAt
+        (ContDiffAt.differentiableAt hd
+          (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℕ∞ω Nat.cast_one)
+            (Mathlib.Meta.NormNum.isNat_ofNat ℕ∞ω Nat.cast_zero) (Eq.refl false))))
+      rfl hd0)
+ has type
+  @Eq ℝ (deriv (fun s => spectralRatio (id s) (d s)) 0) (2 / √(d 0))
+but is expected to have type
+  @Eq ℝ (deriv (fun s => spectralRatio s (d s)) 0) (2 / √(d 0))
+CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean:160:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PartialOrder ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.313
+FINAL_SOURCE_SHA256: 6af5f2490a22ead4644d65a8c45f882b26496b399ee2bb14a7bd794b009e666f

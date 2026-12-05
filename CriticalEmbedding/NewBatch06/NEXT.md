@@ -75,3 +75,60 @@ abs(s-t) <= abs(f(s)-alpha)/mu for every s in [l,r]. Then specialize to G7's
 same quadraticSurd q and same actual plane curve. This is not the
 Installation module's parameter-dependent geometric center or Diophantine
 estimate. No new convexity/mean-value theorem is reproved.
+
+## R1/R2: physical compatibility inputs, without a phase-existence assumption
+
+After checking the original BinaryCompatibility, CompatibilityContinuation,
+CompatibilityNeighborhood and current marked-phase sources, isolate two
+consumer nodes. They do not redo the original quadratic expansion or IFT.
+
+R1, PhysicalCompatibilityChart.lean: for the same real-linear position and
+covector maps X,F on a right space and the same b₁,b₂, construct the actual
+real contraction tables Pνμ=F(bν)[:,1] dot X(bμ)[:,0] and
+Qνμ=F(bν)[:,0] dot X(bμ)[:,1]. Identify the original compatibilityChart(P,Q,s)
+with the actual Ω₀₁ of Xb+s*conj Xb,Fb+s*conj Fb, and its hermitianOffDiagonal
+with phaseRowGram(Xb,Fb)₀₁. Then call the original compatibility_simple_root
+from actual Ω₀₁=0 and Im T₀₁≠0. No independent right-basis assumption or
+positive-H producer is needed for these identities.
+
+R2, PhysicalCompatibilityForms.lean: define A,B as the real/imaginary real
+bilinear forms of the SAME Ω=XᵀF−FᵀX, prove them alternating, and prove the
+selected real pair's Ω matrix is zero from its two actual A/B readings.
+Provide the matrix/conjugation covariance needed to retain independence of
+the same three evaluation rows (A,B,J) after the I2 sign choice. Reuse the
+existing matrix-pair and sign-scaling APIs; do not assume compatibility from
+an H whose existence itself requires compatibility. The original positive
+Hessian existence producer remains the original team's responsibility.
+
+## E1: one election from the same physical table
+
+PhysicalPlaneElection.lean will compose already assigned producers rather
+than select any new unrelated frame. Inputs are actual X,F, rank(Re T)≥9,
+and existence of one independent evaluation of physicalReadingForms(X,F).
+I2 selects original versus conjugated X,F and a positive ≥5-dimensional P;
+R2 preserves the same three-reading independence through that choice.
+Call the original exists_positive_crossing_frame exactly once on these
+selected tables and pass its same a,c₀,c₁/readings to SpectralCenter.
+The output retains the table choice and produces the closed noncentral
+interval, one positive quadraticSurd, its margins and unique center, and
+for every interval parameter the actual two-column Ω=0, phaseRowGram.PosDef
+and the ratio derivative floor. The matrix Ω conclusion comes from R2's
+actual A/B readings, not from a hypothetical H. H existence and the
+actual physical pencil/table production remain upstream and are not inputs
+disguised as a proof of the global theorem.
+
+## R3: commute the same right input with the same real left restriction
+
+After the R1/R2 registrations and a fresh check of all 207 Issue comments,
+isolate PhysicalLeftRestriction.lean. For a real-linear table map
+M : W →ₗ[ℝ] Matrix ι κ ℝ and the same real a,c : κ → ℝ, define
+restrictPhysicalLeftPair M a c as right multiplication by the actual real
+two-column matrix [a,c], using Matrix.mulRightLinearMap and LinearMap.comp.
+Prove that physicalRightColumns of this map at the same b : Fin 2 → W
+equals columnsOfRealImag (M (b 0)) (M (b 1)) * realPairColumns a c.
+Only the contracted left index κ needs Fintype; no right-basis independence,
+ambient finiteness or extra phase assumption is introduced. This is the
+missing semantic exchange needed to feed R2's actual compatibility and
+Gram identity into R1. The complex right-chart parameter and real
+left-plane parameter remain distinct. The proof agent owns this new file;
+all already frozen sources remain unchanged.

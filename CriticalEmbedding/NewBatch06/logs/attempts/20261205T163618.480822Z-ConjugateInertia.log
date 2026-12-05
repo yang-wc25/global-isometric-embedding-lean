@@ -1,0 +1,67 @@
+QUEUED_UTC: 20261205T163618.480822Z
+START_UTC: 2026-12-05T16:50:24.444780+00:00
+SOURCE: CriticalEmbedding/NewBatch06/ConjugateInertia.lean
+SHA256: a97c43ca9e83c8e4d51571e88e6fe74941cf3cb255ab4200722fdc71d5b14851
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/ConjugateInertia.olean CriticalEmbedding/NewBatch06/ConjugateInertia.lean
+
+CriticalEmbedding/NewBatch06/ConjugateInertia.lean:28:10: error: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch06/ConjugateInertia.lean:34:79: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+inst✝ : Fintype ι
+X F : Matrix ι κ ℂ
+i j : κ
+⊢ 2 = (starRingEnd ℂ) 2 ∨ ∑ j_1, X j_1 i * (starRingEnd ℂ) (F j_1 j) - ∑ j_1, F j_1 i * (starRingEnd ℂ) (X j_1 j) = 0
+CriticalEmbedding/NewBatch06/ConjugateInertia.lean:36:68: error: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseRowGram, Matrix.mul_apply, Matrix.conjTranspose_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch06/ConjugateInertia.lean:49:28: error: Application type mismatch: The argument
+  IsHermitian.apply (phaseRowGram_isHermitian X F) i j
+has type
+  star (phaseRowGram X F j i) = phaseRowGram X F i j
+but is expected to have type
+  phaseRowGram X F j i = phaseRowGram X F i j
+in the application
+  congrArg Complex.re (IsHermitian.apply (phaseRowGram_isHermitian X F) i j)
+CriticalEmbedding/NewBatch06/ConjugateInertia.lean:79:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((toBilin' A) x) ?y
+in the target expression
+  ((toBilin' A) x ∘ₗ LinearMap.single ℝ (fun i => ℝ) y) 1 = (0 ∘ₗ LinearMap.single ℝ (fun i => ℝ) y) 1
+
+case mpr
+ι : Type u_1
+κ : Type u_2
+inst✝² : Fintype ι
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+X F : Matrix ι κ ℂ
+A : Matrix κ κ ℝ := ⋯
+hs : (toBilin' A).IsSymm
+x : κ → ℝ
+he : ∀ (y : κ → ℝ), ((toBilin' A) x) y = y ⬝ᵥ A *ᵥ x
+hx : A *ᵥ x = 0
+y : κ
+⊢ ((toBilin' A) x ∘ₗ LinearMap.single ℝ (fun i => ℝ) y) 1 = (0 ∘ₗ LinearMap.single ℝ (fun i => ℝ) y) 1
+CriticalEmbedding/NewBatch06/ConjugateInertia.lean:106:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.NewBatch06.columnsOfRealImag_neg_im`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.539
+FINAL_SOURCE_SHA256: a97c43ca9e83c8e4d51571e88e6fe74941cf3cb255ab4200722fdc71d5b14851

@@ -1,0 +1,225 @@
+QUEUED_UTC: 20261205T170352.520184Z
+START_UTC: 2026-12-05T17:14:14.646789+00:00
+SOURCE: CriticalEmbedding/NewBatch06/ContinuationChecks.lean
+SHA256: 9a1ccfcab99fa5349beee76e19a8d1c471759f661ad0db8a508960540d6abe47
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/ContinuationChecks.olean CriticalEmbedding/NewBatch06/ContinuationChecks.lean
+
+CriticalEmbedding.NewBatch06.ContinuationChecks.oneColumn_phase_orientation :
+  have X := !![1];
+  have F := !![I];
+  phaseRowGram X F 0 0 = 1 ∧ phaseRowGram (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) 0 0 = -1
+CriticalEmbedding.NewBatch06.ContinuationChecks.imaginary_hessian_two_columns :
+  have H := !![I, 0; 0, I];
+  have X := !![1, I; 0, 1];
+  have F := H * X;
+  have U := sqrtWeightedColumns (phaseImaginaryWeight H) X;
+  twoColumnGram U = phaseRowGram X F ∧ phaseRowGram X F = !![1, I; -I, 2]
+'CriticalEmbedding.NewBatch06.ContinuationChecks.oneColumn_phase_orientation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.ContinuationChecks.imaginary_hessian_two_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.phaseImaginaryWeight.{u_1} {ι : Type u_1} (H : Matrix ι ι ℂ) : Matrix ι ι ℂ
+CriticalEmbedding.NewBatch06.phaseRowGram.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] (X F : Matrix ι κ ℂ) :
+  Matrix κ κ ℂ
+CriticalEmbedding.NewBatch06.phaseImaginaryWeight_eq_skew.{u_1} {ι : Type u_1} (H : Matrix ι ι ℂ)
+  (hH : H.transpose = H) : phaseImaginaryWeight H = (2 * Complex.I)⁻¹ • (H - H.conjTranspose)
+CriticalEmbedding.NewBatch06.isotropic_of_symmetric_phase.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  (H : Matrix ι ι ℂ) (X F : Matrix ι κ ℂ) (hH : H.transpose = H) (hF : H * X = F) :
+  X.transpose * F - F.transpose * X = 0
+CriticalEmbedding.NewBatch06.phaseRowGram_eq_weighted.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  (H : Matrix ι ι ℂ) (X F : Matrix ι κ ℂ) (hH : H.transpose = H) (hF : H * X = F) :
+  phaseRowGram X F = X.conjTranspose * phaseImaginaryWeight H * X
+CriticalEmbedding.NewBatch06.phaseImaginaryWeight_posDef_of_real_test.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (H : Matrix ι ι ℂ) (hH : H.transpose = H)
+  (hp : ∀ (x : ι → ℝ), x ≠ 0 → 0 < x ⬝ᵥ Matrix.mulVec (fun i j => (H i j).im) x) : (phaseImaginaryWeight H).PosDef
+CriticalEmbedding.NewBatch06.sqrtWeightedColumns_gram_eq_phaseRowGram.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (H : Matrix ι ι ℂ) (X F : Matrix ι (Fin 2) ℂ) (hH : H.transpose = H) (hF : H * X = F)
+  (hB : (phaseImaginaryWeight H).PosSemidef) :
+  twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight H) X) = phaseRowGram X F
+'CriticalEmbedding.NewBatch06.phaseImaginaryWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.phaseRowGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.phaseImaginaryWeight_eq_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.isotropic_of_symmetric_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.phaseRowGram_eq_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.phaseImaginaryWeight_posDef_of_real_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.sqrtWeightedColumns_gram_eq_phaseRowGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.phaseRowGram_isHermitian.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  (X F : Matrix ι κ ℂ) : (phaseRowGram X F).IsHermitian
+CriticalEmbedding.NewBatch06.phaseRowGram_conjugate.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  (X F : Matrix ι κ ℂ) :
+  phaseRowGram (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) = -(phaseRowGram X F).map ⇑(starRingEnd ℂ)
+CriticalEmbedding.NewBatch06.physicalRealForm.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] (X F : Matrix ι κ ℂ) : LinearMap.BilinForm ℝ (κ → ℝ)
+CriticalEmbedding.NewBatch06.physicalRealForm_isSymm.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] (X F : Matrix ι κ ℂ) : (physicalRealForm X F).IsSymm
+CriticalEmbedding.NewBatch06.physicalRealForm_conjugate.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] (X F : Matrix ι κ ℂ) :
+  physicalRealForm (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) = -physicalRealForm X F
+CriticalEmbedding.NewBatch06.physicalRealForm_rank.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] (X F : Matrix ι κ ℂ) :
+  Module.finrank ℝ ↥(LinearMap.range (physicalRealForm X F)) = ((phaseRowGram X F).map Complex.re).rank
+CriticalEmbedding.NewBatch06.exists_positive_physical_columns.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (hrank : 9 ≤ ((phaseRowGram X F).map Complex.re).rank) :
+  ∃ X' F',
+    (X' = X ∧ F' = F ∨ X' = X.map ⇑(starRingEnd ℂ) ∧ F' = F.map ⇑(starRingEnd ℂ)) ∧
+      ∃ P, 5 ≤ Module.finrank ℝ ↥P ∧ ∀ x ∈ P, x ≠ 0 → 0 < ((physicalRealForm X' F') x) x
+CriticalEmbedding.NewBatch06.columnsOfRealImag.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} (U V : Matrix ι κ ℝ) :
+  Matrix ι κ ℂ
+CriticalEmbedding.NewBatch06.columnsOfRealImag_neg_im.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} (U V : Matrix ι κ ℝ) :
+  columnsOfRealImag U (-V) = (columnsOfRealImag U V).map ⇑(starRingEnd ℂ)
+CriticalEmbedding.NewBatch06.exists_positive_physical_columns_of_real_imag.{u_1, u_2} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] (Xr Xi Fr Fi : Matrix ι κ ℝ)
+  (hrank : 9 ≤ ((phaseRowGram (columnsOfRealImag Xr Xi) (columnsOfRealImag Fr Fi)).map Complex.re).rank) :
+  ∃ s,
+    (s = 1 ∨ s = -1) ∧
+      ∃ P,
+        5 ≤ Module.finrank ℝ ↥P ∧
+          ∀ x ∈ P, x ≠ 0 → 0 < ((physicalRealForm (columnsOfRealImag Xr (s • Xi)) (columnsOfRealImag Fr (s • Fi))) x) x
+CriticalEmbedding.NewBatch06.exists_positive_physical_right_pair.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] {W : Type u_3} [AddCommGroup W] [Module ℝ W] (X F : W →ₗ[ℝ] Matrix ι κ ℝ)
+  (b₁ b₂ : W)
+  (hrank :
+    9 ≤ ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank) :
+  ∃ b₂',
+    (b₂' = b₂ ∨ b₂' = -b₂) ∧
+      ∃ P,
+        5 ≤ Module.finrank ℝ ↥P ∧
+          ∀ x ∈ P,
+            x ≠ 0 → 0 < ((physicalRealForm (columnsOfRealImag (X b₁) (X b₂')) (columnsOfRealImag (F b₁) (F b₂'))) x) x
+'CriticalEmbedding.NewBatch06.phaseRowGram_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.phaseRowGram_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalRealForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalRealForm_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalRealForm_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalRealForm_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_positive_physical_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.columnsOfRealImag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.columnsOfRealImag_neg_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_positive_physical_columns_of_real_imag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_positive_physical_right_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.phaseRowGram_mul.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {η : Type u_3} [Fintype ι]
+  [Fintype κ] (X F : Matrix ι κ ℂ) (P : Matrix κ η ℂ) :
+  phaseRowGram (X * P) (F * P) = P.conjTranspose * phaseRowGram X F * P
+CriticalEmbedding.NewBatch06.realPairColumns.{u_2} {κ : Type u_2} (a c : κ → ℝ) : Matrix κ (Fin 2) ℂ
+CriticalEmbedding.NewBatch06.physicalImagForm.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] (X F : Matrix ι κ ℂ) : LinearMap.BilinForm ℝ (κ → ℝ)
+CriticalEmbedding.NewBatch06.phaseRowGram_realPair_eq_block.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (a c : κ → ℝ) :
+  phaseRowGram (X * realPairColumns a c) (F * realPairColumns a c) =
+    restrictedHermitianBlock (physicalRealForm X F) (physicalImagForm X F) a c
+CriticalEmbedding.NewBatch06.physicalImagForm_isAlt.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] (X F : Matrix ι κ ℂ) : (physicalImagForm X F).IsAlt
+CriticalEmbedding.NewBatch06.twoColumnGram_sqrtWeighted_realPair_eq_block.{u_1, u_2} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι] (H : Matrix ι ι ℂ) (X F : Matrix ι κ ℂ) (a c : κ → ℝ)
+  (hH : H.transpose = H) (hF : H * (X * realPairColumns a c) = F * realPairColumns a c)
+  (hB : (phaseImaginaryWeight H).PosSemidef) :
+  twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight H) (X * realPairColumns a c)) =
+    restrictedHermitianBlock (physicalRealForm X F) (physicalImagForm X F) a c
+'CriticalEmbedding.NewBatch06.phaseRowGram_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.realPairColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalImagForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.phaseRowGram_realPair_eq_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalImagForm_isAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.twoColumnGram_sqrtWeighted_realPair_eq_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.quadraticSurd (q : ℚ) : ℝ
+CriticalEmbedding.NewBatch06.quadraticSurd_irrational (q : ℚ) : Irrational (quadraticSurd q)
+CriticalEmbedding.NewBatch06.quadraticSurd_integral_equation (q : ℚ) :
+  ∃ A B C, 0 < A ∧ ↑A * quadraticSurd q ^ 2 + ↑B * quadraticSurd q + ↑C = 0
+CriticalEmbedding.NewBatch06.exists_quadraticSurd_between {a b : ℝ} (hab : a < b) :
+  ∃ q, a < quadraticSurd q ∧ quadraticSurd q < b
+CriticalEmbedding.NewBatch06.exists_deriv_positive_quadratic_bracket {f : ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
+  (hf : ∀ (t : ℝ), 0 < t → t < ε → 0 < f t ∧ 0 < deriv f t) :
+  ∃ l r q η, 0 < l ∧ l < r ∧ r < ε ∧ 0 < η ∧ 0 < quadraticSurd q ∧ f l + η < quadraticSurd q ∧ quadraticSurd q + η < f r
+CriticalEmbedding.NewBatch06.spectralRatio_affine_crossing_floor {d : ℝ → ℝ} (hd : ContDiffAt ℝ 1 d 0) (hd0 : 0 < d 0) :
+  ∃ ε, 0 < ε ∧ ∀ (t : ℝ), |t| < ε → 0 < d t ∧ 1 / √(d 0) < deriv (fun s => spectralRatio s (d s)) t
+CriticalEmbedding.NewBatch06.spectralRatio_affine_quadratic_bracket {d : ℝ → ℝ} (hd : ContDiffAt ℝ 1 d 0)
+  (hd0 : 0 < d 0) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ l r q η,
+    0 < l ∧
+      l < r ∧
+        r < δ ∧
+          0 < η ∧
+            0 < quadraticSurd q ∧
+              spectralRatio l (d l) + η < quadraticSurd q ∧
+                quadraticSurd q + η < spectralRatio r (d r) ∧
+                  ∀ t ∈ Set.Icc l r, 0 < d t ∧ 1 / √(d 0) < deriv (fun s => spectralRatio s (d s)) t
+CriticalEmbedding.NewBatch06.planeSpectralRatio_quadratic_bracket.{u_1} {X : Type u_1} [AddCommGroup X] [Module ℝ X]
+  (A B J S : LinearMap.BilinForm ℝ X) (hA : A.IsAlt) (hB : B.IsAlt) (hJ : J.IsAlt) (hS : S.IsSymm) {a c₀ c₁ : X}
+  (ha : 0 < (S a) a) (hc : 0 < (S c₀) c₀) (hS₀ : (S a) c₀ = 0)
+  (hread : ∀ (t : ℝ), (A a) (c₀ + t • c₁) = 0 ∧ (B a) (c₀ + t • c₁) = 0 ∧ (J a) (c₀ + t • c₁) = t) {δ : ℝ}
+  (hδ : 0 < δ) :
+  ∃ l r q η,
+    0 < l ∧
+      l < r ∧
+        r < δ ∧
+          0 < η ∧
+            0 < quadraticSurd q ∧
+              planeSpectralRatio S J a c₀ c₁ l + η < quadraticSurd q ∧
+                quadraticSurd q + η < planeSpectralRatio S J a c₀ c₁ r ∧
+                  ∀ t ∈ Set.Icc l r,
+                    have c := c₀ + t • c₁;
+                    have P := orderedPairPlane a c;
+                    LinearIndependent ℝ ![a, c] ∧
+                      LinearMap.domRestrict₁₂ A P P = 0 ∧
+                        LinearMap.domRestrict₁₂ B P P = 0 ∧
+                          (restrictedHermitianBlock S J a c).PosDef ∧
+                            (restrictedHermitianBlock S J a c 0 1).im = t ∧
+                              1 / √(planeDiscriminant S J a c₀) < deriv (planeSpectralRatio S J a c₀ c₁) t
+'CriticalEmbedding.NewBatch06.quadraticSurd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.quadraticSurd_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.quadraticSurd_integral_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_quadraticSurd_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_deriv_positive_quadratic_bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.spectralRatio_affine_crossing_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.spectralRatio_affine_quadratic_bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.planeSpectralRatio_quadratic_bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.exists_selected_spectral_window.{u_1} {X : Type u_1} [NormedAddCommGroup X]
+  [NormedSpace ℝ X] (A : Fin 3 → LinearMap.BilinForm ℝ X) (S : X →L[ℝ] X →L[ℝ] ℝ) (hA : ∀ (i : Fin 3), (A i).IsAlt)
+  (hS : S.toBilinForm.IsSymm) (P : Submodule ℝ X) [FiniteDimensional ℝ ↥P] (hd : 5 ≤ Module.finrank ℝ ↥P)
+  (hP : ∀ x ∈ P, x ≠ 0 → 0 < (S x) x) (hgood : ∃ g, LinearIndependent ℝ fun i => (A i) g) :
+  ∃ a c₀ c₁ ε,
+    0 < ε ∧
+      (LinearIndependent ℝ fun i => (A i) a) ∧
+        0 < (S a) a ∧
+          ∀ (t : ℝ),
+            |t| < ε →
+              have c := c₀ + t • c₁;
+              have Q := orderedPairPlane a c;
+              LinearIndependent ℝ ![a, c] ∧
+                LinearMap.domRestrict₁₂ (A 0) Q Q = 0 ∧
+                  LinearMap.domRestrict₁₂ (A 1) Q Q = 0 ∧
+                    (restrictedHermitianBlock S.toBilinForm (A 2) a c).PosDef ∧
+                      (restrictedHermitianBlock S.toBilinForm (A 2) a c 0 1).im = t ∧
+                        0 < deriv (planeSpectralRatio S.toBilinForm (A 2) a c₀ c₁) t
+'CriticalEmbedding.NewBatch06.exists_selected_spectral_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.078
+FINAL_SOURCE_SHA256: 9a1ccfcab99fa5349beee76e19a8d1c471759f661ad0db8a508960540d6abe47
