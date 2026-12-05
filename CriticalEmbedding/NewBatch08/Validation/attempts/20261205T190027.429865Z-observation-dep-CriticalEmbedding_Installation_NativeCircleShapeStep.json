@@ -1,0 +1,24 @@
+{
+  "module": "CriticalEmbedding.Installation.NativeCircleShapeStep",
+  "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeCircleShapeStep.lean",
+  "source_git_blob": "92683201e83458e096dbd1f784c6096a1f3b2172",
+  "source_sha256_before": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad",
+  "source_root": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleShapeStep.olean",
+    "CriticalEmbedding/Installation/NativeCircleShapeStep.lean"
+  ],
+  "started": "2026-12-05T19:00:27.429935+00:00",
+  "suite": 5,
+  "output": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleShapeStep.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190027.429865Z-observation-dep-CriticalEmbedding_Installation_NativeCircleShapeStep.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:00:41.971149+00:00",
+  "seconds": 14.541,
+  "log_sha256": "c1ef20f53587f26fb586eec4565c07a3886cd0758d76436e520d4d9644f14b46",
+  "source_sha256_after": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad",
+  "output_sha256": "d94c752895716f09629adbc218ad51902ab8be97ad2686347bdaee0a45536673"
+}

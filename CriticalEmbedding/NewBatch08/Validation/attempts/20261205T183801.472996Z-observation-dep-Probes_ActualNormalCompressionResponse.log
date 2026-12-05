@@ -1,0 +1,12 @@
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompressionResponse.olean Probes/ActualNormalCompressionResponse.lean
+'GlobalEmbedding.Offline.fderiv_native_inverse_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.norm_fderiv_normalProjectionCompression_inverse_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.norm_fderiv_actualNormalCompression_inverse_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.norm_fderiv_actualNormalCompression_inverse_from_frame_gap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

@@ -1,0 +1,24 @@
+{
+  "module": "NormalPolar.ExplicitGapOperator",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes/NormalPolar/ExplicitGapOperator.lean",
+  "source_git_blob": "5780e47244a2dce3bdb95ac9387a96cdda072bb6",
+  "source_sha256_before": "809608dd2dce8f11305d8ac49e54adc3fef1283f116b6d1cd130cc87c2e65bf6",
+  "source_root": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean",
+    "NormalPolar/ExplicitGapOperator.lean"
+  ],
+  "started": "2026-12-05T18:49:26.970017+00:00",
+  "suite": 4,
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184926.969938Z-observation-dep-NormalPolar_ExplicitGapOperator.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T18:49:32.704846+00:00",
+  "seconds": 5.735,
+  "log_sha256": "fd1cf2e0796de11f3a3ca64fa6b1e4e50ff8428d0a11ca08d85512976b984695",
+  "source_sha256_after": "809608dd2dce8f11305d8ac49e54adc3fef1283f116b6d1cd130cc87c2e65bf6",
+  "output_sha256": "fcce19ec6b72d468799ef3198c8a62ab529785f16488e0790b2c7825b3bb2810"
+}

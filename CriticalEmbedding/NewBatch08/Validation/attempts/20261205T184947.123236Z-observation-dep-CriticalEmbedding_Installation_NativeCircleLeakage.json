@@ -1,0 +1,24 @@
+{
+  "module": "CriticalEmbedding.Installation.NativeCircleLeakage",
+  "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeCircleLeakage.lean",
+  "source_git_blob": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+  "source_sha256_before": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d",
+  "source_root": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleLeakage.olean",
+    "CriticalEmbedding/Installation/NativeCircleLeakage.lean"
+  ],
+  "started": "2026-12-05T18:49:47.124276+00:00",
+  "suite": 4,
+  "output": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleLeakage.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184947.123236Z-observation-dep-CriticalEmbedding_Installation_NativeCircleLeakage.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T18:49:52.760907+00:00",
+  "seconds": 5.637,
+  "log_sha256": "26f76e16416b0a80852860c51a4b5351326b5f6173d36c4028c35df1f87db57f",
+  "source_sha256_after": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d",
+  "output_sha256": "a3af8c2353e0205245f657886b0e102e6cccdf71fe4722e0106cb9b99fdaabb2"
+}

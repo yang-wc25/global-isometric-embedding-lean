@@ -1,0 +1,21 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/ObservationMultiplierFamily.olean CriticalEmbedding/NewBatch08/ObservationMultiplierFamily.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/ObservationMultiplierFamily.lean:30:2: error: Type mismatch: After simplification, term
+  ContDiffOn.smul ha (ContDiff.contDiffOn (ContDiff.const_smul d (centeredProfile_contDiff d p f (k + 1))))
+ has type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField E inst✝³ inst✝² V inst✝¹ inst✝.toNormedSpace (↑k + 1)
+    (a • fun y => d • centeredProfile d p f y) O
+but is expected to have type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField E inst✝³ inst✝² V inst✝¹ inst✝.toNormedSpace (↑k + 1)
+    (fun y => a y • d • centeredProfile d p f y) O
+'CriticalEmbedding.NewBatch08.observation_metric_sums_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.observation_metric_sums_jet_le_of_shell_counts' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

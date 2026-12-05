@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-05T19:14:54.628539+00:00",
+  "kind": "Reproducible cache reclamation only, not a new compiler invocation",
+  "directories": [
+    {
+      "path": "/workspace/scratch/e5761c82051c/readback1/repo/.lake/build",
+      "files": 120,
+      "bytes": 28673679,
+      "reason": "Completed immutable-source postpublication verification; all source snapshots, raw logs, manifests and verification scripts retained."
+    },
+    {
+      "path": "/workspace/scratch/e5761c82051c/readback2/repo/.lake/build",
+      "files": 192,
+      "bytes": 45011931,
+      "reason": "Completed immutable-source postpublication verification; all source snapshots, raw logs, manifests and verification scripts retained."
+    }
+  ],
+  "other_worktrees_touched": false,
+  "current_working_cache_touched": false
+}

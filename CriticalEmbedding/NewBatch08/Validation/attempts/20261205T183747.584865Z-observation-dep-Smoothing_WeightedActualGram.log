@@ -1,0 +1,6 @@
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean Smoothing/WeightedActualGram.lean
+'GlobalEmbedding.Continuation.actual_gram_inverse_slow_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

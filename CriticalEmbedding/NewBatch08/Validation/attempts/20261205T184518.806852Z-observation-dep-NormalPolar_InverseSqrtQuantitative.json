@@ -1,0 +1,24 @@
+{
+  "module": "NormalPolar.InverseSqrtQuantitative",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes/NormalPolar/InverseSqrtQuantitative.lean",
+  "source_git_blob": "7dd611f1fa4391c1ed5bf3137272989b33a33002",
+  "source_sha256_before": "a632c4791343e0f3beb50f7e334bd66f7b68f7a6f174a29354f3ddf68d0fdb9c",
+  "source_root": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtQuantitative.olean",
+    "NormalPolar/InverseSqrtQuantitative.lean"
+  ],
+  "started": "2026-12-05T18:45:18.806905+00:00",
+  "suite": 3,
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtQuantitative.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184518.806852Z-observation-dep-NormalPolar_InverseSqrtQuantitative.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T18:45:23.988311+00:00",
+  "seconds": 5.181,
+  "log_sha256": "708c7f240ea7dd4ff7faeeefe56035f5561706644a91b039f22ba3bb5aae3001",
+  "source_sha256_after": "a632c4791343e0f3beb50f7e334bd66f7b68f7a6f174a29354f3ddf68d0fdb9c",
+  "output_sha256": "8a0938acc7b13db6ea0dc82846e068de29e1a6b0207d1b75ba342d6689fd3527"
+}

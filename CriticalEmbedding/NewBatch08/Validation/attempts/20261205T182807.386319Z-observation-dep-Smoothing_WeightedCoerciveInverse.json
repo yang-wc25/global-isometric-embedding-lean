@@ -1,0 +1,24 @@
+{
+  "module": "Smoothing.WeightedCoerciveInverse",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Analysis/Smoothing/WeightedCoerciveInverse.lean",
+  "source_git_blob": "d611a604d7264c01dd864a83fd5ce5dae4727fe5",
+  "source_sha256_before": "af9bd5ca3287e93bba83396b451b369a4adf932fed62fcd541572ecdf59b3caa",
+  "source_root": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Analysis",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean",
+    "Smoothing/WeightedCoerciveInverse.lean"
+  ],
+  "started": "2026-12-05T18:28:07.386591+00:00",
+  "suite": 1,
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T182807.386319Z-observation-dep-Smoothing_WeightedCoerciveInverse.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T18:28:09.639931+00:00",
+  "seconds": 2.254,
+  "log_sha256": "633f98bbfb79cc48623a307bf224235498e1a8cb7de1e0876cde618e39f63707",
+  "source_sha256_after": "af9bd5ca3287e93bba83396b451b369a4adf932fed62fcd541572ecdf59b3caa",
+  "output_sha256": "3c71080450d9e1b6ae6881922aefd4a7349e6c2f4f1ba9b279903ee4e72ae275"
+}

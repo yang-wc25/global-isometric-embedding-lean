@@ -1,0 +1,24 @@
+{
+  "module": "GlobalEmbedding.Paper.CoerciveInverseBounds",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean",
+  "source_git_blob": "52d7fe5f24f1614b36689f03aab6bdfa95f38a5f",
+  "source_sha256_before": "09535a9a79dc845119f976dfd56fd495af5943223d50890ae50b9b40ed99f12b",
+  "source_root": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean",
+    "GlobalEmbedding/Paper/CoerciveInverseBounds.lean"
+  ],
+  "started": "2026-12-05T18:28:04.790285+00:00",
+  "suite": 1,
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T182804.790235Z-observation-dep-GlobalEmbedding_Paper_CoerciveInverseBounds.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T18:28:07.376909+00:00",
+  "seconds": 2.587,
+  "log_sha256": "cbb3024836f444563af52ec1be41a013117f4a6fe480e37ecd2b1b1889fc6a15",
+  "source_sha256_after": "09535a9a79dc845119f976dfd56fd495af5943223d50890ae50b9b40ed99f12b",
+  "output_sha256": "c349ae46036f21ee09f1f1147e44df3127cb9c1f0e6b943d6f1b5f70f82b1a0f"
+}

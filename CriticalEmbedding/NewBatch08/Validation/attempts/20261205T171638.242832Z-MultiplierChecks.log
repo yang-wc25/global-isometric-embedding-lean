@@ -1,0 +1,11 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/MultiplierChecks.olean CriticalEmbedding/NewBatch08/MultiplierChecks.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/MultiplierChecks.lean:86:4: error: Type mismatch: After simplification, term
+  HasDerivAt.deriv (HasDerivAt.mul ha hP)
+ has type
+  deriv (fun i => (i + 1) ^ 2 * P i) 0 = 2 + 1
+but is expected to have type
+  deriv (fun x => (x + 1) ^ 2 * P x) 0 = 3
+
+PROCESS_EXIT=1

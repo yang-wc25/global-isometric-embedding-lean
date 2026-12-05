@@ -1,0 +1,2 @@
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeAccelerationJets.olean CriticalEmbedding/Installation/NativeAccelerationJets.lean
+PROCESS_EXIT=0

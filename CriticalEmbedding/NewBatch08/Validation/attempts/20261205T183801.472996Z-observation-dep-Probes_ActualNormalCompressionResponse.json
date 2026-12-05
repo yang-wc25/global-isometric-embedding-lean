@@ -1,0 +1,24 @@
+{
+  "module": "Probes.ActualNormalCompressionResponse",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes/Probes/ActualNormalCompressionResponse.lean",
+  "source_git_blob": "06514484406907995832231f5da21c8da931a747",
+  "source_sha256_before": "ee14f11dce4117e713cbcd3231143ea2530cbab754b7869937d2774c8599b48a",
+  "source_root": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompressionResponse.olean",
+    "Probes/ActualNormalCompressionResponse.lean"
+  ],
+  "started": "2026-12-05T18:38:01.473055+00:00",
+  "suite": 2,
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompressionResponse.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T183801.472996Z-observation-dep-Probes_ActualNormalCompressionResponse.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T18:38:09.389873+00:00",
+  "seconds": 7.917,
+  "log_sha256": "7e7ad24316f8c9a7aa17522d86234065cafc7a8a168cd6705b43952d9217058e",
+  "source_sha256_after": "ee14f11dce4117e713cbcd3231143ea2530cbab754b7869937d2774c8599b48a",
+  "output_sha256": "c21c690d6b0cabb1394604bb5c65968842f7949efc2b95332dbde6cf2c88445e"
+}

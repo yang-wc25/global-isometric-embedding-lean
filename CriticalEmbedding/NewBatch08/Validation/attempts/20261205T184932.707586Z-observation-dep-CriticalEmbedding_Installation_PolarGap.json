@@ -1,0 +1,24 @@
+{
+  "module": "CriticalEmbedding.Installation.PolarGap",
+  "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/PolarGap.lean",
+  "source_git_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+  "source_sha256_before": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+  "source_root": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean",
+    "CriticalEmbedding/Installation/PolarGap.lean"
+  ],
+  "started": "2026-12-05T18:49:32.707650+00:00",
+  "suite": 4,
+  "output": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184932.707586Z-observation-dep-CriticalEmbedding_Installation_PolarGap.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T18:49:38.888790+00:00",
+  "seconds": 6.181,
+  "log_sha256": "98853cd948fe08e39edd8c5d851bad34c25be95bb79b5779db15934c0ace4628",
+  "source_sha256_after": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+  "output_sha256": "ecce723517250a5b1acfbe3e22134b96c61936d3a16e70517173fc88dc9c5665"
+}

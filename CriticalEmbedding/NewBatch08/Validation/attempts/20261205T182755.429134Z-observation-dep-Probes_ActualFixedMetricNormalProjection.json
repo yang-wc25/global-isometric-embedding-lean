@@ -1,0 +1,24 @@
+{
+  "module": "Probes.ActualFixedMetricNormalProjection",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes/Probes/ActualFixedMetricNormalProjection.lean",
+  "source_git_blob": "7320cf4a16b34b0e8370728e4f350df10529edb6",
+  "source_sha256_before": "66721b4401ebc8923857ab08f1ff19f3065a84c50350e2093df09a5c8c9d7aac",
+  "source_root": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean",
+    "Probes/ActualFixedMetricNormalProjection.lean"
+  ],
+  "started": "2026-12-05T18:27:55.429191+00:00",
+  "suite": 1,
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T182755.429134Z-observation-dep-Probes_ActualFixedMetricNormalProjection.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T18:28:04.788221+00:00",
+  "seconds": 9.359,
+  "log_sha256": "675cd60bb79e9edb1477341f06197216514edfdc9cfff642af2ab748444a80ef",
+  "source_sha256_after": "66721b4401ebc8923857ab08f1ff19f3065a84c50350e2093df09a5c8c9d7aac",
+  "output_sha256": "c265afcdbd71e9767babb580fae88c06a44b081655e9e29c37990e15a1000ebb"
+}

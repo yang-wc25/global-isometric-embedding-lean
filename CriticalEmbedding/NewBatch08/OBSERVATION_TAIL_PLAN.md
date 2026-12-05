@@ -6,7 +6,10 @@ The proposed source is `CriticalEmbedding/NewBatch08/ObservationCutoffTail.lean`
 Issue comment 7442387946 registers this path. The W6b module
 `CriticalEmbedding.NewBatch08.ObservationMultiplierJets` must pass strict
 checking before W6c implementation begins.
-W6c specializes the outer observation cutoff discussed at TeX 3022–3024 of
+The auxiliary position estimate concerns observation-dependent scalars. At
+TeX 3022–3024 the manuscript places an outer cutoff in an integral kernel.
+An identification of the kernel operation with a scalar-multiplied position
+would require a further upstream formula. The manuscript reference is
 `papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex`,
 commit `60a95780c6dbbfca98a43b67b6837965cf17ff1d`.
 

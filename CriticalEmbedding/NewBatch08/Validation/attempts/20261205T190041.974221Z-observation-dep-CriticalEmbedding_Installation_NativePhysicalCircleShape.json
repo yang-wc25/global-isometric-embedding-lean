@@ -1,0 +1,24 @@
+{
+  "module": "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+  "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean",
+  "source_git_blob": "511b8e7175b39f3002195d8512b25294618d6453",
+  "source_sha256_before": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268",
+  "source_root": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePhysicalCircleShape.olean",
+    "CriticalEmbedding/Installation/NativePhysicalCircleShape.lean"
+  ],
+  "started": "2026-12-05T19:00:41.974274+00:00",
+  "suite": 5,
+  "output": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePhysicalCircleShape.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190041.974221Z-observation-dep-CriticalEmbedding_Installation_NativePhysicalCircleShape.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:00:48.268992+00:00",
+  "seconds": 6.295,
+  "log_sha256": "202ff297f09d61f67168675d9893c99a48cc7dfeb769d03686f5b7f35cc4e793",
+  "source_sha256_after": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268",
+  "output_sha256": "5a22e392496e8903a7403848f998b25232d1307d2750209cb96a64c8e954bf70"
+}

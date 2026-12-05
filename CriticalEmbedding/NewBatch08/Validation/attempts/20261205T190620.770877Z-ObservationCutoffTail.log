@@ -1,0 +1,53 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/ObservationCutoffTail.olean CriticalEmbedding/NewBatch08/ObservationCutoffTail.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/ObservationCutoffTail.lean:84:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a ^ ?n * ?b ^ ?n
+in the target expression
+  W ^ K * d ^ j * ‖iteratedFDeriv ℝ j (fderiv ℝ D) x‖ =
+    (d / R) ^ N * ((R / d) ^ N * (W ^ K * d ^ j * ‖iteratedFDeriv ℝ j (fderiv ℝ D) x‖))
+
+E : Type u_1
+V : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+O : Set E
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+x : E
+hx : x ∈ O
+d ell R A : ℝ
+hd : 0 < d
+hdell : d ≤ ell
+hR : 0 < R
+hA₀ : 0 ≤ A
+p : E
+a : E → ℝ
+f : 𝓢(E, V)
+K N k : ℕ
+ha : ContDiffOn ℝ (↑(k + 1)) a O
+hone : Set.EqOn a (fun x => 1) (O ∩ Metric.ball p R)
+hA : x ∉ Metric.ball p R → ∀ i ≤ k + 1, ell ^ i * ‖iteratedFDeriv ℝ i (fun y => a y - 1) x‖ ≤ A
+j : ℕ
+hj : j ≤ k
+D : E → V := observationPosition d p a f - observationPosition d p (fun x => 1) f
+W : ℝ := packetWeight d x p
+hW : 0 < W
+hball : x ∉ Metric.ball p R
+Y : ℝ := d ^ j * ‖iteratedFDeriv ℝ j (fderiv ℝ D) x‖
+hY : 0 ≤ Y
+hcut : W ^ (K + N) * Y ≤ 2 ^ (k + 1) * A * schwartzPacketPrice (K + N) (k + 1) f
+hfar : R ≤ ‖x - p‖
+hratio : R / d ≤ W
+hweight : W ^ K * (R / d) ^ N ≤ W ^ K * W ^ N
+hscaled : (R / d) ^ N * (W ^ K * Y) ≤ W ^ (K + N) * Y
+⊢ W ^ K * d ^ j * ‖iteratedFDeriv ℝ j (fderiv ℝ D) x‖ =
+    (d / R) ^ N * ((R / d) ^ N * (W ^ K * d ^ j * ‖iteratedFDeriv ℝ j (fderiv ℝ D) x‖))
+'CriticalEmbedding.NewBatch08.observationPosition_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.observationCutoff_velocity_tail_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

@@ -1,0 +1,8 @@
+{
+  "runner_receipt": "repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190538.282475Z-ObservationCutoffTail.json",
+  "actual_outer_exit": 130,
+  "session": 9919,
+  "lean_started": false,
+  "reason": "Corrected shell-relative source creation path before acquiring shared lock. The later runner receives the actual source.",
+  "recorded_utc": "2026-12-05T19:06:30.782030+00:00"
+}

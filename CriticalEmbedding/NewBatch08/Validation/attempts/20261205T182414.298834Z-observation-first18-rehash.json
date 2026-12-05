@@ -1,0 +1,152 @@
+{
+  "observed_after_build": true,
+  "original_receipt": "repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T171303.830921Z-observation-prerequisites.json",
+  "original_receipt_sha256": "83e858be495a84e32865bcb654101fca6fda21d161c0aba804ff210e216e91f5",
+  "original_actual_compiler_log_sha256": "555908626e155c2703185bf9da2b2b76adf8a08988864167099ff0bbac66480b",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+      "actual_exit": 0,
+      "Git_blob": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+      "source_sha256": "280fb51dba4e4e0007f8d27ec4f7df068ee96ac8189036abc3eef80f2c639065",
+      "output_path": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/PrimitiveMetricIdentity.olean",
+      "output_sha256": "50ab6433329ff0c028b794b39a9b655fa909a75652049b89c77d90dbd9e86b73"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NormalStrain",
+      "actual_exit": 0,
+      "Git_blob": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "source_sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6",
+      "output_path": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalStrain.olean",
+      "output_sha256": "3d2ba72df0d488a729536441640e6277cd9dfdf88bce36414879647786ada3d8"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.DonorJets",
+      "actual_exit": 0,
+      "Git_blob": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "source_sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+      "output_path": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/DonorJets.olean",
+      "output_sha256": "e72eaf25d5a488c5c54ec2a231212b739c0d6f33084555a38e134106b25b0885"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.DonorGramJets",
+      "actual_exit": 0,
+      "Git_blob": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "source_sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb",
+      "output_path": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/DonorGramJets.olean",
+      "output_sha256": "3075521be1e4c75200a9377c3e49fc2fcbeaa200cb07ae3bbb0dcf8e7596c25b"
+    },
+    {
+      "module": "Initialization.Geometry.CoframeFreezing",
+      "actual_exit": 0,
+      "Git_blob": "f1b958be48e7e66bd12c96620c8a38fa65f56d53",
+      "source_sha256": "80880fe325e0d774aa88d6fa9e58c2751e89cf3a06ba0298d1327cf0aa2b84da",
+      "output_path": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CoframeFreezing.olean",
+      "output_sha256": "0c0ac9f9526eae24ddb2a2deee0067f052f203110a25e2bc5abb42fd1d6e89cd"
+    },
+    {
+      "module": "Initialization.Geometry.CenteredRescaling",
+      "actual_exit": 0,
+      "Git_blob": "6f2ee96b8c6a3aa290261c6144e87381f7d87e6f",
+      "source_sha256": "2b6e5f63414dab106763a2291dbb28d7f87224e8a1ed2effa849248b315843ff",
+      "output_path": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CenteredRescaling.olean",
+      "output_sha256": "95c1e67d7e67c23e0a9e3a32a68a8f9af5f84286b65a6651e48ac227ea27cbf7"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativePhaseJets",
+      "actual_exit": 0,
+      "Git_blob": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "source_sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c",
+      "output_path": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePhaseJets.olean",
+      "output_sha256": "ab0fd5aa5d695479ef7aeac077dd5bb86bd62a5b2de62c08f7f81da79d270763"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleStage",
+      "actual_exit": 0,
+      "Git_blob": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7",
+      "source_sha256": "678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2",
+      "output_path": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleStage.olean",
+      "output_sha256": "9fd6ff944439230a89cdec51ba08bf05614b58432966da51fa5908b74c5dd518"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleRowJets",
+      "actual_exit": 0,
+      "Git_blob": "bc861bcc98984581db94a247cec1ea49aa149402",
+      "source_sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2",
+      "output_path": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleRowJets.olean",
+      "output_sha256": "0e3db8d6a5090eceb7c144acdba66b7cc2dfc7aa8171a4cebc0e0e432a4f43cb"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleJets",
+      "actual_exit": 0,
+      "Git_blob": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "source_sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65",
+      "output_path": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleJets.olean",
+      "output_sha256": "411fd1d286422153296cc901867728c11837b4cec0a12e78803422a926d696a3"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleTensor",
+      "actual_exit": 0,
+      "Git_blob": "03ca5344b957f4e5020dc15469576db74f39078f",
+      "source_sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1",
+      "output_path": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleTensor.olean",
+      "output_sha256": "bfcba1c675ce535209043210b6b37c1e07226229b72661483743138ac08dcf5c"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+      "actual_exit": 0,
+      "Git_blob": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "source_sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90",
+      "output_path": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePhysicalCircleJets.olean",
+      "output_sha256": "1ef29d75696d8e0600f9883d071218be3b619474666a85abbc2bd31ebaeaf4d1"
+    },
+    {
+      "module": "GlobalEmbedding.Paper.FrameCrossProjectionNorm",
+      "actual_exit": 0,
+      "Git_blob": "faa25e7593acac0a4621303ca85f07dfbfe74c47",
+      "source_sha256": "cad104bfcc890ba841f9451a48b883880a8e580bc001de09841edca3026d466c",
+      "output_path": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameCrossProjectionNorm.olean",
+      "output_sha256": "e3e236fb91275430d4e98d482eb3e6346727417c38a773cc70b0dd20f5550e35"
+    },
+    {
+      "module": "GlobalEmbedding.Paper.FrameProjectionGap",
+      "actual_exit": 0,
+      "Git_blob": "f26738615d6a2e1f27a3c44d6bc8b4be4b565d53",
+      "source_sha256": "b0dec8fed55c7d48abe179d9c9b5a436654db7f155da203dde9e07d6d4d664c4",
+      "output_path": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean",
+      "output_sha256": "cc5f41ee87ccec38858e11cd4c3464df6cda5ff806cce194788305d5ff210ce6"
+    },
+    {
+      "module": "NormalPolar.ConstructionProjectorAlgebra",
+      "actual_exit": 0,
+      "Git_blob": "09d215674ed8d090b1f4f15a9bf32028e21c1381",
+      "source_sha256": "f90dff57db88a65d826c8c73c87faebca626e5b742693c5d06638ee9864fccb9",
+      "output_path": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean",
+      "output_sha256": "fbb7558be7cdf0b2275ab2d22cf2a931cb2c0ebbce6040707e1aa1090d30471a"
+    },
+    {
+      "module": "NormalPolar.InverseSqrtSeries",
+      "actual_exit": 0,
+      "Git_blob": "938bc1f0b0a8efe89a40c077750090ccb9437bca",
+      "source_sha256": "243cf4e5a12c1b81deb692299a0930b05b408f7f23fdef950fc5be9eb3d58350",
+      "output_path": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean",
+      "output_sha256": "4a847f4c607ba7612755670f85fa9996ecb0abe015645255417fa154b425c933"
+    },
+    {
+      "module": "NormalPolar.ConstructionInverseSqrtAlgebra",
+      "actual_exit": 0,
+      "Git_blob": "d581a02187ab98e6320a32ba227f47c2c625e9bd",
+      "source_sha256": "c9814cce5e3d870fb2f06bdd534c84e2b4ea174ad8524626d5c4830ecfd2c4ce",
+      "output_path": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean",
+      "output_sha256": "1c5b7a63d94bbc0cbd90a5da7cbfbf7ed0252257ade591bfb8fadfbe7009e27e"
+    },
+    {
+      "module": "NormalPolar.ConstructionPolarAlgebra",
+      "actual_exit": 0,
+      "Git_blob": "5d39824ae6c7da590bb7480628153e893e5ae14d",
+      "source_sha256": "92343548b51c971e98efd8c5d8cb94d493a263057f90f44192249c2f0bb8cfff",
+      "output_path": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPolarAlgebra.olean",
+      "output_sha256": "f34a6f177c88badff007751bc447c60e04973c4d1ed96473c2e6e53e6bbcf08a"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/MultiplierChecks.olean CriticalEmbedding/NewBatch08/MultiplierChecks.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/MultiplierChecks.lean:34:4: error: Type mismatch: After simplification, term
+  unitSlopeProfile_near
+ has type
+  ⇑unitSlopeProfile =ᶠ[𝓝 0] fun x => x + 1
+but is expected to have type
+  centeredProfile 1 0 unitSlopeProfile =ᶠ[𝓝 0] fun x => x + 1
+CriticalEmbedding/NewBatch08/MultiplierChecks.lean:51:2: error: Type mismatch: After simplification, term
+  HasDerivAt.deriv hprod
+ has type
+  @Eq ℝ (deriv ((fun x => x) * P) 0) d
+but is expected to have type
+  @Eq ℝ (deriv (fun x => x * P x) 0) d
+CriticalEmbedding/NewBatch08/MultiplierChecks.lean:63:4: error: Type mismatch: After simplification, term
+  HasDerivAt.add hP hP
+ has type
+  HasDerivAt (P + P) (1 + 1) 0
+but is expected to have type
+  HasDerivAt (fun x => 2 * P x) 2 0
+
+PROCESS_EXIT=1

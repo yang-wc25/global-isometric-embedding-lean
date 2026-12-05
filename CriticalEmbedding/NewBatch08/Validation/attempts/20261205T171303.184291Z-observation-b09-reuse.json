@@ -1,0 +1,1263 @@
+{
+  "source": "B09 independent direct compilation",
+  "donor": "/workspace/scratch/844f8053dda8/repo",
+  "toolchain_file": "leanprover/lean4:v4.35.0",
+  "lean_binary": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+  "lean_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "pins": {
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+  },
+  "verified": [
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquare",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean",
+      "source_git_blob": "2c27411d4e86a027f067633ade6d77fca3141117",
+      "source_sha256": "2c0235a313040c1d2b4991264552b5fd42613922dd53d87f6ac42b361348bbef",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.b09.json",
+      "donor_receipt_sha256": "2907a12950893ea3582131afa80d6a4061e69813bef8f6b8f3f148eecddfd207",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricSquare.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.olean",
+          "sha256": "f16389ade6af0ebe649408e3d6626419d04479c7b22eeccaed57572bbbed9b14"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.ilean",
+          "sha256": "8c624c059df71f2b8c61a0fac2342228aecf71248daa59734f88e1a54f311e5b"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricBilinearRelations",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearRelations.lean",
+      "source_git_blob": "251d13af5a75789efcd1b60760e27f7af77a43ba",
+      "source_sha256": "72653572caf5be33e0b6abd8c815433ff91e0da0347437a588e468950666e0ae",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearRelations.b09.json",
+      "donor_receipt_sha256": "3276c3098c531b78de89d774bababb265094ae85146366d016b46bb81ea28f5d",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearRelations.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearRelations.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearRelations.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearRelations.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearRelations.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearRelations.olean",
+          "sha256": "bd899b4d4f9adafb7040675e031d09a265471fac914f71bf908a40082c0e5b26"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearRelations.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearRelations.ilean",
+          "sha256": "1d8a3fef26f74322a2ec7b9f76212b39e16d076b56ad726349d9f42438ad7f20"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricBilinearDescend",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescend.lean",
+      "source_git_blob": "5751d7eba2065f3de595f2baf411cf2e377cb6c0",
+      "source_sha256": "cb256270ee9200aa28c521fb776a587a4111f78bae30e024b04ba15d05d63c13",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescend.b09.json",
+      "donor_receipt_sha256": "c6823adc82482da06f8352449a19b113af3fd34002b8e25499699c331c7dabdd",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearDescend.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescend.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescend.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescend.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescend.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescend.olean",
+          "sha256": "e07a982556819988e18558847b808512ec386e0e8f23d2c574da1315eb94ed7e"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescend.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescend.ilean",
+          "sha256": "c77402f059d2370c594f874836b1251f5b782414e85f01e197b029ebfff4a22f"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.lean",
+      "source_git_blob": "5ff52d223fee57bc25fa39e8e4c988c37b535468",
+      "source_sha256": "b1f6de34ff4f3653aab9555bbb362ef32ce1e0ee8b148d3076b5709434277f9e",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.b09.json",
+      "donor_receipt_sha256": "65804ec795f15d4145819a174c52a52db08bca1136a52febed4ae0a0e926727c",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearDescendEvaluation.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean",
+          "sha256": "da0cc0e8d58b6ed6c57cfad11b5b1cc8e96b06367092a441d38307d327ea80bd"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.ilean",
+          "sha256": "33569e3238f0d12d416c30690349bcaca93f9c7d0b0a992e6ac58d4ce4520bb9"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.lean",
+      "source_git_blob": "67974707230a64d57d6a13178038fae4a0b239b1",
+      "source_sha256": "0240c850797d0d90bebfe2f94202d674ee07edab2e19f08f6453fd90c0ffd1ce",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.b09.json",
+      "donor_receipt_sha256": "32fd294ce61dc4c097a46c7ebf67d842084050f163dbaa09db2db2eab69b330f",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SymmetricBilinearDescendUnique.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.olean",
+          "sha256": "9f0355f87e07dad664697698729489a9b6eed182521bba65f7cff431f0a062c8"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.ilean",
+          "sha256": "548c8a98eb3647427a899a380d04a4c2f36eb7db5e2b8311abf61a8588704be2"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SecondFormSymmetricQuotient",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SecondFormSymmetricQuotient.lean",
+      "source_git_blob": "5960d64554b19e0890912089f814231b28df49a2",
+      "source_sha256": "28e9f6026f249d93a5170b02eb76d7a9130c899436ff459899c6c98c814a3887",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormSymmetricQuotient.b09.json",
+      "donor_receipt_sha256": "5eac9ea976233545ddd9a10bd6a14a2067f6dde7f10953a8237d3e5d4925c3a0",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_SecondFormSymmetricQuotient.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormSymmetricQuotient.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormSymmetricQuotient.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SecondFormSymmetricQuotient.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormSymmetricQuotient.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormSymmetricQuotient.olean",
+          "sha256": "950e959e396a04781b892372c07c546d7b1675b2b51ab43ec07e58358a6c58fc"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormSymmetricQuotient.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormSymmetricQuotient.ilean",
+          "sha256": "cd0f9b1285777fe7f4dfda01d704c9b62133355437753c27bfbb8b5abab5e4ba"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.NormalSpace",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean",
+      "source_git_blob": "aff5de2978e28c6242b49dc06f9a9988f9b0a9df",
+      "source_sha256": "99246da53a7014ecb154299b6303634f458a1e9fc2b9e5e030be3b0d5464ab04",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalSpace.b09.json",
+      "donor_receipt_sha256": "3eb83a8940c7d4a0e94abeca9d6b9b6ab4b4e04f419309458c45ddfb1a72b885",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_NormalSpace.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalSpace.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalSpace.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalSpace.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalSpace.olean",
+          "sha256": "f12ecc84c83259b73cdc1b4ea26149a23ae987264d2388bd2107d8e018b061d2"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalSpace.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalSpace.ilean",
+          "sha256": "eb1521743d8b49cc4b44be02602fc3d27bb806bec310356069612a5b228e460d"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.CenteredNormalHessian",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean",
+      "source_git_blob": "2523ff5931e8b594359c44cf7f7a490516c85218",
+      "source_sha256": "a7d02f4ac1c5b3a4512f436018542b4e3e8e0d3bc40e7668a4e559a009cb93cb",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessian.b09.json",
+      "donor_receipt_sha256": "527c9ac0c23a26106cab525094ad2bab81a51924b8b7e6819f72ac76f2bec1e8",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_CenteredNormalHessian.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessian.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessian.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessian.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessian.olean",
+          "sha256": "561a68bdb0a4329369d1288e52259a3ff7ae10a7846ae21c86c57d07074b8ae9"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessian.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessian.ilean",
+          "sha256": "41783cb7e499baa2cf2fd799064f272ad0579b9a8829863e677b78871b6b641a"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralChartContDiff",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean",
+      "source_git_blob": "c456f6213a01f7f303896ce170524d08a8eb7651",
+      "source_sha256": "2e487e6fc21c0355cdfcfcb254532151f4f85ee6ae68fed19009aa02cf415044",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartContDiff.b09.json",
+      "donor_receipt_sha256": "0dca8c592c76312260909b99b88158e5b8a5a888f0d079ef158065593f2f60d7",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_GeneralChartContDiff.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartContDiff.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartContDiff.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartContDiff.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartContDiff.olean",
+          "sha256": "d11b418435e429a6c0bf02d1d056c181f1a7875545b2c7f91d851db56f917c2b"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartContDiff.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartContDiff.ilean",
+          "sha256": "be7b8d2b17f1dee6007c4ba7b1a86a567a2db161f980066c52f0ea40bab21028"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralMaximalChartRangeNeighborhood",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean",
+      "source_git_blob": "fb7073ce66acd5797f269131d5d2693f647704b5",
+      "source_sha256": "d47888880024c141202dfa41b12b65c856618775f0eedc685e26db009e724db5",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.b09.json",
+      "donor_receipt_sha256": "861de6159db5bbd924585aae8cb5e5b2545a950552278d7354ef37743c1df1cd",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_GeneralMaximalChartRangeNeighborhood.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.olean",
+          "sha256": "16e4c0284613087a04bb5e39ad60af78756aa669564c3299ca95a34d37308a8d"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.ilean",
+          "sha256": "22cd5a0ff1e3e53058685e7d5144be3f7a8e87d2e567bd9841ddb4374518c963"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.NormalProjectionTangent",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalProjectionTangent.lean",
+      "source_git_blob": "8d0501026e06641ffe9a8b55bc4026bb27e735bd",
+      "source_sha256": "87535947fb893e1aecd233e1e440a347e37412fd621614b73b99bceec0e4389e",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionTangent.b09.json",
+      "donor_receipt_sha256": "20b0b93d5f8de09d5b1805baa059d7ded1fc4230312538ee03aa2b7de9b1e46e",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_NormalProjectionTangent.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionTangent.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionTangent.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalProjectionTangent.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionTangent.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionTangent.olean",
+          "sha256": "fc00992c3556a1808211bd2ea9f6f9c2d4bfb8df43950152823213bc86afcfb2"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionTangent.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionTangent.ilean",
+          "sha256": "9f996ee433510f01a45ecf1ad0cbbe65c82f4395ae10482620eaf3fdbe024e8a"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.NormalProjectionGeneralChartDerivative",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean",
+      "source_git_blob": "84817b1db692dec2da878eeb6820b14d91f7657d",
+      "source_sha256": "297c56232da68e2833ad36e05374c2f20b2c7cd2d4ff966276f756fbc132d936",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.b09.json",
+      "donor_receipt_sha256": "6a95197f569239c62d3dc78536e5aae222f3af47df5eba6e76517db43c22918b",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-first/GlobalEmbedding_Paper_NormalProjectionGeneralChartDerivative.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.olean",
+          "sha256": "ed3c6d7515ff064bc8bc0fa891fc661bcdc5cc57b9befa2231374279463c024b"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.ilean",
+          "sha256": "4df3b96950fa134bd9168ee6ff8183c86f44167a5f86c083e143246cdcf327ea"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.ProjectedHessianChain",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean",
+      "source_git_blob": "7904923c5db1a42fdc076b8e6eeecde11b24c699",
+      "source_sha256": "fa329aef11ad1f76d1371aec01adfad22adc50a6ec5d2d4f49c2b6bd6b6a3b6d",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedHessianChain.b09.json",
+      "donor_receipt_sha256": "872145ea9c46b7f0cbb33cd0944a4f97931baf0752195c92b3619e162f6dafef",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_ProjectedHessianChain.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedHessianChain.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedHessianChain.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedHessianChain.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedHessianChain.olean",
+          "sha256": "e944d1cc9c53dfedcbdb0bc23ebdd62ae1656de4e9f62b295f2df25f8e07d447"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedHessianChain.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedHessianChain.ilean",
+          "sha256": "ff34b8f042261058c912cbce6ff69a492a31a464072c0483c9c77ce6b1a3b064"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.NormalProjectedGeneralMaximalChart",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalProjectedGeneralMaximalChart.lean",
+      "source_git_blob": "6515cf9b6db157d80831fa8c46a91b011a340377",
+      "source_sha256": "8a6443dde0fa4bdf131738570c146609e526fca74a3a397b5d31a59a41f12396",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedGeneralMaximalChart.b09.json",
+      "donor_receipt_sha256": "b2d9b88e0d0e8bb2205298c3a7bdc14df97a34504cddb04b195571e3919541d7",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_NormalProjectedGeneralMaximalChart.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedGeneralMaximalChart.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedGeneralMaximalChart.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalProjectedGeneralMaximalChart.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedGeneralMaximalChart.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedGeneralMaximalChart.olean",
+          "sha256": "20c5c6fba9b8c79a85cd00d9bc1fea043e758cef03be690562ce3891f9e1e1b1"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedGeneralMaximalChart.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedGeneralMaximalChart.ilean",
+          "sha256": "545a4f11dea52c3858c5ca2032cc56f791dc61e9b49240ce8ba822fe348a5a77"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralChartTangentTransport",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean",
+      "source_git_blob": "24df3ccebe4e68b0a24cf07a693b4dc0bc240a52",
+      "source_sha256": "07a7365b555f4d1756af8e74741b0afe0d7858f30b8f9f5f2b5fd3d1d0b47133",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartTangentTransport.b09.json",
+      "donor_receipt_sha256": "93a0dc67a3a1d846c01943c39e56f88ce37d942339d527435c4811b63b4f2d76",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralChartTangentTransport.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartTangentTransport.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartTangentTransport.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartTangentTransport.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartTangentTransport.olean",
+          "sha256": "fac534b68572e008a0108e59878f835ba475e8e2dfc8c6f92b0546304f2ed119"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartTangentTransport.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartTangentTransport.ilean",
+          "sha256": "d616d3bb41024590c8eb45519ad9f52219799e63e27d435b56242ad16a9c8f06"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.TangentSectionExtensionGeneral",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.lean",
+      "source_git_blob": "5503898076a72a09c7bea23db2a422bfcdac9228",
+      "source_sha256": "94c5a89535dc80596f5cc3c9fe3b6995eea643c2c54d5119dc777907e7538f92",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.b09.json",
+      "donor_receipt_sha256": "5e9279294fb8e40e6756af975399838399afec5d2fadacc96beb177b7283d0d5",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_TangentSectionExtensionGeneral.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.olean",
+          "sha256": "bfd06b47f952f81b63697d00e3fa5b2ff20814fbf9884d645bf46fa7c0b7dc37"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.ilean",
+          "sha256": "3b62a8abdab2d6875460ec02544bf0da169a1cc0115301e66603619beeaf0ae1"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralTangentCoordinates",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralTangentCoordinates.lean",
+      "source_git_blob": "e4de57b403d06528486ecbdec96edc63ecf84a5b",
+      "source_sha256": "8ee7bce769ecbb52f00b2151be285c3212258f4349b49c8974d0afa098492f59",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCoordinates.b09.json",
+      "donor_receipt_sha256": "74c2c996138760b060c88bd1c8b3f784c1b7ab26bbbad02073874402ca3970c1",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralTangentCoordinates.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCoordinates.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCoordinates.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralTangentCoordinates.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCoordinates.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCoordinates.olean",
+          "sha256": "7f8904c6bd17fd45ba391e811f9815be839235614018052360b82accc48734eb"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCoordinates.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCoordinates.ilean",
+          "sha256": "af917b0289f6fd2c6f86ae75cdf28b74db6a962528a12c640bc6f038e73a2bac"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralChartRangeNeighborhood",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean",
+      "source_git_blob": "7318a04e0656b3685db978ce6f32795577f55335",
+      "source_sha256": "58d3b8f976fcf3a5ce7c30e6ad2658de869facf754ead1b362c789f2092687ee",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.b09.json",
+      "donor_receipt_sha256": "e58ce0b438ba22004df91071cbde338d96bacf91b4e4276050006c7e3e672f76",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralChartRangeNeighborhood.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.olean",
+          "sha256": "34a28985bcbe960f938b6c37ef07bf0271945c40bb3dbd61867cdb9d2c126713"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.ilean",
+          "sha256": "8cd149c4f097d2b9bacd27bde604bbd73552adfa97566bb7c298662e54612682"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralChartPushforward",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean",
+      "source_git_blob": "6ad94d22d93c634b6347e14e6351a48576a598a7",
+      "source_sha256": "9e6ad83de65f32bd4aa34e46bbb3f43171b2b2003af773b2d112447d4ed17ab5",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartPushforward.b09.json",
+      "donor_receipt_sha256": "93d39f9f4b46210976d6cf18fb6052266fbd307924982a172fda855346e2272e",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralChartPushforward.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartPushforward.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartPushforward.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartPushforward.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartPushforward.olean",
+          "sha256": "51547f6bf119c2cf2898645b60fc4efbc4efa420afe824310f590a530c1d8aaf"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartPushforward.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralChartPushforward.ilean",
+          "sha256": "f38dbc7a8d700f5c95e2ed05f2c4137894de8971c8f84d751a99988fb9cdce87"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralTangentTrivialization",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean",
+      "source_git_blob": "0c4be2418b22097f320420721215489b12763ded",
+      "source_sha256": "aa444d1547afa1e421b44ec27460b540627ae1daf6c93ae7222b0f0b9f883ea3",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentTrivialization.b09.json",
+      "donor_receipt_sha256": "2ff4c2dd00a2d91e868bd5cf4dbafa3e3e9b38c2135e1893e3c1a62a70c3bdc6",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralTangentTrivialization.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentTrivialization.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentTrivialization.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentTrivialization.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentTrivialization.olean",
+          "sha256": "41c5e5d1f842fa8594b0c6e325700c9886ad6dcde7ea15fd0e6b28b62644b7d9"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentTrivialization.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentTrivialization.ilean",
+          "sha256": "3a531015b26fd3f71e0b41d862cc67c6708dc89709508ced420235697ea6c7c6"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralPushedFieldCoordinates",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.lean",
+      "source_git_blob": "cd963bb4d7fe76719eae26790eb68cbea2bee8e7",
+      "source_sha256": "2e59aee9534ab97e1c34278155b99652b67628ccee6d67409c202fdeed20bf07",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.b09.json",
+      "donor_receipt_sha256": "6a3d87b768fdd96d3c8b4180a9feb019fa3127f10b2a97a01f579ce0f82c4ad5",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralPushedFieldCoordinates.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.olean",
+          "sha256": "4ba13e47d046d71f4193b253e7923fb2fef508d6c35cc6eab4154b5bda15633a"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.ilean",
+          "sha256": "2af74e460e9e402e4ec3eb58872c49820aa6124d76037b1882578334fa2607a5"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralTangentCenteredValue",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralTangentCenteredValue.lean",
+      "source_git_blob": "8469a4d696a0dab129b87bf13421a5906fcc6294",
+      "source_sha256": "9b8ba4d3ce2ff52cc407e02193c4eb2e8e56e77ea69f084be07cf795e9ff361d",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCenteredValue.b09.json",
+      "donor_receipt_sha256": "062d711859969a3814441a83a278ece730997f17315e076e62ae97fbdd7d09c9",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_GeneralTangentCenteredValue.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCenteredValue.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCenteredValue.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GeneralTangentCenteredValue.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCenteredValue.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCenteredValue.olean",
+          "sha256": "90885a729fd80b072b1a8c23a15422ecca15a8288a1e7a1306ae43672e74781d"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCenteredValue.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GeneralTangentCenteredValue.ilean",
+          "sha256": "ee1438d5fdb23a1100c09b2319fbd34cd98a236bc3923bb3171155ed24d8415b"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.ProjectedPushforwardDerivative",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean",
+      "source_git_blob": "dcb7f683a82ea12c17cedd2f59e84a3370c17def",
+      "source_sha256": "5badce803d21e6fa35cde2068a531420eaa8860e6c942ef7ae27ffdb8295ae23",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.b09.json",
+      "donor_receipt_sha256": "4c5726cdbb6892de81b461e0c06399276127a86643538e5ad728acc7df7f64c2",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_ProjectedPushforwardDerivative.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.olean",
+          "sha256": "e9697ca4883718c2316084f7053c81d47fd815217f4b6774633c20b218081215"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.ilean",
+          "sha256": "f8a4ee26a2aea6d26edc4120228a1bfebb8f7e28ad81eb40ae85a2f2be092143"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.NormalProjectedCovariantHessianGeneral",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.lean",
+      "source_git_blob": "f4aa7a05816285277a4cc61e49bedde7a9b2ac2d",
+      "source_sha256": "29d97f6f12c6a16500f31665124027673955f1484700a1230c0e420b4f44a1b8",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.b09.json",
+      "donor_receipt_sha256": "9459e1fb9e8d17918ad32f92b7fed04137bb4de7122980e357730bfc2d4e5ab6",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_NormalProjectedCovariantHessianGeneral.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.olean",
+          "sha256": "37a1556c3c4a3b46e1bb38a7fae1f515d7fc2dc903e6ac9b7c19e8c0b222c819"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.ilean",
+          "sha256": "d510f450c1919bcd2446e0dc3795909dd42ddeaadc381e4d154caf62812f44f4"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SecondFormChartInvarianceGeneral",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.lean",
+      "source_git_blob": "8fb189fb45409d8b769e5729e5889a6645ecc31d",
+      "source_sha256": "c70b865646e600f3012aa3e839debb70ae98bf0f62675e92cfcb4870e973204d",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.b09.json",
+      "donor_receipt_sha256": "8dc56c9626c44c0aba8c11a8edf57b85640bb7956f7a7983cfdb517fff9dd785",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_SecondFormChartInvarianceGeneral.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.olean",
+          "sha256": "42da9947ffd67a4f088fad36bc51bb617af66ed3352d21763ffa0b4824d29f7f"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.ilean",
+          "sha256": "f399d815f9dfce998507e4ab1a1bd5ddf76430fc8e76484bf8f0f671cb6ca416"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.CenteredNormalHessianSymmetry",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessianSymmetry.lean",
+      "source_git_blob": "c73cfcbd633c4bf9a83366dd27462c57c1d65c25",
+      "source_sha256": "84b249e0a2c8e216281f6417a80976a4de3a926f57072a974fb727ae6c106ae1",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessianSymmetry.b09.json",
+      "donor_receipt_sha256": "5b1c340780ea2328a66dccd2cbef0ef043fd8957fc4399b1ac87cf3716e5b608",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_CenteredNormalHessianSymmetry.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessianSymmetry.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessianSymmetry.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessianSymmetry.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessianSymmetry.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessianSymmetry.olean",
+          "sha256": "867bc46f4189f57336388142ec1633fce9ee5158d721b07aa6822d6ebfc07998"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessianSymmetry.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CenteredNormalHessianSymmetry.ilean",
+          "sha256": "cf382b973cfa4d7f3110342d724a63fd29d9259aeaa272f229fc51e3cc67cd55"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.TrueSecondForm",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TrueSecondForm.lean",
+      "source_git_blob": "fac711579a3b82c282a08f087d9736bd13a3fe4c",
+      "source_sha256": "64164ca2d08882646c8efef68f1a6d940c2db5ad2c704c5775abd8cf0a335b90",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondForm.b09.json",
+      "donor_receipt_sha256": "b06a2ce6822820a59f447328181956bf8837e9a34e02974f89e916ae035d4640",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_TrueSecondForm.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondForm.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondForm.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TrueSecondForm.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondForm.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondForm.olean",
+          "sha256": "953d1cc640b55237de07cd82e26e6f68073f2d8b9521e65445b2b833dd6bbdbd"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondForm.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondForm.ilean",
+          "sha256": "5f6e647fb0779b2a6e54e281d6303f0763ba10ef638910df8983a9e65c4630fa"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.TrueSecondFormEvaluation",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TrueSecondFormEvaluation.lean",
+      "source_git_blob": "a7efd2604bf66e2e5147480b9e1bddb96cda1351",
+      "source_sha256": "f4e58eede2c5d7cd9668786a8a3b9ba76c64d958c1598ec9c983f3374113b904",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondFormEvaluation.b09.json",
+      "donor_receipt_sha256": "791c82312e62c966fda9a5cd5083168fc72ce8b275eb0cb67a444ea0c4efa037",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_TrueSecondFormEvaluation.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondFormEvaluation.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondFormEvaluation.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TrueSecondFormEvaluation.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondFormEvaluation.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondFormEvaluation.olean",
+          "sha256": "8d3fb01dd8e2cda0424a3345ff8903b7e641720f9402bcfebb96c3bf3668841d"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondFormEvaluation.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondFormEvaluation.ilean",
+          "sha256": "032609398e5cf574d58b00b5bc64ab33ebd35d29e5e007b02ac73616e0e7af28"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.InverseDerivativeBounds",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean",
+      "source_git_blob": "6a85a21c51eb7b38029e36dabc50734517db001b",
+      "source_sha256": "aa18ca4caa4971bb8e19f7b7930a29d8dfdf3c5816a67ec1f7e630c28fc77608",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.b09.json",
+      "donor_receipt_sha256": "ad7da25a38e9ec55fe939b051ce20f3c90a59252e865ce6a03c360027413fd52",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Paper_InverseDerivativeBounds.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean",
+          "sha256": "5c760d7cc9031f9130ecf20195121eda9a554196f82001425f950dd45e98d13b"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean",
+          "sha256": "f5e97b1630baef2bb2de90f833490292484b7b02c70bf3fb315b15783f77b1a8"
+        }
+      ]
+    },
+    {
+      "module": "Smoothing.WeightedActualInverse",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Analysis/Smoothing/WeightedActualInverse.lean",
+      "source_git_blob": "bd0cf1d7793ba87d0efa8f5a040382e5ab96b9e2",
+      "source_sha256": "2cf58dcb064175ac796411cb4fec3f77c7ac5d3bdef9e2eeb1886a35ba2dc716",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Smoothing/WeightedActualInverse.b09.json",
+      "donor_receipt_sha256": "a6f7badd5663d0bcb60ff937e04fa687bed99c7100a2a97bb90652673b654eee",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Smoothing_WeightedActualInverse.log",
+      "donor_log_sha256": "b8a00e8484fec8091b796a46a4f32df157ee64b661e0d9ef2eed9108eb8b0536",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Smoothing/WeightedActualInverse.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Smoothing/WeightedActualInverse.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedActualInverse.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Smoothing/WeightedActualInverse.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualInverse.olean",
+          "sha256": "61f79abed367fbae0196e5624b9bbe9abd63f3e603a3b7fb8df285b9e2c08aba"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Smoothing/WeightedActualInverse.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualInverse.ilean",
+          "sha256": "05c97df822f985f0b28e84725002d2ad5875c9fd6cbd0b3406533dfd842250a8"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareLinearMap",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareLinearMap.lean",
+      "source_git_blob": "d379f283d1193030b99aee823248ea74e4c1033b",
+      "source_sha256": "df3f5250b73edd8c90738e9030a0943dfa4399f847aed31470c18ba550559976",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareLinearMap.b09.json",
+      "donor_receipt_sha256": "87e6d332bdb7991e7d1c81857330643e78c293a99899d309e8d87bacfaffc112",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/dependencies-second/GlobalEmbedding_Paper_SymmetricSquareLinearMap.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareLinearMap.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareLinearMap.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareLinearMap.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareLinearMap.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareLinearMap.olean",
+          "sha256": "cdc418bc46e99817b5afdb9c1161ab7989cb9a332988a906ae00455d4746d6cd"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareLinearMap.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareLinearMap.ilean",
+          "sha256": "ce5c537d2febf72ee30557b7cf07fdf39d733406e87ea7b9a2c4b8ab100e8fe9"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GoodCovector",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GoodCovector.lean",
+      "source_git_blob": "9d5b85626262e8ab6f818bd958dc2c9f39d2ecd7",
+      "source_sha256": "aad36c3bc613b3dd9f1c1699c3ad57829dd5e8b865944a2b2c01e5576a6ae547",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GoodCovector.b09.json",
+      "donor_receipt_sha256": "419775ba0345e0c27a52abda1b0f3a36d9aa71d713d715de14457630acaa2594",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_GoodCovector.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GoodCovector.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GoodCovector.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/GoodCovector.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GoodCovector.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GoodCovector.olean",
+          "sha256": "914f792125019be1a14beb758bd1ae78241e60722bacc37895f20500be90aceb"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/GoodCovector.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/GoodCovector.ilean",
+          "sha256": "aa40178fa2c1f4b6694aca57bfd0fadf6f9802570b5b22846801a875e8642f91"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.PhaseRegular",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/PhaseRegular.lean",
+      "source_git_blob": "3b647782651cea6dc0c7598b54adf70c2dd89540",
+      "source_sha256": "c52fce7ec95fcae538a036bff4f113a18832f2f70a7b5f71ff64db369a0b33b9",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PhaseRegular.b09.json",
+      "donor_receipt_sha256": "3e06a1c8b37f3d1237cc50092adc19ccaff2a12937a15ed4b0c3da7749791f2a",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Paper_PhaseRegular.log",
+      "donor_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PhaseRegular.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PhaseRegular.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/PhaseRegular.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PhaseRegular.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/PhaseRegular.olean",
+          "sha256": "dd946cc9d6eabe7d5097ff766326b4087e3d036e76baf303050193dcacdb9361"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PhaseRegular.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/PhaseRegular.ilean",
+          "sha256": "d0d7a508fefea7a58816d88e752a3545bb42847e64d0143fb232d02383489ece"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Offline.ImmersionRescaling",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean",
+      "source_git_blob": "71f851dab72085d31efe8f3d16dfea97a06fb570",
+      "source_sha256": "08996124db58659dba7499f2f88f80686de444223b3df2b7b9aad0c44029ff39",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.b09.json",
+      "donor_receipt_sha256": "59ec834d511193351c7dd915018165fa8f4350d47e2955b7c5d431b64098cc73",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Offline_ImmersionRescaling.log",
+      "donor_log_sha256": "4de3eb92f8bdcabf6bb44769582a0899e31c0044e6f4fb6285e81a900a53fc46",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.olean",
+          "sha256": "c19859ae2b7e50947a2d5051f54268820f9be4d77dab69e95932823ea9663a6c"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.ilean",
+          "sha256": "2c3fc5383b589c861bca1657d7c19744c65a1158ce317b9d7884b2def6162e83"
+        }
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Offline.RepairMetricIdentity",
+      "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean",
+      "source_git_blob": "77e2516134c64d0caa5f6d6f1cc7d3d30081c84d",
+      "source_sha256": "c36f83b3b07afa2ac3a676206494d1c68cc3470e164b923c39d83ca6e0b71a5b",
+      "donor_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.b09.json",
+      "donor_receipt_sha256": "d3327538d2d3c9acdc1ea2fa148f77055f07efe290de5580b280fd4aa05ac805",
+      "donor_compiler_log": "CriticalEmbedding/NewBatch09/Logs/native-first/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+      "donor_log_sha256": "5e787fd2d54336648f44ba3fca54a7c0ca621634ab750c43feb02ceee82d90ae",
+      "donor_command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.ilean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean"
+      ],
+      "donor_exit": 0,
+      "outputs": [
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.olean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.olean",
+          "sha256": "552cd4ca980c6864a24f9f5a6a01b2fe11a55b0ab1d9ce86107238b223176c8a"
+        },
+        {
+          "original": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.ilean",
+          "private": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.ilean",
+          "sha256": "9db8cf78ea589f1d2a24e207d54cd201e3b05c39a5fdef36ab5180e30dacfe34"
+        }
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "module": "CriticalEmbedding.Installation.Bridges",
+      "reason": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean file timestamp outside actual compile"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+      "reason": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.olean file timestamp outside actual compile"
+    }
+  ],
+  "absent": [
+    "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+    "GlobalEmbedding.Paper.FixedChartNormalRange",
+    "CriticalEmbedding.Installation.NormalStrain",
+    "CriticalEmbedding.Installation.DonorJets",
+    "CriticalEmbedding.Installation.DonorGramJets",
+    "Initialization.Geometry.CoframeFreezing",
+    "Initialization.Geometry.CenteredRescaling",
+    "CriticalEmbedding.Installation.NativePhaseJets",
+    "CriticalEmbedding.Installation.NativeCircleStage",
+    "CriticalEmbedding.Installation.NativeCircleRowJets",
+    "CriticalEmbedding.Installation.NativeCircleJets",
+    "CriticalEmbedding.Installation.NativeCircleTensor",
+    "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+    "GlobalEmbedding.Paper.FrameCrossProjectionNorm",
+    "GlobalEmbedding.Paper.FrameProjectionGap",
+    "NormalPolar.ConstructionProjectorAlgebra",
+    "NormalPolar.InverseSqrtSeries",
+    "NormalPolar.ConstructionInverseSqrtAlgebra",
+    "NormalPolar.ConstructionPolarAlgebra",
+    "NormalPolar.ConstructionNormalEquiv",
+    "Probes.ActualFixedMetricNormalProjection",
+    "GlobalEmbedding.Paper.CoerciveInverseBounds",
+    "Smoothing.WeightedCoerciveInverse",
+    "Smoothing.WeightedActualGram",
+    "Smoothing.WeightedActualOperations",
+    "Probes.ActualNormalCompression",
+    "Probes.ActualNormalCompressionResponse",
+    "NormalPolar.ConstructionCompression",
+    "NormalPolar.ConstructionPositiveBranch",
+    "NormalPolar.CompressionQuantitative",
+    "NormalPolar.InverseSqrtQuantitative",
+    "NormalPolar.ExplicitGapOperator",
+    "CriticalEmbedding.Installation.PolarGap",
+    "CriticalEmbedding.Installation.NativeCircleAcceleration",
+    "CriticalEmbedding.Installation.NativeCircleLeakage",
+    "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+    "CriticalEmbedding.Installation.NativeCircleShapeStep",
+    "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+    "CriticalEmbedding.Installation.NativeAccelerationJets"
+  ]
+}

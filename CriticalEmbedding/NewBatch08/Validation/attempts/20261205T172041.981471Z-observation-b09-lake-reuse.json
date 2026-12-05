@@ -1,0 +1,56 @@
+{
+  "originating_pin_match_receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T171303.184291Z-observation-b09-reuse.json",
+  "pin_receipt_sha256": "9cfb0c3152223030c7ccc979b1e1604062e5664ac2bc5b356c365dd9462a1ded",
+  "lake_receipt": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Logs/explicit-lake-first.json",
+  "lake_receipt_sha256": "0f5350bb2754a8686e2065e81ce6561caf794faa5ba7d20d892860577207de48",
+  "lake_actual_exit": 0,
+  "lake_log_sha256": "3c588e6557e4f49e5903461b1dc8da7fbfb8d756ebfddddf97e89503c35a682d",
+  "verified": [
+    {
+      "module": "CriticalEmbedding.Installation.Bridges",
+      "source_git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "source_sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "direct_prior_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.b09.json",
+      "direct_prior_receipt_sha256": "5463397730a50dd97de366189597a24bf44ff6bb5a46d9d43e0504d6bba4b3c4",
+      "actual_lake_trace": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.trace",
+      "trace_sha256": "95cfb4d170500e4ea1ce56e1f23cdb046416ebb92474691a45d0f2a2e111ecec",
+      "artifacts": [
+        {
+          "donor": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean",
+          "private": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean",
+          "sha256": "ae7c3bba9f9d562ce31696e8627ba2058eb855c181dd82428ed0c290fd06c9d0",
+          "lake_hash": "b71a9981a192f4de.ilean"
+        },
+        {
+          "donor": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean",
+          "private": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean",
+          "sha256": "dcf2eb8995d52980377d22d1e43f78f3a69d5d5f38208dd6adc44f270d13d435",
+          "lake_hash": "31550e892e6bf9d5.olean"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+      "source_git_blob": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e",
+      "source_sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb",
+      "direct_prior_receipt": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.b09.json",
+      "direct_prior_receipt_sha256": "16cdd4b62e08977e28a0371d515317f3975e3127351273464c5922c33bfe7710",
+      "actual_lake_trace": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.trace",
+      "trace_sha256": "75e2b1f9beb1f55dbbee43c846ac036393d8176068b332ca398211fdb729ecca",
+      "artifacts": [
+        {
+          "donor": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.ilean",
+          "private": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.ilean",
+          "sha256": "730e1da1f4ff199d0f42f457fad9cf47721b6e925ccea32c0aa8f199bddfd3bc",
+          "lake_hash": "6574924a89df2a43.ilean"
+        },
+        {
+          "donor": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.olean",
+          "private": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.olean",
+          "sha256": "30905e15818eb1e94b23f8f7ef1d897be72c96bd437c647a6382f60bf99b237a",
+          "lake_hash": "f3c6c370aba7eb17.olean"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "scope": "continuation",
+  "verification_scope": "Source inventory only; use actual strict compiler and axiom receipts for proof status.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch08.SampledPacketPrices",
+      "path": "CriticalEmbedding/NewBatch08/SampledPacketPrices.lean",
+      "sha256": "c2b694e6a8d865fa60962223b1480b626394c2a5380001624f335e30d1430335",
+      "git_blob": "8c2724ab233c2e87e86af872c5506f783577c6d1",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.SchwartzPacketJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean",
+            "git_blob": "1847e9616f63450db5e92b2bd33b15f81ccca5da"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "schwartzPacketPrice_smul"
+        },
+        {
+          "kind": "theorem",
+          "name": "centeredPosition_smul"
+        },
+        {
+          "kind": "def",
+          "name": "sampledPacketCoefficient"
+        },
+        {
+          "kind": "theorem",
+          "name": "sampledPacketCoefficient_sq"
+        },
+        {
+          "kind": "theorem",
+          "name": "sampledPacketCoefficient_eq_of_root"
+        },
+        {
+          "kind": "theorem",
+          "name": "schwartzPacketPrice_sampled"
+        },
+        {
+          "kind": "theorem",
+          "name": "sampled_metric_self_eq"
+        }
+      ],
+      "axiom_queries": [
+        "schwartzPacketPrice_smul",
+        "centeredPosition_smul",
+        "sampledPacketCoefficient",
+        "sampledPacketCoefficient_sq",
+        "sampledPacketCoefficient_eq_of_root",
+        "schwartzPacketPrice_sampled",
+        "sampled_metric_self_eq"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.SampledDiagonalJets",
+      "path": "CriticalEmbedding/NewBatch08/SampledDiagonalJets.lean",
+      "sha256": "6a21e00341d5414dd7639d440d9faec909e21db649be38c33aebf2075c9854fc",
+      "git_blob": "eb92518c8d62fb26744d65c671e316786ac1c653",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.SampledPacketPrices",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/SampledPacketPrices.lean",
+            "git_blob": "8c2724ab233c2e87e86af872c5506f783577c6d1"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+            "git_blob": "3e85dcd8156a4a22fc6d3f263970bd0701024540"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.PacketShellSum",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/PacketShellSum.lean",
+            "git_blob": "048c38e889fad2624d53ace649ae9ccb0ad9f89c"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "sampled_metric_diagonal_jet_le_of_shell_counts"
+        }
+      ],
+      "axiom_queries": [
+        "sampled_metric_diagonal_jet_le_of_shell_counts"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.WeightedSampledDiagonalJets",
+      "path": "CriticalEmbedding/NewBatch08/WeightedSampledDiagonalJets.lean",
+      "sha256": "824d5ee08e531cbaf6a6224448fb7631b1cfa66256435247c809d46bae523e63",
+      "git_blob": "2c47a83212f06a2561c7edfb33b8cd49292ad5a3",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.SampledDiagonalJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/SampledDiagonalJets.lean",
+            "git_blob": "eb92518c8d62fb26744d65c671e316786ac1c653"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "packetWeight_shell_sum_le_of_bucket_weights"
+        },
+        {
+          "kind": "theorem",
+          "name": "sampled_metric_diagonal_jet_le_of_bucket_counts"
+        }
+      ],
+      "axiom_queries": [
+        "packetWeight_shell_sum_le_of_bucket_weights",
+        "sampled_metric_diagonal_jet_le_of_bucket_counts"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.ObservationMultiplierJets",
+      "path": "CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean",
+      "sha256": "af30ce4679a40d2253bdbbcc759052da5e22ff0f503dd2106fe70ac2564cb075",
+      "git_blob": "de7cde17369dcabc16c95f1f80745297748ed371",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.Installation.NativeAccelerationJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+            "git_blob": "ee71b7160c7c263dea1551c6d3897382b15b3701"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.SchwartzPacketJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean",
+            "git_blob": "1847e9616f63450db5e92b2bd33b15f81ccca5da"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "def",
+          "name": "observationPosition"
+        },
+        {
+          "kind": "theorem",
+          "name": "observationMultiplier_position_jet_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "observationMultiplier_velocity_jet_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "observationMultiplier_velocityWithin_jet_le"
+        }
+      ],
+      "axiom_queries": [
+        "observationPosition",
+        "observationMultiplier_position_jet_le",
+        "observationMultiplier_velocity_jet_le",
+        "observationMultiplier_velocityWithin_jet_le"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.ObservationCutoffTail",
+      "path": "CriticalEmbedding/NewBatch08/ObservationCutoffTail.lean",
+      "sha256": "29a881770d94613f3ea4347ff95777dd9cb57a6b5b24fa45182d36aa447517cb",
+      "git_blob": "24a6bddaedd4d60234a96f0db22c723ae42bff54",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ObservationMultiplierJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean",
+            "git_blob": "de7cde17369dcabc16c95f1f80745297748ed371"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "observationPosition_sub_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "observationCutoff_velocity_tail_le"
+        }
+      ],
+      "axiom_queries": [
+        "observationPosition_sub_one",
+        "observationCutoff_velocity_tail_le"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.ObservationMultiplierFamily",
+      "path": "CriticalEmbedding/NewBatch08/ObservationMultiplierFamily.lean",
+      "sha256": "430a454eaafb651fdab777fd8ba36171a871aaf57a6c38c7c0cb57027dcc17ca",
+      "git_blob": "390014eb563be72f154c712b5fe113b6a2c56ea6",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ObservationMultiplierJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean",
+            "git_blob": "de7cde17369dcabc16c95f1f80745297748ed371"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.NativePacketFamily",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/NativePacketFamily.lean",
+            "git_blob": "007709ca42aaf068a01bbf6c7520cdaa4be8f64a"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.PacketShellPairSum",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/PacketShellPairSum.lean",
+            "git_blob": "a7737b0313202ff9ced6cab77e0cfbf282d46441"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "observation_metric_sums_jet_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "observation_metric_sums_jet_le_of_shell_counts"
+        }
+      ],
+      "axiom_queries": [
+        "observation_metric_sums_jet_le",
+        "observation_metric_sums_jet_le_of_shell_counts"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.FiniteGuardedIntensityBounds",
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedIntensityBounds.lean",
+      "sha256": "130710dbdc09a95ee9c784e946cce05fa5fdf3b6e46b08e6025d9cb049f2aac4",
+      "git_blob": "514e7e82a9f31574623fd4d2b2851ab665b6dc88",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteGuardedSqrt",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean",
+            "git_blob": "108f997c5552566cd3d7ff4961b1db9928fedf11"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "finite_guarded_intensity_mem_Icc"
+        }
+      ],
+      "axiom_queries": [
+        "finite_guarded_intensity_mem_Icc"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.FiniteGuardedSampledDiagonal",
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSampledDiagonal.lean",
+      "sha256": "4cb62167f1c1778ea2803df3325dcbf23c2c47552ea48ed6b355a1942930270f",
+      "git_blob": "b61a534a7dc539fd5fd1cab0b1f4935d3dd57038",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteGuardedIntensityBounds",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteGuardedIntensityBounds.lean",
+            "git_blob": "514e7e82a9f31574623fd4d2b2851ab665b6dc88"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.WeightedSampledDiagonalJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/WeightedSampledDiagonalJets.lean",
+            "git_blob": "2c47a83212f06a2561c7edfb33b8cd49292ad5a3"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "finite_guarded_sampled_metric_diagonal_jet_le_of_bucket_counts"
+        }
+      ],
+      "axiom_queries": [
+        "finite_guarded_sampled_metric_diagonal_jet_le_of_bucket_counts"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.MultiplierChecks",
+      "path": "CriticalEmbedding/NewBatch08/MultiplierChecks.lean",
+      "sha256": "d9facca5453900c75d900954fc227e545f09661a96e6fa74b4c459f804c9a868",
+      "git_blob": "033b9263fff3368d64960dde40b8e0efc427c3a9",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.SchwartzPacketJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean",
+            "git_blob": "1847e9616f63450db5e92b2bd33b15f81ccca5da"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.SampledPacketPrices",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/SampledPacketPrices.lean",
+            "git_blob": "8c2724ab233c2e87e86af872c5506f783577c6d1"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.SampledDiagonalJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/SampledDiagonalJets.lean",
+            "git_blob": "eb92518c8d62fb26744d65c671e316786ac1c653"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.ObservationMultiplierJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean",
+            "git_blob": "de7cde17369dcabc16c95f1f80745297748ed371"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.GuardedSqrt",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/GuardedSqrt.lean",
+            "git_blob": "35b4d6c570ed89861b71600b825c9805f4e080f1"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/BumpFunction/InnerProduct.lean",
+            "git_blob": "6506fdd39a9983eb1fbfdcd55663ce28eb0aa254"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Add",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Add.lean",
+            "git_blob": "b1150cfcf54801bb39462fba066219824afd062f"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Mul",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Mul.lean",
+            "git_blob": "40faa742a337d66ca4d56a9083b411290333584c"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Pow",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Pow.lean",
+            "git_blob": "6873a8cf18c17369e5834a2e5084eb017a21c292"
+          }
+        },
+        {
+          "module": "Mathlib.Tactic.NormNum",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Tactic/NormNum.lean",
+            "git_blob": "7a839bb5977144ed76659766bc6df8ca25d27ba6"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "schwartzPacketPrice_smul",
+        "centeredPosition_smul",
+        "sampledPacketCoefficient",
+        "sampledPacketCoefficient_sq",
+        "sampledPacketCoefficient_eq_of_root",
+        "schwartzPacketPrice_sampled",
+        "sampled_metric_self_eq",
+        "observationPosition",
+        "observationMultiplier_position_jet_le",
+        "observationMultiplier_velocity_jet_le",
+        "observationMultiplier_velocityWithin_jet_le",
+        "sampled_metric_diagonal_jet_le_of_shell_counts"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.MultiplierFamilyChecks",
+      "path": "CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean",
+      "sha256": "8cfa09b2f1dbcebb06ea2ce59ec5b513b3239faf536c74f922b1feb1c63601b3",
+      "git_blob": "b42a4eea5d76b2779454e040d00b1702c944cfb3",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ObservationMultiplierFamily",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ObservationMultiplierFamily.lean",
+            "git_blob": "390014eb563be72f154c712b5fe113b6a2c56ea6"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.ObservationCutoffTail",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ObservationCutoffTail.lean",
+            "git_blob": "24a6bddaedd4d60234a96f0db22c723ae42bff54"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.WeightedSampledDiagonalJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/WeightedSampledDiagonalJets.lean",
+            "git_blob": "2c47a83212f06a2561c7edfb33b8cd49292ad5a3"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteGuardedSampledDiagonal",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteGuardedSampledDiagonal.lean",
+            "git_blob": "b61a534a7dc539fd5fd1cab0b1f4935d3dd57038"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "observation_metric_sums_jet_le",
+        "observation_metric_sums_jet_le_of_shell_counts",
+        "observationPosition_sub_one",
+        "observationCutoff_velocity_tail_le",
+        "packetWeight_shell_sum_le_of_bucket_weights",
+        "sampled_metric_diagonal_jet_le_of_bucket_counts",
+        "finite_guarded_intensity_mem_Icc",
+        "finite_guarded_sampled_metric_diagonal_jet_le_of_bucket_counts"
+      ],
+      "findings": []
+    }
+  ],
+  "forbidden_source_tokens": []
+}

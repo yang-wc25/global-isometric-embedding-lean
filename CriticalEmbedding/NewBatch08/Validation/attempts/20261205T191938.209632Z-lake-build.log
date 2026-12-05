@@ -1,0 +1,1278 @@
+COMMAND: lake build CriticalEmbedding.NewBatch08.MultiplierChecks CriticalEmbedding.NewBatch08.MultiplierFamilyChecks CriticalEmbedding.NewBatch08.GuardedSqrtChecks CriticalEmbedding.NewBatch08.Checks CriticalEmbedding
+CWD: /workspace/scratch/e5761c82051c/repo
+
+⚠ [1365/1511] Replayed CriticalEmbedding.NewBatch08.PacketWeights
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2560/2726] Replayed CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Data.Nat.Choose.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:118:0: 'CriticalEmbedding.Correction.Phase1.weighted_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:119:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeVelocityOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:120:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:121:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2561/2726] Replayed CriticalEmbedding.NewBatch08.PacketPairJets
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:103:0: 'CriticalEmbedding.NewBatch08.separated_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:104:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:105:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2562/2726] Replayed CriticalEmbedding.Correction.Phase1.AffineMaterialJets
+warning: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:134:0: 'CriticalEmbedding.Correction.Phase1.affine_material_source_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:135:0: 'CriticalEmbedding.Correction.Phase1.centered_material_jet_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:136:0: 'CriticalEmbedding.Correction.Phase1.centered_material_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:137:0: 'CriticalEmbedding.Correction.Phase1.norm_centered_material_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:138:0: 'CriticalEmbedding.Correction.Phase1.physical_increment_jet_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:139:0: 'CriticalEmbedding.Correction.Phase1.physical_increment_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:140:0: 'CriticalEmbedding.Correction.Phase1.weighted_physical_increment_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3135/3140] Replayed CriticalEmbedding.NewBatch08.SchwartzPacketJets
+warning: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:147:0: 'CriticalEmbedding.NewBatch08.centeredPosition_velocity_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:148:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_metric_pair_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:149:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_metric_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:150:0: 'CriticalEmbedding.NewBatch08.centeredProfile_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:151:0: 'CriticalEmbedding.NewBatch08.centeredProfile_weighted_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:152:0: 'CriticalEmbedding.NewBatch08.centeredProfile_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:153:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_inner_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3137/3140] Replayed CriticalEmbedding.NewBatch08.PacketShellSum
+warning: CriticalEmbedding/NewBatch08/PacketShellSum.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/PacketShellSum.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3138/3140] Built CriticalEmbedding.NewBatch08.SampledPacketPrices (2.7s)
+info: CriticalEmbedding/NewBatch08/SampledPacketPrices.lean:84:0: 'CriticalEmbedding.NewBatch08.schwartzPacketPrice_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/SampledPacketPrices.lean:85:0: 'CriticalEmbedding.NewBatch08.centeredPosition_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/SampledPacketPrices.lean:86:0: 'CriticalEmbedding.NewBatch08.sampledPacketCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/SampledPacketPrices.lean:87:0: 'CriticalEmbedding.NewBatch08.sampledPacketCoefficient_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/SampledPacketPrices.lean:88:0: 'CriticalEmbedding.NewBatch08.sampledPacketCoefficient_eq_of_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/SampledPacketPrices.lean:89:0: 'CriticalEmbedding.NewBatch08.schwartzPacketPrice_sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/SampledPacketPrices.lean:90:0: 'CriticalEmbedding.NewBatch08.sampled_metric_self_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3139/3155] Built CriticalEmbedding.NewBatch08.SampledDiagonalJets (2.8s)
+info: CriticalEmbedding/NewBatch08/SampledDiagonalJets.lean:100:0: 'CriticalEmbedding.NewBatch08.sampled_metric_diagonal_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3141/3155] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3150/3155] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3153/3155] Built CriticalEmbedding.Reference.PrimitiveMetricIdentity (6.3s)
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3154/3158] Built CriticalEmbedding.Installation.Bridges (2.7s)
+warning: CriticalEmbedding/Installation/Bridges.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3157/3158] Built GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation (3.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3158/3161] Built GlobalEmbedding.Paper.FrameGramInvertible (2.8s)
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3159/3161] Built GlobalEmbedding.Paper.SmoothFrameGramCoefficients (2.6s)
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3160/3167] Built GlobalEmbedding.Paper.FreeGramRightInverse (3.1s)
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:69:0: 'GlobalEmbedding.Paper.freeGramInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:70:0: 'GlobalEmbedding.Paper.freeGramRightInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:71:0: 'GlobalEmbedding.Paper.freeGramRightInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:72:0: 'GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3161/3167] Built GlobalEmbedding.Paper.SymmetricSquare (1.3s)
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3162/3167] Built GlobalEmbedding.Paper.SymmetricBilinearRelations (1.7s)
+✔ [3163/3169] Built GlobalEmbedding.Paper.SymmetricBilinearDescend (1.5s)
+✔ [3164/3170] Built GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation (1.3s)
+⚠ [3165/3170] Built GlobalEmbedding.Paper.NormalSpace (2.3s)
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3166/3170] Built GlobalEmbedding.Paper.SymmetricBilinearDescendUnique (1.3s)
+⚠ [3167/3170] Built GlobalEmbedding.Paper.GeneralChartContDiff (1.8s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3168/3171] Built GlobalEmbedding.Paper.CenteredNormalHessian (2.7s)
+warning: src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3169/3171] Built GlobalEmbedding.Paper.SecondFormSymmetricQuotient (1.6s)
+⚠ [3170/3175] Built GlobalEmbedding.Paper.GeneralMaximalChartRangeNeighborhood (2.1s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3171/3176] Built GlobalEmbedding.Paper.NormalProjectionTangent (2.2s)
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionTangent.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3172/3176] Built GlobalEmbedding.Paper.ProjectedHessianChain (2.3s)
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3173/3177] Built GlobalEmbedding.Paper.NormalProjectionGeneralChartDerivative (2.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3174/3177] Built GlobalEmbedding.Paper.GeneralChartTangentTransport (2.0s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3175/3177] Built GlobalEmbedding.Paper.NormalProjectedGeneralMaximalChart (2.6s)
+⚠ [3176/3178] Built GlobalEmbedding.Paper.TangentSectionExtensionGeneral (1.9s)
+warning: src/Foundations/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3177/3182] Built GlobalEmbedding.Paper.GeneralTangentCoordinates (1.7s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentCoordinates.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3178/3183] Built GlobalEmbedding.Paper.GeneralChartRangeNeighborhood (1.9s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3179/3183] Built GlobalEmbedding.Paper.GeneralTangentTrivialization (2.1s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3180/3184] Built GlobalEmbedding.Paper.GeneralChartPushforward (2.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3181/3184] Built GlobalEmbedding.Paper.GeneralTangentCenteredValue (1.8s)
+⚠ [3182/3184] Built GlobalEmbedding.Paper.GeneralPushedFieldCoordinates (2.5s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3183/3203] Built GlobalEmbedding.Paper.ProjectedPushforwardDerivative (1.8s)
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3192/3203] Built GlobalEmbedding.Paper.FixedChartNormalRange (2.6s)
+⚠ [3193/3204] Built GlobalEmbedding.Paper.NormalProjectedCovariantHessianGeneral (3.2s)
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3194/3205] Built GlobalEmbedding.Paper.SecondFormChartInvarianceGeneral (2.0s)
+✔ [3196/3205] Built GlobalEmbedding.Paper.CenteredNormalHessianSymmetry (2.2s)
+✔ [3198/3205] Built GlobalEmbedding.Paper.TrueSecondForm (1.9s)
+✔ [3199/3208] Built GlobalEmbedding.Paper.TrueSecondFormEvaluation (1.8s)
+✔ [3201/3209] Built GlobalEmbedding.Paper.TrueSecondFormConnection (2.8s)
+⚠ [3204/3211] Built GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry (4.7s)
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3206/3212] Built CriticalEmbedding.Installation.NormalStrain (6.5s)
+⚠ [3208/3212] Built CriticalEmbedding.Installation.DonorJets (4.5s)
+warning: CriticalEmbedding/Installation/DonorJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3211/3243] Built CriticalEmbedding.Installation.DonorGramJets (6.2s)
+warning: CriticalEmbedding/Installation/DonorGramJets.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3762/3771] Built CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation (3.6s)
+warning: CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean:97:0: 'CriticalEmbedding.Convergence.Smoothing.bilinear_jet_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean:98:0: 'CriticalEmbedding.Convergence.Smoothing.bilinear_coefficient_jet_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean:99:0: 'CriticalEmbedding.Convergence.Smoothing.bilinear_jet_norm_le_of_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean:100:0: 'CriticalEmbedding.Convergence.Smoothing.weighted_bilinear_jet_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3763/3773] Built Initialization.Geometry.CoframeFreezing (2.7s)
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Topology.MetricSpace.ProperSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3764/3773] Built Initialization.Geometry.CenteredRescaling (2.9s)
+⚠ [3765/3773] Built GlobalEmbedding.Paper.FrameCrossProjectionNorm (2.9s)
+warning: src/Foundations/GlobalEmbedding/Paper/FrameCrossProjectionNorm.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameCrossProjectionNorm.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3766/3773] Built CriticalEmbedding.Installation.NativePhaseJets (2.9s)
+warning: CriticalEmbedding/Installation/NativePhaseJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/NativePhaseJets.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/NativePhaseJets.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/NativePhaseJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/NativePhaseJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:206:0: 'CriticalEmbedding.Installation.nativePhase_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:207:0: 'CriticalEmbedding.Installation.fderiv_nativePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:208:0: 'CriticalEmbedding.Installation.iteratedFDeriv_nativePhase_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:209:0: 'CriticalEmbedding.Installation.exists_periodic_profile_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:210:0: 'CriticalEmbedding.Installation.exists_nativePhase_positive_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:211:0: 'CriticalEmbedding.Installation.exists_native_periodic_profile_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:212:0: 'CriticalEmbedding.Installation.exists_native_finiteFourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:214:0: 'CriticalEmbedding.Installation.exists_native_sin_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:215:0: 'CriticalEmbedding.Installation.exists_maximalChart_native_fourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3767/3773] Built GlobalEmbedding.Paper.FrameProjectionGap (3.0s)
+warning: src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3768/3773] Built CriticalEmbedding.Installation.NativeCircleStage (6.5s)
+✔ [3769/3773] Built CriticalEmbedding.Installation.NativeCircleRowJets (3.7s)
+✔ [3770/3773] Built CriticalEmbedding.Installation.NativeCircleJets (5.2s)
+✔ [3771/3773] Built CriticalEmbedding.Installation.NativeCircleTensor (8.2s)
+✔ [3772/3774] Built CriticalEmbedding.Installation.NativePhysicalCircleJets (4.3s)
+⚠ [3773/3829] Built NormalPolar.ConstructionProjectorAlgebra (2.3s)
+warning: src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3823/3829] Built NormalPolar.InverseSqrtSeries (3.4s)
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.Analytic.Binomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.Normed.Group.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean:89:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.norm_sub_sq_lt_one`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3824/3829] Built GlobalEmbedding.Paper.NormalProjectionGramFormula (3.7s)
+⚠ [3825/3829] Built NormalPolar.ConstructionInverseSqrtAlgebra (3.2s)
+warning: src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean: imports `Mathlib.Analysis.Normed.Ring.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3826/3829] Built Probes.ActualFixedMetricNormalProjection (6.2s)
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:36: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, zero_apply, map_zero, zero_add, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:63: This simp argument is unused:
+  map_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, zero_add, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:73: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, map_zero, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:50:4: This simp argument is unused:
+  ContinuousLinearMap.zero_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, map_zero, zero_add, add_zero,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:129:0: 'GlobalEmbedding.Offline.fderiv_actualNormalProjection_fixed_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:130:0: 'GlobalEmbedding.Offline.norm_fderiv_actualNormalProjection_fixed_metric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:131:0: 'GlobalEmbedding.Offline.norm_actualNormalProjection_sub_fixed_metric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3827/3829] Built NormalPolar.ConstructionPolarAlgebra (2.7s)
+warning: src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:18:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualInvSqrt_projection_commute_left`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:23:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualInvSqrt_projection_commute_right`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:82:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualAmbientPolar_mul_new`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3828/3833] Built NormalPolar.ConstructionNormalEquiv (3.8s)
+⚠ [3829/3833] Built GlobalEmbedding.Paper.InverseDerivativeBounds (4.6s)
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3830/3833] Built GlobalEmbedding.Paper.CoerciveInverseBounds (2.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3831/3833] Built Smoothing.WeightedActualInverse (2.1s)
+warning: src/Analysis/Smoothing/WeightedActualInverse.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:118:0: 'GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:119:0: 'GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3832/3848] Built Smoothing.WeightedCoerciveInverse (2.1s)
+warning: src/Analysis/Smoothing/WeightedCoerciveInverse.lean: imports `Mathlib.Analysis.Normed.Operator.Banach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedCoerciveInverse.lean:46:0: 'GlobalEmbedding.Continuation.actual_coercive_inverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3833/3848] Replayed GlobalEmbedding.Paper.FiniteCjNorm
+warning: src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean: imports `Mathlib.Order.ConditionallyCompleteLattice.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3835/3848] Replayed GlobalEmbedding.Paper.IncrementsWeightedFirstOrder
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:231:0: 'GlobalEmbedding.Paper.increments_first_order_scaled_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:232:0: 'GlobalEmbedding.Paper.increments_first_order_weighted_finiteCj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:234:0: 'GlobalEmbedding.Paper.scaled_finiteCj_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:236:0: 'GlobalEmbedding.Paper.scaled_clm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:237:0: 'GlobalEmbedding.Paper.scaled_finiteCj_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3837/3848] Built Smoothing.WeightedActualGram (3.7s)
+info: src/Analysis/Smoothing/WeightedActualGram.lean:146:0: 'GlobalEmbedding.Continuation.actual_gram_inverse_slow_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualGram.lean:147:0: 'GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3838/3855] Built Smoothing.WeightedActualOperations (2.2s)
+info: src/Analysis/Smoothing/WeightedActualOperations.lean:50:0: 'GlobalEmbedding.Continuation.slow_bilinear_jet_bound_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3839/3860] Built Probes.ActualNormalCompression (3.8s)
+info: src/Probes/Probes/ActualNormalCompression.lean:178:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_sub_id_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:179:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_coercive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:180:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:182:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_inverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:184:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_inverse_sub_id_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3840/3860] Built GlobalEmbedding.Paper.SymmetricSquareLinearMap (1.4s)
+⚠ [3841/3862] Built Probes.ActualNormalCompressionResponse (4.6s)
+warning: src/Probes/Probes/ActualNormalCompressionResponse.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:163:0: 'GlobalEmbedding.Offline.fderiv_native_inverse_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:164:0: 'GlobalEmbedding.Offline.norm_fderiv_normalProjectionCompression_inverse_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:165:0: 'GlobalEmbedding.Offline.norm_fderiv_actualNormalCompression_inverse_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:166:0: 'GlobalEmbedding.Offline.norm_fderiv_actualNormalCompression_inverse_from_frame_gap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3842/3862] Built GlobalEmbedding.Paper.GoodCovector (1.8s)
+✔ [3843/3862] Built NormalPolar.ConstructionCompression (3.3s)
+⚠ [3844/3862] Replayed CriticalEmbedding.NewBatch08.GuardedSqrt
+warning: CriticalEmbedding/NewBatch08/GuardedSqrt.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/GuardedSqrt.lean: imports `Mathlib.Geometry.Manifold.Algebra.Structures` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/GuardedSqrt.lean: imports `Mathlib.Topology.Algebra.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/GuardedSqrt.lean:140:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_recoverOn_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrt.lean:141:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiffOn_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrt.lean:142:0: 'CriticalEmbedding.NewBatch08.guardedIntensity_eqOn_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrt.lean:143:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_eqOn_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrt.lean:144:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_eventuallyEq_shoulder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrt.lean:145:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_recoverOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrt.lean:146:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3845/3862] Built GlobalEmbedding.Paper.PhaseRegular (1.9s)
+⚠ [3846/3863] Built NormalPolar.ConstructionPositiveBranch (3.3s)
+warning: src/Probes/NormalPolar/ConstructionPositiveBranch.lean: imports `Mathlib.Analysis.InnerProductSpace.Positive` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3847/3865] Built GlobalEmbedding.Offline.ImmersionRescaling (3.4s)
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Geometry.Manifold.Algebra.SMul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:276:0: 'GlobalEmbedding.Offline.contMDiff_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:277:0: 'GlobalEmbedding.Offline.ambientDerivative_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:278:0: 'GlobalEmbedding.Offline.mfderiv_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:279:0: 'GlobalEmbedding.Offline.inducedMetric_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:280:0: 'GlobalEmbedding.Offline.normalSpace_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:281:0: 'GlobalEmbedding.Offline.trueSecondForm_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:282:0: 'GlobalEmbedding.Offline.goodCovector_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:283:0: 'GlobalEmbedding.Offline.phaseRegular_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:284:0: 'GlobalEmbedding.Offline.immersion_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:285:0: 'GlobalEmbedding.Offline.norm_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:286:0: 'GlobalEmbedding.Offline.phaseRegular_immersion_const_rescale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:287:0: 'GlobalEmbedding.Offline.inducedMetric_inverse_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:288:0: 'GlobalEmbedding.Offline.norm_inverse_rescale_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3848/3866] Built NormalPolar.CompressionQuantitative (3.9s)
+ℹ [3849/3866] Replayed CriticalEmbedding.NewBatch08.NativePacketFamily
+info: CriticalEmbedding/NewBatch08/NativePacketFamily.lean:72:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetric_sums_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3850/3866] Built GlobalEmbedding.Offline.RepairMetricIdentity (3.7s)
+warning: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:246:0: 'GlobalEmbedding.Offline.ambientDerivative_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:247:0: 'GlobalEmbedding.Offline.ambientDerivative_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:248:0: 'GlobalEmbedding.Offline.inducedMetric_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:249:0: 'GlobalEmbedding.Offline.metricCrossTerm_sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:250:0: 'GlobalEmbedding.Offline.inducedMetric_actual_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:251:0: 'GlobalEmbedding.Offline.repair_defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:252:0: 'GlobalEmbedding.Offline.repair_normalized_defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:253:0: 'GlobalEmbedding.Offline.repair_initial_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:254:0: 'GlobalEmbedding.Offline.repair_initial_normalized_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3851/3866] Replayed CriticalEmbedding.NewBatch08.PacketShellPairSum
+warning: CriticalEmbedding/NewBatch08/PacketShellPairSum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3852/3867] Built NormalPolar.InverseSqrtQuantitative (3.5s)
+⚠ [3853/3867] Built CriticalEmbedding.Convergence.Smoothing.PhysicalTransport (3.4s)
+warning: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean: imports `Mathlib.Data.Nat.Choose.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:240:0: 'CriticalEmbedding.Convergence.Smoothing.nativePosition_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:241:0: 'CriticalEmbedding.Convergence.Smoothing.normalized_covariant_pullback_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:242:0: 'CriticalEmbedding.Convergence.Smoothing.fderiv_chart_repr_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:243:0: 'CriticalEmbedding.Convergence.Smoothing.native_originalResidual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:244:0: 'CriticalEmbedding.Convergence.Smoothing.directional_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:245:0: 'CriticalEmbedding.Convergence.Smoothing.gramPair_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:246:0: 'CriticalEmbedding.Convergence.Smoothing.crossGram_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:247:0: 'CriticalEmbedding.Convergence.Smoothing.weighted_crossGram_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:248:0: 'CriticalEmbedding.Convergence.Smoothing.metricCrossTerm_chart_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3854/3867] Built NormalPolar.ExplicitGapOperator (3.0s)
+ℹ [3855/3867] Built CriticalEmbedding.NewBatch08.WeightedSampledDiagonalJets (2.6s)
+info: CriticalEmbedding/NewBatch08/WeightedSampledDiagonalJets.lean:140:0: 'CriticalEmbedding.NewBatch08.packetWeight_shell_sum_le_of_bucket_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/WeightedSampledDiagonalJets.lean:141:0: 'CriticalEmbedding.NewBatch08.sampled_metric_diagonal_jet_le_of_bucket_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3856/3867] Built CriticalEmbedding.Installation.PolarGap (4.1s)
+warning: CriticalEmbedding/Installation/PolarGap.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PolarGap.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PolarGap.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/PolarGap.lean:140:0: 'CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PolarGap.lean:141:0: 'CriticalEmbedding.Installation.PolarGap.normal_projection_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PolarGap.lean:142:0: 'CriticalEmbedding.Installation.PolarGap.forward_polar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/PolarGap.lean:143:0: 'CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3857/3868] Built CriticalEmbedding.Installation.NativeCircleAcceleration (5.3s)
+✔ [3858/3869] Built CriticalEmbedding.Installation.NativeCircleAccelerationCost (3.7s)
+✔ [3859/3869] Built CriticalEmbedding.Installation.NativeCircleLeakage (5.3s)
+⚠ [3860/3869] Replayed CriticalEmbedding.NewBatch08.FiniteCorrectionTail
+warning: CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean: imports `Mathlib.Algebra.Order.Field.Power` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:74:0: 'CriticalEmbedding.NewBatch08.finite_positive_degree_tail_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:75:0: 'CriticalEmbedding.NewBatch08.finite_correction_preserves_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:76:0: 'CriticalEmbedding.NewBatch08.finite_correction_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3861/3869] Built CriticalEmbedding.Installation.NativeCircleShapeStep (8.6s)
+ℹ [3862/3869] Replayed CriticalEmbedding.NewBatch08.FiniteCorrectionTailJets
+info: CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean:56:0: 'CriticalEmbedding.NewBatch08.finite_correction_tail_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3863/3869] Built CriticalEmbedding.Installation.NativePhysicalCircleShape (6.0s)
+✔ [3864/3877] Built CriticalEmbedding.Installation.NativeAccelerationJets (4.1s)
+ℹ [3865/3877] Built CriticalEmbedding.NewBatch08.ObservationMultiplierJets (2.7s)
+info: CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean:110:0: 'CriticalEmbedding.NewBatch08.observationPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean:111:0: 'CriticalEmbedding.NewBatch08.observationMultiplier_position_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean:112:0: 'CriticalEmbedding.NewBatch08.observationMultiplier_velocity_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean:113:0: 'CriticalEmbedding.NewBatch08.observationMultiplier_velocityWithin_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3866/3877] Replayed GlobalEmbedding.Paper.IncrementsOscillatoryFirstJet
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3867/3878] Built CriticalEmbedding.NewBatch08.ObservationCutoffTail (3.3s)
+info: CriticalEmbedding/NewBatch08/ObservationCutoffTail.lean:89:0: 'CriticalEmbedding.NewBatch08.observationPosition_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/ObservationCutoffTail.lean:90:0: 'CriticalEmbedding.NewBatch08.observationCutoff_velocity_tail_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3868/3878] Built CriticalEmbedding.NewBatch08.ObservationMultiplierFamily (2.0s)
+info: CriticalEmbedding/NewBatch08/ObservationMultiplierFamily.lean:131:0: 'CriticalEmbedding.NewBatch08.observation_metric_sums_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/ObservationMultiplierFamily.lean:132:0: 'CriticalEmbedding.NewBatch08.observation_metric_sums_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3869/3881] Built CriticalEmbedding.NewBatch08.MultiplierChecks (3.6s)
+warning: CriticalEmbedding/NewBatch08/MultiplierChecks.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.InnerProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/MultiplierChecks.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/MultiplierChecks.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/MultiplierChecks.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/MultiplierChecks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:126:0: @sampled_metric_self_eq : ∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup V] [inst_3 : InnerProductSpace ℝ V] {mass t «ω» : ℝ},
+  0 ≤ mass →
+    0 ≤ t →
+      0 ≤ «ω» →
+        ∀ (d : ℝ) (p : E) (f : 𝓢(E, V)) (u v : E),
+          nativeMetricPairOn univ (sampledPacketCoefficient mass t «ω» • centeredPosition d p f)
+              (sampledPacketCoefficient mass t «ω» • centeredPosition d p f) u v =
+            fun x => mass * t * «ω» * nativeMetricPairOn univ (centeredPosition d p f) (centeredPosition d p f) u v x
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:127:0: @observationMultiplier_velocity_jet_le : ∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {O : Set E},
+  IsOpen O →
+    ∀ {x : E},
+      x ∈ O →
+        ∀ {d ell A : ℝ},
+          0 < d →
+            d ≤ ell →
+              ∀ (p : E) (a : E → ℝ) (f : 𝓢(E, V)) (K k : ℕ),
+                ContDiffOn ℝ (↑(k + 1)) a O →
+                  (∀ i ≤ k + 1, ell ^ i * ‖iteratedFDeriv ℝ i a x‖ ≤ A) →
+                    ∀ j ≤ k,
+                      packetWeight d x p ^ K *
+                          (d ^ j * ‖iteratedFDeriv ℝ j (fderiv ℝ (observationPosition d p a f)) x‖) ≤
+                        2 ^ (k + 1) * A * schwartzPacketPrice K (k + 1) f
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:128:0: @sampled_metric_diagonal_jet_le_of_shell_counts : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] {d : ℝ},
+  0 < d →
+    ∀ (x u v : E) (p : ι → E) (S : Finset ι) (f : ι → 𝓢(E, V)) (t angularWeight : ι → ℝ) (shell : ι → ℕ) (n K k : ℕ),
+      n < K →
+        ∀ {mass M T W A B : ℝ},
+          0 ≤ mass →
+            0 ≤ M →
+              0 ≤ T →
+                0 ≤ W →
+                  0 ≤ A →
+                    0 ≤ B →
+                      (∀ i ∈ S, 0 ≤ t i ∧ t i ≤ T) →
+                        (∀ i ∈ S, 0 ≤ angularWeight i ∧ angularWeight i ≤ W) →
+                          (∀ i ∈ S, schwartzPacketPrice K (k + 1) (f i) ≤ A) →
+                            (∀ i ∈ S, schwartzPacketPrice 0 (k + 1) (f i) ≤ B) →
+                              (∀ i ∈ S, 2 ^ shell i ≤ packetWeight d x (p i)) →
+                                (∀ (j : ℕ), mass * ↑{i ∈ S | shell i = j}.card ≤ M * (2 ^ n) ^ j) →
+                                  d ^ k *
+                                      ‖iteratedFDeriv ℝ k
+                                          (fun y =>
+                                            ∑ i ∈ S,
+                                              nativeMetricPairOn univ
+                                                (sampledPacketCoefficient mass (t i) (angularWeight i) •
+                                                  centeredPosition d (p i) (f i))
+                                                (sampledPacketCoefficient mass (t i) (angularWeight i) •
+                                                  centeredPosition d (p i) (f i))
+                                                u v y)
+                                          x‖ ≤
+                                    2 * M * 2 ^ k * (T * W) * (A * B) * (‖u‖ * ‖v‖)
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:130:0: 'CriticalEmbedding.NewBatch08.schwartzPacketPrice_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:131:0: 'CriticalEmbedding.NewBatch08.centeredPosition_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:132:0: 'CriticalEmbedding.NewBatch08.sampledPacketCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:133:0: 'CriticalEmbedding.NewBatch08.sampledPacketCoefficient_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:134:0: 'CriticalEmbedding.NewBatch08.sampledPacketCoefficient_eq_of_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:135:0: 'CriticalEmbedding.NewBatch08.schwartzPacketPrice_sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:136:0: 'CriticalEmbedding.NewBatch08.sampled_metric_self_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:137:0: 'CriticalEmbedding.NewBatch08.observationPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:138:0: 'CriticalEmbedding.NewBatch08.observationMultiplier_position_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:139:0: 'CriticalEmbedding.NewBatch08.observationMultiplier_velocity_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:140:0: 'CriticalEmbedding.NewBatch08.observationMultiplier_velocityWithin_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierChecks.lean:141:0: 'CriticalEmbedding.NewBatch08.sampled_metric_diagonal_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3870/3881] Replayed GlobalEmbedding.Paper.IncrementsPrimaryWaveFirstJet
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsPrimaryWaveFirstJet.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsPrimaryWaveFirstJet.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3871/3881] Replayed CriticalEmbedding.NewBatch08.GuardedSqrtChart
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean:131:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiff_of_openBaseline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean:132:0: 'CriticalEmbedding.NewBatch08.guardedIntensity_and_sqrt_congr_of_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean:133:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiff_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean:134:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_tsupport_subset_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean:135:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean:136:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_tsupport_eq_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3873/3887] Replayed GlobalEmbedding.Paper.IncrementsPositiveReserveAmplitude
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:632:0: 'GlobalEmbedding.Paper.incrementsSqrtDifferenceFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:633:0: 'GlobalEmbedding.Paper.incrementsSqrtDifferenceFactor_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:634:0: 'GlobalEmbedding.Paper.incrementsSqrtDifferenceFactor_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:635:0: 'GlobalEmbedding.Paper.increments_sqrt_reserve_operation_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:636:0: 'GlobalEmbedding.Paper.increments_sqrt_difference_operation_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:637:0: 'GlobalEmbedding.Paper.increments_sqrt_reserve_scaled_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:638:0: 'GlobalEmbedding.Paper.increments_sqrt_difference_factor_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:639:0: 'GlobalEmbedding.Paper.increments_sqrt_difference_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:640:0: 'GlobalEmbedding.Paper.increments_fixed_linear_coefficient_scaled_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:641:0: 'GlobalEmbedding.Paper.increments_positive_reserve_amplitude_contDiffAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:642:0: 'GlobalEmbedding.Paper.increments_positive_reserve_amplitude_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:643:0: 'GlobalEmbedding.Paper.increments_sqrt_reserve_difference_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:644:0: 'GlobalEmbedding.Paper.increments_positive_reserve_amplitude_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:645:0: 'GlobalEmbedding.Paper.increments_positive_reserve_amplitude_difference_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean:646:0: 'GlobalEmbedding.Paper.increments_primary_free_amplitude_scaled_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3874/3887] Replayed CriticalEmbedding.NewBatch08.GuardedSqrtJets
+info: CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean:86:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_scaled_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3875/3887] Replayed CriticalEmbedding.NewBatch08.FiniteGuardedSqrt
+warning: CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean: imports `Mathlib.Geometry.Manifold.Algebra.Monoid` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:222:0: 'CriticalEmbedding.NewBatch08.finiteInnerCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:223:0: 'CriticalEmbedding.NewBatch08.finiteInnerCorrection_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:224:0: 'CriticalEmbedding.NewBatch08.finiteInnerCorrection_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:225:0: 'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_recoverOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:226:0: 'CriticalEmbedding.NewBatch08.finiteInnerCorrection_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:227:0: 'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:228:0: 'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3876/3887] Replayed CriticalEmbedding.NewBatch08.GuardedSqrtLocalJets
+info: CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.lean:53:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_scaled_jets_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3877/3887] Replayed CriticalEmbedding.NewBatch08.FiniteGuardedSqrtLocalJets
+info: CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.lean:78:0: 'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_scaled_jets_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3878/3887] Replayed CriticalEmbedding.NewBatch08.ComplexNeutralPair
+warning: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean: imports `Mathlib.Basic.Complex.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean:75:0: 'CriticalEmbedding.NewBatch08.realCarrier_pair_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean:76:0: 'CriticalEmbedding.NewBatch08.realCarrier_inner_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean:77:0: 'CriticalEmbedding.NewBatch08.realCarrier_inner_jet_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3879/3887] Built CriticalEmbedding.NewBatch08.FiniteGuardedIntensityBounds (2.4s)
+info: CriticalEmbedding/NewBatch08/FiniteGuardedIntensityBounds.lean:62:0: 'CriticalEmbedding.NewBatch08.finite_guarded_intensity_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3880/3887] Replayed CriticalEmbedding.NewBatch08.GuardedSqrtChecks
+warning: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:162:0: finite_guarded_sqrt_scaled_jets : ∀ (j : ℕ) (m Z A B : ℝ),
+  0 < m →
+    0 ≤ Z →
+      ∃ R,
+        0 ≤ R ∧
+          ∀ {D : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] (I : Finset ι)
+            (degree : ι → ℕ) (C : ι → ℝ),
+            (∀ a ∈ I, 1 ≤ degree a) →
+              ∀ (O S : Set D),
+                IsOpen O →
+                  S ⊆ O →
+                    ∀ (ζ Q e0 : D → ℝ) (r : ι → D → ℝ),
+                      ContDiffOn ℝ ∞ ζ O →
+                        ContDiffOn ℝ ∞ Q O →
+                          ContDiffOn ℝ ∞ e0 O →
+                            (∀ a ∈ I, ContDiffOn ℝ ∞ (r a) O) →
+                              (∀ x ∈ O, 0 ≤ ζ x) →
+                                (∀ x ∈ O, e0 x ≠ 0 → ζ x = 1) →
+                                  (∀ a ∈ I, ∀ x ∈ O, r a x ≠ 0 → ζ x = 1) →
+                                    ∀ (ell d : ℝ),
+                                      0 < ell →
+                                        0 ≤ d →
+                                          d / ell ≤ 1 →
+                                            d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                                              (∀ x ∈ S ∩ tsupport ζ, m ≤ Q x + e0 x) →
+                                                (∀ i ≤ j, ∀ x ∈ S, ell ^ i * ‖iteratedFDeriv ℝ i ζ x‖ ≤ Z) →
+                                                  (∀ i ≤ j, ∀ x ∈ S, ell ^ i * ‖iteratedFDeriv ℝ i Q x‖ ≤ A) →
+                                                    (∀ i ≤ j, ∀ x ∈ S, ell ^ i * ‖iteratedFDeriv ℝ i e0 x‖ ≤ B) →
+                                                      (∀ a ∈ I,
+                                                          ∀ i ≤ j,
+                                                            ∀ x ∈ S,
+                                                              ell ^ degree a *
+                                                                  (ell ^ i * ‖iteratedFDeriv ℝ i (r a) x‖) ≤
+                                                                C a) →
+                                                        ∀ k ≤ j,
+                                                          ∀ x ∈ S,
+                                                            ell ^ k *
+                                                                ‖iteratedFDeriv ℝ k
+                                                                    (fun y =>
+                                                                      √(guardedIntensity ζ Q
+                                                                          (finiteInnerCorrection I degree d e0 r) y))
+                                                                    x‖ ≤
+                                                              R
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:163:0: finite_guarded_sqrt_scaled_jets_of_localQ : ∀ (j : ℕ) (m Z A B : ℝ),
+  0 < m →
+    0 ≤ Z →
+      ∃ R,
+        0 ≤ R ∧
+          ∀ {D : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] (I : Finset ι)
+            (degree : ι → ℕ) (C : ι → ℝ),
+            (∀ a ∈ I, 1 ≤ degree a) →
+              ∀ (O U S : Set D),
+                IsOpen O →
+                  IsOpen U →
+                    S ⊆ O →
+                      ∀ (ζ Q e0 : D → ℝ) (r : ι → D → ℝ),
+                        O ∩ tsupport ζ ⊆ U →
+                          ContDiffOn ℝ ∞ ζ O →
+                            ContDiffOn ℝ ∞ Q (O ∩ U) →
+                              ContDiffOn ℝ ∞ e0 (O ∩ U) →
+                                (∀ a ∈ I, ContDiffOn ℝ ∞ (r a) (O ∩ U)) →
+                                  (∀ x ∈ O, 0 ≤ ζ x) →
+                                    (∀ x ∈ O, e0 x ≠ 0 → ζ x = 1) →
+                                      (∀ a ∈ I, ∀ x ∈ O, r a x ≠ 0 → ζ x = 1) →
+                                        ∀ (ell d : ℝ),
+                                          0 < ell →
+                                            0 ≤ d →
+                                              d / ell ≤ 1 →
+                                                d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                                                  (∀ x ∈ S ∩ tsupport ζ, m ≤ Q x + e0 x) →
+                                                    (∀ i ≤ j,
+                                                        ∀ x ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i ζ x‖ ≤ Z) →
+                                                      (∀ i ≤ j,
+                                                          ∀ x ∈ S ∩ tsupport ζ,
+                                                            ell ^ i * ‖iteratedFDeriv ℝ i Q x‖ ≤ A) →
+                                                        (∀ i ≤ j,
+                                                            ∀ x ∈ S ∩ tsupport ζ,
+                                                              ell ^ i * ‖iteratedFDeriv ℝ i e0 x‖ ≤ B) →
+                                                          (∀ a ∈ I,
+                                                              ∀ i ≤ j,
+                                                                ∀ x ∈ S ∩ tsupport ζ,
+                                                                  ell ^ degree a *
+                                                                      (ell ^ i * ‖iteratedFDeriv ℝ i (r a) x‖) ≤
+                                                                    C a) →
+                                                            ∀ k ≤ j,
+                                                              ∀ x ∈ S,
+                                                                ell ^ k *
+                                                                    ‖iteratedFDeriv ℝ k
+                                                                        (fun y =>
+                                                                          √(guardedIntensity ζ Q
+                                                                              (finiteInnerCorrection I degree d e0 r)
+                                                                              y))
+                                                                        x‖ ≤
+                                                                  R
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:164:0: @finite_guarded_sqrt_contMDiffOn : ∀ {ι : Type u_1} {E : Type u_2} {H : Type u_3} {M : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {J : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {k : ℕ∞ω} {S : Set M} (I : Finset ι) (degree : ι → ℕ)
+  (ζ Q e0 : M → ℝ) (r : ι → M → ℝ) (C : ι → ℝ) {d ell m : ℝ},
+  0 < ell →
+    0 ≤ d →
+      d / ell ≤ 1 →
+        0 < m →
+          (∀ a ∈ I, 1 ≤ degree a) →
+            ContMDiffOn J 𝓘(ℝ, ℝ) k ζ S →
+              ContMDiffOn J 𝓘(ℝ, ℝ) k e0 S →
+                (∀ a ∈ I, ContMDiffOn J 𝓘(ℝ, ℝ) k (r a) S) →
+                  (∀ x ∈ S, x ∈ tsupport ζ → ContMDiffWithinAt J 𝓘(ℝ, ℝ) k Q S x) →
+                    (∀ x ∈ S, 0 ≤ ζ x) →
+                      (∀ x ∈ S, e0 x ≠ 0 → ζ x = 1) →
+                        (∀ a ∈ I, ∀ x ∈ S, r a x ≠ 0 → ζ x = 1) →
+                          (∀ x ∈ S ∩ tsupport ζ, m ≤ Q x + e0 x) →
+                            (∀ a ∈ I, ∀ x ∈ S ∩ tsupport ζ, ell ^ degree a * |r a x| ≤ C a) →
+                              d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                                ContMDiffOn J 𝓘(ℝ, ℝ) k
+                                  (fun x => √(guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x)) S
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:165:0: @finite_guarded_sqrt_recoverOn : ∀ {X : Type u_1} {ι : Type u_2} [inst : TopologicalSpace X] (I : Finset ι)
+  (degree : ι → ℕ) (ζ Q e0 : X → ℝ) (r : ι → X → ℝ) (C : ι → ℝ) {S : Set X} {d ell m : ℝ},
+  0 < ell →
+    0 ≤ d →
+      d / ell ≤ 1 →
+        0 < m →
+          (∀ a ∈ I, 1 ≤ degree a) →
+            (∀ x ∈ S, e0 x ≠ 0 → ζ x = 1) →
+              (∀ a ∈ I, ∀ x ∈ S, r a x ≠ 0 → ζ x = 1) →
+                (∀ x ∈ S ∩ tsupport ζ, m ≤ Q x + e0 x) →
+                  (∀ a ∈ I, ∀ x ∈ S ∩ tsupport ζ, ell ^ degree a * |r a x| ≤ C a) →
+                    d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                      ∀ x ∈ S,
+                        0 ≤ √(guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x) ∧
+                          √(guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x) ^ 2 =
+                              guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x ∧
+                            (ζ x = 1 → m / 2 ≤ guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x)
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:166:0: guardedSqrt_scaled_jets_of_localQ : ∀ (j : ℕ) (c Z A B : ℝ),
+  0 < c →
+    0 ≤ Z →
+      ∃ C,
+        0 ≤ C ∧
+          ∀ {D : Type u_1} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] (O U S : Set D),
+            IsOpen O →
+              IsOpen U →
+                S ⊆ O →
+                  ∀ (ζ Q e : D → ℝ),
+                    O ∩ tsupport ζ ⊆ U →
+                      ContDiffOn ℝ ∞ ζ O →
+                        ContDiffOn ℝ ∞ Q (O ∩ U) →
+                          ContDiffOn ℝ ∞ e (O ∩ U) →
+                            (∀ y ∈ O, 0 ≤ ζ y) →
+                              (∀ y ∈ O, e y ≠ 0 → ζ y = 1) →
+                                ∀ (ell : ℝ),
+                                  0 < ell →
+                                    (∀ y ∈ S ∩ tsupport ζ, c ≤ Q y + e y) →
+                                      (∀ i ≤ j, ∀ y ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i ζ y‖ ≤ Z) →
+                                        (∀ i ≤ j, ∀ y ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i Q y‖ ≤ A) →
+                                          (∀ i ≤ j, ∀ y ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i e y‖ ≤ B) →
+                                            ∀ k ≤ j,
+                                              ∀ x ∈ S,
+                                                ell ^ k *
+                                                    ‖iteratedFDeriv ℝ k (fun y => √(guardedIntensity ζ Q e y)) x‖ ≤
+                                                  C
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:167:0: @guardedSqrt_contMDiff_of_openBaseline : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {k : ℕ∞ω} {ζ e : M → ℝ} (U : TopologicalSpace.Opens M) (QO : ↥U → ℝ),
+  tsupport ζ ⊆ ↑U →
+    (∀ (x : M), e x ≠ 0 → ζ x = 1) →
+      ContMDiff I 𝓘(ℝ, ℝ) k ζ →
+        ContMDiff I 𝓘(ℝ, ℝ) k e →
+          ContMDiff I 𝓘(ℝ, ℝ) k QO →
+            (∀ (x : M), 0 ≤ ζ x) →
+              (∀ (x : ↥U), ↑x ∉ tsupport e → 0 < QO x) →
+                (∀ (x : ↥U), ↑x ∈ tsupport e → 0 < ζ ↑x ^ 2 * QO x + e ↑x) →
+                  ContMDiff I 𝓘(ℝ, ℝ) k fun x => √(guardedIntensity ζ (Function.extend Subtype.val QO 0) e x)
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:169:0: 'CriticalEmbedding.NewBatch08.guardedIntensity_eqOn_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:170:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_eqOn_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:171:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_eventuallyEq_shoulder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:172:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_recoverOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:173:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:174:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiffOn_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:175:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_recoverOn_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:176:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_scaled_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:177:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_scaled_jets_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:178:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiff_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:179:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiff_of_openBaseline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:180:0: 'CriticalEmbedding.NewBatch08.guardedIntensity_and_sqrt_congr_of_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:181:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_tsupport_subset_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:182:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:183:0: 'CriticalEmbedding.NewBatch08.guardedSqrt_tsupport_eq_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:184:0: 'CriticalEmbedding.NewBatch08.finite_positive_degree_tail_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:185:0: 'CriticalEmbedding.NewBatch08.finite_correction_preserves_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:186:0: 'CriticalEmbedding.NewBatch08.finite_correction_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:187:0: 'CriticalEmbedding.NewBatch08.finite_correction_tail_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:188:0: 'CriticalEmbedding.NewBatch08.finiteInnerCorrection_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:189:0: 'CriticalEmbedding.NewBatch08.finiteInnerCorrection_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:190:0: 'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_recoverOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:191:0: 'CriticalEmbedding.NewBatch08.finiteInnerCorrection_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:192:0: 'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:193:0: 'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:194:0: 'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_scaled_jets_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:195:0: 'CriticalEmbedding.NewBatch08.guardedIntensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean:196:0: 'CriticalEmbedding.NewBatch08.finiteInnerCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3881/3887] Replayed CriticalEmbedding.NewBatch08.NeutralPacketJets
+info: CriticalEmbedding/NewBatch08/NeutralPacketJets.lean:83:0: 'CriticalEmbedding.NewBatch08.hermitianReal_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/NeutralPacketJets.lean:84:0: 'CriticalEmbedding.NewBatch08.carrierPairWithoutDouble_eq_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/NeutralPacketJets.lean:85:0: 'CriticalEmbedding.NewBatch08.separated_hermitian_packet_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/NeutralPacketJets.lean:86:0: 'CriticalEmbedding.NewBatch08.separated_neutral_packet_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3882/3887] Replayed CriticalEmbedding.NewBatch08.FiniteSchwartzOverlap
+info: CriticalEmbedding/NewBatch08/FiniteSchwartzOverlap.lean:84:0: 'CriticalEmbedding.NewBatch08.schwartz_metric_sums_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3885/3887] Built CriticalEmbedding.NewBatch08.FiniteGuardedSampledDiagonal (3.3s)
+info: CriticalEmbedding/NewBatch08/FiniteGuardedSampledDiagonal.lean:82:0: 'CriticalEmbedding.NewBatch08.finite_guarded_sampled_metric_diagonal_jet_le_of_bucket_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3886/3887] Replayed CriticalEmbedding.NewBatch08.Checks
+warning: CriticalEmbedding/NewBatch08/Checks.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/Checks.lean: imports `Mathlib.Analysis.Normed.Group.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/Checks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/Checks.lean:103:0: 'CriticalEmbedding.NewBatch08.one_le_packetWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:104:0: 'CriticalEmbedding.NewBatch08.packetWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:105:0: 'CriticalEmbedding.NewBatch08.packetWeight_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:106:0: 'CriticalEmbedding.NewBatch08.packetWeight_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:107:0: 'CriticalEmbedding.NewBatch08.packetWeight_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:108:0: 'CriticalEmbedding.NewBatch08.packetWeight_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:109:0: 'CriticalEmbedding.NewBatch08.packetWeight_graph_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:110:0: 'CriticalEmbedding.NewBatch08.packetWeight_shell_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:111:0: 'CriticalEmbedding.NewBatch08.packetWeight_shell_sum_le_twice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:112:0: 'CriticalEmbedding.NewBatch08.packetWeight_shell_pair_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:113:0: 'CriticalEmbedding.NewBatch08.separated_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:114:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:115:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:116:0: 'CriticalEmbedding.NewBatch08.weighted_finset_sum_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:117:0: 'CriticalEmbedding.NewBatch08.inner_finset_sums_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:118:0: 'CriticalEmbedding.NewBatch08.separated_pair_family_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:119:0: 'CriticalEmbedding.NewBatch08.separated_inner_sums_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:120:0: 'CriticalEmbedding.NewBatch08.nativeVelocityOn_finset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:121:0: 'CriticalEmbedding.NewBatch08.nativeMetricPairOn_finset_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:122:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetric_sums_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:123:0: 'CriticalEmbedding.NewBatch08.schwartz_metric_sums_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:124:0: 'CriticalEmbedding.NewBatch08.centeredProfile_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:125:0: 'CriticalEmbedding.NewBatch08.centeredProfile_weighted_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:126:0: 'CriticalEmbedding.NewBatch08.centeredProfile_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:127:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_inner_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:128:0: 'CriticalEmbedding.NewBatch08.centeredPosition_velocity_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:129:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_metric_pair_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:130:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_metric_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:131:0: 'CriticalEmbedding.NewBatch08.realCarrier_pair_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:132:0: 'CriticalEmbedding.NewBatch08.realCarrier_inner_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:133:0: 'CriticalEmbedding.NewBatch08.realCarrier_inner_jet_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:134:0: 'CriticalEmbedding.NewBatch08.hermitianReal_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:135:0: 'CriticalEmbedding.NewBatch08.carrierPairWithoutDouble_eq_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:136:0: 'CriticalEmbedding.NewBatch08.separated_hermitian_packet_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:137:0: 'CriticalEmbedding.NewBatch08.separated_neutral_packet_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:140:0: 'CriticalEmbedding.NewBatch08.packetWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:141:0: 'CriticalEmbedding.NewBatch08.packetEndpointLoad' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:142:0: 'CriticalEmbedding.NewBatch08.schwartzPacketPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:143:0: 'CriticalEmbedding.NewBatch08.centeredProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:144:0: 'CriticalEmbedding.NewBatch08.centeredPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:145:0: 'CriticalEmbedding.NewBatch08.realCarrierSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:146:0: 'CriticalEmbedding.NewBatch08.hermitianReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:147:0: 'CriticalEmbedding.NewBatch08.carrierPairWithoutDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3887/3887] Built CriticalEmbedding.NewBatch08.MultiplierFamilyChecks (2.6s)
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:45:0: @observation_metric_sums_jet_le : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3} {κ : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] (S : Finset ι) (T : Finset κ) {O : Set E},
+  IsOpen O →
+    ∀ {x : E},
+      x ∈ O →
+        ∀ {d ell : ℝ},
+          0 < d →
+            d ≤ ell →
+              ∀ (p : ι → E) (q : κ → E) (a : ι → E → ℝ) (b : κ → E → ℝ) (f : ι → 𝓢(E, V)) (g : κ → 𝓢(E, V)) (K L k : ℕ)
+                (A : ι → ℝ) (B : κ → ℝ) (u v : E),
+                (∀ i ∈ S, ContDiffOn ℝ (↑(k + 1)) (a i) O) →
+                  (∀ j ∈ T, ContDiffOn ℝ (↑(k + 1)) (b j) O) →
+                    (∀ i ∈ S, ∀ r ≤ k + 1, ell ^ r * ‖iteratedFDeriv ℝ r (a i) x‖ ≤ A i) →
+                      (∀ j ∈ T, ∀ r ≤ k + 1, ell ^ r * ‖iteratedFDeriv ℝ r (b j) x‖ ≤ B j) →
+                        d ^ k *
+                            ‖iteratedFDerivWithin ℝ k
+                                (nativeMetricPairOn O (fun y => ∑ i ∈ S, observationPosition d (p i) (a i) (f i) y)
+                                  (fun y => ∑ j ∈ T, observationPosition d (q j) (b j) (g j) y) u v)
+                                O x‖ ≤
+                          ∑ i ∈ S,
+                            ∑ j ∈ T,
+                              2 ^ k *
+                                    (2 ^ (k + 1) * A i * schwartzPacketPrice (K + L) (k + 1) (f i) *
+                                      (2 ^ (k + 1) * B j * schwartzPacketPrice L (k + 1) (g j))) *
+                                  (‖u‖ * ‖v‖) /
+                                (packetWeight d (p i) (q j) ^ L * packetWeight d x (p i) ^ K)
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:46:0: @observation_metric_sums_jet_le_of_shell_counts : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3} {κ : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] (S : Finset ι) (T : Finset κ) {O : Set E},
+  IsOpen O →
+    ∀ {x : E},
+      x ∈ O →
+        ∀ {d ell : ℝ},
+          0 < d →
+            d ≤ ell →
+              ∀ (p : ι → E) (q : κ → E) (a : ι → E → ℝ) (b : κ → E → ℝ) (f : ι → 𝓢(E, V)) (g : κ → 𝓢(E, V)) (u v : E)
+                (shellA : ι → ℕ) (shellB : ι → κ → ℕ) (n K L k : ℕ),
+                n < K →
+                  n < L →
+                    ∀ {α β M_A M_B A B P Q : ℝ},
+                      0 ≤ α →
+                        0 ≤ β →
+                          0 ≤ M_A →
+                            0 ≤ M_B →
+                              0 ≤ A →
+                                0 ≤ B →
+                                  0 ≤ P →
+                                    0 ≤ Q →
+                                      (∀ i ∈ S, ContDiffOn ℝ (↑(k + 1)) (a i) O) →
+                                        (∀ j ∈ T, ContDiffOn ℝ (↑(k + 1)) (b j) O) →
+                                          (∀ i ∈ S, ∀ r ≤ k + 1, ell ^ r * ‖iteratedFDeriv ℝ r (a i) x‖ ≤ A) →
+                                            (∀ j ∈ T, ∀ r ≤ k + 1, ell ^ r * ‖iteratedFDeriv ℝ r (b j) x‖ ≤ B) →
+                                              (∀ i ∈ S, schwartzPacketPrice (K + L) (k + 1) (f i) ≤ P) →
+                                                (∀ j ∈ T, schwartzPacketPrice L (k + 1) (g j) ≤ Q) →
+                                                  (∀ i ∈ S, 2 ^ shellA i ≤ packetWeight d x (p i)) →
+                                                    (∀ (j : ℕ), α * ↑{i ∈ S | shellA i = j}.card ≤ M_A * (2 ^ n) ^ j) →
+                                                      (∀ i ∈ S, ∀ j ∈ T, 2 ^ shellB i j ≤ packetWeight d (p i) (q j)) →
+                                                        (∀ i ∈ S, ∀ (j : ℕ), ⋯) → α * β * (d ^ k * ⋯) ≤ ⋯ * M_A * M_B
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:47:0: @observationPosition_sub_one : ∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] (d : ℝ) (p : E) (a : E → ℝ) (f : 𝓢(E, V)),
+  observationPosition d p (fun y => a y - 1) f = observationPosition d p a f - observationPosition d p (fun x => 1) f
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:48:0: @observationCutoff_velocity_tail_le : ∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {O : Set E},
+  IsOpen O →
+    ∀ {x : E},
+      x ∈ O →
+        ∀ {d ell R A : ℝ},
+          0 < d →
+            d ≤ ell →
+              0 < R →
+                0 ≤ A →
+                  ∀ (p : E) (a : E → ℝ) (f : 𝓢(E, V)) (K N k : ℕ),
+                    ContDiffOn ℝ (↑(k + 1)) a O →
+                      Set.EqOn a (fun x => 1) (O ∩ Metric.ball p R) →
+                        (x ∉ Metric.ball p R → ∀ i ≤ k + 1, ell ^ i * ‖iteratedFDeriv ℝ i (fun y => a y - 1) x‖ ≤ A) →
+                          ∀ j ≤ k,
+                            packetWeight d x p ^ K *
+                                (d ^ j *
+                                  ‖iteratedFDeriv ℝ j
+                                      (fderiv ℝ (observationPosition d p a f - observationPosition d p (fun x => 1) f))
+                                      x‖) ≤
+                              (d / R) ^ N * (2 ^ (k + 1) * A * schwartzPacketPrice (K + N) (k + 1) f)
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:49:0: @packetWeight_shell_sum_le_of_bucket_weights : ∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : DecidableEq κ] {d : ℝ},
+  0 < d →
+    ∀ (x : E) (p : κ → E) (I : Finset ι) (J : Finset κ) (bucket : ι → κ),
+      (∀ i ∈ I, bucket i ∈ J) →
+        ∀ (angularWeight : ι → ℝ),
+          (∀ i ∈ I, 0 ≤ angularWeight i) →
+            (∀ b ∈ J, ∑ i ∈ I with bucket i = b, angularWeight i ≤ 1) →
+              ∀ (shell : κ → ℕ) (n K : ℕ),
+                n < K →
+                  ∀ {mass M : ℝ},
+                    0 ≤ mass →
+                      0 ≤ M →
+                        (∀ b ∈ J, 2 ^ shell b ≤ packetWeight d x (p b)) →
+                          (∀ (j : ℕ), mass * ↑{b ∈ J | shell b = j}.card ≤ M * (2 ^ n) ^ j) →
+                            mass * ∑ i ∈ I, angularWeight i / packetWeight d x (p (bucket i)) ^ K ≤ 2 * M
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:50:0: @sampled_metric_diagonal_jet_le_of_bucket_counts : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3} {κ : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : DecidableEq κ] [inst_2 : NormedSpace ℝ E] [inst_3 : NormedAddCommGroup V]
+  [inst_4 : InnerProductSpace ℝ V] {d : ℝ},
+  0 < d →
+    ∀ (x u v : E) (p : κ → E) (I : Finset ι) (J : Finset κ) (bucket : ι → κ),
+      (∀ i ∈ I, bucket i ∈ J) →
+        ∀ (f : ι → 𝓢(E, V)) (t angularWeight : ι → ℝ),
+          (∀ i ∈ I, 0 ≤ angularWeight i) →
+            (∀ b ∈ J, ∑ i ∈ I with bucket i = b, angularWeight i ≤ 1) →
+              ∀ (shell : κ → ℕ) (n K k : ℕ),
+                n < K →
+                  ∀ {mass M T A B : ℝ},
+                    0 ≤ mass →
+                      0 ≤ M →
+                        0 ≤ T →
+                          0 ≤ A →
+                            0 ≤ B →
+                              (∀ i ∈ I, 0 ≤ t i ∧ t i ≤ T) →
+                                (∀ i ∈ I, schwartzPacketPrice K (k + 1) (f i) ≤ A) →
+                                  (∀ i ∈ I, schwartzPacketPrice 0 (k + 1) (f i) ≤ B) →
+                                    (∀ b ∈ J, 2 ^ shell b ≤ packetWeight d x (p b)) →
+                                      (∀ (j : ℕ), mass * ↑{b ∈ J | shell b = j}.card ≤ M * (2 ^ n) ^ j) →
+                                        d ^ k *
+                                            ‖iteratedFDeriv ℝ k
+                                                (fun y =>
+                                                  ∑ i ∈ I,
+                                                    nativeMetricPairOn Set.univ
+                                                      (sampledPacketCoefficient mass (t i) (angularWeight i) •
+                                                        centeredPosition d (p (bucket i)) (f i))
+                                                      (sampledPacketCoefficient mass (t i) (angularWeight i) •
+                                                        centeredPosition d (p (bucket i)) (f i))
+                                                      u v y)
+                                                x‖ ≤
+                                          2 * M * 2 ^ k * T * (A * B) * (‖u‖ * ‖v‖)
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:51:0: @finite_guarded_intensity_mem_Icc : ∀ {X : Type u_1} {ι : Type u_2} [inst : TopologicalSpace X] (I : Finset ι)
+  (degree : ι → ℕ) (ζ Q e0 : X → ℝ) (r : ι → X → ℝ) (C : ι → ℝ) {S : Set X} {d ell m Z Aq B0 : ℝ},
+  0 < ell →
+    0 ≤ d →
+      d / ell ≤ 1 →
+        0 < m →
+          0 ≤ Z →
+            0 ≤ Aq →
+              0 ≤ B0 →
+                (∀ a ∈ I, 1 ≤ degree a) →
+                  (∀ x ∈ S, e0 x ≠ 0 → ζ x = 1) →
+                    (∀ a ∈ I, ∀ x ∈ S, r a x ≠ 0 → ζ x = 1) →
+                      (∀ x ∈ S ∩ tsupport ζ, m ≤ Q x + e0 x) →
+                        (∀ a ∈ I, ∀ x ∈ S ∩ tsupport ζ, ell ^ degree a * |r a x| ≤ C a) →
+                          d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                            (∀ x ∈ S ∩ tsupport ζ, |ζ x| ≤ Z) →
+                              (∀ x ∈ S ∩ tsupport ζ, |Q x| ≤ Aq) →
+                                (∀ x ∈ S ∩ tsupport ζ, |e0 x| ≤ B0) →
+                                  ∀ x ∈ S,
+                                    guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x ∈
+                                      Set.Icc 0 (Z ^ 2 * Aq + B0 + m / 2)
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:52:0: @finite_guarded_sampled_metric_diagonal_jet_le_of_bucket_counts : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3}
+  {κ : Type u_4} {β : Type u_5} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [inst_4 : DecidableEq β] {d ell m Z Aq B0 : ℝ},
+  0 < d →
+    0 < ell →
+      d / ell ≤ 1 →
+        0 < m →
+          0 ≤ Z →
+            0 ≤ Aq →
+              0 ≤ B0 →
+                ∀ (x u v : E) (p : β → E) (L : Finset κ) (J : Finset β) (bucket : κ → β),
+                  (∀ i ∈ L, bucket i ∈ J) →
+                    ∀ (f : κ → 𝓢(E, V)) (I : Finset ι) (degree : ι → ℕ) (S : β → Set E) (ζ Q e0 : β → E → ℝ)
+                      (r : β → ι → E → ℝ) (C : ι → ℝ),
+                      (∀ a ∈ I, 1 ≤ degree a) →
+                        (∀ i ∈ L, p (bucket i) ∈ S (bucket i)) →
+                          (∀ b ∈ J, ∀ y ∈ S b, e0 b y ≠ 0 → ζ b y = 1) →
+                            (∀ b ∈ J, ∀ a ∈ I, ∀ y ∈ S b, r b a y ≠ 0 → ζ b y = 1) →
+                              (∀ b ∈ J, ∀ y ∈ S b ∩ tsupport (ζ b), m ≤ Q b y + e0 b y) →
+                                (∀ b ∈ J, ∀ a ∈ I, ∀ y ∈ S b ∩ tsupport (ζ b), ell ^ degree a * |r b a y| ≤ C a) →
+                                  d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                                    (∀ b ∈ J, ∀ y ∈ S b ∩ tsupport (ζ b), |ζ b y| ≤ Z) →
+                                      (∀ b ∈ J, ∀ y ∈ S b ∩ tsupport (ζ b), |Q b y| ≤ Aq) →
+                                        (∀ b ∈ J, ∀ y ∈ S b ∩ tsupport (ζ b), |e0 b y| ≤ B0) →
+                                          ∀ (angularWeight : κ → ℝ),
+                                            (∀ i ∈ L, 0 ≤ angularWeight i) →
+                                              (∀ b ∈ J, ∑ i ∈ L with bucket i = b, angularWeight i ≤ 1) →
+                                                ∀ (shell : β → ℕ) (n K k : ℕ),
+                                                  n < K → ∀ {mass M A B : ℝ}, 0 ≤ mass → 0 ≤ M → 0 ≤ A → ⋯
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:54:0: 'CriticalEmbedding.NewBatch08.observation_metric_sums_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:55:0: 'CriticalEmbedding.NewBatch08.observation_metric_sums_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:56:0: 'CriticalEmbedding.NewBatch08.observationPosition_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:57:0: 'CriticalEmbedding.NewBatch08.observationCutoff_velocity_tail_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:58:0: 'CriticalEmbedding.NewBatch08.packetWeight_shell_sum_le_of_bucket_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:59:0: 'CriticalEmbedding.NewBatch08.sampled_metric_diagonal_jet_le_of_bucket_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:60:0: 'CriticalEmbedding.NewBatch08.finite_guarded_intensity_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean:61:0: 'CriticalEmbedding.NewBatch08.finite_guarded_sampled_metric_diagonal_jet_le_of_bucket_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3887 jobs).
+
+PROCESS_EXIT=0

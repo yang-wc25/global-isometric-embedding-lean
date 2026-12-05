@@ -1,0 +1,139 @@
+TARGET=CriticalEmbedding.Installation.NativeAccelerationJets
+EXPORT_PIN=3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+
+SOURCE=/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean
+BLOB=38ab39f6c58e7a02de7342bac4ec3dc55bff11a5
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/PrimitiveMetricIdentity.olean CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NormalStrain.lean
+BLOB=2eb28d55251017c8916909a13f93a99f0f0e5f41
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalStrain.olean CriticalEmbedding/Installation/NormalStrain.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/DonorJets.lean
+BLOB=29e668e52f224b8ad4033e212ef099b828656be4
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/DonorJets.olean CriticalEmbedding/Installation/DonorJets.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/DonorGramJets.lean
+BLOB=97dee1bec7480f333c73b917f69c924e166e820c
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/DonorGramJets.olean CriticalEmbedding/Installation/DonorGramJets.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+BLOB=f1b958be48e7e66bd12c96620c8a38fa65f56d53
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CoframeFreezing.olean Initialization/Geometry/CoframeFreezing.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Initialization/Initialization/Geometry/CenteredRescaling.lean
+BLOB=6f2ee96b8c6a3aa290261c6144e87381f7d87e6f
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CenteredRescaling.olean Initialization/Geometry/CenteredRescaling.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativePhaseJets.lean
+BLOB=f9d7c0c2965e8ea583ce806c849d056e0f6725d0
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePhaseJets.olean CriticalEmbedding/Installation/NativePhaseJets.lean
+'CriticalEmbedding.Installation.nativePhase_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.fderiv_nativePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativePhase_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_periodic_profile_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_nativePhase_positive_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_periodic_profile_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_finiteFourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_sin_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_maximalChart_native_fourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeCircleStage.lean
+BLOB=b0ef5197cb7910858e6496ec9b3528f13ef20ed7
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleStage.olean CriticalEmbedding/Installation/NativeCircleStage.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeCircleRowJets.lean
+BLOB=bc861bcc98984581db94a247cec1ea49aa149402
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleRowJets.olean CriticalEmbedding/Installation/NativeCircleRowJets.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeCircleJets.lean
+BLOB=a5f6a0d3ab6f72431a6dad76c1d236e79f57a836
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleJets.olean CriticalEmbedding/Installation/NativeCircleJets.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeCircleTensor.lean
+BLOB=03ca5344b957f4e5020dc15469576db74f39078f
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleTensor.olean CriticalEmbedding/Installation/NativeCircleTensor.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean
+BLOB=82ba7fbd6b9f6fbac8192f5f896f69d8c359354c
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePhysicalCircleJets.olean CriticalEmbedding/Installation/NativePhysicalCircleJets.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FrameCrossProjectionNorm.lean
+BLOB=faa25e7593acac0a4621303ca85f07dfbfe74c47
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameCrossProjectionNorm.olean GlobalEmbedding/Paper/FrameCrossProjectionNorm.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean
+BLOB=f26738615d6a2e1f27a3c44d6bc8b4be4b565d53
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean GlobalEmbedding/Paper/FrameProjectionGap.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean
+BLOB=09d215674ed8d090b1f4f15a9bf32028e21c1381
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean NormalPolar/ConstructionProjectorAlgebra.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes/NormalPolar/InverseSqrtSeries.lean
+BLOB=938bc1f0b0a8efe89a40c077750090ccb9437bca
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean NormalPolar/InverseSqrtSeries.lean
+NormalPolar/InverseSqrtSeries.lean:89:0: warning: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.norm_sub_sq_lt_one`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean
+BLOB=d581a02187ab98e6320a32ba227f47c2c625e9bd
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean NormalPolar/ConstructionInverseSqrtAlgebra.lean
+PROCESS_EXIT=0
+
+SOURCE=/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes/NormalPolar/ConstructionPolarAlgebra.lean
+BLOB=5d39824ae6c7da590bb7480628153e893e5ae14d
+COMMAND=/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPolarAlgebra.olean NormalPolar/ConstructionPolarAlgebra.lean
+NormalPolar/ConstructionPolarAlgebra.lean:18:0: warning: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualInvSqrt_projection_commute_left`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+NormalPolar/ConstructionPolarAlgebra.lean:23:0: warning: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualInvSqrt_projection_commute_right`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+NormalPolar/ConstructionPolarAlgebra.lean:82:0: warning: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualAmbientPolar_mul_new`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PROCESS_EXIT=0

@@ -1,0 +1,83 @@
+{
+  "scope": "continuation",
+  "utc": "2026-12-05T19:19:37.912280+00:00",
+  "producer_successes": [
+    {
+      "path": "CriticalEmbedding/NewBatch08/SampledPacketPrices.lean",
+      "source_sha256": "c2b694e6a8d865fa60962223b1480b626394c2a5380001624f335e30d1430335",
+      "strict_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T171547.058749Z-SampledPacketPrices.json",
+      "log_sha256": "89f968e506c820971382cf58e36e514650135d8fd49ccca6fd2f72c63ff9ca62"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/SampledDiagonalJets.lean",
+      "source_sha256": "6a21e00341d5414dd7639d440d9faec909e21db649be38c33aebf2075c9854fc",
+      "strict_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T173410.029296Z-SampledDiagonalJets.json",
+      "log_sha256": "5446e2a6e1f7a8ff83311f36efc1531be1815f327fe611e67213c117dca47fda"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/WeightedSampledDiagonalJets.lean",
+      "source_sha256": "824d5ee08e531cbaf6a6224448fb7631b1cfa66256435247c809d46bae523e63",
+      "strict_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T175725.506800Z-WeightedSampledDiagonalJets.json",
+      "log_sha256": "e2cd6de570c6c0d9dc4bcf1b257153a9f393e72b7ad3572a649056b2cc845967"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean",
+      "source_sha256": "af30ce4679a40d2253bdbbcc759052da5e22ff0f503dd2106fe70ac2564cb075",
+      "strict_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190059.326118Z-ObservationMultiplierJets.json",
+      "log_sha256": "af7d6e3540436779ba60b2849879f3a082b137e6f0d65901b0ea3d1467465284"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ObservationCutoffTail.lean",
+      "source_sha256": "29a881770d94613f3ea4347ff95777dd9cb57a6b5b24fa45182d36aa447517cb",
+      "strict_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190947.745539Z-ObservationCutoffTail.json",
+      "log_sha256": "bf828eb67e298c4f88c001c382ad62686984e879ea32cc6073f9ff2756e5a5e9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ObservationMultiplierFamily.lean",
+      "source_sha256": "430a454eaafb651fdab777fd8ba36171a871aaf57a6c38c7c0cb57027dcc17ca",
+      "strict_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190835.186950Z-ObservationMultiplierFamily.json",
+      "log_sha256": "2f0afcb904ae7dcaea2ec8a6da91756753d688f1f3374bffb8082fbc0c617d96"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedIntensityBounds.lean",
+      "source_sha256": "130710dbdc09a95ee9c784e946cce05fa5fdf3b6e46b08e6025d9cb049f2aac4",
+      "strict_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T182140.344845Z-FiniteGuardedIntensityBounds.json",
+      "log_sha256": "f0c4e113c9117699f6fd7db4b5fd4f941bd82a3be1b5c4e40fce644aa103cae0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSampledDiagonal.lean",
+      "source_sha256": "4cb62167f1c1778ea2803df3325dcbf23c2c47552ea48ed6b355a1942930270f",
+      "strict_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T182729.962167Z-FiniteGuardedSampledDiagonal.json",
+      "log_sha256": "f57995144dec894fafafc1597b0b888f98e2d99b361a271c7d7505bcf37aa86f"
+    }
+  ],
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch08/SampledPacketPrices.lean": "c2b694e6a8d865fa60962223b1480b626394c2a5380001624f335e30d1430335",
+    "CriticalEmbedding/NewBatch08/SampledDiagonalJets.lean": "6a21e00341d5414dd7639d440d9faec909e21db649be38c33aebf2075c9854fc",
+    "CriticalEmbedding/NewBatch08/WeightedSampledDiagonalJets.lean": "824d5ee08e531cbaf6a6224448fb7631b1cfa66256435247c809d46bae523e63",
+    "CriticalEmbedding/NewBatch08/ObservationMultiplierJets.lean": "af30ce4679a40d2253bdbbcc759052da5e22ff0f503dd2106fe70ac2564cb075",
+    "CriticalEmbedding/NewBatch08/ObservationCutoffTail.lean": "29a881770d94613f3ea4347ff95777dd9cb57a6b5b24fa45182d36aa447517cb",
+    "CriticalEmbedding/NewBatch08/ObservationMultiplierFamily.lean": "430a454eaafb651fdab777fd8ba36171a871aaf57a6c38c7c0cb57027dcc17ca",
+    "CriticalEmbedding/NewBatch08/FiniteGuardedIntensityBounds.lean": "130710dbdc09a95ee9c784e946cce05fa5fdf3b6e46b08e6025d9cb049f2aac4",
+    "CriticalEmbedding/NewBatch08/FiniteGuardedSampledDiagonal.lean": "4cb62167f1c1778ea2803df3325dcbf23c2c47552ea48ed6b355a1942930270f",
+    "CriticalEmbedding/NewBatch08/MultiplierChecks.lean": "d9facca5453900c75d900954fc227e545f09661a96e6fa74b4c459f804c9a868",
+    "CriticalEmbedding/NewBatch08/MultiplierFamilyChecks.lean": "8cfa09b2f1dbcebb06ea2ce59ec5b513b3239faf536c74f922b1feb1c63601b3"
+  },
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch08.MultiplierChecks",
+    "CriticalEmbedding.NewBatch08.MultiplierFamilyChecks",
+    "CriticalEmbedding.NewBatch08.GuardedSqrtChecks",
+    "CriticalEmbedding.NewBatch08.Checks",
+    "CriticalEmbedding"
+  ],
+  "independent_family_check_status_at_submission": "queued, not counted as passed; final collection requires its genuine matching strict success",
+  "scope_exclusions": [
+    "covector",
+    "grid",
+    "forcing",
+    "kernel"
+  ],
+  "theorem1_proved": false
+}

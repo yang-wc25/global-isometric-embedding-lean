@@ -1,0 +1,24 @@
+{
+  "module": "CriticalEmbedding.Installation.NativeAccelerationJets",
+  "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+  "source_git_blob": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+  "source_sha256_before": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d",
+  "source_root": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeAccelerationJets.olean",
+    "CriticalEmbedding/Installation/NativeAccelerationJets.lean"
+  ],
+  "started": "2026-12-05T19:00:48.270997+00:00",
+  "suite": 5,
+  "output": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeAccelerationJets.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190048.270943Z-observation-dep-CriticalEmbedding_Installation_NativeAccelerationJets.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:00:53.702342+00:00",
+  "seconds": 5.431,
+  "log_sha256": "667df7f2a1cc4a2e8ab25ff07ff4e8b786233df3b69eb165119d55bdc9f13e03",
+  "source_sha256_after": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d",
+  "output_sha256": "9be2bc301a88f93d03403507e38db4c88e381f6c5ca5e9b91ed727bffb92211f"
+}

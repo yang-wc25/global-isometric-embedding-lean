@@ -1,0 +1,24 @@
+{
+  "module": "Smoothing.WeightedActualOperations",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Analysis/Smoothing/WeightedActualOperations.lean",
+  "source_git_blob": "72974ffb7b48317383b9af4ad8ee82a1d5f03366",
+  "source_sha256_before": "be2159126d60a413b8fc0ddebc7cd1d9f62006a2f3b19d482dcba8ea7219e3d1",
+  "source_root": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Analysis",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualOperations.olean",
+    "Smoothing/WeightedActualOperations.lean"
+  ],
+  "started": "2026-12-05T18:37:53.224421+00:00",
+  "suite": 2,
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualOperations.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T183753.224053Z-observation-dep-Smoothing_WeightedActualOperations.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T18:37:55.779835+00:00",
+  "seconds": 2.555,
+  "log_sha256": "7b681fb68ac2978ccc2d1283ff060d0e6df1ebec008f25bfb2346852f050cb55",
+  "source_sha256_after": "be2159126d60a413b8fc0ddebc7cd1d9f62006a2f3b19d482dcba8ea7219e3d1",
+  "output_sha256": "ecafae1361c3e28bf3e263931293a47f2952e27ec3880c67eb9ec42a402781a4"
+}

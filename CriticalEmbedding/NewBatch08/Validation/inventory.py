@@ -23,6 +23,19 @@ SCOPES = {
                  'FiniteGuardedSqrtLocalJets', 'GuardedSqrtChecks'],
     'multiplier': ['SampledPacketPrices', 'SampledDiagonalJets',
                    'ObservationMultiplierJets', 'MultiplierChecks'],
+    'sampling': ['SampledPacketPrices', 'SampledDiagonalJets',
+                 'WeightedSampledDiagonalJets', 'FiniteGuardedIntensityBounds',
+                 'FiniteGuardedSampledDiagonal'],
+    'continuation': ['SampledPacketPrices', 'SampledDiagonalJets',
+                     'WeightedSampledDiagonalJets', 'ObservationMultiplierJets',
+                     'ObservationCutoffTail', 'ObservationMultiplierFamily',
+                     'FiniteGuardedIntensityBounds', 'FiniteGuardedSampledDiagonal',
+                     'MultiplierChecks', 'MultiplierFamilyChecks'],
+    'covector': ['TangentCovectorCutoff', 'ProjectedCovectorCutoff', 'CovectorCutoffChecks'],
+    'grid': ['NativeGridCounting', 'FiniteGuardedGridDiagonal', 'NativeGridCountingChecks'],
+    'forcing': ['ForcingSupportedCutoff', 'ForcingSupportedCutoffChecks'],
+    'kernel': ['ObservationKernelCutoff', 'ObservationKernelCutoffChecks'],
+    'hermitian': ['HermitianKernelCutoff', 'HermitianKernelCutoffChecks'],
 }
 
 

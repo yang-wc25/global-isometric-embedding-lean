@@ -1,0 +1,24 @@
+{
+  "module": "NormalPolar.ConstructionCompression",
+  "source": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes/NormalPolar/ConstructionCompression.lean",
+  "source_git_blob": "ff0fd00d7b71e73b7d1a33299b0bf9180c7782ff",
+  "source_sha256_before": "d2d66f49a8c8a2bcee321efb6245e2e6392b9fa0682454084c662b66f0cc6c32",
+  "source_root": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Probes",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionCompression.olean",
+    "NormalPolar/ConstructionCompression.lean"
+  ],
+  "started": "2026-12-05T18:45:00.400346+00:00",
+  "suite": 3,
+  "output": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionCompression.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184500.400283Z-observation-dep-NormalPolar_ConstructionCompression.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T18:45:07.279765+00:00",
+  "seconds": 6.879,
+  "log_sha256": "c040e88d7230a0f2c8b4bbede77e9e2e2fab45c88e3c0964ab6c8441e9cee3d4",
+  "source_sha256_after": "d2d66f49a8c8a2bcee321efb6245e2e6392b9fa0682454084c662b66f0cc6c32",
+  "output_sha256": "d2418dfab2b62229625039aec7dc5c05f880334422c8e32ec87b7c6868a57b4a"
+}

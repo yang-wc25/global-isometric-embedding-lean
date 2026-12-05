@@ -129,6 +129,58 @@ The W6/W7 continuations have separate pre-implementation contracts in
 enter the completed W5 count. The first packet's isolated post-publication
 verification is recorded in `POST_PUBLICATION_AUDIT.md`.
 
+## Registered actual-input continuation
+
+These are separately claimed leaves, with the precise contracts in their
+named plan files. A source-level success below does not assert a completed
+aggregate gate or a proof of the global theorem.
+
+| Node | Actual dependency edge | Current evidence |
+| --- | --- | --- |
+| W6a | W4 prices plus the literal fixed-site square-root amplitude | `SampledPacketPrices` strict 0, seven declarations |
+| W6d | W6a and the actual differentiated self-pair sum | `SampledDiagonalJets` strict 0, one theorem |
+| W6d2 | W6d with per-window angular fibers and actual spatial buckets | `WeightedSampledDiagonalJets` strict 0, two theorems |
+| W7a | W5's signed finite correction and the same raw value caps | `FiniteGuardedIntensityBounds` strict 0, one theorem |
+| W7b | W7a directly feeding W6d2 at the selected centers | `FiniteGuardedSampledDiagonal` strict 0, one theorem |
+| W6b | Original JetBudget scalar multiplication plus W4's actual profile derivatives | `ObservationMultiplierJets` strict 0, four declarations |
+| W6c | W6b applied to the literal scalar defect, using the open plateau and extra profile decay | `ObservationCutoffTail` strict 0, two theorems |
+| W6f | W6b supplying both velocity families to W3n, with all ordered cross terms | `ObservationMultiplierFamily` strict 0, two theorems |
+| W8a | Actual TangentPrimitive lift, its derivative product rule, and existing symmetric Gram descent | `TangentCovectorCutoff` strict 0, three declarations; prior failures retained |
+| W8b | W8a and the original concrete metric row inverse, retaining the kernel residual | Corrected strict 0, four declarations; the redundant row-target finite-dimensional instance was removed, with the failed receipt retained |
+| G1–G3 | Original translated grid, integer interval counts, actual dyadic shells, then W3s | Original import closure is complete; first strict failure retained and three pinned-API/linter corrections are in their next strict command |
+| G4 | G2's produced shell and spatial mass feeding the same raw finite-intensity W7b | One-theorem direct consumer awaits G1–G3 |
+| W8s | W8b with the original forcing supported in the exact cutoff plateau | `ForcingSupportedCutoff` strict 0, two theorems; separate independent checks and Lake gate |
+| W6k | Ordinary kernel jets, open cutoff plateau, and extra decay | `ObservationKernelCutoff` and its independent checks strict 0; separate one-theorem scope |
+| W6h | W4's actual half-Hermitian profile kernel table feeding W6k | `HermitianKernelCutoff` strict 0; its independent checks are a separate one-theorem scope |
+
+The W6b success is the actual receipt
+`Validation/attempts/20261205T190059.326118Z-ObservationMultiplierJets.json`.
+Its four exact axiom queries contain only `propext`, `Classical.choice` and
+`Quot.sound`. The original W6 prerequisites have 38 genuine fresh compiler
+successes and 46 separately validated artifact reuses. W8's original
+closure has six genuine fresh successes and 21 validated artifact reuses.
+Neither import completion by itself proves the new producer.
+
+All twenty W6/W7 declarations now have matching independent strict queries
+in `MultiplierChecks` and `MultiplierFamilyChecks`. The latter uses the
+actual signed nonempty correction menu to give different intensities at
+co-located windows. Its final scope is frozen independently of the later
+W8, grid, forcing-support and observation-kernel sources. The actual
+combined Lake gate returned zero after 304.395 seconds with 3887 jobs.
+The ten matching source hashes, twenty independent axiom closures and
+the actual raw-log hash are in `Validation/continuation-checkpoint.json`.
+
+W8 preserves the complete cutoff identity before any physical normal-field
+identification. B09 retains the actual normalized normal shape rows and
+their finite-field strain. A general strength contributes its adjoint;
+the manuscript's `A Eᵀ II / μ` form uses the prescribed self-adjoint strength.
+The same stress metric and normal Riesz identification still have to match.
+
+G1–G4 count distinct integer indices of one actual grid. They do not merge
+co-located windows or claim atlas-wide transport bounds. G4 has one spatial
+mass because it estimates the self-diagonal; W6f's complete ordered metric
+keeps both independently supplied normalization masses.
+
 ## Open external edges
 
 W1–W4 → Q04.02 requires the actual response profiles' weighted seminorm prices,

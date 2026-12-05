@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-12-05T18:29:40.780986+00:00",
+  "commit": "46aeee674f698f58c2bc1cdc2c1a43f6d74fc789",
+  "parent": "2a5ffede6cbd84f8ec5c9e2e9f3b40401895845a",
+  "tree": "0d799e568b2a07ec5201d3adee94e045ba5e7807",
+  "full_changed_file_readback": 98,
+  "changed_tree_exact_allowlist": true,
+  "snapshot_file_count": 1234,
+  "snapshot_manifest": "snapshot-manifest.json",
+  "initial_first_party_build_directory_absent": true,
+  "package_policy": "Read-only pinned source locations; common flock serializes all compilation.",
+  "finite_gate": [
+    "lean --version",
+    "lake build CriticalEmbedding.NewBatch08.GuardedSqrtChecks CriticalEmbedding.NewBatch08.Checks CriticalEmbedding",
+    "lake build",
+    "lean -j1 -DwarningAsError=true CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean",
+    "lean -j1 -DwarningAsError=true CriticalEmbedding/NewBatch08/Checks.lean",
+    "lean -j1 -DwarningAsError=true CriticalEmbedding.lean"
+  ],
+  "proof_scope": "28 W5 declarations and 43 first-packet declarations; public root still only states the target proposition."
+}

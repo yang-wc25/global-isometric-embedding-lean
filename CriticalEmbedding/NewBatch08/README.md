@@ -114,6 +114,15 @@ Its post-publication Lake and final strict 43-query entry both returned zero;
 the complete evidence is in `POST_PUBLICATION_AUDIT.md` and
 `Validation/PublishedReadback1/`.
 
+The second packet is published at
+[`46aeee674f698f58c2bc1cdc2c1a43f6d74fc789`](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/46aeee674f698f58c2bc1cdc2c1a43f6d74fc789).
+All 98 changed files were read back completely and matched byte-for-byte.
+The isolated 1,234-file snapshot subsequently passed the explicit build,
+default build, both fresh strict check entries and the fresh strict public
+entry. Its 28 and 43 exact axiom queries still contained only the standard
+three axioms. See `POST_PUBLICATION_SHOULDER_AUDIT.md` and
+`Validation/PublishedReadback2/` for the actual commands and raw outputs.
+
 ## Registered continuation and remaining producers
 
 The W6 and W7 contracts in `SAMPLING_MULTIPLIER_PLAN.md`,
@@ -121,6 +130,56 @@ The W6 and W7 contracts in `SAMPLING_MULTIPLIER_PLAN.md`,
 remain separately staged. They distinguish fixed-site sampled intensities,
 actual observation-variable multipliers, diagonal sums and full metrics.
 Their future-source names are not included in this W5 checkpoint's count.
+The eight W6/W7 production modules now have actual strict receipts for
+twenty declarations. Their two independent check entries have also passed:
+twelve plus eight exact, disjoint axiom queries contain only the standard
+axioms, and all six concrete consumers compile. This covers fixed-site
+sampling, the same finite intensities, observation-dependent multipliers,
+the complete ordered finite-family metric and the auxiliary position tail.
+The actual combined Lake gate returned zero after 304.395 seconds and 3887
+jobs. The frozen ten-source checkpoint contains 18 theorems, two definitions
+and twenty disjoint independent axiom queries. See
+`CONTINUATION_INDEPENDENT_AUDIT.md` and
+`Validation/continuation-checkpoint.json`. This gate includes the two earlier
+check entries and the unchanged public root; it does not prove Theorem 1.
+
+`W8_COVECTOR_CUTOFF_PLAN.md` records the actual lifted-covector cutoff and
+the same projected normal covector with the original forcing. It preserves
+the mixed derivative of the cutoff and the unmatched kernel reading.
+The original physical row is `A Eᵀ II / μ` for the paper's self-adjoint
+strength. In an arbitrary frame/strength implementation the adjoint of the
+strength is retained. The normal Riesz identification and placement remain
+explicit upstream obligations, coordinated with B09's actual shape-row work.
+
+`NATIVE_GRID_COUNT_PLAN.md` records the actual single-lattice ball count
+and normalized shell sum, directly using the original `nativeGridCenter`.
+The lattice indices are distinct, and this local result does not account
+for repeated windows or cross-chart transport. W8 and the grid-count
+sources have not yet passed their own complete verification gates.
+
+The following contracts are isolated from that twenty-declaration scope.
+`FORCING_SUPPORTED_CUTOFF_PLAN.md` uses the original forcing inside the
+exact cutoff plateau, then prices the same row coefficient by its actual
+operator factors. `OBSERVATION_KERNEL_CUTOFF_PLAN.md` bounds ordinary jets
+of the outer defect on a supplied observation kernel, including grade zero.
+Neither identifies a supplied kernel or coefficient with an unconstructed
+physical response or an observation integral.
+`HERMITIAN_KERNEL_CUTOFF_PLAN.md` supplies that ordinary kernel table from
+two actual centered Schwartz profiles, retaining the half-Hermitian factor
+and the complete doubled-carrier subtraction. Its one-theorem source and
+independent check remain outside the W6/W7 publication scope.
+
+The publication intake is `90cdafb3ad620b7bfffa44d2221b8705de9a9507`;
+328 Issue comments through 7444122538 were reviewed. The latest 28 external
+source/document files since `078f1199` were synchronized by exact Git blob,
+with no change to existing Lean sources, the public root, package pins,
+Lake configuration or this owned prefix. The W6, W8 and grid original
+dependency closures are complete. The grid history retains the real failed
+import caused by an omitted module-system output companion; all companions
+were restored under the common lock and the bounded continuation completed.
+The grid producer's first strict run then exposed two pinned-API mismatches
+and an unused tactic; its corrected run is separate from this checkpoint.
+
 Production of the global mean, actual positive kernel entries, attained
 coefficient budgets, physical carrier and the common installed map remains
 with the original Correction owners. Theorem 1 remains unproved.

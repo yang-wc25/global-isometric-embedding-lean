@@ -1,0 +1,264 @@
+{
+  "target": "CriticalEmbedding.Installation.NativeAccelerationJets",
+  "started": "2026-12-05T18:23:48.790226+00:00",
+  "parent_authorization": "bounded serial suites, expected 30\u201360s per holding",
+  "coordination": "CriticalEmbedding/NewBatch07/Sublevel/README.md:222; B08 W5 actual finite-suite receipt 20261205T180450.530224Z-shoulder-final-batch.json",
+  "old_supervisor_exit": 130,
+  "old_supervisor_stopped_after_completed_command": "NormalPolar.ConstructionPolarAlgebra",
+  "old_per_source_successes": 18,
+  "old_receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T171303.830921Z-observation-prerequisites.json",
+  "old_receipt_sha256": "83e858be495a84e32865bcb654101fca6fda21d161c0aba804ff210e216e91f5",
+  "old_log_sha256": "555908626e155c2703185bf9da2b2b76adf8a08988864167099ff0bbac66480b",
+  "old_per_source_local_worker_times": [
+    12.05,
+    9.09,
+    7.73,
+    9.38,
+    5.39,
+    3.29,
+    4.52,
+    10.31,
+    4.92,
+    6.52,
+    11.43,
+    4.73,
+    3.17,
+    3.17,
+    2.83,
+    11.56,
+    4.58,
+    3.48
+  ],
+  "evidence": "All 18 old source jobs exited 0 before ctrl-C; the supervisory session was interrupted only while waiting between jobs.",
+  "toolchain": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+  "toolchain_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "export_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "estimated_seconds_per_lean": 12,
+  "max_commands_per_suite": 4,
+  "do_not_start_new_command_if_predicted_finish_exceeds_seconds": 55,
+  "remaining_at_transition": [
+    "NormalPolar.ConstructionNormalEquiv",
+    "Probes.ActualFixedMetricNormalProjection",
+    "GlobalEmbedding.Paper.CoerciveInverseBounds",
+    "Smoothing.WeightedCoerciveInverse",
+    "Smoothing.WeightedActualGram",
+    "Smoothing.WeightedActualOperations",
+    "Probes.ActualNormalCompression",
+    "Probes.ActualNormalCompressionResponse",
+    "NormalPolar.ConstructionCompression",
+    "NormalPolar.ConstructionPositiveBranch",
+    "NormalPolar.CompressionQuantitative",
+    "NormalPolar.InverseSqrtQuantitative",
+    "NormalPolar.ExplicitGapOperator",
+    "CriticalEmbedding.Installation.PolarGap",
+    "CriticalEmbedding.Installation.NativeCircleAcceleration",
+    "CriticalEmbedding.Installation.NativeCircleLeakage",
+    "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+    "CriticalEmbedding.Installation.NativeCircleShapeStep",
+    "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+    "CriticalEmbedding.Installation.NativeAccelerationJets"
+  ],
+  "initial_groups": [
+    [
+      "NormalPolar.ConstructionNormalEquiv",
+      "Probes.ActualFixedMetricNormalProjection",
+      "GlobalEmbedding.Paper.CoerciveInverseBounds",
+      "Smoothing.WeightedCoerciveInverse"
+    ],
+    [
+      "Smoothing.WeightedActualGram",
+      "Smoothing.WeightedActualOperations",
+      "Probes.ActualNormalCompression",
+      "Probes.ActualNormalCompressionResponse"
+    ],
+    [
+      "NormalPolar.ConstructionCompression",
+      "NormalPolar.ConstructionPositiveBranch",
+      "NormalPolar.CompressionQuantitative",
+      "NormalPolar.InverseSqrtQuantitative"
+    ],
+    [
+      "NormalPolar.ExplicitGapOperator",
+      "CriticalEmbedding.Installation.PolarGap",
+      "CriticalEmbedding.Installation.NativeCircleAcceleration",
+      "CriticalEmbedding.Installation.NativeCircleLeakage"
+    ],
+    [
+      "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+      "CriticalEmbedding.Installation.NativeCircleShapeStep",
+      "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+      "CriticalEmbedding.Installation.NativeAccelerationJets"
+    ]
+  ],
+  "suites": [
+    {
+      "number": 1,
+      "queued": "2026-12-05T18:23:48.790962+00:00",
+      "commands": [
+        {
+          "module": "NormalPolar.ConstructionNormalEquiv",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T182750.787368Z-observation-dep-NormalPolar_ConstructionNormalEquiv.json",
+          "receipt_sha256": "2de13ca6e36958d10c71f955803ba2caf59a7c0f365026eac24ec8eccc7e2277",
+          "exit_code": 0
+        },
+        {
+          "module": "Probes.ActualFixedMetricNormalProjection",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T182755.429134Z-observation-dep-Probes_ActualFixedMetricNormalProjection.json",
+          "receipt_sha256": "bb6f2d56f2f4cb36912847dd77aacbadf7181653474fb373271e8ad2731ddc56",
+          "exit_code": 0
+        },
+        {
+          "module": "GlobalEmbedding.Paper.CoerciveInverseBounds",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T182804.790235Z-observation-dep-GlobalEmbedding_Paper_CoerciveInverseBounds.json",
+          "receipt_sha256": "05cc27611633bcbf604ed54dd2333e3926435ff30cda881b0a5a2370b42b3910",
+          "exit_code": 0
+        },
+        {
+          "module": "Smoothing.WeightedCoerciveInverse",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T182807.386319Z-observation-dep-Smoothing_WeightedCoerciveInverse.json",
+          "receipt_sha256": "30186b30a2ed0edee3355c3961155a95d14f28ba65c9ea5a303ff501695d83e9",
+          "exit_code": 0
+        }
+      ],
+      "acquired": "2026-12-05T18:27:50.786142+00:00",
+      "actual_compilation_scope_seconds": 18.854,
+      "released": "2026-12-05T18:28:09.640749+00:00"
+    },
+    {
+      "number": 2,
+      "queued": "2026-12-05T18:28:09.641060+00:00",
+      "commands": [
+        {
+          "module": "Smoothing.WeightedActualGram",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T183747.584865Z-observation-dep-Smoothing_WeightedActualGram.json",
+          "receipt_sha256": "27c581c811ce0051e47ff88d8c45914d19f22e181f5dbc9974b906d659221850",
+          "exit_code": 0
+        },
+        {
+          "module": "Smoothing.WeightedActualOperations",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T183753.224053Z-observation-dep-Smoothing_WeightedActualOperations.json",
+          "receipt_sha256": "87c997bc35ef1a650883f4284311de0743c632101f2e6a5eb5179992f97529a1",
+          "exit_code": 0
+        },
+        {
+          "module": "Probes.ActualNormalCompression",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T183755.781048Z-observation-dep-Probes_ActualNormalCompression.json",
+          "receipt_sha256": "d128ab28234d42030c370810bc9a208329f3af1a4b76396016c3a18c1f3bdbef",
+          "exit_code": 0
+        },
+        {
+          "module": "Probes.ActualNormalCompressionResponse",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T183801.472996Z-observation-dep-Probes_ActualNormalCompressionResponse.json",
+          "receipt_sha256": "c808cb2ea00004f165a8d1ee1b5f2ae307f45c9030aac8bd39154ba52c785eb1",
+          "exit_code": 0
+        }
+      ],
+      "acquired": "2026-12-05T18:37:47.583705+00:00",
+      "actual_compilation_scope_seconds": 21.808,
+      "released": "2026-12-05T18:38:09.391822+00:00"
+    },
+    {
+      "number": 3,
+      "queued": "2026-12-05T18:38:09.392257+00:00",
+      "commands": [
+        {
+          "module": "NormalPolar.ConstructionCompression",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184500.400283Z-observation-dep-NormalPolar_ConstructionCompression.json",
+          "receipt_sha256": "8a40a61d710580e992e973f2c7b9793ae0c602a589958c553b2c8edc512b315e",
+          "exit_code": 0
+        },
+        {
+          "module": "NormalPolar.ConstructionPositiveBranch",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184507.281617Z-observation-dep-NormalPolar_ConstructionPositiveBranch.json",
+          "receipt_sha256": "f1f404a9990c5072ec26417a7464367715e6e21e10b4bc845127779346a7debe",
+          "exit_code": 0
+        },
+        {
+          "module": "NormalPolar.CompressionQuantitative",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184512.578762Z-observation-dep-NormalPolar_CompressionQuantitative.json",
+          "receipt_sha256": "dba8684456ef9ffa49413099a531c81a6cff11c32776174559f8b5b117658555",
+          "exit_code": 0
+        },
+        {
+          "module": "NormalPolar.InverseSqrtQuantitative",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184518.806852Z-observation-dep-NormalPolar_InverseSqrtQuantitative.json",
+          "receipt_sha256": "56f2fb4578e722bb8ab352c63cf237f6b7094e9fab8449de1ea9e08917ba0b97",
+          "exit_code": 0
+        }
+      ],
+      "acquired": "2026-12-05T18:45:00.398554+00:00",
+      "actual_compilation_scope_seconds": 23.594,
+      "released": "2026-12-05T18:45:23.992186+00:00"
+    },
+    {
+      "number": 4,
+      "queued": "2026-12-05T18:45:23.992699+00:00",
+      "commands": [
+        {
+          "module": "NormalPolar.ExplicitGapOperator",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184926.969938Z-observation-dep-NormalPolar_ExplicitGapOperator.json",
+          "receipt_sha256": "8f214c629c4ae8f7b7e674c8cc67de33b496d9fc8ba55218138b4e7fb3962082",
+          "exit_code": 0
+        },
+        {
+          "module": "CriticalEmbedding.Installation.PolarGap",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184932.707586Z-observation-dep-CriticalEmbedding_Installation_PolarGap.json",
+          "receipt_sha256": "15c768dfc795a08b2ef2f1f360cfe6f424c9d164152417af355537679fd4c28c",
+          "exit_code": 0
+        },
+        {
+          "module": "CriticalEmbedding.Installation.NativeCircleAcceleration",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184938.890542Z-observation-dep-CriticalEmbedding_Installation_NativeCircleAcceleration.json",
+          "receipt_sha256": "d4e5b469a91867ece88c9e1f6b7363b665ca5608aeb5a72083fb38680cd4d4c4",
+          "exit_code": 0
+        },
+        {
+          "module": "CriticalEmbedding.Installation.NativeCircleLeakage",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T184947.123236Z-observation-dep-CriticalEmbedding_Installation_NativeCircleLeakage.json",
+          "receipt_sha256": "1ae1fbf08bd72cab34c1b5a0326b3db96481a3819ac3af56a876ce51b507d3ec",
+          "exit_code": 0
+        }
+      ],
+      "acquired": "2026-12-05T18:49:26.957701+00:00",
+      "actual_compilation_scope_seconds": 25.805,
+      "released": "2026-12-05T18:49:52.762358+00:00"
+    },
+    {
+      "number": 5,
+      "queued": "2026-12-05T18:49:52.762708+00:00",
+      "commands": [
+        {
+          "module": "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190023.862625Z-observation-dep-CriticalEmbedding_Installation_NativeCircleAccelerationCost.json",
+          "receipt_sha256": "f28c9613a714fa9c9d5b4d8ed97071a65e1af1eacde2bc375a60034eee671970",
+          "exit_code": 0
+        },
+        {
+          "module": "CriticalEmbedding.Installation.NativeCircleShapeStep",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190027.429865Z-observation-dep-CriticalEmbedding_Installation_NativeCircleShapeStep.json",
+          "receipt_sha256": "0c72f14ba7154fb337815754cec73a5a12f4218f44df82588fc5a05b43cfbd08",
+          "exit_code": 0
+        },
+        {
+          "module": "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190041.974221Z-observation-dep-CriticalEmbedding_Installation_NativePhysicalCircleShape.json",
+          "receipt_sha256": "d4b8ab0f62dec12ce2f27b6c04e1447ded4b0b19b2c45cc6ee69fc961a1a8a55",
+          "exit_code": 0
+        },
+        {
+          "module": "CriticalEmbedding.Installation.NativeAccelerationJets",
+          "receipt": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190048.270943Z-observation-dep-CriticalEmbedding_Installation_NativeAccelerationJets.json",
+          "receipt_sha256": "87d402f3c2721c2f01a975e0da88782ad0fd6f68881e0f3a91a53c2cf1b6442e",
+          "exit_code": 0
+        }
+      ],
+      "acquired": "2026-12-05T19:00:23.861518+00:00",
+      "actual_compilation_scope_seconds": 29.843,
+      "released": "2026-12-05T19:00:53.704237+00:00"
+    }
+  ],
+  "target_present": true,
+  "exit_code": 0,
+  "finished": "2026-12-05T19:00:53.704748+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "module": "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+  "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean",
+  "source_git_blob": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+  "source_sha256_before": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711",
+  "source_root": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleAccelerationCost.olean",
+    "CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean"
+  ],
+  "started": "2026-12-05T19:00:23.862687+00:00",
+  "suite": 5,
+  "output": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleAccelerationCost.olean",
+  "log": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/Validation/attempts/20261205T190023.862625Z-observation-dep-CriticalEmbedding_Installation_NativeCircleAccelerationCost.log",
+  "exit_code": 0,
+  "finished": "2026-12-05T19:00:27.428235+00:00",
+  "seconds": 3.566,
+  "log_sha256": "0ade855db50d7a17633fe247adbc246acf9e44efc93209ab9c27ae853f5ca04c",
+  "source_sha256_after": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711",
+  "output_sha256": "180facbc9b8e8caf25c6792c9f84bee0c3629b613c1feb29374cb2c44e9b6e03"
+}
