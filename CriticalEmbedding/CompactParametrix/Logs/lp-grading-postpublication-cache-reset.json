@@ -1,0 +1,335 @@
+{
+  "at": "2026-12-05T20:38:01.855324+00:00",
+  "source_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
+  "after_materialization_at": "2026-12-05T20:38:01.825551+00:00",
+  "scope": "Only reproducible build artifacts for the four downloaded CP21/22 modules",
+  "modules": [
+    "LpMultiplierAdjoint",
+    "LpMultiplierAdjointChecks",
+    "ExteriorGradingProjection",
+    "ExteriorGradingProjectionChecks"
+  ],
+  "removed_artifacts": [
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.c",
+      "bytes": 4728,
+      "sha256": "a94dcf0b96c65d28ce37cc4db1a398e8296e17ba49dddc46a1be6d734e63ca7e"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.c.hash",
+      "bytes": 16,
+      "sha256": "3f2ec9d5b574a8134bb45c16e06c638c0bdc299d75f4d39ca93e1e80330f210a"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.setup.json",
+      "bytes": 1484101,
+      "sha256": "a53ba4b6fec9301076ce84a3abb5f679986bbca8b70fe5e2efb35b18eaf3b33c"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.ilean",
+      "bytes": 5909,
+      "sha256": "709cd753a50f46da8810804bfca193f07e15dcf2ab19ca31905b6404f4162b52"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.ilean.hash",
+      "bytes": 16,
+      "sha256": "80f968c259b54bb97de7177e65bf220acb4e91d8f0d0cd449f9480bced22901f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.ir",
+      "bytes": 2152,
+      "sha256": "e453a083262ef4354357d9e512267fc74b2380ae6cfb9afc8ce197cbcbc9be52"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.ir.hash",
+      "bytes": 16,
+      "sha256": "4a21e9a0dab09d112feb4f313ed73c22e73551f23a655c0b9588c9e8d866f3c9"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.ir.sig",
+      "bytes": 176,
+      "sha256": "1f769702cbcb52558835d893fcefbb7552129b64762d308e1e34dbed4b94fb62"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "50079c58ebe456c70c116306f8469eab987ecd131936fec69e9548061d015a23"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.olean",
+      "bytes": 58352,
+      "sha256": "bd561005cab8a537c6ac721a903f36a76e04cbc704cd01216fa58fef9999895a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.olean.hash",
+      "bytes": 16,
+      "sha256": "bf24adb36f6d7b081e9241aa1666c092b4ea674b3bdb68639a2d6e385f018f6c"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.olean.private",
+      "bytes": 257968,
+      "sha256": "506c598bc817e56e2890c96d72a96211e421bed6d7b5566686918636d034f97b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.olean.private.hash",
+      "bytes": 16,
+      "sha256": "cb430b32a94982018fef7b610526aeb81ddb9fb286ad0427a12125ea502d910b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.olean.server",
+      "bytes": 1456,
+      "sha256": "c607945e8df1f5a8a8ba74a1130d62fa69cf2945dcaa9edf8796396553c932d2"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.olean.server.hash",
+      "bytes": 16,
+      "sha256": "1381cb5e84ae78b2e1d278d3cd5053d9f3b2ac973a79ee196c3821783533e3b3"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.trace",
+      "bytes": 3584,
+      "sha256": "93040cb0a1087f197fa55970fca9f0de0fe7b684e872a26efdc09a883d215991"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.c",
+      "bytes": 5413,
+      "sha256": "1ff3c595fed79c61afe3ab1d96b591d7c3bb6af9ac64ff8708d101f08d0eca7f"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.c.hash",
+      "bytes": 16,
+      "sha256": "a88cc4cd1e746036845c74ea642e88da10296f08b819de31d3a9d03b3ee36218"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.setup.json",
+      "bytes": 1484684,
+      "sha256": "a85128680591c4e2eac8afcf324d077061c7732413f6b47710111049e630c7e2"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.ilean",
+      "bytes": 18282,
+      "sha256": "fdd3859a8d3000b5df390b0495d94767e01126a13d09b52c2f75719e7fbb873a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.ilean.hash",
+      "bytes": 16,
+      "sha256": "05fd43bff50a1ce1f7d933e16dc0bc8f05d2c314692a0c8f6cac1e603ce1fe8c"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.ir",
+      "bytes": 2520,
+      "sha256": "e2cbcf52671e3454a251036e067b2a9cf68bcfe41a2955ce6673276f5adf42f0"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.ir.hash",
+      "bytes": 16,
+      "sha256": "02b2df9a1bb268752eecb6c0324db6563df8e666e4ba3b2a892a24450848d00b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.ir.sig",
+      "bytes": 176,
+      "sha256": "acb0136714faf351ba665ae1c5ec269ec1ff2223b50912430472de75bdbc4e2a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "696160b84a2f7546a4ac2cea868530434aca3b287b2f33c2901a347ba718b22b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.olean",
+      "bytes": 2664,
+      "sha256": "4f0ab59743f6f4def76fdb4ffb7fb22b48d2bb343219bada5320bae37ed5b62a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.olean.hash",
+      "bytes": 16,
+      "sha256": "afafc9e359cd2969f1e2e1984eee0728d984162d305b93aa4a4df20ab1720e65"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.olean.private",
+      "bytes": 111656,
+      "sha256": "3658f74cc6355ce4408fb224f7aaa55e4d74b29044353addc069ddb132356580"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.olean.private.hash",
+      "bytes": 16,
+      "sha256": "a4144d5bd8f11111fd7b160dad37f2bb5c2be8446e1cc47266d8f17da9003932"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.olean.server",
+      "bytes": 1512,
+      "sha256": "df5315b4ba5391d5c716bb9ec3fc7992b7336e961f474b29712700fcff61b462"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.olean.server.hash",
+      "bytes": 16,
+      "sha256": "f26eb06e88b74d92541ab4ecb4664983dd570adb82ed15e014f09c9d1d5db976"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.trace",
+      "bytes": 4138,
+      "sha256": "59534151e3e28381490080ff8c86fefe5af711d7819504bf6a5ae1c242d86980"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.c",
+      "bytes": 3905,
+      "sha256": "ba56c228e4af748157d6b6f0a7d73c12eeb881c8c148edbcf624b393032d1b30"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.c.hash",
+      "bytes": 16,
+      "sha256": "9a9b05d11a70714c65870206ea06a7a86762f256eda79c8865b629b860ee3571"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.setup.json",
+      "bytes": 1375745,
+      "sha256": "e97e701892e3c4f512e39084d3cf950c753abd808ae7ee02dc147205a024e1c2"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.ilean",
+      "bytes": 8630,
+      "sha256": "5b0e55c2a0f59ed5821d22d779e91c798615b972af8006cf46c6a3211e7f3540"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.ilean.hash",
+      "bytes": 16,
+      "sha256": "c7932b6e5c60a881362e3f122a24a0736e0a1837307ae019af38332287c7c8eb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.ir",
+      "bytes": 1824,
+      "sha256": "60fb2a656d8a308d26d9ba372f9a3fc71a0cbaad7dea278a4d873eed80d8190b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.ir.hash",
+      "bytes": 16,
+      "sha256": "e45f34a02ea819dfa0090e264dde98be3dad24da34171f5c08e9cf3da6d675b5"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.ir.sig",
+      "bytes": 176,
+      "sha256": "56b21f2374099266a9fa7a9f4d32f6da01a64670aca0f5f40f2f3cd0b0af7b51"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "b64afa236539dbbb88752168f862cc5b39f79e68dbe6b6d72109e385430ff6d1"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.olean",
+      "bytes": 23776,
+      "sha256": "7efe2d42f76dfde6a2e3c74b2c0dd338c20554148abc84183766314f1802d899"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.olean.hash",
+      "bytes": 16,
+      "sha256": "c9e2bcfead9c27f1e319fa3fb5f0069df4484e5e14d9fc47d54142b6e393d704"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.olean.private",
+      "bytes": 147112,
+      "sha256": "bd397b8271aa2f419caf9f7d1c773d31f8c70f5c7ad9c5df0183f39758f3681d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.olean.private.hash",
+      "bytes": 16,
+      "sha256": "cc6e63acf90ce936df231165d088a45d31b63eb9f59c87789b680e7fd58ad60f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.olean.server",
+      "bytes": 1472,
+      "sha256": "4cbf806b3f30bbdb67568e068de87dcacba0d4306a4931cf67272d402e29ae85"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.olean.server.hash",
+      "bytes": 16,
+      "sha256": "dd4327c44bea9542ca30b0442891a31837f27da99c130f6284e0d079fb8e8f0d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.trace",
+      "bytes": 3312,
+      "sha256": "690437e4f9e420e955eff1c52bf10a31ac43de02b2423a7417bc63b24113193e"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.c",
+      "bytes": 4003,
+      "sha256": "1a692e5f1b9055034dffb81d1620e47d65f4755e41825f03169abc6110d29a90"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.c.hash",
+      "bytes": 16,
+      "sha256": "920ba223ea3f262189030a3c22984e327876daf48aee02cca7eb06a531368be6"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.setup.json",
+      "bytes": 1378106,
+      "sha256": "4c4dea66621c96d44831412d5c8b622b69963ea94c1b41249060e3241b3d7929"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.ilean",
+      "bytes": 31813,
+      "sha256": "a11e8d98f016cdf7bb11edf7083f6f7505315588f56c1856afa224ebc0b19856"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.ilean.hash",
+      "bytes": 16,
+      "sha256": "ef976fbe3edbe02e36b4f1f00501c6f4c9b1c0d9a9145bb876466d17f7ee9eba"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.ir",
+      "bytes": 1600,
+      "sha256": "675c630b39e8ea7b9efae2524607a311a7ba0d5415875ecc9f63b65280ed884c"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.ir.hash",
+      "bytes": 16,
+      "sha256": "f7ccd749bcc78026a7fb31c85b33bca178d57d08a1f820be358b947bf7075f79"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.ir.sig",
+      "bytes": 176,
+      "sha256": "89fa844d73d72e78382dd8cc12eb0907e9117fa0bcd6c3c6491617a9d8e3338f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "1dd3637388821e25fcd97ff7a523fb5d39bedb394b2de9168b3091884c427523"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.olean",
+      "bytes": 2528,
+      "sha256": "1804cff5bafabdb1c2275891d6d4461bfb8bae768756bdb471cea97173fc8305"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.olean.hash",
+      "bytes": 16,
+      "sha256": "5c8eae1b0b9fad585d1b1fb88361c10401a86649c8c5b901b385e103c076a600"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.olean.private",
+      "bytes": 132664,
+      "sha256": "8baeb4689747029eecdb64bc8bde7f6f30126784a582a6a901bf40689382d3cd"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.olean.private.hash",
+      "bytes": 16,
+      "sha256": "f9437a66784fd5ac35a64b4590b5c6c851c5c8da6c30032a163df88ca735d5db"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.olean.server",
+      "bytes": 1744,
+      "sha256": "262a4505a7d1ee56e5ad7fcc4f613454c09378409f45c92b4c3cb91574bf7518"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.olean.server.hash",
+      "bytes": 16,
+      "sha256": "5a200868edff6c1af9f75734dab2eb421ddd6b321204ab433a3aba140b9b2cf1"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.trace",
+      "bytes": 3631,
+      "sha256": "13caf86843519be6002de76a510f8abf01e3b7ade3447026c0547fd0f82f8860"
+    }
+  ],
+  "count": 64
+}

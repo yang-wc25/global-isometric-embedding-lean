@@ -594,5 +594,8 @@
     "exit_code": 0,
     "jobs": 3068,
     "exact_standard_axiom_queries": 2
-  }
+  },
+  "lp_grading_source_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
+  "lp_grading_source_readback": "READBACK_LP_GRADING.json; full61 files, exact61 changes, four downloaded sources",
+  "lp_grading_postpublication": "LP_GRADING_POST_PUBLICATION_VERIFICATION.json; actual four-source rebuild, complete Lake0 and two standard-only public axiom queries"
 }

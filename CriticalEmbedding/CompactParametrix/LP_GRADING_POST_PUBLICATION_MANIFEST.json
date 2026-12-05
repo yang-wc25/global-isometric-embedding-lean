@@ -1,0 +1,54 @@
+{
+  "publication_parent": "db3a1cfb7ea284317f7ef3f8c1497778f1bf0f51",
+  "source_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
+  "new_lean_sources": 0,
+  "new_declarations": 0,
+  "scope": "Actual immutable source readback and four-module reconstruction evidence",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "sha256": "f5bf0e9259732e9bb8da3d5f46578e789ad83fa480a6d75c0c2b6262d4a7523e",
+      "git_blob_sha": "9624dd9a4aaf3d43315b46bd9312ebeefde15c99"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "sha256": "2addb82268bb15629858a849e2f9c574e6b5bef2a667198e108571abc062fe65",
+      "git_blob_sha": "6b656fb79fe8008d9c87d494c2c677cd6cff3c3c"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "sha256": "d19e1f1acac473f35ccc49dad4104ac182e11f6829f9619df502ad6939605d78",
+      "git_blob_sha": "8307cbab6ceb4c2c20e1ef28ee0ca1e48e63fbec"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_LP_GRADING.json",
+      "sha256": "dbc33d02758d71597add26ba787d984e1fbb88fb929ea9c7fe89f0efe6be9e94",
+      "git_blob_sha": "cf70a7efed2b8d8bcea9da739880285b3fb53b64"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LP_GRADING_POST_PUBLICATION_VERIFICATION.json",
+      "sha256": "18a63764892932b6b132efa1309b410a93c70bb6d1fa40b33fa403091971b10c",
+      "git_blob_sha": "d2385498c133127306ba6186afbae85de093f419"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LP_GRADING_POST_PUBLICATION_AUDIT.md",
+      "sha256": "41590b58645cd0b45c22fdb7ebc79559dd8565ca3a45b631e13ae8dff1e0e048",
+      "git_blob_sha": "161272affc60d959ec4411b9a4b968f270993184"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/lp-grading-postpublication-cache-reset.json",
+      "sha256": "746802becb6865672182520e573f7d2e99ac2da50a05e40215f60b67422a7a5c",
+      "git_blob_sha": "fdddea02065ea9c1164e5f12d8f940c946bbccb3"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_post28.log",
+      "sha256": "712c2c1ffaf303dce232aa8daab02a5c39eb0364d254835f72339e19d2a73a30",
+      "git_blob_sha": "801c261b127b10d474545e8f148bbe80388f0470"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_post28.json",
+      "sha256": "4241aaa89a8ddf292f52dc4559b014338e51980f97e3b0765e8c879480eb04ca",
+      "git_blob_sha": "e2bbaf81512cc77b8258926396ec90b9a227d587"
+    }
+  ]
+}

@@ -230,3 +230,20 @@ its explicit plans, evidence, historical snapshots and coordination
 documents. Immutable readback and actual postpublication rebuilding are
 separate remaining gates; Theorem1 and the concrete downstream analytic
 assembly remain open.
+
+## CP21/22 immutable readback and reconstruction
+
+Source commit 8b64fcae5097893c918758075c4a1e99a55d1535 was published with parent/expected SHA
+e19957e9f5d92c1286939be12f3b3b935d4cffa4 and force=false. All 61 files matched complete
+UTF-8 and Git-blob readback, and the compare contained exactly those
+61 allowlisted paths. The four downloaded Lean sources were materialized
+at 2026-12-05T20:38:01.825551+00:00; only their 64 reproducible build artifacts
+were removed afterwards. The subsequent actual Lake invocation started
+at 2026-12-05T20:40:22.261138+00:00 and rebuilt all four modules. It completed
+3068 jobs in 12.085352 seconds with exit zero, eleven unchanged
+project-source hashes and exactly two public axiom closures using only
+the standard three axioms. There were 7 existing format
+warnings and zero warnings in these sources. The readback, cache reset
+and actual compilation are separately recorded in
+LP_GRADING_POST_PUBLICATION_VERIFICATION.json. This adds no declaration
+to the cumulative 70 in 33 Lean source/check files.
