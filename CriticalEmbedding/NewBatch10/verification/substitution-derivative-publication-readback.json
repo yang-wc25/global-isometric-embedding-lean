@@ -1,0 +1,285 @@
+{
+  "recorded_at": "2026-12-05 20:32:12 UTC",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "72b57b61356d763029a4da446841def3339f924e",
+  "parent": "34a18f1881a9e78410d4623d8298d5486ad86232",
+  "expected_sha": "34a18f1881a9e78410d4623d8298d5486ad86232",
+  "force": false,
+  "actual_parent_tree": "62c1528d86648631cd3a7afca9ad2f58d568412b",
+  "actual_new_tree": "efd95758516c6dfc01ec81ec046a955601802a9a",
+  "update_success": true,
+  "selected_file_count": 32,
+  "exact_changed_file_count": 32,
+  "foreign_changes": 0,
+  "deletions": 0,
+  "all_full_contents_and_git_blobs_match": true,
+  "packet": {
+    "file_count": 32,
+    "payload_bytes": 1021350,
+    "payload_codepoints": 1020723,
+    "payload_sha256": "dc37d84ef2a4573a26014f1019198e076c6d731e6d3d733aeba3f72715951677"
+  },
+  "readbacks": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "git_blob_sha1": "edbece0302791def37fa7adfbc65a36055f51f0d",
+      "sha256": "8ddd1aef350c7265b9d3c3db62a0f3a53ab31ef684b2fd65c391b66315889763",
+      "bytes": 13433,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "git_blob_sha1": "22c549909dadd5f2700a07f106e557fc02c52970",
+      "sha256": "4ed3a197720a27308f38d6bf405e4d93b21edaa291683c39f26cb8a586930184",
+      "bytes": 12284,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickHandoff.md",
+      "git_blob_sha1": "1f494009b77fc9bff1526657aa40179b4156d8d8",
+      "sha256": "23266d22fc1a85f434ddea991c6e9b02f9f27e2ae4ee6a115bad746a2ad822de",
+      "bytes": 12428,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingPlan.md",
+      "git_blob_sha1": "da9a8b04e5c4bfb738cc5b84bf9ed80c4066248d",
+      "sha256": "94c53176d6f5c8ee544b5d692eee1bfdf71d260324af803c431351abf89d59b8",
+      "bytes": 8472,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.lean",
+      "git_blob_sha1": "23ed53006b6862bef48bf9543b2ab370098530ec",
+      "sha256": "a35e2a54416dca1200a702b635383a342360079a149a3a0d5acc36a8d18ef78f",
+      "bytes": 1371,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeAudit.md",
+      "git_blob_sha1": "81750e3eb62f490f46c98907b0b315579c94323a",
+      "sha256": "d424cbb29a164ceb93d6eb0d209e2231c2d2ff6f64a1286653781bea7bdd89fe",
+      "bytes": 5811,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean",
+      "git_blob_sha1": "5daca116bcfd487e8e64014fdb199192578d63fc",
+      "sha256": "9e883d21ac5ab9d7b37f600eb384ab1dc8c9db0da6adac95e7e164c2235911e7",
+      "bytes": 1504,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativePlan.md",
+      "git_blob_sha1": "8d2426ee24b8273f59d15ce69f90ac1f463bef27",
+      "sha256": "c9ee3346371adccfbe45897a121123d0926d7741ec1bc2f9f65b015ebf9ee6a2",
+      "bytes": 10356,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SPECIALIZATION_QUANTIFIER_AUDIT.md",
+      "git_blob_sha1": "5d81097828a2c26001a6f731095efc5c1298048b",
+      "sha256": "786f00e601e785d1ab5d2ae08dbd1b91110955ab486bc7bef2e73f623cba2ba9",
+      "bytes": 6842,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SUBSTITUTION_DERIVATIVE_RELEASE.md",
+      "git_blob_sha1": "280919db90e0214e062875151a3eb7ddc88ae3f1",
+      "sha256": "ed370792acd84632836c4f6cc55bd1626e7fd058af6c1ee5c9af8f4b97ebbb4f",
+      "bytes": 5823,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-239.json",
+      "git_blob_sha1": "439288bf84f6d9acada7e886f02ad864dd44576f",
+      "sha256": "78c244b197ac9ac22989022131223dd0d48ca3a1e1cdff010341f5d3ee7721c5",
+      "bytes": 193042,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-50c.json",
+      "git_blob_sha1": "681d1eed8341dacf0a941e699f23339a4467684f",
+      "sha256": "3a2800e20e2668b8b305453eb2ba08e94ac7fe98f5ade99910cec8cf2e265e6e",
+      "bytes": 212963,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-c3d.json",
+      "git_blob_sha1": "4139781c236656b8c432157359ca2f078f9f5672",
+      "sha256": "bee1f508fe05523574ed11589ae11a98489cd36592c4e31cafdd6fc78830b636",
+      "bytes": 197941,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-f955.json",
+      "git_blob_sha1": "ab4d41b609e4662c1e5fc7716b473800b3673c49",
+      "sha256": "9fd4c18a1e2153bd47c26f05d43455dd0ad539e2fdbfd5b967264267a20b4a99",
+      "bytes": 203366,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/PolynomialSubstitutionDerivative-strict.log",
+      "git_blob_sha1": "bdc8c6a2f4c230cbcf1d6c69ef939937233bbe9e",
+      "sha256": "7b7b479a449f06b8fdff0ebef7a83e361eaf8719b4b48f4d27df7c4dbf3ab7da",
+      "bytes": 342,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/PolynomialSubstitutionDerivative.lean.txt",
+      "git_blob_sha1": "23ed53006b6862bef48bf9543b2ab370098530ec",
+      "sha256": "a35e2a54416dca1200a702b635383a342360079a149a3a0d5acc36a8d18ef78f",
+      "bytes": 1371,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/PolynomialSubstitutionDerivativeChecks-strict.log",
+      "git_blob_sha1": "fb248c3decae1c40324f496047538fff4560c1b2",
+      "sha256": "f7f18a2fa2fbd720d832d7d8468cd388c852a3ccb8dcce4ac8b189569b34c586",
+      "bytes": 1764,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/PolynomialSubstitutionDerivativeChecks.lean.txt",
+      "git_blob_sha1": "ecfd5961d7025201ee9f287efac21f5cd06592ba",
+      "sha256": "8e706b6b4e3b32482ce98801a19d8496bf37f97b5a27b7d21d019e50daae47c2",
+      "bytes": 1552,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/published-dependencies.log",
+      "git_blob_sha1": "44a12dc3d490f47bfa248c8aafa0909df7f0a1f9",
+      "sha256": "67510bc31e6197346b604baeb6f32030bb251aef6111d553b4f92016435be106",
+      "bytes": 237,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/receipt.json",
+      "git_blob_sha1": "d2452565f81470bed06687ed269472915acda40f",
+      "sha256": "7e3b7a3038e4fc2baf8e5723ea35cd308a3858be51087d6d1fce117418556fe0",
+      "bytes": 4278,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/PolynomialSubstitutionDerivative-strict.log",
+      "git_blob_sha1": "bdc8c6a2f4c230cbcf1d6c69ef939937233bbe9e",
+      "sha256": "7b7b479a449f06b8fdff0ebef7a83e361eaf8719b4b48f4d27df7c4dbf3ab7da",
+      "bytes": 342,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/PolynomialSubstitutionDerivative.lean.txt",
+      "git_blob_sha1": "23ed53006b6862bef48bf9543b2ab370098530ec",
+      "sha256": "a35e2a54416dca1200a702b635383a342360079a149a3a0d5acc36a8d18ef78f",
+      "bytes": 1371,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/PolynomialSubstitutionDerivativeChecks-strict.log",
+      "git_blob_sha1": "dcf0dbad7e032b9737f38c4c9a29c955094047e1",
+      "sha256": "8e5ccbfeb3e194aea4b1280fe7bbc1fb397023db30080404bc8d0e67a9f6bae8",
+      "bytes": 620,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/PolynomialSubstitutionDerivativeChecks.lean.txt",
+      "git_blob_sha1": "5daca116bcfd487e8e64014fdb199192578d63fc",
+      "sha256": "9e883d21ac5ab9d7b37f600eb384ab1dc8c9db0da6adac95e7e164c2235911e7",
+      "bytes": 1504,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/lake-build.log",
+      "git_blob_sha1": "9ff305afc9b9d2571f667a922d2012c28b89eb21",
+      "sha256": "2eda49ddbd6a90eedfb0347bde0871535e0a5fb5b747b77124fa8005af4529fd",
+      "bytes": 3622,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/published-dependencies.log",
+      "git_blob_sha1": "0d41c1b50939ca6f541e7dff1451f037da144a57",
+      "sha256": "9d176c077c24405c946b63be26914d4adaf51dbdda3224b6fa5dc82f6504fca1",
+      "bytes": 173,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/receipt.json",
+      "git_blob_sha1": "921386693d98803fd6394dfbcb8e3f162663f0d8",
+      "sha256": "071dff79536b7eb7263037524348823ebf4f1d368c81598b838d7e7bce3bc0fd",
+      "bytes": 4856,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-audit.json",
+      "git_blob_sha1": "249bc24ad38bdda5d3a5be342077a37581bbc6b4",
+      "sha256": "1b4436e53416eaf5bfa41da0bf4b469876d49a073ad33db6926df35dc40e41ba",
+      "bytes": 8385,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-publication-preflight.json",
+      "git_blob_sha1": "120dd9e221fac390e41678a2103a63dc2a0a79af",
+      "sha256": "26f5f6cb175ffbd6414bb837d698d7ae92c27e1bc570d16076ed16fab9b6d14c",
+      "bytes": 3607,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-reuse.json",
+      "git_blob_sha1": "a48e35f64d4a7d1f8313cb8f4972f4d5ff458125",
+      "sha256": "53d23456c2b7d0e7c0606001ac370f83b66ca715c91b54eac5144d67fffd373a",
+      "bytes": 1436,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/wick-publication-readback.json",
+      "git_blob_sha1": "1ba51e7e3a72b2d651f96f91a2198e0001be68f0",
+      "sha256": "5d4f914f6ae832f7b7c9aef8975d2939ca83b53ce0d23195e951f4349fc06156",
+      "bytes": 12869,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_substitution_derivative.py",
+      "git_blob_sha1": "5caf52f9723e1893a319e5e1d477dc7599eb10c4",
+      "sha256": "63f902165b733914a3654bc389843cbf13c1e851b47f05089bfe656ea38f772b",
+      "bytes": 5424,
+      "full_content_matches": true
+    }
+  ],
+  "exact_tree_delta": [
+    "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+    "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+    "CriticalEmbedding/NewBatch10/HermiteWickHandoff.md",
+    "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingPlan.md",
+    "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.lean",
+    "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeAudit.md",
+    "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean",
+    "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativePlan.md",
+    "CriticalEmbedding/NewBatch10/SPECIALIZATION_QUANTIFIER_AUDIT.md",
+    "CriticalEmbedding/NewBatch10/SUBSTITUTION_DERIVATIVE_RELEASE.md",
+    "CriticalEmbedding/NewBatch10/verification/main-source-sync-239.json",
+    "CriticalEmbedding/NewBatch10/verification/main-source-sync-50c.json",
+    "CriticalEmbedding/NewBatch10/verification/main-source-sync-c3d.json",
+    "CriticalEmbedding/NewBatch10/verification/main-source-sync-f955.json",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/PolynomialSubstitutionDerivative-strict.log",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/PolynomialSubstitutionDerivative.lean.txt",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/PolynomialSubstitutionDerivativeChecks-strict.log",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/PolynomialSubstitutionDerivativeChecks.lean.txt",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/published-dependencies.log",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-1/receipt.json",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/PolynomialSubstitutionDerivative-strict.log",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/PolynomialSubstitutionDerivative.lean.txt",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/PolynomialSubstitutionDerivativeChecks-strict.log",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/PolynomialSubstitutionDerivativeChecks.lean.txt",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/lake-build.log",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/published-dependencies.log",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/receipt.json",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-audit.json",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-publication-preflight.json",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-reuse.json",
+    "CriticalEmbedding/NewBatch10/verification/wick-publication-readback.json",
+    "CriticalEmbedding/NewBatch10/verify_substitution_derivative.py"
+  ],
+  "fresh_main_after_readback": "72b57b61356d763029a4da446841def3339f924e",
+  "scope": "Adds one verified T10 theorem to 88 previously published checked declarations, giving 89 (72 theorems including four named checks, 17 definitions). T11 Lean sources are excluded; Theorem 1 remains open."
+}

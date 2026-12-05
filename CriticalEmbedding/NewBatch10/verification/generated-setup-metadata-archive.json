@@ -1,0 +1,190 @@
+{
+  "at": "2026-12-05T20:36:19.773983+00:00",
+  "published_commit": "72b57b61356d763029a4da446841def3339f924e",
+  "scope": "Lossless archive of generated setup JSON metadata for unchanged published B10 modules in this checkout only. No Lean source, raw verification log, olean, trace, shared cache or other checkout changed. Performed with no active root compiler before T11 retry.",
+  "archive": "/workspace/scratch/b4ae3891f810/b10-published-setup-metadata-20261205T203619Z.tar.gz",
+  "archive_bytes": 1620990,
+  "archive_sha256": "7665fc150b729469a17236c806a4edcd842683e252639a73df9dd6a14f2404e2",
+  "full_archive_contents_verified_before_removal": true,
+  "count": 25,
+  "original_bytes": 40647869,
+  "free_bytes_before": 118190080,
+  "free_bytes_after": 157196288,
+  "files": [
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/All.setup.json",
+      "bytes": 1797479,
+      "sha256": "df059c0ee6ba84a7378157b2b1d5944da1bf8554bab92194e130ab8bc3f274a0",
+      "published_source": "CriticalEmbedding/NewBatch10/All.lean",
+      "published_source_git_blob": "bfc475d5184814704dbcff3acc153f985cea1468"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/CancellationChecks.setup.json",
+      "bytes": 2051808,
+      "sha256": "70167535dfc75bf9ec631fba0e3adb371626746bb8e0f9953867cd57d89f3910",
+      "published_source": "CriticalEmbedding/NewBatch10/CancellationChecks.lean",
+      "published_source_git_blob": "a59b8b2ba2ce41f0dcf9e5a7922b78c5f996e742"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/Checks.setup.json",
+      "bytes": 1797482,
+      "sha256": "0490f84b8fe474d8ba7bd4241f6345a34d59e256eb2155f61f6c4722d2970b56",
+      "published_source": "CriticalEmbedding/NewBatch10/Checks.lean",
+      "published_source_git_blob": "efb652cc401664115342356185087a026b085223"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/ExtensionChecks.setup.json",
+      "bytes": 2215079,
+      "sha256": "b0dbc82b280e6a7e47b418be3632992ed844ffcb86b244995d5c2f44c9d8649b",
+      "published_source": "CriticalEmbedding/NewBatch10/ExtensionChecks.lean",
+      "published_source_git_blob": "996b27c0b64877c43a6d4bec81f7dd0df2090d8f"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/HermiteWickChecks.setup.json",
+      "bytes": 1478569,
+      "sha256": "824ce693ed6a571b8c58248f1ada125b26e3e88c49d93d687d3fcc586d2ac97a",
+      "published_source": "CriticalEmbedding/NewBatch10/HermiteWickChecks.lean",
+      "published_source_git_blob": "fc5f20ee61c74af59b6defddc6a022cc884e7bbe"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/HermiteWickCoordinates.setup.json",
+      "bytes": 1090253,
+      "sha256": "0f08a47039c37c8cdb47f0006c73d54db70db30aa9c1225bff9b427020d3c41f",
+      "published_source": "CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean",
+      "published_source_git_blob": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/HermiteWickOperators.setup.json",
+      "bytes": 1175841,
+      "sha256": "8896328f4c8edbb83726fd5b7531bf285d9f19e576622147e7f1fd41c19eeb5c",
+      "published_source": "CriticalEmbedding/NewBatch10/HermiteWickOperators.lean",
+      "published_source_git_blob": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.setup.json",
+      "bytes": 2050788,
+      "sha256": "766ae183e3855fd8e0873d1b659d93a243c11c1d8336fd83fa26d1f30e59a387",
+      "published_source": "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean",
+      "published_source_git_blob": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/ObliqueTangentProjection.setup.json",
+      "bytes": 1796254,
+      "sha256": "8b2e20dcdc78c4ce60c301b372245b592085065a0bcf4871e02f2b3871d38718",
+      "published_source": "CriticalEmbedding/NewBatch10/ObliqueTangentProjection.lean",
+      "published_source_git_blob": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.setup.json",
+      "bytes": 751288,
+      "sha256": "92aed71c0560b552c412682f08cea0e0f87b821ce5b46b9c5e479717ac2a9a35",
+      "published_source": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.lean",
+      "published_source_git_blob": "23ed53006b6862bef48bf9543b2ab370098530ec"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.setup.json",
+      "bytes": 1001661,
+      "sha256": "f5536e666169f638fe5c3bbb8b0aaa3b683721959ffc64042ea2a4a23eac5906",
+      "published_source": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivativeChecks.lean",
+      "published_source_git_blob": "5daca116bcfd487e8e64014fdb199192578d63fc"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/ProjectedStableInverse.setup.json",
+      "bytes": 1359159,
+      "sha256": "3c72eed7a7c686df73f1835f5ecc014dea2d94866ecc5ecab11cbf9ebffb6aec",
+      "published_source": "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean",
+      "published_source_git_blob": "418c54ba3671679c549b77a1c8fb553ae873792c"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.setup.json",
+      "bytes": 1984885,
+      "sha256": "7e904c5ad8af558c56cf894c49aff39f1d75c7a95ed7fb7b161b343578ecaff1",
+      "published_source": "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean",
+      "published_source_git_blob": "086cda2ea35ea328a0d330cf3adc8254eb95e12c"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/SmoothTwoFrame.setup.json",
+      "bytes": 1405953,
+      "sha256": "d85bbd64cba64ccf00b1fe9fca95954cbb077115c98b74b2a4e181dc8d15535d",
+      "published_source": "CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean",
+      "published_source_git_blob": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/StabilizedNormalChecks.setup.json",
+      "bytes": 2060678,
+      "sha256": "13adc619727da8ccbce8bf396e80b66e4726e5d27b0614a3f8324bfc0080169f",
+      "published_source": "CriticalEmbedding/NewBatch10/StabilizedNormalChecks.lean",
+      "published_source_git_blob": "b23092ea01735bc183c9f69beb3540402fda9e82"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/StabilizedNormalColumns.setup.json",
+      "bytes": 1809141,
+      "sha256": "737698221571ecb8ad5d979d9f94454e515248ad0fcc2c90c395dae39f7127a4",
+      "published_source": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "published_source_git_blob": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/StabilizedNormalSections.setup.json",
+      "bytes": 2060494,
+      "sha256": "d3c922e34fac98fb753dc6330faa604059aa786bc4031bf61f44c685f11e6dc1",
+      "published_source": "CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean",
+      "published_source_git_blob": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/StableBundleCancellation.setup.json",
+      "bytes": 2213524,
+      "sha256": "4a5c255505e50146892c03c9904144914b02ee6ac984341274a69b763c5d3d99",
+      "published_source": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "published_source_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/StableBundleRestriction.setup.json",
+      "bytes": 1796627,
+      "sha256": "6647e9c3fd1427d833b443ef2ea1f34d9e227dbf2c6c7446614a9283392c4093",
+      "published_source": "CriticalEmbedding/NewBatch10/StableBundleRestriction.lean",
+      "published_source_git_blob": "bde52c7147ceca9fb44f0606bb523ac6f90900a9"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/StableSplitAlgebra.setup.json",
+      "bytes": 663109,
+      "sha256": "b1ffba12d11af9a12d2dfb16c84cbe1324fc0d254328cb2e990708b3d12dabe8",
+      "published_source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "published_source_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/StableTrivializationInput.setup.json",
+      "bytes": 1796441,
+      "sha256": "f5fe3e051e43e468839776d39c2cd4ac917a78526beac00d9c4e7891b47e0896",
+      "published_source": "CriticalEmbedding/NewBatch10/StableTrivializationInput.lean",
+      "published_source_git_blob": "16074c0edd8e6283f11072b55e42108957b77187"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/TangentStableCompatibility.setup.json",
+      "bytes": 2213888,
+      "sha256": "4ab81cb18c2f5c152d124d282951dedfb3aacc3e000d504bc6349641eb565242",
+      "published_source": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+      "published_source_git_blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/TransverseComplement.setup.json",
+      "bytes": 1358610,
+      "sha256": "2aa16fdfbc3573b3c38d751a384f84ea00c14b71835444a6853f14e84a420fce",
+      "published_source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "published_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/TwoNormalProjection.setup.json",
+      "bytes": 1359156,
+      "sha256": "a5ad074daa4d471bf4c1094d4ea5f8e799c73eec020b4226dba692b1a0aeb26f",
+      "published_source": "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean",
+      "published_source_git_blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.setup.json",
+      "bytes": 1359702,
+      "sha256": "74a26ff923c218893353e4bd693edb1b123a6dc9229a8727555d6e422c0bfe2c",
+      "published_source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "published_source_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e"
+    }
+  ]
+}

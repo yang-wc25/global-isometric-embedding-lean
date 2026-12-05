@@ -1,0 +1,18 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.olean', 'CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean']
+'CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@factorialCoeffPairing_X_mul : ∀ {ι : Type u_1} {R : Type u_2} [inst : Fintype ι] [inst_1 : CommSemiring R] (i : ι)
+  (P Q : MvPolynomial ι R),
+  ((X i * P).coeff.sum fun a c => c * ↑(∏ j, (a j).factorial) * Q.coeff a) =
+    P.coeff.sum fun a c => c * ↑(∏ j, (a j).factorial) * ((pderiv i) Q).coeff a
+CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean:34:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (X ?i * ?P).coeff.sum fun a c => c * ↑(∏ j, (a j).factorial) * (AddMonoidAlgebra.coeff ?Q) a
+in the target expression
+  ((X 0 * P).coeff.sum fun a c => (c * ∏ j, (a j).factorial) * Q.coeff a) = 7
+
+e : Fin 2 → Fin 2 →₀ ℕ := fun j => Finsupp.single j 1
+P : MvPolynomial (Fin 2) ℕ := (monomial (e 0)) 1 + (monomial (e 1)) 1
+Q : MvPolynomial (Fin 2) ℕ := (monomial (e 0 + e 0)) 2 + (monomial (e 1 + e 0)) 3
+hne : e 0 + e 0 ≠ e 1 + e 0
+hq0 : Q.coeff (e 0 + e 0) = 2
+hq1 : Q.coeff (e 1 + e 0) = 3
+⊢ ((X 0 * P).coeff.sum fun a c => (c * ∏ j, (a j).factorial) * Q.coeff a) = 7

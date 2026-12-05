@@ -1,0 +1,22 @@
+COMMAND: ['lake', 'build', 'CriticalEmbedding.NewBatch10.PolynomialFactorialPairingChecks', 'CriticalEmbedding']
+ℹ [1425/1443] Built CriticalEmbedding.NewBatch10.PolynomialFactorialPairing (1.3s)
+info: CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean:56:0: 'CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1503/1511] Built CriticalEmbedding.NewBatch10.PolynomialFactorialPairingChecks (1.9s)
+warning: CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean:11:0: 'CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean:12:0: @factorialCoeffPairing_X_mul : ∀ {ι : Type u_1} {R : Type u_2} [inst : Fintype ι] [inst_1 : CommSemiring R] (i : ι)
+  (P Q : MvPolynomial ι R),
+  ((X i * P).coeff.sum fun a c => c * ↑(∏ j, (a j).factorial) * Q.coeff a) =
+    P.coeff.sum fun a c => c * ↑(∏ j, (a j).factorial) * ((pderiv i) Q).coeff a
+⚠ [2578/2621] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2619/2621] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2621 jobs).

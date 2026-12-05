@@ -1,0 +1,29 @@
+{
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "files": {
+    "Mathlib/Algebra/MvPolynomial/Basic.lean": {
+      "git_blob_sha1": "41581a91eb4057e8e08dd2a4f3b8f29276b058e3",
+      "sha256": "704a2138feea2e2ec33dfd70484a27ed6b580c714294a90b771b7bbf974cee41"
+    },
+    "Mathlib/Algebra/MvPolynomial/PDeriv.lean": {
+      "git_blob_sha1": "5b1bf107a8eeb749d4435ffe64151aa8cc1ad335",
+      "sha256": "87ba4c31d8ac6e018ad37ef91dd3ae8e92ca42e0d65e34f8b9d9da1b54c6a636"
+    },
+    "Mathlib/Data/Nat/Factorial/Basic.lean": {
+      "git_blob_sha1": "cb31155696b4728e7025a3c6a1ab7cef05e8329e",
+      "sha256": "8728bc17da88bbf503a28686b362661a1449c567d5bba740669593d93054ded7"
+    },
+    "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean": {
+      "git_blob_sha1": "1cdf5007c7c49a68a86da30d136b76c791e29a57",
+      "sha256": "45b548e8d8491da4820c71eb29b0a2c92786f98e300d947e677f6fbe16e6f78a"
+    },
+    "Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean": {
+      "git_blob_sha1": "e5e8effe10b93797a7ed9e51f1494fa33209e4e3",
+      "sha256": "b39f19daf0988119572dc908b7d70c9b1b0a7c597f61e3f217acf2d8ed69ccd9"
+    },
+    "Mathlib/Data/ZMod/Basic.lean": {
+      "git_blob_sha1": "aa726b1c3b551100c23970554d93064c758bd8b6",
+      "sha256": "f86120453447f00e0c87188381e0e8d15e0d8c85a080c8f8a8ba2da04f5e2f8a"
+    }
+  }
+}

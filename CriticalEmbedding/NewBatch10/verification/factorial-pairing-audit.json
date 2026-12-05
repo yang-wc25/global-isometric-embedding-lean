@@ -1,0 +1,379 @@
+{
+  "status": "verified",
+  "issue_comment": 7444832221,
+  "initial_plan_git_blob": "e03f0da81e67a114178b3c23edadaea7b4aa0aed",
+  "registered_public_names": [
+    "CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul"
+  ],
+  "verified_public_names": [
+    "CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul"
+  ],
+  "verified_public_name_count": 1,
+  "native_axiom_check": {
+    "CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "full_native_type_lines": [
+    "@factorialCoeffPairing_X_mul : ∀ {ι : Type u_1} {R : Type u_2} [inst : Fintype ι] [inst_1 : CommSemiring R] (i : ι)",
+    "  (P Q : MvPolynomial ι R),",
+    "  ((X i * P).coeff.sum fun a c => c * ↑(∏ j, (a j).factorial) * Q.coeff a) =",
+    "    P.coeff.sum fun a c => c * ↑(∏ j, (a j).factorial) * ((pderiv i) Q).coeff a"
+  ],
+  "source_review": {
+    "signature_matches_registered_plan_byte_for_byte": true,
+    "public_theorems": 1,
+    "private_theorems": [
+      "factorialProduct_single_add"
+    ],
+    "public_definitions": 0,
+    "anonymous_examples_checked": [
+      "Over ℕ, P = X₀ + X₁ and Q = 2X₀² + 3X₀X₁ give 4+3=7.",
+      "Over ZMod 2, P = X₀ and Q = X₀² give zero."
+    ],
+    "native_checks_queries": {
+      "print_axioms": 1,
+      "explicit_type": 1
+    },
+    "source_holes_or_custom_axioms_found": false
+  },
+  "verified_run_inputs": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean": {
+      "git_blob_sha1": "2015a47ce8bc24f65635d95af153665794821bd4",
+      "sha256": "ce5669f7ed125271285e1b770460f904be2f1e244875615e4a901423debe0862"
+    },
+    "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean": {
+      "git_blob_sha1": "474b0afab816afee88e8af88b37e446330af6b40",
+      "sha256": "65aca5fca759eb5760087a2a5f021611cf973c57a7e01307f5196078e9ffcbc9"
+    },
+    "CriticalEmbedding.lean": {
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lake-manifest.json": {
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "runner_hashes_separate_from_seven_inputs": {
+    "CriticalEmbedding/NewBatch10/verify_factorial_pairing.py": {
+      "git_blob_sha1": "fd2ed35d3b81ac6e05d4b98adf03edc1a74a1f14",
+      "sha256": "0dc8807d43334d3b1a14fd65ea4e2c22afe034a4dbddcc71f0103da8f741376c"
+    },
+    "CriticalEmbedding/NewBatch10/verify_restriction.py": {
+      "git_blob_sha1": "3ea1664555144bf36db5472ea651e23d6d327284",
+      "sha256": "219413c23f69351bfdd2afb2e2f9cdc6bcf48e2c53548ca05ede3efee05eafa7"
+    }
+  },
+  "source_diffs": {
+    "round_1_to_2": "Only the final ac_rfl was replaced by an explicit commutativity/associativity chain. Check source unchanged.",
+    "round_2_to_3": "Only the first example’s rewriting step changed to apply the same theorem with R=ℕ, simplify Nat.cast_id in that specialized equality, then rewrite. Both example headers and the producer are unchanged."
+  },
+  "published_inputs_full_byte_readback": {
+    "repository": "yang-wc25/global-isometric-embedding-lean",
+    "fixed_commit": "e19957e9f5d92c1286939be12f3b3b935d4cffa4",
+    "method": "Decoded five full GitHub base64 file responses and compared to the frozen local bytes. Digests and byte counts recomputed independently.",
+    "files": {
+      "CriticalEmbedding/Foundations/Target.lean": {
+        "bytes": 1675,
+        "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+      },
+      "CriticalEmbedding.lean": {
+        "bytes": 44,
+        "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+        "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+      },
+      "lake-manifest.json": {
+        "bytes": 3531,
+        "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+        "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+      },
+      "lakefile.lean": {
+        "bytes": 360,
+        "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+        "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      }
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "result": "failed",
+      "receipt": "factorial-pairing-2026-12-05/round-1/receipt.json",
+      "receipt_sha256": "ef140147088afaa87c03b57f617f6e17eb12937e905b6591e4299bbf0cbf15c6",
+      "queued_at": "2026-12-05T20:31:00.547903+00:00",
+      "lock_acquired_at": "2026-12-05T20:32:59.771167+00:00",
+      "last_command_finished_at": "2026-12-05T20:33:05.239282+00:00",
+      "commands": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "Mathlib.Algebra.MvPolynomial.PDeriv",
+            "Mathlib.Data.Nat.Factorial.Basic",
+            "Mathlib.Data.ZMod.Basic"
+          ],
+          "started_at": "2026-12-05T20:32:59.771576+00:00",
+          "log": "published-dependencies.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T20:33:02.152860+00:00",
+          "raw_log_sha256": "f76fb86dfde7e929466b575ff691678f1f6b2cc59d3bfee9fbaa525485f3aaf2",
+          "lake_jobs": 1500
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.olean",
+            "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean"
+          ],
+          "started_at": "2026-12-05T20:33:02.153685+00:00",
+          "log": "PolynomialFactorialPairing-strict.log",
+          "exit_code": 1,
+          "finished_at": "2026-12-05T20:33:05.239282+00:00",
+          "raw_log_sha256": "c4a8dd748b7d91f49d19a467831ad7fd08f7d519c07e2447815efc937bf86655"
+        }
+      ],
+      "candidate_source_snapshots": [
+        {
+          "source": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean",
+          "snapshot": "PolynomialFactorialPairing.lean.txt",
+          "git_blob_sha1": "59a252b3977de3b34d6e35336d4618c749af3963"
+        },
+        {
+          "source": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean",
+          "snapshot": "PolynomialFactorialPairingChecks.lean.txt",
+          "git_blob_sha1": "a8d8bec42b193a2aca4c0910c3ec9dd413ae3092"
+        }
+      ],
+      "input_hashes_recomputed": 7,
+      "snapshot_hashes_recomputed": 2,
+      "runner_hashes_recomputed": 2,
+      "inputs_unchanged": true,
+      "producer_native_output_axioms": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checks_strict_ran": false,
+      "final_lake_ran": false,
+      "failure": "Final ac_rfl failed. The resulting sorryAx is error recovery and was excluded.",
+      "counted_as_release_verification": false
+    },
+    {
+      "round": 2,
+      "result": "failed",
+      "receipt": "factorial-pairing-2026-12-05/round-2/receipt.json",
+      "receipt_sha256": "c6bf3bfdc9b5d1c4d4040b4adef295305335bc858f7f3e8f2ab31c399f8728b3",
+      "queued_at": "2026-12-05T20:36:25.965341+00:00",
+      "lock_acquired_at": "2026-12-05T20:38:42.643032+00:00",
+      "last_command_finished_at": "2026-12-05T20:38:50.577498+00:00",
+      "commands": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "Mathlib.Algebra.MvPolynomial.PDeriv",
+            "Mathlib.Data.Nat.Factorial.Basic",
+            "Mathlib.Data.ZMod.Basic"
+          ],
+          "started_at": "2026-12-05T20:38:42.645868+00:00",
+          "log": "published-dependencies.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T20:38:44.218263+00:00",
+          "raw_log_sha256": "f76fb86dfde7e929466b575ff691678f1f6b2cc59d3bfee9fbaa525485f3aaf2",
+          "lake_jobs": 1500
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.olean",
+            "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean"
+          ],
+          "started_at": "2026-12-05T20:38:44.218920+00:00",
+          "log": "PolynomialFactorialPairing-strict.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T20:38:46.945571+00:00",
+          "raw_log_sha256": "85642f9100080af66bd1e346cabefe2423a7e652be7ccc7a36f2ae2485121fc4"
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.olean",
+            "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean"
+          ],
+          "started_at": "2026-12-05T20:38:46.946149+00:00",
+          "log": "PolynomialFactorialPairingChecks-strict.log",
+          "exit_code": 1,
+          "finished_at": "2026-12-05T20:38:50.577498+00:00",
+          "raw_log_sha256": "d34516c4025214bc4f4d33f55ca1ed18369190eb469b8b2574fe12e08ab860ce"
+        }
+      ],
+      "candidate_source_snapshots": [
+        {
+          "source": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean",
+          "snapshot": "PolynomialFactorialPairing.lean.txt",
+          "git_blob_sha1": "2015a47ce8bc24f65635d95af153665794821bd4"
+        },
+        {
+          "source": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean",
+          "snapshot": "PolynomialFactorialPairingChecks.lean.txt",
+          "git_blob_sha1": "a8d8bec42b193a2aca4c0910c3ec9dd413ae3092"
+        }
+      ],
+      "input_hashes_recomputed": 7,
+      "snapshot_hashes_recomputed": 2,
+      "runner_hashes_recomputed": 2,
+      "inputs_unchanged": true,
+      "producer_native_output_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checks_strict_ran": true,
+      "final_lake_ran": false,
+      "failure": "Direct rewrite could not match the first example’s uncast natural factorial product, after printing the correct native type and standard axiom list.",
+      "counted_as_release_verification": false
+    },
+    {
+      "round": 3,
+      "result": "verified",
+      "receipt": "factorial-pairing-2026-12-05/round-3/receipt.json",
+      "receipt_sha256": "ea9bef44c50a898605bbfd7b869f04bfe2a47cd0d16c69d6dd1ac4fd2b24bbe1",
+      "queued_at": "2026-12-05T20:40:39.131583+00:00",
+      "lock_acquired_at": "2026-12-05T20:41:21.505764+00:00",
+      "last_command_finished_at": "2026-12-05T20:41:34.918968+00:00",
+      "commands": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "Mathlib.Algebra.MvPolynomial.PDeriv",
+            "Mathlib.Data.Nat.Factorial.Basic",
+            "Mathlib.Data.ZMod.Basic"
+          ],
+          "started_at": "2026-12-05T20:41:21.506087+00:00",
+          "log": "published-dependencies.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T20:41:22.989385+00:00",
+          "raw_log_sha256": "f76fb86dfde7e929466b575ff691678f1f6b2cc59d3bfee9fbaa525485f3aaf2",
+          "lake_jobs": 1500
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.olean",
+            "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean"
+          ],
+          "started_at": "2026-12-05T20:41:22.989950+00:00",
+          "log": "PolynomialFactorialPairing-strict.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T20:41:25.244519+00:00",
+          "raw_log_sha256": "85642f9100080af66bd1e346cabefe2423a7e652be7ccc7a36f2ae2485121fc4"
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.olean",
+            "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean"
+          ],
+          "started_at": "2026-12-05T20:41:25.245041+00:00",
+          "log": "PolynomialFactorialPairingChecks-strict.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T20:41:28.344988+00:00",
+          "raw_log_sha256": "9d470b7f20bab6a0053863b47add4fdd483e395c3609d62439de7b822cae46fb"
+        },
+        {
+          "command": [
+            "lake",
+            "build",
+            "CriticalEmbedding.NewBatch10.PolynomialFactorialPairingChecks",
+            "CriticalEmbedding"
+          ],
+          "started_at": "2026-12-05T20:41:28.351373+00:00",
+          "log": "lake-build.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T20:41:34.918968+00:00",
+          "raw_log_sha256": "979e9ca60a26bb64698f1c46b912238069c5b2d1eb87b3867e220678a7b49e62",
+          "lake_jobs": 2621
+        }
+      ],
+      "candidate_source_snapshots": [
+        {
+          "source": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean",
+          "snapshot": "PolynomialFactorialPairing.lean.txt",
+          "git_blob_sha1": "2015a47ce8bc24f65635d95af153665794821bd4"
+        },
+        {
+          "source": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean",
+          "snapshot": "PolynomialFactorialPairingChecks.lean.txt",
+          "git_blob_sha1": "474b0afab816afee88e8af88b37e446330af6b40"
+        }
+      ],
+      "input_hashes_recomputed": 7,
+      "snapshot_hashes_recomputed": 2,
+      "runner_hashes_recomputed": 2,
+      "inputs_unchanged": true,
+      "producer_native_output_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checks_strict_ran": true,
+      "final_lake_ran": true,
+      "receipt_finished_at": "2026-12-05T20:41:34.921045+00:00",
+      "counted_as_release_verification": true
+    }
+  ],
+  "scope": "One coefficient identity over a commutative semiring and finite variable type. The private support-weight calculation and two anonymous examples add zero public names. The mathematical dependencies of the Gaussian inverse and main critical embedding theorem remain open."
+}

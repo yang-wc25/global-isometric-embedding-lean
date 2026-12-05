@@ -1,0 +1,20 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.olean', 'CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean']
+CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean:53:2: error: Tactic `rfl` failed: equality lhs
+  ↑(∏ j, (a j).factorial) * (Q.coeff (a + Finsupp.single i 1) * (P.coeff a * (↑(a i) + 1)))
+is not definitionally equal to rhs
+  ↑(∏ j, (a j).factorial) * (P.coeff a * (Q.coeff (a + Finsupp.single i 1) * (↑(a i) + 1)))
+
+ι : Type u_1
+R : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : CommSemiring R
+i : ι
+P Q : MvPolynomial ι R
+a : ι →₀ ℕ
+a✝ : a ∈ P.support
+⊢ ↑(∏ j, (a j).factorial) * (Q.coeff (a + Finsupp.single i 1) * (P.coeff a * (↑(a i) + 1))) =
+    ↑(∏ j, (a j).factorial) * (P.coeff a * (Q.coeff (a + Finsupp.single i 1) * (↑(a i) + 1)))
+'CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

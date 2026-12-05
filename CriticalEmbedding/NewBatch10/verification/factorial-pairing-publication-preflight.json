@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-05T20:48:00.927879+00:00",
+  "main": "1bab1f1209b54ac018f4109d68e10d187b5d16bd",
+  "actual_parent_tree": "127f73bc7056a0089db0044736e9a42cb0bd2dac",
+  "source_sync": "main-source-sync-1bab.json",
+  "external_source_count": 1533,
+  "compiled_receipt": "factorial-pairing-2026-12-05/round-3/receipt.json",
+  "input_checks": [
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "compiled_hashes": {
+        "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+      },
+      "local_unchanged": true,
+      "published": true,
+      "remote_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean",
+      "compiled_hashes": {
+        "git_blob_sha1": "2015a47ce8bc24f65635d95af153665794821bd4",
+        "sha256": "ce5669f7ed125271285e1b770460f904be2f1e244875615e4a901423debe0862"
+      },
+      "local_unchanged": true,
+      "published": false,
+      "remote_matches": null
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean",
+      "compiled_hashes": {
+        "git_blob_sha1": "474b0afab816afee88e8af88b37e446330af6b40",
+        "sha256": "65aca5fca759eb5760087a2a5f021611cf973c57a7e01307f5196078e9ffcbc9"
+      },
+      "local_unchanged": true,
+      "published": false,
+      "remote_matches": null
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "compiled_hashes": {
+        "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+        "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+      },
+      "local_unchanged": true,
+      "published": true,
+      "remote_matches": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "compiled_hashes": {
+        "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+        "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+      },
+      "local_unchanged": true,
+      "published": true,
+      "remote_matches": true
+    },
+    {
+      "path": "lakefile.lean",
+      "compiled_hashes": {
+        "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+        "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+      },
+      "local_unchanged": true,
+      "published": true,
+      "remote_matches": true
+    },
+    {
+      "path": "lean-toolchain",
+      "compiled_hashes": {
+        "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "local_unchanged": true,
+      "published": true,
+      "remote_matches": true
+    }
+  ],
+  "all_seven_compiled_inputs_unchanged": true,
+  "all_five_existing_inputs_match_immutable_main": true,
+  "commands_actual_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "actual_axioms": {
+    "CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "One new public T11 theorem, zero public definitions; original Correction #8 retains physical pairing, Gaussian norm and unitary representation."
+}
