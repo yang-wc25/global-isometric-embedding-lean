@@ -1,0 +1,35 @@
+'CriticalEmbedding.NewBatch04.complexAmbientEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexAmbientEquiv_apply_coord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.complexAmbientEquiv_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexAmbientHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexAmbientHaar_isAddHaarMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.integral_complexAmbientHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexAmbientGaussianMonomialMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.radialGaussianMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.radialGaussianMoment_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.radialGaussianMoment_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.ComplexUnitSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexSphereProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexSphereProbability_isProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexSpherePolarIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexMonomialSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexMonomialSq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereGaussianMonomialFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereSurfaceMonomialMoment_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereProbabilityMonomialMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

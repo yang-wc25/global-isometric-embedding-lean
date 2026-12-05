@@ -1,0 +1,4 @@
+✔ [2896/2901] Built CriticalEmbedding.NewBatch04.SphereRotations (2.3s)
+✔ [2900/2945] Built CriticalEmbedding.NewBatch04.SphereMonomialOrthogonality (1.0s)
+✔ [3174/3174] Built CriticalEmbedding.NewBatch04.SphereKoszulAll (1.5s)
+Build completed successfully (3174 jobs).

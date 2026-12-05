@@ -1,0 +1,10 @@
+CriticalEmbedding/NewBatch04/RadialGaussianMoments.lean:24:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?c • ?x
+in the target expression
+  (fun x => (x ^ d).toNNReal • f x) r = (fun x => x ^ d * f x) r
+
+d : ℕ
+f : ℝ → ℝ
+r : ℝ
+hr : r ∈ Ioi 0
+⊢ (fun x => (x ^ d).toNNReal • f x) r = (fun x => x ^ d * f x) r

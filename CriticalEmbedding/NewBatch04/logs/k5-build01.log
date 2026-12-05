@@ -1,0 +1,34 @@
+✔ [2570/2586] Built CriticalEmbedding.NewBatch04.NormalizedKoszulAlgebra (2.4s)
+✔ [2586/2589] Built CriticalEmbedding.CompactParametrix.ExteriorHilbert (1.9s)
+✔ [2587/2589] Built CriticalEmbedding.CompactParametrix.ExteriorMatrix (3.1s)
+✔ [2588/2798] Built CriticalEmbedding.CompactParametrix.ExteriorAdjoint (2.0s)
+✔ [2876/2877] Built CriticalEmbedding.CompactParametrix.TensorEuclidean (2.5s)
+✖ [2877/2877] Building CriticalEmbedding.NewBatch04.HilbertKoszul (5.2s)
+trace: .> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/8c259e0f2d13/repo/CriticalEmbedding/NewBatch04/HilbertKoszul.lean -o /workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch04/HilbertKoszul.olean -i /workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch04/HilbertKoszul.ilean -c /workspace/scratch/8c259e0f2d13/repo/.lake/build/ir/CriticalEmbedding/NewBatch04/HilbertKoszul.c --setup /workspace/scratch/8c259e0f2d13/repo/.lake/build/ir/CriticalEmbedding/NewBatch04/HilbertKoszul.setup.json --json
+warning: CriticalEmbedding/NewBatch04/HilbertKoszul.lean:51:28: This simp argument is unused:
+  Finset.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hilbertKoszulDelta, TensorProduct.mapL_tmul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch04/HilbertKoszul.lean:51:46: This simp argument is unused:
+  TensorProduct.mapL_tmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hilbertKoszulDelta, Finset.sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: CriticalEmbedding/NewBatch04/HilbertKoszul.lean:97:2: failed to synthesize
+  AddMonoidHomClass ((HardyKoszulSpace m →L[ℂ] HardyKoszulSpace m) ≃ₗᵢ⋆[ℂ] HardyKoszulSpace m →L[ℂ] HardyKoszulSpace m)
+    ?m.75 ?m.76
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Some required targets logged failures:
+- CriticalEmbedding.NewBatch04.HilbertKoszul
+error: build failed

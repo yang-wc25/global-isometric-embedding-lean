@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "lake",
+    "exe",
+    "cache",
+    "get",
+    "Mathlib.Analysis.Complex.Isometry"
+  ],
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "start_utc": "2026-12-05T18:31:57.506320+00:00",
+  "target_olean_present_at_start": false,
+  "lock_acquired_utc": "2026-12-05T18:41:05.243976+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-05T18:41:12.302481+00:00",
+  "target_olean_present_after": true,
+  "log_sha256": "79b83cb85fd6b252ed20b8c57f86d3757547aafcc5207a631467b93b1e927a48"
+}

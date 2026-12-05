@@ -1,0 +1,95 @@
+'CriticalEmbedding.NewBatch04.complexAmbientEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexAmbientEquiv_apply_coord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.complexAmbientEquiv_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexAmbientHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexAmbientHaar_isAddHaarMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.integral_complexAmbientHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexAmbientGaussianMonomialMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.radialGaussianMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.radialGaussianMoment_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.radialGaussianMoment_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.ComplexUnitSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexSphereProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexSphereProbability_isProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexSpherePolarIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexMonomialSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexMonomialSq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereGaussianMonomialFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereSurfaceMonomialMoment_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereProbabilityMonomialMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.coordinateRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.coordinateRotation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereRotation_apply_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.coordinateRotation_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereRotation_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.complexMonomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexMonomial_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.complexMonomial_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereMonomial_cross_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereMonomial_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereMonomial_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.normalizedKoszulDelta_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.HardyKoszulSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyKoszulSpace_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyKoszulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyKoszulEquiv_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulDirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch04.sphereProbabilityMonomialMoment : ∀ {m : ℕ} (hm : 0 < m)
+  (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+  ∫ (u : CriticalEmbedding.NewBatch04.ComplexUnitSphere m),
+      CriticalEmbedding.NewBatch04.complexMonomialSq a ↑u ∂CriticalEmbedding.NewBatch04.complexSphereProbability hm =
+    CriticalEmbedding.NewBatch04.hardyMonomialNorm a ^ 2
+@CriticalEmbedding.NewBatch04.sphereMonomial_gram : ∀ {m : ℕ} (hm : 0 < m)
+  (a b : CriticalEmbedding.NewBatch04.HardyIndex m),
+  ∫ (u : CriticalEmbedding.NewBatch04.ComplexUnitSphere m),
+      CriticalEmbedding.NewBatch04.complexMonomial b ↑u *
+        star
+          (CriticalEmbedding.NewBatch04.complexMonomial a
+            ↑u) ∂CriticalEmbedding.NewBatch04.complexSphereProbability hm =
+    if a = b then ↑(CriticalEmbedding.NewBatch04.hardyMonomialNorm a ^ 2) else 0
+CriticalEmbedding.NewBatch04.hilbertKoszulDelta_square : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hilbertKoszulDelta m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulDelta m = 0
+CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint : ∀ (m : ℕ),
+  ContinuousLinearMap.adjoint (CriticalEmbedding.NewBatch04.hilbertKoszulDelta m) =
+    ∑ j,
+      TensorProduct.mapL (ContinuousLinearMap.adjoint (CriticalEmbedding.NewBatch04.hardyShift j))
+        (CriticalEmbedding.CompactParametrix.exteriorHilbertOperator (CriticalEmbedding.NewBatch04.exteriorCreate j))
+CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_delta : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap m ∘ₗ CriticalEmbedding.NewBatch04.polynomialKoszulDelta m =
+    ↑(CriticalEmbedding.NewBatch04.hilbertKoszulDelta m) ∘ₗ CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap m

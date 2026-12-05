@@ -1,0 +1,100 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/M3Axioms.olean",
+    "CriticalEmbedding/NewBatch04/M3Axioms.lean"
+  ],
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "LEAN_PATH": "/workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "start_utc": "2026-12-05T18:51:22.960169+00:00",
+  "lock_acquired_utc": "2026-12-05T19:02:19.811889+00:00",
+  "command_start_utc": "2026-12-05T19:02:22.767285+00:00",
+  "source_sha256_before": "bf7da4ff2939236811570ef6f65a6e440b31d61aacf20ff197223c098bcdf93e",
+  "sources_sha256_before": {
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+    "CriticalEmbedding/NewBatch04/SphereRotations.lean": "d9c3eaf8d93f76bc2a2605d6e61eafe3088af2b77de18def02707a8ece96c6eb",
+    "CriticalEmbedding/NewBatch04/SphereMonomialOrthogonality.lean": "650351b65f00352094a731b2db9645fa70dfd88c753cd1aaa58e4fa4e85e0269",
+    "CriticalEmbedding/NewBatch04/M3Axioms.lean": "bf7da4ff2939236811570ef6f65a6e440b31d61aacf20ff197223c098bcdf93e",
+    "CriticalEmbedding/NewBatch04/M3AxiomTargets.json": "9e68cc77055131a4d7b964bbb0d2308ef4439bd0e39e49c63a2858155baa2bda"
+  },
+  "end_utc": "2026-12-05T19:02:24.286639+00:00",
+  "exit_code": 0,
+  "source_sha256_after": "bf7da4ff2939236811570ef6f65a6e440b31d61aacf20ff197223c098bcdf93e",
+  "sources_sha256_after": {
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+    "CriticalEmbedding/NewBatch04/SphereRotations.lean": "d9c3eaf8d93f76bc2a2605d6e61eafe3088af2b77de18def02707a8ece96c6eb",
+    "CriticalEmbedding/NewBatch04/SphereMonomialOrthogonality.lean": "650351b65f00352094a731b2db9645fa70dfd88c753cd1aaa58e4fa4e85e0269",
+    "CriticalEmbedding/NewBatch04/M3Axioms.lean": "bf7da4ff2939236811570ef6f65a6e440b31d61aacf20ff197223c098bcdf93e",
+    "CriticalEmbedding/NewBatch04/M3AxiomTargets.json": "9e68cc77055131a4d7b964bbb0d2308ef4439bd0e39e49c63a2858155baa2bda"
+  },
+  "log_sha256": "10ae28ea0122997346fa25e368ed26518774000eae10291e9dff857e3a8440d7",
+  "axioms": {
+    "CriticalEmbedding.NewBatch04.coordinateRotation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.coordinateRotation_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.sphereRotation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.sphereRotation_apply_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.coordinateRotation_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.sphereRotation_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexMonomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexMonomial_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexMonomial_rotate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.sphereMonomial_cross_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.sphereMonomial_orthogonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.sphereMonomial_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_targets_audited": true,
+  "standard_axioms_only": true
+}

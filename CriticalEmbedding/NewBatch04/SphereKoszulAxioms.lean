@@ -1,0 +1,58 @@
+module
+
+import CriticalEmbedding.NewBatch04.SphereKoszulAll
+
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientEquiv
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientEquiv_apply_coord
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientEquiv_norm_sq
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientHaar
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientHaar_isAddHaarMeasure
+#print axioms CriticalEmbedding.NewBatch04.integral_complexAmbientHaar
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientGaussianMonomialMoment
+#print axioms CriticalEmbedding.NewBatch04.radialGaussianMoment
+#print axioms CriticalEmbedding.NewBatch04.radialGaussianMoment_pos
+#print axioms CriticalEmbedding.NewBatch04.radialGaussianMoment_zero
+#print axioms CriticalEmbedding.NewBatch04.ComplexUnitSphere
+#print axioms CriticalEmbedding.NewBatch04.complexSphereProbability
+#print axioms CriticalEmbedding.NewBatch04.complexSphereProbability_isProbabilityMeasure
+#print axioms CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_pos
+#print axioms CriticalEmbedding.NewBatch04.complexSpherePolarIntegral
+#print axioms CriticalEmbedding.NewBatch04.complexMonomialSq
+#print axioms CriticalEmbedding.NewBatch04.complexMonomialSq_smul
+#print axioms CriticalEmbedding.NewBatch04.sphereGaussianMonomialFactorization
+#print axioms CriticalEmbedding.NewBatch04.sphereSurfaceMonomialMoment_mul
+#print axioms CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_mul
+#print axioms CriticalEmbedding.NewBatch04.sphereProbabilityMonomialMoment
+#print axioms CriticalEmbedding.NewBatch04.coordinateRotation
+#print axioms CriticalEmbedding.NewBatch04.coordinateRotation_apply
+#print axioms CriticalEmbedding.NewBatch04.sphereRotation
+#print axioms CriticalEmbedding.NewBatch04.sphereRotation_apply_val
+#print axioms CriticalEmbedding.NewBatch04.coordinateRotation_measurePreserving
+#print axioms CriticalEmbedding.NewBatch04.sphereRotation_measurePreserving
+#print axioms CriticalEmbedding.NewBatch04.complexMonomial
+#print axioms CriticalEmbedding.NewBatch04.complexMonomial_continuous
+#print axioms CriticalEmbedding.NewBatch04.complexMonomial_rotate
+#print axioms CriticalEmbedding.NewBatch04.sphereMonomial_cross_integrable
+#print axioms CriticalEmbedding.NewBatch04.sphereMonomial_orthogonal
+#print axioms CriticalEmbedding.NewBatch04.sphereMonomial_gram
+#print axioms CriticalEmbedding.NewBatch04.normalizedKoszulDelta_square
+#print axioms CriticalEmbedding.NewBatch04.HardyKoszulSpace
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszulSpace_complete
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszulEquiv
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszulEquiv_tmul
+#print axioms CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap
+#print axioms CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_injective
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_tmul
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_transport
+#print axioms CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_delta
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_square
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac_adjoint
+
+#check @CriticalEmbedding.NewBatch04.sphereProbabilityMonomialMoment
+#check @CriticalEmbedding.NewBatch04.sphereMonomial_gram
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulDelta_square
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint
+#check @CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_delta

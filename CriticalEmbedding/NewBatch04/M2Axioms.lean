@@ -1,0 +1,25 @@
+module
+
+import CriticalEmbedding.NewBatch04.SphereMonomialMoments
+
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientEquiv
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientEquiv_apply_coord
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientEquiv_norm_sq
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientHaar
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientHaar_isAddHaarMeasure
+#print axioms CriticalEmbedding.NewBatch04.integral_complexAmbientHaar
+#print axioms CriticalEmbedding.NewBatch04.complexAmbientGaussianMonomialMoment
+#print axioms CriticalEmbedding.NewBatch04.radialGaussianMoment
+#print axioms CriticalEmbedding.NewBatch04.radialGaussianMoment_pos
+#print axioms CriticalEmbedding.NewBatch04.radialGaussianMoment_zero
+#print axioms CriticalEmbedding.NewBatch04.ComplexUnitSphere
+#print axioms CriticalEmbedding.NewBatch04.complexSphereProbability
+#print axioms CriticalEmbedding.NewBatch04.complexSphereProbability_isProbabilityMeasure
+#print axioms CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_pos
+#print axioms CriticalEmbedding.NewBatch04.complexSpherePolarIntegral
+#print axioms CriticalEmbedding.NewBatch04.complexMonomialSq
+#print axioms CriticalEmbedding.NewBatch04.complexMonomialSq_smul
+#print axioms CriticalEmbedding.NewBatch04.sphereGaussianMonomialFactorization
+#print axioms CriticalEmbedding.NewBatch04.sphereSurfaceMonomialMoment_mul
+#print axioms CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_mul
+#print axioms CriticalEmbedding.NewBatch04.sphereProbabilityMonomialMoment

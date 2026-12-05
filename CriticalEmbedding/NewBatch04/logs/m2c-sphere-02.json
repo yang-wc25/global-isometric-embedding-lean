@@ -1,0 +1,36 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/SphereMonomialMoments.olean",
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean"
+  ],
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "LEAN_PATH": "/workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "start_utc": "2026-12-05T18:29:20.435258+00:00",
+  "lock_acquired_utc": "2026-12-05T18:38:28.009902+00:00",
+  "command_start_utc": "2026-12-05T18:38:28.010063+00:00",
+  "source_sha256_before": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+  "sources_sha256_before": {
+    "CriticalEmbedding/NewBatch04/ComplexAmbientHaar.lean": "b5e76aca2249f795a4b66f8fac32202e67c963b3167645bf10036fe6cd10ef36",
+    "CriticalEmbedding/NewBatch04/RadialGaussianMoments.lean": "14ee87dcb10a6fe158307fb7838da6d3c864d99965e876c9e8a085552577520b",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "CriticalEmbedding/NewBatch04/SphereGaussianMoments.lean": "0f5a4add876e277b8276f7d25fec9e8c5d507f83ee65e55cd0e309451eace88d",
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4"
+  },
+  "end_utc": "2026-12-05T18:38:31.542900+00:00",
+  "exit_code": 0,
+  "source_sha256_after": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+  "sources_sha256_after": {
+    "CriticalEmbedding/NewBatch04/ComplexAmbientHaar.lean": "b5e76aca2249f795a4b66f8fac32202e67c963b3167645bf10036fe6cd10ef36",
+    "CriticalEmbedding/NewBatch04/RadialGaussianMoments.lean": "14ee87dcb10a6fe158307fb7838da6d3c864d99965e876c9e8a085552577520b",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "CriticalEmbedding/NewBatch04/SphereGaussianMoments.lean": "0f5a4add876e277b8276f7d25fec9e8c5d507f83ee65e55cd0e309451eace88d",
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4"
+  },
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

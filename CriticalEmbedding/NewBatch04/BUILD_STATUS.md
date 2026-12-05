@@ -98,3 +98,36 @@ in `READBACK_CONTINUATION.json`. Queue time is recorded separately.
 
 M2, M3 and K5 production sources are excluded from this six-source packet
 and must pass their own complete gates. The main theorem remains open.
+
+## Fourth packet and third immutable reproduction
+
+M2/M3/K5 now has its own successful gates. The seven producer sources
+contribute 21 + 12 + 15 = 48 public declarations. Every source has an
+actual zero-exit strict receipt, and the three native audits match the
+exact source-order target lists. The aggregate SphereKoszulAll Lake build
+completed 3174 jobs with exit 0 in 8.708 seconds, followed by a fresh
+strict SphereKoszulAxioms process with exactly 48/48 expected names,
+each with the standard three axioms, exit 0 in 2.270 seconds. Both
+commands completed on 2026-12-05 at 19:06 UTC. Their 21/22 import inputs
+are hash-identical before, after and at independent review. See
+SPHERE_KOSZUL_MANIFEST.json and logs/sphere-koszul-{build01,axioms01}.
+The later K6 first-attempt failure in the same finite wrapper is separate;
+it neither changes those two actual successful commands nor belongs to
+this package.
+
+The third published commit 0a9f473ff233d8252602e940b5ceeca2d47ff7d8 was
+reproduced from 906 verified parent source/configuration files and 241
+cumulative B04 files in an initially empty-build snapshot. The actual
+core + continuation + bridge + root build completed 3005 jobs with exit
+0 in 69.494 seconds at 18:52:57 UTC. A new strict query for precisely
+191 cumulative declarations exited 0 at 18:53:00 UTC with only standard
+axioms. The 1147 snapshot files retain both their original SHA-256 and
+Git blobs. READBACK_BRIDGE.json, the post-bridge receipts, and
+POST_BRIDGE_INDEPENDENT_AUDIT.md record the evidence. The query source
+is explicitly a validation addition, not falsely labelled an original
+file of that publication.
+
+M4 and K6 implementations are separate ongoing work. The exact Dirac
+compact error, actual harmonic kernel, parity/index/bundle obstruction,
+real-pencil theorem and global geometric chain remain open. No main
+theorem or fatal counterexample is claimed.

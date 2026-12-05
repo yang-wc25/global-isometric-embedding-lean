@@ -1,0 +1,16 @@
+module
+
+import CriticalEmbedding.NewBatch04.SphereMonomialOrthogonality
+
+#print axioms CriticalEmbedding.NewBatch04.coordinateRotation
+#print axioms CriticalEmbedding.NewBatch04.coordinateRotation_apply
+#print axioms CriticalEmbedding.NewBatch04.sphereRotation
+#print axioms CriticalEmbedding.NewBatch04.sphereRotation_apply_val
+#print axioms CriticalEmbedding.NewBatch04.coordinateRotation_measurePreserving
+#print axioms CriticalEmbedding.NewBatch04.sphereRotation_measurePreserving
+#print axioms CriticalEmbedding.NewBatch04.complexMonomial
+#print axioms CriticalEmbedding.NewBatch04.complexMonomial_continuous
+#print axioms CriticalEmbedding.NewBatch04.complexMonomial_rotate
+#print axioms CriticalEmbedding.NewBatch04.sphereMonomial_cross_integrable
+#print axioms CriticalEmbedding.NewBatch04.sphereMonomial_orthogonal
+#print axioms CriticalEmbedding.NewBatch04.sphereMonomial_gram

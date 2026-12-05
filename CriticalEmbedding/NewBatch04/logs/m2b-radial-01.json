@@ -1,0 +1,22 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/RadialGaussianMoments.olean",
+    "CriticalEmbedding/NewBatch04/RadialGaussianMoments.lean"
+  ],
+  "start_utc": "2026-12-05T18:16:15.938354+00:00",
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "source_sha256_before": "57eeb754d6452354b4f5ccbd0725807f2f4918afea33e8f575d6ebc29b1d936b",
+  "LEAN_PATH": "/workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "lock_acquired_utc": "2026-12-05T18:20:34.693288+00:00",
+  "queued_source_sha256": "57eeb754d6452354b4f5ccbd0725807f2f4918afea33e8f575d6ebc29b1d936b",
+  "end_utc": "2026-12-05T18:20:37.066898+00:00",
+  "exit_code": 1,
+  "source_sha256_after": "57eeb754d6452354b4f5ccbd0725807f2f4918afea33e8f575d6ebc29b1d936b",
+  "log_sha256": "07c138958395985232512e9ec31b24bbf918feb1ae25676bccb46a7179228945"
+}

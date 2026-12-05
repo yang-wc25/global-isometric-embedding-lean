@@ -1,0 +1,149 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/M2Axioms.olean",
+    "CriticalEmbedding/NewBatch04/M2Axioms.lean"
+  ],
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "LEAN_PATH": "/workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "start_utc": "2026-12-05T18:29:20.435258+00:00",
+  "lock_acquired_utc": "2026-12-05T18:38:28.009902+00:00",
+  "command_start_utc": "2026-12-05T18:38:31.543527+00:00",
+  "source_sha256_before": "189664aca1f9e8a3b354c1c2836f02ca53856959b79ab365c49f81f6962f5a7d",
+  "sources_sha256_before": {
+    "CriticalEmbedding/NewBatch04/ComplexAmbientHaar.lean": "b5e76aca2249f795a4b66f8fac32202e67c963b3167645bf10036fe6cd10ef36",
+    "CriticalEmbedding/NewBatch04/RadialGaussianMoments.lean": "14ee87dcb10a6fe158307fb7838da6d3c864d99965e876c9e8a085552577520b",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "CriticalEmbedding/NewBatch04/SphereGaussianMoments.lean": "0f5a4add876e277b8276f7d25fec9e8c5d507f83ee65e55cd0e309451eace88d",
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+    "CriticalEmbedding/NewBatch04/M2Axioms.lean": "189664aca1f9e8a3b354c1c2836f02ca53856959b79ab365c49f81f6962f5a7d",
+    "CriticalEmbedding/NewBatch04/M2AxiomTargets.json": "031f3a4e30df87489d2d56ee3e02f9d7d57344eab48d28811f02a3eab760b9b4"
+  },
+  "end_utc": "2026-12-05T18:38:33.013875+00:00",
+  "exit_code": 0,
+  "source_sha256_after": "189664aca1f9e8a3b354c1c2836f02ca53856959b79ab365c49f81f6962f5a7d",
+  "sources_sha256_after": {
+    "CriticalEmbedding/NewBatch04/ComplexAmbientHaar.lean": "b5e76aca2249f795a4b66f8fac32202e67c963b3167645bf10036fe6cd10ef36",
+    "CriticalEmbedding/NewBatch04/RadialGaussianMoments.lean": "14ee87dcb10a6fe158307fb7838da6d3c864d99965e876c9e8a085552577520b",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "CriticalEmbedding/NewBatch04/SphereGaussianMoments.lean": "0f5a4add876e277b8276f7d25fec9e8c5d507f83ee65e55cd0e309451eace88d",
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+    "CriticalEmbedding/NewBatch04/M2Axioms.lean": "189664aca1f9e8a3b354c1c2836f02ca53856959b79ab365c49f81f6962f5a7d",
+    "CriticalEmbedding/NewBatch04/M2AxiomTargets.json": "031f3a4e30df87489d2d56ee3e02f9d7d57344eab48d28811f02a3eab760b9b4"
+  },
+  "log_sha256": "d77c6c422dcd4d22dcd5c8a47a8a6bc2323e035067385f891b8060d5f55b8cd0",
+  "axioms": {
+    "CriticalEmbedding.NewBatch04.complexAmbientEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexAmbientEquiv_apply_coord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexAmbientEquiv_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexAmbientHaar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexAmbientHaar_isAddHaarMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.integral_complexAmbientHaar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexAmbientGaussianMonomialMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.radialGaussianMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.radialGaussianMoment_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.radialGaussianMoment_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.ComplexUnitSphere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexSphereProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexSphereProbability_isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexSpherePolarIntegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexMonomialSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexMonomialSq_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.sphereGaussianMonomialFactorization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.sphereSurfaceMonomialMoment_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.sphereProbabilityMonomialMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_targets_audited": true,
+  "standard_axioms_only": true
+}

@@ -117,3 +117,34 @@ B03 additionally retains CP17's actual exterior-degree Hilbert projections
 and CP18's parity-coordinate/action identification. B04's subsequent
 total-degree and harmonic-kernel calculation consumes those producers and
 keeps their proof obligations separate.
+
+## Actual sphere and bounded Hilbert nodes
+
+The fourth packet contains only M2a/b/c, M3a/b and K5a/b, seven sources and
+48 public declarations. M2's actual ambient Haar transport and polar
+moments were fixed in SPHERE_REALIZATION_PLAN.md (claim 7442799892).
+M3's actual phase-preserving rotations and cross Gram formula, and K5's
+full tensor differential/adjoint, were fixed before code in
+SPHERE_ORTHOGONALITY_PLAN.md and HILBERT_KOSZUL_PLAN.md (claim 7443202285).
+Their source, query and combined build evidence are in
+SPHERE_KOSZUL_MANIFEST.json. The same six B03 CP14/15 files were read in
+full from commit 551883148319e1b8760d36deb85f3b2c50b9b72f, with exact byte
+and Git-blob agreement recorded in CP14_CP15_REUSE.json. No unproved
+Hilbert completion or adjoint law is imported as a premise.
+
+M4a/b/c is separately registered in 7443469029 and fixed in
+POLYNOMIAL_SPHERE_PLAN.md: actual polynomial evaluation into sphere L²,
+exact polynomial Gram/norm/injectivity, then extension on its actual Hardy
+closure. K6a is separately registered in 7443569602 and fixed in
+KOSZUL_SQUARE_PLAN.md: the exact same Dirac square with the negative
+commutator-times-contraction-after-creation error, then its positive-m
+identity-subtracted form. Neither implementation is part of the fourth
+48-declaration packet.
+
+On the B03 request at 7443552005, B04 confirmed at 7443624618 that B03 is
+the unique producer of the two generic square-zero Hilbert energy/kernel
+leaves. B03 registered CP20 at 7443667955. B04 will consume the immutable
+published result for its actual operator and total-degree harmonic analysis;
+it does not duplicate those generic leaves. CP16 tensor compactness and
+CP17–19 exterior degree/parity remain B03's unique modules. Original window
+6 retains the final parity/Fredholm/index and real-pencil assembly.

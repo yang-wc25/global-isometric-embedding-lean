@@ -1,0 +1,54 @@
+CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean:25:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean:26:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean:32:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean:33:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean:42:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean:45:8: error(lean.unknownIdentifier): Unknown identifier `finrank_real_of_complex`
+CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean:86:13: error: Type mismatch
+  integral_prod_mul ?m.216 ?m.217
+has type
+  (@integral (?m.206 × ?m.207) ?m.214 NonUnitalNormedRing.toNormedAddCommGroup
+      RCLike.toInnerProductSpaceReal.toNormedSpace Prod.instMeasurableSpace (Measure.prod ?m.210 ?m.211) fun z =>
+      ?m.216 z.1 * ?m.217 z.2) =
+    (∫ (x : ?m.206), ?m.216 x ∂?m.210) * ∫ (y : ?m.207), ?m.217 y ∂?m.211
+but is expected to have type
+  (@integral (↑(sphere 0 1) × ↑(Ioi 0)) ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace
+      Prod.instMeasurableSpace ((complexAmbientHaar m).toSphere.prod (Measure.volumeIoiPow (2 * m - 1))) fun u =>
+      complexMonomialSq a ↑u.1 * (↑u.2 ^ (2 * degree a) * Real.exp (-↑u.2 ^ 2))) =
+    (∫ (u : ComplexUnitSphere m), complexMonomialSq a ↑u ∂(complexAmbientHaar m).toSphere) *
+      ∫ (r : ↑(Ioi 0)), ↑r ^ (2 * degree a) * Real.exp (-↑r ^ 2) ∂Measure.volumeIoiPow (2 * m - 1)

@@ -1,0 +1,17 @@
+[
+  "CriticalEmbedding.NewBatch04.normalizedKoszulDelta_square",
+  "CriticalEmbedding.NewBatch04.HardyKoszulSpace",
+  "CriticalEmbedding.NewBatch04.hardyKoszulSpace_complete",
+  "CriticalEmbedding.NewBatch04.hardyKoszulEquiv",
+  "CriticalEmbedding.NewBatch04.hardyKoszulEquiv_tmul",
+  "CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap",
+  "CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_injective",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDelta",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDelta_tmul",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDelta_transport",
+  "CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_delta",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDelta_square",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDirac",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDirac_adjoint"
+]

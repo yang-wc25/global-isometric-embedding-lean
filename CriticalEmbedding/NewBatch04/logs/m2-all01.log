@@ -1,0 +1,5 @@
+✔ [2864/2867] Built CriticalEmbedding.NewBatch04.ComplexAmbientHaar (2.0s)
+✔ [2867/2890] Built CriticalEmbedding.NewBatch04.RadialGaussianMoments (1.9s)
+✔ [2889/2890] Built CriticalEmbedding.NewBatch04.SphereMonomialMoments (2.3s)
+✔ [2890/2890] Built CriticalEmbedding.NewBatch04.M2All (1.4s)
+Build completed successfully (2890 jobs).

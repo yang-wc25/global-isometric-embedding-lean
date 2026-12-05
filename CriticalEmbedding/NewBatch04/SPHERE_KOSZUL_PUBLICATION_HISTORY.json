@@ -1,0 +1,25 @@
+[
+  {
+    "label": "sphere-koszul-late01",
+    "parent": "120685f9871f2ea2749b47fc8d7c8286dee0f8dc",
+    "exit_code": 0,
+    "sources_unchanged": true,
+    "log_sha256": "f48386504260120e8f6e94df48bcc2a4dac3a6272483214f96d32d04e6da0f73",
+    "publication_deferred_because_main_advanced": true
+  },
+  {
+    "label": "sphere-koszul-late02",
+    "parent": "b07dac267928fd39705a253f0706a4cfd34c16da",
+    "exit_code": 0,
+    "sources_unchanged": true,
+    "log_sha256": "921cee0bfded2543e997167ad8afe318d52e6ce69d4f5693acf907e4c099426c",
+    "publication_deferred_because_main_advanced": true
+  },
+  {
+    "label": "sphere-koszul-publish03-r1",
+    "parent": "90cdafb3ad620b7bfffa44d2221b8705de9a9507",
+    "exit_code": 0,
+    "sources_unchanged": true,
+    "log_sha256": "7131149cef7f6010375b04682f26dbcef931d704a8246305f6f4cd87871ac13e"
+  }
+]

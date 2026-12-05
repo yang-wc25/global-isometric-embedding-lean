@@ -1,0 +1,39 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch04.M2All"
+  ],
+  "queue_entered_utc": "2026-12-05T18:47:16.810945+00:00",
+  "lock_acquired_utc": "2026-12-05T18:51:19.070207+00:00",
+  "start_utc": "2026-12-05T18:51:19.070283+00:00",
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "fixed_commit": null,
+  "source_sha256_before": {
+    "CriticalEmbedding/NewBatch04/M2All.lean": "813b86c6ab1616f9041ba156df0c949bd30b1a58aaad628f81194364cb9e590f",
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+    "CriticalEmbedding/NewBatch04/RadialGaussianMoments.lean": "14ee87dcb10a6fe158307fb7838da6d3c864d99965e876c9e8a085552577520b",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38",
+    "CriticalEmbedding/NewBatch04/ComplexAmbientHaar.lean": "b5e76aca2249f795a4b66f8fac32202e67c963b3167645bf10036fe6cd10ef36",
+    "CriticalEmbedding/NewBatch04/SphereGaussianMoments.lean": "0f5a4add876e277b8276f7d25fec9e8c5d507f83ee65e55cd0e309451eace88d"
+  },
+  "exit_code": 0,
+  "end_utc": "2026-12-05T18:51:28.993739+00:00",
+  "command_seconds": 9.922774389997358,
+  "source_sha256_after": {
+    "CriticalEmbedding/NewBatch04/M2All.lean": "813b86c6ab1616f9041ba156df0c949bd30b1a58aaad628f81194364cb9e590f",
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+    "CriticalEmbedding/NewBatch04/RadialGaussianMoments.lean": "14ee87dcb10a6fe158307fb7838da6d3c864d99965e876c9e8a085552577520b",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38",
+    "CriticalEmbedding/NewBatch04/ComplexAmbientHaar.lean": "b5e76aca2249f795a4b66f8fac32202e67c963b3167645bf10036fe6cd10ef36",
+    "CriticalEmbedding/NewBatch04/SphereGaussianMoments.lean": "0f5a4add876e277b8276f7d25fec9e8c5d507f83ee65e55cd0e309451eace88d"
+  },
+  "log_sha256": "dd1be26d6895bcc8e012eab33fcb1c2ef2127b6d09513c7a449c9449ad147f7f",
+  "sources_unchanged": true,
+  "accepted": true
+}

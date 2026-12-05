@@ -1,0 +1,13 @@
+CriticalEmbedding/NewBatch04/SphereMonomialOrthogonality.lean:117:2: error: unsolved goals
+case pos
+m : ℕ
+hm : 0 < m
+a : HardyIndex m
+⊢ ↑(hardyMonomialNorm a ^ 2) = if True then ↑(hardyMonomialNorm a ^ 2) else 0
+CriticalEmbedding/NewBatch04/SphereMonomialOrthogonality.lean:118:15: error: This simp argument is unused:
+  ite_eq_left rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [complexMonomial_mul_star, integral_complex_ofReal, sphereProbabilityMonomialMoment hm a]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

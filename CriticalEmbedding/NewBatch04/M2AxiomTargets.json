@@ -1,0 +1,23 @@
+[
+  "CriticalEmbedding.NewBatch04.complexAmbientEquiv",
+  "CriticalEmbedding.NewBatch04.complexAmbientEquiv_apply_coord",
+  "CriticalEmbedding.NewBatch04.complexAmbientEquiv_norm_sq",
+  "CriticalEmbedding.NewBatch04.complexAmbientHaar",
+  "CriticalEmbedding.NewBatch04.complexAmbientHaar_isAddHaarMeasure",
+  "CriticalEmbedding.NewBatch04.integral_complexAmbientHaar",
+  "CriticalEmbedding.NewBatch04.complexAmbientGaussianMonomialMoment",
+  "CriticalEmbedding.NewBatch04.radialGaussianMoment",
+  "CriticalEmbedding.NewBatch04.radialGaussianMoment_pos",
+  "CriticalEmbedding.NewBatch04.radialGaussianMoment_zero",
+  "CriticalEmbedding.NewBatch04.ComplexUnitSphere",
+  "CriticalEmbedding.NewBatch04.complexSphereProbability",
+  "CriticalEmbedding.NewBatch04.complexSphereProbability_isProbabilityMeasure",
+  "CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_pos",
+  "CriticalEmbedding.NewBatch04.complexSpherePolarIntegral",
+  "CriticalEmbedding.NewBatch04.complexMonomialSq",
+  "CriticalEmbedding.NewBatch04.complexMonomialSq_smul",
+  "CriticalEmbedding.NewBatch04.sphereGaussianMonomialFactorization",
+  "CriticalEmbedding.NewBatch04.sphereSurfaceMonomialMoment_mul",
+  "CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_mul",
+  "CriticalEmbedding.NewBatch04.sphereProbabilityMonomialMoment"
+]

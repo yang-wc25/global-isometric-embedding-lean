@@ -1,0 +1,23 @@
+module
+
+import CriticalEmbedding.NewBatch04.HilbertKoszul
+
+#print axioms CriticalEmbedding.NewBatch04.normalizedKoszulDelta_square
+#print axioms CriticalEmbedding.NewBatch04.HardyKoszulSpace
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszulSpace_complete
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszulEquiv
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszulEquiv_tmul
+#print axioms CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap
+#print axioms CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_injective
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_tmul
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_transport
+#print axioms CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_delta
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_square
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac_adjoint
+
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulDelta_square
+#check @CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_delta
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint

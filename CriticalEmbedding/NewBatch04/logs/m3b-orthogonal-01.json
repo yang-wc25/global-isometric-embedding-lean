@@ -1,0 +1,32 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/SphereMonomialOrthogonality.olean",
+    "CriticalEmbedding/NewBatch04/SphereMonomialOrthogonality.lean"
+  ],
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "LEAN_PATH": "/workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "start_utc": "2026-12-05T18:46:59.080773+00:00",
+  "lock_acquired_utc": "2026-12-05T18:51:12.702240+00:00",
+  "command_start_utc": "2026-12-05T18:51:12.702358+00:00",
+  "source_sha256_before": "dac87cc0897d3cbac0af3a66c6beb95afb1c7f10a957c56e083b8ed9c0446757",
+  "sources_sha256_before": {
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+    "CriticalEmbedding/NewBatch04/SphereRotations.lean": "d9c3eaf8d93f76bc2a2605d6e61eafe3088af2b77de18def02707a8ece96c6eb",
+    "CriticalEmbedding/NewBatch04/SphereMonomialOrthogonality.lean": "dac87cc0897d3cbac0af3a66c6beb95afb1c7f10a957c56e083b8ed9c0446757"
+  },
+  "end_utc": "2026-12-05T18:51:15.334050+00:00",
+  "exit_code": 1,
+  "source_sha256_after": "dac87cc0897d3cbac0af3a66c6beb95afb1c7f10a957c56e083b8ed9c0446757",
+  "sources_sha256_after": {
+    "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+    "CriticalEmbedding/NewBatch04/SphereRotations.lean": "d9c3eaf8d93f76bc2a2605d6e61eafe3088af2b77de18def02707a8ece96c6eb",
+    "CriticalEmbedding/NewBatch04/SphereMonomialOrthogonality.lean": "dac87cc0897d3cbac0af3a66c6beb95afb1c7f10a957c56e083b8ed9c0446757"
+  },
+  "log_sha256": "b1fab6b20ba8a90dc8c1f9663c20241cc9591731b9f21c497c5e0f27daeffc32"
+}

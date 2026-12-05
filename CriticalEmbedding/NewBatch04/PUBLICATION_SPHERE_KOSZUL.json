@@ -1,0 +1,26 @@
+{
+  "parent_sha": "90cdafb3ad620b7bfffa44d2221b8705de9a9507",
+  "force": false,
+  "publication_branch": "main",
+  "public_declarations": 48,
+  "production_modules": 7,
+  "prior_public_declarations": 191,
+  "cumulative_public_declarations_after_this_packet": 239,
+  "owned_prefix": "CriticalEmbedding/NewBatch04/",
+  "combined_build_receipt": "logs/sphere-koszul-build01.json",
+  "combined_axioms_receipt": "logs/sphere-koszul-axioms01.json",
+  "final_parent_build_receipt": "logs/sphere-koszul-publish03-r1.json",
+  "final_parent_build_exit_code": 0,
+  "final_import_closure_unchanged": true,
+  "source_sync_file": "SPHERE_KOSZUL_SOURCE_SYNC.json",
+  "native_axiom_targets": 48,
+  "only_standard_axioms": true,
+  "third_commit_postpublication_receipt": "READBACK_BRIDGE.json",
+  "excluded_production": [
+    "PolynomialSphereEvaluation",
+    "PolynomialSphereGram",
+    "SphereHardyUnitary",
+    "KoszulSquare"
+  ],
+  "main_theorem_proved": false
+}

@@ -1,0 +1,80 @@
+{
+  "preceding_commit": "0a9f473ff233d8252602e940b5ceeca2d47ff7d8",
+  "production_modules": 7,
+  "public_declarations": 48,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch04/ComplexAmbientHaar.lean",
+      "sha256": "b5e76aca2249f795a4b66f8fac32202e67c963b3167645bf10036fe6cd10ef36",
+      "public_declarations": 7,
+      "strict_receipt": "logs/m2a-haar-01.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/RadialGaussianMoments.lean",
+      "sha256": "14ee87dcb10a6fe158307fb7838da6d3c864d99965e876c9e8a085552577520b",
+      "public_declarations": 3,
+      "strict_receipt": "logs/m2b-radial-02.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereMonomialMoments.lean",
+      "sha256": "7fde90577552281316f24b0a28c9a529efde26d5a72480a3db7feec8480d09e4",
+      "public_declarations": 11,
+      "strict_receipt": "logs/m2c-sphere-02.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereRotations.lean",
+      "sha256": "d9c3eaf8d93f76bc2a2605d6e61eafe3088af2b77de18def02707a8ece96c6eb",
+      "public_declarations": 6,
+      "strict_receipt": "logs/m3a-rotations-01.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereMonomialOrthogonality.lean",
+      "sha256": "650351b65f00352094a731b2db9645fa70dfd88c753cd1aaa58e4fa4e85e0269",
+      "public_declarations": 6,
+      "strict_receipt": "logs/m3b-orthogonal-02.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/NormalizedKoszulAlgebra.lean",
+      "sha256": "110f96f3c18004c8e2b0c5bb30de4fc1a55cf93adf379da0ceb277574836658a",
+      "public_declarations": 1,
+      "strict_receipt": "logs/k5a-normalized02.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HilbertKoszul.lean",
+      "sha256": "cd9c93f0f503a7bcc565c6a9aeebe3de7bb3e9fdf2a1f55d14d42d29598514d0",
+      "public_declarations": 14,
+      "strict_receipt": "logs/k5b-hilbert02.json"
+    }
+  ],
+  "public_target_file": "SPHERE_KOSZUL_AXIOM_TARGETS.json",
+  "upstream_exterior_tensor_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "upstream_source_readback": "CP14_CP15_REUSE.json",
+  "postpublication_previous_packet": "READBACK_BRIDGE.json",
+  "combined_validation_status": "passed",
+  "main_theorem_proved": false,
+  "excluded_implementations": [
+    "M4 polynomial sphere L2 unitary",
+    "K6 exact Dirac square"
+  ],
+  "source_native_audits": [
+    {
+      "count": 21,
+      "targets": "M2AxiomTargets.json",
+      "receipt": "logs/m2-axioms-02.json"
+    },
+    {
+      "count": 12,
+      "targets": "M3AxiomTargets.json",
+      "receipt": "logs/m3-axioms-02.json"
+    },
+    {
+      "count": 15,
+      "targets": "HILBERT_KOSZUL_AXIOM_TARGETS.json",
+      "receipt": "logs/k5-axioms02.json"
+    }
+  ],
+  "combined_build_receipt": "logs/sphere-koszul-build01.json",
+  "combined_axioms_receipt": "logs/sphere-koszul-axioms01.json",
+  "combined_exact_targets": 48,
+  "only_standard_axioms": true
+}

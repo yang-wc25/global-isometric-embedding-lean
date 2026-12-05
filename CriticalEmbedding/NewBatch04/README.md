@@ -122,3 +122,26 @@ The second packet is published at
 with matching bytes and Git blobs, and the exact tree change/main ref were
 independently checked. Its isolated reproduction is recorded in
 `READBACK_CONTINUATION.json`.
+
+## Sphere measure and bounded Hilbert differential
+
+The separate seven-source M2/M3/K5 packet now passes its explicit combined
+Lake build and all 48 fresh native axiom queries. It constructs the actual
+normalized sphere measure, its exact monomial moments, actual phase
+invariance and cross-monomial orthogonality. The same published shifts and
+B03 exterior Hilbert coordinates give the genuine complete tensor Koszul
+differential, its full-domain square zero, its true adjoint, and a
+self-adjoint Dirac sum. See `SPHERE_KOSZUL_STATUS.md`,
+`SPHERE_KOSZUL_MANIFEST.json` and `SPHERE_KOSZUL_INDEPENDENT_AUDIT.md`.
+The entry is `CriticalEmbedding.NewBatch04.SphereKoszulAll`.
+
+The preceding bridge is published at
+`0a9f473ff233d8252602e940b5ceeca2d47ff7d8`. Its isolated reproduction from
+1147 fixed files completed an actual empty-build Lake run and all 191
+cumulative native axiom queries; see `READBACK_BRIDGE.json`.
+
+The polynomial sphere-L² unitary and the exact Dirac-square expansion have
+their own preimplementation plans, `POLYNOMIAL_SPHERE_PLAN.md` and
+`KOSZUL_SQUARE_PLAN.md`, and are excluded from the 48-declaration packet.
+The harmonic-kernel and equivariant index bridges, real-pencil theorem,
+and global geometric construction remain open.

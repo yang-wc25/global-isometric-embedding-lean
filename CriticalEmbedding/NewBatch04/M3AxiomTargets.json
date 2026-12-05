@@ -1,0 +1,14 @@
+[
+  "CriticalEmbedding.NewBatch04.coordinateRotation",
+  "CriticalEmbedding.NewBatch04.coordinateRotation_apply",
+  "CriticalEmbedding.NewBatch04.sphereRotation",
+  "CriticalEmbedding.NewBatch04.sphereRotation_apply_val",
+  "CriticalEmbedding.NewBatch04.coordinateRotation_measurePreserving",
+  "CriticalEmbedding.NewBatch04.sphereRotation_measurePreserving",
+  "CriticalEmbedding.NewBatch04.complexMonomial",
+  "CriticalEmbedding.NewBatch04.complexMonomial_continuous",
+  "CriticalEmbedding.NewBatch04.complexMonomial_rotate",
+  "CriticalEmbedding.NewBatch04.sphereMonomial_cross_integrable",
+  "CriticalEmbedding.NewBatch04.sphereMonomial_orthogonal",
+  "CriticalEmbedding.NewBatch04.sphereMonomial_gram"
+]

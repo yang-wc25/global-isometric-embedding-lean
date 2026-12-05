@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "lake",
+    "exe",
+    "cache",
+    "get",
+    "Mathlib.MeasureTheory.Constructions.HaarToSphere"
+  ],
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "start_utc": "2026-12-05T18:08:15.836112+00:00",
+  "target_olean_present_at_start": false,
+  "lock_acquired_utc": "2026-12-05T18:16:04.080617+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-05T18:16:11.932281+00:00",
+  "target_olean_present_after": true,
+  "log_sha256": "61459f6607be57c021d07900d4080204d343f32f8df524b99323127cebff4c7a"
+}
