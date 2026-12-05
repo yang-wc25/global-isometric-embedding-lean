@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/SmoothPhysicalErrors.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/sources/SmoothPhysicalErrors.lean.txt",
+      "sha256": "3db27d2b50d33684fb6144ee0fd615304a0c243d174d638861f4994290dba7a2"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalErrorSymmetry.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/sources/PhysicalErrorSymmetry.lean.txt",
+      "sha256": "0f61e59c3bccfb4ae7c203ff13ce799c24b1ebc3ef81e85d00c09887d7d9738c"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/NormalForcingSymmetry.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/sources/NormalForcingSymmetry.lean.txt",
+      "sha256": "ddfa21b9b0b0f0d7e6f73113f496ea7dccab489cfc5cc977ec0fa3411e28a1e9"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/SmoothPhysicalErrorChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/sources/SmoothPhysicalErrorChecks.lean.txt",
+      "sha256": "8155faa865ad88cda3a9bfa1e997d0ee78a68923d8f70e269ec48b9f2954f4e0"
+    }
+  ],
+  "runner_sha256": "147f2dc408b59aa24bd43ad296222861285148aa40dcab70d4941892812d95e2",
+  "project_input_count": 53,
+  "snapshotted_before_first_command": true
+}

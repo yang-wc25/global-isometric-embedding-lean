@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-05T23:49:33.727Z",
+  "parent_main": "72434fcd59c7bdb2bf80658d04a458e937236d13",
+  "original_payload_sha256": "2522aa576ddf799f8e32721eed9e54366e15a0053e539409858dc24f502afe8a",
+  "original_entry_count": 37,
+  "original_manifest_sha256": "e6c5c87ff6d0553dca412b615b2f6502c83696b0d313f9f3f0b9de63433e89ed",
+  "independent_audit_sha256": "23c27d9dfa889ce3662b9e5e839f7c19977f155fff072cb8e39c7df0a038f04e",
+  "claim_count": 497,
+  "new_claim_ids": [
+    7447789408,
+    7447824177
+  ],
+  "post_audit_foreign_sync_count": 115,
+  "existing_foreign_lean_change": "NewBatch10/StabilizedNormalColumns.lean publishes the existing private normal inclusion; outside both frozen closures.",
+  "protected_inputs": "SE53+3 and running TO43+3 unchanged; original37 and old1022 non-document own paths unchanged",
+  "audit_chronology": "Original37 preaudited; last-sync/preflight are root post-audit metadata.",
+  "unicode_transfer": {
+    "codepoints": 443595,
+    "utf16_units": 443734,
+    "codepoint_count_checked": true
+  }
+}

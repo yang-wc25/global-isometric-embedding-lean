@@ -1,0 +1,13 @@
+{
+  "registered_at": "2026-12-05T23:43:18.231036+00:00",
+  "base_main": "70150979e151dd9d48a52cab7bc8f18721a5ced1",
+  "issue": 1,
+  "comment_id": 7447789408,
+  "plan_sha256": "8e88d2f112c1d336f43e624b664f6c5139627c3f3d6de792bc688391726c868f",
+  "claim_count_before": 495,
+  "new_comments_read": [],
+  "production_paths_absent_at_phase1": true,
+  "production_authorized_after_comment": true,
+  "current_main_and_claims_unchanged_on_second_read": true,
+  "shared_team_unchanged": true
+}

@@ -1,0 +1,51 @@
+@physicalResidualErrors_contMDiff_sections : ∀ {n : ℕ} {M : Type u_2} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace D M] [inst_2 : IsManifold 𝓘(ℝ, D) ∞ M]
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ, D) ∞ D (TangentSpace 𝓘(ℝ, D))) (μ : ℝ) (F N : M → Y),
+  ContMDiff 𝓘(ℝ, D) 𝓘(ℝ, Y) ∞ F →
+    ContMDiff 𝓘(ℝ, D) 𝓘(ℝ, Y) ∞ N →
+      ∀ (T : (x : M) → TangentForm D x),
+        ContMDiff 𝓘(ℝ, D) (𝓘(ℝ, D).prod 𝓘(ℝ, Form)) ∞ (T% T) →
+          have Tlin := fun x => ContinuousLinearMap.toLinearMap₁₂ (T x);
+          have Rchange := originalResidual g (F + μ • N) - originalResidual g F;
+          have Err := (μ ^ 2)⁻¹ • Rchange - Tlin;
+          have Raw := Rchange - μ ^ 2 • Tlin;
+          (ContMDiff 𝓘(ℝ, D) (𝓘(ℝ, D).prod 𝓘(ℝ, Form)) ∞ fun x => ⟨x, continuousTensorSection Err x⟩) ∧
+            ContMDiff 𝓘(ℝ, D) (𝓘(ℝ, D).prod 𝓘(ℝ, Form)) ∞ fun x => ⟨x, continuousTensorSection Raw x⟩
+@chartSourceTensor_physicalErrors_isSymmetric : ∀ {n : ℕ} {M : Type u_2} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace D M] [inst_2 : IsManifold 𝓘(ℝ, D) ∞ M] (a : OpenPartialHomeomorph M D) (W : D → Form),
+  (∀ z ∈ a.target, (ContinuousLinearMap.toLinearMap₁₂ (W z)).IsSymm) →
+    ∀ (g : ContMDiffRiemannianMetric 𝓘(ℝ, D) ∞ D (TangentSpace 𝓘(ℝ, D))) (μ : ℝ) (F Nphys : M → Y),
+      have T := fun x => if x ∈ a.source then maximalTensorReconstruct a W x else 0;
+      have Tlin := fun x => ContinuousLinearMap.toLinearMap₁₂ (T x);
+      have Rchange := originalResidual g (F + μ • Nphys) - originalResidual g F;
+      have Err := (μ ^ 2)⁻¹ • Rchange - Tlin;
+      have Raw := Rchange - μ ^ 2 • Tlin;
+      IsSymmetricSection Tlin ∧ IsSymmetricSection Err ∧ IsSymmetricSection Raw
+@inImage_forcing_isSymmetric_of_tsupport : ∀ {n p q : ℕ} (μ : ℝ) (F : D → E p) (U : Fin q → D → E p)
+  (W : D → D →L[ℝ] D →L[ℝ] ℝ) {O : Set D},
+  IsOpen O →
+    tsupport W ⊆ O →
+      ContDiffOn ℝ 2 F O →
+        (∀ (i : Fin q), DifferentiableOn ℝ (U i) O) →
+          (∀ (i : Fin q), ∀ x ∈ O, U i x ∈ (↑(fderiv ℝ F x)).rangeᗮ) →
+            (∀ (i : Fin q), ContDiffOn ℝ 1 (normalizedNormalShapeRow μ F (U i)) O) →
+              ContDiffOn ℝ 1 W O →
+                (∀ x ∈ O, Function.Injective ⇑(normalRowEntryMap μ F U x)) →
+                  (∀ x ∈ O, (bilinearEntries n) (W x) ∈ (↑(normalRowEntryMap μ F U x)).range) →
+                    ∀ (x : D), (ContinuousLinearMap.toLinearMap₁₂ (W x)).IsSymm
+'CriticalEmbedding.Reference.exists_smooth_height_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContMDiff.sub_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContMDiff.const_smul_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_normal_strain_eq_of_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.symmetricGram_swap_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.physicalResidualErrors_contMDiff_sections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceTensor_physicalErrors_isSymmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_forcing_isSymmetric_of_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

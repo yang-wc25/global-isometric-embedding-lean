@@ -448,7 +448,7 @@ are retained. Ten native queries contain exactly the standard three
 axioms; two independent anonymous regressions cover real signs/scales and
 the two-slot chart factor. Independent and root validators passed.
 
-## SE1–4: registered regularity and symmetry of the same errors
+## SE1–4: verified regularity and symmetry of the same errors
 
 `SMOOTH_PHYSICAL_ERROR_PLAN.md` (7447636146) fixes three complete heads
 while four production paths are absent. SE1 reuses the actual height-Gram
@@ -461,4 +461,32 @@ claimed mathematically necessary. SE4 consumes both regularity and symmetry
 as the original IsSmoothSymmetricTensor, and audits three public types,
 actual axiom closures and independent skew/zero-scale/zero-dimension cases.
 There are no new definitions or generic section-algebra wrappers. The
-sixteenth package carries this graph, phase-one and registration only.
+sixteenth package carried this graph, phase-one and registration only.
+The seventeenth adds all four verified sources. Second Lake3895/78.07s
+and four fresh strict processes passed. All three full heads stayed
+token-identical. The first two IsSymm proof-annotation failures and the
+coordinated consumer conversion are preserved, without attributing a
+compiler failure to a consumer that had not run. Two attempts archive
+eight source copies, two runners and six actual processes with 53 project
+inputs and three controls. Three full types, eight standard-only native
+queries and three actual consumers passed; independent and root validators
+are zero. The separate sign review identifies the exact original Q04
+comparison receiver and the remaining target-sign and rate obligations.
+
+## TO1–3: registered full tensor prices in other observation charts
+
+`PHYSICAL_OBSERVATION_PLAN.md` (7447789408) fixes two complete heads and
+three absent production paths. TO1 first fixes the compact genuine chart
+overlap and selects C, then transports all actual section budgets with
+0<delta<=1. Original maximalTensorCoordinates_transition and
+chartTensorField_eq_maximalCoordinates supply the same two slots; the
+actual coefficient composition pays factorial bounds, and the existing
+tensorAtlasSum_le cost includes both Jacobians through order J+1. TO2
+uses a physical closed buffer contained in the installation source and
+any compact observation set in a true target. Its intersection is compact
+without T2 M, and the exterior zero germ covers the complement. Both
+prices retain the same future-independent C. TO3 audits both heads and
+actual simultaneous-scale and nonlinear-transition consumers. No new
+cost, chart or tensor definition and no uniform arbitrary-chart price is
+introduced. The seventeenth package includes these three planning and
+registration records only.

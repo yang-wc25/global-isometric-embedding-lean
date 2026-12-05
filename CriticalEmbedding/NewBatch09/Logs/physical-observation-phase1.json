@@ -1,0 +1,26 @@
+{
+  "frozen_at": "2026-12-05T23:42:37.973046+00:00",
+  "base_main": "70150979e151dd9d48a52cab7bc8f18721a5ced1",
+  "plan_path": "CriticalEmbedding/NewBatch09/PHYSICAL_OBSERVATION_PLAN.md",
+  "plan_sha256": "8e88d2f112c1d336f43e624b664f6c5139627c3f3d6de792bc688391726c868f",
+  "scratch_heads": {
+    "physical-overlap-budget-head.txt": "e9cc32f655c06b74163176d5ba5c22d1793ef1a49f2fdcca8e1f498d7338ac48",
+    "supported-observation-budget-head.txt": "803a5e376d38f2b9149b48dbf2d56500d1aa4ef63959873cb78b5d8298c11e3b"
+  },
+  "production_paths_absent": {
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalOverlapBudget.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/SupportedObservationBudget.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalObservationChecks.lean": true
+  },
+  "reviewed_by": [
+    "root",
+    "reuse_bridge",
+    "proof",
+    "audit"
+  ],
+  "new_public_theorems": 2,
+  "new_public_definitions": 0,
+  "compilation_attempts": 0,
+  "issue_claims_read": 495,
+  "conflicting_claims_found": []
+}

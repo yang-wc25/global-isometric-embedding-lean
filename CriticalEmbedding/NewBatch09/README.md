@@ -691,7 +691,7 @@ public definitions/theorems and 296 successful consumer axiom-query
 occurrences, including 69 queries of reused declarations. These counts
 are local verified work, not a proof of Theorem 1.
 
-## Registered smooth and symmetric physical errors
+## Verified smooth and symmetric physical errors
 
 `SMOOTH_PHYSICAL_ERROR_PLAN.md` (7447636146) fixes three complete heads
 and four absent production paths. Existing actual height-Gram smoothness
@@ -702,8 +702,50 @@ strain identity supplies that W symmetry under its existing conditions,
 including zero scale. An independent consumer will join the two actual
 outputs in the existing smooth symmetric tensor interface. No generic
 algebra wrapper or new tensor definition is added. The sixteenth package
-contains only this plan, phase-one and registration; SE production and
-runtime are excluded.
+contained only the plan, phase-one and registration. The seventeenth
+contains four verified sources and both actual attempts. The first Lake
+failed in 118.06 seconds at two proof annotations that resolved IsSymm
+to a different existing namespace. Two explicit BilinForm annotations
+and one consumer's explicit two-slot evidence fixed this without changing
+any public head. The consumer had not run in the failed first batch.
+Second Lake3895/78.07s and four fresh strict processes at 39.56, 21.08,
+37.89 and 47.36 seconds all passed. Both Lake logs preserve eleven notices
+from older modules; four strict logs have no warnings. Eight sources and
+two runners were archived before the six actual processes; all boundaries
+preserved 53 project inputs and three controls. Three complete heads,
+eight standard-only native axiom queries and three independent consumers
+passed. Independent and root validators checked all runtime and source
+records. See `SMOOTH_PHYSICAL_ERROR_AUDIT.md` and
+`Verification/SMOOTH_PHYSICAL_ERROR_BUILD_REPORT.md`.
+
+Across seventeen verified packages there are 107 Lean sources, 230 distinct
+public definitions/theorems and 304 successful consumer axiom-query
+occurrences, including 74 queries of reused declarations. The main theorem
+is still open.
+
+`PHYSICAL_CORRECTION_SIGN_REVIEW.md` records the exact signed connection
+to the existing comparisonResidual and actual full-tensor contraction
+receiver. The PC compensated-error target is positive in the residual
+change, so its target tensor must match the negative incoming smoothed
+deficit to produce contraction. A closed-torus, one-row canonical example
+has quadratic compensated error while its plateau residual increases.
+This invalidates only that shortcut; the manuscript explicitly demands
+the separate correctly signed comparison estimate and its stronger rate.
+The review is mathematical documentation, not a new Lean counterexample
+or a claimed flaw in Theorem 1.
+
+## Registered physical observation prices
+
+`PHYSICAL_OBSERVATION_PLAN.md` (7447789408) fixes two full public heads
+and three absent production paths. TO1 fixes genuine maximal charts and
+a compact overlap before choosing a full two-slot price for all future
+sections and positive widths at most one. It reuses the original tensor
+transition and existing composition/Leibniz/cost lemmas. TO2 prices a
+whole compact observation set by intersecting with the same physical
+closed support buffer, then using the already proved zero germs outside.
+The same geometric constant applies to the actual Err and Raw. This
+seventeenth package carries only the plan, phase-one and registration;
+TO production and runtime are excluded.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Simultaneous global localization and means, Q04 joint

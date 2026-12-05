@@ -1,0 +1,161 @@
+{
+  "scope": "SE1\u20134",
+  "base_main": "b9bee3773debda321e6c110cda2e4ce3fa0f70e5",
+  "success": {
+    "receipt_sha256": "9f98f7b84f4cdb3e3ebc5eeea7ff11eeb41b40db23b659771ef75600237abc97",
+    "runner_sha256": "147f2dc408b59aa24bd43ad296222861285148aa40dcab70d4941892812d95e2",
+    "snapshot_manifest_sha256": "687333e25c539f055d7f52b0f1a9db6cd0a15a17202c4c6cab153f6d167f87d9",
+    "processes": {
+      "lake": {
+        "sha256": "182dc660ad7600868e736d38cf1e8870fb1a0ca151988ea94d01ec23b3766308",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 78.07
+      },
+      "strict-SmoothPhysicalErrors": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 39.56
+      },
+      "strict-PhysicalErrorSymmetry": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 21.08
+      },
+      "strict-NormalForcingSymmetry": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 37.89
+      },
+      "strict-SmoothPhysicalErrorChecks": {
+        "sha256": "d29ec3f1c3566587d0427e528207380f559685c9f5a95725c2e4956ce8c4560f",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 47.36
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 3,
+  "sources": {
+    "SmoothPhysicalErrors": {
+      "sha256": "3db27d2b50d33684fb6144ee0fd615304a0c243d174d638861f4994290dba7a2",
+      "public": [
+        "CriticalEmbedding.NewBatch09.physicalResidualErrors_contMDiff_sections"
+      ],
+      "forbidden": []
+    },
+    "PhysicalErrorSymmetry": {
+      "sha256": "52c2c7b06c284122019237d5f0df026155ec35234cd24439f2f64e53ffb964fd",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartSourceTensor_physicalErrors_isSymmetric"
+      ],
+      "forbidden": []
+    },
+    "NormalForcingSymmetry": {
+      "sha256": "ddfa21b9b0b0f0d7e6f73113f496ea7dccab489cfc5cc977ec0fa3411e28a1e9",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImage_forcing_isSymmetric_of_tsupport"
+      ],
+      "forbidden": []
+    },
+    "SmoothPhysicalErrorChecks": {
+      "sha256": "64e03419d34a8960563e96d23ea80a7fa46c9d95fbda1f80c3e348efa8b4e6d2",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.physicalResidualErrors_contMDiff_sections",
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_physicalErrors_isSymmetric",
+    "CriticalEmbedding.NewBatch09.inImage_forcing_isSymmetric_of_tsupport"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 87,
+      "name": "CriticalEmbedding.Reference.exists_smooth_height_gram",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 88,
+      "name": "ContMDiff.sub_section",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 89,
+      "name": "ContMDiff.const_smul_section",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 90,
+      "name": "CriticalEmbedding.NewBatch09.inImage_normal_strain_eq_of_tsupport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 91,
+      "name": "CriticalEmbedding.NewBatch09.symmetricGram_swap_slots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 92,
+      "name": "CriticalEmbedding.NewBatch09.physicalResidualErrors_contMDiff_sections",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 93,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceTensor_physicalErrors_isSymmetric",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 94,
+      "name": "CriticalEmbedding.NewBatch09.inImage_forcing_isSymmetric_of_tsupport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 3,
+  "query_count": 8,
+  "reused": [
+    "ContMDiff.const_smul_section",
+    "ContMDiff.sub_section",
+    "CriticalEmbedding.NewBatch09.inImage_normal_strain_eq_of_tsupport",
+    "CriticalEmbedding.NewBatch09.symmetricGram_swap_slots",
+    "CriticalEmbedding.Reference.exists_smooth_height_gram"
+  ],
+  "lake_jobs": 3895,
+  "every_query_reports_all_three": true
+}

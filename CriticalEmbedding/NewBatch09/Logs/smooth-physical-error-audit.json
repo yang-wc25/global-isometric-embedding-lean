@@ -1,0 +1,156 @@
+{
+  "scope": "SE1\u20134",
+  "base_main": "b9bee3773debda321e6c110cda2e4ce3fa0f70e5",
+  "success": {
+    "receipt_sha256": "9f98f7b84f4cdb3e3ebc5eeea7ff11eeb41b40db23b659771ef75600237abc97",
+    "runner_sha256": "147f2dc408b59aa24bd43ad296222861285148aa40dcab70d4941892812d95e2",
+    "snapshot_manifest_sha256": "687333e25c539f055d7f52b0f1a9db6cd0a15a17202c4c6cab153f6d167f87d9",
+    "processes": {
+      "lake": {
+        "sha256": "182dc660ad7600868e736d38cf1e8870fb1a0ca151988ea94d01ec23b3766308",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 78.07
+      },
+      "strict-SmoothPhysicalErrors": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 39.56
+      },
+      "strict-PhysicalErrorSymmetry": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 21.08
+      },
+      "strict-NormalForcingSymmetry": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 37.89
+      },
+      "strict-SmoothPhysicalErrorChecks": {
+        "sha256": "d29ec3f1c3566587d0427e528207380f559685c9f5a95725c2e4956ce8c4560f",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 47.36
+      }
+    }
+  },
+  "passed": true,
+  "failed_attempt": {
+    "receipt_sha256": "62ff1ecb1d85211b2f182fae8dd16a6cce5fafe175a4e4d373810b5387cbe458",
+    "runner_sha256": "147f2dc408b59aa24bd43ad296222861285148aa40dcab70d4941892812d95e2",
+    "snapshot_manifest_sha256": "578d500c9d79e1499f4c0f58c74be3850b9e2336e701afc77117e887aade944c",
+    "processes": {
+      "lake": {
+        "sha256": "df89be1507ea507e2640225124f0abf5f666b877d092a2289abbd1ac3fe27cfc",
+        "exit_code": 1,
+        "source_unchanged": true,
+        "seconds": 118.06
+      }
+    }
+  },
+  "source_sha256": {
+    "SmoothPhysicalErrors": "3db27d2b50d33684fb6144ee0fd615304a0c243d174d638861f4994290dba7a2",
+    "PhysicalErrorSymmetry": "52c2c7b06c284122019237d5f0df026155ec35234cd24439f2f64e53ffb964fd",
+    "NormalForcingSymmetry": "ddfa21b9b0b0f0d7e6f73113f496ea7dccab489cfc5cc977ec0fa3411e28a1e9",
+    "SmoothPhysicalErrorChecks": "64e03419d34a8960563e96d23ea80a7fa46c9d95fbda1f80c3e348efa8b4e6d2"
+  },
+  "exact_registered_headers": {
+    "physicalResidualErrors_contMDiff_sections": "da6d5f33dd82ffb20fa4043dd509c1a507e5ba2d17d9f073ad027177e1dc563a",
+    "chartSourceTensor_physicalErrors_isSymmetric": "ef4d6c9e694bc14d69e0c8d1c53230599cab2fbbfd2d8f847534d345351bfee1",
+    "inImage_forcing_isSymmetric_of_tsupport": "76b1715496ea81e71c9fc5d12dd36b52c25fcac7317ff15ac3f957787969746d"
+  },
+  "project_inputs_each_attempt": 53,
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "archived_processes": 6,
+  "pre_command_sources": 8,
+  "public_producers": 3,
+  "public_regressions": 0,
+  "anonymous_regressions": 3,
+  "lake_jobs": 3895,
+  "query_count": 8,
+  "reused": [
+    "ContMDiff.const_smul_section",
+    "ContMDiff.sub_section",
+    "CriticalEmbedding.NewBatch09.inImage_normal_strain_eq_of_tsupport",
+    "CriticalEmbedding.NewBatch09.symmetricGram_swap_slots",
+    "CriticalEmbedding.Reference.exists_smooth_height_gram"
+  ],
+  "prior_module_warnings": {
+    "first": [
+      "warning: CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/HessianPair.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/HessianPair.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/BilinearSeries.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/BilinearSeries.lean: imports `Mathlib.Analysis.Normed.Ring.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/BilinearSeries.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/GramOperators.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/ChartGramSeries.lean: imports `Mathlib.Analysis.Normed.Ring.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/ChartGramSeries.lean: imports `Mathlib.Data.Nat.Pairing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+    ],
+    "second": [
+      "warning: CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/HessianPair.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/HessianPair.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/BilinearSeries.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/BilinearSeries.lean: imports `Mathlib.Analysis.Normed.Ring.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/BilinearSeries.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/GramOperators.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/ChartGramSeries.lean: imports `Mathlib.Analysis.Normed.Ring.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/ChartGramSeries.lean: imports `Mathlib.Data.Nat.Pairing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+    ]
+  },
+  "exact_axiom_sets": {
+    "CriticalEmbedding.Reference.exists_smooth_height_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ContMDiff.sub_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ContMDiff.const_smul_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.inImage_normal_strain_eq_of_tsupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.symmetricGram_swap_slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.physicalResidualErrors_contMDiff_sections": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_physicalErrors_isSymmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.inImage_forcing_isSymmetric_of_tsupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
