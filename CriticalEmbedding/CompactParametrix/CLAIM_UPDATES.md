@@ -247,3 +247,40 @@ warnings and zero warnings in these sources. The readback, cache reset
 and actual compilation are separately recorded in
 LP_GRADING_POST_PUBLICATION_VERIFICATION.json. This adds no declaration
 to the cumulative 70 in 33 Lean source/check files.
+
+
+## 2026-12-05 — exact target signature and evidence audit
+
+At fixed project commit 1bab1f1209b54ac018f4109d68e10d187b5d16bd, all three
+existing direct agents reviewed the manuscript's exact Theorem 1 against
+the actual public target, metric structure and old inducedMetric definition.
+TARGET_SIGNATURE_AUDIT.md records the fixed-universe quantifier meaning,
+absence of connectedness/orientation/nonemptiness/global-frame assumptions,
+same-map differential equation and the existing Phase 1 implications.
+The target is a proposition definition; the arbitrary-input global witness
+and the final proof remain open. No mathematical node, Lean declaration or
+compiler invocation was added by this review.
+
+The actual pinned TeX bytes were independently fetched and verified as blob
+c823daa54a9eac94ac2c2fc5926082c84ab415ab, SHA-256
+5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b,
+262,476 bytes. The previous working copy had one extra final newline, with
+unchanged theorem text and line numbers. That historical copy is preserved.
+
+The CP21/22 evidence commit 1bab1f12 passed complete ten-file UTF-8/SHA-256/
+Git-blob readback and an exact ten-path comparison. Its source commit8b64
+and actual four-source reconstruction0 remain separately documented. The
+two DAG node statuses now reflect those completed gates. At20:49:57UTC,
+after completion and with no active own compiler, 623 reproducible own build
+files totaling69,107,401 logical bytes were reclaimed. The full inventory
+is retained; the observed host free-space change is recorded separately.
+No shared package, other workspace, source or raw log was removed.
+
+Before preparing this metadata-only packet, main5806c1e8f4349fe4f8ccd2213a8f277131dedc2d
+was synchronized: the three external commits since1bab change151 paths;
+all86 selected non-historical source/document/control files matched their
+published Git blobs. All393 Issue comments through7445247776 were reviewed.
+B04's actual M6e continuous compact defect and K9 joint involution remain
+with that owner. The original three agents continue mathematical convergence
+review and reuse inventory; no new team, descendant, branch, timer or
+automatic wake-up is introduced. Theorem1 remains open.

@@ -1,0 +1,48 @@
+{
+  "prepared_at": "2026-12-05T20:59:43.183464+00:00",
+  "base_main": "5806c1e8f4349fe4f8ccd2213a8f277131dedc2d",
+  "scope": "metadata only; no new Lean sources or declarations",
+  "declared_public_count": 70,
+  "public_lean_source_and_check_files": 33,
+  "compiler_invocations_for_this_review": 0,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TARGET_SIGNATURE_AUDIT.md",
+      "bytes": 10479,
+      "sha256": "52d817aa8607c23487f17f9f5e901acbf8821dfd39c69636e0b4f58b2f16b4be",
+      "git_blob": "ae7ec99f4513e1e91cb8b6db5527f8354f0dcacd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_LP_GRADING_EVIDENCE.json",
+      "bytes": 2941,
+      "sha256": "6f7010af7ef48a51d3c98fec4982f911dab452cecb822c0b148fa8ddffc2769c",
+      "git_blob": "60f25f0848636eb5192b0271c43a8e3f2cd75d71"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/completed-own-cache-reclamation-20261205T2050.json",
+      "bytes": 133933,
+      "sha256": "d0a0f0e38fb6a194f51488343f9923626e0c05205c4ce7ab3db67a1066d50c7a",
+      "git_blob": "4419e6c9788bf23dc374caa3d5ae1b3ae0537c25"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "bytes": 27560,
+      "sha256": "7202e32bc41c3e540b1874c4fc37dcf9830899d340c22dd03879949389a09b3e",
+      "git_blob": "03bb57d6684398cd1ce21785f2c905487bf64607"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "bytes": 22458,
+      "sha256": "903cd22c6819c935d9bed2fa3c0cc9adb1b810690138bad815ac5a9b1f05aaf0",
+      "git_blob": "d28386161f5d5eeb8643f34390cffa5f6340fb87"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "bytes": 28892,
+      "sha256": "e89798d26a28e12b13bb4c25a8f63b95474dde5d3c9ecb9e0f487c9da0327318",
+      "git_blob": "b4254da8395c91860c7414ea3f95bf39d5c4bc9d"
+    }
+  ],
+  "independent_packet_audit": "TARGET_SIGNATURE_PACKET_AUDIT.md",
+  "release_gate": "open"
+}

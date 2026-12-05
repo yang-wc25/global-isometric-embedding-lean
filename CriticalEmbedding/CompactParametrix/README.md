@@ -351,3 +351,34 @@ warnings and zero warnings in these sources. The readback, cache reset
 and actual compilation are separately recorded in
 LP_GRADING_POST_PUBLICATION_VERIFICATION.json. This adds no declaration
 to the cumulative 70 in 33 Lean source/check files.
+
+
+## Theorem 1 signature audit and completed evidence readback
+
+TARGET_SIGNATURE_AUDIT.md compares the exact pinned manuscript with the
+public target at project commit 1bab1f12. It checks the threshold before
+the manifold and metric, exact critical dimension, the same map in every
+conclusion, and empty, disconnected and nonorientable sources. The pointwise
+boundedness field of the Riemannian metric structure follows mathematically
+from positive definiteness in each finite-dimensional fibre. The review
+records the fixed-universe interpretation explicitly and reuses the existing
+Phase 1 countability, empty-source and embedding implications.
+
+The public entry currently imports a well-formed proposition. A proof of
+that proposition still requires the actual global construction for arbitrary
+inputs on a common dimension tail. This audit contributes no Lean declaration
+and claims no new compilation. The cumulative public scope remains 70
+declarations in 33 source/check files.
+
+READBACK_LP_GRADING_EVIDENCE.json separately records all ten complete
+files from evidence commit 1bab1f12, each matching its frozen UTF-8 content,
+SHA-256 and Git blob. Its exact ten-path comparison contains no Lean source
+change. The original source publication, downloaded-source reconstruction
+and subsequent evidence publication remain distinct verified events.
+
+After the completed build, the workspace reclaimed 623 reproducible files
+under its own .lake/build, totaling 69,107,401 recorded file bytes. The
+receipt Logs/completed-own-cache-reclamation-20261205T2050.json retains the
+per-file inventory. Sources, raw verification records, shared dependencies
+and other workspaces were untouched. Future builds must recreate any needed
+local products; the cleanup is not a compilation result.

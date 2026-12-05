@@ -222,7 +222,7 @@
       "file": "ExteriorMatrix.lean",
       "dependencies": [
         "Mathlib ExteriorAlgebra.basis_mul_of_disjoint",
-        "Mathlib CliffordAlgebra.contractLeft_ι_mul"
+        "Mathlib CliffordAlgebra.contractLeft_\u03b9_mul"
       ],
       "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
       "publish": true,
@@ -475,8 +475,9 @@
         "Mathlib MeasureTheory.L2.inner_def and actual L2 completeness",
         "Mathlib integral_congr_ae and ContinuousLinearMap.eq_adjoint_iff"
       ],
-      "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "8b64fcae5097893c918758075c4a1e99a55d1535"
     },
     {
       "id": "NB03.CP22",
@@ -487,8 +488,9 @@
         "Mathlib ExteriorAlgebra.gradedAlgebra and GradedAlgebra.proj",
         "Mathlib DirectSum.Decomposition.inductionOn and decompose_of_mem_same/ne"
       ],
-      "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "8b64fcae5097893c918758075c4a1e99a55d1535"
     }
   ],
   "outgoing": [
@@ -597,5 +599,16 @@
   },
   "lp_grading_source_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
   "lp_grading_source_readback": "READBACK_LP_GRADING.json; full61 files, exact61 changes, four downloaded sources",
-  "lp_grading_postpublication": "LP_GRADING_POST_PUBLICATION_VERIFICATION.json; actual four-source rebuild, complete Lake0 and two standard-only public axiom queries"
+  "lp_grading_postpublication": "LP_GRADING_POST_PUBLICATION_VERIFICATION.json; actual four-source rebuild, complete Lake0 and two standard-only public axiom queries",
+  "lp_grading_evidence_commit": "1bab1f1209b54ac018f4109d68e10d187b5d16bd",
+  "lp_grading_evidence_readback": "READBACK_LP_GRADING_EVIDENCE.json; exact10 full files and10 changed paths; zero Lean source changes",
+  "target_signature_review": {
+    "file": "TARGET_SIGNATURE_AUDIT.md",
+    "fixed_project_commit": "1bab1f1209b54ac018f4109d68e10d187b5d16bd",
+    "fixed_manuscript_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "manuscript_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "kind": "read-only signature and evidence review; no new formal node or Lean source",
+    "result": "same map, exact dimension, arbitrary closed source and prescribed positive smooth metric; fixed-universe quantifier interpretation recorded",
+    "release_gate": "open; the public root imports a target proposition definition, not a theorem proving it"
+  }
 }
