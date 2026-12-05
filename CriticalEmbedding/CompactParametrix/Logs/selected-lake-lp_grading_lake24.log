@@ -1,0 +1,40 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +CriticalEmbedding.CompactParametrix.LpMultiplierAdjointChecks:olean +CriticalEmbedding.CompactParametrix.ExteriorGradingProjectionChecks:olean CriticalEmbedding
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+PROJECT_SOURCE_HASHES={"CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56", "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71", "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean": "d6f0c2caeb87cb9c9d7816effd983984b08c50e1b336a55471923f5082c36ccd", "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean": "dd3ce67a870fecd015f4e52156923e174312156af4517b41f9e51b7cac1d0e67", "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean": "781312adceeb75ed249940d3e5f3db897c99e7ece8a29b5f577689d1a369580c", "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c", "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean": "bac4d4d9358452e85c2639b3aaecd4fbe4f389a6832594ae5fd6fde2cac89af1", "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246", "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917", "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920", "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"}
+ℹ [2976/2995] Built CriticalEmbedding.CompactParametrix.LpMultiplierAdjointChecks (2.0s)
+info: CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean:53:0: 'CriticalEmbedding.CompactParametrix.adjoint_holderL_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [3015/3019] Building CriticalEmbedding.CompactParametrix.ExteriorGradingProjection (1.0s)
+trace: .> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/279a81981324/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.olean -i /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.ilean -c /workspace/scratch/279a81981324/repo/.lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.c --setup /workspace/scratch/279a81981324/repo/.lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.setup.json --json
+error: CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean:27:36: failed to synthesize instance of type class
+  DirectSum.Decomposition (HPow.hPow (ExteriorAlgebra.ι ℂ).range)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean:29:36: failed to synthesize instance of type class
+  DirectSum.Decomposition (HPow.hPow (ExteriorAlgebra.ι ℂ).range)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+⊘ [3020/3068] Canceled Mathlib.Geometry.Manifold.StructureGroupoid
+⚠ [3033/3068] Ran GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [3066/3068] Running CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'GlobalEmbedding.Paper.InducedMetric'
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'Mathlib.Geometry.Manifold.VectorBundle.Riemannian'
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary'
+✖ [3067/3068] Running CriticalEmbedding
+error: CriticalEmbedding.lean: bad import 'CriticalEmbedding.Foundations.Target'
+Some required targets logged failures:
+- CriticalEmbedding.CompactParametrix.ExteriorGradingProjection
+- CriticalEmbedding.Foundations.Target
+- CriticalEmbedding
+error: build failed
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=7.275

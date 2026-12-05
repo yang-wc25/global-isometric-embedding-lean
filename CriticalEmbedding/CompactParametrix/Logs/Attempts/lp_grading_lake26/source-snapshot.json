@@ -1,0 +1,27 @@
+{
+  "tag": "lp_grading_lake26",
+  "created_at": "2026-12-05T20:24:45.062105+00:00",
+  "files": [
+    {
+      "source": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake26/LpMultiplierAdjoint.lean.txt",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917"
+    },
+    {
+      "source": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake26/LpMultiplierAdjointChecks.lean.txt",
+      "sha256": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920"
+    },
+    {
+      "source": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake26/ExteriorGradingProjection.lean.txt",
+      "sha256": "46f824d1585495f77c5b884b01e7f4556f2f188919bb56331cbdccde0b970f22"
+    },
+    {
+      "source": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake26/ExteriorGradingProjectionChecks.lean.txt",
+      "sha256": "22323c7b0ca1268ab5b3af7e14967b9c3c74a604128a7af31089e14024b5b3f3"
+    }
+  ],
+  "note": "Actual UTF-8 source snapshots; .lean.txt prevents module discovery."
+}

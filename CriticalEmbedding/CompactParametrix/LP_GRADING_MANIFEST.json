@@ -1,0 +1,372 @@
+{
+  "packet": "CP21/22",
+  "publication_parent": "e19957e9f5d92c1286939be12f3b3b935d4cffa4",
+  "declared_public_theorems": 2,
+  "public_definitions_or_abbreviations": 0,
+  "public_lean_files": 4,
+  "examples": 7,
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "git_blob_sha": "4c92f11e771071e5bcf9ba3817c8b6b28e71c19a",
+      "bytes": 1631
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean",
+      "sha256": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+      "git_blob_sha": "43060abbb32f3a71b0e27a3a9fbdfe5fd10d30c4",
+      "bytes": 2661
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean",
+      "sha256": "46f824d1585495f77c5b884b01e7f4556f2f188919bb56331cbdccde0b970f22",
+      "git_blob_sha": "1366d83184d172c390a7ed869e2ce01ce7057165",
+      "bytes": 1716
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean",
+      "sha256": "18b1b500ba187d741fe6218aac9abdfc99275d3c0bd8b764fefe76e3be3c3a76",
+      "git_blob_sha": "c7e49b40148fc3bbfa0413c0e8d843647ef71b90",
+      "bytes": 4828
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "sha256": "15202bd53b129d1cde8576b009421a4d347ef6d496f1bc6fa972474cfd04483d",
+      "git_blob_sha": "162adfba172c3c0d1df336c82dd6338c004cc0a0",
+      "bytes": 24736
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "sha256": "ddec2720c42e04b405dedac754cf7766ac67baf92989aa7a1d423eca7b9e1bbc",
+      "git_blob_sha": "ca6011f56aead0d5af8700ddf2c3d32b3538b6f1",
+      "bytes": 21079
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "sha256": "a8c2408000bf43809ed664a1afcbce08d6e7b73c029a5f86e509a8f32bbcf18b",
+      "git_blob_sha": "9abe03ebd8043c14665bde0b3273d68e39231e40",
+      "bytes": 25626
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md",
+      "sha256": "ca46207f69555bab024f6452b11c488cc9e551af392301c5de25cb0618d41c14",
+      "git_blob_sha": "afb1432991a05fe6544ab74c7d4bd695139cab8e",
+      "bytes": 13046
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LP_MULTIPLIER_PLAN.md",
+      "sha256": "502c7d772e0256e11dff493ad46d103805c710e19943744212dcbd5366668f59",
+      "git_blob_sha": "dbc6a00b36dc2175c38c26d3cc968dd9c77ff300",
+      "bytes": 4279
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/GRADING_PROJECTION_PLAN.md",
+      "sha256": "5422bee3911b82d97f34d1d524826d5516b8f8137d795e86564a6cfcea82daa9",
+      "git_blob_sha": "da0708b20741c4706f6c9a6ca13c5898a4dd02f2",
+      "bytes": 4679
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LP_MULTIPLIER_REUSE.md",
+      "sha256": "3024437b45e4b651cfc112940c39f3e157f04a52911304b40344778fdfaad20b",
+      "git_blob_sha": "a03a07fa012a3f439ea57d8b17a5173c4c80ae13",
+      "bytes": 6457
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/GRADING_PROJECTION_REUSE.md",
+      "sha256": "adde9b888e8cbfd9ba8792ebaf47e381b03326e24c411cd3ce9a94cb4762cf25",
+      "git_blob_sha": "88a23fcb9b23bb2b9049a3c080aea4a2a3dc2d68",
+      "bytes": 4794
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LP_GRADING_VERIFICATION.json",
+      "sha256": "b3be59856b446df919f139d99bd16b6b24a00e7516ee1f5f312df59935c568de",
+      "git_blob_sha": "201cd852da819d410c63516166693523dc40cf39",
+      "bytes": 8959
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LP_GRADING_PACKET_AUDIT.md",
+      "sha256": "a1971e98cd50ea7aa0625621b705a174ff182fa3a3017e0228e43dbd54289941",
+      "git_blob_sha": "8ae68e6fd4538741d59cb7e7ad92e31620b2b6b2",
+      "bytes": 8347
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_CONSUMER_HANDOFF.md",
+      "sha256": "21056a71b0999ccc60b46d1364e3028e5ce18b93e6dd920b308b37c1eaa51ed0",
+      "git_blob_sha": "20e10276196fd82afd6cd8c96b5fbc46747f3374",
+      "bytes": 9766
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/KOSZUL_KERNEL_INTERFACE_REVIEW.md",
+      "sha256": "dd7819e0c2265a35d5c81a8b1b488419deeb6f2fcffcd45cbba86545ce28cd14",
+      "git_blob_sha": "b80ca0d74afccb4962adf4ee488270f7cecd233e",
+      "bytes": 11896
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_CONTINUATION_EVIDENCE.json",
+      "sha256": "fccfacbb11474ba85f27d24cd6fd164a00ada23b9b431610e923822375bc5435",
+      "git_blob_sha": "eff897a5622f03265fe38535745fbc62719510f6",
+      "bytes": 4997
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_adjoint_lake23.log",
+      "sha256": "4f3c9d542ab88fd50117c997b91b9e492da385069559aa63277eae4f79641605",
+      "git_blob_sha": "f56d6da4cfd2a35417b75f8e92f85caf3de245d5",
+      "bytes": 3400
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_adjoint_lake23.json",
+      "sha256": "6fd7b802412094f9664f227bacec251e89c2acf3826ae36bc0e414417789e2fd",
+      "git_blob_sha": "6aa853fa209dbc77d0227ce7fdd5937509912b4f",
+      "bytes": 1900
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_adjoint_lake23/source-snapshot.json",
+      "sha256": "3842bb9b92a8de84c87dc91d75e65a89ed1201614ef506b68e3550e16769c26f",
+      "git_blob_sha": "3066e30e48b0f264eb942d33348fee870feb3fb3",
+      "bytes": 917
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_adjoint_lake23/LpMultiplierAdjoint.lean.txt",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "git_blob_sha": "4c92f11e771071e5bcf9ba3817c8b6b28e71c19a",
+      "bytes": 1631
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_adjoint_lake23/LpMultiplierAdjointChecks.lean.txt",
+      "sha256": "bde7295f1d3771d3408b742bbca7576119c11f06ba9eda7e0f87268ca96ce6f6",
+      "git_blob_sha": "9dceab89e7e267c79d94859c564325137836c290",
+      "bytes": 2608
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_lake24.log",
+      "sha256": "a4c2354db7c53ef69159c50497dfbf3d434476f00b6064de2a015ff80138f73d",
+      "git_blob_sha": "203736292fe2c8e1a581340553412edd0ad3f1ed",
+      "bytes": 6971
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_lake24.json",
+      "sha256": "50b62cb2c97ff1c4ab9a15069e0b4a2695ff2d253038bb231403b35a0808afef",
+      "git_blob_sha": "138d32892603bd17ff50acba13a286407c7f603e",
+      "bytes": 3898
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake24/source-snapshot.json",
+      "sha256": "83aef4afd8c8004b1ca5d3f656900ae885f7eb684058e6f08ee312cee5701af3",
+      "git_blob_sha": "b59aa5d94a4325f0952841c556a8e3c69813d242",
+      "bytes": 1532
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake24/LpMultiplierAdjoint.lean.txt",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "git_blob_sha": "4c92f11e771071e5bcf9ba3817c8b6b28e71c19a",
+      "bytes": 1631
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake24/LpMultiplierAdjointChecks.lean.txt",
+      "sha256": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+      "git_blob_sha": "43060abbb32f3a71b0e27a3a9fbdfe5fd10d30c4",
+      "bytes": 2661
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake24/ExteriorGradingProjection.lean.txt",
+      "sha256": "dd3ce67a870fecd015f4e52156923e174312156af4517b41f9e51b7cac1d0e67",
+      "git_blob_sha": "990d67f23c4c422e1ce963bfa325dbe109a4034f",
+      "bytes": 1603
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake24/ExteriorGradingProjectionChecks.lean.txt",
+      "sha256": "781312adceeb75ed249940d3e5f3db897c99e7ece8a29b5f577689d1a369580c",
+      "git_blob_sha": "85f98d5df25e03916b825465d83d0aba176734b2",
+      "bytes": 4756
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_lake25.log",
+      "sha256": "a096f91ea3b465319b63ed4bad7dfb85883d091fa3115b67c75cc837f712b7bd",
+      "git_blob_sha": "a55bb4ecdba0fb0f1f11a519d451b010b0cf6d9b",
+      "bytes": 6008
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_lake25.json",
+      "sha256": "698bc004b1bf3146b17c835de18f43c484e82f329517878d16065ee8cc6ca182",
+      "git_blob_sha": "baee616053953914807cbb0219e54294ef6dcb67",
+      "bytes": 3898
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake25/source-snapshot.json",
+      "sha256": "b20922863224cd3389750a47d477c4040609d36d8f431b94e0f30090c6c02f6b",
+      "git_blob_sha": "1335a8166ba9c7ee22a03a3536310e30a4f3567c",
+      "bytes": 1594
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake25/LpMultiplierAdjoint.lean.txt",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "git_blob_sha": "4c92f11e771071e5bcf9ba3817c8b6b28e71c19a",
+      "bytes": 1631
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake25/LpMultiplierAdjointChecks.lean.txt",
+      "sha256": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+      "git_blob_sha": "43060abbb32f3a71b0e27a3a9fbdfe5fd10d30c4",
+      "bytes": 2661
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake25/ExteriorGradingProjection.lean.txt",
+      "sha256": "af653d6be75460eba8a61780483e601d3beb08436e8aa233a5586075163714da",
+      "git_blob_sha": "613fd61b0fb71115ed37ee6e1119a45760003f9e",
+      "bytes": 1711
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake25/ExteriorGradingProjectionChecks.lean.txt",
+      "sha256": "781312adceeb75ed249940d3e5f3db897c99e7ece8a29b5f577689d1a369580c",
+      "git_blob_sha": "85f98d5df25e03916b825465d83d0aba176734b2",
+      "bytes": 4756
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_lake26.log",
+      "sha256": "fd0342a6f1da3c907f8fe04fdcbcab0ac96589b9f3c48c96803690cf14817b3d",
+      "git_blob_sha": "f9c85f0a93798ca7350955cd50c8e131923e8f17",
+      "bytes": 7016
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_lake26.json",
+      "sha256": "cca772ff62302e27c8a6eccdac89fec96d472ba41858383686310462139d323f",
+      "git_blob_sha": "eb6bc5cd49c5974ed5b79cda25def0925ad51143",
+      "bytes": 3898
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake26/source-snapshot.json",
+      "sha256": "64933bcaadb49184deae49012c1719949eab34067a136b69e2361c78f53debb9",
+      "git_blob_sha": "ff9e45644d7af8a01c61142e7b0a22e4f587ac71",
+      "bytes": 1407
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake26/LpMultiplierAdjoint.lean.txt",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "git_blob_sha": "4c92f11e771071e5bcf9ba3817c8b6b28e71c19a",
+      "bytes": 1631
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake26/LpMultiplierAdjointChecks.lean.txt",
+      "sha256": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+      "git_blob_sha": "43060abbb32f3a71b0e27a3a9fbdfe5fd10d30c4",
+      "bytes": 2661
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake26/ExteriorGradingProjection.lean.txt",
+      "sha256": "46f824d1585495f77c5b884b01e7f4556f2f188919bb56331cbdccde0b970f22",
+      "git_blob_sha": "1366d83184d172c390a7ed869e2ce01ce7057165",
+      "bytes": 1716
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake26/ExteriorGradingProjectionChecks.lean.txt",
+      "sha256": "22323c7b0ca1268ab5b3af7e14967b9c3c74a604128a7af31089e14024b5b3f3",
+      "git_blob_sha": "feabe0a044e9ea3c3a2cd849c145a55486c02a2b",
+      "bytes": 4819
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_lake27.log",
+      "sha256": "3377333522192623262a18c0ed4295e6c3383ec1e0502c17eb5bdc3f1f6a13bc",
+      "git_blob_sha": "88c5a11a9bb3c04d9925cfa3137e30e76b572d27",
+      "bytes": 4308
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_lake27.json",
+      "sha256": "f9ed18e54dea247d4d2fc9717b1f972fc302062f994695add0fe4fa353155eac",
+      "git_blob_sha": "d4b4b5bf2b667613b18ee42b8bc0890c5dcda245",
+      "bytes": 3898
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake27/source-snapshot.json",
+      "sha256": "693d2ad135711a2b14ef5d5e9d3d5d99ccd34901c2402cdd2efdd6e7dce72958",
+      "git_blob_sha": "4a7e12858d49db8fcd5ff350dd759bde74c1e84b",
+      "bytes": 1407
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake27/LpMultiplierAdjoint.lean.txt",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "git_blob_sha": "4c92f11e771071e5bcf9ba3817c8b6b28e71c19a",
+      "bytes": 1631
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake27/LpMultiplierAdjointChecks.lean.txt",
+      "sha256": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+      "git_blob_sha": "43060abbb32f3a71b0e27a3a9fbdfe5fd10d30c4",
+      "bytes": 2661
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake27/ExteriorGradingProjection.lean.txt",
+      "sha256": "46f824d1585495f77c5b884b01e7f4556f2f188919bb56331cbdccde0b970f22",
+      "git_blob_sha": "1366d83184d172c390a7ed869e2ce01ce7057165",
+      "bytes": 1716
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake27/ExteriorGradingProjectionChecks.lean.txt",
+      "sha256": "18b1b500ba187d741fe6218aac9abdfc99275d3c0bd8b764fefe76e3be3c3a76",
+      "git_blob_sha": "c7e49b40148fc3bbfa0413c0e8d843647ef71b90",
+      "bytes": 4828
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LpMultiplierAdjoint-lp_adjoint_lake23.log",
+      "sha256": "30f721bd127b2d91aceca8b25b847150e155923901198bf14944877f98ce59ae",
+      "git_blob_sha": "b161b25ea9505968a2d733600a9ebc1bdc48ab41",
+      "bytes": 1417
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LpMultiplierAdjoint-lp_adjoint_lake23.json",
+      "sha256": "b36a9290b90973e1e1442b8328fc38f922ca475a56fbf4aa547f683e0aebb04b",
+      "git_blob_sha": "5b7b65690580bd4939a4825a04ede0a94847f8b1",
+      "bytes": 2071
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LpMultiplierAdjointChecks-lp_adjoint_lake23.log",
+      "sha256": "b0c46942c77b4b3ffad41f7bf6cc8af881414b33e0b42050038e7fdd38e7e839",
+      "git_blob_sha": "7c8d5f382f70221d97eddf0ce326d4ac60fa9b7b",
+      "bytes": 1814
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LpMultiplierAdjointChecks-lp_adjoint_lake23.json",
+      "sha256": "ed3a7c6c97be759395e5de7fed3065712137e5d124a17dcbb086cc88b1d0de9b",
+      "git_blob_sha": "fdee9097e204c163546ddb422669250af8ce724a",
+      "bytes": 2090
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LpMultiplierAdjointChecks-lp_grading_lake27.log",
+      "sha256": "090417a0fd200b0003e151d95d6e450c89735978977eb2a85302b65d58cecfb6",
+      "git_blob_sha": "6425f45c8a9071a7f86a56e2d0c5764520482a08",
+      "bytes": 1546
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LpMultiplierAdjointChecks-lp_grading_lake27.json",
+      "sha256": "7dae8f9f86afd04038d7ddfff506a214b5d75c22c720b44047b95c357393761e",
+      "git_blob_sha": "a139e1e6ddb2d2793baf715b57b075cea0694d9e",
+      "bytes": 2089
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorGradingProjection-lp_grading_lake27.log",
+      "sha256": "29ceced803734c919235c9041306aab0c834392c99c9609645816f52b3cfbbee",
+      "git_blob_sha": "106ffc0ab6d891a81309f808a0739dbb166d2335",
+      "bytes": 1429
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorGradingProjection-lp_grading_lake27.json",
+      "sha256": "372c515a7449152fceaaab4e356ecf35370f0e201327eaff5e37cd0662d615dc",
+      "git_blob_sha": "1bfa774aab53c1add59caa9743fa4631439925d1",
+      "bytes": 2089
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorGradingProjectionChecks-lp_grading_lake27.log",
+      "sha256": "708c6244a8fef6502ba8d6a25624fcde8a0b6facea1c82cd00b9c3ff6408d53c",
+      "git_blob_sha": "eb6d25d47d1739ded8e4eb4c7b1cd5137479f760",
+      "bytes": 1584
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorGradingProjectionChecks-lp_grading_lake27.json",
+      "sha256": "4ff7db17db01a8a4c8b66291c333514db8169a6176de2b833861390c3386ca06",
+      "git_blob_sha": "3125e4e2b2dd0be9782b50ee42703bf34c539865",
+      "bytes": 2107
+    }
+  ],
+  "complete_readback": "pending immutable source commit",
+  "postpublication_build": "pending actual downloaded-source rebuild"
+}

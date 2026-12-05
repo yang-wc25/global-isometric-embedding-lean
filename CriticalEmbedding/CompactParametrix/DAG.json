@@ -222,7 +222,7 @@
       "file": "ExteriorMatrix.lean",
       "dependencies": [
         "Mathlib ExteriorAlgebra.basis_mul_of_disjoint",
-        "Mathlib CliffordAlgebra.contractLeft_\u03b9_mul"
+        "Mathlib CliffordAlgebra.contractLeft_ι_mul"
       ],
       "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
       "publish": true,
@@ -465,6 +465,30 @@
       "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
       "publish": true,
       "published_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a"
+    },
+    {
+      "id": "NB03.CP21",
+      "file": "LpMultiplierAdjoint.lean",
+      "dependencies": [
+        "Mathlib scalar multiplication ContinuousLinearMap.holderL",
+        "Mathlib Lp.coeFn_star and coeFn_holder",
+        "Mathlib MeasureTheory.L2.inner_def and actual L2 completeness",
+        "Mathlib integral_congr_ae and ContinuousLinearMap.eq_adjoint_iff"
+      ],
+      "status": "strict_and_explicit_lake_verified_before_source_publication",
+      "publish": true
+    },
+    {
+      "id": "NB03.CP22",
+      "file": "ExteriorGradingProjection.lean",
+      "dependencies": [
+        "NB03.CP17 actual range, idempotence and different-degree zero composition",
+        "NB03.CP14e actual exterior-power inclusion",
+        "Mathlib ExteriorAlgebra.gradedAlgebra and GradedAlgebra.proj",
+        "Mathlib DirectSum.Decomposition.inductionOn and decompose_of_mem_same/ne"
+      ],
+      "status": "strict_and_explicit_lake_verified_before_source_publication",
+      "publish": true
     }
   ],
   "outgoing": [
@@ -511,5 +535,64 @@
   "energy_postpublication": "HARMONIC_POST_PUBLICATION_VERIFICATION.json; actual2source rebuild,2standard closures in joint2684job exit0 gate",
   "parity_source_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
   "parity_source_readback": "READBACK_PARITY.json; exact34 full files,30 actual changes,downloaded5sources",
-  "parity_postpublication": "PARITY_POST_PUBLICATION_VERIFICATION.json; actual5source rebuild,9standard closures in same joint gate"
+  "parity_postpublication": "PARITY_POST_PUBLICATION_VERIFICATION.json; actual5source rebuild,9standard closures in same joint gate",
+  "cp21_interface": "LP_MULTIPLIER_PLAN.md; exactly one generic holder multiplier adjoint equality, zero definitions; no concrete sphere/Toeplitz takeover",
+  "cp21_claim": 7444330437,
+  "cp21_interface_frozen_utc": "2026-12-05T19:51:19Z",
+  "cp22_interface": "GRADING_PROJECTION_PLAN.md; one actual Hilbert/algebraic degree projection identity, zero definitions; downstream degree-shift equalities are independent consumers",
+  "cp22_claim": 7444484492,
+  "cp22_interface_frozen_utc": "2026-12-05T20:01:59Z",
+  "cp21_first_actual_gate": {
+    "lake_tag": "lp_adjoint_lake23",
+    "lake_jobs": 3031,
+    "lake_exit": 0,
+    "seconds": 8.229488669996499,
+    "strict_producer_exit": 0,
+    "strict_consumer_exit": 0,
+    "warning_count": 8,
+    "own_warning": "Deprecated Dirac umbrella import; revised import consumer not yet revalidated"
+  },
+  "cp21_cp22_first_joint_gate": {
+    "tag": "lp_grading_lake24",
+    "exit_code": 1,
+    "seconds": 7.275342871995235,
+    "source_hashes_stable": 11,
+    "lp_consumer_built": true,
+    "lp_exact_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cp22_elaboration_failure": "Two DirectSum.decompose family placeholders; same statement revised to explicit family",
+    "strict_followups": "all skipped",
+    "root_gate": "failed; canceled dependency/bad import diagnostics preserved, not success",
+    "raw_sha256": "a4c2354db7c53ef69159c50497dfbf3d434476f00b6064de2a015ff80138f73d"
+  },
+  "cp22_second_joint_failure": {
+    "tag": "lp_grading_lake25",
+    "exit_code": 1,
+    "seconds": 7.822417761999532,
+    "source_hashes_stable": 11,
+    "raw_sha256": "a096f91ea3b465319b63ed4bad7dfb85883d091fa3115b67c75cc837f712b7bd",
+    "error": "implicit hr.symm field selection; now explicit Ne.symm without a statement change",
+    "direct_checks": "all skipped",
+    "consumer_status": "not executed; four proof-only explicit-name/type adjustments frozen for26"
+  },
+  "cp22_third_joint_attempt": {
+    "tag": "lp_grading_lake26",
+    "exit_code": 1,
+    "seconds": 6.958487800002331,
+    "source_hashes_stable": 11,
+    "raw_sha256": "fd0342a6f1da3c907f8fe04fdcbcab0ac96589b9f3c48c96803690cf14817b3d",
+    "producer": "actual Built; exact public axiom query only standard three",
+    "consumer_error": "only index 1+q vs q+1, repaired with directed rewrite; complete consumer not yet verified",
+    "direct_checks": "all skipped"
+  },
+  "lp_grading_packet_prepublication": {
+    "verification": "LP_GRADING_VERIFICATION.json",
+    "tag": "lp_grading_lake27",
+    "exit_code": 0,
+    "jobs": 3068,
+    "exact_standard_axiom_queries": 2
+  }
 }

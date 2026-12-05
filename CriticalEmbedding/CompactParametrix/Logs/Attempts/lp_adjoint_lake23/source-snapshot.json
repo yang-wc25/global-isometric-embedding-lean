@@ -1,0 +1,18 @@
+{
+  "tag": "lp_adjoint_lake23",
+  "source_baseline": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+  "sources": [
+    {
+      "source": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_adjoint_lake23/LpMultiplierAdjoint.lean.txt"
+    },
+    {
+      "source": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean",
+      "sha256": "bde7295f1d3771d3408b742bbca7576119c11f06ba9eda7e0f87268ca96ce6f6",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_adjoint_lake23/LpMultiplierAdjointChecks.lean.txt"
+    }
+  ],
+  "status": "frozen before the sole actual build command; no success assumed",
+  "snapshot_format": "Exact original UTF-8 Lean bytes stored as .lean.txt outside module discovery; contents unchanged"
+}

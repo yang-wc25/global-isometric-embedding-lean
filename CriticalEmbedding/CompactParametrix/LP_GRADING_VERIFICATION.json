@@ -1,0 +1,183 @@
+{
+  "packet": "lp_grading",
+  "prepared_at": "2026-12-05T20:34:39.726486+00:00",
+  "publication_parent": "e19957e9f5d92c1286939be12f3b3b935d4cffa4",
+  "status": "strict_and_explicit_lake_verified_before_publication",
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean",
+      "source_sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "source_git_blob": "4c92f11e771071e5bcf9ba3817c8b6b28e71c19a",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/LpMultiplierAdjoint-lp_adjoint_lake23.json",
+      "strict_log_sha256": "30f721bd127b2d91aceca8b25b847150e155923901198bf14944877f98ce59ae",
+      "strict_exit": 0,
+      "strict_seconds": 2.070776731998194
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean",
+      "source_sha256": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+      "source_git_blob": "43060abbb32f3a71b0e27a3a9fbdfe5fd10d30c4",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/LpMultiplierAdjointChecks-lp_grading_lake27.json",
+      "strict_log_sha256": "090417a0fd200b0003e151d95d6e450c89735978977eb2a85302b65d58cecfb6",
+      "strict_exit": 0,
+      "strict_seconds": 2.923984716006089
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean",
+      "source_sha256": "46f824d1585495f77c5b884b01e7f4556f2f188919bb56331cbdccde0b970f22",
+      "source_git_blob": "1366d83184d172c390a7ed869e2ce01ce7057165",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorGradingProjection-lp_grading_lake27.json",
+      "strict_log_sha256": "29ceced803734c919235c9041306aab0c834392c99c9609645816f52b3cfbbee",
+      "strict_exit": 0,
+      "strict_seconds": 2.224306616000831
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean",
+      "source_sha256": "18b1b500ba187d741fe6218aac9abdfc99275d3c0bd8b764fefe76e3be3c3a76",
+      "source_git_blob": "c7e49b40148fc3bbfa0413c0e8d843647ef71b90",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorGradingProjectionChecks-lp_grading_lake27.json",
+      "strict_log_sha256": "708c6244a8fef6502ba8d6a25624fcde8a0b6facea1c82cd00b9c3ff6408d53c",
+      "strict_exit": 0,
+      "strict_seconds": 3.327547961998789
+    }
+  ],
+  "declaration_names": [
+    "CriticalEmbedding.CompactParametrix.adjoint_holderL_mul",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply_equiv"
+  ],
+  "declaration_count": 2,
+  "theorem_count": 2,
+  "definition_or_abbreviation_count": 0,
+  "independent_examples": 7,
+  "strict_axioms": {
+    "CriticalEmbedding.CompactParametrix.adjoint_holderL_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_axioms": {
+    "CriticalEmbedding.CompactParametrix.adjoint_holderL_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_receipt": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_lake27.json",
+  "lake_log_sha256": "3377333522192623262a18c0ed4295e6c3383ec1e0502c17eb5bdc3f1f6a13bc",
+  "lake_exit": 0,
+  "lake_jobs": 3068,
+  "lake_seconds": 5.044685460998153,
+  "actual_start": "2026-12-05T20:32:17.160854+00:00",
+  "project_source_hashes": {
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+    "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean": "d6f0c2caeb87cb9c9d7816effd983984b08c50e1b336a55471923f5082c36ccd",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean": "46f824d1585495f77c5b884b01e7f4556f2f188919bb56331cbdccde0b970f22",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean": "18b1b500ba187d741fe6218aac9abdfc99275d3c0bd8b764fefe76e3be3c3a76",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean": "bac4d4d9358452e85c2639b3aaecd4fbe4f389a6832594ae5fd6fde2cac89af1",
+    "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+    "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+    "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+  },
+  "actual_built_project_modules_in_this_run": [
+    "CriticalEmbedding.CompactParametrix.ExteriorGradingProjectionChecks"
+  ],
+  "lake_warning_count": 7,
+  "lake_warning_origins": [
+    "warning: CriticalEmbedding/Foundations/Target.lean",
+    "warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean"
+  ],
+  "own_warning_count": 0,
+  "historical_source_snapshots": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_adjoint_lake23/source-snapshot.json",
+      "sha256": "3842bb9b92a8de84c87dc91d75e65a89ed1201614ef506b68e3550e16769c26f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake24/source-snapshot.json",
+      "sha256": "83aef4afd8c8004b1ca5d3f656900ae885f7eb684058e6f08ee312cee5701af3"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake25/source-snapshot.json",
+      "sha256": "b20922863224cd3389750a47d477c4040609d36d8f431b94e0f30090c6c02f6b"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake26/source-snapshot.json",
+      "sha256": "64933bcaadb49184deae49012c1719949eab34067a136b69e2361c78f53debb9"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake27/source-snapshot.json",
+      "sha256": "693d2ad135711a2b14ef5d5e9d3d5d99ccd34901c2402cdd2efdd6e7dce72958"
+    }
+  ],
+  "actual_attempts": [
+    {
+      "tag": "lp_adjoint_lake23",
+      "exit_code": 0,
+      "seconds": 8.229488669996499,
+      "raw_sha256": "4f3c9d542ab88fd50117c997b91b9e492da385069559aa63277eae4f79641605",
+      "receipt_sha256": "6fd7b802412094f9664f227bacec251e89c2acf3826ae36bc0e414417789e2fd"
+    },
+    {
+      "tag": "lp_grading_lake24",
+      "exit_code": 1,
+      "seconds": 7.275342871995235,
+      "raw_sha256": "a4c2354db7c53ef69159c50497dfbf3d434476f00b6064de2a015ff80138f73d",
+      "receipt_sha256": "50b62cb2c97ff1c4ab9a15069e0b4a2695ff2d253038bb231403b35a0808afef"
+    },
+    {
+      "tag": "lp_grading_lake25",
+      "exit_code": 1,
+      "seconds": 7.822417761999532,
+      "raw_sha256": "a096f91ea3b465319b63ed4bad7dfb85883d091fa3115b67c75cc837f712b7bd",
+      "receipt_sha256": "698bc004b1bf3146b17c835de18f43c484e82f329517878d16065ee8cc6ca182"
+    },
+    {
+      "tag": "lp_grading_lake26",
+      "exit_code": 1,
+      "seconds": 6.958487800002331,
+      "raw_sha256": "fd0342a6f1da3c907f8fe04fdcbcab0ac96589b9f3c48c96803690cf14817b3d",
+      "receipt_sha256": "cca772ff62302e27c8a6eccdac89fec96d472ba41858383686310462139d323f"
+    },
+    {
+      "tag": "lp_grading_lake27",
+      "exit_code": 0,
+      "seconds": 5.044685460998153,
+      "raw_sha256": "3377333522192623262a18c0ed4295e6c3383ec1e0502c17eb5bdc3f1f6a13bc",
+      "receipt_sha256": "f9ed18e54dea247d4d2fc9717b1f972fc302062f994695add0fe4fa353155eac"
+    }
+  ],
+  "first_cp21_gate": {
+    "tag": "lp_adjoint_lake23",
+    "exit_code": 0,
+    "jobs": 3031,
+    "raw_sha256": "4f3c9d542ab88fd50117c997b91b9e492da385069559aa63277eae4f79641605",
+    "caveat": "Old consumer passed with a deprecated import warning. Its source is not the final source."
+  },
+  "first_joint_failure": {
+    "tag": "lp_grading_lake24",
+    "exit_code": 1,
+    "raw_sha256": "a4c2354db7c53ef69159c50497dfbf3d434476f00b6064de2a015ff80138f73d",
+    "strict_followups": "all skipped",
+    "cause": "Implicit DirectSum family synthesis; root canceled-dependency diagnostics preserved."
+  },
+  "source_revision": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "postpublication_readback": "pending actual immutable source commit",
+  "postpublication_recompile": "pending; no prepublication output relabeled",
+  "theorem1": "open; no continuous-symbol Toeplitz, concrete harmonic-kernel or index conclusion claimed"
+}

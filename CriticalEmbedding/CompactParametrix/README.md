@@ -297,3 +297,40 @@ polynomial preimages, and the continuous-symbol Toeplitz step still needs
 the actual mixed-monomial compression identity and point separation. These
 are source audits and proof outlines, not new formalized theorems. The
 concrete Hardy kernel, equivariant index and Theorem 1 remain open.
+
+## Actual multiplier adjoints and grading identity (CP21 and CP22)
+
+
+The new sources are LpMultiplierAdjoint.lean and ExteriorGradingProjection.lean,
+with their two independent check files. They add exactly two theorems and
+zero public definitions. The multiplier theorem identifies the adjoint of
+Mathlib's actual Holder multiplication by an arbitrary L-infinity symbol
+on L2 for every measure over a real or complex scalar field. The grading
+theorem identifies the actual Hilbert orthogonal projection in blade
+coordinates with the canonical exterior-algebra degree component, for
+arbitrary vectors and natural degrees, including dimension zero and degrees
+above the dimension.
+
+The seven independent examples include real symbols, a genuine imaginary
+constant over a one-point Dirac measure, continuous symbols under the
+actual map into L-infinity, the zero-dimensional vacuum, out-of-range
+degrees, and actual creation/contraction degree formulas. The two production
+statements retain their frozen signatures. All elaboration repairs and
+previous failed commands remain archived with their original source bytes.
+
+All four final sources have matching strict direct-Lean exit-zero receipts.
+The final explicit Lake invocation completed 3068 jobs in
+5.044685 seconds with eleven project-source hashes unchanged
+and exactly two native axiom queries, each containing only propext,
+Classical.choice, and Quot.sound. It reported 7
+existing module-format warnings and zero warnings in these four sources.
+LP_GRADING_VERIFICATION.json distinguishes actual builds from cache
+replays and links every strict source receipt; LP_GRADING_PACKET_AUDIT.md
+records the independent review.
+
+This source allowlist brings the cumulative total to 51 theorems and
+nineteen definitions or abbreviations: 70 declarations in 33 Lean
+source/check files. Full immutable readback and an actual reconstruction
+of the downloaded sources are subsequent gates. The actual sphere-symbol
+product integration, completed Hardy harmonic kernel, equivariant index
+and global embedding theorem retain their own proof obligations.

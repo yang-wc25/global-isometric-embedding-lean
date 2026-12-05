@@ -149,3 +149,28 @@ The two CP20 and nine CP18/19 axiom queries are disjoint and counted once.
 The cumulative total remains 49 theorems plus nineteen definitions or
 abbreviations, 68 declarations in 29 Lean files. Neither a proof outline
 nor the unchanged root proposition is counted as a formal theorem.
+
+## Multiplier and grading packet (CP21 and CP22)
+
+
+Exactly four Lean files enter this allowlist: LpMultiplierAdjoint.lean,
+LpMultiplierAdjointChecks.lean, ExteriorGradingProjection.lean and
+ExteriorGradingProjectionChecks.lean. The two public theorems have seven
+anonymous independent examples and no new public definition or abbreviation.
+Their exact final source hashes match strict exit-zero receipts, and both
+exact native axiom queries contain only the three standard axioms.
+
+The complete explicit Lake gate and its eleven-source closure are recorded
+in LP_GRADING_VERIFICATION.json. The initial CP21 gate with its old
+deprecated consumer import and each later failed joint gate remain separate
+historical evidence. Snapshots use .lean.txt so that they are not discovered
+as public Lean modules. No failed consumer, skipped direct command or
+cached replay is described as a fresh successful rebuild.
+
+This raises the cumulative source allowlist from 68 declarations in 29
+Lean files to 70 in 33 files: 51 theorems and nineteen definitions or
+abbreviations. The additional Koszul and continuous-Toeplitz documents are
+read-only mathematical/API reviews and add no formal theorem. The
+continuation-evidence readback record refers to the older metadata-only
+commit, not this new source packet. Actual new-packet readback and
+postpublication reconstruction remain separate gates.

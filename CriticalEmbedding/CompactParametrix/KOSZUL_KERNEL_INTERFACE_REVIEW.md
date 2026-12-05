@@ -1,0 +1,59 @@
+# Review of the Hardy–Koszul vacuum kernel interface
+
+The proposed K7f statement identifies the kernel of B04's bounded `hilbertKoszulDirac m` with the complex span of its actual vacuum, for every natural number `m`. The coefficient, signs and adjoint order in the K7d test-vector identity give the required vanishing against arbitrary kernel vectors. The argument uses finite sums on individual tests and imposes no finite-support condition on a kernel vector. This is a mathematical dependency review at the K7f registration, with project baseline `f955d3cdaa5814fb0934e9c317f795b9ea9327d6` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. [K7d/e registration](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7444515495) · [K7f registration](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7444617356)
+
+## Coefficients and signs
+
+Take a test tensor $y=x_a\otimes v$ where $x_a$ is a single Hardy coefficient of degree $k$ and $v$ belongs to the genuine exterior degree $q$. Write $S_i$ for the forward Hardy shift, $C_i$ for contraction, $W_i$ for creation, $D=\delta+\delta^*$ and $t=k+m$. For $m>0$, B04's square formula has the correction $-\sum_{i,j}[S_j^*,S_i]\otimes C_iW_j$. Its scaled commutator on $x_a$ is $t[S_j^*,S_i]x_a=\mathbf{1}_{i=j}x_a-S_iS_j^*x_a$. Substitution in the square gives
+
+$$
+t(D^2-I)y=-x_a\otimes\sum_i C_i W_i v+\delta\delta^*y.
+$$
+
+The sign of the double sum and the index order matter. Expanding $\delta\delta^*$ gives $S_iS_j^*\otimes C_iW_j$. The exterior anticommutation law reads $C_iW_i+W_iC_i=I$, and the number operator gives $\sum_i W_iC_i v=qv$. Thus $\sum_i C_iW_i v=mv-qv$. Adding $ty$ gives precisely
+
+$$
+(k+m)D^2y=(k+q)y+\delta\delta^*y.
+$$
+
+The coefficient subtraction takes place in the complex field. For $q>m$ the genuine exterior power vanishes. In one complex dimension, on a scalar test of positive Hardy degree, the backward unilateral shift followed by the forward shift contributes $\delta\delta^*y=y$. On a top-degree exterior test this term vanishes, and both coefficients are $k+1$. These two tests distinguish the order of the two differentials. [K7d energy specification](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7444515495)
+
+## Pairing and recovery of the coefficient
+
+For any $h\in\ker D$, the published square-zero and CP20 kernel identity imply $\delta^*h=0$. Pair the displayed test identity with $h$ in the **second** slot. The equalities are $\langle D^2y,h\rangle=\langle Dy,Dh\rangle=0$ by self-adjointness and $\langle \delta\delta^*y,h\rangle=\langle\delta^*y,\delta^*h\rangle=0$ by the adjoint identity. The first slot conjugates scalars. Both coefficients are natural-number casts, fixed by conjugation. For $k+q>0$, cancellation of the nonzero scalar $k+q$ gives $\langle y,h\rangle=0$. [CP20 kernel identity](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/fe3b1384bb3308e73c09a433e51007c3d9841a4a/CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean#L26) · [Mathlib adjoint pairing](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L121-L126)
+
+Take $v$ to be the Hilbert image of the canonical blade indexed by $s$, with $q=|s|$, and give the Hardy single coefficient the value $1$. Mathlib's `ExteriorAlgebra.basis_eq_coe_basis` places the blade in the genuine power, and CP14's `exteriorHilbertEquiv_basis` sends it to `EuclideanSpace.single s 1`. CP15's coordinate isometry $U$ then gives $\langle y,h\rangle=(Uh)(s)(a)$ with its complex phase intact. Indeed `lp.inner_single_left` yields the scalar pairing with $1$ in the first slot. The only pair with $k+|s|=0$ is $(0,\varnothing)$, since each exponent coordinate is bounded by $k$. Coordinate extensionality recovers $h=(Uh)(\varnothing)(0)\,\mathrm{vac}$. The reverse inclusion uses $D\,\mathrm{vac}=0$ and linearity. [Blade in its exterior power](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/ExteriorAlgebra/Basis.lean#L48-L54) · [CP14 blade coordinates](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/551883148319e1b8760d36deb85f3b2c50b9b72f/CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean#L27) · [CP15 single-coordinate transport](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/551883148319e1b8760d36deb85f3b2c50b9b72f/CriticalEmbedding/CompactParametrix/TensorEuclidean.lean#L53) · [Mathlib inner product with a single](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L159-L161)
+
+At $m=0$, both the Hardy index type and the exterior blade index type have a single element. The K7e positive-degree test condition holds vacuously for every vector. The same coordinate reconstruction yields the vacuum line, and K7c annihilation gives the reverse inclusion. The positive-dimension square formula is used only in the $m>0$ branch.
+
+## Verification status at K7f registration
+
+| Input | Status recorded through Issue comment 7444617356 |
+| --- | --- |
+| CP14/15 and CP20 | Published. They provide the true blade coordinates, complete tensor model, and square-zero kernel identity. |
+| K5 | Published at `c84f8c4112ddd864677eb3af7bdbe5b2c76f29e3`. The differential, its adjoint, square-zero and self-adjoint Dirac statements refer to this same Hilbert tensor space. [K5 publication](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7444225243) |
+| K6a square input | Present in B04's fifth candidate. B04 reported the joint Lake build and native verification of 30 declarations, with the candidate pending publication at this snapshot. [B04 verification report](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7444515495) |
+| K7c vacuum | B04's local strict source check, Lake build and six native axiom queries each exited zero. The source at those checks has SHA-256 `afd248859d2033c2c2c78de475bb8d7ab55d3afe006c7dd5903cab0e7bc1b5d6`. |
+| K7d/e and K7f | K7d's energy source and K7e's coordinate source were present locally. Their verified publication and the final K7f kernel theorem were outstanding at registration. The test argument supplies a route to K7f and does not certify these pending Lean inputs. [B04 K7f status](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7444617356) |
+
+The three B04 plans reviewed were `HARMONIC_KERNEL_PLAN.md` (`f71d2f1e84c6`), `KOSZUL_ENERGY_PLAN.md` (`435fef036fdd`) and `KERNEL_COORDINATE_PLAN.md` (`c9cc551d5a8c`). The K7d/e/f test argument consumes CP14, CP15 and CP20 directly. CP22's degree transport remains available to the separate construction of a total-degree projection or a bounded homotopy. The parity action and even-to-odd Fredholm index require further inputs beyond the kernel identification.
+
+## From a verified vacuum kernel to the equivariant index
+
+The manuscript uses two involutions. Exterior parity $\Gamma=1\otimes U_{\rm ext}$ acts on a test of Hardy degree $k$ and exterior degree $q$ by $(-1)^q$. It anticommutes with $D$, so $D$ exchanges its even and odd sectors $E,O$. The diagonal group action $\Theta=\tau_H\otimes U_{\rm ext}$ acts by $(-1)^{k+q}$. The Hardy shift and the exterior contraction each change their factor's sign, so $\Theta$ commutes with $\delta$ and its adjoint, hence with $D$. Its two factors both fix the vacuum. The concrete proof must establish these actions on the completed space. For the sector spaces take the ranges of `P_b.lTensor (HardySpace m)` with the exterior parity projections $P_b$ from CP19. Idempotence of the tensor extension gives closed range by `ContinuousLinearMap.IsIdempotentElem.isClosed_range`. [Manuscript, lines 1740–1750](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex#L1740-L1750) · [CP19 parity projections](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/f955d3cdaa5814fb0934e9c317f795b9ea9327d6/CriticalEmbedding/CompactParametrix/ExteriorParityProjection.lean#L12) · [Closed idempotent range](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Idempotent.lean#L101)
+
+Given the actual sector maps `hEO` and `hOE`, take `T = D.restrict hEO`. Its adjoint is `D.restrict hOE` by `ContinuousLinearMap.eq_adjoint_iff` and the induced inner products on the subtypes. On $e\in E$, $o\in O$, the required identity is exactly $\langle Do,e\rangle=\langle o,De\rangle$. Then `ContinuousLinearMap.toLinearMap_restrict` and `LinearMap.ker_restrict` pull the full kernel back along each sector inclusion. In $E$, `Submodule.submoduleOf_span_singleton_of_mem` turns the vacuum line into the span of the actual even vacuum vector. In $O$, disjointness from that even line gives the bottom kernel by `Submodule.disjoint_iff_comap_eq_bot`. [Restriction of a bounded map](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Restrict.lean#L154-L168) · [Restricted kernel](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Module/Submodule/Ker.lean#L124-L127) · [Singleton span](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Span/Basic.lean#L818-L821) · [Disjoint pullback](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Module/Submodule/Map.lean#L472-L474)
+
+For $m>0$, use B04's compact-square error $h_K$ in the existing call `fredholm_restrict_of_compact_parametrix D D hK hK E O hE hO hEO hOE`. Then `fredholmIndexTrace_eq_one_of_harmonic_line` takes $T$, its Fredholm proof, the restrictions of $\Theta$ on $E$ and $O$, their intertwining, the nonzero fixed vacuum, and those two kernel equalities. Its conclusion is trace index $+1$. For $m=0$, the full space is one-dimensional, $O=0$ and $D=0$. The actual error $D^2-I=-I$ is compact by `isCompactOperator_id_iff_finiteDimensional` and `IsCompactOperator.neg`. The restricted map from the vacuum line to zero has one trivial kernel line and zero cokernel, also yielding $+1$. These are remaining concrete applications of the published consumers. [Sector Fredholm theorem](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/f955d3cdaa5814fb0934e9c317f795b9ea9327d6/CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean#L135-L142) · [Index trace from a fixed harmonic line](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/f955d3cdaa5814fb0934e9c317f795b9ea9327d6/CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean#L17-L20) · [Finite-dimensional compact identity](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Operator/Compact/FiniteDimension.lean#L26-L29)
+
+
+## Publication update after the review
+
+B04 published K6a/b in `50c28530118568bcde126f9ff333e96c4bf8db12`.
+The actual `KoszulSquare.lean` was fully retrieved at that immutable
+commit, with Git blob `e6e2d3277ef08b981371e336a05722308f7b45b7`.
+Its square formula agrees with the sign and ordered factors reviewed
+above. The status table records the earlier state at K7f registration;
+K6a now has a source publication. K7d/e/f retain their separate native
+verification and publication obligations.
+[B04 fifth publication](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7444782173)

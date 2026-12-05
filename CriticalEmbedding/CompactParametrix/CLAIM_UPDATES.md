@@ -136,3 +136,97 @@ with exact Git blobs. Its HilbertKoszul blob is the same one independently
 reviewed in the homogeneous-preimage handoff. No member of our fourteen-file
 post22 closure changed. The full claim inventory was read through comment
 7444122538 (328 entries); no new B03 node is claimed in this evidence packet.
+
+## 2026-12-05 19:51 UTC — one actual Lp multiplier adjoint bridge
+
+After independently checking all 336 claims through 7444286032 and syncing
+main 76c54a399448c57ae01f35382b5da9eb8a97722d, CP21's exact single
+holderL adjoint signature and ownership boundary were frozen in
+LP_MULTIPLIER_PLAN.md before source implementation. Issue comment 7444330437
+was completely read back. The same proof/reuse/audit agents retain one
+producer, the reuse record and independent consumers respectively; no new
+multiplier definition or concrete sphere/Toeplitz node is claimed. All
+compilation and axiom results remain pending until actually produced.
+
+## 2026-12-05 20:01 UTC — actual CP21 first gate and CP22 projection identity
+
+The sole lp_adjoint_lake23 command actually began at 20:01:41.433365 UTC.
+It built both CP21 sources and completed 3031 jobs with exit zero in
+8.229488670 seconds. All four project-source hashes stayed fixed. Both
+subsequent strict checks returned zero and the sole public axiom closure
+contained only standard axioms. The consumer's deprecated Dirac umbrella
+import produced one warning in addition to the seven existing root warnings.
+Its replacement by the exact recommended Def/Basic imports preserves all
+three examples, their proofs and the sole query; final revalidation is pending.
+The successful first gate and exact old sources remain archived as observed.
+
+CP22's exact one-equation interface was separately frozen at 20:01:59 UTC
+in GRADING_PROJECTION_PLAN.md, then registered and completely read back
+in Issue comment 7444484492 before implementation. It joins CP17's genuine
+Hilbert starProjection to Mathlib's canonical algebraic degree projection.
+Original window 6's algebraic grading and B04's Hardy/total-degree/homotopy
+objects remain theirs. Only the existing three agents and one root compiler
+stream continue; new CP22 compilation is not yet claimed.
+
+
+## 2026-12-05 20:11 UTC — first joint CP21/22 diagnostics
+
+The actual `lp_grading_lake24` command returned one after 7.275 seconds.
+All eleven project-source hashes were unchanged. The revised CP21 consumer
+was actually built and printed its one standard-three-axiom closure; its
+deprecated Dirac import warning is absent. CP22 failed at two implicit
+`DirectSum.decompose` family arguments. All three direct followups were
+skipped. The root target also failed after canceled dependency diagnostics;
+this whole Lake invocation is not counted as a successful gate. Its raw
+log and the exact pre-fix sources are retained under `Logs/`.
+
+The producer's only repair spells out the same exterior-power family in
+those two arguments; the theorem statement and all assumptions are unchanged.
+The corrected producer and unchanged consumers have a separate frozen
+source snapshot for the next actual gate. Fresh main f955d3cdaa5814fb0934e9c317f795b9ea9327d6
+adds 184 external paths since c3d6c9fa; all 45 non-historical source/control
+changes were copied only after Git-blob equality. There is no overlap with
+this packet's source closure, root, Lake or dependency pins.
+
+
+## 2026-12-05 20:23 UTC — second joint diagnostic and explicit proof parameters
+
+The actual `lp_grading_lake25` command returned one after 7.822 seconds,
+with eleven unchanged project-source hashes. The two DirectSum family
+errors were resolved. The sole producer error was field lookup of
+`hr.symm` on the proof `hr : r = q → False`; the source now calls the
+existing `Ne.symm hr` explicitly. The consumer was still unexecuted, and
+all three direct followups were skipped. Its independently spotted name
+and implicit-parameter issues were corrected without changing any of
+the four example statements. The complete 25 sources and raw failure
+remain archived separately from the frozen 26 candidate.
+
+Main `50c28530118568bcde126f9ff333e96c4bf8db12` then published B04's
+M4/M5 and K6a/b. Its 117-path delta has no intersection with this packet
+or the root, Lake or pins; all 47 non-historical source/control files
+were copied after exact published Git-blob equality. The actual
+`SphereMultipliers.lean` and `KoszulSquare.lean` were also retrieved in
+full at that immutable commit. The generic CP21 operator and the K7
+energy review match these published interfaces. No unpublished K7
+conclusion is counted in this packet.
+
+
+## 2026-12-05 20:32 UTC — complete CP21/22 final gate
+
+The actual `lp_grading_lake27` command completed 3068 jobs with exit zero
+in 5.044685 seconds. Eleven project-source hashes were unchanged. It
+actually built the final CP22 consumer and replayed the already built
+CP21 consumer. Both exact public theorem queries contain only propext,
+Classical.choice and Quot.sound. Seven existing metric/target format
+warnings remain; there are zero warnings in this packet's four sources.
+The following strict CP21 consumer, CP22 producer and CP22 consumer
+commands all returned zero. Together with the unchanged CP21 producer's
+strict23 receipt, all four final source hashes have strict exit-zero
+evidence. The independent audit verifies the two frozen statements and
+all seven original anonymous examples, preserving every prior failure.
+
+The next source payload contains only these four public Lean files plus
+its explicit plans, evidence, historical snapshots and coordination
+documents. Immutable readback and actual postpublication rebuilding are
+separate remaining gates; Theorem1 and the concrete downstream analytic
+assembly remain open.

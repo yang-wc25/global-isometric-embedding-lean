@@ -1,0 +1,28 @@
+{
+  "tag": "lp_grading_lake24",
+  "source_baseline": "c3d6c9fa51784459d99e52f9c9dc6fd025bea538",
+  "sources": [
+    {
+      "source": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake24/LpMultiplierAdjoint.lean.txt"
+    },
+    {
+      "source": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean",
+      "sha256": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake24/LpMultiplierAdjointChecks.lean.txt"
+    },
+    {
+      "source": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean",
+      "sha256": "dd3ce67a870fecd015f4e52156923e174312156af4517b41f9e51b7cac1d0e67",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake24/ExteriorGradingProjection.lean.txt"
+    },
+    {
+      "source": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean",
+      "sha256": "781312adceeb75ed249940d3e5f3db897c99e7ece8a29b5f577689d1a369580c",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_grading_lake24/ExteriorGradingProjectionChecks.lean.txt"
+    }
+  ],
+  "status": "frozen before actual bounded build; no success assumed",
+  "snapshot_format": "Exact original UTF-8 Lean bytes stored as .lean.txt outside module discovery; contents unchanged"
+}
