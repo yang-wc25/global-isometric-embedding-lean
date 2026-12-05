@@ -491,6 +491,18 @@
       "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
       "publish": true,
       "published_commit": "8b64fcae5097893c918758075c4a1e99a55d1535"
+    },
+    {
+      "id": "NB03.CP23",
+      "file": "LpPullback.lean",
+      "dependencies": [
+        "Mathlib ContinuousLinearMap.holder and coeFn_holder",
+        "Mathlib MeasureTheory.Lp.compMeasurePreserving and its actual representatives",
+        "Mathlib QuasiMeasurePreserving.ae_eq_comp between the two actual measures",
+        "Mathlib MeasureTheory.Lp.ext"
+      ],
+      "status": "strict_and_explicit_lake_verified_before_source_publication",
+      "publish": true
     }
   ],
   "outgoing": [
@@ -508,6 +520,16 @@
       "from": "NB03.CP15",
       "to": "actual finite exterior factor in Hardy Hilbert tensor",
       "integration": "derive tensor completeness and reuse Mathlib tensor adjoint calculus"
+    },
+    {
+      "from": "NB03.CP20",
+      "to": "NewBatch04.hilbertKoszulDirac_ker_eq_span_vacuum",
+      "integration": "Actual all-dimension harmonic kernel published in51681b9c; direct import and ker_add_adjoint_eq_inf_of_square_zero use verified in exact source1f3d524b642d034106fe7282c47a1c69baea49834a387934347fa202c5a96288"
+    },
+    {
+      "from": "NB03.CP23",
+      "to": "NewBatch04 actual sphere antipodal Toeplitz covariance",
+      "integration": "B04 claim7445550202 reserves A10a/b for actual pullback/Hardy identification and holds its C covariance goals until this generic source is published"
     }
   ],
   "scope_update_issue_comment": 7441241780,
@@ -610,5 +632,44 @@
     "kind": "read-only signature and evidence review; no new formal node or Lean source",
     "result": "same map, exact dimension, arbitrary closed source and prescribed positive smooth metric; fixed-universe quantifier interpretation recorded",
     "release_gate": "open; the public root imports a target proposition definition, not a theorem proving it"
+  },
+  "cp23_interface": "LP_PULLBACK_PLAN.md; exactly one general two-measure Holder evaluation naturality equality; zero definitions",
+  "cp23_interface_frozen_utc": "2026-12-05T21:04:07.801241+00:00",
+  "cp23_phase1_receipt": "LP_PULLBACK_PHASE1.json",
+  "cp23_claim": 7445340693,
+  "lp_pullback_first_gate": {
+    "tag": "lp_pullback_lake29",
+    "start": "2026-12-05T21:13:00.103503+00:00",
+    "exit_code": 124,
+    "seconds": 29.033992655000475,
+    "project_source_hashes_stable": 4,
+    "actual_producer_built": true,
+    "consumer_executed": false,
+    "native_queries": 0,
+    "direct_followups": "both skipped",
+    "reason": "bounded shared lease elapsed while compiling previously uncached probability dependencies",
+    "raw_sha256": "559be3972991ae850c3699a0a502ca0044c60024794c66be733f2f32fbecd01e"
+  },
+  "additional_mathematical_reviews": {
+    "SCHWARTZ_ORDER_AUDIT.md": "backward composition of derivative orders and same-sample/same-displacement obligations; original windows8/9",
+    "SIGNED_PENCIL_DIMENSION_AUDIT.md": "actual tautological twist, compact gap restrictions, complex-witness projections and real signed sheets; original6/B04",
+    "scope": "read-only mathematical reviews, no new Lean node or verified fatal flaw"
+  },
+  "lp_pullback_prepublication": {
+    "verification": "LP_PULLBACK_VERIFICATION.json",
+    "tag": "lp_pullback_lake31",
+    "exit": 0,
+    "jobs": 3030,
+    "exact_native_public_queries": 1
+  },
+  "lp_pullback_second_gate": {
+    "tag": "lp_pullback_lake30",
+    "exit_code": 124,
+    "seconds": 29.03111610799533,
+    "project_hashes_stable": 4,
+    "consumer_executed": false,
+    "native_queries": 0,
+    "direct_followups": "both skipped",
+    "raw_sha256": "f5fb113300b4d2cecc8adff15800c9fe535268d8aaefa9bd468b1713efc7adad"
   }
 }

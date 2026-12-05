@@ -1,0 +1,44 @@
+{
+  "frozen_at": "2026-12-05T21:15:02.686803+00:00",
+  "tag": "lp_pullback_lake30",
+  "files": [
+    {
+      "source": "CriticalEmbedding/CompactParametrix/LpPullback.lean",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_pullback_lake30/LpPullback.lean.txt",
+      "bytes": 1511,
+      "sha256": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf"
+    },
+    {
+      "source": "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean",
+      "snapshot": "CriticalEmbedding/CompactParametrix/Logs/Attempts/lp_pullback_lake30/LpPullbackChecks.lean.txt",
+      "bytes": 3548,
+      "sha256": "3dc8e73def48b558bc65c1a0b858de4a087db626480be1451bc8f6117c678732"
+    }
+  ],
+  "controls": [
+    {
+      "path": "lakefile.lean",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    }
+  ],
+  "claim": 7445340693,
+  "phase1_receipt": "LP_PULLBACK_PHASE1.json",
+  "source_commit_baseline": "dba769b24b3f0da4dfdc4e3f36ea91ba9aaad533",
+  "prior_own_cache_absent": false
+}

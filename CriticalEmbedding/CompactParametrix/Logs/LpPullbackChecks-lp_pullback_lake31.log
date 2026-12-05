@@ -1,0 +1,20 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.olean CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+SOURCE_SHA256=6d9f5c4cace5ca24a4d040d4f35e4ed995922f4d71c60d17236fe25adc9acef9
+LEAN_PATH=/workspace/scratch/279a81981324/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+@compMeasurePreserving_holder : ∀ {α : Type u_1} {β : Type u_2} {𝕜 : Type u_3} {E : Type u_4} {F : Type u_5}
+  {G : Type u_6} [inst : MeasurableSpace α] [inst_1 : MeasurableSpace β] [inst_2 : NontriviallyNormedField 𝕜]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : NormedAddCommGroup F] [inst_5 : NormedAddCommGroup G]
+  [inst_6 : NormedSpace 𝕜 E] [inst_7 : NormedSpace 𝕜 F] [inst_8 : NormedSpace 𝕜 G] {μ : Measure α} {ν : Measure β}
+  {p q r : ℝ≥0∞} [inst_9 : p.HolderTriple q r] (φ : α → β) (hφ : MeasurePreserving φ μ ν) (B : E →L[𝕜] F →L[𝕜] G)
+  (u : ↥(Lp E p ν)) (v : ↥(Lp F q ν)),
+  (Lp.compMeasurePreserving φ hφ) (ContinuousLinearMap.holder r B u v) =
+    ContinuousLinearMap.holder r B ((Lp.compMeasurePreserving φ hφ) u) ((Lp.compMeasurePreserving φ hφ) v)
+'CriticalEmbedding.CompactParametrix.compMeasurePreserving_holder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.629

@@ -1,0 +1,17 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +CriticalEmbedding.CompactParametrix.LpPullbackChecks:olean CriticalEmbedding
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+PROJECT_SOURCE_HASHES={"CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56", "CriticalEmbedding/CompactParametrix/LpPullback.lean": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf", "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean": "3dc8e73def48b558bc65c1a0b858de4a087db626480be1451bc8f6117c678732", "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"}
+✔ [2998/3004] Built Mathlib.MeasureTheory.Constructions.Cylinders (1.6s)
+✔ [2999/3004] Built Mathlib.Probability.Kernel.Composition.KernelLemmas (1.4s)
+✔ [3000/3004] Built Mathlib.Probability.Kernel.Composition.MeasureComp (2.1s)
+✔ [3001/3004] Built Mathlib.Probability.Independence.Kernel.IndepFun (6.0s)
+✔ [3002/3004] Built Mathlib.Probability.Independence.Basic (3.9s)
+✔ [3003/3008] Built Mathlib.Probability.Density (2.7s)
+✔ [3005/3010] Built Mathlib.Analysis.Normed.Module.RCLike.Extend (3.2s)
+✔ [3006/3012] Built Mathlib.Analysis.LocallyConvex.HahnBanach (2.2s)
+✔ [3008/3012] Built Mathlib.Analysis.Normed.Module.HahnBanach (1.0s)
+
+EXIT_STATUS=124
+ELAPSED_SECONDS=29.031

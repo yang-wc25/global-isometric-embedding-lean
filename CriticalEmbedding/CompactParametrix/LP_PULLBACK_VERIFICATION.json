@@ -1,0 +1,95 @@
+{
+  "prepared_at": "2026-12-05T21:32:22.698557+00:00",
+  "status": "strict_and_explicit_lake_verified_before_publication",
+  "publication_parent": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "node": "NB03.CP23",
+  "claim": 7445340693,
+  "public_theorems": 1,
+  "public_definitions": 0,
+  "public_lean_files": 2,
+  "independent_examples": 4,
+  "private_consumer_helpers": 2,
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpPullback.lean",
+      "sha256": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf",
+      "strict_receipt": "Logs/LpPullback-lp_pullback_lake31.json",
+      "strict_log": "Logs/LpPullback-lp_pullback_lake31.log",
+      "strict_exit": 0,
+      "strict_seconds": 2.136521186999744,
+      "strict_log_sha256": "7d99f7957f35851b0884d9c2f60519011f0cee5c1533b0e04569045016fa0569",
+      "strict_receipt_sha256": "800c0230c884207f17807beeb7e8d2d60167f05ec5ddd5514e1fa46c2ea1c226"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean",
+      "sha256": "6d9f5c4cace5ca24a4d040d4f35e4ed995922f4d71c60d17236fe25adc9acef9",
+      "strict_receipt": "Logs/LpPullbackChecks-lp_pullback_lake31.json",
+      "strict_log": "Logs/LpPullbackChecks-lp_pullback_lake31.log",
+      "strict_exit": 0,
+      "strict_seconds": 2.628792848001467,
+      "strict_log_sha256": "fdcb07a4e1fda3793ce4e8f5be7d00a89570d82ea015012ed4c2b2a786a79db4",
+      "strict_receipt_sha256": "3c662df8682e730cf4f980eca3cc3f5b73bf87c72c9ac3825cdd8cce27034549"
+    }
+  ],
+  "frozen_statement_exact": true,
+  "printed_actual_signature_in": "Logs/LpPullbackChecks-lp_pullback_lake31.log",
+  "exact_public_axiom_name": "CriticalEmbedding.CompactParametrix.compMeasurePreserving_holder",
+  "actual_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lake_receipt": "Logs/selected-lake-lp_pullback_lake31.json",
+  "lake_log": "Logs/selected-lake-lp_pullback_lake31.log",
+  "lake_log_sha256": "4d30d009d716adee2de98971800ecc4f94b88ee9691d303cf10f17c8024390ad",
+  "lake_receipt_sha256": "2750bffbe957926fde69cfd8cabda6b82af18d6e00b6657d1c90ef84994c88eb",
+  "lake_exit": 0,
+  "lake_seconds": 9.197454508001101,
+  "lake_jobs": 3030,
+  "project_source_hashes": {
+    "CriticalEmbedding/CompactParametrix/LpPullback.lean": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf",
+    "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean": "6d9f5c4cace5ca24a4d040d4f35e4ed995922f4d71c60d17236fe25adc9acef9",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+  },
+  "lake_warning_count": 7,
+  "own_warning_count": 0,
+  "actual_build_lines": [
+    "\u2139 [2977/3002] Built CriticalEmbedding.CompactParametrix.LpPullbackChecks (2.1s)",
+    "\u26a0 [3028/3030] Built CriticalEmbedding.Foundations.Target (2.5s)",
+    "\u2714 [3029/3030] Built CriticalEmbedding (2.1s)"
+  ],
+  "attempts": [
+    {
+      "tag": "lp_pullback_lake29",
+      "snapshot": "Logs/Attempts/lp_pullback_lake29/snapshot.json",
+      "exit": 124,
+      "seconds": 29.033992655000475,
+      "raw_sha256": "559be3972991ae850c3699a0a502ca0044c60024794c66be733f2f32fbecd01e",
+      "receipt_sha256": "15e9bd5fd1401340372d0a32da4915a1542706aaf6f8662b253a42684633cdf5"
+    },
+    {
+      "tag": "lp_pullback_lake30",
+      "snapshot": "Logs/Attempts/lp_pullback_lake30/snapshot.json",
+      "exit": 124,
+      "seconds": 29.03111610799533,
+      "raw_sha256": "f5fb113300b4d2cecc8adff15800c9fe535268d8aaefa9bd468b1713efc7adad",
+      "receipt_sha256": "657b6aedaca77250d1544ffd79ae08f7ad42dc26c3276131643617809d051207"
+    },
+    {
+      "tag": "lp_pullback_lake31",
+      "snapshot": "Logs/Attempts/lp_pullback_lake31/snapshot.json",
+      "exit": 0,
+      "seconds": 9.197454508001101,
+      "raw_sha256": "4d30d009d716adee2de98971800ecc4f94b88ee9691d303cf10f17c8024390ad",
+      "receipt_sha256": "2750bffbe957926fde69cfd8cabda6b82af18d6e00b6657d1c90ef84994c88eb"
+    }
+  ],
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+  "scope": "Actual two-measure Holder naturality and its four consumers; root target is a proposition definition",
+  "source_readback": "pending immutable source publication",
+  "downloaded_source_rebuild": "pending actual postpublication gate",
+  "main_theorem": "open"
+}

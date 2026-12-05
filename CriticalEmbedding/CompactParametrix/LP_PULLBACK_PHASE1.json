@@ -1,0 +1,25 @@
+{
+  "frozen_at": "2026-12-05T21:04:07.801241+00:00",
+  "base_main": "dba769b24b3f0da4dfdc4e3f36ea91ba9aaad533",
+  "claims_read": 400,
+  "latest_claim": 7445325195,
+  "targets_absent": [
+    "LpPullback.lean",
+    "LpPullbackChecks.lean"
+  ],
+  "sources": [
+    {
+      "file": "LP_PULLBACK_PLAN.md",
+      "bytes": 5908,
+      "sha256": "ef046fec602cd831cfd511f4c044ac8f445dc0d9c4e2bc556027142564fb5e60"
+    },
+    {
+      "file": "LP_PULLBACK_REUSE.md",
+      "bytes": 7185,
+      "sha256": "6a0fe5994718f481fc676aefab47d3cc62199398ca3fccd18e31c8481499e087"
+    }
+  ],
+  "public_theorems": 1,
+  "public_definitions": 0,
+  "status": "phase1_frozen_before_issue_and_source"
+}

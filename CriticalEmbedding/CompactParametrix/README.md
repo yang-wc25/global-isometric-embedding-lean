@@ -382,3 +382,41 @@ receipt Logs/completed-own-cache-reclamation-20261205T2050.json retains the
 per-file inventory. Sources, raw verification records, shared dependencies
 and other workspaces were untouched. Future builds must recreate any needed
 local products; the cleanup is not a compilation result.
+
+## Measure-preserving pullback of Holder products (CP23)
+
+LpPullback.lean proves one naturality equation for Mathlib's actual Holder
+evaluation and its actual pullback between two measure spaces. The scalar
+field may be any nontrivially normed field, the three normed coefficient
+spaces may differ, and the three exponents need only satisfy HolderTriple.
+The statement adds no completeness, finite-measure, invertibility or
+exponent-at-least-one assumption. It introduces no public definition.
+
+The four anonymous consumers check an actual complex L2 operator equation,
+a noninjective projection between finite fair-coin probability spaces,
+a vector-valued product with output exponent one half, and zero measures.
+Their full statements and proofs were preserved when the private fair
+measure was written as the same half-weight Dirac sum, removing the
+Bernoulli distribution's unused prerequisite chain. The frozen plan and
+the two bounded partial builds preserve the previous representation.
+
+The final explicit Lake gate completed 3030 jobs in
+9.197455 seconds with exit zero and all four project source
+hashes unchanged. Both final files have separate strict exit-zero receipts.
+The actual full signature and single native axiom query were printed;
+the closure contains only standard Lean axioms. The log records
+7 existing warnings and zero warnings in these two
+sources. LP_PULLBACK_VERIFICATION.json and LP_PULLBACK_PACKET_AUDIT.md
+retain every actual attempt, the unchanged statement and the exact inputs.
+
+B04 has published its actual all-dimension Hilbert harmonic-kernel theorem
+in commit51681b9c, directly using CP20. Its concrete antipodal and matrix
+symbol successors retain their original ownership.
+
+The source allowlist now has 52 theorems and nineteen definitions or
+abbreviations: 71 public declarations in 35 source/check files. This is
+one additional generic theorem. LP_PULLBACK_CONSUMER_HANDOFF.md describes
+B04's remaining actual sphere/Hardy identification; the derivative-order
+and signed-pencil audits preserve the original owners and add no Lean
+claim. The main embedding theorem remains open. Complete immutable source
+readback and actual reconstruction are separate subsequent gates.

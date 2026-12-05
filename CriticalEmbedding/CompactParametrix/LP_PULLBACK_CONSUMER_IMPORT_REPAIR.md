@@ -1,0 +1,16 @@
+# Fair-coin measure in the CP23 consumer
+
+The first two builds exhausted their shared time leases while compiling prerequisites of `Mathlib.Probability.Distributions.Bernoulli`. Run 29 recorded a successful 2.1-second build of the CP23 producer, then exited 124 after 29.033993 seconds. Run 30 built further Mathlib prerequisites and exited 124 after 29.031116 seconds. Each receipt records identical hashes before and after for the four project inputs. Neither build reached the consumer, its signature and axiom queries, or the two standalone strict checks. The original consumer hash was `3dc8e73def48b558bc65c1a0b858de4a087db626480be1451bc8f6117c678732`. [Run 29](Logs/selected-lake-lp_pullback_lake29.log) · [Run 29 hashes](Logs/selected-lake-lp_pullback_lake29.json) · [Run 30](Logs/selected-lake-lp_pullback_lake30.log) · [Run 30 hashes](Logs/selected-lake-lp_pullback_lake30.json)
+
+The proposed proof-only repair writes the private fair measure as the explicit sum
+
+\[
+\rho=2^{-1}\,\delta_{\mathrm{false}}+2^{-1}\,\delta_{\mathrm{true}},
+\qquad 2^{-1}\in\mathbb R_{\ge 0}^{\infty}.
+\]
+
+Mathlib defines its Bernoulli measure at parameter $p$ by weighting the two Dirac measures with the nonnegative real numbers $p$ and $1-p$. At $p=1/2$ both coefficients are $1/2$, and the scalar action of a nonnegative real on measures agrees with that of its canonical image in the extended nonnegative reals. Thus both representations give the same mass to every measurable set. In particular the two singletons each have positive mass $1/2$ and each ordered pair has mass $1/4$ under the product measure. [Bernoulli definition](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Probability/Distributions/Bernoulli.lean#L41-L52) · [Dirac measure](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/MeasureTheory/Measure/Dirac/Def.lean)
+
+The consumer can import Mathlib's Dirac definition and basic lemmas directly. Its existing private proof of `fairBool_fst` can install a local `IsProbabilityMeasure` instance by evaluating the sum on the whole space and using `ENNReal.inv_two_add_inv_two`. Then `measurePreserving_fst` applies to the same projection from the product of two fair coins. The two distinct points with identical first coordinate remain `(false, false)` and `(false, true)`. [Half plus half](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Basic/ENNReal/Inv.lean#L531-L534) · [Measure-preserving projection](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/MeasureTheory/Measure/Prod.lean#L258-L264)
+
+The repair concerns only the consumer's imports and two private helpers. Its four anonymous tests still cover the complex $L^2$ operator identity, this noninjective fair-product projection, the vector-valued exponent $1/2$ case, and the zero measures. The consumer retains one full-signature query and one native axiom query for the single producer theorem. Its frozen plan and first two source snapshots preserve the original Bernoulli representation. This note precedes implementation and records no successful consumer run. [Original plan](LP_PULLBACK_PLAN.md)

@@ -284,3 +284,84 @@ B04's actual M6e continuous compact defect and K9 joint involution remain
 with that owner. The original three agents continue mathematical convergence
 review and reuse inventory; no new team, descendant, branch, timer or
 automatic wake-up is introduced. Theorem1 remains open.
+
+
+---
+
+【新增 B03 CP23 先图单叶认领｜真实 Lp 拉回与 Hölder 双线性求值】
+
+fresh main dba769b24b3f0da4dfdc4e3f36ea91ba9aaad533；f797→dba 的32条外部变化已审，15项选定源码/文档/控制逐Gitblob同步，未改本窗/root/Lake/pin。已完整续读400条Issue至7445325195，第五页为空。原三直属各自静核数学、固定Mathlib源码、归属与消费者；两Lean生产路径不存在时，21:04:07.801241 UTC先冻结LP_PULLBACK_PLAN.md（SHA256 ef046fec602cd831cfd511f4c044ac8f445dc0d9c4e2bc556027142564fb5e60）、REUSE（6a0fe5994718f481fc676aefab47d3cc62199398ca3fccd18e31c8481499e087）与DAG（9453bd85be987496056fcda80f1a07fbad7bc2a575d22246ef07ba3f7e460717），absent-path/claims/pin时序在LP_PULLBACK_PHASE1.json。
+
+仅新认领CompactParametrix/LpPullback.lean一条公开定理compMeasurePreserving_holder，及LpPullbackChecks.lean；零新公开定义。对两测度μ/ν、任意measure-preserving φ、连续双线性B和[ENNReal.HolderTriple p q r]，证明字面的
+`Lp.compMeasurePreserving φ hφ (B.holder r u v) = B.holder r (Lp.compMeasurePreserving φ hφ u) (Lp.compMeasurePreserving φ hφ v)`。
+三个normed coefficient spaces可不同；无需[Fact(1≤p/q/r)]、完备、可逆、有限/非零测度或Hilbert。DAG只复用两侧真实holder与3个Lp拉回代表元、hφ.quasiMeasurePreserving.ae_eq_comp把ν的异常集送至μ、Lp.ext；不重新定义pullback或乘法器。Mathlib Holder/Basic/AEEqFun/DomAct及当前已发/认领已查，没有同一Lp级bilinear自然性。
+
+四匿名消费者固定为真实∞×2→2 holderL与Lp pullback CLM交织；fair Bool×Bool→Bool projection的实际非单射概率例；ℝ作用ℝ²且输出指数1/2；零测度常值例。原proof写唯一producer、原audit写消费者/单个native axiom、原reuse继续同对象handoff，全部实编仍由root唯一原锁。此条之后才起源码，暂无CP23成功或发布计数。Mathlib LinearIsometry.map_starProjection已足够，绝不另认泛投影包装；B04实际反足sphere/Hardy识别、K9 Θ与M6e仍该owner，原#6 Fredholm/index保持唯一producer。
+
+本窗刚发布纯证据f79769193c5c463d05a70005abec69f3177dd229，parent/expected e02599d0e33b32fe7399238ca1b99d7d8a25ff26、force=false；8/8全文/SHA/Gitblob、compareexact8/singleparent已独审。含精确Theorem1签名审计、前10份证据读回与完成后自有cache623项inventory，零Lean/零编译/零新增声明，累计70项/33Lean不变。审计固定1bab的目标命题准确保同一F、全闭源和规定g；公开根只定义Prop，主定理未证明。原三直属继续，无新队、孙代理、分支、强推、定时或自动唤醒。
+
+
+
+## CP23 first bounded build and unchanged continuation
+
+The actual lp_pullback_lake29 command started at21:13:00.103503 UTC.
+It built the one production source in2.1s, then compiled previously
+uncached Mathlib probability-kernel dependencies required by the finite
+Bernoulli consumer. The29-second shared lease ended before the consumer
+and public root completed: actual exit124 after29.033993s, with four
+project source hashes unchanged. There was no consumer query or consumer
+diagnostic. Both following strict commands were skipped. This is not a
+successful whole gate. The exact sources and raw log559be3972991ae850c3699a0a502ca0044c60024794c66be733f2f32fbecd01e
+remain archived; the same two source hashes are frozen for the sole
+lp_pullback_lake30 continuation.
+
+Main79bf877a435d97739bc3c0a57edfb6a7d3e8e748 was then synchronized.
+Its four external commits since dba769b change171 paths; all58 selected
+non-historical source/document/control blobs match. None intersects our
+four project inputs or the root, Lake and pins. All410 Issue comments
+through7445484848 have been reviewed. The separate derivative-order and
+signed-pencil documents are mathematical audits within this prefix, not
+new proof claims or takeovers of the original owners.
+
+
+## CP23 complete actual gate and concrete consumer
+
+The second bounded attempt30 also exited124 during cold Mathlib probability
+prerequisites, after29.031116s with four unchanged project inputs. Its
+consumer and both direct checks were unexecuted. The dependency repair was
+separately documented before changing only the consumer imports and its
+two private helpers: the fair measure is the same half-weight Dirac sum.
+All four full anonymous examples and their proofs, and both query commands,
+remain byte-for-byte identical to the frozen29 snapshot. The production
+statement and source remain unchanged from the first actual Built.
+
+The actual lp_pullback_lake31 command began21:23:59.618115 UTC and
+completed3030jobs with exit0 in9.197454508s. It actually built the final
+consumer and the unchanged Target/public root. The four project hashes
+were unchanged. Both following strict commands also returned0, taking
+2.136521187s and2.628792848s. Both actual full type outputs show precisely
+the frozen assumptions, and each sole public query has only propext,
+Classical.choice and Quot.sound. Seven existing module-format warnings
+remain recorded, with zero in these two new sources. Prepublication raw
+SHA256 is4d30d009d716adee2de98971800ecc4f94b88ee9691d303cf10f17c8024390ad.
+
+Before preparing publication, main733bfa5bdec9e204b0dea2564f4fed6877e9a47b
+was synchronized; its three commits since79bf change265 paths, and all185
+selected source/document/control blobs match. None changes this packet,
+the root, Lake, pins or the four-source validation closure. All416 claims
+through7445599008 have been read. B04 has now published the genuine
+all-dimension Hilbert harmonic kernel at51681b9c, directly consumingCP20.
+Its A10a/b and M7 matrix-symbol nodes are already owned; the planned actual
+Toeplitz covariance C explicitly waits forCP23. No extra generic spectral
+cut lemma is claimed: original6 already supplies that construction.
+
+The immediate pre-CAS refresh then reached main
+f7259096ee141996594fd06b59638a3c67a1639f. The intervening B06 and B04
+commits changed 58 and 134 paths respectively; all 22 and 53 selected
+source/document/control files matched their immutable Git blobs. The
+actual validation closure, root and dependency pins are unchanged.
+All 417 Issue comments through 7445698006 were read. B04's continuous
+sphere Toeplitz compact errors and Hilbert involutions are now published;
+their actual antipodal covariance remains that owner's consumer of CP23.
+Only the verification timestamp and publication parent were refreshed;
+no earlier build is relabeled as having run against a later source tree.

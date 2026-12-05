@@ -174,3 +174,18 @@ read-only mathematical/API reviews and add no formal theorem. The
 continuation-evidence readback record refers to the older metadata-only
 commit, not this new source packet. Actual new-packet readback and
 postpublication reconstruction remain separate gates.
+
+## Holder pullback packet (CP23)
+
+Only LpPullback.lean and LpPullbackChecks.lean are new public Lean files.
+The producer contains one theorem and zero definitions or abbreviations;
+the consumer has four anonymous examples, two private helpers, one full
+type query and one native axiom query. The private fair measure's two
+equivalent representations and every bounded partial build are retained.
+
+This moves the cumulative public scope from 70 declarations in 33 files
+to 71 in 35 files: 52 theorems and nineteen definitions or abbreviations.
+The two mathematical audits and concrete pullback handoff add no theorem,
+no node claimed from another owner and no compilation result of their own.
+The exact public target is still an unproved proposition. The source
+readback and downloaded-source reconstruction remain distinct gates.

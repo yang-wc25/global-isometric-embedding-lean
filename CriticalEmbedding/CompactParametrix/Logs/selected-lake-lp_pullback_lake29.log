@@ -1,0 +1,22 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +CriticalEmbedding.CompactParametrix.LpPullbackChecks:olean CriticalEmbedding
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+PROJECT_SOURCE_HASHES={"CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56", "CriticalEmbedding/CompactParametrix/LpPullback.lean": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf", "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean": "3dc8e73def48b558bc65c1a0b858de4a087db626480be1451bc8f6117c678732", "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"}
+✔ [2615/2652] Built CriticalEmbedding.CompactParametrix.LpPullback (2.1s)
+✔ [2981/2989] Built Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym (2.6s)
+✔ [2986/2990] Built Mathlib.Probability.Kernel.Defs (2.1s)
+✔ [2987/2990] Built Mathlib.Probability.Kernel.Basic (1.8s)
+✔ [2988/2990] Built Mathlib.Probability.Kernel.Composition.CompNotation (1.2s)
+✔ [2989/2992] Built Mathlib.Probability.Independence.Kernel.Indep (2.2s)
+✔ [2990/2995] Built Mathlib.Probability.Kernel.MeasurableLIntegral (1.4s)
+✔ [2991/2995] Built Mathlib.Probability.Kernel.Composition.Comp (1.6s)
+✔ [2992/2998] Built Mathlib.Probability.Kernel.Composition.MapComap (2.1s)
+✔ [2993/3000] Built Mathlib.Probability.Kernel.Composition.ParallelComp (1.4s)
+✔ [2994/3000] Built Mathlib.Probability.Kernel.Composition.CompMap (1.6s)
+✔ [2995/3004] Built Mathlib.Probability.Kernel.Composition.CompProd (2.3s)
+✔ [2996/3004] Built Mathlib.Probability.Kernel.Composition.Prod (1.6s)
+✔ [2997/3004] Built Mathlib.Probability.Kernel.Composition.MeasureCompProd (1.7s)
+
+EXIT_STATUS=124
+ELAPSED_SECONDS=29.034
