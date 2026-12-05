@@ -1,0 +1,1007 @@
+{
+  "queued_at": "2026-12-05T21:36:04.060569+00:00",
+  "claim": 7445791165,
+  "scope": "Joint import and native observation of the existing 91 published B10 names; zero new declarations.",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch10.PublishedAll",
+        "CriticalEmbedding"
+      ],
+      "started_at": "2026-12-05T21:42:18.163346+00:00",
+      "log": "joint-import-build.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T21:42:45.371947+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PublishedAll.olean",
+        "CriticalEmbedding/NewBatch10/PublishedAll.lean"
+      ],
+      "started_at": "2026-12-05T21:42:45.384881+00:00",
+      "log": "PublishedAll-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T21:42:51.178378+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PublishedChecks.olean",
+        "CriticalEmbedding/NewBatch10/PublishedChecks.lean"
+      ],
+      "started_at": "2026-12-05T21:42:51.188732+00:00",
+      "log": "PublishedChecks-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T21:42:55.473655+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch10.PublishedChecks",
+        "CriticalEmbedding"
+      ],
+      "started_at": "2026-12-05T21:42:55.475942+00:00",
+      "log": "lake-build.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T21:43:06.103478+00:00"
+    }
+  ],
+  "input_hashes": {
+    "CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean": {
+      "git_blob_sha1": "3086dedc99d6922791072b3aff84003d2a5c5465",
+      "sha256": "5e8f59f1b39e004a9ca68be89e4bd3ed3aafc256b7fab59e6cda3686eb8fc565"
+    },
+    "CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean": {
+      "git_blob_sha1": "074047922108a147125a79cf2f0bdce4db4c2e5f",
+      "sha256": "ccd4a87506e876fb22543d7474f7e60ef79a706fb5566c66a2225670ae02713c"
+    },
+    "CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean": {
+      "git_blob_sha1": "972c396545b51ce58463900d81ced40fb84d9fe6",
+      "sha256": "860a083a150bab39f57871cce543af53402f841527016b3c6d98e8ab40a0993b"
+    },
+    "CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean": {
+      "git_blob_sha1": "f11cf3ae388e1ef00ea08d93e01d54b50f7c9bbc",
+      "sha256": "d36e91ecd6585332a9154d41163e654caed45437b90ecff8e6aa4a454bd3970d"
+    },
+    "CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean": {
+      "git_blob_sha1": "f6f471afd396beed241c067ab0dd91bf5a9ef6a8",
+      "sha256": "10b628fc3fb9b9d134854ea963d64257cdc4fd28bd518b8eeeb83d32723d4c9d"
+    },
+    "CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean": {
+      "git_blob_sha1": "5f582d963631ec4eb871c051872c4a2c1d0f430e",
+      "sha256": "267ad13c7aba94f8c1bc875d9ea2b7f034b2233c3e5fb7224bbc0a6866ab61b6"
+    },
+    "CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean": {
+      "git_blob_sha1": "06da10951982e7ff2da758e7a4a885805b2dc170",
+      "sha256": "329a20e1f1adb57a6345eedbc67d3ad950a87bbfc585ec8525d625033b9fab8c"
+    },
+    "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean": {
+      "git_blob_sha1": "8121bd6efc93bd4792d780f1e83d896056bf4631",
+      "sha256": "57704443bc5ad1b834e629472e100c527329633f23388dfd9c4e12b9fcf95710"
+    },
+    "CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean": {
+      "git_blob_sha1": "0df709a7a4eafd556bd3be4495e5b9c7820b1122",
+      "sha256": "70957656673fb4bd38f4479161ad5177614f245be90c37d60b48f5c5392adce3"
+    },
+    "CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean": {
+      "git_blob_sha1": "3ffdf6ab22ee760bb98f2c0e4446fccd39aa2aa6",
+      "sha256": "f5e1224d1aa0e9a4e4d11bd87a1558e4d2f870c587511aadafd31031d45de6cd"
+    },
+    "CriticalEmbedding/Foundations/Phase1/KernelBundle.lean": {
+      "git_blob_sha1": "089fca0832145085e4617dcdebb9692f289c364a",
+      "sha256": "24c829a09a8061fc05a8b9b47c5ca20042e70171c6867e7b7365c5be02d30e3d"
+    },
+    "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean": {
+      "git_blob_sha1": "6bd183c9ef89af9faf3229bb241bce28f9e7902e",
+      "sha256": "bb0903442376116681da63193b13e3970b56067402b2ed3abdc5cb5143fbdd7b"
+    },
+    "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean": {
+      "git_blob_sha1": "3808fc3964eb0c7e934359a421fdba27e5101b73",
+      "sha256": "6037a0e72eb1747b2a78a7837ed672d2c519fd1f88c6890fc3bc199792dba4dd"
+    },
+    "CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean": {
+      "git_blob_sha1": "99d1246f33a880fc60ba132815137b67f0d37ba5",
+      "sha256": "750b1f5f1d4af2a265fefd2cfff4d2f99646767bf0c902c22faa6b8d9135fd0d"
+    },
+    "CriticalEmbedding/Foundations/Phase1/StressMetric.lean": {
+      "git_blob_sha1": "d8fdd18890d0381fc4a3fd78653589f21ecd34f5",
+      "sha256": "f7a44c1aac2036a6cab46eed7fd2aee5d81b05cfc1867a89f932e7c78e6c40ff"
+    },
+    "CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean": {
+      "git_blob_sha1": "5ec5f4138b381435e822964de9e32b009596fbf7",
+      "sha256": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85"
+    },
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/Installation/PulsePrimitive.lean": {
+      "git_blob_sha1": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "sha256": "6844bd9bdfca8bec018779bacc974485d6e2e46ec4ac6fd0ed2bb6bd0ec4c694"
+    },
+    "CriticalEmbedding/Installation/PulseRotation.lean": {
+      "git_blob_sha1": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9",
+      "sha256": "ba0635417e6856d8a4eab51f954519436e0d53acd0449359583d5a78fc6016fa"
+    },
+    "CriticalEmbedding/Installation/PulseWindowAcceleration.lean": {
+      "git_blob_sha1": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "sha256": "a3fda9cc4050fd13709b691e4d4fcaedc2daac16f79bc7b96f1822528dfe6e77"
+    },
+    "CriticalEmbedding/Installation/PulseWindowReserve.lean": {
+      "git_blob_sha1": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "sha256": "49a6e50065cba09be8462ddfbf6a506b968458dc4d9b66383692109ac9a828e4"
+    },
+    "CriticalEmbedding/Installation/PulseWindows.lean": {
+      "git_blob_sha1": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "sha256": "577c28d2f5c85c0d99b3b9cc4090c7e08c919716c767d0ea67b32b71c4201f9f"
+    },
+    "CriticalEmbedding/NewBatch02/HyperplaneFrame.lean": {
+      "git_blob_sha1": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+      "sha256": "9378e6bd42774eadf51e5ffd7a1722d958e9c7f8080cf4a067155553d3b99136"
+    },
+    "CriticalEmbedding/NewBatch02/OmittedDirections.lean": {
+      "git_blob_sha1": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+      "sha256": "0b0f5aef54d9d21bde21d6f6cdf36a1ce610388961365cb7bfe88bb46a2599f2"
+    },
+    "CriticalEmbedding/NewBatch02/SmoothHyperplane.lean": {
+      "git_blob_sha1": "c2268275d1b85d1b8ee6b0c6b8e92ddef89d9749",
+      "sha256": "d2c95546bc640bb0499c682ff1dc254b796d6f3df7ea2c8ddb5006bfabe6d589"
+    },
+    "CriticalEmbedding/NewBatch02/TangentCancellation.lean": {
+      "git_blob_sha1": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+      "sha256": "397d5297074b76c4e8848eda4e6d2e5241aa40105db85caa5d59e14be70f0712"
+    },
+    "CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean": {
+      "git_blob_sha1": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+      "sha256": "260afb16e20eb5cd96ba1d78091e9281a6afb0d295d5faac000c697862096caf"
+    },
+    "CriticalEmbedding/NewBatch10/CancellationChecks.lean": {
+      "git_blob_sha1": "a59b8b2ba2ce41f0dcf9e5a7922b78c5f996e742",
+      "sha256": "6ef2cab0edcb58eaa165242c88692183316f1eed2092468c06dc775754b5af22"
+    },
+    "CriticalEmbedding/NewBatch10/Checks.lean": {
+      "git_blob_sha1": "efb652cc401664115342356185087a026b085223",
+      "sha256": "615af2a02d34432241ace23706b325d0df2b1a241f8d4e184882c0d51e9e0a35"
+    },
+    "CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean": {
+      "git_blob_sha1": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "sha256": "3ac3ccebd11c88ba262a9a38bed85368cdcea3440af8436b92bde6607828479a"
+    },
+    "CriticalEmbedding/NewBatch10/HermiteWickOperators.lean": {
+      "git_blob_sha1": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98",
+      "sha256": "3bcc973efe465e0f593cbe61d728188ec6f7f77fad5b3b2edc43dc61872a980f"
+    },
+    "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean": {
+      "git_blob_sha1": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "sha256": "e7c3e489fb9783bc9cd44fa03c63b0f8904a55950d12254364cd64eb2b82eece"
+    },
+    "CriticalEmbedding/NewBatch10/ObliqueTangentProjection.lean": {
+      "git_blob_sha1": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015",
+      "sha256": "a4ef9de10fb432e9aae5b1dfe821c3de281cc853b9055b37c0b1f9fdcb075450"
+    },
+    "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean": {
+      "git_blob_sha1": "2015a47ce8bc24f65635d95af153665794821bd4",
+      "sha256": "ce5669f7ed125271285e1b770460f904be2f1e244875615e4a901423debe0862"
+    },
+    "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean": {
+      "git_blob_sha1": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be",
+      "sha256": "df14db4335d1b9135783d522cfa62e387a08b9fe194b4c58df52a65b484119bc"
+    },
+    "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.lean": {
+      "git_blob_sha1": "23ed53006b6862bef48bf9543b2ab370098530ec",
+      "sha256": "a35e2a54416dca1200a702b635383a342360079a149a3a0d5acc36a8d18ef78f"
+    },
+    "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean": {
+      "git_blob_sha1": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "sha256": "7083fa016f47c5ca63c285b2c003f2dbdd04e85a2685b76a0eec4853feb9e848"
+    },
+    "CriticalEmbedding/NewBatch10/PublishedAll.lean": {
+      "git_blob_sha1": "fc2a2e7690aef6e88e1fde15674109cb9373ac83",
+      "sha256": "62f5f21704830e7db49ceedd24c38281872b4dd4efa4bbc3fae51772094e5b40"
+    },
+    "CriticalEmbedding/NewBatch10/PublishedChecks.lean": {
+      "git_blob_sha1": "95e9e7dbf10c67a6dd754dc772fdd648d859ba1d",
+      "sha256": "65fe23afdae0dcd8e1491757bee737a193b5e1c9fd97491c1cfefa78891a065a"
+    },
+    "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean": {
+      "git_blob_sha1": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "sha256": "b2f6113db9835e4f778e9c17d2da049131e2fa46d0aa7a0e5d4beaeec9929159"
+    },
+    "CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean": {
+      "git_blob_sha1": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+      "sha256": "19fe5ef177faddc4018199bdb0f90bbe9896b56c4dadc5a6479ba1cbdc39a70b"
+    },
+    "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean": {
+      "git_blob_sha1": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "sha256": "fb66b386938951d2c413906c22b1eb831dabd76ce4f0093b35d85c808f673eed"
+    },
+    "CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean": {
+      "git_blob_sha1": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+      "sha256": "b3ea4f2dadad7a297bf1d3e1975530b7b82e494ef62584ff94552d0144982206"
+    },
+    "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean": {
+      "git_blob_sha1": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "sha256": "d88691a29d74ec6dca994826611aaad2f6ee8f0ef872c8c24337967f5abd73c5"
+    },
+    "CriticalEmbedding/NewBatch10/StableBundleRestriction.lean": {
+      "git_blob_sha1": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "sha256": "1522088be11c2f92ab9020fc9d188ea85b3887bf03288c9cadb49cdf8c4a0cb7"
+    },
+    "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean": {
+      "git_blob_sha1": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "sha256": "d854c7346fe9a3b9b3e772209d74fc2ed9d4d6a70fe053b6933fd559ecc13cf1"
+    },
+    "CriticalEmbedding/NewBatch10/StableTrivializationInput.lean": {
+      "git_blob_sha1": "16074c0edd8e6283f11072b55e42108957b77187",
+      "sha256": "680b8d8d7e48e953a40197ffc052d171a0c7f45da50d63a8be816cc9514c4fcd"
+    },
+    "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean": {
+      "git_blob_sha1": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "sha256": "d346dbb1440a5ce88f2c722e9cec3b7367815b6f00b151d03c7b6795edb2f478"
+    },
+    "CriticalEmbedding/NewBatch10/TransverseComplement.lean": {
+      "git_blob_sha1": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "sha256": "670bbdffea81bb9b6d827d663d1ed88e6c40c10e4e14906f94f4fbad7fd91bff"
+    },
+    "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean": {
+      "git_blob_sha1": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "sha256": "3a07a5108287e52d911499277b7078f0c064a49f67b085a4fcef53fddb4a6582"
+    },
+    "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean": {
+      "git_blob_sha1": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "sha256": "3f107d4366414e95cc8f447825d9e6422676701a85c6d7c2e05de1ba90d646a3"
+    },
+    "CriticalEmbedding/Reference/Checks/Inventory.lean": {
+      "git_blob_sha1": "6f67cba625ebb7ce3bbd0c3989e18013047b3006",
+      "sha256": "73a0b291e00fb57b44992878d3b9aa4a173bd1a1a55e9db25bf8380b64dfc212"
+    },
+    "CriticalEmbedding/Reference/CriticalSeed.lean": {
+      "git_blob_sha1": "084f8617de1b8f2c59991488bc188a5de1175c8a",
+      "sha256": "1726be1c974f559adafd5722ed2fb9347adea345e4150097471a7250044eed07"
+    },
+    "CriticalEmbedding/Reference/GraphEstimates.lean": {
+      "git_blob_sha1": "492dc761275dc5b849ed1a353917d4e5d4e5e331",
+      "sha256": "96b18d37a8427f15dafab80e39a777abbb1bbeefcaf39277334b490b3888cf52"
+    },
+    "CriticalEmbedding/Reference/GraphSeed.lean": {
+      "git_blob_sha1": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec",
+      "sha256": "2e29ef11863c778179992da7b8783f84b0c950df8819a825d90d53af15ca7f64"
+    },
+    "CriticalEmbedding/Reference/HeightCharts.lean": {
+      "git_blob_sha1": "74383e6cbc319d8ccb5ccc81274b66acbae66451",
+      "sha256": "0fe7fd05b470f354f1d2a9226050f1283799f58bd3e8df64238fc740feb24e1a"
+    },
+    "CriticalEmbedding/Reference/HeightExistence.lean": {
+      "git_blob_sha1": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+      "sha256": "c44f86609ab7f09d2fe4e51fe534a2a2e65bf00af9493f6378274465d3ea5bc3"
+    },
+    "CriticalEmbedding/Reference/HeightStability.lean": {
+      "git_blob_sha1": "7f5720a8cd48776cc827ca07e6c99bbc865689a2",
+      "sha256": "e8fc1e8d57b6f557aa36ef022cec3d61e5df749fe871c7e5862c26f6c925347c"
+    },
+    "CriticalEmbedding/Reference/InterfaceDraft.lean": {
+      "git_blob_sha1": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "sha256": "212d7bd7f30b34831e6776de5ab9b443c455394d3c143e6955c3af8f51a9f5d7"
+    },
+    "CriticalEmbedding/Reference/MetricReserve.lean": {
+      "git_blob_sha1": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+      "sha256": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd"
+    },
+    "CriticalEmbedding/Reference/ReferenceSeed.lean": {
+      "git_blob_sha1": "2c7857d2d1851586ba991c1327d3721da64389a1",
+      "sha256": "97a9cbbdb2d6265823689b0fec5807c487559b9c7a7048cf529237f1666891b8"
+    },
+    "CriticalEmbedding.lean": {
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lake-manifest.json": {
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "verification_implementation_hashes": {
+    "CriticalEmbedding/NewBatch10/verify_published_integration.py": {
+      "git_blob_sha1": "6ae14b9b33ad54b1b93580f9f979a44b0752c7e1",
+      "sha256": "e0eeb54e7dce58225c3ec7b8f099af5eaa9a34c064eda0d90f8390c78f650e4a"
+    },
+    "CriticalEmbedding/NewBatch10/verify_restriction.py": {
+      "git_blob_sha1": "3ea1664555144bf36db5472ea651e23d6d327284",
+      "sha256": "219413c23f69351bfdd2afb2e2f9cdc6bcf48e2c53548ca05ede3efee05eafa7"
+    },
+    "CriticalEmbedding/NewBatch10/published-integration-manifest.json": {
+      "git_blob_sha1": "37d9a3af655edab379e5776a7d19835ef2e9bdd9",
+      "sha256": "5e162d39d665b0861c45cf72c321c365fc98fc6e9a009b9a7db255ef98da9b24"
+    }
+  },
+  "expected_axiom_names": [
+    "CriticalEmbedding.NewBatch10.Checks.oblique_gram_loss",
+    "CriticalEmbedding.NewBatch10.Checks.twoNormalProjection_gram",
+    "CriticalEmbedding.NewBatch10.Checks.oblique_stable_splitting_example",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_eq_starProjection",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_range",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_mem",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_idempotent",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_eq_self",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_ker",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_comp_injective",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_range_comp",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_left_injective",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_left_range",
+    "CriticalEmbedding.NewBatch10.projectedStableEquiv",
+    "CriticalEmbedding.NewBatch10.projectedStableEquiv_apply",
+    "CriticalEmbedding.NewBatch10.contMDiff_unitNormalProjection",
+    "CriticalEmbedding.NewBatch10.twoNormalProjection",
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_apply",
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_range",
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_ker",
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_comp_injective",
+    "CriticalEmbedding.NewBatch10.contMDiff_twoNormalProjection",
+    "CriticalEmbedding.NewBatch10.exists_smooth_orthonormal_twoFrame",
+    "CriticalEmbedding.NewBatch10.jointStableMap",
+    "CriticalEmbedding.NewBatch10.jointStableMap_left_injective",
+    "CriticalEmbedding.NewBatch10.jointStableMap_columns_independent",
+    "CriticalEmbedding.NewBatch10.jointStableMap_transverse",
+    "CriticalEmbedding.NewBatch10.stableTangentPart",
+    "CriticalEmbedding.NewBatch10.stableFirstColumn",
+    "CriticalEmbedding.NewBatch10.stableSecondColumn",
+    "CriticalEmbedding.NewBatch10.stable_jointStableMap_apply",
+    "CriticalEmbedding.NewBatch10.stable_jointStableMap_injective",
+    "CriticalEmbedding.NewBatch10.exists_smooth_transverse_tangent_data",
+    "CriticalEmbedding.NewBatch10.stableTangentRestriction",
+    "CriticalEmbedding.NewBatch10.smooth_stable_columns_and_tangent",
+    "CriticalEmbedding.NewBatch10.exists_orthogonal_tangent_data_of_stable_trivialization",
+    "CriticalEmbedding.NewBatch10.stableSummandInclusion",
+    "CriticalEmbedding.NewBatch10.contMDiff_stableSummandInclusion",
+    "CriticalEmbedding.NewBatch10.contMDiff_stableTangentRestriction_of_full",
+    "CriticalEmbedding.NewBatch10.stableFst_projection",
+    "CriticalEmbedding.NewBatch10.projectedStableEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv",
+    "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv_apply",
+    "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.contMDiff_projectedStableInverse_eval",
+    "CriticalEmbedding.NewBatch10.stableFst_twoNormalProjection",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_apply",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_apply",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.contMDiff_twoProjectedStableInverse_eval",
+    "CriticalEmbedding.NewBatch10.smoothBundleTrivialization",
+    "CriticalEmbedding.NewBatch10.smoothBundleTrivialization_apply",
+    "CriticalEmbedding.NewBatch10.smoothBundleTrivialization_symm_apply",
+    "CriticalEmbedding.NewBatch10.complementCoordinateEquiv",
+    "CriticalEmbedding.NewBatch10.complementCoordinateEquiv_apply",
+    "CriticalEmbedding.NewBatch10.complementCoordinateEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv",
+    "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_apply",
+    "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.contMDiff_stableLeftInclusion",
+    "CriticalEmbedding.NewBatch10.contMDiff_cancelledStableLinearEquiv",
+    "CriticalEmbedding.NewBatch10.exists_critical_stable_bundle_trivialization",
+    "CriticalEmbedding.NewBatch10.exists_critical_oblique_tangent_cancellation",
+    "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_stable_trivialization",
+    "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_full_stable_bundle",
+    "CriticalEmbedding.NewBatch10.Checks.critical_injection_gram_from_stable_trivialization",
+    "CriticalEmbedding.NewBatch10.tangentAnalysis_eq_cancelledStable_comp_inl",
+    "CriticalEmbedding.NewBatch10.cancelledStable_symm_tangentAnalysis",
+    "CriticalEmbedding.NewBatch10.mem_tangentAnalysis_range_iff_aux_eq_zero",
+    "CriticalEmbedding.NewBatch10.stableTrivialization_tangent_apply",
+    "CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_apply",
+    "CriticalEmbedding.NewBatch10.mem_normalSpace_graphLeft_iff",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_injective",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_range",
+    "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalFiberMap_eval",
+    "CriticalEmbedding.NewBatch10.continuous_stabilizedNormalColumns",
+    "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalSection",
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv",
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv_monomial",
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv_mem_restrictTotalDegree_iff",
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv_X_mul",
+    "CriticalEmbedding.NewBatch10.pderiv_hermiteWickEquiv",
+    "CriticalEmbedding.NewBatch10.pderiv_bind\u2081",
+    "CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul",
+    "CriticalEmbedding.NewBatch10.totalDegree_bind\u2081_le"
+  ],
+  "expected_complete_types": [
+    "CriticalEmbedding.NewBatch10.Checks.oblique_gram_loss",
+    "CriticalEmbedding.NewBatch10.Checks.twoNormalProjection_gram",
+    "CriticalEmbedding.NewBatch10.Checks.oblique_stable_splitting_example",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_eq_starProjection",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_range",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_mem",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_idempotent",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_eq_self",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_ker",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_comp_injective",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_range_comp",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_left_injective",
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_left_range",
+    "CriticalEmbedding.NewBatch10.projectedStableEquiv",
+    "CriticalEmbedding.NewBatch10.projectedStableEquiv_apply",
+    "CriticalEmbedding.NewBatch10.contMDiff_unitNormalProjection",
+    "CriticalEmbedding.NewBatch10.twoNormalProjection",
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_apply",
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_range",
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_ker",
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_comp_injective",
+    "CriticalEmbedding.NewBatch10.contMDiff_twoNormalProjection",
+    "CriticalEmbedding.NewBatch10.exists_smooth_orthonormal_twoFrame",
+    "CriticalEmbedding.NewBatch10.jointStableMap",
+    "CriticalEmbedding.NewBatch10.jointStableMap_left_injective",
+    "CriticalEmbedding.NewBatch10.jointStableMap_columns_independent",
+    "CriticalEmbedding.NewBatch10.jointStableMap_transverse",
+    "CriticalEmbedding.NewBatch10.stableTangentPart",
+    "CriticalEmbedding.NewBatch10.stableFirstColumn",
+    "CriticalEmbedding.NewBatch10.stableSecondColumn",
+    "CriticalEmbedding.NewBatch10.stable_jointStableMap_apply",
+    "CriticalEmbedding.NewBatch10.stable_jointStableMap_injective",
+    "CriticalEmbedding.NewBatch10.exists_smooth_transverse_tangent_data",
+    "CriticalEmbedding.NewBatch10.stableTangentRestriction",
+    "CriticalEmbedding.NewBatch10.smooth_stable_columns_and_tangent",
+    "CriticalEmbedding.NewBatch10.exists_orthogonal_tangent_data_of_stable_trivialization",
+    "CriticalEmbedding.NewBatch10.stableSummandInclusion",
+    "CriticalEmbedding.NewBatch10.contMDiff_stableSummandInclusion",
+    "CriticalEmbedding.NewBatch10.contMDiff_stableTangentRestriction_of_full",
+    "CriticalEmbedding.NewBatch10.stableFst_projection",
+    "CriticalEmbedding.NewBatch10.projectedStableEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv",
+    "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv_apply",
+    "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.contMDiff_projectedStableInverse_eval",
+    "CriticalEmbedding.NewBatch10.stableFst_twoNormalProjection",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_apply",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_apply",
+    "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.contMDiff_twoProjectedStableInverse_eval",
+    "CriticalEmbedding.NewBatch10.smoothBundleTrivialization",
+    "CriticalEmbedding.NewBatch10.smoothBundleTrivialization_apply",
+    "CriticalEmbedding.NewBatch10.smoothBundleTrivialization_symm_apply",
+    "CriticalEmbedding.NewBatch10.complementCoordinateEquiv",
+    "CriticalEmbedding.NewBatch10.complementCoordinateEquiv_apply",
+    "CriticalEmbedding.NewBatch10.complementCoordinateEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv",
+    "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_apply",
+    "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_symm_apply",
+    "CriticalEmbedding.NewBatch10.contMDiff_stableLeftInclusion",
+    "CriticalEmbedding.NewBatch10.contMDiff_cancelledStableLinearEquiv",
+    "CriticalEmbedding.NewBatch10.exists_critical_stable_bundle_trivialization",
+    "CriticalEmbedding.NewBatch10.exists_critical_oblique_tangent_cancellation",
+    "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_stable_trivialization",
+    "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_full_stable_bundle",
+    "CriticalEmbedding.NewBatch10.Checks.critical_injection_gram_from_stable_trivialization",
+    "CriticalEmbedding.NewBatch10.tangentAnalysis_eq_cancelledStable_comp_inl",
+    "CriticalEmbedding.NewBatch10.cancelledStable_symm_tangentAnalysis",
+    "CriticalEmbedding.NewBatch10.mem_tangentAnalysis_range_iff_aux_eq_zero",
+    "CriticalEmbedding.NewBatch10.stableTrivialization_tangent_apply",
+    "CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_apply",
+    "CriticalEmbedding.NewBatch10.mem_normalSpace_graphLeft_iff",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_injective",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_range",
+    "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalFiberMap_eval",
+    "CriticalEmbedding.NewBatch10.continuous_stabilizedNormalColumns",
+    "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalSection",
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv",
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv_monomial",
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv_mem_restrictTotalDegree_iff",
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv_X_mul",
+    "CriticalEmbedding.NewBatch10.pderiv_hermiteWickEquiv",
+    "CriticalEmbedding.NewBatch10.pderiv_bind\u2081",
+    "CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul",
+    "CriticalEmbedding.NewBatch10.totalDegree_bind\u2081_le"
+  ],
+  "source_snapshot_commit": "68fdb24509ff610194b2356d2b1e81c59b97f8b8",
+  "registration_main": "6045657af4aab039070d9a3a529b09b1295f27f3",
+  "new_mathematical_declarations": 0,
+  "legacy_anonymous_examples_reexecuted": false,
+  "full_theorem_one": "open",
+  "candidate_source_snapshots": [
+    {
+      "source": "CriticalEmbedding/NewBatch10/PublishedAll.lean",
+      "snapshot": "PublishedAll.lean.txt",
+      "git_blob_sha1": "fc2a2e7690aef6e88e1fde15674109cb9373ac83"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch10/PublishedChecks.lean",
+      "snapshot": "PublishedChecks.lean.txt",
+      "git_blob_sha1": "95e9e7dbf10c67a6dd754dc772fdd648d859ba1d"
+    }
+  ],
+  "lock_acquired_at": "2026-12-05T21:42:18.138447+00:00",
+  "inputs_unchanged": true,
+  "axiom_checks": {
+    "CriticalEmbedding.NewBatch10.Checks.oblique_gram_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.Checks.twoNormalProjection_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.Checks.oblique_stable_splitting_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_eq_starProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_idempotent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_eq_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_ker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_comp_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_range_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_left_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.unitNormalProjection_left_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.projectedStableEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.projectedStableEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_unitNormalProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoNormalProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_ker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoNormalProjection_comp_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_twoNormalProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.exists_smooth_orthonormal_twoFrame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.jointStableMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.jointStableMap_left_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.jointStableMap_columns_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.jointStableMap_transverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stableTangentPart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stableFirstColumn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stableSecondColumn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stable_jointStableMap_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stable_jointStableMap_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.exists_smooth_transverse_tangent_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stableTangentRestriction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.smooth_stable_columns_and_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.exists_orthogonal_tangent_data_of_stable_trivialization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stableSummandInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_stableSummandInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_stableTangentRestriction_of_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stableFst_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.projectedStableEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_projectedStableInverse_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stableFst_twoNormalProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_twoProjectedStableInverse_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.smoothBundleTrivialization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.smoothBundleTrivialization_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.smoothBundleTrivialization_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.complementCoordinateEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.complementCoordinateEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.complementCoordinateEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_stableLeftInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_cancelledStableLinearEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.exists_critical_stable_bundle_trivialization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.exists_critical_oblique_tangent_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_stable_trivialization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_full_stable_bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.Checks.critical_injection_gram_from_stable_trivialization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.tangentAnalysis_eq_cancelledStable_comp_inl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.cancelledStable_symm_tangentAnalysis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.mem_tangentAnalysis_range_iff_aux_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stableTrivialization_tangent_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.mem_normalSpace_graphLeft_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalFiberMap_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.continuous_stabilizedNormalColumns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalSection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv_monomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv_mem_restrictTotalDegree_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.hermiteWickEquiv_X_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.pderiv_hermiteWickEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.pderiv_bind\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.totalDegree_bind\u2081_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "nonstandard_or_changed_axioms": {},
+  "complete_type_queries_in_successful_source": 91,
+  "result": "verified",
+  "finished_at": "2026-12-05T21:43:06.107607+00:00"
+}

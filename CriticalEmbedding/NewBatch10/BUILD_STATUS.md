@@ -1,5 +1,15 @@
 # B10 verification status — 2026-12-05
 
+## Current joint verification and published inventory
+
+The published inventory is **91 distinct declarations: 74 theorems and 17 definitions**. Four of the theorems are historical named checks. T12 was published at `68fdb24509ff610194b2356d2b1e81c59b97f8b8`, parent/expected SHA `51681b9c78719bddd0a582f88438f776152a0541`, with `force=false`. All 30 selected files matched their complete UTF-8 bytes and Git blobs, and the complete tree difference was exactly 30 owned paths. See `verification/substitution-degree-publication-readback.json`.
+
+I1 registered the joint import gate in comment 7445791165 before creating its two observer sources. Round 1 acquired the shared lock at 21:42:18.138447 UTC and finished at 21:43:06.107607 UTC. The joint `PublishedAll` plus default-target Lake build reported 3281 jobs; strict elaboration of `PublishedAll` and `PublishedChecks` both exited zero with `-j 1 -DwarningAsError=true`; the final observer plus default-target Lake build reported 3282 jobs and exited zero. The 65 source/control inputs and three verification files retained both hashes. The two candidate snapshots exactly match the checked sources.
+
+The strict observer reports all 91 native axiom closures, each exactly `[propext, Classical.choice, Quot.sound]`, and all 91 fully qualified type queries in manifest order. Native pretty-printing omits the leading `@` for one closed theorem and abbreviates four already-explicit proof arguments in another type. This is not a `pp.all` expansion of internal proof terms. Both strict logs have zero warning lines; each Lake log has 160 existing dependency/project warning lines. These are cached builds with fixed package sources, not clean-cache rebuilds. `PublishedIntegrationAudit.md`, `PUBLISHED_INTEGRATION_RELEASE.md` and `verification/published-integration-2026-12-05/round-1/` preserve the exact evidence.
+
+I1 adds **zero mathematical declarations**. The old core aggregates retain their historical scope, and historical anonymous examples retain their separate release results. The new entry provides a common import for the 91 published names. The default public root still defines the target proposition; the unrestricted Theorem 1 remains open.
+
 The core below is published at `fd305bfd033c7263af928a9a93cc68c01304e10d`;
 all 19 changed files were read back in full and matched their Git blobs.
 The subsequent T5e/T7e/T7f package has its separate command-by-command status in
@@ -47,7 +57,7 @@ T11 publication added one theorem to the preceding 89 declarations, for 90 disti
 
 T11 was published at `5806c1e8f4349fe4f8ccd2213a8f277131dedc2d`, parent/expected SHA `a78925621a872a7cc10eb515455729c00f09db8e`, with `force=false`. All 35 selected files matched their complete UTF-8 content and Git blobs; the full parent/child tree delta is exactly 35 owned paths. The first update attempt returned an ambiguous error. Reading main and comparing the candidate with the concurrent B01 commit proved that attempt had not applied. The same payload was then based on the new head and published successfully. Both attempts and the exact readback are preserved in `verification/factorial-pairing-publication-readback.json`.
 
-## T12: verified multivariate substitution degree bound
+## T12: published multivariate substitution degree bound
 
 `totalDegree_bind₁_le` bounds the total degree of the actual `MvPolynomial.bind₁ f P` by `P.totalDegree * d`, provided every image polynomial has degree at most `d`. It assumes only `CommSemiring R`; both index types are arbitrary. The plan, detailed reuse DAG and Issue comment 7445192398 preceded implementation. There is one public theorem and no new definition. The proof uses the finite support of each polynomial and exponent, so it covers infinite or empty variable types, zero semirings, constants and characteristic-dependent cancellation.
 
@@ -55,7 +65,7 @@ Substitution-degree round 2 acquired the shared lock at 21:06:27.992462 UTC and 
 
 Round 1 passed the prerequisite build and producer but failed the first numeric example because its final simplification did not resolve the input degree. The repair only replaces the last two proof lines of that example with the explicit natural-coefficient degree formula and monotonicity. The producer, signatures and other examples remain byte-identical. Both receipts, all seven command logs and four candidate source snapshots are archived.
 
-Publishing T12 adds one theorem to the 90 published declarations, for 91 distinct checked declarations: 74 theorems, including four existing named checks, and 17 definitions. `SUBSTITUTION_DEGREE_RELEASE.md`, `PolynomialSubstitutionDegreeAudit.md` and `verification/substitution-degree-audit.json` identify the exact sources and raw evidence. `SignedMenuReuseReview.md` is a separate read-only handoff to original Correction #8; it contributes no Lean declarations or claimed smooth derivative estimates. The same-map unitary transport, physical Gaussian realization, full correction construction and unrestricted global Theorem 1 remain open obligations.
+T12 added one theorem to the 90 earlier published declarations, for 91 distinct checked declarations: 74 theorems, including four existing named checks, and 17 definitions. `SUBSTITUTION_DEGREE_RELEASE.md`, `PolynomialSubstitutionDegreeAudit.md` and `verification/substitution-degree-audit.json` identify the exact sources and raw evidence. `SignedMenuReuseReview.md` is a separate read-only handoff to original Correction #8; it contributes no Lean declarations or claimed smooth derivative estimates. The same-map unitary transport, physical Gaussian realization, full correction construction and unrestricted global Theorem 1 remain open obligations.
 
 ## Verified core
 

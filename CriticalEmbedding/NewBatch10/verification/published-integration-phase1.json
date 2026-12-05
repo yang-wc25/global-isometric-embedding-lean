@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-05T21:33:15.317693+00:00",
+  "head": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "plan": {
+    "bytes": 9579,
+    "sha256": "9e20003cdb9dbca1001c37d2a668d8ce0548d902854b918b9f65cff51663a0f7",
+    "git_blob_sha1": "d723599f79357488337d3d5a06f6398452fc79e0"
+  },
+  "manifest": {
+    "bytes": 105767,
+    "sha256": "5e162d39d665b0861c45cf72c321c365fc98fc6e9a009b9a7db255ef98da9b24",
+    "git_blob_sha1": "37d9a3af655edab379e5776a7d19835ef2e9bdd9"
+  },
+  "blueprint": {
+    "bytes": 15033,
+    "sha256": "08e2b6e2dcadce49e752e787b315a0b78a82178c128d569b23b547bd61f05d5a",
+    "git_blob_sha1": "3b90e16fe05d8ce05c8b4376e43792fa7470f043"
+  },
+  "absent_production_paths": {
+    "PublishedAll.lean": true,
+    "PublishedChecks.lean": true
+  },
+  "declarations": 91,
+  "new_mathematical_declarations": 0,
+  "query_count": 91,
+  "full_type_count": 91,
+  "existing_input_count": 63,
+  "candidate_input_count": 2,
+  "reviewers": [
+    "root",
+    "definitions_bridge",
+    "theorem_proof",
+    "independent_audit"
+  ],
+  "target_status": "open",
+  "latest_main_before_registration": "6045657af4aab039070d9a3a529b09b1295f27f3",
+  "latest_main_checked_at": "2026-12-05T21:34:28.212938+00:00",
+  "newer_input_match_count": 63,
+  "latest_reviewed_issue_count": 419,
+  "latest_reviewed_issue_comment": 7445780956
+}

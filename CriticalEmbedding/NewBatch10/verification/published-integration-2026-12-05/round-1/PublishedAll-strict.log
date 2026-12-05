@@ -1,0 +1,1 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/PublishedAll.olean', 'CriticalEmbedding/NewBatch10/PublishedAll.lean']
