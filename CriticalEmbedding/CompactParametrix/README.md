@@ -537,3 +537,33 @@ this scratch diagnostic is not a B04 release. No B03 mathematical node,
 Lean module or declaration is added. The inventory remains71 declarations
 and36 producer/consumer/observer files. The unconditional main theorem
 is still open, and the original three agents continue the upstream review.
+
+## Fixed-energy path fiber and finite angular approximation
+
+FIXED_ENERGY_PATH_FIBER_AUDIT.md keeps the initial good coefficient tuple
+variable while fixing the enlarged terminal point. The corresponding
+homotopy fiber uses exactly the available n-connectivity over the
+(n+1)-dimensional slow base. The actual held kernel remains the same
+through the simultaneous all-angle condition, smoothing and radial
+normalization. The positive lower bound applies to the compression's
+adjoint on unit target vectors. FIXED_ENERGY_REUSE_HANDOFF.md records
+twelve fixed public source blobs and distinguishes two working B05
+floor files from public artifacts at7feced08. Existing smooth convex
+section gluing can approximate an already elected continuous section;
+it does not construct the nonconvex path-fiber election.
+
+FIXED_ENERGY_FOURIER_HANDOFF.md implements the paper's uniform Fourier
+approximation by finite angular samples in one actual Hom bundle. Scalar
+Fourier density gives a common finite frequency box, smooth slow
+coefficients including at the pulse boundary, and the required adjoint
+floor on the same moving kernels. A nonnegative discrete Fejer grid
+gives an alternative with exact unit weight and a uniform tail estimate.
+FIXED_ENERGY_HANDOFF_AUDIT.md independently checks these calculations,
+the reuse scope, and all15 files of the prior Toeplitz handoff readback.
+
+These are mathematical and reuse handoffs, with no new Lean module,
+declaration, claimed node or compiler run. The published inventory
+remains71 declarations and36 producer, consumer and observer files.
+Original Stress keeps the geometric comparison, all-mark election and
+Fourier endpoint, and B05 keeps its floor interfaces. The unconditional
+main theorem remains open. Work continues with the same three agents.

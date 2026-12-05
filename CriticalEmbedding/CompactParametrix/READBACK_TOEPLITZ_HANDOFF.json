@@ -1,0 +1,204 @@
+{
+  "verified_at": "2026-12-05T22:21:50.114916+00:00",
+  "commit": "3f5c6cd3ade03f69bd2e529c7c6034c88ea548f8",
+  "parent": "7feced08c68e50c63f8d924df8c46480442fe0b4",
+  "tree": "74385cd74d18f5154c33681e45338eb97f3b4b46",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_PARITY_INDEX_HANDOFF.md",
+      "bytes": 12638,
+      "sha256": "e44049b272cd27c2663b9d9a7d1b8ffb4b929bb296584dc90197dc8025c0bd55",
+      "git_blob": "305e0be4ba0ced1ae25b93714c2ba630be617e38",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_INDEX_REUSE_HANDOFF.md",
+      "bytes": 14828,
+      "sha256": "ba8cd84e3e738d36a87496dcf89bd1c91411884d295fe6345088e6ddc25d4143",
+      "git_blob": "5e9dfcb11e610adcdac64df880770ef0b39b60a4",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_HANDOFF_AUDIT.md",
+      "bytes": 6773,
+      "sha256": "bbe1b38012511df17bcb70c97ceb39d1f251050dbe7e947c791ce5e741192611",
+      "git_blob": "0bef2ae736ededcf128ce53cc372fafa855929af",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_PUBLISHED_IMPORT_EVIDENCE.json",
+      "bytes": 8509,
+      "sha256": "afa25a55d14d5810d7e428055b25107095894d60e2e836c26cfa65c10632041b",
+      "git_blob": "a51344a2ae4a479a62d08227590671f82c03fa59",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/ampd_map_sub_01/probe.lean.txt",
+      "bytes": 5042,
+      "sha256": "bef989e8ba1ac511a052771dd9a9d0bff449972654a9eb4eb6f45bcbfe8f4d61",
+      "git_blob": "a01107206477a80017e250cbe1914439971e634f",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/ampd_map_sub_01/runner.py.txt",
+      "bytes": 4688,
+      "sha256": "53b85717c5ee6751c5d6f2144731ed07767c19adb84e6d501006aa1f2455031a",
+      "git_blob": "d260b5de0b56c8386a61798062769ee16138af40",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/ampd_map_sub_01/lean.log",
+      "bytes": 140,
+      "sha256": "b15740f867ed48f4340c3f6b942f3504672085266e8021f1b457fe2f3ca4b52f",
+      "git_blob": "aae5e43cf493a892870e5954e84b041cae2a86d0",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/ampd_map_sub_01/receipt.json",
+      "bytes": 31827,
+      "sha256": "76d6c661b6452e0a0e9c7e5df38a12f9721cb28770a3e88e95650e55c54cd23e",
+      "git_blob": "c4d1a64cc7bad991ec40903eff2e46ea2b34da5b",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/ampd_map_sub_01/issue.json",
+      "bytes": 1933,
+      "sha256": "561e95273d5e7f95a83d62aa179736eb3e6a888e7989b05fc7fd7c2567ec9f61",
+      "git_blob": "e438f3b1e28e9dccc04d5565693dcecd66735f11",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/published-import-evidence-coordination.json",
+      "bytes": 2613,
+      "sha256": "cafddc9d0f270efc01642cf3013b7178b5bd48b34de89cf266484af06ac8639d",
+      "git_blob": "582b5c7bc9f267800b2ec5e2279f69aaf23494f5",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_HANDOFF_VERIFICATION.json",
+      "bytes": 9321,
+      "sha256": "5389954a6cb124f3f57971845acd7bdf1fc346afabceb005d3788db89ba2e1c4",
+      "git_blob": "b6f2de9d2b292c8090f1d12fc7d4171ea3bb744f",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "bytes": 37089,
+      "sha256": "b07ff859b5013c3f67043a472dcd45b78c409eafa999b62902cd79ea5430a737",
+      "git_blob": "53d7c0798b86f51d372749275fa502130c8b32d2",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "bytes": 28463,
+      "sha256": "c5b15a955ba7d39192a32e005f5d423cefd273197f452b9d4b178123ea34ee9e",
+      "git_blob": "cd3e0d61be6bd3d643284414984dc34dbccf98ef",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "bytes": 45968,
+      "sha256": "4b5af4880ad6182a5b76334cd831b6812f05d034a96a75d376df24f27b76a7b3",
+      "git_blob": "2ac0d1e8def4318e54873a398512e6f931f2146b",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_HANDOFF_MANIFEST.json",
+      "bytes": 3987,
+      "sha256": "03c927d12fc830318b4373efa6c7e2ba4de320f8cddd01bdd5893ad1feee61c0",
+      "git_blob": "e326a294790cedcdfa177954c391a9442085edcb",
+      "full_utf8_equal": true
+    }
+  ],
+  "file_count": 15,
+  "exact_allowlist": true,
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "files": [
+      {
+        "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+        "sha": "2ac0d1e8def4318e54873a398512e6f931f2146b",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+        "sha": "cd3e0d61be6bd3d643284414984dc34dbccf98ef",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/ampd_map_sub_01/issue.json",
+        "sha": "e438f3b1e28e9dccc04d5565693dcecd66735f11",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/ampd_map_sub_01/lean.log",
+        "sha": "aae5e43cf493a892870e5954e84b041cae2a86d0",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/ampd_map_sub_01/probe.lean.txt",
+        "sha": "a01107206477a80017e250cbe1914439971e634f",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/ampd_map_sub_01/receipt.json",
+        "sha": "c4d1a64cc7bad991ec40903eff2e46ea2b34da5b",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/Logs/Diagnostics/ampd_map_sub_01/runner.py.txt",
+        "sha": "d260b5de0b56c8386a61798062769ee16138af40",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/Logs/published-import-evidence-coordination.json",
+        "sha": "582b5c7bc9f267800b2ec5e2279f69aaf23494f5",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/READBACK_PUBLISHED_IMPORT_EVIDENCE.json",
+        "sha": "a51344a2ae4a479a62d08227590671f82c03fa59",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/README.md",
+        "sha": "53d7c0798b86f51d372749275fa502130c8b32d2",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_HANDOFF_AUDIT.md",
+        "sha": "0bef2ae736ededcf128ce53cc372fafa855929af",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_HANDOFF_MANIFEST.json",
+        "sha": "e326a294790cedcdfa177954c391a9442085edcb",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_HANDOFF_VERIFICATION.json",
+        "sha": "b6f2de9d2b292c8090f1d12fc7d4171ea3bb744f",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_INDEX_REUSE_HANDOFF.md",
+        "sha": "5e9dfcb11e610adcdac64df880770ef0b39b60a4",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_PARITY_INDEX_HANDOFF.md",
+        "sha": "305e0be4ba0ced1ae25b93714c2ba630be617e38",
+        "status": "added"
+      }
+    ]
+  },
+  "lean_files": 0,
+  "new_b03_declarations": 0,
+  "diagnostic_archive_only": true,
+  "source_reconstruction_required": false,
+  "scope": "Documentation and text-only diagnostic evidence; no published project Lean source changed. Prior diagnostic was actual strict exit0, not a B04 release.",
+  "main_theorem": "open"
+}

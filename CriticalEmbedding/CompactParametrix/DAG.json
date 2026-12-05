@@ -710,7 +710,11 @@
     "scope": "read-only mathematical reviews, no new Lean node or verified fatal flaw",
     "TOEPLITZ_PARITY_INDEX_HANDOFF.md": "D+ parity/index, true joint action, one Hardy factor, and finite-representation characters; original6/B04 assembly remains open",
     "TOEPLITZ_INDEX_REUSE_HANDOFF.md": "Fixed d2 and cb125 public-versus-working inventory; no new B03 mathematical node",
-    "TOEPLITZ_HANDOFF_AUDIT.md": "Independent mathematical/source audit and exact one-line scratch diagnostic; no owner source mutation"
+    "TOEPLITZ_HANDOFF_AUDIT.md": "Independent mathematical/source audit and exact one-line scratch diagnostic; no owner source mutation",
+    "FIXED_ENERGY_PATH_FIBER_AUDIT.md": "Variable-start/fixed-end homotopy fiber, all-mark selection, and normalization on the same actual held kernel; original Stress remains owner",
+    "FIXED_ENERGY_REUSE_HANDOFF.md": "Fixed 7fec inventory and actual smooth convex approximation after continuous election; no nonconvex selection shortcut",
+    "FIXED_ENERGY_FOURIER_HANDOFF.md": "Finite angular samples in one actual Hom bundle, common Fourier degree and original-kernel adjoint floor; zero new Lean",
+    "FIXED_ENERGY_HANDOFF_AUDIT.md": "Independent fixed-energy, reuse and Fourier audit; full prior 15-file Toeplitz readback"
   },
   "lp_pullback_prepublication": {
     "verification": "LP_PULLBACK_VERIFICATION.json",
@@ -744,5 +748,17 @@
     "diagnostic_exit": 0,
     "new_b03_declarations": 0,
     "owner": "B04; final index assembly original6"
+  },
+  "toeplitz_handoff_publication": {
+    "commit": "3f5c6cd3ade03f69bd2e529c7c6034c88ea548f8",
+    "readback": "READBACK_TOEPLITZ_HANDOFF.json",
+    "full_readback_files": 15,
+    "issue": 7446630082
+  },
+  "fixed_energy_handoff": {
+    "verification": "FIXED_ENERGY_HANDOFF_VERIFICATION.json",
+    "new_b03_declarations": 0,
+    "new_project_lean_sources": 0,
+    "owner": "Original Stress and B05 interfaces; no new node"
   }
 }

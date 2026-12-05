@@ -506,3 +506,52 @@ changes our47 observation inputs, the five controls, or the original6/B04
 files in the dated handoffs. All453 Issue comments have been reviewed by
 ID differences, including late arrivals and our actual diagnostic notice.
 No new claim, team, descendant, timer, branch or force update is introduced.
+
+## Fixed-energy path fiber and finite angular approximation
+
+FIXED_ENERGY_PATH_FIBER_AUDIT.md keeps the initial good coefficient tuple
+variable while fixing the enlarged terminal point. The corresponding
+homotopy fiber uses exactly the available n-connectivity over the
+(n+1)-dimensional slow base. The actual held kernel remains the same
+through the simultaneous all-angle condition, smoothing and radial
+normalization. The positive lower bound applies to the compression's
+adjoint on unit target vectors. FIXED_ENERGY_REUSE_HANDOFF.md records
+twelve fixed public source blobs and distinguishes two working B05
+floor files from public artifacts at7feced08. Existing smooth convex
+section gluing can approximate an already elected continuous section;
+it does not construct the nonconvex path-fiber election.
+
+FIXED_ENERGY_FOURIER_HANDOFF.md implements the paper's uniform Fourier
+approximation by finite angular samples in one actual Hom bundle. Scalar
+Fourier density gives a common finite frequency box, smooth slow
+coefficients including at the pulse boundary, and the required adjoint
+floor on the same moving kernels. A nonnegative discrete Fejer grid
+gives an alternative with exact unit weight and a uniform tail estimate.
+FIXED_ENERGY_HANDOFF_AUDIT.md independently checks these calculations,
+the reuse scope, and all15 files of the prior Toeplitz handoff readback.
+
+These are mathematical and reuse handoffs, with no new Lean module,
+declaration, claimed node or compiler run. The published inventory
+remains71 declarations and36 producer, consumer and observer files.
+Original Stress keeps the geometric comparison, all-mark election and
+Fourier endpoint, and B05 keeps its floor interfaces. The unconditional
+main theorem remains open. Work continues with the same three agents.
+
+Before preparation, current main495cbbc731b7f50b1f2a934a537663915607a289
+was synchronized after228db5b7: all31 B01 changes were inspected and all13
+selected source/document/control blobs matched. The preceding3f5c6→228d
+comparison had35 B09 changes with12 selected exact copies. Neither
+changes the47 observation inputs or five controls. All463 Issue comments
+have been reviewed by ID differences, including B01 AH33 and B09 PL1–5.
+B09's actual fifth material-metric gate succeeds; the old fourth failure
+is not a current blocker and no duplicate scratch repair was launched.
+No new claim, team, descendant, timer, branch or force update is introduced.
+
+## Fixed-energy publication-parent refresh
+
+Before CAS, main advanced from495cbbc7 to071b5eebdc848d8769767dbff458191d3d1efea5
+with B01 AH30. All46 foreign changes were inspected and all14 selected
+source/document/control blobs synchronized exactly. The four reviewed
+mathematical documents, all47 existing source inputs and five controls
+remain unchanged. The publication parent and manifest are refreshed;
+this introduces no Lean code or additional mathematical claim.

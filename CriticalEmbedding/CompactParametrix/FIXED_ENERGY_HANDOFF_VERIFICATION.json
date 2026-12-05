@@ -1,0 +1,198 @@
+{
+  "scope": "Four fixed-energy mathematical/reuse reviews; zero Lean sources, declarations or new claims.",
+  "mathematical_documents": {
+    "FIXED_ENERGY_PATH_FIBER_AUDIT.md": "a1af025a2b14e56eb885c89d1736ab5cd1b5707383ac76248fe0dfbc1b6a2429",
+    "FIXED_ENERGY_REUSE_HANDOFF.md": "fa8526b703b372ae33e498bce2fd041a0b268ad29d341e0b858d98e3ae5c7aeb",
+    "FIXED_ENERGY_FOURIER_HANDOFF.md": "e5f7318603da7188b3608cb975e69bed2261111bb217d1414b7de42e6b9ec64a",
+    "FIXED_ENERGY_HANDOFF_AUDIT.md": "1913cbf512d5c9be94585910bf396e40722fd13ad32eafaa7b1efccad56759b4"
+  },
+  "manuscript_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "manuscript_git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "manuscript_lines": "1479-1562, especially 1548",
+  "reuse_inventory_ref": "7feced08c68e50c63f8d924df8c46480442fe0b4",
+  "published_source_blobs_checked": 12,
+  "working_floor_sources_404_at_inventory": 2,
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "globalEmbedding_commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "relative_links_checked": [
+    {
+      "document": "FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "target": "../Stress/Phase1/FiberInterface.lean#L44"
+    },
+    {
+      "document": "FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "target": "../Stress/SharedLineJointRank.lean#L64"
+    },
+    {
+      "document": "FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "target": "../Stress/Phase1/DimensionChecks.lean#L51"
+    },
+    {
+      "document": "FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "target": "../Stress/MovingKernelAdjointFloor.lean#L45"
+    },
+    {
+      "document": "FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "target": "../Stress/NonpolarIncidenceGraph.lean#L118"
+    },
+    {
+      "document": "FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "target": "../Stress/ReferenceSeedEnergy.lean#L79"
+    },
+    {
+      "document": "FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "target": "../NewBatch05/RelativePullbackTransport.lean#L65"
+    },
+    {
+      "document": "FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "target": "../Stress/SecondContinuation.md"
+    },
+    {
+      "document": "FIXED_ENERGY_FOURIER_HANDOFF.md",
+      "target": "../Stress/Phase1/Interfaces.lean.md"
+    },
+    {
+      "document": "FIXED_ENERGY_FOURIER_HANDOFF.md",
+      "target": "../Stress/Phase1/TopologyChecks.lean#L44"
+    },
+    {
+      "document": "FIXED_ENERGY_FOURIER_HANDOFF.md",
+      "target": "../Stress/MovingKernelAdjointFloor.lean#L45"
+    },
+    {
+      "document": "FIXED_ENERGY_FOURIER_HANDOFF.md",
+      "target": "../NewBatch05/REFERENCE_EPI_REUSE_REVIEW.md"
+    },
+    {
+      "document": "FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "target": "FIXED_ENERGY_PATH_FIBER_AUDIT.md"
+    },
+    {
+      "document": "FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "target": "FIXED_ENERGY_REUSE_HANDOFF.md"
+    },
+    {
+      "document": "FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "target": "../Stress/Phase1/DimensionChecks.lean"
+    },
+    {
+      "document": "FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "target": "../Stress/Phase1/Nodes.json"
+    },
+    {
+      "document": "FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "target": "../Stress/BundleSupportedVariations.lean"
+    },
+    {
+      "document": "FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "target": "../NewBatch05/HemisphereApproximation.lean"
+    },
+    {
+      "document": "FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "target": "../Stress/BundleKernelConorm.lean"
+    },
+    {
+      "document": "FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "target": "FIXED_ENERGY_REUSE_HANDOFF.md"
+    },
+    {
+      "document": "FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "target": "READBACK_TOEPLITZ_HANDOFF.json"
+    },
+    {
+      "document": "FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "target": "FIXED_ENERGY_FOURIER_HANDOFF.md"
+    }
+  ],
+  "independent_audit_original_prefix_bytes": 6311,
+  "independent_audit_original_prefix_sha256": "f41222c3bb944ad63072896e26bbbbe4c16ec3fea88d8c0599e7c3803c24d014",
+  "previous_handoff_commit": "3f5c6cd3ade03f69bd2e529c7c6034c88ea548f8",
+  "previous_handoff_parent": "7feced08c68e50c63f8d924df8c46480442fe0b4",
+  "previous_handoff_tree": "74385cd74d18f5154c33681e45338eb97f3b4b46",
+  "previous_handoff_readback": "READBACK_TOEPLITZ_HANDOFF.json",
+  "previous_handoff_readback_sha256": "ac7a5d0074f88495ebdfac124ba888287abf049589a4d5d3fec492163b522a61",
+  "previous_handoff_full_readback_files": 15,
+  "previous_handoff_issue": 7446630082,
+  "previous_handoff_issue_full_body_readback": true,
+  "latest_foreign_sync": "071b5eebdc848d8769767dbff458191d3d1efea5",
+  "latest_foreign_sync_changes_inspected": 46,
+  "latest_foreign_sync_selected_exact": 14,
+  "own_published_declarations": 71,
+  "own_published_source_check_observer_files": 36,
+  "unchanged_existing_source_inputs": {
+    "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+    "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+    "CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean": "613ee30e4adb9f15c055403a6551e24d0bde7591c91edf295c4a7be6f1c04c1d",
+    "CriticalEmbedding/NewBatch04/Commutator.lean": "a9417d72e5df0de96a1ef2ad0c16b49f506f20d115da319569930712932c6a8a",
+    "CriticalEmbedding/NewBatch04/CompactDegree.lean": "3c4b4fc7d565a0a167b292a8d0be0fe898a8547c15b1af0da75bfaca9b5ea460",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38",
+    "CriticalEmbedding/NewBatch04/CompactDiagonal.lean": "b80c2fa3981962d95502e44180d3f8b820cf03461c0a176ba56ca267c73f54e3",
+    "CriticalEmbedding/NewBatch04/WeightBounds.lean": "300af070c687d020302a15d12b0b63b8566f091c8e3ffd01f1af9e1746d5f87f",
+    "CriticalEmbedding/CompactParametrix/TensorCompact.lean": "5af72a49bcb0471eb09287f4a64342a199c65682f25aa22d1ff163a0d0ab8e70",
+    "CriticalEmbedding/NewBatch04/MatrixBlocks.lean": "c4cbe4f122322a33801bb876f345171ad86028a8f37bf631767fdf99dee574e0",
+    "CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean": "cb1de62cd9cb3290e98f9ecae9eb65c6c5762d97b388550937dfa64b9bc6e175",
+    "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean": "10789bf9973b5215acc9c469ac8675814e7afe3b26d7e62600c5bd5509814a74",
+    "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean": "eb0dd910934f9234d41bbcd7ffd21d74a094f95c74f2fa9dd1322c0159a1d33c",
+    "CriticalEmbedding/CompactParametrix/ProjectedCokernel.lean": "d18fa4e0ea151c944964e870ae18759003f795667a73609315f02ee8e9418ea7",
+    "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean": "cdd6c98b39573b54997606aa14e526cf3fc44d9c981b0039b8c89869bda37989",
+    "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean": "6d9f5c4cace5ca24a4d040d4f35e4ed995922f4d71c60d17236fe25adc9acef9",
+    "CriticalEmbedding/CompactParametrix/LpPullback.lean": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf",
+    "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+    "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+    "CriticalEmbedding/CompactParametrix/Kernel.lean": "38ed4d193f08a8d789bd0ffb6b2b68a1978e0456186dd3d3d730caa53053cbfb",
+    "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean": "2b889612754c504c2ac5669e97c958335ceffad65a114fc2adb6ffe5e54ff925",
+    "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityTransport.lean": "b8b388c0b96d381e15b4b08c30bf361901f21d46c310b1f70067ea41f548b7b6",
+    "CriticalEmbedding/CompactParametrix/ExteriorParity.lean": "96eba78eb5bf4341b88a46effd2902cf36e49fc2fc8613d3d661247fdb46d483",
+    "CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean": "284abb58520db0f913bf55b62a73c743269c411e2556ff617cb79e0394a7ceec",
+    "CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean": "68cdaf17cbdf0fb61ee7d673b72ef15b5c50f1882487932f1d0217a7f3484762",
+    "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean": "d6f0c2caeb87cb9c9d7816effd983984b08c50e1b336a55471923f5082c36ccd",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean": "d70c6bf095d07244c6fcc41949455019223c51daf6a29c3cd9626f04f5f455a0",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityProjection.lean": "7477853900692ff9f535b9f23a2b42f55916d95815c17868f906ddd2424657ce",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean": "bac4d4d9358452e85c2639b3aaecd4fbe4f389a6832594ae5fd6fde2cac89af1",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean": "4b98cf5441f8eaa03e4222ea9d680224292677e6267e6af57b8c39fc8e896dc3",
+    "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean": "dff546507fa6fe598603b33755a03ba0580a12d0fe769b0e871319967ac17a4f",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean": "18b1b500ba187d741fe6218aac9abdfc99275d3c0bd8b764fefe76e3be3c3a76",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean": "46f824d1585495f77c5b884b01e7f4556f2f188919bb56331cbdccde0b970f22",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean": "d90e8733ac277928dbe3672e106e2ea005814eeb818ba314e91d0ec6d730fa22",
+    "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean": "128a09d91b9cc5e5a578af186022d71465a2679299933e1f2106d9612ea9f564",
+    "CriticalEmbedding/CompactParametrix/CoreChecks.lean": "a59094cd2175c29c7f247a95d42714b99033740329ecd204461d6f6808565d32",
+    "CriticalEmbedding/CompactParametrix/Adjoint.lean": "7b721b51c920b83353b4fa3a0013b718c241db0f624a542a2d3f448bcdf7ab14",
+    "CriticalEmbedding/CompactParametrix/ClosedRange.lean": "a1a274ec0888e390fe4835db955709aa43c73a59b818bac5d2ec341846554e18",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/CompactParametrix/PublishedChecks.lean": "ae0728e8ae28e1a3accb0aa1ec09d4bb6b6b963e8f86936fc0437e46e5a88e15"
+  },
+  "unchanged_existing_controls": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+  },
+  "new_project_lean_sources": 0,
+  "new_b03_declarations": 0,
+  "new_compilation_of_own_sources": false,
+  "main_theorem": "open; root imports the target proposition; the all-mark section has not been formalized",
+  "ownership": "Original Stress retains fixed-energy incidence, path-fiber selection and Fourier endpoint; B05 retains its floor/section interfaces.",
+  "counterexamples": "Only omitted-hypothesis shortcuts are ruled out; no fatal manuscript counterexample established.",
+  "preparation_foreign_syncs": [
+    {
+      "base": "228db5b7bac1a11cc653fa677eb3756f5f41fd6e",
+      "head": "495cbbc731b7f50b1f2a934a537663915607a289",
+      "changed_files": 31,
+      "selected_exact": 13
+    },
+    {
+      "base": "495cbbc731b7f50b1f2a934a537663915607a289",
+      "head": "071b5eebdc848d8769767dbff458191d3d1efea5",
+      "changed_files": 46,
+      "selected_exact": 14
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "parent": "071b5eebdc848d8769767dbff458191d3d1efea5",
+  "scope": "Four mathematical/reuse handoffs and previous publication evidence; pure metadata",
+  "new_lean_sources": 0,
+  "new_b03_declarations": 0,
+  "fixed_inventory_declarations": 71,
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "bytes": 12591,
+      "sha256": "a1af025a2b14e56eb885c89d1736ab5cd1b5707383ac76248fe0dfbc1b6a2429",
+      "git_blob": "8679dd1a3b00b03e9bd26b6b0d0086a0fd5f6626"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_REUSE_HANDOFF.md",
+      "bytes": 11901,
+      "sha256": "fa8526b703b372ae33e498bce2fd041a0b268ad29d341e0b858d98e3ae5c7aeb",
+      "git_blob": "ce2dd5320d68c02be9a5e2d4f312eed202807878"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_FOURIER_HANDOFF.md",
+      "bytes": 8105,
+      "sha256": "e5f7318603da7188b3608cb975e69bed2261111bb217d1414b7de42e6b9ec64a",
+      "git_blob": "2086e97ba94952e0f75eedee31190abdc1385cec"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "bytes": 8789,
+      "sha256": "1913cbf512d5c9be94585910bf396e40722fd13ad32eafaa7b1efccad56759b4",
+      "git_blob": "b1cc3a18ef808f08d79e404d2704a1f8ef6ffa4a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_TOEPLITZ_HANDOFF.json",
+      "bytes": 8056,
+      "sha256": "ac7a5d0074f88495ebdfac124ba888287abf049589a4d5d3fec492163b522a61",
+      "git_blob": "e90afacd404455b78698c8dd26cf560c089170c8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/toeplitz-handoff-coordination.json",
+      "bytes": 2998,
+      "sha256": "e9215231411b0a0625b5cde9304ff449e26565626e5132df4055ff3a74356dea",
+      "git_blob": "2550c5a59d21976d6a655320fe0eca6cde94e290"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_VERIFICATION.json",
+      "bytes": 12331,
+      "sha256": "2f7e2bf4a6bda3ef0215808d474abc4070e89f9820f26aac7bc36195f4920e3f",
+      "git_blob": "2b6d0638f6b92ac6b3ef32c3b5a3ab2f7db5b306"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "bytes": 38880,
+      "sha256": "f365ebe098a2c00aadc34844e3991ead2e47aca515fcfaf6befa2acb3b9288bd",
+      "git_blob": "341e9e8911ec2aedc02e20a06ee5c2317452d957"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "bytes": 29524,
+      "sha256": "be93e241029e3ec6bcf25df0d8382d2295f84c8ac7621e47e9f4f147066e6cea",
+      "git_blob": "7e6c0b4e00e7a5e5d9840cf519c0dc65d30d68fc"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "bytes": 48888,
+      "sha256": "834a5b29805f5736be8b2e7baf1743713a827108887721e07fb6e303b0f6fdd8",
+      "git_blob": "9d4a59c710224cea276e5e233cfd77cf01919489"
+    }
+  ]
+}
