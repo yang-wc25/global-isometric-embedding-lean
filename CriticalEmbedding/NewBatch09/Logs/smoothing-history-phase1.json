@@ -1,0 +1,23 @@
+{
+  "written_utc": "2026-12-05T21:42:59.081038+00:00",
+  "plan_path": "CriticalEmbedding/NewBatch09/SMOOTHING_HISTORY_PLAN.md",
+  "plan_sha256": "158dfcb00611f56627c0181832fcd92edb90e44da0cce61bb65e9fc10cabdef1",
+  "production_paths_absent": [
+    "CriticalEmbedding/NewBatch09/Normal/SmoothingHistoryBudget.lean",
+    "CriticalEmbedding/NewBatch09/Normal/ChartHistoryGerms.lean",
+    "CriticalEmbedding/NewBatch09/Normal/SmoothedMetricChangeBudget.lean",
+    "CriticalEmbedding/NewBatch09/Normal/SmoothingHistoryChecks.lean"
+  ],
+  "public_heads": 4,
+  "direct_agents": [
+    "reuse_bridge",
+    "proof",
+    "audit"
+  ],
+  "implementation_authorized_only_after_issue_registration": true,
+  "reviewed_head_sha256": {
+    "sm1-head.txt": "2093c1afa765adef6ee28f3612f33f442f447215a008ddef1e6b5620315a1bb7",
+    "sm2-head.txt": "82eaf38f9af37b28632259557f085976a82bdcdbd325037984b28499e7078303",
+    "sm3-head.txt": "6faadecc1256931d1f63fbd2c1ee7649f40b9fc654e7fd926a8e4e5e8fc93f06"
+  }
+}

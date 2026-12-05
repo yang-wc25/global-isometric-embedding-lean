@@ -1,0 +1,34 @@
+{
+  "queued_unix": 1796505958.0093474,
+  "base_main": "51681b9c78719bddd0a582f88438f776152a0541",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "SupportedHistoryCross": "143986dbadf8b2af3827639a97a47569baa4a597487c048c0131346d111acc03",
+    "OriginalMetricChangeBudget": "4caeb7e11236ef8f56ba0f6c84089722ba48fa01cf86afcaf085e8107950c316",
+    "FrameMetricChangeBudget": "e467fcd0289c9cd0001a40ef47c5c13b46cd0b8a8a35ee0a496c15ede0d183de",
+    "HistoryCrossChecks": "1e83ae306de6987e8e410c684ff7f25e404cb0e4f8636e82e2ac7e2133c8e89c"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.HistoryCrossChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796506026.0136752,
+      "finished_unix": 1796506044.9162493,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/lake.log",
+      "log_sha256": "87cd540ab3dda4499f35eb54cc8d2ed46cfdf965a03cc512076789457781e66f"
+    }
+  ],
+  "scope": "HC1\u20134 full uncompensated original-metric change with supported history prices",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe",
+  "lock_acquired_unix": 1796506026.0132413,
+  "finished_unix": 1796506044.9187582,
+  "passed": false
+}

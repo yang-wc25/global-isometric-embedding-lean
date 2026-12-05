@@ -1,0 +1,15 @@
+{
+  "checked_utc": "2026-12-05T21:55:10.795378+00:00",
+  "fresh_parent_expected_sha": "d27e58e0c43097fbafc3a45e097700489014530b",
+  "force": false,
+  "previous_checked_parent": "eee0302663d4934380f7cd3889fb1510be69f28b",
+  "foreign_changed_paths": 29,
+  "existing_Lean_changes": [],
+  "source_or_payload_intersection": [],
+  "HC_project_closure_count": 83,
+  "SM_project_closure_count": 105,
+  "original_36_payload_sha256": "5d42e32ec716e09cce380ab553f45ca68094f5e2f8aaebc84d7ca697496c4a6f",
+  "first_3_addons_sha256": "73fe1b6335d39ce20f186c04fc8b108448742a9e3f54959e903fc6247fbcbf62",
+  "all_prior_frozen_content_unchanged": true,
+  "publication_not_yet_performed": true
+}

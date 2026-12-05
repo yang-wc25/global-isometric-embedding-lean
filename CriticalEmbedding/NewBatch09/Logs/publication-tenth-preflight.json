@@ -1,0 +1,36 @@
+{
+  "checked_utc": "2026-12-05T21:53:08.585477+00:00",
+  "original_frozen_base": "c07e47bcaa459d743976f448033e281dfbf5d911",
+  "publication_parent_expected_sha": "eee0302663d4934380f7cd3889fb1510be69f28b",
+  "force": false,
+  "original_frozen_entries": 36,
+  "original_payload_sha256": "5d42e32ec716e09cce380ab553f45ca68094f5e2f8aaebc84d7ca697496c4a6f",
+  "original_payload_bytes": 468287,
+  "original_payload_characters": 463165,
+  "original_payload_unchanged": true,
+  "independent_audit_sha256": "1fee10fee171dbff29acd0585da063fc1f5166c610e961e1b6a331b508d345f4",
+  "latest_claims_read": 433,
+  "claims_method": "complete comment ID set difference, not maximum ID",
+  "last_new_claim_ids": [
+    7446002882,
+    7446025945,
+    7446060821
+  ],
+  "foreign_changes": 130,
+  "existing_Lean_changes": [],
+  "own_or_root_or_lake_or_pin_changes": [],
+  "unchanged_HC_project_import_closure": 83,
+  "SM_actual_frozen_project_import_closure": 105,
+  "foreign_dependency_intersections": {
+    "HC": [],
+    "SM": []
+  },
+  "cumulative_verified": {
+    "lean_sources": 74,
+    "distinct_public": 201,
+    "axiom_queries": 243,
+    "reused_queries": 42
+  },
+  "smoothing_history_included": "preimplementation plan and phase1 record only; source/audit/runtime excluded",
+  "preflight_only_not_publication_receipt": true
+}

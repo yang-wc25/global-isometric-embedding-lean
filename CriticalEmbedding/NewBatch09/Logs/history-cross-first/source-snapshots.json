@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/SupportedHistoryCross.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/SupportedHistoryCross.lean.txt",
+      "sha256": "143986dbadf8b2af3827639a97a47569baa4a597487c048c0131346d111acc03"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricChangeBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/OriginalMetricChangeBudget.lean.txt",
+      "sha256": "4caeb7e11236ef8f56ba0f6c84089722ba48fa01cf86afcaf085e8107950c316"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/FrameMetricChangeBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/FrameMetricChangeBudget.lean.txt",
+      "sha256": "e467fcd0289c9cd0001a40ef47c5c13b46cd0b8a8a35ee0a496c15ede0d183de"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/HistoryCrossChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/HistoryCrossChecks.lean.txt",
+      "sha256": "1e83ae306de6987e8e410c684ff7f25e404cb0e4f8636e82e2ac7e2133c8e89c"
+    }
+  ],
+  "runner_sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe"
+}

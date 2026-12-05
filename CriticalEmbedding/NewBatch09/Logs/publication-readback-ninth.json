@@ -1,0 +1,384 @@
+{
+  "commit": "29da96685ab360ed5a10128910627abda3fbb113",
+  "parent": "8baf34cc64f130b669be3ecf58c183cb5f5efed0",
+  "expected_sha": "8baf34cc64f130b669be3ecf58c183cb5f5efed0",
+  "force": false,
+  "tree": "2005ad0712cd6a01ae0ff284e3d41df950be88fb",
+  "update_success": true,
+  "entry_count": 59,
+  "full_utf8_and_blob_readback": true,
+  "rows": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "git_blob": "212e2f2ad8f541f1104412279e68a9869463b9d7",
+      "full_utf8_match": true,
+      "characters": 25425
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/HISTORY_CROSS_PLAN.md",
+      "git_blob": "f8cfcbcfbf617ace1b1a8e92bffd7367683ec6db",
+      "full_utf8_match": true,
+      "characters": 10597
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-516.json",
+      "git_blob": "4c82bb8f4e2f9e82c44078fbd62c0dd7f4a0d497",
+      "full_utf8_match": true,
+      "characters": 59460
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-f725.json",
+      "git_blob": "9d4bf4281de7e05941091da6f341355930cc2604",
+      "full_utf8_match": true,
+      "characters": 192093
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-audit.json",
+      "git_blob": "4d8e02653be411cc13fb0e9be8b201be807cd43f",
+      "full_utf8_match": true,
+      "characters": 5060
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/lake.log",
+      "git_blob": "23470cabf5f72418a0c60eaf4d120b3092c05c10",
+      "full_utf8_match": true,
+      "characters": 109381
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/receipts.json",
+      "git_blob": "4aaa0cefb11df45cdb2f6da60d47a8ab92cea492",
+      "full_utf8_match": true,
+      "characters": 1538
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/runner.py",
+      "git_blob": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "full_utf8_match": true,
+      "characters": 5406
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/source-snapshots.json",
+      "git_blob": "da1d723c5a257c0dc687c3dd7b1683936f58aca3",
+      "full_utf8_match": true,
+      "characters": 1503
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/FrameMetricUpdateBudget.lean.txt",
+      "git_blob": "b7f8da31ed3cfe9b576dfab8c83a3526884e560e",
+      "full_utf8_match": true,
+      "characters": 5232
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdate.lean.txt",
+      "git_blob": "41045df7327ded29ed7a101ed0a4c5b07977bb2c",
+      "full_utf8_match": true,
+      "characters": 4902
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdateBudget.lean.txt",
+      "git_blob": "2477335b1bcd60cea6d60a7ddbb56878cfa45721",
+      "full_utf8_match": true,
+      "characters": 3039
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdateChecks.lean.txt",
+      "git_blob": "98f77934d62826f496bfc787e94c1faad2a5c670",
+      "full_utf8_match": true,
+      "characters": 2239
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/lake.log",
+      "git_blob": "0c4b8222f6814af49d22e26c49d5ef8b30c4a85e",
+      "full_utf8_match": true,
+      "characters": 116479
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/receipts.json",
+      "git_blob": "c6067985bbf4cf1828248f07635ceb9a3b1b47ee",
+      "full_utf8_match": true,
+      "characters": 5658
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/runner.py",
+      "git_blob": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "full_utf8_match": true,
+      "characters": 5406
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/source-snapshots.json",
+      "git_blob": "657a2a773fd6c848f170b15a5a417f3f675039d1",
+      "full_utf8_match": true,
+      "characters": 1508
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/FrameMetricUpdateBudget.lean.txt",
+      "git_blob": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "full_utf8_match": true,
+      "characters": 5239
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdate.lean.txt",
+      "git_blob": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "full_utf8_match": true,
+      "characters": 4920
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdateBudget.lean.txt",
+      "git_blob": "84f8207aa4c523101d31cce9d64addab4be562a0",
+      "full_utf8_match": true,
+      "characters": 3201
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdateChecks.lean.txt",
+      "git_blob": "f7b930788937dad33193358ff3bff62e33baf5da",
+      "full_utf8_match": true,
+      "characters": 2133
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-FrameMetricUpdateBudget.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdate.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdateBudget.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdateChecks.log",
+      "git_blob": "f45989fc4722feb6bd67c61ce5aebb9cff310ad3",
+      "full_utf8_match": true,
+      "characters": 8441
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/lake.log",
+      "git_blob": "081cc62b30af9558634dbc1cb2fc0cc900b53b36",
+      "full_utf8_match": true,
+      "characters": 109870
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/receipts.json",
+      "git_blob": "b60e36bd9791042f2cd8d1df501fbd36ccb16639",
+      "full_utf8_match": true,
+      "characters": 1539
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/runner.py",
+      "git_blob": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "full_utf8_match": true,
+      "characters": 5406
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/source-snapshots.json",
+      "git_blob": "77db2182cbf9e6e950d4f05ed5e9ee44b2bf4191",
+      "full_utf8_match": true,
+      "characters": 1508
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/FrameMetricUpdateBudget.lean.txt",
+      "git_blob": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "full_utf8_match": true,
+      "characters": 5239
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdate.lean.txt",
+      "git_blob": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "full_utf8_match": true,
+      "characters": 4920
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdateBudget.lean.txt",
+      "git_blob": "2477335b1bcd60cea6d60a7ddbb56878cfa45721",
+      "full_utf8_match": true,
+      "characters": 3039
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdateChecks.lean.txt",
+      "git_blob": "98f77934d62826f496bfc787e94c1faad2a5c670",
+      "full_utf8_match": true,
+      "characters": 2239
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-source-scan.json",
+      "git_blob": "a5a938905a20bcc5bc5bb46961c87df41d4f4c51",
+      "full_utf8_match": true,
+      "characters": 4347
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/lake.log",
+      "git_blob": "7d50dffedb0e998f34766fa0c6bba9c35a15695b",
+      "full_utf8_match": true,
+      "characters": 117730
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/receipts.json",
+      "git_blob": "1b7d618e3f6974235b1c38f4077d18896522ecf8",
+      "full_utf8_match": true,
+      "characters": 5648
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/runner.py",
+      "git_blob": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "full_utf8_match": true,
+      "characters": 5406
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/source-snapshots.json",
+      "git_blob": "65b861927833016edb764d8bdc3ae099968a62d4",
+      "full_utf8_match": true,
+      "characters": 1503
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/FrameMetricUpdateBudget.lean.txt",
+      "git_blob": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "full_utf8_match": true,
+      "characters": 5239
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdate.lean.txt",
+      "git_blob": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "full_utf8_match": true,
+      "characters": 4920
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdateBudget.lean.txt",
+      "git_blob": "84f8207aa4c523101d31cce9d64addab4be562a0",
+      "full_utf8_match": true,
+      "characters": 3201
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdateChecks.lean.txt",
+      "git_blob": "98f77934d62826f496bfc787e94c1faad2a5c670",
+      "full_utf8_match": true,
+      "characters": 2239
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-FrameMetricUpdateBudget.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdate.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdateBudget.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdateChecks.log",
+      "git_blob": "64e5cfc78d63f2df7402c3771cd14b9020cbf921",
+      "full_utf8_match": true,
+      "characters": 9622
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-readback-eighth.json",
+      "git_blob": "d1a1544fdb0628bae6888eb7ddc1dc715c6d28cc",
+      "full_utf8_match": true,
+      "characters": 46398
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/METRIC_EFFECT_AUDIT.md",
+      "git_blob": "4971b8804c57008df25271188dc09d99fa3ae486",
+      "full_utf8_match": true,
+      "characters": 6641
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameMetricUpdateBudget.lean",
+      "git_blob": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "full_utf8_match": true,
+      "characters": 5239
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdate.lean",
+      "git_blob": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "full_utf8_match": true,
+      "characters": 4920
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateBudget.lean",
+      "git_blob": "84f8207aa4c523101d31cce9d64addab4be562a0",
+      "full_utf8_match": true,
+      "characters": 3201
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.lean",
+      "git_blob": "f7b930788937dad33193358ff3bff62e33baf5da",
+      "full_utf8_match": true,
+      "characters": 2133
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "git_blob": "65d86e8528caae78a37fea145d503ce117e05b1d",
+      "full_utf8_match": true,
+      "characters": 28001
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/METRIC_EFFECT_BUILD_REPORT.md",
+      "git_blob": "ef1cc6081a2ef02eb623f45c04a24a239ba2f069",
+      "full_utf8_match": true,
+      "characters": 9854
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_metric_effect.py",
+      "git_blob": "571c7cf8a8d8f5feeb74ef09b28e77a99273bc20",
+      "full_utf8_match": true,
+      "characters": 3714
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/verify_metric_effect.py",
+      "git_blob": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "full_utf8_match": true,
+      "characters": 5406
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-ninth-audit.json",
+      "git_blob": "dc890e5382795dd0f8b224e7870505d35a9391d7",
+      "full_utf8_match": true,
+      "characters": 20389
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-8baf.json",
+      "git_blob": "96e18ec8cddcf189da6ff65f1c6249ead4cbad95",
+      "full_utf8_match": true,
+      "characters": 46511
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-ninth-preflight.json",
+      "git_blob": "6d153a8315d93f84ef157690316bd22680ca7398",
+      "full_utf8_match": true,
+      "characters": 1586
+    }
+  ],
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "total_commits": 1,
+    "added": 57,
+    "modified": 2,
+    "exact_allowlist": true
+  },
+  "original_payload_sha256": "b8fea1c68a042765bae8e6d219a1b964cb0a225794d29f14e4c0d8e90f180e5e",
+  "original_payload_entries": 56,
+  "addons": 3,
+  "cumulative_verified": {
+    "lean_sources": 70,
+    "distinct_public": 198,
+    "axiom_queries": 237,
+    "reused_queries": 39
+  },
+  "theorem1_complete": false
+}

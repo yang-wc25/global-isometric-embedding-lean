@@ -1,0 +1,118 @@
+{
+  "queued_unix": 1796506339.28472,
+  "base_main": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "SupportedHistoryCross": "143986dbadf8b2af3827639a97a47569baa4a597487c048c0131346d111acc03",
+    "OriginalMetricChangeBudget": "c432aaf163b4f1e572275992f2c9099d1e3a796e0c82d73dbddd635185f364e5",
+    "FrameMetricChangeBudget": "e467fcd0289c9cd0001a40ef47c5c13b46cd0b8a8a35ee0a496c15ede0d183de",
+    "HistoryCrossChecks": "1e83ae306de6987e8e410c684ff7f25e404cb0e4f8636e82e2ac7e2133c8e89c"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.HistoryCrossChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796506729.0044208,
+      "finished_unix": 1796506792.5013535,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/lake.log",
+      "log_sha256": "d934c0d80f06f4b58b5b85edc576502c5f9eaf1e29f97c3c14c7a7cf9f9df332"
+    },
+    {
+      "name": "strict-SupportedHistoryCross",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedHistoryCross.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedHistoryCross.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/SupportedHistoryCross.lean"
+      ],
+      "started_unix": 1796506802.4922051,
+      "finished_unix": 1796506824.2194722,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-SupportedHistoryCross.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-OriginalMetricChangeBudget",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/OriginalMetricChangeBudget.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/OriginalMetricChangeBudget.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/OriginalMetricChangeBudget.lean"
+      ],
+      "started_unix": 1796506824.2227907,
+      "finished_unix": 1796506851.3111792,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-OriginalMetricChangeBudget.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-FrameMetricChangeBudget",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameMetricChangeBudget.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameMetricChangeBudget.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/FrameMetricChangeBudget.lean"
+      ],
+      "started_unix": 1796506851.3189132,
+      "finished_unix": 1796506873.689527,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-FrameMetricChangeBudget.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-HistoryCrossChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/HistoryCrossChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/HistoryCrossChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/HistoryCrossChecks.lean"
+      ],
+      "started_unix": 1796506873.6914082,
+      "finished_unix": 1796506894.0859776,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-HistoryCrossChecks.log",
+      "log_sha256": "b274dc4b42f9a04d28be35d687bd12e1fb56d2b1300d335fc0c9ea10c5fa4de9"
+    }
+  ],
+  "scope": "HC1\u20134 full uncompensated original-metric change with supported history prices",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe",
+  "lock_acquired_unix": 1796506729.000816,
+  "finished_unix": 1796506894.0875,
+  "passed": true
+}

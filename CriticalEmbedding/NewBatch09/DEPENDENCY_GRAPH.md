@@ -275,10 +275,11 @@ scope-name, tensor-negation elaboration and unused-simp-argument attempts
 remain fully archived. The mu=2 realized-velocity regression detects the
 history sign and the already divided normalization.
 
-## HC1–4: registered full supported history and uncompensated change
+## HC1–4: verified full supported history and uncompensated change
 
 `HISTORY_CROSS_PLAN.md` (7445550190) fixes all three heads and four source
-paths before implementation. Only the graph enters the ninth package.
+paths before implementation. Only the graph entered the ninth package;
+the complete four-source verified scope is the tenth package.
 
 | Node | File | Exact reused edge and remaining input |
 |---|---|---|
@@ -287,8 +288,38 @@ paths before implementation. Only the graph enters the ninth package.
 | HC3 | `Normal/FrameMetricChangeBudget.lean` | Actual frame/strength/row/forcing tables and full-form floor generate the same P internally; only the genuine supported history price H remains an additional input. |
 | HC4 | `Normal/HistoryCrossChecks.lean` | Three full signatures and all closures; empty support and collinear actual velocities test the support and complete cross term. |
 
-The proposed price is `2^J * ((P/delta)^2 + 2*H*(P/delta))` in the
+The price is `2^J * ((P/delta)^2 + 2*H*(P/delta))` in the
 original full bilinear operator norm. It does not follow from a zeroth-order
 history bound or from normality relative to Fbar. Actual smoothing must
-produce H through J on the true support. Source, audit and build evidence
-for this pending scope are excluded from the ninth verified release.
+produce H through J on the true support. The second actual batch passed
+Lake (3928 jobs) and four fresh strict processes. Three complete types and
+six exact standard-only axiom reports cover three new theorems and three
+reused operations. Empty support and collinear actual velocities supply
+two anonymous checks. The first term-application layout failure retains
+all four frozen sources, runner and raw output; only that proof-body
+application changed. Independent and root validators matched both runs.
+
+## SM1–4: preimplementation actual smoothing-to-history bridge
+
+`SMOOTHING_HISTORY_PLAN.md` (7445956535) freezes four full public heads while
+all four production paths are absent. Fresh claim registration precedes writing the
+producers. The original three direct agents review the actual signatures;
+the coordinator remains the sole compiler and uploader.
+
+| Node | File / owner | Dependency and exact output |
+|---|---|---|
+| SM1 | `Normal/SmoothingHistoryBudget.lean` / reuse_bridge | Original chartSmoothing_weighted_mom2, uniformMomentCost, widthRatio_moment_le and the actual derivative-norm identity give a supported history-velocity table for the same global smoothing in one true observing chart. |
+| SM2a/b | `Normal/ChartHistoryGerms.lean` / proof | The same Fstar and nonzero mu, actual current/comparison chart germs and F-Fbar=mu*Werr identify Werr; Mathlib derivative locality transfers all its real velocity jets. |
+| SM3 | `Normal/SmoothedMetricChangeBudget.lean` / root | With Q=tsupport W, SM1+SM2 produce the actual H consumed by HC3 for the same native original metric and canonical N. |
+| SM4 | `Normal/SmoothingHistoryChecks.lean` / audit | Four full signatures, their actual kernel closures, reused exports and independent reference/scale/observation review. |
+
+The partition may be locally finite on noncompact M. Double-radius chart
+buffers and cutoff plateaux are demanded only at active charts over Q.
+No finite compactly supported family is asserted to cover all Euclidean
+space. The same Wold and literal smoothing occur in the current/comparison
+germs; the tensor forcing W is separate data. The explicit history price
+is `uniformMomentCost m L CP CT 0 BW * u^2 * h^(epsilon*(m+2))` for J≤m and
+delta/u≤h^epsilon. True geometry/source tables, physical chart compatibility
+and all global Q04/embedding obligations remain explicit upstream inputs.
+Only this preimplementation graph and phase-one record enter the tenth
+verified package; SM source and runtime evidence are not included.

@@ -429,18 +429,53 @@ Across nine packages there are 70 Lean sources, 198 distinct public
 definitions/theorems and 237 archived axiom-query occurrences, including
 39 queries of reused declarations. These are package verification counts.
 
-## Registered full history-cross continuation
+## Verified full history cross and uncompensated metric change
 
 `HISTORY_CROSS_PLAN.md` (7445550190) fixes HC1–4 before implementation.
-The proposed full operator budget pays the real history velocity only on
+The tenth package adds four verified sources and three public theorems.
+The full operator budget pays the real history velocity only on
 the closed support of the forcing. Support of the same displacement and
 all derivative-support inclusions extend the actual mixed tensor's paid
 table to the whole material domain. The two consumers retain both orders
 of the historical cross and estimate the uncompensated original-residual
 change by `2^J * ((P/delta)^2 + 2*H*(P/delta))`. The frame consumer produces
 P internally. Actual production of H from the same chart smoothing is a
-further edge. HC source, audit and runtime evidence are excluded from the
-ninth verified package; only its preimplementation graph is included.
+further edge. The independent positive g, F, Fbar, Werr, signed nonzero mu
+and canonical displacement remain the exact same objects throughout.
+No global numerical history bound, zeroth-order-only substitute or extra
+mu-squared factor is assumed.
+
+The second actual HC batch passed Lake (3928 jobs in 63.50 seconds) and
+four fresh strict processes in 21.73, 27.09, 22.37 and 20.39 seconds.
+Three complete producer types and six exact axiom reports, including
+three reused operations, were matched to the raw output; every report
+contains exactly the standard three axioms. Two anonymous checks cover
+empty forcing support and the two full ordered cross terms of collinear
+actual velocities. The first batch's HC2 term-layout/parser failure,
+four original source snapshots, runner and output remain archived. Only
+the application layout in that proof changed before the successful batch.
+The independent validator and root repeat passed. See
+`HISTORY_CROSS_AUDIT.md` and `Verification/HISTORY_CROSS_BUILD_REPORT.md`.
+
+Across ten packages there are 74 Lean sources, 201 distinct public
+definitions/theorems and 243 archived axiom-query occurrences, including
+42 queries of reused declarations. These are package verification counts.
+
+## Registered actual smoothing-to-history producer
+
+`SMOOTHING_HISTORY_PLAN.md` (7445956535) freezes four complete public heads
+and four paths before production. It directly reuses the original actual
+chart smoothing, moment estimate, finite-order cost and width inequality.
+On the forcing support inside a true observing chart, it proposes the
+history price `uniformMomentCost m L CP CT 0 BW * u^2 * h^(epsilon*(m+2))`.
+The current and comparison maps use the same reference, signed mu and
+literal smoothing. Their real neighborhood identifications transport that
+price to the same native history field consumed by the metric update.
+The partition may be locally finite; no finite compactly supported family
+is asserted to cover all Euclidean space. Geometry/source tables, actual
+chart compatibility and global assembly remain separate obligations.
+SM sources, audit and runtime evidence are excluded from the tenth verified
+package; only its preimplementation graph and phase-one record are included.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Global localization and means, Q04 joint

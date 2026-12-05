@@ -1,0 +1,287 @@
+{
+  "scope": "original36",
+  "base_main": "c07e47bcaa459d743976f448033e281dfbf5d911",
+  "manifest_sha256": "9ff1980cc347954f5ac33fecd8b88558618457ee81f86ac75a5f87b440977760",
+  "serialized_payload_sha256": "5d42e32ec716e09cce380ab553f45ca68094f5e2f8aaebc84d7ca697496c4a6f",
+  "serialized_payload_utf8_bytes": 468287,
+  "serialized_payload_codepoints": 463165,
+  "net_file_utf8_bytes": 454121,
+  "net_file_codepoints": 448999,
+  "file_count": 36,
+  "changes": {
+    "modified": 2,
+    "added": 34
+  },
+  "modified_files": [
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+    "CriticalEmbedding/NewBatch09/README.md"
+  ],
+  "lean_source_sha256": {
+    "FrameMetricChangeBudget": "e467fcd0289c9cd0001a40ef47c5c13b46cd0b8a8a35ee0a496c15ede0d183de",
+    "HistoryCrossChecks": "1e83ae306de6987e8e410c684ff7f25e404cb0e4f8636e82e2ac7e2133c8e89c",
+    "OriginalMetricChangeBudget": "c432aaf163b4f1e572275992f2c9099d1e3a796e0c82d73dbddd635185f364e5",
+    "SupportedHistoryCross": "143986dbadf8b2af3827639a97a47569baa4a597487c048c0131346d111acc03"
+  },
+  "verified_file_digests": {
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md": {
+      "sha256": "b2291312880848f1eaa256f354c752c23cdc9240fc1781479bd3202f4f17d8c6",
+      "git_blob": "61e749d7c6bb5453d17b7cf1a7a05fb268995b5e",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/HISTORY_CROSS_AUDIT.md": {
+      "sha256": "f2e4c35ae7412bbb0e78fe6227f620de0c25812d65a2149f74fbf0c29990f88f",
+      "git_blob": "c72fb86067e2282300d1a3be462a246955eaa4a6",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-audit.json": {
+      "sha256": "46d61547de6b490e458171cf4a35152115f09621fc60d8a97908b3fc0f68551e",
+      "git_blob": "834125596d63fbaa1256641f0c717a8cc870f55a",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-first/lake.log": {
+      "sha256": "87cd540ab3dda4499f35eb54cc8d2ed46cfdf965a03cc512076789457781e66f",
+      "git_blob": "e659f0cdcb646b7d0bfceceee5abb99545d483f0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-first/receipts.json": {
+      "sha256": "ebc6acd571f2a6aa6e82df9afb196c3102ff817eb5072df2392d8b7b0ab393e2",
+      "git_blob": "f0798be220ea420841f55201e8c5f7f9bec53e11",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-first/runner.py": {
+      "sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe",
+      "git_blob": "a9e81d06231fd5769b09a118b4c7081aaa3e4285",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-first/source-snapshots.json": {
+      "sha256": "8df9d3c978ab735fea9933e071ddc4b4e0b76c431df70e8284b831c459be652c",
+      "git_blob": "07effe16b5356c9eb65ac6ccaba47c9969e518e3",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/FrameMetricChangeBudget.lean.txt": {
+      "sha256": "e467fcd0289c9cd0001a40ef47c5c13b46cd0b8a8a35ee0a496c15ede0d183de",
+      "git_blob": "5d549f3de1e3593868752830815bd422547511d0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/HistoryCrossChecks.lean.txt": {
+      "sha256": "1e83ae306de6987e8e410c684ff7f25e404cb0e4f8636e82e2ac7e2133c8e89c",
+      "git_blob": "acde92af9189e5d1abc03a22d20258037eba70ad",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/OriginalMetricChangeBudget.lean.txt": {
+      "sha256": "4caeb7e11236ef8f56ba0f6c84089722ba48fa01cf86afcaf085e8107950c316",
+      "git_blob": "c720809843e806a94317227480c7d06acc210b8e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/SupportedHistoryCross.lean.txt": {
+      "sha256": "143986dbadf8b2af3827639a97a47569baa4a597487c048c0131346d111acc03",
+      "git_blob": "e58ab36852771bf288a80af1b605728aebec4a00",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/lake.log": {
+      "sha256": "d934c0d80f06f4b58b5b85edc576502c5f9eaf1e29f97c3c14c7a7cf9f9df332",
+      "git_blob": "2766dbbb3349651295c891396716c70ee974f45f",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/receipts.json": {
+      "sha256": "74d3c796e9e7d84914fa362bfc9eea68a97dc61e3136d1451b0b189ab196d28f",
+      "git_blob": "cfc04c88161e08ad6a03817ecca63e5584b213a5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/runner.py": {
+      "sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe",
+      "git_blob": "a9e81d06231fd5769b09a118b4c7081aaa3e4285",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/source-snapshots.json": {
+      "sha256": "553f19b91b9e8534d47072bcdec1b587160332e9e4ca3117a43971cb55adbb17",
+      "git_blob": "015a446007c209f3e4a616af4d1fe74eb68778fa",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/sources/FrameMetricChangeBudget.lean.txt": {
+      "sha256": "e467fcd0289c9cd0001a40ef47c5c13b46cd0b8a8a35ee0a496c15ede0d183de",
+      "git_blob": "5d549f3de1e3593868752830815bd422547511d0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/sources/HistoryCrossChecks.lean.txt": {
+      "sha256": "1e83ae306de6987e8e410c684ff7f25e404cb0e4f8636e82e2ac7e2133c8e89c",
+      "git_blob": "acde92af9189e5d1abc03a22d20258037eba70ad",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/sources/OriginalMetricChangeBudget.lean.txt": {
+      "sha256": "c432aaf163b4f1e572275992f2c9099d1e3a796e0c82d73dbddd635185f364e5",
+      "git_blob": "da935732f3f3efd05e7639296b21d40fcbcf9614",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/sources/SupportedHistoryCross.lean.txt": {
+      "sha256": "143986dbadf8b2af3827639a97a47569baa4a597487c048c0131346d111acc03",
+      "git_blob": "e58ab36852771bf288a80af1b605728aebec4a00",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-FrameMetricChangeBudget.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-HistoryCrossChecks.log": {
+      "sha256": "b274dc4b42f9a04d28be35d687bd12e1fb56d2b1300d335fc0c9ea10c5fa4de9",
+      "git_blob": "32d3e2a1554121a8f4fff53d0489fd3fb6d187e0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-OriginalMetricChangeBudget.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-SupportedHistoryCross.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/history-cross-source-scan.json": {
+      "sha256": "b1f69877bd1d66812be39f029c96136395026d405e64f95ab941d39009aa6979",
+      "git_blob": "7f5b27e9bf6347a790bbb7e2841fddfab3593b3b",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/main-sync-c07.json": {
+      "sha256": "c8da49c18b3f4b5a863523a6f99d3b38a78186949fdc39f9d2af7cc8732eba1d",
+      "git_blob": "437af65d66be4fc9f23431e313f4d37695c31c9c",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/publication-readback-ninth.json": {
+      "sha256": "5e13d82151e5d1b7cdb8d97a9524a72729601e0cb1cb66f83f890f94569ca00a",
+      "git_blob": "160dee08e40e41ff89d2b3c751e96e88ffabb9e3",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/smoothing-history-phase1.json": {
+      "sha256": "4d87680ad2618fd11435bb512740011175af1b7ac4a6e7f6d91b808681c9bab7",
+      "git_blob": "f885feb5f685a4334cbb8a6a053f013ad2d728c2",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/FrameMetricChangeBudget.lean": {
+      "sha256": "e467fcd0289c9cd0001a40ef47c5c13b46cd0b8a8a35ee0a496c15ede0d183de",
+      "git_blob": "5d549f3de1e3593868752830815bd422547511d0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/HistoryCrossChecks.lean": {
+      "sha256": "1e83ae306de6987e8e410c684ff7f25e404cb0e4f8636e82e2ac7e2133c8e89c",
+      "git_blob": "acde92af9189e5d1abc03a22d20258037eba70ad",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/OriginalMetricChangeBudget.lean": {
+      "sha256": "c432aaf163b4f1e572275992f2c9099d1e3a796e0c82d73dbddd635185f364e5",
+      "git_blob": "da935732f3f3efd05e7639296b21d40fcbcf9614",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/SupportedHistoryCross.lean": {
+      "sha256": "143986dbadf8b2af3827639a97a47569baa4a597487c048c0131346d111acc03",
+      "git_blob": "e58ab36852771bf288a80af1b605728aebec4a00",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/README.md": {
+      "sha256": "5d698095f62bc38d676c4b90f0db6f125224d9db9ab19ca6c14a39ba98f7cd40",
+      "git_blob": "987141fcc893ac60fa6262a396050563ce16ba14",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/SMOOTHING_HISTORY_PLAN.md": {
+      "sha256": "158dfcb00611f56627c0181832fcd92edb90e44da0cce61bb65e9fc10cabdef1",
+      "git_blob": "4d08d57af0b850c2f6f18ef6a6c0b6777417e3bb",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/HISTORY_CROSS_BUILD_REPORT.md": {
+      "sha256": "e2f18432720df6a80d245ffeb8fac8733d6a2e94ef01e0603e302cba752252a0",
+      "git_blob": "9d72370ccbae2238dccfc94e460d5b67995d9260",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/validate_history_cross.py": {
+      "sha256": "3175fd77b5228cd1130cc992836e3c0a8ad25e306735937d9017a07b7ff8e2c0",
+      "git_blob": "2898a7a69ae25f371873271609e471e7193c7b25",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/verify_history_cross.py": {
+      "sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe",
+      "git_blob": "a9e81d06231fd5769b09a118b4c7081aaa3e4285",
+      "status": "added"
+    }
+  },
+  "successful_build_base": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "successful_scope": {
+    "receipt_sha256": "74d3c796e9e7d84914fa362bfc9eea68a97dc61e3136d1451b0b189ab196d28f",
+    "runner_sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe",
+    "snapshot_manifest_sha256": "553f19b91b9e8534d47072bcdec1b587160332e9e4ca3117a43971cb55adbb17",
+    "processes": {
+      "lake": {
+        "sha256": "d934c0d80f06f4b58b5b85edc576502c5f9eaf1e29f97c3c14c7a7cf9f9df332",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 63.5
+      },
+      "strict-SupportedHistoryCross": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 21.73
+      },
+      "strict-OriginalMetricChangeBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 27.09
+      },
+      "strict-FrameMetricChangeBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 22.37
+      },
+      "strict-HistoryCrossChecks": {
+        "sha256": "b274dc4b42f9a04d28be35d687bd12e1fb56d2b1300d335fc0c9ea10c5fa4de9",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 20.39
+      }
+    }
+  },
+  "archived_failure": {
+    "receipt_sha256": "ebc6acd571f2a6aa6e82df9afb196c3102ff817eb5072df2392d8b7b0ab393e2",
+    "runner_sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe",
+    "snapshot_manifest_sha256": "8df9d3c978ab735fea9933e071ddc4b4e0b76c431df70e8284b831c459be652c",
+    "processes": {
+      "lake": {
+        "sha256": "87cd540ab3dda4499f35eb54cc8d2ed46cfdf965a03cc512076789457781e66f",
+        "exit_code": 1,
+        "source_unchanged": true,
+        "seconds": 18.9
+      }
+    }
+  },
+  "successful_processes": 5,
+  "total_archived_processes": 6,
+  "exact_signatures": 3,
+  "new_public_declarations": 3,
+  "new_axiom_queries": 6,
+  "anonymous_regressions": 2,
+  "only_standard_three": true,
+  "cumulative": {
+    "lean_sources": 74,
+    "distinct_public": 201,
+    "axiom_queries": 243,
+    "reused_queries": 42
+  },
+  "local_project_import_closure_files": 83,
+  "synchronized_8baf_files": 76,
+  "synchronized_c07_files": 48,
+  "overlap_between_sync_file_sets": 8,
+  "later_sync_supersedes_foreign_only": [
+    "CriticalEmbedding/NewBatch01/BUILD.md",
+    "CriticalEmbedding/NewBatch01/CLAIM.md",
+    "CriticalEmbedding/NewBatch01/REUSE.md",
+    "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py"
+  ],
+  "sync_dependency_intersections": {
+    "main-sync-8baf.json": [],
+    "main-sync-c07.json": []
+  },
+  "smoothing_scope_included": "plan and preimplementation path record only",
+  "passed": true
+}

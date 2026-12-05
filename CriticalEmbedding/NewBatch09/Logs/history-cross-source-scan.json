@@ -1,0 +1,141 @@
+{
+  "scope": "HC1\u20134",
+  "base_main": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "success": {
+    "receipt_sha256": "74d3c796e9e7d84914fa362bfc9eea68a97dc61e3136d1451b0b189ab196d28f",
+    "runner_sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe",
+    "snapshot_manifest_sha256": "553f19b91b9e8534d47072bcdec1b587160332e9e4ca3117a43971cb55adbb17",
+    "processes": {
+      "lake": {
+        "sha256": "d934c0d80f06f4b58b5b85edc576502c5f9eaf1e29f97c3c14c7a7cf9f9df332",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 63.5
+      },
+      "strict-SupportedHistoryCross": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 21.73
+      },
+      "strict-OriginalMetricChangeBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 27.09
+      },
+      "strict-FrameMetricChangeBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 22.37
+      },
+      "strict-HistoryCrossChecks": {
+        "sha256": "b274dc4b42f9a04d28be35d687bd12e1fb56d2b1300d335fc0c9ea10c5fa4de9",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 20.39
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 2,
+  "sources": {
+    "SupportedHistoryCross": {
+      "sha256": "143986dbadf8b2af3827639a97a47569baa4a597487c048c0131346d111acc03",
+      "public": [
+        "CriticalEmbedding.NewBatch09.normalMixedTensor_jetBudget_of_support"
+      ],
+      "forbidden": []
+    },
+    "OriginalMetricChangeBudget": {
+      "sha256": "c432aaf163b4f1e572275992f2c9099d1e3a796e0c82d73dbddd635185f364e5",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImage_originalResidual_change_jetBudget"
+      ],
+      "forbidden": []
+    },
+    "FrameMetricChangeBudget": {
+      "sha256": "e467fcd0289c9cd0001a40ef47c5c13b46cd0b8a8a35ee0a496c15ede0d183de",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImage_frame_originalResidual_change_jetBudget"
+      ],
+      "forbidden": []
+    },
+    "HistoryCrossChecks": {
+      "sha256": "1e83ae306de6987e8e410c684ff7f25e404cb0e4f8636e82e2ac7e2133c8e89c",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.normalMixedTensor_jetBudget_of_support",
+    "CriticalEmbedding.NewBatch09.inImage_originalResidual_change_jetBudget",
+    "CriticalEmbedding.NewBatch09.inImage_frame_originalResidual_change_jetBudget"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 37,
+      "name": "CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 38,
+      "name": "tsupport_fderiv_subset",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 39,
+      "name": "support_iteratedFDeriv_subset",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 40,
+      "name": "CriticalEmbedding.NewBatch09.normalMixedTensor_jetBudget_of_support",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 41,
+      "name": "CriticalEmbedding.NewBatch09.inImage_originalResidual_change_jetBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 42,
+      "name": "CriticalEmbedding.NewBatch09.inImage_frame_originalResidual_change_jetBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 3,
+  "query_count": 6,
+  "reused": [
+    "CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear",
+    "support_iteratedFDeriv_subset",
+    "tsupport_fderiv_subset"
+  ],
+  "lake_jobs": 3928,
+  "every_query_reports_all_three": true
+}

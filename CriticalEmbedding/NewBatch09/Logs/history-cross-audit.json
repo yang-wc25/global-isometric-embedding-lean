@@ -1,0 +1,75 @@
+{
+  "scope": "HC1\u20134",
+  "base_main": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "success": {
+    "receipt_sha256": "74d3c796e9e7d84914fa362bfc9eea68a97dc61e3136d1451b0b189ab196d28f",
+    "runner_sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe",
+    "snapshot_manifest_sha256": "553f19b91b9e8534d47072bcdec1b587160332e9e4ca3117a43971cb55adbb17",
+    "processes": {
+      "lake": {
+        "sha256": "d934c0d80f06f4b58b5b85edc576502c5f9eaf1e29f97c3c14c7a7cf9f9df332",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 63.5
+      },
+      "strict-SupportedHistoryCross": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 21.73
+      },
+      "strict-OriginalMetricChangeBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 27.09
+      },
+      "strict-FrameMetricChangeBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 22.37
+      },
+      "strict-HistoryCrossChecks": {
+        "sha256": "b274dc4b42f9a04d28be35d687bd12e1fb56d2b1300d335fc0c9ea10c5fa4de9",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 20.39
+      }
+    }
+  },
+  "passed": true,
+  "failed_attempt": {
+    "receipt_sha256": "ebc6acd571f2a6aa6e82df9afb196c3102ff817eb5072df2392d8b7b0ab393e2",
+    "runner_sha256": "4cdfa437301d1fd98315e574c8fe48c897ee79f1baec3eaa57bd443cde9fffbe",
+    "snapshot_manifest_sha256": "8df9d3c978ab735fea9933e071ddc4b4e0b76c431df70e8284b831c459be652c",
+    "processes": {
+      "lake": {
+        "sha256": "87cd540ab3dda4499f35eb54cc8d2ed46cfdf965a03cc512076789457781e66f",
+        "exit_code": 1,
+        "source_unchanged": true,
+        "seconds": 18.9
+      }
+    }
+  },
+  "changed_on_retry": [
+    "OriginalMetricChangeBudget"
+  ],
+  "source_sha256": {
+    "SupportedHistoryCross": "143986dbadf8b2af3827639a97a47569baa4a597487c048c0131346d111acc03",
+    "OriginalMetricChangeBudget": "c432aaf163b4f1e572275992f2c9099d1e3a796e0c82d73dbddd635185f364e5",
+    "FrameMetricChangeBudget": "e467fcd0289c9cd0001a40ef47c5c13b46cd0b8a8a35ee0a496c15ede0d183de",
+    "HistoryCrossChecks": "1e83ae306de6987e8e410c684ff7f25e404cb0e4f8636e82e2ac7e2133c8e89c"
+  },
+  "public_producers": 3,
+  "public_regressions": 0,
+  "anonymous_regressions": 2,
+  "lake_jobs": 3928,
+  "query_count": 6,
+  "every_query_reports_all_three": true,
+  "reused": [
+    "CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear",
+    "support_iteratedFDeriv_subset",
+    "tsupport_fderiv_subset"
+  ]
+}
