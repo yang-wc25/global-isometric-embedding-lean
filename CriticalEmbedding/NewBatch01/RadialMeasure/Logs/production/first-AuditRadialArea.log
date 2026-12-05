@@ -1,0 +1,36 @@
+@mixedStress_gram_radial_hausdorff_bounds : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4} {Z : Type u_5}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup S]
+  [inst_4 : InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [inst_6 : NormedAddCommGroup W]
+  [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P] [inst_9 : NormedSpace ℝ P]
+  [inst_10 : NormedAddCommGroup Z] [inst_11 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [inst_13 : MeasurableSpace Z]
+  [BorelSpace Z] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W)
+  (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (G : QuadraticForm ℝ (StrongDual ℝ V)),
+  QuadraticMap.PosDef G →
+    ∀ (σ : Z → P) (Ψ : P → Z) {I : Set ℝ} {K : Set Z},
+      IsCompact I →
+        I ⊆ Set.Ioi 0 →
+          IsCompact K →
+            (∀ z ∈ K, ContDiffAt ℝ (↑⊤) σ z) →
+              (∀ z ∈ K, ContDiffAt ℝ (↑⊤) Ψ (σ z)) →
+                (∀ z ∈ K, Ψ ∘ σ =ᶠ[nhds z] id) →
+                  have ξ := fun z => e (1, σ z);
+                  have ν := fun z => (√(G (ξ z)))⁻¹ • ξ z;
+                  have χ := fun w => w.1 • ν w.2;
+                  have π := fun ζ => (e.symm ζ).1⁻¹ • (e.symm ζ).2;
+                  have Λ := fun ζ => (√(G ζ), Ψ (π ζ));
+                  have T := I ×ˢ K;
+                  Module.finrank ℝ (ℝ × Z) = 1 + Module.finrank ℝ Z ∧
+                    Set.LeftInvOn Λ χ T ∧
+                      Set.InjOn χ T ∧
+                        (∀ w ∈ T,
+                            fderiv ℝ Λ (χ w) ∘SL fderiv ℝ χ w = ContinuousLinearMap.id ℝ (ℝ × Z) ∧
+                              Function.Injective ⇑(fderiv ℝ χ w)) ∧
+                          ∀ (μ : MeasureTheory.Measure (ℝ × Z)),
+                            μ.IsAddHaarMeasure →
+                              have Pχ := MeasureTheory.Measure.map χ (μ.restrict T);
+                              have M :=
+                                (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ (ℝ × Z))).restrict (χ '' T);
+                              ∃ a b, ⋯
+'CriticalEmbedding.NewBatch01.mixedStress_gram_radial_hausdorff_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

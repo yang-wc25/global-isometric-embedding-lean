@@ -43,7 +43,9 @@ def main() -> int:
                                  'CriticalEmbedding.NewBatch01.GramCoefficients',
                                  'CriticalEmbedding.NewBatch01.RadialMeasure',
                                  'CriticalEmbedding.NewBatch01.NativeGram',
-                                 'CriticalEmbedding.NewBatch01.ReferenceImmersion'])
+                                 'CriticalEmbedding.NewBatch01.ReferenceImmersion',
+                                 'CriticalEmbedding.NewBatch01.NativeSublevel',
+                                 'CriticalEmbedding.NewBatch01.RadialSublevel'])
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
     packet = root / 'CriticalEmbedding/NewBatch01'
@@ -92,7 +94,9 @@ def main() -> int:
                   'GramCoefficients': 'gram-coefficients',
                   'RadialMeasure': 'radial-measure',
                   'NativeGram': 'native-gram',
-                  'ReferenceImmersion': 'reference-immersion'}[args.namespace.rsplit('.', 1)[1]]
+                  'ReferenceImmersion': 'reference-immersion',
+                  'NativeSublevel': 'native-sublevel',
+                  'RadialSublevel': 'radial-sublevel'}[args.namespace.rsplit('.', 1)[1]]
     jobs = [
         (gate_label,
          [args.lake, 'build', args.namespace + '.All', args.namespace + '.Checks']),

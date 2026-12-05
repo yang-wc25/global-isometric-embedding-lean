@@ -1,0 +1,33 @@
+{
+  "scope": "RadialMeasure",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialMeasure/Gram.lean",
+      "bytes": 3653,
+      "sha256": "03e01b1bd6ce06d23ddc427b56cb1f19f75f0e72a782ae0f44184cd6b836fb15",
+      "git_blob": "d737c8b67b6abd3c2cfb25661a57ae1068894ac9",
+      "declarations": [
+        "mixedStress_gram_radial_hausdorff_bounds"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialMeasure/All.lean",
+      "bytes": 55,
+      "sha256": "d79a896c082461eeeb788c97f6f22593e8c97a67e555fef9fa7fb9677713c51d",
+      "git_blob": "d8e7b16e3d2661e0ce2a439d79ac993fabf10cbc",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialMeasure/Checks.lean",
+      "bytes": 233,
+      "sha256": "ca7e765f1fcf2642b4e386fdc95f011d97c1c7df7f3eb8a8841f0efdb5ca1b56",
+      "git_blob": "131f979f6a6e769e463899745eb8d9974ddc2e79",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

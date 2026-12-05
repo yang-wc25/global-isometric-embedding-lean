@@ -1,0 +1,23 @@
+[
+  {
+    "module": "CriticalEmbedding.NewBatch01.RadialImmersion.Gram",
+    "source_sha256": "d69dee8710491385e580f6397d562b91fbc81f39d4c6a7db123abb45cd608b27",
+    "source_git_blob": "8440c51ffb32cdc15263947c8d48db5dac0f2902",
+    "object_sha256": "16bf6db3694ab7de43b87f01977ae579adf21b25b839ccdb9189835331ab0394",
+    "object_origin_receipt": "CriticalEmbedding/NewBatch01/RadialImmersion/Logs/strict-01/receipt.json",
+    "object_origin_receipt_sha256": "ea6686e3adaf75b6740a7174736de6c6758819e46342866a415ecec116c4917d",
+    "origin_inputs": 69
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch07.Sublevel.CompactImmersedMeasure",
+    "source_sha256": "f2e8baf81ab64a123035737fa33282bfd0e80c53d80b1f44cfda8e85ceb2246b",
+    "source_git_blob": "d2a55db7936025b7317927083ef8e8e6d5d26377",
+    "object_sha256": "69675bb0e3a37536ab27270740b94b751a42e42d7e497cc49879c1daea29225c"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap",
+    "source_sha256": "02e461007dbb966f495a3c767cfd02514298fdb59e1bc85233d33704fd2b0a43",
+    "source_git_blob": "1dc31e47bae93f65f831077b4f32b81869d8bd08",
+    "object_sha256": "a5e383478e176ec1b4aacff7477b7181f467ce16dd09708c3333d45cf96766ca"
+  }
+]

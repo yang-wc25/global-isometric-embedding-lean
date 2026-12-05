@@ -165,7 +165,7 @@ def main() -> None:
     if args.scope == 'RadialMeasure':
         selected = {packet / name for name in [
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
-            'Verification/prepare_continuation.py', 'Logs/publication-799d5b71.json',
+            'Verification/prepare_continuation.py', 'Logs/publication-8baf34cc.json',
         ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py', '.txt'}:

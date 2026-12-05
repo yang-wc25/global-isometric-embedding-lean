@@ -1,0 +1,8 @@
+import CriticalEmbedding.NewBatch01.RadialMeasure.All
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @mixedStress_gram_radial_hausdorff_bounds
+#print axioms mixedStress_gram_radial_hausdorff_bounds
+
+end CriticalEmbedding.NewBatch01
