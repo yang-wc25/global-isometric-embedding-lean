@@ -1,0 +1,115 @@
+{
+  "created_at": "2026-12-05T20:18:47.996281+00:00",
+  "scope": "Nine completed own readback snapshots only; all original files retained losslessly in archives after exact per-file hash verification. Shared package symlink targets are recorded, not copied. Active tenth snapshot, current repo, shared packages and other owners untouched.",
+  "disk_before": {
+    "total": 20957446144,
+    "used": 19792269312,
+    "free": 74657792
+  },
+  "disk_after": {
+    "total": 20957446144,
+    "used": 19704717312,
+    "free": 162209792
+  },
+  "snapshots": [
+    {
+      "snapshot": "/workspace/scratch/331958c84fb6/intake/readback-d75ef15b3be1",
+      "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-d75ef15b3be1.zip",
+      "files": 768,
+      "original_bytes": 6766938,
+      "archive_bytes": 2203717,
+      "archive_sha256": "f223b4cc354fe5a488277ec7c0444af7f49e1bc3b98cf41cdfa467e8dccbcf5a",
+      "all_file_sha256_roundtrip_equal": true,
+      "source_and_logs_preserved": true,
+      "successful_result_sha256": "086dfadc531d905392abc32aa8fcd69c7c994ba1ef3d1595a5dade6b84c8049b"
+    },
+    {
+      "snapshot": "/workspace/scratch/331958c84fb6/intake/readback-af9b4fe67dd7",
+      "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-af9b4fe67dd7.zip",
+      "files": 1017,
+      "original_bytes": 9192427,
+      "archive_bytes": 3254775,
+      "archive_sha256": "efea9d68632b4b20603bb0f121290b7e2aec78310f8aa5ea0fcfeefe4344978f",
+      "all_file_sha256_roundtrip_equal": true,
+      "source_and_logs_preserved": true,
+      "successful_result_sha256": "85d2a7c3db09a42083cef498d3717261ba9331397e34d1d1a4f3ce730e1822b4"
+    },
+    {
+      "snapshot": "/workspace/scratch/331958c84fb6/intake/readback-6956dcbb70a8",
+      "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-6956dcbb70a8.zip",
+      "files": 1128,
+      "original_bytes": 9836047,
+      "archive_bytes": 3505671,
+      "archive_sha256": "9a28e5be3107149d8d3027d418c02bc40105603e7ab5f8c26a37f49db6f907e5",
+      "all_file_sha256_roundtrip_equal": true,
+      "source_and_logs_preserved": true,
+      "successful_result_sha256": "102f806bc5015280e8111034250eed07c79f9a40d1f2c89ef37ccca1671310bd"
+    },
+    {
+      "snapshot": "/workspace/scratch/331958c84fb6/intake/readback-390285f369f4",
+      "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-390285f369f4.zip",
+      "files": 1250,
+      "original_bytes": 10479728,
+      "archive_bytes": 3758826,
+      "archive_sha256": "0d53c138c2730fb669a570712b5b04dec324fd338bca6ba3488e6ee85c9d1ecf",
+      "all_file_sha256_roundtrip_equal": true,
+      "source_and_logs_preserved": true,
+      "successful_result_sha256": "915827579596a88f803895ec4fd9a6104234d31f837b75d2dd8fbbb3e668ac7a"
+    },
+    {
+      "snapshot": "/workspace/scratch/331958c84fb6/intake/readback-44cbd33f690d",
+      "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-44cbd33f690d.zip",
+      "files": 1352,
+      "original_bytes": 11101517,
+      "archive_bytes": 3972169,
+      "archive_sha256": "728a8fe0c013551bca33b2896abb43adbf37df778bf54891cfddda96302ec7e4",
+      "all_file_sha256_roundtrip_equal": true,
+      "source_and_logs_preserved": true,
+      "successful_result_sha256": "a4b23e6a3cd4b4983e0a23d395f12a54eb527710f74abffc1069a231e7684f7b"
+    },
+    {
+      "snapshot": "/workspace/scratch/331958c84fb6/intake/readback-34763f93c434",
+      "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-34763f93c434.zip",
+      "files": 1404,
+      "original_bytes": 11456080,
+      "archive_bytes": 4091029,
+      "archive_sha256": "cd2446ee22025665d6aba29347a5d87062b8480b946d6f2ed22b0ac71d98654c",
+      "all_file_sha256_roundtrip_equal": true,
+      "source_and_logs_preserved": true,
+      "successful_result_sha256": "7099368bd04f42cae65871b286c6be296efff7b7033e43ab9d06530c3560f713"
+    },
+    {
+      "snapshot": "/workspace/scratch/331958c84fb6/intake/readback-b74fc0943d15",
+      "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-b74fc0943d15.zip",
+      "files": 1456,
+      "original_bytes": 11750337,
+      "archive_bytes": 4197908,
+      "archive_sha256": "69d6a847632d45d7860bc3ced7389b7933bcd3c664336fe73408b0680db8565f",
+      "all_file_sha256_roundtrip_equal": true,
+      "source_and_logs_preserved": true,
+      "successful_result_sha256": "cd4077f29ef18f262ace7b7ee1c2125e0e8ff27205948e2d6136bc94afeea0e6"
+    },
+    {
+      "snapshot": "/workspace/scratch/331958c84fb6/intake/readback-90cdafb3ad62",
+      "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-90cdafb3ad62.zip",
+      "files": 1522,
+      "original_bytes": 12088445,
+      "archive_bytes": 4334692,
+      "archive_sha256": "e257abc8a848e105a18dc2f50ab36079a80b821df8bd5ef40c217ca1c7a772f2",
+      "all_file_sha256_roundtrip_equal": true,
+      "source_and_logs_preserved": true,
+      "successful_result_sha256": "71fc419e385d98857611acee606b58414486dcb41f050deb4c40d467a3eb3a81"
+    },
+    {
+      "snapshot": "/workspace/scratch/331958c84fb6/intake/readback-3f9eb1faca0a",
+      "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-3f9eb1faca0a.zip",
+      "files": 1613,
+      "original_bytes": 12545893,
+      "archive_bytes": 4509050,
+      "archive_sha256": "43f46a5a650c17d8e7650d25a86ffb00ab5b173d53978b6d70eac80bd643f839",
+      "all_file_sha256_roundtrip_equal": true,
+      "source_and_logs_preserved": true,
+      "successful_result_sha256": "913aedcba251c6e638d6729fb976f1943e53d00adaa1c3fb2ed7bddf638fe6d9"
+    }
+  ]
+}

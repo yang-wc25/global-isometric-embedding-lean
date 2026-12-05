@@ -62,3 +62,19 @@ Run verify_physical_spectral_bounds.py with --toolchain-bin when needed.
 Its publication CAS, full content readback and independent downloaded build
 will be recorded when performed. H17 and all certificate, smooth-time and
 arithmetic consumers retain separate exact-name verification scopes.
+
+## Actual publication and downloaded rebuild
+
+Commit `f0f965ac118b79ad2f1ed8d42d93ccee5dee058b` was CAS-published
+with exact parent `65098f81cc11a8cfa7ca03aca12137fb846bb605` and force=false.
+All28 changed paths passed complete content and Git blob readback; the
+compare result contains exactly those28 paths. In the initially empty-build
+downloaded snapshot, the downloaded verifier passed versions, explicit Lake,
+default Lake and strict axioms in0.065/25.705/7.091/2.027 seconds. Both
+sources stayed unchanged; exactly one signature and one axiom query matched
+the expected theorem, using only the standard three axioms.
+
+The complete result and raw output are preserved in
+logs/20261205T200741.424872Z-postpublication-f0f965a/ and
+tenth-publication-readback.json. Result SHA-256:
+`ba0b963dbdf318fc0940da082b886f0578b4a96f23e75af99279fab3e092f06f`.

@@ -1,0 +1,37 @@
+START_UTC: 2026-12-05T20:20:25.377134+00:00
+CWD: /workspace/scratch/331958c84fb6/intake/readback-f0f965ac118b/repo
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch06/PhysicalSpectralBoundsChecks.lean"]
+LEAN_NUM_THREADS=1
+
+CriticalEmbedding.NewBatch06.exists_uniform_physical_signed_spectral_bounds.{u_1, u_2} {P : Type u_1} {ι : Type u_2}
+  [PseudoMetricSpace P] [Fintype ι] [DecidableEq ι] (U V : P × ℝ → Matrix ι (Fin 2) ℂ) (H : P × ℝ → Matrix ι ι ℂ)
+  (p₀ : P) {K : Set ℝ} (hK : IsCompact K)
+  (hgood :
+    ∀ᶠ (p : P) in nhds p₀,
+      ∀ s ∈ K,
+        ContinuousAt U (p, s) ∧
+          ContinuousAt V (p, s) ∧
+            (H (p, s)).transpose = H (p, s) ∧
+              H (p, s) * U (p, s) = V (p, s) ∧
+                (phaseImaginaryWeight (H (p, s))).PosSemidef ∧ (phaseRowGram (U (p, s)) (V (p, s))).PosDef) :
+  ∃ c C ρ,
+    0 < c ∧
+      c < C ∧
+        0 < ρ ∧
+          ∀ (p : P),
+            dist p p₀ ≤ ρ →
+              ∀ s ∈ K,
+                have Z := sqrtWeightedColumns (phaseImaginaryWeight (H (p, s))) (U (p, s));
+                have pos := spectralPlus (gramCross Z) (gramDet Z);
+                have neg := spectralMinus (gramCross Z) (gramDet Z);
+                c < pos ∧
+                  pos < C ∧
+                    c < |neg| ∧
+                      |neg| < C ∧
+                        neg < 0 ∧ ↑pos ∈ spectrum ℂ (twoColumnOperator Z) ∧ ↑neg ∈ spectrum ℂ (twoColumnOperator Z)
+'CriticalEmbedding.NewBatch06.exists_uniform_physical_signed_spectral_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.027

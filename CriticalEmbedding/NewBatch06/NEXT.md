@@ -664,3 +664,10 @@ QuadraticDiophantine.lean file. The original proof direct agent consumes
 Mathlib Liouville and the original shiftedCurlFloor theorem directly.
 The same epsilon depends only on fixed q and precedes all parameters and
 occupations; actual physical nonresonance is claimed only at hitting times.
+
+## H24: the actual physical shifted divisors at one smooth time
+
+PHYSICAL_DIVISOR_PLAN.md fixes the full signature for the sole
+PhysicalRootDivisors.lean theorem, owned by root. H21 once and H23 once
+retain all physical witnesses and add a uniform positive divisor reserve
+only at the same smooth hitting time. No new input is added to H21.

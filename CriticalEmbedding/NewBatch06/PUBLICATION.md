@@ -265,3 +265,33 @@ Full evidence is in ninth-publication-readback.json and
 logs/20261205T195452.103737Z-postpublication-3f9eb1f/. This verifies H14/H15
 only. Later physical bounds, root reserves, complete frame certificates,
 smooth times and arithmetic conditions keep separate exact-name scopes.
+
+## Tenth group: published, fully read back and rebuilt
+
+Commit `f0f965ac118b79ad2f1ed8d42d93ccee5dee058b` has parent and
+expected_sha `65098f81cc11a8cfa7ca03aca12137fb846bb605` and tree
+`753c4597bf4f256aca26f0a451ad052c4945f171`. Its force=false update
+succeeded without a failed CAS attempt. All28 changed files were fetched
+in full with exact UTF-8 and Git blob equality; the one-commit comparison
+contains exactly the28 owned paths. Payload SHA-256 is
+`596bf90cb66abdb0c803a5bba26f22d52ddd8d346177fcb966e0fd67d71c5242`.
+
+The actual downloaded snapshot contains1364 verified external baseline
+files and296 cumulative owned files, starting without build outputs.
+The downloaded verifier completed all four actual commands:
+
+| Command | Exit | Elapsed |
+|---|---:|---:|
+| versions | 0 | 0.065 s |
+| lake-explicit | 0 | 25.705 s |
+| lake-default | 0 | 7.091 s |
+| strict-axioms | 0 | 2.027 s |
+
+Both source hashes stayed fixed. Exactly one complete signature and one
+transitive axiom query matched, with only propext, Classical.choice and
+Quot.sound. The complete raw evidence is in tenth-publication-readback.json
+and logs/20261205T200741.424872Z-postpublication-f0f965a/. Its result
+SHA-256 is `ba0b963dbdf318fc0940da082b886f0578b4a96f23e75af99279fab3e092f06f`.
+This verifies H16 only. The root default build still defines the unrestricted
+main theorem proposition; it does not prove Theorem1. Later consumers retain
+separate exact-name verification scopes.

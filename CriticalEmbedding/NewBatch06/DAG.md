@@ -125,3 +125,5 @@ in NEXT.md and is blocked on their actual publication.
 
 | H22 | Produce a positive original Q01 Diophantine reserve for every fixed rational translate of sqrt2 | Existing irrational/quadratic facts, Mathlib Liouville and polynomial degree | QuadraticDiophantine.lean |
 | H23 | Uniform original shifted denominator floor from the same fixed ratio and negative magnitude reserve | H22 once, original shiftedCurlFloor_of_diophantine | QuadraticDiophantine.lean |
+
+| H24 | Actual same-operator shifted denominator reserve at the same smooth hitting time on one parameter ball | H21 once, H23 once, actual spectralRatio definition | PhysicalRootDivisors.lean |

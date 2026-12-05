@@ -228,3 +228,11 @@ time set and one closed parameter ball. Its one-name/two-source complete
 gate and preserved initial failure are documented in
 PHYSICAL_SPECTRAL_BOUNDS_VERIFICATION.md. The exact existing compact
 reserve is reused once; no regularity of H or its square root is added.
+
+## Same-root window with uniform actual spectral prices
+
+PhysicalRootReserve retains H15's complete explicit input block, calls
+H15 and H16 once each, and places their unchanged witnesses and conclusions
+on one positive closed parameter ball. Its one-name/two-source complete
+gate and independent audit are in PHYSICAL_ROOT_RESERVE_VERIFICATION.md.
+Smooth time selection and arithmetic/nonresonance remain later consumers.
