@@ -26,7 +26,8 @@ def main() -> None:
     parser.add_argument('--output-dir', required=True)
     parser.add_argument('--scope', choices=['Continuation', 'ActualHosts', 'HostRefinements',
                                            'PencilGeometry', 'UnitImmersion', 'UnitMeasure',
-                                           'GramFamily', 'FamilySublevel', 'ReferenceFamily'],
+                                           'GramFamily', 'FamilySublevel', 'ReferenceFamily',
+                                           'ReferenceSublevel'],
                         default='Continuation')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
@@ -37,12 +38,14 @@ def main() -> None:
                                      'HostRefinements': (4, 8), 'PencilGeometry': (4, 7),
                                      'UnitImmersion': (2, 2), 'UnitMeasure': (1, 2),
                                      'GramFamily': (2, 2), 'FamilySublevel': (1, 1),
-                                     'ReferenceFamily': (2, 2)}[args.scope]
+                                     'ReferenceFamily': (2, 2),
+                                     'ReferenceSublevel': (1, 1)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
                   'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure',
                   'GramFamily': 'gram-family', 'FamilySublevel': 'family-sublevel',
-                  'ReferenceFamily': 'reference-family'}[args.scope]
+                  'ReferenceFamily': 'reference-family',
+                  'ReferenceSublevel': 'reference-sublevel'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -132,6 +135,11 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-34a18f18.json',
         ]}
+    if args.scope == 'ReferenceSublevel':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-a7892562.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py'}:
             selected.add(path)
@@ -159,10 +167,12 @@ def main() -> None:
             assert '/FamilySublevel/' not in relative
         if args.scope != 'ReferenceFamily':
             assert '/ReferenceFamily/' not in relative
-        assert '/ReferenceSublevel/' not in relative
+        if args.scope != 'ReferenceSublevel':
+            assert '/ReferenceSublevel/' not in relative
         assert '/RadialImmersion/' not in relative
         assert '/GramCoefficients/' not in relative
         assert '/RadialMeasure/' not in relative
+        assert '/NativeGram/' not in relative
         if args.scope != 'PencilGeometry':
             assert '/RadialHosts/' not in relative
             assert '/ImmersedPencils/' not in relative
@@ -197,10 +207,11 @@ def main() -> None:
               'gram_family_excluded': args.scope != 'GramFamily',
               'family_sublevel_excluded': args.scope != 'FamilySublevel',
               'reference_family_excluded': args.scope != 'ReferenceFamily',
-              'reference_sublevel_excluded': True,
+              'reference_sublevel_excluded': args.scope != 'ReferenceSublevel',
               'radial_immersion_excluded': True,
               'gram_coefficients_excluded': True,
               'radial_measure_excluded': True,
+              'native_gram_excluded': True,
               'main_theorem_proved': False}
     (result / 'preparation-review.json').write_text(json.dumps(review, indent=2) + '\n')
     print(json.dumps(review))

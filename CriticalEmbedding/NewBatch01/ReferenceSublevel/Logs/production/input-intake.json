@@ -1,0 +1,38 @@
+[
+  {
+    "module": "CriticalEmbedding.NewBatch01.ReferenceFamily.Quadratic",
+    "source_sha256": "81ad394f455fba48c7b91bfabe93a4097b463df067b9cdeee733f16a201cb60e",
+    "git_blob": "12ffd16e9b7a9bc6f69acbabbe162d3a4dfddae6",
+    "object_sha256": "f68c632f55b13bf00a814259aeb31856641fe0d618fb5f07f6bd48a0ee8bea72"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch01.ReferenceFamily.Chart",
+    "source_sha256": "4377ef33541b57df041638358b2358fccdb0bfc57fc34ff88aae18fb65b689bb",
+    "git_blob": "f36af03d618353024a417cd01c036cd3281b4bc6",
+    "object_sha256": "b17d7ae8a04323aa2d09302b1de55b16f7e9852c3930f853873ef13aef7b72ad"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch01.FamilySublevel.Gram",
+    "source_sha256": "586e45159b5f2c599349e82290c0864d2d52652d25f47edc755f1b9059dd1de0",
+    "git_blob": "439ab18e1dde5e2729420f3082bea3aaf342bfd1",
+    "object_sha256": "6170a24e0892a474e02d06f4255ebc6f01d11d80ca6c6ff0dfa6807592d26f21"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch01.RadialHosts.GramNormalization",
+    "source_sha256": "aaf4e745bc2e0bac328b0e094aac1f3f0d77d39f9901fbf02f425d4d2dc39348",
+    "git_blob": "829e6633cca5f095cdaca33136151c27775e500c",
+    "object_sha256": "4435e1bb3df42eaf0b65212fd63e975641967d92932cbbf6be04ff09db407a43"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch01.GramFamily.Persistence",
+    "source_sha256": "081e81f7db66fb0d4ed080b3bc08b119d9f602db6c18c329d2a22ace780e064e",
+    "git_blob": "d8feff3f2bd970e441564f9ec8302416f7ae65e0",
+    "object_sha256": "0b807f326e5c5ff1008c03005a64899232db696d31b48eefac7b47eb597ae365"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch01.GramFamily.Smooth",
+    "source_sha256": "13964b0e97272e418220a8e992198f4b82a4a8ec656adc2db0da530bedc898f7",
+    "git_blob": "a835a5d1c517acbb8f59af81a2e32cbde6ae1701",
+    "object_sha256": "c259ec879e5ca3412f336c2ee1ea0e793f213f9fd21ed4bc2fd184c0ff7faeeb"
+  }
+]

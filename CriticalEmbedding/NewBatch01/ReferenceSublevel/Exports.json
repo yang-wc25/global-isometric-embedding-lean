@@ -1,0 +1,35 @@
+{
+  "scope": "ReferenceSublevel",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/Gram.lean",
+      "bytes": 6111,
+      "sha256": "54da038c05190e497fe982be6493e5c1bbc6927380845f5429a4491164141ab9",
+      "git_blob": "38237481664c4bb00410c4d99d8b58e3d2070327",
+      "declarations": [
+        "exists_reference_family_gram_unit_sublevel_guard"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/All.lean",
+      "bytes": 59,
+      "sha256": "d2fe955ce06c5ad803a2c20688b8890c82aaf65f1b92ece1598a0ccf6071baf0",
+      "git_blob": "6c8a94abca3ccc921d67a3bac0e91a5344bb73ed",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/Checks.lean",
+      "bytes": 253,
+      "sha256": "6ee312f47c911448070522ff135cc2740c78fc313abfce76ce5018680e1512ca",
+      "git_blob": "954fb61b43bacc448c22c098390fa2d9d7b75248",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "gram_coefficients_excluded": true,
+  "radial_measure_excluded": true,
+  "main_theorem_proved": false
+}

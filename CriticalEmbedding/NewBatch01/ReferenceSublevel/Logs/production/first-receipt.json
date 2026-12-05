@@ -1,0 +1,38 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ReferenceSublevel/Gram.lean",
+    "sha256": "54da038c05190e497fe982be6493e5c1bbc6927380845f5429a4491164141ab9",
+    "git_blob": "38237481664c4bb00410c4d99d8b58e3d2070327",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/ref-gram-oleans/CriticalEmbedding/NewBatch01/ReferenceSublevel/Gram.olean",
+      "CriticalEmbedding/NewBatch01/ReferenceSublevel/Gram.lean"
+    ],
+    "start_utc": "2026-12-05T20:30:20.705338+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "first-Gram.log",
+    "source_unchanged": true,
+    "reference_quadratic_object_sha256": "f68c632f55b13bf00a814259aeb31856641fe0d618fb5f07f6bd48a0ee8bea72"
+  },
+  {
+    "source": "/workspace/scratch/bba1b095a077/reuse_notes/AuditRefGram.lean",
+    "sha256": "d774df9ca052ac42b1e274517b95c6cc427024b522096e413789fa89e6ac2c15",
+    "git_blob": "54fdfd50040fdf6049ade3d64ce03cecc0c9a9ef",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditRefGram.lean"
+    ],
+    "start_utc": "2026-12-05T20:30:23.862982+00:00",
+    "exit": 0,
+    "log_sha256": "2cbe721cd7d6ff6acd7a40a7caf6e7ccc1978ae6dcd3314d860e3bcf5f31df6a",
+    "log": "first-AuditRefGram.log",
+    "source_unchanged": true,
+    "reference_quadratic_object_sha256": "f68c632f55b13bf00a814259aeb31856641fe0d618fb5f07f6bd48a0ee8bea72"
+  }
+]

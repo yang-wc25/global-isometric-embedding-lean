@@ -144,3 +144,29 @@ The seventh scope UnitMeasure was published as f955d3cdaa5814fb0934e9c317f795b9e
 GramFamily was published as fc1d8b4a771cf46c84bb29d8101ff95bddcf4d67 with all 34 complete texts and blobs verified. The next FamilySublevel scope is exactly one source and one declaration, with author, independent and canonical gates all completed. Its explicit 2940-job/default 2608-job/fresh one-name checks all exited 0 with 74 unchanged inputs. Latest main 50c28530 added 117 B04 blobs: all synchronized exactly, one continued-owner document retrieved from its immutable commit; zero input intersection. AH19 was independently graphed and registered in 7444680986, and AH20 in 7444753629, before either source existed. Their sources and all AH18 sources are excluded from this scope.
 
 FamilySublevel was published as 34a18f1881a9e78410d4623d8298d5486ad86232 with all 34 full texts and blobs verified. The tenth scope ReferenceFamily is exactly two sources and two declarations, with independent fresh verification and all canonical gates completed: 2496 explicit jobs, 2608 default jobs, two exact native queries, all exit 0 with 10 unchanged inputs. The later 32 B10, 28 B06 and 61 B03 CompactParametrix blobs were synchronized exactly with no scope-input change. AH21 was independently graphed and registered in 7444978815 before its source existed; its production and all AH19/AH20 production are excluded from the tenth scope.
+
+ReferenceFamily was published as a78925621a872a7cc10eb515455729c00f09db8e,
+with all 38 immutable texts and Git blobs verified. The subsequent 35 B10
+blobs at 5806c1e8f4349fe4f8ccd2213a8f277131dedc2d were synchronized exactly.
+The complete claim review now covers 393 comments through 7445247776.
+
+AH22 reserves only RadialMeasure/Gram.lean and its local evidence, one
+declaration mixedStress_gram_radial_hausdorff_bounds. The full pre-code
+RadialMeasure/DAG.md has SHA256
+981474d6d20894f0227cfa005ea83cbcf8ab037d8ce1835295366816e41f0b36.
+The original reuse_bridge direct agent will consume AH20 and B07's existing
+compact immersed Hausdorff comparison, without taking its generic producer
+or any physical sampling law. The measure dimension is finrank of R × Z.
+
+AH23 reserves only NativeGram/Tangent.lean and its local evidence, one
+declaration tangentChart_cometric_posDef_and_contDiffOn_coefficients.
+NativeGram/TangentPlan.md has SHA256
+735cafb10e4d184977a36b88f95ef51dbaf62a2918c21722485e5596a32092fe.
+The original proof direct agent will use the prescribed tangent metric's
+existing Riesz/coordinate APIs and AH21. The actual cotangent cometric,
+its positive definiteness and its coefficient regularity are outputs,
+not independent assumptions. Stress-dual and tangent-dual fibers remain
+distinct. Both plans were independently reviewed before any production
+source existed. Both nodes require Issue registration before implementation.
+
+AH22 and AH23 were subsequently registered as Issue comments 7445273457 and 7445273602, respectively, while both production files were absent. Implementation was released to the original direct agents only after registration. ReferenceSublevel is the next frozen one-source/one-declaration publication scope; all AH20–23 sources remain excluded.

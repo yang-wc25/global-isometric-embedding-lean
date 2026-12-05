@@ -1,0 +1,8 @@
+import CriticalEmbedding.NewBatch01.ReferenceSublevel.All
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @exists_reference_family_gram_unit_sublevel_guard
+#print axioms exists_reference_family_gram_unit_sublevel_guard
+
+end CriticalEmbedding.NewBatch01
