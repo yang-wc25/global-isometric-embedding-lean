@@ -1,0 +1,10 @@
+import CriticalEmbedding.NewBatch01.NativeRadialImmersion.All
+
+set_option pp.deepTerms true
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @exists_native_radial_readout_on_reference_guard
+#print axioms exists_native_radial_readout_on_reference_guard
+
+end CriticalEmbedding.NewBatch01

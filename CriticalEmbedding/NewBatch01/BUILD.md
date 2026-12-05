@@ -239,3 +239,21 @@ The metric, selected physical kernel chart and angular family stay fixed;
 the smaller material domain pays actual chart and normalization conditions.
 AH34, AH35 and the newly registered cross-rank conditional theorem remain
 separate scopes. The prescribed-metric embedding target is still open.
+
+MovingGram was published as `42e04f8d3e2610752de2ac5215747828241dbef6`
+with35 complete immutable readbacks and exact compare/full-tree preservation.
+The next one-source, one-name scope is
+[NativeRadialImmersion/BUILD.md](NativeRadialImmersion/BUILD.md).
+Its third author source/query, independent107-source/106-prerequisite
+fresh source/query and all three canonical gates actually exited zero.
+The canonical explicit3180-job build took17.610571097 seconds,
+default2608-job build4.827026984 seconds, and the fresh strict full-type
+query3.089251250 seconds, with81 unchanged inputs. The first parser
+failure and second proof-rewrite failure are preserved with their source
+snapshots and raw output. The complete mathematical header remains that
+registered in the DAG; the documented top-level Bundle opening was narrowed
+to avoid a notation collision. No failure is hidden or counted as success.
+The future HD5 handoff records exactly which compact material set must
+lie in the newly restricted domain and retains AH29's Borel assumptions.
+B07's unpublished production and later physical laws are not part of these
+checks. The prescribed-metric embedding theorem remains open.

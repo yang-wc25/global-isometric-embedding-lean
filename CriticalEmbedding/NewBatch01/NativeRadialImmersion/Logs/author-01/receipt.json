@@ -1,0 +1,28 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.lean",
+      "source_sha256": "9acafa1803fdff4f716478ade6f227db24d585373b501836e75e46cdeeeecba2",
+      "pre_source_sha256": "9acafa1803fdff4f716478ade6f227db24d585373b501836e75e46cdeeeecba2",
+      "log": "Source.log",
+      "sha256": "70a7fb4652fd80d3c58582267e5d1ce7b83b0682b9c47c57e62b902d0b1b19c8",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/native-radial-immersion-olean/CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.olean",
+        "CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T22:40:46.720849+00:00",
+      "finish_utc": "2026-12-05T22:40:55.016015+00:00",
+      "elapsed": 8.29516,
+      "exit": 1
+    }
+  ],
+  "dependency_intake_sha256": "0a83a48f2371cc05e250cd8a777fff9d33a6202da76c963f97f0f3d7f4722974",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/native-radial-immersion-olean"
+}

@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-05T22:39:05.030045+00:00",
+  "main": "071b5eebdc848d8769767dbff458191d3d1efea5",
+  "reviewed_issue_comments": 464,
+  "last_reviewed_issue_comment": 7446935010,
+  "dag_sha256": "fedcc6d8311fb0c3f6f5ac15716808e697c3c55e81c3d6e7916a574315ea0cfa",
+  "production_path": "CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.lean",
+  "production_absent": true,
+  "root_full_head_read": true,
+  "independent_full_head_review": true,
+  "new_public_declarations": 1,
+  "keeps_selected_AH29_family_and_metric": true,
+  "HD5_or_HD6_dependency": false
+}

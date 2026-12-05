@@ -1,0 +1,80 @@
+@exists_native_radial_readout_on_reference_guard : ∀ {D : Type u_1} {E : Type u_2} {Z : Type u_3} {V : Type u_4}
+  {S : Type u_5} {Y : Type u_6} {M : Type u_7} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D]
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_5 : NormedAddCommGroup Z]
+  [inst_6 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Nontrivial Z] [inst_9 : MeasurableSpace Z]
+  [inst_10 : NormedAddCommGroup V] [inst_11 : NormedSpace ℝ V] [FiniteDimensional ℝ V] [inst_13 : NormedAddCommGroup S]
+  [inst_14 : InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [inst_16 : NormedAddCommGroup Y]
+  [inst_17 : InnerProductSpace ℝ Y] [inst_18 : TopologicalSpace M] [inst_19 : ChartedSpace V M]
+  [inst_20 : IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V)
+  (C : S →L[ℝ] Y) (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)
+  (g : Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ V) (↑⊤) V (TangentSpace (modelWithCornersSelf ℝ V)))
+  (x : D → M) {P : Set D},
+  ContMDiffOn (modelWithCornersSelf ℝ D) (modelWithCornersSelf ℝ V) (↑⊤) x P →
+    ∀ (σ₀ : Z → E) (Ψ : E → Z) (p₀ : D) (z₀ : Z) (ψ : D × Z → E) {U V₀ : Set D} {W : Set Z} {X : Set E},
+      IsOpen V₀ →
+        p₀ ∈ V₀ →
+          V₀ ⊆ U ∩ (P ∩ x ⁻¹' (trivializationAt V (TangentSpace (modelWithCornersSelf ℝ V)) (x p₀)).baseSet) →
+            IsOpen W →
+              z₀ ∈ W →
+                IsOpen X →
+                  σ₀ z₀ ∈ X →
+                    ContDiffOn ℝ (↑⊤) ψ (U ×ˢ W) →
+                      (∀ p ∈ U, ∀ z ∈ W, Ψ (ψ (p, z)) = z) →
+                        ψ (p₀, z₀) = σ₀ z₀ →
+                          AnalyticAt ℝ Ψ (σ₀ z₀) →
+                            ∀ (δ : ℝ),
+                              0 < δ →
+                                let Fₜ := TangentSpace (modelWithCornersSelf ℝ V);
+                                have i := x p₀;
+                                have A := fun p =>
+                                  ContinuousLinearMap.inCoordinates V Fₜ (StrongDual ℝ V) (fun y => StrongDual ℝ (Fₜ y))
+                                    i (x p) i (x p) (g.inner (x p));
+                                have G := fun p =>
+                                  LinearMap.BilinMap.toQuadraticMap
+                                    (ContinuousLinearMap.toLinearMap₁₂
+                                      (CriticalEmbedding.Phase1.dualMetricInCoordinates (A p)));
+                                have ξ := fun q => e (1, ψ q);
+                                have ν := fun q => (√((G q.1) (ξ q)))⁻¹ • ξ q;
+                                have χ := fun q => q.2.1 • ν (q.1, q.2.2);
+                                have π := fun ζ => (e.symm ζ).1⁻¹ • (e.symm ζ).2;
+                                have Λ := fun q => (√((G q.1) q.2), Ψ (π q.2));
+                                have K := Metric.closedBall z₀ δ;
+                                ∃ U₁ W₁ X₁ ρ,
+                                  IsOpen U₁ ∧
+                                    p₀ ∈ U₁ ∧
+                                      U₁ ⊆ V₀ ∧
+                                        IsOpen W₁ ∧
+                                          z₀ ∈ W₁ ∧
+                                            W₁ ⊆ W ∧
+                                              IsOpen X₁ ∧
+                                                ψ (p₀, z₀) ∈ X₁ ∧
+                                                  X₁ ⊆ X ∧
+                                                    AnalyticOnNhd ℝ Ψ X₁ ∧
+                                                      Set.MapsTo ψ (U₁ ×ˢ W₁) X₁ ∧
+                                                        0 < ρ ∧
+                                                          ρ < δ ∧
+                                                            have δ₁ := min δ ρ;
+                                                            have K₁ := Metric.closedBall z₀ δ₁;
+                                                            0 < δ₁ ∧
+                                                              δ₁ < δ ∧
+                                                                IsCompact K₁ ∧
+                                                                  K₁ ⊂ K ∧
+                                                                    K₁ ⊂ W₁ ∧
+                                                                      (∀ (p : D) (w : ℝ × Z),
+                                                                          p ∈ U₁ →
+                                                                            0 < w.1 →
+                                                                              w.2 ∈ W₁ →
+                                                                                ContDiffAt ℝ (↑⊤) χ (p, w) ∧
+                                                                                  ContDiffAt ℝ (↑⊤) Λ (p, χ (p, w)) ∧
+                                                                                    (fun q =>
+                                                                                          Λ (q.1, χ q)) =ᶠ[nhds (p, w)]
+                                                                                        Prod.snd ∧
+                                                                                      Λ (p, χ (p, w)) = w) ∧
+                                                                        ∀ (μ : MeasureTheory.Measure Z) (p : D)
+                                                                          (Q : QuadraticForm ℝ (StrongDual ℝ V))
+                                                                          (t : ℝ),
+                                                                          μ {z | z ∈ K₁ ∧ |Q (ν (p, z))| ≤ t} ≤
+                                                                            μ {z | z ∈ K ∧ |Q (ν (p, z))| ≤ t}
+'CriticalEmbedding.NewBatch01.exists_native_radial_readout_on_reference_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

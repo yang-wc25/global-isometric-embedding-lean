@@ -1,0 +1,56 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.lean",
+      "source_sha256": "cca27a511ee8ed5162ee5c126b5de2277ed1e1c4146680ee52643a34ed640581",
+      "pre_source_sha256": "cca27a511ee8ed5162ee5c126b5de2277ed1e1c4146680ee52643a34ed640581",
+      "log": "Source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/native-radial-immersion-olean/CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.olean",
+        "CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T22:42:25.736107+00:00",
+      "finish_utc": "2026-12-05T22:42:30.533438+00:00",
+      "elapsed": 4.79734,
+      "exit": 0
+    },
+    {
+      "step": "Query",
+      "input": "CriticalEmbedding/NewBatch01/NativeRadialImmersion/Logs/Queries.lean",
+      "source_sha256": "59454dcf1929cf928ce0576c4b7e61049f6e307be061cf70aa74f5a2f05c13fb",
+      "pre_source_sha256": "59454dcf1929cf928ce0576c4b7e61049f6e307be061cf70aa74f5a2f05c13fb",
+      "log": "Query.log",
+      "sha256": "b397d8053f078f7025d2180f5c539c993d5c078e633ab89e7ddb3c0f191e273e",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/NativeRadialImmersion/Logs/Queries.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T22:42:30.534094+00:00",
+      "finish_utc": "2026-12-05T22:42:32.819420+00:00",
+      "elapsed": 2.28534,
+      "exit": 0
+    }
+  ],
+  "dependency_intake_sha256": "0a83a48f2371cc05e250cd8a777fff9d33a6202da76c963f97f0f3d7f4722974",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/native-radial-immersion-olean",
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.exists_native_radial_readout_on_reference_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/native-radial-immersion-olean/CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.olean",
+  "object_sha256": "3a28d168f055d58a67db6aa7667979d75b47f265c787f5a2e90bed32c6795d3d"
+}

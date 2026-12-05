@@ -384,3 +384,14 @@ mark in its open persistence domain remain original #6's obligations.
 In AH29 the Schur reference must be that ordinary mark to obtain the
 zero germ. No frame, opening, sign, speed or physical rank is produced.
 The same three direct agents continue without descendants or scheduling.
+
+MovingGram is published as42e04f8d3e2610752de2ac5215747828241dbef6,
+parent/expected746db21536118418e2227da96600942a32145377, force=false,
+with35 complete immutable readbacks and exact full-tree preservation
+(Issue7447424534). The next release contains only AH34
+NativeRadialImmersion, one source and one public declaration with all
+author, independent and canonical gates complete. Its explicit smaller
+angular guard retains the same selected family, native cometric and
+ambient readout. The B07 handoff document is a future application only;
+no unpublished HD5/HD6 import enters this source. AH35 and AH36 remain
+separate later production scopes. The same original three agents continue.

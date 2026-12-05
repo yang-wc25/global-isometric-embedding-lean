@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T22:43:07.459117+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "NativeRadialImmersion/Reference": "cca27a511ee8ed5162ee5c126b5de2277ed1e1c4146680ee52643a34ed640581"
+  },
+  "fresh_sources": [
+    "NativeRadialImmersion/Reference"
+  ],
+  "independent_graph_sha256": "d9506ce0f6595462067c2da696c0482ffc00a2fb039d547204c74001bb7c5877",
+  "project_source_count": 107,
+  "prerequisite_object_count": 106,
+  "query_sha256": "0dd2218be6190ec82cc5feb84c4c71d201c4071567badb7ba4c07cde03072c3e",
+  "entries": [
+    {
+      "source": "NativeRadialImmersion/Reference",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/native-radial-immersion-5u2csk3v/CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.olean",
+        "CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.lean"
+      ],
+      "start_utc": "2026-12-05T22:43:07.600620+00:00",
+      "finish_utc": "2026-12-05T22:43:16.824966+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/native-radial-immersion-5u2csk3v/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T22:43:16.830843+00:00",
+      "finish_utc": "2026-12-05T22:43:19.168249+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "bb8a3bb1cd36adf27553d99e53547132dc5da3ed7d6a6e8a38e7cc93fed9b1b4"
+    }
+  ],
+  "axioms": {
+    "exists_native_radial_readout_on_reference_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T22:43:19.168810+00:00"
+}

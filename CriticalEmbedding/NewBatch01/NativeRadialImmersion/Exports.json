@@ -1,0 +1,33 @@
+{
+  "scope": "NativeRadialImmersion",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialImmersion/Reference.lean",
+      "bytes": 7030,
+      "sha256": "cca27a511ee8ed5162ee5c126b5de2277ed1e1c4146680ee52643a34ed640581",
+      "git_blob": "016a63537b3b75de82c6c964dde6b71677c60930",
+      "declarations": [
+        "exists_native_radial_readout_on_reference_guard"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialImmersion/All.lean",
+      "bytes": 68,
+      "sha256": "0f7a10fc65087b0e2793b5dd99e128db89388ab87f4d00b092008b979bff2b9d",
+      "git_blob": "34191903af66af2003248cbc7478fff3d9111e33",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialImmersion/Checks.lean",
+      "bytes": 285,
+      "sha256": "2583daa2368e56b5671541cdfa82d6e0fb85a798cb96e0abc430a3214030bc11",
+      "git_blob": "bba7103b4e141ade4207b5b02821def961b15871",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

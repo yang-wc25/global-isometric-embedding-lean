@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch01.NativeRadialImmersion.Reference
+
+#check @CriticalEmbedding.NewBatch01.exists_native_radial_readout_on_reference_guard
+#print axioms CriticalEmbedding.NewBatch01.exists_native_radial_readout_on_reference_guard

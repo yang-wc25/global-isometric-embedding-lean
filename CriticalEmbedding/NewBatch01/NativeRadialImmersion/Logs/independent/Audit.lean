@@ -1,0 +1,6 @@
+import CriticalEmbedding.NewBatch01.NativeRadialImmersion.Reference
+open CriticalEmbedding.NewBatch01
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+#check @exists_native_radial_readout_on_reference_guard
+#print axioms exists_native_radial_readout_on_reference_guard

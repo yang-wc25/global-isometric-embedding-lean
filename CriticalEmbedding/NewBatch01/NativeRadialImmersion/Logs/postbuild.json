@@ -1,0 +1,14 @@
+{
+  "registered_theorem_header_exact": true,
+  "prelude_difference": "Open only Bundle.ContMDiffRiemannianMetric so the scoped bundle projection notation does not reserve the registered local let name \u03c0.",
+  "fallback_gates": 0,
+  "gates": [
+    0,
+    0
+  ],
+  "canonical_project_source_count": 73,
+  "linked_input_artifacts": 161,
+  "external_input_objects": 83,
+  "all_input_sha256_unchanged": true,
+  "target_sha256": "3a28d168f055d58a67db6aa7667979d75b47f265c787f5a2e90bed32c6795d3d"
+}

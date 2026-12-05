@@ -251,3 +251,20 @@ and every quadratic reading is retained. No fixed central C is silently
 replaced by B(p), and no second chart or solution branch is selected.
 No physical rank, ordinary root, sign or measure result follows from this
 regularity and kernel comparison alone.
+
+AH34 takes the existing AH29 family and readout as arguments. AH26 restricts
+the material, angular and readout domains without changing those maps.
+AH23 recovers the native cometric coefficients from the same prescribed
+metric, and AH31 proves the joint radial map, ambient readout and full
+product-neighborhood left-inverse identity. A positive radius strictly
+smaller than the old radius is chosen inside the new angular domain;
+AH29's existing nontriviality of Z witnesses the proper guard inclusion.
+The resulting compact K1 is contained in both the old compact guard and
+the new open angular domain. Every old sublevel estimate restricts to K1
+by measure monotonicity for the very same normalized map and quadratic.
+A future uniform area comparison must take a compact material set inside
+the new U1, not merely inside the earlier V0. It also retains AH29's Borel
+instances, which the standalone monotonicity statement does not require.
+The HD5Handoff document records that exact future specialization and the
+published boundary of the external producer; no external private theorem
+or object is imported into this result.
