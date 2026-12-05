@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-05T22:40:07.727417+00:00",
+  "main": "071b5eebdc848d8769767dbff458191d3d1efea5",
+  "tree": "4d7414270f665c31b533274af6941f3b4f4b4787",
+  "claim": 7446739119,
+  "comments_read": 463,
+  "last_comment": 7446886625,
+  "changes_since_registration": 73,
+  "changes_scope": "foreign B01 only; no existing Lean, root, dependency control or owned file change",
+  "selected_external_files_verified": 1906,
+  "source_sync_receipt": "main-source-sync-071b.json",
+  "successful_round_receipt": {
+    "bytes": 5628,
+    "git_blob_sha1": "0800f5c367fce3ed6b270a9cb942ef73faf25a85",
+    "sha256": "ec7b2befcf217c25542a9bac2662a8d474d2fd80a6b1b1cf8d6763ca47ce3201"
+  },
+  "independent_audit": {
+    "bytes": 15534,
+    "git_blob_sha1": "3b4dca5fe2a7da7aeabe9848870c78a0a94b4a96",
+    "sha256": "d93aa856fd9d5c82c1eb9d920928cb703ba22966433c737627922e5b0ee22123"
+  },
+  "frozen_groups_unchanged": true,
+  "registered_plan_prefix": {
+    "bytes": 9960,
+    "git_blob_sha1": "083966bb2fd84bc4591e0c0b60cb0cb9851b6549",
+    "sha256": "f2f376344a6f04facc39ef0b1507b946558c384708da92a804ec7ec1a778b912"
+  },
+  "declaration_count_published_before": 93,
+  "declaration_count_if_published": 94,
+  "theorems_if_published": 77,
+  "definitions": 17,
+  "historical_joint_scope": 91,
+  "full_theorem_one": "open",
+  "compiler_active": false,
+  "continuation": "Only a read-only proposal for the naturality of a given bundle morphism at a section zero; no next claim or Lean source."
+}

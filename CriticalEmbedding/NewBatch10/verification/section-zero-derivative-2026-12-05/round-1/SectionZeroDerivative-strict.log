@@ -1,0 +1,59 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/SectionZeroDerivative.olean', 'CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean']
+CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:71:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderivWithin 𝕜 (fun y => ((A ∘ ↑φ.symm) y) ((p ∘ ↑φ.symm) y)) (Set.range ↑I) (↑φ x)
+in the target expression
+  fderivWithin 𝕜 (fun z => (A (↑φ.symm z)) (p (↑φ.symm z))) (Set.range ↑I) (↑φ x) =
+    A x ∘SL fderivWithin 𝕜 (p ∘ ↑φ.symm) (Set.range ↑I) (↑φ x)
+
+𝕜 : Type u_1
+inst✝¹⁶ : NontriviallyNormedField 𝕜
+EB : Type u_2
+inst✝¹⁵ : NormedAddCommGroup EB
+inst✝¹⁴ : NormedSpace 𝕜 EB
+HB : Type u_3
+inst✝¹³ : TopologicalSpace HB
+I : ModelWithCorners 𝕜 EB HB
+B : Type u_4
+inst✝¹² : TopologicalSpace B
+inst✝¹¹ : ChartedSpace HB B
+F : Type u_5
+inst✝¹⁰ : NormedAddCommGroup F
+inst✝⁹ : NormedSpace 𝕜 F
+E : B → Type u_6
+inst✝⁸ : (b : B) → AddCommMonoid (E b)
+inst✝⁷ : (b : B) → Module 𝕜 (E b)
+inst✝⁶ : (b : B) → TopologicalSpace (E b)
+inst✝⁵ : TopologicalSpace (TotalSpace F E)
+inst✝⁴ : FiberBundle F E
+inst✝³ : VectorBundle 𝕜 F E
+inst✝² : ContMDiffVectorBundle 1 F E I
+e e' : Trivialization F TotalSpace.proj
+inst✝¹ : MemTrivializationAtlas e
+inst✝ : MemTrivializationAtlas e'
+s : (b : B) → E b
+x : B
+he : x ∈ e.baseSet
+he' : x ∈ e'.baseSet
+h0 : s x = 0
+hs : MDiffAt (T% s) x
+p : B → F := fun b => (↑e ⟨b, s b⟩).2
+p' : B → F := fun b => (↑e' ⟨b, s b⟩).2
+A : B → F →L[𝕜] F := fun b => ↑(Trivialization.coordChangeL 𝕜 e e' b)
+hp : MDiffAt p x
+hp' : MDiffAt p' x
+hA : MDiffAt A x
+hp0 : p x = 0
+hchange : p' =ᶠ[𝓝 x] fun b => (A b) (p b)
+φ : PartialEquiv B EB := extChartAt I x
+hφx : ↑φ.symm (↑φ x) = x
+hx : ↑φ x ∈ Set.range ↑I
+hlim : Filter.Tendsto (↑φ.symm) (𝓝 (↑φ x)) (𝓝 x)
+hchart : p' ∘ ↑φ.symm =ᶠ[𝓝[Set.range ↑I] ↑φ x] fun z => (A (↑φ.symm z)) (p (↑φ.symm z))
+dA : DifferentiableWithinAt 𝕜 (A ∘ ↑φ.symm) (Set.range ↑I) (↑φ x)
+dp : DifferentiableWithinAt 𝕜 (p ∘ ↑φ.symm) (Set.range ↑I) (↑φ x)
+⊢ fderivWithin 𝕜 (fun z => (A (↑φ.symm z)) (p (↑φ.symm z))) (Set.range ↑I) (↑φ x) =
+    A x ∘SL fderivWithin 𝕜 (p ∘ ↑φ.symm) (Set.range ↑I) (↑φ x)
+'CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,33 @@
+COMMAND: ['lake', 'build', 'CriticalEmbedding.NewBatch10.SectionZeroDerivativeChecks', 'CriticalEmbedding']
+ℹ [2509/2517] Built CriticalEmbedding.NewBatch10.SectionZeroDerivative (2.1s)
+info: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:83:0: 'CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2513/2521] Built CriticalEmbedding.NewBatch10.SectionZeroDerivativeChecks (2.5s)
+info: CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean:9:0: @CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {EB : Type u_2} [inst_1 : NormedAddCommGroup EB] [inst_2 : NormedSpace 𝕜 EB] {HB : Type u_3}
+  [inst_3 : TopologicalSpace HB] {I : ModelWithCorners 𝕜 EB HB} {B : Type u_4} [inst_4 : TopologicalSpace B]
+  [inst_5 : ChartedSpace HB B] {F : Type u_5} [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace 𝕜 F]
+  {E : B → Type u_6} [inst_8 : (b : B) → AddCommMonoid (E b)] [inst_9 : (b : B) → Module 𝕜 (E b)]
+  [inst_10 : (b : B) → TopologicalSpace (E b)] [inst_11 : TopologicalSpace (TotalSpace F E)] [inst_12 : FiberBundle F E]
+  [inst_13 : VectorBundle 𝕜 F E] [ContMDiffVectorBundle 1 F E I] (e e' : Trivialization F TotalSpace.proj)
+  [inst_15 : MemTrivializationAtlas e] [inst_16 : MemTrivializationAtlas e'] (s : (b : B) → E b) {x : B},
+  x ∈ e.baseSet →
+    x ∈ e'.baseSet →
+      s x = 0 →
+        MDiffAt (T% s) x →
+          Trivialization.symmL 𝕜 e x ∘SL (d% fun b => (↑e ⟨b, s b⟩).2) x =
+            Trivialization.symmL 𝕜 e' x ∘SL (d% fun b => (↑e' ⟨b, s b⟩).2) x
+info: CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean:10:0: 'CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2592/2610] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2608/2610] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2610 jobs).

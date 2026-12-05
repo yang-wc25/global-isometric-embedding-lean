@@ -37,6 +37,16 @@ five actual axiom closures exactly the standard three. The original core and
 extension receipts keep their original 46 and 24 scopes.
 These results do not change the 46-declaration scope of the original core receipt.
 
+## T14: verified derivative at a section zero
+
+The single `sectionVerticalDerivativeAtZero_eq` in `SectionZeroDerivative.lean` identifies two actual derivatives in the original fiber for the same section at the same zero. Its complete C¹ vector-bundle header was registered in comment 7446739119 before source creation. It requires only pointwise section differentiability, both chart memberships and the zero value; no fiber norm, finite dimension, completeness, global frame or extra manifold hypothesis is introduced.
+
+Round 2 acquired the shared lock at 22:33:23.268716 UTC and finished at 22:33:53.182865 UTC on 5 December 2026. The prerequisite build (2504 jobs), strict producer, strict observer and explicit observer plus public-root build (2610 jobs) all exited zero. The one native axiom closure is exactly the standard three; the full type has all 17 typeclass binders without ellipsis. The one anonymous consumer establishes coordinate-derivative bijectivity equivalence. Seven source/control inputs, three verification files, the pinned Mathlib entry and all snapshots are unchanged. The final cached Lake log retains seven existing warnings; the other three logs have none.
+
+Round 1 failed only a function-composition rewrite in the producer after the prerequisite passed. Its recovery `sorryAx` is excluded; the observer and final gate did not run. The complete failed attempt is retained. Round 2 changes only that local proof step, preserving the header and observer. See `SECTION_ZERO_DERIVATIVE_RELEASE.md`, `SectionZeroDerivativeAudit.md` and `verification/section-zero-derivative-2026-12-05/`.
+
+The separately checked inventory is now **94 names: 77 theorems (including four named checks) and 17 definitions**. This compiler result precedes publication; the I1 common-import scope stays at 91 names. Reference still owns actual transverse-section existence, orientation, homotopy and index arguments; Theorem 1 remains open.
+
 ## T8, Wick and substitution derivative published
 
 The five T7g declarations were published in `7bc329d760d57ccbd41e2f7ea2b3a3688fbacb55`, with all 22 changed files read back in full. T8 followed at `76c54a399448c57ae01f35382b5da9eb8a97722d`: all 55 files matched their full UTF-8 content and Git blob, and the parent/child trees differ at exactly those 55 owned paths. That publication brought the B10 scope to 46 + 24 + 5 + 8 = 83 checked declarations/checks. See `verification/stabilized-publication-readback.json` for the actual parent, lease, tree and complete readback evidence.

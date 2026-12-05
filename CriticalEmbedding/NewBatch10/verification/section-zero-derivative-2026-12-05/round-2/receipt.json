@@ -1,0 +1,150 @@
+{
+  "queued_at": "2026-12-05T22:33:19.993132+00:00",
+  "claim": 7446739119,
+  "registration_main": "228db5b7bac1a11cc653fa677eb3756f5f41fd6e",
+  "scope": "The same section at one zero has the same derivative in the actual fiber when read through two atlas trivializations; no transverse-section existence or index producer.",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable"
+      ],
+      "started_at": "2026-12-05T22:33:23.269488+00:00",
+      "log": "published-dependencies.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T22:33:28.819257+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/SectionZeroDerivative.olean",
+        "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean"
+      ],
+      "started_at": "2026-12-05T22:33:28.828309+00:00",
+      "log": "SectionZeroDerivative-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T22:33:39.095766+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.olean",
+        "CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean"
+      ],
+      "started_at": "2026-12-05T22:33:39.097943+00:00",
+      "log": "SectionZeroDerivativeChecks-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T22:33:43.648585+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch10.SectionZeroDerivativeChecks",
+        "CriticalEmbedding"
+      ],
+      "started_at": "2026-12-05T22:33:43.649301+00:00",
+      "log": "lake-build.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T22:33:53.180923+00:00"
+    }
+  ],
+  "input_hashes": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean": {
+      "git_blob_sha1": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "sha256": "c1463328581026732f544b4bee7cd1ea7df8cd727477a6965df6a425b718d3ee"
+    },
+    "CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean": {
+      "git_blob_sha1": "2f60717ed122fc122f8ee0038968694e21e47a9c",
+      "sha256": "443baf903c2f7c43d9b20740202c6bc722abdc9b1bd52563c42393ec44a79018"
+    },
+    "CriticalEmbedding.lean": {
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lake-manifest.json": {
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "verification_implementation_hashes": {
+    "CriticalEmbedding/NewBatch10/verify_section_zero_derivative.py": {
+      "git_blob_sha1": "a46688b33f50a8265b86638e4ee661107a7c4762",
+      "sha256": "0033953e6a4b37be8c41bb1bcf7a8dc5818baf4329a64ace6fad737282bdbd05"
+    },
+    "CriticalEmbedding/NewBatch10/verify_restriction.py": {
+      "git_blob_sha1": "3ea1664555144bf36db5472ea651e23d6d327284",
+      "sha256": "219413c23f69351bfdd2afb2e2f9cdc6bcf48e2c53548ca05ede3efee05eafa7"
+    },
+    "CriticalEmbedding/NewBatch10/SectionZeroDerivativePlan.md": {
+      "git_blob_sha1": "487d1f92b8f7697c17a5d97e9e955a87cd15dd2f",
+      "sha256": "11555fb21d452e2edc9262a30f5ee96aeb30f9a40ab5efe2059bee42c69ac6a5"
+    }
+  },
+  "pinned_external_entry": {
+    ".lake/packages/mathlib/Mathlib/Geometry/Manifold/VectorBundle/MDifferentiable.lean": {
+      "git_blob_sha1": "6ebd345b1c7c178610256fda863ec6448dead6cf",
+      "sha256": "df11d51c9f68d2cc8cdd94362029b4837ee080adc03a9e17dd339d4008b7aa5a"
+    }
+  },
+  "expected_axiom_names": [
+    "CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq"
+  ],
+  "expected_complete_types": [
+    "CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq"
+  ],
+  "anonymous_consumers": 1,
+  "candidate_source_snapshots": [
+    {
+      "source": "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean",
+      "snapshot": "SectionZeroDerivative.lean.txt",
+      "git_blob_sha1": "7fb2a520115f6e639464caeda1707d614b0155ca"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean",
+      "snapshot": "SectionZeroDerivativeChecks.lean.txt",
+      "git_blob_sha1": "2f60717ed122fc122f8ee0038968694e21e47a9c"
+    }
+  ],
+  "full_theorem_one": "open",
+  "lock_acquired_at": "2026-12-05T22:33:23.268716+00:00",
+  "inputs_unchanged": true,
+  "axiom_checks": {
+    "CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "nonstandard_axioms": {},
+  "actual_complete_type_headers": [
+    "CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq"
+  ],
+  "result": "verified",
+  "finished_at": "2026-12-05T22:33:53.182865+00:00"
+}

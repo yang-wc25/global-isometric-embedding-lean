@@ -1,0 +1,85 @@
+{
+  "stage": "registered-before-source",
+  "at": "2026-12-05T22:26:39.795020+00:00",
+  "head": "7feced08c68e50c63f8d924df8c46480442fe0b4",
+  "comment_count_root": 454,
+  "comment_count_workers": 456,
+  "plan": {
+    "bytes": 9960,
+    "sha256": "f2f376344a6f04facc39ef0b1507b946558c384708da92a804ec7ec1a778b912",
+    "git_blob_sha1": "083966bb2fd84bc4591e0c0b60cb0cb9851b6549"
+  },
+  "blueprint": {
+    "bytes": 17240,
+    "sha256": "7b5941de46d9d51125884c7b8f82bb5a1f818f147a82388bdd778277c88a53df",
+    "git_blob_sha1": "c7c62ffa0d3fced248459d505301050137fa56cb"
+  },
+  "absent_source_paths": [
+    "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean",
+    "CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean"
+  ],
+  "dependencies": {
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    ".lake/packages/mathlib/Mathlib/Geometry/Manifold/VectorBundle/MDifferentiable.lean": {
+      "bytes": 36249,
+      "sha256": "df11d51c9f68d2cc8cdd94362029b4837ee080adc03a9e17dd339d4008b7aa5a",
+      "git_blob_sha1": "6ebd345b1c7c178610256fda863ec6448dead6cf"
+    },
+    ".lake/packages/mathlib/Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean": {
+      "bytes": 46097,
+      "sha256": "856146e6f387754f8d7d9d3a169bc687987efd48da226a3ce759243d11818e15",
+      "git_blob_sha1": "b1ec1dd904929e996fe376f7ebbfcdab40246e57"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/CompCLM.lean": {
+      "bytes": 14333,
+      "sha256": "b10c028ec8c0f4372cedb132de640d86e6db1f433247a3df4a509cf7ba27707e",
+      "git_blob_sha1": "6c8da1e83ab3c16724395d878ad1cfb8d1c2d2f0"
+    },
+    ".lake/packages/mathlib/Mathlib/Topology/VectorBundle/Basic.lean": {
+      "bytes": 45356,
+      "sha256": "46d087d777ebeb41ba6a240f69d82a583bd220500044045880f05047685fc218",
+      "git_blob_sha1": "1d7abae47792f25c6c5902929043d0e78a8d9b14"
+    }
+  },
+  "new_public_theorems": 1,
+  "new_definitions": 0,
+  "compiler_commands_run": 0,
+  "plan_initial": {
+    "bytes": 9843,
+    "sha256": "12b876275c34e3ac27fd080e57dad2370aba054c429564139d2cb5146ab950cd",
+    "git_blob_sha1": "efe67d47c45b9eb3e988294952746f372a596701"
+  },
+  "plan_wording_review": {
+    "at": "2026-12-05T22:27:28.138740+00:00",
+    "changes": [
+      "Clarify original Reference owns L24; B02 gave only a read-only API handoff.",
+      "Specify coordinate change exp(y), avoiding basis-versus-coordinate sign ambiguity."
+    ],
+    "public_signature_unchanged": true
+  },
+  "registration": {
+    "id": 7446739119,
+    "head": "228db5b7bac1a11cc653fa677eb3756f5f41fd6e",
+    "tree": "977a6eece0a4f8b96a44c200a8d716a677e74ae5",
+    "comments_reviewed": 458,
+    "last_comment_reviewed": 7446700752,
+    "verified_external_sources": 1886,
+    "delta_since_7fec": 50,
+    "existing_lean_or_own_or_pin_changes": [],
+    "recorded_at": "2026-12-05T22:29:05.752896+00:00"
+  }
+}
