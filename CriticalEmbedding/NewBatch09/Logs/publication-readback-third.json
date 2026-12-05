@@ -1,0 +1,307 @@
+{
+  "commit": "4c15bdc83fef604e1c24cfa37496c17e6ca54516",
+  "parent": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "expected_blob": "423c06935f4f765d29a1fba217ce879b35b0d3d0",
+      "received_blob": "423c06935f4f765d29a1fba217ce879b35b0d3d0",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 13619,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-3c0.json",
+      "expected_blob": "22b8744a34ebdb90a910c2c107f8c76ae4d6d773",
+      "received_blob": "22b8744a34ebdb90a910c2c107f8c76ae4d6d773",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 66519,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-46a.json",
+      "expected_blob": "7cf16a6ad3e4472e0b4e791665a40ee91f86e975",
+      "received_blob": "7cf16a6ad3e4472e0b4e791665a40ee91f86e975",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 84139,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-5034.json",
+      "expected_blob": "c5e809e4eabe159d674f05d4e08f0deaf7e8a63e",
+      "received_blob": "c5e809e4eabe159d674f05d4e08f0deaf7e8a63e",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 46839,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-readback-second.json",
+      "expected_blob": "ab9508bd2cd9544684b5d599a0642017f31d9fbe",
+      "received_blob": "ab9508bd2cd9544684b5d599a0642017f31d9fbe",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 28301,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-audit.json",
+      "expected_blob": "94a7886a79a306ef4fa5af7688b72fe26a8468ec",
+      "received_blob": "94a7886a79a306ef4fa5af7688b72fe26a8468ec",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 5062,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-first/lake.log",
+      "expected_blob": "044e711782edab5a875d564fe204131499d64077",
+      "received_blob": "044e711782edab5a875d564fe204131499d64077",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 105579,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-first/receipts.json",
+      "expected_blob": "454a893c9bafde9350b1ee78eb688a1ce58e36ad",
+      "received_blob": "454a893c9bafde9350b1ee78eb688a1ce58e36ad",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 1191,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-first/runner.py",
+      "expected_blob": "900393904c7091bada4855995ee08520451d69de",
+      "received_blob": "900393904c7091bada4855995ee08520451d69de",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 5068,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-second/lake.log",
+      "expected_blob": "129ab05329cd4a47f502281c2c0f165bf94e628c",
+      "received_blob": "129ab05329cd4a47f502281c2c0f165bf94e628c",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 114297,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-second/receipts.json",
+      "expected_blob": "46c92fc1538f1c63b59968e94f853bf98edc735c",
+      "received_blob": "46c92fc1538f1c63b59968e94f853bf98edc735c",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 1567,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-source-scan.json",
+      "expected_blob": "12a3b35da6d3fc401ea394e94c5999a1d63e30ff",
+      "received_blob": "12a3b35da6d3fc401ea394e94c5999a1d63e30ff",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 6590,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-third/lake.log",
+      "expected_blob": "295ad8a19590a6dab4a818a55c3cb87829598cd4",
+      "received_blob": "295ad8a19590a6dab4a818a55c3cb87829598cd4",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 112176,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-third/receipts.json",
+      "expected_blob": "ebb9d278e9cbba2c7b79b9cc4964415f2edfe493",
+      "received_blob": "ebb9d278e9cbba2c7b79b9cc4964415f2edfe493",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 6540,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-third/strict-BlockResidualBounds.log",
+      "expected_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "received_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 0,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-third/strict-Checks.log",
+      "expected_blob": "5904064c1f921343fb8b638ddcc556d8aee2a774",
+      "received_blob": "5904064c1f921343fb8b638ddcc556d8aee2a774",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 6554,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-third/strict-FiniteMaterialCharts.log",
+      "expected_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "received_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 0,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-third/strict-NormalizedChecks.log",
+      "expected_blob": "150d13004ff2186594f46e06b1381d891b44d1cc",
+      "received_blob": "150d13004ff2186594f46e06b1381d891b44d1cc",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 1048,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/transfer-third/strict-NormalizedMaterialBounds.log",
+      "expected_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "received_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 0,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/NORMAL_PLAN.md",
+      "expected_blob": "276973bf4059380abfe4b6ef9cd5e7ebecd2bfcc",
+      "received_blob": "276973bf4059380abfe4b6ef9cd5e7ebecd2bfcc",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 5318,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/PROJECTED_NORMAL_PLAN.md",
+      "expected_blob": "417924d9696767233d03e548cdf123d790aee0f2",
+      "received_blob": "417924d9696767233d03e548cdf123d790aee0f2",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 5157,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "expected_blob": "d7e77261788fa6aa8153650d66e3ed0c13ae824f",
+      "received_blob": "d7e77261788fa6aa8153650d66e3ed0c13ae824f",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 11656,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/TRANSFER_AUDIT.md",
+      "expected_blob": "c366b6edaa373e591af36b2e226205ce0afc072f",
+      "received_blob": "c366b6edaa373e591af36b2e226205ce0afc072f",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 7722,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/TRANSFER_PLAN.md",
+      "expected_blob": "1e7b9bb1d2fdd02f780d9c19918b618b56c533bd",
+      "received_blob": "1e7b9bb1d2fdd02f780d9c19918b618b56c533bd",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 7522,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Transfer/BlockResidualBounds.lean",
+      "expected_blob": "7e2c4063358aac5987b70baa60719951fd1ce49e",
+      "received_blob": "7e2c4063358aac5987b70baa60719951fd1ce49e",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 4318,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Transfer/Checks.lean",
+      "expected_blob": "e47822b4901f93d3a91ea87df7337c254aff7aed",
+      "received_blob": "e47822b4901f93d3a91ea87df7337c254aff7aed",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 2663,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Transfer/FiniteMaterialCharts.lean",
+      "expected_blob": "5336523d6c5650edf018c372f14a5966b39037ff",
+      "received_blob": "5336523d6c5650edf018c372f14a5966b39037ff",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 4278,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Transfer/NormalizedChecks.lean",
+      "expected_blob": "68b0386a680ff938b59fd01ea72e4589ad6c26d7",
+      "received_blob": "68b0386a680ff938b59fd01ea72e4589ad6c26d7",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 369,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Transfer/NormalizedMaterialBounds.lean",
+      "expected_blob": "5190abab4f22f88b185b18bccbcd20322549f63c",
+      "received_blob": "5190abab4f22f88b185b18bccbcd20322549f63c",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 1870,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/TRANSFER_BUILD_REPORT.md",
+      "expected_blob": "8aece0a653538e55486b518b8c7e66f1f5a09f4b",
+      "received_blob": "8aece0a653538e55486b518b8c7e66f1f5a09f4b",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 3514,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_transfer.py",
+      "expected_blob": "bcfbf3cab28a35548973cd6e11015d6980c8c6ac",
+      "received_blob": "bcfbf3cab28a35548973cd6e11015d6980c8c6ac",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 5109,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/verify_transfer.py",
+      "expected_blob": "08edc9fd91be0f48cd5684b280afd433c582af50",
+      "received_blob": "08edc9fd91be0f48cd5684b280afd433c582af50",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 5509,
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/prepublication-third-base.json",
+      "expected_blob": "f1691a569db788a13975c48c69567ba0c3526e5b",
+      "received_blob": "f1691a569db788a13975c48c69567ba0c3526e5b",
+      "content_matched": true,
+      "blob_matched": true,
+      "characters": 12867,
+      "matched": true
+    }
+  ],
+  "total": 33,
+  "matched": 33,
+  "full_utf8_and_git_blob_readback": true
+}

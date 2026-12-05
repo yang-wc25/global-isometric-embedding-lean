@@ -170,14 +170,55 @@ there are 25 sources and 105 public definitions/theorems, covered by 113
 archived axiom-query results including eight reused exports. This count is
 not a count of proved components of the main theorem.
 
-## Registered work still awaiting kernel verification
+## Verified genuine normal-strain consumers
 
-`NORMAL_PLAN.md` (Issue comment 7442760146) fixes NS1–4: genuine normality on
-an open set transfers one derivative from the full mixed Gram tensor to the
-comparison map. `PROJECTED_NORMAL_PLAN.md` (comment 7443026730) fixes PN1–4:
-replace the raw Hessian price by the actual projected second form and consume
-the original initial radius for the same fixed immersion. Their candidate
-sources and incomplete build attempts are excluded from this verified
-transfer publication. They are not counted in the 25-source or 105-public
-figures. Actual Q04 joint estimates, same-map residual-to-zero, retained
-embedding separation and Theorem 1 remain open.
+`NORMAL_PLAN.md` (Issue comment 7442760146), `PROJECTED_NORMAL_PLAN.md`
+(7443026730), and `LOCAL_NORMAL_PLAN.md` (7443228935) fix the twelve-source
+fourth package. It has 22 public producer declarations and six independent
+regressions. Normality throughout an open set transfers one derivative from
+the complete mixed Gram tensor to the actual comparison map. The projected
+version prices the actual `Installation.nativeSecondFormArray`, and the local
+immersion bridge proves its finite-order regularity from the actual derivative
+being injective on that open set. No uniform singular-value bound is inferred
+from injectivity.
+
+The initial-data consumers reuse the existing radius for one fixed smooth
+immersion and finite compact material menu. They select the radius before
+the later normal field, derivative order and weight. The weighted conclusion
+requires a positive weight at most one, because the initial shape producer
+paid unweighted derivatives. Its conclusion is at the true compact observation
+points; it is not a bound on the entire normality neighborhood. Empty material
+menus and centers outside the chart target are allowed under the stated
+observation and domain conditions.
+
+The actual explicit Lake build of `Normal.Checks`, `Normal.ProjectedChecks`,
+`Normal.LocalChecks` and the unchanged root exited zero with 3879 jobs in
+22.89 seconds. All twelve sources then passed fresh Lean processes with
+`-j 1 -DwarningAsError=true`. The 34 exact axiom queries, checked against both
+the Lake source locations and fresh strict outputs, cover all 28 public
+declarations and six reused exports. Every result reports only `propext`,
+`Classical.choice`, and `Quot.sound`. Source hashes and all thirteen successful
+process outputs match their frozen receipt. The independent validator also
+checks the complete public declaration coverage and finds no proof placeholder
+or custom axiom in these sources.
+
+`NORMAL_AUDIT.md`, `PROJECTED_NORMAL_AUDIT.md`, `LOCAL_NORMAL_AUDIT.md`, and
+`Verification/NORMAL_BUILD_REPORT.md` retain the exact contracts, actual
+successful commands, and earlier failed attempts. The compiler base was
+`83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5`; the subsequent exact synchronization
+to `f4314ecd4a9bc2d461dcf3fb2d6040f71d27ec9a` changed no existing Lean file,
+root entry, Lake configuration or package pin. Across the four verified
+packages there are 37 Lean sources and 133 public definitions/theorems,
+covered by 147 archived axiom-query results including 14 queries of reused
+exports. These figures do not count proved components of Theorem 1.
+
+## Registered continuation awaiting its own kernel evidence
+
+`FRAME_NORMAL_PLAN.md` (Issue comment 7443494826) fixes FR1–4: actual absolute
+normalized shape rows, their strengthened-frame adjoint formula, and the full
+normal strain of the literal finite coefficient sum. Its five candidates
+and separate incomplete build evidence are excluded from the verified fourth
+package. Their statement pays the two genuine weighted tables and does not
+construct a frame, coefficient field or uniform shape budget. Actual Q04
+joint estimates, same-map residual-to-zero, retained embedding separation
+and Theorem 1 remain open. Publication is not a stopping condition.

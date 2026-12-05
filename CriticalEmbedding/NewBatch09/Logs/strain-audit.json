@@ -1,0 +1,408 @@
+{
+  "batch": "NS1–4, PN1–4, LN1–4",
+  "base_main": "83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5",
+  "raw_receipt_sha256": "b9fb29f684aa6288327cb42c48032124b7a89ad53f1b6b61d8e5e6cfb456b14e",
+  "sources": {
+    "HessianPair": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d",
+    "NormalStrainJets": "738841b579a30c1bd65c5e0b7128d9ec4f953bd8a4226a9cdd1e5b0cedcea837",
+    "ChartNormalStrain": "51b6e218f1d354dd0b7897e712fe0b90e5b169af2cb0b49ec75418c80576fa5e",
+    "Checks": "c59dcf40f651d0ae23c36fa7065025a325dea7feefec6bc340e16a2fac98ba3f",
+    "ProjectedHessianPair": "d237193c8dd3d539e4d9a49e0a629339404400c348e02b30c08dfd17ed190efa",
+    "ProjectedNormalStrain": "c07e8e85dc6772bdfa0702ef4abc5b53806490c37fca9b5b8df2c035cde05f36",
+    "InitialShapeStrain": "78132cde4f71334111ed26530fee443c80c64b2a45abc33cac7baaceaea2103c",
+    "ProjectedChecks": "8210cb09e0f3acf06a271cb7a476b13b34dc6f232dd087ebade996ab7e91b540",
+    "LocalShapeRegularity": "8d0943e516506f621c8f2e2234f01f378feb9270a5e9c4e4a8740a71ec7af710",
+    "LocalNormalStrain": "5f582b23871ea28fa215641b0001ac65cb34c12bd15d7fb3deafe287e837433c",
+    "InitialWeightedStrain": "13553a15431b34349187796a29f387dec48cbcc7bb965a51737fe25aa236a1f7",
+    "LocalChecks": "c94f1b56d3b364bcd0f473e5f97d12f329159d9fbad5e15a2dd9b467c87fb565"
+  },
+  "processes": {
+    "lake": {
+      "sha256": "02c8cd4f67cf3f73b7bccafa7fea5c22708c7eeac565e8dcf7995a40a22b3c7a",
+      "exit_code": 0,
+      "seconds": 22.89
+    },
+    "strict-HessianPair": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 8.02
+    },
+    "strict-NormalStrainJets": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 19.72
+    },
+    "strict-ChartNormalStrain": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 10.55
+    },
+    "strict-Checks": {
+      "sha256": "c109a43e3fed2dc7f352ef4123aa5e4f2294f63c09c4246b34d788b0c2dd3168",
+      "exit_code": 0,
+      "seconds": 6.49
+    },
+    "strict-ProjectedHessianPair": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 5.73
+    },
+    "strict-ProjectedNormalStrain": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 19.98
+    },
+    "strict-InitialShapeStrain": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 5.53
+    },
+    "strict-ProjectedChecks": {
+      "sha256": "3f57a75ab6ed3cf7f1364bd61bee518df9f01383423872fa07bf0e750c1e0795",
+      "exit_code": 0,
+      "seconds": 3.29
+    },
+    "strict-LocalShapeRegularity": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 6.35
+    },
+    "strict-LocalNormalStrain": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 5.56
+    },
+    "strict-InitialWeightedStrain": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 4.17
+    },
+    "strict-LocalChecks": {
+      "sha256": "4d40b28f9cde393c0e214109480bfd4bcc9921bd0989c576b443ab72b7a9651c",
+      "exit_code": 0,
+      "seconds": 2.47
+    }
+  },
+  "checks": {
+    "Checks": [
+      {
+        "source_line": 54,
+        "declaration": "CriticalEmbedding.Installation.NormalStrain.mixed_terms_hessian",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 55,
+        "declaration": "CriticalEmbedding.NewBatch09.normalHessianPair",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 56,
+        "declaration": "CriticalEmbedding.NewBatch09.normalHessianPair_apply",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 57,
+        "declaration": "CriticalEmbedding.NewBatch09.norm_normalHessianPair_le_one",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 58,
+        "declaration": "CriticalEmbedding.NewBatch09.normalMixedTensor",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 59,
+        "declaration": "CriticalEmbedding.NewBatch09.normalMixedTensor_eqOn_hessian",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 60,
+        "declaration": "CriticalEmbedding.NewBatch09.normalMixedTensor_jet_le",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 61,
+        "declaration": "CriticalEmbedding.NewBatch09.normalMixedTensor_weighted_jet_le",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 62,
+        "declaration": "CriticalEmbedding.NewBatch09.normalField_chart_mem_orthogonal",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 63,
+        "declaration": "CriticalEmbedding.NewBatch09.chartLinearStrain_eqOn_normalMixed",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 64,
+        "declaration": "CriticalEmbedding.NewBatch09.chartLinearStrain_jet_eq",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 65,
+        "declaration": "CriticalEmbedding.NewBatch09.chartLinearStrain_normal_jet_le",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 66,
+        "declaration": "CriticalEmbedding.NewBatch09.chartLinearStrain_normal_weighted_jet_le",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 67,
+        "declaration": "CriticalEmbedding.NewBatch09.normal_hessian_sign_at_unit",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 68,
+        "declaration": "CriticalEmbedding.NewBatch09.normal_value_at_one_point_insufficient",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 69,
+        "declaration": "CriticalEmbedding.NewBatch09.normal_history_and_self_gram_survive",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "ProjectedChecks": [
+      {
+        "source_line": 40,
+        "declaration": "CriticalEmbedding.NewBatch09.normalHessianPair_nativeSecondFormArray",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 41,
+        "declaration": "CriticalEmbedding.NewBatch09.contDiffOn_nativeSecondFormArray_of_immersion",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 42,
+        "declaration": "CriticalEmbedding.NewBatch09.normalMixedTensor_eqOn_projectedHessian",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 43,
+        "declaration": "CriticalEmbedding.NewBatch09.normalMixedTensor_projected_jet_le",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 44,
+        "declaration": "CriticalEmbedding.NewBatch09.normalMixedTensor_projected_weighted_jet_le",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 45,
+        "declaration": "CriticalEmbedding.Installation.nativeSecondFormArray_eq_scaled",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 46,
+        "declaration": "CriticalEmbedding.Installation.exists_finite_native_initial_shape_radius",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 47,
+        "declaration": "CriticalEmbedding.NewBatch09.exists_finite_native_initial_normal_strain_radius",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 48,
+        "declaration": "CriticalEmbedding.NewBatch09.projected_native_tangential_entry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 49,
+        "declaration": "CriticalEmbedding.NewBatch09.projected_native_normal_entry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "LocalChecks": [
+      {
+        "source_line": 26,
+        "declaration": "GlobalEmbedding.Paper.smooth_normed_frame_normal_projection",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 27,
+        "declaration": "CriticalEmbedding.Installation.WeightedJetBound",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 28,
+        "declaration": "Nat.sum_range_choose",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 29,
+        "declaration": "CriticalEmbedding.NewBatch09.contDiffOn_nativeSecondFormArray_of_injective_fderiv",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 30,
+        "declaration": "CriticalEmbedding.NewBatch09.normalMixedTensor_projected_jet_le_of_immersion",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 31,
+        "declaration": "CriticalEmbedding.NewBatch09.normalMixedTensor_projected_weighted_jet_le_of_immersion",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 32,
+        "declaration": "CriticalEmbedding.NewBatch09.exists_finite_native_initial_weighted_normal_strain_radius",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "source_line": 33,
+        "declaration": "CriticalEmbedding.NewBatch09.weighted_normal_empty_window",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ]
+  },
+  "lake_jobs": 3879,
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "queries": 34,
+  "every_query_reports_all_three": true
+}

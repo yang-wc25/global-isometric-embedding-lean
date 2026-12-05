@@ -1,0 +1,102 @@
+@GlobalEmbedding.Paper.smooth_normed_frame_normal_projection : ∀ {X : Type u_1} {E : Type u_2} {F : Type u_3}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E]
+  [inst_4 : FiniteDimensional ℝ E] [inst_5 : NormedAddCommGroup F] [inst_6 : InnerProductSpace ℝ F] [CompleteSpace F]
+  {n : WithTop ℕ∞} {s : Set X} (A : X → E →L[ℝ] F),
+  ContDiffOn ℝ n A s → (∀ x ∈ s, Function.Injective ⇑(A x)) → ContDiffOn ℝ n (fun x => (↑(A x)).rangeᗮ.starProjection) s
+@Installation.WeightedJetBound : {X : Type u_1} →
+  {V : Type u_2} →
+    [inst : NormedAddCommGroup X] →
+      [NormedSpace ℝ X] →
+        [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → ℕ → { s // 0 < s } → Set X → (X → V) → ℝ → Prop
+@contDiffOn_nativeSecondFormArray_of_injective_fderiv : ∀ {n N : ℕ} (f : E n → E N) {O : Set (E n)},
+  IsOpen O →
+    ∀ (k : ℕ),
+      ContDiffOn ℝ (↑(k + 2)) f O →
+        (∀ x ∈ O, Function.Injective ⇑(fderiv ℝ f x)) → ContDiffOn ℝ (↑k) (Installation.nativeSecondFormArray f) O
+@normalMixedTensor_projected_jet_le_of_immersion : ∀ {n p : ℕ} (F N : E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ∀ (k : ℕ),
+      ContDiffOn ℝ (↑(k + 2)) F O →
+        ContDiffOn ℝ (↑(max 1 k)) N O →
+          (∀ y ∈ O, Function.Injective ⇑(fderiv ℝ F y)) →
+            (∀ y ∈ O, N y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              ∀ {x : E n},
+                x ∈ O →
+                  ‖iteratedFDeriv ℝ k (normalMixedTensor F N) x‖ ≤
+                    2 *
+                      ∑ d ∈ Finset.range (k + 1),
+                        ↑(k.choose d) * ‖iteratedFDeriv ℝ d N x‖ *
+                          ‖iteratedFDeriv ℝ (k - d) (Installation.nativeSecondFormArray F) x‖
+@normalMixedTensor_projected_weighted_jet_le_of_immersion : ∀ {n p : ℕ} (F N : E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ∀ (k : ℕ),
+      ContDiffOn ℝ (↑(k + 2)) F O →
+        ContDiffOn ℝ (↑(max 1 k)) N O →
+          (∀ y ∈ O, Function.Injective ⇑(fderiv ℝ F y)) →
+            (∀ y ∈ O, N y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              ∀ {x : E n},
+                x ∈ O →
+                  ∀ (δ : ℝ),
+                    0 ≤ δ →
+                      δ ^ k * ‖iteratedFDeriv ℝ k (normalMixedTensor F N) x‖ ≤
+                        2 *
+                          ∑ d ∈ Finset.range (k + 1),
+                            ↑(k.choose d) * (δ ^ d * ‖iteratedFDeriv ℝ d N x‖) *
+                              (δ ^ (k - d) * ‖iteratedFDeriv ℝ (k - d) (Installation.nativeSecondFormArray F) x‖)
+@exists_finite_native_initial_weighted_normal_strain_radius : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  [BoundarylessManifold (modelWithCornersSelf ℝ (E n)) M] {ι : Type u_2} [Finite ι] (F : M → E N),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) F →
+    (∀ (x : M), Function.Injective ⇑(mfderiv% F x)) →
+      ∀ (e : ι → OpenPartialHomeomorph M (E n)),
+        (∀ (i : ι), e i ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M) →
+          ∀ (K : ι → Set (E n)),
+            (∀ (i : ι), IsCompact (K i)) →
+              (∀ (i : ι), K i ⊆ (e i).target) →
+                ∀ (μ ε : ℝ),
+                  0 < μ →
+                    0 < ε →
+                      ∀ (J : ℕ),
+                        ∃ s₀ > 0,
+                          ∀ (i : ι) (s : { r // 0 < r }),
+                            ↑s ≤ s₀ →
+                              ∀ (c y : E n),
+                                c + ↑s • y ∈ K i →
+                                  ∀ (O : Set (E n)),
+                                    IsOpen O →
+                                      y ∈ O →
+                                        Set.MapsTo (fun z => c + ↑s • z) O (e i).target →
+                                          ∀ (δ : { r // 0 < r }),
+                                            ↑δ ≤ 1 →
+                                              ∀ (B : ℝ) (Z : E n → E N),
+                                                ContDiffOn ℝ (↑(max 1 J)) Z O →
+                                                  (∀ z ∈ O,
+                                                      Z z ∈
+                                                        (↑(fderiv ℝ (Installation.nativePosition (F ∘ ↑(e i).symm) c s)
+                                                                z)).rangeᗮ) →
+                                                    Installation.WeightedJetBound J δ O Z B →
+                                                      ∀ k ≤ J,
+                                                        ↑δ ^ k *
+                                                              ‖iteratedFDeriv ℝ k
+                                                                  (normalMixedTensor
+                                                                    (Installation.nativePosition (F ∘ ↑(e i).symm) c s)
+                                                                    Z)
+                                                                  y‖ /
+                                                            μ ≤
+                                                          2 ^ (k + 1) * ε * B
+'GlobalEmbedding.Paper.smooth_normed_frame_normal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.WeightedJetBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nat.sum_range_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.contDiffOn_nativeSecondFormArray_of_injective_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalMixedTensor_projected_jet_le_of_immersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalMixedTensor_projected_weighted_jet_le_of_immersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.exists_finite_native_initial_weighted_normal_strain_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.weighted_normal_empty_window' depends on axioms: [propext, Classical.choice, Quot.sound]

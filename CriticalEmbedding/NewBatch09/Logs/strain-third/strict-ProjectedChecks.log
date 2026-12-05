@@ -1,0 +1,141 @@
+@normalHessianPair_nativeSecondFormArray : ∀ {n N : ℕ} (f : E n → E N) (y : E n),
+  ∀ z ∈ Installation.PolarGap.firstJetNormal (fderiv ℝ f y),
+    (normalHessianPair z) (Installation.nativeSecondFormArray f y) = (normalHessianPair z) (fderiv ℝ (fderiv ℝ f) y)
+@contDiffOn_nativeSecondFormArray_of_immersion : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  [BoundarylessManifold (modelWithCornersSelf ℝ (E n)) M] (F : M → E N),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) F →
+    (∀ (x : M), Function.Injective ⇑(mfderiv% F x)) →
+      ∀ e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+        ∀ (c : E n) (s : { r // 0 < r }) (O : Set (E n)),
+          Set.MapsTo (fun y => c + ↑s • y) O e.target →
+            ContDiffOn ℝ (↑⊤) (Installation.nativeSecondFormArray (Installation.nativePosition (F ∘ ↑e.symm) c s)) O
+@normalMixedTensor_eqOn_projectedHessian : ∀ {n p : ℕ} (F N : E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ContDiffOn ℝ 2 F O →
+      DifferentiableOn ℝ N O →
+        (∀ y ∈ O, N y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+          Set.EqOn (normalMixedTensor F N)
+            (fun y => -2 • (normalHessianPair (N y)) (Installation.nativeSecondFormArray F y)) O
+@normalMixedTensor_projected_jet_le : ∀ {n p : ℕ} (F N : E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ∀ (k : ℕ),
+      ContDiffOn ℝ 2 F O →
+        ContDiffOn ℝ (↑(max 1 k)) N O →
+          ContDiffOn ℝ (↑k) (Installation.nativeSecondFormArray F) O →
+            (∀ y ∈ O, N y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              ∀ {x : E n},
+                x ∈ O →
+                  ‖iteratedFDeriv ℝ k (normalMixedTensor F N) x‖ ≤
+                    2 *
+                      ∑ d ∈ Finset.range (k + 1),
+                        ↑(k.choose d) * ‖iteratedFDeriv ℝ d N x‖ *
+                          ‖iteratedFDeriv ℝ (k - d) (Installation.nativeSecondFormArray F) x‖
+@normalMixedTensor_projected_weighted_jet_le : ∀ {n p : ℕ} (F N : E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ∀ (k : ℕ),
+      ContDiffOn ℝ 2 F O →
+        ContDiffOn ℝ (↑(max 1 k)) N O →
+          ContDiffOn ℝ (↑k) (Installation.nativeSecondFormArray F) O →
+            (∀ y ∈ O, N y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              ∀ {x : E n},
+                x ∈ O →
+                  ∀ (δ : ℝ),
+                    0 ≤ δ →
+                      δ ^ k * ‖iteratedFDeriv ℝ k (normalMixedTensor F N) x‖ ≤
+                        2 *
+                          ∑ d ∈ Finset.range (k + 1),
+                            ↑(k.choose d) * (δ ^ d * ‖iteratedFDeriv ℝ d N x‖) *
+                              (δ ^ (k - d) * ‖iteratedFDeriv ℝ (k - d) (Installation.nativeSecondFormArray F) x‖)
+@Installation.exists_finite_native_initial_shape_radius : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  [BoundarylessManifold (modelWithCornersSelf ℝ (E n)) M] {ι : Type u_2} [Finite ι] (F : M → E N),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) F →
+    (∀ (x : M), Function.Injective ⇑(mfderiv% F x)) →
+      ∀ (e : ι → OpenPartialHomeomorph M (E n)),
+        (∀ (i : ι), e i ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M) →
+          ∀ (K : ι → Set (E n)),
+            (∀ (i : ι), IsCompact (K i)) →
+              (∀ (i : ι), K i ⊆ (e i).target) →
+                ∀ (μ ε : ℝ),
+                  0 < μ →
+                    0 < ε →
+                      ∀ (J : ℕ),
+                        ∃ s₀ > 0,
+                          ∀ (i : ι) (s : { r // 0 < r }),
+                            ↑s ≤ s₀ →
+                              ∀ (c y : E n),
+                                c + ↑s • y ∈ K i →
+                                  ∀ j ≤ J,
+                                    ‖iteratedFDeriv ℝ j
+                                            (Installation.nativeSecondFormArray
+                                              (Installation.nativePosition (F ∘ ↑(e i).symm) c s))
+                                            y‖ /
+                                        μ ≤
+                                      ε
+@exists_finite_native_initial_normal_strain_radius : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  [BoundarylessManifold (modelWithCornersSelf ℝ (E n)) M] {ι : Type u_2} [Finite ι] (F : M → E N),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) F →
+    (∀ (x : M), Function.Injective ⇑(mfderiv% F x)) →
+      ∀ (e : ι → OpenPartialHomeomorph M (E n)),
+        (∀ (i : ι), e i ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M) →
+          ∀ (K : ι → Set (E n)),
+            (∀ (i : ι), IsCompact (K i)) →
+              (∀ (i : ι), K i ⊆ (e i).target) →
+                ∀ (μ ε : ℝ),
+                  0 < μ →
+                    0 < ε →
+                      ∀ (J : ℕ),
+                        ∃ s₀ > 0,
+                          ∀ (i : ι) (s : { r // 0 < r }),
+                            ↑s ≤ s₀ →
+                              ∀ (c y : E n),
+                                c + ↑s • y ∈ K i →
+                                  ∀ (O : Set (E n)),
+                                    IsOpen O →
+                                      y ∈ O →
+                                        Set.MapsTo (fun z => c + ↑s • z) O (e i).target →
+                                          ∀ k ≤ J,
+                                            ∀ (Z : E n → E N),
+                                              ContDiffOn ℝ (↑(max 1 k)) Z O →
+                                                (∀ z ∈ O,
+                                                    Z z ∈
+                                                      (↑(fderiv ℝ (Installation.nativePosition (F ∘ ↑(e i).symm) c s)
+                                                              z)).rangeᗮ) →
+                                                  ‖iteratedFDeriv ℝ k
+                                                          (normalMixedTensor
+                                                            (Installation.nativePosition (F ∘ ↑(e i).symm) c s) Z)
+                                                          y‖ /
+                                                      μ ≤
+                                                    2 * ε *
+                                                      ∑ d ∈ Finset.range (k + 1),
+                                                        ↑(k.choose d) * ‖iteratedFDeriv ℝ d Z y‖
+'CriticalEmbedding.NewBatch09.normalHessianPair_nativeSecondFormArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.contDiffOn_nativeSecondFormArray_of_immersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalMixedTensor_eqOn_projectedHessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalMixedTensor_projected_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalMixedTensor_projected_weighted_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeSecondFormArray_eq_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_initial_shape_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.exists_finite_native_initial_normal_strain_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.projected_native_tangential_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.projected_native_normal_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,296 @@
+{
+  "queued_unix": 1796496513.7621195,
+  "base_main": "83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "HessianPair": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d",
+    "NormalStrainJets": "738841b579a30c1bd65c5e0b7128d9ec4f953bd8a4226a9cdd1e5b0cedcea837",
+    "ChartNormalStrain": "51b6e218f1d354dd0b7897e712fe0b90e5b169af2cb0b49ec75418c80576fa5e",
+    "Checks": "c59dcf40f651d0ae23c36fa7065025a325dea7feefec6bc340e16a2fac98ba3f",
+    "ProjectedHessianPair": "d237193c8dd3d539e4d9a49e0a629339404400c348e02b30c08dfd17ed190efa",
+    "ProjectedNormalStrain": "c07e8e85dc6772bdfa0702ef4abc5b53806490c37fca9b5b8df2c035cde05f36",
+    "InitialShapeStrain": "78132cde4f71334111ed26530fee443c80c64b2a45abc33cac7baaceaea2103c",
+    "ProjectedChecks": "8210cb09e0f3acf06a271cb7a476b13b34dc6f232dd087ebade996ab7e91b540",
+    "LocalShapeRegularity": "8d0943e516506f621c8f2e2234f01f378feb9270a5e9c4e4a8740a71ec7af710",
+    "LocalNormalStrain": "5f582b23871ea28fa215641b0001ac65cb34c12bd15d7fb3deafe287e837433c",
+    "InitialWeightedStrain": "13553a15431b34349187796a29f387dec48cbcc7bb965a51737fe25aa236a1f7",
+    "LocalChecks": "c94f1b56d3b364bcd0f473e5f97d12f329159d9fbad5e15a2dd9b467c87fb565"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.Checks",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedChecks",
+        "CriticalEmbedding.NewBatch09.Normal.LocalChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796497094.296601,
+      "finished_unix": 1796497117.1895018,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/lake.log",
+      "log_sha256": "02c8cd4f67cf3f73b7bccafa7fea5c22708c7eeac565e8dcf7995a40a22b3c7a"
+    },
+    {
+      "name": "strict-HessianPair",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/HessianPair.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/HessianPair.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/HessianPair.lean"
+      ],
+      "started_unix": 1796497125.9363856,
+      "finished_unix": 1796497133.959096,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-HessianPair.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-NormalStrainJets",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean"
+      ],
+      "started_unix": 1796497133.9601438,
+      "finished_unix": 1796497153.6805995,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-NormalStrainJets.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-ChartNormalStrain",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ChartNormalStrain.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ChartNormalStrain.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/ChartNormalStrain.lean"
+      ],
+      "started_unix": 1796497153.6842997,
+      "finished_unix": 1796497164.2390373,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-ChartNormalStrain.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-Checks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/Checks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/Checks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/Checks.lean"
+      ],
+      "started_unix": 1796497164.2409205,
+      "finished_unix": 1796497170.7349498,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-Checks.log",
+      "log_sha256": "c109a43e3fed2dc7f352ef4123aa5e4f2294f63c09c4246b34d788b0c2dd3168"
+    },
+    {
+      "name": "strict-ProjectedHessianPair",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean"
+      ],
+      "started_unix": 1796497170.7362201,
+      "finished_unix": 1796497176.4692624,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-ProjectedHessianPair.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-ProjectedNormalStrain",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean"
+      ],
+      "started_unix": 1796497176.4702656,
+      "finished_unix": 1796497196.448811,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-ProjectedNormalStrain.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-InitialShapeStrain",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InitialShapeStrain.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InitialShapeStrain.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/InitialShapeStrain.lean"
+      ],
+      "started_unix": 1796497196.4733164,
+      "finished_unix": 1796497202.0033507,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-InitialShapeStrain.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-ProjectedChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ProjectedChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ProjectedChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/ProjectedChecks.lean"
+      ],
+      "started_unix": 1796497202.0045397,
+      "finished_unix": 1796497205.2979412,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-ProjectedChecks.log",
+      "log_sha256": "3f57a75ab6ed3cf7f1364bd61bee518df9f01383423872fa07bf0e750c1e0795"
+    },
+    {
+      "name": "strict-LocalShapeRegularity",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/LocalShapeRegularity.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/LocalShapeRegularity.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/LocalShapeRegularity.lean"
+      ],
+      "started_unix": 1796497205.2989745,
+      "finished_unix": 1796497211.646675,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-LocalShapeRegularity.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-LocalNormalStrain",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/LocalNormalStrain.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/LocalNormalStrain.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/LocalNormalStrain.lean"
+      ],
+      "started_unix": 1796497211.6478932,
+      "finished_unix": 1796497217.20613,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-LocalNormalStrain.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-InitialWeightedStrain",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InitialWeightedStrain.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InitialWeightedStrain.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/InitialWeightedStrain.lean"
+      ],
+      "started_unix": 1796497217.2135453,
+      "finished_unix": 1796497221.3837047,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-InitialWeightedStrain.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-LocalChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/LocalChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/LocalChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/LocalChecks.lean"
+      ],
+      "started_unix": 1796497221.3950982,
+      "finished_unix": 1796497223.8606708,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-third/strict-LocalChecks.log",
+      "log_sha256": "4d40b28f9cde393c0e214109480bfd4bcc9921bd0989c576b443ab72b7a9651c"
+    }
+  ],
+  "scope": "NS1\u20134 PN1\u20134 LN1\u20134 genuine normal strain consumers",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "61021d2651dacafbb9f207a722df3d8092b35e30af00167a7624e51b5c124ad2",
+  "lock_acquired_unix": 1796497094.296037,
+  "finished_unix": 1796497223.8614836,
+  "passed": true
+}

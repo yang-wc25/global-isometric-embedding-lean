@@ -1,0 +1,44 @@
+{
+  "queued_unix": 1796495964.8613725,
+  "base_main": "4c15bdc83fef604e1c24cfa37496c17e6ca54516",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "HessianPair": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d",
+    "NormalStrainJets": "738841b579a30c1bd65c5e0b7128d9ec4f953bd8a4226a9cdd1e5b0cedcea837",
+    "ChartNormalStrain": "51b6e218f1d354dd0b7897e712fe0b90e5b169af2cb0b49ec75418c80576fa5e",
+    "Checks": "6bdc63fcbee26ee52a09b4d1b164aa476dbd1ebf1edfeb08ea0de4260c64e60a",
+    "ProjectedHessianPair": "d237193c8dd3d539e4d9a49e0a629339404400c348e02b30c08dfd17ed190efa",
+    "ProjectedNormalStrain": "c07e8e85dc6772bdfa0702ef4abc5b53806490c37fca9b5b8df2c035cde05f36",
+    "InitialShapeStrain": "1554d7e8b9c303a278a0041c17a51255f6fb4c962c4b1b201c92fba166cfd99a",
+    "ProjectedChecks": "8210cb09e0f3acf06a271cb7a476b13b34dc6f232dd087ebade996ab7e91b540",
+    "LocalShapeRegularity": "8d0943e516506f621c8f2e2234f01f378feb9270a5e9c4e4a8740a71ec7af710",
+    "LocalNormalStrain": "5f582b23871ea28fa215641b0001ac65cb34c12bd15d7fb3deafe287e837433c",
+    "InitialWeightedStrain": "de998ea0d0c10f9d2be533fa7282a8447d05157a1e64e953b5f1357eb9324f04",
+    "LocalChecks": "c94f1b56d3b364bcd0f473e5f97d12f329159d9fbad5e15a2dd9b467c87fb565"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.Checks",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedChecks",
+        "CriticalEmbedding.NewBatch09.Normal.LocalChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796496324.402015,
+      "finished_unix": 1796496381.709687,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-second/lake.log",
+      "log_sha256": "416b94111cdf5458935ef2d41e555b75e8e7ffe18cce10722ea53f156ea5d748"
+    }
+  ],
+  "scope": "NS1\u20134 PN1\u20134 LN1\u20134 genuine normal strain consumers",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "61021d2651dacafbb9f207a722df3d8092b35e30af00167a7624e51b5c124ad2",
+  "lock_acquired_unix": 1796496324.3997903,
+  "finished_unix": 1796496381.7107737,
+  "passed": false
+}

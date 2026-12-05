@@ -128,12 +128,34 @@ slots does not by itself give the actual original residual's full tensor.
 These producers remain explicit upstream obligations. TR1–5 change no public
 root theorem, lakefile, or other window's file.
 
-## Next fixed graphs, not yet counted as verified
+## NS1–4, PN1–4, LN1–4: verified normal-strain consumers
 
-NS1–4 is in `NORMAL_PLAN.md`, registered at 7442760146. PN1–4 is in
-`PROJECTED_NORMAL_PLAN.md`, registered at 7443026730. They are genuine-normal
-strain and projected-shape consumers within this namespace. Their statements
-retain the required open normality germ and actual shape regularity; they do
-not infer smooth normal projections across a rank change. Their unverified
-sources are excluded from the transfer publication. Compilation and exact
-axiom receipts are still required before either graph is counted.
+The preimplementation graphs are in `NORMAL_PLAN.md` (7442760146),
+`PROJECTED_NORMAL_PLAN.md` (7443026730), and `LOCAL_NORMAL_PLAN.md`
+(7443228935). The twelve-source fourth package retains the actual open
+normality germ, both tensor slots, and the necessary finite-order regularity.
+
+| Edge | Actual result and its boundary |
+|---|---|
+| NS1 -> NS2 | A continuous bilinear normal/Hessian pairing of norm at most one gives the whole mixed tensor identity and order-k bound. The field is still C1 at k=0. |
+| NS2 -> NS3 | The actual maximal-chart first jet transports true normal-space membership; the original linearStrain contributes exactly the absolute mu-inverse factor. |
+| NS1 + actual projected array -> PN1/2 | A normal vector pairs with the true projected Hessian as with the raw one. Differentiating the projected array separately requires its actual C^k regularity. |
+| Pinned finite initial radius + PN1/2 -> PN3 | One fixed immersion and finite compact menu select the radius before all later normal fields and orders. This is not a future-history uniformity theorem. |
+| Pinned smooth normal projection -> LN1/2 | Local derivative injectivity and F C^(k+2) supply the true projected-array C^k regularity and its strain consumers. No numerical shape price follows automatically. |
+| PN3 + actual weighted field table -> LN3 | The same radius yields the divided weighted pointwise bound with factor 2^(k+1) epsilon B for 0 < delta <= 1, at the guarded compact observations. |
+| All twelve sources -> NS4/PN4/LN4 | Actual Lake 3879 jobs, twelve fresh strict Lean processes, 28 public declarations, 34 exact standard-only axiom results, and complete source/log hash matching. |
+
+`Verification/NORMAL_BUILD_REPORT.md` and the three independent audit documents
+preserve the successful evidence and earlier failures. Genuine historical
+cross terms and the quadratic self-Gram remain separate upstream obligations.
+
+## FR1–4: fixed continuation, separately unverified
+
+`FRAME_NORMAL_PLAN.md`, registered at 7443494826, fixes the actual normalized
+absolute shape rows and finite coefficient sum. It reuses the original donor
+row, actual normal/projection identity, Mathlib scalar derivative estimate,
+and B08's published finite-sum jet bound. Its five candidates are not included
+in the twelve-source fourth package or its verification counts. The general
+strengthened-frame formula uses the adjoint of strength; a self-adjointness
+hypothesis is explicit when writing strength itself. No Hilbert structure is
+invented on the full operator-norm bilinear tensor space.

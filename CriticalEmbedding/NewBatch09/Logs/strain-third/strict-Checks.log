@@ -1,0 +1,106 @@
+@Installation.NormalStrain.mixed_terms_hessian : ∀ {n N : ℕ} (F Z : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N))
+  (x v w : EuclideanSpace ℝ (Fin n)),
+  ContDiffAt ℝ 2 F x →
+    DifferentiableAt ℝ Z x →
+      (∀ᶠ (y : EuclideanSpace ℝ (Fin n)) in nhds x, Z y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+        ⟪(fderiv ℝ F x) v, (fderiv ℝ Z x) w⟫ + ⟪(fderiv ℝ Z x) v, (fderiv ℝ F x) w⟫ =
+          -(2 * ⟪((fderiv ℝ (fderiv ℝ F) x) v) w, Z x⟫)
+@normalHessianPair_apply : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] (z : H) (Q : X →L[ℝ] X →L[ℝ] H) (v w : X),
+  (((normalHessianPair z) Q) v) w = ⟪z, (Q v) w⟫
+@normalMixedTensor_eqOn_hessian : ∀ {n p : ℕ} (F N : E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ContDiffOn ℝ 2 F O →
+      DifferentiableOn ℝ N O →
+        (∀ y ∈ O, N y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+          Set.EqOn (normalMixedTensor F N) (fun y => -2 • (normalHessianPair (N y)) (fderiv ℝ (fderiv ℝ F) y)) O
+@normalMixedTensor_jet_le : ∀ {n p : ℕ} (F N : E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ∀ (k : ℕ),
+      ContDiffOn ℝ (↑(k + 2)) F O →
+        ContDiffOn ℝ (↑(max 1 k)) N O →
+          (∀ y ∈ O, N y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+            ∀ {x : E n},
+              x ∈ O →
+                ‖iteratedFDeriv ℝ k (normalMixedTensor F N) x‖ ≤
+                  2 *
+                    ∑ d ∈ Finset.range (k + 1),
+                      ↑(k.choose d) * ‖iteratedFDeriv ℝ d N x‖ * ‖iteratedFDeriv ℝ (k - d + 2) F x‖
+@normalMixedTensor_weighted_jet_le : ∀ {n p : ℕ} (F N : E n → E p) {O : Set (E n)},
+  IsOpen O →
+    ∀ (k : ℕ),
+      ContDiffOn ℝ (↑(k + 2)) F O →
+        ContDiffOn ℝ (↑(max 1 k)) N O →
+          (∀ y ∈ O, N y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+            ∀ {x : E n},
+              x ∈ O →
+                ∀ (δ : ℝ),
+                  0 ≤ δ →
+                    δ ^ k * ‖iteratedFDeriv ℝ k (normalMixedTensor F N) x‖ ≤
+                      2 *
+                        ∑ d ∈ Finset.range (k + 1),
+                          ↑(k.choose d) * (δ ^ d * ‖iteratedFDeriv ℝ d N x‖) *
+                            (δ ^ (k - d) * ‖iteratedFDeriv ℝ (k - d + 2) F x‖)
+@chartLinearStrain_eqOn_normalMixed : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M],
+  ∀ e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+    ∀ (P Z : M → E N),
+      ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) P →
+        ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) Z →
+          ∀ (μ : ℝ),
+            Set.EqOn (Convergence.Smoothing.chartTensorField e (Correction.Phase1.linearStrain μ P Z))
+              (fun y => μ⁻¹ • normalMixedTensor (P ∘ ↑e.symm) (Z ∘ ↑e.symm) y) e.target
+@chartLinearStrain_normal_weighted_jet_le : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M],
+  ∀ e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+    ∀ (P Z : M → E N),
+      ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) P →
+        ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) Z →
+          ∀ (μ : ℝ) (k : ℕ) {O : Set (E n)},
+            IsOpen O →
+              O ⊆ e.target →
+                (∀ y ∈ O, Z (↑e.symm y) ∈ GlobalEmbedding.Paper.normalSpace P (↑e.symm y)) →
+                  ∀ {x : E n},
+                    x ∈ O →
+                      ∀ (δ : ℝ),
+                        0 ≤ δ →
+                          δ ^ k *
+                              ‖iteratedFDerivWithin ℝ k
+                                  (Convergence.Smoothing.chartTensorField e (Correction.Phase1.linearStrain μ P Z)) O
+                                  x‖ ≤
+                            2 * |μ⁻¹| *
+                              ∑ d ∈ Finset.range (k + 1),
+                                ↑(k.choose d) * (δ ^ d * ‖iteratedFDeriv ℝ d (Z ∘ ↑e.symm) x‖) *
+                                  (δ ^ (k - d) * ‖iteratedFDeriv ℝ (k - d + 2) (P ∘ ↑e.symm) x‖)
+'CriticalEmbedding.Installation.NormalStrain.mixed_terms_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalHessianPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalHessianPair_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.norm_normalHessianPair_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalMixedTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalMixedTensor_eqOn_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalMixedTensor_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normalMixedTensor_weighted_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normalField_chart_mem_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartLinearStrain_eqOn_normalMixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartLinearStrain_jet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartLinearStrain_normal_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartLinearStrain_normal_weighted_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normal_hessian_sign_at_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.normal_value_at_one_point_insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.normal_history_and_self_gram_survive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

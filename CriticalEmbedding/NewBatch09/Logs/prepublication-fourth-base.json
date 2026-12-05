@@ -1,0 +1,15 @@
+{
+  "publication_expected_sha": "221eb7596850b2416b6cf672b6581335b1846b23",
+  "publication_base_tree": "7d2b98a6b69b3c22c90b74c91f0ea3543bf6e26b",
+  "successful_compiler_base": "83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5",
+  "claims_read_count": 302,
+  "claims_read_through": 7443735093,
+  "intermediate_sync": "f4314ecd4a9bc2d461dcf3fb2d6040f71d27ec9a",
+  "first_sync_files": 182,
+  "second_sync_files": 161,
+  "changed_existing_production_lean": [],
+  "changed_root_lake_pins": [],
+  "own_path_changes_by_others": [],
+  "source_and_log_audit": "Logs/strain-audit.json",
+  "scope": "Twelve verified NS/PN/LN sources only; five FR candidates excluded. Existing proof import closure unchanged by these syncs. No fresh compiler run is claimed by this rebase receipt."
+}

@@ -1,0 +1,39 @@
+{
+  "queued_unix": 1796495257.3588765,
+  "base_main": "46aeee674f698f58c2bc1cdc2c1a43f6d74fc789",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "HessianPair": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d",
+    "NormalStrainJets": "738841b579a30c1bd65c5e0b7128d9ec4f953bd8a4226a9cdd1e5b0cedcea837",
+    "ChartNormalStrain": "0d1194d63569e06e8f373f85364d66089269abbfe97d203603d24d827900c4d5",
+    "Checks": "6bdc63fcbee26ee52a09b4d1b164aa476dbd1ebf1edfeb08ea0de4260c64e60a",
+    "ProjectedHessianPair": "d237193c8dd3d539e4d9a49e0a629339404400c348e02b30c08dfd17ed190efa",
+    "ProjectedNormalStrain": "44aa561fb43c66bc903d571009547b5ea71ce2173f824b26d6619dec90d66359",
+    "InitialShapeStrain": "1554d7e8b9c303a278a0041c17a51255f6fb4c962c4b1b201c92fba166cfd99a",
+    "ProjectedChecks": "8210cb09e0f3acf06a271cb7a476b13b34dc6f232dd087ebade996ab7e91b540"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.Checks",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796495667.6469936,
+      "finished_unix": 1796495862.1811152,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/strain-first/lake.log",
+      "log_sha256": "db923e314909e01e3fb485c4c6b42993616205bd2fd04cdab80cb2a56e06c18e"
+    }
+  ],
+  "scope": "NS1\u20134 and PN1\u20134 full normal strain",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "ed3e1c1204cbd2427f690dc7d1cac2f604f8bf2a881fab45dc3655465d3e7355",
+  "lock_acquired_unix": 1796495667.6463802,
+  "finished_unix": 1796495862.1852167,
+  "passed": false
+}

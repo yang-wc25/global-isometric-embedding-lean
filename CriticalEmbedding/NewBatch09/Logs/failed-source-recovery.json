@@ -1,0 +1,16 @@
+[
+  {
+    "tag": "normal-first",
+    "matched": true,
+    "source_sha256": "bb12fced98ef82fee7980630156a06544c16356e3c29544d0c097b16dd20eedb",
+    "path": "CriticalEmbedding/NewBatch09/Logs/normal-first/source-NormalStrainJets.lean.txt",
+    "method": "Recover exact failed bytes by reversing the documented local edit; digest equals the original process receipt"
+  },
+  {
+    "tag": "transfer-second",
+    "matched": true,
+    "source_sha256": "a66ab32eb87b07901fe9e5480a5b797e9df85fca61c49b05811e0454b0faeedf",
+    "path": "CriticalEmbedding/NewBatch09/Logs/transfer-second/source-Checks.lean.txt",
+    "method": "Recover exact failed bytes by reversing the documented local edit; digest equals the original process receipt"
+  }
+]

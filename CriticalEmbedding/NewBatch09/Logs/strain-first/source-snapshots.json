@@ -1,0 +1,44 @@
+[
+  {
+    "name": "HessianPair",
+    "source_sha256": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d",
+    "archived": true
+  },
+  {
+    "name": "NormalStrainJets",
+    "source_sha256": "738841b579a30c1bd65c5e0b7128d9ec4f953bd8a4226a9cdd1e5b0cedcea837",
+    "archived": true
+  },
+  {
+    "name": "ChartNormalStrain",
+    "source_sha256": "0d1194d63569e06e8f373f85364d66089269abbfe97d203603d24d827900c4d5",
+    "archived": true
+  },
+  {
+    "name": "Checks",
+    "source_sha256": "6bdc63fcbee26ee52a09b4d1b164aa476dbd1ebf1edfeb08ea0de4260c64e60a",
+    "archived": true
+  },
+  {
+    "name": "ProjectedHessianPair",
+    "source_sha256": "d237193c8dd3d539e4d9a49e0a629339404400c348e02b30c08dfd17ed190efa",
+    "archived": true
+  },
+  {
+    "name": "ProjectedNormalStrain",
+    "source_sha256": "44aa561fb43c66bc903d571009547b5ea71ce2173f824b26d6619dec90d66359",
+    "current_sha256": "c07e8e85dc6772bdfa0702ef4abc5b53806490c37fca9b5b8df2c035cde05f36",
+    "archived": true,
+    "method": "Reverse the documented single rewrite edit; full SHA-256 equals the original process receipt"
+  },
+  {
+    "name": "InitialShapeStrain",
+    "source_sha256": "1554d7e8b9c303a278a0041c17a51255f6fb4c962c4b1b201c92fba166cfd99a",
+    "archived": true
+  },
+  {
+    "name": "ProjectedChecks",
+    "source_sha256": "8210cb09e0f3acf06a271cb7a476b13b34dc6f232dd087ebade996ab7e91b540",
+    "archived": true
+  }
+]
