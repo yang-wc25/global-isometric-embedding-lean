@@ -1,0 +1,330 @@
+{
+  "commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "parent_expected_sha": "46aeee674f698f58c2bc1cdc2c1a43f6d74fc789",
+  "branch": "main",
+  "force": false,
+  "publication_files": 40,
+  "changed_files": 38,
+  "changed_files_exact_allowlist_minus_unchanged": true,
+  "unchanged_payload_files": [
+    "CriticalEmbedding/CompactParametrix/EXTERIOR_PLAN.md",
+    "CriticalEmbedding/CompactParametrix/TENSOR_PLAN.md"
+  ],
+  "full_readback": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "git_blob": "4d9c19304727108345a39b8dd6b1793f4276198a",
+      "sha256": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbert-ext_all01.json",
+      "git_blob": "cda696c67aaf234c50c57a487c7a3e7d95e0437b",
+      "sha256": "17582bbda5a544ecb356b5762bf811b503261c83adf8dd4ecb709b7ed7942ec2",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbert-ext_all01.log",
+      "git_blob": "f729c1079e978957a0748bc43044b8fb5160d7b1",
+      "sha256": "8914fbea61b88190f7eaf80e7b731c3b318e848d8d59d3acdac8aeacccdcf9dd",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean",
+      "git_blob": "e6a70ff4e87b1ce5e141a947d639007d47cdb664",
+      "sha256": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorMatrix-ext_lake03.json",
+      "git_blob": "4d48332833f24f33c95b6a8ca85a2e1dcc1addb8",
+      "sha256": "5cd94d4418d4b0b8446d316ce6a780c21815f89476aa1b2ca202399ca921fe39",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorMatrix-ext_lake03.log",
+      "git_blob": "8a20f062279104fc63b98021e3f4c5988d0aa66a",
+      "sha256": "4c71594d535c106cee5952034e8ce16d69fd5d247913aae6501229f1cc7239e4",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean",
+      "git_blob": "6d56fb380324d9c200c64e91584033fef07d7fc4",
+      "sha256": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-hilbert04.json",
+      "git_blob": "6f04fbe0cbe1f4c4084032cf9ab532b0397a746d",
+      "sha256": "73e8483d789dddaddab4ad8e2365c9ab9b25c48311801357bb9ae654b42c58e8",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-hilbert04.log",
+      "git_blob": "204dc46d92fe3c671a16eb719ac2dabaa8a2b3c5",
+      "sha256": "b7bf169724f4656bfab84ac19ab8a31ce3bb263653950bfadd5faec00a394616",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean",
+      "git_blob": "71eb56cd3567ebad3cfac9aeb87c3adc7124c8dd",
+      "sha256": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert05.json",
+      "git_blob": "605ccae0a752d2b261354ebc88c25368245b537a",
+      "sha256": "8589e6dc009ef164a7c04d27f7cf1375aeb7dd3dc77fc0c2ffda9245e6f2b841",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert05.log",
+      "git_blob": "eda25e8d48888283a12c165c103a3edef96452c8",
+      "sha256": "b074e5e7d491452872660d7a82537d6c4db96439160a787283bb8fd373dc6b05",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean",
+      "git_blob": "957b32e631e20c8c3f31d26bb76e2dd63df7a1ba",
+      "sha256": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-ext_post13.json",
+      "git_blob": "679f271cf4bf47119d0ba864828790201ec57be4",
+      "sha256": "39ebb8198de5053fe61287d710a09dd2c7404ccc207ddb62859e1158489768e8",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-ext_post13.log",
+      "git_blob": "45066e147df9969c124d0ad9ea337a5f3b7baab3",
+      "sha256": "26d25f73187fd911901d63356386126d52a614a85ab425228acacb41c0a9ab08",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean",
+      "git_blob": "46ab97cb60cb89e2951e7804071e39764ae887a2",
+      "sha256": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-hilbert04.json",
+      "git_blob": "4a277ed406998a2a0eccb929117641040f4ccafb",
+      "sha256": "d59b1ad69248bff4120168098e3ed14c3f8f02fe15da06b50e7ae7916a629055",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-hilbert04.log",
+      "git_blob": "d3de72ecaa308400b12a6a6046090dcb92efbb05",
+      "sha256": "df73b7a69901afd99438d5fd23316adcc5891ffeb570f87a9437dc7e702febff",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-hilbert_lake01.json",
+      "git_blob": "71cb6acdd21803a6e31bf88bb8bb0f309f36544e",
+      "sha256": "3e4fa011bc562969642de2d2993f1332ef451d8a00968aff01c8bcbfdae6b64a",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-hilbert_lake01.log",
+      "git_blob": "8a1b5e2f7e5f118339111ecc9c0a0eac3778489e",
+      "sha256": "65c0ffa5d8a075aaab832119aad4a160d9963de939de91f2611744c60f9e2e3f",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_PACKET_AUDIT.md",
+      "git_blob": "365ae3c7701be810748ec9ac30cac6bafdd08ef3",
+      "sha256": "ce8d9491603c84819a09accdf8ee19599bcaf5508c67d2273d44db7294298a3e",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_VERIFICATION.json",
+      "git_blob": "4d1094b19681d159bf6bd650631fd6b6daccbfe8",
+      "sha256": "e3559e729fc6005b082fd9b309cd522f79975d7ef0c6a7644659e8efb59cbaf2",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TENSOR_AUDIT.md",
+      "git_blob": "ea602f9890cb252f2118d7a92782528646000d8e",
+      "sha256": "6db11749eb7965590a0d34a759ac126445d00c1158297086ea31d0ac64f5a515",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "git_blob": "d218776503826cfca9f7e759a37415e51978b7da",
+      "sha256": "fe6c8d51d59f406d9353f905a80200270eb2cd3b59ed6ec1c37b026dc2597de4",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md",
+      "git_blob": "2db8ec45e3d8d2205b8da309e5e0df7641afd48b",
+      "sha256": "19868ecb92851e20d4434d50baed6be20ebfac84c35ded4955760aff3086d145",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "git_blob": "2f18608f77a532ee38ad40dc73281fba87f7c75f",
+      "sha256": "454a0615fb42faa3bc3db68b852f012318ac85a20d01846aeecb378657a8c558",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md",
+      "git_blob": "9d0e893ea2d61251fa14083046e1063ee13ac6cb",
+      "sha256": "36ba7dd853bfd2b830caeff67c6f4d7cc33770a8bde8c440ca59a794d2ea278c",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_PLAN.md",
+      "git_blob": "d8ccb89c571000a576ed7f14d725be90d5bc90df",
+      "sha256": "da0625798e83f5b6e23e820994c24f2e2d78c07f9e37c372dfb55d6abc47cbe4",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TENSOR_PLAN.md",
+      "git_blob": "4a6bf1b8ce393a36c34ad361980bf795018b2e93",
+      "sha256": "9878867518284b73b1e73f954ca4761e71282819941d68f8bcd5d8e3c70c8d29",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_INTEGRATION_DOCS.json",
+      "git_blob": "89c2c6a93d31ca1d9e3568816295995afd013606",
+      "sha256": "2f3f49b68c54307325014fad747685db4ac0ecb16b8e0bb4f770113c75101f65",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PARITY_PLAN.md",
+      "git_blob": "d9624e3dceeeba94035ac4e2b03a94377d8b5a2e",
+      "sha256": "ad6594b63b54bf69d839bf2dec5ae57dfd8ce27af0a7137687330fc4c860d382",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "git_blob": "dc44c4e17ec56c3b0383de5fce7c01ea26bb6517",
+      "sha256": "74c4ab9d75b558c435ee82cf56808827133e9687564aec6b4e13337f36c85368",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert04.json",
+      "git_blob": "2c8743a79b4fe972b55ddb1516e637364985dc77",
+      "sha256": "b7f3badc7904d2469fa66d3c1050f1668efd67c3c1348bbdaf9da1c9a2650cc2",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert04.log",
+      "git_blob": "ed74c8f02f3dbba920ca85a3b3119c898ad3d993",
+      "sha256": "f3e78508e18de2832a19fd8bce36dc9b4caa01d8b277fff0a410dc06fa91fcb5",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-ext_post13.json",
+      "git_blob": "b5cca215698775a44587428574d4a3545001d8c3",
+      "sha256": "4a99b47826b9a05a5d0e0162e4d8bdcc2582030dcf64c471bd99aaaec4a32720",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-ext_post13.log",
+      "git_blob": "e6b7db7d92b81f0c8e5ca52dfad96ec8e4a8a457",
+      "sha256": "6868fa6f0b3e8b44d03a673f316e2957deb294793c5548724fd0f3120121e76e",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-tensor01.json",
+      "git_blob": "efe7c848618dae6f692d40a559e1c3db47f8e093",
+      "sha256": "94ecf9f72b9aff5722d11756b43a6574b364c3a1d11a9cc8d07ad5f1cb21d8cd",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-tensor01.log",
+      "git_blob": "e14e8ce4e46326801e744723dc9ef39b74caabca",
+      "sha256": "39c295d48db225b16dcaa7f96361f2368d39d6ec435323b7d1cbe22fec1c1085",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-ext_post13.json",
+      "git_blob": "00d6562fb5e2e49b9d4621c1167c5c6ca309b864",
+      "sha256": "83e27b2415f766c46b2e94eb134a337de9b8f1b91442c4e8557b963553cec112",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-ext_post13.log",
+      "git_blob": "a7fe56249f7f2ef50713f20be14cfa96c9ec8276",
+      "sha256": "ad9663836fc95e4596725cd74b8b6b97d673d1a4d108829a1385bb5eb38c17cb",
+      "full_text_equal": true,
+      "git_blob_equal": true
+    }
+  ],
+  "materialized_source_files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "sha256": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+      "git_blob": "4d9c19304727108345a39b8dd6b1793f4276198a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean",
+      "sha256": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+      "git_blob": "e6a70ff4e87b1ce5e141a947d639007d47cdb664"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean",
+      "sha256": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+      "git_blob": "6d56fb380324d9c200c64e91584033fef07d7fc4"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean",
+      "sha256": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+      "git_blob": "71eb56cd3567ebad3cfac9aeb87c3adc7124c8dd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean",
+      "sha256": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+      "git_blob": "957b32e631e20c8c3f31d26bb76e2dd63df7a1ba"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean",
+      "sha256": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+      "git_blob": "46ab97cb60cb89e2951e7804071e39764ae887a2"
+    }
+  ],
+  "materialized_at": "2026-12-05T18:28:57.410211+00:00",
+  "scope": "Six new Lean source/check files, fifteen declarations. CP14e/CP16/CP17/CP18 sources remain excluded.",
+  "postpublication_rebuild": "pending; no prepublication build is relabeled as a readback rebuild"
+}

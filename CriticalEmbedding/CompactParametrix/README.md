@@ -110,13 +110,28 @@ logs and are not counted as successes.
 
 This packet brings the cumulative source scope to 27 theorems and ten
 definitions or abbreviations, 37 declarations in sixteen Lean source/check
-files. Publication readback and the subsequent actual rebuild are separate
-gates recorded against the eventual immutable commit.
+files. Its source commit is `551883148319e1b8760d36deb85f3b2c50b9b72f`.
+All forty packet files matched complete text and Git-blob readback; thirty-eight
+were actual changes and two previously published frozen plans were unchanged.
+After materializing the six downloaded sources, only those modules' 96
+reproducible build artifacts were removed. The subsequent actual Lake command
+rebuilt all six, passing 2901 jobs in 17.432 seconds with all fifteen exact
+standard-axiom closures and unchanged hashes of all eight project sources.
+`READBACK_HILBERT.json`, `HILBERT_POST_PUBLICATION_VERIFICATION.json` and
+`HILBERT_POST_PUBLICATION_AUDIT.md` preserve the separate readback and rebuilding
+gates. The containing short runner exited one because later checks on separate
+unpublished drafts failed; its published-source Lake subcommand passed.
 
-CP14e's real degree inclusions and CP16's compact tensor maps are repaired
-drafts after their recorded strict failures; their next checks are pending.
-CP17's actual degree projections and CP18's parity representation transport
-remain uncompiled drafts. `EXTERIOR_PLAN.md`, `TENSOR_PLAN.md` and
-`PARITY_PLAN.md` preserve their previously frozen interfaces and ownership.
+CP14e's real degree inclusions and their four independent consumers now have
+strict exit-zero results and ten standard-axiom closures. CP16's compact tensor
+maps and four consumers also passed strict checks and all three axiom queries.
+Both retain their separate pending explicit Lake gates. CP17's repaired
+producer and five independent consumers now passed strict Lean with all seven
+standard-axiom closures; its explicit Lake gate remains pending. CP18's two
+producers passed strict Lean after this packet's bridge files were aligned
+with the unchanged original legacy-module interface. Its eight-query independent
+consumer remains pending. CP19 freezes one actual parity-projection identity.
+`EXTERIOR_PLAN.md`, `TENSOR_PLAN.md`, `PARITY_PLAN.md` and
+`PARITY_PROJECTION_PLAN.md` preserve these interfaces and ownership boundaries.
 The Hardy realization, full harmonic kernel, equivariant index and Theorem 1
 remain open upstream obligations.

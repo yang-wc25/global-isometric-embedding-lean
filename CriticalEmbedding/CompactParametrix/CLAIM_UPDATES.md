@@ -70,3 +70,17 @@ reuse与独审已分别只读核验Mathlib和B04/原#6源码无上述tensor紧�
 CP18c用原piLpExtendByZero将上述Euclidean parity坐标等距包含到同一full ExteriorHilbert，证明包含后的值严格是各真实Λ^q元素在exteriorHilbertEquiv下的有限和。CP18d消费原parityExteriorAction与Mathlib exteriorPower.coe_map，证明其与真正full ExteriorAlgebra.map(−id on V)的交换方图；真空仍取+1，不写成全外代数上的−id，不重证trace/sign。无新parity投影；CP17原range.starProjection仍唯一。现有TensorProduct.commIsometry及mapL_comp_commIsometry直接处理原#6相反tensor顺序，不再开同形叶。
 
 reuse/proof分别独占两个producer，原audit做m0 even/odd、m1生成元、m2同时0+2次、任意m真action与八项axioms消费者。当前CP14base八例/11声明已strict0且标准三公理，CP15五例/四声明同样strict0；唯一86865正在实际联合Lake，未预报成功。CP14e/TensorCompact剩余实际API诊断已修，待后批；CP17/18未验证不计发表。原三直属持续，无新队/孙代理/分支/定时任务，真正Koszul完成、index与Theorem1仍开放。
+
+
+---
+
+【B03 CP19 同一外奇偶range的正交投影身份｜一个最小互补叶，先图】
+
+已完整读273条Issue至7443366406并同步main99ded0ab9d605ecec736ac23e5939aa28d580608：相对本窗55188314完整281变更，其中71非历史源码/文档逐Gitblob相同，全部他组各自路径，公共root/Lake/pin/本窗均未改。B04 7443202285已明确使用本窗实际CP14/15并保留CP14e/16/17/18唯一producer；原#6 published/live parity与grading模块也再次查重。
+
+PARITY_PROJECTION_PLAN与DAG已先冻结。只新增CompactParametrix/ExteriorParityProjection.lean及Checks，恰一条公共算子等式：原parity filter中同一CP17 genuine degree projections的有限和，等于同一CP18 exteriorParityInclusion真实range的Mathlib starProjection。range子空间的CompleteSpace在结论的letI内由FiniteDimensional.complete导出，不作新前提；m0及两个Bool均保留。
+
+该等式补实际parity family→Hilbert inclusion→projection sector的对象身份。真正range及fixed-vector结论直接消费Mathlib range_starProjection/starProjection_eq_self_iff，不再登记重复定理；不定义新P_b、不重证一般projection代数、不认领原sign/trace/index或B04 Hardy/总次数/harmonic。复用原piLpExtendByZero支持和CP17坐标mask，对同一blade作验证即可。
+
+原reuse直属独占一producer、audit独占实际range/原parity向量/m0 odd消费者与一项axioms，proof只读复核。CP17/18当前仍在原唯一30797有限严格批，不因这个登记计成功；不添加编译流或代理。已发55188314六源postreadback真实6Built，2901jobs/17.432s/exit0，15项标准公理，独审归档中；混合runner因另两未发文件失败仍如实exit1。Theorem1开放，继续同原三直属，无孙代理/新窗/分支/定时任务。
+

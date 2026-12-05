@@ -1,7 +1,7 @@
 {
   "packet": "CP14 basic exterior Hilbert model and CP15 finite tensor factor",
   "publication_parent": "46aeee674f698f58c2bc1cdc2c1a43f6d74fc789",
-  "status": "strict_and_explicit_lake_verified_before_source_publication",
+  "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
   "source_files": [
     {
       "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
@@ -245,13 +245,17 @@
   "source_revision": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
   "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "lean": "4.35.0",
-  "postpublication_readback": "pending against the actual immutable source commit",
-  "postpublication_recompile": "pending; no prepublication output is relabeled",
+  "postpublication_readback": "40/40 exact full text and Git blob; 38 changed files and two unchanged frozen plans; see READBACK_HILBERT.json",
+  "postpublication_recompile": "Actual rebuild of all six readback modules passed; see HILBERT_POST_PUBLICATION_VERIFICATION.json",
   "excluded_source_nodes": [
     "CP14e degree inclusions",
     "CP16 compact tensors",
     "CP17 degree projections",
-    "withheld overlapping original-window-6 sources"
+    "withheld overlapping original-window-6 sources",
+    "CP19 parity projection identity"
   ],
-  "theorem1": "open; the root entry is the unchanged target proposition, not a proof"
+  "theorem1": "open; the root entry is the unchanged target proposition, not a proof",
+  "source_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "postpublication_exit_code": 0,
+  "postpublication_log_sha256": "0369e2f6b76ef90ceb401f8ebf8f0d6aa39f2668351479050888af6be2560eaa"
 }

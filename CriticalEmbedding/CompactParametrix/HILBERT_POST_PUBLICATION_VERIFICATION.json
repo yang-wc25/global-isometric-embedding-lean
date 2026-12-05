@@ -1,0 +1,145 @@
+{
+  "commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "parent_expected_sha": "46aeee674f698f58c2bc1cdc2c1a43f6d74fc789",
+  "branch": "main",
+  "force": false,
+  "full_readback_files": 40,
+  "actual_changed_files": 38,
+  "unchanged_payload_files": [
+    "CriticalEmbedding/CompactParametrix/EXTERIOR_PLAN.md",
+    "CriticalEmbedding/CompactParametrix/TENSOR_PLAN.md"
+  ],
+  "readback_receipt": "READBACK_HILBERT.json",
+  "readback_receipt_sha256": "116b3401eb73be92e4ba063eb94343355985a98b31b91729b33892a82670de41",
+  "materialized_at": "2026-12-05T18:28:57.410211+00:00",
+  "postpublication_started_at": "2026-12-05T18:39:52.516145+00:00",
+  "seconds_after_materialization": 655.105934,
+  "actual_source_modules_built": [
+    "ExteriorHilbert",
+    "ExteriorMatrix",
+    "ExteriorAdjoint",
+    "ExteriorHilbertChecks",
+    "TensorEuclidean",
+    "TensorEuclideanChecks"
+  ],
+  "postpublication_cache_artifacts_removed": 96,
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "--fail-fast",
+    "+CriticalEmbedding.CompactParametrix.ExteriorHilbertChecks:olean",
+    "+CriticalEmbedding.CompactParametrix.TensorEuclideanChecks:olean",
+    "CriticalEmbedding"
+  ],
+  "lake_exit_code": 0,
+  "lake_jobs": 2901,
+  "lake_seconds": 17.432192956999643,
+  "lake_log": "Logs/HilbertTensor-lake-hilbert_post15.log",
+  "lake_log_sha256": "0369e2f6b76ef90ceb401f8ebf8f0d6aa39f2668351479050888af6be2560eaa",
+  "lake_receipt_sha256": "486dc088628e5a3f50607695e65688f016c2a8898911fb3232782f275641201f",
+  "source_sha256_before": {
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+    "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+    "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+    "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+  },
+  "source_sha256_after": {
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+    "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+    "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+    "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+  },
+  "exact_public_axioms": {
+    "CriticalEmbedding.CompactParametrix.ExteriorHilbert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorBladeBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_apply_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorCreate_blade_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorContract_toMatrix_eq_wedge_conjTranspose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_toMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_of_toMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_creation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_tmul_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_symm_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.completeSpace_tensorEuclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "public_declarations": 15,
+  "same_target_proposition_not_proved": true,
+  "replayed_warning_count": 7,
+  "outer_runner_exit_code": 1,
+  "outer_runner_reason": "Separate unpublished CP17 deprecation diagnostics and CP18 module-format incompatibility; neither is a failure or hidden assumption of the published six-source packet.",
+  "independent_audit": "HILBERT_POST_PUBLICATION_AUDIT.md",
+  "independent_audit_sha256": "61790c27a49bd325b3f928607f67b31c5acda56ef4140420f1a51494875c425c",
+  "theorem1": "open; only the stated auxiliary results are verified"
+}

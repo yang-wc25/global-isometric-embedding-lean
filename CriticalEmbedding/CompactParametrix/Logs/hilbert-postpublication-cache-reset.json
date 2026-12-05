@@ -1,0 +1,393 @@
+{
+  "source_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "materialized_at": "2026-12-05T18:28:57.410211+00:00",
+  "cache_reset_at": "2026-12-05T18:30:21.772176+00:00",
+  "removed_reproducible_artifacts": [
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.ilean",
+      "sha256": "d6a0a25253a0ef9f29d9b0be914587c8bde99d219518e50e7423d79cbaa7ba91"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.ilean.hash",
+      "sha256": "8097dc4ae20d23253c97bee89f39dd48fe062b7055029d68828a7a377d6c7390"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.ir",
+      "sha256": "a467a10032c93ac3a2f8c6d7c7fb9977eb87ac433e091d1aaba5a3dbdf9fb671"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.ir.hash",
+      "sha256": "13b4252e5d8b20925d22a2468bc5b0c183880a9197be1a63ac257a5df3712ea2"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.ir.sig",
+      "sha256": "b1918fbb6a4638be5db58fdc3b43cdcd6f5d998a926275ab1a9b65e59570577e"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.ir.sig.hash",
+      "sha256": "d86456b4e25148255290bfd093eff72499eb9735b70e695e5c45ed4d0784d226"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.olean",
+      "sha256": "49e49bab5e62aa022bb2493d85128c99d3675344dccb43338ab15a79bc1a4a3c"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.olean.hash",
+      "sha256": "7372019caef958fc5809d67921283e000039dfe790313e97dc10027c2a429b67"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.olean.private",
+      "sha256": "915343fd0a197bda92a821ad8727ce11adcf404f8711c9811b1f4c660ffbbd08"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.olean.private.hash",
+      "sha256": "db361c25b5da5680f7d4d6a67257f4c5a2fd3bdb0596ca6545b8e2d508b07960"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.olean.server",
+      "sha256": "61869664ca07cd41a221e6faf083488969d6b47dea1708f90499fd5b63fb4471"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.olean.server.hash",
+      "sha256": "6aa17a50710f5ae94d4cd795f2cf77f16d8ecf1f151eea0d39ddef8c8a86b78b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbert.trace",
+      "sha256": "c458fb99a7a01ae10a88225e02a894b334b9f146cc507fe281aa3800c8772e08"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorHilbert.c",
+      "sha256": "c51dc1ba8ddf80d21f06f1d37820bde40e0ffd6d60bd4e2eabb4fb22c5fbc7d8"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorHilbert.c.hash",
+      "sha256": "cbe8f097c0015c02c32ed9b32ba4b1e67f67c03d0082be96aaa3ce57d246b540"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorHilbert.setup.json",
+      "sha256": "3c9d54ef2c159cdb1942aa5a2dd720504babba5049f65219aa66c1cedad20c0e"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.ilean",
+      "sha256": "46d56cf20a914d840a0cc22aaed8619bdc4125b8a6e26d0c964a336ad8ed609b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.ilean.hash",
+      "sha256": "1d124fe2190d8225ea36c252c34dc91c33eccbb9edf94b8daccd73e8dd8f3225"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.ir",
+      "sha256": "9fa2e48eb9bbbbfafd5e976fd0f02cefa048911821bc6c888e53c273069a6943"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.ir.hash",
+      "sha256": "969fa3383aef3a45e440dbbc6d6b44051c622926b00f2f9757e7739868c12a89"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.ir.sig",
+      "sha256": "5a5736dd31cc60f4582ad507b04e8a5c09bbadc826ba57d4e4ba4a12965ee154"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.ir.sig.hash",
+      "sha256": "8a3f3518721b4d9425c9f0cf61906742569ea681f7eceab87b66a51ee1102d16"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.olean",
+      "sha256": "ce10288b0f0c7ca3a230c2e1ef53f71ee7a38bd3bd3feed7c90a6e5f3596a77d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.olean.hash",
+      "sha256": "8c86fa8c276728594939c07856e4d2af808e3f0a0088888cb4e87eb5ff553e7e"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.olean.private",
+      "sha256": "3c7cb6b6ea22b8a3784b17f1a2debd4ebe7f9c0de754f0254dab41c34216437e"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.olean.private.hash",
+      "sha256": "c57a04e8ea0793006ad9cdf998eeaeb7b55116cb88485845ea379256a1caf37e"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.olean.server",
+      "sha256": "6087c0b82a93a2a0961233efb452260d47ecb60bc3c35c9f29c448d921929803"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.olean.server.hash",
+      "sha256": "96b46b9eefacfba39c689de7eabb9225e7c7e1f7bbc51ff5bb756a64f78ab7eb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorMatrix.trace",
+      "sha256": "7e2c0cb80694de47d7b786605dbdf3de8609127bdc8c022168cb733056d0ce25"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorMatrix.c",
+      "sha256": "4068ee15c826ef940c34cd4f0e8aa6fa3e85e70dab24a7b87a2b4ec24d1e6615"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorMatrix.c.hash",
+      "sha256": "2162eefa329dd9f728625d8087d2e1b67754f1fc89ef39a481b47bade64235cc"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorMatrix.setup.json",
+      "sha256": "9be99be76f79282b2900b9830cb1536fe7b2263c9b028671ce1f96d27c22f61e"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.ilean",
+      "sha256": "90f042c6f11aa85347d64bf8bdb1a1a1c033c0bb25aa08fdb2fd552fb2f86f58"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.ilean.hash",
+      "sha256": "9ec2903d96850235328f86061595bb5bbcc4daa5b757e853325bd614ea9e49cb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.ir",
+      "sha256": "9b5938496281ab8a14220c19b7735f26d40d7224ae0b2215c96d9b85cdef119c"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.ir.hash",
+      "sha256": "afdd500355def2027941ed3b03b67101a3710f9ebb7d94c0c2df280f80a27d67"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.ir.sig",
+      "sha256": "f3ba505b00ccb225f8f9c6b6c3903888c92d863e3d712d4650f75095b26af826"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.ir.sig.hash",
+      "sha256": "a187c3cb8cb27ff79337802b179f10930c4951368f15ad2850c2bf2a11143bdb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.olean",
+      "sha256": "13ec923d07a44b45b14bf9d8c8f9d2e0139591f0c8c39cd9afed66453f3f8227"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.olean.hash",
+      "sha256": "4f90a6cc2fdc8201d88395b85fdf848f30418248308f1aabd12758cbbba48b01"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.olean.private",
+      "sha256": "3ef052382f6954531cd1c15a564d9b6cd4b2165dd8b7cdc98bac0a567f8ed3a7"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.olean.private.hash",
+      "sha256": "d6c1c1f513a4bd85d90323df37e30770a3541f988b33895f515acf4c4cebb4af"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.olean.server",
+      "sha256": "0104a75be9406788d339c1d4f98908bf56ed082df8cf0561549467adc78941e3"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.olean.server.hash",
+      "sha256": "9a2ca422b896cb6fccbc9dada8d007b24ef2bc7aee0b1e58b25eb89819561016"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.trace",
+      "sha256": "7a7c54a6835b2d297ce98baa19d855ffa600751ab38b8919364bf6bf7208b147"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.c",
+      "sha256": "c4e1b262fa773a4c1e8ac9cc78d85372649f503fdf0cc72cbb3ff4883b7b130d"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.c.hash",
+      "sha256": "8eff7e1b3efe482672bcb2f45ce98412cbcc23e79b11bb021e0b306538a62f61"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.setup.json",
+      "sha256": "16972f22b31c929ad3cacb7f670681f67265d8f409ac008658d4b5564220bf77"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.ilean",
+      "sha256": "cf7f4f302b8ce7a55c0a3306d83a558a01a14461c73501f95bbc384ae0b38f57"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.ilean.hash",
+      "sha256": "91f3cd3d2ec25c625cf5d09dfd81288a672968b5f5e4c33e36a34b4edfa71072"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.ir",
+      "sha256": "f5ec039dddead82a37e666d0ddff450cc52004a4cb4c77f3e18494793f5de732"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.ir.hash",
+      "sha256": "56fde39fc1237860959e7ed94c2a513eb44cf5690d9269aa1f846fe160fe4645"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.ir.sig",
+      "sha256": "62b646b9a6ff28da541296c40520158b8e4ce3b591eb20b2c458cca5c16d863a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.ir.sig.hash",
+      "sha256": "e1e6ad48d4e2af366184039f5be596fcec2fb75b3eac0ec8a9e0f3562d3659f9"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.olean",
+      "sha256": "b9ab871082b4afe99581b95e1ea7e2e3139c3055f33ec6af55d26cf1ece432c9"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.olean.hash",
+      "sha256": "9cef6f408e40c2fb70930579479b4382e9f5af2c5127589e50fcc4e35ff6bd4a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.olean.private",
+      "sha256": "3b3c3480eca1f24e54d5d9841375999b48001c9f1509a719a7839080a4ddb69b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.olean.private.hash",
+      "sha256": "b9a8b56f2c77ce29872557d2af9fe5a8c0ce3f5bc2b973eeb2dc91d46ffc53b5"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.olean.server",
+      "sha256": "7cc9c06f5728850473a36ce4f1663f32e0b62a9e6078fbb5dd76863aec40eb00"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.olean.server.hash",
+      "sha256": "43ab14fa06f3ba690e8303957fde932affa8ced0a80b36c1fc7423c2b97cdd1d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.trace",
+      "sha256": "4096d2cdf1c08c7d89f3716cf332db0dd8bae5766e6daefbd247131815cfd696"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.c",
+      "sha256": "ebf158ac66a4a27ba9c0bb3049580dbb9e2313568b04e935b68953ebe120e7a1"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.c.hash",
+      "sha256": "d2b8edf65a96bc7ee7b5cfac284c227b7eb40df171c439bd689307038775bab1"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.setup.json",
+      "sha256": "fc553ee1ca6808af73eece8843a7e29576b8c4b622495c3a16b3b9f76e837ba7"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.ilean",
+      "sha256": "9a695b6c94d7869b4f2dff87447efc50dc9c060f96ea8969dad72197ddadbd35"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.ilean.hash",
+      "sha256": "5a9eb221be7f4acc7bc4b55899fc6d3087f5ac56b8203d06577fb4e4fe9c5595"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.ir",
+      "sha256": "552178372b5d00ee33cd6e079d56c8afcefe1a6e153b76ff24eff03ceb02b50f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.ir.hash",
+      "sha256": "2fd11b7b6adfe7bfcab7dba93e3a62b8e93a7e34f6832e57c324c1e97c306015"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.ir.sig",
+      "sha256": "8e0b5ba4a511c499b85788770e210aa4f64390ca423963a800f79512d1b78d06"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.ir.sig.hash",
+      "sha256": "a16928dd544b44305bb9e2b7c6ab740408b9c0b35d7cb50a0a1fc568df720974"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.olean",
+      "sha256": "14fcb384bd811d2ea65d47b541a4683fb550280285d581d166dcb2fc75f5d910"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.olean.hash",
+      "sha256": "1a21ae02a3386cae970e9b48b998f3b0f21947ef84b78586bd1dfb2c20e3fef3"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.olean.private",
+      "sha256": "9bd6c2588cd3a84c359a016a229645637225e8abea3d4b974e5c8d14fbcedf08"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.olean.private.hash",
+      "sha256": "24b5c1a0fa4b1d784786e221a07a041b12976699ae0ea1af887d32cc80662628"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.olean.server",
+      "sha256": "1ffa5db2fc68e8bf5fa0d0c37a2a3af77d7538868ddbe7981d0e60c2bf74e161"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.olean.server.hash",
+      "sha256": "e4fc8e29cb574db7b8ffc3793012d5ed191ad8d920cc38c863d13139fe29e36f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.trace",
+      "sha256": "508b0588b3e0e4681043364342dfde6dad3f2aca3c439249d4b8fc0d5b560598"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/TensorEuclidean.c",
+      "sha256": "92f45afb0e67046c078bd32a8903feb231552debf52fe814ee726e09d1f824a8"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/TensorEuclidean.c.hash",
+      "sha256": "fdafc7db156c9378d97b2abf71669b8d9891e8d3a0b6c4599fafdae961275f6d"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/TensorEuclidean.setup.json",
+      "sha256": "9b84d64b99412771e940b8609881f3c31f4dcc8c91fc7945127c7d308b36f3f5"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.ilean",
+      "sha256": "14c7aeba2ec577a4c13c8f6991564bfba8cc00773cf7b7763ab76bc020088067"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.ilean.hash",
+      "sha256": "59e69ab3c626fe0cfb6d378585dc5d735628fabccf99a974a229e0d07deaa950"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.ir",
+      "sha256": "be0bec5068bf539fe1f621bc1ac59eff1512baf18bc5882e67d3cf8870f705dd"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.ir.hash",
+      "sha256": "d65671dd55d30419e3d2440b4bca963a7d27d0cc75746410b9deb5807c9ea129"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.ir.sig",
+      "sha256": "b88aaf18ecd650dcc476c45d60f6550590122bface55e2d03f8840ab34d79fed"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.ir.sig.hash",
+      "sha256": "a48554ba1e2136cce9bcb50f36988fc209875bd3bdf1ac8e1af194361493074b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.olean",
+      "sha256": "27f3a17a7d2edbdaff3600654fce7aa9983cb0134d87c5d5e35b4b27828549c3"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.olean.hash",
+      "sha256": "d3fafe0b865f9b92c37d06901da7d73d66b61572f469c90ba116704d87d4ceb1"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.olean.private",
+      "sha256": "a80856c3b6262375082312c4de41a72bff9b308f354e2bbc8ac09bba1704971d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.olean.private.hash",
+      "sha256": "b4493468e97d5eaeb2b5ab4ae91c2ed91093d017382105206e062b652e9401ca"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.olean.server",
+      "sha256": "a2048901fa28f5f071a83d04766639addcca50500cea5da2219d5862541ed2c1"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.olean.server.hash",
+      "sha256": "3f86a98a10d6504631f440921aede45943813f628dc98f01839dd408eaeb3775"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.trace",
+      "sha256": "5e19419fa52d23286149d25945a5499f6b4221655da85a31d2958cc1caf20218"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.c",
+      "sha256": "c62423f32e6a7372dc67fe6e9dfa919dd28bd633dc1cff238fe2a8fea34b2c8d"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.c.hash",
+      "sha256": "d16607100be0ee2b9377a9ce3d990795c58419dc55527858401a095168006521"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.setup.json",
+      "sha256": "f3ebe46693f9ed470db5c1855938a56615760122e446f3623d37e09a01f43226"
+    }
+  ],
+  "sources_unchanged": true,
+  "scope": "Only six published CompactParametrix modules; no package or other-team artifact removed."
+}

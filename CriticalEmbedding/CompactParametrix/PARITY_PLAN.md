@@ -73,3 +73,14 @@ The independent auditor owns `ExteriorParityChecks.lean`, querying all eight exa
 
 At this freeze no CP18 source is implemented or compiled. CP14e is a repaired draft awaiting its next real check. CP14 basic and CP15 have all strict producers/consumers verified and are in the sole explicit Lake queue. No proof of the full Hilbert Koszul kernel, Fredholm index or Theorem 1 is inferred from this node.
 
+## Actual module-format compatibility, recorded after the first check
+
+The initial CP18 direct check at 2026-12-05 18:40:14 UTC exited one at the import boundary:
+Lean 4.35 rejects importing the original legacy `P02.ExteriorParitySum` from a
+file using the new `module` format. Its mathematical body was not checked in
+that run. Only this packet's three CP18 files were changed to ordinary Lean
+format, retaining the original published dependency and all eight frozen
+mathematical signatures. No other team's source or compiler/linter setting was
+changed. The next strict check remains a separate actual gate. Any Lake
+compatibility notices will be retained in its raw output.
+

@@ -213,8 +213,9 @@
         "Mathlib EuclideanSpace",
         "Mathlib finite-dimensional linear-map continuity"
       ],
-      "status": "strict_and_explicit_lake_verified_ready_for_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f"
     },
     {
       "id": "NB03.CP14b",
@@ -223,8 +224,9 @@
         "Mathlib ExteriorAlgebra.basis_mul_of_disjoint",
         "Mathlib CliffordAlgebra.contractLeft_ι_mul"
       ],
-      "status": "strict_and_explicit_lake_verified_ready_for_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f"
     },
     {
       "id": "NB03.CP14c",
@@ -233,8 +235,9 @@
         "NB03.CP14b",
         "actual signed insertion/deletion coefficients"
       ],
-      "status": "strict_and_explicit_lake_verified_ready_for_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f"
     },
     {
       "id": "NB03.CP14d",
@@ -244,8 +247,9 @@
         "NB03.CP14c",
         "Mathlib actual matrix-adjoint identity"
       ],
-      "status": "strict_and_explicit_lake_verified_ready_for_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f"
     },
     {
       "id": "NB03.CP14e",
@@ -255,7 +259,7 @@
         "Mathlib exteriorPower basis coherence",
         "Mathlib LinearIsometry.piLpExtendByZero"
       ],
-      "status": "revised_after_hilbert05_actual_type_mismatch_next_check_pending",
+      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
       "publish": false
     },
     {
@@ -266,8 +270,9 @@
         "Mathlib tensor inner_tmul",
         "Mathlib finite PiLp inner product"
       ],
-      "status": "strict_and_explicit_lake_verified_ready_for_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f"
     },
     {
       "id": "NB03.CP15b",
@@ -276,8 +281,9 @@
         "NB03.CP15a",
         "actual pure-tensor coordinate law"
       ],
-      "status": "strict_and_explicit_lake_verified_ready_for_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f"
     },
     {
       "id": "NB03.CP15c",
@@ -287,8 +293,9 @@
         "Mathlib finite PiLp completeness",
         "Mathlib IsometryEquiv.completeSpace"
       ],
-      "status": "strict_and_explicit_lake_verified_ready_for_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f"
     },
     {
       "id": "NB03.CP16a",
@@ -298,7 +305,7 @@
         "Mathlib tensor induction",
         "Mathlib ContinuousLinearMap.rTensor"
       ],
-      "status": "revised_after_hilbert05_actual_composition_and_deprecation_errors_next_check_pending",
+      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
       "publish": false
     },
     {
@@ -310,7 +317,7 @@
         "NewBatch04.isCompactOperator_blockOperator",
         "Mathlib PiLp.continuousLinearEquiv"
       ],
-      "status": "revised_after_hilbert05_actual_composition_and_deprecation_errors_next_check_pending",
+      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
       "publish": false
     },
     {
@@ -321,7 +328,7 @@
         "Mathlib mapL_comp_rTensor",
         "compact-operator composition ideal"
       ],
-      "status": "revised_after_hilbert05_actual_composition_and_deprecation_errors_next_check_pending",
+      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
       "publish": false
     },
     {
@@ -332,7 +339,7 @@
         "Mathlib Submodule.starProjection",
         "actual finite-dimensional subspace completeness"
       ],
-      "status": "source_draft_uncompiled_dependency_CP14e_pending",
+      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
       "publish": false
     },
     {
@@ -343,7 +350,7 @@
         "NB03.CP14e inclusion single",
         "Mathlib piLpExtendByZero off-range zero"
       ],
-      "status": "source_draft_uncompiled_dependency_CP14e_pending",
+      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
       "publish": false
     },
     {
@@ -353,7 +360,7 @@
         "NB03.CP17b",
         "Mathlib starProjection adjoint and idempotence"
       ],
-      "status": "source_draft_uncompiled_dependency_CP14e_pending",
+      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
       "publish": false
     },
     {
@@ -364,7 +371,7 @@
         "Mathlib Finset.card_le_univ",
         "finite coordinate partition"
       ],
-      "status": "source_draft_uncompiled_dependency_CP14e_pending",
+      "status": "production_and_independent_consumers_strict_exit0_explicit_lake_pending",
       "publish": false
     },
     {
@@ -375,7 +382,7 @@
         "Mathlib Set.powersetCard.prodEquiv",
         "Mathlib finrank_fin_fun and card_le_univ"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "production_strict_exit0_independent_consumers_and_explicit_lake_pending",
       "publish": false
     },
     {
@@ -386,7 +393,7 @@
         "NB03.CP14e",
         "Mathlib Pi linear equivalences"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "production_strict_exit0_independent_consumers_and_explicit_lake_pending",
       "publish": false
     },
     {
@@ -397,7 +404,7 @@
         "NB03.CP14e actual inclusion square",
         "Mathlib LinearIsometry.piLpExtendByZero"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "production_strict_exit0_independent_consumers_and_explicit_lake_pending",
       "publish": false
     },
     {
@@ -408,7 +415,19 @@
         "Published SignedPencils.P02.parityExteriorAction",
         "Mathlib exteriorPower.coe_map"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "production_strict_exit0_independent_consumers_and_explicit_lake_pending",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP19",
+      "file": "ExteriorParityProjection.lean",
+      "dependencies": [
+        "NB03.CP17b actual degree-mask formula",
+        "NB03.CP18a actual filtered degree menu",
+        "NB03.CP18c actual isometric inclusion",
+        "Mathlib starProjection characterization"
+      ],
+      "status": "single_signature_frozen_before_implementation",
       "publish": false
     }
   ],
@@ -440,5 +459,9 @@
   "cp13_published_commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
   "cp13_postpublication_evidence": "3093c29a5e1566ae0765e7ebe3d6a9e4a50fbee2",
   "cp18_interface": "PARITY_PLAN.md; eight public signatures frozen at 2026-12-05 18:22:27 UTC before implementation",
-  "cp18_claim": 7443077531
+  "cp18_claim": 7443077531,
+  "cp19_interface": "PARITY_PROJECTION_PLAN.md; one exact operator equality, no new definition",
+  "cp19_claim": 7443389655,
+  "hilbert_tensor_source_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "hilbert_tensor_postpublication": "HILBERT_POST_PUBLICATION_VERIFICATION.json; actual six-module rebuild exit0 with 15 standard-axiom closures"
 }
