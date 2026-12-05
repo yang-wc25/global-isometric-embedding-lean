@@ -1,7 +1,7 @@
 {
   "packet": "CP14e genuine exterior degrees, CP16 compact tensors, CP17 orthogonal projections",
   "publication_parent": "34763f93c4340e6be3fc2671ea75a0f039c7e28b",
-  "status": "strict_and_explicit_lake_verified_before_source_publication",
+  "status": "source_published_full_readback_and_actual_postpublication_rebuild_verified",
   "source_files": [
     {
       "path": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
@@ -303,12 +303,13 @@
   "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "lean": "4.35.0",
   "dependency_cache": "DEPENDENCY_CACHE_CP16.json; published 1042c1f seven-source closure, not local compilation",
-  "postpublication_readback": "pending against the actual immutable source commit",
-  "postpublication_recompile": "pending; no prepublication output is relabeled",
+  "postpublication_readback": "READBACK_DEGREE.json; 44/44 complete text and Git blob, exact42 changes and2unchanged plans",
+  "postpublication_recompile": "DEGREE_POST_PUBLICATION_VERIFICATION.json; actual six-module rebuild2920jobs exit0/16.009469s,20exact standard-axiom closures",
   "excluded_source_nodes": [
     "CP18 parity transport",
     "CP19 parity projection equality",
     "withheld overlapping original-window-6 sources"
   ],
-  "theorem1": "open; the root entry is the unchanged target proposition, not a proof"
+  "theorem1": "open; the root entry is the unchanged target proposition, not a proof",
+  "source_commit": "221eb7596850b2416b6cf672b6581335b1846b23"
 }

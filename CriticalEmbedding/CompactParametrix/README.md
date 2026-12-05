@@ -155,15 +155,28 @@ seventeen project-source hashes remained unchanged and all twenty exact
 standard-axiom query outputs were present. The seven warnings belong to the
 unchanged external metric and target modules. `DEGREE_PACKET_AUDIT.md`,
 `DEGREE_VERIFICATION.json` and `TENSOR_COMPACT_AUDIT.md` distinguish the two
-runs and preserve all immediately preceding failures. Downloaded-source
-readback and a fresh postpublication rebuild remain separate release steps.
+runs and preserve all immediately preceding failures.
+
+The source commit is `221eb7596850b2416b6cf672b6581335b1846b23`, based on
+`34763f93c4340e6be3fc2671ea75a0f039c7e28b` with a non-force compare-and-swap.
+All 44 files matched complete remote text and Git-blob readback, including two
+unchanged previously published plans; the compare contained exactly 42
+allowlisted changes. After the six downloaded sources were materialized,
+only those modules' 96 reproducible build artifacts were removed. The actual
+postpublication command then rebuilt all six, completing 2920 jobs in 16.009
+seconds. All 17 project-source hashes were stable, and all 20 exact native
+axiom queries used only the standard three axioms. `READBACK_DEGREE.json`,
+`DEGREE_POST_PUBLICATION_VERIFICATION.json` and
+`DEGREE_POST_PUBLICATION_AUDIT.md` preserve the download, cache reset, actual
+build chronology and independent verification.
 
 CP18's two parity producers and CP19's projection-identity producer have
 strict exit-zero receipts. The first independent consumers printed all nine
 standard-axiom queries, but each returned one due to a dimension-zero consumer
 elaboration failure. Those consumers were repaired without changing any
-production statement; their new strict checks and explicit Lake gates remain
-pending. `PARITY_PLAN.md` and `PARITY_PROJECTION_PLAN.md` preserve the exact
+production statement. Both repaired consumers subsequently passed strict
+Lean with all nine exact standard-axiom queries. The separate explicit Lake
+gate is pending. `PARITY_PLAN.md` and `PARITY_PROJECTION_PLAN.md` preserve the exact
 original representation and action. These source files remain outside the
 degree packet and its count.
 
@@ -171,7 +184,11 @@ B04 explicitly requested the two generic square-zero Hilbert energy and
 kernel implications in Issue comment 7443624618. CP20 was then frozen in
 `HARMONIC_PLAN.md` and registered at 7443667955 before implementation.
 It adds no normality, finite-dimensionality, closed-range or precomputed
-orthogonality assumption. These new drafts are excluded from this packet.
+orthogonality assumption. Both producer and independent consumer passed
+strict Lean, including a nonzero square-zero map on the real Hilbert plane
+and the zero-dimensional complex boundary. Both exact theorem closures use
+only the standard three axioms. Their separate explicit Lake gate is pending,
+and these continuation sources remain excluded from the degree packet.
 `HARMONIC_REUSE.md` records the existing Mathlib inputs and the independent
 hand calculation of B04's proposed Dirac square, without counting that
 calculation as a Lean result. The actual Hardy harmonic kernel, equivariant
