@@ -1,0 +1,61 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +CriticalEmbedding.CompactParametrix.ExteriorHilbertChecks:olean +CriticalEmbedding.CompactParametrix.TensorEuclideanChecks:olean CriticalEmbedding
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+PROJECT_SOURCE_HASHES={"CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56", "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71", "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c", "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7", "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246", "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3", "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c", "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"}
+✔ [2522/2528] Built CriticalEmbedding.CompactParametrix.ExteriorHilbert (1.0s)
+✔ [2526/2540] Built CriticalEmbedding.CompactParametrix.ExteriorMatrix (3.8s)
+✔ [2538/2542] Built CriticalEmbedding.CompactParametrix.ExteriorAdjoint (1.9s)
+ℹ [2539/2794] Built CriticalEmbedding.CompactParametrix.ExteriorHilbertChecks (2.0s)
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:75:0: 'CriticalEmbedding.CompactParametrix.ExteriorHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:76:0: 'CriticalEmbedding.CompactParametrix.exteriorBladeBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:77:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:78:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:79:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:80:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:81:0: 'CriticalEmbedding.CompactParametrix.exteriorCreate_blade_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:82:0: 'CriticalEmbedding.CompactParametrix.exteriorContract_toMatrix_eq_wedge_conjTranspose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:83:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_toMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:84:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_of_toMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:85:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_creation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2848/2850] Built CriticalEmbedding.CompactParametrix.TensorEuclidean (2.4s)
+ℹ [2849/2892] Built CriticalEmbedding.CompactParametrix.TensorEuclideanChecks (2.6s)
+info: CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean:47:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean:48:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_tmul_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean:49:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_symm_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean:50:0: 'CriticalEmbedding.CompactParametrix.completeSpace_tensorEuclidean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2865/2892] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2899/2901] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2901 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=17.615

@@ -1,0 +1,41 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "--fail-fast",
+    "+CriticalEmbedding.CompactParametrix.ExteriorHilbertChecks:olean",
+    "+CriticalEmbedding.CompactParametrix.TensorEuclideanChecks:olean",
+    "CriticalEmbedding"
+  ],
+  "cwd": "/workspace/scratch/279a81981324/repo",
+  "host_started_at": "2026-12-05T18:24:45.317902+00:00",
+  "source_sha256_before": {
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+    "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+    "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+    "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+  },
+  "source_sha256_after": {
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+    "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+    "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+    "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+  },
+  "log_sha256": "65c0ffa5d8a075aaab832119aad4a160d9963de939de91f2611744c60f9e2e3f",
+  "exit_code": 0,
+  "seconds": 17.614986774999124,
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "shared_lease_limit_seconds": 30,
+  "scope": "Named auxiliary consumers and unchanged target proposition; not Theorem 1"
+}

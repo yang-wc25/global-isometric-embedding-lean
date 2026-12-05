@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.olean",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+  ],
+  "cwd": "/workspace/scratch/279a81981324/repo",
+  "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean",
+  "source_sha256_before": "0c8d7bea089b6bceb0969dba108fb1af075980049c73b0ebb87e309f9fe4fa09",
+  "source_sha256_after": "0c8d7bea089b6bceb0969dba108fb1af075980049c73b0ebb87e309f9fe4fa09",
+  "exit_code": 1,
+  "seconds": 3.443661769000755,
+  "host_started_at": "2026-12-05T18:10:51.556707+00:00",
+  "log_sha256": "f3e78508e18de2832a19fd8bce36dc9b4caa01d8b277fff0a410dc06fa91fcb5",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_path": [
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean"
+  ],
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "shared_lease_limit_seconds": 30
+}

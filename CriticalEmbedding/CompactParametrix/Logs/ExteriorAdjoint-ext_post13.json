@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.olean",
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean"
+  ],
+  "cwd": "/workspace/scratch/279a81981324/repo",
+  "host_started_at": "2026-12-05T17:57:45.640061+00:00",
+  "source_sha256_before": {
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "863d313167f71c9fafd82a9d9f8e4c651a0f3d102c9d4abd4ec3423946c346a7"
+  },
+  "source_sha256_after": {
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "863d313167f71c9fafd82a9d9f8e4c651a0f3d102c9d4abd4ec3423946c346a7"
+  },
+  "exit_code": 1,
+  "seconds": 2.5614093399999547,
+  "log_sha256": "6868fa6f0b3e8b44d03a673f316e2957deb294793c5548724fd0f3120121e76e",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "shared_lease_limit_seconds": 30
+}

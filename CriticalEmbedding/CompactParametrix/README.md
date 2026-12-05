@@ -1,4 +1,4 @@
-# New batch 3: one-sided compact errors and projected subquotients
+# New batch 3: compact operators and actual exterior interfaces
 
 This independently owned auxiliary directory supplies reusable steps for the pinned manuscript's Toeplitz and equivariant Fredholm arguments. Original window 6 retains `SignedPencils/P02`, its full compact-parametrix theorem, perturbation and sign-index results. This packet does not prove the global embedding theorem.
 
@@ -41,7 +41,7 @@ The existing lakefile directly supplies Mathlib `56a005855ea17e0b0958f73ec801ae1
 
 After detecting concurrent original-window-6 implementations, this team withheld its independently checked full Atkinson, perturbation, invariant/eigenspace, and averaged-parametrix sources from publication. Their overlapping complex specializations count once, through the original owner. `PUBLICATION_SCOPE.md` distinguishes public files from local cross-checks. Publication uses the latest main as parent, `expected_sha` and `force=false`, with full file readback and rechecking of the readback contents.
 
-Remaining upstream obligations include integrating the actual Hardy/Toeplitz compact errors, the Koszul and representation-index calculation, the K-theory obstruction, and the geometric/global convergence chain. CP13 is now independently verified and added by the separate character packet described below. CP14–CP16 remain registered continuation work whose unverified drafts are excluded from source publication. No auxiliary theorem, conditional interface or default build is represented as completion of Theorem 1.
+Remaining upstream obligations include integrating the actual Hardy/Toeplitz compact errors, the Koszul and representation-index calculation, the K-theory obstruction, and the geometric/global convergence chain. CP13 is independently verified in the separate character packet described below. CP14's basic Hilbert model and CP15 now have their own complete strict and explicit Lake checks. The degree inclusions, compact tensor maps, degree projections and parity transport retain separate verification states. No auxiliary theorem, conditional interface or default build is represented as completion of Theorem 1.
 
 ## Actual exterior-power character (CP13)
 
@@ -71,8 +71,52 @@ independent review are in `CHARACTER_POST_PUBLICATION_VERIFICATION.json` and
 also checked separate unfinished continuation files; their recorded failures
 are not counted as CP13 failures or promoted to successes.
 
-CP14’s unique ownership, including B04’s agreement to consume this model rather
-than publish its later duplicate, is recorded in `CP14_DEDUP.md`. CP15’s actual
-finite Hilbert tensor equivalence and CP16’s transport of B04’s published compact
-block theorem are frozen in `TENSOR_PLAN.md`; their source drafts remain pending
-actual verification and are not part of the character source allowlist.
+CP14’s unique ownership and B04’s agreement to consume this model are recorded
+in `CP14_DEDUP.md`. CP15’s actual finite Hilbert tensor equivalence and CP16’s
+transport of B04’s published compact block theorem were frozen in
+`TENSOR_PLAN.md`; neither belongs to the earlier character source allowlist.
+
+## Finite exterior Hilbert model and tensor factor (CP14 basic and CP15)
+
+The next source packet contains exactly six files: `ExteriorHilbert.lean`,
+`ExteriorMatrix.lean`, `ExteriorAdjoint.lean`, `ExteriorHilbertChecks.lean`,
+`TensorEuclidean.lean`, and `TensorEuclideanChecks.lean`. It adds ten theorems,
+four definitions and one abbreviation, with thirteen independent examples.
+
+The exterior algebra is identified with complex Euclidean coordinates on its
+actual ordered blade basis. In these coordinates, the Hilbert adjoint of
+creation by a coordinate generator is the existing Clifford contraction.
+The proof computes the genuine signed insertion and deletion matrices; its
+consumers check vacuum and top degree, a negative two-blade sign, the reverse
+adjoint and conjugation of a complex coefficient.
+
+The tensor equivalence sends an actual pure tensor `x ⊗ v` to the family
+`j ↦ v j • x`. It is a linear isometry onto the finite Hilbert sum and has the
+stated inverse on single coordinates. Completeness follows from completeness
+of the first factor; that factor may have arbitrary dimension. The independent
+checks include the empty right factor and the actual Mathlib tensor-adjoint
+theorem with distinct source and target spaces.
+
+All six sources have matching strict direct-Lean exit-zero receipts. The actual
+combined Lake command for both consumers and the unchanged root passed 2901
+jobs in 17.615 seconds at 2026-12-05 18:24:45 UTC. All six modules were built,
+all eight project-source hashes remained unchanged, and all fifteen exact
+public declaration queries used only `propext`, `Classical.choice` and
+`Quot.sound`. The seven replayed warnings belong to the previously existing
+external metric and target modules. `HILBERT_PACKET_AUDIT.md`,
+`HILBERT_VERIFICATION.json`, and `TENSOR_AUDIT.md` record the evidence, exact
+assumptions and independent review. Earlier failed attempts retain their raw
+logs and are not counted as successes.
+
+This packet brings the cumulative source scope to 27 theorems and ten
+definitions or abbreviations, 37 declarations in sixteen Lean source/check
+files. Publication readback and the subsequent actual rebuild are separate
+gates recorded against the eventual immutable commit.
+
+CP14e's real degree inclusions and CP16's compact tensor maps are repaired
+drafts after their recorded strict failures; their next checks are pending.
+CP17's actual degree projections and CP18's parity representation transport
+remain uncompiled drafts. `EXTERIOR_PLAN.md`, `TENSOR_PLAN.md` and
+`PARITY_PLAN.md` preserve their previously frozen interfaces and ownership.
+The Hardy realization, full harmonic kernel, equivariant index and Theorem 1
+remain open upstream obligations.

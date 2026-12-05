@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.olean",
+    "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean"
+  ],
+  "cwd": "/workspace/scratch/279a81981324/repo",
+  "host_started_at": "2026-12-05T17:57:48.203918+00:00",
+  "source_sha256_before": {
+    "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3"
+  },
+  "source_sha256_after": {
+    "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3"
+  },
+  "exit_code": 0,
+  "seconds": 3.390156952002144,
+  "log_sha256": "26d25f73187fd911901d63356386126d52a614a85ab425228acacb41c0a9ab08",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "shared_lease_limit_seconds": 30
+}

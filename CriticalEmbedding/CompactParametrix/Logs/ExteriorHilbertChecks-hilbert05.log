@@ -1,0 +1,34 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.olean CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7
+LEAN_PATH=/workspace/scratch/279a81981324/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+'CriticalEmbedding.CompactParametrix.ExteriorHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorBladeBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorCreate_blade_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorContract_toMatrix_eq_wedge_conjTranspose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_toMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_of_toMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_creation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.334

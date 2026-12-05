@@ -1,0 +1,257 @@
+{
+  "packet": "CP14 basic exterior Hilbert model and CP15 finite tensor factor",
+  "publication_parent": "46aeee674f698f58c2bc1cdc2c1a43f6d74fc789",
+  "status": "strict_and_explicit_lake_verified_before_source_publication",
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "source_sha256": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+      "source_git_blob": "4d9c19304727108345a39b8dd6b1793f4276198a",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbert-ext_all01.json",
+      "strict_log_sha256": "8914fbea61b88190f7eaf80e7b731c3b318e848d8d59d3acdac8aeacccdcf9dd",
+      "strict_exit": 0,
+      "strict_seconds": 2.078326396003831
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean",
+      "source_sha256": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+      "source_git_blob": "e6a70ff4e87b1ce5e141a947d639007d47cdb664",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorMatrix-ext_lake03.json",
+      "strict_log_sha256": "4c71594d535c106cee5952034e8ce16d69fd5d247913aae6501229f1cc7239e4",
+      "strict_exit": 0,
+      "strict_seconds": 4.377471392996085
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean",
+      "source_sha256": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+      "source_git_blob": "6d56fb380324d9c200c64e91584033fef07d7fc4",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-hilbert04.json",
+      "strict_log_sha256": "b7bf169724f4656bfab84ac19ab8a31ce3bb263653950bfadd5faec00a394616",
+      "strict_exit": 0,
+      "strict_seconds": 2.4811498609997216
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean",
+      "source_sha256": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+      "source_git_blob": "71eb56cd3567ebad3cfac9aeb87c3adc7124c8dd",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert05.json",
+      "strict_log_sha256": "b074e5e7d491452872660d7a82537d6c4db96439160a787283bb8fd373dc6b05",
+      "strict_exit": 0,
+      "strict_seconds": 3.3343780990035157
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean",
+      "source_sha256": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+      "source_git_blob": "957b32e631e20c8c3f31d26bb76e2dd63df7a1ba",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-ext_post13.json",
+      "strict_log_sha256": "26d25f73187fd911901d63356386126d52a614a85ab425228acacb41c0a9ab08",
+      "strict_exit": 0,
+      "strict_seconds": 3.390156952002144
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean",
+      "source_sha256": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+      "source_git_blob": "46ab97cb60cb89e2951e7804071e39764ae887a2",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-hilbert04.json",
+      "strict_log_sha256": "df73b7a69901afd99438d5fd23316adcc5891ffeb570f87a9437dc7e702febff",
+      "strict_exit": 0,
+      "strict_seconds": 2.7748325639986433
+    }
+  ],
+  "declaration_names": [
+    "CriticalEmbedding.CompactParametrix.ExteriorHilbert",
+    "CriticalEmbedding.CompactParametrix.exteriorBladeBasis",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv_basis",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_apply_equiv",
+    "CriticalEmbedding.CompactParametrix.exteriorCreate_blade_of_mem",
+    "CriticalEmbedding.CompactParametrix.exteriorContract_toMatrix_eq_wedge_conjTranspose",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_toMatrix",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_of_toMatrix",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_creation",
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp",
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_tmul_apply",
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_symm_single",
+    "CriticalEmbedding.CompactParametrix.completeSpace_tensorEuclidean"
+  ],
+  "declaration_count": 15,
+  "theorem_count": 10,
+  "definition_or_abbreviation_count": 5,
+  "independent_consumers": {
+    "CP14": 8,
+    "CP15": 5
+  },
+  "strict_axioms": {
+    "CriticalEmbedding.CompactParametrix.ExteriorHilbert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorBladeBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_apply_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorCreate_blade_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorContract_toMatrix_eq_wedge_conjTranspose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_toMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_of_toMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_creation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_tmul_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_symm_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.completeSpace_tensorEuclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_axioms": {
+    "CriticalEmbedding.CompactParametrix.ExteriorHilbert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorBladeBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_apply_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorCreate_blade_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorContract_toMatrix_eq_wedge_conjTranspose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_toMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_of_toMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_creation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_tmul_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_symm_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.completeSpace_tensorEuclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_receipt": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-hilbert_lake01.json",
+  "lake_log_sha256": "65c0ffa5d8a075aaab832119aad4a160d9963de939de91f2611744c60f9e2e3f",
+  "lake_exit": 0,
+  "lake_jobs": 2901,
+  "lake_seconds": 17.614986774999124,
+  "lake_actual_start": "2026-12-05T18:24:45.317902+00:00",
+  "source_revision": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "postpublication_readback": "pending against the actual immutable source commit",
+  "postpublication_recompile": "pending; no prepublication output is relabeled",
+  "excluded_source_nodes": [
+    "CP14e degree inclusions",
+    "CP16 compact tensors",
+    "CP17 degree projections",
+    "withheld overlapping original-window-6 sources"
+  ],
+  "theorem1": "open; the root entry is the unchanged target proposition, not a proof"
+}

@@ -1,0 +1,56 @@
+{
+  "commit": "b4664b32c378f24a97842aee77c39a096b313f22",
+  "parent": "3093c29a5e1566ae0765e7ebe3d6a9e4a50fbee2",
+  "branch": "main",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "git_blob": "7ba83ff8acf4ce0a696279eba1b0281f559c5fdd",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md",
+      "git_blob": "b0bceea66f71ad6f2966baff8f2bef05a678400c",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "git_blob": "acf7489401f3d5cf464c6804b9ffb1586dd5085c",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_PLAN.md",
+      "git_blob": "d8ccb89c571000a576ed7f14d725be90d5bc90df",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "git_blob": "e62f77c55e5967a281c57b52ada80c0cc444e613",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md",
+      "git_blob": "125e58179da8a1e20736ca65f60410652db33e46",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_CHARACTER_EVIDENCE.json",
+      "git_blob": "8b1f427d9940672fcede2c1f3724609dceba9606",
+      "text_equal": true,
+      "blob_equal": true
+    }
+  ],
+  "exact_count": 7,
+  "lean_source_changes": 0,
+  "compare_allowlist_exact": true,
+  "issue_comment_id": 7442860556,
+  "issue_full_text_equal": true,
+  "scope": "Documentation and evidence only; no additional mathematical declarations"
+}

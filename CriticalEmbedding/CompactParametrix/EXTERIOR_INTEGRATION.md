@@ -9,12 +9,13 @@ whole argument. It does not reassign any original-window or B04 node.
 | Manuscript operation | Actual Lean object and producer | Current boundary |
 | --- | --- | --- |
 | Exterior scalar action and alternating character | CP13's `exteriorPower.map` on Mathlib exterior powers | Published and fully read back in `541e91e33af26eacbdcdc49251db6d27b56ef945`; prepublication checks and a separate actual reconstruction of all three readback modules pass, with all four exact standard-axiom queries. |
-| Complex exterior factor | CP14 `exteriorHilbertEquiv`, from the actual blade basis to `EuclideanSpace ℂ (Finset (Fin m))` | Coordinate producer strictly compiled; whole CP14 packet not yet published. |
-| Coordinate wedge and contraction | `LinearMap.mulLeft` with the actual exterior generator and `CliffordAlgebra.contractLeft (Q := 0) (LinearMap.proj j)` | Their actual coefficient matrices have passed the conjugate-transpose theorem. The separate Hilbert-adjoint adapter had API errors and is awaiting recheck after repair. |
-| The degree-q subspace | CP14e actual exterior-power submodule, its blade coordinates, and `LinearIsometry.piLpExtendByZero` | Revised draft after a recorded elaboration failure; no successful degree-sector check is claimed. |
+| Complex exterior factor | CP14 `exteriorHilbertEquiv`, from the actual blade basis to `EuclideanSpace ℂ (Finset (Fin m))` | The basic model, matrix and adjoint producers plus independent consumers passed strict Lean and explicit Lake; source publication is the next recorded gate. |
+| Coordinate wedge and contraction | `LinearMap.mulLeft` with the actual exterior generator and `CliffordAlgebra.contractLeft (Q := 0) (LinearMap.proj j)` | Their genuine coefficient matrices satisfy the conjugate-transpose theorem, and the corresponding actual Hilbert-adjoint identity has passed strict Lean, independent consumers and explicit Lake. |
+| The degree-q subspace | CP14e actual exterior-power submodule, its blade coordinates, and `LinearIsometry.piLpExtendByZero` | Revised draft after recorded typeclass and type-mismatch diagnostics; the next degree-sector check remains pending. |
 | Orthogonal projection onto one actual exterior degree | CP17 uses Mathlib `Submodule.starProjection` on CP14e’s actual range | Registered and frozen; the source has not been compiled. B04 retains Hardy and total-degree projections/completion. No algebraic grading projection is duplicated. |
-| A Hilbert tensor with that finite factor | CP15 `tensorEuclideanEquivPiLp` | Draft under verification. The intended completeness proof derives the actual tensor's completeness from H, rather than adding tensor completeness as a hypothesis. |
-| Compact Hardy commutator with an exterior coefficient | CP16 `TensorProduct.mapL` | Draft under verification. Finite-block compactness is consumed directly from B04's published `MatrixBlocks`; B04's actual `Commutator` is an independent consumer input. |
+| A Hilbert tensor with that finite factor | CP15 `tensorEuclideanEquivPiLp` | All four producer declarations and five independent consumers passed strict Lean and explicit Lake. Completeness of the actual tensor is derived from completeness of H by the genuine finite-coordinate isometry. |
+| Compact Hardy commutator with an exterior coefficient | CP16 `TensorProduct.mapL` | The first actual strict run found a deprecated name and a function/CLM composition mismatch, now repaired and awaiting recheck. Finite-block compactness is consumed directly from B04's published `MatrixBlocks`; its actual `Commutator` is the independent consumer input. |
+| Same original finite parity representation in full Hilbert coordinates | CP18 consumes original `P02.parityExteriorSpace` and `parityExteriorAction`, CP14e, and existing Pi/index equivalences | Eight signatures frozen and claim 7443077531 read back before implementation; source drafts are uncompiled. The actual sum and action diagrams do not repeat the original sign/trace results. |
 | Actual bounded Koszul differential and square modulo compacts | B04/original P02, consuming the preceding interfaces | Not produced or counted by this packet. The actual creation/contraction algebra, shift relations and finite sums must all refer to the same operators. |
 | Harmonic kernel in the full Hilbert space | Algebraic exactness plus genuine finite total-degree projections and density, in the existing upstream scope | Still separate from polynomial exactness and from CP15's completeness proof. |
 
@@ -60,4 +61,4 @@ normalized sphere measure or a shift-sphere identity in dimension zero.
 No new mathematical obstruction or irreparable counterexample is claimed.
 
 This dependency record adds no Lean source, no theorem count, no assumption to
-Theorem 1, and no ownership claim beyond CP13–CP17.
+Theorem 1, and no ownership claim beyond CP13–CP18.

@@ -1,0 +1,19 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorEuclidean.olean CriticalEmbedding/CompactParametrix/TensorEuclidean.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=4d6153137f82d2f9f51598df955ec097fafb57881cfacb6101d7be064894e424
+LEAN_PATH=/workspace/scratch/279a81981324/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+CriticalEmbedding/CompactParametrix/TensorEuclidean.lean:34:10: error(lean.unknownIdentifier): Unknown identifier `tensorCoordinates`
+
+Note: A private declaration `tensorCoordinates` (from the current module) exists but would need to be public to access here.
+CriticalEmbedding/CompactParametrix/TensorEuclidean.lean:35:8: error: No goals to be solved
+CriticalEmbedding/CompactParametrix/TensorEuclidean.lean:52:2: error: Type mismatch
+  tensorCoordinates_tmul_apply 𝕜 H J x v j
+has type
+  ((tensorCoordinates 𝕜 H J) (x ⊗ₜ[𝕜] v)).ofLp j = v.ofLp j • x
+but is expected to have type
+  ((tensorEuclideanEquivPiLp 𝕜 H J) (x ⊗ₜ[𝕜] v)).ofLp j = v.ofLp j • x
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.709

@@ -58,3 +58,15 @@ reuse与独审已分别只读核验Mathlib和B04/原#6源码无上述tensor紧�
 此叶不再定义或证明一份代数分级projection，不导入原#6未公开草稿；今后的代数投影相容性须沿其唯一producer接合。它仅把CP14e真实有限外次数空间变成可用的Hilbert正交投影，供B04原Hardy总次数完成链组合使用，Hardy P_k、k+q整体projection/strong convergence、homotopy/harmonic/index继续归原组，不偷算完成。
 
 先写EXTERIOR_PLAN/DAG精确类型，再由原proof直属实施，独审负责真q次元素/空m/超过顶次/有限和以及原生axioms。CP13已541e91e公开且21/21读回；当前唯一45646正在排队实际重编读回字符源并检查CP14adjoint和CP15，CP17不增加队列/团队/孙代理/定时任务，未验证草稿不进成功清单。
+
+---
+
+【B03 CP18 同一原奇偶外幂表示→实际blade Hilbert子空间｜先图后实现】
+
+已完整读取247条Issue登记至7443029171，最新main2a5ffede6cbd84f8ec5c9e2e9f3b40401895845a的B04/B01增量55份非历史日志源码/文档逐Gitblob同步；公共根、Lake、依赖pin与本窗路径未改。原三直属独立查原#6 published ExteriorParitySum、live ExteriorCharacterClosure/ExteriorBidegree及B04登记：原action/sign/trace/整除、代数分级投影和Hardy/总次数链均保留原producer，未见下述同一对象识别。
+
+只新增CompactParametrix/{ExteriorParity,ExteriorParityTransport,ExteriorParityChecks}.lean，PARITY_PLAN和四节点DAG已18:22:27 UTC先冻结八个精确公共签名。CP18a限制Mathlib Set.powersetCard.prodEquiv，给原q.range(dim+1).filter的Sigma(q,actual q-blades)与同奇偶的真实blade子类型等价，逆严格取原blade.card。CP18b直接piCongrRight/piCurry/piCongrLeft及CP14e真实外幂坐标，给原P02.parityExteriorSpace(Fin m→ℂ,b)到对应Euclidean坐标的LinearEquiv，附逐blade评价式。原代数Pi不新装范数、不冒称为isometry。
+
+CP18c用原piLpExtendByZero将上述Euclidean parity坐标等距包含到同一full ExteriorHilbert，证明包含后的值严格是各真实Λ^q元素在exteriorHilbertEquiv下的有限和。CP18d消费原parityExteriorAction与Mathlib exteriorPower.coe_map，证明其与真正full ExteriorAlgebra.map(−id on V)的交换方图；真空仍取+1，不写成全外代数上的−id，不重证trace/sign。无新parity投影；CP17原range.starProjection仍唯一。现有TensorProduct.commIsometry及mapL_comp_commIsometry直接处理原#6相反tensor顺序，不再开同形叶。
+
+reuse/proof分别独占两个producer，原audit做m0 even/odd、m1生成元、m2同时0+2次、任意m真action与八项axioms消费者。当前CP14base八例/11声明已strict0且标准三公理，CP15五例/四声明同样strict0；唯一86865正在实际联合Lake，未预报成功。CP14e/TensorCompact剩余实际API诊断已修，待后批；CP17/18未验证不计发表。原三直属持续，无新队/孙代理/分支/定时任务，真正Koszul完成、index与Theorem1仍开放。

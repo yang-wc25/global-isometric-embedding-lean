@@ -42,8 +42,37 @@ definitions, 22 declarations in ten Lean source/check files.
 Only the explicitly listed character sources, their eight successful raw
 log/receipt files, the independent character audit, machine-readable character
 verification, and updated scope/coordination documents enter this packet.
-CP14–CP16 Lean files remain outside this source allowlist until their own complete
+CP14–CP18 Lean files remain outside this character source allowlist until their own complete
 checks pass. Registration and a proof draft are never counted as a successful run.
 The prior redundant ProjectedChecks rerun was canceled before compilation after
 its actual final-package Lake check had already passed; its cancellation receipt
 is included as an honest resolution of that queue entry.
+
+## Finite Hilbert-factor packet (CP14 basic and CP15)
+
+The source allowlist adds precisely `ExteriorHilbert.lean`, `ExteriorMatrix.lean`,
+`ExteriorAdjoint.lean`, `ExteriorHilbertChecks.lean`, `TensorEuclidean.lean`, and
+`TensorEuclideanChecks.lean`. The mathematical additions are ten theorems, four
+definitions and one abbreviation. Eight exterior consumers and five tensor
+consumers use the actual original objects and operators.
+
+All six sources have strict exit-zero receipts with matching final hashes.
+The separate explicit Lake command built all six modules and the unchanged
+root, passing 2901 jobs in 17.615 seconds. All fifteen exact declaration queries
+were printed by both the strict consumers and Lake, with only standard axioms.
+The packet includes the actual raw receipts, independent audit, source-aware
+verification, and the four immediately preceding failed attempts. It contains
+no other Lean file. The exact payload is frozen from an explicit allowlist;
+no directory-wide upload is permitted.
+
+After this addition the cumulative mathematical source scope is 27 theorems
+and ten definitions or abbreviations: 37 declarations in sixteen Lean files.
+The older CP13 character results and original-window-6 results are counted
+only once. The source publication's complete readback and actual reconstruction
+must be documented separately; prepublication output is never relabeled.
+
+`ExteriorGrades`, `ExteriorGradeChecks`, `TensorCompact`, `TensorCompactChecks`,
+`ExteriorHilbertProjection`, its checks, and all CP18 parity source/check files
+remain excluded. Their current drafts, diagnosed failures and queued checks
+do not contribute to the count. Their frozen plans and ownership records may
+be published as coordination documents without asserting a Lean result.
