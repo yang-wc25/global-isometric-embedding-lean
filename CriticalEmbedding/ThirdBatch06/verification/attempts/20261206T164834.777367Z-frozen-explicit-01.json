@@ -1,0 +1,27 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.ThirdBatch06.Checks",
+    "CriticalEmbedding.ThirdBatch06.FrozenChecks"
+  ],
+  "cwd": "/workspace/scratch/5af0eac9da0c/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 8.24874016800004,
+  "source_sha256_before": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df"
+  },
+  "source_sha256_after": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df"
+  },
+  "raw_log": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164834.777367Z-frozen-explicit-01.log",
+  "lock": "/workspace/shared/critical-lean-build.lock"
+}

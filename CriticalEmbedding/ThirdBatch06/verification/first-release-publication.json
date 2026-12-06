@@ -1,0 +1,304 @@
+{
+  "commit": "02d8e1bc3f2868cc16e4c3ae7ba60d3a1b49a393",
+  "parent": "65a491cb1d53bda4c78cf98d9eb5d318b7bb3c5b",
+  "tree": "0b5994724369fad508263ff4ae7824636a5bd841",
+  "expected_sha": "65a491cb1d53bda4c78cf98d9eb5d318b7bb3c5b",
+  "force": false,
+  "update_result": {
+    "success": true
+  },
+  "changed_files": [
+    "CriticalEmbedding/ThirdBatch06/AUDIT.md",
+    "CriticalEmbedding/ThirdBatch06/Checks.lean",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitnessBlueprint.md",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitnessProofPlan.md",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitnessReview.md",
+    "CriticalEmbedding/ThirdBatch06/README.md",
+    "CriticalEmbedding/ThirdBatch06/RELEASE.md",
+    "CriticalEmbedding/ThirdBatch06/dag.json",
+    "CriticalEmbedding/ThirdBatch06/declarations.txt",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161751.json",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161751.log",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161822.204367Z-b06-dependencies.json",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161822.204367Z-b06-dependencies.log",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161917.187056Z-cubic-02.json",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161917.187056Z-cubic-02.log",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162032.407991Z-contraction-01.json",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162032.407991Z-contraction-01.log",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162222.512206Z-checks-imports.json",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162222.512206Z-checks-imports.log",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162315.516567Z-contraction-02.json",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162315.516567Z-contraction-02.log",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162808.630183Z-contraction-03.json",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162808.630183Z-contraction-03.log",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163026.252607Z-explicit-checks-01.json",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163026.252607Z-explicit-checks-01.log",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163502.683675Z-strict-checks-01.json",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163502.683675Z-strict-checks-01.log",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163658.542315Z-default-release-01.json",
+    "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163658.542315Z-default-release-01.log",
+    "CriticalEmbedding/ThirdBatch06/verification/environment-and-scope.json",
+    "CriticalEmbedding/ThirdBatch06/verification/independent-audit.json",
+    "CriticalEmbedding/ThirdBatch06/verification/phase1-publication.json",
+    "CriticalEmbedding/ThirdBatch06/verification/pinned-package-source-check.json",
+    "CriticalEmbedding/ThirdBatch06/verification/project-source-inputs.json",
+    "CriticalEmbedding/ThirdBatch06/verification/source-sync-before-first-release.json",
+    "CriticalEmbedding/ThirdBatch06/verification/verify-first-release-receipt.json",
+    "CriticalEmbedding/ThirdBatch06/verification/verify-first-release.py",
+    "CriticalEmbedding/ThirdBatch06/verify.py"
+  ],
+  "readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/AUDIT.md",
+      "sha": "2c7941413d06300fbc96d759107bba90e22186b9",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/Checks.lean",
+      "sha": "be4b4bdb6d3c8b18126db513bd6aabbfa850bbfa",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean",
+      "sha": "b9fab074defdfff0fd2384736b36655502e8c349",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitness.lean",
+      "sha": "c880426a5a459fb0ce5da5da0898bda9e7b77bce",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FrozenWitnessBlueprint.md",
+      "sha": "aa068598f8bf09582784566831e8c59917e6d442",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FrozenWitnessProofPlan.md",
+      "sha": "179cbbb69fd9a8c403e2445689965f84bfa84d02",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FrozenWitnessReview.md",
+      "sha": "3050bdd059e5c40a036cd2c82dfc2be289f3902b",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/README.md",
+      "sha": "a195dfca9d8eaac9279ba3d7a193f49229f3785a",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RELEASE.md",
+      "sha": "f4938d17b19496a5b37212ce6034551f7d3f1f26",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "sha": "6fdfbd2c03249914765df947d9bf0be3f106e736",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/declarations.txt",
+      "sha": "428f38bd9a5ae43312d51a28af5d39041ab8c062",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161751.json",
+      "sha": "0442a8fa08b0f66b1ea9d6b4e432f106479a0e94",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161751.log",
+      "sha": "49692340af9c2fc2fe3a37fe3c95c3449edfc378",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161822.204367Z-b06-dependencies.json",
+      "sha": "47170f36d6d12bf2a98b1ce45e2690f8949ef961",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161822.204367Z-b06-dependencies.log",
+      "sha": "ace38cfba939c6ba5136c65119fb6ef19580c0e9",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161917.187056Z-cubic-02.json",
+      "sha": "80d138845aae4a0f1e61b1546dd7af94b61f21ee",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161917.187056Z-cubic-02.log",
+      "sha": "fd86c69fd5e5b66ac0d3efe83923bfa0430fd569",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162032.407991Z-contraction-01.json",
+      "sha": "90f9b2eda69d8fe103ed21f6fe82564faa8cf294",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162032.407991Z-contraction-01.log",
+      "sha": "e2e233a284f013284f58d035cb30f70a7740cf32",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162222.512206Z-checks-imports.json",
+      "sha": "7a2fcc4fe7337d11f32cf6d14576c066ffa9e8e3",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162222.512206Z-checks-imports.log",
+      "sha": "1d8e4887313ea534c025cd3b8f23dc3d0f4aa23d",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162315.516567Z-contraction-02.json",
+      "sha": "db166144a3c6730f82c690a6e16d97a3b270647a",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162315.516567Z-contraction-02.log",
+      "sha": "f418a06a548ec1b0cf6246f7c2a9a6f49a6a5df5",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162808.630183Z-contraction-03.json",
+      "sha": "b5138c2fd3e18e83d1fc3e9e70912d2f49bcac2b",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T162808.630183Z-contraction-03.log",
+      "sha": "05b88746c7a444af0b2d9a4c028d7d5a44495842",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163026.252607Z-explicit-checks-01.json",
+      "sha": "c1f44eefcc26429400da46af0cf0e53cc2a84cfd",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163026.252607Z-explicit-checks-01.log",
+      "sha": "9ec1c4c020299b5ae9f88ad3d28192c2b724e086",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163502.683675Z-strict-checks-01.json",
+      "sha": "50b79a81f3906f00fe53f6aceeee870b52108ec5",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163502.683675Z-strict-checks-01.log",
+      "sha": "59560ed3c5aedf66a61073532955b9ca73281cea",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163658.542315Z-default-release-01.json",
+      "sha": "052fc9192563f64eaab5edc99cdd70e817707d05",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163658.542315Z-default-release-01.log",
+      "sha": "48449ca4ac10a219b64a5bc2838ffaa2f6b96231",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/environment-and-scope.json",
+      "sha": "27ddd689dcd6d926eedfe1388746f53f2abaacaf",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/independent-audit.json",
+      "sha": "9fad717a36a26293bd2844b8126f92d68bfaa230",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/phase1-publication.json",
+      "sha": "3f2a9b4497cfd44b5d2511e0e324e0bd0cfd235b",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/pinned-package-source-check.json",
+      "sha": "2d88b11f21fbdbf46a64cf081fa8a8736ffa80e0",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/project-source-inputs.json",
+      "sha": "8276000327ec2ec693c29d462bc30a26db395753",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/source-sync-before-first-release.json",
+      "sha": "0e3eec23bf96c3b449dd96e4f450d21150a13c1e",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/verify-first-release-receipt.json",
+      "sha": "435841e7861d42eeb5807373658559db4e41aa1a",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/verify-first-release.py",
+      "sha": "0766ea1e9d7392f41053eeb8be6c7af9a6345ed6",
+      "content_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verify.py",
+      "sha": "0041352833b77d02df4ead287e18c1decaf27896",
+      "content_equal": true,
+      "blob_equal": true
+    }
+  ],
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 37,
+    "modified": 3,
+    "deleted": 0
+  },
+  "all_other_leaf_paths_modes_types_sizes_hashes_preserved": true,
+  "main_at_readback": "02d8e1bc3f2868cc16e4c3ae7ba60d3a1b49a393",
+  "scope": "The first seven public declarations are implemented and natively checked. FrozenWitness has only its four-header phase-one blueprint, proof plan and review in this commit. This receipt is created after publication and is to be archived in a subsequent commit."
+}

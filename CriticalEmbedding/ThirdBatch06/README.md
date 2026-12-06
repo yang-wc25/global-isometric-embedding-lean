@@ -10,11 +10,12 @@ The responsible proof and reuse roles drafted the two specification files. The r
 | --- | --- | --- |
 | CubicWitness | original P01.04.b, TeX 1605–1615 | Nonzero independently weighted readings on already independent labels are onto; the same full operator has the corresponding rank and actual affine-fiber bounds. |
 | ContractionCoordinates | original P04.01.d, TeX 1941–1948 | Explicit section of the four-raw-table reading map; identification with B06's existing actual compatibility and Hermitian Gram. |
-| FrozenWitness (phase one) | original P01.04.b, TeX 1610–1615 | Exact joint levels of the original frozen-data-dependent witness and the actual freezing map; dimension of their direction subspace. |
+| FrozenWitness | original P01.04.b, TeX 1610–1615 | Exact joint levels of the original frozen-data-dependent witness and the actual freezing map; dimension of their direction subspace. |
+| CubicTensor (phase one) | original P01.04.b, TeX 1605–1615 | Identification of the same witness with the actual masked outer-product columns, preserving ordinary transpose and index order. |
 
 Original owners retain all geometric producers: selection and spanning of surviving square scores, the p−1 zero-label bound, original row-frame charts, P01.04.c witness/parameter charges, simultaneous sphere variations and physical realization, parameter election, real pencils, signed sheets and ordinary opening. In particular no field instance or structure hypothesis silently assumes these conclusions.
 
-Files reserved here: CubicWitness.lean, ContractionCoordinates.lean, Checks.lean, FrozenWitness.lean, FrozenChecks.lean, the blueprint and proof-plan files, dag.json, this README, AUDIT.md, RELEASE.md and verification records. Root is the sole remote publisher. The three direct gpt-6.2-astra ultra agents do not spawn descendants.
+Files reserved here: CubicWitness.lean, ContractionCoordinates.lean, Checks.lean, FrozenWitness.lean, FrozenChecks.lean, CubicTensor.lean, CubicTensorChecks.lean, the blueprint and proof-plan files, dag.json, this README, AUDIT.md, the release notes and verification records. Root is the sole remote publisher. The three direct gpt-6.2-astra ultra agents do not spawn descendants.
 
 ## Reuse and exact inputs
 
@@ -28,6 +29,8 @@ Initial intake read the complete 12,115-entry tree and all 601 Issue #1 records 
 
 The first phase-one publication, db4ef9fe25b10b89895d678d6031a21c68ad0a34, contained five specification files and no production Lean source. The subsequent first proof package contains three definitions and four theorems in CubicWitness and ContractionCoordinates. Their explicit Lake target, fresh strict full-type/axiom check, and default Lake target all exited zero on the same three frozen source hashes. See [RELEASE.md](RELEASE.md) and [the independent native audit](verification/independent-audit.json) for the exact commands, raw outputs, source hashes and remaining producer obligations. Three failed author attempts are retained rather than overwritten.
 
-FrozenWitness has four reviewed declaration headers and a small dependency graph, but no production implementation or native acceptance in the first proof package. Its blueprint is published and read back before implementation begins. It reuses the same weightedReadings operator. No conclusion about constant rank across different frozen values is assumed.
+FrozenWitness's four-header blueprint was published and fully read back in 02d8e1bc3f2868cc16e4c3ae7ba60d3a1b49a393 before its proof implementation. Its two definitions and two theorems now also pass the strict producer check, combined Lake target, fresh full-type/axiom check and default Lake target on the same five source hashes. [FROZEN_RELEASE.md](FROZEN_RELEASE.md) records the new commands and the independent examples. The accepted inventory is five definitions and six theorems; the two checking files have six anonymous examples in total.
+
+CubicTensor remains at phase one in this release, with two definition headers and two theorem headers. It connects the actual masked outer-product columns to the same frozen witness; it does not presume those columns span. Its blueprint is published and read back before proof implementation. The original seven source declarations and the four FrozenWitness declarations remain unchanged.
 
 A default Lake success checks the existing target proposition and its imports; it does not prove Theorem 1. This folder changes no root target, common definition, Lake file, manifest, existing module or claim.

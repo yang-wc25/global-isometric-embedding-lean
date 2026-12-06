@@ -1,0 +1,30 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "immutable_ref": "c5cfc6dbc5e2a188d21c0bc52abc6ddec7a7ffe9",
+  "read_at_utc": "2026-12-06T17:18:30.559867+00:00",
+  "scope": "Three CubicTensor phase-one documents independently read in full at the stated commit and compared against local bytes and recomputed Git blob IDs.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicTensorBlueprint.md",
+      "bytes": 6459,
+      "git_blob": "aee3d3898174ccf6e1ab49e661a0b04a4d164507",
+      "sha256": "53e22bedee9fb7b546e7e4067698afe84c24699d3bf8d79b542d1f116e081393",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicTensorReview.md",
+      "bytes": 3482,
+      "git_blob": "f9e68f3c6d12c8f31a07d98d6a09caa03d72cdd4",
+      "sha256": "999d5ead2d58f1c41d63f7540948f177bf3a9c8997cd8e3edcb8c470b974d371",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicTensorConsumerPlan.md",
+      "bytes": 3119,
+      "git_blob": "c65aa2ddbc6d8ec41da101e2cfdd0de64b3ed3b3",
+      "sha256": "c579ae3689b4e622e7f108c38c6992629ff152307808d919b7e32ee02bfb1a6c",
+      "local_bytes_equal": true
+    }
+  ],
+  "native_lean_commands": 0
+}

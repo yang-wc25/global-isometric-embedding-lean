@@ -1,0 +1,47 @@
+{
+  "commit": "c5cfc6dbc5e2a188d21c0bc52abc6ddec7a7ffe9",
+  "parent": "2079beb53a14c2823de97c61bfa8e3a45544fe77",
+  "tree": "cb5613815032f302c65bcae3628ee8eb8e8730e8",
+  "expected_sha": "2079beb53a14c2823de97c61bfa8e3a45544fe77",
+  "force": false,
+  "update_result": {
+    "success": true
+  },
+  "readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicTensorBlueprint.md",
+      "sha": "aee3d3898174ccf6e1ab49e661a0b04a4d164507",
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicTensorReview.md",
+      "sha": "f9e68f3c6d12c8f31a07d98d6a09caa03d72cdd4",
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicTensorConsumerPlan.md",
+      "sha": "c65aa2ddbc6d8ec41da101e2cfdd0de64b3ed3b3",
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/cubic-tensor-declarations.txt",
+      "sha": "2c51fc80c291d2632f0c822ca2a13563d18e8ef0",
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "sha": "a05b2ab46e551cc4f2bd983639f7a08aa1eea7c5",
+      "full_text_equal": true
+    }
+  ],
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 4,
+    "modified": 1,
+    "deleted": 0
+  },
+  "all_other_leaf_records_preserved": true,
+  "production_lean_added": 0,
+  "scope": "A separate phase-one publication to allow the registered CT work to proceed while the already verified FrozenWitness source packet awaits its rebase build. The four production headers are unchanged. The anonymous composition header is also published before implementation."
+}

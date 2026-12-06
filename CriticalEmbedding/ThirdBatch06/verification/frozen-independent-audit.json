@@ -1,0 +1,87 @@
+{
+  "status": "Independent review of native prepublication records",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch06.Checks",
+        "CriticalEmbedding.ThirdBatch06.FrozenChecks"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.24874016800004,
+      "record_sha256": "332024f347be851e1ba59a00e1a7f26a77106dc7a4bfdcfa0f5a407720bae79e",
+      "raw_log": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164834.777367Z-frozen-explicit-01.log",
+      "raw_sha256": "8d8c6e95a7c73d24e58f00db7ffe1eddab8e002351186e662381604280086bba",
+      "reported_build_jobs": 2832
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.547644450000007,
+      "record_sha256": "7e887ddda4cafcf654ae35e38db442454b193415f87e02669e50ba1ed6c6b8e7",
+      "raw_log": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165355.264782Z-default-release-02.log",
+      "raw_sha256": "ca84070c344d971bf893f863efb8e4b5f63b89b9d05be828d19e1814fac82d40",
+      "reported_build_jobs": 2608
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.722590691999812,
+      "record_sha256": "d0e7a8acb340ac9bf3e49efbe8a3b0d5b8aaa1f542de604279a09f2ff8527775",
+      "raw_log": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165200.193768Z-frozen-strict-01.log",
+      "raw_sha256": "4360551beb74594ebbbafaccc66988b979f893499bcaa49a70fef975e087dec7"
+    }
+  ],
+  "source_sha256": {
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca"
+  },
+  "types": [
+    "CriticalEmbedding.ThirdBatch06.frozenWeightedWitness",
+    "CriticalEmbedding.ThirdBatch06.frozenWitnessDirection",
+    "CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber",
+    "CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber_finrank"
+  ],
+  "axioms_per_name": {
+    "CriticalEmbedding.ThirdBatch06.frozenWeightedWitness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch06.frozenWitnessDirection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber_finrank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_anonymous_examples": 3,
+  "native_lean_commands_in_independent_review": 0,
+  "scope": "Four FrozenWitness names and all five frozen Lean source hashes. The earlier seven names have a separate strict audit."
+}

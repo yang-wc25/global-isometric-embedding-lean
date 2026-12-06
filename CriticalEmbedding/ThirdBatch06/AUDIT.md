@@ -25,3 +25,9 @@ Three anonymous examples were checked. Over the field with two elements, the thr
 The rank theorem assumes the designated score functionals on the true difference space are independent and their individual weights are nonzero. The physical theorem identifies the two contractions of the same given position and covector columns. Selecting labels in the geometric chart and realizing the four tables by one admissible coefficient variation belong to the original producers. The default project entry imports the proposition definition `CriticalEmbedding.PrescribedMetricTarget`. The global embedding theorem remains open.
 
 The commands, source and log hashes, exact names and per-name axioms are in `verification/independent-audit.json`. This review covers the prepublication sources. Its job counts and times refer only to those executions.
+
+## Frozen witness native review
+
+The four exact FrozenWitness declarations and three independent xy examples passed the combined target, fresh strict check and default target with unchanged hashes of all five Lean files. The two definitions use propext and Quot.sound; the two theorems additionally use Classical.choice. The original native logs were independently checked without recompilation; their record and log hashes, complete names and per-name axioms are in [frozen-independent-audit.json](verification/frozen-independent-audit.json).
+
+The next CubicTensor four-header interface is still at phase one; its independent mathematical and reuse review is in [CubicTensorReview.md](CubicTensorReview.md). It does not add to the accepted Lean inventory.

@@ -1,0 +1,28 @@
+{
+  "candidate": "f0645fb29a8f4f9095792bd2f5f66d85a78f0c5d",
+  "parent": "7793831c64ea1a9e96f47eb5c00ccff357395841",
+  "tree": "4d4b057495d50c472a059de4c34a1548df2715cc",
+  "expected_sha": "7793831c64ea1a9e96f47eb5c00ccff357395841",
+  "force": false,
+  "update_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T17:05:58Z. Please include `3272:23E82D:13FF2B6:38F552E:6B1595F5` when reporting this issue.'}]"
+      }
+    ],
+    "structuredContent": {
+      "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T17:05:58Z. Please include `3272:23E82D:13FF2B6:38F552E:6B1595F5` when reporting this issue.'}]",
+      "error_code": "UNKNOWN"
+    },
+    "isError": true
+  },
+  "observed_main": "1cd68b060868be35f0c8db1619c878e752d39cab",
+  "observed_comparison": {
+    "status": "diverged",
+    "ahead_by": 1,
+    "behind_by": 1,
+    "merge_base": "7793831c64ea1a9e96f47eb5c00ccff357395841"
+  },
+  "conclusion": "Candidate not published; retry must use the advanced main. No force update or second branch."
+}

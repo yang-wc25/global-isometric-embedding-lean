@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-12-06T16:58:26.365846+00:00",
+  "command": [
+    "python3",
+    "CriticalEmbedding/ThirdBatch06/verification/verify-frozen-release.py"
+  ],
+  "cwd": "repository root",
+  "exit_code": 0,
+  "script_sha256": "a2b222f5d7a1c27060ecaccdd0541c368dca42a42863b2b09afc43fedc9afa9c",
+  "stdout_sha256": "3ab1ec4da9703405359c474d632fd2f90906ab4d0bafef1bedfb14c5101c6968",
+  "independent_audit_sha256": "3ab1ec4da9703405359c474d632fd2f90906ab4d0bafef1bedfb14c5101c6968",
+  "checked_source_count": 5,
+  "checked_signature_count": 4,
+  "checked_axiom_list_count": 4,
+  "checked_anonymous_examples": 3,
+  "checked_native_command_count": 3,
+  "comparison": "Replay stdout was byte-for-byte identical to the retained independent audit.",
+  "native_lean_invocations_during_replay": 0
+}

@@ -1,0 +1,46 @@
+warning: mathlib: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/Cli
+CriticalEmbedding.ThirdBatch06.frozenWeightedWitness.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {S : Type u_2}
+  {Y : Type u_3} {ρ : Type u_4} {J : Type u_5} [Field K] [AddCommGroup S] [Module K S] [AddCommGroup Y] [Module K Y]
+  (F : S →ₗ[K] Y) (q : J → Module.Dual K S) (w : J → (ρ → Y) → Module.Dual K (ρ → K)) (A : ρ → S) : J → K
+CriticalEmbedding.ThirdBatch06.frozenWitnessDirection.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {S : Type u_2}
+  {Y : Type u_3} {ρ : Type u_4} {J : Type u_5} [Field K] [AddCommGroup S] [Module K S] [AddCommGroup Y] [Module K Y]
+  (F : S →ₗ[K] Y) (q : J → Module.Dual K S) (w : J → (ρ → Y) → Module.Dual K (ρ → K)) (A : ρ → S) : Submodule K (ρ → S)
+CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {S : Type u_2}
+  {Y : Type u_3} {ρ : Type u_4} {J : Type u_5} [Field K] [AddCommGroup S] [Module K S] [AddCommGroup Y] [Module K Y]
+  (F : S →ₗ[K] Y) (q : J → Module.Dual K S) (w : J → (ρ → Y) → Module.Dual K (ρ → K)) (A : ρ → S) :
+  have T := weightedReadings (fun j => q j ∘ₗ F.ker.subtype) fun j => w j ((F.compLeft ρ) A);
+  (∀ (d : ρ → ↥F.ker),
+      frozenWeightedWitness F q w (A + (F.ker.subtype.compLeft ρ) d) = frozenWeightedWitness F q w A + T d) ∧
+    {B | (F.compLeft ρ) B = (F.compLeft ρ) A ∧ frozenWeightedWitness F q w B = frozenWeightedWitness F q w A} =
+      (fun h => A + h) '' ↑(frozenWitnessDirection F q w A)
+CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber_finrank.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {S : Type u_2}
+  {Y : Type u_3} {ρ : Type u_4} {J : Type u_5} [Field K] [AddCommGroup S] [Module K S] [AddCommGroup Y] [Module K Y]
+  [Fintype ρ] [FiniteDimensional K S] (F : S →ₗ[K] Y) (q : J → Module.Dual K S)
+  (w : J → (ρ → Y) → Module.Dual K (ρ → K)) (A : ρ → S) :
+  have T := weightedReadings (fun j => q j ∘ₗ F.ker.subtype) fun j => w j ((F.compLeft ρ) A);
+  Module.finrank K ↥(frozenWitnessDirection F q w A) + Module.finrank K ↥T.range +
+      Fintype.card ρ * Module.finrank K ↥F.range =
+    Fintype.card ρ * Module.finrank K S
+'CriticalEmbedding.ThirdBatch06.frozenWeightedWitness' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.ThirdBatch06.frozenWitnessDirection' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

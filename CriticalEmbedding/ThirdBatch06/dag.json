@@ -17,8 +17,9 @@
         "Mathlib.LinearAlgebra.Dual.Lemmas"
       ],
       "consumer": "SignedPencils:P01.04.b",
-      "status": "native-verified-prepublication",
-      "evidence": "verification/independent-audit.json"
+      "status": "published-native-verified",
+      "evidence": "verification/independent-audit.json",
+      "publishedCommit": "02d8e1bc3f2868cc16e4c3ae7ba60d3a1b49a393"
     },
     {
       "id": "T306.CW2",
@@ -31,8 +32,9 @@
         "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
       ],
       "consumer": "SignedPencils:P01.04.b",
-      "status": "native-verified-prepublication",
-      "evidence": "verification/independent-audit.json"
+      "status": "published-native-verified",
+      "evidence": "verification/independent-audit.json",
+      "publishedCommit": "02d8e1bc3f2868cc16e4c3ae7ba60d3a1b49a393"
     },
     {
       "id": "T306.CC1",
@@ -46,8 +48,9 @@
         "CriticalEmbedding.NewBatch06.PhysicalCompatibilityForms"
       ],
       "consumer": "SignedPencils:P04.01.d",
-      "status": "native-verified-prepublication",
-      "evidence": "verification/independent-audit.json"
+      "status": "published-native-verified",
+      "evidence": "verification/independent-audit.json",
+      "publishedCommit": "02d8e1bc3f2868cc16e4c3ae7ba60d3a1b49a393"
     },
     {
       "id": "T306.CC2",
@@ -61,8 +64,9 @@
         "CriticalEmbedding.NewBatch06.ConjugateInertia"
       ],
       "consumer": "SignedPencils:P04.01.d",
-      "status": "native-verified-prepublication",
-      "evidence": "verification/independent-audit.json"
+      "status": "published-native-verified",
+      "evidence": "verification/independent-audit.json",
+      "publishedCommit": "02d8e1bc3f2868cc16e4c3ae7ba60d3a1b49a393"
     },
     {
       "id": "T306.AUDIT",
@@ -73,8 +77,9 @@
         "T306.CC1",
         "T306.CC2"
       ],
-      "status": "native-verified-prepublication",
-      "evidence": "verification/independent-audit.json"
+      "status": "published-native-verified",
+      "evidence": "verification/independent-audit.json",
+      "publishedCommit": "02d8e1bc3f2868cc16e4c3ae7ba60d3a1b49a393"
     },
     {
       "id": "T306.FW1",
@@ -88,7 +93,8 @@
         "Mathlib.LinearAlgebra.Pi"
       ],
       "consumer": "SignedPencils:P01.04.b",
-      "status": "specified-uncompiled"
+      "status": "native-verified-prepublication",
+      "evidence": "verification/frozen-independent-audit.json"
     },
     {
       "id": "T306.FW2",
@@ -100,7 +106,8 @@
         "T306.FW1"
       ],
       "consumer": "SignedPencils:P01.04.b",
-      "status": "specified-uncompiled"
+      "status": "native-verified-prepublication",
+      "evidence": "verification/frozen-independent-audit.json"
     },
     {
       "id": "T306.FW3",
@@ -114,7 +121,8 @@
         "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
       ],
       "consumer": "SignedPencils:P01.04.b",
-      "status": "specified-uncompiled"
+      "status": "native-verified-prepublication",
+      "evidence": "verification/frozen-independent-audit.json"
     },
     {
       "id": "T306.FW-AUDIT",
@@ -124,7 +132,8 @@
         "T306.FW2",
         "T306.FW3"
       ],
-      "status": "planned-not-run"
+      "status": "native-verified-prepublication",
+      "evidence": "verification/frozen-independent-audit.json"
     },
     {
       "id": "T306.CT1",

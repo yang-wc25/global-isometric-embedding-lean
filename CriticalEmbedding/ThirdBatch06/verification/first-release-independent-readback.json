@@ -1,0 +1,67 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "immutable_ref": "02d8e1bc3f2868cc16e4c3ae7ba60d3a1b49a393",
+  "read_at_utc": "2026-12-06T16:44:28.331032+00:00",
+  "method": "Each full file fetched by path at the pinned commit, decoded from base64, compared byte for byte to the local source and hashed with the Git blob header.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitness.lean",
+      "bytes": 3873,
+      "local_bytes_equal": true,
+      "reported_git_blob": "c880426a5a459fb0ce5da5da0898bda9e7b77bce",
+      "recomputed_git_blob": "c880426a5a459fb0ce5da5da0898bda9e7b77bce",
+      "sha256": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean",
+      "bytes": 4639,
+      "local_bytes_equal": true,
+      "reported_git_blob": "b9fab074defdfff0fd2384736b36655502e8c349",
+      "recomputed_git_blob": "b9fab074defdfff0fd2384736b36655502e8c349",
+      "sha256": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/Checks.lean",
+      "bytes": 3590,
+      "local_bytes_equal": true,
+      "reported_git_blob": "be4b4bdb6d3c8b18126db513bd6aabbfa850bbfa",
+      "recomputed_git_blob": "be4b4bdb6d3c8b18126db513bd6aabbfa850bbfa",
+      "sha256": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FrozenWitnessBlueprint.md",
+      "bytes": 6722,
+      "local_bytes_equal": true,
+      "reported_git_blob": "aa068598f8bf09582784566831e8c59917e6d442",
+      "recomputed_git_blob": "aa068598f8bf09582784566831e8c59917e6d442",
+      "sha256": "2f73bb7791dbfe1c4cced7d0c639d88e9e69e4b840d0ad65f22639da0c801f60"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FrozenWitnessProofPlan.md",
+      "bytes": 6540,
+      "local_bytes_equal": true,
+      "reported_git_blob": "179cbbb69fd9a8c403e2445689965f84bfa84d02",
+      "recomputed_git_blob": "179cbbb69fd9a8c403e2445689965f84bfa84d02",
+      "sha256": "88f6407dec2b2f9a1f80913ff66871a71d452ddb7eb1171e42146b194bcc9de9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FrozenWitnessReview.md",
+      "bytes": 2046,
+      "local_bytes_equal": true,
+      "reported_git_blob": "3050bdd059e5c40a036cd2c82dfc2be289f3902b",
+      "recomputed_git_blob": "3050bdd059e5c40a036cd2c82dfc2be289f3902b",
+      "sha256": "d635f0c4db6efa2b2d1001e7609131b006bd6410b0553ec147c4f517562cbaa3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "bytes": 3437,
+      "local_bytes_equal": true,
+      "reported_git_blob": "6fdfbd2c03249914765df947d9bf0be3f106e736",
+      "recomputed_git_blob": "6fdfbd2c03249914765df947d9bf0be3f106e736",
+      "sha256": "f1ab6c4e93c2bf0e04ba45f5e88a4d3ea46d4ee7bfe14786bc724eb14f8d3009"
+    }
+  ],
+  "verified_file_count": 7,
+  "native_lean_commands": 0,
+  "scope": "The two production sources, their checker, the three FrozenWitness phase-one documents and the local dependency graph. This receipt was generated after its subject commit."
+}

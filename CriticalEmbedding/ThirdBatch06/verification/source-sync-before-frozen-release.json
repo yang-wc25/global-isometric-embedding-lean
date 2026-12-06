@@ -1,0 +1,233 @@
+{
+  "main": "7793831c64ea1a9e96f47eb5c00ccff357395841",
+  "tree": "42667ee2abf3439ffb554c9891d4f6a3f758baf7",
+  "tree_entries": 12558,
+  "tree_truncated": false,
+  "complete_claims_read": 650,
+  "complete_claims_last": 7461121340,
+  "incremental_claims_total": 660,
+  "last_incremental_claim": 7461272086,
+  "new_claim": 7461156349,
+  "inputs": [
+    {
+      "path": "CriticalEmbedding.lean",
+      "blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalGram.lean",
+      "blob": "3edb960d764b1677df311a55251b1e2071cb6867",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean",
+      "blob": "907b3172c153c0f34bb63cf54f1776409c0d5ff4",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/ConjugateInertia.lean",
+      "blob": "e8abf62eb17cc38a776a7bbbfb7e163d4430029e",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/Inertia.lean",
+      "blob": "187dc1db88e07d50d591a2a1a2884fd77c05dcef",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramTransport.lean",
+      "blob": "de1cbbf1e5975d32360101686cbddb2e2c3c15a5",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalPairRestriction.lean",
+      "blob": "95582061c85a68ffdd7bc42492b2d60770e4eae8",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/TransversePlane.lean",
+      "blob": "a5d2c814646b08482824de26c5dcac6b71320855",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramEigenvaluePair.lean",
+      "blob": "8fc59620f870a7b902f93f64cd2b4fae77cfaaaa",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/SpectralRatio.lean",
+      "blob": "3b50d716d522684150ce03b75f94220609168e6b",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramSpectrum.lean",
+      "blob": "d5b50c454dd4be3ed2546e8b99b10eeee39aaa00",
+      "unchanged": true
+    },
+    {
+      "path": "COORDINATION.md",
+      "blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "unchanged": true
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "unchanged": true
+    },
+    {
+      "path": "REUSE.md",
+      "blob": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+      "unchanged": true
+    },
+    {
+      "path": "COORDINATOR_REVIEW.md",
+      "blob": "a353d08e47f144bcb2030b1695f248919b04e908",
+      "unchanged": true
+    },
+    {
+      "path": "lakefile.lean",
+      "blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "unchanged": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "unchanged": true
+    },
+    {
+      "path": "lean-toolchain",
+      "blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "unchanged": true
+    }
+  ],
+  "old_own_files_verified_unchanged": 42,
+  "source_package_pins_unchanged": true,
+  "scope": "Only ThirdBatch06. Four FrozenWitness names are natively verified; four CubicTensor names remain phase-one specifications. All original and other-window paths are preserved.",
+  "initial_preparation": {
+    "main": "568e179f7f6ed3d230f098d23613f4f489bec07c",
+    "tree": "411562efc8d99ceca677d80b90e6db53c221dfb1"
+  },
+  "rebase": {
+    "observed_head": "f87f0ed4cefe43c759d22dc42111c356c5734036",
+    "old_candidate_ref_update_attempted": false,
+    "raw_record": "verification/attempts/20261206T170154.337480Z-frozen-rebase-build-01.json",
+    "exit_code": 0,
+    "jobs": 2884,
+    "elapsed_seconds": 5.327535001000342,
+    "all_five_source_hashes_unchanged": true,
+    "subsequent_other_owner_paths": [
+      "CriticalEmbedding/ThirdBatch03/AffineReadingSubmersionPlan.md",
+      "CriticalEmbedding/ThirdBatch03/C1_PROGRESS.md",
+      "CriticalEmbedding/ThirdBatch03/CommonShortNull.lean",
+      "CriticalEmbedding/ThirdBatch03/CommonShortNullChecks.lean",
+      "CriticalEmbedding/ThirdBatch03/Inputs-C1.json",
+      "CriticalEmbedding/ThirdBatch03/MANIFEST.json",
+      "CriticalEmbedding/ThirdBatch03/PROGRESS.md",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Author/common-short-null-promotion-lake.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Author/common-short-null-promotion-strict.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/ActualFirstsExample-receipt.json",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/ActualGlobalFirstsChecks.lean.txt",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/ShortFactorConsumer-receipt.json",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/ShortFactorConsumer.lean.txt",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/ShortFactorReview.md",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/actual-fields-example01.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/actual-fields-example02.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/actual-fields-example03.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/actual-global-firsts-strict01.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/material-common-strict01.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/material-common-strict02.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Consumers/short-factor-consumer01.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Independent/C1Fresh.lean.txt",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Independent/c1-audit-fresh.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Independent/c1-audit-lake.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Independent/c1-audit-strict.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Independent/receipt.json",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Prototype/AEPrototype.lean.txt",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Prototype/ae-prototype-strict01.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Prototype/ae-prototype-strict02.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Prototype/ae-prototype-strict03.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/C1/Prototype/receipt.json",
+      "CriticalEmbedding/ThirdBatch03/Verification/FirstPublication/independent-readback.json",
+      "CriticalEmbedding/ThirdBatch03/Verification/FirstPublication/native01.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/FirstPublication/native02.log",
+      "CriticalEmbedding/ThirdBatch03/Verification/FirstPublication/root-readback.json",
+      "CriticalEmbedding/ThirdBatch03/affine-reading-declaration.txt",
+      "CriticalEmbedding/ThirdBatch03/dependencies.json",
+      "CriticalEmbedding/ThirdBatch05/CLAIM.md",
+      "CriticalEmbedding/ThirdBatch05/U1OnlyChecks.lean",
+      "CriticalEmbedding/ThirdBatch05/U1_RELEASE.md",
+      "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean",
+      "CriticalEmbedding/ThirdBatch05/dag.json",
+      "CriticalEmbedding/ThirdBatch05/verification/first-06/UniformMarkSeparation.json",
+      "CriticalEmbedding/ThirdBatch05/verification/first-06/UniformMarkSeparation.log",
+      "CriticalEmbedding/ThirdBatch05/verification/pre-release-environment.json",
+      "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/U1OnlyChecks.json",
+      "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/U1OnlyChecks.log",
+      "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-default.json",
+      "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-default.log",
+      "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-u1.json",
+      "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-u1.log",
+      "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/summary.json",
+      "CriticalEmbedding/ThirdBatch05/verify.py",
+      "CriticalEmbedding/ThirdBatch08/CONDITION_A_REUSE.md",
+      "CriticalEmbedding/ThirdBatch08/DiophantineBadSet.lean",
+      "CriticalEmbedding/ThirdBatch08/INDEPENDENT_AUDIT.md",
+      "CriticalEmbedding/ThirdBatch08/IndependentChecks.lean",
+      "CriticalEmbedding/ThirdBatch08/PROGRESS.md",
+      "CriticalEmbedding/ThirdBatch08/Validation/FINAL_INPUTS.json",
+      "CriticalEmbedding/ThirdBatch08/Validation/PACKET_MANIFEST.json",
+      "CriticalEmbedding/ThirdBatch08/Validation/PLAN_PUBLICATIONS.json",
+      "CriticalEmbedding/ThirdBatch08/Validation/README.md",
+      "CriticalEmbedding/ThirdBatch08/Validation/RUN_HISTORY.json",
+      "CriticalEmbedding/ThirdBatch08/Validation/default-entry.log",
+      "CriticalEmbedding/ThirdBatch08/Validation/final-native-checks.log",
+      "CriticalEmbedding/ThirdBatch08/Validation/final-targets.log",
+      "CriticalEmbedding/ThirdBatch08/Validation/run_lake.py",
+      "CriticalEmbedding/ThirdBatch08/Validation/run_native.py"
+    ],
+    "checked_project_and_control_inputs_unchanged": true
+  },
+  "final_retry": {
+    "main": "eec8e0561ac6299fbdd98d447f60ca8b032091f7",
+    "tree": "72efa7882de96782dadff53b18211c4a2fbe35f4",
+    "issue_comments_read": 680,
+    "last_issue_comment": 7461612688,
+    "separately_published_ct_phase1": "c5cfc6dbc5e2a188d21c0bc52abc6ddec7a7ffe9",
+    "expected_owned_baseline_files": 46,
+    "all_owned_baseline_blobs_unchanged": true,
+    "tree_read_method": "Recursive whole-tree GET returned Transport closed; same API connection then read complete root tree (13 entries), CriticalEmbedding tree (30 entries), and own recursive subtree (46 blobs), each untruncated. Input root blobs and full Foundations/NewBatch06 subtree SHA are unchanged from the previously verified complete c5cfc6 tree.",
+    "root_tree": "72efa7882de96782dadff53b18211c4a2fbe35f4",
+    "critical_tree": "2fd862ff848fa6f18905c485e6dca8719aa1385c",
+    "owned_tree": "6e3d06a1441b6d1b3af2f368204526b283a7cbb9",
+    "root_AGENTS_md_present": false,
+    "root_claims_directory_present": false,
+    "inputs_and_package_pins_unchanged": true,
+    "rebase_gate": {
+      "record": "verification/attempts/20261206T170736.429641Z-frozen-rebase-build-02.json",
+      "exit_code": 0,
+      "jobs": 2884,
+      "elapsed_seconds": 5.411744961000295,
+      "all_five_source_hashes_unchanged": true
+    },
+    "failed_prior_CAS": "verification/frozen-publication-attempt-01.json",
+    "native_scope": "Five canonical Lean sources only; CubicTensor candidates are isolated in intake and excluded.",
+    "rule": "Use latest expected parent, force=false. Check this baseline again if main advances. No branch is created.",
+    "publication_parent_guard": {
+      "main": "a01a62f60a43ed02e7ffd19735c09ee1aa4693da",
+      "tree": "701d33e722caa4edd9cd12e3c80e9ab7f39437c3",
+      "critical_tree": "212f13c5356773c2cc5f8c4fa308fb8009496292",
+      "previous": "eec8e0561ac6299fbdd98d447f60ca8b032091f7",
+      "unchanged_owned_and_input_subtrees": true,
+      "advance_paths": [
+        "CriticalEmbedding/ThirdBatch08/INDEPENDENT_C_PHASE1.md",
+        "CriticalEmbedding/ThirdBatch08/PHASE1_C.md"
+      ],
+      "no_extra_native_run": "All native inputs unchanged; the accepted rebase02 record remains the actual evidence."
+    }
+  }
+}
