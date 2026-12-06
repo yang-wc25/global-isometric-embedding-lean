@@ -1,0 +1,47 @@
+[
+  {
+    "node": "Q1",
+    "module": "CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram",
+    "theorem": "CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram.terminal_quadratic_remainder_jets"
+  },
+  {
+    "node": "Q2",
+    "module": "CriticalEmbedding.ThirdBatch07.StrongDonorGram",
+    "theorem": "CriticalEmbedding.ThirdBatch07.StrongDonorGram.strong_gramOperator_divided_slow_column_jets"
+  },
+  {
+    "node": "Q3",
+    "module": "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensor",
+    "theorem": "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensor.terminal_quadratic_divided_tensor_jets"
+  },
+  {
+    "node": "R4",
+    "module": "CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity",
+    "theorem": "CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity.exists_fourModePrimitive_slow_velocity_budget"
+  },
+  {
+    "node": "R5",
+    "module": "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowVelocity",
+    "theorem": "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowVelocity.exists_masked_fourModePrimitive_slow_velocity_budget"
+  },
+  {
+    "node": "R6",
+    "module": "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity",
+    "theorem": "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity.exists_masked_fourModePrimitive_fast_velocity_budget"
+  },
+  {
+    "node": "R7",
+    "module": "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram",
+    "theorem": "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram.exists_residual_packet_fast_gram_comparison"
+  },
+  {
+    "node": "R8",
+    "module": "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition",
+    "theorem": "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition.exists_masked_fourModePrimitive_finite_position_budget"
+  },
+  {
+    "node": "R9",
+    "module": "CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic",
+    "theorem": "CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic.exists_masked_terminal_quadratic_fast_gram_budget"
+  }
+]

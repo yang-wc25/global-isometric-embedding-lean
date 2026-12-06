@@ -1,0 +1,56 @@
+{
+  "kind": "Original remote-message mathematical reviews and exact payload recovery",
+  "author_master": {
+    "bytes": 7279,
+    "git": "32462d2c5a29bdec6e6f1614f37994e9d4c08155",
+    "sha256": "b6d0a36a3fdaecf49c1e60b37eb28ff77754f7190bbb120b45fb098f9108eeb8"
+  },
+  "independent_C_master": {
+    "bytes": 5666,
+    "git": "21efc8cee7e559c8672e3f58afb3d7e6cb4f3ae0",
+    "sha256": "8909cf85e4e3e9036803c820407b870b7c1c9ae21b904352f56b46ee67a3713c"
+  },
+  "root_chart_clarifications": {
+    "bytes": 2790,
+    "git": "bf21e90f44628f069e54790bea642f1de6ec8ffb",
+    "sha256": "b8e23b8d0788180f9d01296ae541feda1b14bbea0ca1e7b6e796e4c71ed57642"
+  },
+  "independent_C_chart_reply": "2790B bf21e90f / b8e23b8d... independently reconstructed; actual chart slots, affine cancellation, germs, centered constants and quantifier order approved as source/API wiring only.",
+  "A_fibre": {
+    "bytes": 4072,
+    "git": "50df695586418c0b1717e1a798cca684890912e0",
+    "sha256": "967f96fec55412927692e17ec9584ba1db7ac92181e68aa929315bd4f84901e9"
+  },
+  "A_fixed_source_manifest": {
+    "bytes": 4472,
+    "git": "7bea41b0a9d00b932ce4b445fe3e7d074abff773",
+    "sha256": "ca6f6138d44953557483d47ea64d7673764150bded952dafba8e1177ecd83030"
+  },
+  "B_donor": {
+    "bytes": 9113,
+    "git": "20597125d5d22ae7e20c85ff36be614da58d333f",
+    "sha256": "696636d87a93a86558a0ff8f4c2ed642b472dc7a0bc0a52b392c98f3c69ddb3f"
+  },
+  "independent_A_donor": {
+    "bytes": 4071,
+    "git": "a7de993577b7a94070db6b368f25d10b70504161",
+    "sha256": "2e4d0c499f6fb28f1f78f6ec94916fd3bbb838a97af81a04eec8c0407a2400ac"
+  },
+  "root_copy_support_clarifications": {
+    "bytes": 2893,
+    "git": "b4e1f78658dbe8c31c574307027b7c4d2256072b",
+    "sha256": "094af9a4acbd183440d5d541feda4f4ecfb6a980bda5ef537e7abd9bd2fbc899"
+  },
+  "C_query_plan_review": "Seven-point summary reviewed before publication; final 3829-byte plan and full package require independent full fixed-commit readback after publication.",
+  "C_public_queries": {
+    "bytes": 3676,
+    "git": "139dafb80733158b4533a19be7d5a451d26d208d",
+    "sha256": "84fe5a4b18e870a7f073c0d59bd0bd2e213fce79168ca9eafd119ab64f316413"
+  },
+  "C_public_mapping": {
+    "bytes": 1963,
+    "git": "30d706dbf8132a49db3432824079910608d40541",
+    "sha256": "c0bd7a96991b71d4b3f72aadb950518e7a4f63117b8780739848309f8bf69a7f"
+  },
+  "scope": "Source identities, mathematics, proof-consumption boundaries and prepared verification. No native acceptance or new ownership claim."
+}

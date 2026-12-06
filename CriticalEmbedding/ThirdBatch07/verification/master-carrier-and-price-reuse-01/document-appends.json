@@ -1,0 +1,43 @@
+{
+  "method": "Whole original document is an unchanged UTF-8 prefix; only the listed suffix is appended.",
+  "documents": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+      "before": {
+        "bytes": 54915,
+        "git": "9ff237b8f687c693b0a5ccb842245529cbdba0ea",
+        "sha256": "24d7ebdb79fc08b5ab158a42cbdeb0774222ce74f85a0bdc69347d10032e6bf3"
+      },
+      "append": {
+        "bytes": 10640,
+        "git": "09fbf01b7c5631d9f530c696983347c72eecc86c",
+        "sha256": "e1a547e7c847ec6ff330f4e521333c257ca94d6e96b1f68b5be05cec06e036d9"
+      },
+      "after": {
+        "bytes": 65555,
+        "git": "a75884a13650b725da2863e1acadddd5d84d5ecf",
+        "sha256": "b1a9b1748d3fd1d5df0cc4b3a5429e3bd2bfab1bba4307257bd9b5993ac6b90b"
+      },
+      "old_prefix_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "before": {
+        "bytes": 25668,
+        "git": "97be931526898c8341687ff8c102cad2ef5538c8",
+        "sha256": "e6a19e94e90e127779f1485ee2ad59e131d66eda8aeefca7e170ea197d938240"
+      },
+      "append": {
+        "bytes": 12640,
+        "git": "79334d3edb3bbf382e64fdb40237d8ce07f2e7da",
+        "sha256": "63342bd3b79eeec7c694e10e0f371dd0bf4fb358dabd63bd84a463aec2eab7cc"
+      },
+      "after": {
+        "bytes": 38308,
+        "git": "5c9cc3f65315e9ef1dc8e3bc0b32cc193e95c75e",
+        "sha256": "3d7d5f90d8e58e62b7f6c301004fab04cff777f092f86586f56db9639a515bef"
+      },
+      "old_prefix_identical": true
+    }
+  ]
+}

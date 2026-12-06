@@ -1,0 +1,119 @@
+{
+  "recorded_utc": "2026-12-06T22:55:05.511Z",
+  "kind": "Evidence status while the original executor is offline; no new native observations",
+  "accepted": {
+    "public_theorems": 10,
+    "definitions": 5
+  },
+  "last_native_receipt_read": "2026-12-06T22:06:49.710641+00:00",
+  "original_successors": [
+    {
+      "session": 71955,
+      "label": "q1-attempt03",
+      "queued": "2026-12-06T21:15:49.301828+00:00",
+      "last_state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "final_state": "UNKNOWN_AFTER_TRANSPORT_LOSS"
+    },
+    {
+      "session": 54457,
+      "label": "r4-consumer-r5-attempt01",
+      "queued": "2026-12-06T21:26:43.264482+00:00",
+      "last_state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "final_state": "UNKNOWN_AFTER_TRANSPORT_LOSS"
+    },
+    {
+      "session": 99364,
+      "label": "q2-consumer-q3-attempt01",
+      "queued": "2026-12-06T21:37:47.089937+00:00",
+      "last_state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "final_state": "UNKNOWN_AFTER_TRANSPORT_LOSS"
+    },
+    {
+      "session": 29720,
+      "label": "r6-consumer-r11-attempt01",
+      "queued": "2026-12-06T21:55:36.795147+00:00",
+      "last_state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "final_state": "UNKNOWN_AFTER_TRANSPORT_LOSS"
+    }
+  ],
+  "known_producer_results": [
+    {
+      "node": "Q1",
+      "attempt": "attempt02",
+      "lake_exit": 0,
+      "strict_exit": 1,
+      "repair03_final_outcome": "UNKNOWN",
+      "evidence_commit": "d6947e211407ab4b1a39ad8478d4589446c80876"
+    },
+    {
+      "node": "Q2",
+      "attempt": "attempt02",
+      "lake_exit": 0,
+      "strict_exit": 0,
+      "independent_consumer_final_outcome": "UNKNOWN",
+      "evidence_commit": "fc78b79558df23e508b5bfba48847156e1a956f8"
+    },
+    {
+      "node": "R4",
+      "attempt": "attempt02",
+      "lake_exit": 0,
+      "strict_exit": 0,
+      "independent_consumer_final_outcome": "UNKNOWN",
+      "evidence_commit": "af1ffdddd046c60f47a354c4df2da7b631ce3024"
+    },
+    {
+      "node": "R6",
+      "attempt": "attempt01",
+      "lake_exit": 0,
+      "strict_exit": 0,
+      "independent_consumer_final_outcome": "UNKNOWN",
+      "evidence_commit": "fc78b79558df23e508b5bfba48847156e1a956f8"
+    }
+  ],
+  "pending_public": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+  ],
+  "pending_private_consumers": [
+    "R10",
+    "R11",
+    "R12"
+  ],
+  "prepared_queries": {
+    "public_names": 9,
+    "executed": false,
+    "source": {
+      "bytes": 3676,
+      "git": "139dafb80733158b4533a19be7d5a451d26d208d",
+      "sha256": "84fe5a4b18e870a7f073c0d59bd0bd2e213fce79168ca9eafd119ab64f316413"
+    },
+    "private_same_body_mirrors": "R10/R11/R12 remain the exact prepared payloads in 1f2a9b1a8638526c8ae8c88dff2f5712f2c48f26"
+  },
+  "current_review_native_invocations": 0,
+  "new_acceptances": 0,
+  "original_installation_H7": "OPEN",
+  "exact_Theorem1": "OPEN",
+  "mathematical_counterexample": "No fatal counterexample established by this source review",
+  "team": {
+    "direct_agents": [
+      "reuse_bridge",
+      "proof",
+      "audit"
+    ],
+    "new_teams": 0,
+    "new_descendants": 0
+  },
+  "lock_replaced": false,
+  "queues_restarted": false
+}
