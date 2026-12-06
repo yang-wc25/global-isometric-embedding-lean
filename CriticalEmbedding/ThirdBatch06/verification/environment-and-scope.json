@@ -1,0 +1,20 @@
+{
+  "baseline_root_build": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit_code": 0,
+    "jobs": 2608,
+    "scope": "Existing target proposition only. Original run preceded adoption of the shared lock; the release gate reruns it under the lock."
+  },
+  "environment_reset": "First local workspace and restored toolchain vanished. Inputs reconstructed from connector snapshots; fixed TeX and project input Git blob hashes reverified. No interrupted command was counted as success.",
+  "cache_warning": "Nine dependency source overlays contain symbolic aliases into pinned Git checkouts. All tracked Lean sources and control inputs were hash compared with pinned Git trees, with zero byte mismatches.",
+  "source_scope": "12 repository inputs including root were materialized for the checked import closure. This is not a complete clone of every independent public module.",
+  "github_limit": {
+    "observed_utc": "2026-12-06T16:25:23Z",
+    "status": 403,
+    "message": "API rate limit exceeded",
+    "effect": "New claim synchronization and remote publication temporarily unavailable; no change of identity or credentials."
+  }
+}

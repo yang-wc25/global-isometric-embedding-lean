@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-12-06T16:40:31.144856+00:00",
+  "command": [
+    "python3",
+    "CriticalEmbedding/ThirdBatch06/verification/verify-first-release.py"
+  ],
+  "cwd": "repository root",
+  "exit_code": 0,
+  "script_sha256": "13801e85fb5bd8769d8991bd6d99d0b67f4a342520abd4db61238563532674ce",
+  "stdout_sha256": "0574885f0cea8c667ae968510bc2155351ad5b73a9a9985a5bc631b2d4ef0fee",
+  "independent_audit_sha256": "5b5362756e21f7b51f9dcbadffc38612e6d5ee247b1d4cc858c51c97d90d3191",
+  "checked_source_count": 3,
+  "checked_signature_count": 7,
+  "checked_axiom_list_count": 7,
+  "checked_anonymous_examples": 3,
+  "checked_native_command_count": 3,
+  "comparison": "Every field emitted by this replay matched the retained independent audit.",
+  "native_lean_invocations_during_replay": 0
+}

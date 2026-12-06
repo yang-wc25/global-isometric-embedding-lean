@@ -1,0 +1,18 @@
+warning: mathlib: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/Cli

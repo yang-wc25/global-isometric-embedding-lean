@@ -1,0 +1,62 @@
+[
+  {
+    "package": "Cli",
+    "head": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+    "checked_text_files": 8,
+    "mismatches": []
+  },
+  {
+    "package": "LeanSearchClient",
+    "head": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "checked_text_files": 11,
+    "mismatches": []
+  },
+  {
+    "package": "Qq",
+    "head": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "checked_text_files": 31,
+    "mismatches": []
+  },
+  {
+    "package": "aesop",
+    "head": "4a174c490d8707121c4a9290800489f105d85e07",
+    "checked_text_files": 253,
+    "mismatches": []
+  },
+  {
+    "package": "batteries",
+    "head": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "checked_text_files": 274,
+    "mismatches": []
+  },
+  {
+    "package": "globalEmbedding",
+    "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "checked_text_files": 3786,
+    "mismatches": []
+  },
+  {
+    "package": "importGraph",
+    "head": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "checked_text_files": 89,
+    "mismatches": []
+  },
+  {
+    "package": "mathlib",
+    "head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "checked_text_files": 9222,
+    "mismatches": []
+  },
+  {
+    "package": "plausible",
+    "head": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "checked_text_files": 31,
+    "mismatches": []
+  },
+  {
+    "package": "proofwidgets",
+    "head": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "checked_text_files": 48,
+    "mismatches": []
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "records": [
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "expected": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/ConjugateInertia.lean",
+      "sha": "e8abf62eb17cc38a776a7bbbfb7e163d4430029e",
+      "expected": "e8abf62eb17cc38a776a7bbbfb7e163d4430029e",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramEigenvaluePair.lean",
+      "sha": "8fc59620f870a7b902f93f64cd2b4fae77cfaaaa",
+      "expected": "8fc59620f870a7b902f93f64cd2b4fae77cfaaaa",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramSpectrum.lean",
+      "sha": "d5b50c454dd4be3ed2546e8b99b10eeee39aaa00",
+      "expected": "d5b50c454dd4be3ed2546e8b99b10eeee39aaa00",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramTransport.lean",
+      "sha": "de1cbbf1e5975d32360101686cbddb2e2c3c15a5",
+      "expected": "de1cbbf1e5975d32360101686cbddb2e2c3c15a5",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/Inertia.lean",
+      "sha": "187dc1db88e07d50d591a2a1a2884fd77c05dcef",
+      "expected": "187dc1db88e07d50d591a2a1a2884fd77c05dcef",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean",
+      "sha": "907b3172c153c0f34bb63cf54f1776409c0d5ff4",
+      "expected": "907b3172c153c0f34bb63cf54f1776409c0d5ff4",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalGram.lean",
+      "sha": "3edb960d764b1677df311a55251b1e2071cb6867",
+      "expected": "3edb960d764b1677df311a55251b1e2071cb6867",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalPairRestriction.lean",
+      "sha": "95582061c85a68ffdd7bc42492b2d60770e4eae8",
+      "expected": "95582061c85a68ffdd7bc42492b2d60770e4eae8",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/SpectralRatio.lean",
+      "sha": "3b50d716d522684150ce03b75f94220609168e6b",
+      "expected": "3b50d716d522684150ce03b75f94220609168e6b",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/TransversePlane.lean",
+      "sha": "a5d2c814646b08482824de26c5dcac6b71320855",
+      "expected": "a5d2c814646b08482824de26c5dcac6b71320855",
+      "matched": true
+    }
+  ],
+  "all_matched": true
+}

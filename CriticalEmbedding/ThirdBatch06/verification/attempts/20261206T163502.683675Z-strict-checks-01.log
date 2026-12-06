@@ -1,0 +1,54 @@
+warning: mathlib: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/Cli
+CriticalEmbedding.ThirdBatch06.weightedReadings.{u_1, u_2, u_3, u_4} {K : Type u_1} {V : Type u_2} {ι : Type u_3}
+  {ρ : Type u_4} [Field K] [AddCommGroup V] [Module K V] (q : ι → Module.Dual K V) (w : ι → Module.Dual K (ρ → K)) :
+  (ρ → V) →ₗ[K] ι → K
+CriticalEmbedding.ThirdBatch06.weightedReadings_surjective.{u_1, u_2, u_3, u_4} {K : Type u_1} {V : Type u_2}
+  {ι : Type u_3} {ρ : Type u_4} [Field K] [AddCommGroup V] [Module K V] [Fintype ι] (q : ι → Module.Dual K V)
+  (w : ι → Module.Dual K (ρ → K)) (hq : LinearIndependent K q) (hw : ∀ (i : ι), w i ≠ 0) :
+  Function.Surjective ⇑(weightedReadings q w)
+CriticalEmbedding.ThirdBatch06.weightedReadings_rank_fibers.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {V : Type u_2}
+  {ι : Type u_3} {ρ : Type u_4} {J : Type u_5} [Field K] [AddCommGroup V] [Module K V] [Fintype ι] [Fintype ρ]
+  [Fintype J] [FiniteDimensional K V] (q : J → Module.Dual K V) (w : J → Module.Dual K (ρ → K)) (e : ι ↪ J)
+  (hq : LinearIndependent K fun i => q (e i)) (hw : ∀ (i : ι), w (e i) ≠ 0) :
+  have T := weightedReadings q w;
+  Fintype.card ι ≤ Module.finrank K ↥T.range ∧
+    Module.finrank K ↥T.ker + Fintype.card ι ≤ Module.finrank K (ρ → V) ∧
+      ∀ (x₀ : ρ → V), ⇑T ⁻¹' {T x₀} = (fun z => x₀ + z) '' ↑T.ker
+CriticalEmbedding.ThirdBatch06.contractionReadings.{u_1} {κ : Type u_1} (R : Fin 2 → Fin 2 → Matrix κ κ ℝ) :
+  Matrix κ κ ℂ × Matrix κ κ ℂ
+CriticalEmbedding.ThirdBatch06.prescribedContractionTables.{u_1} {κ : Type u_1} (A B J S : Matrix κ κ ℝ) :
+  Fin 2 → Fin 2 → Matrix κ κ ℝ
+CriticalEmbedding.ThirdBatch06.contractionReadings_prescribed.{u_1} {κ : Type u_1} (A B J S : Matrix κ κ ℝ)
+  (hA : Aᵀ = -A) (hB : Bᵀ = -B) (hJ : Jᵀ = -J) (hS : Sᵀ = S) :
+  contractionReadings (prescribedContractionTables A B J S) = (columnsOfRealImag A B, columnsOfRealImag S J)
+CriticalEmbedding.ThirdBatch06.contractionReadings_physical.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  (Xr Xi Fr Fi : Matrix ι κ ℝ) :
+  contractionReadings ![![Xrᵀ * Fr, Xrᵀ * Fi], ![Xiᵀ * Fr, Xiᵀ * Fi]] =
+    (phaseCompatibilityMatrix (columnsOfRealImag Xr Xi) (columnsOfRealImag Fr Fi),
+      phaseRowGram (columnsOfRealImag Xr Xi) (columnsOfRealImag Fr Fi))
+'CriticalEmbedding.ThirdBatch06.weightedReadings' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.ThirdBatch06.weightedReadings_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.ThirdBatch06.weightedReadings_rank_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.ThirdBatch06.contractionReadings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.ThirdBatch06.prescribedContractionTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.ThirdBatch06.contractionReadings_prescribed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch06.contractionReadings_physical' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean"
+  ],
+  "cwd": "/workspace/scratch/5af0eac9da0c/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 4.773840507999921,
+  "source_sha256_before": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "d4c7cd795da62236c6c37da136dc08beb467e3b0c5142b83da1cd8c11cc552e4",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607"
+  },
+  "source_sha256_after": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "d4c7cd795da62236c6c37da136dc08beb467e3b0c5142b83da1cd8c11cc552e4",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607"
+  },
+  "raw_log": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161917.187056Z-cubic-02.log",
+  "lock": "/workspace/shared/critical-lean-build.lock"
+}

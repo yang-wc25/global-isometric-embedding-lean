@@ -1,0 +1,94 @@
+warning: mathlib: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/Cli
+⚠ [2372/2518] Replayed CriticalEmbedding.NewBatch06.GramSpectrum
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2815/2830] Replayed CriticalEmbedding.NewBatch06.GramTransport
+warning: CriticalEmbedding/NewBatch06/GramTransport.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2822/2830] Replayed CriticalEmbedding.NewBatch06.Inertia
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.QuadraticForm.Signature` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2823/2830] Replayed CriticalEmbedding.NewBatch06.ConjugateInertia
+warning: CriticalEmbedding/NewBatch06/ConjugateInertia.lean: imports `Mathlib.LinearAlgebra.Matrix.BilinearForm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/ConjugateInertia.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2824/2830] Replayed CriticalEmbedding.NewBatch06.TransversePlane
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2828/2830] Built CriticalEmbedding.ThirdBatch06.CubicWitness (2.9s)
+warning: CriticalEmbedding/ThirdBatch06/CubicWitness.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch06/CubicWitness.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch06/CubicWitness.lean: imports `Mathlib.LinearAlgebra.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/ThirdBatch06/CubicWitness.lean:87:8: Try this:
+  [apply] abel_nf
+✔ [2829/2830] Built CriticalEmbedding.ThirdBatch06.ContractionCoordinates (3.4s)
+⚠ [2830/2830] Built CriticalEmbedding.ThirdBatch06.Checks (3.4s)
+warning: CriticalEmbedding/ThirdBatch06/Checks.lean: imports `Mathlib.Algebra.Field.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch06/Checks.lean: imports `Mathlib.LinearAlgebra.Dual.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch06/Checks.lean: imports `Mathlib.LinearAlgebra.StdBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch06/Checks.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch06/Checks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:12:0: CriticalEmbedding.ThirdBatch06.weightedReadings.{u_1, u_2, u_3, u_4} {K : Type u_1} {V : Type u_2} {ι : Type u_3}
+  {ρ : Type u_4} [Field K] [AddCommGroup V] [Module K V] (q : ι → Module.Dual K V) (w : ι → Module.Dual K (ρ → K)) :
+  (ρ → V) →ₗ[K] ι → K
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:13:0: CriticalEmbedding.ThirdBatch06.weightedReadings_surjective.{u_1, u_2, u_3, u_4} {K : Type u_1} {V : Type u_2}
+  {ι : Type u_3} {ρ : Type u_4} [Field K] [AddCommGroup V] [Module K V] [Fintype ι] (q : ι → Module.Dual K V)
+  (w : ι → Module.Dual K (ρ → K)) (hq : LinearIndependent K q) (hw : ∀ (i : ι), w i ≠ 0) :
+  Function.Surjective ⇑(weightedReadings q w)
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:14:0: CriticalEmbedding.ThirdBatch06.weightedReadings_rank_fibers.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {V : Type u_2}
+  {ι : Type u_3} {ρ : Type u_4} {J : Type u_5} [Field K] [AddCommGroup V] [Module K V] [Fintype ι] [Fintype ρ]
+  [Fintype J] [FiniteDimensional K V] (q : J → Module.Dual K V) (w : J → Module.Dual K (ρ → K)) (e : ι ↪ J)
+  (hq : LinearIndependent K fun i => q (e i)) (hw : ∀ (i : ι), w (e i) ≠ 0) :
+  have T := weightedReadings q w;
+  Fintype.card ι ≤ Module.finrank K ↥T.range ∧
+    Module.finrank K ↥T.ker + Fintype.card ι ≤ Module.finrank K (ρ → V) ∧
+      ∀ (x₀ : ρ → V), ⇑T ⁻¹' {T x₀} = (fun z => x₀ + z) '' ↑T.ker
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:15:0: CriticalEmbedding.ThirdBatch06.contractionReadings.{u_1} {κ : Type u_1} (R : Fin 2 → Fin 2 → Matrix κ κ ℝ) :
+  Matrix κ κ ℂ × Matrix κ κ ℂ
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:16:0: CriticalEmbedding.ThirdBatch06.prescribedContractionTables.{u_1} {κ : Type u_1} (A B J S : Matrix κ κ ℝ) :
+  Fin 2 → Fin 2 → Matrix κ κ ℝ
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:17:0: CriticalEmbedding.ThirdBatch06.contractionReadings_prescribed.{u_1} {κ : Type u_1} (A B J S : Matrix κ κ ℝ)
+  (hA : Aᵀ = -A) (hB : Bᵀ = -B) (hJ : Jᵀ = -J) (hS : Sᵀ = S) :
+  contractionReadings (prescribedContractionTables A B J S) = (columnsOfRealImag A B, columnsOfRealImag S J)
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:18:0: CriticalEmbedding.ThirdBatch06.contractionReadings_physical.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  (Xr Xi Fr Fi : Matrix ι κ ℝ) :
+  contractionReadings ![![Xrᵀ * Fr, Xrᵀ * Fi], ![Xiᵀ * Fr, Xiᵀ * Fi]] =
+    (phaseCompatibilityMatrix (columnsOfRealImag Xr Xi) (columnsOfRealImag Fr Fi),
+      phaseRowGram (columnsOfRealImag Xr Xi) (columnsOfRealImag Fr Fi))
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:20:0: 'CriticalEmbedding.ThirdBatch06.weightedReadings' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:21:0: 'CriticalEmbedding.ThirdBatch06.weightedReadings_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:22:0: 'CriticalEmbedding.ThirdBatch06.weightedReadings_rank_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:23:0: 'CriticalEmbedding.ThirdBatch06.contractionReadings' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:24:0: 'CriticalEmbedding.ThirdBatch06.prescribedContractionTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:25:0: 'CriticalEmbedding.ThirdBatch06.contractionReadings_prescribed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch06/Checks.lean:26:0: 'CriticalEmbedding.ThirdBatch06.contractionReadings_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2830 jobs).

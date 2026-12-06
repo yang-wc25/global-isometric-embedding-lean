@@ -1,0 +1,22 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch06.PhysicalCompatibilityForms"
+  ],
+  "cwd": "/workspace/scratch/5af0eac9da0c/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 26.02017507000005,
+  "source_sha256_before": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "b9b3379d62d89af9008a223d6cc6f90457075b3a10f23301c344856c63f92bed",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "d4c7cd795da62236c6c37da136dc08beb467e3b0c5142b83da1cd8c11cc552e4",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "789f042cf0898d2d2c76e427bbaaeaf5b1cf85ea0d94e91dc2c6d7e02873427b"
+  },
+  "source_sha256_after": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "d4c7cd795da62236c6c37da136dc08beb467e3b0c5142b83da1cd8c11cc552e4",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607"
+  },
+  "raw_log": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161822.204367Z-b06-dependencies.log",
+  "lock": "/workspace/shared/critical-lean-build.lock"
+}

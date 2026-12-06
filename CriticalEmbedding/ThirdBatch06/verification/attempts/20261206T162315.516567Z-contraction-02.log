@@ -1,0 +1,189 @@
+warning: mathlib: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/5af0eac9da0c/repo/.lake/packages/Cli
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:41:2: error: unsolved goals
+case fst.a
+κ : Type u_1
+A B J S : Matrix κ κ ℝ
+hA : Aᵀ = -A
+hB : Bᵀ = -B
+hJ : Jᵀ = -J
+hS : Sᵀ = S
+hswap : ∀ (a c : κ), A c a = -A a c ∧ B c a = -B a c ∧ J c a = -J a c ∧ S c a = S a c
+a c : κ
+ha : A c a = -A a c
+hb : B c a = -B a c
+hj : J c a = -J a c
+hs : S c a = S a c
+⊢ ((fun a c => A a c * (1 / 4) + J a c * (-1 / 2)) - fun a c => A a c * (-1 / 4) + J a c * (-1 / 2)) a c -
+      ((fun a c => A a c * (1 / 4) + J a c * (-1 / 2)) - fun a c => A a c * (-1 / 4) + J a c * (-1 / 2)) c a =
+    A a c
+
+case fst.a
+κ : Type u_1
+A B J S : Matrix κ κ ℝ
+hA : Aᵀ = -A
+hB : Bᵀ = -B
+hJ : Jᵀ = -J
+hS : Sᵀ = S
+hswap : ∀ (a c : κ), A c a = -A a c ∧ B c a = -B a c ∧ J c a = -J a c ∧ S c a = S a c
+a c : κ
+ha : A c a = -A a c
+hb : B c a = -B a c
+hj : J c a = -J a c
+hs : S c a = S a c
+⊢ ((fun a c => B a c * (1 / 4) + S a c * (1 / 2)) + fun a c => B a c * (1 / 4) + S a c * (-1 / 2)) a c -
+      ((fun a c => B a c * (1 / 4) + S a c * (1 / 2)) + fun a c => B a c * (1 / 4) + S a c * (-1 / 2)) c a =
+    B a c
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:47:2: error: unsolved goals
+case snd.a
+κ : Type u_1
+A B J S : Matrix κ κ ℝ
+hA : Aᵀ = -A
+hB : Bᵀ = -B
+hJ : Jᵀ = -J
+hS : Sᵀ = S
+hswap : ∀ (a c : κ), A c a = -A a c ∧ B c a = -B a c ∧ J c a = -J a c ∧ S c a = S a c
+a c : κ
+ha : A c a = -A a c
+hb : B c a = -B a c
+hj : J c a = -J a c
+hs : S c a = S a c
+⊢ ((fun a c => A a c * (1 / 4) + J a c * (-1 / 2)) + fun a c => A a c * (-1 / 4) + J a c * (-1 / 2)) a c -
+      ((fun a c => A a c * (1 / 4) + J a c * (-1 / 2)) + fun a c => A a c * (-1 / 4) + J a c * (-1 / 2)) c a =
+    -(J a c * 2)
+
+case snd.a
+κ : Type u_1
+A B J S : Matrix κ κ ℝ
+hA : Aᵀ = -A
+hB : Bᵀ = -B
+hJ : Jᵀ = -J
+hS : Sᵀ = S
+hswap : ∀ (a c : κ), A c a = -A a c ∧ B c a = -B a c ∧ J c a = -J a c ∧ S c a = S a c
+a c : κ
+ha : A c a = -A a c
+hb : B c a = -B a c
+hj : J c a = -J a c
+hs : S c a = S a c
+⊢ ((fun a c => B a c * (1 / 4) + S a c * (1 / 2)) - fun a c => B a c * (1 / 4) + S a c * (-1 / 2)) a c +
+      ((fun a c => B a c * (1 / 4) + S a c * (1 / 2)) - fun a c => B a c * (1 / 4) + S a c * (-1 / 2)) c a =
+    S a c * 2
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:46:8: error: This simp argument is unused:
+  Matrix.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [contractionReadings, prescribedContractionTables, columnsOfRealImag, Matrix.sub_apply, ha, hb, hj, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:46:44: error: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [contractionReadings, prescribedContractionTables, columnsOfRealImag, Matrix.add_apply, Matrix.sub_apply,
+    hb, hj, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:46:48: error: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [contractionReadings, prescribedContractionTables, columnsOfRealImag, Matrix.add_apply, Matrix.sub_apply,
+    ha, hj, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:46:52: error: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [contractionReadings, prescribedContractionTables, columnsOfRealImag, Matrix.add_apply, Matrix.sub_apply,
+    ha, hb, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:46:56: error: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [contractionReadings, prescribedContractionTables, columnsOfRealImag, Matrix.add_apply, Matrix.sub_apply,
+    ha, hb, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:53:60: error: This simp argument is unused:
+  Matrix.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [prescribedContractionTables, columnsOfRealImag, Matrix.sub_apply, Matrix.conjTranspose_apply,
+    Complex.mul_re, Complex.mul_im, ha, hb, hj, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:54:68: error: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [prescribedContractionTables, columnsOfRealImag, Matrix.add_apply, Matrix.sub_apply,
+    Matrix.conjTranspose_apply, Complex.mul_re, Complex.mul_im, hb, hj, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:54:72: error: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [prescribedContractionTables, columnsOfRealImag, Matrix.add_apply, Matrix.sub_apply,
+    Matrix.conjTranspose_apply, Complex.mul_re, Complex.mul_im, ha, hj, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:54:76: error: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [prescribedContractionTables, columnsOfRealImag, Matrix.add_apply, Matrix.sub_apply,
+    Matrix.conjTranspose_apply, Complex.mul_re, Complex.mul_im, ha, hb, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean:54:80: error: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [prescribedContractionTables, columnsOfRealImag, Matrix.add_apply, Matrix.sub_apply,
+    Matrix.conjTranspose_apply, Complex.mul_re, Complex.mul_im, ha, hb, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

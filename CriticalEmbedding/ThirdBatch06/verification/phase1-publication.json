@@ -1,0 +1,44 @@
+{
+  "commit": "db4ef9fe25b10b89895d678d6031a21c68ad0a34",
+  "parent": "32d12f687fa5d20aa58f3775a057953751a44e15",
+  "tree": "c93cc7a521be81a3f9b2ab33bc21d2a713336b59",
+  "update": {
+    "success": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/README.md",
+      "match": true,
+      "sha": "8fce5ea232f1143117c6f57b558e91baff4b50ba",
+      "error": false
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessBlueprint.md",
+      "match": true,
+      "sha": "cfa75e17b3f24120b2d07fbb88e4f8f06a78e8ca",
+      "error": false
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "match": true,
+      "sha": "b7ac573aea0a8c73e42ec47d235ed4ded96148a5",
+      "error": false
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/AUDIT.md",
+      "match": true,
+      "sha": "c4715dcf90f47ed6d463e48e8320a54c9f0d546b",
+      "error": false
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ContractionCoordinatesBlueprint.md",
+      "match": true,
+      "sha": "2ea2413c38cb56a5171bc87fd32c76a55f40b824",
+      "error": false
+    }
+  ],
+  "scope": "phase-one documents only",
+  "originalRegistration": 7460506485,
+  "exactClaim": 7460570291,
+  "publicationComment": 7460587690
+}

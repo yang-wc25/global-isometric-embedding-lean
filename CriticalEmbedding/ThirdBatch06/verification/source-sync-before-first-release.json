@@ -1,0 +1,86 @@
+{
+  "observed_main": "49a027ffa94a282ffe89fb7d72fb12d05785ea1e",
+  "tree": "53cc5dee608c7cd3dc7dfd0c8e06f02ae67c40af",
+  "tree_entries": 12228,
+  "truncated": false,
+  "comments_read_before_new_claim": 635,
+  "last_comment_before_new_claim": 7460678379,
+  "new_claim_id": 7460949045,
+  "source_inputs": [
+    {
+      "path": "CriticalEmbedding.lean",
+      "verified_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "current_main_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "verified_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "current_main_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalGram.lean",
+      "verified_blob": "3edb960d764b1677df311a55251b1e2071cb6867",
+      "current_main_blob": "3edb960d764b1677df311a55251b1e2071cb6867"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean",
+      "verified_blob": "907b3172c153c0f34bb63cf54f1776409c0d5ff4",
+      "current_main_blob": "907b3172c153c0f34bb63cf54f1776409c0d5ff4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/ConjugateInertia.lean",
+      "verified_blob": "e8abf62eb17cc38a776a7bbbfb7e163d4430029e",
+      "current_main_blob": "e8abf62eb17cc38a776a7bbbfb7e163d4430029e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/Inertia.lean",
+      "verified_blob": "187dc1db88e07d50d591a2a1a2884fd77c05dcef",
+      "current_main_blob": "187dc1db88e07d50d591a2a1a2884fd77c05dcef"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramTransport.lean",
+      "verified_blob": "de1cbbf1e5975d32360101686cbddb2e2c3c15a5",
+      "current_main_blob": "de1cbbf1e5975d32360101686cbddb2e2c3c15a5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalPairRestriction.lean",
+      "verified_blob": "95582061c85a68ffdd7bc42492b2d60770e4eae8",
+      "current_main_blob": "95582061c85a68ffdd7bc42492b2d60770e4eae8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/TransversePlane.lean",
+      "verified_blob": "a5d2c814646b08482824de26c5dcac6b71320855",
+      "current_main_blob": "a5d2c814646b08482824de26c5dcac6b71320855"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramEigenvaluePair.lean",
+      "verified_blob": "8fc59620f870a7b902f93f64cd2b4fae77cfaaaa",
+      "current_main_blob": "8fc59620f870a7b902f93f64cd2b4fae77cfaaaa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/SpectralRatio.lean",
+      "verified_blob": "3b50d716d522684150ce03b75f94220609168e6b",
+      "current_main_blob": "3b50d716d522684150ce03b75f94220609168e6b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramSpectrum.lean",
+      "verified_blob": "d5b50c454dd4be3ed2546e8b99b10eeee39aaa00",
+      "current_main_blob": "d5b50c454dd4be3ed2546e8b99b10eeee39aaa00"
+    }
+  ],
+  "scope": "Only the ThirdBatch06 prefix is written. All twelve project inputs and shared control files retained their pinned blob values; the existing default target remains a proposition definition.",
+  "publication_guard": {
+    "main": "65a491cb1d53bda4c78cf98d9eb5d318b7bb3c5b",
+    "tree": "bea0984278b6153d36883bdaa3c84adcde6671b8",
+    "tree_entries": 12232,
+    "comments": 639,
+    "last_comment": 7460949045,
+    "changed_outside_this_prefix": [
+      "CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousPlan.md",
+      "CriticalEmbedding/ThirdBatch04/GramRegularity/homogeneous-declarations.txt",
+      "CriticalEmbedding/ThirdBatch07/CONTINUATION_BLUEPRINT.md",
+      "CriticalEmbedding/ThirdBatch07/TRANSPORT_BLUEPRINT.md"
+    ],
+    "checked_inputs_unchanged": true
+  }
+}

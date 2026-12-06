@@ -17,7 +17,8 @@
         "Mathlib.LinearAlgebra.Dual.Lemmas"
       ],
       "consumer": "SignedPencils:P01.04.b",
-      "status": "specified-uncompiled"
+      "status": "native-verified-prepublication",
+      "evidence": "verification/independent-audit.json"
     },
     {
       "id": "T306.CW2",
@@ -30,7 +31,8 @@
         "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
       ],
       "consumer": "SignedPencils:P01.04.b",
-      "status": "specified-uncompiled"
+      "status": "native-verified-prepublication",
+      "evidence": "verification/independent-audit.json"
     },
     {
       "id": "T306.CC1",
@@ -44,7 +46,8 @@
         "CriticalEmbedding.NewBatch06.PhysicalCompatibilityForms"
       ],
       "consumer": "SignedPencils:P04.01.d",
-      "status": "specified-uncompiled"
+      "status": "native-verified-prepublication",
+      "evidence": "verification/independent-audit.json"
     },
     {
       "id": "T306.CC2",
@@ -58,7 +61,8 @@
         "CriticalEmbedding.NewBatch06.ConjugateInertia"
       ],
       "consumer": "SignedPencils:P04.01.d",
-      "status": "specified-uncompiled"
+      "status": "native-verified-prepublication",
+      "evidence": "verification/independent-audit.json"
     },
     {
       "id": "T306.AUDIT",
@@ -68,6 +72,57 @@
         "T306.CW2",
         "T306.CC1",
         "T306.CC2"
+      ],
+      "status": "native-verified-prepublication",
+      "evidence": "verification/independent-audit.json"
+    },
+    {
+      "id": "T306.FW1",
+      "file": "FrozenWitness.lean",
+      "names": [
+        "frozenWeightedWitness",
+        "frozenWitnessDirection"
+      ],
+      "dependencies": [
+        "T306.CW1",
+        "Mathlib.LinearAlgebra.Pi"
+      ],
+      "consumer": "SignedPencils:P01.04.b",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.FW2",
+      "file": "FrozenWitness.lean",
+      "names": [
+        "frozenWitnessJointFiber"
+      ],
+      "dependencies": [
+        "T306.FW1"
+      ],
+      "consumer": "SignedPencils:P01.04.b",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.FW3",
+      "file": "FrozenWitness.lean",
+      "names": [
+        "frozenWitnessJointFiber_finrank"
+      ],
+      "dependencies": [
+        "T306.FW1",
+        "T306.FW2",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ],
+      "consumer": "SignedPencils:P01.04.b",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.FW-AUDIT",
+      "file": "FrozenChecks.lean",
+      "dependencies": [
+        "T306.FW1",
+        "T306.FW2",
+        "T306.FW3"
       ],
       "status": "planned-not-run"
     }

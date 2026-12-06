@@ -1,0 +1,109 @@
+{
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch06.Checks"
+      ],
+      "elapsed_seconds": 9.918191940999805,
+      "exit_code": 0,
+      "record_sha256": "5be777b321169e389af56fb9f0d5722855feb3d8efd1e959706257dd0ae173bf",
+      "raw_log": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163026.252607Z-explicit-checks-01.log",
+      "raw_sha256": "42f11fb5540cb0f3a7985beb72258d494ff458de2ba3ae771fad580dfc9b2306",
+      "reported_build_jobs": 2830
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "elapsed_seconds": 6.145891005999829,
+      "exit_code": 0,
+      "record_sha256": "1fb407fe49532832d66a57583ed1ac3d099b1bf58b843f0fc2fb83b73e7bdeeb",
+      "raw_log": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163658.542315Z-default-release-01.log",
+      "raw_sha256": "ca84070c344d971bf893f863efb8e4b5f63b89b9d05be828d19e1814fac82d40",
+      "reported_build_jobs": 2608
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/ThirdBatch06/Checks.lean"
+      ],
+      "elapsed_seconds": 6.733851907999906,
+      "exit_code": 0,
+      "record_sha256": "7c2c2cf0b6f3d8b5b8322a85829fa511d03c7c61f9b1f813f9972ca5d956fbdc",
+      "raw_log": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T163502.683675Z-strict-checks-01.log",
+      "raw_sha256": "34adb7318b0c116767934edc3cd240863380287e9b9300eb38ba9f5bff3dcb68"
+    }
+  ],
+  "source_sha256": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607"
+  },
+  "types": [
+    "CriticalEmbedding.ThirdBatch06.weightedReadings",
+    "CriticalEmbedding.ThirdBatch06.weightedReadings_surjective",
+    "CriticalEmbedding.ThirdBatch06.weightedReadings_rank_fibers",
+    "CriticalEmbedding.ThirdBatch06.contractionReadings",
+    "CriticalEmbedding.ThirdBatch06.prescribedContractionTables",
+    "CriticalEmbedding.ThirdBatch06.contractionReadings_prescribed",
+    "CriticalEmbedding.ThirdBatch06.contractionReadings_physical"
+  ],
+  "axioms_per_name": {
+    "CriticalEmbedding.ThirdBatch06.weightedReadings": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch06.weightedReadings_surjective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch06.weightedReadings_rank_fibers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch06.contractionReadings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch06.prescribedContractionTables": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch06.contractionReadings_prescribed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch06.contractionReadings_physical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independent_examples": 3,
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "method": "Independent source and retained native-output review without a second Lean run.",
+  "chronological_gates": [
+    "explicit Lake target",
+    "fresh strict signatures and axioms",
+    "default Lake target"
+  ],
+  "default_target_scope": "CriticalEmbedding.lean imports CriticalEmbedding.Foundations.Target. PrescribedMetricTarget is a proposition definition.",
+  "status": "prepublication native gates verified for this seven-name group",
+  "pending": "No postpublication readback or postpublication rebuild is implied."
+}

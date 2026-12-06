@@ -1,4 +1,4 @@
-# Phase-one independent review
+# Independent review
 
 The independent audit role checked the complete proposed signatures and fixed upstream definitions before implementation.
 
@@ -11,3 +11,17 @@ The independent audit role checked the complete proposed signatures and fixed up
 The two reviewed intake proposal SHA256 values were 6067d12f6fb92042a9d83e77ae6ebfe70eba5d7cf423acb467b95a0244655fc4 and 7b604338d5dc3acbe692e7a54c569ef89f1ed24bce711761371875707f2e7104. The public CubicWitness blueprint includes the reviewed editorial correction assigning the four-direction charges to P01.04.c.
 
 This is a mathematical and source-level review, not Lean elaboration. No fatal main-theorem counterexample was found in the inspected P02–P04 source. There is no claim that the global theorem or the public DAG is closed.
+
+The section above records the review before implementation. The native first-package audit follows below and has its own actual command records.
+
+## Native review of the first seven declarations
+
+The native checks accepted three definitions and four theorems in `CubicWitness.lean` and `ContractionCoordinates.lean`. The explicit target built 2,830 jobs in 9.918 seconds. The fresh strict Lean invocation finished in 6.734 seconds, and the subsequent default target built 2,608 jobs in 6.146 seconds. All three commands exited zero. The source hashes before and after each command matched the three files reviewed, including `Checks.lean`. The independent review used the preserved original logs.
+
+The seven signatures and seven transitive axiom reports in the strict output matched `declarations.txt` in order. The `weightedReadings` definition used `propext` and `Quot.sound`. Each of the other six declarations used those two and `Classical.choice`. The three sources contain no proof placeholder, custom axiom or unsafe declaration.
+
+Three anonymous examples were checked. Over the field with two elements, the three weights x, y and x+y have no common vector on which they are all nonzero, yet the weighted readings interpolate every triple. A selected zero weight prevents surjectivity. Four explicit integer tables produced the off-diagonal complex compatibility value 4+8i and the conjugate Hermitian entries −2+4i and −2−4i.
+
+The rank theorem assumes the designated score functionals on the true difference space are independent and their individual weights are nonzero. The physical theorem identifies the two contractions of the same given position and covector columns. Selecting labels in the geometric chart and realizing the four tables by one admissible coefficient variation belong to the original producers. The default project entry imports the proposition definition `CriticalEmbedding.PrescribedMetricTarget`. The global embedding theorem remains open.
+
+The commands, source and log hashes, exact names and per-name axioms are in `verification/independent-audit.json`. This review covers the prepublication sources. Its job counts and times refer only to those executions.

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean"
+  ],
+  "cwd": "/workspace/scratch/5af0eac9da0c/repo",
+  "exit_code": 1,
+  "elapsed_seconds": 3.9426650519999953,
+  "source_sha256_before": {
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "d4c7cd795da62236c6c37da136dc08beb467e3b0c5142b83da1cd8c11cc552e4",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "789f042cf0898d2d2c76e427bbaaeaf5b1cf85ea0d94e91dc2c6d7e02873427b"
+  },
+  "source_sha256_after": {
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "d4c7cd795da62236c6c37da136dc08beb467e3b0c5142b83da1cd8c11cc552e4",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "789f042cf0898d2d2c76e427bbaaeaf5b1cf85ea0d94e91dc2c6d7e02873427b"
+  },
+  "raw_log": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T161751.log",
+  "lock": "/workspace/shared/critical-lean-build.lock"
+}
