@@ -519,6 +519,83 @@
       ],
       "consumer": "Two full sole-import anonymous contracts: projection smooth only on the first zero set, and arbitrary normed second target; public and identical private type/axiom checks",
       "status": "planned-not-run"
+    },
+    {
+      "id": "T306.R1.F-ROOTS",
+      "file": "RegularContainingGraphFixedMarks.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "CriticalEmbedding.Stress.fixedMarkIncidence_apply",
+        "CriticalEmbedding.Stress.hemispherePoint_zero",
+        "CriticalEmbedding.Stress.inner_heightRieszColumns"
+      ],
+      "target": "At the same coefficient origin, each complete physical root gives zero for its own translated continuous covector; retain both constant offsets",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1.F-DERIV",
+      "file": "RegularContainingGraphFixedMarks.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "CriticalEmbedding.Stress.fixedMarkIncidence_contDiff",
+        "CriticalEmbedding.Stress.fixedMarkIncidence_hasFDerivAt",
+        "Mathlib.Analysis.Calculus.FDeriv.Add",
+        "Mathlib.Analysis.Calculus.FDeriv.Prod"
+      ],
+      "target": "Both constant-plus-incidence maps are smooth and their actual paired Frechet derivative equals the product of the original physical coefficient linear maps",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1.F-ONTO",
+      "file": "RegularContainingGraphFixedMarks.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.R1.F-DERIV",
+        "CriticalEmbedding.Stress.fixedMarkIncidenceLinear_surjective"
+      ],
+      "target": "The first nonpolar condition and named Gram floor prove surjectivity of the actual first derivative, without a new surjectivity premise or target finite-dimensionality",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1.F-ENERGY",
+      "file": "RegularContainingGraphFixedMarks.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "CriticalEmbedding.Stress.hemispherePoint_mem"
+      ],
+      "target": "Every true radial tangent tuple, hence every tuple in the common graph, preserves each original coefficient radius",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1.F",
+      "file": "RegularContainingGraphFixedMarks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "T306.R1",
+        "T306.R1.F-ROOTS",
+        "T306.R1.F-DERIV",
+        "T306.R1.F-ONTO",
+        "T306.R1.F-ENERGY"
+      ],
+      "interfaceAlignment": "One complete 2185-byte two-import anonymous contract, SHA256 f2b32d403444846199ec8305de6ef9d9f1df63a26ea9c286434bbd897c1d04ea; claim 7466279666",
+      "consumer": "Stress:S02 fixed two-mark coefficient slice with separate actual targets and constant offsets; original owners retain moving charts, geometric ranks and global image covers",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.R1.F-AUDIT",
+      "file": "RegularContainingGraphFixedMarks.lean",
+      "names": [],
+      "kind": "same-body-private-audit-obligation",
+      "dependencies": [
+        "T306.R1.F"
+      ],
+      "target": "Canonical strict check plus reversible private-name copy, complete elaborated type, standard transitive axioms and both explicit/default Lake gates, after the original serial predecessors",
+      "status": "planned-not-run"
     }
   ]
 }

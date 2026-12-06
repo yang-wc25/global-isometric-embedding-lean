@@ -1,0 +1,115 @@
+{
+  "kind": "phase-one-actual-reuse-inventory",
+  "node": "T306.R1.F",
+  "public_names": [],
+  "native_invocations": 0,
+  "canonical_source_exists": false,
+  "direct_imports": [
+    "CriticalEmbedding.Stress.NonpolarIncidenceGraph",
+    "CriticalEmbedding.ThirdBatch06.RegularContainingGraph"
+  ],
+  "sources": [
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "1b080c00800a7333a683627f3576c51539f63fa6",
+      "path": "CriticalEmbedding/Stress/NonpolarIncidenceGraph.lean",
+      "bytes": 8855,
+      "sha256": "c91a2e890f6330e64cc182e782c2297ed1b658799752b41b94e8ef325ddde77c",
+      "git_blob": "ce30801607ed91d3f26ee2ae550b24b03f42bcb3",
+      "full_fixed_source_retrieved": true,
+      "declarations": [
+        "fixedMarkTangents",
+        "fixedMarkIncidence",
+        "fixedMarkIncidence_apply",
+        "fixedMarkIncidence_contDiff",
+        "fixedMarkIncidence_hasFDerivAt",
+        "fixedMarkIncidenceLinear_surjective"
+      ]
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "eff0a09e8c0bfa138987913c2c709ebcfe9f20f0",
+      "path": "CriticalEmbedding/Stress/SphereHemisphereChart.lean",
+      "declarations": [
+        "hemispherePoint_zero",
+        "hemispherePoint_mem"
+      ],
+      "bytes": 8650,
+      "sha256": "469e02967d52a057ee32596d02f96fe90826dd5bfec7dc929197eb5b6ad5b6b4",
+      "git_blob": "f64380ca9cca98215e130b33db262937c964d8c5",
+      "full_fixed_source_retrieved": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Add.lean",
+      "declarations": [
+        "hasFDerivAt_const_add_iff",
+        "HasFDerivAt.const_add"
+      ],
+      "bytes": 36524,
+      "sha256": "90822d16e3df96240fbfae33eda542b3d8864fd911a8f24f2306c5d57fe5b1e0",
+      "git_blob": "6c618f99932a6194b79259d87105439623a040b6",
+      "full_fixed_source_retrieved": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Prod.lean",
+      "declarations": [
+        "HasFDerivAt.prodMk"
+      ],
+      "bytes": 26720,
+      "sha256": "e7ecc434dce627691c5d2d757d9719cef9b784407e0559382c56d1ccf3d24375",
+      "git_blob": "ca6c9ca11a73874b92fc7b30708b6af1fafb3c61",
+      "full_fixed_source_retrieved": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+      "declarations": [
+        "ContDiff.add"
+      ],
+      "bytes": 48056,
+      "sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd",
+      "git_blob": "c36d516222b580b03d899cddcf972f6447575dc9",
+      "full_fixed_source_retrieved": true
+    }
+  ],
+  "source_utf8_bytes": 128805,
+  "R1_dependency": {
+    "phase_one_commit": "f182a8b8d3ca060e865b3326c327b94dac23b1db",
+    "candidate_commit": "bdac39ba234f85204ed4022ba3c3abe9689850d3",
+    "candidate_path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-candidate-snapshot-01/snapshot.json",
+    "status": "UNCOMPILED_CANDIDATE_NOT_ACCEPTED",
+    "public_head_bytes": 1193,
+    "public_head_sha256": "f34cbee64ae9475d8206149c1a63d33a4d79aa4d8325090f106a7a6df7cb3314",
+    "existing_consumer_head_bytes": [
+      1297,
+      423
+    ],
+    "existing_contracts_modified": false
+  },
+  "reuse_role_duplicate_scan": {
+    "project_commit": "62accf91a6ff3405d1917ddf94b9619f7bcd54a5",
+    "top_level_Stress_lean_sources": 42,
+    "Phase1_Stress_lean_sources": 5,
+    "issue_comments": 913,
+    "through": 7466122664,
+    "result": "No prior complete translated two-mark physical derivative/kernel/containing-graph consumer was found."
+  },
+  "coordinator_claim_readback": {
+    "id": 7466279666,
+    "header_bytes": 2185,
+    "header_sha256": "f2b32d403444846199ec8305de6ef9d9f1df63a26ea9c286434bbd897c1d04ea",
+    "full_comment_equal": true,
+    "comment_created_utc": "2026-12-06T22:36:15Z"
+  },
+  "pins": {
+    "lean": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "scope": "Reuse through existing imports. No third-party implementation is copied and no additional library or axiom is introduced. Full marked geometry and global Theorem 1 remain with their original owners."
+}

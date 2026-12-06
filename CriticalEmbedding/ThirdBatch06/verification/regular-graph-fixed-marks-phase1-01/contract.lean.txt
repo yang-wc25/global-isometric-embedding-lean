@@ -1,0 +1,35 @@
+import CriticalEmbedding.Stress.NonpolarIncidenceGraph
+import CriticalEmbedding.ThirdBatch06.RegularContainingGraph
+
+namespace CriticalEmbedding.ThirdBatch06
+
+open Set CriticalEmbedding.Stress
+open scoped BigOperators ContDiff InnerProductSpace
+
+example {E W₀ W₁ I : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup W₀] [NormedSpace ℝ W₀]
+    [NormedAddCommGroup W₁] [NormedSpace ℝ W₁] [Fintype I]
+    (A : I → EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] E) (R : I → ℝ)
+    (hR : ∀ i, 0 < R i) (henergy : ∀ i, ‖fourEnergyColumns (A i)‖ = R i)
+    (row₀ : I → W₀ →L[ℝ] ℝ) (row₁ : I → W₁ →L[ℝ] ℝ)
+    (l₀ l₁ : E) (r₀ r₁ : I → EuclideanSpace ℝ (Fin 4))
+    (c₀ : W₀ →L[ℝ] ℝ) (c₁ : W₁ →L[ℝ] ℝ)
+    (hnon : ∀ i, heightRieszColumns l₀ (r₀ i) ∉ Submodule.span ℝ {fourEnergyColumns (A i)})
+    (k : ℕ) (hk : k ≤ Fintype.card I) (κ : ℝ) (hκ : 0 < κ)
+    (hfloor : ∀ s : Finset I, s.card = k → ∀ w,
+      κ * ‖w‖ ^ 2 ≤ ∑ i ∈ s, (row₀ i w) ^ 2)
+    (hzero₀ : ∀ w, c₀ w + (∑ i, row₀ i w * ⟪l₀, A i (r₀ i)⟫_ℝ) = 0)
+    (hzero₁ : ∀ w, c₁ w + (∑ i, row₁ i w * ⟪l₁, A i (r₁ i)⟫_ℝ) = 0) :
+    let f₀ := fun H : fixedMarkTangents A => c₀ + fixedMarkIncidence row₀ A R l₀ r₀ H
+    let f₁ := fun H : fixedMarkTangents A => c₁ + fixedMarkIncidence row₁ A R l₁ r₁ H
+    let f := fun H : fixedMarkTangents A => (f₀ H, f₁ H)
+    let D := fderiv ℝ f 0
+    let K := D.ker
+    D = (fixedMarkIncidenceLinear row₀ A l₀ r₀).prod
+        (fixedMarkIncidenceLinear row₁ A l₁ r₁) ∧
+      (∀ H : fixedMarkTangents A, ∀ i,
+        ‖hemispherePoint (R i) (fourEnergyColumns (A i)) (H i)‖ = R i) ∧
+      Module.finrank ℝ K + Module.finrank ℝ D.range = Module.finrank ℝ (fixedMarkTangents A) ∧
+      ∃ (V : Set (fixedMarkTangents A)) (W : Set K) (g : K → fixedMarkTangents A),
+        IsOpen V ∧ 0 ∈ V ∧ IsOpen W ∧ (0 : K) ∈ W ∧ ContDiffOn ℝ ∞ g W ∧
+          V ∩ f ⁻¹' {0} ⊆ g '' W ∧ g '' W ⊆ V ∩ f₀ ⁻¹' {0}

@@ -1,0 +1,302 @@
+{
+  "kind": "coordinator-full-reviewed-handoff-publication-readback",
+  "verified_utc": "2026-12-06 22:31:52 UTC",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "32cb5ad3823cb640d0aa0810ccce66a0be220404",
+  "sole_parent_expected_sha": "9ab87131f7ad3b77839dafb80ca9cd1a32619eb2",
+  "force": false,
+  "update_success": true,
+  "observed_immediate_head": "32cb5ad3823cb640d0aa0810ccce66a0be220404",
+  "root_tree": "fe39bda835fce51d6e51c1915da4ddd3d17131e2",
+  "critical_embedding_tree": "2e8e0cb387a0cc89638c04090eec93afcc5d79f7",
+  "owned_tree": "26364a7a29d2e83819168e4416e8635281dd8da3",
+  "method": "Independent pure-JavaScript UTF-8, SHA-256, Git blob and canonical Git tree verification of complete fixed-commit API responses against retained frozen payloads; no filesystem or native invocation.",
+  "tree_reconstruction": {
+    "parent_root": [
+      {
+        "path": "",
+        "sha": "021ab11c0a5483d39b8131bdada80e3cfeda60e5"
+      }
+    ],
+    "parent_ce": [
+      {
+        "path": "",
+        "sha": "3491e2f49c33e8a8fb77027af574baed27862525"
+      }
+    ],
+    "parent_own": [
+      {
+        "path": "",
+        "sha": "a44f3d787f5d1ce1ad254b7b033c6637db6ed0fc"
+      },
+      {
+        "path": "verification",
+        "sha": "a781f61a59350e8dbe28ca9c5b7f0294047e2dcb"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/regular-graph-candidate-snapshot-01",
+        "sha": "92f3573ac620f185448defab746a88e02ad07303"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      },
+      {
+        "path": "verification/unit-pivot-candidate-snapshot-01",
+        "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+      }
+    ],
+    "root": [
+      {
+        "path": "",
+        "sha": "fe39bda835fce51d6e51c1915da4ddd3d17131e2"
+      }
+    ],
+    "ce": [
+      {
+        "path": "",
+        "sha": "2e8e0cb387a0cc89638c04090eec93afcc5d79f7"
+      }
+    ],
+    "own": [
+      {
+        "path": "",
+        "sha": "26364a7a29d2e83819168e4416e8635281dd8da3"
+      },
+      {
+        "path": "verification",
+        "sha": "6f19bf4f2f1f5ce5238dbb7a90a2c2b954513a4a"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/regular-graph-candidate-snapshot-01",
+        "sha": "92f3573ac620f185448defab746a88e02ad07303"
+      },
+      {
+        "path": "verification/regular-graph-stress-handoff-01",
+        "sha": "aa135deabb7c95a8e7a442313260e36846098549"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      },
+      {
+        "path": "verification/unit-pivot-candidate-snapshot-01",
+        "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+      }
+    ]
+  },
+  "tree_positions_verified": 23,
+  "foreign_siblings_unchanged": {
+    "root": 12,
+    "CriticalEmbedding": 29
+  },
+  "foreign_changed_paths": [],
+  "owned_leaf_count_before": 160,
+  "owned_leaf_count_after": 169,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphStressHandoff.md",
+      "bytes": 11351,
+      "sha256": "bd70feafdb3cdfe8cbaa90d4f70f6838a8708adc5634c6b203fc45caf0e68f8c",
+      "git_blob": "ffe07b74bbd197abb59657728e0f15e9fbfc8a55",
+      "full_remote_content_equals_frozen_payload": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphStressReuse.md",
+      "bytes": 11835,
+      "sha256": "8db8cf5c3830578368fe0ea5e39a69657dc00874d226accbdbe433302e5feb3e",
+      "git_blob": "c3e913f969d0d965686e4f7a2e4b493093e59c2d",
+      "full_remote_content_equals_frozen_payload": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphStressIndependentReview.md",
+      "bytes": 3161,
+      "sha256": "a18141304b444386cef8d54b451e273fe84c68d158da5c5e7fb096746fe15f8f",
+      "git_blob": "81f873922c426e8e893ab4aeeee458acb26f75d2",
+      "full_remote_content_equals_frozen_payload": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-candidate-archive-publication.json",
+      "bytes": 6651,
+      "sha256": "156bfc1db91516716211d7b51aaf013abb118b68a1ba97418d2b75f3047754b6",
+      "git_blob": "cc6c671ae8a00bc7351fc8a94763d739ffc15086",
+      "full_remote_content_equals_frozen_payload": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-candidate-archive-independent-readback.json",
+      "bytes": 12377,
+      "sha256": "dea8bbb409b864bd3b6898377fc168137fe0b3e7d7f4969b5dd7a51fb968c037",
+      "git_blob": "ad59a987419deb832c0719c0b3bae4f11f3e5740",
+      "full_remote_content_equals_frozen_payload": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-stress-handoff-01/original-drafts.json",
+      "bytes": 22179,
+      "sha256": "d64ee9940be389e90f49405493e9a7eaf0ec2f6def7a60657f7d59f58207f5ee",
+      "git_blob": "03d09ae4f8e7444138a8ef96341de22b273250fe",
+      "full_remote_content_equals_frozen_payload": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-stress-handoff-01/source-readback.json",
+      "bytes": 15316,
+      "sha256": "30085d66415fd48438805b812c908c4e0cf582b3037c7110e1a5279e7c497b1e",
+      "git_blob": "1ab67620139381f407274195b4ad5bdbd073b7c6",
+      "full_remote_content_equals_frozen_payload": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/execution-environment-interruption-01.json",
+      "bytes": 2061,
+      "sha256": "879b58b8a83b3b30606a2130a43d7ea794aa9f390f7feaaa4f6a10ca7bf255bb",
+      "git_blob": "7bc66b229462f33be76664962d331de5cd3c3863",
+      "full_remote_content_equals_frozen_payload": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-stress-handoff-01/manifest.json",
+      "bytes": 3261,
+      "sha256": "b50c813a43852a1807003643cfbfae77644836b03a462c52a795d7755563e37b",
+      "git_blob": "038f6fd4d1d26f64082d0f264c32e48b145180e9",
+      "full_remote_content_equals_frozen_payload": true
+    }
+  ],
+  "changed_file_count": 9,
+  "changed_utf8_bytes": 88192,
+  "added": 9,
+  "modified": 0,
+  "deleted": 0,
+  "historical_drafts": {
+    "count": 2,
+    "raw_utf8_bytes": 20678,
+    "all_complete_texts_and_previous_metadata_rechecked": true
+  },
+  "recovered_original_coordinator_post": {
+    "bytes": 6651,
+    "sha256": "156bfc1db91516716211d7b51aaf013abb118b68a1ba97418d2b75f3047754b6",
+    "exact_prior_digest_matched": true
+  },
+  "lean_source_changes": 0,
+  "dag_changes": 0,
+  "new_claims": 0,
+  "native_acceptances_added": 0,
+  "original_native_session": 74499,
+  "original_native_terminal_status": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "last_verified_native_observation": {
+    "utc": "2026-12-06T22:08:05.081973+00:00",
+    "status": "waiting-for-existing-lock",
+    "completed_stage_records": 0,
+    "exit_code": null
+  },
+  "public_declarations_accepted": 11,
+  "anonymous_examples_accepted": 6,
+  "preflight": {
+    "parent": "9ab87131f7ad3b77839dafb80ca9cd1a32619eb2",
+    "root": "021ab11c0a5483d39b8131bdada80e3cfeda60e5",
+    "ce": "3491e2f49c33e8a8fb77027af574baed27862525",
+    "own": "a44f3d787f5d1ce1ad254b7b033c6637db6ed0fc",
+    "old_leaves": 160,
+    "new_leaves": 169,
+    "changed_files": 9,
+    "changed_bytes": 88192,
+    "claims_read_count": 913,
+    "claims_read_through": 7466122664,
+    "claims_tail_page": 10,
+    "control_files_unchanged": true,
+    "watched_dependency_trees_unchanged": [
+      "Foundations",
+      "SignedPencils",
+      "NewBatch06",
+      "Stress"
+    ],
+    "canonical_lean_changes": 0,
+    "dag_changes": 0,
+    "public_accepted": 11,
+    "anonymous_accepted": 6,
+    "native_acceptances_added": 0,
+    "tree_reconstruction": {
+      "root": [
+        {
+          "path": "",
+          "sha": "021ab11c0a5483d39b8131bdada80e3cfeda60e5"
+        }
+      ],
+      "ce": [
+        {
+          "path": "",
+          "sha": "3491e2f49c33e8a8fb77027af574baed27862525"
+        }
+      ],
+      "own": [
+        {
+          "path": "",
+          "sha": "a44f3d787f5d1ce1ad254b7b033c6637db6ed0fc"
+        },
+        {
+          "path": "verification",
+          "sha": "a781f61a59350e8dbe28ca9c5b7f0294047e2dcb"
+        },
+        {
+          "path": "verification/attempts",
+          "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+        },
+        {
+          "path": "verification/cubic-candidate-snapshot-01",
+          "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+        },
+        {
+          "path": "verification/cubic-package-failure-and-repair02-01",
+          "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+        },
+        {
+          "path": "verification/nonzero-candidate-snapshot-01",
+          "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+        },
+        {
+          "path": "verification/regular-graph-candidate-snapshot-01",
+          "sha": "92f3573ac620f185448defab746a88e02ad07303"
+        },
+        {
+          "path": "verification/smooth-candidate-snapshot-01",
+          "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+        },
+        {
+          "path": "verification/unit-pivot-candidate-snapshot-01",
+          "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+        }
+      ]
+    }
+  },
+  "native_invocations_for_this_publication_readback": 0,
+  "global_theorem_status": "OPEN"
+}

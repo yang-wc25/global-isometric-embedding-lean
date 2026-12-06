@@ -1,0 +1,106 @@
+{
+  "kind": "R1.F-phase-one-freeze",
+  "status": "PHASE_ONE_ONLY_NO_PROOF_BODY",
+  "node": "T306.R1.F",
+  "claim": 7466279666,
+  "canonical_path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphFixedMarks.lean",
+  "canonical_source_included": false,
+  "public_names": [],
+  "anonymous_contract_count": 1,
+  "contract": {
+    "bytes": 2185,
+    "sha256": "f2b32d403444846199ec8305de6ef9d9f1df63a26ea9c286434bbd897c1d04ea",
+    "git_blob": "30406906255042055662b22f869d33b697229a05"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphFixedMarksPlan.md",
+      "bytes": 5780,
+      "sha256": "712309ee1c9e2113a216da23ab6080baf8c3ed1e54984c05abe6682f2a8271d8",
+      "git_blob": "5615981b685fb951c8d68c05d4d88e859dceb40e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphFixedMarksReuse.md",
+      "bytes": 4361,
+      "sha256": "f57ffd5196b0c5036077bc6a4b9b65f1990587a8ef65f8c1853dbc6f448b011a",
+      "git_blob": "2431e663e01991db8f68cd0e0ab2fb99988fcff2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphFixedMarksReview.md",
+      "bytes": 2693,
+      "sha256": "159292312ffc63359d92f9ff471c3a54e93594b96bf751d81f549e46a59aee64",
+      "git_blob": "95d2cae2b54744ec520178fd3172fff419b83919"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphFixedMarksValidationPlan.md",
+      "bytes": 6783,
+      "sha256": "44c25353ab18b2f88b0896a92f41844dbc2164873863fd9bc0853c2dda06ef29",
+      "git_blob": "f7ca2e2f37828ff8c67bb18c6709f2647f79a7c7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-fixed-marks-phase1-01/contract.lean.txt",
+      "bytes": 2185,
+      "sha256": "f2b32d403444846199ec8305de6ef9d9f1df63a26ea9c286434bbd897c1d04ea",
+      "git_blob": "30406906255042055662b22f869d33b697229a05"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "bytes": 20106,
+      "sha256": "c29e18e71373b1ddf3c174d4a63c0fadda7b3369ccaae5ae9b9a8ec57d1059b7",
+      "git_blob": "94eafb075eb2ceb56f5640827fa3c162db75c8b7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-fixed-marks-phase1-01/source-inventory.json",
+      "bytes": 4535,
+      "sha256": "3699a4a8e2c90e67e5c95a29ab0028e3a3e1c61dca0a38b4d2239b92eea27979",
+      "git_blob": "983e428e72a39cc13ddcaa687aeb41c48d9676bb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-fixed-marks-phase1-01/claim.json",
+      "bytes": 5372,
+      "sha256": "15803512ca6ae422bc2af19e9bb9fe4ee5e34b3ee6690287062f61f41ac03d1d",
+      "git_blob": "862cf0d3591c5b88246611e9be7b7542eb86277c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-stress-handoff-publication.json",
+      "bytes": 10428,
+      "sha256": "42f284e3fc8e55a95c0c5993795a8b7b3ca33937365c6df2d4c220e283a9036b",
+      "git_blob": "d59299b29a96f353dc9ea786d91118f5057da40a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-stress-handoff-independent-readback.json",
+      "bytes": 3897,
+      "sha256": "81ecdb97c0f8556adde56cead3846c75a3c2e1b4c4b75d5fe9d0f3349bcdeac7",
+      "git_blob": "cda4420f017be9d38d5f11ebc9f8c820d027d2cc"
+    }
+  ],
+  "files_excluding_manifest": 10,
+  "utf8_bytes_excluding_manifest": 66140,
+  "dag": {
+    "previous_nodes": 39,
+    "new_nodes": 45,
+    "previous_sha256": "231c0a16047e8cbb8242512f66b88b462942f17a9b5e2727a9f9020b8801e102",
+    "previous_git_blob": "0166b196d87390c2467f42336be0d1283e10af8a",
+    "new_sha256": "c29e18e71373b1ddf3c174d4a63c0fadda7b3369ccaae5ae9b9a8ec57d1059b7",
+    "appended_ids": [
+      "T306.R1.F-ROOTS",
+      "T306.R1.F-DERIV",
+      "T306.R1.F-ONTO",
+      "T306.R1.F-ENERGY",
+      "T306.R1.F",
+      "T306.R1.F-AUDIT"
+    ],
+    "all_old_nodes_and_top_fields_unchanged": true
+  },
+  "unchanged_R1_contracts": true,
+  "body_authorization_rule": "Only after coordinator and original independent reviewer complete the full final fixed-main-commit readbacks.",
+  "prior_handoff_commit": "32cb5ad3823cb640d0aa0810ccce66a0be220404",
+  "native_acceptances_added": 0,
+  "native_invocations_for_this_phase": 0,
+  "accepted_public": 11,
+  "accepted_anonymous": 6,
+  "original_native_session": 74499,
+  "original_native_terminal_status": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "native_plan": "Original serial predecessors through successful R1, then four real R1.F gates with reversible same-body private query.",
+  "global_theorem_status": "OPEN"
+}
