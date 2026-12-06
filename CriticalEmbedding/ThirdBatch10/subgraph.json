@@ -263,6 +263,71 @@
               "goal": "actual native proof, exact replay and standard-axiom query"
             }
           ]
+        },
+        {
+          "id": "TB10.N02.J6d",
+          "claim": 7462578794,
+          "new_public_declarations": 0,
+          "path": "CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean",
+          "header": "interfaces/N02Segment.lean.txt",
+          "header_bytes": 957,
+          "header_sha256": "f041068565f194c9545458ba96c45842400b392cd2a71bfdd7fef68769c6fda9",
+          "status": "phase_one_specification_no_proof_body",
+          "implementation_gate": "published_and_fully_read_back",
+          "native_results": [],
+          "main_theorem_proved": false,
+          "nodes": [
+            {
+              "id": "S1",
+              "requires": [
+                "surviving_phase_C2",
+                "Mathlib.ContDiffAt.cexp"
+              ],
+              "goal": "the actual exponential carrier is C2 at every segment point"
+            },
+            {
+              "id": "S2",
+              "requires": [
+                "S1",
+                "Mathlib.ContDiffAt.fderiv_right"
+              ],
+              "goal": "the actual derivative field is differentiable"
+            },
+            {
+              "id": "S3",
+              "requires": [
+                "S1",
+                "S2",
+                "Mathlib.Complex.exp_ne_zero",
+                "Mathlib.DifferentiableAt.inv",
+                "Mathlib.DifferentiableAt.smul"
+              ],
+              "goal": "the actual normalized carrier field is differentiable"
+            },
+            {
+              "id": "S4",
+              "requires": [
+                "TB10.N02.J5",
+                "Mathlib.norm_iteratedFDeriv_one",
+                "whole_segment_Hessian_bound",
+                "net_integer_budget"
+              ],
+              "goal": "the same field has derivative norm at most 4H throughout the segment"
+            },
+            {
+              "id": "S5",
+              "requires": [
+                "S3",
+                "S4",
+                "Mathlib.Convex.norm_image_sub_le_of_norm_fderiv_le"
+              ],
+              "goal": "the exact endpoint increment is bounded by 4H times distance"
+            }
+          ],
+          "verification_requires": [
+            "S5",
+            "TB10.N02.J7"
+          ]
         }
       ]
     }

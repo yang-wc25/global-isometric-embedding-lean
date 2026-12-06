@@ -1,0 +1,187 @@
+{
+  "kind": "J6d phase-one preparation snapshot; actual CAS parent recorded separately",
+  "prepared_main": "8af627fbbff082f9bf6f72f49736efc8788897ed",
+  "prepared_tree": "661dfbb965eefd003857917ecef3d67be06ce7ea",
+  "claim": 7462578794,
+  "claim_comments_reviewed": 743,
+  "last_preclaim_comment": 7462565339,
+  "root_entries": 13,
+  "critical_entries": 30,
+  "own_tree": "8bdc6ebf5de192ab94d942601bb43efe12233325",
+  "own_files": 71,
+  "source_body_present": false,
+  "new_public_declarations": 0,
+  "native_results": [],
+  "shared_controls_changed": false,
+  "dependency_pins_changed": false,
+  "main_theorem_proved": false,
+  "first_attempt_23_archived_inputs": [
+    {
+      "path": "repo/COORDINATION.md",
+      "bytes": 2276,
+      "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2"
+    },
+    {
+      "path": "repo/COORDINATOR_REVIEW.md",
+      "bytes": 3655,
+      "git_blob": "a353d08e47f144bcb2030b1695f248919b04e908",
+      "sha256": "3d4cd8074d0e93f90dd6ef5a6451bba7374227cbb679ad716410983b3abdce13"
+    },
+    {
+      "path": "repo/CriticalEmbedding.lean",
+      "bytes": 44,
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    {
+      "path": "repo/CriticalEmbedding/Foundations/Target.lean",
+      "bytes": 1675,
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    {
+      "path": "repo/DEPENDENCY_GRAPH.md",
+      "bytes": 3843,
+      "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20"
+    },
+    {
+      "path": "repo/REUSE.md",
+      "bytes": 4085,
+      "git_blob": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+      "sha256": "84a41776f0a70c480281f20a8a8ed520eacfaea18721588124f16b80f4bca49d"
+    },
+    {
+      "path": "repo/dag.json",
+      "bytes": 11573,
+      "git_blob": "8e91636437cb07cc7a0418b9979b5af2b3388e3d",
+      "sha256": "8e0ea8c6985e7b7da718e391d994abf8d41f3dfe7fbbffe41c40a95f4727ea33"
+    },
+    {
+      "path": "repo/lake-manifest.json",
+      "bytes": 3531,
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "repo/lakefile.lean",
+      "bytes": 360,
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "repo/lean-toolchain",
+      "bytes": 25,
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "repo/CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean",
+      "bytes": 4825,
+      "git_blob": "78f18ee38a7555ece329753a473ae08de9fbdf8c",
+      "sha256": "dc169dc6af4f283cb5b1d7d047c8bfcb1b62a34b7c076ba7d62afb814e29d6fc"
+    },
+    {
+      "path": "repo/CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean",
+      "bytes": 2831,
+      "git_blob": "1b5717e281aa9a7d039f6a21d0f5870a98aef29d",
+      "sha256": "43df203b2901a6f0c2a45d68354decc7f4f2a67e8502b6deb209efe5a0fb01ed"
+    },
+    {
+      "path": "repo/CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean",
+      "bytes": 3599,
+      "git_blob": "4509b6d75b801b9b3cf79166841473d2074f8b40",
+      "sha256": "ef065a3079a14c85b3f73c2ee28200ceb407765984871b6fe7923f805c0d279b"
+    },
+    {
+      "path": "repo/CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean",
+      "bytes": 6882,
+      "git_blob": "99bb82c832a1a663c4aee7a1d3fad2e1ea0e4c68",
+      "sha256": "7c50f4b3365f18dba7f5f5f62dcf042f4ee0d80bd966168588395dd4d455f948"
+    },
+    {
+      "path": "repo/CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean",
+      "bytes": 3633,
+      "git_blob": "e47d9c3b9ab18e60be1f055536ddfb723cb95b4f",
+      "sha256": "8b8253aee345373b591ab7c871bfca5c8b7a6e8cba8621731d80b2b75cf98ce5"
+    },
+    {
+      "path": "repo/CriticalEmbedding/NewBatch07/Sublevel/Measure.lean",
+      "bytes": 3430,
+      "git_blob": "3e25562e646111abd6d6c16e1e4940fb0016efe2",
+      "sha256": "b0fd73fe1278376f28eff030649ad097a99a8427ae77855599babe82526b6a04"
+    },
+    {
+      "path": "repo/CriticalEmbedding/NewBatch07/Sublevel/Packing.lean",
+      "bytes": 2528,
+      "git_blob": "b52f20d0f9db942c6fa37a517e74f3beb8076207",
+      "sha256": "06fbfec96e4b503186a3fc3440cbaef8b554665d3b0ae9651ba54d9f349b2629"
+    },
+    {
+      "path": "repo/CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean",
+      "bytes": 7560,
+      "git_blob": "8f97069823963a4c475abec9c4f69fca22658c6d",
+      "sha256": "d6c8bb9f14420eba1f221e40851f56950826554abf29bc1e36cfcd8720667857"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.lean",
+      "bytes": 5865,
+      "git_blob": "b418c5d57fb756cf906321db47683623e83242ca",
+      "sha256": "43061a2fd2ed85c5608207b25065557a15362cbb1dd4aa05e6e438dbe7de5153"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch10/IntegerCarrierChecks.lean",
+      "bytes": 3018,
+      "git_blob": "3e14131f1d886362f9b943f45c2ddad725645539",
+      "sha256": "68f2f7485734fd859bb76359658f4e8487d98a72fa3d5942ac237a37cf84b3ab"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch10/interfaces/N02.lean.txt",
+      "bytes": 899,
+      "git_blob": "7925e165b9fb8e4bb8b60cba7f657f844cbc5442",
+      "sha256": "5159417f201e27f03753554136441cb7ea7d0275f88501ec59d60ca22f6ba23e"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch10/interfaces/N02Consumers.lean.txt",
+      "bytes": 1225,
+      "git_blob": "3f0c0085a56e7ecd9cc780b4971d7647f88886e7",
+      "sha256": "8f85522ab58de64bb14161597baba0251797f7838994f6cecd65e8b4525b692f"
+    },
+    {
+      "path": "notes/audit/CarrierNativeVerification.lean",
+      "bytes": 4360,
+      "git_blob": "25d7fd168bb26ba4c682106099db20184f819cd9",
+      "sha256": "9891a36c333af790acefb5551d1ea44cd01aecff5528120aba39d553f117a5cc"
+    }
+  ],
+  "first_attempt_status": {
+    "cache_exit_code": 0,
+    "target_exit_code": 1,
+    "start_utc": "2026-12-06T18:35:17Z",
+    "finish_utc": "2026-12-06T18:35:47Z",
+    "inputs_unchanged_during_run": true,
+    "receipt": {
+      "bytes": 18424,
+      "git_blob": "e25d40e67993774de4b4f97021baa8e8cf9a5af7",
+      "sha256": "abd25586b50b1bcec787c07dce9fb7612f9261e8a6fa157e9bfe91aa2842ff10"
+    },
+    "raw_target_log": {
+      "bytes": 4731,
+      "git_blob": "4cf29c402d80afb80e3b6d629c820a243103dbda",
+      "sha256": "1cf219fbe6ae63b2082fe02e7535645defd55f102eafd32569dbaf73fd2e31e0"
+    }
+  },
+  "later_producer_candidate": {
+    "bytes": 5752,
+    "git_blob": "a37c7b0978e710ce6af9c4ce8e98c7d459ec9cb0",
+    "sha256": "d779be772f2907128d3c0c4a57ab3958b24b53ed5ab67fc154bc8e14d8648ea8"
+  },
+  "later_candidate_public_header_unchanged": true,
+  "later_run_spec": {
+    "bytes": 4803,
+    "git_blob": "b18e6c39565bff38d3f480ebf1b5f970cda6ec57",
+    "sha256": "3b70ab3d12cbeb9909b07b7785c67c954341441284ae42f547959574ab099324"
+  },
+  "native_results_scope": "J6d only; its source does not yet exist"
+}

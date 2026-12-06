@@ -145,3 +145,8 @@ The queued post-publication validation subsequently ran on `4b104ddf41c74d879a4e
 ## Original-occurrence consumer specification
 
 N02.J6c adds one anonymous consumer specification in CARRIER_TREE_PHASE1.md (claim 7462140899). It starts from the literal original occurrence product, computes net integer multiplicities with mapDomain, and needs positive wavelengths and phase regularity only for surviving labels. This phase-one extension adds no public theorem and has no native result. The earlier N02 phase-one manifest remains historical to commit 6463e385; CARRIER_TREE_PHASE1_MANIFEST.json separately lists this extension. The exact f2a3f777 reuse-publication readbacks are archived alongside it.
+
+
+## Controlled-segment consumer specification
+
+N02.J6d adds an anonymous, finite-order segment consumer (claim 7462578794). Its full interface, actual differentiability step and five-node graph are in CARRIER_SEGMENT_PHASE1.md. Only after complete phase-one readback will its body be written. Existing mean-value and chart-composition APIs are reused; the original physical carrier and guard constructions remain open. This packet also archives the preceding J6c phase-one readbacks and new mathematical/API reviews. CARRIER_TREE_PHASE1_MANIFEST.json remains historical to 8960d9f0; CARRIER_SEGMENT_PHASE1_MANIFEST.json lists this increment. The first actual N02 target attempt exited 1 at 18:35:47 UTC on 2026-12-06; its complete evidence was preserved before a minimal producer repair and a separate second run. No N02 native success or main-theorem closure is asserted.

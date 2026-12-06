@@ -1,0 +1,21 @@
+import CriticalEmbedding.ThirdBatch10.IntegerCarrierJets
+
+open scoped BigOperators
+
+namespace CriticalEmbedding.ThirdBatch10
+
+example {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ)
+    {w H : ℝ} (hw : 0 < w) (hH : 0 ≤ H)
+    (hfast : ∀ l ∈ m.support, w ≤ wavelength l)
+    (hm : (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4) (x y : E)
+    (hφ : ∀ z ∈ segment ℝ x y, ∀ l ∈ m.support, ContDiffAt ℝ 2 (φ l) z)
+    (hjet : ∀ z ∈ segment ℝ x y, ∀ l ∈ m.support,
+      ‖iteratedFDeriv ℝ 2 (φ l) z‖ ≤ H) :
+    let a : E → ℂ := fun z => Complex.exp (Complex.I *
+      ((∑ l ∈ m.support, (m l : ℝ) * φ l z / wavelength l : ℝ) : ℂ))
+    let κ : E → (E →L[ℝ] ℂ) := fun z =>
+      (-Complex.I * (w : ℂ) * (a z)⁻¹) • fderiv ℝ a z
+    ‖κ y - κ x‖ ≤ (4 * H) * dist y x
+
+end CriticalEmbedding.ThirdBatch10

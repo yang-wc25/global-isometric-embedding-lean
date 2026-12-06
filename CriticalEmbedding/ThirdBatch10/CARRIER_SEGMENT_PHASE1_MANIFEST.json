@@ -1,0 +1,106 @@
+{
+  "packet": "TB10.N02.J6d phase-one specification and existing API/mathematical reviews",
+  "prepared_main": "8af627fbbff082f9bf6f72f49736efc8788897ed",
+  "claim": 7462578794,
+  "new_lean_proof_sources": 0,
+  "new_public_declarations": 0,
+  "native_results": [],
+  "files": [
+    {
+      "path": "BLUEPRINT.md",
+      "bytes": 9692,
+      "git_blob": "1da1634fdc583c4b3d9bbcfe0a129e725a1ee21a",
+      "sha256": "6df4b39425bd83713cf6122ea2af1450ea3b0fd37badac4cd7fcc19999a600f6"
+    },
+    {
+      "path": "CARRIER_SEGMENT_PHASE1.md",
+      "bytes": 9198,
+      "git_blob": "fc42a2e06366381da8ef238980c63b0328764a45",
+      "sha256": "9070d8668a7a3bbffe90ddd047a043e88f3db982d0425dc59c69eef0b5d04ddf"
+    },
+    {
+      "path": "README.md",
+      "bytes": 15060,
+      "git_blob": "3b8ca2758b23116b0d8005a41821cc9e05ba77f9",
+      "sha256": "5fa38f82704c1188717c3a5a79e89ca7725b00d61a5516f8232e1d6b289c1d62"
+    },
+    {
+      "path": "interfaces/N02Segment.lean.txt",
+      "bytes": 957,
+      "git_blob": "3d192345da4d8c007f3cb8593d4a6af44b017d72",
+      "sha256": "f041068565f194c9545458ba96c45842400b392cd2a71bfdd7fef68769c6fda9"
+    },
+    {
+      "path": "reviews/actual-phase-chart-costs.md",
+      "bytes": 5380,
+      "git_blob": "599f598c8811502ebcfdadaf977566714dae3164",
+      "sha256": "6b6ec9025ed164abbdd0a93068eb169f8db7cd42424a279e1a8966060646ecb8"
+    },
+    {
+      "path": "reviews/carrier-germ-independent.md",
+      "bytes": 3533,
+      "git_blob": "428d14d5393bad93f8cc3dc04dc874179b442e11",
+      "sha256": "dd09433461ffa55d310af7d3215714eb4aacc3eb29abf927a61bc0b06a35cbcf"
+    },
+    {
+      "path": "reviews/carrier-germ-transport.md",
+      "bytes": 4638,
+      "git_blob": "bc634104f80fc1be4ad8fd11997b320d26ce023a",
+      "sha256": "08ab981caff23b1a7092788b43f69fc68d0904fa3ede7207b013eddf49e74d9b"
+    },
+    {
+      "path": "reviews/carrier-segment-independent.md",
+      "bytes": 3927,
+      "git_blob": "178c023742badb51c0b6b609c8609380eabf849d",
+      "sha256": "cc0d7456cf305b7619d996161e3b108230a8a25907a957edfd94722aaef7a858"
+    },
+    {
+      "path": "reviews/carrier-segment-microdag.md",
+      "bytes": 3828,
+      "git_blob": "a240276747d4a4e248dd318dab2dcde76ae5c6e5",
+      "sha256": "fed8611276a7246eb0efc1862488f35fbd95f6d8c0f05b3d04faf66e9f64449f"
+    },
+    {
+      "path": "reviews/carrier-segment-plan.md",
+      "bytes": 4066,
+      "git_blob": "0426d901d7ea0a0da515840ad8f7ebe9c42c26e9",
+      "sha256": "d0ab17d0cc94c82367cbbda29a7b4c40e4e3477f45105b05ca1245cd48f163e0"
+    },
+    {
+      "path": "reviews/mixed-two-radial-sublevel-independent.md",
+      "bytes": 4962,
+      "git_blob": "18bd0261f2469b859fa7418508c3e3cdf270b149",
+      "sha256": "248efee6ce66f65b6f22b2fabb74a757663795f54ff9553f473e29b4a3e67605"
+    },
+    {
+      "path": "subgraph.json",
+      "bytes": 10638,
+      "git_blob": "d6e5d1b1a514c02799d8c6d63558c9dedba970f4",
+      "sha256": "f9b958fa99e9c2c16a57e3c0ffc973e35bff5c3d4d26735fbe26df4219dd4a03"
+    },
+    {
+      "path": "verification/CARRIER_SEGMENT_PHASE1_PREFLIGHT.json",
+      "bytes": 7289,
+      "git_blob": "fad178172ba51dd5c8c360308965217ebeb40dde",
+      "sha256": "4c9511b6b7e020aa2eac3aae95224085b8c4235af9e810afc617d5aa2c275eb4"
+    },
+    {
+      "path": "verification/carrier-tree-phase1-publication-independent.md",
+      "bytes": 1635,
+      "git_blob": "8673598c47f376cbe8f6813f63ab04d33e420d0c",
+      "sha256": "21c129feb8bd3aa139be1750094d588ee264aa0dd6250d19b44ed9f4d844fe9a"
+    },
+    {
+      "path": "verification/carrier-tree-phase1-publication-readback.json",
+      "bytes": 3973,
+      "git_blob": "8826e27c6716b5bbd6f3ff091e172b58e5640ca6",
+      "sha256": "8e7d26f852bd8a7cab80c1d9bc44fad02eeb3a8822e66517f5bb65d50166fcf6"
+    }
+  ],
+  "historical_manifests_unchanged": [
+    "MANIFEST.json",
+    "CARRIER_PHASE1_MANIFEST.json",
+    "CARRIER_TREE_PHASE1_MANIFEST.json"
+  ],
+  "native_results_scope": "J6d only; separate initial N02 failure is described in the phase-one document"
+}

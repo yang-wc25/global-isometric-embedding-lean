@@ -88,3 +88,8 @@ N01 was published at 0c08d07afe618e7f0112f546e8eca9f77c6ccef5. Its sources remai
 ## N02.J6c: the original occurrence product
 
 Issue #1 comment 7462140899 registers one further anonymous integration check, with zero new public names. CARRIER_TREE_PHASE1.md and interfaces/N02Tree.lean.txt give its exact 992-byte statement and T1–T5 graph. It computes the net Finsupp from the original occurrences and proves a 4H bound for the original literal product, requiring regularity and wavelength bounds only on surviving labels. It directly reuses mapDomain product/sum identities and the existing N02 producer. Original physical ownership is unchanged. At this phase-one checkpoint it has no proof body or native result; implementation starts only after publication and complete readback.
+
+
+## N02.J6d: controlled-segment anonymous consumer
+
+Issue #1 comment 7462578794 adds one anonymous consumer at IntegerCarrierSegmentCheck.lean. CARRIER_SEGMENT_PHASE1.md publishes its exact 957-byte no-body interface and S1–S5 micrograph before implementation. It establishes the actual normalized carrier field's differentiability from ambient C² phases on the whole segment, then consumes N02(k=1) and Mathlib's convex mean-value bound to obtain the exact 4H·dist increment. N02.J7 remains the native gate; no public name or existing signature changes. Physical chart, sample, segment and determinant inputs remain the original owner's obligations. This phase-one increment contains no new SegmentCheck proof or J6d native result. The separately recorded initial N02 target attempt exited 1 on 2026-12-06 at 18:35:47 UTC; its unchanged inputs and raw diagnostics were preserved before repair.
