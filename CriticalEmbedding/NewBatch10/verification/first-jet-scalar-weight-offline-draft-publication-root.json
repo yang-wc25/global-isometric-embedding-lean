@@ -1,0 +1,77 @@
+{
+  "schema": "critical-embedding.newbatch10.T22.offline-draft.actual-root-postpublication.v1",
+  "observed_at_utc": "2026-12-06 04:55:50 UTC",
+  "observed_main": "4c8d66c363acdd5bfb06424c4fd661c4126811a3",
+  "sole_parent": "a672aa06be69413903c51074d59e525d337160f2",
+  "tree": "9769617b1b54ba97a44dbf869f059ae6111a3b23",
+  "full_nontruncated_tree_blobs": 10894,
+  "old_tree_blobs": 10889,
+  "all_old_modes_shas_sizes_preserved": true,
+  "added_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-offline-draft-01/FirstJetScalarWeight.lean.txt",
+      "bytes": 2051,
+      "lines": 49,
+      "git_blob": "1b1995ca674fb74d3805e048dd700faea710ead7",
+      "sha256": "6aae9735430a101d7a36c6c74c4dfb9a336dd8f292427c69ec325e9cb5aab54c",
+      "trailingLFCount": 1,
+      "status": "UNCOMPILED_OFFLINE_DRAFT",
+      "publicDeclarations": 1,
+      "anonymousExamples": 0,
+      "namedPrivateHelpers": 0,
+      "nativeCommands": 0,
+      "git_blob_sha1": "1b1995ca674fb74d3805e048dd700faea710ead7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-offline-draft-01/STATUS.md",
+      "bytes": 9049,
+      "git_blob_sha1": "5c4cb5551a5ae4564254698d592e731d112e7189",
+      "sha256": "867d4cd53b1ce6aef374cb4d0eb30971d564b3f9ab58a2e6d6bf6cedee3288a5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-offline-draft-01/REVIEW.json",
+      "bytes": 25885,
+      "git_blob_sha1": "505f98dd6123a1893c6fbccd9b391e6c59e50947",
+      "sha256": "6c08f2b90bb4a91a506198f2017d5d163bfe7b3769051f3840e4f7cd1ac31e8b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-phase1-publication-root.json",
+      "bytes": 2517,
+      "git_blob_sha1": "de4218b82d2803b44cf97617a406311cfe5e0826",
+      "sha256": "072be4091a3cceae047a0da5ba315c7b6595c94c164562e3db7642b930142a68"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-phase1-publication-independent.json",
+      "bytes": 1078,
+      "git_blob_sha1": "ff3d5452c4050e9b9fb75884dfa2fbe015ce15af",
+      "sha256": "147859711483f17e259f606d706fdef186c717ccef7a5607ee0ea856498a4381"
+    }
+  ],
+  "added_total_bytes": 40580,
+  "modified_existing": 0,
+  "deleted": 0,
+  "actual_CAS": {
+    "success": true,
+    "observed_at_utc": "2026-12-06 04:55:22 UTC",
+    "expected_sha": "a672aa06be69413903c51074d59e525d337160f2",
+    "force": false
+  },
+  "claim": 7451610876,
+  "last_preCAS_ledger": {
+    "at": "2026-12-06 04:55:21 UTC",
+    "head": "a672aa06be69413903c51074d59e525d337160f2",
+    "comments": 555,
+    "last": 7451825949,
+    "digest": "607b71e7c9efef56b18836fc0d6f79b116890c89a07458a2f19faf2cb3bd6811"
+  },
+  "T22_complete_uncompiled_candidates": 1,
+  "T22_canonical_sources": 0,
+  "T22_Lean_or_native_queries": 0,
+  "T22_accepted_public_names": 0,
+  "T19_T20_complete_uncompiled_candidates_each": 2,
+  "T21_complete_uncompiled_candidates": 1,
+  "T18_postpublication_round3": "UNKNOWN",
+  "completed_published_B10_names": 98,
+  "last_joint_native_scope": 96,
+  "Theorem1": "OPEN"
+}
