@@ -1,0 +1,64 @@
+{
+  "kind": "T8-E.J-phase-one",
+  "captured_utc": "2026-12-06 22:49:55 UTC",
+  "claim": {
+    "id": 7466433828,
+    "bytes": 5127,
+    "sha256": "0eaced3a43127b93587581ad96852e56e94b751a06dcce2c5b9d56566125a2d8",
+    "full_readback_equal": true
+  },
+  "intake_main": "be34784b83a75c6c2d271c52473595b7eb79a79b",
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Specifications/ColumnJetNumerator.lean.txt",
+      "bytes": 567,
+      "git_blob": "7865c01ea498bf68c1dab63f37f4133de7fab419",
+      "sha256": "3b4b21555ff7481f3bd1438756385012900f500bc17ccf00065730176a5ea87b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Specifications/ColumnJetNumeratorChecks.lean.txt",
+      "bytes": 1118,
+      "git_blob": "6bbb5e06eed771dcb1cb17ae1377a27c407c49fe",
+      "sha256": "f003b997b01c70510b3873c5b7752c7a91936910fbe1520abab014291a1c564d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/PHASE1_E_J.md",
+      "bytes": 10667,
+      "git_blob": "dd8e3fa3a3ac437c8bd53cab8123cda1ccab93ec",
+      "sha256": "d7a2097006eb6c29438c5a1d3fcac7d327c8fae00fb69ad22a9e6b7144ff7a12"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/INDEPENDENT_E_J_PHASE1.md",
+      "bytes": 3787,
+      "git_blob": "4e6280da1e9a9e33d361ef01476e35f1cb4bc324",
+      "sha256": "ee5c53012fed17673d949b37f7fbd5819e4ec898fc0f15298851f1cbcbc61f1c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/PROGRESS.md",
+      "bytes": 35352,
+      "git_blob": "54086edb9dc01be80f4a582bf93f359f9ce9ee55",
+      "sha256": "73205b4be0cf4726f6c1b39b5e64a68cd62141c35abd32c4684ea5f276512fea"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/PRIOR_READBACKS.json",
+      "bytes": 10671,
+      "git_blob": "4d82996350531df166300ca4413178d9c6420773",
+      "sha256": "087929cfc4fffdd5094d35f13b6c3f11bcd0fbbca0ac99da648bed2f9bce3991"
+    }
+  ],
+  "progress": {
+    "original_bytes": 33232,
+    "original_git": "f8991b0e3dbf4dbcc62c8f8014a6a9c604bbf5d6",
+    "original_sha256": "fc51630b952c12a97e77ab95b3f0ce8a72846d9502bb83bce9113fb613acb782",
+    "append_bytes": 2120,
+    "full_original_prefix": true
+  },
+  "producer_public_names": [
+    "CriticalEmbedding.ThirdBatch08.column_jet_numerator_eq_det_cube_mul"
+  ],
+  "consumer_public_names": [],
+  "canonical_proof_bodies_written": false,
+  "new_native_or_lake_runs": 0,
+  "original_D02_state": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "self_hash": "The manifest's own identity is checked by the external full fixed-commit readbacks."
+}

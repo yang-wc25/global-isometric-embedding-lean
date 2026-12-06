@@ -1,0 +1,30 @@
+import CriticalEmbedding.ThirdBatch08.ColumnJetNumerator
+import CriticalEmbedding.ThirdBatch08.OrientedPhysicalGram
+
+open Filter
+open scoped Topology
+open CriticalEmbedding.NewBatch06
+
+namespace CriticalEmbedding.ThirdBatch08
+
+example
+    {ι : Type*} [Fintype ι]
+    (X F : ℝ → Matrix ι (Fin 2) ℂ) (A : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
+    (t b' d' B' D' : ℝ)
+    (hδ : ContinuousAt (fun s => (A s).det) t)
+    (hreg : ∀ᶠ s in 𝓝 t, (A s).det ≠ 0 ∧
+      0 < (phaseRowGram (X s) (F s)).det.re) :
+    let P := fun s : ℝ => (A s).map Complex.ofReal
+    let T := fun s : ℝ => phaseRowGram (X s) (F s)
+    let U := fun s : ℝ => phaseRowGram (X s * P s) (F s * P s)
+    let b := fun s : ℝ => (T s 0 1).im
+    let d := fun s : ℝ => (T s).det.re
+    let B := fun s : ℝ => (U s 0 1).im
+    let D := fun s : ℝ => (U s).det.re
+    let J := 2 * d t * b' - b t * d'
+    let K := 2 * D t * B' - B t * D'
+    HasDerivAt b b' t → HasDerivAt d d' t →
+      HasDerivAt B B' t → HasDerivAt D D' t →
+      K = (A t).det ^ 3 * J ∧ (K ≠ 0 ↔ J ≠ 0)
+
+end CriticalEmbedding.ThirdBatch08

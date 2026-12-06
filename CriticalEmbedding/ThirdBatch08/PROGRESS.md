@@ -441,3 +441,13 @@ continuous-determinant route. This adds no Lean declaration or acceptance.
 On recovery, inspect the original D02 attempt and process/lock state before
 any next native request. The existing D -> BCD -> J1 -> E sequence and all
 frozen public statements remain in force. Exact Theorem 1 remains open.
+
+## 2026-12-06 22:49:55 UTC: E.J phase-one registration and frozen scalar/physical interfaces
+
+[Claim 7466433828](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7466433828) registers one complementary scalar leaf T8-E.J and one anonymous consumer T8-E.J.C after fresh main be34784b83a75c6c2d271c52473595b7eb79a79b and 921 issue bodies. The sole public head in Specifications/ColumnJetNumerator.lean.txt is 567B/SHA256 3b4b21555ff7481f3bd1438756385012900f500bc17ccf00065730176a5ea87b; the independently designed physical consumer is 1118B/SHA256 f003b997b01c70510b3873c5b7752c7a91936910fbe1520abab014291a1c564d.
+
+Four real ambient derivatives, continuity of delta, and one common scaling germ imply the raw numerator's cubic law, including zero d or delta. The uniform difference-quotient proof requires no derivative of delta and no division by any reading. The consumer obtains the two actual scaling identities from the existing E public theorem on the same X/F/A and derives nonzero-numerator equivalence. Existing E/C3 heads, actual-curve construction, uniform bounds and sampling-law ownership are preserved. PHASE1_E_J.md gives the exact dependency refinement, inspected pinned APIs and future native/type/axioms/Lake gates; INDEPENDENT_E_J_PHASE1.md is the independent review's exact original 3787B.
+
+Validation/EJ also preserves the exact root 4077B and independent 1467B postpublication records for the prior d5bd7f13 recovery packet, as well as its actual published notice. These are cloud readback observations, not native receipts. No E.J proof body or native/Lake attempt exists at this phase-one capture. Original D02 remains UNKNOWN_AFTER_TRANSPORT_LOSS; recovery must reconcile its actual process, lock, receipt and inputs before the existing serial D/BCD/J1/E sequence and any later E.J verification.
+
+The previous 33232 bytes of this progress file remain an exact prefix. Implementation is authorized only after actual phase-one publication and the root/original-audit fixed-commit full readbacks. The exact Theorem 1 and complete end-to-end validation remain open.
