@@ -1,0 +1,38 @@
+{
+  "kind": "AH40_draft01_independent_actual_postpublication_readback",
+  "verdict": "PASS_21_PUBLISHED_UTF8_BLOBS",
+  "actual_read_started_utc": "2026-12-06 14:28:52 UTC",
+  "last_ref_observed_utc": "2026-12-06 14:29:07 UTC",
+  "main_before": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+  "main_after": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+  "commit": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+  "sole_parent": "4399197c02501ab2f9bf7fa7001a93bbd31d182c",
+  "published_tree": "6881c0d294c662bd5e32821bca3dbc815cc6947a",
+  "parent_tree": "19dc74608e6adb3f9d322d1eb7e9cfa7593ef205",
+  "recursive_trees_complete": true,
+  "leaf_counts": [
+    11329,
+    11350
+  ],
+  "old_leaf_path_type_mode_size_blob_preserved": true,
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 21,
+    "modified": 0,
+    "deleted": 0
+  },
+  "immutable_packet": {
+    "git": "1ea5f7393729caa3395a5fbc335b6be31a7165b2",
+    "bytes": 87118,
+    "sha256": "2d81a8a6024a1d92b4ef52152e8d8bef053e88d409f69f7958b8a24266e3f45d"
+  },
+  "fresh_published_blob_full_GETs": 21,
+  "total_utf8_bytes": 74286,
+  "all_literal_bytes_sha256_git_mode_and_size_exact": true,
+  "manifest_nonself_files": 20,
+  "manifest_nonself_bytes": 66922,
+  "status": "Two uncompiled .lean.txt candidates only. No new canonical Lean source, accepted public theorem, native invocation or axiom query. Theorem 1 OPEN.",
+  "scope": "Independent immutable Git reads from the published commit after observing main. Root reported its update-request transport broke; its CAS response, precisely timed mutation and failed-cell guard results remain unverified. No mutation retried by this reviewer.",
+  "remote_writes": 0
+}

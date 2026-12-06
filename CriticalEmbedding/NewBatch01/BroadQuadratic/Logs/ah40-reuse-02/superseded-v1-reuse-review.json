@@ -1,0 +1,30 @@
+{
+  "schema": "AH40-actual-host-reuse-packet-review-v1",
+  "reviewer": "reuse_bridge",
+  "decision": "REVISE_EXECUTOR_METADATA_ONLY",
+  "packet": {
+    "bytes": 72516,
+    "git_blob": "95ab0df608548f0fbfe727989e64fd803f0e1898",
+    "sha256": "4d1cd1cc2255e8139d27efa3f51acc2f8b0db129bb775e8777d701d137bc6110"
+  },
+  "verified_entries": 19,
+  "entry_bytes": 62564,
+  "handoff_matches_reviewed_10892_bytes": true,
+  "own_vote_matches_original_817_bytes": true,
+  "source_intake": {
+    "pinned_bodies_refetched": 13,
+    "verified_bytes": 397184,
+    "coverage": "source identity and targeted API review"
+  },
+  "native_plan": "12 planned process gates; all NOT RUN",
+  "prior_cas_ack": "UNKNOWN",
+  "scope": {
+    "public": 1,
+    "anonymous": 1
+  },
+  "canonical_lean_files_added": 0,
+  "ah40_native_runs": 0,
+  "reviewer_local_commands": 0,
+  "reviewer_remote_writes": 0,
+  "revision": "Independent audit requested transport-route redaction; v1 is superseded pending v2."
+}

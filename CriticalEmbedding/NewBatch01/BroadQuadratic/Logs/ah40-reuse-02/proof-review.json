@@ -1,0 +1,17 @@
+{
+  "vote": "ACCEPT_STATIC",
+  "path": "BroadQuadratic/ACTUAL_HOST_REUSE.md",
+  "full_readback": true,
+  "utf8_bytes": 10892,
+  "git_blob": "387f195451719755df15a67f7f0cdc10addecad0",
+  "sha256": "73fd050454ba76667bd9e734ee65994a385832f0e4bac690310f11a849cf9381",
+  "half_hessian": "For Q=H/2 with the same witness, M and e₂, b_Q=b_H/2 and m_Q=m_H/2. The prefactor is 2^s C m_H^(-s) and the strict cutoff is m_H ε/2.",
+  "application": "AH40 tests unweighted Q on the second host. The factor c₁^(n−2)c₂² enters the radial coefficient afterward. For each fixed η>0, the displayed upper bound on h ensures h^(η/2)<mε.",
+  "remaining_inputs": "P05.02.a must supply the real full-determinant two-jet and uniform physical witness. The two B06 files supply complex Gaussian phase interpolation. The common material guard and sampling-law identification remain explicit application obligations.",
+  "withdrawn_formula_present": false,
+  "status": "AH40 producer, anonymous consumer and proposed All/Checks inputs remain uncompiled. The main theorem remains open.",
+  "lean_commands": 0,
+  "filesystem_writes": 0,
+  "github_writes": 0,
+  "new_claims": 0
+}

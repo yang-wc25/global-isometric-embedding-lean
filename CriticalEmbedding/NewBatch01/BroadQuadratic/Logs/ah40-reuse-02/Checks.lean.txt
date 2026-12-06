@@ -1,0 +1,9 @@
+import CriticalEmbedding.NewBatch01.BroadQuadratic.All
+import CriticalEmbedding.NewBatch01.BroadQuadratic.NativeConsumer
+
+set_option pp.deepTerms true
+set_option pp.universes true
+set_option pp.maxSteps 100000
+
+#print sig CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness
+#print axioms CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness

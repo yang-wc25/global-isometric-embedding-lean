@@ -1,0 +1,24 @@
+{
+  "schema": "AH40-actual-host-reuse-static-review",
+  "reviewer": "reuse_bridge",
+  "decision": "ACCEPT",
+  "reviewed_blob": {
+    "bytes": 10892,
+    "git_blob": "387f195451719755df15a67f7f0cdc10addecad0",
+    "sha256": "73fd050454ba76667bd9e734ee65994a385832f0e4bac690310f11a849cf9381"
+  },
+  "full_github_readback": true,
+  "checks": [
+    "AH17/AH19 hunit; AH21 coefficient readings; compact-mark bounded preimages",
+    "ambient Schur direction at the sampled anchor; constrained host tangent annihilated",
+    "common material records, fixed second chart and measure, one comparison cometric family",
+    "full and half Hessian floors, wavelength factors, ownership"
+  ],
+  "scope": {
+    "public_theorems": 1,
+    "anonymous_consumers": 1
+  },
+  "native_ah40_runs": 0,
+  "local_commands": 0,
+  "writes": 0
+}

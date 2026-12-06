@@ -1,0 +1,75 @@
+{
+  "kind": "AH40_uncompiled_native_input_manifest",
+  "canonical_files_written": false,
+  "native_commands": 0,
+  "inputs": [
+    {
+      "target": "CriticalEmbedding/NewBatch01/BroadQuadratic/SecondHost.lean",
+      "archive_commit": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "archive_path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-draft-01/SecondHost.lean.txt",
+      "archived": {
+        "bytes": 5217,
+        "git": "5a0e012596f66f564919c169462fb74759cc4fd2",
+        "sha256": "a744341d6ef20779e381b0dbd2b1c9a0191e558c88b2670f8ad023b4a97f7c08"
+      },
+      "planned_materialization": {
+        "remove_exact_prefix": "/- UNCOMPILED OFFLINE DRAFT. -/\n",
+        "remaining_bytes_unchanged": true,
+        "status": "Calculated in memory only; no executor or canonical source was written."
+      },
+      "planned_native": {
+        "bytes": 5185,
+        "git": "bfc5534d4b0fb60295db236684e50f5c3b5a168f",
+        "sha256": "04fe35c2fb5e64e17430f5be371870157bd3cc1fe816ee0a20f6283dba9b3c9e"
+      },
+      "unchanged_declaration_header": {
+        "bytes": 1259,
+        "git": "92a6ca63923da103329e36b6c90a701fccea0505",
+        "sha256": "38d1331fbf1a1554403a4531fca26e9e515b4a3b5125ef7e4a908b69ac55b9ab"
+      }
+    },
+    {
+      "target": "CriticalEmbedding/NewBatch01/BroadQuadratic/NativeConsumer.lean",
+      "archive_commit": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "archive_path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-draft-01/NativeConsumer.lean.txt",
+      "archived": {
+        "bytes": 6491,
+        "git": "0c806b75c4f87ab9055cb183d47be7603fb8eaa7",
+        "sha256": "6e3a462bdf082daacb075df383b3433d0c1b7a43aeb419ad62c38010cabfd9e6"
+      },
+      "planned_materialization": {
+        "remove_exact_prefix": "/- UNCOMPILED OFFLINE DRAFT — AH40 anonymous integration candidate 01. -/\n",
+        "remaining_bytes_unchanged": true,
+        "status": "Calculated in memory only; no executor or canonical source was written."
+      },
+      "planned_native": {
+        "bytes": 6415,
+        "git": "878da58518728c104da59353ad6464bc99fc2c4c",
+        "sha256": "49009fbd8214ce50c08fd23e284ca387072bc595eabf225475e7f31f74d450fc"
+      },
+      "unchanged_declaration_header": {
+        "bytes": 4724,
+        "git": "b9517511f4c571eb2cc9caed133c56d8d0f8306c",
+        "sha256": "b62fcff041da47ae52b4923bd3f9d70a8edbca505de385fd63088eeab6c1835f"
+      }
+    },
+    {
+      "target": "CriticalEmbedding/NewBatch01/BroadQuadratic/All.lean",
+      "archive_path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/All.lean.txt",
+      "planned_native": {
+        "bytes": 62,
+        "git": "6b6ae8058c6885fade4e3505ad06206517bc4661",
+        "sha256": "40967f0081216f365d463d0e931788a40327600869ce870a7a19f507c105184c"
+      }
+    },
+    {
+      "target": "CriticalEmbedding/NewBatch01/BroadQuadratic/Checks.lean",
+      "archive_path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/Checks.lean.txt",
+      "planned_native": {
+        "bytes": 398,
+        "git": "28c18bbcf035d08af4033b5c44472896567caa27",
+        "sha256": "262a971446239db976be420800c2932aa1d927d8375899e4e0c6a24b02e14a2c"
+      }
+    }
+  ]
+}

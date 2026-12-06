@@ -1,0 +1,31 @@
+{
+  "kind": "AH40_actual_root_ownership_refresh",
+  "snapshot_clock": "2026-12-06 14:55:05 UTC",
+  "main": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+  "issue": 1,
+  "comment_page_sizes": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    97
+  ],
+  "count": 597,
+  "last_id": 7459136196,
+  "ordered_id_body_sha256": "169bf75fb6571e1caf6f30de1de2fb91ac2d4e92cdbe3b7968f873878b7992f5",
+  "previous596_unchanged": true,
+  "coordination": {
+    "bytes": 2276,
+    "git": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e"
+  },
+  "dependency_graph": {
+    "bytes": 3843,
+    "git": "8c5fde763d56c64c73da8037e3c01cedf086f70a"
+  },
+  "root_AGENTS_present": false,
+  "claims_directory_entries": 0,
+  "canonical_candidate_paths_present": [],
+  "scope": "Existing claim 7458518432 only; 1 public + 1 anonymous, plus the registered All/Checks and evidence. No new node, new owner, or foreign path.",
+  "new_native_runs": 0
+}

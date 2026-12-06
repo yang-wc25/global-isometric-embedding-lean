@@ -1,0 +1,46 @@
+{
+  "kind": "AH40_reuse_handoff_and_native_preparation_status",
+  "Theorem1": "OPEN",
+  "fatal_paper_counterexample": "NONE_VERIFIED",
+  "claim": 7458518432,
+  "public_candidates": 1,
+  "anonymous_candidates": 1,
+  "new_canonical_Lean_files": 0,
+  "new_proven_theorems": 0,
+  "AH40_Lean_processes": 0,
+  "AH40_Lake_processes": 0,
+  "AH40_type_queries": 0,
+  "AH40_axiom_queries": 0,
+  "producer_header": {
+    "bytes": 1259,
+    "git": "92a6ca63923da103329e36b6c90a701fccea0505",
+    "sha256": "38d1331fbf1a1554403a4531fca26e9e515b4a3b5125ef7e4a908b69ac55b9ab"
+  },
+  "anonymous_header": {
+    "bytes": 4724,
+    "git": "b9517511f4c571eb2cc9caed133c56d8d0f8306c",
+    "sha256": "b62fcff041da47ae52b4923bd3f9d70a8edbca505de385fd63088eeab6c1835f"
+  },
+  "substantive_change": "Existing AH17/AH19/AH21 and compact-mark preimage application map; explicit ambient/host-tangent distinction; same comparison cometric family; half-Hessian/wavelength constants; checked B06 non-match; complete uncompiled All/Checks inputs.",
+  "remaining": "Actual AH40 strict and independent compilation, explicit/default Lake builds, full type/axiom output. Actual geometric, compact-family, frame and sampling inputs stay with original owners.",
+  "prior_draft_release": {
+    "commit": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+    "post_state": "confirmed by actual full 21-body root and independent reads",
+    "original_CAS_ack": "UNKNOWN",
+    "original_update_times": "UNKNOWN",
+    "failed_cell_guard_responses": "UNKNOWN",
+    "mutation_retried": false
+  },
+  "team": {
+    "direct_agents": [
+      "/root/proof",
+      "/root/reuse_bridge",
+      "/root/audit"
+    ],
+    "new_agents": 0,
+    "descendants": 0,
+    "root_only_writer_and_native_runner": true
+  },
+  "automation_tasks_created": 0,
+  "continued_work": true
+}

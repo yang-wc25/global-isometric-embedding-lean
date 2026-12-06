@@ -1,0 +1,28 @@
+{
+  "kind": "AH40_independent_foreign_main_readback",
+  "main": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+  "sole_parent": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+  "tree": "dcb2e1e42db5cd7051c1a4017b70049a170a211f",
+  "compare": [
+    1,
+    0
+  ],
+  "old_leaves_preserved": 11350,
+  "new_leaves": 11377,
+  "added_B10_documents": 27,
+  "immutable_body_GETs": 27,
+  "total_utf8_bytes": 194260,
+  "modified": 0,
+  "deleted": 0,
+  "all_git_blobs_and_sizes_equal_tree": true,
+  "manifest_nonself_sha256_entries_verified": 26,
+  "manifest_git": "c869f7ff33ffa39a16f23f892930addbf61b9790",
+  "canonical_lean_added": 0,
+  "all_old_B01_sources_controls_preserved": true,
+  "ledger_count": 598,
+  "last_id": 7459474977,
+  "ordered_ledger_sha256": "eed5bdce2c10da6c69cd536d99182cab24ad4b4fa798829221a99aabad044b4c",
+  "old597_equal": true,
+  "notice": "B10 publishes a finite Gaussian reuse review; zero new claims or Lean runs. No AH40 overlap.",
+  "reviewer_writes": 0
+}

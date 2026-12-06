@@ -1,0 +1,109 @@
+{
+  "kind": "AH40_full_body_fetches_and_targeted_source_audit",
+  "target_snapshot": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+  "paper_snapshot": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "lean_snapshot": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "coverage": "Each listed UTF-8 body was fetched in full and content-hashed. The declarations and relevant excerpts were inspected for this application. This is a targeted source/type audit, not a line-by-line proof audit of every listed file, a full-repository absence proof, or a new native build.",
+  "source_count": 13,
+  "total_source_bytes": 397184,
+  "sources": [
+    {
+      "key": "uniform-preimage",
+      "url": "https://raw.githubusercontent.com/yang-wc25/global-isometric-embedding-lean/4b43bf5e17bad031dba8bbac4737139e5252b038/CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean",
+      "git_blob": "b6cebf1cbef739f4b712b6376e2d9e264e7f12ea",
+      "bytes": 6369,
+      "sha256": "aeef5d2c57761e8dce5cf77db6b8eb8d33a459806c262e880142e81fc356ae44"
+    },
+    {
+      "key": "exponents",
+      "url": "https://raw.githubusercontent.com/yang-wc25/global-isometric-embedding-lean/4b43bf5e17bad031dba8bbac4737139e5252b038/CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/EXPONENT_REUSE.md",
+      "git_blob": "2816a0c3f6e4d87b640d5ec4ebf37294ad053ec6",
+      "bytes": 6900,
+      "sha256": "03e09ceeb56463b0cab44928ed2a74ea3610fd849f69ef5e0fa785f1c341a677"
+    },
+    {
+      "key": "paper",
+      "url": "https://raw.githubusercontent.com/yang-wc25/global-isometric-embedding/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+      "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+      "bytes": 262476,
+      "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b"
+    },
+    {
+      "key": "AH17",
+      "path": "CriticalEmbedding/NewBatch01/FamilySublevel/Gram.lean",
+      "git_blob": "439ab18e1dde5e2729420f3082bea3aaf342bfd1",
+      "bytes": 8904,
+      "sha256": "586e45159b5f2c599349e82290c0864d2d52652d25f47edc755f1b9059dd1de0",
+      "url": "https://raw.githubusercontent.com/yang-wc25/global-isometric-embedding-lean/4b43bf5e17bad031dba8bbac4737139e5252b038/CriticalEmbedding/NewBatch01/FamilySublevel/Gram.lean"
+    },
+    {
+      "key": "AH19",
+      "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/Gram.lean",
+      "git_blob": "38237481664c4bb00410c4d99d8b58e3d2070327",
+      "bytes": 6111,
+      "sha256": "54da038c05190e497fe982be6493e5c1bbc6927380845f5429a4491164141ab9",
+      "url": "https://raw.githubusercontent.com/yang-wc25/global-isometric-embedding-lean/4b43bf5e17bad031dba8bbac4737139e5252b038/CriticalEmbedding/NewBatch01/ReferenceSublevel/Gram.lean"
+    },
+    {
+      "key": "FiniteReadings",
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "git_blob": "0485b268a6d46205f3b0310fdb84311d46b9060a",
+      "bytes": 2985,
+      "sha256": "5f2c0c1e0b2978cd7447adc49f4c73578e72c467019cafac7ae6371f06d3eeb8",
+      "url": "https://raw.githubusercontent.com/yang-wc25/global-isometric-embedding-lean/4b43bf5e17bad031dba8bbac4737139e5252b038/CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean"
+    },
+    {
+      "key": "B03-handoff",
+      "url": "https://raw.githubusercontent.com/yang-wc25/global-isometric-embedding-lean/4b43bf5e17bad031dba8bbac4737139e5252b038/CriticalEmbedding/CompactParametrix/SCHUR_JET_REUSE_HANDOFF.md",
+      "bytes": 7199,
+      "git_blob": "d9dba84279119d30ccd55710e54aa996f2f1257e",
+      "sha256": "81f26ac3ace33427e761796a644149bc8a88a8c1929e80a15d7ec969c0c7a0e4"
+    },
+    {
+      "key": "B06-PhysicalHessian",
+      "path": "CriticalEmbedding/NewBatch06/PhysicalHessian.lean",
+      "git_blob": "209498aa3826c46993e495c4d575186a9648619b",
+      "bytes": 2486,
+      "sha256": "50f821352a71917116330826a21f88f63646528e8b85273539b08fdbff95ac6d",
+      "url": "https://raw.githubusercontent.com/yang-wc25/global-isometric-embedding-lean/4b43bf5e17bad031dba8bbac4737139e5252b038/CriticalEmbedding/NewBatch06/PhysicalHessian.lean"
+    },
+    {
+      "key": "B06-PhysicalRootHessian",
+      "path": "CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean",
+      "git_blob": "b13e224753f5e557b58828762403d9ffa0713e0e",
+      "bytes": 6753,
+      "sha256": "161c3c18078517824064ddf4e10093d17d701e4010f606ef1b829d4b13e060b5",
+      "url": "https://raw.githubusercontent.com/yang-wc25/global-isometric-embedding-lean/4b43bf5e17bad031dba8bbac4737139e5252b038/CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean"
+    },
+    {
+      "key": "lean-parser-command",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Lean/Parser/Command.lean",
+      "git_blob": "d838ea83564f634ff5a912c246bdcde6f46b96ef",
+      "bytes": 47860,
+      "sha256": "d40addcddb9938790680c24888d4a6f11420197f588d5df7b02befacc19809e3"
+    },
+    {
+      "key": "lean-elab-print",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Lean/Elab/Print.lean",
+      "git_blob": "70faa957b6ee67297e670474a31ec553578c7786",
+      "bytes": 16179,
+      "sha256": "fe14f5d5a25f4d5c3448a4eef029500e67d55e53a6e4a53ec3b6644c549fd703"
+    },
+    {
+      "key": "lean-delab-basic",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Lean/PrettyPrinter/Delaborator/Basic.lean",
+      "git_blob": "e87733225cc617102091038a60873514f8df2a02",
+      "bytes": 22505,
+      "sha256": "92e19f6a1359fbad4685f5b33457e25b07a344786e4aaa1c7d9360adbffc316a"
+    },
+    {
+      "key": "ah39-checks",
+      "url": "https://raw.githubusercontent.com/yang-wc25/global-isometric-embedding-lean/4b43bf5e17bad031dba8bbac4737139e5252b038/CriticalEmbedding/NewBatch01/StressChartTransport/Checks.lean",
+      "git_blob": "d5a81acd2fc81ab3e04637c5b4c7be52989b8528",
+      "bytes": 457,
+      "sha256": "ea81cc20d44c2b9989d99c69f81b345e157d669b9cf98695abcf8b8c203f2ec9"
+    }
+  ],
+  "new_lean_or_lake_commands": 0,
+  "new_axiom_queries": 0
+}

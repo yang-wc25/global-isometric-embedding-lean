@@ -1,0 +1,9 @@
+{
+  "kind": "root_preserved_independent_review_message",
+  "author": "/root/audit",
+  "source": "Verbatim collaboration message text; this JSON wrapper was made by root, not represented as an original JSON vote.",
+  "reviewed_packet_git": "95ab0df608548f0fbfe727989e64fd803f0e1898",
+  "decision": "CHANGES_REQUESTED",
+  "message": "v1需窄修再发布：executor-observations.json两条error各含完整内部wss路由（内网主机/服务标识）。上一4b43归档已明确省略internal routing endpoint并保存原350B及SHA；这轮请沿同口径改为脱敏display_summary，保`original_error_bytes:350`与`original_error_sha256:6d146f…`且声明它们系原文而非摘要的hash。README“Exact messages and hashes are retained”相应区分私有工具原记录/公开脱敏件；若原始字符串在此draft blob已生成，别宣称从未出现，不在main再次散布。不重做数学/历史票。其余包继续逐项核，尚未给无条件发布批准。",
+  "closure_credit": false
+}

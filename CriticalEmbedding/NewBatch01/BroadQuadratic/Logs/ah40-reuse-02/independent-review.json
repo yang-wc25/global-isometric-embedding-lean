@@ -1,0 +1,23 @@
+{
+  "kind": "AH40_actual_host_reuse_independent_full_text_read",
+  "verdict": "ACCEPT_AS_CONDITIONAL_APPLICATION_HANDOFF",
+  "source": {
+    "bytes": 10892,
+    "sha256": "73fd050454ba76667bd9e734ee65994a385832f0e4bac690310f11a849cf9381",
+    "git": "387f195451719755df15a67f7f0cdc10addecad0"
+  },
+  "line_count": 60,
+  "coverage": "Full body read, including AH17/19/21, the compact-mark preimage estimate and the B06 phase-Hessian non-match.",
+  "checks": [
+    "The fixed-material chain rule uses the open host extension at the chosen anchor. An ambient Schur preimage of I2 is sent through the actual environment differential; its operator norm enters M. A host-tangent image is killed by the Schur derivative.",
+    "The full determinant, anchor, physical cotangent frame, Gram normalization and second-host model are kept consistent. The AH17/19 unit estimate uses the same sigma or psi, e2, K2, T and Haar measure. Its constants follow the compact material guard and precede p, Q and t.",
+    "The full-Hessian witness b=2a and half-Hessian b=a are distinguished. The later wavelength factor is outside the uniform quadratic bound; at fixed positive eta the strict angular cutoff and the powers of h agree with the paper.",
+    "Actual residuals, chart/Gram identifications, compact comparison coverage, uniform physical bounds and sampling laws remain original #6/#7/#8 and B07 obligations. No additional claim, public name, source implementation or theorem-closure credit."
+  ],
+  "ah40_candidate_shape": "one named and one anonymous, both uncompiled",
+  "required_corrections": [],
+  "new_native_commands": 0,
+  "axiom_queries": 0,
+  "remote_writes": 0,
+  "Theorem1": "OPEN"
+}

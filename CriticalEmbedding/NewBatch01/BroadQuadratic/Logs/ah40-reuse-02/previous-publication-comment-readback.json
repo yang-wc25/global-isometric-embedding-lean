@@ -1,0 +1,13 @@
+{
+  "kind": "AH40_draft01_publication_comment_actual_root_readback",
+  "comment_id": 7459136196,
+  "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7459136196",
+  "created_at": "2026-12-06T14:36:28Z",
+  "updated_at": "2026-12-06T14:36:28Z",
+  "body_bytes": 4587,
+  "body_sha256": "a3a99c39d91adf774d95501cb75ed080428260bf39ed276332c34d62747502d3",
+  "body_git": "457bc5119e47b210bf29b0c46f0845ba0a9d9e54",
+  "exact_match_to_preserved_comment": true,
+  "observation_clock": "2026-12-06 15:05:19 UTC",
+  "scope": "Fresh readback of the existing publication/renewal notice. This does not recover the earlier lost CAS acknowledgement."
+}

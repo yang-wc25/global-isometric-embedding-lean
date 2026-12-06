@@ -1,0 +1,33 @@
+{
+  "kind": "AH40_original_entry_lightweight_recovery_observations",
+  "entry": "tools.exec_command",
+  "cwd": "/workspace/scratch/bba1b095a077",
+  "shell": "/bin/bash",
+  "login": false,
+  "requested_command": "pwd",
+  "observations": [
+    {
+      "clock": "2026-12-06 14:45:51 UTC",
+      "display_summary": "CreateProcess: exec-server capability query failed before process creation; websocket connection returned HTTP 502 Bad Gateway. Internal routing endpoint omitted.",
+      "display_summary_utf8_bytes": 162,
+      "display_summary_sha256": "4ac80e5ff0a7a22a99fb3301d8769cfeec8629514b86236fe4e01cbc8dc70c8b",
+      "original_error_utf8_bytes": 350,
+      "original_error_sha256": "6d146fcfebb64ce2d82641ff71526e48d12d7c5acb1e7d1b90620970afd2386b"
+    },
+    {
+      "clock": "2026-12-06 15:02:52 UTC",
+      "display_summary": "CreateProcess: exec-server capability query failed before process creation; websocket connection returned HTTP 502 Bad Gateway. Internal routing endpoint omitted.",
+      "display_summary_utf8_bytes": 162,
+      "display_summary_sha256": "4ac80e5ff0a7a22a99fb3301d8769cfeec8629514b86236fe4e01cbc8dc70c8b",
+      "original_error_utf8_bytes": 350,
+      "original_error_sha256": "6d146fcfebb64ce2d82641ff71526e48d12d7c5acb1e7d1b90620970afd2386b"
+    }
+  ],
+  "interpretation": "Both failures occurred while querying exec-server capabilities before process creation. No command process, command exit code, Lean failure, Lake result or axiom output was produced.",
+  "new_native_processes": 0,
+  "alternate_executors": 0,
+  "scheduled_checks": 0,
+  "earlier_observations": "See the existing draft-01 archive and carried prior publication notice. The earliest 13:41 observation was structured-only; this file does not invent its raw message.",
+  "status": "Original connection remains unavailable; continue source work with the same three direct agents.",
+  "public_diagnostic_provenance": "The original_error_* fields identify the exact original 350-byte tool error, not this redacted summary. An initial unpublished review packet included the original routing endpoint. This replacement main payload omits it; no erasure of that earlier Git object is claimed."
+}
