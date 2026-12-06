@@ -1,0 +1,86 @@
+{
+  "schema": "B10.T29.flat-jet-image.phase1.v1",
+  "prepared_utc": "2026-12-06T20:07:50.799852+00:00",
+  "scope": "CriticalEmbedding/NewBatch10/verification/flat-jet-image-plan-01/",
+  "future_canonical_files": [
+    "CriticalEmbedding/NewBatch10/FlatJetImage.lean",
+    "CriticalEmbedding/NewBatch10/FlatJetImageChecks.lean"
+  ],
+  "new_public_name_proposed": "CriticalEmbedding.NewBatch10.volume_image_eq_zero_of_iteratedFDeriv_eq_zero",
+  "files": [
+    {
+      "path": "FlatJetImagePlan.md",
+      "bytes": 10347,
+      "git_blob": "c4c0932a8946cf9da7745bbc5261209ff594b7a2",
+      "sha256": "b44b8ba1e3b0849de6bbad257d76c947719937af7f1ba7d4ea9b378718c1f369"
+    },
+    {
+      "path": "producer-declaration.txt",
+      "bytes": 593,
+      "git_blob": "5cc06d5c6b5049c9bfd5a240ab013dc23caebcb7",
+      "sha256": "821ddc1ca5ec1169e09bd97bc4d7c9ebb268c113a0988563576caa756a74a7d7"
+    },
+    {
+      "path": "checks-declarations.txt",
+      "bytes": 364,
+      "git_blob": "35958a50b9ac04b3e9ac555ca46360e60433a332",
+      "sha256": "3358122c0b89d3d81bb881bb4d5f837b4564ffe325be93008a4ed438ee22a603"
+    },
+    {
+      "path": "flat-image-contract-proposal.md",
+      "bytes": 10364,
+      "git_blob": "f396a309238f6a62e888c1593d463d3f387ee9f6",
+      "sha256": "f7c2669abbb1364334cf5ed11755f0553b878d445bcfddd59c6572e9c5c887e9"
+    },
+    {
+      "path": "flat-image-proof-plan.md",
+      "bytes": 12317,
+      "git_blob": "eedbda055687355fc1ac48259ac69a2a95bf5256",
+      "sha256": "333ee68bc82da075d8ca39ce0467a9660b8beb3dfda784303a5798c75bd56fcb"
+    },
+    {
+      "path": "flat-image-independent-plan.md",
+      "bytes": 8125,
+      "git_blob": "12c0a3b94eb35d195feb5b5b313fdca6e53c9e76",
+      "sha256": "e458c28a919a5a8950256d90efbb0020dabd6f2f5f93fcb286a6c6bc81e09774"
+    },
+    {
+      "path": "reuse-frontier.md",
+      "bytes": 8957,
+      "git_blob": "07b216ba2c63700d5bc75bbd6033f8f6023f3899",
+      "sha256": "91c8b1e4fa0ef523e7da6c4ea4c8ce8c29a85baf81dc1decc76a7fb3c5dd9c3d"
+    },
+    {
+      "path": "mathematical-dag.md",
+      "bytes": 12684,
+      "git_blob": "b8a6bb1cde8caa83ee077f71bd35318bed815e66",
+      "sha256": "2748107290b002282d68a593eb921f8e66790e88f7a38d95a3c66993bb634d72"
+    },
+    {
+      "path": "independent-obstacles.md",
+      "bytes": 5953,
+      "git_blob": "23cbdcb483232067d1eb505c8fe0f0d0c227813b",
+      "sha256": "f73a33e973cfd23e776800e310235c6606d8ba0ca609b351c5efc232d23f6f4e"
+    },
+    {
+      "path": "phase1-support-records.json",
+      "bytes": 26067,
+      "git_blob": "9d0b3fa4dcfd0da7c56011265cd667a93d5ca650",
+      "sha256": "de1608096f526523022bbfd92f33754866ab161372490510198954b2f46cf00f"
+    }
+  ],
+  "total_bytes_except_manifest": 95771,
+  "source_pins": {
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "Lean": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  },
+  "stage": "PHASE1; no proof body or canonical Lean file",
+  "claims_review": "Local complete historical ledger and latest remote incremental read must precede the Issue registration; no unrelated geometric or remaining Sard nodes are claimed.",
+  "native_sequence": "Existing sole session8794 T28; handle actual T28 results, then already-registered S1, then this T29. No new concurrent native queue.",
+  "accepted_B10": 106,
+  "T28_accepted": false,
+  "S1_accepted": false,
+  "T29_accepted": false,
+  "Theorem1": "OPEN"
+}

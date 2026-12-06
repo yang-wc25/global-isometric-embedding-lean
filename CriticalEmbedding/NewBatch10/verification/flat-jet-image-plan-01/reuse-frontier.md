@@ -1,0 +1,43 @@
+# Critical values with one excess source dimension
+
+For an open set U in a finite-dimensional real normed space E, a smooth map f : E → F on U, and dim E = p+1, dim F = p, I found no public theorem directly asserting that f maps its critical points in U to a null set. Two published interfaces substantially shorten the argument: a **two-point cubic estimate on the twice-flat locus**, and a **smooth adapted chart carrying a noncritical scalar component as its first coordinate**. The assembly below is mathematical source review. No specialization was elaborated or submitted as a new claim.
+
+All Mathlib paths below refer to `56a005855ea17e0b0958f73ec801ae140b0a1679`; globalEmbedding paths refer to `3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b` under `src/Foundations/GlobalEmbedding/`. Project source was checked in the recovered CriticalEmbedding tree (baseline `b0fb25551ead05068de15a6cdd2fde23c59c9a05`). The earlier `general-parametric-sard-reuse.md` covers lower/equal dimension and the separate T25 first-jet hypothesis. This review concerns ordinary smooth maps with an open-domain guard. Use an arbitrary additive Haar measure on F with its Borel structure, or identify F with `Fin p → ℝ` and use its Lebesgue volume. A general normed space F need not come with a canonical `volume` instance.
+
+## Rank zero: two existing estimates and an equal-dimensional graph
+
+Write A₂ = {x ∈ U | Df(x) = 0 and D²f(x) = 0}. For p ≥ 1 the following chain suffices for this entire subset, including arbitrary subsets of it.
+
+1. `GlobalEmbedding.Offline.norm_sub_frechetTaylor_le_of_contDiffAt`, `Offline/TaylorAlongLine.lean:102`, has the following source contract in real normed additive groups, with `[CompleteSpace F]`. Finite dimension supplies that instance here. It only asks for data on the segment used.
+
+```lean
+{u : E → F} {n : ℕ} (x v : E) (B : ℝ)
+(hu : ∀ t ∈ Set.Icc (0 : ℝ) 1, ContDiffAt ℝ (n + 1) u (x + t • v))
+(hB : ∀ t ∈ Set.Icc (0 : ℝ) 1, ‖iteratedFDeriv ℝ (n + 1) u (x + t • v)‖ ≤ B) :
+‖u (x + v) - frechetTaylor u n x v‖ ≤ B * ‖v‖ ^ (n + 1) / (n.factorial : ℝ)
+```
+
+   Choose a closed ball contained in U with the base point in its interior. The third derivative is continuous on it and bounded there. At **every** x in its intersection with A₂, `frechetTaylor u 2 x v` reduces to u x. Segments between any two such points remain in the ball. This gives the common local bound ‖f(x′)−f(x)‖ ≤ (B/2)‖x′−x‖³. A one-point Taylor remainder with a coefficient varying at each endpoint would require an additional uniformity argument. The published estimate is already used for a different purpose in `CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean:215`.
+2. `dimH_image_le_of_locally_holder_on`, `Mathlib/Topology/MetricSpace/HausdorffDimension.lean:315`, takes `[SecondCountableTopology X]`, `{r : ℝ≥0} (hr : 0 < r) {s : Set X}` and `∀ x ∈ s, ∃ C : ℝ≥0, ∃ t ∈ 𝓝[s] x, HolderOnWith C r f t`, and gives `dimH (f '' s) ≤ dimH s / r`. Its exponent may exceed one; the inequalities only compare points of t. Apply it with r=3 to A₂, using `Real.dimH_univ_eq_finrank` (same file, line 493) and monotonicity. The image dimension is ≤ (p+1)/3 < p. `hausdorffMeasure_of_dimH_lt` (line 131) and `MeasureTheory.hausdorffMeasure_pi_real` (`Mathlib/MeasureTheory/Measure/Hausdorff.lean:889`, ordinary finite Cartesian functions with the sup norm) give Lebesgue-null image in target coordinates. Arbitrary CLM-equivalence coordinates preserve the null class of additive Haar measures, without a unit-Jacobian assumption. For example, `Module.Basis.map_addHaar` in `Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean:91` transports basis-normalized measures. For p ≥ 2 the simpler quadratic estimate already suffices on all of {Df=0} since (p+1)/2 < p; the cubic route handles p=1 as well.
+3. At a rank-zero point with D²f(x) ≠ 0, choose a vector v and a scalar target covector ℓ such that the scalar function h(y) = ℓ(Df(y)v) has Dh(x) ≠ 0. Existence follows by evaluating the nonzero bilinear map on two vectors and selecting a nonzero target component. At every rank-zero point, h vanishes. `GlobalEmbedding.Paper.regular_level_local_graph` (`Paper/RegularLevelLocalGraph.lean:27`) takes open U, `ContDiffOn ℝ ∞ h U`, x∈U, h(x)=0 and surjective Dh(x); it returns open V⊆U, W⊆ker Dh(x), x∈V, 0∈W, a smooth-on-W g with `g '' W = V ∩ h ⁻¹' {0}` and `finrank ℝ (ker Dh(x)) + 1 = finrank ℝ E`. Here the kernel dimension is p. On the preimage **in W of the rank-zero points** the actual derivative of f∘g is zero by the chain rule. Identify the source kernel with F, restrict this actual derivative to the subset, and apply `MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero` (`Mathlib/MeasureTheory/Function/Jacobian.lean:645`). For p>0 the zero endomorphism has zero determinant. The determinant premise is needed only on the subset used. Glue these local results via `GlobalEmbedding.Paper.avoidance_image_null_of_locally_null` (`Paper/AvoidanceCountableLocalNull.lean:21`). The p=0 critical set is empty since every linear map into the zero space is onto.
+
+## Positive rank: the smooth chart and the measurable target set
+
+`GlobalEmbedding.Paper.increments_exists_local_adapted_phase_coordinates`, `Paper/IncrementsLocalAdaptedPhaseCoordinates.lean:51`, is a proved theorem with this interface. Write `D = EuclideanSpace ℝ (Fin (m+1))`; `Ep` is any finite-dimensional real normed additive group, including a zero-dimensional one.
+
+```lean
+(ψ : Ep × D → ℝ) (W : Set (Ep × D)) (hW : IsOpen W)
+(z₀ : Ep × D) (hz₀ : z₀ ∈ W) (hψ : ContDiffOn ℝ ∞ ψ W)
+(hcritical : fderiv ℝ (fun x ↦ ψ (z₀.1, x)) z₀.2 ≠ 0) :
+∃ a : OpenPartialHomeomorph (Ep × D) (Ep × D),
+  z₀ ∈ a.source ∧ a.source ⊆ W ∧
+  ContDiffOn ℝ ∞ a a.source ∧ ContDiffOn ℝ ∞ a.symm a.target ∧
+  (∀ z ∈ a.source, (a z).1 = z.1 ∧ (a z).2 0 = ψ z) ∧
+  (∀ z ∈ a.target, (a.symm z).1 = z.1 ∧ ψ (a.symm z) = z.2 0)
+```
+
+Use a zero-dimensional dummy parameter and linear coordinates on E. At a point where Df ≠ 0, one output component ψ has nonzero differential. After permuting the target so ψ is first, the theorem literally writes the map on its open target as (t,z) ↦ (t,H(t,z)). This works without a constant-rank neighborhood. The graph of the differential has the elementary block form (s,v) ↦ (s,A s + B v); this map is onto exactly when B = D_zH(t,z) is onto. `GlobalEmbedding.Paper.incrementsJointSpatialJets_bridge` (`Paper/IncrementsJointSpatialJets.lean:31–44`) supplies `fderiv ℝ (fun x ↦ H (t,x)) z = (fderiv ℝ H (t,z)).comp (ContinuousLinearMap.inr ℝ _ _)` and joint smoothness of that partial derivative on the open chart. The sections at fixed t are smooth on their genuine open slices. Their dimensions are p → p−1, so induction on the target dimension preserves the one-dimensional excess. For p=1 every point with Df ≠ 0 is regular.
+
+Fubini requires a measurable **target set of values**. In each chart exhaust the open domain by countably many compact subsets. The critical set is relatively closed there: the full target-size minors of the continuous derivative matrix all vanish at a critical point, including every minor exactly when rank drops. Equivalently, surjectivity is open because an existing linear right inverse R makes Df(y)∘R invertible nearby. Intersect the critical set with each compact subset and take its continuous image to get a compact, hence Borel, set K of critical values. Every t-section of K is contained in the critical-value image of the corresponding smooth slice H(t,·). For Borel K, `MeasureTheory.Measure.measure_prod_null_of_ae_null` (`Mathlib/MeasureTheory/Measure/Prod.lean:388`) takes `MeasurableSet K` and `(fun t ↦ ν (Prod.mk t ⁻¹' K)) =ᵐ[μ] 0` and gives `μ.prod ν K = 0`. Here t is itself the **first target coordinate**; this argument proves nullity of the set of values. The local-to-global theorem above finishes glue on a second-countable source.
+
+The remaining work is the actual induction, scalar-coordinate selection, smooth change of variables and derivative comparison, compact image/slice inclusion, the two rank-zero subset reductions and their recombination into one theorem. I found no public declaration completing that assembly. `CriticalEmbedding.Phase1.exists_local_constantRank_kernel_chart` charts kernels assuming equal rank throughout an open set; it supplies neither the null image nor that rank hypothesis for an arbitrary critical locus. B01’s `exists_analytic_submersion_chart` explicitly assumes `AnalyticAt ℝ S 0`. These are different inputs. T25 requires parameter surjectivity onto the full material first jet at bad zeros; total submersion alone gives no such implication. No new theorem, ownership or native result is recorded here.

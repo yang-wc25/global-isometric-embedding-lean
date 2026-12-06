@@ -1,0 +1,8 @@
+import CriticalEmbedding.NewBatch10.FlatJetImage
+
+example (f : (Fin 3 → ℝ) → (Fin 2 → ℝ)) (hf : ContDiff ℝ 2 f) :
+    MeasureTheory.volume (f '' {x | fderiv ℝ f x = 0}) = 0
+
+example (f : (Fin 2 → ℝ) → (Fin 1 → ℝ)) (hf : ContDiff ℝ 3 f) :
+    MeasureTheory.volume
+      (f '' {x | fderiv ℝ f x = 0 ∧ iteratedFDeriv ℝ 2 f x = 0}) = 0

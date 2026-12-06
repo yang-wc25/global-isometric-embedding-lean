@@ -1,0 +1,14 @@
+import GlobalEmbedding.Offline.TaylorAlongLine
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+
+open scoped ContDiff
+
+namespace CriticalEmbedding.NewBatch10
+
+theorem volume_image_eq_zero_of_iteratedFDeriv_eq_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {m k : ℕ} {s : Set E} {f : E → (Fin m → ℝ)}
+    (hf : ∀ x ∈ s, ContDiffAt ℝ (k + 1) f x)
+    (hflat : ∀ x ∈ s, ∀ j : ℕ, 1 ≤ j → j ≤ k → iteratedFDeriv ℝ j f x = 0)
+    (hdim : Module.finrank ℝ E < (k + 1) * m) :
+    MeasureTheory.volume (f '' s) = 0
