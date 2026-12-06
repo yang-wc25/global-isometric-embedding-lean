@@ -51,3 +51,12 @@ AH41 has zero proof bodies or native results at this phase-one release. The exac
 ## AH41.CO additive reuse decision
 
 Claim [7464278347](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464278347) registers extraction of the existing AH41 compact-sequence proof into one indexed evaluator theorem, then its use on the original AH17 caller and the particular AH38 family. [Complete source/Mathlib review](CompactToOpenReuse.md) and [phase-one plan](CompactToOpenPlan.md) retain exact source identities. The general helper requires only a pseudometric material space; the separate native consumer retains AH38's original completeness hypothesis and original compact conclusions. No new dependency, Lake change, physical witness or probability law is supplied. Existing source versions and actual receipts retain their original scope. The old inventory and status paragraphs above are historical.
+
+
+## Registered direct ENNReal import and source inventory
+
+ThirdBatch08 comment 7464487754 identified the deprecated forwarding import in the new helper. The coordinator and original reviewers read the pinned 111-byte forwarding source, 15950-byte defining source and Lean import-warning logic. Registration 7464864291 adopts only Mathlib.Basic.ENNReal.Real, which already defines the used ENNReal.ofReal_le_ofReal. This is a static source finding; no compiler failure for this candidate is asserted.
+
+The separately regenerated v2 input inventory retains all seven project closures, 109 project modules, 107 direct external imports, 36 expanded GlobalEmbedding/Upgrade modules and 106 Mathlib boundary modules. Every root's external set replaces only Data.ENNReal.Real with Basic.ENNReal.Real. The other 108 project records and both public/private query pairs are unchanged. Counts are source dependencies, not compiled outputs.
+
+The latest source/claim check used main 1386d056809d1f390d24b2d00ac59dae75a11b69 and all 860 Issue bodies through 7464841391, then the coordinator's import-revision comment. Original owner trees and NewBatch01 were unchanged from the phase-one publication; no additional canonical Lean source had appeared. The same-host review preserves fixed material during the tested second-angle integration. A material chosen depending on that angle is not covered. Full evidence, historical failure archive, candidate versions and literal inverse checks are in Logs/ah41-compact-open-candidate-01/. No new node was claimed.

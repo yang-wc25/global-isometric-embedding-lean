@@ -1,0 +1,522 @@
+{
+  "status": "PREPARED_FOR_SCOPE_ONLY_PUBLICATION_NOT_POST_READBACK",
+  "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel",
+  "phase_one_commit": "af64a514008c3550ab6013c63aaee3fb0fe3e05b",
+  "intake_main": "1386d056809d1f390d24b2d00ac59dae75a11b69",
+  "actual_parent_must_be_freshly_rechecked_before_CAS": true,
+  "parent_document_identities": {
+    "BLUEPRINT.md": {
+      "bytes": 14715,
+      "git_blob": "8cc699c2af98db73ac678a4a5eb1703598722200",
+      "sha256": "82981fb5dd87f434c40ba601976af514124f97778037c78cd085c956377b55f5"
+    },
+    "REUSE.md": {
+      "bytes": 7578,
+      "git_blob": "b0dba3e42b43d5c5c8ac71c6df838eb2c59d7f79",
+      "sha256": "7a0c5a1bb7b87b1a2c3fa78835d473a779573bb84c3b47f6ecb562cf333aa58b"
+    },
+    "dag.json": {
+      "bytes": 21386,
+      "git_blob": "0e7533592aa9cf5b36372b9f30a10aa95670959b",
+      "sha256": "4e5be6ad31a4f291ccf2d498457103063179d111e93182f76a9b5b7b24d57952"
+    }
+  },
+  "preservation": {
+    "old_16_dag_nodes_literal_JSON_equal": true,
+    "all_26_node_ids_and_edges_unchanged": true,
+    "old_blueprint_prefix_bytes": 14715,
+    "old_reuse_prefix_bytes": 7578,
+    "original_eight_changed": 0,
+    "other_owner_paths_changed": 0,
+    "canonical_Lean_added": 0
+  },
+  "payload_excluding_this_manifest": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/implementation-sources.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/implementation-sources.json",
+      "bytes": 32575,
+      "git_blob": "6e5bb707673418e54f011b9972b99486b52dca40",
+      "sha256": "86153702bb5833e1e0b786e261e1b85882a3cdaa643a84edc1bf3fe5eb500858",
+      "origin": null,
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/implementation-reviews.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/implementation-reviews.json",
+      "bytes": 50003,
+      "git_blob": "69096bff66a997a9ab422860fac95f9e57f63ed0",
+      "sha256": "b27c27052c56593dd7f722c37c7c034212b5c077b9cfc1c7a7fec984d1041241",
+      "origin": null,
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/native-inputs-v1.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/native-inputs-v1.json",
+      "bytes": 244494,
+      "git_blob": "181128fc62ea7c3a867a2ca944002dab20de2a72",
+      "sha256": "66295845cd1ed538a174575659b4b1107ee383c6027a2aec78fe9ff2a36ed60a",
+      "origin": null,
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/native-inputs-v2.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/native-inputs-v2.json",
+      "bytes": 247216,
+      "git_blob": "57037404be6bf8b449f1ac91609153b586b923d9",
+      "sha256": "f43e6cb673d6270da79507135a903c79803242a81fc3680aefe8f93a47ffd856",
+      "origin": null,
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/prepared-native-validation.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/prepared-native-validation.json",
+      "bytes": 145716,
+      "git_blob": "bdc7ade15507e3d934463990f30d4cfbfb9cd9b2",
+      "sha256": "d54456341a9d18bd417c5f36103bde01f6b68b1a8369ce48428e7abe93117748",
+      "origin": null,
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/prior-phase1-publication.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/prior-phase1-publication.json",
+      "bytes": 37381,
+      "git_blob": "5c7e56cf2623eedda099554aa369b539dd9e6325",
+      "sha256": "c3ca31a6958d50de9c5f85d4365ba2f7b52c75b067c96ce0271f2a84f634e5c0",
+      "origin": null,
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/current-recovery-snapshot.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/current-recovery-snapshot.json",
+      "bytes": 57065,
+      "git_blob": "4d0e0c84af421f020eee88a3eb1598c7d0134091",
+      "sha256": "9fa09d386d212e2e31ecc6780f5ea41c767d1c46bc98cd7be96837e13e14370e",
+      "origin": null,
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/failure-analysis.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/failure-analysis.json",
+      "bytes": 35179,
+      "git_blob": "3f4168aef8ce99e7762322473615233414d439cf",
+      "sha256": "dc79e1c71d48f4388411f6fb71ec413d66477f1e0252ba1db1c2662536125df3",
+      "origin": null,
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/source-intake.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/source-intake.json",
+      "bytes": 235583,
+      "git_blob": "b79c58e41a4efa37cca87737236e2e1a49ee8cc4",
+      "sha256": "2c3e76aacca4e6880c969a9d28a82a10fbba3cba925b516db0e4b9b1051c8415",
+      "origin": null,
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/import-migration-notice.md",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/import-migration-notice.md",
+      "bytes": 2012,
+      "git_blob": "99d9a70c0b28cc757def8eeae283e28f92a3ca59",
+      "sha256": "48a557fd7109f20e3ae6d0105bd3dff68c1a68d9d1cd8c85e621fca71cd08abe",
+      "origin": null,
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/README.md",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/README.md",
+      "bytes": 1998,
+      "git_blob": "7891e03e5a8a50400058b560d643da34b2da3623",
+      "sha256": "668d1fcc33b4414f97fc464f88b2c9a33c98f5838f1d4cab45effa15b75d5540",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/README.md",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/archive-index.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/archive-index.json",
+      "bytes": 14583,
+      "git_blob": "7a73273c5d7a9ac19818b2bdbe569e1823b57021",
+      "sha256": "9e67050bcb942e98a7e52da012b2d0c328cd040e152d4302a4cf63bcd807ec55",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/archive-index.json",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/archive-members.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/archive-members.json",
+      "bytes": 2183,
+      "git_blob": "1c8bbb88bdd06e13039db20c2f06530d6d485ee1",
+      "sha256": "26a96468252528e023f005480eaeedc6316cd07981f22f9f30ddd4678bbb3d6a",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/archive-members.json",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/roundtrip.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/roundtrip.json",
+      "bytes": 1761,
+      "git_blob": "3b590fb05eb198faa12cb35cfb26cfd2b4d270d9",
+      "sha256": "944784130bd2f3174b19e1c1d9eb210c34497c0940731b7144f5dbd56f422b62",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/roundtrip.json",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part001.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part001.txt",
+      "bytes": 65533,
+      "git_blob": "336b6ac628f0f042818df4e261dc8e60565378b8",
+      "sha256": "9d066881f7915096615c41cf036c62ded8ce19629224d9984a7dc123fe60d168",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part001.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part002.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part002.txt",
+      "bytes": 65533,
+      "git_blob": "9c8ba93c41639c8d386d92b27adb4f1fca2547ef",
+      "sha256": "689ec237fa1ad2a90dac62fed7f73dc00ec32cb1e666d4b71f65b16dc9ff5487",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part002.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part003.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part003.txt",
+      "bytes": 65533,
+      "git_blob": "b4ce46fcb7e150bb4134f945789b8f8659fc5f05",
+      "sha256": "9d35384fbc1e38142044814550afef6f3ee2893f7eddaf769c659a554a04dd54",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part003.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part004.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part004.txt",
+      "bytes": 65533,
+      "git_blob": "9ea6286a3f778ea43f1ca986fcddd28d732e2df9",
+      "sha256": "a323a2bc2a236e1be8190c6bf3ba865792ef4e3a9be85b609014e49b34104da3",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part004.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part005.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part005.txt",
+      "bytes": 65533,
+      "git_blob": "dbd08896ff6b5194fa1281c3be2433de0f770ebc",
+      "sha256": "c53747a6cf88c4ab82214079603474e2988da70fe895cd338e8023817fd3e629",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part005.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part006.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part006.txt",
+      "bytes": 65533,
+      "git_blob": "8f929ea894e3531d73b0f9cf70bc2125d426fcf2",
+      "sha256": "3242c128692b8c41bbef497e86c395a8e18b3e09959fe44fa91865e99a26bc0c",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part006.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part007.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part007.txt",
+      "bytes": 65533,
+      "git_blob": "d2c0be1b11284ef3a383ceb49fe6d583d3fc7fa2",
+      "sha256": "a849da9c5dd5b2db2eeeb2cdd132e6821f14ca414bef9fd1c029b5680d4f8df2",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part007.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part008.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part008.txt",
+      "bytes": 65533,
+      "git_blob": "caeb0aa49e787da865ff06f72a134a13718f274a",
+      "sha256": "0ffb163ac6b214b597c32bc4ba05ab4d5cdc447b9890c0b79014475d8fcea013",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part008.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part009.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part009.txt",
+      "bytes": 65533,
+      "git_blob": "e0edf8ff560a850fd72c7bf421efb11036063bb6",
+      "sha256": "403d869ee56f3203f6ffcb5565adbf83abeef21bec92a070e6081e416a225f1d",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part009.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part010.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part010.txt",
+      "bytes": 65533,
+      "git_blob": "175b93da7b25dc1e1450f8908906af5fc327cf14",
+      "sha256": "7f0db297dde92a379c115d555d2f82ea161ef77be283c1de8be235f2248650e2",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part010.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part011.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part011.txt",
+      "bytes": 65533,
+      "git_blob": "071d02090d7741317f2c7adf7c1ab8003f60b983",
+      "sha256": "1e166cf455b59f03f574155d4c6e77ab9aebde73592b241389b1bc8aba17a3c4",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part011.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part012.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part012.txt",
+      "bytes": 65533,
+      "git_blob": "0e38c846b0c0ee0c7ca0c825e6b740d6e217db05",
+      "sha256": "7cb7357cfe542f45cc5857f2792c830115fb1a7ad47e4e8612a61f0a6cdd96d0",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part012.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part013.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part013.txt",
+      "bytes": 65533,
+      "git_blob": "08f020e0db04fd2ae85f28eb99e0a7d3cae96393",
+      "sha256": "2bce335aa11f8a3f66e01bea93558bc145ca1f4acf6d79e75535920746656cbb",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part013.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part014.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part014.txt",
+      "bytes": 65533,
+      "git_blob": "7513ed1d2b901cb79781449cea00a53607ce6c1a",
+      "sha256": "9c242e09978b0058206f4f51aa62af2013e0a2ddaa3411e16906a04e74a6b428",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part014.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part015.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part015.txt",
+      "bytes": 65533,
+      "git_blob": "585c47997289fe902a10dfadb33f42b8aaf294f2",
+      "sha256": "429bbece222e2399257d79ca8d89e0f0e4762bb3732a801c3a215a90d6f74546",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part015.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part016.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part016.txt",
+      "bytes": 65533,
+      "git_blob": "6dd16d6a6cdd8fefbe2c40f794649805761463fb",
+      "sha256": "9b03c976e65292ae1d5e90bbb277ee1f400ad38e643a5b3c4379a7fa3fea8211",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part016.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part017.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part017.txt",
+      "bytes": 65533,
+      "git_blob": "5a6b43cb373dea4d029f3375386dc34af92134f8",
+      "sha256": "ec3f27c4ca64c3b81327b85d02e2a7d4d570c80b31f16e34a7fc4dcb30728eec",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part017.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part018.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part018.txt",
+      "bytes": 65533,
+      "git_blob": "9ede40dad4cf631e550bb4adf0c96829e89758b4",
+      "sha256": "d152fdb92fdcce3944887de0c5778dbe53208b5b90aaf14609cf8fafebcdcad5",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part018.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part019.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part019.txt",
+      "bytes": 65533,
+      "git_blob": "29be712a4403c59c10b781ca610a13196477bd6b",
+      "sha256": "121da1c3d47ee64c708ebae18f0ae07402177a3dc5163b8a82db4050c7118c23",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part019.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part020.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part020.txt",
+      "bytes": 65533,
+      "git_blob": "6296bad3dffff56910b98324e503fc2007165eb3",
+      "sha256": "12983a3600caf0ceae12c6d244c0fdbd8e00b986f064b570787b3d359419e194",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part020.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part021.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part021.txt",
+      "bytes": 65533,
+      "git_blob": "35c17688fa7fcd74472da3fe061c2878f9092712",
+      "sha256": "ce06e02ce21962f54c7eae24b7d08a82a03df4b86666f5d9e40bf8fb1d26bfcf",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part021.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part022.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part022.txt",
+      "bytes": 65533,
+      "git_blob": "41db8265d022157a7b1b93aa00f2619151a34f67",
+      "sha256": "3c10e1d9bc08e3823e3c44ec86d058809ad8d8075cb3b39afba2da9a07dd5d6e",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part022.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part023.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part023.txt",
+      "bytes": 65533,
+      "git_blob": "a2419f59d386ca85750935be14066718f0c953e1",
+      "sha256": "4b6d2ea404a2f8b591f46052a7a01febad0183580b917e023857e02c46d6a4dc",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part023.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part024.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part024.txt",
+      "bytes": 65533,
+      "git_blob": "d5125afce51cec04caadfd3537463054ef1bf70a",
+      "sha256": "3e89d569b8a26ccfe4fcb332602d1be214981b8d6fbe9e2e9b1b2bf594e9a55a",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part024.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part025.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part025.txt",
+      "bytes": 65533,
+      "git_blob": "ce44826f8e55b251ac3a56b7b0273645de5a2f46",
+      "sha256": "cb10a3068aec0b068ab2f6127ec0480045e66663abb4a391fd54e6e93913a3d6",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part025.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part026.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part026.txt",
+      "bytes": 65533,
+      "git_blob": "735d50d116c7a9243e3be639525389bca81cbe3e",
+      "sha256": "2670c30eec2a98fe876a8cff26ef85dbb604ca888cebf7b70520cf96a6391361",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part026.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part027.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part027.txt",
+      "bytes": 65533,
+      "git_blob": "50ab5d3848fefe045d9d81df0ed47b26fb36d48a",
+      "sha256": "a6610263eb692b51c6d36b81609bfad880600fdbd37a002b041af79f03282445",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part027.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part028.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part028.txt",
+      "bytes": 65533,
+      "git_blob": "9c55ecc8e0358f7e895a004abc476e217d79e125",
+      "sha256": "0cec6c930cc68b78c8c92c3e0f6167c789d50aa2476c6e69ccb6e64224b3e464",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part028.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part029.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part029.txt",
+      "bytes": 65533,
+      "git_blob": "8edbfa0dd3f12e22e70692ebab87160d66b5b2e7",
+      "sha256": "31097b2189eecd95ebf640adfa89e99da5bf29487210a161355ac8919f82f18b",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part029.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part030.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part030.txt",
+      "bytes": 65533,
+      "git_blob": "97e8b7491cf3822814e3f8666119b628f2dbbc5c",
+      "sha256": "1414648766d2b5b5115a7a9e2ac5a08e39ece6ff379a25b73d69cc69fe5cc105",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part030.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part031.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part031.txt",
+      "bytes": 65533,
+      "git_blob": "c4f2003564c0a1fefec1139cb4dd24e5c9e42204",
+      "sha256": "d18baac99a9150bd2fa045154eaa545a93f9163ced2ae4618c86f8ab671fcfbf",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part031.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part032.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part032.txt",
+      "bytes": 65533,
+      "git_blob": "cb4f83da188411208604f6be858a5400dbab03f4",
+      "sha256": "7b7a2c2e9a09f8f14c846ffdbda4a7850ce88d97fb79edf47c728883634ba26f",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part032.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part033.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part033.txt",
+      "bytes": 65533,
+      "git_blob": "99c9909580ccf5cf0b4908f73bf4369f46cc8837",
+      "sha256": "c7606e4cc785cb7daec8f713ce8281d16aa970b4f756a7671eddb18a66be2969",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part033.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part034.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part034.txt",
+      "bytes": 65533,
+      "git_blob": "276759a96e5c69f3f061536a2e24d92269567eaf",
+      "sha256": "405205840e9c65844377596596d65966be369571e03594772b3ee8a9efa00e98",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part034.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part035.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part035.txt",
+      "bytes": 65533,
+      "git_blob": "be79c38274cb79fff02b64cba5e023ac75dd3043",
+      "sha256": "1b1ea1b5a4ea5115da35f513f99898aabb0a1c2a337c088b681eea56f4a46610",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part035.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part036.txt",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/attempt05-resume01/evidence.tar.xz.b64.part036.txt",
+      "bytes": 33453,
+      "git_blob": "bd1a2e585e44526d8b83eecb69219670254fdc6d",
+      "sha256": "c31f32989401c44d1eb3622b429c5109be86c7a37a88e4f1e53383b68ea51d4d",
+      "origin": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/attempt05-resume01-lossless-archive-01/evidence.tar.xz.b64.part036.txt",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/BLUEPRINT.md",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/BLUEPRINT.md",
+      "bytes": 17181,
+      "git_blob": "fe15890dfa0cc05a249fc8b3f07fc8100d694add",
+      "sha256": "edae1384cb695b223e36559f696d563fb8c96673bf5b3ee26604b77b8ef3a3d9",
+      "origin": null,
+      "change": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/REUSE.md",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/REUSE.md",
+      "bytes": 9124,
+      "git_blob": "7360b65839c1c6684df03c2be9b38a97bfd9ca21",
+      "sha256": "2ce1a1d299c80b7baa57471adb494e743fb772c36348adba58a6d6d620829b45",
+      "origin": null,
+      "change": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/dag.json",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/dag.json",
+      "bytes": 26757,
+      "git_blob": "acf4e448be6943898802e7ee0ab78c1cbe08b7fc",
+      "sha256": "89760c2e46a007be4a5cf93d8121337181fc1f4dd4086d72651ac15a05dfb6b0",
+      "origin": null,
+      "change": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-candidate-01/README.md",
+      "local_source": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/candidate-release-01/packet/Logs/ah41-compact-open-candidate-01/README.md",
+      "bytes": 3332,
+      "git_blob": "064c5138b861153d0a53810257d65608bdde24e1",
+      "sha256": "9f1b363c48c3e382e28376adcf87cd3d78127a7691efa865fc2436184e0920ac",
+      "origin": null,
+      "change": "added"
+    }
+  ],
+  "Theorem1": "OPEN"
+}

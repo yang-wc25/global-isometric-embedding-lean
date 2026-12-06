@@ -1,0 +1,55 @@
+{
+  "format": "AH40_AH41_ATTEMPT05_RESUME01_ORIGINAL_UTF8_MEMBERS_V1",
+  "member_count": 8,
+  "member_bytes": 13777582,
+  "members": [
+    {
+      "path": "attempt05-resume01/001-CriticalEmbedding_NewBatch01_BroadQuadratic_All.json",
+      "bytes": 1811,
+      "git_blob": "76995af17d6d9352ad88a3e301b6b0bb16f4e4ea",
+      "sha256": "353a53101878c881d98250fdeb63e0ded59805a40ac7dcb9f1e0ce3bf19607c0"
+    },
+    {
+      "path": "attempt05-resume01/001-CriticalEmbedding_NewBatch01_BroadQuadratic_All.stderr",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt05-resume01/001-CriticalEmbedding_NewBatch01_BroadQuadratic_All.stdout",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt05-resume01/input-view.json",
+      "bytes": 13665215,
+      "git_blob": "e52f309ac0e63fb5104f959cf4b49bd6e346ce76",
+      "sha256": "197c14ec3ac540ad92d5e35dcc9bb0594010c024c0257835fab1a1524eced7dd"
+    },
+    {
+      "path": "attempt05-resume01/summary.json",
+      "bytes": 68871,
+      "git_blob": "79ef136eb63e7ff3dc126484ff7165f175a7baf1",
+      "sha256": "357f2de7375d247606d89f08ddbec442b99f000a7aa6a4a724af2d6a5d307f53"
+    },
+    {
+      "path": "attempt05-resume01/verified-source-supplement.json",
+      "bytes": 2073,
+      "git_blob": "351665258f368171a223d824bd67852ae37b22d4",
+      "sha256": "f043e5df7bf8a701dcf9f36e13e7e25df0c189b39bedb8a2dd67b3c65db45d5c"
+    },
+    {
+      "path": "supporting-evidence/attempt05-resume01-independent-audit.json",
+      "bytes": 5286,
+      "git_blob": "9ad4dfea048fa1646a9e23aaf902798c87f114d6",
+      "sha256": "30cd1b71ea92df0b83630bd82b3498d536cc6981a211ab9d673c83396d1e0910"
+    },
+    {
+      "path": "supporting-evidence/native-resume-combined-v1-actual-runner.py",
+      "bytes": 34326,
+      "git_blob": "1feeeed02fd30baa44f3e1bd5b8b2aa9676fd94f",
+      "sha256": "b9e43b9acf76d516acfe5f4573cc4a17801833966e555ed0224fd31ecb95dc9d"
+    }
+  ]
+}

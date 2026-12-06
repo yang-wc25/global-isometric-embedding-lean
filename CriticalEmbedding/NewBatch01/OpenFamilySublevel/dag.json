@@ -1,7 +1,7 @@
 {
   "schema": "AH41_REGISTERED_DAG_COMPACT_OPEN_EXTRACTION_PHASE1_V4",
   "claim": 7460368786,
-  "status": "CORE_AUTHOR_GATES_OBSERVED; CORE_INDEPENDENT_LAKE_CANONICAL_PENDING; REFERENCE_CONSUMER_STATIC_CANDIDATE; AH41.CO_REGISTERED_BODY_FREE_PHASE1",
+  "status": "CORE_AUTHOR_GATES_OBSERVED; ORIGINAL_INDEPENDENT_LAKE_CANONICAL_PENDING; RC_AND_CO_STATIC_CANDIDATES",
   "source_snapshot": "22fcd03a065211a384c9747eb23875d787b5e384",
   "source_tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
   "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
@@ -231,7 +231,8 @@
       "goal": "Isolate the existing AH41 compact-sequence argument after full reuse and claim checks, with arbitrary evaluator f and index I; only PseudoMetricSpace D.",
       "role": "proof",
       "claim": 7464278347,
-      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+      "status": "COVERED_BY_ARCHIVAL_CANDIDATE_TEXT_ONLY; NOT_NATIVE_VERIFIED",
+      "prior_phase1_status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     },
     {
       "id": "AH41.CO.C1",
@@ -241,7 +242,8 @@
       "goal": "Use U∩ball(p₀,1/(k+1)) and test triple (k+1,1/(k+1),k+1). Failure at every k supplies one bad material point, without choosing indices or thresholds.",
       "role": "proof",
       "claim": 7464278347,
-      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+      "status": "COVERED_BY_ARCHIVAL_CANDIDATE_TEXT_ONLY; NOT_NATIVE_VERIFIED",
+      "prior_phase1_status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     },
     {
       "id": "AH41.CO.C2",
@@ -251,7 +253,8 @@
       "goal": "The bad points tend to p₀. Apply the input once to insert p₀ (range p), a compact subset of U, obtaining one positive triple B,ε,A.",
       "role": "proof",
       "claim": 7464278347,
-      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+      "status": "COVERED_BY_ARCHIVAL_CANDIDATE_TEXT_ONLY; NOT_NATIVE_VERIFIED",
+      "prior_phase1_status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     },
     {
       "id": "AH41.CO.C3",
@@ -261,7 +264,8 @@
       "goal": "Choose a single k dominating B and A and with 1/(k+1)<min ε 1. Compare powers for 0<t<1 and contradict the failed universal test.",
       "role": "proof",
       "claim": 7464278347,
-      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+      "status": "COVERED_BY_ARCHIVAL_CANDIDATE_TEXT_ONLY; NOT_NATIVE_VERIFIED",
+      "prior_phase1_status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     },
     {
       "id": "AH41.CO.C4",
@@ -272,7 +276,8 @@
       "goal": "Return a successful open neighborhood inside U with one common positive triple; no regularity or nonempty index assumption.",
       "role": "proof",
       "claim": 7464278347,
-      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+      "status": "COVERED_BY_ARCHIVAL_CANDIDATE_TEXT_ONLY; NOT_NATIVE_VERIFIED",
+      "prior_phase1_status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     },
     {
       "id": "AH41.CO.G1",
@@ -283,7 +288,8 @@
       "goal": "Future separately versioned Gram body: preserve the 1397-byte public statement, use the same AH17 selection and fixed μ with the unit-Q subtype, and transport its original product guard by inclusion.",
       "role": "proof",
       "claim": 7464278347,
-      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+      "status": "COVERED_BY_ARCHIVAL_CANDIDATE_TEXT_ONLY; NOT_NATIVE_VERIFIED",
+      "prior_phase1_status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     },
     {
       "id": "AH41.CO.N0",
@@ -293,7 +299,8 @@
       "goal": "Call AH38 once. Retain every original binder and witness, accumulation/dimension, actual metric/material chart, unit-covector/kernel facts and complete compact-T branch on original U.",
       "role": "reuse_bridge",
       "claim": 7464278347,
-      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+      "status": "COVERED_BY_ARCHIVAL_CANDIDATE_TEXT_ONLY; NOT_NATIVE_VERIFIED",
+      "prior_phase1_status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     },
     {
       "id": "AH41.CO.N1",
@@ -304,7 +311,8 @@
       "goal": "For each fixed μ, use that same compact branch through the unit-Q subtype to obtain Uμ⊆U and C,ε,N on the same ν,K,μ; retain the entire old branch.",
       "role": "reuse_bridge",
       "claim": 7464278347,
-      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+      "status": "COVERED_BY_ARCHIVAL_CANDIDATE_TEXT_ONLY; NOT_NATIVE_VERIFIED",
+      "prior_phase1_status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     },
     {
       "id": "AH41.CO.N2",
@@ -315,7 +323,8 @@
       "goal": "For arbitrary positive b,M, use AH40 on that same open set and fixed numerical triple; preserve both unit-form and physical-direction conclusions.",
       "role": "reuse_bridge",
       "claim": 7464278347,
-      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+      "status": "COVERED_BY_ARCHIVAL_CANDIDATE_TEXT_ONLY; NOT_NATIVE_VERIFIED",
+      "prior_phase1_status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     },
     {
       "id": "AH41.CO.V",
@@ -327,7 +336,8 @@
       "goal": "Execute V1–V5 in VerificationPlan.md: separate source/output lanes, full public types/axioms, actual anonymous and reversible private audits, affected Gram import closure, explicit package targets and default Lake. Record pending/failing gates exactly; publication requires root and independent full reads.",
       "role": "audit",
       "claim": 7464278347,
-      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+      "status": "PENDING_ACTUAL_CO_NATIVE_PRIVATE_AXIOM_AND_LAKE_GATES",
+      "prior_phase1_status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     }
   ],
   "quantifier_contract": {
@@ -465,5 +475,82 @@
     "plan": "CompactToOpenPlan.md",
     "verification": "Logs/ah41-compact-open-phase1-01/VerificationPlan.md",
     "checkpoint_utc": "2026-12-06 20:25:56 UTC"
+  },
+  "historical_counter_scope": "Existing native_runs/proof_implementations/current_evidence and phase-one body counters retain their prior checkpoint meaning. See compact_open_candidate_checkpoint for the later completed timeout and new candidate-only bodies; these counters do not certify acceptance.",
+  "compact_open_candidate_checkpoint": {
+    "status": "IMPLEMENTED_UNCOMPILED_ORIGINAL_NATIVE_RECOVERY_PENDING",
+    "phase_one_commit": "af64a514008c3550ab6013c63aaee3fb0fe3e05b",
+    "phase_one_dual_full_readbacks": {
+      "files_each": 21,
+      "bytes_each": 348403,
+      "root_receipt_sha256": "23c1f2d8602deda2ac1eaeed1531841913dffbf122b776ffc35902d69cc8a075",
+      "independent_receipt_sha256": "8eb510599c51d1b01bbd7c82cec703845391601a5029886467e203ca8c798255"
+    },
+    "registered_import_revision": 7464864291,
+    "proof_source_versions": [
+      {
+        "source": "recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/implementation-v1/CompactToOpen.lean",
+        "bytes": 3905,
+        "git_blob": "7ed40d730762be7848ea618e75d47feb546c5f9f",
+        "sha256": "de1d3ac7fd2ec819fd15318af672d355ce2ad6e8f1e0b2cafe4c1b48ec3cdaf2"
+      },
+      {
+        "source": "recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/implementation-v1/Gram.lean",
+        "bytes": 3315,
+        "git_blob": "cd9b233f4565c990f652fee0e3d3df7178e368d6",
+        "sha256": "fb817ecb17ece0d1eb98b278e4ebb7804600e14a45d3a3ff31013c94313ebd16"
+      },
+      {
+        "source": "recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/implementation-v1/NativeReferenceConsumer.lean",
+        "bytes": 8130,
+        "git_blob": "e9666180b088ed5da586c9fa3d5e887ffd9c1015",
+        "sha256": "ebb3319b6e2ea9c956a7e8c058cf77b50422dd9a8b52b4929b7e1159a8bc6af0"
+      },
+      {
+        "source": "recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/implementation-v1/AH41COPublicQuery.lean",
+        "bytes": 649,
+        "git_blob": "e8ca5b7e7fe3bccb3e78bbd5505e2b11f40a29f5",
+        "sha256": "dec5f7141e671d4cffe017a84c3825c205635a73ba4509b23ee81bc084647b55"
+      },
+      {
+        "source": "recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/implementation-v1/AH41CONativeReferenceConsumerPrivateAudit.lean",
+        "bytes": 8466,
+        "git_blob": "376d89b8b8fe61abba618e0a80da3e09125434f2",
+        "sha256": "f7bae351578be9f03d2609a3b1e4579536c270a2ac35e978af0cd7e23ee7d2bf"
+      },
+      {
+        "source": "recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/implementation-v2/CompactToOpen.lean",
+        "bytes": 3906,
+        "git_blob": "0a52b7126a69c8379656eba3ade690048cf1fdbf",
+        "sha256": "2a0bb47121efb2150a0b3e69c183b16370406295e64336b9d0642cff8f8efe1d"
+      },
+      {
+        "source": "recovery/ah40-ah41-native/supporting-evidence/compact-open-extraction-proposal/implementation-v2/CompactToOpen.lean.header.txt",
+        "bytes": 1016,
+        "git_blob": "badb126d0ce44b86ba6c3ab0449e267ab2657d11",
+        "sha256": "690682a967022cb3a4b0c43c37922ae7ab4fe791fbfb61c895ce7881a946f2c3"
+      }
+    ],
+    "new_distinct_proof_bodies": 3,
+    "new_native_results": 0,
+    "new_Lake_results": 0,
+    "new_axiom_reports": 0,
+    "new_canonical_Lean_files": 0,
+    "native_inputs_v2": {
+      "bytes": 247216,
+      "git_blob": "57037404be6bf8b449f1ac91609153b586b923d9",
+      "sha256": "f43e6cb673d6270da79507135a903c79803242a81fc3680aefe8f93a47ffd856"
+    },
+    "original_eight": {
+      "sources_unchanged": true,
+      "latest_observed_session": 43228,
+      "latest_poll_snapshot": "Logs/ah41-compact-open-candidate-01/current-recovery-snapshot.json",
+      "completed_91843_failure_archive": "Logs/ah41-compact-open-candidate-01/attempt05-resume01/README.md",
+      "original_core_native_and_Lake_gate_obligations": "OPEN"
+    },
+    "successor_validation_order": "Review original eight native outcomes, v6b explicit/default Lake and public queries, separate original RC outcomes; then separately schedule this CO version with actual AH38 and dependency success receipts.",
+    "limits": "Static candidates and parser fixtures are not elaboration or kernel results. Full physical Hessian, common bounded direction witness, material admissibility and actual joint sampling law remain application work.",
+    "evidence_directory": "Logs/ah41-compact-open-candidate-01",
+    "Theorem1": "OPEN"
   }
 }
