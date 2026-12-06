@@ -433,6 +433,92 @@
       ],
       "consumer": "One full sole-import anonymous contract and actual public type/axiom audit",
       "status": "planned-not-run"
+    },
+    {
+      "id": "T306.R1-DERIV",
+      "file": "RegularContainingGraph.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "Mathlib.Analysis.Calculus.ContDiff.Defs",
+        "Mathlib.Analysis.Calculus.FDeriv.Prod",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Defs"
+      ],
+      "target": "The actual derivative of the original pair on U is P.prod Q; surjectivity of P supplies finite-dimensional F without a new premise",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1-REDUCE",
+      "file": "RegularContainingGraph.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.R1-DERIV",
+        "CriticalEmbedding.Stress.surjective_prod_iff_held_kernel",
+        "Mathlib.Analysis.LocallyConvex.HahnBanach"
+      ],
+      "target": "Project the actual range Q(ker P) continuously; retain f1 as the entire first component and prove the reduced derivative onto",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1-KERNEL",
+      "file": "RegularContainingGraph.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.R1-DERIV",
+        "T306.R1-REDUCE",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ],
+      "target": "The reduced and original derivative kernels are equal as submodules of E; rank-nullity is for the original pair",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1-GRAPH",
+      "file": "RegularContainingGraph.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.R1-REDUCE",
+        "T306.R1-KERNEL",
+        "GlobalEmbedding.Paper.regular_level_local_graph"
+      ],
+      "target": "Use the existing Yang local graph and transport the entire existential graph datum to the literal original kernel before choosing W and g",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1-INCLUSIONS",
+      "file": "RegularContainingGraph.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.R1-GRAPH"
+      ],
+      "target": "The same image contains the original joint zero locally and every point of that image satisfies the unmodified first equation",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1",
+      "file": "RegularContainingGraph.lean",
+      "names": [
+        "exists_regular_containing_graph_preserving_first_zero"
+      ],
+      "dependencies": [
+        "T306.R1-KERNEL",
+        "T306.R1-INCLUSIONS"
+      ],
+      "interfaceAlignment": "ThirdBatch05 unclaimed R1 handoff e8f83e3956d7709bea0cfee3e867b6fe4d941f94, original 948-byte theorem head unchanged",
+      "consumer": "Stress:S02 generic local containing graph only; actual marked blocks, ranks, incidence projections, countable extraction and codimension estimates retain original owners",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.R1-AUDIT",
+      "file": "RegularContainingGraphChecks.lean",
+      "dependencies": [
+        "T306.R1"
+      ],
+      "consumer": "Two full sole-import anonymous contracts: projection smooth only on the first zero set, and arbitrary normed second target; public and identical private type/axiom checks",
+      "status": "planned-not-run"
     }
   ]
 }

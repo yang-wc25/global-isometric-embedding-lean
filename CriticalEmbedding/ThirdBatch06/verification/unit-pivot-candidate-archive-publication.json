@@ -1,0 +1,195 @@
+{
+  "kind": "coordinator-full-candidate-archive-readback",
+  "verified_utc": "2026-12-06T21:52:32.057094+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "d7e43854f46adb41acd43ab09fa7796da2901e01",
+  "sole_parent_expected_sha": "ad925355140465b3f258efca84231fbf17e86b27",
+  "force": false,
+  "update_success": true,
+  "observed_immediate_head": "d7e43854f46adb41acd43ab09fa7796da2901e01",
+  "root_tree": "0ee7c5e5ea444468077d966422bd6a4486b8867f",
+  "critical_embedding_tree": "58970f87aea9396d761e4af98aba3ac66e7a0553",
+  "owned_tree": "143a41e864c9f0e4cf80f7d6b5e4e44bf2f584eb",
+  "tree_reconstruction": {
+    "parent_root": [
+      {
+        "path": "",
+        "sha": "19dd3429e6cd801017be0b61e2e7c94490f00665"
+      }
+    ],
+    "parent_ce": [
+      {
+        "path": "",
+        "sha": "e11bcd87714fbada0a4e0842f22eb834fd572c25"
+      }
+    ],
+    "parent_own": [
+      {
+        "path": "",
+        "sha": "c1a1000d21d81b2fa8211e612537e27dbe3d59d4"
+      },
+      {
+        "path": "verification",
+        "sha": "609e76047fffb79c394828f8344f2210fc4d9e0f"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      }
+    ],
+    "root": [
+      {
+        "path": "",
+        "sha": "0ee7c5e5ea444468077d966422bd6a4486b8867f"
+      }
+    ],
+    "ce": [
+      {
+        "path": "",
+        "sha": "58970f87aea9396d761e4af98aba3ac66e7a0553"
+      }
+    ],
+    "own": [
+      {
+        "path": "",
+        "sha": "143a41e864c9f0e4cf80f7d6b5e4e44bf2f584eb"
+      },
+      {
+        "path": "verification",
+        "sha": "f45a258ca603e037d237cf941fa08510110588db"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      },
+      {
+        "path": "verification/unit-pivot-candidate-snapshot-01",
+        "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+      }
+    ]
+  },
+  "tree_positions_verified": 19,
+  "foreign_siblings_unchanged": {
+    "root": 12,
+    "CriticalEmbedding": 29
+  },
+  "foreign_changed_paths": [],
+  "owned_leaf_count_before": 144,
+  "owned_leaf_count_after": 148,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-candidate-snapshot-01/manifest.json",
+      "bytes": 4371,
+      "sha256": "32d86488fee62ad14771af7e67e04e3de839fe2cda24d4c4056f8e11aa003980",
+      "git_blob": "8cb7da0063341fcfc5e0cb33a13c952ed676c63b",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-candidate-snapshot-01/snapshot.json",
+      "bytes": 28072,
+      "sha256": "866f044c671faf04bcc4861b61911f6551f42c00109f1aec9d9e0d2b35a5a174",
+      "git_blob": "48d5274bb125e6a4bc21ed4be23a30be2836c5b0",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-phase1-independent-readback.json",
+      "bytes": 16454,
+      "sha256": "3c9f004402ee07b9f0951d8edb8dcce2397585c4dbd7b1caef17d9eeccabc21f",
+      "git_blob": "093ffbccf8b3e84876bee3022b4a9a1f77ce57af",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-phase1-publication.json",
+      "bytes": 11758,
+      "sha256": "7fe944416f5d720616ac0ae6a19dcb52dcf7422b5528a3a4bc0f313b9582cd94",
+      "git_blob": "d5f9c65b9dea95b7b16eb21fd96803044a2ef90d",
+      "full_remote_content_equals_local": true
+    }
+  ],
+  "changed_file_count": 4,
+  "changed_utf8_bytes": 60655,
+  "added": 4,
+  "modified": 0,
+  "deleted": 0,
+  "lean_source_changes": 0,
+  "dag_changes": 0,
+  "nested_snapshot": {
+    "captured_utc": "2026-12-06T21:44:20.268880+00:00",
+    "contents": [
+      {
+        "category": "files",
+        "count": 2,
+        "raw_utf8_bytes": 11013,
+        "all_full_contents_and_metadata_verified": true
+      },
+      {
+        "category": "evidence",
+        "count": 4,
+        "raw_utf8_bytes": 13325,
+        "all_full_contents_and_metadata_verified": true
+      }
+    ],
+    "native_acceptances_added": 0
+  },
+  "snapshot_native_status_is_historical": true,
+  "actual_native_status_at_readback": {
+    "session": 74499,
+    "status": "waiting-for-existing-lock",
+    "exit_code": null,
+    "completed_stage_records": 0
+  },
+  "public_declarations_accepted": 11,
+  "anonymous_examples_accepted": 6,
+  "preflight": {
+    "parent": "ad925355140465b3f258efca84231fbf17e86b27",
+    "root": "19dd3429e6cd801017be0b61e2e7c94490f00665",
+    "ce": "e11bcd87714fbada0a4e0842f22eb834fd572c25",
+    "own": "c1a1000d21d81b2fa8211e612537e27dbe3d59d4",
+    "old_leaves": 144,
+    "new_leaves": 148,
+    "changed_files": 4,
+    "changed_bytes": 60655,
+    "claims_read_count": 888,
+    "claims_read_through": 7465563191,
+    "control_files_unchanged": true
+  },
+  "verification_input": {
+    "bytes": 785123,
+    "sha256": "235187aced6c0469d1c8b5233fdd6fd93212f066496089a649a6edbc289571ab"
+  },
+  "native_invocations_for_this_publication_readback": 0,
+  "global_theorem_status": "OPEN"
+}

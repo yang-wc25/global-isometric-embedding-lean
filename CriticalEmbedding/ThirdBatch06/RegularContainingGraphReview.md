@@ -1,0 +1,19 @@
+# Independent review of the R1 producer and its two consumers
+
+The three complete headers are suitable for phase-one registration. I read the fixed ThirdBatch05 handoff at e8f83e3956d7709bea0cfee3e867b6fe4d941f94, the Stress held-kernel theorem at ad925355140465b3f258efca84231fbf17e86b27, and the Yang regular-level graph at 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b. Their independently recomputed Git blobs are 9b135507db806d99a5330d380f7e79fb88b25037, c3722abbfa214e303b9342bad9dbd2b2f817078b and 47549bd8825463e0667aebfefadf76709de97932. This is a proof-free source review, with zero Lean or Lake invocations.
+
+The producer proposal is 6887 UTF-8 bytes, SHA-256 7e08c472a50ef9ceca687b41076111ed06e03088a1fa7b00df92f8492a01080e. The consumer proposal is 4731 bytes, SHA-256 06e448c8d737f1af49d05018a05fb409c7965acc4bc7f8d21df2bd466053ede7. I extracted all three complete Lean fences including their final line feeds and located each declaration verbatim exactly once in the original handoff.
+
+| Role | Full fence bytes | SHA-256 of full fence | Original declaration bytes |
+| --- | ---: | --- | ---: |
+| Public producer | 1193 | f34cbee64ae9475d8206149c1a63d33a4d79aa4d8325090f106a7a6df7cb3314 | 948 |
+| Generic projection example | 1297 | f4889a626be28bcb2749ca5b8f2537a57db8d36045ad9e887b5872534acc08cb | 1140 |
+| Arbitrary second target example | 423 | 6e220c827f935394cb77aa81d19924bf712040bac0b2647e707e03612bf1fc46 | 423 |
+
+For the derivatives P and Q of the original functions, D is exactly Q(ker P). Both D and the image of P are finite dimensional because their sources are. Surjectivity of P supplies the required finite-dimensional instance on F. At pinned mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Analysis/LocallyConvex/HahnBanach.lean line 122 and Topology/Algebra/Module/Complement.lean line 87 provide a continuous real-linear projection onto D restricting to the identity there. The real normed G in the header meets their hypotheses even if incomplete. On ker P the reduced second block is surjective onto D. The reverse implication of Stress.surjective_prod_iff_held_kernel at line 27 therefore supplies the required joint surjectivity for the reduced equation.
+
+If Pz vanishes, Qz belongs to D. The projection then kills Qz exactly when Qz vanishes, giving equality of the reduced and original kernel submodules of E. Transporting the entire existential datum returned by Yang's regular_level_local_graph at line 27 puts W and g on the literal original kernel. The original rank-nullity formula supplies the dimension identity. Every original common zero lies on the reduced graph locally. Every point in that same graph satisfies the unmodified first equation. This argument works when a rank or parameter dimension is zero. The statement gives a containing image and does not assert a graph parametrization of the joint zero set, a value for g at zero, or a constant-rank neighborhood for the full derivative.
+
+For the first consumer, the rank lower bound and the dimension identity imply the natural-number subtraction bound. The second inclusion and V ⊆ U give MapsTo g W (U ∩ f₁ ⁻¹' {0}); ContDiffOn.comp at Analysis/Calculus/ContDiff/Comp.lean line 125 uses precisely this domain. Each point of R ∩ V lies in the local common zero set, so its projected image has a parameter in the same W. In the second consumer the first coordinate derivative is onto at zero, and multiplication of the scalar polynomial by one fixed v is smooth for every v in the stated normed G, including v = 0. The independent type universes remain present.
+
+The original Stress group retains its marked equations, case-specific rank bounds, smooth projections in the actual incidence manifolds, countable extraction and codimension conclusions. ThirdBatch05's regular-zero subtype atlas remains separate. This review covers the local vector-space statement and the two displayed applications.
