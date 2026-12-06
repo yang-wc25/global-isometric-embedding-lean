@@ -201,6 +201,27 @@
       "consumer_declaration": "NormalFrame/MatrixChecksDeclaration.txt",
       "consumer_file": "NormalFrame/MatrixChecks.lean",
       "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465285345"
+    },
+    {
+      "id": "C02-UM",
+      "parent": "Reference L47 / TeX257-275, compact families of one actual material H1 correction",
+      "status": "phase1_frozen_no_proof_body",
+      "file": "NormalFrame/UniformMaterial.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.exists_common_material_primitive_frequency",
+      "depends": [
+        "Reference.primitiveCorrection and its actual derivative/Gram identities",
+        "Coefficients.Continuation.existsCoveringCompactChartBuffers",
+        "Coefficients.Continuation.compactManifoldParameterFiniteOrders at material order 1",
+        "Reference.exists_bound_mvfderiv_on_compact for fixed forward charts in the supplied g",
+        "joint support zero germs and actual slice chain rules",
+        "compact uniform bounds for G, phi, a • e0 and a • e1",
+        "one common real frequency threshold before all parameters"
+      ],
+      "plan": "NormalFrame/UniformMaterialPlan.md",
+      "declaration": "NormalFrame/UniformMaterialDeclaration.txt",
+      "consumer_declaration": "NormalFrame/UniformMaterialChecksDeclaration.txt",
+      "consumer_file": "NormalFrame/UniformMaterialChecks.lean",
+      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7466176961"
     }
   ],
   "native_status": {
