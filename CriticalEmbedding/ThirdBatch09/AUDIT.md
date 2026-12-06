@@ -1078,3 +1078,285 @@ The original independent velocity trial remains pending at the captured report. 
 At 21:49:35 UTC the original independent velocity session 9183 actually terminated with exit 1. Its sole V1 command failed to resolve NativeFiniteReturnBounds.olean under the fresh top-level project directory; no target proof was elaborated, no fresh olean was produced, and the other four planned steps did not run. Full terminal five-field output, all six original snapshots and their hashes are archived additively. The 21:48:54 source checkpoint and historical pending report are unchanged.
 
 The sole corrective session 89980 uses a single project root with readonly canonical foreign subtrees and readonly package layers. All three output targets lie in a distinct real private directory. The read-only Python preflight checked 127 canonical oleans, and the independent source traversal checked the 45 foreign project modules plus 82 upper package objects; neither operation is a Lean proof check. The driver keeps the same host lock for three strict sources and two full type/axiom queries, saving each start before launch. It queued at 21:51:29.674723 UTC before receiving a later internal request for root pre-launch review. Root and independent reviews occurred after queueing; this chronology is preserved. At the later 2026-12-06T22:00:49.472853+00:00 snapshot it remains pending with no lock-acquired timestamp or module record. No second request, replacement lock, source mutation, canonical promotion or new proof acceptance is recorded. All later SC1/default and subsequent gates remain unstarted. Exact Theorem1 is OPEN.
+
+
+## PI3 stage-one v2: exact mathematical recovery after executor disconnect
+
+Claims 7465852355 and 7465859648 freeze one public producer and one anonymous consumer with the three imports shown in its head. The two complete 1058/1156-byte heads, full 10935-byte micrograph and 6170-byte independent source review retain their exact original SHA256 and Git blob values. No PI3 body has been authorized or produced. All prior mathematical and execution gates stay distinct.
+
+The execution environment became offline after the first six-document preparation. The attempted root full local preflight did not create a process; the independent full local preflight did not complete. Accordingly the earlier six-file draft has no full local acceptance ticket. The following v2 uses the six complete previously published 1b080c00 base documents fetched again through GitHub, plus exactly recovered mathematical text. Four documents (BLUEPRINT, INTERFACES, REUSE and dependencies.json) reproduce the v1 byte hashes; the entire v1 README is preserved before a new current-status paragraph. The unpublished v1 AUDIT cannot be recovered in full from available output and is not represented as restored. This new AUDIT appends only to the exact already-published 1b080c00 prefix. Its original observed metadata and the unreconstructed receipt hashes are retained below.
+
+For this offline recovery, the original independent auditor may only read the coordinator-designated immutable candidate and base documents through the existing GitHub connector. No additional agent, executor, native command, branch, scheduler, changed lock or parallel request is introduced. The root still performs all writes, latest-main ownership checks, expected-sha/force-false updates and complete fixed-commit readbacks. An independent full immutable candidate review is required before main publication. Both root and independent complete fixed-main readbacks are required before proof implementation.
+
+The sole last native session 89980 had no actual target-start records at the last readable snapshot. After the platform said it had exited, its only terminal retrieval returned a transport error and no process exit fields. Lean and wrapper codes remain UNKNOWN. The earlier canonical 47895 exit0 and 9183 real first-import exit1 keep their original separate evidence. A platform session list or disappeared transport is not a mathematical result. Any later execution must first inspect surviving original receipts/products, exact input and package hashes, and the original shared-lock state before deciding the next single request. No follow-on gate is started by this document.
+
+After the two complete phase-one readbacks, the original proof role may implement the producer and the original reuse role the anonymous consumer under these exact frozen heads. While the executor is offline, any proof text remains an explicitly uncompiled candidate and can only be archived as candidate data. Native strict checks, the explicit target and default Lake builds, complete public type/axiom queries, and a token-only private name for the identical anonymous proof body must still be executed when available. Only propext, Classical.choice and Quot.sound are allowed in actual axiom output. No source scan or cached olean replaces those gates. PI3 follows the previous PI2 work in the original serial plan. Actual row production, full count and immersion, quantitative inverse, the global kernel bundle, original Q03/Q04 and exact Theorem1 remain open.
+
+### New root v2 source and byte-recovery review
+
+```json
+{
+  "schema": 1,
+  "status": "NEW_ROOT_SOURCE_REVIEW_AND_REMOTE_BYTE_RECOVERY_V2_NOT_NATIVE",
+  "created_utc": "2026-12-06T22:19:57.721Z",
+  "scope": "CriticalEmbedding/ThirdBatch09",
+  "claim": 7465852355,
+  "claim_correction": 7465859648,
+  "base_commit": "1b080c00800a7333a683627f3576c51539f63fa6",
+  "full_headers": {
+    "public": {
+      "bytes": 1058,
+      "characters": 994,
+      "sha256": "6edcc3f3a75dc0703d6ff7d884eecb99e5a4acb4e331b57ec0c7e7e7124a4652",
+      "git_blob": "4e657dce06219d9a52a2a65a384e8a955fe574d4"
+    },
+    "consumer": {
+      "bytes": 1156,
+      "characters": 1078,
+      "sha256": "fb6c6c4699510d5c172746d31cd426e9661ce3176da7ab113185474643910754",
+      "git_blob": "210523e9799d3ec7f4c314814af4d6eefb75fb5e"
+    }
+  },
+  "original_plan": {
+    "bytes": 10935,
+    "characters": 10845,
+    "sha256": "e628dedf809deab66ebcb3f9b89bbd2d3271f83233b01f7a19ae71b31060875c",
+    "git_blob": "bcd086eb7d4b86f643aa3c27b0c2101aff90e512"
+  },
+  "original_independent_source_review": {
+    "bytes": 6170,
+    "characters": 6141,
+    "sha256": "8fef8ef4dd505224ec7693c7d6a3fae145d079ea7df811494b5d0462558fe754",
+    "git_blob": "6a79a4995933dc7a268c89e9ac5252a70c735e55"
+  },
+  "original_API_notes": {
+    "bytes": 4121,
+    "characters": 4052,
+    "sha256": "967758b7371f7901e4d4ef4fa06c2e74d287e7a46f103a6b9a27cf0f4c5ba84c",
+    "git_blob": "5b5d4a225512c43da1e608ae3bd4e46a82b15756"
+  },
+  "fixed_source_blobs": {
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/NativeShapeTransform.lean": "e0e82b29972b2467250b7a925808c89d2b90d0ef",
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean": "965db55c6b1d37acd26812c3250e58b44fdaa566",
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/HessianPair.lean": "c1cb7282debc322a7ddc698166893ea359c3c106",
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean": "038a4c1c4586eaa20541bb61622fd69db74e9a28",
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Foundations/Phase1/Interfaces.lean": "521440384e63d2e3a293a0243aa90bd47596174c",
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Foundations/Phase1/KernelRank.lean": "32cf3de859f485ea04828caf9cc2e796ab37324b",
+    "runtime/packages/mathlib/Mathlib/Geometry/Manifold/MFDeriv/Atlas.lean": "ee96bd21ac23630bf3ff4871463db6b6e61b57c3",
+    "runtime/packages/mathlib/Mathlib/LinearAlgebra/Dimension/StrongRankCondition.lean": "c2fc955764dc5b14c161081cd3ebb3b32b211cde",
+    "runtime/packages/mathlib/Mathlib/LinearAlgebra/Dual/Lemmas.lean": "a58f21cdf0d0e6c37697685f7bb5aec73b6e87fd",
+    "runtime/packages/globalEmbedding/src/Upgrade/Upgrade/ProtectionSupported.lean": "6991efbff9bce5f4f252f5cc0db45d2b142d55b7",
+    "runtime/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean": "b7b94cd40c2c5e8e3f0a9c3d33f9741c75ada1d3",
+    "runtime/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean": "5393e0c40ca5339ccebddbf3b907dd6e03bc8e99",
+    "runtime/packages/globalEmbedding/src/Upgrade/Upgrade/CompactRankQCover.lean": "11919873bb7010ff418e813782ece5750d736d6f"
+  },
+  "root_source_scope": [
+    "Both exact complete heads, the complete 10935-byte plan, and original 6170-byte independent source audit were read before offline and recovered from actual tool output with their exact hashes.",
+    "NativeShapeTransform and ShapeRowSynthesis full source; FrameShapeRows and HessianPair actual two-slot definitions; actual chart derivative equivalence.",
+    "Existing ProtectionSupported actual onto/rank theorem; ImmersionNormalRank and Phase1 stress kernel rank; Mathlib injective finrank and finite-dual dimension.",
+    "Original TeX passages 2515–2545 and 2570–2605; complete 4121-byte implementation API note.",
+    "All six fixed 1b080c00 base documents were fetched anew after offline and their complete UTF-8/Git/SHA recomputed in V8. Nine existing publication trees were recomputed against actual immutable Git identities."
+  ],
+  "mathematical_findings": [
+    "Both input slots use the same genuine unscaled chart differential De. Native shape reads mu^-1*s times a functional on the actual range of the same physical II.",
+    "No cancellation by mu and no column-normality or column-smoothness premise occurs in the public theorem. Zero dimensions and mu=0 remain valid.",
+    "The public theorem supplies only q<=rank II, conditional on the actual full ordered-entry injection. It supplies no family, phase certificate, smooth kernel bundle or quantitative inverse.",
+    "The sole anonymous consumer adds actual dF_x injection and q=p-n, reuses the existing onto equivalence, and then the same symmetric-square rank formula. At p=criticalDim n the actual n<=p supplies the needed truncated natural subtraction.",
+    "The consumer has its three displayed imports. Its future dependency build and all type/axiom gates remain unpaid."
+  ],
+  "recovery_limits": [
+    "This is a new v2 record, not a byte reconstruction of the 4797-byte local v1 root review.",
+    "The unpublished local v1 six-document full check never started: exec-server recovery timed out. The original independent six-document local check likewise did not finish.",
+    "Five v1 document byte identities are recovered and checked: BLUEPRINT, INTERFACES, REUSE and DAG exactly, and the entire old README as a prefix of the new README. The old v1 AUDIT is not reconstructed; its observed metadata is preserved below.",
+    "The new AUDIT is appended to the unchanged already-published 1b080c00 AUDIT prefix. All mathematical heads and the DAG are unchanged from the v1 metadata."
+  ],
+  "native_status": {
+    "source_code_created": 0,
+    "new_native_commands": 0,
+    "new_accepted_proofs": 0,
+    "last_session": 89980,
+    "last_actual_target_records": 0,
+    "terminal": "Platform reported exited; the only terminal read returned a transport error. Lean and wrapper exit codes are UNKNOWN."
+  },
+  "exact_theorem1": "OPEN"
+}
+```
+
+### Exact original independent mathematical source review
+
+6170 UTF-8 bytes; SHA256 `8fef8ef4dd505224ec7693c7d6a3fae145d079ea7df811494b5d0462558fe754`. The following is recovered from the complete original tool output and rehashed byte-for-byte, not regenerated from a remembered verdict.
+
+```json
+{
+  "status": "PASS_FROZEN_HEADS_AND_PROPOSED_PROOF_SOURCE_REVIEW_ONLY",
+  "reviewed_utc": "2026-12-06T22:01:25.251128+00:00",
+  "candidate_heads_and_micrograph": {
+    "native-row-true-rank-consumer.lean.txt": {
+      "bytes": 1156,
+      "sha256": "fb6c6c4699510d5c172746d31cd426e9661ce3176da7ab113185474643910754",
+      "git_blob": "210523e9799d3ec7f4c314814af4d6eefb75fb5e"
+    },
+    "native-row-true-rank-review.md": {
+      "bytes": 10935,
+      "sha256": "e628dedf809deab66ebcb3f9b89bbd2d3271f83233b01f7a19ae71b31060875c",
+      "git_blob": "bcd086eb7d4b86f643aa3c27b0c2101aff90e512"
+    },
+    "native-row-true-rank-signature.lean.txt": {
+      "bytes": 1058,
+      "sha256": "6edcc3f3a75dc0703d6ff7d884eecb99e5a4acb4e331b57ec0c7e7e7124a4652",
+      "git_blob": "4e657dce06219d9a52a2a65a384e8a955fe574d4"
+    }
+  },
+  "actual_source_blobs": {
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/NativeShapeTransform.lean": "e0e82b29972b2467250b7a925808c89d2b90d0ef",
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean": "965db55c6b1d37acd26812c3250e58b44fdaa566",
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/HessianPair.lean": "c1cb7282debc322a7ddc698166893ea359c3c106",
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean": "038a4c1c4586eaa20541bb61622fd69db74e9a28",
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Foundations/Phase1/Interfaces.lean": "521440384e63d2e3a293a0243aa90bd47596174c",
+    "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Foundations/Phase1/KernelRank.lean": "32cf3de859f485ea04828caf9cc2e796ab37324b",
+    "runtime/packages/mathlib/Mathlib/Geometry/Manifold/MFDeriv/Atlas.lean": "ee96bd21ac23630bf3ff4871463db6b6e61b57c3",
+    "runtime/packages/mathlib/Mathlib/LinearAlgebra/Dimension/StrongRankCondition.lean": "c2fc955764dc5b14c161081cd3ebb3b32b211cde",
+    "runtime/packages/mathlib/Mathlib/LinearAlgebra/Dual/Lemmas.lean": "a58f21cdf0d0e6c37697685f7bb5aec73b6e87fd",
+    "runtime/packages/globalEmbedding/src/Upgrade/Upgrade/ProtectionSupported.lean": "6991efbff9bce5f4f252f5cc0db45d2b142d55b7",
+    "runtime/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean": "b7b94cd40c2c5e8e3f0a9c3d33f9741c75ada1d3",
+    "runtime/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean": "5393e0c40ca5339ccebddbf3b907dd6e03bc8e99",
+    "runtime/packages/globalEmbedding/src/Upgrade/Upgrade/CompactRankQCover.lean": "11919873bb7010ff418e813782ece5750d736d6f"
+  },
+  "ledger": {
+    "snapshot_sha256": "ea3e9d95089ba019f65acb73ec28d2e582d7e91c38b2739afb5f30f74bfdf433",
+    "main": "79c5c62feebe0eb61f30cd054bb67eb8ece0c8b3",
+    "recent_16_ids_and_body_hashes": {
+      "7465302071": "d333b9048d6e5b3a622a5ede758951b435a06e7c30d2ded88153a38470c5ba3e",
+      "7465333878": "95d4241b7302cd6c97a411073416a2eccaabab86d9ef94c7d14c4737f4f6d4c8",
+      "7465340895": "1c2d4e282f79afb54d8e2176e205c5a51ca1bac27cd033b92ec9a238e7567954",
+      "7465347174": "c344c42647ee75cfb4994329a37a304c76aa7df7cdc3e19aa9d4efbdbde42fd3",
+      "7465357308": "4d2c0054c62fe70e0bb21ba3f68ba6785f9dc1fce2b6b5361b721fdc186a315d",
+      "7465365146": "a60af987108ff419505a56f007a5663b592f8d4b6e5e746ff78a08fdb7524173",
+      "7465395114": "179f1afe439aeaf7de948543f6b5bf72d76d41ec371738b955d647c8cecb35de",
+      "7465417094": "2604f7dcdb973b94a9c8ffc5143140fe4a6700e4e4edfa0324672d3b3bcf5a25",
+      "7465418755": "99ecb551107430f25adf3440d468417d19f5b401d9836bdfa63481d11ee6a86b",
+      "7465563191": "3a780295617be59c5bec29cc2e898ca3a90046824eb7457b63e2fb38134b30b7",
+      "7465652930": "8c5d60594428593b3ce71e13f03e9c90bc0bbe0208229e236eeb2f10c0970f40",
+      "7465663030": "9977788e20536afb40bca4d2ca6cdcd443c3700c9457a7433eb3b2105d204180",
+      "7465663199": "dc9b22426f93f09e2af58877e245dcd44186f50368219e219005794dba05ec9e",
+      "7465685987": "a0603b63fe3baddcb9dd7932d00851ee4e23449525a9a00c9c66df99e90d2717",
+      "7465687123": "99f5492e6e9175d45ed945c54b3fa34bb1c386ea088b56c29f0acfdb0736425b",
+      "7465702482": "28d9a14b355fbb086506777ec3ae5c102c2786bbe44ce3b0ee8d27c550b4be27"
+    },
+    "case_sensitive_baseline_source_count": 1556,
+    "normalRowEntryMap_files": 20,
+    "trueSecondForm_files": 9,
+    "intersection": 0,
+    "hash_matched_baseline_sources_read": 1556,
+    "missing_baseline_files": []
+  },
+  "findings": [
+    "Actual D=de in both slots yields native projected Hessian(scaled position)=s·II(v⊙w). Thus the native synthesis tested on these slots equals μ⁻¹s times the actual coefficient-functional J restricted to range II. With rescaled differential L=s⁻¹D the corresponding factor is μ⁻¹s⁻¹. Neither equality requires cancelling μ.",
+    "Since D is surjective for this same genuine chart, annihilation of all J-evaluations gives vanishing of both native slots at every vector and hence of the complete ordered-entry operator. Entry-map injectivity then gives injectivity of J into the dual of actual range II and therefore q≤rank II. Arbitrary U, including vectors with tangential parts and nonsmooth fields, cause no problem.",
+    "For full count q=p−n and an injective actual derivative, ProtectionSupported:28 gives onto the intrinsic normal-space subtype. ImmersionNormalRank:17 plus Interfaces:55 gives dim ker II = criticalDim n−(p−n). At p=criticalDim n the differential also supplies n≤p, completing truncated_nat_sub even at n=0. This does not assert onto the whole ambient Euclidean space.",
+    "μ=0 makes the entry readout zero, so injectivity forces q=0. If n=0 or p=0 the rank bound still holds. Empty manifold yields vacuous pointwise contract. Neither geometry producing the original actual entry-map injection nor a smooth bounded right-inverse follows. Existing PI1/PI2, PhaseRegular rank criterion, full kernel/rank algebra, and recent Z1/R1/R6.F/UP1/MP notices supply different data."
+  ],
+  "canonical_PI3_files_now_present": [
+    false,
+    false
+  ],
+  "new_claims": 0,
+  "new_native_commands": 0,
+  "exact_theorem1": "OPEN"
+}
+```
+
+### Observed unpublished v1 metadata and explicitly unreconstructed records
+
+This is a structured preservation of metadata read before the transport failure. It does not assert recovery of the unavailable v1 AUDIT or receipt bodies.
+
+```json
+{
+  "status": "METADATA_OBSERVED_BEFORE_OFFLINE_NOT_A_RECOVERED_SIX_FILE_ACCEPTANCE",
+  "prepared_utc": "2026-12-06T22:09:25.336184+00:00",
+  "files": {
+    "README.md": {
+      "bytes": 16693,
+      "characters": 16681,
+      "sha256": "e7e3f95aa758c66076dfb10f1e5ea0515bcf0a924785eaae30731c09334eb2f7",
+      "git_blob": "f1f2dee1a47cd02ecb4acbc719f8f49cc1a347a7"
+    },
+    "BLUEPRINT.md": {
+      "bytes": 96855,
+      "characters": 95753,
+      "sha256": "2ab586b19035e7cf975a07664f3632e8909632f93cacac5f2e680f3c6b856613",
+      "git_blob": "a26ae52c7b3e1311f554adff7c333a8667d7d919"
+    },
+    "INTERFACES.md": {
+      "bytes": 64005,
+      "characters": 58694,
+      "sha256": "69531a15f7b69c3269bfa12c1b517ada28b693faff6c423ce8f9a3ba272d1323",
+      "git_blob": "c1085e4843b16bd2396764b39cd41be91827dcdb"
+    },
+    "REUSE.md": {
+      "bytes": 85657,
+      "characters": 84441,
+      "sha256": "42b06cb180d240163d8a3798481bf08db18700f53dc8067411de825b823542d1",
+      "git_blob": "f171305e394fbeb62c94d9a42586d15d976a1f53"
+    },
+    "AUDIT.md": {
+      "bytes": 115468,
+      "characters": 114372,
+      "sha256": "d54ae833555a47c56f39eef1fc8df0cca0ecfcaeca7a4d0a87a445f9abf9294b",
+      "git_blob": "6091592df6c70c31b08f7d4156e7171c33a3f28f"
+    },
+    "dependencies.json": {
+      "bytes": 40417,
+      "characters": 40411,
+      "sha256": "856c6188eaa1b5aff96f42a6352598396225a06f4c8650081057c299108d5c72",
+      "git_blob": "9d563100e7492c285938bd9eeebca45314e1a164"
+    }
+  },
+  "unreconstructed_record_metadata": [
+    {
+      "path": "phase1/native-row-true-rank-root-review.json",
+      "bytes": 4797,
+      "sha256": "bbe7963373630adf817a970716e25181d93abb89a09b0e7cd8cf356a658c45fe",
+      "git_blob": "813552b7dfa5e1169bd8a4658f231a495f50eef1"
+    },
+    {
+      "path": "verification/pi2-candidate-snapshot-publication.json",
+      "bytes": 4103,
+      "sha256": "7c8b79323fcdaf876070721d46bc15d28e195dafab24a6db59b16be3cebc2fcd",
+      "git_blob": "5bf3d8472b1455ced002595e72b3d98bde964d23"
+    },
+    {
+      "path": "audit-notes/pi2-candidate-snapshot-independent-immutable-readback.json",
+      "bytes": 4565,
+      "sha256": "0fa29543c6baa7ab643658986c33ea318c98603ab5b18d0d82e804aef93ed5fa",
+      "git_blob": "9560945e99e6d4ededcabaec9369ceb4f50db5bf"
+    }
+  ],
+  "scope": "Six unpublished local phase-one documents. The local full root check and full six-document independent check were interrupted before execution; no PASS is asserted for that draft."
+}
+```
+
+### Actual disconnect and unknown terminal record
+
+The terminal transport error below was reported by the original audit role after the single authorized read of session 89980. No process exit code was returned.
+
+```json
+{
+  "utc": "2026-12-06T22:14:02.687Z",
+  "workspace_status": "offline",
+  "root_local_preflight": {
+    "status": "rejected",
+    "reason": "exec_command failed: CreateProcess { message: \"Rejected(\\\"Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s\\\")\" }"
+  },
+  "last_published_commit": "1b080c00800a7333a683627f3576c51539f63fa6",
+  "latest_read_main": "1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+  "pending_claim": 7465852355,
+  "pending_claim_import_correction": 7465859648,
+  "canonical_PI3_created": false,
+  "last_native_observed": "89980 queued with zero module records; terminal retrieval failed after platform reported exited",
+  "terminal_retrieval_status": "transport_error; no Lean or wrapper exit code returned",
+  "original_terminal_error": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+  "new_native_acceptances": 0,
+  "exact_theorem1": "OPEN"
+}
+```

@@ -89,3 +89,13 @@ After both complete immutable phase-one readbacks, the physical full-normal kern
 ### Subsequent independent native result
 
 The earlier pending snapshot is retained at its original capture time. The independent first velocity command subsequently exited 1 during import resolution, before checking the proof. Its complete terminal record, original report and error log are preserved in `verification/pi2-candidate-snapshot-01/native-after-capture.json`. One corrected retry is waiting on the original host lock at the later capture. The earlier successful canonical Checks build remains a separate result. No new source or theorem is accepted by this recovery checkpoint.
+
+
+## PI3 registered native row-to-physical-rank bridge
+
+Issue 7465852355 reserves only NativeRowTrueRank and its one anonymous consumer. The producer reads the actual same chart and native position, and proves q <= finrank(range(trueSecondForm F hF x)) from injectivity of the complete ordered-entry map. Its arbitrary real mu and ambient columns introduce no normality or phase certificate. The consumer alone adds q=p-n and the actual differential injection, then reuses the existing onto and stress-kernel rank theorems. At p=criticalDim n it obtains kernel dimension n. The two full headers and a finite micrograph are frozen before any body. Current status is PHASE1_REGISTERED_NO_BODY_NO_NATIVE. The previous twenty-one candidates, four archives and original single native queue are unchanged. Exact Theorem1 remains OPEN.
+
+
+### PI3 v2 offline recovery status
+
+The preceding PI3 paragraph is the original pre-disconnect draft, kept verbatim. The executor is now offline. Session 89980 was reported terminated by the platform, but its only terminal read returned a transport error, so the Lean and wrapper exit codes remain UNKNOWN. The mathematical plan, headers, reuse note and DAG were recovered with their original hashes. The new AUDIT records this v2 recovery and the unavailable v1 records explicitly. The original auditor will independently read the immutable candidate documents before publication; root and independent full main readbacks still precede any proof implementation. No PI3 native result or Theorem1 closure is asserted.

@@ -1044,3 +1044,74 @@ example
 ```
 
 The public conclusion is a pointwise kernel equivalence and carries no W or symmetry premise and no nonzero-amplitude premise. The anonymous recipient separately retains PI1's mu nonzero, symmetry and regularity assumptions. Both use the same F and actual chart point, and the recipient has the same given U, W, canonical coefficient and -W output as the prior PI1 recipient. The supplied annihilation on ker(trueSecondForm) is an explicit remaining upstream obligation. No restricted held family is silently treated as a complete normal frame.
+
+
+## PI3 frozen complete heads
+
+Claim 7465852355; mathematical and import scope as displayed below. These are no-body specification texts, not accepted Lean modules.
+
+### Public producer
+
+1058 UTF-8 bytes; SHA256 `6edcc3f3a75dc0703d6ff7d884eecb99e5a4acb4e331b57ec0c7e7e7124a4652`.
+
+```lean
+import CriticalEmbedding.Installation.NativeShapeTransform
+import CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis
+import Mathlib.LinearAlgebra.Dual.Lemmas
+
+noncomputable section
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+
+open Installation NewBatch09
+
+variable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+
+theorem native_row_count_le_finrank_true_second_form_range
+    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)
+    (e : OpenPartialHomeomorph M (E n))
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (c : E n) (s : {r : ℝ // 0 < r}) (z : e.target)
+    (μ : ℝ) (U : Fin q → E n → E p) :
+    let x := e.symm (z : E n)
+    let y := (s : ℝ)⁻¹ • ((z : E n) - c)
+    let f := nativePosition (F ∘ (e.symm : E n → M)) c s
+    Function.Injective (normalRowEntryMap μ f U y) →
+      q ≤ Module.finrank ℝ (trueSecondForm F hF x).range
+```
+
+### One anonymous consumer
+
+1156 UTF-8 bytes; SHA256 `fb6c6c4699510d5c172746d31cd426e9661ce3176da7ab113185474643910754`. It has three actual imports. The sole-import wording in the claim was explicitly corrected by Issue comment 7465859648; this header never changed.
+
+```lean
+import CriticalEmbedding.ThirdBatch09.NativeRowTrueRank
+import CriticalEmbedding.Foundations.Phase1.Interfaces
+import Upgrade.ProtectionSupported
+
+noncomputable section
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+
+open Installation NewBatch09
+
+variable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+
+example
+    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)
+    (e : OpenPartialHomeomorph M (E n))
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (c : E n) (s : {r : ℝ // 0 < r}) (z : e.target)
+    (μ : ℝ) (U : Fin q → E n → E p) (hcount : q = p - n) :
+    let x := e.symm (z : E n)
+    let y := (s : ℝ)⁻¹ • ((z : E n) - c)
+    let f := nativePosition (F ∘ (e.symm : E n → M)) c s
+    Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E p) F x) →
+    Function.Injective (normalRowEntryMap μ f U y) →
+    Function.Surjective (trueSecondForm F hF x) ∧
+      (p = criticalDim n → Module.finrank ℝ (trueSecondForm F hF x).ker = n)
+```

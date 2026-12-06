@@ -762,6 +762,99 @@
         "self-Gram/Q04 estimates and exact Theorem1"
       ],
       "implementation_sha256": "9a558bb9c432917f8293b1d049147433efb0f6c8cb10e6fe4c2cba0629e40998"
+    },
+    {
+      "id": "T3.09.PI3",
+      "parent": "L01/Q03 actual full-row qualitative rank bridge",
+      "file": "NativeRowTrueRank.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.native_row_count_le_finrank_true_second_form_range",
+      "claim": 7465852355,
+      "claim_import_wording_correction": 7465859648,
+      "status": "phase1-registered-no-body-no-native",
+      "contract_sha256": "6edcc3f3a75dc0703d6ff7d884eecb99e5a4acb4e331b57ec0c7e7e7124a4652",
+      "contract_git_blob": "4e657dce06219d9a52a2a65a384e8a955fe574d4",
+      "dependencies": [
+        "Installation.nativeProjectedHessian_chart_tangents",
+        "OpenPartialHomeomorph.MDifferentiable.mfderiv_bijective",
+        "NewBatch09.normalRowSynthesis_apply",
+        "NewBatch09.normalRowEntryMap",
+        "NewBatch09.normalHessianPair_apply",
+        "Mathlib.LinearMap.finrank_le_finrank_of_injective",
+        "Mathlib.Subspace.dual_finrank_eq"
+      ],
+      "micrograph": [
+        {
+          "id": "T3.09.PI3.1",
+          "goal": "same genuine chart inverse identities and surjectivity of the actual unscaled chart differential"
+        },
+        {
+          "id": "T3.09.PI3.2",
+          "goal": "construct coefficient-to-dual linear map J on the range of the same physical trueSecondForm"
+        },
+        {
+          "id": "T3.09.PI3.3",
+          "goal": "two-slot native identity with factor mu^-1*s gives full form equality from equal J; actual entry injectivity implies J injective"
+        },
+        {
+          "id": "T3.09.PI3.4",
+          "goal": "reuse finite-dimensional injection inequality and dual dimension to obtain q <= finrank(range II)"
+        }
+      ],
+      "retained_inputs": [
+        "same smooth F and actual maximal-atlas chart",
+        "same z in chart target, x=e.symm z and y=s^-1(z-c)",
+        "arbitrary mu and arbitrary ambient column field U",
+        "injectivity of the same complete normalRowEntryMap"
+      ],
+      "output": "q ≤ Module.finrank ℝ (trueSecondForm F hF x).range",
+      "remaining_obligations": [
+        "produce the actual injected native row family from its geometric floor",
+        "full normal count and pointwise immersion are not public-producer conclusions",
+        "actual quantitative right inverse, smooth kernel bundle, original Q03/Q04 and exact Theorem1"
+      ]
+    },
+    {
+      "id": "T3.09.PI3.C",
+      "parent": "T3.09.PI3",
+      "file": "NativeRowTrueRankChecks.lean",
+      "kind": "anonymous-same-comparison-onto-and-critical-kernel-dimension",
+      "public_constants_added": 0,
+      "status": "phase1-registered-no-body-no-native",
+      "contract_sha256": "fb6c6c4699510d5c172746d31cd426e9661ce3176da7ab113185474643910754",
+      "contract_git_blob": "210523e9799d3ec7f4c314814af4d6eefb75fb5e",
+      "dependencies": [
+        "T3.09.PI3",
+        "GlobalEmbedding.Upgrade.trueSecondForm_surjective_iff_finrank_ge",
+        "GlobalEmbedding.Paper.immersion_normal_rank",
+        "Phase1.stress_kernel_finrank",
+        "Mathlib tangent-model finite dimension"
+      ],
+      "micrograph": [
+        {
+          "id": "T3.09.PI3.C1",
+          "goal": "actual immersion and q=p-n specialize the existing onto/rank criterion for the same normal-subtype map"
+        },
+        {
+          "id": "T3.09.PI3.C2",
+          "goal": "existing symmetric-square kernel rank and actual n<=p yield kernel dimension n at p=criticalDim n"
+        },
+        {
+          "id": "T3.09.PI3.AUDIT",
+          "goal": "actual strict and target/default Lake plus complete public and same-body private type/standard-only axiom queries"
+        }
+      ],
+      "retained_inputs": [
+        "same F/e/c/s/z/mu/U as the public producer",
+        "full count q=p-n",
+        "injective actual mfderiv F x",
+        "same actual entry injection"
+      ],
+      "output": "trueSecondForm F hF x onto its physical normal subtype, and p=criticalDim n implies its kernel finrank n",
+      "remaining_obligations": [
+        "actual geometric producers of all inputs",
+        "all quantitative and global assembly claims",
+        "exact Theorem1"
+      ]
     }
   ],
   "additional_claims": [
@@ -774,7 +867,8 @@
     7463250213,
     7463565451,
     7464743439,
-    7465193850
+    7465193850,
+    7465852355
   ],
   "candidate_source_archive": {
     "path": "verification/candidate-snapshot-01/manifest.json",
