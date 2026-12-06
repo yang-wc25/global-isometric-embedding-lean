@@ -1,0 +1,66 @@
+{
+  "at_utc": "2026-12-06 06:25:15 UTC",
+  "status": "ROOT_T24_PHASE1_ACTUAL_POSTPUBLICATION_READBACK",
+  "published_commit": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+  "actual_ref_sha": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+  "sole_parent": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+  "tree": "5fb124be4c7e61a6beb5a0bd78c95547cb522ead",
+  "tree_truncated": false,
+  "old_blob_count": 10925,
+  "new_blob_count": 10930,
+  "old_modes_shas_sizes_preserved": 10925,
+  "added": 5,
+  "modified": 0,
+  "deleted": 0,
+  "full_payloads_checked": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetReparametrizationPlan.md",
+      "bytes": 17792,
+      "git_blob_sha1": "17d46552b3d0fb9622ef9f43334c4173faf914f8",
+      "sha256": "60c414ff6163b60f2102b69afce7273ba6fcc68247cd56da309d629573fc36c0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-reuse-inventory.json",
+      "bytes": 69803,
+      "git_blob_sha1": "d92c3970bd11e6d2b8242b04a12ebeccfb865337",
+      "sha256": "d3eb9a8ca2b696cf3dbd5a1a2b139d29db3bf91ace77dbe31e1693516f609bea"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-registration.json",
+      "bytes": 46184,
+      "git_blob_sha1": "e26f21d099527e19cc4fc2d75c21457276cdfec7",
+      "sha256": "7f5788f4213432467cd2471082f216dde59b09e75249150c021070fc7ffb35ee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-publication-root.json",
+      "bytes": 2755,
+      "git_blob_sha1": "294b9f0377b9a9302108a64c0ce193f4853bf2f8",
+      "sha256": "82f38422344fc0c55e8c0e39b5dae1a972bf6d640c7684d0846a15fed3e167ad"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-publication-independent.json",
+      "bytes": 1029,
+      "git_blob_sha1": "b75a43d52d3f3ac27f4bbe6c1d3a77c56135eec6",
+      "sha256": "ef8775f76c478e5dc21c2d3df9cffb2875aa3a36eaffd5334cb9e7517f2bc6b0"
+    }
+  ],
+  "payload_bytes": 137563,
+  "cas": {
+    "at_utc": "2026-12-06 06:24:45 UTC",
+    "commit": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+    "expected_sha": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+    "force": false,
+    "success": true
+  },
+  "T24_registered_claims": 1,
+  "T24_complete_candidates": 0,
+  "T24_canonical": 0,
+  "T24_native_commands": 0,
+  "T24_accepted_names": 0,
+  "B10_published": 98,
+  "last_joint_native": 96,
+  "T18_R3": "UNKNOWN",
+  "Theorem1": "OPEN",
+  "body_authorized": false,
+  "remaining_body_gate": "independent actual full postpublication receipt then root authorization"
+}
