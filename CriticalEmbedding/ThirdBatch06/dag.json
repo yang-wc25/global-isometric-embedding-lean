@@ -292,6 +292,22 @@
       "interfaceAlignment": "T306.PHYSICAL1 and F.compLeft in T306.FW2",
       "consumer": "SignedPencils:P01.04.a/b whole-plane freezing on original unmasked complexified labels",
       "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.SQ1",
+      "file": "ComplexSquareScoreChecks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "Mathlib.LinearAlgebra.Complex.Module",
+        "Mathlib.LinearAlgebra.BilinearForm.TensorProduct",
+        "Mathlib.LinearAlgebra.Dual.BaseChange",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower",
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ],
+      "interfaceAlignment": "Actual complex square covectors for T306.CW1 and T306.PHYSICAL1",
+      "consumer": "SignedPencils:P01.04.b same-label real square scores on an arbitrary complex stress subspace",
+      "status": "specified-uncompiled"
     }
   ]
 }

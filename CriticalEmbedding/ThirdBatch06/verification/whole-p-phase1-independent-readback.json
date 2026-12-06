@@ -1,0 +1,140 @@
+{
+  "kind": "Independent immutable stage-one file readback",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "verified_utc": "2026-12-06T19:26:47.210789+00:00",
+  "commit": "7642252776c388b39a8abc4fc19794080036b39b",
+  "base_commit_compared": "ead557594ff78f83545316d864324480b56542fb",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/WholePComplexReadingsPlan.md",
+      "ref": "7642252776c388b39a8abc4fc19794080036b39b",
+      "utf8_bytes": 5286,
+      "sha256": "ddda9c5381200164376544bd95b8964e523c52d38a36c7a6e7bdf00d44b482c9",
+      "git_blob": "b3b44eed2c2aee9ab4f99b508b70207a9d224799",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/WholePComplexReadingsReview.md",
+      "ref": "7642252776c388b39a8abc4fc19794080036b39b",
+      "utf8_bytes": 3126,
+      "sha256": "e20e731c3a6a1cef6bd15d1ca5cf6fb6564f2ccb51bef1ea1b90f02ed5f08e1e",
+      "git_blob": "ed2b6dc27c564e4d856a00a665d656c534c8e504",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md",
+      "ref": "7642252776c388b39a8abc4fc19794080036b39b",
+      "utf8_bytes": 15736,
+      "sha256": "7b5a3deea1de11bc98f0ca57a0afb34f8749041035dc17f111ad7f4f0137ea74",
+      "git_blob": "d4f3df282431d5dfbc844bf455fb4953dd4b184e",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "ref": "7642252776c388b39a8abc4fc19794080036b39b",
+      "utf8_bytes": 8538,
+      "sha256": "7a7fb682a2beee86ebe1c11312f73b6f398997066fc90413e40612c4a7ef91ee",
+      "git_blob": "e9811917040ae91a2df01d3ccdb5f70b4a340616",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/projective-phase1-publication.json",
+      "ref": "7642252776c388b39a8abc4fc19794080036b39b",
+      "utf8_bytes": 3002,
+      "sha256": "1b0c6b018db1a80144b67d675e782f039a645b28d6231b5e998fca62d900ef9d",
+      "git_blob": "c3380314965b72daca424115420d00221ff99151",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/projective-phase1-independent-readback.json",
+      "ref": "7642252776c388b39a8abc4fc19794080036b39b",
+      "utf8_bytes": 3900,
+      "sha256": "f03622577b4ddbd8451697a3072bfc144b43125ebbc63a9759d95bf17ba06b4b",
+      "git_blob": "7f040ef9bcfd1fcb5b2c5eca25533203582055d9",
+      "exact_local_bytes": true
+    }
+  ],
+  "verified_files": 6,
+  "verified_total_utf8_bytes": 39588,
+  "independent_compare": {
+    "status": "ahead",
+    "ahead": 1,
+    "behind": 0,
+    "files": [
+      [
+        "CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md",
+        "modified"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/WholePComplexReadingsPlan.md",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/WholePComplexReadingsReview.md",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/dag.json",
+        "modified"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/projective-phase1-independent-readback.json",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/projective-phase1-publication.json",
+        "added"
+      ]
+    ]
+  },
+  "foreign_changed_files": 0,
+  "lean_changed_files": 0,
+  "parent_file_readbacks": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md",
+      "ref": "ead557594ff78f83545316d864324480b56542fb",
+      "utf8_bytes": 12945,
+      "sha256": "fd8d111c1023e75348f75225dc56d953305c2b9241e5a56e54c001b3a4a29059",
+      "git_blob": "8b64b6836a479d07b2e59075e6f20d30772bbf9d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "ref": "ead557594ff78f83545316d864324480b56542fb",
+      "utf8_bytes": 7999,
+      "sha256": "7c54810fa9b538282a760a9eab5dbf66751f121e5b1e5fa706de66a5d5b0d815",
+      "git_blob": "8edbd4f5457ecd60b99d4bbd4c89999cf55e7deb"
+    }
+  ],
+  "anonymous_header": {
+    "utf8_bytes": 728,
+    "sha256": "8c8f8ed70d597f5ae93f9bf01309223a2f41dcef44ef2e990d02005b9ce0033a"
+  },
+  "reuse_append_check": {
+    "preserved_parent_prefix_utf8_bytes": 12945,
+    "preserved_parent_prefix_sha256": "fd8d111c1023e75348f75225dc56d953305c2b9241e5a56e54c001b3a4a29059",
+    "separator_hex": "0a",
+    "appendix_utf8_bytes": 2790,
+    "appendix_sha256": "b1d1c93f4359be19d36893461c118342df46053cfcc310b76582573990bb95d0"
+  },
+  "dag_check": {
+    "prior_nodes_unchanged": 20,
+    "current_node_count": 21,
+    "other_top_level_fields_unchanged": true,
+    "sole_appended_node": {
+      "id": "T306.WP1",
+      "file": "WholePComplexReadingsChecks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "Mathlib.LinearAlgebra.Complex.Module",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower",
+        "Mathlib.LinearAlgebra.Span.Basic"
+      ],
+      "interfaceAlignment": "T306.PHYSICAL1 and F.compLeft in T306.FW2",
+      "consumer": "SignedPencils:P01.04.a/b whole-plane freezing on original unmasked complexified labels",
+      "status": "specified-uncompiled"
+    }
+  },
+  "native_invocations": 0,
+  "scope": "Six full files at the immutable head, two full predecessor files, a fixed-base comparison and the frozen header. This receipt was created after the commit."
+}

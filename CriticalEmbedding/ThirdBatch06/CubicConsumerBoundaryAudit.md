@@ -31,3 +31,24 @@ Before invoking the selected-label rank theorem the upstream data must produce t
 Line 1610 uses all-pairs failure to imply failure at a particular pivot-selected pair, at each of four directions. Failure of that one pair does not imply all-pairs failure. Each failing direction may carry its own projective witness; “same Λ” compares labels and row tables **within that group**, not witnesses of different directions. Original P01.04.c must allow up to 2r²−1 projective witness parameters per direction, justify the dimensions in the charts and their frame quotients, add four direction parameters and recover the dimension of the four-direction fiber. Its stated lower bound is 4(h−3r−2p−2r²+1), on top of the baseline 4r² canceled by 4(n−1)−4tᵣ. The definition and projection of all-pairs failure, closure inside the elected fiber giving B, and the simultaneous real selection over smoothly moving material data are further steps at 1615–1617. Real sheet selection at 1921–1923 and the shared sphere perturbation producing all contractions at 1941 consume additional geometric and analytic information.
 
 The natural handoff is consequently a verified fixed-pair/fixed-witness row-space implication plus explicit upstream and downstream obligations. No implication here changes the quantifier order of the common parameter election, proves the universal real high-corank pencil theorem, or produces an installed signed Gaussian.
+
+## Differentiating the witness on a fixed frozen table
+
+For fixed `F, q, w, A`, the first conjunct of `frozenWitnessJointFiber` gives the increment for every displacement in `ρ → F.ker`, including at nonzero base values. [Published FW2, lines 32–41](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/d0ec2707e700a314bcbb668288c7f52f08c3329d/CriticalEmbedding/ThirdBatch06/FrozenWitness.lean#L32-L41)
+
+For K = ℝ or ℂ, sufficient instances are `[NormedAddCommGroup S] [NormedSpace K S] [FiniteDimensional K S] [Fintype ρ] [Fintype J]` and the original `[AddCommGroup Y] [Module K Y]`. For a general K the same argument uses `[NontriviallyNormedField K] [CompleteSpace K]`. Use the induced kernel norm and finite-product sup norms. Finite-dimensionality of `F.ker` suffices in place of finite-dimensionality of S. [LinearMap.toContinuousLinearMap and its coercion, lines 304–329](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/Module/FiniteDimension.lean#L304-L329)
+
+In `CriticalEmbedding.ThirdBatch06`, use FW2's operator and coordinates.
+
+```lean
+let T := weightedReadings (fun j => (q j).comp F.ker.subtype)
+  (fun j => w j (F.compLeft ρ A))
+let L : (ρ → F.ker) →L[K] (J → K) := LinearMap.toContinuousLinearMap T
+let c := frozenWeightedWitness F q w A
+let f := fun d : ρ → F.ker =>
+  frozenWeightedWitness F q w (A + F.ker.subtype.compLeft ρ d)
+```
+
+The equality `f = fun d => c + L d` is exactly `funext (frozenWitnessJointFiber F q w A).1`; coercing L to a function gives T definitionally. Rewrite by this equality. For any d₀ the goal `HasFDerivAt f L d₀` then follows from `L.hasFDerivAt.const_add c`. For any differentiability order n, `ContDiff K n f` follows from `contDiff_const.add L.contDiff`. For K = ℂ the derivative L is complex-linear. [Derivative of a continuous linear map](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/FDeriv/Linear.lean#L57) · [Translation by a constant](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/FDeriv/Add.lean#L342-L346) · [Smooth constants and linear maps](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/Basic.lean#L98-L156) · [ContDiff.add](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/Operations.lean#L197-L199)
+
+Throughout this slice, w is evaluated at the single table `F.compLeft ρ A`. Neither regularity of w nor topology on Y is needed. Ambient smoothness across tables, submersivity of the moving family and the dimension estimates for Sard at TeX 1617 require separate proofs. This source-level reuse of FW2 ran zero native commands.

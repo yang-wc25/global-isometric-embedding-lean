@@ -1,0 +1,69 @@
+{
+  "kind": "stage-one-publication-readback",
+  "claim_comment_id": 7463372872,
+  "commit": "7642252776c388b39a8abc4fc19794080036b39b",
+  "parent": "ead557594ff78f83545316d864324480b56542fb",
+  "expected_sha": "ead557594ff78f83545316d864324480b56542fb",
+  "tree": "164162a34d205b08715ebf9b46816938a2858a4a",
+  "force": false,
+  "update_success": true,
+  "readback_utc": "2026-12-06 19:26:44 UTC",
+  "observed_main": "7642252776c388b39a8abc4fc19794080036b39b",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/WholePComplexReadingsPlan.md",
+      "sha": "b3b44eed2c2aee9ab4f99b508b70207a9d224799",
+      "sha256": "ddda9c5381200164376544bd95b8964e523c52d38a36c7a6e7bdf00d44b482c9",
+      "bytes": 5286
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/WholePComplexReadingsReview.md",
+      "sha": "ed2b6dc27c564e4d856a00a665d656c534c8e504",
+      "sha256": "e20e731c3a6a1cef6bd15d1ca5cf6fb6564f2ccb51bef1ea1b90f02ed5f08e1e",
+      "bytes": 3126
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md",
+      "sha": "d4f3df282431d5dfbc844bf455fb4953dd4b184e",
+      "sha256": "7b5a3deea1de11bc98f0ca57a0afb34f8749041035dc17f111ad7f4f0137ea74",
+      "bytes": 15736
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "sha": "e9811917040ae91a2df01d3ccdb5f70b4a340616",
+      "sha256": "7a7fb682a2beee86ebe1c11312f73b6f398997066fc90413e40612c4a7ef91ee",
+      "bytes": 8538
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/projective-phase1-publication.json",
+      "sha": "c3380314965b72daca424115420d00221ff99151",
+      "sha256": "1b0c6b018db1a80144b67d675e782f039a645b28d6231b5e998fca62d900ef9d",
+      "bytes": 3002
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/projective-phase1-independent-readback.json",
+      "sha": "7f040ef9bcfd1fcb5b2c5eca25533203582055d9",
+      "sha256": "f03622577b4ddbd8451697a3072bfc144b43125ebbc63a9759d95bf17ba06b4b",
+      "bytes": 3900
+    }
+  ],
+  "total_changed_bytes": 39588,
+  "owned_files": 95,
+  "old_owned_files": 91,
+  "new_owned_files": 4,
+  "modified_owned_files": 2,
+  "root_siblings_preserved": 12,
+  "critical_siblings_preserved": 29,
+  "foreign_changed_paths": 0,
+  "git_tree_recomputation": {
+    "root_and_critical_trees": 2,
+    "owned_trees": 3,
+    "owned_blobs": 95,
+    "all_recomputed": true
+  },
+  "canonical_lean_changes": 0,
+  "new_public_declarations": 0,
+  "new_native_results": 0,
+  "statement_sha256": "8c8f8ed70d597f5ae93f9bf01309223a2f41dcef44ef2e990d02005b9ce0033a",
+  "note": "WP1 complete signature and four-step plan published before a proof body. The existing ten-source native batch is unchanged. Postpublication receipts are archived in the next scoped update."
+}
