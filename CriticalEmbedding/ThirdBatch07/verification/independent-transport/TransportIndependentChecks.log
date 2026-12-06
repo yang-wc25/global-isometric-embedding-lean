@@ -1,0 +1,62 @@
+warning: mathlib: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/Cli
+@TransportedResidualGram.masked_transport_packet_eq : ∀ {n N d : ℕ} {ι : Type u_3} (s : Finset ι)
+  (e : OrthonormalBasis (Fin d) ℝ F) (T : D → F →L[ℝ] V) (m : ι → D → ℝ) (R : ι → D → F),
+  (fun x => ∑ i ∈ s, m i x • (T x) (R i x)) =
+    packetPosition (s ×ˢ Finset.univ) (fun ik x => m ik.1 x * inner ℝ (e ik.2) (R ik.1 x)) fun ik x => (T x) (e ik.2)
+'CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_packet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TransportedResidualGram.masked_transport_cross_divided_tensor_jets : ∀ {n N d : ℕ} {ι : Type u_3} {κ : Type u_4}
+  (J : ℕ) (O S : Set D),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (s : Finset ι) (z : Finset κ) (e : OrthonormalBasis (Fin d) ℝ F) (T : D → F →L[ℝ] V) (m : ι → D → ℝ)
+        (R : ι → D → F) (b : κ → D → ℝ) (W : κ → D → V) (M H : ι → ℝ) (B Q : κ → ℝ) (P μ C t : ℝ),
+        μ ≠ 0 →
+          0 < C →
+            0 ≤ t →
+              (∀ i ∈ s, JetBudget (J + 1) nativeScale O S (m i) (M i)) →
+                (∀ i ∈ s, JetBudget (J + 1) nativeScale O S (R i) (H i)) →
+                  ContDiffOn ℝ (↑(J + 1)) T O →
+                    WeightedJetBound J nativeScale S T P →
+                      positiveJets J S T (t * P) →
+                        (∀ j ∈ z, JetBudget (J + 1) nativeScale O S (b j) (B j)) →
+                          (∀ j ∈ z, ContDiffOn ℝ (↑(J + 1)) (W j) O) →
+                            (∀ j ∈ z, WeightedJetBound J nativeScale S (W j) (Q j)) →
+                              (∀ j ∈ z, positiveJets J S (W j) (t * Q j)) →
+                                (∀ x ∈ O,
+                                    ∀ i ∈ s,
+                                      ∀ j ∈ z,
+                                        x ∈ tsupport (m i) →
+                                          x ∈ tsupport (b j) → ∀ (u : F), inner ℝ ((T x) u) (W j x) = 0) →
+                                  have main := μ • fun x => ∑ i ∈ s, m i x • (T x) (R i x);
+                                  have donor := (μ / (2 * C)) • packetPosition z b W;
+                                  JetBudget J nativeScale O S
+                                    (fun x =>
+                                      (μ ^ 2)⁻¹ •
+                                        (nativeChartGramForm (fderiv ℝ (main + donor) x) -
+                                            nativeChartGramForm (fderiv ℝ main x) -
+                                          nativeChartGramForm (fderiv ℝ donor x)))
+                                    ((((2 ^ J) ^ 3 * ↑d * ∑ i ∈ s, 2 ^ (J + 1) * M i * H i * P) * ∑ j ∈ z, B j * Q j) *
+                                        (2 * t + t ^ 2) /
+                                      C)
+'CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_cross_divided_tensor_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

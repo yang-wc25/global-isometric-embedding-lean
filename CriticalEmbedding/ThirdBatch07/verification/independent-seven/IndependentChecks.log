@@ -1,0 +1,181 @@
+warning: mathlib: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/Cli
+@row_derivative : ∀ {n N : ℕ} (a : D → ℝ) (U : D → V) (v x : D),
+  DifferentiableAt ℝ a x →
+    DifferentiableAt ℝ U x → (fderiv ℝ (rowPosition a U) x) v = leadingVelocity a U v x + slowVelocity a U v x
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@row_ordered_cross : ∀ {n N : ℕ} (a : D → ℝ) (U : D → V) (b : D → ℝ) (W : D → V) (v w x : D),
+  DifferentiableAt ℝ a x →
+    DifferentiableAt ℝ U x →
+      DifferentiableAt ℝ b x →
+        DifferentiableAt ℝ W x →
+          (x ∈ tsupport a → x ∈ tsupport b → inner ℝ (U x) (W x) = 0) →
+            inner ℝ ((fderiv ℝ (rowPosition a U) x) v) ((fderiv ℝ (rowPosition b W) x) w) =
+              mixedRowRemainder a U b W v w x
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_ordered_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@packet_gram_cross : ∀ {n N : ℕ} {ι : Type u_3} {κ : Type u_4} (s : Finset ι) (z : Finset κ) (a : ι → D → ℝ)
+  (U : ι → D → V) (b : κ → D → ℝ) (W : κ → D → V) (μ C : ℝ) (v w x : D),
+  (∀ i ∈ s, DifferentiableAt ℝ (a i) x) →
+    (∀ i ∈ s, DifferentiableAt ℝ (U i) x) →
+      (∀ j ∈ z, DifferentiableAt ℝ (b j) x) →
+        (∀ j ∈ z, DifferentiableAt ℝ (W j) x) →
+          (∀ i ∈ s, ∀ j ∈ z, x ∈ tsupport (a i) → x ∈ tsupport (b j) → inner ℝ (U i x) (W j x) = 0) →
+            have P := μ • packetPosition s a U;
+            have Q := (μ / (2 * C)) • packetPosition z b W;
+            coordinateGram (P + Q) x v w - coordinateGram P x v w - coordinateGram Q x v w =
+              μ ^ 2 / (2 * C) *
+                ∑ i ∈ s,
+                  ∑ j ∈ z,
+                    (mixedRowRemainder (a i) (U i) (b j) (W j) v w x + mixedRowRemainder (a i) (U i) (b j) (W j) w v x)
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packet_gram_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MixedGramJets.mixedRowRemainder_jets : ∀ {n N : ℕ} (J : ℕ) (O S : Set D),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (a : D → ℝ) (U : D → V) (b : D → ℝ) (W : D → V) (v w : D),
+        ‖v‖ ≤ 1 →
+          ‖w‖ ≤ 1 →
+            ∀ (A P B Q t : ℝ),
+              0 ≤ t →
+                JetBudget (J + 1) nativeScale O S a A →
+                  ContDiffOn ℝ (↑(J + 1)) U O →
+                    WeightedJetBound J nativeScale S U P →
+                      positiveJets J S U (t * P) →
+                        JetBudget (J + 1) nativeScale O S b B →
+                          ContDiffOn ℝ (↑(J + 1)) W O →
+                            WeightedJetBound J nativeScale S W Q →
+                              positiveJets J S W (t * Q) →
+                                JetBudget J nativeScale O S (mixedRowRemainder a U b W v w)
+                                  ((2 ^ J) ^ 3 * (A * P) * (B * Q) * (2 * t + t ^ 2))
+'CriticalEmbedding.ThirdBatch07.MixedGramJets.mixedRowRemainder_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MixedGramJets.packet_gram_cross_divided_jets : ∀ {n N : ℕ} {ι : Type u_3} {κ : Type u_4} (J : ℕ) (O S : Set D),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (s : Finset ι) (z : Finset κ) (a : ι → D → ℝ) (U : ι → D → V) (b : κ → D → ℝ) (W : κ → D → V) (A P : ι → ℝ)
+        (B Q : κ → ℝ) (μ C t : ℝ),
+        μ ≠ 0 →
+          0 < C →
+            0 ≤ t →
+              ∀ (v w : D),
+                ‖v‖ ≤ 1 →
+                  ‖w‖ ≤ 1 →
+                    (∀ i ∈ s, JetBudget (J + 1) nativeScale O S (a i) (A i)) →
+                      (∀ i ∈ s, ContDiffOn ℝ (↑(J + 1)) (U i) O) →
+                        (∀ i ∈ s, WeightedJetBound J nativeScale S (U i) (P i)) →
+                          (∀ i ∈ s, positiveJets J S (U i) (t * P i)) →
+                            (∀ j ∈ z, JetBudget (J + 1) nativeScale O S (b j) (B j)) →
+                              (∀ j ∈ z, ContDiffOn ℝ (↑(J + 1)) (W j) O) →
+                                (∀ j ∈ z, WeightedJetBound J nativeScale S (W j) (Q j)) →
+                                  (∀ j ∈ z, positiveJets J S (W j) (t * Q j)) →
+                                    (∀ x ∈ O,
+                                        ∀ i ∈ s,
+                                          ∀ j ∈ z,
+                                            x ∈ tsupport (a i) → x ∈ tsupport (b j) → inner ℝ (U i x) (W j x) = 0) →
+                                      have main := μ • packetPosition s a U;
+                                      have donor := (μ / (2 * C)) • packetPosition z b W;
+                                      JetBudget J nativeScale O S
+                                        (fun x =>
+                                          (coordinateGram (main + donor) x v w - coordinateGram main x v w -
+                                              coordinateGram donor x v w) /
+                                            μ ^ 2)
+                                        ((((2 ^ J) ^ 3 * ∑ i ∈ s, A i * P i) * ∑ j ∈ z, B j * Q j) * (2 * t + t ^ 2) /
+                                          C)
+'CriticalEmbedding.ThirdBatch07.MixedGramJets.packet_gram_cross_divided_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MixedGramTensor.packet_gram_cross_divided_tensor_jets : ∀ {n N : ℕ} {ι : Type u_3} {κ : Type u_4} (J : ℕ)
+  (O S : Set D),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (s : Finset ι) (z : Finset κ) (a : ι → D → ℝ) (U : ι → D → V) (b : κ → D → ℝ) (W : κ → D → V) (A P : ι → ℝ)
+        (B Q : κ → ℝ) (μ C t : ℝ),
+        μ ≠ 0 →
+          0 < C →
+            0 ≤ t →
+              (∀ i ∈ s, JetBudget (J + 1) nativeScale O S (a i) (A i)) →
+                (∀ i ∈ s, ContDiffOn ℝ (↑(J + 1)) (U i) O) →
+                  (∀ i ∈ s, WeightedJetBound J nativeScale S (U i) (P i)) →
+                    (∀ i ∈ s, positiveJets J S (U i) (t * P i)) →
+                      (∀ j ∈ z, JetBudget (J + 1) nativeScale O S (b j) (B j)) →
+                        (∀ j ∈ z, ContDiffOn ℝ (↑(J + 1)) (W j) O) →
+                          (∀ j ∈ z, WeightedJetBound J nativeScale S (W j) (Q j)) →
+                            (∀ j ∈ z, positiveJets J S (W j) (t * Q j)) →
+                              (∀ x ∈ O,
+                                  ∀ i ∈ s,
+                                    ∀ j ∈ z, x ∈ tsupport (a i) → x ∈ tsupport (b j) → inner ℝ (U i x) (W j x) = 0) →
+                                have main := μ • packetPosition s a U;
+                                have donor := (μ / (2 * C)) • packetPosition z b W;
+                                JetBudget J nativeScale O S
+                                  (fun x =>
+                                    (μ ^ 2)⁻¹ •
+                                      (nativeChartGramForm (fderiv ℝ (main + donor) x) -
+                                          nativeChartGramForm (fderiv ℝ main x) -
+                                        nativeChartGramForm (fderiv ℝ donor x)))
+                                  ((((2 ^ J) ^ 3 * ∑ i ∈ s, A i * P i) * ∑ j ∈ z, B j * Q j) * (2 * t + t ^ 2) / C)
+'CriticalEmbedding.ThirdBatch07.MixedGramTensor.packet_gram_cross_divided_tensor_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PhysicalMixedGram.packet_gram_cross_divided_jets_of_physical_frames : ∀ {n N : ℕ} {ι : Type u_3} {κ : Type u_4} (J : ℕ)
+  (O S Ω : Set D),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (c : D) (s : { r // 0 < r }),
+        Set.MapsTo (fun y => c + ↑s • y) O Ω →
+          ∀ (I : Finset ι) (L : Finset κ) (a : ι → D → ℝ) (U : ι → D → V) (b : κ → D → ℝ) (W : κ → D → V)
+            (r : ι → { u // 0 < u }) (r' : κ → { u // 0 < u }) (A P : ι → ℝ) (B Q : κ → ℝ) (μ C t : ℝ),
+            μ ≠ 0 →
+              0 < C →
+                0 ≤ t →
+                  ∀ (v w : D),
+                    ‖v‖ ≤ 1 →
+                      ‖w‖ ≤ 1 →
+                        (∀ i ∈ I, JetBudget (J + 1) nativeScale O S (a i) (A i)) →
+                          (∀ j ∈ L, JetBudget (J + 1) nativeScale O S (b j) (B j)) →
+                            (∀ i ∈ I, JetBudget (J + 1) (r i) Ω ((fun y => c + ↑s • y) '' S) (U i) (P i)) →
+                              (∀ j ∈ L, JetBudget (J + 1) (r' j) Ω ((fun y => c + ↑s • y) '' S) (W j) (Q j)) →
+                                (∀ i ∈ I, ↑s ≤ ↑(r i)) →
+                                  (∀ j ∈ L, ↑s ≤ ↑(r' j)) →
+                                    (∀ i ∈ I, ↑s / ↑(r i) ≤ t) →
+                                      (∀ j ∈ L, ↑s / ↑(r' j) ≤ t) →
+                                        (∀ p ∈ (fun y => c + ↑s • y) '' O,
+                                            ∀ i ∈ I,
+                                              ∀ j ∈ L,
+                                                (p ∈ tsupport fun q => a i ((↑s)⁻¹ • (q - c))) →
+                                                  (p ∈ tsupport fun q => b j ((↑s)⁻¹ • (q - c))) →
+                                                    inner ℝ (U i p) (W j p) = 0) →
+                                          have main := μ • packetPosition I a fun i y => U i (c + ↑s • y);
+                                          have donor := (μ / (2 * C)) • packetPosition L b fun j y => W j (c + ↑s • y);
+                                          JetBudget J nativeScale O S
+                                            (fun x =>
+                                              (coordinateGram (main + donor) x v w - coordinateGram main x v w -
+                                                  coordinateGram donor x v w) /
+                                                μ ^ 2)
+                                            ((((2 ^ J) ^ 3 * ∑ i ∈ I, A i * P i) * ∑ j ∈ L, B j * Q j) *
+                                                (2 * t + t ^ 2) /
+                                              C)
+'CriticalEmbedding.ThirdBatch07.PhysicalMixedGram.packet_gram_cross_divided_jets_of_physical_frames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,42 @@
+{
+  "source_base": "d168aac74c00c613596481203a011b8d9bff09c8",
+  "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "runs": [
+    {
+      "log": "terminal-first.log",
+      "exit_code": 1,
+      "bytes": 19651,
+      "sha256": "897e1eb7758daa057191705131aca864db2295377b9f0e5ef09c43cc3a970528",
+      "interpretation": "Actual row_ordered_cross elaboration failure: an additive commutativity goal remained. Repaired only in the proof body."
+    },
+    {
+      "log": "c07-first-complete.log",
+      "exit_code": 1,
+      "bytes": 52716,
+      "sha256": "e86944592c0f5c5b24afcc6b1b380f47e32f9d039b731be692e22d895018d01b",
+      "interpretation": "Sparse local checkout missed existing NativeResidual.lean; SlowRadius and dependent targets could not import it. Restored exact blob 780e21b19e9b278da7e7bb15555e6c6503db21dd."
+    },
+    {
+      "log": "c07-second-complete.log",
+      "exit_code": 0,
+      "bytes": 77876,
+      "sha256": "ebd6c6750069f9307fb4e81ca453bab9780c4ee355b76285a81a64285f80d41c",
+      "interpretation": "All seven theorem targets and Checks built (3768 jobs). Six warnings concern two redundant tactic tails in MixedGramJets; these were subsequently removed for strict revalidation."
+    }
+  ],
+  "successful_run_source_blobs": {
+    "TerminalMixedGram.lean": "d3762b8d79462ba078f445da2bad18f0a33307f3",
+    "MixedGramJets.lean": "8875893997dfa7bcc4f2d25579d4b7518043d23a",
+    "MixedGramTensor.lean": "97a5f8f96c7d1540747499afc57002b7049fa6fd",
+    "PhysicalMixedGram.lean": "9d18ae4a716c7a4e73c0c5f39a5eba59a36ce3ed",
+    "Checks.lean": "37acb2d8b0ef4509539ac0e925717061b0f5641f"
+  },
+  "limitations": [
+    "This is not a build of Theorem 1. The public default root is still only the target proposition.",
+    "The first successful source has unused tactic warnings; the updated warning-free body requires its separate strict receipt.",
+    "Three earlier owner-interrupted upstream builds exited 130 during cache recovery, not as mathematical failures.",
+    "No transported-residual theorem is included in this seven-theorem run."
+  ]
+}

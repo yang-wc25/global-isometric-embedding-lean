@@ -1,13 +1,44 @@
-# Third batch 7: terminal mixed Gram
+# Third batch, window 7: the actual terminal mixed Gram
 
-**Status: reviewed phase-one interfaces; no C07 Lean proof or native acceptance yet. Theorem 1 remains open.**
+The first packet contains **nine proved theorems and five definitions**. Its five producer files passed Lean 4.35.0 with warnings treated as errors. Explicit All and Checks targets passed lake build (3770 jobs); the unchanged default target also passed (2608 jobs). Fourteen actual type and kernel-axiom queries report only propext, Classical.choice and Quot.sound. Independent consumers accepted all nine complete frozen signatures. See [VALIDATION.md](VALIDATION.md), [C_NATIVE_REVIEW.md](C_NATIVE_REVIEW.md) and the raw [verification records](verification).
 
-This packet adds the owned C07.H7Cross refinement of the existing I02c/H7 dependency. For the same native main position P and strong donor position Q it aims to prove the actual mixed metric difference gamma(P+Q)-gamma(P)-gamma(Q). On an open buffered domain, orthogonality on common scalar topological supports removes the leading velocity product. The remaining terms contain one or two positive derivatives of the preceding normal columns. Their intended full finite-grade price is (2^J)^3/C times the two original coefficient-budget sums times (2t+t²), after division by mu squared.
+**Full H7 and Theorem 1 remain open.** These are chart-level inputs to the existing I02c/H7 construction. The default root imports the target proposition; its successful build is not a proof of the target. The global manifold, metric and dimension hypotheses have not been changed.
 
-- [BLUEPRINT.md](BLUEPRINT.md) fixes the small dependency refinement and exact public theorem headers before implementation.
-- [REUSE.md](REUSE.md) records the existing producer interfaces and pinned package boundary.
-- [AUDIT.md](AUDIT.md) records independent source/signature review and remaining geometric hypotheses.
+## The actual maps and estimate
 
-Only CriticalEmbedding/ThirdBatch07/ is owned by this new window. Original Installation, NewBatch07, public entry points and package files remain with their current owners. The Issue #1 registration is [7460549958](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460549958). The same three direct agents handle reuse/jets, true derivative identities, and independent audit; no descendants or timers are used. Publication of this phase-one packet does not stop implementation.
+On the same native chart, the two positions are:
 
-Implementation targets are TerminalMixedGram.lean and MixedGramJets.lean; Checks.lean and validation records will be added only with actual execution evidence. The final project release still requires the same arbitrary closed-manifold endpoint, full build, and a standard-axiom-only audit of the proved endpoint.
+    main(x)  = μ · Σᵢ aᵢ(x) Uᵢ(x)
+    donor(x) = μ/(2C) · Σⱼ bⱼ(x) Wⱼ(x)
+
+The mixed field is the Gram of their actual sum minus their two self-Grams. Where both scalar topological supports meet, orthogonality cancels the two leading amplitude velocities. Outside either support, that scalar vanishes on a neighborhood, so its derivative vanishes. The three remaining products differentiate an old column once, once or twice. For nonzero μ, positive C, nonnegative t and finite grade J, the full tensor budget is:
+
+    (2^J)^3 · (Σᵢ Aᵢ Pᵢ) · (Σⱼ Bⱼ Qⱼ) · (2t + t²) / C
+
+The hypotheses provide original scalar J+1 budgets, old-column J budgets and J+1 regularity, and t-small positive derivatives. They do not assume a bound on the final mixed Gram. Support orthogonality holds throughout the open buffer O containing S; a condition only on S would not justify the finite-jet cancellation.
+
+The physical-width theorem pulls the original columns back by the same affine map y ↦ c+s·y. Each row retains its own paid old width r; s/r ≤ 1 and s/r ≤ t produce the two native budgets. Both actual scalar supports are transferred through the affine homeomorphism. This theorem does not construct the old fields.
+
+The vector theorem treats the same local residual Σᵢ mᵢ(x)T(x)(Rᵢ(x)). An orthonormal basis of its fixed local fiber gives an exact scalar-column packet. Coordinate and column readings preserve budgets; the mask product costs 2^(J+1), and all d fiber coordinates are explicitly counted. No global frame is assumed. Zero dimensions, empty finite sets and grade zero are retained.
+
+## Accepted declarations
+
+All names have prefix CriticalEmbedding.ThirdBatch07.
+
+| Module | Theorems | Content |
+|---|---|---|
+| [TerminalMixedGram](TerminalMixedGram.lean) | row_derivative; row_ordered_cross; packet_gram_cross | True derivatives, supported cancellation and both slot orders of the finite packets. |
+| [MixedGramJets](MixedGramJets.lean) | mixedRowRemainder_jets; packet_gram_cross_divided_jets | The three surviving products and the complete normalized scalar cross term. |
+| [MixedGramTensor](MixedGramTensor.lean) | packet_gram_cross_divided_tensor_jets | Full continuous bilinear tensor and iterated-derivative norm. |
+| [PhysicalMixedGram](PhysicalMixedGram.lean) | packet_gram_cross_divided_jets_of_physical_frames | Genuine old physical widths and inverse-pulled supports. |
+| [TransportedResidualGram](TransportedResidualGram.lean) | masked_transport_packet_eq; masked_transport_cross_divided_tensor_jets | Exact local vector expansion and its tensor estimate. |
+
+The five definitions are rowPosition, leadingVelocity, slowVelocity, mixedRowRemainder and packetPosition in TerminalMixedGram. [All](All.lean) imports the producers. [Checks](Checks.lean) queries all fourteen public names. [IndependentChecks](IndependentChecks.lean) and [TransportIndependentChecks](TransportIndependentChecks.lean) consume the seven and two full frozen theorem statements.
+
+## Source, ownership and continuation
+
+The fixed paper is global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff1d, papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex, blob c823daa54a9eac94ac2c2fc5926082c84ab415ab, especially 2067–2070, 2124–2141 and 2188–2207. Issue #1 comments 7460549958, 7460940486 and 7461159344 record the claims. This window writes only CriticalEmbedding/ThirdBatch07; original Installation, NewBatch07 and all other windows retain their work. Root controls, public DAG, package pins, Lake configuration and the public root are unchanged.
+
+The original exact interfaces were published in 6df9f21a; tensor, physical and transported-vector continuations in 65a491cb. See [BLUEPRINT](BLUEPRINT.md), [CONTINUATION_BLUEPRINT](CONTINUATION_BLUEPRINT.md) and [TRANSPORT_BLUEPRINT](TRANSPORT_BLUEPRINT.md).
+
+[FOUR_MODE_BLUEPRINT](FOUR_MODE_BLUEPRINT.md), published in 29a7fcdf, freezes the next actual four-vector primitive input. Its proof is outside this nine-theorem acceptance packet. Existing PeriodicNativeJets and FourierMeanDebit provide the general estimates. Elected fields, physical budgets, true normal transport, overlap compatibility, main self-Gram comparison and the background linear terms remain geometric obligations. The same three direct agents continue; local acceptance and publication are not stopping conditions.

@@ -1,0 +1,43 @@
+{
+  "state": "passed",
+  "argv": [
+    "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/ThirdBatch07/TransportIndependentChecks.lean"
+  ],
+  "cwd": "/workspace/scratch/d347d43f4c1d/repo",
+  "before": {
+    "TerminalMixedGram.lean": "d3762b8d79462ba078f445da2bad18f0a33307f3",
+    "MixedGramJets.lean": "85b32e0a9a040af9128de9704b616c77552513f4",
+    "MixedGramTensor.lean": "97a5f8f96c7d1540747499afc57002b7049fa6fd",
+    "TransportedResidualGram.lean": "0be96edcf206c9f756c7c27d76aae0f8705c8fea",
+    "TransportIndependentChecks.lean": "5c77d02692970c79b57aaf272fcbfbc7e0cc9d16"
+  },
+  "queued": "2026-12-06T16:53:46.606769+00:00",
+  "start": "2026-12-06T16:55:49.953334+00:00",
+  "exit_code": 0,
+  "end": "2026-12-06T16:55:55.157621+00:00",
+  "after": {
+    "TerminalMixedGram.lean": "d3762b8d79462ba078f445da2bad18f0a33307f3",
+    "MixedGramJets.lean": "85b32e0a9a040af9128de9704b616c77552513f4",
+    "MixedGramTensor.lean": "97a5f8f96c7d1540747499afc57002b7049fa6fd",
+    "TransportedResidualGram.lean": "0be96edcf206c9f756c7c27d76aae0f8705c8fea",
+    "TransportIndependentChecks.lean": "5c77d02692970c79b57aaf272fcbfbc7e0cc9d16"
+  },
+  "axioms": {
+    "CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_packet_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_cross_divided_tensor_jets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "log_sha256": "7666d619980a71899c6dcb7e856c38c322b02367f5997cd6251f62f2a143e64e"
+}

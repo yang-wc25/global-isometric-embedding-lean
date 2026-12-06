@@ -1,0 +1,45 @@
+import CriticalEmbedding.ThirdBatch07.All
+
+/-! Explicit type and kernel-axiom audit of the C07 mixed-Gram declarations. -/
+
+#check @CriticalEmbedding.ThirdBatch07.TerminalMixedGram.rowPosition
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalMixedGram.rowPosition
+
+#check @CriticalEmbedding.ThirdBatch07.TerminalMixedGram.leadingVelocity
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalMixedGram.leadingVelocity
+
+#check @CriticalEmbedding.ThirdBatch07.TerminalMixedGram.slowVelocity
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalMixedGram.slowVelocity
+
+#check @CriticalEmbedding.ThirdBatch07.TerminalMixedGram.mixedRowRemainder
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalMixedGram.mixedRowRemainder
+
+#check @CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition
+
+#check @CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_derivative
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_derivative
+
+#check @CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_ordered_cross
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_ordered_cross
+
+#check @CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packet_gram_cross
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packet_gram_cross
+
+#check @CriticalEmbedding.ThirdBatch07.MixedGramJets.mixedRowRemainder_jets
+#print axioms CriticalEmbedding.ThirdBatch07.MixedGramJets.mixedRowRemainder_jets
+
+#check @CriticalEmbedding.ThirdBatch07.MixedGramJets.packet_gram_cross_divided_jets
+#print axioms CriticalEmbedding.ThirdBatch07.MixedGramJets.packet_gram_cross_divided_jets
+
+#check @CriticalEmbedding.ThirdBatch07.MixedGramTensor.packet_gram_cross_divided_tensor_jets
+#print axioms CriticalEmbedding.ThirdBatch07.MixedGramTensor.packet_gram_cross_divided_tensor_jets
+
+#check @CriticalEmbedding.ThirdBatch07.PhysicalMixedGram.packet_gram_cross_divided_jets_of_physical_frames
+#print axioms CriticalEmbedding.ThirdBatch07.PhysicalMixedGram.packet_gram_cross_divided_jets_of_physical_frames
+
+#check @CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_packet_eq
+#print axioms CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_packet_eq
+
+#check @CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_cross_divided_tensor_jets
+#print axioms CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_cross_divided_tensor_jets

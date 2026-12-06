@@ -1,0 +1,116 @@
+{
+  "state": "PASSED",
+  "commands": [
+    {
+      "name": "explicit",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch07.All",
+        "CriticalEmbedding.ThirdBatch07.Checks",
+        "--fail-fast"
+      ],
+      "start_utc": "2026-12-06T16:55:06.365866+00:00",
+      "elapsed_seconds": 21.645,
+      "exit_code": 0,
+      "log": "explicit.log"
+    },
+    {
+      "name": "default",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "start_utc": "2026-12-06T16:55:28.011143+00:00",
+      "elapsed_seconds": 6.419,
+      "exit_code": 0,
+      "log": "default.log"
+    },
+    {
+      "name": "TransportedResidualGram",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/ThirdBatch07/TransportedResidualGram.lean"
+      ],
+      "start_utc": "2026-12-06T16:55:34.430151+00:00",
+      "elapsed_seconds": 7.062,
+      "exit_code": 0,
+      "log": "TransportedResidualGram.log"
+    },
+    {
+      "name": "All",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/ThirdBatch07/All.lean"
+      ],
+      "start_utc": "2026-12-06T16:55:41.492415+00:00",
+      "elapsed_seconds": 4.247,
+      "exit_code": 0,
+      "log": "All.log"
+    },
+    {
+      "name": "Checks",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/ThirdBatch07/Checks.lean"
+      ],
+      "start_utc": "2026-12-06T16:55:45.740153+00:00",
+      "elapsed_seconds": 4.211,
+      "exit_code": 0,
+      "log": "Checks.log"
+    }
+  ],
+  "files": {
+    "TerminalMixedGram": {
+      "bytes": 6610,
+      "sha256": "1cac0364e7520137aa190c02064e59b87b5b0cea9b25540580ebde0355322c98",
+      "git_blob": "d3762b8d79462ba078f445da2bad18f0a33307f3"
+    },
+    "MixedGramJets": {
+      "bytes": 8895,
+      "sha256": "79f0f67467de86ed44b8af8da778fdba12faa59add1736e64250409dc47e400c",
+      "git_blob": "85b32e0a9a040af9128de9704b616c77552513f4"
+    },
+    "MixedGramTensor": {
+      "bytes": 5282,
+      "sha256": "b59c1f03463b8d379cd9f606f70f3c78cbee1ab1281991a23b2210b499bc9454",
+      "git_blob": "97a5f8f96c7d1540747499afc57002b7049fa6fd"
+    },
+    "PhysicalMixedGram": {
+      "bytes": 5762,
+      "sha256": "350a4aa05ccabae1fe6ddb16984d959011553069589403c78a734f8254a52c7f",
+      "git_blob": "9d18ae4a716c7a4e73c0c5f39a5eba59a36ce3ed"
+    },
+    "TransportedResidualGram": {
+      "bytes": 6709,
+      "sha256": "b538c32107fb25093102a221b073fc444c11f1bd6ecf312a1341d646cedf09bb",
+      "git_blob": "0be96edcf206c9f756c7c27d76aae0f8705c8fea"
+    },
+    "All": {
+      "bytes": 204,
+      "sha256": "b4ca56a4f0f5ed3e3a2f8366afb72d83018db2f901c4fd838e739ab47661513a",
+      "git_blob": "fa4ebf2aaf04469bd5e8aacb55c9c1b9e038c5e6"
+    },
+    "Checks": {
+      "bytes": 2495,
+      "sha256": "600ff1c2d97d39b563623cc9dbb64d56175ae4668bffdc127061ef518e2056c4",
+      "git_blob": "93ebe8ec3ebba0cfc8867977de854204ab9f5d1d"
+    }
+  },
+  "lock": {
+    "device": 65040,
+    "inode": 934756
+  }
+}
