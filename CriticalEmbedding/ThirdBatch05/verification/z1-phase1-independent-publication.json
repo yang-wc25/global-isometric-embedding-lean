@@ -1,0 +1,607 @@
+{
+  "schema": "tb05-z1-phase1-independent-fixed-commit-review-v1",
+  "recorded_utc": "2026-12-06T22:03:41.211834+00:00",
+  "reviewer": "ThirdBatch05 independent source and receipt auditor",
+  "commit": "66946b1e200430e6e62fca66f76831aebafd5aab",
+  "sole_parent": "7f9a8e57a588793efb260807a2a099aed038a02c",
+  "root_tree": "6d913117049bda4a97ac8bb9ddebd145bf1c137d",
+  "critical_embedding_tree": "a3b8c5a374dfa88c3c8b4745d98a319b63d98ae4",
+  "owned_tree": "519e681eff2d54a30c27e2688394d2e5d03b01df",
+  "method": "GitHub fixed-commit full UTF-8 GETs of all eight files. Compared all raw bytes to the reviewed final staged packet and original files, then recalculated Git blob and SHA-256. Read the actual parent DAG in full as a separate request. Read both commit objects, root trees, CriticalEmbedding trees and nontruncated complete recursive owned trees. Rebuilt every root, CriticalEmbedding and owned-tree Git object with directory-aware Git ordering, octal mode serialization and binary object identities.",
+  "full_files": 8,
+  "total_bytes": 146247,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/Z1_BLUEPRINT.md",
+      "bytes": 24008,
+      "git_blob": "31481b94c7aa070513081668d2651113fd449bd8",
+      "sha256": "d1352b73c97d2dbf4c21b2e90997fdfcdb919a8f2e9630144e991e72ce635dd0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/z1-declaration.txt",
+      "bytes": 679,
+      "git_blob": "33ef578513ac268a9e8edbddbbbb9f3fed0db686",
+      "sha256": "04847d53737c40288d725caf7f6e768ba9937c6074b3f64326327df5879f6964"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/z1-checks-declaration.txt",
+      "bytes": 841,
+      "git_blob": "7df9f35209583c8558916c389b9892e0d8795e0c",
+      "sha256": "72424d1461d9fb1e5dfcb3c65b9546a874ff6f251f6310c262917197669640f4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-reuse-dependencies.json",
+      "bytes": 66987,
+      "git_blob": "9840927934dd40378bcd3b333fc6b977299225b7",
+      "sha256": "8dcf2fe736153dd6af4dd7ddffecbc1d8a677186c255d26b9f21d9f09abf1af9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-upstream-root-readback.json",
+      "bytes": 8352,
+      "git_blob": "bd66d56099a224e087a01b142286571d45219e51",
+      "sha256": "7834ade1694e6d54acc01f1a7f33ca73ae00935b0dc0faf1eed9f39af7f8ab4d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-claim-registration.json",
+      "bytes": 11841,
+      "git_blob": "97924ce43593add67e734c08bd5a42f573ed6d0b",
+      "sha256": "57f0b8030e12f8318f4cb54dfb974471bd8b7d25481c8aa3b3d46e3b00102da9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/r1-handoff-publication.json",
+      "bytes": 2748,
+      "git_blob": "e27f46e16c7d0174c3534459abab87a68ff1f091",
+      "sha256": "7e5dd69d0b1da053ed4f78d562f2fd64e76b75ae6850d5b4ebf4df42e38d48ed"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 30791,
+      "git_blob": "1b6d434053fe3703abdeb25eb8f53d398dd4d0ed",
+      "sha256": "1dbed1742cc67c2fb3a7c74a9ce7b0b723ea36f6da670efb94beb270800d3249"
+    }
+  ],
+  "complete_heads": {
+    "public": {
+      "bytes": 679,
+      "git_blob": "33ef578513ac268a9e8edbddbbbb9f3fed0db686",
+      "sha256": "04847d53737c40288d725caf7f6e768ba9937c6074b3f64326327df5879f6964"
+    },
+    "anonymous_consumer": {
+      "bytes": 841,
+      "git_blob": "7df9f35209583c8558916c389b9892e0d8795e0c",
+      "sha256": "72424d1461d9fb1e5dfcb3c65b9546a874ff6f251f6310c262917197669640f4"
+    },
+    "both_match_full_blueprint_and_both_versions_of_claim": true
+  },
+  "trees": {
+    "7f9a8e57a588793efb260807a2a099aed038a02c": [
+      {
+        "path": ".",
+        "tree": "ab7d1fe744a9057cbf97c665ca7a7fbd06b28a3e"
+      },
+      {
+        "path": "CriticalEmbedding",
+        "tree": "7475a820dd34dfe9cdb01c910288b7c832fa4c3f"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05",
+        "tree": "f2b1494e7d0e33dbb2f07819720c6b1feb99c1bf"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification",
+        "tree": "cacfbfc5013c2421633716029928bb6be5948445"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/equator-repair-01",
+        "tree": "4f78aa69118caab5e953c05e1c798ede66708632"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01",
+        "tree": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-01",
+        "tree": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-02",
+        "tree": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-03",
+        "tree": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-04",
+        "tree": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-05",
+        "tree": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-06",
+        "tree": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/fresh20-01",
+        "tree": "4b32635efd69be4baabd8a24fad3fd2d321df97e"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/fresh20-02",
+        "tree": "402e1cebb30803b03a7c6cd70f56caf889327882"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/homotopy-cache-01",
+        "tree": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01",
+        "tree": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/k2-development-01",
+        "tree": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/packet-01",
+        "tree": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/packet-02",
+        "tree": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03",
+        "tree": "5b99beead36c081f84d44c0e9a0576d457713038"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04",
+        "tree": "b811474a0681268884b1ae8f53dd883db5ef7661"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05",
+        "tree": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/pending-candidates-01",
+        "tree": "603fb52bb9e9397a972881301a6a3672efe74651"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/u1-release-01",
+        "tree": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+      }
+    ],
+    "66946b1e200430e6e62fca66f76831aebafd5aab": [
+      {
+        "path": ".",
+        "tree": "6d913117049bda4a97ac8bb9ddebd145bf1c137d"
+      },
+      {
+        "path": "CriticalEmbedding",
+        "tree": "a3b8c5a374dfa88c3c8b4745d98a319b63d98ae4"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05",
+        "tree": "519e681eff2d54a30c27e2688394d2e5d03b01df"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification",
+        "tree": "598bf98db3c99872d32d3e4c2152afded47aa9ee"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/equator-repair-01",
+        "tree": "4f78aa69118caab5e953c05e1c798ede66708632"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01",
+        "tree": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-01",
+        "tree": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-02",
+        "tree": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-03",
+        "tree": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-04",
+        "tree": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-05",
+        "tree": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/first-06",
+        "tree": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/fresh20-01",
+        "tree": "4b32635efd69be4baabd8a24fad3fd2d321df97e"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/fresh20-02",
+        "tree": "402e1cebb30803b03a7c6cd70f56caf889327882"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/homotopy-cache-01",
+        "tree": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01",
+        "tree": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/k2-development-01",
+        "tree": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/packet-01",
+        "tree": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/packet-02",
+        "tree": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03",
+        "tree": "5b99beead36c081f84d44c0e9a0576d457713038"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04",
+        "tree": "b811474a0681268884b1ae8f53dd883db5ef7661"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05",
+        "tree": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/pending-candidates-01",
+        "tree": "603fb52bb9e9397a972881301a6a3672efe74651"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/u1-release-01",
+        "tree": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+      }
+    ]
+  },
+  "tree_position_count": 48,
+  "distinct_tree_objects": 24,
+  "siblings_unchanged": {
+    "root": [
+      [
+        "BUILD_STATUS.md",
+        "blob",
+        "100644",
+        "915eb0d1c5fb79ddf3d53f8b89e41aaa2e7d22a6"
+      ],
+      [
+        "COORDINATION.md",
+        "blob",
+        "100644",
+        "f879eaa84dcbc7a918a39ca8a3a6b939438d805e"
+      ],
+      [
+        "COORDINATOR_REVIEW.md",
+        "blob",
+        "100644",
+        "a353d08e47f144bcb2030b1695f248919b04e908"
+      ],
+      [
+        "CriticalEmbedding.lean",
+        "blob",
+        "100644",
+        "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+      ],
+      [
+        "DEPENDENCY_GRAPH.md",
+        "blob",
+        "100644",
+        "8c5fde763d56c64c73da8037e3c01cedf086f70a"
+      ],
+      [
+        "DISPATCH.md",
+        "blob",
+        "100644",
+        "4ef5be31861bc4bb27e7ba45528043cf3e648464"
+      ],
+      [
+        "README.md",
+        "blob",
+        "100644",
+        "143f9f290553b203216322c48420694e68a979ae"
+      ],
+      [
+        "REUSE.md",
+        "blob",
+        "100644",
+        "ea1cd3ce69f29574904f63e6096a63cddf98becc"
+      ],
+      [
+        "dag.json",
+        "blob",
+        "100644",
+        "8e91636437cb07cc7a0418b9979b5af2b3388e3d"
+      ],
+      [
+        "lake-manifest.json",
+        "blob",
+        "100644",
+        "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+      ],
+      [
+        "lakefile.lean",
+        "blob",
+        "100644",
+        "2828c4903efb104bdf07630ebc7ebe733de92d07"
+      ],
+      [
+        "lean-toolchain",
+        "blob",
+        "100644",
+        "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+      ]
+    ],
+    "CriticalEmbedding": [
+      [
+        "Coefficients",
+        "tree",
+        "040000",
+        "ceffee7c893be8619b5d88ecc6a9da3c722ab336"
+      ],
+      [
+        "CompactParametrix",
+        "tree",
+        "040000",
+        "31f7163e64d4f67a25626864039892ca337f42cc"
+      ],
+      [
+        "Convergence",
+        "tree",
+        "040000",
+        "cb92b5b67befafe9945ba00c3281828514413ceb"
+      ],
+      [
+        "Correction",
+        "tree",
+        "040000",
+        "8638ad4d61391982e620bc92dc442fc6c646ad63"
+      ],
+      [
+        "Endpoint",
+        "tree",
+        "040000",
+        "f15b865fcc388c82ff5146ee4fe2f6ee093a2b26"
+      ],
+      [
+        "Foundations",
+        "tree",
+        "040000",
+        "a296bfa32b626f6921bd27ba7c97d81e895b6781"
+      ],
+      [
+        "Incidence",
+        "tree",
+        "040000",
+        "bd70ecf081f225eff49a0ef9ccf1e0f74350ecf1"
+      ],
+      [
+        "Installation",
+        "tree",
+        "040000",
+        "7500bd2183ba64c4a48603c2d0e2c1d80fa5522a"
+      ],
+      [
+        "NewBatch01",
+        "tree",
+        "040000",
+        "ebe759a3c64e0f843d56f561349efcf16a14193e"
+      ],
+      [
+        "NewBatch02",
+        "tree",
+        "040000",
+        "2ed23b79c90d0d3bde114828cb877bd7f1cf5a07"
+      ],
+      [
+        "NewBatch04",
+        "tree",
+        "040000",
+        "6a00d3da0cb733fc9a0c113a14258d8b93e18db6"
+      ],
+      [
+        "NewBatch05",
+        "tree",
+        "040000",
+        "7474a1d5bb6fda5872b3d31c00e19a48790ba47b"
+      ],
+      [
+        "NewBatch06",
+        "tree",
+        "040000",
+        "84afd542ca69b07b0ddc5aca1adc54e325345dc6"
+      ],
+      [
+        "NewBatch07",
+        "tree",
+        "040000",
+        "d7033f46226965ea69b4e020cfd448807097f47b"
+      ],
+      [
+        "NewBatch08",
+        "tree",
+        "040000",
+        "1edd7b1793c7654c523ea031efc3a226161c64f3"
+      ],
+      [
+        "NewBatch09",
+        "tree",
+        "040000",
+        "1f1f5f3b2cefa7cf20e3d2cd101d7f039a84769e"
+      ],
+      [
+        "NewBatch10",
+        "tree",
+        "040000",
+        "aa4392b4b04261dcee4132be0b71e1e08e1f0b00"
+      ],
+      [
+        "Reference",
+        "tree",
+        "040000",
+        "873b8579f079d7354d04cdb2203336ac04f66601"
+      ],
+      [
+        "SignedPencils",
+        "tree",
+        "040000",
+        "c7409a9de20a28eec5d719b98cccf977a4469588"
+      ],
+      [
+        "Stress",
+        "tree",
+        "040000",
+        "c91b7709a9d2e78da4f26f256b3c43989dc8b176"
+      ],
+      [
+        "ThirdBatch01",
+        "tree",
+        "040000",
+        "a65554424068893ee70ff976ff25698075008b96"
+      ],
+      [
+        "ThirdBatch02",
+        "tree",
+        "040000",
+        "d7ef2eb7a4a0cc805893e0d6cd1e180a3162ca2e"
+      ],
+      [
+        "ThirdBatch03",
+        "tree",
+        "040000",
+        "cbbb6c2ac1cd02b2a38c80216a568ccc269e4822"
+      ],
+      [
+        "ThirdBatch04",
+        "tree",
+        "040000",
+        "9144c983dabd468e5443323e238309e10ba0b768"
+      ],
+      [
+        "ThirdBatch06",
+        "tree",
+        "040000",
+        "adcb813992fbed5e07bfae8f372b058d48d5e27a"
+      ],
+      [
+        "ThirdBatch07",
+        "tree",
+        "040000",
+        "8cc7fbb29ddcf1335618b95b24d8c5f2be8961ed"
+      ],
+      [
+        "ThirdBatch08",
+        "tree",
+        "040000",
+        "406dde30deb4a412aaefa1b0ab94b8f36799ea4f"
+      ],
+      [
+        "ThirdBatch09",
+        "tree",
+        "040000",
+        "356a18915a8d310b7290cd4bf38afe6768b4fddd"
+      ],
+      [
+        "ThirdBatch10",
+        "tree",
+        "040000",
+        "bfae1796432cfeabf966ab3f3b39d39ef09969f3"
+      ]
+    ]
+  },
+  "preservation": {
+    "parent_leaves": 181,
+    "child_leaves": 188,
+    "old_unchanged": 180,
+    "new": [
+      "Z1_BLUEPRINT.md",
+      "verification/r1-handoff-publication.json",
+      "verification/z1-claim-registration.json",
+      "verification/z1-reuse-dependencies.json",
+      "verification/z1-upstream-root-readback.json",
+      "z1-checks-declaration.txt",
+      "z1-declaration.txt"
+    ],
+    "modified": [
+      "dag.json"
+    ],
+    "deleted": [],
+    "changed_canonical_lean_or_binary": false
+  },
+  "dag": {
+    "fixed_parent_bytes": 26004,
+    "fixed_parent_blob": "b6f853ad8db4b6d41eed5810f29bc830f3d87812",
+    "fixed_child_bytes": 30791,
+    "fixed_child_blob": "1b6d434053fe3703abdeb25eb8f53d398dd4d0ed",
+    "unchanged_old_nodes": 12,
+    "all_old_nonnodes_top_fields_unchanged": true,
+    "appended_node": "T05-Z1",
+    "private_dependency_edges": {
+      "Z1.1": [
+        "existing B01 linear coordinate completion",
+        "rank-nullity"
+      ],
+      "Z1.2": [
+        "Z1.1",
+        "strict inverse function theorem"
+      ],
+      "Z1.3": [
+        "Z1.2",
+        "open invertibility locus",
+        "smooth inverse at every target point"
+      ],
+      "Z1.4": [
+        "Z1.3",
+        "existing B01 predicate chart",
+        "open subtype restriction"
+      ],
+      "Z1.5": [
+        "Z1.4"
+      ],
+      "Z1.6": [
+        "Z1.3",
+        "Z1.4",
+        "Z1.5"
+      ],
+      "Z1.7": [
+        "Z1.1",
+        "Z1.3",
+        "Z1.4",
+        "Z1.6"
+      ],
+      "Z1.8": [
+        "Z1.5",
+        "Z1.6",
+        "Z1.7",
+        "existing immersion smoothness reflection"
+      ]
+    },
+    "corrected_api": "ContDiffAt.hasStrictFDerivAt'"
+  },
+  "claim_id": 7465652930,
+  "canonical_body_paths_absent_in_fixed_commit": [
+    "RegularZeroManifold.lean",
+    "Z1Checks.lean"
+  ],
+  "native_results_for_Z1": 0,
+  "accepted_public_declarations": 18,
+  "theorem1": "OPEN",
+  "reviewer_native_invocations": 0,
+  "remote_mutations_by_reviewer": 0
+}

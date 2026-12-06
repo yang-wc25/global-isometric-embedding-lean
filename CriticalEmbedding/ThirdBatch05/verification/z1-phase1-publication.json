@@ -1,0 +1,380 @@
+{
+  "record_kind": "actual_z1_phase_one_publication_and_root_readback",
+  "observed_at_utc": "2026-12-06 22:03:12 UTC",
+  "commit": "66946b1e200430e6e62fca66f76831aebafd5aab",
+  "sole_parent_expected_sha": "7f9a8e57a588793efb260807a2a099aed038a02c",
+  "force": false,
+  "update_ref_actual": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "success": true
+    },
+    "isError": false
+  },
+  "immediate_head": "66946b1e200430e6e62fca66f76831aebafd5aab",
+  "root": "6d913117049bda4a97ac8bb9ddebd145bf1c137d",
+  "critical": "a3b8c5a374dfa88c3c8b4745d98a319b63d98ae4",
+  "owned": "519e681eff2d54a30c27e2688394d2e5d03b01df",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/Z1_BLUEPRINT.md",
+      "bytes": 24008,
+      "git_blob": "31481b94c7aa070513081668d2651113fd449bd8",
+      "sha256": "d1352b73c97d2dbf4c21b2e90997fdfcdb919a8f2e9630144e991e72ce635dd0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/z1-declaration.txt",
+      "bytes": 679,
+      "git_blob": "33ef578513ac268a9e8edbddbbbb9f3fed0db686",
+      "sha256": "04847d53737c40288d725caf7f6e768ba9937c6074b3f64326327df5879f6964"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/z1-checks-declaration.txt",
+      "bytes": 841,
+      "git_blob": "7df9f35209583c8558916c389b9892e0d8795e0c",
+      "sha256": "72424d1461d9fb1e5dfcb3c65b9546a874ff6f251f6310c262917197669640f4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-reuse-dependencies.json",
+      "bytes": 66987,
+      "git_blob": "9840927934dd40378bcd3b333fc6b977299225b7",
+      "sha256": "8dcf2fe736153dd6af4dd7ddffecbc1d8a677186c255d26b9f21d9f09abf1af9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-upstream-root-readback.json",
+      "bytes": 8352,
+      "git_blob": "bd66d56099a224e087a01b142286571d45219e51",
+      "sha256": "7834ade1694e6d54acc01f1a7f33ca73ae00935b0dc0faf1eed9f39af7f8ab4d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-claim-registration.json",
+      "bytes": 11841,
+      "git_blob": "97924ce43593add67e734c08bd5a42f573ed6d0b",
+      "sha256": "57f0b8030e12f8318f4cb54dfb974471bd8b7d25481c8aa3b3d46e3b00102da9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/r1-handoff-publication.json",
+      "bytes": 2748,
+      "git_blob": "e27f46e16c7d0174c3534459abab87a68ff1f091",
+      "sha256": "7e5dd69d0b1da053ed4f78d562f2fd64e76b75ae6850d5b4ebf4df42e38d48ed"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 30791,
+      "git_blob": "1b6d434053fe3703abdeb25eb8f53d398dd4d0ed",
+      "sha256": "1dbed1742cc67c2fb3a7c74a9ce7b0b723ea36f6da670efb94beb270800d3249"
+    }
+  ],
+  "full_fixed_commit_readback": true,
+  "file_count": 8,
+  "total_utf8_bytes": 146247,
+  "verification": {
+    "full_files": 8,
+    "full_bytes": 146247,
+    "nested_exact_content_records": 0,
+    "merkle_tree_positions": 48,
+    "distinct_tree_hashes": 24,
+    "positions": [
+      {
+        "tree": "parent_root",
+        "directory": "",
+        "sha": "ab7d1fe744a9057cbf97c665ca7a7fbd06b28a3e"
+      },
+      {
+        "tree": "parent_critical",
+        "directory": "",
+        "sha": "7475a820dd34dfe9cdb01c910288b7c832fa4c3f"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "",
+        "sha": "f2b1494e7d0e33dbb2f07819720c6b1feb99c1bf"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification",
+        "sha": "cacfbfc5013c2421633716029928bb6be5948445"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/equator-repair-01",
+        "sha": "4f78aa69118caab5e953c05e1c798ede66708632"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/exports-01",
+        "sha": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-01",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-02",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-03",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-04",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-05",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-06",
+        "sha": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/fresh20-01",
+        "sha": "4b32635efd69be4baabd8a24fad3fd2d321df97e"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/fresh20-02",
+        "sha": "402e1cebb30803b03a7c6cd70f56caf889327882"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/homotopy-cache-01",
+        "sha": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/independent-18-01",
+        "sha": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/k2-development-01",
+        "sha": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/packet-01",
+        "sha": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/packet-02",
+        "sha": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/packet-03",
+        "sha": "5b99beead36c081f84d44c0e9a0576d457713038"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/packet-04",
+        "sha": "b811474a0681268884b1ae8f53dd883db5ef7661"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/packet-05",
+        "sha": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/pending-candidates-01",
+        "sha": "603fb52bb9e9397a972881301a6a3672efe74651"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/u1-release-01",
+        "sha": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+      },
+      {
+        "tree": "child_root",
+        "directory": "",
+        "sha": "6d913117049bda4a97ac8bb9ddebd145bf1c137d"
+      },
+      {
+        "tree": "child_critical",
+        "directory": "",
+        "sha": "a3b8c5a374dfa88c3c8b4745d98a319b63d98ae4"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "",
+        "sha": "519e681eff2d54a30c27e2688394d2e5d03b01df"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification",
+        "sha": "598bf98db3c99872d32d3e4c2152afded47aa9ee"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/equator-repair-01",
+        "sha": "4f78aa69118caab5e953c05e1c798ede66708632"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/exports-01",
+        "sha": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-01",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-02",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-03",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-04",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-05",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-06",
+        "sha": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/fresh20-01",
+        "sha": "4b32635efd69be4baabd8a24fad3fd2d321df97e"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/fresh20-02",
+        "sha": "402e1cebb30803b03a7c6cd70f56caf889327882"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/homotopy-cache-01",
+        "sha": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/independent-18-01",
+        "sha": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/k2-development-01",
+        "sha": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/packet-01",
+        "sha": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/packet-02",
+        "sha": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/packet-03",
+        "sha": "5b99beead36c081f84d44c0e9a0576d457713038"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/packet-04",
+        "sha": "b811474a0681268884b1ae8f53dd883db5ef7661"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/packet-05",
+        "sha": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/pending-candidates-01",
+        "sha": "603fb52bb9e9397a972881301a6a3672efe74651"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/u1-release-01",
+        "sha": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+      }
+    ]
+  },
+  "delta": {
+    "before": 181,
+    "after": 188,
+    "added": [
+      "Z1_BLUEPRINT.md",
+      "verification/r1-handoff-publication.json",
+      "verification/z1-claim-registration.json",
+      "verification/z1-reuse-dependencies.json",
+      "verification/z1-upstream-root-readback.json",
+      "z1-checks-declaration.txt",
+      "z1-declaration.txt"
+    ],
+    "changed": [
+      "dag.json"
+    ],
+    "removed": [],
+    "unchanged": 180,
+    "root_siblings": 12,
+    "critical_siblings": 29,
+    "bodies_absent": true
+  },
+  "dag_check": {
+    "old_nodes_preserved": 12,
+    "total_nodes": 13,
+    "top_fields_preserved": true,
+    "new_node": "T05-Z1"
+  },
+  "declaration_heads": {
+    "producer": {
+      "bytes": 679,
+      "git_blob": "33ef578513ac268a9e8edbddbbbb9f3fed0db686"
+    },
+    "consumer": {
+      "bytes": 841,
+      "git_blob": "7df9f35209583c8558916c389b9892e0d8795e0c"
+    }
+  },
+  "phase_boundary": {
+    "producer_body_present_at_publication": false,
+    "consumer_body_present_at_publication": false,
+    "root_readback_complete": true,
+    "independent_readback": "pending at this record timestamp",
+    "implementation_authorized": false
+  },
+  "status": {
+    "new_native_acceptance": 0,
+    "accepted_public_objects": 18,
+    "exact_theorem1": "OPEN",
+    "current_native_session": 2020
+  },
+  "claim_comment_id": 7465652930,
+  "correction_note": "Claim wording correction at 21:54:29 UTC preserved in the published registration record; full phase-one static reviews were subsequently completed before CAS.",
+  "upstream_registration": {
+    "R1": "Handed off as unclaimed at e8f83e39; later independently claimed by ThirdBatch06 comment7465663199 and phase-one published f182a8b8. Z1 remains disjoint."
+  }
+}

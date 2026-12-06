@@ -1,0 +1,109 @@
+{
+  "schema": "tb05-z1-implemented-uncompiled-source-snapshot-v1",
+  "recorded_utc": "2026-12-06 22:16:29 UTC",
+  "phase_one_commit": "66946b1e200430e6e62fca66f76831aebafd5aab",
+  "implementation_authorized_at": "2026-12-06 22:04:02 UTC",
+  "status": "IMPLEMENTED_UNCOMPILED_NOT_ACCEPTED",
+  "canonical_paths_in_main_at_phase_one": "both absent",
+  "sources": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/RegularZeroManifold.lean",
+      "content": "module\n\npublic import CriticalEmbedding.NewBatch01.Continuation.SubmersionRankChart\npublic import Mathlib.Analysis.Calculus.ContDiff.RCLike\npublic import Mathlib.Geometry.Manifold.SmoothEmbedding\n\n/-! The regular zero set with its subspace topology and the inclusion into its ambient space. -/\n\npublic noncomputable section\n\nnamespace CriticalEmbedding.ThirdBatch05\n\nopen Set Filter Manifold\nopen scoped ContDiff Manifold Topology\n\nuniverse uE uF\n\nvariable {E F D : Type*}\n  [NormedAddCommGroup E] [NormedSpace ℝ E]\n  [NormedAddCommGroup F] [NormedSpace ℝ F]\n  [NormedAddCommGroup D] [NormedSpace ℝ D]\n\n/-- Write the two conditions defining the zero set as successive subtypes. -/\nprivate def nestedZeroHomeomorph (U : Set E) (f : E → F) :\n    {x : E // x ∈ U ∧ f x = 0} ≃ₜ {u : U // f u.val = 0} where\n  toFun x := ⟨⟨x.val, x.property.1⟩, x.property.2⟩\n  invFun u := ⟨u.val.val, u.val.property, u.property⟩\n  left_inv _ := rfl\n  right_inv _ := rfl\n  continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _\n  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _\n\n/-- Coordinates on the zero slice of a product. -/\nprivate def zeroSliceHomeomorph (F D : Type*) [NormedAddCommGroup F] [NormedAddCommGroup D] :\n    {q : F × D // q.1 = 0} ≃ₜ D where\n  toFun q := q.val.2\n  invFun d := ⟨(0, d), rfl⟩\n  left_inv q := Subtype.ext (Prod.ext q.property.symm rfl)\n  right_inv _ := rfl\n  continuous_toFun := continuous_snd.comp continuous_subtype_val\n  continuous_invFun := (continuous_const.prodMk continuous_id).subtype_mk _\n\n/-- A completed equation and its inverse are smooth on the same open chart. -/\nprivate theorem exists_completed_zero_chart [CompleteSpace E]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    (x : E) (hx : x ∈ U) (hx₀ : f x = 0) (A : E ≃L[ℝ] F × D)\n    (hA : ∀ v, (A v).1 = fderiv ℝ f x v) :\n    ∃ e : OpenPartialHomeomorph E (F × D), x ∈ e.source ∧ e x = (0, 0) ∧\n      (∀ y, (e y).1 = f y) ∧ ContDiffOn ℝ ∞ e e.source ∧ ContDiffOn ℝ ∞ e.symm e.target := by\n  let L : E →L[ℝ] D := (ContinuousLinearMap.snd ℝ F D).comp A.toContinuousLinearMap\n  let J : E → F × D := fun y => (f y, L (y - x))\n  have hJ : ContDiffOn ℝ ∞ J U :=\n    hf.prodMk (L.contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn\n  have hDf : HasFDerivAt f (fderiv ℝ f x) x :=\n    ((hf.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt\n  have hDJ : HasFDerivAt J (A : E →L[ℝ] F × D) x := by\n    apply (hDf.prodMk (L.hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const x))).congr_fderiv\n    apply ContinuousLinearMap.ext\n    intro v\n    exact Prod.ext (hA v).symm rfl\n  have hstrict := (hJ.contDiffAt (hU.mem_nhds hx)).hasStrictFDerivAt' hDJ (by simp)\n  let e₀ := hstrict.toOpenPartialHomeomorph J\n  let S : Set E := U ∩ (fderiv ℝ J) ⁻¹' {T | T.IsInvertible}\n  have hS : IsOpen S := (hJ.continuousOn_fderiv_of_isOpen hU (by simp)).isOpen_inter_preimage\n    hU ContinuousLinearMap.isOpen_setOfPred_isInvertible\n  have hxS : x ∈ S := ⟨hx, A, hDJ.fderiv.symm⟩\n  let e := e₀.restrOpen S hS\n  refine ⟨e, ⟨hstrict.mem_toOpenPartialHomeomorph_source, hxS⟩, ?_, fun _ => rfl, ?_, ?_⟩\n  · change (f x, L (x - x)) = (0, 0)\n    rw [hx₀, sub_self, map_zero]\n  · exact hJ.mono fun y hy => (show y ∈ e₀.source ∩ S from hy).2.1\n  · intro a ha\n    have hy : e.symm a ∈ e₀.source ∩ S := e.map_target ha\n    obtain ⟨B, hB⟩ := hy.2.2\n    have hJs := hJ.contDiffAt (hU.mem_nhds hy.2.1)\n    have hD : HasFDerivAt (e : E → F × D) (B : E →L[ℝ] F × D) (e.symm a) := by\n      rw [hB]\n      exact (hJs.differentiableAt (by simp)).hasFDerivAt\n    exact (e.contDiffAt_symm ha hD hJs).contDiffWithinAt\n\n/-- The fiber chart and its ambient chart, including the domain guards for both coordinate laws. -/\nprivate structure ZeroChart (U : Set E) (f : E → F) (D : Type*)\n    [NormedAddCommGroup D] [NormedSpace ℝ D] (z : {x : E // x ∈ U ∧ f x = 0}) where\n  completion : E ≃L[ℝ] F × D\n  ambient : OpenPartialHomeomorph E (F × D)\n  fiber : OpenPartialHomeomorph {x : E // x ∈ U ∧ f x = 0} D\n  center : z ∈ fiber.source\n  center_zero : fiber z = 0\n  ambientSmooth : ContDiffOn ℝ ∞ ambient ambient.source\n  inverseSmooth : ContDiffOn ℝ ∞ ambient.symm ambient.target\n  source_mem : ∀ w ∈ fiber.source, w.val ∈ ambient.source\n  target_mem : ∀ d ∈ fiber.target, (0, d) ∈ ambient.target\n  forward : ∀ w ∈ fiber.source, fiber w = (ambient w.val).2\n  inverse : ∀ d ∈ fiber.target, (fiber.symm d).val = ambient.symm (0, d)\n\nprivate theorem nonempty_zero_chart [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    (z : {x : E // x ∈ U ∧ f x = 0}) (hz : Function.Surjective (fderiv ℝ f z.val)) :\n    Nonempty (ZeroChart U f (Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) z) := by\n  classical\n  let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n  let P := fderiv ℝ f z.val\n  have hr : P.toLinearMap.range = ⊤ := LinearMap.range_eq_top.mpr hz\n  have hdim : Module.finrank ℝ P.ker = Module.finrank ℝ E - Module.finrank ℝ F := by\n    have h := P.toLinearMap.finrank_range_add_finrank_ker\n    rw [hr, finrank_top] at h\n    change Module.finrank ℝ F + Module.finrank ℝ P.ker = Module.finrank ℝ E at h\n    omega\n  have hlinear : ∃ A : E ≃L[ℝ] F × D, ∀ v, (A v).1 = P v := by\n    simpa only [hdim] using CriticalEmbedding.NewBatch01.exists_linear_coordinate_completion P hz\n  obtain ⟨A, hA⟩ := hlinear\n  obtain ⟨e, hez, he₀, he₁, he, he'⟩ :=\n    exists_completed_zero_chart hU hf z.val z.property.1 z.property.2 A hA\n  let V : TopologicalSpace.Opens E := ⟨U, hU⟩\n  have hV : Nonempty V := ⟨⟨z.val, z.property.1⟩⟩\n  let eV := e.subtypeRestr (s := V) hV\n  let nested := nestedZeroHomeomorph U f\n  let slice := zeroSliceHomeomorph F D\n  let S : V → F := fun u => f u.val\n  have hfirst : ∀ u : V, (eV u).1 = S u := fun u => he₁ u.val\n  let b := CriticalEmbedding.NewBatch01.submersionPredicateChart eV S hfirst (· = 0) (nested z)\n  let c := (nested.transOpenPartialHomeomorph b).transHomeomorph slice\n  have hsrc (w : {x : E // x ∈ U ∧ f x = 0}) : w ∈ c.source ↔ w.val ∈ e.source := by\n    change (nested w).val ∈ (e.subtypeRestr (s := V) hV).source ↔ w.val ∈ e.source\n    rw [OpenPartialHomeomorph.subtypeRestr_source]\n  have htgt {d : D} (hd : d ∈ c.target) : (0, d) ∈ eV.target := hd\n  have hcenter : z ∈ c.source := (hsrc z).mpr hez\n  have hforward (w : {x : E // x ∈ U ∧ f x = 0}) :\n      c w = (e w.val).2 := by\n    exact congrArg Prod.snd\n      (CriticalEmbedding.NewBatch01.submersionPredicateChart_apply eV S hfirst (· = 0)\n        (nested z) (nested w))\n  have hinverse (d : D) (hd : d ∈ c.target) : (c.symm d).val = e.symm (0, d) := by\n    have h := CriticalEmbedding.NewBatch01.submersionPredicateChart_symm_apply eV S hfirst\n      (· = 0) (nested z) (slice.symm d) (htgt hd)\n    exact (congrArg Subtype.val h).trans (e.subtypeRestr_symm_apply hV (htgt hd))\n  have hc₀ : c z = 0 := by rw [hforward, he₀]\n  exact ⟨⟨A, e, c, hcenter, hc₀, he, he', fun w hw => (hsrc w).mp hw,\n    fun _ hd => e.subtypeRestr_target_subset hV (htgt hd), fun w _ => hforward w, hinverse⟩⟩\n\n/-- The change of fiber coordinates is the restriction of two ambient coordinate maps. -/\nprivate theorem zero_chart_transition {U : Set E} {f : E → F}\n    {z w : {x : E // x ∈ U ∧ f x = 0}} (a : ZeroChart U f D z) (b : ZeroChart U f D w) :\n    ContDiffOn ℝ ∞ (a.fiber.symm.trans b.fiber) (a.fiber.symm.trans b.fiber).source := by\n  let O := (a.fiber.symm.trans b.fiber).source\n  have hslice : MapsTo (fun d : D => ((0 : F), d)) O a.ambient.target :=\n    fun d hd => a.target_mem d hd.1\n  have hback : ContDiffOn ℝ ∞ (fun d : D => a.ambient.symm (0, d)) O :=\n    a.inverseSmooth.comp (contDiff_prodMk_right (0 : F)).contDiffOn hslice\n  have hnext : MapsTo (fun d : D => a.ambient.symm (0, d)) O b.ambient.source := by\n    intro d hd\n    change a.ambient.symm (0, d) ∈ b.ambient.source\n    rw [← a.inverse d hd.1]\n    exact b.source_mem _ hd.2\n  apply ((b.ambientSmooth.comp hback hnext).snd).congr\n  intro d hd\n  change b.fiber (a.fiber.symm d) = (b.ambient (a.ambient.symm (0, d))).2\n  rw [b.forward _ hd.2, a.inverse d hd.1]\n\n/-- The ambient chart sends the whole fiber coordinate neighborhood into the zero slice. -/\nprivate theorem immersionAt_zero_chart {U : Set E} {f : E → F}\n    [ChartedSpace D {x : E // x ∈ U ∧ f x = 0}] {z : {x : E // x ∈ U ∧ f x = 0}}\n    (a : ZeroChart U f D z)\n    (hc : a.fiber ∈ IsManifold.maximalAtlas 𝓘(ℝ, D) ∞ {x : E // x ∈ U ∧ f x = 0}) :\n    Manifold.IsImmersionAtOfComplement F 𝓘(ℝ, D) 𝓘(ℝ, E) ∞\n      (Subtype.val : {x : E // x ∈ U ∧ f x = 0} → E) z := by\n  let b := a.ambient.transHomeomorph a.completion.symm.toHomeomorph\n  have hb : ContDiffOn ℝ ∞ b b.source :=\n    a.completion.symm.contDiff.comp_contDiffOn a.ambientSmooth\n  have hb' : ContDiffOn ℝ ∞ b.symm b.target :=\n    a.inverseSmooth.comp a.completion.contDiff.contDiffOn fun _ hy => hy\n  have hcod : b ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ E :=\n    b.mem_maximalAtlas_of_contMDiffOn hb.contMDiffOn hb'.contMDiffOn\n  let e := (ContinuousLinearEquiv.prodComm ℝ D F).trans a.completion.symm\n  refine Manifold.IsImmersionAtOfComplement.mk_of_continuousAt continuous_subtype_val.continuousAt\n    e a.fiber b a.center (a.source_mem z a.center) hc hcod ?_\n  intro d hd\n  rw [OpenPartialHomeomorph.extend_target] at hd\n  have hdt : d ∈ a.fiber.target := hd.1\n  change a.completion.symm (a.ambient (a.fiber.symm d).val) = a.completion.symm (0, d)\n  rw [a.inverse d hdt, a.ambient.right_inv (a.target_mem d hdt)]\n\n/-- The regular zero set inherits a manifold structure with a smooth embedding into `E`. -/\ntheorem exists_regular_zero_set_smooth_embedding\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    (hreg : ∀ x ∈ U, f x = 0 → Function.Surjective (fderiv ℝ f x)) :\n    let Z := {x : E // x ∈ U ∧ f x = 0}\n    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A\n      IsManifold 𝓘(ℝ, D) ∞ Z ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E)\n  := by\n  classical\n  let Z := {x : E // x ∈ U ∧ f x = 0}\n  let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n  let charts (z : Z) : ZeroChart U f D z :=\n    Classical.choice (nonempty_zero_chart hU hf z (hreg z.val z.property.1 z.property.2))\n  let cs : ChartedSpace D Z :=\n    { atlas := Set.range fun z => (charts z).fiber\n      chartAt := fun z => (charts z).fiber\n      mem_chart_source := fun z => (charts z).center\n      chart_mem_atlas := fun z => ⟨z, rfl⟩ }\n  have hman : IsManifold 𝓘(ℝ, D) ∞ Z := by\n    apply isManifold_of_contDiffOn\n    intro c c' hc hc'\n    obtain ⟨z, rfl⟩ := (show c ∈ Set.range (fun z => (charts z).fiber) from hc)\n    obtain ⟨w, rfl⟩ := (show c' ∈ Set.range (fun w => (charts w).fiber) from hc')\n    exact (zero_chart_transition (charts z) (charts w)).mono fun _ hd => hd.1\n  have himm : Manifold.IsImmersionOfComplement F 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E) :=\n    fun z => immersionAt_zero_chart (charts z) (IsManifold.chart_mem_maximalAtlas z)\n  exact ⟨cs, hman, himm.isImmersion, Topology.IsEmbedding.subtypeVal⟩\n\nend CriticalEmbedding.ThirdBatch05\n",
+      "bytes": 11821,
+      "git_blob": "de05e93d3839c8c6b4bff78d0e3469f62a44bab0",
+      "sha256": "ad93bb2a1d5318dd6abab865a7b8a6a0d9bdf6ef02dcdaf67eb0e56b21ea7cf4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/Z1Checks.lean",
+      "content": "module\n\nimport CriticalEmbedding.ThirdBatch05.RegularZeroManifold\n\nopen scoped ContDiff Manifold\n\nnamespace CriticalEmbedding.ThirdBatch05\n\nuniverse uE uF uP\n\nexample\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U) (c : F)\n    (hreg : ∀ x ∈ U, f x = c → Function.Surjective (fderiv ℝ f x)) :\n    let Z := {x : E // x ∈ U ∧ f x = c}\n    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A\n      IsManifold 𝓘(ℝ, D) ∞ Z ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E) ∧\n        ∀ g : P → Z, ContMDiff 𝓘(ℝ, P) 𝓘(ℝ, D) ∞ g ↔\n          ContDiff ℝ ∞ ((Subtype.val : Z → E) ∘ g)\n  := by\n  let Z := {x : E // x ∈ U ∧ f x = c}\n  let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n  let carriesAtlas (q : E → Prop) : Prop :=\n    ∃ A : ChartedSpace D (Subtype q), letI : ChartedSpace D (Subtype q) := A\n      IsManifold 𝓘(ℝ, D) ∞ (Subtype q) ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Subtype q → E)\n  have hzero : carriesAtlas (fun x => x ∈ U ∧ f x - c = 0) := by\n    apply exists_regular_zero_set_smooth_embedding (f := fun y => f y - c) hU\n      (hf.sub contDiffOn_const)\n    intro x hx hz\n    rw [fderiv_sub_const]\n    exact hreg x hx (sub_eq_zero.mp hz)\n  have hpred : (fun x => x ∈ U ∧ f x - c = 0) = (fun x => x ∈ U ∧ f x = c) := by\n    funext x\n    simp only [sub_eq_zero]\n  obtain ⟨A, hman, hemb⟩ := (congrArg carriesAtlas hpred).mp hzero\n  let : ChartedSpace D Z := A\n  refine ⟨A, hman, hemb, ?_⟩\n  intro g\n  have hiff := ContMDiff.iff_comp_isImmersion (I := 𝓘(ℝ, P)) (f := g) hemb.isImmersion\n  constructor\n  · exact fun hg => (hiff.mp hg).2.contDiff\n  · intro hg\n    exact hiff.mpr ⟨Topology.IsInducing.subtypeVal.continuous_iff.mpr hg.continuous, hg.contMDiff⟩\n\nset_option pp.universes true in\nset_option pp.fullNames true in\nset_option pp.deepTerms true in\nset_option format.width 160 in\n#check @CriticalEmbedding.ThirdBatch05.exists_regular_zero_set_smooth_embedding\n\n#print axioms CriticalEmbedding.ThirdBatch05.exists_regular_zero_set_smooth_embedding\n\nend CriticalEmbedding.ThirdBatch05\n",
+      "bytes": 2527,
+      "git_blob": "df97016cb8165a1130bec34d1dd08bb9144f4239",
+      "sha256": "d4ff5374fbed3c4fe599c2080f6fd5a23abbd096d8ce845e4792c33281879c9e"
+    }
+  ],
+  "frozen_heads": [
+    {
+      "name": "producer",
+      "content": "theorem exists_regular_zero_set_smooth_embedding\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    (hreg : ∀ x ∈ U, f x = 0 → Function.Surjective (fderiv ℝ f x)) :\n    let Z := {x : E // x ∈ U ∧ f x = 0}\n    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A\n      IsManifold 𝓘(ℝ, D) ∞ Z ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E)\n",
+      "bytes": 679,
+      "git_blob": "33ef578513ac268a9e8edbddbbbb9f3fed0db686",
+      "sha256": "04847d53737c40288d725caf7f6e768ba9937c6074b3f64326327df5879f6964"
+    },
+    {
+      "name": "consumer",
+      "content": "example\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U) (c : F)\n    (hreg : ∀ x ∈ U, f x = c → Function.Surjective (fderiv ℝ f x)) :\n    let Z := {x : E // x ∈ U ∧ f x = c}\n    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A\n      IsManifold 𝓘(ℝ, D) ∞ Z ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E) ∧\n        ∀ g : P → Z, ContMDiff 𝓘(ℝ, P) 𝓘(ℝ, D) ∞ g ↔\n          ContDiff ℝ ∞ ((Subtype.val : Z → E) ∘ g)\n",
+      "bytes": 841,
+      "git_blob": "7df9f35209583c8558916c389b9892e0d8795e0c",
+      "sha256": "72424d1461d9fb1e5dfcb3c65b9546a874ff6f251f6310c262917197669640f4"
+    }
+  ],
+  "static_checks": {
+    "producer_private_declarations": 7,
+    "producer_public_theorems": 1,
+    "reader_anonymous_examples": 1,
+    "reader_ordinary_imports": [
+      "import CriticalEmbedding.ThirdBatch05.RegularZeroManifold"
+    ],
+    "producer_public_imports": [
+      "public import CriticalEmbedding.NewBatch01.Continuation.SubmersionRankChart",
+      "public import Mathlib.Analysis.Calculus.ContDiff.RCLike",
+      "public import Mathlib.Geometry.Manifold.SmoothEmbedding"
+    ],
+    "producer_body_calls_in_consumer": 1,
+    "forbidden_sorry_admit_custom_axiom_markers": false
+  },
+  "source_readbacks": {
+    "root": {
+      "producer_exact_stdout_from": {
+        "chunk_id": "894d07",
+        "exit_code": 0
+      },
+      "consumer_exact_stdout_from": {
+        "chunk_id": "ecd920",
+        "exit_code": 0
+      },
+      "offline_code_mode_rehash": true
+    },
+    "proof": {
+      "full_source_authored_and_static_reviewed": true,
+      "reader_independently_read": true,
+      "producer_declared_identity_matched_root_rehash": true
+    },
+    "reuse": {
+      "producer_and_consumer_full_source_reviewed": true,
+      "both_reconstructed_from_its_own_prior_full_output_and_independently_rehashed_in_code_mode": true,
+      "reported_identities_matched_root": true
+    },
+    "audit": {
+      "producer_full_source_reviewed_from_two_own_line_numbered_reads": true,
+      "producer_fingerprint_attempt_in_executor_interrupted_by_transport": true,
+      "producer_recovered_from_its_own_prior_215_lines_and_independently_code_mode_rehashed_afterward": true,
+      "reader_fingerprint_already_computed_before_disconnect": true,
+      "reported_identities_matched_root": true
+    }
+  },
+  "mathematical_scope": {
+    "zero_set": "the literal original-topology subtype {x : E // x ∈ U ∧ f x = 0}",
+    "one_atlas": true,
+    "common_model": "Fin (finrank ℝ E - finrank ℝ F) → ℝ",
+    "global_complement": "the original F",
+    "whole_transition_domains": true,
+    "whole_inverse_targets": true,
+    "empty_zero_set": true,
+    "no_extra_nonempty_or_global_regular_hypotheses": true,
+    "consumer_same_atlas_at_arbitrary_level": true,
+    "consumer_probe_space": "arbitrary real normed P, possibly infinite-dimensional or incomplete",
+    "not_claimed": "actual bundle-section J, varying target gluing, normal/Thom or exact Theorem1 closure"
+  },
+  "remaining_native_risks": [
+    "Dependent Fin-index simplification in the whole existential completion; if Lean reports an elaboration error, transport the whole indexed existence proposition with congrArg rather than changing its head.",
+    "Local ChartedSpace/IsManifold inference and self-model definitional reductions must be checked by the actual compiler; static review is not a compiler result.",
+    "All planned strict producer/reader builds, full public type and #print axioms, explicit reader Lake and default gate remain unexecuted for Z1."
+  ],
+  "native": {
+    "z1_commands_observed": 0,
+    "z1_accepted": 0,
+    "total_accepted_public_objects": 18,
+    "exact_theorem1": "OPEN"
+  }
+}
