@@ -1,0 +1,48 @@
+{
+  "schema": "B10.T28.S1.phase1.v1",
+  "claim_id": 7463442962,
+  "canonical_consumer": "CriticalEmbedding/NewBatch10/MvPolynomialSchwartzChecks.lean",
+  "canonical_lean_files_in_this_package": 0,
+  "new_public_names": 0,
+  "accepted_names_before": 106,
+  "T28_acceptance": "PENDING",
+  "Theorem1": "OPEN",
+  "payloads": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/MvPolynomialSchwartzCheckPlan.md",
+      "bytes": 6454,
+      "git_sha": "804343eec58efe86413dc7e879c2ae5460268b38",
+      "sha256": "1ca9e7052d41e391c1f81847f91650427bdd07fd0ef863e2059f0f15c8d314d5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/schwartz-check-declaration.txt",
+      "bytes": 648,
+      "git_sha": "50a43e0b569efae59f1736f55b26808f9bca95f1",
+      "sha256": "c217ef1db180f5eb51883c40b83961c443422ebe18fe11c38524991cd162448b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/reuse-review.md",
+      "bytes": 7854,
+      "git_sha": "a15e2b46f6b5cd5ed1f2a0bf0aa9baf8552769f8",
+      "sha256": "6bbd1ad25bb54257671626f9854250e83b6d86c8fff250b6f4b6750bc012a805"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/proof-review.md",
+      "bytes": 5004,
+      "git_sha": "ecf449408a56eb6a53ef79ef97b44a13139e6ce8",
+      "sha256": "5250afbfaddfba08116c94217becad7e4308eecd05fbb5eb1918b07b394dc0cd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/independent-review.md",
+      "bytes": 3015,
+      "git_sha": "7ab05011c85123074f2d49b8e3bd89ce9af8632a",
+      "sha256": "2bab18ac1b3fe7de97306835176358d6fb25d0b29ae9e19d88303d67edb831dd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/previous-publication-post-records.json",
+      "bytes": 5115,
+      "git_sha": "b7ec6cf1021adac13b75bb8d85c2be99cb288c0f",
+      "sha256": "d0bd5f96099cebb35bc8136b4b329b28bc9d806ade1db00a44946d9c5709afa4"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "B10.previous-publication.actual-post.v1",
+  "commit": "f8bd9844f150ae5524125e44c18b044991a83951",
+  "note": "Original tickets from actual POST reads; no new native result. The new S1 source declaration file ends with two LF bytes; the Issue fenced display may omit the final empty line. Only the declaration file is the frozen byte source.",
+  "records": [
+    {
+      "name": "root-post-summary.json",
+      "source_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-retry02-publication/post/root-post-summary.json",
+      "bytes": 1845,
+      "git_sha": "5d3c8b78e9b89b15b0a92880eb1a12d6d8075dd3",
+      "sha256": "6e59584b994a64964ba955582d0a9c719ff04a14736f3e06fd096807c2f64a71",
+      "raw": "{\n  \"event\": \"Root actual full POST verification after successful main CAS\",\n  \"completed_utc\": {\n    \"current_time\": \"2026-12-06 19:04:27 UTC\"\n  },\n  \"commit\": \"f8bd9844f150ae5524125e44c18b044991a83951\",\n  \"sole_parent\": \"33b2f9620c29ed88acf9d243ae0152de43617918\",\n  \"tree\": \"0ede8d95bb1184a55622c2af7dba2de5ea84d3e0\",\n  \"owned_tree\": \"b8573e2f08689c26e9cb4098c807b1a1dd9fad60\",\n  \"root_siblings_unchanged\": 12,\n  \"ce_siblings_unchanged\": 29,\n  \"owned_before_blobs\": 900,\n  \"owned_after_blobs\": 902,\n  \"unchanged_old_blobs\": 899,\n  \"modified\": [\n    \"MvPolynomialEvalReview.md\"\n  ],\n  \"added\": [\n    \"verification/mv-polynomial-eval-retry02/manifest.json\",\n    \"verification/mv-polynomial-eval-retry02/original-records.json\"\n  ],\n  \"full_files\": [\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/MvPolynomialEvalReview.md\",\n      \"bytes\": 14083,\n      \"git_sha\": \"9bcc4cfd69ca5abf3465b5ab1e6de4a7804cdc7e\",\n      \"sha256\": \"ee34a09a53b3985a5201e65b9c56f82fe32372ac870ed20d9de375e25ed9d6c2\",\n      \"exact_actual_GET\": true\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-retry02/original-records.json\",\n      \"bytes\": 162569,\n      \"git_sha\": \"bde2af5eb2b07bf53fca821baabfe950183405c3\",\n      \"sha256\": \"6049910d0ec6120da70168a852924944c1290785137b87c23cd3c02b0aa192b4\",\n      \"exact_actual_GET\": true\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-retry02/manifest.json\",\n      \"bytes\": 871,\n      \"git_sha\": \"5906c51009752c83d0053370ec21dfeafad21e35\",\n      \"sha256\": \"d37416c6340ab2b6f8694d1b9421f31b3748a05872f07e495193a82e3eddd471\",\n      \"exact_actual_GET\": true\n    }\n  ],\n  \"live_ref_observed\": \"f8bd9844f150ae5524125e44c18b044991a83951\",\n  \"canonical_Lean_changes\": 0,\n  \"new_accepted_names\": 0,\n  \"accepted_public_names\": 106,\n  \"Theorem1\": \"OPEN\"\n}\n"
+    },
+    {
+      "name": "independent-post.md",
+      "source_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-runtime-recovery/retry02-independent-post.md",
+      "bytes": 1929,
+      "git_sha": "4675c69b06be3918fe2752c95092c7ff67f8cfa0",
+      "sha256": "dfdfa1134c0aeb3ffb5fa096aa42be4ad49f6382644072e84d7d3bb857110544",
+      "raw": "{\"核验\":\"T28 retry02发布后独立GitHub实读\",\"读取UTC\":[\"2026-12-06 19:03:47 UTC\",\"2026-12-06 19:05:06 UTC\"],\"主线首尾\":[\"f8bd9844f150ae5524125e44c18b044991a83951\",\"f8bd9844f150ae5524125e44c18b044991a83951\"],\"提交\":\"f8bd9844f150ae5524125e44c18b044991a83951\",\"唯一父\":\"33b2f9620c29ed88acf9d243ae0152de43617918\",\"根树\":[\"083d14f7672991b01eb0a873e23cc187f554f431\",\"0ede8d95bb1184a55622c2af7dba2de5ea84d3e0\"],\"CE树\":[\"f0424cbe0549ab02886f448c96aa7dba10271213\",\"ef72495d0e1fdcd648785ec647c77c882923ca63\"],\"本窗树\":[\"ae33560f3534daa66a4944a21c8fd7de9e34a429\",\"b8573e2f08689c26e9cb4098c807b1a1dd9fad60\"],\"差分\":\"完整根13项有12兄弟不变，CE30项有29兄弟不变。未截断B10递归树900→902叶，899旧叶所有元数据相同；原review更新，新增records与manifest，零删。\",\"全文\":[[\"MvPolynomialEvalReview.md\",14083,\"9bcc4cfd69ca5abf3465b5ab1e6de4a7804cdc7e\",\"ee34a09a53b3985a5201e65b9c56f82fe32372ac870ed20d9de375e25ed9d6c2\"],[\"original-records.json\",162569,\"bde2af5eb2b07bf53fca821baabfe950183405c3\",\"6049910d0ec6120da70168a852924944c1290785137b87c23cd3c02b0aa192b4\"],[\"manifest.json\",871,\"5906c51009752c83d0053370ec21dfeafad21e35\",\"d37416c6340ab2b6f8694d1b9421f31b3748a05872f07e495193a82e3eddd471\"]],\"方法\":\"按不可变提交和路径全取三件177523B，解码后与冻结文件逐字节核对，再复算UTF8大小/Git/SHA256；manifest精确列另2件。\",\"内容\":\"109151B内层24原件94242B及4067B顺序清单、另7原文与独立记录时间的可变快照重新校验。409B公头仍同。native01实退0/0/1，输出sorryAx属失败恢复；native02只冻结了18:55:49的等锁零命令观察。历史1355B PRE保留为MISSING。\",\"范围\":\"此次CAS后实读与此前本地PRE各自独立。未发布前候选d6f4未列作本提交。规范Lean改动0，新增验收0，本窗106=89定理+17定义，Theorem1 OPEN。\",\"本次原生命令\":0,\"本次远端写入\":0}"
+    }
+  ]
+}

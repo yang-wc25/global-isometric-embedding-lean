@@ -1,0 +1,17 @@
+module
+
+import CriticalEmbedding.NewBatch10.MvPolynomialEval
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+
+open scoped BigOperators
+
+example {ι X : Type*}
+    [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (P : MvPolynomial ι ℂ) (z : ι → X →L[ℝ] ℂ)
+    (ψ : SchwartzMap X ℂ) :
+    ∃ φ : SchwartzMap X ℂ,
+      (∀ x, φ x = MvPolynomial.eval (fun i ↦ z i x) P * ψ x) ∧
+      ∀ x, HasFDerivAt (fun y ↦ φ y)
+        (MvPolynomial.eval (fun i ↦ z i x) P • fderiv ℝ (fun y ↦ ψ y) x +
+          ψ x • (∑ i, MvPolynomial.eval (fun j ↦ z j x) (MvPolynomial.pderiv i P) • z i)) x
+
