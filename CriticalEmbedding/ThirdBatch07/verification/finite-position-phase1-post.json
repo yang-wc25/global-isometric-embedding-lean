@@ -1,0 +1,85 @@
+{
+  "label": "C07.H7Cross.R8 phase-one finite-regularity position plan",
+  "commit": "7c85327330576c8e638509d8cee4cec5bcf3f434",
+  "parent": "f8bd9844f150ae5524125e44c18b044991a83951",
+  "expected_sha": "f8bd9844f150ae5524125e44c18b044991a83951",
+  "force": false,
+  "tree": "a7e84c374387f57ab9d97f4abf3b046d12f44720",
+  "update": {
+    "success": true
+  },
+  "files": 3,
+  "utf8_bytes": 22557,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/FINITE_POSITION_BLUEPRINT.md",
+      "bytes": 10354,
+      "expected_git": "3222cac6a5c6320c48c45ccd63d6749b7d7fdd0b",
+      "remote_git": "3222cac6a5c6320c48c45ccd63d6749b7d7fdd0b",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+      "bytes": 10440,
+      "expected_git": "fbcfe7d806db41eaa7e1bcb2d03763ca5631f5f1",
+      "remote_git": "fbcfe7d806db41eaa7e1bcb2d03763ca5631f5f1",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/native-fourier-handoff-post.json",
+      "bytes": 1763,
+      "expected_git": "37d92fd5ccad4c0873f204cbc2c5880a3f86205f",
+      "remote_git": "37d92fd5ccad4c0873f204cbc2c5880a3f86205f",
+      "full_content_equal": true,
+      "ok": true
+    }
+  ],
+  "independent": {
+    "agent": "/root/audit",
+    "full_readback_files": 3,
+    "all_equal": true,
+    "utf8_bytes": 22557
+  },
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/FINITE_POSITION_BLUEPRINT.md",
+        "sha": "3222cac6a5c6320c48c45ccd63d6749b7d7fdd0b",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+        "sha": "fbcfe7d806db41eaa7e1bcb2d03763ca5631f5f1",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/native-fourier-handoff-post.json",
+        "sha": "37d92fd5ccad4c0873f204cbc2c5880a3f86205f",
+        "status": "added"
+      }
+    ]
+  },
+  "claim": {
+    "id": 7463080682,
+    "full_readback_equal": true
+  },
+  "public_head": {
+    "bytes": 1326,
+    "git": "41a85af86018a3658c6a546dea89062f6a255f7b",
+    "sha256": "930b49db88b671bb21bba90fde5133ecc18e91aa039b908f6db8352565a8c968"
+  },
+  "status_at_publication": {
+    "producer_body": 0,
+    "consumer_body": 0,
+    "native_commands": 0,
+    "accepted_theorems": 10,
+    "accepted_definitions": 5,
+    "global_theorem_1_closed": false
+  },
+  "implementation_authorization": "Only after root and independent full immutable readbacks: original reuse writes the unique producer; original audit writes the full consumer."
+}
