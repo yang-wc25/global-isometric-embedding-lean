@@ -1,0 +1,51 @@
+warning: globalEmbedding: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding
+warning: mathlib: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/Cli
+⚠ [2564/2577] Built GlobalEmbedding.Paper.InducedMetric (2.9s)
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2613] Built GlobalEmbedding.Paper.SymmetricSquare (2.1s)
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2614] Built CriticalEmbedding.Foundations.Target (3.0s)
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2607/2614] Built GlobalEmbedding.Paper.SymmetricBilinearRelations (1.5s)
+✔ [2608/2614] Built CriticalEmbedding.Reference.InterfaceDraft (3.8s)
+✔ [2609/2616] Built GlobalEmbedding.Paper.SymmetricBilinearDescend (1.8s)
+✔ [2610/2616] Built GlobalEmbedding.Paper.SymmetricSquareLinearMap (1.3s)
+✔ [2611/2619] Built GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation (1.8s)
+✔ [2613/2619] Built GlobalEmbedding.Paper.SymmetricBilinearDescendUnique (1.9s)
+✔ [2616/2619] Built CriticalEmbedding.Foundations.Phase1.TensorInterfaces (4.0s)
+⚠ [2619/2633] Built CriticalEmbedding.Reference.MetricReserve (16s)
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Analysis.LocallyConvex.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2633/2633] Built CriticalEmbedding.NewBatch10.LocalImmersionCoercivity (2.5s)
+info: CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean:79:0: 'CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2633 jobs).

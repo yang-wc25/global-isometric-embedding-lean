@@ -42,5 +42,12 @@
       "file": "Checks.lean",
       "output": "exact signatures, axioms and anonymous normal-addition injectivity consumer"
     }
-  ]
+  ],
+  "native_status": {
+    "receipt": "Verification/attempt05/receipt.json",
+    "two_public_producers": "accepted",
+    "checks": "accepted",
+    "global_target": "OPEN",
+    "public_DAG_freeze": false
+  }
 }

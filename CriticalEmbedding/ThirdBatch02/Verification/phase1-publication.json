@@ -1,0 +1,50 @@
+{
+  "phase1_commit": "34822eeb462788a74a02e92d8ad2588740d13d11",
+  "parent_expected_sha": "db4ef9fe25b10b89895d678d6031a21c68ad0a34",
+  "force": false,
+  "ref_result": {
+    "success": true
+  },
+  "readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/BLUEPRINT.md",
+      "match": true,
+      "blob": "cc96dea23c0af827353c7ef905ba3b17de260efd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/CLAIM.md",
+      "match": true,
+      "blob": "8653fca01f6f0c92a12d922e5d4a17fc14e931d1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/INTERFACES.md",
+      "match": true,
+      "blob": "3bb6b50b4453050f55cb3276fb4ee746d17b4bc3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/dag.json",
+      "match": true,
+      "blob": "cbb105ea0c7040260406173298bc0033381e2afd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Phase1/Audit.md",
+      "match": true,
+      "blob": "aac145368a58fca6b39178198247808ebb4bc869"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Phase1/Reuse.md",
+      "match": true,
+      "blob": "861c77a91050da901d51621a64da85e4d9f390d4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Phase1/input-bytes.json",
+      "match": true,
+      "blob": "f083ca882714022bdc65267e519abd009c1c4822"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Phase1/Proof.md",
+      "match": true,
+      "blob": "1b12ef4ed59521941a90b55a24346de253a2715c"
+    }
+  ]
+}

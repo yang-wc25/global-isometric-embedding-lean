@@ -1,0 +1,12 @@
+CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.lean:55:47: error: Application type mismatch: The argument
+  y
+has type
+  E
+of sort `Type u_1` but is expected to have type
+  ?m.726 ∈ V
+of sort `Prop` in the application
+  lipschitzOnWith_iff_norm_sub_le.mp hLip y
+'CriticalEmbedding.ThirdBatch02.exists_local_normal_offset_chord_lower' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

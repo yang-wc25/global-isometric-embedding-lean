@@ -1,0 +1,137 @@
+{
+  "mode": "strict",
+  "created_at": "2026-12-06T16:30:01.171985+00:00",
+  "source_sha256_before": {
+    "CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean": "96159a1b4aea144d5891f7ffe3a77a0794c6fc8164201713998a62ddeb14b6a4",
+    "CriticalEmbedding/Reference/InterfaceDraft.lean": "212d7bd7f30b34831e6776de5ab9b443c455394d3c143e6955c3af8f51a9f5d7",
+    "CriticalEmbedding/Reference/MetricReserve.lean": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd",
+    "CriticalEmbedding/ThirdBatch02/Checks.lean": "081f5cd8a9d1cc01ee7a7a2e815afa72c6b41174e223e6403a563b3b5e6dfb2d",
+    "CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.lean": "ffa2b7753d17947dd8f846126a8f9c771ee55a0971cc0af85d388d9ebe4d0a82",
+    "CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.lean": "dbce28dde1e00f234b99eaad0a34b096ead5c9e47bc8943a0e3b0e7978a7ee38",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "pins": [
+    {
+      "package": "globalEmbedding",
+      "expected": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "actual": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+    },
+    {
+      "package": "mathlib",
+      "expected": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "actual": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "package": "plausible",
+      "expected": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "actual": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    {
+      "package": "LeanSearchClient",
+      "expected": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "actual": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    {
+      "package": "importGraph",
+      "expected": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "actual": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    {
+      "package": "proofwidgets",
+      "expected": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "actual": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    {
+      "package": "aesop",
+      "expected": "4a174c490d8707121c4a9290800489f105d85e07",
+      "actual": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    {
+      "package": "Qq",
+      "expected": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "actual": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    {
+      "package": "batteries",
+      "expected": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "actual": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    {
+      "package": "Cli",
+      "expected": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "actual": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  ],
+  "runtime": "/workspace/shared/critical-lean-runtime-v4.35.0/lean-4.35.0-linux",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/shared/critical-lean-runtime-v4.35.0/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/777bb40701e5/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.olean",
+        "CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.lean"
+      ],
+      "cwd": "/workspace/scratch/777bb40701e5/repo",
+      "start_at": "2026-12-06T16:30:26.854331+00:00",
+      "log": "CriticalEmbedding/ThirdBatch02/Verification/attempt03/01.log",
+      "exit_code": 0,
+      "seconds": 11.986628261000078,
+      "end_at": "2026-12-06T16:30:38.841732+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_bytes": 0
+    },
+    {
+      "argv": [
+        "/workspace/shared/critical-lean-runtime-v4.35.0/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/777bb40701e5/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.olean",
+        "CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.lean"
+      ],
+      "cwd": "/workspace/scratch/777bb40701e5/repo",
+      "start_at": "2026-12-06T16:30:38.853113+00:00",
+      "log": "CriticalEmbedding/ThirdBatch02/Verification/attempt03/02.log",
+      "exit_code": 1,
+      "seconds": 3.409098201000006,
+      "end_at": "2026-12-06T16:30:42.262213+00:00",
+      "log_sha256": "8867635306b2242739ab7216540c5fa1cf27a4493e482d160a47f4787752f204",
+      "log_bytes": 414
+    }
+  ],
+  "lock_acquired_at": "2026-12-06T16:30:26.854235+00:00",
+  "lock_device": 65040,
+  "lock_inode": 934756,
+  "source_sha256_after": {
+    "CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean": "96159a1b4aea144d5891f7ffe3a77a0794c6fc8164201713998a62ddeb14b6a4",
+    "CriticalEmbedding/Reference/InterfaceDraft.lean": "212d7bd7f30b34831e6776de5ab9b443c455394d3c143e6955c3af8f51a9f5d7",
+    "CriticalEmbedding/Reference/MetricReserve.lean": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd",
+    "CriticalEmbedding/ThirdBatch02/Checks.lean": "081f5cd8a9d1cc01ee7a7a2e815afa72c6b41174e223e6403a563b3b5e6dfb2d",
+    "CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.lean": "ffa2b7753d17947dd8f846126a8f9c771ee55a0971cc0af85d388d9ebe4d0a82",
+    "CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.lean": "dbce28dde1e00f234b99eaad0a34b096ead5c9e47bc8943a0e3b0e7978a7ee38",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "source_bytes_unchanged": true,
+  "completed_at": "2026-12-06T16:30:42.264002+00:00",
+  "all_commands_ran": true,
+  "success": false
+}

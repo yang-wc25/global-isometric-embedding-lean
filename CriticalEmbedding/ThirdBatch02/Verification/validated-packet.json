@@ -1,0 +1,39 @@
+{
+  "scope": "two local support theorems; not Theorem 1",
+  "source_commit_for_imports": "34822eeb462788a74a02e92d8ad2588740d13d11",
+  "native_release_receipt": "attempt05/receipt.json",
+  "source_files": {
+    "ContractionReserve/Physical.lean": {
+      "bytes": 6260,
+      "sha256": "ffa2b7753d17947dd8f846126a8f9c771ee55a0971cc0af85d388d9ebe4d0a82",
+      "git_blob": "006dd30d76536556ea3e91ef277d1c1f8cdb93e8"
+    },
+    "NormalTube/OffsetChord.lean": {
+      "bytes": 4694,
+      "sha256": "be2e663d80337bb7f5ecfda24305555509b499b71d380b7cd8f66895ad904348",
+      "git_blob": "7130932da7880d43d37e2b95fa0187d1521a9b6e"
+    },
+    "Checks.lean": {
+      "bytes": 3751,
+      "sha256": "081f5cd8a9d1cc01ee7a7a2e815afa72c6b41174e223e6403a563b3b5e6dfb2d",
+      "git_blob": "c04aaef726b82cfa251475b4ec6eb0d827e4708f"
+    }
+  },
+  "axiom_closures": {
+    "CriticalEmbedding.ThirdBatch02.contracted_horizontal_metric_reserve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.ThirdBatch02.exists_local_normal_offset_chord_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_five_native_commands_exit_zero": true,
+  "public_names": 2,
+  "custom_axioms": 0,
+  "anonymous_checks": 3,
+  "publication_status": "Native validation accepted; remote CAS and full readback are recorded separately after they occur."
+}

@@ -1,0 +1,1 @@
+The wrapper exited 1 before starting any Lean or Lake command. Its repository root used parents[4], resolving to the workspace parent rather than repo. Reading CriticalEmbedding.lean raised FileNotFoundError. No native result, exit status or axiom output is attributed to this attempt. The next attempt fixes only this path calculation to parents[3].

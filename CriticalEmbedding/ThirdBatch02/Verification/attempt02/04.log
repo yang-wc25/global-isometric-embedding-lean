@@ -1,0 +1,32 @@
+warning: globalEmbedding: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding
+warning: mathlib: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/777bb40701e5/repo/.lake/packages/Cli
+CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.lean:96:4: error: Type mismatch
+  ContMDiff.comp (ContinuousLinearMap.contMDiff ((1 - K * A ^ 2) • ContinuousLinearMap.id ℝ (E (2 * n - 1)))) hFhat
+has type
+  ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n - 1)) ∞ (⇑((1 - K * A ^ 2) • ContinuousLinearMap.id ℝ (E (2 * n - 1))) ∘ Fhat)
+but is expected to have type
+  ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n - 1)) ∞ P
+CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.lean:102:6: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
