@@ -1,0 +1,75 @@
+{
+  "schema": "local-auxiliary-subgraph",
+  "window": "third-batch-06",
+  "sourceCommit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "baseCommit": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "sharedDag": "DEPENDENCY_GRAPH.md",
+  "publicFreeze": false,
+  "nodes": [
+    {
+      "id": "T306.CW1",
+      "file": "CubicWitness.lean",
+      "names": [
+        "weightedReadings",
+        "weightedReadings_surjective"
+      ],
+      "dependencies": [
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ],
+      "consumer": "SignedPencils:P01.04.b",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.CW2",
+      "file": "CubicWitness.lean",
+      "names": [
+        "weightedReadings_rank_fibers"
+      ],
+      "dependencies": [
+        "T306.CW1",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ],
+      "consumer": "SignedPencils:P01.04.b",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.CC1",
+      "file": "ContractionCoordinates.lean",
+      "names": [
+        "contractionReadings",
+        "prescribedContractionTables",
+        "contractionReadings_prescribed"
+      ],
+      "dependencies": [
+        "CriticalEmbedding.NewBatch06.PhysicalCompatibilityForms"
+      ],
+      "consumer": "SignedPencils:P04.01.d",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.CC2",
+      "file": "ContractionCoordinates.lean",
+      "names": [
+        "contractionReadings_physical"
+      ],
+      "dependencies": [
+        "T306.CC1",
+        "CriticalEmbedding.NewBatch06.PhysicalGram",
+        "CriticalEmbedding.NewBatch06.ConjugateInertia"
+      ],
+      "consumer": "SignedPencils:P04.01.d",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.AUDIT",
+      "file": "Checks.lean",
+      "dependencies": [
+        "T306.CW1",
+        "T306.CW2",
+        "T306.CC1",
+        "T306.CC2"
+      ],
+      "status": "planned-not-run"
+    }
+  ]
+}
