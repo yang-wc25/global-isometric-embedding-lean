@@ -1,0 +1,33 @@
+{
+  "review": "AH39-A3 phase-one independent immutable postpublication readback",
+  "result": "pass",
+  "commit": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+  "sole_parent": "d08aeb3b65645f8958f517dc7a2d6e3637fcb8d1",
+  "parent_tree": "7d60e22c58c71668528e128d000150da769a28bf",
+  "tree": "ea0da39920fa7115530f82f2c4e3400d93efb45a",
+  "packet": {"git_blob": "4d70cc0f80cf904fd3226e3f6f27c3542df76d3c", "bytes": 117013, "sha256": "c05f3b132765315a7d396d7b3cfb82719574e56233e235e44d6a268c8d8bf2b5"},
+  "manifest": {"git_blob": "a0e7d631021575a19a596cd8e85e124742728dbe", "bytes": 3621, "sha256": "7ced65a6bb3ce209f56a6d16e113afe9be1323ebba699301659bf80b3ac1fee0"},
+  "immutable_readback": {
+    "files": 11,
+    "utf8_content_bytes": 109639,
+    "literal_content_matches_packet": 11,
+    "byte_count_sha256_git_blob_mode_type_matches": 11,
+    "all_files_mode": "100644",
+    "prior_nine_reviewed_contents_byte_identical": true,
+    "prior_ten_file_packet_contents_byte_identical": true,
+    "prepublication_review": {"bytes": 2076, "sha256": "fcd594c35e19ae5cd319878ab29f246042b8c5b5d4213921b5a8381e4f5fe9f0"},
+    "remote_parent_update": {"bytes": 5274, "sha256": "cc6e040ac49207de3089295e64e401e9792429a3535844cb04faca6e07267e3c"}
+  },
+  "compare": {"ahead": 1, "behind": 0, "commits": 1, "merge_base_is_sole_parent": true, "exact_path_status_blob_matches": 11},
+  "full_trees": {"untruncated": true, "parent_blobs": 10858, "child_blobs": 10867, "added": 9, "modified": 2, "removed": 0, "unchanged_parent_path_mode_type_size_sha": 10856},
+  "append_only": [
+    {"path": "CriticalEmbedding/NewBatch01/CLAIM.md", "original_prefix_bytes_verified": 41185, "appended_bytes": 1739},
+    {"path": "CriticalEmbedding/NewBatch01/StressChartTransport/DAG.md", "original_prefix_bytes_verified": 15412, "appended_bytes": 1440}
+  ],
+  "a3_proof_bodies": 0,
+  "production_lean_files_added": 0,
+  "new_public_declarations": 0,
+  "actual_lean_commands": 0,
+  "axiom_queries": 0,
+  "reviewer_remote_writes": 0
+}

@@ -1,0 +1,122 @@
+{
+  "kind": "AH39-A3 phase-one documentation publication root immutable readback",
+  "read_at_utc": "2026-12-06 03:45:18 UTC",
+  "commit": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+  "sole_parent": "d08aeb3b65645f8958f517dc7a2d6e3637fcb8d1",
+  "tree": "ea0da39920fa7115530f82f2c4e3400d93efb45a",
+  "force": false,
+  "actual_ref_update_success": true,
+  "ref_update_calls": 1,
+  "earlier_moved_head_caught_before_ref_call": true,
+  "files_verified": 11,
+  "total_utf8_bytes": 109639,
+  "new_files": 9,
+  "append_only_files": 2,
+  "full_tree_untruncated": true,
+  "parent_blobs": 10858,
+  "child_blobs": 10867,
+  "unchanged_other_parent_blobs": 10856,
+  "append_only": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "old_bytes": 41185,
+      "added_bytes": 1739,
+      "old_git_sha": "d70c8868b4801fd9be77037f8558ddbe939b1b4b",
+      "new_bytes": 42924,
+      "prefix_preserved": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/DAG.md",
+      "old_bytes": 15412,
+      "added_bytes": 1440,
+      "old_git_sha": "57aaad52960df1c7bd442802f7fe50f0503df4fa",
+      "new_bytes": 16852,
+      "prefix_preserved": true
+    }
+  ],
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "sha": "d7263f57441fa022c41cf7ccc3f513bafa039a20",
+      "sha256": "f2d075e57e2aee64e78c5fd20b370fc702ccd4ad37daea34fcca0f605766d3ab",
+      "bytes": 42924
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/DAG.md",
+      "sha": "2d9a0de262e4b08c0b7746d27584195fa285e995",
+      "sha256": "af9796002622e87f5cd4b5008a3e6dd04978c453de079d4a7be65d75cfa67cc4",
+      "bytes": 16852
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/SCHUR_CONSUMER_PLAN.md",
+      "sha": "033d696fd75b8fbd62361f755e7cc48848d034d9",
+      "sha256": "58ecbc143330b765fb8b57bc4ec7c7386bc7a19133c52f6cfa4b3c7608d67819",
+      "bytes": 13386
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-phase1/header-v1.txt",
+      "sha": "2e3117ea8a9796e2b2f9427f88d65bd709ff8e06",
+      "sha256": "a050428923e68e4844eaba31f9cfae8606185f93502a28d6113c51770a3ea224",
+      "bytes": 2721
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-phase1/reuse-review.json",
+      "sha": "7b64418b1f15edda88cb256a74c3d2152e5481f1",
+      "sha256": "6519a56ac01ba0df749987cea96f5d0a3541216e566e9433499d3dedd2470537",
+      "bytes": 6517
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-phase1/registration.json",
+      "sha": "fae0baafe19e1cecf127e36287f88dd7e2bd3add",
+      "sha256": "b716f68029daaeae762942ab829787de779a2c36c2afff0f512902d3e1a61450",
+      "bytes": 8712
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-phase1/foreign-delta-readback.json",
+      "sha": "6648c7594cc0b1a325dd3835997ce7330da08ddb",
+      "sha256": "1ea56284512e76d2fbf2ae5a50cf1aa9bf16c97eb4da27ae4ef5a817bfca17f0",
+      "bytes": 5456
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01-postpublication-root.json",
+      "sha": "4dea96d32061a2594f969ff3617f94cf70aaee31",
+      "sha256": "629aa839cc4f195efee199b17d919859fbcc1748ebb7f63dcfefe9c8244a1d95",
+      "bytes": 4256
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01-postpublication-independent.json",
+      "sha": "127eaf02a329a6a13b99f696dc9dca1b04c5818f",
+      "sha256": "43d89e29e141174b3a09191e8c938c4cde1d24cf91b1d88da2479d35ba7ab729",
+      "bytes": 1465
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-phase1/prepublication-review.json",
+      "sha": "5f6bfc175fa972552ed287a48c5f888135088499",
+      "sha256": "fcd594c35e19ae5cd319878ab29f246042b8c5b5d4213921b5a8381e4f5fe9f0",
+      "bytes": 2076
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-phase1/remote-parent-update.json",
+      "sha": "7800472bd4ea4c2fa181603a655467e83e33223d",
+      "sha256": "cc6e040ac49207de3089295e64e401e9792429a3535844cb04faca6e07267e3c",
+      "bytes": 5274
+    }
+  ],
+  "packet": {
+    "bytes": 117013,
+    "sha256": "c05f3b132765315a7d396d7b3cfb82719574e56233e235e44d6a268c8d8bf2b5",
+    "git_sha": "4d70cc0f80cf904fd3226e3f6f27c3542df76d3c"
+  },
+  "manifest": {
+    "bytes": 3621,
+    "sha256": "7ced65a6bb3ce209f56a6d16e113afe9be1323ebba699301659bf80b3ac1fee0",
+    "git_sha": "a0e7d631021575a19a596cd8e85e124742728dbe"
+  },
+  "new_canonical_sources": 0,
+  "new_proof_bodies": 0,
+  "new_public_names": 0,
+  "lean_commands": 0,
+  "axiom_queries": 0,
+  "last_actual_proof_publication": "a69a96586741466ef1421610e27ea22ec6d5e19e",
+  "theorem1": "OPEN"
+}

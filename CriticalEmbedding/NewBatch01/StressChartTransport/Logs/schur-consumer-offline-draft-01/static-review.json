@@ -1,0 +1,305 @@
+{
+  "kind": "AH39-A3 candidate 01 complete static review record; not a Lean result",
+  "phase_one": {
+    "registration": 7450803116,
+    "publication": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+    "publication_issue": 7450985398,
+    "complete_dual_immutable_readback": true,
+    "implementation_authorized_only_after_that_readback": true
+  },
+  "candidate": {
+    "bytes": 8073,
+    "lines": 141,
+    "sha256": "a0d4c908ed96b017a5b75775c2f21203466f16374984c24fa34200e5ec031441",
+    "git_sha": "3acb0153c434d8944fc66379840427b4436cf81b",
+    "header_occurrences": 1,
+    "proof_calls": 1,
+    "schur_calls": 1,
+    "new_public_names": 0,
+    "lean_commands": 0
+  },
+  "root_review": {
+    "kind": "root static review of candidate 01, not elaboration",
+    "source": {
+      "bytes": 8073,
+      "lines": 141,
+      "sha256": "a0d4c908ed96b017a5b75775c2f21203466f16374984c24fa34200e5ec031441",
+      "git_sha": "3acb0153c434d8944fc66379840427b4436cf81b",
+      "header_occurrences": 1,
+      "proof_calls": 1,
+      "schur_calls": 1,
+      "new_public_names": 0,
+      "lean_commands": 0
+    },
+    "declaration_header_exact": true,
+    "caller_class_instances": 12,
+    "source_has_no_sorry_admit_axiom": true,
+    "imports_exact": true,
+    "only_one_AH39_and_AH32_call": true,
+    "frozen_chart_same": true,
+    "actual_open_neighborhood_for_scalar_equality": true,
+    "negative_sign_and_true_right_null_premise_retained": true,
+    "full_material_and_angle_schur_derivative_retained": true,
+    "hbase_rewrites_confined_to_nondependent_row_argument": true,
+    "material_direction_and_kernel_vector_same": true,
+    "new_global_names": 0,
+    "pending_native_checks": [
+      "dependent let/instance elaboration",
+      "mixedStress/normedMixedStress definitional equality",
+      "fixed CLM composition/coercion reduction",
+      "actual strict/independent/canonical/fresh public axiom gates"
+    ],
+    "lean_commands": 0,
+    "axiom_queries": 0,
+    "decision": "eligible for an explicitly uncompiled text archive"
+  },
+  "reuse_bridge_review": {
+    "record_origin": "lead summary of the original reuse role's complete static review",
+    "decision": "no concrete defect or extra import/premise identified",
+    "source_utf8_bytes": 8073,
+    "source_lines": 141,
+    "source_sha256": "a0d4c908ed96b017a5b75775c2f21203466f16374984c24fa34200e5ec031441",
+    "head_byte_identical": true,
+    "single_AH39_and_AH32": true,
+    "concrete_checks": [
+      "same kernel chart and physical right-null covector",
+      "fixed CLM F evaluates ξ then b then K-Riesz(u)",
+      "fixed CLM G evaluates b then u",
+      "local equality on actual c.domain before differentiation",
+      "hbase confined to coefficient-valued application, not dependent kernel replacement",
+      "full dB-B0*dJ and negative sign preserved"
+    ],
+    "pending_elaboration_lines": [
+      57,
+      87,
+      104,
+      109,
+      119,
+      122,
+      138
+    ],
+    "lean_commands": 0
+  },
+  "independent_record_serialized_from_supplied_JSON": {
+    "review": "AH39-A3 SchurConsumer candidate 01 independent static source review",
+    "decision": "approved_for_UNCOMPILED_lean_txt_archive",
+    "source": {
+      "git_blob": "3acb0153c434d8944fc66379840427b4436cf81b",
+      "bytes": 8073,
+      "lines": 141,
+      "single_trailing_lf": true,
+      "sha256": "a0d4c908ed96b017a5b75775c2f21203466f16374984c24fa34200e5ec031441"
+    },
+    "contract": {
+      "frozen_header_bytes": 2721,
+      "frozen_header_sha256": "a050428923e68e4844eaba31f9cfae8606185f93502a28d6113c51770a3ea224",
+      "byte_identical_header_occurrences": 1,
+      "exact_planned_imports": 2,
+      "anonymous_examples": 1,
+      "new_public_names": 0,
+      "AH39_calls": 1,
+      "AH32_calls": 1
+    },
+    "checks": [
+      "Lines 56–81 retain the supplied central surjection, derive finite-dimensional Y, and use one c,L before all angle charts. The original joint Schur derivative is returned unchanged.",
+      "Lines 85–88 transport the right-null condition by coordinatePencil_ker followed by the AH39 fixed-to-moving kernel equality. Both rewrites concern submodules of the same strong dual of V.",
+      "Lines 89–110 obtain an actual neighborhood from c.isOpen_domain and c.center_mem. The fixed CLM F evaluates at ξ₀, then b, then pairs with u. G evaluates the coordinate pencil at b, then u. real_inner_comm and toDual_symm_apply have the required argument order.",
+      "Lines 111–119 compose the two fixed scalar CLMs with the derivatives of L and N. EventuallyEq.fderiv_eq compares these scalar functions on the center neighborhood; evaluation at the same δp gives hpair.",
+      "Lines 120–126 use the Riesz map of S for the row coefficient, real_inner_self_pos for positivity, and the open set O for differentiability of Bfix. The original coordinatePencil_derivative_reading receives the same c, ξ₀, b, δp and u.",
+      "Lines 127–139 apply the center inclusion to u and the center row equality to a coefficient-valued function. The kernel model remains fixed. The final equality retains the leading negative sign and the full dB[v]u − B₀(dJ[v]u) correction."
+    ],
+    "definite_static_errors_identified": [],
+    "pending_native_checks": [
+      "Elaboration of the dependent lets and kernel rewrites, including definitional equality of the fixed pencil presentations.",
+      "Coercion and composition inference for F and G, reduction of hpair, and the final hcoeff/hdrow rewrites.",
+      "Strict compilation against the actual accepted AH39 producer, independent rebuild, canonical entry points and fresh public-declaration axiom queries."
+    ],
+    "canonical_A3_source_created": false,
+    "actual_lean_commands": 0,
+    "axiom_queries": 0,
+    "reviewer_remote_writes": 0
+  },
+  "existing_candidates_preserved": [
+    {
+      "role": "producer",
+      "git_blob": "5295966ce89bf35fefe20db70a5f74b89358af8f",
+      "bytes": 4608
+    },
+    {
+      "role": "AH30 anonymous consumer",
+      "git_blob": "55e4be8fe793502ab7591d917651d0e4a3e65b15",
+      "bytes": 2749
+    },
+    {
+      "role": "AH38 native anonymous consumer",
+      "git_blob": "f601931363e17a24051ad9ff8ac9392a61356c61",
+      "bytes": 9332
+    }
+  ],
+  "import_intake": "The exact eleven-source intake and three-role stage-one review remain at Logs/schur-consumer-phase1/reuse-review.json in commit 81f112550c8141bf488ce4e7302f4ea574e45aff. No import or pin changed.",
+  "last_original_executor_probe": {
+    "utc": "2026-12-06 04:03:58 UTC",
+    "http_status": 502,
+    "process_created": false,
+    "lean_commands": 0
+  },
+  "current_counts": {
+    "AH39_complete_uncompiled_candidate_texts_including_this_one": 4,
+    "canonical_AH39_sources": 0,
+    "new_Lean_commands": 0,
+    "new_type_queries": 0,
+    "new_axiom_queries": 0,
+    "new_compiled_public_names": 0
+  },
+  "actual_proof_gates": "PENDING_ORIGINAL_EXECUTOR",
+  "last_actual_proof_publication": "a69a96586741466ef1421610e27ea22ec6d5e19e",
+  "theorem1": "OPEN",
+  "input_reuse_sources": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean",
+      "git_blob": "99d1246f33a880fc60ba132815137b67f0d37ba5",
+      "sha256": "750b1f5f1d4af2a265fefd2cfff4d2f99646767bf0c902c22faa6b8d9135fd0d",
+      "bytes": 5159,
+      "source_ref": "81f112550c8141bf488ce4e7302f4ea574e45aff"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressGeometry.lean",
+      "git_blob": "d2c47cc804b6688f8d80b9d0b84da35eb8d77dab",
+      "sha256": "a2bbe100e797421e3191ea5e422cd65ea0fc9f2cf75523418cafb3ba037d4817",
+      "bytes": 7805,
+      "source_ref": "81f112550c8141bf488ce4e7302f4ea574e45aff"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffJets.lean",
+      "git_blob": "c8308ce69ace8b98a74199aa23004d637846b956",
+      "sha256": "87fd435348d9023f90fbea5f65dca9850dc641d2056e46dcdf6df62273259850",
+      "bytes": 6605,
+      "source_ref": "81f112550c8141bf488ce4e7302f4ea574e45aff"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/VectorBundle/Basic.lean",
+      "git_blob": "d92d5ddd8741ccf5cf789d38c5c70db93b435092",
+      "sha256": "0c9db8bde7e36e44d3e0964dca6d77001b294a7053728ed155af61f5a537f0af",
+      "bytes": 34649,
+      "source_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "path": "Mathlib/Topology/VectorBundle/Basic.lean",
+      "git_blob": "1d7abae47792f25c6c5902929043d0e78a8d9b14",
+      "sha256": "46d087d777ebeb41ba6a240f69d82a583bd220500044045880f05047685fc218",
+      "bytes": 45356,
+      "source_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/ContMDiff/NormedSpace.lean",
+      "git_blob": "990e7586d1fc62124a890181af2fc85fe24fe300",
+      "sha256": "eedfbb94e6c824a9f52cda8c9180d3aad79a5e114e06f1982c21d0867d6c5208",
+      "bytes": 23375,
+      "source_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    }
+  ],
+  "input_reuse_source_total_bytes": 122949,
+  "foreign_parent_delta": {
+    "root": {
+      "base": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+      "head": "f27ba872c84eaa592c2cdac320db647f38322fc7",
+      "tree": "09f7b1dbd308ab635b694efc991383cd48aebe5c",
+      "parent_blobs": 10867,
+      "child_blobs": 10872,
+      "preserved_parent_blobs": 10867,
+      "files": [
+        {
+          "path": "CriticalEmbedding/NewBatch10/FirstJetSpacetimePlan.md",
+          "bytes": 19015,
+          "sha256": "00bf7601455ff50d81a00d2c0ee4ea9a3829bcb54b35a8227db91c40bad30819",
+          "git_sha": "021973d1f972efc8c90c7932046937673cfaae83"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-geometry-handoff-publication-independent.json",
+          "bytes": 975,
+          "sha256": "4e4dc1fc47cfd7409819ba522de7876e0769eb2d7528484c66d832712a53256a",
+          "git_sha": "31610df07426d0512a6c3573216e1a5ec2943875"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-geometry-handoff-publication-root.json",
+          "bytes": 2206,
+          "sha256": "783b0e0edfa7474498e3ca60a09e51835e1649a9e833c986ce0c7f34e8f8caa4",
+          "git_sha": "675469ebdce14b3f80d80ad8b616e7c4973cd59e"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-registration.json",
+          "bytes": 24585,
+          "sha256": "07cbc9ae6de01912f04f0ff4fbd246e3a077154475465d248afa7a1192991c10",
+          "git_sha": "0863ca26e9f74cecdb9d118166bf6da632e435ae"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-reuse-inventory.json",
+          "bytes": 42538,
+          "sha256": "583872cdc9c3961ede5fe419004ac0153ab5fcda804871390ebe64b90ec13f93",
+          "git_sha": "d702e749bd1aad840bf386b27dbfec52707a3434"
+        }
+      ],
+      "total_bytes": 89319,
+      "canonical_source_or_pin_or_B01_changes": false,
+      "conflicting_claims": false,
+      "lean_commands": 0
+    },
+    "independent_record_serialized_from_supplied_JSON": {
+      "review": "AH39-A3 independent foreign-parent delta check",
+      "result": "pass",
+      "commit": "f27ba872c84eaa592c2cdac320db647f38322fc7",
+      "sole_parent": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+      "parent_tree": "ea0da39920fa7115530f82f2c4e3400d93efb45a",
+      "tree": "09f7b1dbd308ab635b694efc991383cd48aebe5c",
+      "compare": {
+        "ahead": 1,
+        "behind": 0,
+        "commits": 1,
+        "merge_base_is_parent": true,
+        "added": 5,
+        "modified": 0,
+        "removed": 0
+      },
+      "full_trees": {
+        "untruncated": true,
+        "parent_blobs": 10867,
+        "child_blobs": 10872,
+        "unchanged_parent_path_mode_type_size_sha": 10867
+      },
+      "immutable_readback": {
+        "files": 5,
+        "literal_utf8_bytes": 89319,
+        "all_recomputed_git_blobs_sizes_and_modes_match_tree_and_compare": true,
+        "sha256_by_filename": {
+          "FirstJetSpacetimePlan.md": "00bf7601455ff50d81a00d2c0ee4ea9a3829bcb54b35a8227db91c40bad30819",
+          "first-jet-geometry-handoff-publication-independent.json": "4e4dc1fc47cfd7409819ba522de7876e0769eb2d7528484c66d832712a53256a",
+          "first-jet-geometry-handoff-publication-root.json": "783b0e0edfa7474498e3ca60a09e51835e1649a9e833c986ce0c7f34e8f8caa4",
+          "first-jet-spacetime-registration.json": "07cbc9ae6de01912f04f0ff4fbd246e3a077154475465d248afa7a1192991c10",
+          "first-jet-spacetime-reuse-inventory.json": "583872cdc9c3961ede5fe419004ac0153ab5fcda804871390ebe64b90ec13f93"
+        }
+      },
+      "ownership": {
+        "claim_comment": 7451138221,
+        "claim_literal_bytes": 5846,
+        "claim_sha256": "05afc55bcd6baddd9781c62ff3866e7453b275c8b3d1a8371c93acbdfa92d1df",
+        "scope": "B10 T21 reserves one anonymous spacetime first-jet check. Original Reference retains R02.b/L15–L16.",
+        "AH39_conflict": false
+      },
+      "all_additions_under_NewBatch10": true,
+      "production_lean_aggregate_pin_or_B01_changes": 0,
+      "actual_lean_commands": 0,
+      "reviewer_remote_writes": 0
+    }
+  },
+  "input_reuse_note": {
+    "bytes": 4866,
+    "sha256": "20dc533c91909fdf76ba8b2c338fa5d2470697cd14eae0d1c0879cd46e617d86",
+    "git_sha": "f19a40546a0ecd8907c6b5f9e50ecd33fd23a5ec",
+    "review_origin": "lead summary of original reuse role's independent full note review",
+    "result": "approved unchanged",
+    "lines": 48,
+    "new_claims": 0,
+    "new_public_declarations": 0,
+    "new_Lean_commands": 0
+  }
+}

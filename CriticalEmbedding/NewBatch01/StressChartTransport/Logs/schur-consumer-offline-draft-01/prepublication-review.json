@@ -1,0 +1,33 @@
+{
+  "review": "AH39-A3 independent offline archive prepublication review",
+  "decision": "approved_for_uncompiled_draft_archive",
+  "packet": {"git_blob": "d0543a865930b2cab1ff6f6f4631430634b304d7", "bytes": 40967, "sha256": "c9053d14d720218d8dafcbfebe9d8ce39fe76d68441145aa4cfc0643bfe39ce9"},
+  "base": {"commit": "f27ba872c84eaa592c2cdac320db647f38322fc7", "tree": "09f7b1dbd308ab635b694efc991383cd48aebe5c", "blobs": 10872, "untruncated": true},
+  "payload": {"files": 6, "literal_utf8_bytes": 36706, "new_paths_absent_from_base": 6, "modified_paths": 0, "size_sha256_git_blob_mode_matches": 6, "all_within_StressChartTransport_Logs": true},
+  "candidate": {
+    "git_blob": "3acb0153c434d8944fc66379840427b4436cf81b",
+    "bytes": 8073,
+    "sha256": "a0d4c908ed96b017a5b75775c2f21203466f16374984c24fa34200e5ec031441",
+    "byte_identical_to_independently_reviewed_candidate": true,
+    "exact_2721_byte_header_occurrences": 1,
+    "three_previous_candidate_blobs_unchanged": true,
+    "complete_uncompiled_candidate_texts_after_archive": 4
+  },
+  "records": {
+    "independent_static_and_foreign_delta_reviews_preserved": true,
+    "review_attribution_and_pending_native_checks_explicit": true,
+    "input_reuse_note_bytes": 4866,
+    "input_reuse_source_fingerprints_verified": 6,
+    "input_reuse_source_bytes": 122949,
+    "frozen_hJ_remains_a_premise": true,
+    "phase_one_commit": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+    "phase_one_root_and_independent_receipt_bytes": [4883, 1997],
+    "both_receipts_match_review_blobs_and_verified_11_file_publication": true,
+    "reported_executor_status": "04:03:58 UTC, HTTP 502 before process creation"
+  },
+  "production_lean_files_added": 0,
+  "actual_lean_commands": 0,
+  "axiom_queries": 0,
+  "new_compiled_public_names": 0,
+  "reviewer_remote_writes": 0
+}
