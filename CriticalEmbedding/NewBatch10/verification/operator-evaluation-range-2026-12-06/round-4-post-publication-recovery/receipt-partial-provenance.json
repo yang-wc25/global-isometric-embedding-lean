@@ -1,0 +1,44 @@
+{
+  "source": "actual local cat of receipt-wait.json, captured with producer/observer logs before the separately stamped independent strict review; original read not separately clocked",
+  "read_no_later_than_utc": "2026-12-06 09:53:56 UTC",
+  "lower_bound_from_receipt_joint_step_started_utc": "2026-12-06T09:52:45.121336+00:00",
+  "historical_local_path": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/receipt-wait.json",
+  "is_partial": true,
+  "terminal_status_available": false,
+  "status_in_saved_bytes": "RUNNING",
+  "steps": [
+    [
+      "lean-version",
+      "PASS",
+      0
+    ],
+    [
+      "lake-version",
+      "PASS",
+      0
+    ],
+    [
+      "dependencies",
+      "PASS",
+      0
+    ],
+    [
+      "producer-strict",
+      "PASS",
+      0
+    ],
+    [
+      "observer-strict",
+      "PASS",
+      0
+    ],
+    [
+      "joint-43-targets",
+      "RUNNING",
+      null
+    ]
+  ],
+  "bytes": 23995,
+  "git_blob_sha1": "b1a167566a8c34c4e612d153c69b7214e8866152",
+  "sha256": "fafc7457663d13d9f680f9c037c900652c4e967d2c77cc07e13adf4b6e721c7f"
+}

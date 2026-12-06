@@ -1,0 +1,77 @@
+{
+  "base_commit": "c29a2e4576ae77a33ac5e26565be19cf7c23e4d1",
+  "commit": "14dfb70d7df289c68fc57680ca11e62f2fa0d91a",
+  "tree": "c4f3c862aee36f4831073c79fa67676553ce1c40",
+  "added": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/HANDOFF.md",
+      "sha": "fef27f2c881d9657bfe34a0c05e0b2d0c22f9fe3",
+      "size": 29872,
+      "mode": "100644"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/INDEPENDENT_REVIEW.json",
+      "sha": "22dccf76ef4ff8377a33c2fac5701ac9031c996d",
+      "size": 17453,
+      "mode": "100644"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/INITIAL_HANDOFF.md",
+      "sha": "aad1cf117a8b74c0d41bdc91c951f88592f4d6d9",
+      "size": 29770,
+      "mode": "100644"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/MANIFEST.json",
+      "sha": "54fce522c69af369f3442104fa0e12616307a768",
+      "size": 2534,
+      "mode": "100644"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/PROOF_REVIEW.json",
+      "sha": "f1d0df694551c5d114a5d441e9498a6b784d2509",
+      "size": 2214,
+      "mode": "100644"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/README.md",
+      "sha": "114bc58bf2c0d266b8694698468c810e9bb57b6f",
+      "size": 2703,
+      "mode": "100644"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/ROOT_SOURCE_REVIEW.json",
+      "sha": "ead0f8c41e5ac2ba2de3b5c36aafdd3d8fb3b6ff",
+      "size": 15262,
+      "mode": "100644"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/SOURCE_EVIDENCE.json",
+      "sha": "961dc8997b3862582f06713e00134fb9f3d49c49",
+      "size": 61844,
+      "mode": "100644"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/STATUS.json",
+      "sha": "a30e0e75729e5d19099eda317498f72504a19c98",
+      "size": 4996,
+      "mode": "100644"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/previous-6b-postpublication-independent.json",
+      "sha": "ddb6c86fd4939719b4dea609f409c0ec009b6b63",
+      "size": 2670,
+      "mode": "100644"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/previous-6b-postpublication-root.json",
+      "sha": "3365f140e2f72688d8d8e460de0b7869c3b372f9",
+      "size": 8179,
+      "mode": "100644"
+    }
+  ],
+  "modified": [],
+  "removed": [],
+  "all_previous_blobs_unchanged": true,
+  "source_blobs_unchanged": true
+}

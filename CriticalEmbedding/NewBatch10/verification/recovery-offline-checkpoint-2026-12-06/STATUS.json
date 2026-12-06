@@ -1,0 +1,228 @@
+{
+  "schema": "b10-original-executor-recovery-checkpoint-v1",
+  "prepared_at_utc": "2026-12-06 10:55:47 UTC",
+  "preparation_remote_main": "616456acacd102ee205804654a7b143b06b92285",
+  "preparation_remote_tree": "64bfea02cdd85d8421cecd076eb2b69f74a34d3e",
+  "scope": "Evidence preservation and unexecuted recovery preparation inside the existing B10 ownership. No canonical Lean source, new declaration, new claim, new executor or new native result.",
+  "Theorem1": "OPEN",
+  "native_state": {
+    "T18_R3": "UNKNOWN",
+    "T18_R4": "UNKNOWN",
+    "R4_original_session": 63057,
+    "R4_saved_receipt_status": "RUNNING",
+    "R4_lock_acquired_utc": "2026-12-06T09:38:17.118104+00:00",
+    "R4_completed_steps": [
+      {
+        "label": "lean-version",
+        "exit_code": 0,
+        "wall_seconds": 0.241788,
+        "warning_lines": 0,
+        "error_lines": 0,
+        "started_utc": "2026-12-06T09:38:17.118632+00:00",
+        "completed_utc": "2026-12-06T09:38:17.360990+00:00",
+        "raw_log": {
+          "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/lean-version.log",
+          "bytes": 106,
+          "git_blob_sha1": "6081cfbd1bdb79493f0c1f89530d0306670dede0",
+          "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+        }
+      },
+      {
+        "label": "lake-version",
+        "exit_code": 0,
+        "wall_seconds": 0.093736,
+        "warning_lines": 0,
+        "error_lines": 0,
+        "started_utc": "2026-12-06T09:38:17.362071+00:00",
+        "completed_utc": "2026-12-06T09:38:17.456669+00:00",
+        "raw_log": {
+          "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/lake-version.log",
+          "bytes": 53,
+          "git_blob_sha1": "f1eb7e69401edd5f9d72650e44c3993ab29395bf",
+          "sha256": "165f92ed239a8c7db772bf5ee9d58c59357b489951582a12c86dc9d8e06b23a2"
+        }
+      },
+      {
+        "label": "dependencies",
+        "exit_code": 0,
+        "wall_seconds": 859.083977,
+        "warning_lines": 40,
+        "error_lines": 0,
+        "started_utc": "2026-12-06T09:38:17.457502+00:00",
+        "completed_utc": "2026-12-06T09:52:36.542361+00:00",
+        "raw_log": {
+          "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/dependencies.log",
+          "bytes": 32180,
+          "git_blob_sha1": "40bd3f166596e66b5e91443753540c381dab4b10",
+          "sha256": "91e8585964353a19b2e8c384bddaacc1eaf61fbf60c27550afe1a6dc32b0aa8a"
+        }
+      },
+      {
+        "label": "producer-strict",
+        "exit_code": 0,
+        "wall_seconds": 5.163207,
+        "warning_lines": 0,
+        "error_lines": 0,
+        "started_utc": "2026-12-06T09:52:36.546794+00:00",
+        "completed_utc": "2026-12-06T09:52:41.710433+00:00",
+        "raw_log": {
+          "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/producer-strict.log",
+          "bytes": 124,
+          "git_blob_sha1": "1ed2204ac1ec9d7aae3db366bcc84987a5e01b94",
+          "sha256": "8eb4880337075aff4b2730b5ecd8fb3d58a8e68adb26c8dac563626618928164"
+        }
+      },
+      {
+        "label": "observer-strict",
+        "exit_code": 0,
+        "wall_seconds": 3.406449,
+        "warning_lines": 0,
+        "error_lines": 0,
+        "started_utc": "2026-12-06T09:52:41.712661+00:00",
+        "completed_utc": "2026-12-06T09:52:45.119970+00:00",
+        "raw_log": {
+          "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/observer-strict.log",
+          "bytes": 895,
+          "git_blob_sha1": "d848a664445d4fe1f54bd21c0c4ddf2b24ecc8d2",
+          "sha256": "2ddbac96c1d36657ee2ab24987942bb6e6024d4bc2a2c1c163a20b2afc493304"
+        }
+      }
+    ],
+    "R4_joint43": {
+      "status_at_last_receipt": "RUNNING",
+      "started_utc": "2026-12-06T09:52:45.121336+00:00",
+      "final_exit": null,
+      "last_later_log_observation": "2026-12-06 10:04:34 UTC: 2874/2882 dynamic jobs; not a completion receipt"
+    },
+    "R4_joint98": {
+      "status_at_last_observation": "not started",
+      "actual_exit": null,
+      "prepared_query_only": true
+    },
+    "result_collection_interruption": {
+      "at_utc": "2026-12-06 10:06:00 UTC",
+      "result": "write_stdin failed: exec-server transport disconnected; recovery timed out",
+      "interpretation": "No terminal exit or final receipt was collected. An empty session inventory is not evidence of success, failure or non-start."
+    },
+    "T19": "Not launched at last actual observation; both canonical candidate paths absent at last read",
+    "T19_through_T26_new_native_accepted_names": 0
+  },
+  "inputs": {
+    "selected_entry": "ccarenv_b64_Y2NhcmVudl82YWM2MWEwZjRjYTg4MTkxOTBmZDI5NjkzM2RkYTc5MQ",
+    "historical_restored_cwd": "/workspace/scratch/b4ae3891f810/repo",
+    "historical_toolchain": "/workspace/scratch/b4ae3891f810/toolchain/lean-4.35.0-linux/bin",
+    "shared_lock": "/workspace/shared/critical-lean-build.lock",
+    "physical_host_continuity": "not established",
+    "filesystem_after_second_outage": "inaccessible; persistence or loss not inferred",
+    "copied_fixed_files": 72252,
+    "copied_bytes": 5826011790,
+    "copy_scope": "read-only source copy from the existing B01 fixed installation into B10's own independent directories; B01 source untouched",
+    "toolchain_Lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "Mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding_commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "source_preflight": {
+      "Mathlib_full_files": 9397,
+      "globalEmbedding_full_files": 3802,
+      "project_Lean_files": 1538,
+      "all_10_package_heads_match_manifest": true,
+      "other_8_packages_full_content_audited": false
+    },
+    "initial_c29_materialization": {
+      "present": 10105,
+      "missing_ancillary": 882,
+      "interpretation": "This historical preflight remains unchanged in the raw R4 receipt. All project Lean files and configs were already present."
+    },
+    "later_c29_full_materialization": {
+      "at_utc": "2026-12-06T09:55:48.742403+00:00",
+      "files": 10987,
+      "bytes": 122843057,
+      "missing": 0,
+      "changed": 0
+    },
+    "last_full_local_main": {
+      "at_utc": "2026-12-06T10:01:19.495687+00:00",
+      "commit": "14dfb70d7df289c68fc57680ca11e62f2fa0d91a",
+      "files": 10998,
+      "bytes": 123020554,
+      "missing": 0,
+      "changed": 0,
+      "project_Lean_files": 1538
+    },
+    "later_remote_commits_locally_materialized": "not observed"
+  },
+  "latest_light_check": {
+    "started_utc": "2026-12-06 10:53:08 UTC",
+    "completed_utc": "2026-12-06 10:53:13 UTC",
+    "same_selected_entry": true,
+    "argv_display": "pwd",
+    "shell": "/bin/bash",
+    "login": false,
+    "workdir": "/",
+    "result": "Failed before process creation: exec entry HTTP 502 gateway",
+    "normalization": "Internal gateway address omitted; no outcome otherwise changed.",
+    "Lean_or_Lake_commands": 0
+  },
+  "evidence_boundaries": {
+    "raw_partial_receipt": {
+      "bytes": 23995,
+      "sha256": "fafc7457663d13d9f680f9c037c900652c4e967d2c77cc07e13adf4b6e721c7f",
+      "unchanged": true,
+      "original_read_not_separately_clocked": true,
+      "read_lower_bound_utc": "2026-12-06T09:52:45.121336+00:00",
+      "read_upper_bound_utc": "2026-12-06 09:53:56 UTC"
+    },
+    "full_raw_files_available": [
+      "lean-version.log",
+      "lake-version.log",
+      "producer-strict.log",
+      "observer-strict.log"
+    ],
+    "full_raw_files_not_recovered": [
+      "dependencies.log",
+      "joint-43-targets.log",
+      "terminal R4 receipt",
+      "full original local-input-verification.json"
+    ],
+    "local_input_summary": "3215B complete captured stdout only; not the unavailable larger original JSON file",
+    "full_main_14df_record": "Root transcription of a complete retained tool output; no independently retained hash of the historical on-disk JSON",
+    "historical_R4_runners": "Exact hash-matching source reconstruction from retained preparation text. These are historical programs, not fresh safe replay instructions.",
+    "T19_runner_v1": "Never executed; initial receipt save could overwrite an old receipt before acquiring the lock",
+    "T19_runner_v2": "Never executed; exclusive initial creation fixes that overwrite risk. Still requires current reviewed inputs and a successful previous gate.",
+    "T19_prepared_queries": "99 future names and 45 future targets are preparation, not observed checks",
+    "thread_limit": "LEAN_NUM_THREADS=1 controls the Lake ordinary task pool, not every child process or cache downloader thread",
+    "source_identity_review": "The definitions agent read 129 fixed project/upstream sources. Root independently reconstructed their ordered identity manifest, not a second full semantic review of all 129 bodies."
+  },
+  "optional_cache": {
+    "source_review_only": true,
+    "actual_cache_commands": 0,
+    "Mathlib_root_lists": [
+      113,
+      116
+    ],
+    "source_objects": 129,
+    "guide": "README.md and cache-definitions-review.json",
+    "not_an_acceptance_gate": true
+  },
+  "acceptance": {
+    "published_public_names": 98,
+    "theorems": 81,
+    "definitions": 17,
+    "historical_named_checks_included": 4,
+    "last_completed_joint_native_axiom_names": 96,
+    "PublishedAll_legacy_names": 91,
+    "new_names_from_this_checkpoint": 0,
+    "new_canonical_Lean_files": 0,
+    "new_claims": 0
+  },
+  "continuation": {
+    "root_is_only_native_and_Git_writer": true,
+    "original_direct_agents": 3,
+    "new_agents": 0,
+    "automations": 0,
+    "first_step": "At a useful work boundary inspect the same entry once. If recovered, inspect surviving old session/lock/receipt/log evidence before any fresh native run.",
+    "preserve_unknown_rounds": true,
+    "fresh_round_required": true,
+    "reverify_current_inputs": true,
+    "then": "Use a unique fresh round under the existing lock, optional reviewed cache roots, actual explicit builds, strict files, full type review and actual axioms. Historical T19 plans require a newly reviewed current plan; do not replay old paths blindly."
+  }
+}

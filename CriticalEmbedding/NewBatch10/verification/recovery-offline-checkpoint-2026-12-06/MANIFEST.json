@@ -1,0 +1,253 @@
+{
+  "schema": "b10-recovery-checkpoint-manifest-v1",
+  "self_excluded": true,
+  "file_count": 35,
+  "utf8_bytes": 220475,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/receipt-partial-observed.json",
+      "bytes": 23995,
+      "git": "b1a167566a8c34c4e612d153c69b7214e8866152",
+      "sha256": "fafc7457663d13d9f680f9c037c900652c4e967d2c77cc07e13adf4b6e721c7f",
+      "provenance": "Original 23995-byte partial local receipt captured independently before the outage; exact original Git/SHA-256/byte count reverified by root. Historical RUNNING is unmodified."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/receipt-partial-provenance.json",
+      "bytes": 1164,
+      "git": "6e41e6da51e18ad78339f41ec9f591eed6a2f680",
+      "sha256": "9d9cf21ad50f6f85aa183fc104afb71258da533f4beb23d52fe1b34b3abcbe72",
+      "provenance": "Independent reviewer's explicitly bounded historical read-time provenance; root formatting."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/plan.json",
+      "bytes": 10121,
+      "git": "b4cb891a5e096da8da2b764161ef8d42447f8926",
+      "sha256": "9a62be287c6c71aa87db93f5432e1efb345b8c4347b6c158db6023f0bf50fb10",
+      "provenance": "Exact original R4 plan reconstructed from captured receipt, matching its independently recorded 9a62be... SHA-256."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/run_recovery.py",
+      "bytes": 7214,
+      "git": "5d38d03d416033b80b111be0fd131f078aedd050",
+      "sha256": "6d2a9cc283638d9051a109984d2ec3c61aaae88eb67c2d078448fae7943ee4ff",
+      "provenance": "Exact original lock-busy-only runner, 7214 bytes; do not rerun this historical round."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/run_recovery_wait.py",
+      "bytes": 7369,
+      "git": "fc0cde077105d6de217fe39506a9f74a1e9cacb0",
+      "sha256": "a8024572cd2232818bf573b6ef0920982e00107acac93d8f69620f2bf55cd23c",
+      "provenance": "Exact 7369-byte runner actually used by R4, reconstituted from retained preparation code and matching original a8024572... SHA-256; do not rerun historical round."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/lean-version.log",
+      "bytes": 106,
+      "git": "6081cfbd1bdb79493f0c1f89530d0306670dede0",
+      "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a",
+      "provenance": "Exact actual version stdout retained in the captured receipt, matching its original hash."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/lake-version.log",
+      "bytes": 53,
+      "git": "f1eb7e69401edd5f9d72650e44c3993ab29395bf",
+      "sha256": "165f92ed239a8c7db772bf5ee9d58c59357b489951582a12c86dc9d8e06b23a2",
+      "provenance": "Exact actual version stdout retained in the captured receipt, matching its original hash."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/producer-strict.log",
+      "bytes": 124,
+      "git": "1ed2204ac1ec9d7aae3db366bcc84987a5e01b94",
+      "sha256": "8eb4880337075aff4b2730b5ecd8fb3d58a8e68adb26c8dac563626618928164",
+      "provenance": "Exact complete raw output of the actually completed strict producer; root and independent pre-outage reads agree."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/observer-strict.log",
+      "bytes": 895,
+      "git": "d848a664445d4fe1f54bd21c0c4ddf2b24ecc8d2",
+      "sha256": "2ddbac96c1d36657ee2ab24987942bb6e6024d4bc2a2c1c163a20b2afc493304",
+      "provenance": "Exact complete raw output of the actually completed strict observer; root and independent pre-outage reads agree."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/Accepted98Axioms.lean.txt",
+      "bytes": 9913,
+      "git": "b212d0820463702aa1cf98dbc83f11776f4d63c8",
+      "sha256": "1f0e254e8d13518917bf5b3129e6d4bbdcc25562777daad9769e8716b9cd23fc",
+      "provenance": "Exact prepared query source; execution was not observed before the outage. Archived as .lean.txt; not a new canonical module."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/targets.txt",
+      "bytes": 2238,
+      "git": "5acc9957bf549d43fd3c82d42dd55dc9febc62d3",
+      "sha256": "182639181af1b72705c57744bfb4245c36ed3f3d3614a834728b11f3b6b85a28",
+      "provenance": "Exact 43-target list, independently rebuilt from immutable c29 tree and matched to original hash."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/accepted-names.txt",
+      "bytes": 6026,
+      "git": "432500dfc5bd8acd4049832644c7d4cf0740c331",
+      "sha256": "f1b996ffca85f5c9d4c951c71c2d74b79149cfdc0f82563237b19fb7dfa99e0b",
+      "provenance": "Exact 98-name list, independently rebuilt from published name audit and matched to original hash."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/independent-runner-static-review.json",
+      "bytes": 916,
+      "git": "9ddc4a99cdffefb06946b0b372575294f6a93a6b",
+      "sha256": "904bb460268c2d0611322857873bc039417b98ba4d73fa2116e3ae9f4161825f",
+      "provenance": "Exact original independent receipt as sent; historical status and time retained."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/independent-recovery-scope-review.json",
+      "bytes": 1050,
+      "git": "9488ec85132ddf06332cd2c492652eb4626293af",
+      "sha256": "9f026e3bb71b26eb9e12e2a1255814e80645ed76c2c3ff7b60e793bdefb23875",
+      "provenance": "Exact original independent receipt as sent; historical status and time retained."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/independent-strict-review.json",
+      "bytes": 1198,
+      "git": "135e76c2eac9edaeb2ffec3de50c04b838496d7d",
+      "sha256": "e308752a857070e453c4a8d54dab935296a166c6b52c0dd81aad22cf42548a03",
+      "provenance": "Exact original independent receipt as sent; historical status and time retained."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/copy-transcript.jsonl",
+      "bytes": 1687,
+      "git": "da486dd51bd548a68377d984eb4d1e40201a03a0",
+      "sha256": "748e5c2d8f00486ef4577778e386946ab7ebc339de588b7d458300991595409c",
+      "provenance": "Complete actually captured copy-command stdout, including progress and final copy receipt; no Lean execution."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/input-preflight-summary-observed.json",
+      "bytes": 3215,
+      "git": "f2edb56e55121fb8884b05e4a711fcf7f8caa813",
+      "sha256": "ef5499c58307273879d42cc7633d5fce8e70228f98a351c909e20a793e253986",
+      "provenance": "Complete actually captured preflight summary stdout; this is not the unavailable larger original preflight JSON."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/full-main-and-joint-progress-observed.jsonl",
+      "bytes": 1820,
+      "git": "6652d23d6eebc4d5a9a8dfd3df737a560322eade",
+      "sha256": "3e84506e01f2ada8b864d1c30b50291ae0a002f55c3996d29138b7f0ebc934d1",
+      "provenance": "Complete actually captured c29 full-file verification and contemporaneous progress stdout."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/main-delta-14dfb70d.json",
+      "bytes": 2972,
+      "git": "33824e6bd0c50e0343fe83f150f030903a9a0a0d",
+      "sha256": "2d7004a4413f880e5d058b563b4c430d3dd17cd90bf5ff38d0bf8f9ed4bd5fb7",
+      "provenance": "Exact materialized immutable documentation-only delta metadata."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/full-main-14dfb70d-observed.json",
+      "bytes": 458,
+      "git": "686511f5b7c71a386c8d5c1cf4e9ffa34d858ac1",
+      "sha256": "87c139dd3d137c3c8345ddc3b2da660fa61e562ac918029e9945e02cf4f1b996",
+      "provenance": "Root transcription of complete retained command output. Original file hash was not separately captured; the 10998-file actual verification and its timestamp were observed."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/mathlib-frontier-113.txt",
+      "bytes": 4734,
+      "git": "614c4c056c00d1b05bd8fa3e7abb8e5ca446e694",
+      "sha256": "81e5087b96c14f985acabb339e74a644ddad8706ef3150f2510be0af6f47d5a8",
+      "provenance": "Reconstructed from independently checked import-boundary list; exact independently supplied 81e5087b... SHA-256."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/mathlib-frontier-116.txt",
+      "bytes": 4848,
+      "git": "6a8af5a76732c4986cc80148a4d9e76e888ee0c8",
+      "sha256": "20dc29782944168c3a0d0f9be7d4c9bedc3913710375dc3ed1a7d67ad94ffd10",
+      "provenance": "Previous frontier plus the three explicit new draft boundaries; exact 20dc2978... SHA-256. No cache command executed."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/source-manifest-129.tsv",
+      "bytes": 23824,
+      "git": "5b282d84564903e29b35f2fa0cfd29789e933454",
+      "sha256": "d9ccf22fd326f59a548c5833c4d099ec32c45db1212491e2de2ae6aec088ab0b",
+      "provenance": "129 fixed project/global source identities independently read by definitions agent; root independently reconstructs exact published-index rows and d9ccf22f... SHA-256, not a second 129-source semantic audit."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/cache-source-evidence.json",
+      "bytes": 4026,
+      "git": "3c60c9580f4790255e6a46916564afdc6ba2031e",
+      "sha256": "b9d7ede4f266091b69d3b98feb9082cec6f9e08b46fd25b4a2da45bf53cab437",
+      "provenance": "Root metadata for fixed source reviews, exact index reconstruction and scoped agent source audit."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/T19-preparation/verify_leaf_v1.py.txt",
+      "bytes": 8229,
+      "git": "8126fd9238607ee40ae62afc0d659c1e770c9063",
+      "sha256": "2137a6b80927e67ceea0db0d046ddd2a50513f68038e59c582e21beeb682cfcd",
+      "provenance": "Exact never-executed initial preparation. Its receipt-overwrite risk was identified before execution; retained as historical text only."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/T19-preparation/verify_leaf_v2.py.txt",
+      "bytes": 8853,
+      "git": "e3fe87a57173e8b1875098a134b94dd910424a29",
+      "sha256": "280b5428be8feb9761f819cbac1fd2a1e1eea84854fcf3a5760524e30bd0971d",
+      "provenance": "Exact never-executed corrected preparation; first receipt uses exclusive creation; preserved as historical text only."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/T19-preparation/plan-preparation-c29.json",
+      "bytes": 23410,
+      "git": "6ca30328b0eee587eb5154b0ced624ec4d08dce4",
+      "sha256": "212fdf0e9172156f1494513c2d3837700a1168ac29f6d523fa3caf07a20fe4d2",
+      "provenance": "Exact never-executed first plan reconstructed from retained data; 23410 bytes and original recorded hash match."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/T19-preparation/plan-never-executed-14dfb70d.json",
+      "bytes": 24099,
+      "git": "d7430b443053205db5be0f8fb519a726a690c024",
+      "sha256": "05c6b659726817bb4c65dee140bebc5715f523ac9c2e8ebad98dd7eef7ea1860",
+      "provenance": "Exact never-executed latest preparation; 24099 bytes and original independently reviewed hash match. Prerequisites must be reviewed anew before future execution."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/T19-preparation/Accepted99Axioms.lean.txt",
+      "bytes": 10091,
+      "git": "dba7320447af979e555eeb0b943dc0b544ca4682",
+      "sha256": "3f15abf512bb6ca30c7fcbf61ad9be791a66af9e90b042663e4652001428c282",
+      "provenance": "Exact prepared but unexecuted 99-name query, retained as .lean.txt. No 99-name native result."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-offline-draft-publication-root.json",
+      "bytes": 4121,
+      "git": "de6e3e0f42db8ae15632e31eebce47a8fa4827c2",
+      "sha256": "f85ae19b843da503362e40d0708a8f919bbf0071e90a2fb00ed765beecfcc73e",
+      "provenance": "Actual post-CAS full readback after T26 archive b30; immutable upload and full readback independently of preparation."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-offline-draft-publication-independent.json",
+      "bytes": 1134,
+      "git": "64d66bd15992c47c202acd6a38a8b95c45a82bf0",
+      "sha256": "e775f56138752fa868a466e791d1a0a47f71fe0b67352f12a2520e6b292d0063",
+      "provenance": "Original independent actual post-CAS full readback receipt, exact original bytes."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/cache-definitions-review.json",
+      "bytes": 2002,
+      "git": "7b55ef2efcbb7a12939c20ca8361daf1d87a6335",
+      "sha256": "b80c1fc90120b42c8faa185cb67f162bb5ad7720974d2b74eea14b9c81856699",
+      "provenance": "Original 2002B independent definitions-role receipt, no trailing LF; source-only review."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/T26-announcement-independent-readback.json",
+      "bytes": 1020,
+      "git": "e99443c0a13aafedd5491a37fe989a0433599c80",
+      "sha256": "a1ce00a93c613247ccf4fb60bbafc2d36cd7da59d6cdec59988c3e8287b43e22",
+      "provenance": "Original 1020B independent actual announcement/main/tree readback, no trailing LF."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/STATUS.json",
+      "bytes": 10399,
+      "git": "ad7bd75efe0c2558d6e4c9b58af167d65e58f568",
+      "sha256": "73989e8af500e57704555140538686498f0e1010861d3d8b27d29ff444afb734",
+      "provenance": "Root synthesis from retained actual tool output and explicitly marked unexecuted preparation; prepared at stated UTC time."
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/recovery-offline-checkpoint-2026-12-06/README.md",
+      "bytes": 7151,
+      "git": "4adc6fd3f20755919a9affe92177eaa6dd42b5f6",
+      "sha256": "5c12b149445026369fc24ccfe5964f7d037b05e5f2493431204d2f737d575488",
+      "provenance": "Root explanation of the preserved evidence and future recovery boundaries."
+    }
+  ]
+}

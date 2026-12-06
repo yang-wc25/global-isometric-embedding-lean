@@ -1,0 +1,161 @@
+from pathlib import Path
+import datetime,fcntl,hashlib,json,os,re,subprocess,sys,time
+
+out=Path(__file__).resolve().parent
+repo=Path('/workspace/scratch/b4ae3891f810/repo')
+plan_path=out/'plan.json'
+plan=json.loads(plan_path.read_text())
+bindir=Path(plan['toolchain_bin'])
+env=os.environ.copy()
+env.update({'LEAN_NUM_THREADS':'1','TERM':'dumb','NO_COLOR':'1'})
+env['PATH']=str(bindir)+os.pathsep+env.get('PATH','')
+allowed={'propext','Classical.choice','Quot.sound'}
+
+def utc():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+def digest(path):
+    data=path.read_bytes()
+    return {'path':str(path.relative_to(repo)) if path.is_relative_to(repo) else str(path),
+            'bytes':len(data),
+            'git_blob_sha1':hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest(),
+            'sha256':hashlib.sha256(data).hexdigest()}
+
+def inventory():
+    main=json.loads((repo/plan['main_input_manifest']).read_text())
+    paths=[repo/x['path'] for x in main['files'] if x['path'].endswith('.lean')]
+    paths += [repo/x['canonical'] for x in plan['candidates']]
+    paths += [repo/x for x in plan.get('additional_current_sources',[])]
+    paths += [repo/'lakefile.lean',repo/'lake-manifest.json',repo/'lean-toolchain',
+              Path(__file__).resolve(),plan_path,out/plan['query_file'],
+              bindir/'lean',bindir/'lake',
+              repo/plan['main_input_manifest']]
+    paths += [repo/x['archive'] for x in plan['candidates']]
+    return [digest(p) for p in sorted(set(paths))]
+
+def axioms(text):
+    pattern=re.compile(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]|'([^']+)'\s+does not depend on any axioms",re.S)
+    return [{'name':m.group(1) or m.group(3),
+             'axioms':[a.strip() for a in (m.group(2) or '').split(',') if a.strip()]}
+            for m in pattern.finditer(text)]
+
+receipt={'schema':'b10-native-leaf-recovery-v1','status':'WAITING_FOR_LOCK',
+         'started_host_utc':utc(),'plan':plan,'steps':[],
+         'R3':'UNKNOWN','Theorem1':'OPEN',
+         'physical_host_continuity':'not established',
+         'guard_scope':'all pinned project Lean sources, candidate/current B10 sources, listed controls, query, runner, plan, two executable entry files; not all transitive dependency objects'}
+
+def save():
+    (out/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+
+save()
+fd=os.open('/workspace/shared/critical-lean-build.lock',os.O_RDWR)
+print(json.dumps({'waiting_for_existing_lock':True,'at':utc(),'leaf':plan['leaf']}),flush=True)
+fcntl.flock(fd,fcntl.LOCK_EX)
+receipt['lock_acquired_host_utc']=utc()
+receipt['status']='RUNNING'
+save()
+
+def run(step):
+    label=step['label']
+    argv=[str(bindir/'lake'),*step['lake_args']]
+    logpath=out/(label+'.log')
+    record={'label':label,'argv':argv,'cwd':str(repo),'started_host_utc':utc(),
+            'environment_overrides':{'PATH_prefix':str(bindir),'LEAN_NUM_THREADS':'1','TERM':'dumb','NO_COLOR':'1'},
+            'status':'RUNNING','log':logpath.name}
+    receipt['steps'].append(record);save()
+    print(json.dumps({'start':label,'at':record['started_host_utc']}),flush=True)
+    start=time.monotonic()
+    with logpath.open('xb') as logfile:
+        proc=subprocess.run(argv,cwd=repo,env=env,stdout=logfile,stderr=subprocess.STDOUT)
+    record.update({'exit_code':proc.returncode,'wall_seconds':round(time.monotonic()-start,6),
+                   'completed_host_utc':utc(),'raw_log':digest(logpath)})
+    text=logpath.read_text(errors='replace')
+    record['warning_lines']=len(re.findall(r'(?m)^.*\bwarning:',text))
+    record['error_lines']=len(re.findall(r'(?m)^.*\berror:',text))
+    valid=proc.returncode==0
+    if step.get('strict'):
+        valid=valid and record['warning_lines']==0 and record['error_lines']==0
+    if 'expected_axiom_names' in step:
+        actual=axioms(text)
+        record['actual_axioms']=actual
+        record['query_names_exact']=[x['name'] for x in actual]==step['expected_axiom_names']
+        record['only_standard_axioms']=all(set(x['axioms'])<=allowed for x in actual)
+        valid=valid and record['query_names_exact'] and record['only_standard_axioms']
+    record['status']='PASS' if valid else 'FAIL';save()
+    print(json.dumps({'finish':label,'status':record['status'],'exit':proc.returncode,
+                      'seconds':record['wall_seconds'],'warnings':record['warning_lines'],
+                      'actual_axiom_queries':len(record.get('actual_axioms',[]))}),flush=True)
+    if not valid:
+        raise RuntimeError('native gate failed: '+label)
+
+try:
+    prerequisite=repo/plan['prerequisite_receipt']
+    prior=json.loads(prerequisite.read_text())
+    if prior['status']!='PASS' or not prior.get('inputs_unchanged'):
+        raise RuntimeError('prerequisite is not completed PASS')
+    receipt['prerequisite_receipt_hash']=digest(prerequisite)
+    full=json.loads(Path(plan['full_main_verification']).read_text())
+    if full['commit']!=plan['snapshot_commit'] or full['missing'] or full['changed'] or full['actual_files']!=10987:
+        raise RuntimeError('complete restored main not verified')
+    receipt['restored_main_check']=digest(Path(plan['full_main_verification']))
+    receipt['staged_candidates']=[]
+    for item in plan['candidates']:
+        source=repo/item['archive']
+        original=source.read_bytes()
+        marker=b'-- UNCOMPILED OFFLINE DRAFT\n'
+        if not original.startswith(marker):
+            raise RuntimeError('archive marker changed: '+item['archive'])
+        data=original[len(marker):]
+        git=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+        if git!=item['canonical_git_blob_sha1']:
+            raise RuntimeError('canonical candidate hash differs: '+item['canonical'])
+        target=repo/item['canonical']
+        target.parent.mkdir(parents=True,exist_ok=True)
+        if target.exists():
+            if target.read_bytes()!=data:
+                raise RuntimeError('existing canonical differs: '+item['canonical'])
+        else:
+            with target.open('xb') as f:
+                f.write(data)
+        snap=out/(target.name+'.txt')
+        if snap.exists():
+            if snap.read_bytes()!=data: raise RuntimeError('attempt snapshot differs')
+        else:
+            with snap.open('xb') as f:f.write(data)
+        receipt['staged_candidates'].append({'archive':digest(source),'canonical':digest(target),
+                                             'attempt_snapshot':digest(snap),
+                                             'transformation':'remove exactly initial offline-status comment; preserve every remaining byte'})
+    main=json.loads((repo/plan['main_input_manifest']).read_text())
+    for entry in main['files']:
+        if entry['path'].endswith('.lean') or entry['path'] in ['lakefile.lean','lake-manifest.json','lean-toolchain']:
+            if digest(repo/entry['path'])['git_blob_sha1']!=entry['sha']:
+                raise RuntimeError('published compilation input changed: '+entry['path'])
+    receipt['input_before']=inventory()
+    save()
+    for item in plan['candidates']:
+        obj=repo/'.lake/build/lib/lean'/Path(item['canonical']).with_suffix('.olean')
+        obj.parent.mkdir(parents=True,exist_ok=True)
+    for step in plan['steps']:
+        run(step)
+    receipt['status']='PASS'
+    receipt['candidate_proved_names']=plan['new_public_names']
+    receipt['fresh_joint_axiom_query_count']=len(plan['accepted_names'])
+except Exception as exc:
+    receipt['status']='FAIL'
+    receipt['failure']=str(exc)
+finally:
+    if 'input_before' in receipt:
+        receipt['input_after']=inventory()
+        receipt['inputs_unchanged']=receipt['input_before']==receipt['input_after']
+        if not receipt['inputs_unchanged']:
+            receipt['status']='FAIL_INPUT_MUTATION'
+    else:
+        receipt['inputs_unchanged']=False
+    receipt['completed_host_utc']=utc()
+    fcntl.flock(fd,fcntl.LOCK_UN);os.close(fd)
+    receipt['lock_released_host_utc']=utc()
+    save()
+    print(json.dumps({'final':receipt['status'],'at':receipt['completed_host_utc'],
+                      'receipt':str(out/'receipt.json'),'R3':'UNKNOWN'}),flush=True)
+sys.exit(0 if receipt['status']=='PASS' else 1)

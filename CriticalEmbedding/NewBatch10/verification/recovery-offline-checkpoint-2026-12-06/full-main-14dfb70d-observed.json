@@ -1,0 +1,13 @@
+{
+  "at_utc": "2026-12-06T10:01:19.495687+00:00",
+  "commit": "14dfb70d7df289c68fc57680ca11e62f2fa0d91a",
+  "tree": "c4f3c862aee36f4831073c79fa67676553ce1c40",
+  "expected_files": 10998,
+  "actual_files": 10998,
+  "actual_bytes": 123020554,
+  "missing": [],
+  "changed": [],
+  "project_lean_files": 1538,
+  "all_c29_blobs_preserved": true,
+  "delta_manifest": "CriticalEmbedding/NewBatch10/verification/recovery-inputs-2026-12-06/main-delta-14dfb70d.json"
+}

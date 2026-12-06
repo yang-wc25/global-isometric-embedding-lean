@@ -1,0 +1,17 @@
+{"copied_files": 5000, "bytes": 425456650}
+{"copied_files": 10000, "bytes": 1116065615}
+{"copied_files": 15000, "bytes": 2614759044}
+{"copied_tree": "/workspace/scratch/b4ae3891f810/toolchain/lean-4.35.0-linux"}
+{"copied_files": 20000, "bytes": 3162425566}
+{"copied_files": 25000, "bytes": 3219201073}
+{"copied_files": 30000, "bytes": 3545344727}
+{"copied_files": 35000, "bytes": 3846202643}
+{"copied_files": 40000, "bytes": 4111364270}
+{"copied_files": 45000, "bytes": 4315015564}
+{"copied_files": 50000, "bytes": 4727260365}
+{"copied_files": 55000, "bytes": 5011713145}
+{"copied_files": 60000, "bytes": 5254197773}
+{"copied_files": 65000, "bytes": 5577154974}
+{"copied_files": 70000, "bytes": 5720123278}
+{"copied_tree": "/workspace/scratch/b4ae3891f810/repo/.lake/packages"}
+{"started_host_utc": "2026-12-06T09:13:41.535730+00:00", "completed_host_utc": "2026-12-06T09:14:15.849584+00:00", "copied_files": 72252, "bytes": 5826011790, "binaries": [{"name": "lean", "bytes": 9024, "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38", "source": "/workspace/scratch/bba1b095a077/toolchain/lean-4.35.0-linux/bin/lean", "destination": "/workspace/scratch/b4ae3891f810/toolchain/lean-4.35.0-linux/bin/lean"}, {"name": "lake", "bytes": 13416, "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1", "source": "/workspace/scratch/bba1b095a077/toolchain/lean-4.35.0-linux/bin/lake", "destination": "/workspace/scratch/b4ae3891f810/toolchain/lean-4.35.0-linux/bin/lake"}], "external_symlinks": [], "native_commands": 0, "source_modified": false, "R3": "UNKNOWN", "same_selected_exec_interface": true, "physical_host_continuity": "not established"}
