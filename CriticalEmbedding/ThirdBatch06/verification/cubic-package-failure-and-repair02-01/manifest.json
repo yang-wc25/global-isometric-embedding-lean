@@ -1,0 +1,75 @@
+{
+  "schema": "cubic-native-failure-and-repair02-manifest",
+  "captured_utc": "2026-12-06T21:20:01.904813+00:00",
+  "files": {
+    "records.json": {
+      "utf8_bytes": 94537,
+      "sha256": "ada531ce9b20417098da4c1cf9d21fa5e79ea22b4e8c9065acfec6a3d7622ba2",
+      "git_blob": "1bc9c3f005e3b51a0b8d1ec06f0041c2d1d1333c"
+    },
+    "sources.json": {
+      "utf8_bytes": 65900,
+      "sha256": "f2495c9b253d60b7fdcfca73159a7c7416f773a2eb2b99be675ac5e581daf21d",
+      "git_blob": "6ca51abc6b6f28026a9d541d2961bcaa38081b09"
+    }
+  },
+  "source_count": 13,
+  "source_raw_utf8_bytes": 58678,
+  "evidence_count": 11,
+  "evidence_raw_utf8_bytes": 87796,
+  "failed_attempt": {
+    "session": 21021,
+    "status": "failed",
+    "exit_code": 1,
+    "records": 1,
+    "remaining_stages_not_run": 6,
+    "created_utc": "2026-12-06T18:34:47.145645+00:00",
+    "lock_acquired_utc": "2026-12-06T21:11:20.229043+00:00",
+    "finished_utc": "2026-12-06T21:13:30.885167+00:00"
+  },
+  "successor_at_capture": {
+    "session": 74499,
+    "status": "waiting-for-existing-lock",
+    "record_count": 0,
+    "exit_code": null,
+    "created_utc": "2026-12-06T21:17:31.528713+00:00"
+  },
+  "same_lock": "/workspace/shared/critical-lean-build.lock",
+  "retained_driver_sha256": "e5d96f3f9e83e5a63d68ff98cbaf5f2486718d4b8d04782498b7440c94b481f5",
+  "attempt01_input_sha256": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": "bde718f8a7e01695f8b6b5ddec769fa9ab05a8d8afad8711e7458d2a18bcb767",
+    "CriticalEmbedding/ThirdBatch06/CubicTensor.lean": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": "405906037c13ddfee3efc3224ff1d04d55092ea42e99f6a793eb10c6574522bb",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": "5ac724f00975d3d6bb3ba8c37f1e074d1c7ef9e77ae28df8796e599cec42095f"
+  },
+  "attempt02_input_sha256": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": "0a98f1e979eaa19690046aac79e4dc72a2770b0f2ba8b75aa8b5ba700b212ad3",
+    "CriticalEmbedding/ThirdBatch06/CubicTensor.lean": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": "b546ee1620c2aa782eb6ad40485f40fb9d5923d07e221733067475681a7ddf1a",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": "e0cc14023e6b6e3caab1a3ebaa67dc08c516557ffcb6a88426b85a92c82c0680"
+  },
+  "same_ten_paths": true,
+  "changed_sources": [
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean"
+  ],
+  "canonical_lean_paths_added_by_archive": 0,
+  "canonical_lean_sources_changed_by_archive": 0,
+  "actual_native_acceptances_added": 0,
+  "historically_accepted_public": 11,
+  "historically_accepted_anonymous": 6,
+  "main_theorem": "OPEN"
+}

@@ -1,0 +1,264 @@
+{
+  "kind": "Independent immutable readback of NI1 candidate recovery archive",
+  "verified_utc": "2026-12-06T21:19:08.658721+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+  "sole_parent": "1c0543985d50e125d0e4926cfae94327935aa440",
+  "tree": "33a8dbe41c6de1827b9c007bb243dbe7c1a22cbf",
+  "method": "Six complete fixed-commit base64 GETs, strict decoding, UTF-8 roundtrip, local byte comparison, independent Git blob and SHA-256 calculation. Full fixed commit, sole parent, comparison, each root and CriticalEmbedding tree, and both complete recursive owned trees were read separately. Git tree IDs were reconstructed independently from raw modes, path components and object IDs.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicIncidencePivotHandoff.md",
+      "ref": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+      "utf8_bytes": 4777,
+      "sha256": "9b64784d1111040e65eafa4ea7f73f89e99ccdf55a864b55b599ac210448b086",
+      "git_blob": "96545015b7d793e932142f2fe84aa695fa57ae99",
+      "matches_full_local_bytes": true,
+      "matches_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicIncidencePivotHandoffReview.md",
+      "ref": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+      "utf8_bytes": 2036,
+      "sha256": "7cb1a32ca6636721993031bd6f981033ee0827fd78726f5a4721cb2a5ca3593d",
+      "git_blob": "c0057bd171fe9c210107fb3bb46c41dea16ec7f8",
+      "matches_full_local_bytes": true,
+      "matches_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/nonzero-phase1-publication.json",
+      "ref": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+      "utf8_bytes": 8315,
+      "sha256": "8150e63c6590f358ed88b2f273cffd8d2c05a3f4abf89e06f42658d9fe78ce0a",
+      "git_blob": "e950efb1a911b48cd719c26bfdfb6020fb0c5c9f",
+      "matches_full_local_bytes": true,
+      "matches_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/nonzero-phase1-independent-readback.json",
+      "ref": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+      "utf8_bytes": 11806,
+      "sha256": "1f35987aa0e334245ed31a1e5539e9c20d513d656a0e2ee12116a23753a5d3f6",
+      "git_blob": "d9629c165efa181ed767eefac5962689e2de63cb",
+      "matches_full_local_bytes": true,
+      "matches_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/nonzero-candidate-snapshot-01/snapshot.json",
+      "ref": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+      "utf8_bytes": 21038,
+      "sha256": "d049f1c965d95797c7195a43748d93ab711a6892ca2be9506f18209d4be7077d",
+      "git_blob": "e0a8e5ad195dcbde748d743d2999fa9587723b0c",
+      "matches_full_local_bytes": true,
+      "matches_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/nonzero-candidate-snapshot-01/manifest.json",
+      "ref": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+      "utf8_bytes": 4026,
+      "sha256": "97a9140b852dbd06175edb5ae6f32256e61c2e15721b8206ac02bafd509600fc",
+      "git_blob": "af564317cea7c1c51681be29db1b798546d90013",
+      "matches_full_local_bytes": true,
+      "matches_git_blob": true
+    }
+  ],
+  "verified_files": 6,
+  "verified_utf8_bytes": 51998,
+  "fixed_compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "files": [
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicIncidencePivotHandoff.md",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicIncidencePivotHandoffReview.md",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0,
+        "changes": 9,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/nonzero-candidate-snapshot-01/manifest.json",
+        "status": "added",
+        "additions": 83,
+        "deletions": 0,
+        "changes": 83,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/nonzero-candidate-snapshot-01/snapshot.json",
+        "status": "added",
+        "additions": 75,
+        "deletions": 0,
+        "changes": 75,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/nonzero-phase1-independent-readback.json",
+        "status": "added",
+        "additions": 301,
+        "deletions": 0,
+        "changes": 301,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/nonzero-phase1-publication.json",
+        "status": "added",
+        "additions": 240,
+        "deletions": 0,
+        "changes": 240,
+        "previous_filename": null
+      }
+    ]
+  },
+  "tree_verification": {
+    "oldroot": {
+      "sha": "cdc367f88fc406a191a106a168a6e5c239663402",
+      "recomputed_trees": 1
+    },
+    "newroot": {
+      "sha": "33a8dbe41c6de1827b9c007bb243dbe7c1a22cbf",
+      "recomputed_trees": 1
+    },
+    "oldce": {
+      "sha": "3e0b879aa65634e674e2e90beb9210d7dd3291ae",
+      "recomputed_trees": 1
+    },
+    "newce": {
+      "sha": "c79930f0b1d83853399140a96ef34d6508e24741",
+      "recomputed_trees": 1
+    },
+    "oldown": {
+      "sha": "59f417fe6ab082e09d781f5c1d7b4597c51a64fc",
+      "recomputed_trees": 5
+    },
+    "newown": {
+      "sha": "3dce5e6f2ceaa2cba6c9cbfa826575e1b848fcf4",
+      "recomputed_trees": 6
+    },
+    "root_unchanged_siblings": 12,
+    "ce_unchanged_siblings": 29,
+    "owned_blob_counts": [
+      123,
+      129
+    ],
+    "all_old_leaves_retained": true,
+    "new_leaf_count": 6
+  },
+  "added": 6,
+  "modified": 0,
+  "foreign_changed_paths": 0,
+  "lean_changed_paths": 0,
+  "dag_changed_paths": 0,
+  "phase_one_commit": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+  "phase_one_headers": [
+    {
+      "utf8_bytes": 1120,
+      "sha256": "2b0585eb913aa4baf39905ee7650e5e0cef0283afc66d071ad7c0d8fcbdccbfc"
+    },
+    {
+      "utf8_bytes": 995,
+      "sha256": "9d251ee99949726f3a71afc08fd7b49fbf5bec19532fb8eed8efe76827e8bba0"
+    }
+  ],
+  "embedded_originals": [
+    {
+      "id": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidence.lean",
+      "role": "not-installed-canonical-candidate",
+      "source_at_capture": "intake/CubicNonzeroIncidence-production-candidate.lean",
+      "utf8_bytes": 3477,
+      "sha256": "543c05591ca4e7d86f18baeefadd026ef97133e65672fd617bbf9e7aa58f2334",
+      "git_blob": "758aeed21b7fdfaa7fbf2a71a1633ceb799c6c4b",
+      "matches_local_original": true
+    },
+    {
+      "id": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceChecks.lean",
+      "role": "not-installed-canonical-candidate",
+      "source_at_capture": "intake/CubicNonzeroIncidence-checks-candidate.lean",
+      "utf8_bytes": 1308,
+      "sha256": "5be5ab85c97400ef685c749a510bffa22e2fbb6ec1859711fdd519b2deb9ce4b",
+      "git_blob": "e3dd0ae8798cdc8962414f4c719398d7f8e73b0b",
+      "matches_local_original": true
+    },
+    {
+      "id": "candidate-audit",
+      "role": "independent-static-candidate-audit",
+      "source_at_capture": "intake/CubicNonzeroIncidenceCandidateAudit.md",
+      "utf8_bytes": 2883,
+      "sha256": "e7ae31aee60f3ce8599355118c88733615d0af264927933b5cc7ac178f343338",
+      "git_blob": "d6fa916ef86090943440571948640b7f204fb3e9",
+      "matches_local_original": true
+    },
+    {
+      "id": "dependency-inventory",
+      "role": "read-only-file-presence-inventory-not-native-acceptance",
+      "source_at_capture": "intake/CubicNonzeroIncidenceDependencyInventory.md",
+      "utf8_bytes": 2537,
+      "sha256": "52724545a8a3954e1350a000b0201dfe4d73dba195b548c71bb4f6473b6dcd6e",
+      "git_blob": "c02b532c54eb4155884ae88463cf76348741ca4f",
+      "matches_local_original": true
+    },
+    {
+      "id": "pending-ni1-adapter",
+      "role": "not-installed-not-run-adapter",
+      "source_at_capture": "intake/run_cubic_nonzero_incidence.py",
+      "utf8_bytes": 4631,
+      "sha256": "9f0994e864d90db918149aad55f884b4f190b226cbcf18e5e933b83f9cdad99d",
+      "git_blob": "85ce299cb680741aa51334a1574c98204ad628ce",
+      "matches_local_original": true
+    },
+    {
+      "id": "adapter-static-review",
+      "role": "independent-static-gate-review",
+      "source_at_capture": "intake/CubicNonzeroIncidenceGateReview.md",
+      "utf8_bytes": 2533,
+      "sha256": "76ede85282e23e27646d74770b68bd145caf6e0a25a3df2fd8fe998516e88246",
+      "git_blob": "ef3584031b39ccf2ddde907b850f37f651eb76e9",
+      "matches_local_original": true
+    }
+  ],
+  "embedded_source_utf8_bytes": 4785,
+  "embedded_evidence_utf8_bytes": 12584,
+  "candidate_status": "IMPLEMENTED_UNCOMPILED_NOT_ACCEPTED",
+  "capture_utc": "2026-12-06T21:07:44.773540+00:00",
+  "joint_native_summary_at_capture": {
+    "session": 21021,
+    "created_utc": "2026-12-06T18:34:47.145645+00:00",
+    "status": "waiting-for-existing-lock",
+    "record_count": 0,
+    "exit_code": null
+  },
+  "canonical_sha256_at_capture": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": "405906037c13ddfee3efc3224ff1d04d55092ea42e99f6a793eb10c6574522bb",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": "5ac724f00975d3d6bb3ba8c37f1e074d1c7ef9e77ae28df8796e599cec42095f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/CubicTensor.lean": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": "bde718f8a7e01695f8b6b5ddec769fa9ab05a8d8afad8711e7458d2a18bcb767"
+  },
+  "separately_observed_later_attempt": {
+    "status": "failed",
+    "record_count": 1,
+    "exit_code": 1,
+    "finished_utc": "2026-12-06T21:13:30.885167+00:00",
+    "summary_sha256": "2ea5f35872d4e372780748408263e1836909fd3ee710d0ef516ca5508fe8cabd"
+  },
+  "historically_accepted_public": 11,
+  "historically_accepted_anonymous": 6,
+  "new_native_acceptances": 0,
+  "native_invocations_in_this_readback": 0,
+  "scope": "The six additions are documentation and recovery data. Historical waiting status was preserved. The later failed explicit cubic attempt is reported separately. Neither observation constitutes a native NI1 result."
+}

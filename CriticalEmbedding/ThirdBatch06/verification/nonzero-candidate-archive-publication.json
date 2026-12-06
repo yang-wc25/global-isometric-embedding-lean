@@ -1,0 +1,194 @@
+{
+  "kind": "coordinator-full-candidate-archive-readback",
+  "verified_utc": "2026-12-06T21:17:28.839620+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+  "sole_parent_expected_sha": "1c0543985d50e125d0e4926cfae94327935aa440",
+  "force": false,
+  "update_success": true,
+  "observed_immediate_head": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+  "root_tree": "33a8dbe41c6de1827b9c007bb243dbe7c1a22cbf",
+  "critical_embedding_tree": "c79930f0b1d83853399140a96ef34d6508e24741",
+  "owned_tree": "3dce5e6f2ceaa2cba6c9cbfa826575e1b848fcf4",
+  "tree_reconstruction": {
+    "parent_root": [
+      {
+        "path": "",
+        "sha": "cdc367f88fc406a191a106a168a6e5c239663402"
+      }
+    ],
+    "parent_ce": [
+      {
+        "path": "",
+        "sha": "3e0b879aa65634e674e2e90beb9210d7dd3291ae"
+      }
+    ],
+    "parent_own": [
+      {
+        "path": "",
+        "sha": "59f417fe6ab082e09d781f5c1d7b4597c51a64fc"
+      },
+      {
+        "path": "verification",
+        "sha": "814e25b15d2129a1ae9827d04fc80431479b9fd2"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      }
+    ],
+    "root": [
+      {
+        "path": "",
+        "sha": "33a8dbe41c6de1827b9c007bb243dbe7c1a22cbf"
+      }
+    ],
+    "ce": [
+      {
+        "path": "",
+        "sha": "c79930f0b1d83853399140a96ef34d6508e24741"
+      }
+    ],
+    "own": [
+      {
+        "path": "",
+        "sha": "3dce5e6f2ceaa2cba6c9cbfa826575e1b848fcf4"
+      },
+      {
+        "path": "verification",
+        "sha": "18dcc2ef7320d57d7c61fae1b17201149b2c8e91"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      }
+    ]
+  },
+  "tree_positions_verified": 15,
+  "foreign_siblings_unchanged": {
+    "root": 12,
+    "CriticalEmbedding": 29
+  },
+  "foreign_changed_paths": [],
+  "owned_leaf_count_before": 123,
+  "owned_leaf_count_after": 129,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicIncidencePivotHandoff.md",
+      "bytes": 4777,
+      "sha256": "9b64784d1111040e65eafa4ea7f73f89e99ccdf55a864b55b599ac210448b086",
+      "git_blob": "96545015b7d793e932142f2fe84aa695fa57ae99",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicIncidencePivotHandoffReview.md",
+      "bytes": 2036,
+      "sha256": "7cb1a32ca6636721993031bd6f981033ee0827fd78726f5a4721cb2a5ca3593d",
+      "git_blob": "c0057bd171fe9c210107fb3bb46c41dea16ec7f8",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/nonzero-candidate-snapshot-01/manifest.json",
+      "bytes": 4026,
+      "sha256": "97a9140b852dbd06175edb5ae6f32256e61c2e15721b8206ac02bafd509600fc",
+      "git_blob": "af564317cea7c1c51681be29db1b798546d90013",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/nonzero-candidate-snapshot-01/snapshot.json",
+      "bytes": 21038,
+      "sha256": "d049f1c965d95797c7195a43748d93ab711a6892ca2be9506f18209d4be7077d",
+      "git_blob": "e0a8e5ad195dcbde748d743d2999fa9587723b0c",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/nonzero-phase1-independent-readback.json",
+      "bytes": 11806,
+      "sha256": "1f35987aa0e334245ed31a1e5539e9c20d513d656a0e2ee12116a23753a5d3f6",
+      "git_blob": "d9629c165efa181ed767eefac5962689e2de63cb",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/nonzero-phase1-publication.json",
+      "bytes": 8315,
+      "sha256": "8150e63c6590f358ed88b2f273cffd8d2c05a3f4abf89e06f42658d9fe78ce0a",
+      "git_blob": "e950efb1a911b48cd719c26bfdfb6020fb0c5c9f",
+      "full_remote_content_equals_local": true
+    }
+  ],
+  "changed_file_count": 6,
+  "changed_utf8_bytes": 51998,
+  "added": 6,
+  "modified": 0,
+  "deleted": 0,
+  "lean_source_changes": 0,
+  "dag_changes": 0,
+  "nested_snapshot": {
+    "captured_utc": "2026-12-06T21:07:44.773540+00:00",
+    "contents": [
+      {
+        "category": "files",
+        "count": 2,
+        "raw_utf8_bytes": 4785,
+        "all_full_contents_and_metadata_verified": true
+      },
+      {
+        "category": "evidence",
+        "count": 4,
+        "raw_utf8_bytes": 12584,
+        "all_full_contents_and_metadata_verified": true
+      }
+    ],
+    "native_acceptances_added": 0
+  },
+  "snapshot_native_status_is_historical": true,
+  "later_actual_native_status": {
+    "session": 21021,
+    "status": "failed",
+    "exit_code": 1,
+    "completed_stage_records": 1,
+    "finished_utc": "2026-12-06T21:13:30.885167+00:00"
+  },
+  "public_declarations_accepted": 11,
+  "anonymous_examples_accepted": 6,
+  "preflight": {
+    "parent": "1c0543985d50e125d0e4926cfae94327935aa440",
+    "root": "cdc367f88fc406a191a106a168a6e5c239663402",
+    "ce": "3e0b879aa65634e674e2e90beb9210d7dd3291ae",
+    "own": "59f417fe6ab082e09d781f5c1d7b4597c51a64fc",
+    "old_leaves": 123,
+    "new_leaves": 129,
+    "changed_files": 6,
+    "changed_bytes": 51998,
+    "claims_read_count": 867,
+    "claims_read_through": 7465029806,
+    "control_files_unchanged": true
+  },
+  "verification_input": {
+    "bytes": 747792,
+    "sha256": "6d4d1d8362532f7e5739efebc77e1a218fc1cc01cd3c66c6f9252438d2c684cb"
+  },
+  "native_invocations_for_this_publication_readback": 0,
+  "global_theorem_status": "OPEN"
+}
