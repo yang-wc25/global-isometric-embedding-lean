@@ -175,3 +175,37 @@ The independent C2 phase-one six-file immutable readback was completed at commit
 Root and the same independent reviewer checked both complete no-body declarations and every route leaf. σ pullback preserves the actual weighted jets; t=μ/2 keeps μ=1 inside the open joint interval; the J+1 joint table pays the one derivative used by the slice estimate. Grade zero, empty O and zero dimensions have no new exclusions. The consumer needs only the old column's J-jet regularity; the actual quotient germs hold on the same open O and the bilinear evaluation has norm at most one. Only one new public theorem is planned. Source-only search of the 1556 fixed project sources and the updated 750-comment ledger found no competing exact leaf.
 
 WPR1 body/native status at this publication is zero. After both immutable readbacks, implement the frozen producer and independent anonymous receiver; then use the existing sole native queue for source strict, explicit consumer Lake, complete type/axioms, independent strict and default Lake gates. Preserve each failed source/log before compiler-driven repairs; keep the exact heads and all source pins. The original theorem remains OPEN: no global correction actuator or end-to-end isometric embedding is certified by these local results.
+
+## 2026-12-06 WSR1 phase-one refinement (claim 7462944129)
+
+### Immutable WPR1 phase-one acceptance and implementation state
+
+The previous WPR1 six-document commit `dc059d6c94df3949c7ae35cb725dbcf87a5aeb5d` had sole parent/expected SHA `264cc9b4dc6171cd0332f5a6f3156660951dca20`, force=false and tree `5afe733833f7557a14d5b499d1196c30890fc603`. Root and the original independent reviewer both read all six exact commit-pinned texts, 160660 UTF-8 bytes, recomputed all five root/CE/own/parent trees and retained all 12/29 siblings. The independent receipt is SHA256 `be51f0c21bf924cc3ea08d57d466e4a3d2bb5a06ec1b1ed5af4694497435f088`. Only after that pass were the two WPR1 bodies written. Their exact final frozen heads were preserved. Each side fully reviewed the other's body. At this snapshot both native gates remain pending.
+
+The local manifest now covers 12 actual source files, six consumers, six complete @types and 32 scheduled axiom queries; SHA256 `9d101db06148012c69213fe06f154d2afae89429a68c0f0932ef4981ff1ae691`. A source-only scan found no sorry/admit/custom axiom/unsafe/extern/kernel-skip tokens. Such a scan is not a compilation or axiom proof. The only completed independent full-type/axiom result remains the previously recorded actual V1 query.
+
+### Actual ongoing canonical log snapshot, 18:58:51 UTC
+
+The original single canonical Checks02/session 47895 is still the active native chain. These literal observed successful module lines are from `runtime/canonical-checks-02.log`:
+
+```text
+✔ [3211/3220] Built CriticalEmbedding.ThirdBatch09.NativeVelocityJets (107s)
+✔ [3253/3268] Built Mathlib.MeasureTheory.Function.AbsolutelyContinuous (6.8s)
+✔ [3258/3272] Built Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun (13s)
+```
+
+At that read the last output was:
+
+```text
+✔ [3264/3278] Built Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts (11s)
+```
+
+These are real module results inside the standard parent Lake build. They do not assert the containing Checks target, V2, the explicit later consumers, default Lake or independent fresh package gates have exited successfully. Full raw final logs/receipts must be retained when each target completes. The historical administrative exit130 attempts and their null target outcomes are unchanged.
+
+### WSR1 independent mathematical audit before body
+
+The final producer head is d437ea99134c280e695e2240a5b530bf5ee434f3dec4c61371be86c1b86f82bf; the final actual coefficient recipient is f71834488cd9a06664f0c6f2bb0e2bd339f5adc3b84c96eb6666af2cff1adab8. Root and the independent reviewer read both in full, including all let scopes, and compared the latter directly to `ShapeFloorCoefficients.lean` lines 32–44. The five-leaf route is valid for J=0, q=0, empty O and zero dimensions without new exclusions.
+
+Normality of the actual transported column follows from the unconditional compression formula, not from an extra assumed new frame/gap. The scalar divided-entry germ becomes the complete two-slot form identity on the same open O. Its derivative identities preserve every σ^j factor. The original J-jet budgets for ν, the true Qfield, the old normalized row and both raw Hessians stay explicit. The full coefficient receiver supplies precisely the numerical hR family and preserves the other original premises, Fin q sum and both sqrt(n) factors. It neither uses the WPR1 anonymous example as a name nor counts finite J regularity as infinity regularity.
+
+The first hR-only anonymous working draft was strengthened before claim into the final direct coefficient consumer; no earlier phase-one head or production file was overwritten. At this WSR1 publication its two production bodies and native passes are zero. After both complete immutable readbacks, the same proof agent and independent reviewer implement their separate files. Real source/consumer/complete type/axioms/explicit Lake/default gates then follow the existing queue after older authorized work. Any real compiler failure must be archived and repaired without altering the frozen theorem heads. Theorem 1 remains OPEN.

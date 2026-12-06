@@ -593,3 +593,93 @@ example (J : ℕ) (a M : ℝ) (ha : 0 < a) (hM : 0 ≤ M) :
 ```
 
 Both dimensions, J, a and M precede K. Neither σ≤1 nor nonemptiness of O nor positivity of J/n/N is silently added. The derivative table includes grade zero. The actual receiver uses the original f+μu polar transport and the same old normal column; its final budget is exactly `2 ^ J * K * Vprice`. The full weighted row/forcing budgets of SF1 and C2 remain external. Canonical/source gates must eventually print the complete public @type and actual axioms; no gate for WPR1 has yet run.
+
+## 2026-12-06 WSR1 phase-one refinement (claim 7462944129)
+
+Producer path: `CriticalEmbedding/ThirdBatch09/TransportedShapeRowJets.lean`.
+Complete no-body file: 1355 UTF-8 bytes; SHA256 `d437ea99134c280e695e2240a5b530bf5ee434f3dec4c61371be86c1b86f82bf`; Git blob `af849ff5f140a2cd5f973cbb6f854a30b9c179c8`.
+
+```lean
+import CriticalEmbedding.Installation.NativeAccelerationJets
+import CriticalEmbedding.Installation.ShapeResponse
+import CriticalEmbedding.NewBatch09.Normal.FrameShapeRows
+import NormalPolar.ConstructionCompression
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+open Installation Installation.NativeAccelerationJets Installation.PolarGap
+
+variable {n N : ℕ}
+local notation "X" => EuclideanSpace ℝ (Fin n)
+local notation "Y" => EuclideanSpace ℝ (Fin N)
+
+theorem normalizedNormalShapeRow_transport_jetBudget
+    (J : ℕ) (σ : {r : ℝ // 0 < r}) (O : Set X) (hO : IsOpen O)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (f u ν : X → Y)
+    (hf : ContDiffOn ℝ 2 f O) (hu : ContDiffOn ℝ 2 u O)
+    (hn : ∀ x ∈ O, ν x ∈ firstJetNormal (fderiv ℝ f x))
+    (V Q Rold Hf Hu : ℝ)
+    (hν : JetBudget J σ O O ν V)
+    (hQ : JetBudget J σ O O (NormalColumns.actualColumnResponse f u μ ν) Q)
+    (hold : JetBudget J σ O O (NewBatch09.normalizedNormalShapeRow μ f ν) Rold)
+    (hHf : JetBudget J σ O O (ShapeResponse.rawHessian f) Hf)
+    (hHu : JetBudget J σ O O (ShapeResponse.rawHessian u) Hu) :
+    JetBudget J σ O O
+      (NewBatch09.normalizedNormalShapeRow μ (f + μ • u) (ShapeResponse.transportedColumn f u μ ν))
+      (Rold + 2 ^ J * Q * Hf + 2 ^ J * (V + Q) * Hu)
+```
+
+Actual B09 coefficient recipient path: `CriticalEmbedding/ThirdBatch09/TransportedShapeRowJetsChecks.lean`.
+Complete final no-body file: 2518 UTF-8 bytes; SHA256 `f71834488cd9a06664f0c6f2bb0e2bd339f5adc3b84c96eb6666af2cff1adab8`; Git blob `3cb73374c24356c848fb7b8780bed8d84c8635ea`.
+
+```lean
+import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse
+import CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets
+import CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients
+
+noncomputable section
+open Set
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.ThirdBatch09
+open Installation Installation.NativeAccelerationJets Installation.PolarGap
+
+variable {n N : ℕ}
+local notation "X" => EuclideanSpace ℝ (Fin n)
+local notation "Y" => EuclideanSpace ℝ (Fin N)
+
+example (J : ℕ) (a M : ℝ) (ha : 0 < a) (hM : 0 ≤ M) :
+    ∃ K : ℝ, 0 < K ∧
+      ∀ (σ : {r : ℝ // 0 < r}) (μ : ℝ), 0 < μ → μ ≤ 1 →
+      ∀ (O : Set X), IsOpen O → ∀ (f u : X → Y),
+        ContDiffOn ℝ ∞ f O → ContDiffOn ℝ ∞ u O →
+        (∀ x ∈ O, ∀ v : X, a * ‖v‖ ≤ ‖fderiv ℝ f x v‖) →
+        (∀ x ∈ O, ‖fderiv ℝ u x‖ ≤ a / 12) →
+        WeightedJetBound (J + 1) σ O (fderiv ℝ f) M →
+        WeightedJetBound (J + 1) σ O (fderiv ℝ u) M →
+        ∀ (Hf Hu : ℝ), JetBudget J σ O O (ShapeResponse.rawHessian f) Hf →
+          JetBudget J σ O O (ShapeResponse.rawHessian u) Hu →
+        ∀ (q : ℕ) (ν : Fin q → X → Y) (V Rold : Fin q → ℝ),
+          (∀ i, ∀ x ∈ O, ν i x ∈ firstJetNormal (fderiv ℝ f x)) →
+          (∀ i, JetBudget J σ O O (ν i) (V i)) →
+          (∀ i, JetBudget J σ O O (NewBatch09.normalizedNormalShapeRow μ f (ν i)) (Rold i)) →
+          let Fnext := f + μ • u
+          let Nnext := fun i : Fin q => ShapeResponse.transportedColumn f u μ (ν i)
+          let Q := fun i : Fin q => 2 ^ J * K * V i
+          let Ri := fun i : Fin q => Rold i + 2 ^ J * Q i * Hf + 2 ^ J * (V i + Q i) * Hu
+          ∀ (forcing : X → X →L[ℝ] X →L[ℝ] ℝ) (α Tf : ℝ), 0 < α →
+            (∀ i, ContDiffOn ℝ ∞ (NewBatch09.normalizedNormalShapeRow μ Fnext (Nnext i)) O) →
+            ContDiffOn ℝ ∞ forcing O →
+            (∀ x ∈ O, ∀ v : EuclideanSpace ℝ (Fin q),
+              α * ‖v‖ ≤ ‖NewBatch09.normalRowSynthesis μ Fnext Nnext x v‖) →
+            WeightedJetBound J σ O forcing Tf →
+            ContDiffOn ℝ ∞ (NewBatch09.inImageNormalCoefficient μ Fnext Nnext forcing) O ∧
+              WeightedJetBound J σ O (NewBatch09.inImageNormalCoefficient μ Fnext Nnext forcing)
+                (NewBatch09.halfCoefficientJetBudget J α (Real.sqrt (n : ℝ) * ∑ i, Ri i)
+                  (Real.sqrt (n : ℝ) * Tf))
+```
+
+The producer retains only C² of f/u in addition to the actual displayed J-jet budgets. It does not require a new normality conclusion as input; the original polar compression formula supplies it. It does not require a width upper bound or exclude grade zero/empty O/zero dimensions.
+
+The recipient fixes n,N,J,a,M before choosing K, then quantifies every physical scale/field and q. Its `Fnext`, `Nnext`, `Q` and `Ri` are literal local definitions for the same data. It accepts no new-row price premise. It retains the actual infinity regularity, positive α floor and forcing price needed by the existing B09 theorem and returns that same coefficient's smoothness and original halfCoefficientJetBudget, including both sqrt(n) factors. The previous 1697-byte hR-only working draft was not claimed or published and is superseded by this 2518-byte actual coefficient receiver.

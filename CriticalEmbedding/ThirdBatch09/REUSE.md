@@ -270,3 +270,28 @@ The existing exact `frameResponse` estimates are zeroth and first order. The ear
 The complete route and quantifier separation are recorded above in BLUEPRINT. Plan source is 5755 bytes, SHA256 `1c4672bc50bd850d516bf1b45b76df8e27e4f6a11f485af473b9b276bbfc798e`, Git `b37c2c2ff8985a3e419cc442dfd7d173bc1660e0`. The fixed original source, Lean, Lake and all ten dependency pins remain unchanged. Source provenance is a reuse audit, not a native pass.
 
 The subsequent complete normalized-row price can use this response budget with old normalized-row and old/new Hessian budgets; that further receiver is not claimed or implemented in this phase. The existing phase-one SF1.C2 consumer now has a statically reviewed local body at SHA256 `f50795cde06aecfae774306d3c9d76b7a6274556b9410a101b3df5bee4e01cf9`, still with no native pass.
+
+## 2026-12-06 WSR1 phase-one refinement (claim 7462944129)
+
+This leaf directly combines existing public true-object identities and weighted bilinear calculus. It neither copies the private `ShapeOperator.pairHessian` nor adds a response/row definition. `NewBatch09.normalHessianPair` is already public and has norm at most one.
+
+| Existing operation | Source lines and pinned Git blob |
+|---|---|
+| Actual divided column and physical germ | Installation/NormalColumns.lean 47–75, acc9f89cddecd803f02e2881559a0f64262abcb5 |
+| Actual normal quotient and frame germ | Installation/NormalResponse.lean 53–69, 1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c |
+| Actual raw Hessian, transported column, divided scalar germ | Installation/ShapeResponse.lean 74–88, 121–131, 152–167, 7a17ee19ebf224cfc03a92d97366811fc6c2a068 |
+| Old and new full normalized shape row vs raw Hessian | NewBatch09/Normal/FrameShapeRows.lean 37–58, 965db55c6b1d37acd26812c3250e58b44fdaa566 |
+| Unit-norm bilinear contraction | NewBatch09/Normal/HessianPair.lean 38–49, c1cb7282debc322a7ddc698166893ea359c3c106 |
+| Full true polar extension lands in the new subspace | Pinned NormalPolar/ConstructionCompression.lean 126–130, ff0fd00d7b71e73b7d1a33299b0bf9180c7782ff |
+| Weighted bilinear product, addition, scaling | Installation/NativeAccelerationJets.lean 27–94, ee71b7160c7c263dea1551c6d3897382b15b3701 |
+| Index-set version of true row response identity | Installation/ShapeOperator.lean 76–109, 460c621b7dc14993fb30fd4610ea04883d4c54c4 |
+| Actual coefficient consumer taking all new row bounds and forcing | NewBatch09/Normal/ShapeFloorCoefficients.lean 32–45, 18f1ab6a86a9404e44db071658e021df06d9263d |
+
+The original numerical comparison at TeX 3393–3407 splits the true change into the same two terms. The donor-circle high-jet purchase addresses the physical installation of a different map. The B09 row-table consumers accept the hR family as an input, while its strain results either start from the new second array or pay the unnormalized tensor directly. The C2 and WPR1 checks deliver smoothness and divided-column control, respectively. No preceding declaration located generates this entire actual transported hR from the old normalized rows and the paid physical perturbation factors.
+
+
+The exact full plan is 6795 bytes, SHA256 `8c2f85c3db07c30e983e9049a172f515089323666b80b1c5d3425b2b3d15d86e`, Git `a1709e2bc457acef0b255287c6a9fd8f4239f531`. Root also read the fixed TeX lines 3380–3410: the two variation terms at 3401–3402 and the absolute old D²/D³ prices at 3408 match the retained inputs. This is an interface accounting boundary, not a claimed counterexample to the paper.
+
+The public producer supplies a budget for the literal normalized row of f+μu with the literal transported old column. Its anonymous consumer uses only the public WPR1 frame theorem and the existing true quotient germs to produce each Q_i; the WPR1 anonymous example is not callable and is not treated as a public lemma. Existing SF1/C2 or the original finite construction must still supply the same-data floor and qualitative row/forcing regularity. The source high-order Hessian prices, physical forcing, actual legal updates and original metric remain separate genuine dependencies.
+
+No dependency pin, lakefile, public root or foreign module is modified. The preceding local WPR1 bodies have hashes `ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174` (8659 bytes) and `890e60d6233bedd28d5da2d7ea2500a42658f79953fe3b5f63b31d81c50a40ce` (3363 bytes); they are statically cross-reviewed candidates, not yet native-accepted library declarations.

@@ -22,3 +22,9 @@ The C0 reuse and transported-row price notes in REUSE.md distinguish actual sour
 The six existing documents now freeze the arbitrary-positive-width/all-0<μ≤1 frame-response theorem and its one anonymous actual-old-column consumer. Their complete no-body heads and five-step graph precede implementation. This is one complementary refinement of the existing dependency graph, with the same three direct agents and sole owned prefix.
 
 V1's original strict source pass now also has an actual independent complete-type/axiom query exit0; its axioms are only `propext`, `Classical.choice`, and `Quot.sound`. Canonical Checks02 actually started at 18:39:57 UTC and has no final result at this snapshot. C2 is implemented and statically reviewed but uncompiled. All other pending gates and the original theorem remain open. No production Lean source is added by this phase-one commit, and work continues through the existing queue.
+
+## Current continuation: WSR1 (claim 7462944129)
+
+The existing graph now freezes the exact actual transported normalized-row budget and a direct B09 coefficient consumer. The producer retains C² physical maps and all actual old-row, column, response and Hessian J-jet budgets. The consumer derives the new-row prices and feeds the original coefficient theorem, keeping the same positive synthesis floor, infinity regularity and forcing price.
+
+Both complete no-body headers and the five-leaf graph precede implementation. At the 18:58:51 UTC snapshot, canonical Lake had actually built V1 and the old missing AbsolutelyContinuous module; the containing Checks/V2 result was still pending. WPR1's two implementations had passed cross-review but no native gate. This phase-one commit adds only the six existing documents, and the same three direct agents continue through the one native queue.

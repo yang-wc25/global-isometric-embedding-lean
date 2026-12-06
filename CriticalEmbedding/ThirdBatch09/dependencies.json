@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "V1-native-strict-and-independent-full-type-axioms-exit0; canonical-package-pending; V2-SC1-LG1-SF1-C2-implementation-uncompiled; WPR1-phase1-no-body",
+  "proof_status": "as-of-2026-12-06T18:58:51Z: V1-native-strict-independent-type-axioms-and-canonical-module-pass; containing-Checks-pending; V2-SC1-LG1-SF1-C2-WPR1-implementation-uncompiled; WSR1-phase1-no-body",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -28,7 +28,7 @@
         "3474-3495",
         "3571-3584"
       ],
-      "status": "source-native-strict-exit0; independent-full-type-and-three-standard-axioms-exit0; canonical-package-pending"
+      "status": "source-native-strict-exit0; independent-full-type-and-standard-axioms-exit0; canonical-Lake-module-Built; containing-Checks-target-pending"
     },
     {
       "id": "T3.09.V2",
@@ -234,7 +234,7 @@
       "parent": "I04/L01 high-order actual normal response",
       "file": "WeightedPolarResponse.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
-      "status": "phase1-no-body",
+      "status": "implementation-uncompiled",
       "contract_sha256": "9c11e84eb5ede5c290b64c69b534b5cebedb1f7029b440d53c3e069cb424c5ed",
       "contract_git_blob": "1e6161192b860ef1bf4e8a02d5d6757566b15c22",
       "claim": 7462721854,
@@ -305,7 +305,7 @@
       "file": "WeightedPolarResponseChecks.lean",
       "kind": "anonymous-real-consumer",
       "public_constants_added": 0,
-      "status": "phase1-no-body",
+      "status": "implementation-uncompiled",
       "contract_sha256": "be5dc05cdba1f8e04c33b7a938ac1a9e560073843ee0b61ba8122b8679a9fce2",
       "contract_git_blob": "9f85257a49d4f2c190c431f6233601875d4a587a",
       "dependencies": [
@@ -328,6 +328,111 @@
         "bilinear CLM evaluation at norm at most one",
         "germ transfer of the same ambient derivatives and finite-grade regularity"
       ]
+    },
+    {
+      "id": "T3.09.WSR1",
+      "parent": "I04/L01 actual normalized row price",
+      "file": "TransportedShapeRowJets.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_jetBudget",
+      "status": "phase1-no-body",
+      "claim": 7462944129,
+      "contract_sha256": "d437ea99134c280e695e2240a5b530bf5ee434f3dec4c61371be86c1b86f82bf",
+      "contract_git_blob": "af849ff5f140a2cd5f973cbb6f854a30b9c179c8",
+      "source_lines": [
+        "3393-3409"
+      ],
+      "dependencies": [
+        "Installation.ShapeResponse.transportedColumn_eq",
+        "Installation.ShapeResponse.dividedEntry_eventuallyEq",
+        "GlobalEmbedding.NormalPolar.actualPolarOperator_eq_compression_formula",
+        "NewBatch09.normalizedNormalShapeRow_eqOn_hessian",
+        "NewBatch09.normalHessianPair",
+        "NewBatch09.norm_normalHessianPair_le_one",
+        "Installation.NativeAccelerationJets.JetBudget.bilinear",
+        "Installation.NativeAccelerationJets.JetBudget.add",
+        "Installation.NativeAccelerationJets.JetBudget.const_smul"
+      ],
+      "retained_inputs": [
+        "C2 actual f and u on the same open O",
+        "actual old normal column and its J budget",
+        "actual divided transported-column response J budget",
+        "old normalized row J budget",
+        "both actual raw Hessian J budgets",
+        "same arbitrary positive material width and 0<mu<=1"
+      ],
+      "output": "same actual normalized row of f+mu*u and transported old nu; price Rold + 2^J*Q*Hf + 2^J*(V+Q)*Hu",
+      "micrograph": [
+        {
+          "id": "T3.09.WSR1.1",
+          "goal": "actual N=nu+mu*Qfield gives N budget V+Q",
+          "dependencies": [
+            "ShapeResponse.transportedColumn_eq",
+            "JetBudget.const_smul",
+            "JetBudget.add",
+            "JetBudget.le"
+          ]
+        },
+        {
+          "id": "T3.09.WSR1.2",
+          "goal": "true transported column lands in actual new normal and both normalized rows equal true raw-Hessian contractions",
+          "dependencies": [
+            "NormalPolar.actualPolarOperator_eq_compression_formula",
+            "NewBatch09.normalizedNormalShapeRow_eqOn_hessian"
+          ]
+        },
+        {
+          "id": "T3.09.WSR1.3",
+          "goal": "same-open-domain two-slot actual row difference cancels mu before derivative bounds",
+          "dependencies": [
+            "T3.09.WSR1.2",
+            "ShapeResponse.dividedEntry_eventuallyEq"
+          ]
+        },
+        {
+          "id": "T3.09.WSR1.4",
+          "goal": "unit-norm Hessian pairing and weighted products/addition transfer to actual new-row JetBudget",
+          "dependencies": [
+            "T3.09.WSR1.1",
+            "T3.09.WSR1.3",
+            "NewBatch09.norm_normalHessianPair_le_one",
+            "JetBudget.bilinear",
+            "JetBudget.add"
+          ]
+        }
+      ],
+      "remaining_inputs": [
+        "physical old geometry and perturbation tables must really supply each displayed price",
+        "full qualitative new-row regularity",
+        "same actual synthesis floor",
+        "actual forcing regularity and price",
+        "original legal Q04 actuator and metric residual"
+      ]
+    },
+    {
+      "id": "T3.09.WSR1.C",
+      "parent": "T3.09.WSR1",
+      "file": "TransportedShapeRowJetsChecks.lean",
+      "kind": "anonymous-real-coefficient-consumer",
+      "public_constants_added": 0,
+      "status": "phase1-no-body",
+      "contract_sha256": "f71834488cd9a06664f0c6f2bb0e2bd339f5adc3b84c96eb6666af2cff1adab8",
+      "contract_git_blob": "3cb73374c24356c848fb7b8780bed8d84c8635ea",
+      "dependencies": [
+        "T3.09.WPR1",
+        "T3.09.WSR1",
+        "Installation.NormalResponse.actualNormalResponse_eventuallyEq",
+        "Installation.NormalColumns.actualColumnResponse_eventuallyEq",
+        "Installation.NativeAccelerationJets.JetBudget.bilinear",
+        "NewBatch09.inImageNormalCoefficient_weightedJetBound_of_shape_floor"
+      ],
+      "quantifier_order": "fixed n,N,J,a,M -> K>0 -> sigma,mu,O,f,u,Hf,Hu,q,nu,V,Rold -> same Fnext/Nnext/Q/Ri -> actual forcing,positive alpha,Tf and original remaining premises",
+      "derived_input": "entire same-width actual new-row numerical hR family with Q_i=2^J*K*V_i and Ri_i=Rold_i+2^J*Q_i*Hf+2^J*(V_i+Q_i)*Hu",
+      "retained_inputs": [
+        "same actual new-row infinity regularity",
+        "same actual positive alpha synthesis floor",
+        "same actual forcing infinity regularity and same-width Tf budget"
+      ],
+      "output": "same actual inImageNormalCoefficient C-infinity and weighted halfCoefficientJetBudget at alpha, sqrt(n)*sum Ri, sqrt(n)*Tf"
     }
   ],
   "additional_claims": [
@@ -335,6 +440,7 @@
     7461705018,
     7461982781,
     7462428583,
-    7462721854
+    7462721854,
+    7462944129
   ]
 }
