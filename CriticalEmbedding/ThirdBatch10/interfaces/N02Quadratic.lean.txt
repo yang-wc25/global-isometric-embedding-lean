@@ -1,0 +1,17 @@
+import CriticalEmbedding.ThirdBatch10.IntegerCarrierJets
+import CriticalEmbedding.SignedPencils.P04.QuadraticPhase
+import Mathlib.Analysis.Complex.OperatorNorm
+
+namespace CriticalEmbedding.ThirdBatch10
+
+example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (ξ : E →L[ℝ] ℝ) (H : E →L[ℝ] E →L[ℝ] ℂ)
+    (hSymm : ∀ u v : E, H u v = H v u) (p : E) {d : ℝ} (hd : 0 < d) :
+    let a : E → ℂ := fun x => Complex.exp (Complex.I *
+      (((CriticalEmbedding.SignedPencils.P04.quadraticPhase ξ H (x - p)).re / d ^ 2 : ℝ) : ℂ))
+    let κ : E → (E →L[ℝ] ℂ) := fun x =>
+      (-Complex.I * ((d ^ 2 : ℝ) : ℂ) * (a x)⁻¹) • fderiv ℝ a x
+    (∀ x : E, κ x = Complex.ofRealCLM.comp (ξ + Complex.reCLM.comp (H (x - p)))) ∧
+      ∀ x y : E, ‖κ x - κ y‖ ≤ ‖H‖ * dist x y
+
+end CriticalEmbedding.ThirdBatch10

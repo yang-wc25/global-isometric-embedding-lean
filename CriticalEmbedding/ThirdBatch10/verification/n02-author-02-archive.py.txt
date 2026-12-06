@@ -1,0 +1,168 @@
+"""Archive the completed N02 author-02 run. Invoke manually with no arguments."""
+
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import sys
+from datetime import datetime
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TAG = "n02-author-02"
+SPEC = f"recon/{TAG}-spec.json"
+RECEIPT = f"logs/{TAG}.json"
+RUNNER = "scripts/n02_native.py"
+SNAPSHOT = ROOT / "logs" / f"{TAG}-snapshot"
+LAKE = "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake"
+SPEC_SHA256 = "3b70ab3d12cbeb9909b07b7785c67c954341441284ae42f547959574ab099324"
+RUNNER_SHA256 = "2f19514d1eba93a61e5fdc98d7d57d8c0d9eef0b3840989ae3636dfadb6b3cf2"
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(data):
+    header = f"blob {len(data)}\0".encode()
+    return {
+        "bytes": len(data),
+        "git_blob": hashlib.sha1(header + data).hexdigest(),
+        "sha256": hashlib.sha256(data).hexdigest(),
+    }
+
+
+def read_original(relative):
+    """Read a regular file via directory descriptors, rejecting symlinks at every step."""
+    path = PurePosixPath(relative)
+    require(path.parts and not path.is_absolute() and ".." not in path.parts
+            and str(path) == relative, f"unsafe relative path {relative!r}")
+    dir_flags = os.O_DIRECTORY | os.O_RDONLY | os.O_NOFOLLOW
+    directory = os.open(ROOT, dir_flags)
+    try:
+        for part in path.parts[:-1]:
+            child = os.open(part, dir_flags, dir_fd=directory)
+            os.close(directory)
+            directory = child
+        descriptor = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                             dir_fd=directory)
+        with os.fdopen(descriptor, "rb") as stream:
+            require(stat.S_ISREG(os.fstat(descriptor).st_mode), f"not a regular file: {relative}")
+            return stream.read()
+    finally:
+        os.close(directory)
+
+
+def timestamp(value):
+    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+
+
+def evidence():
+    receipt_bytes = read_original(RECEIPT)
+    receipt = json.loads(receipt_bytes)
+    require(receipt["status"] == "COMPLETED" and receipt["native_started"] is True
+            and type(receipt["exit_code"]) is int, "receipt has no completed native run")
+    originals = {RECEIPT: receipt_bytes, SPEC: read_original(SPEC), RUNNER: read_original(RUNNER)}
+    require(digest(originals[SPEC])["sha256"] == SPEC_SHA256, "wrong frozen spec")
+    require(digest(originals[RUNNER])["sha256"] == RUNNER_SHA256, "wrong frozen runner")
+    spec = json.loads(originals[SPEC])
+    require(spec["tag"] == TAG and receipt["spec"] == spec, "receipt spec differs")
+    require(receipt["inputs_unchanged"] is True
+            and receipt["inputs_before"] == receipt["inputs_after"], "run inputs drifted")
+    before = receipt["inputs_before"]
+    paths = [item["path"] for item in spec["inputs"]]
+    require(len(paths) == len(set(paths)) == len(before) == 26, "incorrect input inventory")
+    # The pinned spec bytes above are the complete allowlist of source and query names.
+    for item, saved in zip(spec["inputs"], before):
+        path = item["path"]
+        require(path.startswith(("repo/", "notes/audit/")), f"outside input allowlist: {path}")
+        data = read_original(path)
+        identity = digest(data)
+        require(item["git_blob"] == identity["git_blob"] and saved == {"path": path, **identity},
+                f"input bytes no longer match the run: {path}")
+        originals[path] = data
+
+    packages = json.loads(originals["repo/lake-manifest.json"])["packages"]
+    pins = [{"name": p["name"], "head": p["rev"], "tracked_clean": True} for p in packages]
+    require(len(pins) == len({p["name"] for p in pins}) == 10
+            and all(re.fullmatch("[0-9a-f]{40}", p["head"]) for p in pins)
+            and receipt["packages"] == pins
+            and all(p["tracked_clean"] is True for p in receipt["packages"]), "package pin mismatch")
+    require(receipt["toolchain"] == "Lean (version 4.35.0, x86_64-unknown-linux-gnu, "
+            "commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+            and receipt["lake"] == "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+            "wrong recorded runtime")
+    require(receipt["locks"] == [
+        {"path": "/workspace/shared/critical-lean-build.lock", "dev": 65040, "inode": 934756},
+        {"path": "/workspace/shared/lean435-build.lock", "dev": 65040, "inode": 934757},
+    ], "shared-lock identity mismatch")
+
+    steps = receipt["commands"]
+    planned = spec["commands"]
+    exit_code = receipt["exit_code"]
+    require(0 < len(steps) <= len(planned), "invalid actual command count")
+    require(steps[-1]["exit_code"] == exit_code and (exit_code != 0 or len(steps) == len(planned)),
+            "run exit disagrees with actual command prefix")
+    end = timestamp(receipt["start_utc"])
+    require(timestamp(receipt["queued_utc"]) <= timestamp(receipt["lock_acquired_utc"]) <= end,
+            "invalid queue/acquisition/start sequence")
+    for index, step in enumerate(steps):
+        tail = planned[index]
+        log_name = f"{TAG}-{index + 1:02d}.log"
+        require(tail[0] == "lake" and step["command"] == [LAKE, *tail[1:]]
+                and step["cwd"] == str(ROOT / "repo") and step["log"] == log_name,
+                f"wrong command, cwd or log at step {index + 1}")
+        require(type(step["exit_code"]) is int and (index == len(steps) - 1 or step["exit_code"] == 0),
+                f"invalid exit sequence at step {index + 1}")
+        start, finished = timestamp(step["start_utc"]), timestamp(step["finish_utc"])
+        require(end <= start <= finished, f"invalid times at step {index + 1}")
+        end = finished
+        path = f"logs/{log_name}"
+        data = read_original(path)
+        require(digest(data) == {k: step[k] for k in ("bytes", "git_blob", "sha256")},
+                f"log bytes differ: {path}")
+        # The frozen runner synthesizes 124 on timeout. Descendants can append after
+        # its marker, so an endswith check is insufficient to identify that case.
+        require(step["exit_code"] != 124
+                and b"RUNNER_TIMEOUT: configured command limit reached." not in data,
+                f"timeout or ambiguous 124 has no confirmed real child exit: {path}")
+        originals[path] = data
+    require(end <= timestamp(receipt["finish_utc"]), "finish predates final child exit")
+    require(read_original(RECEIPT) == receipt_bytes, "receipt changed during validation")
+    return originals, exit_code, len(steps)
+
+
+def archive():
+    require(len(sys.argv) == 1, "this helper accepts no arguments")
+    require(not os.path.lexists(SNAPSHOT), f"refusing existing snapshot: {SNAPSHOT}")
+    originals, exit_code, actual_commands = evidence()
+    files = [{"path": name, **digest(data)} for name, data in sorted(originals.items())]
+    manifest = {
+        "tag": TAG, "exit_code": exit_code, "actual_commands": actual_commands,
+        "payload_file_count": len(files), "file_count_with_manifest": len(files) + 1, "files": files,
+    }
+    manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+    # Exclusive mkdir after validation. The manifest is written last as the completion marker.
+    SNAPSHOT.mkdir(mode=0o700, exist_ok=False)
+    for name, data in originals.items():
+        destination = SNAPSHOT / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("xb") as stream:
+            stream.write(data)
+        require(destination.read_bytes() == data, f"snapshot readback failed: {name}")
+    marker = SNAPSHOT / "snapshot.json"
+    with marker.open("xb") as stream:
+        stream.write(manifest_bytes)
+    require(marker.read_bytes() == manifest_bytes, "snapshot manifest readback failed")
+    print(json.dumps({"snapshot": str(SNAPSHOT), "file_count": len(files) + 1,
+                      "manifest": digest(manifest_bytes), "exit_code": exit_code}))
+
+
+if __name__ == "__main__":
+    try:
+        archive()
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        sys.exit(f"archive refused or incomplete: {error}")

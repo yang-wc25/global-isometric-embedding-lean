@@ -1,0 +1,199 @@
+{
+  "operation": "TB10 mathematical envelope reuse and quantitative handoff publication",
+  "branch": "main",
+  "force": false,
+  "actual_parent": "2bad8056373601284a02c23dfff6881fef236b36",
+  "expected_sha": "2bad8056373601284a02c23dfff6881fef236b36",
+  "published_commit": "d01c3f7a7a25701f3a7c4bf3c88d04cb76c82484",
+  "published_tree": "0dd1e0bdcc73a237c34f5470adba4a016a5230dc",
+  "update_ref": {
+    "success": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/schwartz-center-separation.md",
+      "bytes": 3260,
+      "git_blob": "2e4d93d42981b07dfe94245ede8900e1e4ddab53",
+      "sha256": "599a89eab3d5b9e8046ff040539a3c73246f6122ea43b3e9c13c6b4b61501622"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-quadratic-schwartz.md",
+      "bytes": 3426,
+      "git_blob": "df28c81db3ca5eca3c9d9db523e625512ed35d1b",
+      "sha256": "ee14a99644f1eb0060e4186ea034ba8bc3b3ed4e0e3317c41ec0216e23be7839"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/complex-gaussian-seminorm.md",
+      "bytes": 3827,
+      "git_blob": "dc370ba2913c884c8eac5d4f36b78788d15362b0",
+      "sha256": "a924ef1e569740916dc733bbb920ab68ce25689695306075e82d01536d858e5e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/complex-gaussian-seminorm-independent.md",
+      "bytes": 4692,
+      "git_blob": "c44ec03faaad5402e7644b093974d66d264492b1",
+      "sha256": "58caff3b1d8c68e197c643ca90bb70aefbb7f2facc66793f43754c3524fbb19a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-failure-publication.json",
+      "bytes": 14144,
+      "git_blob": "082a2abef0b1f61c96243d0844cbb2ef2cb3892d",
+      "sha256": "167d2d8aa7366b922c379409be70c4ea7f16d25e3aab7f39e62f9a090fd395b9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-failure-publication-independent.md",
+      "bytes": 6303,
+      "git_blob": "6490b6482e7a1d50143e8ec3dc5bad2dfe6097d9",
+      "sha256": "20d99400aa8194575cb0f263f0b1066b435529a5c9d9765f1af497f5d9ccc0a8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/CARRIER_ENVELOPE_REUSE_MANIFEST.json",
+      "bytes": 1970,
+      "git_blob": "fbc6b665cbaef8b740ff0078b71f512ba012d8d4",
+      "sha256": "28be41c437e07d5999ed929f69f0e56982235191148f575d6e47fcbed8898a35"
+    }
+  ],
+  "total_bytes": 37622,
+  "full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/schwartz-center-separation.md",
+      "bytes": 3260,
+      "contentMatch": true,
+      "gitMatch": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-quadratic-schwartz.md",
+      "bytes": 3426,
+      "contentMatch": true,
+      "gitMatch": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/complex-gaussian-seminorm.md",
+      "bytes": 3827,
+      "contentMatch": true,
+      "gitMatch": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/complex-gaussian-seminorm-independent.md",
+      "bytes": 4692,
+      "contentMatch": true,
+      "gitMatch": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-failure-publication.json",
+      "bytes": 14144,
+      "contentMatch": true,
+      "gitMatch": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-failure-publication-independent.md",
+      "bytes": 6303,
+      "contentMatch": true,
+      "gitMatch": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/CARRIER_ENVELOPE_REUSE_MANIFEST.json",
+      "bytes": 1970,
+      "contentMatch": true,
+      "gitMatch": true
+    }
+  ],
+  "tree_preservation": {
+    "parent": "2bad8056373601284a02c23dfff6881fef236b36",
+    "commit": "d01c3f7a7a25701f3a7c4bf3c88d04cb76c82484",
+    "tree": "0dd1e0bdcc73a237c34f5470adba4a016a5230dc",
+    "rootEntries": 13,
+    "ceEntries": 30,
+    "ownEntries": 116,
+    "beforeOwnFiles": 105,
+    "afterOwnFiles": 112,
+    "foreignRoot": [],
+    "foreignCE": [],
+    "changedOldLeaves": [],
+    "missing": [],
+    "unexpected": [],
+    "wrong": [],
+    "truncated": false
+  },
+  "new_claims": 0,
+  "new_canonical_lean_files": 0,
+  "new_native_acceptance": 0,
+  "theorem1": "OPEN",
+  "claims_review": {
+    "fully_read_comments": 798,
+    "last_comment": 7463622990
+  },
+  "recomputed_git_trees": [
+    {
+      "tree": "before/root",
+      "sha": "b36db9984f4b15d76101e7652832a538b7df4de9",
+      "entries": 13
+    },
+    {
+      "tree": "before/critical",
+      "sha": "4e5d5eb5b3fe99b6040842b9624af78853e06a8f",
+      "entries": 30
+    },
+    {
+      "tree": "before/own/",
+      "sha": "7e63363e41dcc6276945e6dad98d77cd19213e93",
+      "entries": 22
+    },
+    {
+      "tree": "before/own/interfaces",
+      "sha": "52d4d0d04200228859760c853755310d3ae441d1",
+      "entries": 4
+    },
+    {
+      "tree": "before/own/reviews",
+      "sha": "cdee990209e307e5c5dc0670db38233d9d09c3e3",
+      "entries": 33
+    },
+    {
+      "tree": "before/own/verification",
+      "sha": "8352638a91ee094b86b2cf355f658b6b8c11dc60",
+      "entries": 42
+    },
+    {
+      "tree": "before/own/verification/carrier-native01",
+      "sha": "a5dca03cf1b989b7d0d10a1a0223672c97940332",
+      "entries": 8
+    },
+    {
+      "tree": "after/root",
+      "sha": "0dd1e0bdcc73a237c34f5470adba4a016a5230dc",
+      "entries": 13
+    },
+    {
+      "tree": "after/critical",
+      "sha": "e8c0a93f66d1fbe034e010a993b4b53ff733eead",
+      "entries": 30
+    },
+    {
+      "tree": "after/own/",
+      "sha": "682a34709aaf9007d4833996badc071724db7348",
+      "entries": 23
+    },
+    {
+      "tree": "after/own/interfaces",
+      "sha": "52d4d0d04200228859760c853755310d3ae441d1",
+      "entries": 4
+    },
+    {
+      "tree": "after/own/reviews",
+      "sha": "b2f2da6fd4bec591dcb716f9e51e7cc25ae3110f",
+      "entries": 37
+    },
+    {
+      "tree": "after/own/verification",
+      "sha": "61cc0ecd0f263850e5961a6e3ad4665efa5343f4",
+      "entries": 44
+    },
+    {
+      "tree": "after/own/verification/carrier-native01",
+      "sha": "a5dca03cf1b989b7d0d10a1a0223672c97940332",
+      "entries": 8
+    }
+  ],
+  "root_readback_finished_utc": "2026-12-06T19:44:25Z"
+}

@@ -93,3 +93,8 @@ Issue #1 comment 7462140899 registers one further anonymous integration check, w
 ## N02.J6d: controlled-segment anonymous consumer
 
 Issue #1 comment 7462578794 adds one anonymous consumer at IntegerCarrierSegmentCheck.lean. CARRIER_SEGMENT_PHASE1.md publishes its exact 957-byte no-body interface and S1–S5 micrograph before implementation. It establishes the actual normalized carrier field's differentiability from ambient C² phases on the whole segment, then consumes N02(k=1) and Mathlib's convex mean-value bound to obtain the exact 4H·dist increment. N02.J7 remains the native gate; no public name or existing signature changes. Physical chart, sample, segment and determinant inputs remain the original owner's obligations. This phase-one increment contains no new SegmentCheck proof or J6d native result. The separately recorded initial N02 target attempt exited 1 on 2026-12-06 at 18:35:47 UTC; its unchanged inputs and raw diagnostics were preserved before repair.
+
+
+## N02.J6e: actual quadratic carrier and exact width cancellation
+
+Claim 7464028117 adds one anonymous consumer at IntegerCarrierQuadraticCheck.lean. CARRIER_QUADRATIC_PHASE1.md publishes its exact 869-byte no-body interface and Q1–Q4 micrograph before implementation. Existing P04 actual phase derivatives feed N02's single-label k=0 identity at w=d squared; the resulting normalized field is exactly affine in x and has increment at most norm H times distance. No public wrapper or physical selection is added. The original Gaussian/Schwartz release request remains pending. The body is allowed only after this phase-one packet is published and fully read back by root and the independent reviewer.

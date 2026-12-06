@@ -328,6 +328,59 @@
             "S5",
             "TB10.N02.J7"
           ]
+        },
+        {
+          "id": "TB10.N02.J6e",
+          "claim": 7464028117,
+          "new_public_declarations": 0,
+          "path": "CriticalEmbedding/ThirdBatch10/IntegerCarrierQuadraticCheck.lean",
+          "header": "interfaces/N02Quadratic.lean.txt",
+          "header_bytes": 869,
+          "header_sha256": "0cdce93ab92c4817c7f36c346d9f8b3a22c68d447061e2ac79aacbb4d0e0d4b5",
+          "status": "phase_one_specification_no_proof_body",
+          "implementation_gate": "published_and_fully_read_back_by_root_and_independent_reviewer",
+          "native_results": [],
+          "main_theorem_proved": false,
+          "nodes": [
+            {
+              "id": "Q1",
+              "requires": [
+                "P04.quadraticPhase_contDiff",
+                "P04.quadraticPhase_hasFDerivAt",
+                "Mathlib.HasFDerivAt.comp"
+              ],
+              "goal": "actual translated real phase C1 and exact derivative"
+            },
+            {
+              "id": "Q2",
+              "requires": [
+                "Q1",
+                "TB10.N02.J3",
+                "positive_d_squared",
+                "single_label_reduction"
+              ],
+              "goal": "same literal carrier has the exact affine normalized field"
+            },
+            {
+              "id": "Q3",
+              "requires": [
+                "Q2",
+                "H.linearity",
+                "Mathlib.Complex.reCLM_norm",
+                "Mathlib.ContinuousLinearMap.opNorm_comp_le"
+              ],
+              "goal": "same-field endpoint bound with coefficient exactly norm H"
+            },
+            {
+              "id": "Q4",
+              "requires": [
+                "Q2",
+                "Q3",
+                "TB10.N02.J7"
+              ],
+              "goal": "actual native checks, full type and identical private-body standard-axiom query"
+            }
+          ]
         }
       ]
     }

@@ -1,0 +1,109 @@
+{
+  "packet": "TB10.N02.J6e phase-one actual quadratic-carrier consumer",
+  "preparation_main": "82b5f30ce68011f1187ffa254ddda03d51bb34d2",
+  "claim": 7464028117,
+  "new_canonical_lean_files": 0,
+  "new_public_names": 0,
+  "native_results": [],
+  "files": [
+    {
+      "path": "BLUEPRINT.md",
+      "bytes": 10397,
+      "git_blob": "d4b1d702b87adea299166fd3b00496eb30b67cc4",
+      "sha256": "9bf7f1637dcbb8c677b6f0841c77de5721a1127a3a7f94e485bab06bd6de2a37"
+    },
+    {
+      "path": "CARRIER_QUADRATIC_PHASE1.md",
+      "bytes": 9306,
+      "git_blob": "3d3aab64564769fac7b530335cf4d047204cfa67",
+      "sha256": "5873116060ba7504e6029e3eba6cf61d3e26c976176dcbbd3e95ecd8277a8342"
+    },
+    {
+      "path": "README.md",
+      "bytes": 16558,
+      "git_blob": "d7a9748445d97532775df2e1def0358a24dc8852",
+      "sha256": "3659e1de98ff1e9c977d1aa73927e4f41f0ee09f5e33c41c735903a7b3a28ab9"
+    },
+    {
+      "path": "interfaces/N02Quadratic.lean.txt",
+      "bytes": 869,
+      "git_blob": "a35acf5a767af08c5900619c6080b4f78dc4b9e4",
+      "sha256": "0cdce93ab92c4817c7f36c346d9f8b3a22c68d447061e2ac79aacbb4d0e0d4b5"
+    },
+    {
+      "path": "reviews/carrier-envelope-width-interface.md",
+      "bytes": 2583,
+      "git_blob": "df4d1f40c295f6677c38faf0352b46fdce6b65af",
+      "sha256": "cfe87bc479379407c68268b97fbd9a993e79430161d689b53dc26493f7d0a2ff"
+    },
+    {
+      "path": "reviews/quadratic-carrier-independent.md",
+      "bytes": 2198,
+      "git_blob": "26a2b928bf7089bc39d734120adbf5aed7a5ee1e",
+      "sha256": "1d3b845c0ed873eaa289b85cea7e098a50946b52103ff4cc5fd220d2bdf48352"
+    },
+    {
+      "path": "reviews/quadratic-carrier-module-compatibility.md",
+      "bytes": 2929,
+      "git_blob": "92fcb0051a61d5ba19dae009294ae4ddbb11e140",
+      "sha256": "4bb833cd78bc389afb58b6ff9ac35b7a8466c289c56235ada4772aedfc476725"
+    },
+    {
+      "path": "reviews/quadratic-carrier-plan.md",
+      "bytes": 2865,
+      "git_blob": "d53697ed48c383cae38a583733c651dc1b86fe6f",
+      "sha256": "3801ffb52c3ba24063034fc6c45ce488c6ae29232b9ae34d068a6359599ad3ec"
+    },
+    {
+      "path": "reviews/quadratic-carrier-reuse.md",
+      "bytes": 1664,
+      "git_blob": "a953546dbfac2a90cae76804ecafc889a46c0963",
+      "sha256": "7227a4e42533d5b137e0d94892f919d3e90d58e40bcb536f38dcd6c8e24988ab"
+    },
+    {
+      "path": "subgraph.json",
+      "bytes": 12546,
+      "git_blob": "d11026c065312997e7d86543927b42e09e66913a",
+      "sha256": "2805c4d95927356da445a734b2c615c02cd18eac3c987d89231ea2015d824168"
+    },
+    {
+      "path": "verification/CARRIER_QUADRATIC_PHASE1_PREFLIGHT.json",
+      "bytes": 11194,
+      "git_blob": "dff23fe6aab4701d040391a151bd1537c1dbd131",
+      "sha256": "d0854b01a6afee1fec371ebb7bb6b8015e28eb44d8401c9ef3670b86ba8b47a5"
+    },
+    {
+      "path": "verification/carrier-envelope-publication-independent.md",
+      "bytes": 3650,
+      "git_blob": "419d4ab72ab2113e19e07135d38e314fe9bfa182",
+      "sha256": "06953110c6bf52b5d851b32a5f19f68a062fa3d907c7492d17479190341bd1f1"
+    },
+    {
+      "path": "verification/carrier-envelope-publication.json",
+      "bytes": 6154,
+      "git_blob": "27e202c2e29d4f34a2ea4c5a37e22261406eed38",
+      "sha256": "cc335602b573793d7058719f08c8dfa772a89635f3ab0fc9857187ce1a032737"
+    },
+    {
+      "path": "verification/n02-archive-timeout-review.md",
+      "bytes": 1042,
+      "git_blob": "940f5c1e2e6de9d5bdfa9a0f977bc542ebaa65e8",
+      "sha256": "8b57b9184c2bc4e34e6f23d8d30066e076463a5bb83ab6614a9a8ea82e70ab83"
+    },
+    {
+      "path": "verification/n02-author-02-archive.py.txt",
+      "bytes": 8192,
+      "git_blob": "5dcdd024632a77bd07026f5d4b85b6894e291b9e",
+      "sha256": "44e0997a44402b079656beee9da7433a8409012ac00d83eccdef359b5c276172"
+    }
+  ],
+  "old_manifests_unchanged": [
+    "CARRIER_ENVELOPE_REUSE_MANIFEST.json",
+    "CARRIER_FAILURE_MANIFEST.json",
+    "CARRIER_PHASE1_MANIFEST.json",
+    "CARRIER_SEGMENT_PHASE1_MANIFEST.json",
+    "CARRIER_TREE_PHASE1_MANIFEST.json",
+    "MANIFEST.json",
+    "verification/SOURCE_MANIFEST.json"
+  ]
+}

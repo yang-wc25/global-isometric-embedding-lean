@@ -154,3 +154,8 @@ N02.J6d adds an anonymous, finite-order segment consumer (claim 7462578794). Its
 ## First N02 failure archive and continuing integration
 
 `CARRIER_NATIVE_FAILURE.md` records the actual failed first target, its complete 29-file byte-preserving archive, the minimal 5752-byte repair, and the dated observation of the one existing second native operation. No N02 source is accepted by that evidence update. J6d's phase-one publication at 264cc9b4 has since received complete root and independent readback; its body and independent replay are statically reviewed candidates awaiting their own later native gate. Further reviews connect actual integer carriers, changing stress frames, the marked Schur opening, and source-measure domination to existing APIs while retaining the physical producers as explicit obligations. Earlier phase-one manifests describe their original commits, not this later README.
+
+
+## Quadratic carrier integration specification
+
+N02.J6e (claim 7464028117) tests the original N02 interface on the actual P04 quadratic real carrier at wavelength d squared. CARRIER_QUADRATIC_PHASE1.md gives the full anonymous head, fixed reuse, exact normalized-field formula and constant-one endpoint bound. This packet adds no canonical Lean proof or native acceptance. It records the width distinction between a stripped envelope and a full fast wave, the previous d01c3f7a dual readbacks and the reviewed manual archive helper. The distinct Schwartz proposal remains unclaimed pending explicit original-owner release. All earlier manifests retain their original scope.
