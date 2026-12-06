@@ -552,5 +552,31 @@
     "limits": "Static candidates and parser fixtures are not elaboration or kernel results. Full physical Hessian, common bounded direction witness, material admissibility and actual joint sampling law remain application work.",
     "evidence_directory": "Logs/ah41-compact-open-candidate-01",
     "Theorem1": "OPEN"
+  },
+  "executor_disconnection_checkpoint": {
+    "status": "OFFLINE_ORIGINAL_SESSION_TERMINAL_UNKNOWN_NO_NEW_ACCEPTANCE",
+    "evidence_directory": "Logs/executor-disconnection-01",
+    "original_session": 43228,
+    "last_successful_poll_utc": [
+      "2026-12-06 22:06:46 UTC",
+      "2026-12-06 22:06:51 UTC"
+    ],
+    "native_exit": null,
+    "wrapper_exit": null,
+    "lock_release": "UNKNOWN",
+    "source_check_utc": "2026-12-06T22:06:51.218788+00:00",
+    "original_eight_source_copies_matched": 16,
+    "source_and_signature_changes": 0,
+    "core_package_candidate": "v6d static preparation; no actual package execution",
+    "old_RC_package_candidate": "v3 static PASS; no actual package execution",
+    "CO_package_candidate": "v3 prepared, syntax parsed, unrun; full independent review unfinished",
+    "single_helper_candidate": "plan/query recovered; native draft02 static review only, not scheduled; full external inventory unrecovered",
+    "actual_termination_before_new_native": "REQUIRED_AND_NOT_ESTABLISHED",
+    "new_native_results": 0,
+    "new_Lake_results": 0,
+    "new_axiom_reports": 0,
+    "new_canonical_Lean": 0,
+    "new_mathematical_claims": 0,
+    "Theorem1": "OPEN"
   }
 }

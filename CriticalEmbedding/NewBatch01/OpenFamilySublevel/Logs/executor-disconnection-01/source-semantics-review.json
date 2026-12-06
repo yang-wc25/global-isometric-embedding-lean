@@ -1,0 +1,55 @@
+{
+  "status": "FIXED_SOURCE_SEMANTICS_REVIEW_NO_LEAN_EXECUTION",
+  "reviewers": [
+    "original proof agent",
+    "root coordinator independently fetched full TypeStar.lean and Binders.lean and recomputed their Git blobs and SHA-256"
+  ],
+  "question": "Does the frozen 670-byte helper header's {D I : Type*} give independent universe parameters?",
+  "conclusion": "Yes. The grouped binder is split into separate BinderViews; each elaborates the Type* syntax. The pinned Mathlib elaborator allocates and records a fresh level each time. Callers may instantiate the levels equally or differently. No frozen header change is needed.",
+  "sources": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Tactic/TypeStar.lean",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Tactic/TypeStar.lean",
+      "bytes": 2537,
+      "git_blob": "9ad0340489994df097c9e41a6636511233b7becf",
+      "sha256": "ff491bf2626321d0549f94867204fa11335a225c200dd28161242fa1c9ea4b09",
+      "full_source_read": true,
+      "excerpt_lines": [
+        50,
+        63
+      ],
+      "excerpt": "def mkFreshLevelParam (namePrefix : Name := `u)\n    (insert : List Name → Name → List Name := (·.cons)) : TermElabM Level := do\n  let levelNames ← getLevelNames\n  let u := mkFreshLevelName levelNames namePrefix\n  setLevelNames <| insert levelNames u\n  return mkLevelParam u\n\n/-- The syntax `variable (X Y ... Z : Sort*)` creates a new distinct implicit universe variable\nfor each variable in the sequence. -/\nelab \"Sort*\" : term => return .sort <| ← mkFreshLevelParam\n\n/-- The syntax `variable (X Y ... Z : Type*)` creates a new distinct implicit universe variable\n`> 0` for each variable in the sequence. -/\nelab \"Type*\" : term => return .sort <| .succ <| ← mkFreshLevelParam\n"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "path": "src/Lean/Elab/Binders.lean",
+      "url": "https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Lean/Elab/Binders.lean",
+      "bytes": 43040,
+      "git_blob": "11f38a712a1b2233d5a315c2f28f444b04e00086",
+      "sha256": "ab286e710611d4dd0c56ae4ca0c8f050fb687aa94cd5ae286b9a4448d9e135e0",
+      "full_source_read": true,
+      "excerpts": [
+        {
+          "lines": [
+            151,
+            155
+          ],
+          "content": "  else if k == ``Lean.Parser.Term.implicitBinder then\n    -- `{` binderIdent+ binderType `}`\n    let ids ← getBinderIds stx[1]\n    let type := stx[2]\n    ids.mapM fun id => do pure { ref := id, id := (← expandBinderIdent id), type := expandBinderType id type, bi := .implicit }\n"
+        },
+        {
+          "lines": [
+            208,
+            225
+          ],
+          "content": "private partial def elabBinderViews (binderViews : Array BinderView) (fvars : Array (Syntax × Expr)) (k : Array (Syntax × Expr) → TermElabM α)\n    : TermElabM α :=\n  let rec loop (i : Nat) (fvars : Array (Syntax × Expr)) : TermElabM α := do\n    if h : i < binderViews.size then\n      let binderView := binderViews[i]\n      ensureAtomicBinderName binderView\n      let type ← elabType binderView.type\n      registerFailedToInferBinderTypeInfo type binderView\n      if binderView.bi.isInstImplicit && checkBinderAnnotations.get (← getOptions) then\n        unless (← isClass? type).isSome do\n          throwErrorAt binderView.type (m!\"invalid binder annotation, type is not a class instance{indentExpr type}\" ++ .note \"Use the command `set_option checkBinderAnnotations false` to disable the check\")\n        withRef binderView.type <| checkLocalInstanceParameters type\n      let id := binderView.id.getId\n      withLocalDecl id binderView.bi type (kind := .ofBinderName id) fun fvar => do\n        addLocalVarInfo binderView.ref fvar\n        loop (i+1) (fvars.push (binderView.id, fvar))\n    else\n      k fvars\n"
+        }
+      ]
+    }
+  ],
+  "limits": "This fixed-source argument does not record an actual elaborated helper type, printed universe names/order, compiled object or axiom report. Those still require the actual strict query.",
+  "new_Lean_commands": 0,
+  "Theorem1": "OPEN"
+}

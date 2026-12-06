@@ -1,0 +1,99 @@
+{
+  "schema": "B01_EXECUTOR_DISCONNECTION_RECORD_V1",
+  "status": "ORIGINAL_SESSION_TERMINAL_AND_LOCK_RELEASE_UNKNOWN",
+  "original_session": 43228,
+  "last_successful_poll": {
+    "start": {
+      "current_time": "2026-12-06 22:06:46 UTC"
+    },
+    "end": {
+      "current_time": "2026-12-06 22:06:51 UTC"
+    },
+    "poll": {
+      "chunk_id": "e83b09",
+      "wall_time_seconds": 5.000746226,
+      "session_id": 43228,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "last_source_check": {
+    "observed_utc": "2026-12-06T22:06:51.218788+00:00",
+    "provenance": "Actual read-only filesystem check recorded by the root before disconnection. The original local receipt is not included in this recovered packet.",
+    "original_source_copies": 16,
+    "frozen_sources_per_lane": 8,
+    "all_source_copy_identities_matched": true,
+    "actual_runner": {
+      "bytes": 35923,
+      "git_blob": "7e726fd38dfb8769c764a082aa956687d09fe9d0",
+      "sha256": "078ec556491441d130bc1ccb9800e37acb9244cefa38e09bf1bfe6b534fd7732"
+    },
+    "successor_directories": {
+      "attempt05-resume02": false,
+      "attempt04-resume03": false
+    }
+  },
+  "transport_failure": {
+    "observed_call_clock": {
+      "current_time": "2026-12-06 22:11:25 UTC"
+    },
+    "tool": "write_stdin",
+    "requested_session": 43228,
+    "outcome": "TOOL_REJECTED_NO_COMMAND_COMPLETION",
+    "exact_error": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "native_exit_code": null,
+    "wrapper_exit_code": null
+  },
+  "platform_session_status": "The platform later removed the session from its available list. This supplies no native or wrapper exit receipt and no lock-release evidence.",
+  "manual_read_only_reconnection_check": {
+    "started": {
+      "current_time": "2026-12-06 22:27:00 UTC"
+    },
+    "command": "pwd",
+    "outcome": "CREATE_PROCESS_REJECTED_BEFORE_COMMAND_START",
+    "redaction": "Replace each http/https/ws/wss URL, through the next whitespace or quote/closing parenthesis, with [REDACTED_EXEC_SERVER_URL]; no other characters changed.",
+    "raw_identity": {
+      "bytes": 349,
+      "git_blob": "7ba317039ec7bcc82039ffc7862a2b180192cd11",
+      "sha256": "e91bf5f59e0c1d81908ff5ddc69ad50dc75f7f6830867af55269383db9b34538"
+    },
+    "redacted_text": "exec_command failed: CreateProcess { message: \"Io(Custom { kind: Other, error: \\\"failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket `[REDACTED_EXEC_SERVER_URL] HTTP error: 502 Bad Gateway\\\" })\" }",
+    "original_session_evidence": false
+  },
+  "known_original_lock_identities": [
+    {
+      "path": "/workspace/shared/critical-lean-build.lock",
+      "device": 65040,
+      "inode": 934756,
+      "open": "O_RDONLY|O_NOFOLLOW",
+      "order": 1,
+      "wait": "blocking alone"
+    },
+    {
+      "path": "/workspace/shared/lean435-build.lock",
+      "device": 65040,
+      "inode": 934757,
+      "open": "O_RDONLY|O_NOFOLLOW",
+      "order": 2,
+      "wait": "nonblocking; exit 73 if busy"
+    }
+  ],
+  "limits": [
+    "No final result for session 43228 has been recovered. Transport errors are neither a successful Lean/Lake result nor a mathematical failure.",
+    "No new native, Lake or bwrap request, replacement queue or lock operation was launched in this recovery work.",
+    "The last recorded absence of a stage directory is a dated observation and is not evidence of its later state.",
+    "The environment-restoration question was sent once to the user; no restoration response had arrived at assembly time.",
+    "Historical session 62332 remains separately UNKNOWN. Historical successful commands and failed attempts retain their original individual records."
+  ],
+  "required_on_restoration": [
+    "Recover the same workspace's original request receipts, raw streams, source copies and output groups; determine the actual original process and lock state.",
+    "Verify the original lock identities and all frozen inputs, runtime and package pins before considering any resumed or successor request.",
+    "Read complete original outcomes first. Preserve every actual error, timeout, missing stage and warning.",
+    "Make a separately recorded scheduling decision only after the relevant actual prerequisites are met. The stricter helper-native v2 admission cannot accept UNKNOWN termination or this failed pwd check.",
+    "Run and review actual strict author/independent compilation, exact complete types and standard-only axiom reports, plus the applicable explicit and default Lake gates before any formal acceptance."
+  ],
+  "new_native_acceptances": 0,
+  "new_Lake_acceptances": 0,
+  "new_axiom_reports": 0,
+  "Theorem1": "OPEN"
+}

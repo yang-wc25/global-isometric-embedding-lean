@@ -1,0 +1,190 @@
+{
+  "status": "KNOWN_IDENTITIES_ONLY_NOT_FULL_TEXT_RECOVERY",
+  "scope": "The following complete local texts were not recovered into root's current V8 packet. This is not an assertion that they are lost, absent elsewhere, or recreated by another text. Recover and verify originals on reconnection; search existing immutable archives when appropriate.",
+  "records": [
+    {
+      "label": "core-v6c prepared runner",
+      "bytes": 55780,
+      "git_blob": "b2050c9d1dcd4f91d0c32a7e04e3861df48dfa6c",
+      "sha256": "1a789e350dc134417fe30f4f141390a133d4aea03ef6876f2d58723dab326ca7",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "core-v6d prepared runner",
+      "bytes": 58609,
+      "git_blob": "e86127d24138522c15975310df315c34d36ae47e",
+      "sha256": "0d063529fe565d72c48e02429dda739e06afca4f629525124deec73ff6ab13f8",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "core-v6d static delta",
+      "bytes": 7033,
+      "git_blob": "341da909ccdac77643e33427695e8a86bfe8d7aa",
+      "sha256": "02f4a29cbb43e2e330c6cbdb6f804e35dcdfb1fd50cb706ea7b041549e21b09e",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "core-v6d independent review",
+      "bytes": 5637,
+      "git_blob": "0bf4d14546435a05a20bc383fe62c1a3eafb0819",
+      "sha256": "0592bb366a74d97fc56ccf57ce5e31a6a7af7d721220b3d23d0f01a7beabf385",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "observed namespace snapshots",
+      "bytes": 1491,
+      "git_blob": "5666fa1179708f405f9e43fd3514777953901053",
+      "sha256": "aead9e6e12b16449048fc7eeceba56d50d590de27c6aae4fd1621ba8d6e98192",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "old-RC Lake v3 prepared runner",
+      "bytes": 96189,
+      "git_blob": "ea8cac4399e5ad39dc26c8bfb8c51d0536d86bef",
+      "sha256": "109a48c07be7f668b304ee9e8e503ce72910f88ec236cf73ea3be63b4d78adea",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "old-RC Lake v3 SOURCE_INPUTS.json",
+      "bytes": 105429,
+      "git_blob": "88acd545d052ff52eced6d4691537b56b669b48b",
+      "sha256": "559f1f996cd0018efc280a64bb7f443dfba665c0aba11d303e757fd4b713cbf1",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "old-RC Lake v3 prerequisite schema",
+      "bytes": 6673,
+      "git_blob": "ab45a0d69adc0ff9051b04570746e4ab201b7a56",
+      "sha256": "94f93cf6e12c5e312e82fa750f004245af8a4b6696c4227b3f0ca9b737a24b2f",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "old-RC Lake v3 README",
+      "bytes": 6245,
+      "git_blob": "59ecad0394d828968ec87893e2d243eae5595227",
+      "sha256": "aac821521bbdd7cb27c1421727fde3be8ffa67e28619ad18518fdd17c8b0461a",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "old-RC Lake v3 static delta",
+      "bytes": 9682,
+      "git_blob": "f8f378dce946d5fa39728a665c1547fe18ba10a4",
+      "sha256": "1caea9f0c40afde7052fb4cb1c2b1c8f900c510f909cf0673622263261c9413c",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "preserved CO Lake v2 runner",
+      "bytes": 86763,
+      "git_blob": "203f60f9daf285124cc4176d81ad5b1c76bf14ca",
+      "sha256": "dd2d7a528b67b8424e07594daea3c91f73e9993b82a588087d98f7c67224b6ad",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "prepared CO Lake v3 runner",
+      "bytes": 128911,
+      "git_blob": "3941f58c83385b527b7d1ea2a969df4ee2dc888a",
+      "sha256": "b6a1a486053312bb170c0cf3b644f9f34f07706fc492f9e868a84123d072a541",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "CO Lake v3 SOURCE_OVERLAY.json",
+      "bytes": 92753,
+      "git_blob": "e8562160df08e88bc2d5aabb308feca23ce4d0de",
+      "sha256": "2971fdeb8468d3659fc44515cc129e5312cf792246f42e6c864e1e40a067184f",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "CO Lake v2-to-v3 outer diff",
+      "bytes": 121693,
+      "git_blob": "14fd194eab98cbdd278899c5196f9904ef09966c",
+      "sha256": "605869bfc01f31bca12331afad9ea7a4f06e8b10945a2f555d20a32cac7d4039",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "CO Lake v2-to-v3 inner diff",
+      "bytes": 4805,
+      "git_blob": "a97ecbc399e00ef6e699e8cd600afd028a8c5703",
+      "sha256": "07f392f32f06bceadb7dcb935f778485d4dd7c380d349e4b788786cbc4fa10e7",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "helper-only INPUTS.json",
+      "bytes": 54569,
+      "git_blob": "0573c0b22f707426f06bb2f268eba55ba551b9b5",
+      "sha256": "47c29a22771557b7fee3452c573da3823e9534de9b22090a48d88aa093e30dc8",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "helper-native EXTERNAL_INPUTS.json",
+      "bytes": 14055,
+      "git_blob": null,
+      "sha256": "f94e7c13b4a7eee89454bb9de39f238887a1eb5384ff1e3c0dabe0b84652b84a",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "helper-first contingency note",
+      "bytes": 5445,
+      "git_blob": "9725bee152f916239e51dcf918bc6bf995bc797c",
+      "sha256": "afd9056a0037ca4d9370dc48fe558ca875f031e549843d79e53c81109b90ac7a",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "zero-set consequence note",
+      "bytes": 2691,
+      "git_blob": "a9de2b1f6e7f0f011a20bc908ca5b1c9a1a09569",
+      "sha256": "4db97b069d5d18c5fea179e0c484e5f60c575a03fa6d722f5258a37b5fcc9a13",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "independent latest dependency alignment",
+      "bytes": 50928,
+      "git_blob": "ac6aeab74e94e3c98651961a04cfcbf938a5ee07",
+      "sha256": "8152acd1de5ac0980daa29d42e6abe28d62e526f2c58a249b2e29ce55d69f3ef",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "fd0161 root actual post-publication receipt",
+      "bytes": 23987,
+      "git_blob": "1311ce9d4eeaef7e8c3997f3253f1aad11308abc",
+      "sha256": "b60f63c519436e3a0716b5285bc4752b5470f6c2faaae0211cb1d03d972e46a2",
+      "full_text_in_this_packet": false
+    },
+    {
+      "label": "fd0161 independent actual post-publication receipt",
+      "bytes": 24066,
+      "git_blob": "4d2963b71c87957b85028e0cae9b9bfc3f3b03d5",
+      "sha256": "b3bfe5c7f079bbe3a30019003693a7e7085f36a0cb753bb73fa8431eff532ee6",
+      "full_text_in_this_packet": false
+    }
+  ],
+  "co_metadata_note": "co-identities-reencoded.json is a new 2418-byte encoding of fields supplied by the original author from prior decoded observations. Its hash identifies this encoding, not the unavailable original SOURCE_IDENTITIES.json file.",
+  "drafts_with_full_text_only_in_agents": [
+    {
+      "label": "helper-native draft01",
+      "bytes": 31515,
+      "git_blob": "d46f5beb4102d5c5874d2cf63c308a36db8a7536",
+      "sha256": "63b036272e8fc828bb3815550c0cb88889b1d2eaac15b5b55db03e9623ae6150"
+    },
+    {
+      "label": "helper-native draft02",
+      "bytes": 31638,
+      "git_blob": "bbae5208b445adac414af53591fd3cd0c939e13c",
+      "sha256": "2582c53fd6d9ed1f9438310edc2ff18006c134ed7fde3af2c2c4de8fc176acd4"
+    },
+    {
+      "label": "helper-native draft01 description",
+      "bytes": 4519,
+      "git_blob": "13dc9d3e61b9984a95d33bf5f7ed4164157da434",
+      "sha256": "3e7969fb62e225933ff21c96d503e870c308c286800ccacf2ec4c88050c9ece0"
+    },
+    {
+      "label": "helper-native draft02 description",
+      "bytes": 4648,
+      "git_blob": "afa4c8e9f9cfe0dc24b607cc3f81b840ba9adc29",
+      "sha256": "dc828b2c886c247c1a02830d2d351673e365968970c632f59a69716036dfb77a"
+    }
+  ],
+  "full_reconstruction_executed": false,
+  "new_native_acceptance": 0,
+  "Theorem1": "OPEN"
+}

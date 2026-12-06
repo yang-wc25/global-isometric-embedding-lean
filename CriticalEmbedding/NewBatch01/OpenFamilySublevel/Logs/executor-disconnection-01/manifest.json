@@ -1,0 +1,88 @@
+{
+  "schema": "B01_EXECUTOR_DISCONNECTION_RECOVERY_MANIFEST_V1",
+  "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/executor-disconnection-01/",
+  "status": "RECOVERY_ARCHIVE_NO_FORMAL_ACCEPTANCE",
+  "source_snapshot": "d5bd7f13d56d0e5a4dcc2704125b59f18b25d028",
+  "previous_B01_publication": "fd0161a5440af5f2acd55f06b419921007dc1983",
+  "files": [
+    {
+      "path": "claims-increment.json",
+      "bytes": 215784,
+      "git_blob": "4fa3237875970c1bef8de8c2564f2e0acd38317f",
+      "sha256": "01791607e5a6953e0cd3e88f5daa0a32f448c4825cc73a417ab97caf29805e7d"
+    },
+    {
+      "path": "co-identities-reencoded.json",
+      "bytes": 2418,
+      "git_blob": "3d84da69ffba5929ef9ee6dfb1c0a324a27da567",
+      "sha256": "8f2b6419a8c0af1310deb5949f06d28f862407a78cf8cd6383db3fecc7553249"
+    },
+    {
+      "path": "co-package-rebuild-drafts.json",
+      "bytes": 38407,
+      "git_blob": "acf79edaa87dff2c4deec2525ac7d75dbf7b648a",
+      "sha256": "52df5052c27690c404ca5928c54fb8d4cbe61249cdd3cebd49272735bd114018"
+    },
+    {
+      "path": "helper-only-plan.json",
+      "bytes": 20320,
+      "git_blob": "d11d45fa048ebd6c3244fe20a9aacb582b036496",
+      "sha256": "61089679f22d5ed544c725576ac150480292eb500793482b58d696c568fdaffa"
+    },
+    {
+      "path": "old-rc-static-reviews.json",
+      "bytes": 11224,
+      "git_blob": "a99afacf58e5a16a11f680175d2f92de86988db2",
+      "sha256": "fe5c07bff0d73d224d8fa1306e4d07fa0d99e1a56a08b10bd189c84ab523f1ab"
+    },
+    {
+      "path": "policy-registrations.json",
+      "bytes": 11114,
+      "git_blob": "39e2b003c7ae56efd9f2c559f385448a6686e031",
+      "sha256": "9721dfba850c97aa45dc4d6ee958134b9dacaa2a62f53abbbdbe5e72d5975cdf"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5783,
+      "git_blob": "2d097f2386aed066067d67f4beaa4865cd444e55",
+      "sha256": "b8ac9082d5669f1a9e9daba18ff88ed84c0b24016391bbc7c6eb8ddf8425596b"
+    },
+    {
+      "path": "root-recovery-review.json",
+      "bytes": 52875,
+      "git_blob": "ca4417a72c2e31677e6e02b4fc82669ad6071190",
+      "sha256": "c3bc219ee3b5f376b3285b21e7e7205d1d9efba31c8eb626ba920650c5d2ac85"
+    },
+    {
+      "path": "runtime-interruption.json",
+      "bytes": 4819,
+      "git_blob": "4bdc5ebc57fc7fc38e58d81144bdf29e26bd4d5f",
+      "sha256": "a7cc37ba660b749d15f70dad46e56e8c46ee186f2283c3b32c3cdec12adf1a4d"
+    },
+    {
+      "path": "source-intake.json",
+      "bytes": 51311,
+      "git_blob": "dbb06d5e7b2c41ea666b28312e4a8bb0479c2d4c",
+      "sha256": "8f3a43efcfc5e11a7a639079412d016f82fae52bfcce27a73d1a39076ed895e5"
+    },
+    {
+      "path": "source-semantics-review.json",
+      "bytes": 4357,
+      "git_blob": "c7e49a5fdb377d0db063038a0c7fc8079f1085f5",
+      "sha256": "40f99a16b24a91efae6e07ce70beaec4338287a95e64dc11f68fb78a0f91d08f"
+    },
+    {
+      "path": "unrecovered-local-identities.json",
+      "bytes": 7551,
+      "git_blob": "6c04ac57178aff117fe20df1200e92aa37e99fda",
+      "sha256": "b1f14918525fdeae8856600daeaebeb665c4f7cae2d54af9742389b776b7b81d"
+    }
+  ],
+  "manifest_exclusion": "This manifest does not recursively hash itself. Its identity is supplied by the actual Git tree and root/independent readback records.",
+  "new_native_results": 0,
+  "new_Lake_results": 0,
+  "new_axiom_reports": 0,
+  "new_canonical_Lean": 0,
+  "new_mathematical_claims": 0,
+  "Theorem1": "OPEN"
+}

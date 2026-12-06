@@ -1,0 +1,67 @@
+{
+  "state": "PREPARED_NOT_RUN",
+  "base_core_v6d": {
+    "bytes": 58609,
+    "git_blob": "e86127d24138522c15975310df315c34d36ae47e",
+    "sha256": "0d063529fe565d72c48e02429dda739e06afca4f629525124deec73ff6ab13f8"
+  },
+  "old_rc_v3": {
+    "bytes": 96189,
+    "git_blob": "ea8cac4399e5ad39dc26c8bfb8c51d0536d86bef",
+    "sha256": "109a48c07be7f668b304ee9e8e503ce72910f88ec236cf73ea3be63b4d78adea"
+  },
+  "preserved_co_v2": {
+    "bytes": 86763,
+    "git_blob": "203f60f9daf285124cc4176d81ad5b1c76bf14ca",
+    "sha256": "dd2d7a528b67b8424e07594daea3c91f73e9993b82a588087d98f7c67224b6ad"
+  },
+  "v3": {
+    "bytes": 128911,
+    "git_blob": "3941f58c83385b527b7d1ea2a969df4ee2dc888a",
+    "sha256": "b6a1a486053312bb170c0cf3b644f9f34f07706fc492f9e868a84123d072a541"
+  },
+  "v3_inner": {
+    "bytes": 18672,
+    "git_blob": "0c31a4ed6870f9a6b9d57b573f637834a1f68f89",
+    "sha256": "856327706389548e1f1dfb2059bf5120fad42ef1ba1cba30f38e2c768c06cb22"
+  },
+  "inherited_probe": {
+    "bytes": 11367,
+    "git_blob": "3f78ed2409b1882c79b7bb31506282de9b30b1db",
+    "sha256": "e3ebe445f4d0a0048638b71f4b8600ebe8d36e38f99f17d7e0d0e414e7cd2d6d"
+  },
+  "inherited_old_rc_admission_unadapted": {
+    "bytes": 28880,
+    "git_blob": "745249aaa7603cdf431129e7d1f795f7b133afb3",
+    "sha256": "55bf7c5034d6137967718218097a2a05935141475e5053e78cc53dda5d3b6ad4"
+  },
+  "outputs": {
+    "SOURCE_OVERLAY.json": {
+      "bytes": 92753,
+      "git_blob": "e8562160df08e88bc2d5aabb308feca23ce4d0de",
+      "sha256": "2971fdeb8468d3659fc44515cc129e5312cf792246f42e6c864e1e40a067184f"
+    },
+    "co-v2-to-v3.unified.diff": {
+      "bytes": 121693,
+      "git_blob": "14fd194eab98cbdd278899c5196f9904ef09966c",
+      "sha256": "605869bfc01f31bca12331afad9ea7a4f06e8b10945a2f555d20a32cac7d4039"
+    },
+    "inner-v2-to-v3.unified.diff": {
+      "bytes": 4805,
+      "git_blob": "a97ecbc399e00ef6e699e8cd600afd028a8c5703",
+      "sha256": "07f392f32f06bceadb7dcb935f778485d4dd7c380d349e4b788786cbc4fa10e7"
+    },
+    "lake-co-package-v3-PREPARED-NOT-RUN.py.txt": {
+      "bytes": 128911,
+      "git_blob": "3941f58c83385b527b7d1ea2a969df4ee2dc888a",
+      "sha256": "b6a1a486053312bb170c0cf3b644f9f34f07706fc492f9e868a84123d072a541"
+    }
+  },
+  "syntax": "Outer and decoded inner were parsed as text using Python AST; neither program was loaded/executed.",
+  "lean": 0,
+  "lake": 0,
+  "runner": 0,
+  "bwrap": 0,
+  "locks": 0,
+  "network": 0
+}

@@ -1,0 +1,40 @@
+{
+  "status": "EXACT_ISSUE_BODIES_FULLY_RECOVERED_AND_READ_BACK",
+  "records": [
+    {
+      "label": "v6c_warning_policy",
+      "id": 7465289378,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465289378",
+      "created_at": "2026-12-06T21:29:23Z",
+      "updated_at": "2026-12-06T21:29:23Z",
+      "bytes": 3383,
+      "git_blob": "586ffccbe1b2ba84233478b9e19e919835417094",
+      "sha256": "1bd028c8f49c8535711c777d00e2bdc5055795f2b7200bcbd5249a009134952d",
+      "body": "【新增批 B01｜原八 Lake v6c 策略单独登记；旧 RC 包级四门补齐，原唯一队列继续】\n\n原八的 v6b 55793B/Git4fb4bd35b02da6c05911112666b0ac137755e849/SHA7bb311cc52f49a7295388f22fcb661885dc87383ec7a53ffbaa9669985f60383 仍 PREPARED_NOT_RUN，完整原字保留。另备 v6c 55780B/Gitb2050c9d1dcd4f91d0c32a7e04e3861df48dfa6c/SHA1a789e350dc134417fe30f4f141390a133d4aea03ef6876f2d58723dab326ca7；root 已完整核读差分和原 audit 独立报告，尚未调用此 runner、Lean、Lake、bwrap 或申请任何新锁。\n\n策略只将显式/default Lake build 的共享 argv 从 --no-cache --fail-fast --wfail build 改为 --no-cache --fail-fast build，沿用仓库默认 warning policy。已核固定 Lake 的 fail-level 与缓存日志 replay 实现；TB04 评论7464588634报告的 RectangularSchurNormal.lean:122:8 unusedSimpArgs 是已发表祖先 a96c618885316203c51db6f362157b9627b314db 上的真实他窗诊断，本窗没有声称已运行或重现。不得因缓存存在便认定该 warning 消失。\n\n该政策不自动接受任何 warning：实际完整 raw 必须由 root 审查，自有改动出现新 warning 则不验收；外部诊断须绑定实际模块、源身份、位置和完整文本，未知来源须查清。没有 blanket 白名单、禁用 linter、修改外域源码或降低数学/公理门槛。严格 direct native 与 #check/#print axioms 查询仍 -DwarningAsError=true，零 sorry/admit/自定义 axiom 的要求不变。未来 v6c 的普通 package 成功绝不登记为 v6b 的 --wfail 成功。\n\n字节逆变换重建完整原 v6b：只删一个 --wfail、换五处版本目录/标签、更新两处内嵌 driver 的派生 SHA 校验；新 inner12991B/SHA b1ea05baaba6a6b0741f858cdc1ffbf0d3053f89e2b7c12bc8723bdd5cab63fc。原594B公名查询、八源、pins、原双锁及身份/顺序、只读 mounts、offline guard、单线程/worker串行、预算、进程组回收和原始 byte capture 全部保持。5702B差分票 Gitd37f13ef8f2bf4f5d24c58f7e0bdc6499c08949c；4447B独审票 Gitbd3841a8841c84d749980c465ae1f2bdabcf99cf。\n\n另完成旧 RC 的专属 Lake PLAN9916B/Gitc1d68a53bbd78d86a38eb3cc8f4e5d783ebe6c3b/SHAd2ea395658e6082f36e502eed664f1c0b4137fecde83b6e8acd31749d268b2c3：RC73先决+本体=74项目，加默认入口两源=76；固定原7452B consumer、5491B Gram v1和5185B SecondHost，排除 AH38/helper/Gram v2。四门是仅显式RC、默认、731B三个公共前驱查询、7758B可逆同体private自身全类型及公理；后续 CO 对 Gram v2 的结果不能替代旧 RC 门。原 audit 正独立核图，当前没有 RC Lake runner 或运行结果。\n\n21:28:13–18 UTC实际poll session43228仍running且无新增输出；只保留该原八恢复请求，不从静默或他窗成果推定本窗成功。调度仍原八真实native→原包v6c→旧RC两lane native及其专属Lake→CO两lane及专属Lake，每项须实际完成、root全证据审查后才能推进。准备脚本不产生验收。当前新增 native/Lake/公理接受均0，精确Theorem1与全依赖端到端OPEN。\n\n已继续读最新main ff8092bc7c110148c670df412abf8a82831fc7c7及Issue增量到7465214502；本窗既有范围续租，未新增数学节点或跨越原十窗/新批认领。仅原三直属，无孙代理、新团队、第二原生队列、分支、强推、定时或自动唤醒，不停止其他窗。\n"
+    },
+    {
+      "label": "v6d_launch_scope_policy",
+      "id": 7465687123,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465687123",
+      "created_at": "2026-12-06T21:56:18Z",
+      "updated_at": "2026-12-06T21:56:18Z",
+      "bytes": 3531,
+      "git_blob": "4a72f9efa7cf926295a455c7ce6706202677c242",
+      "sha256": "99f5492e6e9175d45ed945c54b3fa34bb1c386ea088b56c29f0acfdb0736425b",
+      "body": "【新增批 B01｜原包 v6d 启动作用域修补与双静审；继续原唯一队列】\n\n本轮不是新数学认领。原八源码、AH41.RC/CO冻结头与证明体、既有认领和原43228均不改。root完整重读Issue 891条至7465663199；前865条[id,body]摘要仍精确4c5650d629e9804f291888650412abef62a27ccfc626b17a35abfa4c0b741a25，新增全文已逐条读完。最新已读main d7e43854f46adb41acd43ab09fa7796da2901e01，未跨越新R1/Z1/MP/PI2等他窗范围。\n\nroot实际只读观察发现同kernel6.18.64与同boot下，两独立exec的net/PID/mnt namespace分别不同（21:44:09记录net4026533327与4026533535）。这是调用作用域差异，不是新的bwrap能力或Lean结果。旧预备v6c硬固定另一次调用的net4026533460，因此不能把该inode当跨调用常量。v6b/v6c均继续PREPARED_NOT_RUN，未伪记实际失败或通过。\n\n新core v6d仅修这个作用域并使用新输出名：58609B/Git e86127d24138522c15975310df315c34d36ae47e/SHA0d063529fe565d72c48e02429dda739e06afca4f629525124deec73ff6ab13f8。12条精确改动逆转可逐字恢复v6c55780B。新逻辑在原双锁内先核旧cap原件、binary/kernel/boot，取实际entry namespace，并于任何Lake前用原argv作一次30秒只读bwrap --unshare-net /bin/true能力探针。只接受真实exit1、非timeout、空stdout、完整80B原NETLINK_ROUTE拒绝且entry前后相同；任何其他结果停在Lake之前。新raw及receipt专门留存，layout与后续所有guard绑定本次namespace及本次cap SHA，历史cap SHA另列。没有增加网络权限或移除离线限制。\n\ninner12991B/probe11367B/publicquery594B逐字不变；八源、10pins、原两锁身份/顺序/释放、只读mounts、seccomp离线检查、worker串行、strict查询、预算、进程组回收及raw字节保存全部保持。7465289378登记的普通package警告策略继续适用，自有新warning拒绝，外部/未知诊断必须按实际源与位置审清。v6d独审5637B/Git0bf4d14546435a05a20bc383fe62c1a3eafb0819/SHA0592bb366a74d97fc56ccf57ce5e31a6a7af7d721220b3d23d0f01a7beabf385已root全文读回。当前此runner、其新cap探针、Lean/Lake、锁操作均0。\n\n旧RC预备v2的独审为REVISE：须补逐真实argv/strict/-o/lane、消费者实际读到的借用对象、原包同R/594B全查询/8+2产物，以及末门后全部伴随组不变。原v2完整保留为未运行，v3正在按同一真实收据语义修订；CO前件复用该同一审票/校验逻辑，不重签等价“通过”。所有准备均不增加数学验收。\n\n原audit还固定主线6e41a059逐路径核101个已发表依赖+2默认源=103件535147B与冻结输入相同，8候选规范路径均不存在，21控制保持；root全文读票并另逐103本地原文/3控制复算。该源一致性不把旧native改绑到新commit。若当前恢复后来再次真实受阻，已静审的leaf-first说明允许完整归档并另记调度后，先单验现有CompactToOpen叶；它只有一个项目源码和五个Mathlib直接导入。此仅拆细备用方案，当前未启动，也不替代原八、旧RC、Gram v2或两匿名体及联合包的各自门。\n\n最近实际21:53:20–25 poll原43228仍running/无新增输出，两后继目录仍不存在；不会从静默推开始或通过。当前新增native/Lake/公理接受仍0，精确Theorem1和全部依赖端到端OPEN。原三直属继续、原范围续租；无孙代理、新团队、第二原生请求、分支、强推、定时或自动唤醒，不停止其他窗。\n"
+    },
+    {
+      "label": "executor_disconnection_notice",
+      "id": 7465994425,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465994425",
+      "created_at": "2026-12-06T22:16:47Z",
+      "updated_at": "2026-12-06T22:16:47Z",
+      "bytes": 2382,
+      "git_blob": "29ff2af7ae4db86382682ef96f98b483d7eb47ef",
+      "sha256": "b1e5f75577395c36cbaa3fad5bce147779157b7ee0fe3a5624b0c61d48ef218b",
+      "body": "【新增批 B01｜原执行入口断连，原43228结果UNKNOWN；继续远端恢复与既有范围】\n\n原唯一43228在root最近实际22:06:46–51 UTC poll仍返回running且无新输出；随后22:06:51只读检查两后继目录attempt05-resume02/attempt04-resume03均不存在，十六份原八源码副本及35923B运行器仍命中冻结身份。该时点没有新Lean开始、完成或公理报告。\n\n之后原环境显示offline。root实际22:11:25尝试收取43228，write_stdin被传输层拒绝：“exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s”。没有返回native exit或wrapper exit，也没有实际锁释放收据。随后会话目录清空不等于Lean失败、成功或原进程/锁已释放。因此原43228最终结果维持UNKNOWN，原source/command/raw/output/exit必须待同一环境恢复后检查；没有启动任何替代native、helper或Lake请求。\n\nGitHub connector仍可用。root22:09:14–18实际读main1c81c4366b9fa1595f0370048f72fdffa2453ac4，五树逐SHA重算，B01 ebe759a3及AH41 scope84c7e223仍与fd0161归档一致，四份控制/default全文同本地冻结版本；原audit随后独立读同main/scope。root已补读认领至7465859648，PI3/N01.C3/Z1等新范围不冲突。没有修改他窗文件或停止他窗任务。\n\n断连前旧RC Lake v3 96189B已完成root及原audit静审，独审6716B/SHA c9b058456828d4ec83c2aa08cb6d390f1e6c501aa351e0c18e5ff0dd9f571765；helper-only 410B查询/6222B计划及4523B独审也已完成静态准备，仍PREPARED_NOT_SCHEDULED。CO Lake v3作者已写候选128911B/SHA b6a1a486053312bb170c0cf3b644f9f34f07706fc492f9e868a84123d072a541，root与audit尚未完成全文审查；它没有运行，README/schema的原写入请求失败，现仅会话草稿。不得把这些元数据当成全件已上传或编译验收。\n\n原三直属现在继续通过已有会话和远端接口恢复能逐字取出的材料，并精确标记只剩身份、未恢复原文的部分。已请用户协助恢复同一执行环境；不新建团队、孙代理、环境迁移、第二队列、分支、强推或自动唤醒。后续只由root在fresh main、expected_sha、force=false下归档可核完整原件并双全文读回。当前新增native/Lake/公理验收仍0，精确Theorem1及全部依赖端到端OPEN，既有范围继续。\n"
+    }
+  ],
+  "policy_scope": "Registrations and source-level preparation only; no v6c/v6d execution or capability-probe outcome is added by this packet. Direct native/query warning treatment remains strict. A package warning needs the registered actual-source classification before acceptance.",
+  "Theorem1": "OPEN"
+}
