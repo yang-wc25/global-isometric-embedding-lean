@@ -1,0 +1,75 @@
+{
+  "kind": "reviewed-R1-Stress-handoff-and-exact-recovery-archive",
+  "status": "DOCUMENTATION_ONLY_NO_NATIVE_ACCEPTANCE",
+  "phase_one_commit": "f182a8b8d3ca060e865b3326c327b94dac23b1db",
+  "candidate_archive_commit": "bdac39ba234f85204ed4022ba3c3abe9689850d3",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphStressHandoff.md",
+      "bytes": 11351,
+      "sha256": "bd70feafdb3cdfe8cbaa90d4f70f6838a8708adc5634c6b203fc45caf0e68f8c",
+      "git_blob": "ffe07b74bbd197abb59657728e0f15e9fbfc8a55"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphStressReuse.md",
+      "bytes": 11835,
+      "sha256": "8db8cf5c3830578368fe0ea5e39a69657dc00874d226accbdbe433302e5feb3e",
+      "git_blob": "c3e913f969d0d965686e4f7a2e4b493093e59c2d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphStressIndependentReview.md",
+      "bytes": 3161,
+      "sha256": "a18141304b444386cef8d54b451e273fe84c68d158da5c5e7fb096746fe15f8f",
+      "git_blob": "81f873922c426e8e893ab4aeeee458acb26f75d2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-candidate-archive-publication.json",
+      "bytes": 6651,
+      "sha256": "156bfc1db91516716211d7b51aaf013abb118b68a1ba97418d2b75f3047754b6",
+      "git_blob": "cc6c671ae8a00bc7351fc8a94763d739ffc15086"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-candidate-archive-independent-readback.json",
+      "bytes": 12377,
+      "sha256": "dea8bbb409b864bd3b6898377fc168137fe0b3e7d7f4969b5dd7a51fb968c037",
+      "git_blob": "ad59a987419deb832c0719c0b3bae4f11f3e5740"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-stress-handoff-01/original-drafts.json",
+      "bytes": 22179,
+      "sha256": "d64ee9940be389e90f49405493e9a7eaf0ec2f6def7a60657f7d59f58207f5ee",
+      "git_blob": "03d09ae4f8e7444138a8ef96341de22b273250fe"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-stress-handoff-01/source-readback.json",
+      "bytes": 15316,
+      "sha256": "30085d66415fd48438805b812c908c4e0cf582b3037c7110e1a5279e7c497b1e",
+      "git_blob": "1ab67620139381f407274195b4ad5bdbd073b7c6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/execution-environment-interruption-01.json",
+      "bytes": 2061,
+      "sha256": "879b58b8a83b3b30606a2130a43d7ea794aa9f390f7feaaa4f6a10ca7bf255bb",
+      "git_blob": "7bc66b229462f33be76664962d331de5cd3c3863"
+    }
+  ],
+  "files_excluding_manifest": 8,
+  "utf8_bytes_excluding_manifest": 84931,
+  "historical_drafts": {
+    "count": 2,
+    "raw_utf8_bytes": 20678,
+    "both_prior_sha256_values_matched": true
+  },
+  "exact_original_coordinator_post_recovery": "156bfc1db91516716211d7b51aaf013abb118b68a1ba97418d2b75f3047754b6",
+  "accepted_public_declarations": 11,
+  "accepted_anonymous_examples": 6,
+  "native_acceptances_added": 0,
+  "native_invocations_for_this_archive": 0,
+  "original_native_session": 74499,
+  "original_native_terminal_status": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "lean_source_changes": 0,
+  "dag_changes": 0,
+  "new_claims": 0,
+  "original_three_direct_agents_only": true,
+  "global_theorem_status": "OPEN"
+}

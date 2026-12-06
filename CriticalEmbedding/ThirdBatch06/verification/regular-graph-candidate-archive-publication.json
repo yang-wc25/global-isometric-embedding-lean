@@ -1,0 +1,210 @@
+{
+  "kind": "coordinator-full-candidate-archive-readback",
+  "verified_utc": "2026-12-06T22:08:05.081973+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "bdac39ba234f85204ed4022ba3c3abe9689850d3",
+  "sole_parent_expected_sha": "1b080c00800a7333a683627f3576c51539f63fa6",
+  "force": false,
+  "update_success": true,
+  "observed_immediate_head": "bdac39ba234f85204ed4022ba3c3abe9689850d3",
+  "root_tree": "079a79d2cfc6bb52fd4fe1989106e127f7fa9ca4",
+  "critical_embedding_tree": "f62363a9a8aee32880189365ada1434ecce4b224",
+  "owned_tree": "a44f3d787f5d1ce1ad254b7b033c6637db6ed0fc",
+  "tree_reconstruction": {
+    "parent_root": [
+      {
+        "path": "",
+        "sha": "471fb587536b2e1985cdc8d1a21b3654e791c3d5"
+      }
+    ],
+    "parent_ce": [
+      {
+        "path": "",
+        "sha": "26834bdce379420f3535fdbfbdf7d1dccdfdf72a"
+      }
+    ],
+    "parent_own": [
+      {
+        "path": "",
+        "sha": "adcb813992fbed5e07bfae8f372b058d48d5e27a"
+      },
+      {
+        "path": "verification",
+        "sha": "69ccfc9b1f9318bcac963080e0757febfb51061d"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      },
+      {
+        "path": "verification/unit-pivot-candidate-snapshot-01",
+        "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+      }
+    ],
+    "root": [
+      {
+        "path": "",
+        "sha": "079a79d2cfc6bb52fd4fe1989106e127f7fa9ca4"
+      }
+    ],
+    "ce": [
+      {
+        "path": "",
+        "sha": "f62363a9a8aee32880189365ada1434ecce4b224"
+      }
+    ],
+    "own": [
+      {
+        "path": "",
+        "sha": "a44f3d787f5d1ce1ad254b7b033c6637db6ed0fc"
+      },
+      {
+        "path": "verification",
+        "sha": "a781f61a59350e8dbe28ca9c5b7f0294047e2dcb"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/regular-graph-candidate-snapshot-01",
+        "sha": "92f3573ac620f185448defab746a88e02ad07303"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      },
+      {
+        "path": "verification/unit-pivot-candidate-snapshot-01",
+        "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+      }
+    ]
+  },
+  "tree_positions_verified": 21,
+  "foreign_siblings_unchanged": {
+    "root": 12,
+    "CriticalEmbedding": 29
+  },
+  "foreign_changed_paths": [],
+  "owned_leaf_count_before": 156,
+  "owned_leaf_count_after": 160,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-candidate-snapshot-01/manifest.json",
+      "bytes": 5388,
+      "sha256": "d27f3a19a352594f121c4ef488b093d89a0f083b5943fdcd210340ccdb719bd5",
+      "git_blob": "c170f80d21f44667474e27fba14a6c5c2822a067",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-candidate-snapshot-01/snapshot.json",
+      "bytes": 45497,
+      "sha256": "5d49107242513ae31cbd7705060bc0bb1d8c19e84d2b27a6e4b19ce257375cf2",
+      "git_blob": "06917afc8a6caee82ced89b8763bd3b0b0cf488c",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-phase1-independent-readback.json",
+      "bytes": 12528,
+      "sha256": "f1407bd3668d981919a15b2090fea0cf2af78a11f9a61e644de474f755f2d7b5",
+      "git_blob": "38dd7ff12eada21e3a1399db084857efbd466b24",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-phase1-publication.json",
+      "bytes": 12558,
+      "sha256": "dad5b4758d73dee6b305408d217893f78e344c08167b971ad6636cff0721eafe",
+      "git_blob": "3cde1ab92e4549d08e26ad8b3ed49f2ea31b035b",
+      "full_remote_content_equals_local": true
+    }
+  ],
+  "changed_file_count": 4,
+  "changed_utf8_bytes": 75971,
+  "added": 4,
+  "modified": 0,
+  "deleted": 0,
+  "lean_source_changes": 0,
+  "dag_changes": 0,
+  "nested_snapshot": {
+    "captured_utc": "2026-12-06T22:05:58.742745+00:00",
+    "contents": [
+      {
+        "category": "files",
+        "count": 3,
+        "raw_utf8_bytes": 11992,
+        "all_full_contents_and_metadata_verified": true
+      },
+      {
+        "category": "evidence",
+        "count": 5,
+        "raw_utf8_bytes": 28137,
+        "all_full_contents_and_metadata_verified": true
+      }
+    ],
+    "native_acceptances_added": 0
+  },
+  "snapshot_native_status_is_historical": true,
+  "actual_native_status_at_readback": {
+    "session": 74499,
+    "status": "waiting-for-existing-lock",
+    "exit_code": null,
+    "completed_stage_records": 0
+  },
+  "public_declarations_accepted": 11,
+  "anonymous_examples_accepted": 6,
+  "preflight": {
+    "parent": "1b080c00800a7333a683627f3576c51539f63fa6",
+    "root": "471fb587536b2e1985cdc8d1a21b3654e791c3d5",
+    "ce": "26834bdce379420f3535fdbfbdf7d1dccdfdf72a",
+    "own": "adcb813992fbed5e07bfae8f372b058d48d5e27a",
+    "old_leaves": 156,
+    "new_leaves": 160,
+    "changed_files": 4,
+    "changed_bytes": 75971,
+    "claims_read_count": 901,
+    "claims_read_through": 7465835684,
+    "claims_tail_page": 10,
+    "control_files_unchanged": true,
+    "watched_dependency_trees_unchanged": [
+      "Foundations",
+      "SignedPencils",
+      "NewBatch06",
+      "Stress"
+    ]
+  },
+  "verification_input": {
+    "bytes": 829446,
+    "sha256": "ad94649d22fe195ab5a90714d131bca898d37a277ba3a97b9d7125da5c175878"
+  },
+  "native_invocations_for_this_publication_readback": 0,
+  "global_theorem_status": "OPEN"
+}

@@ -1,0 +1,305 @@
+{
+  "kind": "independent-fixed-R1-candidate-archive-readback",
+  "verified_utc": "2026-12-06T22:08:28.508732+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "bdac39ba234f85204ed4022ba3c3abe9689850d3",
+  "sole_parent": "1b080c00800a7333a683627f3576c51539f63fa6",
+  "tree": "079a79d2cfc6bb52fd4fe1989106e127f7fa9ca4",
+  "method": "Fixed commit full-file GET with base64 decoding, byte comparison to local files and retained preflight, UTF-8 round trip and Git/SHA digest reconstruction. Independently fetched parent/child root, CriticalEmbedding and recursive owned trees and fixed compare.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-phase1-publication.json",
+      "utf8_bytes": 12558,
+      "sha256": "dad5b4758d73dee6b305408d217893f78e344c08167b971ad6636cff0721eafe",
+      "git_blob": "3cde1ab92e4549d08e26ad8b3ed49f2ea31b035b",
+      "fixed_full_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-phase1-independent-readback.json",
+      "utf8_bytes": 12528,
+      "sha256": "f1407bd3668d981919a15b2090fea0cf2af78a11f9a61e644de474f755f2d7b5",
+      "git_blob": "38dd7ff12eada21e3a1399db084857efbd466b24",
+      "fixed_full_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-candidate-snapshot-01/snapshot.json",
+      "utf8_bytes": 45497,
+      "sha256": "5d49107242513ae31cbd7705060bc0bb1d8c19e84d2b27a6e4b19ce257375cf2",
+      "git_blob": "06917afc8a6caee82ced89b8763bd3b0b0cf488c",
+      "fixed_full_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-candidate-snapshot-01/manifest.json",
+      "utf8_bytes": 5388,
+      "sha256": "d27f3a19a352594f121c4ef488b093d89a0f083b5943fdcd210340ccdb719bd5",
+      "git_blob": "c170f80d21f44667474e27fba14a6c5c2822a067",
+      "fixed_full_bytes_equal_local_and_preflight": true
+    }
+  ],
+  "verified_files": 4,
+  "verified_utf8_bytes": 75971,
+  "compare": {
+    "base": "1b080c00800a7333a683627f3576c51539f63fa6",
+    "head": "bdac39ba234f85204ed4022ba3c3abe9689850d3",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "added": 4,
+    "modified": 0,
+    "deleted": 0
+  },
+  "tree_verification": {
+    "owned_before": 156,
+    "owned_after": 160,
+    "original_owned_blobs_identical": 156,
+    "root_foreign_siblings_unchanged": 12,
+    "CriticalEmbedding_foreign_siblings_unchanged": 29,
+    "tree_positions_recomputed": 21,
+    "git_trees": {
+      "child": {
+        "r": [
+          {
+            "path": "",
+            "sha": "079a79d2cfc6bb52fd4fe1989106e127f7fa9ca4"
+          }
+        ],
+        "ce": [
+          {
+            "path": "",
+            "sha": "f62363a9a8aee32880189365ada1434ecce4b224"
+          }
+        ],
+        "own": [
+          {
+            "path": "",
+            "sha": "a44f3d787f5d1ce1ad254b7b033c6637db6ed0fc"
+          },
+          {
+            "path": "verification",
+            "sha": "a781f61a59350e8dbe28ca9c5b7f0294047e2dcb"
+          },
+          {
+            "path": "verification/attempts",
+            "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+          },
+          {
+            "path": "verification/cubic-candidate-snapshot-01",
+            "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+          },
+          {
+            "path": "verification/cubic-package-failure-and-repair02-01",
+            "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+          },
+          {
+            "path": "verification/nonzero-candidate-snapshot-01",
+            "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+          },
+          {
+            "path": "verification/regular-graph-candidate-snapshot-01",
+            "sha": "92f3573ac620f185448defab746a88e02ad07303"
+          },
+          {
+            "path": "verification/smooth-candidate-snapshot-01",
+            "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+          },
+          {
+            "path": "verification/unit-pivot-candidate-snapshot-01",
+            "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+          }
+        ]
+      },
+      "parent": {
+        "r": [
+          {
+            "path": "",
+            "sha": "471fb587536b2e1985cdc8d1a21b3654e791c3d5"
+          }
+        ],
+        "ce": [
+          {
+            "path": "",
+            "sha": "26834bdce379420f3535fdbfbdf7d1dccdfdf72a"
+          }
+        ],
+        "own": [
+          {
+            "path": "",
+            "sha": "adcb813992fbed5e07bfae8f372b058d48d5e27a"
+          },
+          {
+            "path": "verification",
+            "sha": "69ccfc9b1f9318bcac963080e0757febfb51061d"
+          },
+          {
+            "path": "verification/attempts",
+            "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+          },
+          {
+            "path": "verification/cubic-candidate-snapshot-01",
+            "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+          },
+          {
+            "path": "verification/cubic-package-failure-and-repair02-01",
+            "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+          },
+          {
+            "path": "verification/nonzero-candidate-snapshot-01",
+            "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+          },
+          {
+            "path": "verification/smooth-candidate-snapshot-01",
+            "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+          },
+          {
+            "path": "verification/unit-pivot-candidate-snapshot-01",
+            "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+          }
+        ]
+      }
+    }
+  },
+  "foreign_changed_paths": [],
+  "lean_changed_paths": [],
+  "dag_changed_paths": [],
+  "phase_one_commit": "f182a8b8d3ca060e865b3326c327b94dac23b1db",
+  "phase_one_post_receipts_utc": [
+    "2026-12-06T21:59:28.732297+00:00",
+    "2026-12-06T22:00:07.559347+00:00"
+  ],
+  "body_authorization_utc": "2026-12-06 22:00:46 UTC",
+  "capture_utc": "2026-12-06T22:05:58.742745+00:00",
+  "candidate_status": "IMPLEMENTED_UNCOMPILED_NOT_ACCEPTED",
+  "embedded_utf8_bytes": {
+    "files": 11992,
+    "evidence": 28137
+  },
+  "full_embedded_originals": {
+    "files": [
+      {
+        "item": "CriticalEmbedding/ThirdBatch06/RegularContainingGraph.lean",
+        "source": "intake/RegularContainingGraph-production-candidate.lean",
+        "utf8_bytes": 4324,
+        "sha256": "57d368126a27d6e330ea5221dc88a98f7aed8a5a993a004b4b61603795bc6735",
+        "git_blob": "328fd69c84be037c6950da4303c3ae583e59f6b7",
+        "full_original_bytes_equal": true
+      },
+      {
+        "item": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphChecks.lean",
+        "source": "intake/RegularContainingGraph-checks-candidate.lean",
+        "utf8_bytes": 3617,
+        "sha256": "f3e91bdd979967dd931ff6b403f53beff986fa8016a4a5065b55ca550d5c3fe7",
+        "git_blob": "735735d1a5568769ddba5732c2e8c3ba042bd175",
+        "full_original_bytes_equal": true
+      },
+      {
+        "item": "R1AuditReplay/Source_f3e91bdd979967dd931f/RegularContainingGraphAudit.lean",
+        "source": "intake/RegularContainingGraphAxiomAudit-candidate.lean",
+        "utf8_bytes": 4051,
+        "sha256": "471ae0b81273b932c046203de2c3d8640f9763dba1d1d859e82b023f9e553902",
+        "git_blob": "874f2918c277e2fbd00631de60e5c463023f3ffc",
+        "full_original_bytes_equal": true
+      }
+    ],
+    "evidence": [
+      {
+        "item": "candidate-audit",
+        "source": "intake/RegularContainingGraphCandidateAudit.md",
+        "utf8_bytes": 3744,
+        "sha256": "20ef5b1e8219752c6358af9bd246b0eabce85b213ce0772d88a79bfbdf603eec",
+        "git_blob": "840206bcce7103c9f7ab4c378af80f8ca7d02abe",
+        "full_original_bytes_equal": true
+      },
+      {
+        "item": "pending-r1-adapter",
+        "source": "intake/run_regular_containing_graph.py",
+        "utf8_bytes": 9380,
+        "sha256": "7f29de633ab715c18d0970eaa95881f8b62b5d71497127f7439e56a02050f8a2",
+        "git_blob": "7c69a7914511901a4bbf028626b8191c7f916d6c",
+        "full_original_bytes_equal": true
+      },
+      {
+        "item": "first-unrun-adapter",
+        "source": "intake/run_regular_containing_graph-01.py",
+        "utf8_bytes": 9388,
+        "sha256": "1e63d51d9bac5da4d4b59a885d5fe5e46be8c0ba56fb04b2447bcc96f57555fc",
+        "git_blob": "6da85114e671a9c1c2e67d2536195cb3ea6aa0bb",
+        "full_original_bytes_equal": true
+      },
+      {
+        "item": "adapter-static-review",
+        "source": "intake/RegularContainingGraphAdapterReview.md",
+        "utf8_bytes": 2358,
+        "sha256": "608c62157e5f0c4f0e0b81c1bbca24536859dc9da0db64e80bec7d159727386f",
+        "git_blob": "76bac694a825cd8e716dc6e95cd05dad1f923d44",
+        "full_original_bytes_equal": true
+      },
+      {
+        "item": "coordinator-mechanical-check",
+        "source": "intake/RegularContainingGraphMechanicalCheck.json",
+        "utf8_bytes": 3267,
+        "sha256": "2115b4d66ee296f36be7dcb8953a61983c06367a6ad3abcd4e39ec026d746ca8",
+        "git_blob": "4faa0df8beaaa0cb95215e6f66b0d3ffe0f58c8d",
+        "full_original_bytes_equal": true
+      }
+    ]
+  },
+  "complete_phase_one_headers": [
+    {
+      "document": "RegularContainingGraphBlueprint.md",
+      "utf8_bytes": 1193,
+      "sha256": "f34cbee64ae9475d8206149c1a63d33a4d79aa4d8325090f106a7a6df7cb3314",
+      "git_blob": "a4355cd935bf23e7318d1d3def28bb11c152e1ff"
+    },
+    {
+      "document": "RegularContainingGraphConsumerPlan.md",
+      "utf8_bytes": 1297,
+      "sha256": "f4889a626be28bcb2749ca5b8f2537a57db8d36045ad9e887b5872534acc08cb",
+      "git_blob": "7fa93dcf18b4b169584e2f1101c7814078edb1d6"
+    },
+    {
+      "document": "RegularContainingGraphConsumerPlan.md",
+      "utf8_bytes": 423,
+      "sha256": "6e220c827f935394cb77aa81d19924bf712040bac0b2647e707e03612bf1fc46",
+      "git_blob": "c51ac5105f93837ba315bc019830126d609dc09f"
+    }
+  ],
+  "second_reader_block_original_offset": 2048,
+  "private_inverse_source_utf8_bytes": 3617,
+  "private_replay_utf8_bytes": 4051,
+  "adapter_history": {
+    "first_utf8_bytes": 9388,
+    "final_utf8_bytes": 9380,
+    "change": "Removal of the redundant leading LF expression in private-copy generation, exactly 8 Python source bytes. Both remain unrun in this archive."
+  },
+  "native_summary_at_historical_capture": {
+    "session": 74499,
+    "created_utc": "2026-12-06T21:17:31.528713+00:00",
+    "status": "waiting-for-existing-lock",
+    "record_count": 0,
+    "exit_code": null
+  },
+  "snapshot_ten_hashes_match_retained_run_source_snapshot": true,
+  "canonical_sha256_at_capture": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": "0a98f1e979eaa19690046aac79e4dc72a2770b0f2ba8b75aa8b5ba700b212ad3",
+    "CriticalEmbedding/ThirdBatch06/CubicTensor.lean": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": "b546ee1620c2aa782eb6ad40485f40fb9d5923d07e221733067475681a7ddf1a",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": "e0cc14023e6b6e3caab1a3ebaa67dc08c516557ffcb6a88426b85a92c82c0680"
+  },
+  "intended_future_inputs": {
+    "owned": 20,
+    "unchanged_original": 2,
+    "private": 1,
+    "total": 23
+  },
+  "canonical_R1_files_published": 0,
+  "actual_native_acceptances_added": 0,
+  "historically_accepted_public": 11,
+  "historically_accepted_anonymous": 6,
+  "native_invocations_by_this_readback": 0,
+  "scope": "This newly generated receipt was not included in the four archived files. The waiting state is limited to the recorded capture time."
+}

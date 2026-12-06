@@ -1,0 +1,38 @@
+{
+  "kind": "execution-environment-transport-interruption",
+  "environment_status": "offline",
+  "original_session": 74499,
+  "original_attempt": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T211731.528156Z-cubic-package-02",
+  "last_verified_observation_utc": "2026-12-06T22:08:05.081973+00:00",
+  "last_verified_status": "waiting-for-existing-lock",
+  "last_verified_record_count": 0,
+  "last_verified_exit_code": null,
+  "read_only_recovery_probe": {
+    "result": "transport failure before process creation",
+    "error": "exec_command failed: CreateProcess { message: \"Rejected(\\\"Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s\\\")\" }"
+  },
+  "terminal_collection": {
+    "result": "transport failure",
+    "error": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "native_exit_code": null
+  },
+  "current_session_listing": "None after failed terminal collection; this is not a native Lean exit status",
+  "new_native_requests": 0,
+  "new_teams": 0,
+  "new_native_acceptances": 0,
+  "accepted_public": 11,
+  "accepted_anonymous": 6,
+  "latest_complete_own_archive_commit": "bdac39ba234f85204ed4022ba3c3abe9689850d3",
+  "global_theorem_status": "OPEN",
+  "recorded_utc": "2026-12-06 22:17:06 UTC",
+  "portable_recovery": {
+    "original_coordinator_post_receipt_utf8_bytes": 6651,
+    "original_coordinator_post_receipt_sha256": "156bfc1db91516716211d7b51aaf013abb118b68a1ba97418d2b75f3047754b6",
+    "exact_prior_digest_recovered": true,
+    "archived_files_rehashed": 4,
+    "archived_utf8_bytes_rehashed": 75971,
+    "git_tree_positions_recomputed": 21,
+    "operations_are_data_verification_only": true
+  },
+  "continuation": "Original three direct agents continue remote source-level review. No replacement native request has been launched. A restored host must first reconcile the original attempt and process/lock state."
+}
