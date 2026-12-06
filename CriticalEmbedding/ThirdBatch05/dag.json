@@ -280,6 +280,39 @@
       "regularity_boundary": "same-neighborhood ContDiffAt at any nonzero order; not bare pointwise ContDiffAt infinity",
       "publication_gate": "full plan/head/DAG fixed-commit root and independent readback before body; actual strict/fresh/type/axiom/explicit-Lake gates before source release",
       "frozen_head_sha256": "f5c4ba4e367f6677420edb88542be89755fee541a000f70650243a2da016e173"
+    },
+    {
+      "id": "T05-I2",
+      "parent": "EmbeddedDiscriminant",
+      "file": "ManifoldImmersion.lean",
+      "checks": "I2Checks.lean",
+      "plan": "I2_BLUEPRINT.md",
+      "frozen_head": "i2-declaration.txt",
+      "dependencies": [
+        "T05-I1",
+        "Mathlib.OpenPartialHomeomorph.eventually_nhds",
+        "Mathlib.contMDiffAt_iff_of_mem_source",
+        "Mathlib.MDifferentiableAt.mfderiv",
+        "Mathlib.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn",
+        "Mathlib.Manifold.IsImmersionAtOfComplement.mk_of_continuousAt"
+      ],
+      "private_obligations": [
+        "I2.1 same fixed-chart common regularity event",
+        "I2.2 actual tangent-space cast cancellation and coordinate differential injectivity",
+        "I2.3 one actual I1 invocation retaining fixed complement",
+        "I2.4 original-manifold maximal-atlas membership of the two composed charts",
+        "I2.5 full chart-target standard-form equality for the same original map",
+        "I2.6 open-smooth-set and same-map native smooth-embedding consumers plus actual gates"
+      ],
+      "output": "actual local immersion charts for the original manifold map with one fixed dimension-difference complement",
+      "owner": "proof",
+      "status": "phase-one-claimed-head-and-dag-recorded-no-body-no-native",
+      "public_name": "CriticalEmbedding.ThirdBatch05.isImmersionAtOfComplement_of_injective_mfderiv",
+      "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464415023",
+      "upstream_status": "I1 exact head published at 5e1f6a23931413bf43c943258433638545f700ea; 5c694e8b local producer candidate static-reviewed but native not started or released",
+      "ownership_boundary": "generic self-model real manifold chart transfer only; original Stress actual incidence/projection/normal/Thom ownership retained",
+      "publication_gate": "full phase-one fixed-commit dual readback before body; actual I1/I2 strict/fresh/type/axiom/explicit-Lake gates before proved source release",
+      "frozen_head_sha256": "b18e5b010643f4aa650d0b2753273fec9ac012dcaec8f35688d5a24e6ea090f4"
     }
   ],
   "unpaid": [

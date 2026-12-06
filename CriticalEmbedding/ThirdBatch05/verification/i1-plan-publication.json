@@ -1,0 +1,77 @@
+{
+  "kind": "phase-one-fixed-commit-dual-full-readback",
+  "recorded_utc": "2026-12-06 20:20:55 UTC",
+  "commit": "5e1f6a23931413bf43c943258433638545f700ea",
+  "sole_parent": "06f0899858c6ca963db590e536507b299bcbda48",
+  "expected_sha": "06f0899858c6ca963db590e536507b299bcbda48",
+  "force": false,
+  "update_ref_success": true,
+  "root_tree": "cd1a45bc0977e630abbf93732afcf43c37c70364",
+  "critical_embedding_tree": "d7351ea53923bf59699777d4c42de22b98d1af8d",
+  "owned_tree": "5bbe34d4944833b13d9547150c0c92b25d62214a",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/I1_BLUEPRINT.md",
+      "bytes": 19185,
+      "git_blob": "9bfba883338d5a2c7ec582fdffe2963d5c296e86",
+      "sha256": "59452b640bd31b064a7bbc64f4c1c59631d36cb7c7dca6aa4d5f3bd542e50969"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/i1-declaration.txt",
+      "bytes": 508,
+      "git_blob": "4bef81c5f60526af853c2d144fe011fa8f321dfb",
+      "sha256": "f5c4ba4e367f6677420edb88542be89755fee541a000f70650243a2da016e173"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 16440,
+      "git_blob": "daa6d766a85941b342127f814307af46cdf3c2f0",
+      "sha256": "557dac90728251862f5547c8530a6c19f4c7c26ad67c879b1b319a991ddc6ca1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/q1-descent-plan-publication.json",
+      "bytes": 3177,
+      "git_blob": "315541aa54854a3c8f3e652f239c2aa625ceb8f9",
+      "sha256": "444df7d145796b6676edff08de6ebe9d0887a1358f0f93ef540294ad39cdb0c7"
+    }
+  ],
+  "total_bytes": 39310,
+  "root_full_fixed_commit_reads": 4,
+  "root_utf8_git_sha256_size_match": true,
+  "independent_full_fixed_commit_reads": 4,
+  "independent_utf8_git_sha256_size_match": true,
+  "tree_positions_recomputed_each_reviewer": 42,
+  "distinct_git_tree_sha_each_reviewer": 21,
+  "preservation": {
+    "rootSiblings": 12,
+    "ceSiblings": 29,
+    "oldLeaves": 160,
+    "newLeaves": 163,
+    "preservedOldLeaves": 159,
+    "added": [
+      "I1_BLUEPRINT.md",
+      "i1-declaration.txt",
+      "verification/q1-descent-plan-publication.json"
+    ],
+    "modified": [
+      "dag.json"
+    ],
+    "deleted": 0,
+    "ownedTree": "5bbe34d4944833b13d9547150c0c92b25d62214a"
+  },
+  "stage_one_canonical_proof_files_absent": true,
+  "body_authorized_only_after_both_post_reviews": true,
+  "body_paths": [
+    "CriticalEmbedding/ThirdBatch05/EuclideanImmersion.lean",
+    "CriticalEmbedding/ThirdBatch05/I1Checks.lean"
+  ],
+  "public_head_git_blob": "4bef81c5f60526af853c2d144fe011fa8f321dfb",
+  "public_head_sha256": "f5c4ba4e367f6677420edb88542be89755fee541a000f70650243a2da016e173",
+  "new_native_commands": 0,
+  "new_accepted_public_declarations": 0,
+  "accepted_count": 18,
+  "existing_native_queue": [
+    34458
+  ],
+  "theorem1": "OPEN"
+}
