@@ -1,0 +1,37 @@
+import CriticalEmbedding.ThirdBatch08.OrientedPhysicalGram
+import CriticalEmbedding.NewBatch06.ContinuationChecks
+
+open CriticalEmbedding.NewBatch06
+open scoped Matrix
+
+namespace CriticalEmbedding.ThirdBatch08
+
+example :
+    let H : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, Complex.I]
+    let X : Matrix (Fin 2) (Fin 2) ℂ := !![1, Complex.I; 0, 1]
+    let A : Matrix (Fin 2) (Fin 2) ℝ := !![2, 1; 0, 1]
+    let P := A.map Complex.ofReal
+    let T := phaseRowGram (X * P) ((H * X) * P)
+    A.det = 2 ∧ T 0 1 = 2 + 2 * Complex.I ∧ T.det.re = 4 ∧
+      spectralRatio (T 0 1).im T.det.re = 3 + 2 * Real.sqrt 2
+
+example :
+    let H : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, Complex.I]
+    let X : Matrix (Fin 2) (Fin 2) ℂ := !![1, Complex.I; 0, 1]
+    let A : Matrix (Fin 2) (Fin 2) ℝ := !![1, 0; 0, -1]
+    let P := A.map Complex.ofReal
+    let T := phaseRowGram (X * P) ((H * X) * P)
+    A.det = -1 ∧ (T 0 1).im = -1 ∧ T.det.re = 1 ∧
+      spectralRatio (T 0 1).im T.det.re = 3 - 2 * Real.sqrt 2
+
+example :
+    let H : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, Complex.I]
+    let X : Matrix (Fin 2) (Fin 2) ℂ := 1
+    let P : Matrix (Fin 2) (Fin 2) ℂ := !![1, Complex.I; 0, 1]
+    let T := phaseRowGram X (H * X)
+    let T' := phaseRowGram (X * P) ((H * X) * P)
+    P.det = 1 ∧ spectralRatio (T 0 1).im T.det.re = 1 ∧
+      spectralRatio (T' 0 1).im T'.det.re = 3 + 2 * Real.sqrt 2 ∧
+      spectralRatio (T' 0 1).im T'.det.re ≠ spectralRatio (T 0 1).im T.det.re
+
+end CriticalEmbedding.ThirdBatch08

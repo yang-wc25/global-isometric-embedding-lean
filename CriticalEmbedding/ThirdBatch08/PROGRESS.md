@@ -246,3 +246,65 @@ and earlier B producer result are unchanged. The BC.J1 body has been written
 only after its f105579e phase-one double readback and has passed static
 review, with no native or Lake result yet. Theorem 1 and all remaining
 geometric, inverse and convergence obligations stay OPEN.
+
+## T8-E: the same real change of two physical columns, phase one
+
+On 6 December 2026 the coordinator registered the complementary T8-E leaf in
+[Issue 1 comment 7463453742](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7463453742).
+Only `OrientedPhysicalGram.lean` and `OrientedPhysicalGramChecks.lean` are reserved.
+The one proposed public name is
+`CriticalEmbedding.ThirdBatch08.phaseRowGram_real_change_signed_ratio`.
+The full registration was retrieved and compared byte for byte with the submitted
+body; both fenced complete specifications match their separately frozen files.
+This publication contains their bodyless `.lean.txt` specifications, the six-node
+plan, the reuse inventory, and the independent review. It adds no Lean body.
+Implementation starts only after the coordinator and independent reviewer have
+fully read back this phase-one packet at its immutable commit.
+
+The existing B06 `phaseRowGram_mul` supplies the actual simultaneous right
+congruence. The proposed new conclusion reads both invariants from that same
+transformed table: the imaginary cross entry is multiplied by `det A`, and the
+real part of its complex determinant is multiplied by `(det A)^2`. The existing
+positive-to-negative spectral ratio is preserved for positive real determinant
+and inverted for negative determinant. Its only scalar hypotheses are nonzero
+`det A` and a strictly positive original Gram determinant; its only ambient class
+is `Fintype`. This covers both signs without assuming orientation or a global
+frame on the material manifold. Identifying the actual two tables by the same
+real transition along the opened curve remains the original geometry owner's
+obligation. The signed ratio formula is algebraic; the existing phase-graph and
+weighted-Gram hypotheses are still required when interpreting it as the wave's
+physical spectrum.
+
+The bodyless producer is 728 bytes, Git
+`388dce8f6364c4873dbf15b9006107ccc42ccac0`, SHA-256
+`00125684e9d8a5eb23551f5070bfff047ffab2d73719c9a2ccb184d6b265ee45`.
+The three bodyless anonymous checks are 1,554 bytes, Git
+`79223c580be4e59d5fc871cc47f5e011fe5efd1d`, SHA-256
+`1443159f2eef73a53b6f6022c47980caf7b53bc92b982468071bfd4fb393bbf5`.
+The first two must consume the new theorem on the old actual-Hessian fixture:
+a nonorthogonal real determinant-two transition and a real reflection. The third
+computes a determinant-one complex transition that changes the ratio. The plan
+also records why changing only the forcing table can change the ratio even when
+both data admit positive symmetric phase Hessians.
+
+The source inventory at `c98f62256f31790bb2e0d3fe2240a5313854aa31` checked 1,663
+Lean paths and 1,573 independent Git blobs. The coordinator separately read six
+B06 files, 31,050 bytes, and rehashed their Git objects. The subsequent intake at
+`fab51465d2c96d5558af6fb0f5a3fee7c4b46292`, root tree
+`3a4268fd160b0d2df5a610e43f4c5bd0ec8569f3`, verified the complete root and
+CriticalEmbedding trees, unchanged controls/pins, the unchanged mathematical
+source subtrees, and this scope's unchanged 23 entries. All 789 Issue comments
+through `7463431059` were included in the continuing ownership check. No matching
+producer or competing ownership was found. ThirdBatch10's already published
+positive-orientation discussion is credited explicitly in the reuse report;
+the new leaf formalizes that matrix law with its negative-determinant alternative.
+
+At the actual 19:31:40 UTC inspection, the existing B checks-03 and D native-01
+receipts still reported `waiting-for-existing-lock`, with no steps and no exit.
+Their pending sources and the six-target B/C/D Lake gate are unchanged. C's prior
+strict successful source and check runs retain their own evidence. BC.J1 remains
+a separate anonymous integration check; E adds no dependency to it. No new E
+native or Lake invocation has run. Its eventual source, complete type and actual
+`#print axioms` query, independent numeric consumers, and explicit Lake targets
+will be recorded under separate actual runs. Theorem 1 and its outstanding
+geometric, inverse and convergence dependencies remain open.
