@@ -1,0 +1,27 @@
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.ENNReal.Real
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Tactic.Choose
+
+noncomputable section
+
+open Set Filter Topology
+open scoped ENNReal
+
+namespace CriticalEmbedding.NewBatch01
+
+theorem exists_open_power_bound_of_compact_bounds
+    {D I : Type*} [PseudoMetricSpace D]
+    (p₀ : D) (U : Set D) (hU : IsOpen U) (hpU : p₀ ∈ U)
+    (f : D → I → ℝ → ℝ≥0∞) :
+    let bound (T : Set D) (C ε : ℝ) (N : ℕ) : Prop :=
+      ∀ p ∈ T, ∀ i : I, ∀ t : ℝ, 0 < t → t < ε →
+        f p i t ≤ ENNReal.ofReal (C * t ^ ((N : ℝ)⁻¹))
+    (∀ T : Set D, IsCompact T → T ⊆ U →
+      ∃ (C ε : ℝ) (N : ℕ), 0 < C ∧ 0 < ε ∧ 0 < N ∧ bound T C ε N) →
+    ∃ (U₁ : Set D) (C ε : ℝ) (N : ℕ),
+      IsOpen U₁ ∧ p₀ ∈ U₁ ∧ U₁ ⊆ U ∧
+      0 < C ∧ 0 < ε ∧ 0 < N ∧ bound U₁ C ε N
+
+end CriticalEmbedding.NewBatch01

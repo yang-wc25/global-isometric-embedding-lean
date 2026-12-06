@@ -47,3 +47,7 @@ The full preclaim tree has 12115 entries and 11421 leaves, including 1558 Lean s
 Original #6 retains full determinant Hessian, physical ambient directions and frames. Original #7 retains actual comparison data and proof that they lie in the returned `U`. Original #8 and B07 retain actual laws, two-label events, densities and generic analytic results. No owner boundary or common source is changed.
 
 AH41 has zero proof bodies or native results at this phase-one release. The exact declarations and dependency graph precede implementation. Acceptance still requires the actual compiler, complete public type, standard-axiom audit, required builds and publication readbacks. Theorem 1 remains open.
+
+## AH41.CO additive reuse decision
+
+Claim [7464278347](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464278347) registers extraction of the existing AH41 compact-sequence proof into one indexed evaluator theorem, then its use on the original AH17 caller and the particular AH38 family. [Complete source/Mathlib review](CompactToOpenReuse.md) and [phase-one plan](CompactToOpenPlan.md) retain exact source identities. The general helper requires only a pseudometric material space; the separate native consumer retains AH38's original completeness hypothesis and original compact conclusions. No new dependency, Lake change, physical witness or probability law is supplied. Existing source versions and actual receipts retain their original scope. The old inventory and status paragraphs above are historical.

@@ -1,13 +1,13 @@
 {
-  "schema": "AH41_REGISTERED_DAG_REFERENCE_CANDIDATE_CHECKPOINT_V3",
+  "schema": "AH41_REGISTERED_DAG_COMPACT_OPEN_EXTRACTION_PHASE1_V4",
   "claim": 7460368786,
-  "status": "CORE_AUTHOR_GATES_OBSERVED; CORE_INDEPENDENT_LAKE_CANONICAL_PENDING; REFERENCE_CONSUMER_STATIC_CANDIDATE",
+  "status": "CORE_AUTHOR_GATES_OBSERVED; CORE_INDEPENDENT_LAKE_CANONICAL_PENDING; REFERENCE_CONSUMER_STATIC_CANDIDATE; AH41.CO_REGISTERED_BODY_FREE_PHASE1",
   "source_snapshot": "22fcd03a065211a384c9747eb23875d787b5e384",
   "source_tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
   "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
   "public_name": "CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound",
-  "public_count": 1,
-  "anonymous_count": 2,
+  "public_count": 2,
+  "anonymous_count": 3,
   "signature_identities": {
     "context": {
       "bytes": 648,
@@ -42,7 +42,9 @@
     "anonymous_consumer": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/SecondHostConsumer.lean",
     "public_entry": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/All.lean",
     "checks": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Checks.lean",
-    "reference_consumer": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
+    "reference_consumer": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean",
+    "compact_to_open": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/CompactToOpen.lean",
+    "native_reference_consumer": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/NativeReferenceConsumer.lean"
   },
   "nodes": [
     {
@@ -222,6 +224,110 @@
       "status": "PENDING_ACTUAL_AUTHOR_FRESH_CONSUMER_QUERY_AND_LAKE_GATES",
       "claim": 7462560929,
       "canonical_path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
+    },
+    {
+      "id": "AH41.CO.C0",
+      "depends_on": [],
+      "goal": "Isolate the existing AH41 compact-sequence argument after full reuse and claim checks, with arbitrary evaluator f and index I; only PseudoMetricSpace D.",
+      "role": "proof",
+      "claim": 7464278347,
+      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+    },
+    {
+      "id": "AH41.CO.C1",
+      "depends_on": [
+        "AH41.CO.C0"
+      ],
+      "goal": "Use U∩ball(p₀,1/(k+1)) and test triple (k+1,1/(k+1),k+1). Failure at every k supplies one bad material point, without choosing indices or thresholds.",
+      "role": "proof",
+      "claim": 7464278347,
+      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+    },
+    {
+      "id": "AH41.CO.C2",
+      "depends_on": [
+        "AH41.CO.C1"
+      ],
+      "goal": "The bad points tend to p₀. Apply the input once to insert p₀ (range p), a compact subset of U, obtaining one positive triple B,ε,A.",
+      "role": "proof",
+      "claim": 7464278347,
+      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+    },
+    {
+      "id": "AH41.CO.C3",
+      "depends_on": [
+        "AH41.CO.C2"
+      ],
+      "goal": "Choose a single k dominating B and A and with 1/(k+1)<min ε 1. Compare powers for 0<t<1 and contradict the failed universal test.",
+      "role": "proof",
+      "claim": 7464278347,
+      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+    },
+    {
+      "id": "AH41.CO.C4",
+      "depends_on": [
+        "AH41.CO.C1",
+        "AH41.CO.C3"
+      ],
+      "goal": "Return a successful open neighborhood inside U with one common positive triple; no regularity or nonempty index assumption.",
+      "role": "proof",
+      "claim": 7464278347,
+      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+    },
+    {
+      "id": "AH41.CO.G1",
+      "depends_on": [
+        "AH17",
+        "AH41.CO.C4"
+      ],
+      "goal": "Future separately versioned Gram body: preserve the 1397-byte public statement, use the same AH17 selection and fixed μ with the unit-Q subtype, and transport its original product guard by inclusion.",
+      "role": "proof",
+      "claim": 7464278347,
+      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+    },
+    {
+      "id": "AH41.CO.N0",
+      "depends_on": [
+        "AH38"
+      ],
+      "goal": "Call AH38 once. Retain every original binder and witness, accumulation/dimension, actual metric/material chart, unit-covector/kernel facts and complete compact-T branch on original U.",
+      "role": "reuse_bridge",
+      "claim": 7464278347,
+      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+    },
+    {
+      "id": "AH41.CO.N1",
+      "depends_on": [
+        "AH41.CO.N0",
+        "AH41.CO.C4"
+      ],
+      "goal": "For each fixed μ, use that same compact branch through the unit-Q subtype to obtain Uμ⊆U and C,ε,N on the same ν,K,μ; retain the entire old branch.",
+      "role": "reuse_bridge",
+      "claim": 7464278347,
+      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+    },
+    {
+      "id": "AH41.CO.N2",
+      "depends_on": [
+        "AH41.CO.N1",
+        "AH40.4"
+      ],
+      "goal": "For arbitrary positive b,M, use AH40 on that same open set and fixed numerical triple; preserve both unit-form and physical-direction conclusions.",
+      "role": "reuse_bridge",
+      "claim": 7464278347,
+      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
+    },
+    {
+      "id": "AH41.CO.V",
+      "depends_on": [
+        "AH41.CO.C4",
+        "AH41.CO.G1",
+        "AH41.CO.N2"
+      ],
+      "goal": "Execute V1–V5 in VerificationPlan.md: separate source/output lanes, full public types/axioms, actual anonymous and reversible private audits, affected Gram import closure, explicit package targets and default Lake. Record pending/failing gates exactly; publication requires root and independent full reads.",
+      "role": "audit",
+      "claim": 7464278347,
+      "status": "REGISTERED_PHASE1_NO_PROOF_BODY_OR_NATIVE_RESULT"
     }
   ],
   "quantifier_contract": {
@@ -318,5 +424,46 @@
     "canonical_source_present": false,
     "phase_one_readback_before_implementation": true,
     "native_acceptance": "PENDING; not implied by source-level review"
+  },
+  "public_names": [
+    "CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound",
+    "CriticalEmbedding.NewBatch01.exists_open_power_bound_of_compact_bounds"
+  ],
+  "additional_compact_open_extraction": {
+    "claim": 7464278347,
+    "registration_created_utc": "2026-12-06T20:23:13Z",
+    "preclaim_main": "f94a0b7fac2e28073ac20278dc3d5cd48573eb3a",
+    "preclaim_scope_tree": "7e40d19201f4e6c8b768c6c9adabd1482dd99f9c",
+    "complete_body_free_headers": [
+      {
+        "file": "Logs/ah41-compact-open-phase1-01/CompactToOpen.lean.header.txt",
+        "bytes": 1015,
+        "git": "78cf1c3ff3a1254b154866bdc09d24abe5367e64",
+        "sha256": "a57fee1500f9dfb9a323902b2e2f557bd9c260753850e9ea671c2b65f6e25bd6"
+      },
+      {
+        "file": "Logs/ah41-compact-open-phase1-01/NativeReferenceConsumer.lean.header.txt",
+        "bytes": 5926,
+        "git": "166e9b81654d74792d0846533a6926730c0a495b",
+        "sha256": "8a94f9f51df5cd2a879674c60b3f902b299e837983b1b77cb8181bea6c693475"
+      }
+    ],
+    "public_names_added": 1,
+    "anonymous_examples_added": 1,
+    "proof_bodies_added": 0,
+    "canonical_Lean_added": 0,
+    "native_or_Lake_completed": 0,
+    "current_eight_source_changes": 0,
+    "current_RC_source_changes": 0,
+    "current_runner_changes": 0,
+    "current_entry_changes": 0,
+    "prospective_Gram_revision": "Same public statement, new body/dependency, fresh validation required",
+    "core_hypotheses": "PseudoMetricSpace D; arbitrary I and f; compact-T bounds on every compact subset of original open U",
+    "same_AH38_witnesses": true,
+    "original_compact_branch_preserved": true,
+    "fixed_measure_before_new_neighborhood": true,
+    "plan": "CompactToOpenPlan.md",
+    "verification": "Logs/ah41-compact-open-phase1-01/VerificationPlan.md",
+    "checkpoint_utc": "2026-12-06 20:25:56 UTC"
   }
 }

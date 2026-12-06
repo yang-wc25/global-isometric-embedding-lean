@@ -1,0 +1,154 @@
+{
+  "schema": "AH41_CO_PHASE1_MANIFEST_V1",
+  "checkpoint_utc": "2026-12-06 20:25:56 UTC",
+  "claim": 7464278347,
+  "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
+  "nonself_files": 20,
+  "nonself_total_bytes": 341731,
+  "entries": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/BLUEPRINT.md",
+      "bytes": 14715,
+      "git_blob": "8cc699c2af98db73ac678a4a5eb1703598722200",
+      "sha256": "82981fb5dd87f434c40ba601976af514124f97778037c78cd085c956377b55f5",
+      "change": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/REUSE.md",
+      "bytes": 7578,
+      "git_blob": "b0dba3e42b43d5c5c8ac71c6df838eb2c59d7f79",
+      "sha256": "7a0c5a1bb7b87b1a2c3fa78835d473a779573bb84c3b47f6ecb562cf333aa58b",
+      "change": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/dag.json",
+      "bytes": 21386,
+      "git_blob": "0e7533592aa9cf5b36372b9f30a10aa95670959b",
+      "sha256": "4e5be6ad31a4f291ccf2d498457103063179d111e93182f76a9b5b7b24d57952",
+      "change": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/CompactToOpenPlan.md",
+      "bytes": 2815,
+      "git_blob": "8e7b47965056ccd05a6230245ac6643ecec82a1f",
+      "sha256": "b2faef78c4769dfbea78b85bf2f17ebb7c7fe065f598d331eec83c90672fb609",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/CompactToOpenReuse.md",
+      "bytes": 11344,
+      "git_blob": "70b5e2c200406a82a17f1c50f560ca47a703cd46",
+      "sha256": "abe7a7c47abd1fb477055cd6722be4b9cd104f0bcb6e2be10170d787743f4b88",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/PhysicalHessianWitnessReuse.md",
+      "bytes": 16207,
+      "git_blob": "1f35ffabd01e9728ecdc815183c471fa8db25595",
+      "sha256": "5627985e65d5709be9369998400c95786ee616652127f8b4bb3ebd2600b81e87",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/SamplingInterfaceCrosscheck.md",
+      "bytes": 12388,
+      "git_blob": "9871102d2882a3d8f509c3d39736c0d3ac740eba",
+      "sha256": "536438425f153bf31a372ba791fcbbaf84f08ab75552641a9c054fa666506026",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/CompactToOpen.lean.header.txt",
+      "bytes": 1015,
+      "git_blob": "78cf1c3ff3a1254b154866bdc09d24abe5367e64",
+      "sha256": "a57fee1500f9dfb9a323902b2e2f557bd9c260753850e9ea671c2b65f6e25bd6",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/NativeReferenceConsumer.lean.header.txt",
+      "bytes": 5926,
+      "git_blob": "166e9b81654d74792d0846533a6926730c0a495b",
+      "sha256": "8a94f9f51df5cd2a879674c60b3f902b299e837983b1b77cb8181bea6c693475",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/DAG.md",
+      "bytes": 10305,
+      "git_blob": "b9c65f604dfd36cfef224e1ea910ace103e6544c",
+      "sha256": "5b8ba1b677bc71b22844a6581dccd83e0e2ec5cdf8409e6faf6ca2e463008557",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/VerificationPlan.md",
+      "bytes": 6568,
+      "git_blob": "0f902b96bfd002116313ec36e65c3bb711276693",
+      "sha256": "43b20102578ed08f422274382a2ff650fdec1df505ac371c4da179d4f814fe82",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/independent-phase1-review.md",
+      "bytes": 5448,
+      "git_blob": "3868e59f2b03dded69690a5e2b366087811fa133",
+      "sha256": "620dc635124bb5f576bf4400e7147a3eb28bf2089d14c04a4bce6629881a9f88",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/physical-hessian-witness-independent-review.json",
+      "bytes": 4793,
+      "git_blob": "dd4f9dae77ceb254a34dc7878fe0e6897680aebf",
+      "sha256": "7a3b237c827b6e17f18f2b11cc2e2e8349ca89c21e9484cbd055a2b5259155d6",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/prior-45cc-root-actual-post.json",
+      "bytes": 29882,
+      "git_blob": "737b65b2a1f75bdaf1674bf549a147dcafb68d89",
+      "sha256": "ce3e3127611a57718455274168dc680c91c4da32a74578924040a04654a297c0",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/prior-45cc-independent-actual-post.json",
+      "bytes": 30681,
+      "git_blob": "93a6c23f6f328d2b601c7b335491e0269dafd698",
+      "sha256": "5348b90a245fce4b5872f97fe49fc8fe4ce5356aa69a582e7b8cf554b097e9ad",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/registration.md",
+      "bytes": 10807,
+      "git_blob": "c6b350e5b0e09dd5dc439c93fc0b309ee87112f2",
+      "sha256": "133a80d3a73711d5929c0cbcdca31d9b3b35e7391cc363566c76093936c4eed6",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/registration-readback.json",
+      "bytes": 276,
+      "git_blob": "63fe8459747903507dc18ff7e7718d76d1f77d66",
+      "sha256": "214984fa36aac41f749625498aec13a6fbf59487600e79080c981aecc2849e7d",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/source-intake.json",
+      "bytes": 74681,
+      "git_blob": "18b0a5ed59b51f02b08c8cfef5d94375b54dd810",
+      "sha256": "5bf1e988bcd96c85de6fdd84c718cda3587e743caf50b7d849daa3754970ddda",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/prepared-reference-validation-v3.json",
+      "bytes": 73037,
+      "git_blob": "090262dd37168c39627394989d8b5177c0c6db42",
+      "sha256": "63be975c989605c3ec4c4781068cbd7e76c9a1b1eb30e4fb2ea33fbaf41566da",
+      "change": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-compact-open-phase1-01/README.md",
+      "bytes": 1879,
+      "git_blob": "f9ad9f1ebbd758047cce6361e103e5c69e587005",
+      "sha256": "d8e04bcb6ada956a34eb0ad8d661bb4a099a1ce4ff617319a0d29d3e3db35d1b",
+      "change": "added"
+    }
+  ],
+  "canonical_Lean": 0,
+  "new_proof_bodies": 0,
+  "new_native_results": 0,
+  "Theorem1": "OPEN"
+}

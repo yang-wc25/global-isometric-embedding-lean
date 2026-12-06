@@ -1,0 +1,39 @@
+{
+  "decision": "PASS_STATIC_CONDITIONAL_PHYSICAL_HALF_HESSIAN_WITNESS_HANDOFF",
+  "input": {
+    "bytes": 16207,
+    "git_blob": "1f35ffabd01e9728ecdc815183c471fa8db25595",
+    "sha256": "5627985e65d5709be9369998400c95786ee616652127f8b4bb3ebd2600b81e87"
+  },
+  "paper_revision": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "paper": {
+    "bytes": 262476,
+    "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b"
+  },
+  "checked_paper_lines": [
+    "1959–1965",
+    "2218–2249",
+    "2382–2425",
+    "2519–2565",
+    "2853–2894",
+    "3457–3469"
+  ],
+  "checked_source_blobs": {
+    "NewBatch01/QuadraticDetection.lean": "741cef5a29683a5e864aca0c4e3f1a258cbd9cc1",
+    "Installation/UniformMargins.lean": "7d8ee88370eb268351262a23f4637fdd74438130",
+    "Stress/QuantitativeKernelSurjectivity.lean": "b6cebf1cbef739f4b712b6376e2d9e264e7f12ea",
+    "NewBatch01/RecenteredSchur/Physical.lean": "d4a1afa25c0f1d35a8651fb790608282e7f7e63a",
+    "NewBatch06/PhysicalHessian.lean": "209498aa3826c46993e495c4d575186a9648619b"
+  },
+  "coefficient": "Hold the material record, site z and full determinant frame fixed for all covector arguments. By linearity of the actual pencil the coefficient of t² in det(M_z(u)+t M_z(v)) is Q(v)=D²p_z(u)[v,v]/2. At a corank-two point, S(u)=0 and p_z=κ det S in the pivot chart. Since S(u+tv)/t → DξS(u)v, this coefficient equals κ(u)det(DξS(u)v). An ambient preimage of I₂ yields Q(v)=κ(u), possibly negative, so the relevant magnitude is |κ(u)|. Only the unhalved Hessian yields 2κ(u). As a check, det diag(A,tI₂)=det(A)t².",
+  "direction_and_frames": "The onto derivative is in ambient covector directions; a constrained host tangent maps to zero under the Schur differential. Row/column permutations, determinant units and any positive radial factor to the power n−2 must be accounted for at the actual first anchor. With u fixed, the second argument u′ is tested on its own host; c₁^(n−2)c₂² belongs outside Q. The B06 complex phase Hessian has a different contract.",
+  "finite_menu": "QuadraticDetection supplies a nonzero basis-axis or pair-sum reading for any nonzero real quadratic. Use a finite physical basis, discard zero vectors and divide each remaining vector by its own nonzero physical norm. Degree-two homogeneity preserves nonvanishing. The maximum of zero and these finitely many absolute readings is continuous wherever the required full matrix entries and the anchor are continuous. Strict positivity on each compact reference guard times its compact first-mark fiber is a further hypothesis. The positive lower bound then has an actual maximizer in the physical test list, since zero cannot realize it. This yields b=m, M=1 in that same norm; a nonisometric chart change needs its actual norm comparison or re-normalization.",
+  "uniform_reserve": "finiteWindowReserve_of_drift quantifies over a finite menu of pseudometric record spaces, compact reference guards, open hosts and compact mark types; it requires continuity on host × univ, positivity on guard × univ and C_low>0. Its m,η,ρ precede all installed/moving records and marks. dist(installed,reference)≤η, size≤ρ and dist(moving,installed)≤C_low*size deliver the common m for the same x-moving record. No material local compactness is required. Empty guard/mark cases are vacuous; the output does not create any physical anchor.",
+  "quantitative_alternative": "A fixed-target Schur residual and its physical-coordinate map are required to use exists_uniform_preimage_bound_of_compact_marks. Given continuity and surjectivity at every reference first mark, it supplies a common bound for preimages of I₂ near a fixed material record. A uniform positive lower bound on the complementary determinant unit, a bound on the coordinate-to-physical map and admission to that neighborhood still have to be shown.",
+  "timing_and_ownership": "To choose b before h and μ_amp, the compact reference records, compact first-mark guards, actual readings and C_low must already have been fixed independently of those later parameters. Theorem 1 does not follow from pointwise Hessian nonvanishing on separately installed comparisons. #6 supplies the physical pencil/frame, ordinary anchor and transverse full determinant identification. #7 supplies the actual record map, uniform closeness and same-coordinate norm control. #8 handles label conditioning, the radial coefficient and genuine sample laws. No extra public Hessian or finite-menu theorem is warranted by this audit.",
+  "review_limits": "Static mathematical and source review. No native result, new claim or remote mutation.",
+  "lean_lake_commands": 0,
+  "new_claims": 0,
+  "remote_writes": 0
+}

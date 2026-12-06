@@ -1,0 +1,1979 @@
+{
+  "checkpoint_utc": "2026-12-06 20:25:56 UTC",
+  "main": "f94a0b7fac2e28073ac20278dc3d5cd48573eb3a",
+  "commit": {
+    "sha": "f94a0b7fac2e28073ac20278dc3d5cd48573eb3a",
+    "node_id": "C_kwDOWG6pJNoAKGY5NGEwYjdmYWMyZTI4MDczYWMyMDI3OGRjM2Q1Y2Q0ODU3M2ViM2E",
+    "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/f94a0b7fac2e28073ac20278dc3d5cd48573eb3a",
+    "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/commit/f94a0b7fac2e28073ac20278dc3d5cd48573eb3a",
+    "author": {
+      "name": "yang-wc25",
+      "email": "yang-wen-chang@qq.com",
+      "date": "2026-12-06T20:19:58Z"
+    },
+    "committer": {
+      "name": "yang-wc25",
+      "email": "yang-wen-chang@qq.com",
+      "date": "2026-12-06T20:19:58Z"
+    },
+    "tree": {
+      "sha": "07a62b91bf4df5814d2d9246a73db5ea63d20901",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/07a62b91bf4df5814d2d9246a73db5ea63d20901"
+    },
+    "message": "docs(third-batch08): preserve Gaussian scale and sampling reuse boundaries with phase-one readbacks",
+    "parents": [
+      {
+        "sha": "5e1f6a23931413bf43c943258433638545f700ea",
+        "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/5e1f6a23931413bf43c943258433638545f700ea",
+        "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/commit/5e1f6a23931413bf43c943258433638545f700ea"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "trees": {
+    "root": {
+      "sha": "07a62b91bf4df5814d2d9246a73db5ea63d20901",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "BUILD_STATUS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "915eb0d1c5fb79ddf3d53f8b89e41aaa2e7d22a6",
+          "size": 836
+        },
+        {
+          "path": "COORDINATION.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+          "size": 2276
+        },
+        {
+          "path": "COORDINATOR_REVIEW.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a353d08e47f144bcb2030b1695f248919b04e908",
+          "size": 3655
+        },
+        {
+          "path": "CriticalEmbedding.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+          "size": 44
+        },
+        {
+          "path": "CriticalEmbedding",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2107696db0360b60a4e110fd222b816cd4d8c7d8"
+        },
+        {
+          "path": "DEPENDENCY_GRAPH.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+          "size": 3843
+        },
+        {
+          "path": "DISPATCH.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4ef5be31861bc4bb27e7ba45528043cf3e648464",
+          "size": 2187
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "143f9f290553b203216322c48420694e68a979ae",
+          "size": 733
+        },
+        {
+          "path": "REUSE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+          "size": 4085
+        },
+        {
+          "path": "dag.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8e91636437cb07cc7a0418b9979b5af2b3388e3d",
+          "size": 11573
+        },
+        {
+          "path": "lake-manifest.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+          "size": 3531
+        },
+        {
+          "path": "lakefile.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+          "size": 360
+        },
+        {
+          "path": "lean-toolchain",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+          "size": 25
+        }
+      ]
+    },
+    "ce": {
+      "sha": "2107696db0360b60a4e110fd222b816cd4d8c7d8",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "Coefficients",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ceffee7c893be8619b5d88ecc6a9da3c722ab336"
+        },
+        {
+          "path": "CompactParametrix",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "31f7163e64d4f67a25626864039892ca337f42cc"
+        },
+        {
+          "path": "Convergence",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cb92b5b67befafe9945ba00c3281828514413ceb"
+        },
+        {
+          "path": "Correction",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8638ad4d61391982e620bc92dc442fc6c646ad63"
+        },
+        {
+          "path": "Endpoint",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f15b865fcc388c82ff5146ee4fe2f6ee093a2b26"
+        },
+        {
+          "path": "Foundations",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a296bfa32b626f6921bd27ba7c97d81e895b6781"
+        },
+        {
+          "path": "Incidence",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bd70ecf081f225eff49a0ef9ccf1e0f74350ecf1"
+        },
+        {
+          "path": "Installation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7500bd2183ba64c4a48603c2d0e2c1d80fa5522a"
+        },
+        {
+          "path": "NewBatch01",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3337498dc96ad484d54ace51a894da8a202e2b0c"
+        },
+        {
+          "path": "NewBatch02",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2ed23b79c90d0d3bde114828cb877bd7f1cf5a07"
+        },
+        {
+          "path": "NewBatch04",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6a00d3da0cb733fc9a0c113a14258d8b93e18db6"
+        },
+        {
+          "path": "NewBatch05",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7474a1d5bb6fda5872b3d31c00e19a48790ba47b"
+        },
+        {
+          "path": "NewBatch06",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "84afd542ca69b07b0ddc5aca1adc54e325345dc6"
+        },
+        {
+          "path": "NewBatch07",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d7033f46226965ea69b4e020cfd448807097f47b"
+        },
+        {
+          "path": "NewBatch08",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1edd7b1793c7654c523ea031efc3a226161c64f3"
+        },
+        {
+          "path": "NewBatch09",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1f1f5f3b2cefa7cf20e3d2cd101d7f039a84769e"
+        },
+        {
+          "path": "NewBatch10",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1c7b6955f03d323cccc4a62a50a70c542b642833"
+        },
+        {
+          "path": "Reference",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "873b8579f079d7354d04cdb2203336ac04f66601"
+        },
+        {
+          "path": "SignedPencils",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c7409a9de20a28eec5d719b98cccf977a4469588"
+        },
+        {
+          "path": "Stress",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c91b7709a9d2e78da4f26f256b3c43989dc8b176"
+        },
+        {
+          "path": "ThirdBatch01",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9ffc6575dbcddf61542bb37620f47e1274caba19"
+        },
+        {
+          "path": "ThirdBatch02",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b215f599b8662a0f888b8f357a6f105faaab911e"
+        },
+        {
+          "path": "ThirdBatch03",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cbbb6c2ac1cd02b2a38c80216a568ccc269e4822"
+        },
+        {
+          "path": "ThirdBatch04",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9144c983dabd468e5443323e238309e10ba0b768"
+        },
+        {
+          "path": "ThirdBatch05",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5bbe34d4944833b13d9547150c0c92b25d62214a"
+        },
+        {
+          "path": "ThirdBatch06",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5109256c68928834b1d89eef59b84de441655f1b"
+        },
+        {
+          "path": "ThirdBatch07",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6f6384583bcf8e4cd62ee45a6b9f227932038fc5"
+        },
+        {
+          "path": "ThirdBatch08",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c57b6a80faab3555b899a12e00276932eb8a69e6"
+        },
+        {
+          "path": "ThirdBatch09",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "434379db9a42726aba364b5ee9f193322f96989c"
+        },
+        {
+          "path": "ThirdBatch10",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e267bd246a4a9b7f4734de3a89c3ba3e80f7979"
+        }
+      ]
+    },
+    "b01": {
+      "sha": "3337498dc96ad484d54ace51a894da8a202e2b0c",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "ActualHosts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e070627760b078c06ea817c56aca1609a7353d1b"
+        },
+        {
+          "path": "AffineQuadratic.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c764e05874b87a7aee43a02ee17ccd168502ab85",
+          "size": 2809
+        },
+        {
+          "path": "All.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3c8784f853584d7fa390bb40327969181db68ddd",
+          "size": 1394
+        },
+        {
+          "path": "AnalyticRankCone.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "100855a4daddee863ef2b70cffafe8c690565682",
+          "size": 6004
+        },
+        {
+          "path": "AnalyticSubmersion.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bcce802fe080239dc4efe64d65b2319b5a3ce80c",
+          "size": 3887
+        },
+        {
+          "path": "Audit.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b0360db3b9a5a9de6d80b8f6117852f8b0c5c287",
+          "size": 11697
+        },
+        {
+          "path": "BUILD.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8e955a4fea7b0898573d6ea64bb3ae0026ce7d4b",
+          "size": 27997
+        },
+        {
+          "path": "BroadQuadratic",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "eb16b3c7b5b4e365a33ede8148eecda5b4aac57c"
+        },
+        {
+          "path": "CLAIM.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d7263f57441fa022c41cf7ccc3f513bafa039a20",
+          "size": 42924
+        },
+        {
+          "path": "Checks.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "30cc13fd3534d053bd76b314403d2561ce15458d",
+          "size": 6393
+        },
+        {
+          "path": "Continuation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e66adc256406692d4f79a59f695dac1280545be9"
+        },
+        {
+          "path": "CoordinateDetection.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "279695deed53a8ccc0ca339e772ad32f1034dec3",
+          "size": 1073
+        },
+        {
+          "path": "CoordinateGerm.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c3a07a470c12aac44523a6f65a221f9d4914c6f2",
+          "size": 5296
+        },
+        {
+          "path": "DAG.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a915f08835a782c616d670d9ce4fea967ae149f4",
+          "size": 7343
+        },
+        {
+          "path": "FamilySublevel",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4a991c7e59df9a7e3113a30cf95c1f9523de3a0b"
+        },
+        {
+          "path": "FiniteJet.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c0fc8b66b7e789075d6a8acc5af436f39712857d",
+          "size": 7774
+        },
+        {
+          "path": "GramCoefficients",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ea14ccd2512331c95fac800d88e28a12a9d200b2"
+        },
+        {
+          "path": "GramFamily",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "57725a0c8373c80b9d5d3f17fbdb819e21979537"
+        },
+        {
+          "path": "HostJetFloor.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bf81a087a971e9306a68eb0477e6f6e926273f1d",
+          "size": 4199
+        },
+        {
+          "path": "HostRefinements",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ba0d9b5ad1d1600cd4264e5dcd45ef36b3b60ac5"
+        },
+        {
+          "path": "ImmersedPencils",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "af3b2fac3bb4e5ba1ef02ef4ae4d090d8db2053e"
+        },
+        {
+          "path": "Logs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "49f9dc44fdd2b7d8c1d4e11eeb2ff48b1545484c"
+        },
+        {
+          "path": "LowRankCone.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e5df52ce214e6db1c37a875b48e5daef185f2b9e",
+          "size": 3854
+        },
+        {
+          "path": "MovingGram",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6f63aaeb05b2c4c6b240226738c61f022c10539b"
+        },
+        {
+          "path": "MovingPencil",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3763770e48e13e51e6696414b22f5b1f564bb7bf"
+        },
+        {
+          "path": "MovingSchur",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "202e0f3eeb3689475e82e5a1a3fa330a10c13f12"
+        },
+        {
+          "path": "NativeGram",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "60513eb2e30e9c772dd959d6d40cbe5b92411896"
+        },
+        {
+          "path": "NativeOrdinaryFamily",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1d256084214ad95429fdd21cbe4a7d77a88ff15b"
+        },
+        {
+          "path": "NativeRadialImmersion",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d027c17d7bf8a027e4a0cd46cbceba7871de2566"
+        },
+        {
+          "path": "NativeRadialSublevel",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8ff5d369aa15c2a18623ae8cc1fa7e34840000ee"
+        },
+        {
+          "path": "NativeSublevel",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b7ef60cd5fea491a12e668342b2f0cca605de0bd"
+        },
+        {
+          "path": "OpenFamilySublevel",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7e40d19201f4e6c8b768c6c9adabd1482dd99f9c"
+        },
+        {
+          "path": "OrdinaryHost.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eb87bea520332062e5bddbf2bc0ff7b30fcff63b",
+          "size": 4278
+        },
+        {
+          "path": "OrdinaryQuadratic.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "05dad170ffc503586fe8e01625077f0a1161db77",
+          "size": 3840
+        },
+        {
+          "path": "PencilGeometry",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b63fcfabf3b8aab11105a12c14c37911420e4fcf"
+        },
+        {
+          "path": "PolynomialDetection.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c25d07ef3f9b20896c890fc70d3c895a66b02a41",
+          "size": 3734
+        },
+        {
+          "path": "ProjectiveQuadratic.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "85792952fffe8e111c926ad37e6bdc9ecb6c9c49",
+          "size": 3303
+        },
+        {
+          "path": "QuadraticDetection.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "741cef5a29683a5e864aca0c4e3f1a258cbd9cc1",
+          "size": 1289
+        },
+        {
+          "path": "QuadraticUnitSphere.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "efea87afaee6c518681b84d462dab1bca2d00a8d",
+          "size": 3552
+        },
+        {
+          "path": "REUSE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0bc30437ba2e120095463cb4f77bf2b4d842c805",
+          "size": 26393
+        },
+        {
+          "path": "RadialFamilyImmersion",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c4190c4b11f22c187018bb9b8959ca8f8c4b8bb2"
+        },
+        {
+          "path": "RadialFamilySublevel",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2fdc1216ce39716edf080086394dd3db89cbb5fc"
+        },
+        {
+          "path": "RadialHosts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a0e934cefc2a6492cd030bf7efec9f4af4859c60"
+        },
+        {
+          "path": "RadialImmersion",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5ee218f2b063f9f79dd78f2d19f73fd7c4a2496a"
+        },
+        {
+          "path": "RadialMeasure",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d5d465fdbf2a2f0efb51875785581e16481f4837"
+        },
+        {
+          "path": "RadialSublevel",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cc94db7d7129f2b148c66faac17bbb6e87dd23f9"
+        },
+        {
+          "path": "RankClosure.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a743caecb1d2ac4016a1f7d5bddaf3c14a25beea",
+          "size": 4601
+        },
+        {
+          "path": "RankFactorization.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "630509a2be50a6090836c2ec68d4b919f46ba83d",
+          "size": 1370
+        },
+        {
+          "path": "RankOpen.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "867ccb124a3f63cbb2627f5ee26dfddf58b7d407",
+          "size": 2514
+        },
+        {
+          "path": "RecenteredSchur",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "208d9bb649b7c1781d3d66c2947de8fe790f4b3b"
+        },
+        {
+          "path": "ReferenceFamily",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c6bef0585246322f264538a91659c6f81e00432c"
+        },
+        {
+          "path": "ReferenceImmersion",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "57d9366afb6d7bedd8052f776eed7896a996f6e6"
+        },
+        {
+          "path": "ReferenceSublevel",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c35be223ddac1761365752c041afe6f9ae3e2cbf"
+        },
+        {
+          "path": "SchurCoordinateGerm.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "090277fe9218ae2bd085558895521b3a80df3233",
+          "size": 2217
+        },
+        {
+          "path": "SchurNormalTransport",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d3824a85bc66f401220e458350fe55b817a54409"
+        },
+        {
+          "path": "SchurScaling",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6faeb37f03c2c5c189a2ee73affd2e8f18846fa6"
+        },
+        {
+          "path": "StressChartTransport",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f354535c9cb36ec2b17205ab4ad6c1778dcf5a51"
+        },
+        {
+          "path": "SubmersiveOrdinary.lean",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "adb75c2ac6dc347f13ea45d89a496a848e9561c2",
+          "size": 3213
+        },
+        {
+          "path": "UnitImmersion",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "38c8ad887029d3765c3445e1451773373e457bb7"
+        },
+        {
+          "path": "UnitMeasure",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "085b6918e9fb59aa66dec5f2736dfa4ad88d4ef2"
+        },
+        {
+          "path": "Verification",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5897e7f5b065d2e72c108f949fc9e453ffecb596"
+        }
+      ]
+    },
+    "scope": {
+      "sha": "7e40d19201f4e6c8b768c6c9adabd1482dd99f9c",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "BLUEPRINT.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "29a5b883e441fd6b62894fc67046950520b8e5e9",
+          "size": 13080
+        },
+        {
+          "path": "Logs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bad17f8f3230405209ec0c0982731ff36c4645ab"
+        },
+        {
+          "path": "Logs/ah41-native-progress-01",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cfbfdbff9e752a6a4c95afcc3090251ccf01dc01"
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/EXECUTION_STATUS.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "73b89ca28a9e4a985d5a7b0d020d79617fbf7a71",
+          "size": 20191
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/MANIFEST.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "87f35652c0ac08fd007b38bea037f849b1b3936c",
+          "size": 25628
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/MATHEMATICAL_HANDOFF.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2bec93d4ca3ad530c6fc06df34251c1325c2d1d5",
+          "size": 5118
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b0d7c8a31ed932193757fb01e69d0c1a9fbcb379",
+          "size": 6562
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/archive-index.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5008a3b0db76b882545d8c25fe81fb23597b5961",
+          "size": 11492
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/archive-members.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "870269371b5520a671d734d7f4c53de410b5ff37",
+          "size": 124907
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/audits",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1b88d85b6c8b6e16d9db7aa122586c009fe3249d"
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/audits/attempt01.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f46dc1a925826883898ab469b7d99c1966a62973",
+          "size": 2894
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/audits/attempt02.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "71d0cdd2448421ff0f79a3e792dc2bc7c3fb08c3",
+          "size": 3133
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/audits/attempt04-proof-readback.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0ee5c1b040daabf24e946af04aab1181ec62bda1",
+          "size": 1479
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/audits/attempt04.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "57c32c4a7feb9fa24b2824da5e70eb65b6c6d324",
+          "size": 4011
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/author-gates.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e49e0099f15cbd1186c82cc7fb8077bc3df7ad0d",
+          "size": 15903
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part001.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e06e520547d15c427be6325c43cd1082091387bd",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part002.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d088506a6baa0bc46ecc774234e47054c31040b",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part003.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6e9a56a8bb9a330d9a2fb4ae36948f36aeece4c3",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part004.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "01f86a077a8b38ff57d8e8565b3afd9e2db3513f",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part005.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "af1b8ebdb88340c0995f100e2a5b31d5238b3384",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part006.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "317ded86894f8be65336ba0bbc629eb19e4c1df0",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part007.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de53c95efd88030fd7297cc5aa7f91aa6ee05a9e",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part008.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bed1d652c0de9ca79c3b62bda47084ad06a9b7e5",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part009.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a4c01acd1d0d74441146f968caf2c410b0d30fc4",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part010.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c5ebfc0b83c82e820ebb4d97c3f615db727fefd2",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part011.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "19075e91788fc9cd7e5f6595a9c4c8a64281c5d4",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part012.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c7a463837c6e3da5d71d96011ee1404a10b4d6d5",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part013.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d0771703587939f362a44d7f3b7773350c0013b1",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part014.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c03d91033f0b0ab7c42c862134e879275f07fc49",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part015.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e6ad740df1e7f59e85f20f928cd60d74c771860d",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part016.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7142f490e78f359be65ac8f7b0b1ffb19f524728",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part017.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "913620898cc7829ab344aea5b6510dde68657411",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part018.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8e9bbac9668bab43df59564d03ba13eae9bebc60",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part019.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2f33eae7dbb4cbb7552d282384368430b4754754",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part020.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e64dc7626e5c1f8d0449872ded83e8c917be63f7",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part021.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0db1edb3560531924fa1706e2c083a8e7f9e91dc",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part022.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "35489a3bcdaf7ae31f3a84220dd8e4ff7f3310f1",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part023.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a392c981d4bcf735d2e5a1d9b27e784d49b57f65",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part024.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ac85e5adbe5d13d2b33d168b9b1b4be2cb500470",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part025.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "072b1eb98fbc660332f992bc1f87378522961ffc",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part026.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b81ccb8630f5afe28eef1fb3c1a06a928687b631",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part027.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a8128393da30f0de0109799c9fcecef2ecd1e6e6",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part028.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ff3eeb0460ce7caa6cec9d9b04cb277490b421a6",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part029.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "198190c7fbe1db85e69fb7c52998e34ec10d31f3",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part030.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4c081253e7d385a36835d1a72125e61b2fabd3d8",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part031.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3fd5960bd0f8e06b57881a77d2448d9a6302034e",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part032.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "068f4c6d345f749f475125eae1958de5c3fde966",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part033.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0f2b0b2f8d6e54719f0975f2d7fc8714fc18225c",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part034.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7e55653dff63dbfd0a2c71e7d77e03e6a80d1dff",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part035.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "82b4480b89ddbb4de79421c98b0a15a81f3ad088",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part036.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eecdfe0d532e8a08a418c48b4db7e882c8d5ab40",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part037.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7c6f9044e178c40e482ea2cf378830657cd7202f",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part038.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "20440e5f874d722452d2909eb5fcadf5cb408852",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part039.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a123c388e5bf7c6daafec787a448b20bda24940c",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part040.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0d30966a5d5edad0c4bebfebd120ab43e247599d",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part041.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ea7b67759c75e999cb0be1ae12db8a192ce69547",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part042.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "43c6e3c12ecba8c05869f8666a36e26b3b54e7ab",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part043.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9dae5159458fed13479bd65b5e909ddc62584ad9",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part044.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5d02124fd16d08ed273fcc152cf1c28921369f6d",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part045.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "540f6fbdf8442064bf52a6269c9893492a0acb34",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part046.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "43a8c2093c50d1e155fb9fac34c2f3046a97c8d2",
+          "size": 65537
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/evidence.tar.xz.b64.part047.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c71a0889c806cf581359cb5c597e90d910fcda8",
+          "size": 25225
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e323536a6ffa612ad29a79d54668e3ce35491d3"
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs/BroadQuadratic",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1210685bd6af938b5f97fd34dfc9fa84854d963e"
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs/BroadQuadratic/All.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6b6ae8058c6885fade4e3505ad06206517bc4661",
+          "size": 62
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs/BroadQuadratic/Checks.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "28c18bbcf035d08af4033b5c44472896567caa27",
+          "size": 398
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs/BroadQuadratic/NativeConsumer.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "878da58518728c104da59353ad6464bc99fc2c4c",
+          "size": 6415
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs/BroadQuadratic/SecondHost.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bfc5534d4b0fb60295db236684e50f5c3b5a168f",
+          "size": 5185
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs/OpenFamilySublevel",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3801b26b916d23963dedac9b6d269023aa082003"
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs/OpenFamilySublevel/All.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "83fac3345f80726d527476dbcf8b4224b971ab93",
+          "size": 60
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs/OpenFamilySublevel/Checks.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9deaf6c94125f47200515f6f22f249bac1f3c3fb",
+          "size": 404
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs/OpenFamilySublevel/Gram.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "720c92dbdd851b87e82133bd60f07c5c4ef7d14b",
+          "size": 5491
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/inputs/OpenFamilySublevel/SecondHostConsumer.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "623813b02d3afc0c2ac480830feb42e8eee00101",
+          "size": 3650
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/prior-publication",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "485bda0bba7c68adbcf3b60c0c567f23868254ad"
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/prior-publication/ah41-phase1-independent-actual-post.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "84a61449ed72208a3cbc310108cf32f8168fb5c3",
+          "size": 2015
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/prior-publication/ah41-phase1-root-actual-post.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f920524b127a6c4b0b47f703921dd90664177c56",
+          "size": 8467
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/public-output",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "de59d36dd28aa2c7f0acda772cd976d2c0293d8b"
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/public-output/016-AH40FreshPublicQuery.stdout.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a6f84e2cff5cee1dc827deea463b5cd94328850e",
+          "size": 3632
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/public-output/065-CriticalEmbedding_NewBatch01_OpenFamilySublevel_Checks.stdout.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee62144ee74eba9829f9218acd30870a029b81ed",
+          "size": 5045
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/review-audit.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "410b8df1bec1e0c9690d1271297b77e107529c7b",
+          "size": 3472
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/review-proof.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e737b19e29009c737fc404da36619f76dcff831c",
+          "size": 5009
+        },
+        {
+          "path": "Logs/ah41-native-progress-01/review-reuse.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d409bb0e1c55641f24024159b98c0dab7e7ab554",
+          "size": 3770
+        },
+        {
+          "path": "Logs/ah41-phase1-01",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4adc7cfe27b59b388d4fe0906cb628cb94320352"
+        },
+        {
+          "path": "Logs/ah41-phase1-01/Context.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4d6d26adff64eb834ae7665edd3f6b63b375a120",
+          "size": 648
+        },
+        {
+          "path": "Logs/ah41-phase1-01/Gram.header.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6dbcf5a40ea5605a453455477c08181d395aa4e2",
+          "size": 1397
+        },
+        {
+          "path": "Logs/ah41-phase1-01/MANIFEST.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "350e21354af51165bf4b0c8bca3a7b79c39a12e4",
+          "size": 5517
+        },
+        {
+          "path": "Logs/ah41-phase1-01/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ef8a077dfd40a3bddf7a1afee71430d0d9a68d7",
+          "size": 1510
+        },
+        {
+          "path": "Logs/ah41-phase1-01/SecondHostConsumer.header.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d769d4a9922cc5b919baefdbfa8811941831828e",
+          "size": 1963
+        },
+        {
+          "path": "Logs/ah41-phase1-01/claim.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e3f177fc7c4a2ac9e2112b08485fd44b8da82392",
+          "size": 5805
+        },
+        {
+          "path": "Logs/ah41-phase1-01/execution-state.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee0b64d275517f935ad5a8b8f4b17ecaa4d73144",
+          "size": 1235
+        },
+        {
+          "path": "Logs/ah41-phase1-01/independent-registration.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a7cd6a20805394429705a4069684a49525332195",
+          "size": 2059
+        },
+        {
+          "path": "Logs/ah41-phase1-01/previous-ah40-independent-actual-post.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b24ccb2c1f0bc4c62712752d56896da76aa06e7e",
+          "size": 1815
+        },
+        {
+          "path": "Logs/ah41-phase1-01/previous-ah40-publication-comment.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "62d2d439ba7b288101f9fe8dd66bd755bd7333f6",
+          "size": 4698
+        },
+        {
+          "path": "Logs/ah41-phase1-01/previous-ah40-root-actual-post.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "73c4c53da707766db69b831de565218173490555",
+          "size": 10548
+        },
+        {
+          "path": "Logs/ah41-phase1-01/proposal-v1.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a3c1530a579e51b183e810297593e7693a5b10d5",
+          "size": 21360
+        },
+        {
+          "path": "Logs/ah41-phase1-01/registration.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f2c6698e7f30965c1d50208510c03e9c1485261a",
+          "size": 1713
+        },
+        {
+          "path": "Logs/ah41-phase1-01/reviews.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2e828d1447a0e54d56ca90b271d811e1d8410646",
+          "size": 8404
+        },
+        {
+          "path": "Logs/ah41-phase1-01/source-intake.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9880898d91c5940e6022f778f7e237e2e40d67ca",
+          "size": 3619
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "de546f758a4090ff9723bb0a35dbcb65314be967"
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/IMPLEMENTATION.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d7317f97b41c481a01fe829d96606fbfe9a6a116",
+          "size": 2975
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/MANIFEST.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3c4f70b60024a45d65f737d994370d82a417b08d",
+          "size": 24530
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "99dde4dce4c84f73be34c34db5c604d04a9fb986",
+          "size": 4988
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/ReferenceConsumer.lean.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "13369d1756cb87ecb47b072999d15916028fb7c3",
+          "size": 7452
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/active-recovery-runner.py.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1feeeed02fd30baa44f3e1bd5b8b2aa9676fd94f",
+          "size": 34326
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05-archive-independent-review.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3120b1ec81d1ccbe65615c177c728c12d6d39d54",
+          "size": 6857
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05-independent-audit.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c0b13e10d48232cbbffdd13784928f6467bc6d5",
+          "size": 5326
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c1ad68168690b83e1a6d6c2e87d4058a69f780ac"
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2256d2afca1a4611898184963157331fdbfc8aeb",
+          "size": 2351
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/archive-index.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "638a222254ce7b8e7c56d704c3ff76ee6047ce4f",
+          "size": 14476
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/archive-members.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c31668d9dbc403581c78b194621977648b28825f",
+          "size": 2904
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part001.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7fd8702f7b0b3b5c678917a522ba0a8488229d20",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part002.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7d7ee40a8d7c71641c1f3608fe6f73274b9bb53e",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part003.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "35aab642dfa2d87bee658bf348a5154e6fa83823",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part004.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1404aafcaf84c8e0e799abe5e338ddcf3dbb2268",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part005.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b656a4db784909c84651792484c0b7c728b27a98",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part006.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9a9db93a3a8815535f81385a7840d7d0a35b10ac",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part007.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f1d4875c26ce514dd1f7b65b7a5add6d16c48945",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part008.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "035d988b382a6d9d780e669247bc39164a7ec2b1",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part009.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a4e412478cf83d70b56d8cace9db8fa62cd1c26e",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part010.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d2db1c231cffc057e162ca1dd5bef247e832ace7",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part011.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6bfcdd3d43387e1ccd7c51ba6a3a9678f971a638",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part012.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "416a85f71b616b87d6aa26feac77f7151b5dc40c",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part013.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "90f0e90780036ffc3c82a379a238a669c31f58bd",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part014.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d56935e975305d0af5a2c579224e1c8cc0dc0f67",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part015.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de4211b0ea8563ec482d564508c4becc9c066556",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part016.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b37acf0faa3c40eb32b46363f18339385a466036",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part017.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b9067b2f572b2cab2aba7e175555840e7ea5da95",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part018.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "afc0516cc5ac5c03594ada74df73247e779260a6",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part019.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dda225911d143768106ab330a02bb3dd152e6cca",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part020.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c9934f8b8046b85c68e523d906b171df31fd5513",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part021.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "604903a94c7470ca0cef2ec1b4de7bd9fed6d493",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part022.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "411831a3146fc4c43a2519e6a3ac353ed0c3e434",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part023.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "aabdb0ea693908ffd67d0ff46dcba2ac0481c09d",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part024.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a92e9ed4ee1446a02eb0b8e7885a5ec957571edb",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part025.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e2cbe3ab04bbbe57ace7f4e2d1b6ccb881a49859",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part026.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7e69220155478c9dfae06152fb2c0119911baf3f",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part027.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "59b187cd9dbfeb97b8f2f5f194e29e65117dd076",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part028.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "749b4df537b61582efacfbf42db1f5c4ff3b0391",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part029.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c4ee32a887d8135b2535d0a6ca09d697ec30a309",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part030.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "45a11bfb55990913744ef1ebccf8c20a2cc2d5b7",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part031.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "441944cc746453415c346d0c4932e0cbc5ac98c2",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part032.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "98a66b47aaad793659568cb7f38678bbd9385429",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part033.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "55fb7d267f8f8e404941368182a393e297781b92",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part034.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1ab1397d517bbdf680bcf0a32098fbf3db11c4d6",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part035.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9a2d6fccb4f7a2f5897995a52e18c6296d6de042",
+          "size": 65533
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/attempt05/evidence.tar.xz.b64.part036.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f5113d99af179dc2226d944a9e407ca6e8815ded",
+          "size": 32573
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/latest-published-input-review.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ced41d95f295d187281ed99fa59cb5f23e3e3000",
+          "size": 36957
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/lease-renewal.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b3562432a5b06d4180c9c93f5dd22ea8385ecd2d",
+          "size": 2191
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/material-quantifier-independent-review.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0032d9822fe4b171476389a12fd4385659777a11",
+          "size": 7354
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/native-family-handoff-notice.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2cbf27c19d0dffe160c4d6776c87f1132618051d",
+          "size": 2920
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/previous-phase1-independent-actual-post.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0d1864e0c4f580b5369c32a2f5482421dcc3d15f",
+          "size": 8011
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/previous-phase1-publication-notice.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bffe1da93c9b1ed5854961cc2d4de87d1d865e12",
+          "size": 2202
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/previous-phase1-root-actual-post.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f510b3387b76359fd7450267b85f21a8e2931ba2",
+          "size": 8467
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/reference-native-inputs.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8151690da38f9d3dbdca3eafde96cb8c9f8eddbb",
+          "size": 28977
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/reference-native-plan-review.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c1c6276b676f097e8f2a8239b451a0af9d17d06a",
+          "size": 2776
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/reference-static-audit.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "31055feba6a2c90486555d7e1ea46210015b4eb5",
+          "size": 4774
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-candidate-01/root-review.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "96423f13ebbab4e7438fde64225bc666b24b1f7d",
+          "size": 852
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d7f6407669d472a7f704a724c644ff1875a0c5f3"
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/MANIFEST.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "189b4dc2185bff5d5b76f9a28e4287b15cad48d0",
+          "size": 5860
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/PROPOSAL.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3a3ffcfcf610aa804344b295f9ef96dbf048149d",
+          "size": 5801
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/ReferenceConsumer.lean.header.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7d5be49c9d39933809400f9c24bcc8c5f9823b94",
+          "size": 4994
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/claim.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0174e1d6de97ec9e25ad1090cb8b1111bd7e8ae1",
+          "size": 8860
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/previous-progress-independent-actual-post.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0c1a94a8974708aa73e2e76a92948ed165602e5c",
+          "size": 21419
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/previous-progress-publication-notice.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f6435dd5c6fcd39fbda7f433933fffcee95f1595",
+          "size": 2668
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/previous-progress-root-actual-post.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "567ef683b1f7096ded576a233c2f0aa7a5b590f6",
+          "size": 28113
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/registration.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dc730d4e7d75b9a0e4c4e02702a5cfe1996ed90f",
+          "size": 728
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/review-audit.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "80ba9c0e90929f58e30aeb57b5a3c822d4549c6f",
+          "size": 2958
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/review-proof.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "86bd8eaa551b9c96deb22dd25da6a0ec92a78626",
+          "size": 3446
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/review-reuse.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6adaf31602d5ddf04d78b3f5f4255429cbf248d2",
+          "size": 2904
+        },
+        {
+          "path": "Logs/ah41-reference-consumer-phase1-01/root-review.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bae9bc717876685e5ccee372d3a4257c1922be6c",
+          "size": 1357
+        },
+        {
+          "path": "MaterialQuantifierAudit.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ac1f344451360f37f798546f0cbb253c338baf76",
+          "size": 11275
+        },
+        {
+          "path": "NativeFamilyReuse.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d3d87944d8b12cb3c72e59ba93f6c33fa4b10d9",
+          "size": 6563
+        },
+        {
+          "path": "REUSE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8dde3e3b53209a83c41d3e6b04d0f122f6e7c026",
+          "size": 6730
+        },
+        {
+          "path": "ReferenceConsumerPlan.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2c3cf237094c560941968f51d90bca910ef04f7b",
+          "size": 9587
+        },
+        {
+          "path": "dag.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "42512f13a7bd60343c07ab1a8d6e4f22f2a572b3",
+          "size": 15233
+        },
+        {
+          "path": "declarations.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d90499b9895994b82b78629ca8e815547485273",
+          "size": 2172
+        }
+      ]
+    }
+  },
+  "controls": "All 12 root control/pin blobs unchanged from prior read; applicable root/CE/B01/scope AGENTS/claims absent.",
+  "ledger": {
+    "unique_count": 824,
+    "last_id": 7464241355,
+    "empty_page": 10,
+    "per_page": 100,
+    "ordered_id_body_sha256": "609c2dc6eb23606bc5a41c540274829603f20c7f902062f0e1fba418b7361a16",
+    "prior_count": 821,
+    "all_prior_bodies_unchanged": true,
+    "full_delta": [
+      {
+        "id": 7464113766,
+        "created_at": "2026-12-06T20:14:18Z",
+        "updated_at": "2026-12-06T20:14:18Z",
+        "body": "【第三批 #9｜17份冻结候选与原始部分验证证据已主线归档并双全文核验；继续原队列】\n\n实际 main 提交 1fa89f9435aa79a0248ed6c41c71debd0d42faff，sole parent/expected_sha=2a79cf326d94da1899429c601d95594a5548657d，force=false success:true，立即GET main同提交。仅本scope6件811410 UTF-8B，3原文档状态更新、3数据JSON新增；root与原audit各完整读取固定commit原文，逐字/Git/SHA一致，各独立重算8棵父子树。12根/29 CE旁支完整；原BLUEPRINT/INTERFACES/REUSE全文原样。root树e980311eb7001c3632091116421f9cbb2572c907，own434379db9a42726aba364b5ee9f193322f96989c。根POST SHA b0f5e97bf9d3556d39887c3d3bbd30bd2f31fd6968380c637b332e14c21f6aef；独审POST 49266f3786b397838d268ccb903183bc6134af766e107ac1601a947200603cd9。\n\n两次旧父更新返回UNKNOWN，根均立即重读真实main/sole parent，确认分别为同父不同子d8eda4fe、2a79cf32；未声称失败候选88d5c307/5ebf8a45发布成功。完整错误响应及实际父子记录保留，后基于新父重建成功；无强推/分支/覆盖他窗。\n\nverification/candidate-snapshot-01/sources.json完整保存17份候选原文（132627B/SHA456325d6…）；records.json保存112份原证据全文和两个精确运行前缀（554724B/420195fe…）；manifest.json逐件索引字节/Git/SHA（47301B/92ed270d…）。源文件包含V1/V2及真实endpoint消费者、SC1/LG1/SF1/C2/WPR1/WSR1/HG1/AC1全部已登记实现。这里新增canonical Lean=0、公开名=0、新native验收=0；候选可逐字恢复，不以JSON归档冒充已接受Lean模块。\n\nAC1只在c172f36a双全文读回后才实现；原4446B无体头保持，唯一匿名body16083B/SHA195429a6…已经root/author/audit源码审查，仍IMPLEMENTED_UNCOMPILED。同一pair/Fbar/fbar/u、新normal columns/row、α/2与实际系数保持；真Hu、两份df/du高表、Qi/Ri由已有生产者导出。旧实际Hf/V/Rold、forcing正则与数值价格仍显式，forcing在像内、精确strain/Q04没有被自动推出。\n\n原始证据包括全部69历史模块日志（失败和未终态保留）、原两行政executor退出130但目标exit=null、9份先图发布票和7份独审票、真实V1 strict/type/标准三公理结果。20:01:52历史快照的canonical完整行前缀102332B/804行与worker前缀123601B/249行都明确target_exit=null。17源/8公定理/9消费者模块/10匿名body/9型查询/52命名公理查询只是静态覆盖数，不是通过数。\n\n独立小包已准备对两个原匿名体机械仅替换private名字、原字保持全部头和证明，再实际fresh compile及打印其完整类型/公理；逆替换恰恢复原5439B Checks。AC1同样准备唯一同体审计。准备状态和上游#print不计成这些消费者的实际结果。\n\n原唯一canonical02/session47895仍实际运行。2026-12-06T20:13:45Z实读Checks最终receipt尚不存在，最新原依赖ChartBudgetClass实际Built257s；已知完成的本窗门仍只有V1 strict+独立完整type/标准三公理、V1/V2 canonical模块事件。整个Checks/独立小包、后续各候选及default Lake都须等真实退出；先独立小包再按原队列推进，真实诊断优先。\n\n本窗原V1/V2/SC1/LG1/SF1/C2/WPR1/WSR1/HG1/AC1全部续租；原三直属，无孙代理/新团队/并行native队列/定时或自动唤醒，不停止他窗。Theorem1及全依赖端到端仍OPEN，持续形式化。\n\nhttps://github.com/yang-wc25/global-isometric-embedding-lean/tree/1fa89f9435aa79a0248ed6c41c71debd0d42faff/CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01"
+      },
+      {
+        "id": 7464235129,
+        "created_at": "2026-12-06T20:20:56Z",
+        "updated_at": "2026-12-06T20:20:56Z",
+        "body": "【第三批 #10｜N02.J6e 实际二次载频先图已发布并16/16双全文读回；原角色进入证明】\n\n认领7464028117实际 main 提交06f0899858c6ca963db590e536507b299bcbda48，sole parent/expected_sha=1fa89f9435aa79a0248ed6c41c71debd0d42faff，treeb219d0d6fd8780e00e451e5d60d47589e0ce54d7，force=false success:true。首次CAS成功，立即GET main为同提交；之后的tip推进另按实读记录。\n\n根与原独审各固定commit完整16/16 GET，UTF-8/全文/bytes/Git/SHA一致，共96196B；各重算父子14个Git树。12根和29CE旁支全保，own112→125，13新增3修改，109旧叶原样。README/BLUEPRINT保留旧15882/9692B完整前缀，subgraph删除唯一J6e追加对象即原10638B。原7历史manifest字节不动。独审另完整取父三文、查^1/^2与compare，并独立确认新规范路径在发布提交404。零canonical Lean/新公名/新native验收。独立POST5118B/SHA c650a987ffc485c72246ed293862f3343a0e3b4f0efd73f72a8a850e8bd1380a，根POST及实际父子树原记录已保存。\n\n869B无体头0cdce93a…原样；Q1–Q4是原N02消费增量。实际P04给φ=Re q(·−p)的真导数，N02取Unit单标签1、w=wavelength=d²、k=0，必须真实调用公头取得同一个a的κ=ofReal∘(ξ+Re∘H(x−p))；相减后只余H(x−y)，现有算子范数给常数1。允许任意实赋范E、零空间、任意对称H虚部，无σ/正性/完备/有限维假设。实际材料/采样/变图仍原#8，不能把含衰减的整个复指数当N02的单位载频。\n\n原生门兼容性已三方核固定源码：ordinary头合法同时导入modern N02和legacy P04；直接Mathlib import可能触发Lake配置warning。保留正常lake build全日志，再对完全同一原文件运行lake env lean -j 1 -DwarningAsError=true；它查Lean自身warning，不要求Lake全构建零warning。无需改869B头、P04或配置。八份源码hash/准确两命令已入阶段包，这些门尚未运行。\n\n原生归档器的超时判别亦随包保留：完整日志任何位置有marker或exit124均不伪记为确认的Lean退出，实际超时/未定原因另行归档。它从未执行；现有冻结runner不动。另随包原字归档d01c3f7a根与独审POST，以及同波长的包络/完整载频核算。\n\n根20:18:41 UTC完成自身全读/树核，并全文读完独审票后，才明确授权原proof写J6e唯一匿名体、原audit准备可逆逐字private同体查询。该文件不加入当前26输入，后继实际门才接入。原#8的通用Schwartz估计释放请求7463918262仍未收到明确交接，不认领、不写正文。\n\n20:18:41 UTC实际receipt仍WAITING_FOR_EXISTING_LOCKS/native_started=false/commands=[]，唯一63362原队列保留；首次真实exit1已在e6d37a1c完整归档，5752B最小修补尚无新验收。本窗已接受公名仍仅N01，N02/J6c/J6d/J6e继续原次序。仅原三直属，无孙代理/新团队/分支/强推/定时/自动唤醒，不停止他窗。Theorem1及完整端到端合龙OPEN，继续证明与真实验证。\n\nhttps://github.com/yang-wc25/global-isometric-embedding-lean/tree/06f0899858c6ca963db590e536507b299bcbda48/CriticalEmbedding/ThirdBatch10"
+      },
+      {
+        "id": 7464241355,
+        "created_at": "2026-12-06T20:21:15Z",
+        "updated_at": "2026-12-06T20:21:15Z",
+        "body": "【第三批 #6｜T306.SM1 固定数据三次见证的联合复光滑性：互补先图登记】\n\n沿原ThirdBatch06/dag.json，仅新增CubicJointSmoothnessChecks.lean的一项匿名消费者，零新公共名称。根最新GET main=f94a0b7fac2e28073ac20278dc3d5cd48573eb3a；此前完整核5e1f6a的root13/CE30，原controls/pins、实际数学依赖和own5109256c保持，最新f94为其直接子且仅TB08交接。已全文读822条Issue至7464113766，无相同CP实际函数的先行认领。另原reuse连续两轮全9页重核819唯一记录：初始601和本地775前缀完整，7462565339/7462578794本窗早已保存，无较小ID回填遗漏。\n\nroot、原proof/reuse/audit均读完整无体头762 UTF-8B/SHA25642a7048473ba4f65f78e1087f6e87cf38a5531de2424d1db45a18d825d1b4616。计划6786B/2afaa311，独审3177B/651e8d20。当前规范文件与证明体均不存在；完整阶段一Plan/Review和原DAG单节点增量固定发表并双全文读回后才写body。\n\n```lean\nimport CriticalEmbedding.ThirdBatch06.CubicPolynomial\nimport Mathlib.Analysis.Analytic.Polynomial\nimport Mathlib.Analysis.Calculus.ContDiff.Operations\nimport Mathlib.Analysis.Matrix.Normed\nimport Mathlib.LinearAlgebra.Matrix.FiniteDimensional\n\nopen CriticalEmbedding.ThirdBatch06\nopen scoped ContDiff Matrix.Norms.Elementwise\n\nexample {S Y ρ ν J : Type*}\n    [NormedAddCommGroup S] [NormedSpace ℂ S] [FiniteDimensional ℂ S]\n    [AddCommGroup Y] [Module ℂ Y]\n    [Fintype ρ] [Fintype ν] [Fintype J]\n    (F : S →ₗ[ℂ] Y) (q : J → Module.Dual ℂ S)\n    (e : J → ν → Module.Dual ℂ Y) (m : J → ℂ) :\n    ContDiff ℂ ∞ (fun z : (ρ → S) × Matrix ρ (ρ × ν) ℂ =>\n      frozenWeightedWitness F q (cubicWitnessWeights e m z.2) z.1)\n```\n\n四步小图：① literal Matrix使用已给elementwise sup范数，有限ρ/ν与有限维S给实际D=(ρ→S)×Matrixρ(ρ×ν)ℂ有限维；②在proof内部取Module.finBasis，左坐标用basis.coord和fst/row投影，右坐标用原Matrix.entryLinearMap与snd，精确保留Sum.inr(a,(c,t))行次序；③现成AnalyticOnNhd.eval_linearMap'直接给每个实际cubicWitnessPolynomial沿这些线性坐标的MvPolynomial.eval在univ解析，再.contDiff；④逐点原样调用eval_cubicWitnessPolynomial于同一A/Λ，contDiff_pi.mpr组装全J向量。不重写多项式归纳、aeval转换、展开三重和或另造公共smooth wrapper。\n\n这里F/q/e/m固定，A与Λ在全部product中同时变化并重算cubicWitnessWeights。Y只有AddCommGroup/Module、没有拓扑或维数假设；J有限用于normed Pi输出，空索引/零维S/零mask/零witness全保留。普通复双线性，不混入Hermitian共轭。既有FW2说明的是固定表ker F切片；本叶补实际固定系数的ambient联合函数，仍不提供随mark/方向变化的几何系数正则、submersion、incidence投影/Sard费用或election，原P01所有几何owner保持。\n\n当前唯一21021仍waiting-for-existing-lock、records=[]，十源hash全同；本窗验收仍11公名/6匿名。PJ/WP/SQ三候选及最终16输入/8门后继适配器已静审冻结，均尚无native。当前运行器与该后继计划不改，SM1另排其后。为防恢复丢失，拟随先图包把此前已先图的候选原文与真实待运行状态按data归档，明确不增加canonical Lean或验收数。原三直属继续，无孙代理/新团队/并发native队列/分支/强推/定时/自动唤醒；Theorem1 OPEN。"
+      }
+    ]
+  },
+  "original_queue": "Only session91843 remains active; poll at20:21 UTC returned no output, no completion; no new target run inferred.",
+  "Theorem1": "OPEN"
+}
