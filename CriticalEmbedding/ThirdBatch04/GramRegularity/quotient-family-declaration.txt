@@ -1,0 +1,27 @@
+import CriticalEmbedding.ThirdBatch01.MovingRegisterRestriction
+import CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal
+
+namespace CriticalEmbedding.ThirdBatch04.GramRegularity
+
+open scoped ContDiff Matrix.Norms.Elementwise
+
+theorem symmetricGramQuotientFamilyAtPivot {a v r : ℕ}
+    (i : Fin r ↪ Fin v) :
+    let window : Set (Matrix (Fin v) (Fin v) ℝ) :=
+      {D | (D.submatrix i i).det ≠ 0}
+    let family :
+        (Matrix (Fin v) (Fin v) ℝ × Matrix (Fin a) (Fin v) ℝ) →
+        (Matrix (Fin r) (Fin r) ℝ × Matrix (Fin a) (Fin r) ℝ) := fun w =>
+      ((w.1.submatrix i i)⁻¹, w.2 * w.1.submatrix id i)
+    ContDiffOn ℝ ∞ family (window ×ˢ Set.univ) ∧
+      ∀ D ∈ window, D.IsSymm → D.rank ≤ r →
+        ((D.submatrix i i)⁻¹).IsSymm ∧ ((D.submatrix i i)⁻¹).det ≠ 0 ∧
+        ∃ L : Matrix (Fin r) (Fin v) ℝ,
+          L * D.submatrix id i = 1 ∧
+          ∀ P : Matrix (Fin a) (Fin v) ℝ,
+            P * D * P.transpose =
+              (family (D, P)).2 * (family (D, P)).1 * (family (D, P)).2.transpose ∧
+            ∀ Z : Matrix (Fin a) (Fin r) ℝ,
+              fderiv ℝ family (D, P) (0, Z * L) = (0, Z)
+
+end CriticalEmbedding.ThirdBatch04.GramRegularity
