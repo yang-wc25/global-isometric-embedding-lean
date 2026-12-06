@@ -1,0 +1,67 @@
+{
+  "kind": "offline-recovery-only-no-new-native-result",
+  "captured_utc": "2026-12-06 22:29:09 UTC",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/OfflineRecovery01/README.md",
+      "bytes": 3701,
+      "git_blob": "30ec3da4938ed78b19eb07da1972ca5bb8000aca",
+      "sha256": "cb87fbb5eb4ff2f2a4f142b0e1906df60521106c227113c1dec375b4130f2e06"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/OfflineRecovery01/records.json",
+      "bytes": 179496,
+      "git_blob": "08f9cdda11491c04abb90a9611e0e01f5ae3a36d",
+      "sha256": "026baaecf89fcb32986c5ede25b1f96dae88015e508ef5915729e8cd2ec6a49a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/OfflineRecovery01/RECOVERY_REVIEW.json",
+      "bytes": 5531,
+      "git_blob": "9948d0cc06d4ea441b7165469dfdcc221bd5424c",
+      "sha256": "f51234f2afa8f96a67d4c6c2e713f6d3a86995f87e91f9f9c2216974cc51c092"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/MOVING_FRAME_COLUMN_JET_REUSE.md",
+      "bytes": 5750,
+      "git_blob": "0cffb8164754fdd029fba0aa58c5e07d0346ad44",
+      "sha256": "f328e8f25a3e188677178e34dfc1082e21c0757cdd139cd3f907e0f2acd250a9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/PROGRESS.md",
+      "bytes": 33232,
+      "git_blob": "f8991b0e3dbf4dbcc62c8f8014a6a9c604bbf5d6",
+      "sha256": "fc51630b952c12a97e77ab95b3f0ce8a72846d9502bb83bce9113fb613acb782"
+    }
+  ],
+  "original_raw_file_count": 8,
+  "original_raw_bytes": 166421,
+  "original_texts_not_recovered": [
+    {
+      "original_path": "meta/root-bcd-collector-v2-static.json",
+      "bytes": 807,
+      "git_blob": "cdc822d7e283da13d4c781c6fa6683216410c631",
+      "sha256": "05a81ec780197ac22bddd2c4f7dfcab4a755c65333e75185aa33408d401386ad",
+      "verbatim_status": "Not recovered in this packet; original metadata only. Retrieve from the original workspace after reconnecting."
+    },
+    {
+      "original_path": "meta/root-j1-e-collector-static.json",
+      "bytes": 1969,
+      "git_blob": "c86e4c9ae6f962808fcd45c94444a85e46e29086",
+      "sha256": "c5b783c98159f00d40421516dd8bdf4fb1a089c250d9192e29cf9726da260419",
+      "verbatim_status": "Not recovered in this packet; original metadata only. Retrieve from the original workspace after reconnecting."
+    },
+    {
+      "original_path": "meta/root-d02-queue-light-02.json",
+      "bytes": 7972,
+      "git_blob": "635665a648265b1c6f75f067ae2d472627452e6c",
+      "sha256": "14f35a6e94a7b144ed7f85f49905ed6d9dcc816f82f9f7a4e05c2d2a1b3dd010",
+      "verbatim_status": "Not recovered in this packet; original metadata only. Retrieve from the original workspace after reconnecting."
+    }
+  ],
+  "progress_original_prefix": {
+    "bytes": 31267,
+    "git_blob": "4b4df13421328d058bd258aa64f3d5848c5b0952",
+    "sha256": "4836d2e48d2e23510c7a701a594d0ba8e51ba6ea12aadc718de31673798d0a6a"
+  },
+  "scope": "Only ThirdBatch08 data/document paths. No canonical Lean, DAG, runner, root config or package-pin modification."
+}

@@ -409,3 +409,35 @@ D `d-native-01` actually returned 1 at 20:39:57.597447 UTC. Hermite.Basic and He
 `Validation/ActualBD01/` retains the complete actual receipts/logs/frozen inputs and the independent actual-event audit, plus the distinct repair and historical waiting records as UTF-8 data. There is no new canonical Lean publication or accepted theorem in this evidence entry. BCD's real six-target/default gate, J1 and E still follow actual D success. Source review confirms zero downstream configuration edits are required by the four-byte repair; the actual BCD snapshots must record the new source hash.
 
 The already posted N01.C2 handoff is now recorded in `N01_C2_QUANTITATIVE_REUSE.md` and `INDEPENDENT_N01_C2_ORIENTATION.md`: with `L=1+U`, `L⁻²≤spectralRatio(u,4)≤L²`, derivative floor `α/L³`, and the sufficient J1 cutoff `0≤ε≤L⁻²`. A real moving-frame change needs an actual ambient-germ identity and continuous nonzero determinant to preserve the absolute normalized variable and derivative. Pointwise/within/ae identities alone do not supply this derivative assertion; the physical source law and joint measurability are still required. These are mathematical/source reviews of existing claims, not new implementations. All other owners and original three-agent roles are preserved. Exact Theorem1 and the full chain remain OPEN; work continues.
+
+## Manual collector recovery and unavailable native session
+
+The execution environment was reported reconnecting and then offline after the
+last successful D02 read at 2026-12-06 22:09:54.594900 UTC. That read still had
+waiting-for-existing-lock, no steps and null native/wrapper exit codes.
+Subsequent execution and resume calls failed at the transport layer. D02's
+later native outcome remains UNKNOWN_AFTER_TRANSPORT_LOSS; no replacement
+request, lock or downstream gate was started.
+
+Validation/OfflineRecovery01 preserves eight exact original texts (166,421
+bytes): both BCD manual collectors, both J1/E manual collectors and four
+independent static review tickets. The coordinator and original authors
+recovered them from retained full tool output and original patch text, then
+matched the previously recorded full UTF-8 size, Git blob and SHA-256.
+Neither collector was run. Three additional root observation/review records
+are listed as metadata-only because their full original bytes are not yet
+recovered; this entry does not reconstruct their timestamps or contents.
+The previous PendingSnapshot01 and ActualBD01 bytes remain unchanged.
+
+MOVING_FRAME_COLUMN_JET_REUSE.md records a source-level handoff to the existing
+TB10.N01.C3 owner. For the same actual ambient parameter, J=2*d*b'-b*d'
+transforms by det(A)^3, while |J|/(d*sqrt(d)) is unchanged. Both frames must
+supply their genuine derivatives and a neighborhood comparison; joint
+measurability, same-law identification and uniform whole-box bounds remain
+physical inputs. The fixed C3 and E heads were read in full at 85ba5255.
+The original independent reviewer checked the algebra and its weaker
+continuous-determinant route. This adds no Lean declaration or acceptance.
+
+On recovery, inspect the original D02 attempt and process/lock state before
+any next native request. The existing D -> BCD -> J1 -> E sequence and all
+frozen public statements remain in force. Exact Theorem 1 remains open.

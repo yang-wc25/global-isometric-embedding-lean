@@ -1,0 +1,82 @@
+{
+  "kind": "new-coordinator-recovery-observation-not-a-native-receipt",
+  "captured_utc": "2026-12-06 22:29:09 UTC",
+  "execution_environment": "The original environment was explicitly reported reconnecting, then offline.",
+  "transport_observations": {
+    "exec_creation": "exec-server WebSocket connection failed with HTTP 502 Bad Gateway; the internal endpoint address is omitted.",
+    "original_session_resume": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "subsequent_session_inventory": "None; this does not establish a Lean exit or the state of the old process/lock."
+  },
+  "last_successful_local_observation": {
+    "attempt": "d-native-02",
+    "session_id": 28257,
+    "observed_utc": "2026-12-06T22:09:54.594900+00:00",
+    "status": "waiting-for-existing-lock",
+    "steps": [],
+    "exit_code": null,
+    "wrapper_exit_code": null,
+    "provenance": "Transcribed from the actual successful read in the turn, not a reconstructed native receipt.",
+    "later_native_outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS"
+  },
+  "last_full_receipt_digest_observation": {
+    "observed_utc": "2026-12-06T22:05:14.619133+00:00",
+    "bytes": 7194,
+    "sha256": "406f91e4d2cb72287372e17dad85ba99c1bbed05122dd68426baff010167c298"
+  },
+  "recovery_methods": {
+    "BCD_v1": "Author reconstructed three retained original tool-output sections; coordinator rehashed all sections and complete text.",
+    "BCD_v2": "Author supplied original patch reconstruction; coordinator combined its retained original first 240 lines with exact old sections and the original inserted block, then matched the complete original digest.",
+    "J1_E_v1": "Coordinator concatenated three complete original source-read outputs.",
+    "J1_E_v2": "Coordinator applied every preserved original unified-diff hunk to the verified v1 and matched the complete original digest.",
+    "reviews": "All four original tickets recovered from their real earlier contents and timestamps; exact bytes, Git blob and SHA-256 match the recorded values."
+  },
+  "recovered_count": 8,
+  "recovered_raw_bytes": 166421,
+  "unrecovered_metadata_count": 3,
+  "all_recovered_original_digests_match": true,
+  "hash_verification_only": true,
+  "collector_imported_or_executed": false,
+  "lean_or_lake_invoked": false,
+  "new_native_request": false,
+  "new_lock_requested": false,
+  "remote_baseline": {
+    "commit": "1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+    "root_tree": "e305b6b0ec65a4097afd5c591ac8a13ee29d29af",
+    "critical_embedding_tree": "25bdedc2ab913af792581732091e6f198041439a",
+    "owned_tree": "406dde30deb4a412aaefa1b0ab94b8f36799ea4f",
+    "validation_tree": "3df991ad8949c846d67579b0b8f193ccca6ee8ba",
+    "progress_bytes": 31267,
+    "progress_git_blob": "4b4df13421328d058bd258aa64f3d5848c5b0952",
+    "progress_sha256": "4836d2e48d2e23510c7a701a594d0ba8e51ba6ea12aadc718de31673798d0a6a",
+    "coordinator_and_original_reuse_role": "Both obtained the complete immutable tree and progress payloads independently; both recomputed their object identities."
+  },
+  "mathematical_handoff": {
+    "status": "Algebraic/source review only; no new public Lean name, proof acceptance or scope claim.",
+    "source_commit": "85ba525578e17e87303da246165ca0b163053815",
+    "sources": [
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/85ba525578e17e87303da246165ca0b163053815/CriticalEmbedding/ThirdBatch10/interfaces/N01ColumnJet.lean.txt",
+        "bytes": 1171,
+        "git_blob": "baef2f72ed9e0bf61c02b2f45846cf02fe38ccab",
+        "sha256": "2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/85ba525578e17e87303da246165ca0b163053815/CriticalEmbedding/ThirdBatch08/Specifications/OrientedPhysicalGram.lean.txt",
+        "bytes": 728,
+        "git_blob": "388dce8f6364c4873dbf15b9006107ccc42ccac0",
+        "sha256": "00125684e9d8a5eb23551f5070bfff047ffab2d73719c9a2ccb184d6b265ee45"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/85ba525578e17e87303da246165ca0b163053815/CriticalEmbedding/ThirdBatch08/N01_C2_QUANTITATIVE_REUSE.md",
+        "bytes": 4207,
+        "git_blob": "f7d5358c3c2250d93c1676fe719b17dd62be72af",
+        "sha256": "82d1616c4d9ad337edbc9e23d4ca514e4e4a7f016fdebf3bc077e27083a66c0e"
+      }
+    ],
+    "independent_reviewer": "Existing /root/audit",
+    "independent_conclusion": "With u=2b/sqrt(d), its ambient derivative is J/(d*sqrt(d)). A continuous nonzero determinant has fixed local sign. If both frames already have their actual scalar derivatives and the change holds as an ambient germ, J_tilde=delta^3*J follows without delta'. Uniform whole-box normalized bounds, actual phase matching, measurability, source law and branch identity remain necessary. The two final ratio slopes and bad events are not generally identical.",
+    "coordinator_clarification": "The displayed sufficient constants are chosen with 0<d0<=D, B0>=0 and gamma>0 independently of box nonemptiness."
+  },
+  "continuation": "Recover the original attempt and actual process/lock state first. Do not duplicate the unknown original request. Preserve any genuine terminal receipt/logs and then continue the existing D -> BCD -> J1 -> E gate sequence.",
+  "theorem_1": "OPEN; the unchanged default entry defines the target proposition only."
+}
