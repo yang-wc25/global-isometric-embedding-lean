@@ -1,0 +1,72 @@
+{
+  "scope": "T25 phase one: root actual postpublication readback",
+  "at_utc": "2026-12-06 07:43:13 UTC",
+  "method": "fresh main ref, both Git commits, both complete recursive trees and all five immutable full files after CAS",
+  "main": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+  "commit": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+  "sole_parent": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+  "tree": "4bb81d0f29575b2cec5d228b23d991d38f1f6756",
+  "parent_tree": "94f5d2ecb64974ceb377d941cdd9e56a8f201040",
+  "complete_tree_blobs": [
+    10958,
+    10963
+  ],
+  "delta": {
+    "added": 5,
+    "modified": 0,
+    "deleted": 0,
+    "all_old_path_type_mode_blob_size_equal": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/first-jet-regular-zeros-plan.md",
+      "bytes": 14237,
+      "git_blob_sha1": "4cf4b66d05a137e701c4cf83bab165f2b85036b9",
+      "sha256": "0da7360abdf3aa2e56cd9ed9f2a5366ac9f48036b1868ed60886167dbaedb343"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/first-jet-regular-zeros-reuse.json",
+      "bytes": 44711,
+      "git_blob_sha1": "131926bb1f39479bbe243e81dd8242362e9ac22b",
+      "sha256": "ca4a2a1f97fd791a7728efb4bb1720c3c5aa57b55cfc0c95752da30b8b954257"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-registration.json",
+      "bytes": 47130,
+      "git_blob_sha1": "f28b281ed0c984b5df89027c8bd3df01fe5a9ddf",
+      "sha256": "46dc6b6a98bf3c213113ff66b32e81d24933bd8e615dea6426cdc4e0077c0576"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/projected-normal-jet-reuse-handoff-publication-root.json",
+      "bytes": 2834,
+      "git_blob_sha1": "2da2d9b843b4b8636e8995394096cb252598ac07",
+      "sha256": "93b0ea1ed224fa28434182eff4caa330ac6f6c10dbc374d3e57a13c124fd1724"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/projected-normal-jet-reuse-handoff-publication-independent.json",
+      "bytes": 1022,
+      "git_blob_sha1": "3d27fd1b24199e8eb424aa90b85a524de254cfea",
+      "sha256": "ecd281cbd03711e37533f7c2cf448d1bd72998146a934fcfab8133075ccc76e2"
+    }
+  ],
+  "full_file_reads": 5,
+  "utf8_bytes": 109934,
+  "all_five_exact_frozen_bytes": true,
+  "git_blob_sha1_and_sha256_match": 5,
+  "exact_header": {
+    "bytes": 832,
+    "lines": 16,
+    "terminal_LF": 0,
+    "git_blob_sha1": "1a305e91f80d8d837f04f9147d2e1f0ddae7a0b6",
+    "sha256": "203cb2038af00b8f5b000f4b80efaef060292841be763512ad982cd090396040"
+  },
+  "canonical_T25_Lean_files": 0,
+  "proof_body_authorized_at_this_readback": false,
+  "proof_bodies": 0,
+  "new_Lean_commands": 0,
+  "T25_accepted": 0,
+  "B10_published": 98,
+  "last_joint": 96,
+  "T18_postpub_R3": "UNKNOWN",
+  "Theorem1": "OPEN"
+}
