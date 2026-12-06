@@ -1,0 +1,39 @@
+{
+  "schema": "B01.retained-runner-and-output.independent.v1",
+  "utc": "2026-12-06 10:54:17 UTC",
+  "verdict": "PASS_IMMUTABLE_BYTES_AND_QUALIFIED_PROVENANCE",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "runner_v3": {
+    "bytes": 8631,
+    "sha256": "1e3ff4fa52f85ebb6482a20f2abdf29213ddab33315b65786cd1bb9a3c87d265",
+    "git_blob": "359463c65e1c9d540716a658e0183278fa67bca4",
+    "LF": 164,
+    "final_LF": true
+  },
+  "runner_identity": "Matches my pre-disconnection full source review and independent SHA-256 of the actual local file. Line-number stripping reconstructs the same bytes; this record involved no new filesystem read.",
+  "native_author_02": {
+    "bytes": 342,
+    "sha256": "30d0e64bbe3784031a73d6db0dd2fae68c4b8ae00dcc5b106b84649e3c0a38ca",
+    "git_blob": "87ccd48b1e261faadd8780b2dc67ca8a29058550",
+    "LF": 5,
+    "final_LF": true
+  },
+  "native_stages_02": {
+    "bytes": 568,
+    "sha256": "ee6a5a71718dabe949cb1bd38902cf069726e415687ad3805d4b78d8b21cc8e4",
+    "git_blob": "d77899c05ce3f04c41346e9960c5e18df713b869",
+    "LF": 13,
+    "final_LF": true
+  },
+  "cat_provenance": "The log object hashes are newly computed from retained cat output, and agree with the stated historical file sizes. They are not pre-disconnection independently measured file hashes. For the stages log the proof agent reportedly retained 567 bytes, and the terminal LF is attributed to the reuse agent's retained JSON; independent GET confirms that LF in this 568-byte blob.",
+  "visible_log_evidence": {
+    "author": "NativeConsumer.lean:81:5: deterministic whnf timeout at 800000 heartbeats.",
+    "stages": "Eight markers; last is hfamily elaborated. NativeStages01.lean:81:5 also reports the 800000 whnf timeout.",
+    "exit_codes_or_runtime_in_log_bodies": false
+  },
+  "old_session_62332_Lean_result": "UNKNOWN",
+  "old_receipts_recovered_by_this_check": 0,
+  "new_native_runs": 0,
+  "reviewer_shell": 0,
+  "remote_writes": 0
+}

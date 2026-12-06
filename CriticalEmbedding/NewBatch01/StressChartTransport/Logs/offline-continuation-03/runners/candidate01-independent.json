@@ -1,0 +1,34 @@
+{
+  "schema": "B01.runner-v4.candidate01.static-independent.v1",
+  "utc": "2026-12-06 11:10:49 UTC",
+  "verdict": "REVISE_BEFORE_LIVE_USE",
+  "source": {
+    "git_blob": "0bdcdc34665c14f7b59ca1cea68ccd743aa3af9e",
+    "bytes": 11175,
+    "sha256": "4fb6c2e73af51bcf9ee96314a2094ed2cd48191a92b62094db67e1e5c80f5ea9"
+  },
+  "v3_baseline": "359463c65e1c9d540716a658e0183278fa67bca4",
+  "source_checks": [
+    "fp through output_state are byte-for-byte the v3 functions (2070 bytes). The guard/exit computation through missing-log creation matches v3 byte-for-byte (588 bytes). Four after-checks still have independent try blocks.",
+    "Native output remains redirected to the exclusive raw log. launch_requested is before subprocess.run; returned follows actual return. Absolute executable/prefix guards are explicit. seconds now starts after opening the log, unlike v3."
+  ],
+  "findings": [
+    {
+      "lines": "94-110, 143, 175, 212-218",
+      "issue": "A full blocking pipe with a still-open, non-draining reader can suspend os.write indefinitely without raising. Events inside the lock can stall native launch, receipt sealing and lock release. The post-lock tail can still prevent SystemExit."
+    },
+    {
+      "lines": "102-119, 143, 187-193",
+      "issue": "Event construction and some exception-to-string conversion sit outside the best-effort console handler. An ordinary observation error at entry/exit can prevent the original operation, replace an original exception, or discard an after-check result before assignment."
+    }
+  ],
+  "minimal_fix": [
+    "Always keep phase records in the bounded in-memory receipt. Keep live I/O optional. Use a private, verified nonblocking pipe with one compact write no larger than PIPE_BUF; drop/count unavailable, saturated, oversize or partial events. Otherwise skip console I/O, including the stderr fallback and unbounded-blocking tail. No poll, retries, lock changes, new workers or heartbeat.",
+    "A Linux-only optional way to preserve live output on ordinary inherited pipes is to reopen the same FIFO via /proc/self/fd/1 with O_WRONLY|O_NONBLOCK|O_CLOEXEC, verify FIFO/device/inode, and close this private descriptor. On failure use receipt-only mode. Never change status flags on fd1 or a dup of it; writable readiness alone cannot guarantee a later blocking write.",
+    "Enclose clock/record/render/output and failure bookkeeping in a no-raise hook for ordinary observer exceptions. Pass the original exception object into the hook instead of evaluating str(error) at the phase call site. Preserve bare raise, the four after-checks and all existing result formulas. Do not swallow KeyboardInterrupt/SystemExit or change control/raw receipt error semantics."
+  ],
+  "limits": "This addresses added observer backpressure; native/filesystem operations and existing Git diagnostics still have their original I/O behavior. Tail slicing limits displayed characters, not bytes read by read_text().",
+  "new_Python_parse_or_execution": 0,
+  "new_shell_Lean_or_remote_writes": 0,
+  "old_session_62332": "UNKNOWN"
+}

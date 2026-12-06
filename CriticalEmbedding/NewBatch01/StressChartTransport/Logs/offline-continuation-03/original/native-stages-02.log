@@ -1,0 +1,13 @@
+A2-stage: entered proof
+A2-stage: intro complete
+A2-stage: obtain complete
+A2-stage: central corank complete
+A2-stage: normal onto complete
+A2-stage: kernel equality complete
+A2-stage: NativeOut elaborated
+A2-stage: hfamily elaborated
+/workspace/scratch/bba1b095a077/recovery/NativeStages01.lean:81:5: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

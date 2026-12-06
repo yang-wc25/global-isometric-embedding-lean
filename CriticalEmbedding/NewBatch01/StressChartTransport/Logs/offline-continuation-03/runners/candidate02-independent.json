@@ -1,0 +1,39 @@
+{
+  "schema": "B01.runner-v4.candidate02.static-independent.v1",
+  "utc": "2026-12-06 11:25:12 UTC",
+  "verdict": "PASS_FOR_WRITABLE_FIFO_OUTPUTS; ORIGINAL_READ_ONLY_FIFO_EDGE_REQUIRES_GUARD_OR_EXPLICIT_LIMIT",
+  "source": {
+    "git_blob": "b56dbfa47b9dd8cb1070228167117b4b996e7f11",
+    "bytes": 13133,
+    "sha256": "b6b5977b3ac84302e7f5a91941d8f83c19d7ecfd3f6aa545823a79cadc99ed22",
+    "LF": 304
+  },
+  "v3_helpers": {
+    "bytes": 2070,
+    "sha256": "f1fc19c58e6bb222ac9a50bd5bd1a54f228476d1e4c436254a3ec4dcc6a7c52f"
+  },
+  "v3_result_formulas": {
+    "bytes": 588,
+    "sha256": "45392ccb6c511711b165e9d63ea74003bf402024ac69f25f3f99c4d282f696ed"
+  },
+  "observed_pin_equality": "pins_before == pins_after",
+  "candidate01_issues_closed": [
+    "Verified private FIFO is nonblocking, write-only and CLOEXEC. One write per event including LF fits positive PIPE_BUF. Saturation, short writes and oversize lines drop; fallback output never uses inherited blocking write.",
+    "Event construction, monotonic timestamp, sink setup, rendering, drop bookkeeping, exception-type lookup and private-close catch ordinary observer failures; four after-checks and bare re-raise remain intact. Observations do not enter guards_ok.",
+    "Absolute executable/prefix and the same native subprocess.run. The timer again surrounds exclusive raw-log open through close and includes one bounded launch event. launch_requested does not establish process creation; returned follows native return.",
+    "result_computed precedes the exclusive receipt write; optional log tail and closure follow unlock. Failure or tail-drop after seal is not a persisted pre-seal event."
+  ],
+  "one_edge": {
+    "lines": "117-126",
+    "case": "Inherited fd1 or fd2 is a read-only FIFO. Mode checks currently verify WRONLY on the reopened descriptor only. If Linux permissions permit the reopen, the observer may write on a channel that did not originally carry output, or keep a writer open.",
+    "minimal_change": "Check fcntl(original_fd,F_GETFL)&O_ACCMODE is O_WRONLY or O_RDWR before reopening; otherwise receipt-only. The normal writable-output assumption suffices if explicitly limited."
+  },
+  "scope": "Static candidate-source review only. Core receipt/log I/O, original Git diagnostics, native process duration and potentially whole-file tail read keep their existing behavior. Resource exhaustion, fatal signals, failed sealing and terminal loss are not eliminated.",
+  "python_parse_or_runtime": 0,
+  "shell_lean_remote_writes": [
+    0,
+    0,
+    0
+  ],
+  "old_62332": "UNKNOWN"
+}

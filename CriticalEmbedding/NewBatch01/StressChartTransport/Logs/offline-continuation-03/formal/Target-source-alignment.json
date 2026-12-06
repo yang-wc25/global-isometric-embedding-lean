@@ -1,0 +1,83 @@
+{
+  "schema": "B01.Theorem1.target-source-alignment.v1",
+  "role": "proof",
+  "verdict": "SIGNATURE_ALIGNED",
+  "theorem1_proof_status": "OPEN",
+  "target": {
+    "repo": "yang-wc25/global-isometric-embedding-lean",
+    "commit": "616456acacd102ee205804654a7b143b06b92285",
+    "path": "CriticalEmbedding/Foundations/Target.lean",
+    "blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+    "bytes": 1675,
+    "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "lines": [
+      19,
+      21,
+      24,
+      40
+    ]
+  },
+  "paper": {
+    "repo": "yang-wc25/global-isometric-embedding",
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "lines": [
+      17,
+      21,
+      22,
+      25
+    ]
+  },
+  "quantifiers": "For each Lean universe parameter u, PrescribedMetricTarget.{u} : Prop is ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → PrescribedMetricAt.{u} n. Then ∀ M : Type u with the stated structures, ∀ prescribed g, ∃ one F. Universes are declaration parameters, not object-language binders after ∃n₀. An explicit common natural bound independent of u realizes the paper's absolute threshold.",
+  "dimension": "E n = EuclideanSpace ℝ (Fin n); criticalDim n = n*(n+1)/2 in ℕ; evenness of consecutive-integer product makes division exact.",
+  "source_domain": "T2Space, CompactSpace, ChartedSpace (E n), smooth IsManifold, BoundarylessManifold. Disconnected, nonorientable and empty M are allowed. Compactness and the second-countable model supply second countability. For empty M the unique empty map satisfies the pointwise requirements and topological embedding.",
+  "metric": "ContMDiffRiemannianMetric has fiberwise symmetric continuous bilinear inner, strict positivity on nonzero vectors, fiberwise bounded unit sublevel and a smooth section of bilinear forms. In finite dimension positivity gives bounded unit sublevel for the given fiber topology.",
+  "single_witness": "One F is simultaneously smooth, IsEmbedding, injective on tangent vectors at every point, and has inducedMetric F = fun x => (g.inner x).toLinearMap₁₂. inducedMetric_apply computes the Euclidean pairing of the two actual mfderiv images after the Euclidean tangent cast, on the same x,v,w and the same prescribed g.",
+  "source_evidence": [
+    {
+      "repo": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "files": [
+        [
+          "Mathlib/Geometry/Manifold/VectorBundle/Riemannian.lean",
+          "b596c8b880a34cc4ac5d15598cf7ceba22f61b2d",
+          245,
+          252
+        ],
+        [
+          "Mathlib/Geometry/Manifold/IsManifold/InteriorBoundary.lean",
+          "276b25392c717cef87953c3fa0bfcb02c613146c",
+          203,
+          213
+        ],
+        [
+          "Mathlib/Geometry/Manifold/ChartedSpace.lean",
+          "7bfc282a369faf220cc2ee614640eb698d59a4d9",
+          225,
+          237
+        ]
+      ]
+    },
+    {
+      "repo": "yang-wc25/global-embedding-lean",
+      "commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean",
+      "blob": "e400be1d6a55ae45ca2fcb341842f470d1cb16c5",
+      "inducedMetric_lines": [
+        40,
+        46
+      ],
+      "inducedMetric_apply_lines": [
+        53,
+        60
+      ]
+    }
+  ],
+  "boundary": "Reviewed the proposition definition and its source meanings only. Successful elaboration of that definition would not supply a term proving the proposition.",
+  "review_actions": {
+    "native_commands": 0,
+    "source_changes": 0,
+    "new_claims": 0
+  }
+}

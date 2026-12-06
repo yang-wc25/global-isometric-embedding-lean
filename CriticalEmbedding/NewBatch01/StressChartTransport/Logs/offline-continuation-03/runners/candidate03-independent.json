@@ -1,0 +1,29 @@
+{
+  "schema": "B01.runner-v4.candidate03.static-independent.v1",
+  "utc": "2026-12-06 11:26:08 UTC",
+  "verdict": "PASS_STATIC_REVIEW_FOR_FUTURE_NATIVE_VERIFICATION",
+  "git_blob": "3066b06308362b3a57c9755a3f6eb86ccc5732ea",
+  "bytes": 13335,
+  "sha256": "f2117c7636aea053dad8d717ae2782432340a49555a9739d6dfb899c1e3d61bf",
+  "LF": 308,
+  "prior_candidate_git": "b56dbfa47b9dd8cb1070228167117b4b996e7f11",
+  "only_diff": {
+    "inserted_lines": 4,
+    "inserted_bytes": 202,
+    "sha256": "e9c9109610cc83782ac988e6bfbb3702b09ed163ccacb5a810d476a5e27290c5",
+    "removed_lines": 0,
+    "applied_before": "private os.open, after observed fd FIFO check",
+    "deleting_insert_yields_complete_candidate02_bytes": true
+  },
+  "checked": "F_GETFL is performed on the inherited fd, and only O_WRONLY or O_RDWR may lead to reopening. A read-only FIFO returns None and records original_not_writable before any private writer exists. An ordinary inspection error falls through the existing setup_exception receipt-only path.",
+  "v3_helpers_and_exit_formulas_preserved": true,
+  "candidate01_and_02_specific_revisions_closed": true,
+  "scope": "Immutable source review. Same candidate02 limits and gate semantics. No Python parse or run, target compile or runtime behavior claim.",
+  "python_parse_or_runtime": 0,
+  "shell_Lean_remote_writes": [
+    0,
+    0,
+    0
+  ],
+  "old_session_62332": "UNKNOWN"
+}

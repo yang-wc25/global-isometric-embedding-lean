@@ -1,0 +1,45 @@
+{
+  "schema": "B01.foreign-bc85-independent.v1",
+  "verdict": "PASS_FOREIGN_ONLY",
+  "utc": "2026-12-06 11:33:15 UTC",
+  "observed_main": "bc85feb0239914b3483960303a4454b9bf51e96d",
+  "sole_parent": "b24411a2d7df25a59651e8101e9d8d1e01daed11",
+  "parent_tree": "6efdc848d28b5c3694106567a6b995daa1a52f23",
+  "new_tree": "19b5e078b35268b1b6dd9d253ccb24bc83fb5e38",
+  "untruncated_tree_entries": [
+    11684,
+    11690
+  ],
+  "leaves": [
+    11047,
+    11053
+  ],
+  "all_11047_old_path_type_mode_size_sha_preserved": true,
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 6,
+    "modified": 0,
+    "deleted": 0
+  },
+  "new_scope": "CriticalEmbedding/NewBatch10/",
+  "six_full_blobs_size_sha256_and_git_verified": true,
+  "added_utf8_bytes": 40919,
+  "ordered_file_metadata_sha256": "a1520d03fff00d2eb5658d6752d95909fa607fbad8154d0b21367b8fe5eed3fd",
+  "B01_overlap": 0,
+  "canonical_Lean_added": 0,
+  "T27": "Existing B10 claim 7456453136; phase-one documents only.",
+  "Issue1": {
+    "comments": 585,
+    "ordered_id_body_sha256": "f7f30e42a7adf925cde57c915bee2bcd9a174cb928e45a53e780538c13c8c87f",
+    "prior_584_bodies_unchanged": true,
+    "only_new": 7456564767,
+    "new_body_bytes": 2923,
+    "new_body_sha256": "ab40f61dac33eeb22f1a24f8a694b3d909d21399bb7e20d9344b0b2c12fd019c"
+  },
+  "reviewer_shell_Lean_remote_writes": [
+    0,
+    0,
+    0
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "B01.foreign-b244-independent.v1",
+  "verdict": "PASS_FOREIGN_ONLY",
+  "utc": "2026-12-06 11:19:50 UTC",
+  "commit": "b24411a2d7df25a59651e8101e9d8d1e01daed11",
+  "sole_parent": "616456acacd102ee205804654a7b143b06b92285",
+  "parent_tree": "64bfea02cdd85d8421cecd076eb2b69f74a34d3e",
+  "new_tree": "6efdc848d28b5c3694106567a6b995daa1a52f23",
+  "untruncated_tree_entries": [
+    11645,
+    11684
+  ],
+  "leaves": [
+    11011,
+    11047
+  ],
+  "old_path_type_mode_size_sha_preserved": 11011,
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 36,
+    "modified": 0,
+    "deleted": 0
+  },
+  "new_scope": "CriticalEmbedding/NewBatch10/verification/",
+  "all_36_full_Git_blobs_size_sha256_verified": true,
+  "added_utf8_bytes": 236269,
+  "ordered_file_metadata_sha256": "9ce8d970a2c560ac2858b49b1ad7694021e7d9baee7b21fe6123a5123fb662d9",
+  "root_AGENTS_and_claims_directory_absent": true,
+  "project_control_files": [
+    [
+      "COORDINATION.md",
+      "f879eaa84dcbc7a918a39ca8a3a6b939438d805e"
+    ],
+    [
+      "DEPENDENCY_GRAPH.md",
+      "8c5fde763d56c64c73da8037e3c01cedf086f70a"
+    ]
+  ],
+  "added_canonical_Lean": 0,
+  "B01_path_or_claim_overlap": 0,
+  "Issue1": {
+    "comments": 584,
+    "ordered_id_body_sha256": "b0c40f963706899da3baa4d7c7dd4341a15c72bcfe73b31d9b8e130d29dd17e7",
+    "all_prior_581_exact": true,
+    "added_since_581": [
+      7456143425,
+      7456318654,
+      7456453136
+    ]
+  },
+  "B10_R4_final": "UNKNOWN",
+  "reviewer_shell_Lean_remote_writes": [
+    0,
+    0,
+    0
+  ]
+}

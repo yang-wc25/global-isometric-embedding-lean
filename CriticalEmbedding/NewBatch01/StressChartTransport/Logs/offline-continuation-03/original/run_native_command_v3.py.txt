@@ -1,0 +1,164 @@
+import argparse
+import datetime as dt
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+
+ROOT = Path('/workspace/scratch/bba1b095a077/repo')
+BIN = Path('/workspace/scratch/bba1b095a077/toolchain/lean-4.35.0-linux/bin')
+LOGDIR = ROOT / 'CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-recovery-01'
+LOCK = Path('/workspace/shared/critical-lean-build.lock')
+parser = argparse.ArgumentParser()
+parser.add_argument('--label', required=True)
+parser.add_argument('--purpose', required=True)
+parser.add_argument('--verified-prefix')
+parser.add_argument('--expect-output', action='append', default=[])
+parser.add_argument('command', nargs=argparse.REMAINDER)
+args = parser.parse_args()
+command = args.command[1:] if args.command[:1] == ['--'] else args.command
+if not command or not args.label.replace('-', '').replace('_', '').isalnum():
+    raise ValueError('Invalid command or label')
+LOGDIR.mkdir(parents=True, exist_ok=True)
+log = LOGDIR / (args.label + '.log')
+receipt_path = LOGDIR / (args.label + '.json')
+if log.exists() or receipt_path.exists():
+    raise RuntimeError('Refusing to overwrite an earlier native attempt')
+outputs = [Path(p).resolve() for p in args.expect_output]
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+def fp(path):
+    data = path.read_bytes()
+    return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+            'git_blob': hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()}
+
+def sources():
+    paths = {ROOT / name for name in ('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'CriticalEmbedding.lean')}
+    paths.update((ROOT / 'CriticalEmbedding').rglob('*.lean'))
+    for arg in command:
+        path = Path(arg)
+        if not path.is_absolute():
+            path = ROOT / path
+        if path.suffix == '.lean' and path.is_file():
+            paths.add(path.resolve())
+    return {str(path): fp(path) for path in sorted(paths)}
+
+def pins(manifest):
+    result = {}
+    for package in manifest['packages']:
+        path = ROOT / '.lake/packages' / package['name']
+        head = subprocess.check_output(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True).strip()
+        if head != package['rev']:
+            raise RuntimeError('Dependency pin mismatch: ' + package['name'])
+        subprocess.run(['git', '-C', str(path), 'diff', '--quiet', 'HEAD', '--'], check=True)
+        result[package['name']] = head
+    return result
+
+def is_output(path):
+    return any(path == output or str(path).startswith(str(output) + '.') for output in outputs)
+
+def artifacts():
+    if not args.verified_prefix:
+        return {}
+    roots = [Path(args.verified_prefix), ROOT / '.lake/build/lib/lean']
+    paths = {path.resolve() for root in roots for path in root.rglob('*')
+             if path.is_file() and '.olean' in path.name and not is_output(path.resolve())}
+    return {str(path): fp(path) for path in sorted(paths)}
+
+def output_state():
+    explicit = {str(path): fp(path) if path.is_file() else None for path in outputs}
+    families = {}
+    for output in outputs:
+        if output.parent.exists():
+            for path in output.parent.glob(output.name + '.*'):
+                if path.is_file():
+                    families[str(path)] = fp(path)
+    return {'explicit': explicit, 'companions': families}
+
+queued = now()
+receipt = {'schema': 'native-command-v3', 'label': args.label, 'purpose': args.purpose,
+           'command': command, 'cwd': str(ROOT), 'queued_utc': queued,
+           'shared_lock': str(LOCK), 'lock_method': 'fcntl.flock LOCK_EX',
+           'guard_scope': 'All current project Lean files and explicit command Lean input; project and verified-prefix olean-family objects; pinned package HEAD and tracked worktree/index. This is not a hash of all transitive package artifacts.',
+           'Theorem1': 'OPEN'}
+errors = []
+native_code = None
+before = after = None
+pins_before = pins_after = None
+artifacts_before = artifacts_after = None
+outputs_before = outputs_after = None
+manifest = None
+seconds = None
+print(json.dumps({'waiting_for_shared_lock': str(LOCK), 'label': args.label}), flush=True)
+with LOCK.open('a') as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    receipt['lock_acquired_utc'] = now()
+    try:
+        manifest = json.loads((ROOT / 'lake-manifest.json').read_text())
+        env = os.environ.copy()
+        env['PATH'] = str(BIN) + os.pathsep + env.get('PATH', '')
+        env['LEAN_NUM_THREADS'] = '1'
+        env.pop('LEAN_PATH', None)
+        if args.verified_prefix:
+            search_paths = [Path(args.verified_prefix), ROOT / '.lake/build/lib/lean']
+            search_paths += [ROOT / '.lake/packages' / package['name'] / '.lake/build/lib/lean'
+                             for package in manifest['packages']]
+            env['LEAN_PATH'] = os.pathsep.join(map(str, search_paths))
+        receipt['LEAN_NUM_THREADS'] = env['LEAN_NUM_THREADS']
+        receipt['LEAN_PATH'] = env.get('LEAN_PATH')
+        receipt['executable_identity'] = fp(Path(command[0]).resolve())
+        receipt['runner_identity'] = fp(Path(__file__).resolve())
+        before = sources()
+        pins_before = pins(manifest)
+        artifacts_before = artifacts()
+        outputs_before = output_state()
+        if any(value is not None for value in outputs_before['explicit'].values()) or outputs_before['companions']:
+            raise RuntimeError('Expected fresh output or companion already exists')
+        print(json.dumps({'running': command, 'purpose': args.purpose, 'label': args.label}), flush=True)
+        clock = time.monotonic()
+        with log.open('x') as stream:
+            result = subprocess.run(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT)
+        seconds = time.monotonic() - clock
+        native_code = result.returncode
+        receipt['native_finished_utc'] = now()
+    except Exception as error:
+        errors.append({'phase': 'preflight_or_execution', 'type': type(error).__name__, 'message': str(error)})
+    for name, action in [('inputs_after', sources), ('pins_after', lambda: pins(manifest) if manifest is not None else None),
+                         ('artifacts_after', artifacts), ('outputs_after', output_state)]:
+        try:
+            value = action()
+            if name == 'inputs_after': after = value
+            elif name == 'pins_after': pins_after = value
+            elif name == 'artifacts_after': artifacts_after = value
+            else: outputs_after = value
+        except Exception as error:
+            errors.append({'phase': name, 'type': type(error).__name__, 'message': str(error)})
+    receipt['guard_finished_utc'] = now()
+    sources_ok = before is not None and before == after
+    pins_ok = pins_before is not None and pins_before == pins_after
+    artifacts_ok = artifacts_before is not None and artifacts_before == artifacts_after
+    guards_ok = sources_ok and pins_ok and artifacts_ok and not errors
+    outputs_ok = outputs_after is not None and all(value is not None for value in outputs_after['explicit'].values())
+    wrapper_code = native_code if native_code not in (None, 0) else (0 if native_code == 0 and guards_ok and outputs_ok else 2)
+    if not log.exists():
+        log.touch(exist_ok=False)
+    receipt.update({'seconds': seconds, 'native_exit_code': native_code, 'wrapper_exit_code': wrapper_code,
+                    'exit_code': native_code, 'outputs_ok': outputs_ok, 'control_errors': errors,
+                    'inputs_before': before, 'inputs_after': after, 'all_existing_inputs_unchanged': sources_ok,
+                    'pins': pins_before, 'pins_after': pins_after, 'pins_unchanged': pins_ok,
+                    'guarded_project_artifacts_before': artifacts_before, 'guarded_project_artifacts_after': artifacts_after,
+                    'guarded_project_artifacts_unchanged': artifacts_ok, 'all_recorded_guards_unchanged': guards_ok,
+                    'outputs_before': outputs_before, 'outputs_after': outputs_after,
+                    'raw_log': str(log.relative_to(ROOT)), 'raw_log_identity': fp(log)})
+    with receipt_path.open('x') as stream:
+        stream.write(json.dumps(receipt, indent=2) + '\n')
+print(json.dumps({'label': args.label, 'native_exit_code': native_code, 'wrapper_exit_code': wrapper_code,
+                  'seconds': seconds, 'all_recorded_guards_unchanged': guards_ok, 'outputs_ok': outputs_ok,
+                  'log': str(log), 'receipt': str(receipt_path), 'control_errors': errors}), flush=True)
+print(log.read_text()[-16000:], flush=True)
+raise SystemExit(wrapper_code)

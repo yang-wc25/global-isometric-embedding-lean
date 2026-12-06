@@ -1,0 +1,206 @@
+{
+  "schema": "B01.offline-continuation-03.status.v1",
+  "phase": "UNPUBLISHED_PREPARATION; no native acceptance from this archive",
+  "Theorem1": "OPEN",
+  "AH39": "OPEN",
+  "ownership": {
+    "prefix": "CriticalEmbedding/NewBatch01/StressChartTransport/",
+    "direct_roles": [
+      "reuse_bridge",
+      "proof",
+      "audit"
+    ],
+    "new_claims": 0,
+    "new_public_names": 0,
+    "new_anonymous_consumers": 0,
+    "canonical_Lean_changes": 0,
+    "branches_created": 0,
+    "force_pushes": 0,
+    "extra_executors": 0,
+    "scheduled_reports_or_wakes": 0
+  },
+  "preparation_snapshot": {
+    "main": "bc85feb0239914b3483960303a4454b9bf51e96d",
+    "tree": "19b5e078b35268b1b6dd9d253ccb24bc83fb5e38",
+    "leaves": 11053,
+    "Issue1_comments": 585,
+    "ordered_id_body_sha256": "f7f30e42a7adf925cde57c915bee2bcd9a174cb928e45a53e780538c13c8c87f",
+    "AGENTS_md_in_recursive_tree": false,
+    "claims_directory_in_recursive_tree": false,
+    "coordination_sources": [
+      "COORDINATION.md",
+      "DEPENDENCY_GRAPH.md",
+      "Issue #1 full comment ledger"
+    ]
+  },
+  "native": {
+    "new_Lean_Lake_or_cache_commands": 0,
+    "new_Python_parse_or_runtime": 0,
+    "source_of_current_evidence": "Remote immutable source strings, historical retained tool output and read-only source reviews; not new filesystem observations.",
+    "original_probe": {
+      "label": "native-cast-stages-01",
+      "old_session": 62332,
+      "last_observed_stdout": "waiting_for_shared_lock",
+      "actual_native_result": "UNKNOWN",
+      "exit_code": null,
+      "exact_invocation_argv": null,
+      "collection_failed": true,
+      "managed_session_later_absent": true
+    },
+    "last_same_entry_readonly_check": {
+      "started_utc": "2026-12-06 11:26:07 UTC",
+      "finished_utc": "2026-12-06 11:26:12 UTC",
+      "entry": "same original selected environment",
+      "command": "pwd",
+      "shell": "/bin/bash",
+      "login": false,
+      "workdir": "/",
+      "status": "failed_before_process_creation",
+      "reason": "HTTP 502 at original selected execution entry",
+      "Lean_or_Lake_executed": false
+    },
+    "previous_same_entry_readonly_check": {
+      "status": "rejected",
+      "message": "Original selected execution entry returned HTTP 502 before process creation."
+    },
+    "next_gate": "Recover the same original environment, inspect surviving old label artifacts before any new run; never infer its result from a missing session."
+  },
+  "raw_recovery": {
+    "runner_original_pre_outage_file_hash_confirmed": true,
+    "log_hashes_computed_after_recovery": true,
+    "logs_original_cat_transcripts": true,
+    "log_file_size_correspondence": true,
+    "exit_or_seconds_in_raw_log_bodies": false,
+    "stages_visible_prefix_independent_bytes": 567,
+    "stages_final_LF_provenance": "Reuse role retained original cat JSON; independent visible proof-role prefix did not retain that final LF separately.",
+    "full_old_v3_receipts_recovered": 0,
+    "full_fixed_query_log_recovered": false,
+    "recovered_items": [
+      {
+        "name": "run_native_command_v3.py",
+        "bytes": 8631,
+        "sha256": "1e3ff4fa52f85ebb6482a20f2abdf29213ddab33315b65786cd1bb9a3c87d265",
+        "git_blob": "359463c65e1c9d540716a658e0183278fa67bca4"
+      },
+      {
+        "name": "native-author-02.log",
+        "bytes": 342,
+        "sha256": "30d0e64bbe3784031a73d6db0dd2fae68c4b8ae00dcc5b106b84649e3c0a38ca",
+        "git_blob": "87ccd48b1e261faadd8780b2dc67ca8a29058550"
+      },
+      {
+        "name": "native-stages-02.log",
+        "bytes": 568,
+        "sha256": "ee6a5a71718dabe949cb1bd38902cf069726e415687ad3805d4b78d8b21cc8e4",
+        "git_blob": "d77899c05ce3f04c41346e9960c5e18df713b869"
+      }
+    ]
+  },
+  "candidate_sources": [
+    {
+      "name": "Fixed",
+      "bytes": 4608,
+      "sha256": "3ccef8108b9040fa1a7510899b7159a642cc61f5d1b3fb574ac1e7c0ad4fa324",
+      "git_blob": "5295966ce89bf35fefe20db70a5f74b89358af8f",
+      "statement": {
+        "name": "Fixed",
+        "bytes": 1159,
+        "sha256": "a946528db98bcaa6200bdafc82b9c6f3dfd682c6d19a49ff12e29a237e57c8d7",
+        "git_blob": "cf3c3b23ca2a3314199a691cc688d7b5ad2768ba"
+      }
+    },
+    {
+      "name": "Consumer",
+      "bytes": 2745,
+      "sha256": "15837c145a20808d69cb07893cf1e71a52af8bdc42313146b44cf375ca159ca4",
+      "git_blob": "265d2845447945444ecd6637cbbfaab2f7e2849a",
+      "statement": {
+        "name": "Consumer",
+        "bytes": 1534,
+        "sha256": "80f1e6418e606c3641aa0fc473d3035b11a1410999afde030a0bd93cac2bf93b",
+        "git_blob": "69b2cc0d24e5a2d38bfabc39e73fc5f4775636cc"
+      }
+    },
+    {
+      "name": "NativeConsumer",
+      "bytes": 9367,
+      "sha256": "cdd3c18c896d9a36276a03675274d1c1efe9a6071e4f417c88efa4d09c94e5c0",
+      "git_blob": "b9074dad3cfeb5fe2507878ace75f1a2ff77ccee",
+      "statement": {
+        "name": "NativeConsumer",
+        "bytes": 4208,
+        "sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+        "git_blob": "bded5bbfa6440d5e94a4939d855fef3aac009566"
+      }
+    },
+    {
+      "name": "SchurConsumer",
+      "bytes": 8108,
+      "sha256": "55e1248d18520751726c6bf262f8236d2644b86d383dd3ec2fde5a2a11c3b004",
+      "git_blob": "1f2e2682009a2fc73cedfe5203f46bb92cee5cac",
+      "statement": {
+        "name": "SchurConsumer",
+        "bytes": 2721,
+        "sha256": "a050428923e68e4844eaba31f9cfae8606185f93502a28d6113c51770a3ea224",
+        "git_blob": "2e3117ea8a9796e2b2f9427f88d65bd709ff8e06"
+      }
+    }
+  ],
+  "frozen_A2_probe": {
+    "bytes": 11054,
+    "sha256": "baec8742e33158abb23738b13d6c598bb2369e0d0cfc14061c062f32c2245622",
+    "git_blob": "b539e36e5c9864c32b0b9c269f2a329b2a6a83e2",
+    "LF": 178,
+    "head_bytes": 4208,
+    "head_sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+    "compiled": false,
+    "production": false,
+    "source": "Independent line assembly from original A2 blob and proof-agent plan; matches proof-agent SHA256.",
+    "status": "UNEXECUTED; unchanged",
+    "extra_consumer": false
+  },
+  "runner": {
+    "historical_v3": "359463c65e1c9d540716a658e0183278fa67bca4",
+    "candidate01": "REVISE: blocking pipe and observer exception paths",
+    "candidate02": "Conditional source review; original read-only FIFO not yet guarded",
+    "candidate03": {
+      "bytes": 13335,
+      "lines": 308,
+      "sha256": "f2117c7636aea053dad8d717ae2782432340a49555a9739d6dfb899c1e3d61bf",
+      "git": "3066b06308362b3a57c9755a3f6eb86ccc5732ea",
+      "status": "PASS_STATIC_REVIEW_FOR_FUTURE_NATIVE_VERIFICATION",
+      "python_parse_or_runtime": 0
+    },
+    "candidate02_chat_transcription": "Bridge corrected a transmitted pins_before == after typo to the already frozen pins_before == pins_after. Root accepted only the complete source matching the preannounced 13133-byte identity.",
+    "patch": {
+      "method": "Pure JavaScript line parsing and byte equality, not Python or shell execution",
+      "forward_and_reverse_exact": true,
+      "patch_bytes": 11184,
+      "patch_sha256": "4b88e1c79b7c594451c451d63dffffa74c1208c5780ae6df54b6ecd094d11a24",
+      "patch_git": "6c015284bd6d3289d670759f8ebd1512b52193f0",
+      "old_git": "359463c65e1c9d540716a658e0183278fa67bca4",
+      "new_git": "3066b06308362b3a57c9755a3f6eb86ccc5732ea"
+    },
+    "scope": "Added observer I/O only; existing Git diagnostics, filesystem/native operations, fatal signals and failed receipt sealing retain their existing failure modes. Optional tail errors after sealing are not claimed to be stored."
+  },
+  "mathematical_review": {
+    "A2": "Conditional same-motive Eq.subst/Eq.ndrec choices; no performance or elaboration result.",
+    "target": "The existing proposition signature is aligned; no theorem term or dimension threshold has been produced.",
+    "T27": "B10 owns the model derivative-surjectivity leaf. B01 review preserves the true common parameter germ, both derivative factors, the Hessian term and T25 joint smoothness; actual geometric assembly remains open."
+  },
+  "previous_actual_publication_receipts": {
+    "commit": "616456acacd102ee205804654a7b143b06b92285",
+    "root_git": "ac89f4157f263868586f31de5da6aa6ec49506c2",
+    "independent_git": "7a5193704e17780e88fa82bee3bd7b690edc7d4a",
+    "scope": "These are actual receipts from the earlier publication, now carried into a tree. They are not postpublication receipts for this candidate archive."
+  },
+  "future_acceptance": [
+    "Same-entry source, executable, manifest, package HEAD/worktree and prefix verification.",
+    "A fresh unique A2 diagnostic under the existing shared lock; actual raw log, receipt and real exit.",
+    "Use actual stage budgets to select one minimal body repair, preserving the 4208-byte A2 statement and single calls.",
+    "Freeze all four author sources and compile them strictly; then a fresh independent prefix.",
+    "Build explicit All/Checks and the whole project; print the complete public type and actual axioms from fresh objects.",
+    "Fresh main plus all claims, expected_sha with force=false, then separate actual root and independent postpublication readbacks."
+  ],
+  "continuation": "Archiving or static review is not a completion or stopping condition."
+}

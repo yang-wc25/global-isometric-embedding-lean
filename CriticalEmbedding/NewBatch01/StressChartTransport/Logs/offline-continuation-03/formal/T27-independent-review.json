@@ -1,0 +1,15 @@
+{
+  "schema": "B01.T27-routing.independent-source-review.v1",
+  "role": "reuse_bridge",
+  "verdict": "ACCEPT_STATIC_ROUTING",
+  "source": {
+    "bytes": 6703,
+    "sha256": "8a146ead703efa9500d3d41bad0eef4055e0ee0274efe129eb901b7480f11b36",
+    "git": "272e9ad98255c96d47cbda454a136425b26aa288"
+  },
+  "serialization_note": "Root preserves the independent review message as received; this JSON rendering is not a native test receipt.",
+  "independent_statement": "ACCEPT。已实际全文读取候选 6703 B，复算 Git 272e9ad98255c96d47cbda454a136425b26aa288、SHA-256 8a146ead703efa9500d3d41bad0eef4055e0ee0274efe129eb901b7480f11b36；另逐件读取并核对文内八份固定源及 Issue 7456453136 的 534 B 原头。联合开集给同一参数邻域上的 jet 复合恒等，故可对参数求导。Hessian 两槽的消去来源区分准确：B_y[u]R=0 用邻域上的 A_yR=id，B_y[Rv]=0 用本图的 pR=0；一般项 B_y[u]D 仍保留。固定全局参数的 U/V 双槽取值与导数计算成立，实际 ambient full jet 的 Lean 组装仍开放。T27 的登记结论仅给 DΦ 满射，T25 另需联合 C∞ 的 hJ；B10 与原 Reference 的现有归属准确。零 native、零写入，无需改文。",
+  "native_commands": 0,
+  "new_claims": 0,
+  "Theorem1": "OPEN"
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "B01.AH39.A2.conditional-equality-transport.v1",
+  "role": "proof",
+  "source_review": "ACCEPT_FOR_CONDITIONAL_DIAGNOSTIC",
+  "registered_A2": {
+    "original_blob": "f601931363e17a24051ad9ff8ac9392a61356c61",
+    "native_author_02_blob": "b9074dad3cfeb5fe2507878ace75f1a2ff77ccee",
+    "statement_bytes": 4208,
+    "statement_sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+    "public_names_added": 0,
+    "anonymous_examples": 1,
+    "Fixed_calls": 1,
+    "AH38_calls": 1
+  },
+  "evidence": {
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "Prelude": {
+      "path": "src/Init/Prelude.lean",
+      "blob": "58a4c37053f30d37b824190b934e759c16e53d7a",
+      "lines": {
+        "Eq.ndrec": [
+          80,
+          81
+        ],
+        "Eq.subst": [
+          361,
+          362
+        ],
+        "congrArg": [
+          415,
+          416
+        ]
+      }
+    },
+    "Core": {
+      "path": "src/Init/Core.lean",
+      "blob": "23e784c3806badcabd1e8f19c50946d66bc3c87a",
+      "Eq.mp_lines": [
+        853,
+        854
+      ]
+    },
+    "native_stages_02": {
+      "raw_blob": "d77899c05ce3f04c41346e9960c5e18df713b869",
+      "last_marker": "hfamily elaborated",
+      "exit": 1,
+      "heartbeat_limit": 800000,
+      "provenance_boundary": "The 568-byte raw log contains eight stage messages and the 800000-heartbeat whnf timeout text. It contains neither a process exit code nor a duration. Exit 1 comes from the actual pre-disconnection command/receipt observation preserved in Issue #1 comment 7455542167, not from reading blob d77899c05ce3f04c41346e9960c5e18df713b869."
+    },
+    "native_cast_stages_01": {
+      "session": 62332,
+      "Lean_result": "UNKNOWN",
+      "exit": null
+    },
+    "Recovery03": {
+      "blob": "b539e36e5c9864c32b0b9c269f2a329b2a6a83e2",
+      "sha256": "baec8742e33158abb23738b13d6c598bb2369e0d0cfc14061c062f32c2245622",
+      "status": "UNEXECUTED"
+    }
+  },
+  "locals": [
+    "Kf Km : 𝒦; 𝒦 : Type uK",
+    "NativeOut : 𝒦 → Prop",
+    "hK : Kf = Km",
+    "hfamily : NativeOut Kf",
+    "desired : NativeOut Km"
+  ],
+  "original": "Eq.mp (congrArg NativeOut hK) hfamily",
+  "conditional_single_line_choices": [
+    {
+      "term": "@Eq.subst _ NativeOut Kf Km hK hfamily",
+      "universes": ".{uK+1}",
+      "detail": "Prop-valued transport theorem; equality first, original proof second."
+    },
+    {
+      "term": "@Eq.ndrec _ Kf NativeOut hfamily Km hK",
+      "universes": ".{0,uK+1}",
+      "detail": "Nondependent equality recursor with explicit family; original proof first, equality last."
+    }
+  ],
+  "verified_source_fact": "Both terms transport along the same small family equality, retain the same local NativeOut and avoid forming the explicit intermediate equality NativeOut Kf = NativeOut Km. No speed or elaboration acceptance follows from this observation.",
+  "decision": [
+    [
+      "hfamily absent or preceding budget nearly exhausted",
+      "Locate the earlier expensive stage; do not attribute timeout to the final cast."
+    ],
+    [
+      "hfamily reached with sufficient remaining budget; typed cast not reached",
+      "Compare just one explicit transport term at the same limit in a fresh diagnostic."
+    ],
+    [
+      "typed cast reached; target change not reached",
+      "Keep the cast; compare restricted unfolding only of NativeOut and Km, preserving local let sharing."
+    ],
+    [
+      "target change reached; exact-closed absent",
+      "Examine exact matching, unsolved goals and actual diagnostics."
+    ],
+    [
+      "exact-closed reached; process still fails",
+      "Tactic goals were empty; inspect later elaboration/declaration or process error. No inference of kernel failure from the marker."
+    ],
+    [
+      "command exit 0",
+      "This is only the diagnostic. Author source, independent and joint acceptance gates remain distinct."
+    ]
+  ],
+  "review_actions": {
+    "native_commands": 0,
+    "source_changes": 0,
+    "new_claims": 0
+  }
+}

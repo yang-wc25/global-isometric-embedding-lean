@@ -1,0 +1,66 @@
+{
+  "schema": "B01.environment-interruption-02.actual-root-postpublication.v1",
+  "checked_utc": "2026-12-06 10:38:34 UTC",
+  "actual_main": "616456acacd102ee205804654a7b143b06b92285",
+  "actual_commit": "616456acacd102ee205804654a7b143b06b92285",
+  "sole_parent": "b30af6b7451ab44af5d9d4b5bce421fcdb50b494",
+  "parent_tree": "fac56180e70cb38c0029c649167d18dea5da43ab",
+  "tree": "64bfea02cdd85d8421cecd076eb2b69f74a34d3e",
+  "expected_sha": "b30af6b7451ab44af5d9d4b5bce421fcdb50b494",
+  "force": false,
+  "actual_ref_update_succeeded": true,
+  "packet_git_blob": "05f9d2548a7ebf4157364b8832ea3adb6e86b72d",
+  "packet_sha256": "78e06d76bcb26b460eb6c65bedb24f8f0028f8f8bf14006a3d7f15761fb0387d",
+  "packet_bytes": 95055,
+  "complete_recursive_entries": 11645,
+  "old_leaves_preserved": 11008,
+  "new_total_leaves": 11011,
+  "added": 3,
+  "modified": 0,
+  "deleted": 0,
+  "new_bytes": 82706,
+  "full_new_body_GETs": 3,
+  "all_new_bodies_literal_equal_to_v3": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/environment-interruption-02/CHECKPOINT.json",
+      "mode": "100644",
+      "type": "blob",
+      "utf8_bytes": 78221,
+      "git_blob": "1b0947fcea3b8277235ee1d4fda5635a4e4356b0",
+      "sha256": "4464f805e60306e972b029ad1427cf084cc79a27013a20b6b0ac43412b18fbf1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/environment-interruption-02/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "utf8_bytes": 3652,
+      "git_blob": "0eb3b2d14d25295c67a82920b9c5b149a9bbc3d3",
+      "sha256": "9c1273d877519d3a294dfb565fa1f4739734c0f4d5e34a683f1122ca3628c3dd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/environment-interruption-02/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "utf8_bytes": 833,
+      "git_blob": "d266bc71cdcc858eb18bcc550a626c5861da06c1",
+      "sha256": "edf28d39def1cc0428beaf4b9e8ca47d7c63ce89d5a60bfc225c4007822759a4"
+    }
+  ],
+  "immediate_pre_CAS_claim_guard": {
+    "fresh_main": "b30af6b7451ab44af5d9d4b5bce421fcdb50b494",
+    "comments": 581,
+    "ordered_id_body_sha256": "ac263a8e26258d1cbdad69044f7826f441e83e54cf03b2a3799954af303bc9cd",
+    "latest_comment": 7455882536,
+    "force": false,
+    "candidate": "616456acacd102ee205804654a7b143b06b92285"
+  },
+  "canonical_Lean_changes": 0,
+  "new_public_names": 0,
+  "new_claims": 0,
+  "new_native_results": 0,
+  "old_probe_62332": "UNKNOWN",
+  "AH39": "OPEN",
+  "Theorem1": "OPEN",
+  "scope": "Actual post-CAS ref, commit, complete tree and all three actual file bodies; independent post readback is separate."
+}

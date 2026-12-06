@@ -1,0 +1,308 @@
+import argparse
+from contextlib import contextmanager
+import datetime as dt
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import time
+
+ROOT = Path('/workspace/scratch/bba1b095a077/repo')
+BIN = Path('/workspace/scratch/bba1b095a077/toolchain/lean-4.35.0-linux/bin')
+LOGDIR = ROOT / 'CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-recovery-01'
+LOCK = Path('/workspace/shared/critical-lean-build.lock')
+parser = argparse.ArgumentParser()
+parser.add_argument('--label', required=True)
+parser.add_argument('--purpose', required=True)
+parser.add_argument('--verified-prefix')
+parser.add_argument('--expect-output', action='append', default=[])
+parser.add_argument('command', nargs=argparse.REMAINDER)
+args = parser.parse_args()
+command = args.command[1:] if args.command[:1] == ['--'] else args.command
+if not command or not args.label.replace('-', '').replace('_', '').isalnum():
+    raise ValueError('Invalid command or label')
+if not Path(command[0]).is_absolute():
+    raise ValueError('command[0] must be an absolute path')
+if args.verified_prefix is not None and not Path(args.verified_prefix).is_absolute():
+    raise ValueError('--verified-prefix must be an absolute path when supplied')
+LOGDIR.mkdir(parents=True, exist_ok=True)
+log = LOGDIR / (args.label + '.log')
+receipt_path = LOGDIR / (args.label + '.json')
+if log.exists() or receipt_path.exists():
+    raise RuntimeError('Refusing to overwrite an earlier native attempt')
+outputs = [Path(p).resolve() for p in args.expect_output]
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+def fp(path):
+    data = path.read_bytes()
+    return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+            'git_blob': hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()}
+
+def sources():
+    paths = {ROOT / name for name in ('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'CriticalEmbedding.lean')}
+    paths.update((ROOT / 'CriticalEmbedding').rglob('*.lean'))
+    for arg in command:
+        path = Path(arg)
+        if not path.is_absolute():
+            path = ROOT / path
+        if path.suffix == '.lean' and path.is_file():
+            paths.add(path.resolve())
+    return {str(path): fp(path) for path in sorted(paths)}
+
+def pins(manifest):
+    result = {}
+    for package in manifest['packages']:
+        path = ROOT / '.lake/packages' / package['name']
+        head = subprocess.check_output(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True).strip()
+        if head != package['rev']:
+            raise RuntimeError('Dependency pin mismatch: ' + package['name'])
+        subprocess.run(['git', '-C', str(path), 'diff', '--quiet', 'HEAD', '--'], check=True)
+        result[package['name']] = head
+    return result
+
+def is_output(path):
+    return any(path == output or str(path).startswith(str(output) + '.') for output in outputs)
+
+def artifacts():
+    if not args.verified_prefix:
+        return {}
+    roots = [Path(args.verified_prefix), ROOT / '.lake/build/lib/lean']
+    paths = {path.resolve() for root in roots for path in root.rglob('*')
+             if path.is_file() and '.olean' in path.name and not is_output(path.resolve())}
+    return {str(path): fp(path) for path in sorted(paths)}
+
+def output_state():
+    explicit = {str(path): fp(path) if path.is_file() else None for path in outputs}
+    families = {}
+    for output in outputs:
+        if output.parent.exists():
+            for path in output.parent.glob(output.name + '.*'):
+                if path.is_file():
+                    families[str(path)] = fp(path)
+    return {'explicit': explicit, 'companions': families}
+
+events = []
+observation_drops = {}
+live_sinks = {}
+
+def drop(fd, reason):
+    try:
+        key = f'{fd}:{reason}'
+        observation_drops[key] = observation_drops.get(key, 0) + 1
+    except Exception:
+        pass
+
+def observed_cwd():
+    try:
+        return str(Path.cwd())
+    except Exception:
+        drop(1, 'cwd_exception')
+        return None
+
+def close_private(fd):
+    try:
+        os.close(fd)
+    except Exception:
+        drop(fd, 'close_error')
+
+def open_fifo_sink(fd):
+    private = None
+    try:
+        live_sinks[fd] = {'mode': 'receipt_only'}
+        original = os.fstat(fd)
+        if not stat.S_ISFIFO(original.st_mode):
+            return None
+        original_flags = fcntl.fcntl(fd, fcntl.F_GETFL)
+        if (original_flags & os.O_ACCMODE) not in (os.O_WRONLY, os.O_RDWR):
+            drop(fd, 'original_not_writable')
+            return None
+        private = os.open(f'/proc/self/fd/{fd}', os.O_WRONLY | os.O_NONBLOCK | os.O_CLOEXEC)
+        reopened = os.fstat(private)
+        flags = fcntl.fcntl(private, fcntl.F_GETFL)
+        fd_flags = fcntl.fcntl(private, fcntl.F_GETFD)
+        if (private <= 2 or not stat.S_ISFIFO(reopened.st_mode)
+                or (original.st_dev, original.st_ino) != (reopened.st_dev, reopened.st_ino)
+                or (flags & os.O_ACCMODE) != os.O_WRONLY or not (flags & os.O_NONBLOCK)
+                or not (fd_flags & fcntl.FD_CLOEXEC)):
+            drop(fd, 'sink_rejected')
+            return None
+        limit = os.fpathconf(private, 'PC_PIPE_BUF')
+        if limit <= 0:
+            drop(fd, 'invalid_pipe_buf')
+            return None
+        sink = (private, limit)
+        live_sinks[fd] = {'mode': 'verified_fifo', 'device': reopened.st_dev,
+                          'inode': reopened.st_ino, 'pipe_buf': limit}
+        private = None
+        return sink
+    except Exception:
+        drop(fd, 'setup_exception')
+        return None
+    finally:
+        if private is not None:
+            close_private(private)
+
+def emit(fd, sink, text):
+    try:
+        if sink is None:
+            drop(fd, 'no_sink')
+            return False
+        private, limit = sink
+        data = (text + '\n').encode('utf-8')
+        if len(data) > limit:
+            drop(fd, 'too_large')
+            return False
+        if os.write(private, data) != len(data):
+            drop(fd, 'short_write')
+            return False
+        return True
+    except BlockingIOError:
+        drop(fd, 'would_block')
+    except Exception:
+        drop(fd, 'write_exception')
+    return False
+
+def observe(stage, event, *, fault=None, **fields):
+    try:
+        record = {'label': args.label, 'stage': stage, 'event': event, **fields}
+        events.append(record)
+        record['monotonic_ns'] = time.monotonic_ns()
+        if fault is not None:
+            name = type(fault).__name__
+            if type(name) is str:
+                record['exception_type'] = name
+        if out_sink is None:
+            drop(1, 'no_sink')
+            return
+        emit(1, out_sink, json.dumps(record, ensure_ascii=False, separators=(',', ':')))
+    except Exception:
+        drop(1, 'observation_exception')
+
+@contextmanager
+def phase(name):
+    observe(name, 'start')
+    try:
+        yield
+    except Exception as error:
+        observe(name, 'error', fault=error)
+        raise
+    observe(name, 'done')
+
+def show_tail():
+    try:
+        if out_sink is None:
+            return
+        if emit(1, out_sink, log.read_text()[-16000:]):
+            return
+    except Exception:
+        drop(1, 'tail_exception')
+    emit(2, err_sink, '{"stage":"native_log_tail","event":"dropped_after_seal"}')
+
+out_sink = open_fifo_sink(1)
+err_sink = open_fifo_sink(2)
+queued = now()
+receipt = {'schema': 'native-command-v4', 'label': args.label, 'purpose': args.purpose,
+           'command': command, 'cwd': str(ROOT), 'launcher_cwd': observed_cwd(),
+           'verified_prefix': args.verified_prefix, 'queued_utc': queued,
+           'observations': events, 'live_sinks': live_sinks, 'observation_drops': observation_drops,
+           'observation_scope': 'Through receipt seal only. Raw-tail display after unlocking is optional.',
+           'shared_lock': str(LOCK), 'lock_method': 'fcntl.flock LOCK_EX',
+           'guard_scope': 'All current project Lean files and explicit command Lean input; project and verified-prefix olean-family objects; pinned package HEAD and tracked worktree/index. This is not a hash of all transitive package artifacts.',
+           'Theorem1': 'OPEN'}
+errors = []
+native_code = None
+before = after = None
+pins_before = pins_after = None
+artifacts_before = artifacts_after = None
+outputs_before = outputs_after = None
+manifest = None
+seconds = None
+observe('shared_lock', 'waiting_for_shared_lock')
+with LOCK.open('a') as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    receipt['lock_acquired_utc'] = now()
+    observe('shared_lock', 'locked')
+    try:
+        with phase('manifest'):
+            manifest = json.loads((ROOT / 'lake-manifest.json').read_text())
+        with phase('environment'):
+            env = os.environ.copy()
+            env['PATH'] = str(BIN) + os.pathsep + env.get('PATH', '')
+            env['LEAN_NUM_THREADS'] = '1'
+            env.pop('LEAN_PATH', None)
+            if args.verified_prefix:
+                search_paths = [Path(args.verified_prefix), ROOT / '.lake/build/lib/lean']
+                search_paths += [ROOT / '.lake/packages' / package['name'] / '.lake/build/lib/lean'
+                                 for package in manifest['packages']]
+                env['LEAN_PATH'] = os.pathsep.join(map(str, search_paths))
+            receipt['LEAN_NUM_THREADS'] = env['LEAN_NUM_THREADS']
+            receipt['LEAN_PATH'] = env.get('LEAN_PATH')
+        with phase('executable_identity'):
+            receipt['executable_identity'] = fp(Path(command[0]).resolve())
+        with phase('runner_identity'):
+            receipt['runner_identity'] = fp(Path(__file__).resolve())
+        with phase('inputs_before'):
+            before = sources()
+        with phase('pins_before'):
+            pins_before = pins(manifest)
+        with phase('artifacts_before'):
+            artifacts_before = artifacts()
+        with phase('outputs_before'):
+            outputs_before = output_state()
+            if any(value is not None for value in outputs_before['explicit'].values()) or outputs_before['companions']:
+                raise RuntimeError('Expected fresh output or companion already exists')
+        with phase('native_call'):
+            clock = time.monotonic()
+            with log.open('x') as stream:
+                observe('native', 'launch_requested', command=command)
+                result = subprocess.run(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT)
+            seconds = time.monotonic() - clock
+            native_code = result.returncode
+            receipt['native_finished_utc'] = now()
+            observe('native', 'returned', native_exit_code=native_code)
+    except Exception as error:
+        errors.append({'phase': 'preflight_or_execution', 'type': type(error).__name__, 'message': str(error)})
+    for name, action in [('inputs_after', sources), ('pins_after', lambda: pins(manifest) if manifest is not None else None),
+                         ('artifacts_after', artifacts), ('outputs_after', output_state)]:
+        try:
+            with phase(name):
+                value = action()
+            if name == 'inputs_after': after = value
+            elif name == 'pins_after': pins_after = value
+            elif name == 'artifacts_after': artifacts_after = value
+            else: outputs_after = value
+        except Exception as error:
+            errors.append({'phase': name, 'type': type(error).__name__, 'message': str(error)})
+    receipt['guard_finished_utc'] = now()
+    sources_ok = before is not None and before == after
+    pins_ok = pins_before is not None and pins_before == pins_after
+    artifacts_ok = artifacts_before is not None and artifacts_before == artifacts_after
+    guards_ok = sources_ok and pins_ok and artifacts_ok and not errors
+    outputs_ok = outputs_after is not None and all(value is not None for value in outputs_after['explicit'].values())
+    wrapper_code = native_code if native_code not in (None, 0) else (0 if native_code == 0 and guards_ok and outputs_ok else 2)
+    if not log.exists():
+        log.touch(exist_ok=False)
+    receipt.update({'seconds': seconds, 'native_exit_code': native_code, 'wrapper_exit_code': wrapper_code,
+                    'exit_code': native_code, 'outputs_ok': outputs_ok, 'control_errors': errors,
+                    'inputs_before': before, 'inputs_after': after, 'all_existing_inputs_unchanged': sources_ok,
+                    'pins': pins_before, 'pins_after': pins_after, 'pins_unchanged': pins_ok,
+                    'guarded_project_artifacts_before': artifacts_before, 'guarded_project_artifacts_after': artifacts_after,
+                    'guarded_project_artifacts_unchanged': artifacts_ok, 'all_recorded_guards_unchanged': guards_ok,
+                    'outputs_before': outputs_before, 'outputs_after': outputs_after,
+                    'raw_log': str(log.relative_to(ROOT)), 'raw_log_identity': fp(log)})
+    observe('wrapper', 'result_computed', native_exit_code=native_code, wrapper_exit_code=wrapper_code)
+    with receipt_path.open('x') as stream:
+        stream.write(json.dumps(receipt, indent=2) + '\n')
+try:
+    show_tail()
+finally:
+    if out_sink is not None:
+        close_private(out_sink[0])
+    if err_sink is not None:
+        close_private(err_sink[0])
+raise SystemExit(wrapper_code)
