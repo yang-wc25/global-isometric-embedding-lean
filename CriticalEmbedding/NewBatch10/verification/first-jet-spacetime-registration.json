@@ -1,0 +1,430 @@
+{
+  "schema": "B10.T21.phase1-registration.v1",
+  "prepared_at_utc": "2026-12-06 04:01:06 UTC",
+  "stage": "FROZEN AND REGISTERED; PHASE-ONE PUBLICATION PROPOSED; NO PROOF BODY",
+  "owner": "new batch 10; original existing root and three direct roles only",
+  "claimed_path": "CriticalEmbedding/NewBatch10/FirstJetSpacetimeChecks.lean",
+  "new_public_names": 0,
+  "anonymous_examples": 1,
+  "named_private_helpers": 0,
+  "frozen_plan": {
+    "path": "CriticalEmbedding/NewBatch10/FirstJetSpacetimePlan.md",
+    "bytes": 19015,
+    "git_blob_sha1": "021973d1f972efc8c90c7932046937673cfaae83",
+    "sha256": "00bf7601455ff50d81a00d2c0ee4ea9a3829bcb54b35a8227db91c40bad30819"
+  },
+  "frozen_header": {
+    "bytes": 994,
+    "git_blob_sha1": "b82f39672d0860c5fb3e80937b83527660eaa60c",
+    "sha256": "983509ff54f6676afd95156f6dd82dd4c3d556242565d82d5f9ffcf31126b0a2",
+    "lines": 20,
+    "terminal_LF": false,
+    "content": "example {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι] [Fintype κ]\n    (s : ι → X → ℝ) (t : κ → X → F) (x : X) (τ : ℝ)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x)\n    (ht : ∀ k, DifferentiableAt ℝ (t k) x)\n    (hscalar : Submodule.span ℝ\n      (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun k ↦ t k x) = ⊤)\n    (u₀ : X × ℝ → F) (hu₀ : DifferentiableAt ℝ u₀ (x, τ))\n    (c₀ : Option ι × κ → ℝ) :\n    let r : Option ι → X × ℝ → ℝ := fun j z ↦\n      match j with\n      | none => z.2\n      | some i => s i z.1\n    let g : Option ι × κ → X × ℝ → F := fun p z ↦ r p.1 z • t p.2 z.1\n    Function.Surjective\n      (fderiv ℝ (fun c : Option ι × κ → ℝ ↦\n        let u : X × ℝ → F := fun z ↦ u₀ z + ∑ p, c p • g p z\n        (u (x, τ), fderiv ℝ u (x, τ))) c₀)"
+  },
+  "reuse_inventory": {
+    "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-reuse-inventory.json",
+    "bytes": 42538,
+    "git_blob_sha1": "d702e749bd1aad840bf386b27dbfec52707a3434",
+    "sha256": "583872cdc9c3961ede5fe419004ac0153ab5fcda804871390ebe64b90ec13f93"
+  },
+  "claim": {
+    "issue": 1,
+    "id": 7451138221,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7451138221",
+    "created_at": "2026-12-06T03:59:19Z",
+    "bytes": 5846,
+    "git_blob_sha1": "4186a6e5159563e2074c2c831f6e43a22570723b",
+    "sha256": "05afc55bcd6baddd9781c62ff3866e7453b275c8b3d1a8371c93acbdfa92d1df",
+    "body": "【新增 B10 T21 阶段一互补单检查认领｜空间一阶联合张成 → 实际时空系数导数】\n\n仅新增认领 `CriticalEmbedding/NewBatch10/FirstJetSpacetimeChecks.lean`：1 个匿名 example、0 个新公开名、0 个具名私有 helper。复用本窗已登记的 T19 与 T20，在同一实际移动向量族、同一系数数组和同一背景函数上完成接线。原 Reference R02.b/L15–L16（认领评论7415607827）的全局法丛、共同图域、联合光滑族、相对端区、坏层覆盖及一个共同正则参数仍归原 owner，不重复认领。\n\n本次 root 在 2026-12-06 03:59:18 UTC 刷新当前 main `81f112550c8141bf488ce4e7302f4ea574e45aff`；完整非截断 tree `ea0da39920fa7115530f82f2c4e3400d93efb45a` 含 10867 blobs。已全读 546 条 Issue 评论至 7450985398，ID/body SHA256 `e898f446792aaacf9c4ed957818ac91ea57ae0ddbfb5c01311b4134788e1f1c0`，既有正文无变化，目标路径和两前驱 canonical producer 均缺席，无重复认领。AGENTS.md 与 claims/ 目录在完整树中均不存在；继续遵守已全读的 COORDINATION.md / DEPENDENCY_GRAPH.md / Issue #1。本轮唯一他组更新为已全文审读的 B01 十一份文档，不涉及本范围。\n\n三原直属角色均全文批准计划 `FirstJetSpacetimePlan.md`，19015 UTF-8B，Git `021973d1f972efc8c90c7932046937673cfaae83`，SHA256 `00bf7601455ff50d81a00d2c0ee4ea9a3829bcb54b35a8227db91c40bad30819`。独审回执1833B，Git `f50d1565f723693ee4f83eb5de115ee3cbbc88b8`，SHA256 `d69a185cde313dc7667ad97fcd9a5d17019af497860b9fba997584fce14ff6af`。以下994B/20行/无末LF头为唯一合同；Git `b82f39672d0860c5fb3e80937b83527660eaa60c`，SHA256 `983509ff54f6676afd95156f6dd82dd4c3d556242565d82d5f9ffcf31126b0a2`。\n\n```lean\nexample {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι] [Fintype κ]\n    (s : ι → X → ℝ) (t : κ → X → F) (x : X) (τ : ℝ)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x)\n    (ht : ∀ k, DifferentiableAt ℝ (t k) x)\n    (hscalar : Submodule.span ℝ\n      (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun k ↦ t k x) = ⊤)\n    (u₀ : X × ℝ → F) (hu₀ : DifferentiableAt ℝ u₀ (x, τ))\n    (c₀ : Option ι × κ → ℝ) :\n    let r : Option ι → X × ℝ → ℝ := fun j z ↦\n      match j with\n      | none => z.2\n      | some i => s i z.1\n    let g : Option ι × κ → X × ℝ → F := fun p z ↦ r p.1 z • t p.2 z.1\n    Function.Surjective\n      (fderiv ℝ (fun c : Option ι × κ → ℝ ↦\n        let u : X × ℝ → F := fun z ↦ u₀ z + ∑ p, c p • g p z\n        (u (x, τ), fderiv ℝ u (x, τ))) c₀)\n```\n\n六个 caller 类均在头内；不增加 X/F 的有限维、完备、非平凡、时间为零或系数为零假设。有限标量/向量张成前提本身是实质条件，不声称任意无限维域存在这种有限字典。空 ι 不能满足 hscalar；空 κ 由 hvector 强迫 F 平凡，仍覆盖退化目标。值与整个时空导数由 lambda 内同一实际 u 提供。\n\n冻结 DAG：ST0 去重/认领/阶段一发布 → ST1 实际 some/none 导数 → ST2 标量时空联合张成 → ST3 一次 T19 得同一 g 的真实 jet 张成；ST1 与 ht → ST4 一次 T20 得同一 g 在任意 c₀ 的实际系数导数；ST3+ST4+hu₀ → ST5 先算实际材料背景导数、再去外层常量并得满射；ST6 原环境恢复后的真实严格编译和原生核验。\n\n关键恒等式为 B(v−τb,Λ.comp inl)+b•(τ,snd)=(v,Λ)，b=Λ(0,1)。仅加入一行真实时间坐标；不假定原字典含字面常数。移动向量族使用 t∘fst，保留 τDt、sDt 与时间方向贡献，不冻结材料导数。ST4 不预设 ST3 满射，依赖图无循环。\n\n两个普通 imports 固定为 `CriticalEmbedding.NewBatch10.FirstJetProducts` 与 `CriticalEmbedding.NewBatch10.FirstJetParameter`。当前复用 inventory immutable blob `d702e749bd1aad840bf386b27dbfec52707a3434`，42538B/SHA256 `583872cdc9c3961ede5fe419004ac0153ab5fcda804871390ebe64b90ec13f93`：40 Mathlib+7 项目源码982513B及4前驱草稿10754B，共51个选定输入993267B；7条逐边 public-import 路径。计数已去重，不是完整传递闭包或原生证明。沿用已固定局部 JanetCartan、平行化/globalEmbedding 和 SphereEversion 复用边界；无新 package/Lake 改动、无第三方实现复制。\n\n【阶段二启动边界】此登记后先由 root 发布完整阶段一材料并完成 root 与独审 immutable 读回；此前仍禁止证明正文。完成后同一 proof 角色只可准备 1 份完整候选，并由原定义/复用与独审逐字检查。原执行器未恢复时只能归档 verification 下显式 UNCOMPILED OFFLINE DRAFT 的 .lean.txt，不能创建 canonical .lean、计入完成名或声称编译成功。root 仍唯一发布者和实际编译者；无新代理/孙代理。\n\n最新手动 pwd 在03:56:18 UTC仍在创建进程前 HTTP 502，零 Lean 命令。T18 postpublication R3 仍 UNKNOWN；旧 session 的 Unknown process id 不表示 Lean 成败。恢复先找原 receipt/logs/process/objects，再核 pins/真实最新源，在原共享锁中单线程执行前驱全部严格 gates、T21 -j 1 -DwarningAsError=true、两前驱完整 #check 与实际 #print axioms、联合三个 Checks+CriticalEmbedding 目标及默认 lake build。保留每次失败源和全量真实日志。\n\n当前 T19/T20 各2份完整未编候选，T21 0份完整候选/0 canonical/0 Lean/type/axiom命令；B10 已发布完成名98，最近联合原生范围96。主定理 Theorem 1 OPEN。此登记同时续报本窗持续工作；不建分支、不强推、不建定时或自动唤醒，后续依最新 main 的 expected_sha、force=false 上传并完整双读回。",
+    "root_full_body_readback_matched": true
+  },
+  "preclaim_checkpoint": {
+    "at_utc": "2026-12-06 03:59:18 UTC",
+    "head": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+    "tree": "ea0da39920fa7115530f82f2c4e3400d93efb45a",
+    "blobs": 10867,
+    "comments": 546,
+    "last_comment": 7450985398,
+    "comments_sha256": "e898f446792aaacf9c4ed957818ac91ea57ae0ddbfb5c01311b4134788e1f1c0"
+  },
+  "postclaim_checkpoint": {
+    "at_utc": "2026-12-06 04:00:06 UTC",
+    "head": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+    "comments": 547,
+    "issue_reported_count": 547,
+    "last": 7451138221,
+    "comments_sha256": "826dc0ed9052d0d1b0f532d2628f84e4177c10c87fbe02312148ee1f288aff9e",
+    "prior_bodies_unchanged": true
+  },
+  "independent_plan_review": {
+    "definitions_bridge": {
+      "decision": "approve exact 19015-byte plan, no revisions",
+      "plan_sha256": "00bf7601455ff50d81a00d2c0ee4ea9a3829bcb54b35a8227db91c40bad30819",
+      "header_bytes": 994,
+      "header_sha256": "983509ff54f6676afd95156f6dd82dd4c3d556242565d82d5f9ffcf31126b0a2",
+      "reported_full_text_lines": 146,
+      "reason": "Six caller classes, two ordinary imports, 47+4 input counts, source reachability, ST2 value correction, moving-vector derivative, same-g/c0 use, empty cases, ownership and pending native gates all consistent.",
+      "proof_or_Lean_execution": false
+    },
+    "theorem_proof": {
+      "decision": "approve exact 19015-byte plan, no revisions",
+      "plan_sha256": "00bf7601455ff50d81a00d2c0ee4ea9a3829bcb54b35a8227db91c40bad30819",
+      "header_bytes": 994,
+      "header_sha256": "983509ff54f6676afd95156f6dd82dd4c3d556242565d82d5f9ffcf31126b0a2",
+      "reason": "ST1–ST5 preserve arbitrary tau/c0 and actual material product/background derivatives. ST4 is independent of ST3 surjectivity. Paper example and empty cases hold. Full predecessor types/axioms and native check gates remain required.",
+      "proof_or_Lean_execution": false
+    },
+    "independent_audit": {
+      "receipt_text": "{\"at\":\"2026-12-06T03:54:25Z\",\"decision\":\"approve_static_phase1_for_registration_after_fresh_head_and_ledger\",\"head\":\"81f112550c8141bf488ce4e7302f4ea574e45aff\",\"tree\":\"ea0da39920fa7115530f82f2c4e3400d93efb45a\",\"full_tree_blobs\":10867,\"delta_since_d08\":{\"added\":9,\"modified\":2,\"deleted\":0,\"all_B01_documents\":true,\"new_state_bytes\":109639},\"issue1\":{\"count\":546,\"last\":7450985398,\"id_body_sha256\":\"e898f446792aaacf9c4ed957818ac91ea57ae0ddbfb5c01311b4134788e1f1c0\",\"reference_owner\":7415607827,\"exact_path_claims\":0},\"plan\":[19015,\"021973d1f972efc8c90c7932046937673cfaae83\",\"00bf7601455ff50d81a00d2c0ee4ea9a3829bcb54b35a8227db91c40bad30819\"],\"header\":[994,20,false,\"b82f39672d0860c5fb3e80937b83527660eaa60c\",\"983509ff54f6676afd95156f6dd82dd4c3d556242565d82d5f9ffcf31126b0a2\"],\"header_occurrences\":1,\"scope\":{\"public_names\":0,\"anonymous\":1,\"caller_classes\":6,\"ordinary_imports\":[\"FirstJetProducts\",\"FirstJetParameter\"],\"target_and_canonical_predecessors_absent\":true},\"source\":{\"root_inventory\":[40,7,4,993267],\"meaning\":\"selected Mathlib/project/draft files and aggregate bytes, not transitive closure\",\"independently_refetched_seven_named_Mathlib_files_bytes\":207992},\"math\":\"ST1-5: (v,L)=B(v-tau*b,L.comp inl)+b*(tau,snd), b=L(0,1); pull back the moving t, retain its derivative, apply T19 and T20 to the same g. Split the actual material derivative of u0+sum at fixed c before the outer coefficient derivative at arbitrary c0. Empty i contradicts scalar span; empty k forces trivial F. Pointwise only; collar, global family, incidence and common regular parameter stay with Reference.\",\"stage\":{\"registered\":false,\"complete_T21_candidates\":0,\"canonical_T21\":0,\"T21_Lean_commands\":0,\"T21_native_queries\":0,\"predecessor_drafts_each\":2,\"B10_published\":98,\"last_joint_native\":96,\"T18_postpublication_round3\":\"UNKNOWN\",\"Theorem1\":\"OPEN\"}}",
+      "receipt_hash": {
+        "bytes": 1833,
+        "git_blob_sha1": "f50d1565f723693ee4f83eb5de115ee3cbbc88b8",
+        "sha256": "d69a185cde313dc7667ad97fcd9a5d17019af497860b9fba997584fce14ff6af"
+      },
+      "receipt": {
+        "at": "2026-12-06T03:54:25Z",
+        "decision": "approve_static_phase1_for_registration_after_fresh_head_and_ledger",
+        "head": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+        "tree": "ea0da39920fa7115530f82f2c4e3400d93efb45a",
+        "full_tree_blobs": 10867,
+        "delta_since_d08": {
+          "added": 9,
+          "modified": 2,
+          "deleted": 0,
+          "all_B01_documents": true,
+          "new_state_bytes": 109639
+        },
+        "issue1": {
+          "count": 546,
+          "last": 7450985398,
+          "id_body_sha256": "e898f446792aaacf9c4ed957818ac91ea57ae0ddbfb5c01311b4134788e1f1c0",
+          "reference_owner": 7415607827,
+          "exact_path_claims": 0
+        },
+        "plan": [
+          19015,
+          "021973d1f972efc8c90c7932046937673cfaae83",
+          "00bf7601455ff50d81a00d2c0ee4ea9a3829bcb54b35a8227db91c40bad30819"
+        ],
+        "header": [
+          994,
+          20,
+          false,
+          "b82f39672d0860c5fb3e80937b83527660eaa60c",
+          "983509ff54f6676afd95156f6dd82dd4c3d556242565d82d5f9ffcf31126b0a2"
+        ],
+        "header_occurrences": 1,
+        "scope": {
+          "public_names": 0,
+          "anonymous": 1,
+          "caller_classes": 6,
+          "ordinary_imports": [
+            "FirstJetProducts",
+            "FirstJetParameter"
+          ],
+          "target_and_canonical_predecessors_absent": true
+        },
+        "source": {
+          "root_inventory": [
+            40,
+            7,
+            4,
+            993267
+          ],
+          "meaning": "selected Mathlib/project/draft files and aggregate bytes, not transitive closure",
+          "independently_refetched_seven_named_Mathlib_files_bytes": 207992
+        },
+        "math": "ST1-5: (v,L)=B(v-tau*b,L.comp inl)+b*(tau,snd), b=L(0,1); pull back the moving t, retain its derivative, apply T19 and T20 to the same g. Split the actual material derivative of u0+sum at fixed c before the outer coefficient derivative at arbitrary c0. Empty i contradicts scalar span; empty k forces trivial F. Pointwise only; collar, global family, incidence and common regular parameter stay with Reference.",
+        "stage": {
+          "registered": false,
+          "complete_T21_candidates": 0,
+          "canonical_T21": 0,
+          "T21_Lean_commands": 0,
+          "T21_native_queries": 0,
+          "predecessor_drafts_each": 2,
+          "B10_published": 98,
+          "last_joint_native": 96,
+          "T18_postpublication_round3": "UNKNOWN",
+          "Theorem1": "OPEN"
+        }
+      }
+    }
+  },
+  "inventory_role_reviews": [
+    {
+      "role": "definitions_bridge",
+      "decision": "approve exact inventory, no contract-affecting defects",
+      "inventory": {
+        "bytes": 42538,
+        "git_blob_sha1": "d702e749bd1aad840bf386b27dbfec52707a3434",
+        "sha256": "583872cdc9c3961ede5fe419004ac0153ab5fcda804871390ebe64b90ec13f93"
+      },
+      "independently_refetched": {
+        "files": 53,
+        "bytes": 1047545,
+        "each_full_blob_bytes_git_sha1_sha256_matched": true,
+        "each_fixed_commit_path_matched": true,
+        "selected_distinct_paths": 51,
+        "selected_distinct_git_blobs": 51,
+        "Mathlib_bytes": 946502,
+        "project_bytes": 36011,
+        "predecessor_draft_bytes": 10754
+      },
+      "public_imports": {
+        "paths": 7,
+        "edge_occurrences": 37,
+        "distinct_edges": 29,
+        "all_actual_public_import_lines_verified": true
+      },
+      "ordinary_imports_supported_at_source_level": true,
+      "new_Lake_dependencies": 0,
+      "nonblocking_observation": "Optional root_provenance text is absent for Spaces/ContinuousLinearMap.lean; fixed commit/path/bytes/hashes are independently verified.",
+      "files_written": 0,
+      "Git_mutations": 0,
+      "Lean_commands": 0
+    },
+    {
+      "role": "independent_audit",
+      "decision": "approve exact inventory for archival",
+      "reported_full_refetch_at_utc": "2026-12-06 03:59:17 UTC",
+      "inventory": {
+        "bytes": 42538,
+        "git_blob_sha1": "d702e749bd1aad840bf386b27dbfec52707a3434",
+        "sha256": "583872cdc9c3961ede5fe419004ac0153ab5fcda804871390ebe64b90ec13f93"
+      },
+      "independently_refetched": {
+        "files": 53,
+        "bytes": 1047545,
+        "every_utf8_bytes_git_blob_sha1_sha256_matched": true,
+        "distinct_selected_inputs": 51,
+        "selected_bytes": 993267,
+        "separate_prior_audits": 2,
+        "separate_prior_audit_bytes": 54278
+      },
+      "public_imports": {
+        "paths_verified": 7,
+        "edge_occurrences": 37,
+        "distinct_edges": 29,
+        "verified_actual_source_lines": true
+      },
+      "nonblocking_observation": "Spaces/ContinuousLinearMap.lean omits the optional historical root_provenance label; all source identity fields are present and the independent audit refetched all 27179 bytes. No inference about the root's historical reading mode is made.",
+      "native_result": false
+    }
+  ],
+  "current_tree": {
+    "commit": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+    "tree": "ea0da39920fa7115530f82f2c4e3400d93efb45a",
+    "truncated": false,
+    "blobs": 10867,
+    "no_AGENTS_or_claims_directory": true,
+    "canonical_new_or_predecessor_producers_absent": true
+  },
+  "shared_controls": [
+    {
+      "path": "COORDINATION.md",
+      "mode": "100644",
+      "sha": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "size": 2276
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "mode": "100644",
+      "sha": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "size": 3843
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "mode": "100644",
+      "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "size": 44
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "mode": "100644",
+      "sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "size": 1675
+    },
+    {
+      "path": "lakefile.lean",
+      "mode": "100644",
+      "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "size": 360
+    },
+    {
+      "path": "lake-manifest.json",
+      "mode": "100644",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "size": 3531
+    },
+    {
+      "path": "lean-toolchain",
+      "mode": "100644",
+      "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "size": 25
+    }
+  ],
+  "foreign_delta_read": {
+    "from": "d08aeb3b65645f8958f517dc7a2d6e3637fcb8d1",
+    "to": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+    "added": 9,
+    "modified": 2,
+    "deleted": 0,
+    "all_B01_documents": true,
+    "fully_read_files": 11,
+    "new_state_bytes": 109639,
+    "root_full_read_at_utc": "2026-12-06 03:48:36 UTC",
+    "B10_Lean_or_control_changes": 0
+  },
+  "roles_and_gates": {
+    "root": "sole publisher and actual compiler",
+    "definitions_bridge": "existing reuse/interface role; no new agent",
+    "theorem_proof": "existing proof role; must wait for root and independent actual stage-one readbacks",
+    "independent_audit": "existing independent audit; no new agent",
+    "descendants": 0,
+    "no_schedules_or_wakeups": true,
+    "publication": "fresh main and full ledger; sole parent; expected_sha; force=false; full immutable root and independent readback",
+    "offline_candidate_boundary": "After actual phase-one readbacks only, one complete .lean.txt candidate may be prepared and fully reviewed. No canonical .lean or accepted proof while original executor is unavailable."
+  },
+  "DAG": [
+    {
+      "id": "ST0",
+      "depends_on": [],
+      "goal": "Freeze exact anonymous header, narrow imports, reuse inventory, fresh ownership and stage-one publication before body."
+    },
+    {
+      "id": "ST1",
+      "depends_on": [
+        "ST0"
+      ],
+      "goal": "Actual Option some spatial pullback and none time-coordinate derivatives."
+    },
+    {
+      "id": "ST2",
+      "depends_on": [
+        "ST1"
+      ],
+      "goal": "Joint scalar spacetime span via B(v-tau*b,L.comp inl)+b*(tau,snd)."
+    },
+    {
+      "id": "ST3",
+      "depends_on": [
+        "ST2"
+      ],
+      "external_inputs": [
+        "ht",
+        "hvector",
+        "T19"
+      ],
+      "goal": "Actual same moving g jet span, preserving its material derivative."
+    },
+    {
+      "id": "ST4",
+      "depends_on": [
+        "ST1"
+      ],
+      "external_inputs": [
+        "ht",
+        "T20"
+      ],
+      "goal": "Actual coefficient HasFDerivAt for same g at arbitrary c0; no dependency on ST3 surjectivity."
+    },
+    {
+      "id": "ST5",
+      "depends_on": [
+        "ST3",
+        "ST4"
+      ],
+      "external_inputs": [
+        "hu0"
+      ],
+      "goal": "Split actual material background derivative and infer onto actual coefficient derivative."
+    },
+    {
+      "id": "ST6",
+      "depends_on": [
+        "ST5"
+      ],
+      "goal": "Restore original executor, recover T18 evidence first, then strict actual predecessor/consumer, full-type, axiom and Lake gates."
+    }
+  ],
+  "native_required": {
+    "shared_lock": "/workspace/shared/critical-lean-build.lock",
+    "Lean_threads": 1,
+    "strict_flags": [
+      "-j 1",
+      "-DwarningAsError=true"
+    ],
+    "predecessors": [
+      "CriticalEmbedding.NewBatch10.span_firstJets_of_smul",
+      "CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul"
+    ],
+    "full_check_and_print_axioms_for_both": true,
+    "one_complete_anonymous_header_source_review": true,
+    "joint_targets": [
+      "CriticalEmbedding.NewBatch10.FirstJetProductsChecks",
+      "CriticalEmbedding.NewBatch10.FirstJetParameterChecks",
+      "CriticalEmbedding.NewBatch10.FirstJetSpacetimeChecks",
+      "CriticalEmbedding"
+    ],
+    "final_default_lake_build": true,
+    "preserve_failed_versions_and_full_raw_logs": true,
+    "actual_status": "NOT RUN"
+  },
+  "latest_manual_executor_probe": {
+    "attempt_started_at": "2026-12-06 03:56:18 UTC",
+    "command": "pwd",
+    "workdir": "/workspace/scratch/b4ae3891f810",
+    "outcome": "exec_command CreateProcess failed while querying exec-server capabilities; HTTP 502 before process creation",
+    "process_created": false,
+    "exit_code": null,
+    "Lean_commands": 0
+  },
+  "preserved_prior_evidence": {
+    "T18_postpublication_round3": "UNKNOWN",
+    "old_session": 84598,
+    "empty_poll_at_utc": "2026-12-06 03:27:57 UTC",
+    "empty_poll_result": "Unknown process id; no Lean exit or log recovered",
+    "last_complete_observed_foreign_local_sync": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+    "local_files_in_that_historical_sync": 2151,
+    "current_remote_not_materialized": true
+  },
+  "status": {
+    "T19_complete_uncompiled_drafts": 2,
+    "T20_complete_uncompiled_drafts": 2,
+    "T21_complete_candidates": 0,
+    "T21_canonical_sources": 0,
+    "T21_Lean_commands": 0,
+    "T21_type_queries": 0,
+    "T21_axiom_queries": 0,
+    "B10_completed_published_names": 98,
+    "last_joint_native_scope": 96,
+    "Theorem1": "OPEN",
+    "fatal_counterexample": null,
+    "user_stop": false
+  },
+  "original_ownership": {
+    "reference_comment": 7415607827,
+    "preserved": [
+      "actual normal bundle",
+      "common material/bundle chart domain",
+      "joint smooth global family",
+      "relative endpoint collars",
+      "incidence strata and null projection",
+      "one common regular parameter"
+    ],
+    "no_claim_of_geometric_assembly": true
+  },
+  "prior_publication_receipts_carried_unchanged": {
+    "commit": "d08aeb3b65645f8958f517dc7a2d6e3637fcb8d1",
+    "root": {
+      "bytes": 2206,
+      "git_blob_sha1": "675469ebdce14b3f80d80ad8b616e7c4973cd59e",
+      "sha256": "783b0e0edfa7474498e3ca60a09e51835e1649a9e833c986ce0c7f34e8f8caa4"
+    },
+    "independent": {
+      "bytes": 975,
+      "git_blob_sha1": "31610df07426d0512a6c3573216e1a5ec2943875",
+      "sha256": "4e4dc1fc47cfd7409819ba522de7876e0769eb2d7528484c66d832712a53256a"
+    }
+  }
+}

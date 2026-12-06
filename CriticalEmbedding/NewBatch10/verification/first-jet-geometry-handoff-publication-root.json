@@ -1,0 +1,58 @@
+{
+  "schema": "B10-first-jet-geometry-handoff-root-postpublication-v1",
+  "observed_at_utc": "2026-12-06 03:39:37 UTC",
+  "observed_main": "d08aeb3b65645f8958f517dc7a2d6e3637fcb8d1",
+  "sole_parent": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+  "tree": "7d60e22c58c71668528e128d000150da769a28bf",
+  "full_trees": [
+    10854,
+    10858
+  ],
+  "tree_nontruncated": true,
+  "all_original_modes_shas_sizes_preserved": true,
+  "added_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetGeometryHandoff.md",
+      "bytes": 20926,
+      "git_blob_sha1": "daaa956517392086bcc383a3d379276364b87b3c",
+      "sha256": "567946113803d04f2c7bf11c7f08925f7f0cb947ad9ab29defc932bb6d243112"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-geometry-handoff-review.json",
+      "bytes": 31358,
+      "git_blob_sha1": "49322a4381cc824451f3305a00af992e536ae12a",
+      "sha256": "175523ffea1e6ee53023c3b0a3055f390e57c1e6a50bbf88453addaf3c327985"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-publication-root.json",
+      "bytes": 2747,
+      "git_blob_sha1": "3ae608f48e06c3cc6d4c08b9e90035201f5a8b60",
+      "sha256": "404cdfed8c8317e627822111f94467d5dabefeee639218da3e466843d35ddc54"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-publication-independent.json",
+      "bytes": 1169,
+      "git_blob_sha1": "ac0c718624d39182b0736e0cd7327ab3212d8fe2",
+      "sha256": "8e39391d015865c46a5f63e4c118940670fdef874a9dc8fd877bd3b348cadec9"
+    }
+  ],
+  "added_total_bytes": 56200,
+  "modified_existing": 0,
+  "deleted": 0,
+  "actual_update": {
+    "expected_sha": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+    "force": false,
+    "observed_success_at_utc": "2026-12-06 03:39:11 UTC"
+  },
+  "new_claims": 0,
+  "new_Lean_declarations": 0,
+  "new_Lean_or_native_queries": 0,
+  "T19_complete_uncompiled_texts": 2,
+  "T20_complete_uncompiled_texts": 2,
+  "T19_T20_canonical_Lean_files": 0,
+  "T19_T20_native_results": null,
+  "T18_postpublication_round3_status": "UNKNOWN",
+  "completed_published_B10_names": 98,
+  "last_joint_native_scope": 96,
+  "Theorem1": "OPEN"
+}
