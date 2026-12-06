@@ -1,0 +1,84 @@
+{
+  "window": "third-batch-03",
+  "phase": 1,
+  "local_interfaces_frozen": true,
+  "public_dag_frozen": false,
+  "claim_issue": 1,
+  "claim_comment": 7460523115,
+  "baseline": "d168aac74c00c613596481203a011b8d9bff09c8",
+  "source": {
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "lines": [
+      363,
+      365
+    ]
+  },
+  "scope": "CriticalEmbedding/ThirdBatch03/",
+  "nodes": [
+    {
+      "id": "TB03.R1",
+      "deps": [
+        "Coefficients.Continuation.existsInvertibleRectangularPivot"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "TB03.R2",
+      "deps": [
+        "Coefficients.Continuation.rectangularRankBadProjectionNull"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "TB03.R3",
+      "deps": [
+        "TB03.R1",
+        "TB03.R2"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "TB03.R4",
+      "deps": [
+        "TB03.R3"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "TB03.K1",
+      "deps": [
+        "Incidence.Funded.supportedFirstKernel",
+        "Mathlib matrix rank-nullity"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "TB03.K2",
+      "deps": [
+        "TB03.K1",
+        "Incidence.Funded.proportional_of_supported_kernel_union"
+      ],
+      "status": "planned"
+    }
+  ],
+  "native_acceptance": {
+    "owned_source_builds": "NOT RUN",
+    "owned_aggregate": "NOT RUN",
+    "axioms": "NOT RUN",
+    "root_build": "NOT RUN",
+    "main_theorem": "OPEN"
+  },
+  "team": {
+    "direct_agents": [
+      "reuse_bridge",
+      "proof",
+      "audit"
+    ],
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "descendants": 0,
+    "schedules": 0
+  }
+}
