@@ -1,0 +1,604 @@
+{
+  "status": "STATIC_SOURCE_DIFFERENCE_ONLY",
+  "source_target": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+  "target_module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonFirstArrayChecks",
+  "baseline_module": "CriticalEmbedding.ThirdBatch09.Checks",
+  "baseline_compressed_sha256": "f93388ede6473c8c34f62aaee050dbaf1d2b32406b3d4d68ab867c2ffe623b7c",
+  "source_parser": "/workspace/scratch/5766e829245c/runtime/module-build.py",
+  "parser_file_sha256": "88168768407923b511aae0a6c809df76c1f244d163616a00e29294a500aa1354",
+  "provider_manifest_sha256": "5ca7147911b303aa11e7024e63d44cb77e343a941cf867f5cc5a0ca5986ee65d",
+  "materialized_candidate_archive_sha256": "456325d6eff8a0f38780a568ec860484b511ac9adfe166ffe6d0a23369ded54f",
+  "fixed_criticalembedding_trees_at_target": {
+    "Convergence": "cb92b5b67befafe9945ba00c3281828514413ceb",
+    "Installation": "7500bd2183ba64c4a48603c2d0e2c1d80fa5522a"
+  },
+  "scope": "imports without Lean-sysroot objects; all shared source files were rehashed and matched the prior Checks baseline; no native process and no lookup inside live build upper",
+  "source_counts": {
+    "root": 44,
+    "globalEmbedding": 59,
+    "mathlib": 3445,
+    "batteries": 73,
+    "importGraph": 35,
+    "aesop": 132,
+    "Qq": 14,
+    "plausible": 13,
+    "LeanSearchClient": 4,
+    "proofwidgets": 13
+  },
+  "source_total": 3832,
+  "checks_total": 3870,
+  "shared_source_total": 3797,
+  "new_source_total": 35,
+  "checks_only_total": 73,
+  "unresolved_imports": 0,
+  "source_names_sha256_sorted_newline": {
+    "all": "ba5918f11238dd34a6d0dff6bcc90504f69f895297f68687251eda6018013dda",
+    "shared": "1802d297898a95eaee33fa46bd1a0c46716f481bdebcd31fb6ad15ae00d0f02a",
+    "new": "89dc7f8623436168f15f77218c87cfced581e9ea4a2d6b0054311d01a3d24a2d",
+    "checks_only": "9b9dedfa9caf7863218b56a0f95e07e3ada75c1caa441f326e5f6bc832175a03"
+  },
+  "exact_delta": [
+    {
+      "module": "CriticalEmbedding.Convergence.Checks.NearUnitMoments",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean",
+      "git_blob": "212142334112e619a24ca67db5de2d1d6350b266",
+      "sha256": "19004a88483a68bba19c5b397be0bdd835dfce58a55ed69f1f7efe480c600305",
+      "imports": [
+        "GlobalEmbedding.Offline.MomentCoefficients",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Checks.UniformMomentKernel",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Checks/UniformMomentKernel.lean",
+      "git_blob": "b591434ee89436f3405e4685274aa6ac85089f4d",
+      "sha256": "3b84f8e0c2ae8dc3908827bca2efc5ecae1eeaee7e4ad3efce6a0b9e00803d5e",
+      "imports": [
+        "CriticalEmbedding.Convergence.Checks.NearUnitMoments",
+        "CriticalEmbedding.Convergence.Checks.WeightedKernel",
+        "GlobalEmbedding.Offline.MomentKernelExistence"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Checks.WeightedKernel",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Checks/WeightedKernel.lean",
+      "git_blob": "c2cd1a3ba38fc148712057ee75f435f0f7401634",
+      "sha256": "e01fde30e42391c9c89d16ccd9b0ff406c98703efe531f29d3d09c25cee1642d",
+      "imports": [
+        "GlobalEmbedding.Offline.MomentKernel"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.FullTensorTransfer",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/FullTensorTransfer.lean",
+      "git_blob": "8e3948813920238129d75514601ac3668da771b4",
+      "sha256": "bcf4f66898f3885439646312c8ea2ba35840f8070ecaa041e25b6b118b51520f",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.TensorFieldPairings"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.PrefixBudget",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/PrefixBudget.lean",
+      "git_blob": "ce684a1990487b1f70fd05cc871ecb1978ab72bb",
+      "sha256": "66f8817952845dce946c2fdb6f6bd54a2838668134bd9d2f7a2a4292f76549b1",
+      "imports": [
+        "CriticalEmbedding.Convergence.Checks.BlockBudget",
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Topology.MetricSpace.Pseudo.Basic"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.SmoothedCorrectionPair",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/SmoothedCorrectionPair.lean",
+      "git_blob": "c6046fe4a4f0b64e70541ba6ffda770836745764",
+      "sha256": "7d5b897c464119ff4c2ba5125c9a8e52b54e9e7413f705bc1bdc03d02100bc88",
+      "imports": [
+        "CriticalEmbedding.Convergence.FullTensorTransfer",
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSymmetry",
+        "CriticalEmbedding.Convergence.Smoothing.UnifiedEstimates"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.Approximation",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/Approximation.lean",
+      "git_blob": "b124b14420a515b2d8fe609a4c5d61460ca220de",
+      "sha256": "59915d1772a73c00cbea73238ef384f6907b52644dd1b81472f2698bc8c30cce",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.MomentCancellation",
+        "CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean",
+      "git_blob": "a6ac92c280b0270fbf1dfe6ff488f1e89dfb4115",
+      "sha256": "737f4a56418ab6f5d330c7d5d61d29af3170df4d349d7382a6b8e41c89286e53",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartSmoothing"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.BufferedApproximation",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/BufferedApproximation.lean",
+      "git_blob": "bd3910dbd86fd41375d94f9ee92ba1cac3589889",
+      "sha256": "c6c2f85e534c96815c43e6c660d039db867564e9c254ca928d534691edb5c2a7",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.UnifiedEstimates"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.ChartApproximation",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/ChartApproximation.lean",
+      "git_blob": "b747f4904bb7e42be7c6484c921d2f6e17b457f6",
+      "sha256": "7f70dfc9a201524a3a69a72379a345564e6b1c1c243c8d650ff2701f65d3f531",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartBounds",
+        "CriticalEmbedding.Convergence.Smoothing.BufferedApproximation"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.ChartApproximationBounds",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/ChartApproximationBounds.lean",
+      "git_blob": "3a9d284aa51422088ed5ba5ff5ee758430b55215",
+      "sha256": "cf79ba65b3f054ea73ef42e23cbcb53e47657acdb914fa2331f3c1a0efe29ea0",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartApproximation"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.ChartBounds",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean",
+      "git_blob": "6e67e817e0fa67d193a320e996e69aeeac49a233",
+      "sha256": "c20d768c8ef050d88dd48c64ad379b63018fe6df1f5e37fedb051b8db9090c13",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartSmoothing",
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+        "CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.ChartDisplacementGain",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/ChartDisplacementGain.lean",
+      "git_blob": "01f6391f426e2a2c4fed452bba8e67600131df8d",
+      "sha256": "c67b690690f4a75dc8bab859f9c39a6e0ade2c109ede897a183670d35211e1a8",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartApproximationBounds",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorBounds"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.ChartSmoothing",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean",
+      "git_blob": "30ca4ee65303de9cf1db071320867e4a7b631e77",
+      "sha256": "6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Convolution",
+        "Mathlib.Geometry.Manifold.PartitionOfUnity",
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+        "Mathlib.Topology.MetricSpace.Thickening"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.ChartTensorBounds",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean",
+      "git_blob": "1bb481321f3b8890984514bd5b1555987ed2de3d",
+      "sha256": "993601764be1d11d637516eada319803896c6f609c1148858e6843806c7c1248",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.ChartBounds"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean",
+      "git_blob": "be5b5404143df24f0f768ecc89c03dae6772f500",
+      "sha256": "fd0a8c80135108812576768c86e3f6392300cb53df0b895ae4721d658a4f7424",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing",
+        "Mathlib.Geometry.Manifold.MFDeriv.Atlas",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean",
+      "git_blob": "1d523af30e082e00e969081f0b69bf6b0a897260",
+      "sha256": "8c9f93f66f899657d235a8bbe9618be94571b5a7bba09c922c6cb9c26b509ff0",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartSmoothing",
+        "Mathlib.Analysis.Normed.Operator.Bilinear",
+        "Mathlib.Geometry.Manifold.VectorBundle.Hom",
+        "Mathlib.Geometry.Manifold.VectorBundle.Tangent"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean",
+      "git_blob": "35daf452174ac0e1fe7da414c207c703fee0de4d",
+      "sha256": "d24f1e329237b501cb075d8b1675e625c8d1c9a47fab1785c1c5201f4743545c",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.KernelScaling",
+        "GlobalEmbedding.Offline.LocalKernelGain"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.KernelScaling",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/KernelScaling.lean",
+      "git_blob": "e7f0cdf421fc25d4b55c47721c46f17335fde4ad",
+      "sha256": "002f2c0acb7d73026d195a61d82ac6b59ca38c21c71299a203f7b31f08d9cbc0",
+      "imports": [
+        "CriticalEmbedding.Convergence.Checks.UniformMomentKernel"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSmoothing",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean",
+      "git_blob": "c67d06a92f3728d06d1613159273949768d9e8d2",
+      "sha256": "a1cb36b16196a81bdfd4ee458a0ffbc0d44d713bf49c344d96c56f6ff67a67f8",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSymmetry",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSymmetry.lean",
+      "git_blob": "a610bd5f8f146952ed76486c83d3d19514862ec4",
+      "sha256": "8e6f3d0f22ab05db17dca1484d1896f2440e86973edfa4fa92a37343e3f061cd",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.TensorSymmetry"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.MomentCancellation",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean",
+      "git_blob": "1c46681f1521cb5f0d5fcd27f1f6fc63d02cff1c",
+      "sha256": "4437dd1bbc7c40daa481b5cdee3a7d0d1372105f3e38b234b248cdbc2c443956",
+      "imports": [
+        "CriticalEmbedding.Convergence.Checks.UniformMomentKernel",
+        "GlobalEmbedding.Offline.SignedSmoothing"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.RealGramSmooth",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean",
+      "git_blob": "b3f27c7fc5e586db3098567edfd5a4d9116b2d3d",
+      "sha256": "a0edef83cada977ba3626ecae74ebe96b2d8950c8082942afccef1f2be49e7c2",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.TensorFieldPairings",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/TensorFieldPairings.lean",
+      "git_blob": "14d4fea5d62da03b675a8a13264380ab06115f85",
+      "sha256": "127f1cbc96116d4947c0a549b7be2a5c77be3731cbbf932d70ca998c6c19e3e2",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean",
+      "git_blob": "94b401601107dfb182d90dab4d37c1236b3ee608",
+      "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/TensorSectionCoordinates.lean",
+      "git_blob": "0429be53b146e1faaf28bc7da19857605591e9b8",
+      "sha256": "4a2ff9941fca046d8334dab9b90c0cdb9f07a83edd9792dc923f8cfc1469983f",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.RealGramSmooth",
+        "CriticalEmbedding.Convergence.ErrorTransferJets",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames",
+        "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+        "Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.TensorSymmetry",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean",
+      "git_blob": "7ea157ef32f3b96e6d70d5e2683e31f4f87b6538",
+      "sha256": "d14580ad741c99f679dafac58c6b0228c549911ae3277254e61042bdfa8fc673",
+      "imports": [
+        "GlobalEmbedding.Offline.SignedSmoothing",
+        "Mathlib.Analysis.Normed.Operator.Bilinear",
+        "Mathlib.LinearAlgebra.BilinearForm.Properties",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.UnifiedEstimates",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean",
+      "git_blob": "a211f33403ee607113f25eed089e37b11b353d5a",
+      "sha256": "4727d3da7f9f0331fb05709d41eb29c224a9c98b7a3bf7c223aded02047b9ffd",
+      "imports": [
+        "CriticalEmbedding.Convergence.Smoothing.Approximation"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeJets",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Installation/NativeJets.lean",
+      "git_blob": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+      "sha256": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69",
+      "imports": [
+        "CriticalEmbedding.Installation.NativeResidual",
+        "Initialization.Geometry.CenteredRescaling",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeResidual",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Installation/NativeResidual.lean",
+      "git_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+      "imports": [
+        "CriticalEmbedding.Installation.Bridges",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "CriticalEmbedding Convergence/Installation original Git blob at fixed target commit",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonFirstArray",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonFirstArray.lean",
+      "git_blob": "5ed4b28d178a3c3c4ab829d682b8280585336e78",
+      "sha256": "f9788948ce4a8e8a0fb9aa6b600409080fbe08829d9636a8f80818d222edfbfa",
+      "imports": [
+        "CriticalEmbedding.Installation.NativeJets",
+        "CriticalEmbedding.Convergence.SmoothedCorrectionPair",
+        "CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows",
+        "CriticalEmbedding.Convergence.Smoothing.ChartDisplacementGain"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "owned candidate bytes from fixed archive sources.json",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonFirstArrayChecks",
+      "package": "root",
+      "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonFirstArrayChecks.lean",
+      "git_blob": "60253f41d9782c09c9848291179d5a89d9760c32",
+      "sha256": "c914630f24b0584cd5a6c990a3b95714f125dac932b97d2967ca3ee3693e687d",
+      "imports": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonFirstArray",
+        "CriticalEmbedding.Convergence.BlockSchedule",
+        "CriticalEmbedding.Convergence.PrefixBudget",
+        "CriticalEmbedding.Installation.NativeJets",
+        "CriticalEmbedding.Convergence.SmoothedCorrectionPair",
+        "CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows",
+        "CriticalEmbedding.Convergence.Smoothing.ChartDisplacementGain"
+      ],
+      "source_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "source_identity": "owned candidate bytes from fixed archive sources.json",
+      "preexisting_provider": "no project build lower in the frozen Lake layout"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.LocalKernelGain",
+      "package": "globalEmbedding",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/LocalKernelGain.lean",
+      "git_blob": "abd142489413d8310f3a10ac52e2b50c6182cfc5",
+      "sha256": "a0b1130e142482c736638e9af95d7b470e010d9f0b4a3565d82d3804dd9b19f2",
+      "imports": [
+        "GlobalEmbedding.Offline.LocalSmoothingDerivatives",
+        "GlobalEmbedding.Offline.IteratedJetNorms"
+      ],
+      "source_commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source_identity": "export dependency at fixed manifest Git blob",
+      "frozen_lower_trace": null,
+      "frozen_lower_olean": null
+    },
+    {
+      "module": "Initialization.Geometry.CenteredRescaling",
+      "package": "globalEmbedding",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Initialization/Initialization/Geometry/CenteredRescaling.lean",
+      "git_blob": "6f2ee96b8c6a3aa290261c6144e87381f7d87e6f",
+      "sha256": "2b6e5f63414dab106763a2291dbb28d7f87224e8a1ed2effa849248b315843ff",
+      "imports": [
+        "Initialization.Geometry.CoframeFreezing"
+      ],
+      "source_commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source_identity": "export dependency at fixed manifest Git blob",
+      "frozen_lower_trace": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CenteredRescaling.trace",
+      "frozen_lower_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CenteredRescaling.olean",
+      "trace_sha256": "374c812e2620ddb883fc03916ace8ee3cceac06b0e39f127d4d366c1ddb94c19",
+      "frozen_lower_declared_outputs": [
+        {
+          "suffix": ".olean",
+          "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CenteredRescaling.olean",
+          "lake_hash": "83f6a37fd89345d5"
+        },
+        {
+          "suffix": ".ilean",
+          "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CenteredRescaling.ilean",
+          "lake_hash": "5e7d96f85011fa27"
+        },
+        {
+          "suffix": ".c",
+          "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/ir/Initialization/Geometry/CenteredRescaling.c",
+          "lake_hash": "892f06a2a352791c"
+        }
+      ]
+    },
+    {
+      "module": "Initialization.Geometry.CoframeFreezing",
+      "package": "globalEmbedding",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Initialization/Initialization/Geometry/CoframeFreezing.lean",
+      "git_blob": "f1b958be48e7e66bd12c96620c8a38fa65f56d53",
+      "sha256": "80880fe325e0d774aa88d6fa9e58c2751e89cf3a06ba0298d1327cf0aa2b84da",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Comp",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Topology.MetricSpace.ProperSpace",
+        "Mathlib.Tactic"
+      ],
+      "source_commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source_identity": "export dependency at fixed manifest Git blob",
+      "frozen_lower_trace": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CoframeFreezing.trace",
+      "frozen_lower_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CoframeFreezing.olean",
+      "trace_sha256": "90e0573ba3f1c5af0af0075d8d562d3e4b6e9536619d271cff41e2de9d5de0a1",
+      "frozen_lower_declared_outputs": [
+        {
+          "suffix": ".olean",
+          "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CoframeFreezing.olean",
+          "lake_hash": "209577d0ed7b76cd"
+        },
+        {
+          "suffix": ".ilean",
+          "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Initialization/Geometry/CoframeFreezing.ilean",
+          "lake_hash": "0ad7b8e417b17aa5"
+        },
+        {
+          "suffix": ".c",
+          "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/ir/Initialization/Geometry/CoframeFreezing.c",
+          "lake_hash": "90052516a4447b5b"
+        }
+      ]
+    }
+  ],
+  "fixed_external_source_pins": {
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+  },
+  "delta_counts_by_package": {
+    "globalEmbedding": 3,
+    "root": 32
+  },
+  "notes": "Lower existence plus trace and textual .hash agreement identify reuse candidates only. Lake decides dependency freshness. The original Checks may still be in flight. The built-in Lean standard library is outside both graphs."
+}

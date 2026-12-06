@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "EXACT_SOURCE_AND_EXECUTOR_RECOVERY_CHECKPOINT",
+  "source_capture_utc": "2026-12-06T23:37:31.442008+00:00",
+  "native_snapshot_utc": "2026-12-06T23:39:57.257361+00:00",
+  "original_owned_tree": "d16cbbb5209606dba45d5273bf0212c95a16a662",
+  "original_session": {
+    "id": 89980,
+    "lean_exit": "UNKNOWN",
+    "wrapper_exit": "UNKNOWN",
+    "report_sha256": "eadf3cd4fad2f92cbd689c16a4c46f9f4183881538496b34f9afa74c0dd5a241"
+  },
+  "new_session": {
+    "id": 21194,
+    "status_at_snapshot": "RUNNING",
+    "canonical_exit_at_snapshot": null,
+    "accepted_target_gates_at_snapshot": 0
+  },
+  "record_container": {
+    "records": 29,
+    "original_text_bytes": 152033
+  },
+  "files": [
+    {
+      "path": "verification/executor-recovery-01/records.json",
+      "bytes": 168183,
+      "sha256": "a80b99c00973d24b35285196372373f47206b546944d76f827a11f571382fb09",
+      "git_blob": "9df6669aec9081aa5df07b2c97bfafc92eb15a52",
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "verification/executor-recovery-01/pi3-v1-late-recovery-full-content.json",
+      "bytes": 482270,
+      "sha256": "13f6db9007cdbb85fc2bfaf66b85bb25ec1c71aa79f065b9e7cf8de6da5fc530",
+      "git_blob": "6a493c4a66dd0ec19bf74c79d9c4b50dcaf6a0b4",
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "verification/executor-recovery-01/material-family-reuse.md",
+      "bytes": 17029,
+      "sha256": "71094ac2bb3ded523a1296410a91586496e22e7c80ee5bba25df00588dc7da76",
+      "git_blob": "482ed6ff929033e5b309f6755d2545d5a1df536b",
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "verification/executor-recovery-01/sc1-checks-fixed-source-delta-01.json",
+      "bytes": 33482,
+      "sha256": "fc61a9b798741209e36870d2fd0375b1d3f61d18b8feb87746bd9285d825fa77",
+      "git_blob": "55c2d01583f8ed24ceec16476fbf4c74efa46772",
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "verification/executor-recovery-01/native-running-snapshot.json",
+      "bytes": 167656,
+      "sha256": "a6892b037c298724020b1fa4e462f46b0b30b378a1ad407cafccce8cd59292fb",
+      "git_blob": "07e103e3c892d3c309b9295a49ed0419d22d7c8b",
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "verification/executor-recovery-01/README.md",
+      "bytes": 5364,
+      "sha256": "6f19dedfdd6f14309d2314aa374301ee883cf3ebca97e8e9507a641ccbb85454",
+      "git_blob": "c271641fc7925e545af716e39e969b70b08272b6",
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "verification/executor-recovery-01/checks-source-provider-evidence.json.gz",
+      "bytes": 630112,
+      "sha256": "f93388ede6473c8c34f62aaee050dbaf1d2b32406b3d4d68ab867c2ffe623b7c",
+      "git_blob": "4fac9adced8c3ad47654132b441f5237c278740e",
+      "encoding": "binary gzip"
+    }
+  ],
+  "appended_documents": [
+    {
+      "path": "AUDIT.md",
+      "preserved_prefix_bytes": 119932,
+      "preserved_prefix_sha256": "59fbe7228ffe11d731d99f8bc41fa9c050f8cf4dea5921dbd84ede58246c0f99",
+      "bytes": 121400,
+      "sha256": "1a004d582f3ceece2243963606c7f7acca2eb61e247cdb7940924b07339c05c5",
+      "git_blob": "89e8482879b87af09a04d04590488b86be01006d"
+    },
+    {
+      "path": "REUSE.md",
+      "preserved_prefix_bytes": 90257,
+      "preserved_prefix_sha256": "de3d440010226b9206f08e58a471fc96a83242cc0f9bff988b9e6fed77b8de55",
+      "bytes": 91863,
+      "sha256": "ca01b4507c6a2df17c9d2b91d19f8c4544b2d714d5456fc74f3fb8831b6bb767",
+      "git_blob": "3538c1ca78eebb2ab185a6a54cfcf2ee56c3bd74"
+    }
+  ],
+  "preserved_other_owned_files_and_five_verification_subtrees": true,
+  "canonical_lean_changes": 0,
+  "dag_changes": 0,
+  "new_mathematical_claims": 0,
+  "new_public_names": 0,
+  "full_source_index": {
+    "compressed_bytes": 630112,
+    "compressed_sha256": "f93388ede6473c8c34f62aaee050dbaf1d2b32406b3d4d68ab867c2ffe623b7c",
+    "decompressed_bytes": 1900183,
+    "decompressed_sha256": "089e7f7bb6688f91be8b605fe09e950a40badb5ffdce6e6ec365e4d29908e768",
+    "module_records": 3870
+  },
+  "exact_theorem_1": "OPEN",
+  "meaning": "Late recovery, source review, preexecution static checks, Python control-flow test and actual native running snapshot are distinct. No historical or new terminal result is inferred."
+}
