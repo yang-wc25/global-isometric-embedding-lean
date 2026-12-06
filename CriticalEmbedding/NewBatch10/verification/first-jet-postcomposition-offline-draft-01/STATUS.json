@@ -1,0 +1,91 @@
+{
+  "schema": "b10-first-jet-postcomposition-offline-draft-v1",
+  "prepared_at_utc": "2026-12-06 11:37:18 UTC",
+  "preparation_main": "bc85feb0239914b3483960303a4454b9bf51e96d",
+  "claim": 7456453136,
+  "phase1_publication": "bc85feb0239914b3483960303a4454b9bf51e96d",
+  "status": "UNCOMPILED_OFFLINE_DRAFT",
+  "scope": "Two exact source candidates, four static reviews, cache preparation and two earlier actual phase-one postpublication receipts.",
+  "header": {
+    "bytes": 534,
+    "git": "bcb7d3ff91eda9e232fdd75d084e03d4d6de25b5",
+    "sha256": "bc11e941cd7460813857db29a5cafb67811b89d3152a8ce36d663e50ed415475"
+  },
+  "producer": {
+    "bytes": 2313,
+    "git": "b4d5be9209f14feef667dd7b8dea87a8b3bbc9a7",
+    "sha256": "9b13579bc13e76c7eeb89fd279c31a6cb39398b9ec81492da80e5c220dafa8e2",
+    "lines": 56,
+    "terminal_lf_count": 1
+  },
+  "observer": {
+    "bytes": 5206,
+    "git": "d20a8ac5bf38f0e3924f88c8e76b496e920fddf1",
+    "sha256": "04cde16f2a36603699be058b30d20b85aaf54a9a01092f8db9532e78a67f32e0",
+    "lines": 106,
+    "terminal_lf_count": 1
+  },
+  "authorization": {
+    "at_utc": "2026-12-06 11:21:58 UTC",
+    "scope": "T27 phase two implementation of the frozen 534B head and four anonymous consumers only",
+    "phase1_main": "bc85feb0239914b3483960303a4454b9bf51e96d",
+    "root_actual_post_at_utc": "2026-12-06 11:20:52 UTC",
+    "independent_actual_post_at_utc": "2026-12-06 11:20:55 UTC",
+    "original_three_agents_only": true,
+    "root_only_Git_and_native_writer": true,
+    "offline_candidate_only_until_actual_native_gates": true,
+    "proof_body_authorized_now": true,
+    "no_new_claims": true
+  },
+  "planned_public": 1,
+  "planned_anonymous": 4,
+  "canonical_Lean_added": 0,
+  "native_commands": 0,
+  "native_type_outputs": 0,
+  "native_axiom_outputs": 0,
+  "native_exit_codes": [],
+  "cache_commands": 0,
+  "cache_frontier": {
+    "bytes": 5019,
+    "git": "da548a6ed6deedefcf8af78340453e7086f27e0e",
+    "sha256": "32e636f71b4186d007844cc1fa2595776c182e7d02a1b04c4b7f683155a1e292"
+  },
+  "accepted_delta": 0,
+  "B10_published_names": 98,
+  "last_completed_joint_axiom_names": 96,
+  "legacy_PublishedAll_names": 91,
+  "T19_through_T27": "not natively accepted",
+  "T18_R3": "UNKNOWN",
+  "T18_R4": "UNKNOWN",
+  "Theorem1": "OPEN",
+  "next_gate": "Recover the same entry, inspect old evidence, verify current inputs, use a new round under the existing lock, execute strict producer and observer, complete type and actual axioms, refreshed explicit joint targets and ordinary Lake gate.",
+  "earlier_actual_posts": {
+    "root": {
+      "bytes": 2129,
+      "git": "bbad45c5906076d44e4c5de17d9d53b8db1ece83",
+      "sha256": "51cfea9ad26e453f9429d590a5a6b26eee1c768d1e0d94555e8cd0b50b8db1d4"
+    },
+    "independent": {
+      "bytes": 1234,
+      "git": "3805ad1e108dd204881bdd6d9176217230522608",
+      "sha256": "3e175fd7812ba16ddaaec66065e048cef9d5d5c990825f1df1e69c6042d6155b"
+    }
+  },
+  "source_only_reviews": {
+    "author": {
+      "bytes": 1033,
+      "git": "80f50dacce2cdaeb83edcd9f2399e33dcda288a0",
+      "sha256": "f755fec112ecb70f54c9ab6ebfc751fb7fcb7a2204010e71ec083ff670c7a69e"
+    },
+    "definitions": {
+      "bytes": 1130,
+      "git": "bf37bb1eb27795d7b118dde246da4b7314603a56",
+      "sha256": "f7b393e144ed1044f486195b72520cdb66f783be574a55171bc3cc2ac8c9ef14"
+    },
+    "independent": {
+      "bytes": 1970,
+      "git": "e9fd31f9c1817c013daa4f54e73f3e060ab8397d",
+      "sha256": "11c3d4f9ddb69828107f7b0c95c4df6c805fa4ad295be972f2bb3cf9cf2f8d94"
+    }
+  }
+}

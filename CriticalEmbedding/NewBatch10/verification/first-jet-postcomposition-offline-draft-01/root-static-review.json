@@ -1,0 +1,128 @@
+{
+  "schema": "b10-first-jet-postcomposition-root-static-review-v1",
+  "at_utc": "2026-12-06 11:36:06 UTC",
+  "decision": "Archive these exact uncompiled candidates; native gates still required",
+  "claim": 7456453136,
+  "phase1_commit": "bc85feb0239914b3483960303a4454b9bf51e96d",
+  "phase2_authorization": {
+    "at_utc": "2026-12-06 11:21:58 UTC",
+    "scope": "T27 phase two implementation of the frozen 534B head and four anonymous consumers only",
+    "phase1_main": "bc85feb0239914b3483960303a4454b9bf51e96d",
+    "root_actual_post_at_utc": "2026-12-06 11:20:52 UTC",
+    "independent_actual_post_at_utc": "2026-12-06 11:20:55 UTC",
+    "original_three_agents_only": true,
+    "root_only_Git_and_native_writer": true,
+    "offline_candidate_only_until_actual_native_gates": true,
+    "proof_body_authorized_now": true,
+    "no_new_claims": true
+  },
+  "producer": {
+    "bytes": 2313,
+    "git": "b4d5be9209f14feef667dd7b8dea87a8b3bbc9a7",
+    "sha256": "9b13579bc13e76c7eeb89fd279c31a6cb39398b9ec81492da80e5c220dafa8e2",
+    "lines": 56,
+    "terminal_lf_count": 1
+  },
+  "observer": {
+    "bytes": 5206,
+    "git": "d20a8ac5bf38f0e3924f88c8e76b496e920fddf1",
+    "sha256": "04cde16f2a36603699be058b30d20b85aaf54a9a01092f8db9532e78a67f32e0",
+    "lines": 106,
+    "terminal_lf_count": 1
+  },
+  "source_transport": "Root received full original texts, recomputed exact author byte/Git/SHA identities, uploaded immutable blobs and fully read them back.",
+  "header": {
+    "bytes": 534,
+    "git": "bcb7d3ff91eda9e232fdd75d084e03d4d6de25b5",
+    "sha256": "bc11e941cd7460813857db29a5cafb67811b89d3152a8ce36d663e50ed415475"
+  },
+  "header_exact_once": true,
+  "public_theorems": 1,
+  "named_helpers": 0,
+  "anonymous_examples": 4,
+  "actual_public_calls_in_observer": 4,
+  "producer_public_imports": [
+    "Mathlib.Analysis.Calculus.ContDiff.Comp"
+  ],
+  "observer_ordinary_imports": [
+    "CriticalEmbedding.NewBatch10.FirstJetPostcomposition",
+    "CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal"
+  ],
+  "caller_instances": 6,
+  "independent_Type_binders": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "no_extra_finite_or_complete_or_nontrivial_premise": true,
+  "forbidden_placeholder_scan_hits": 0,
+  "model_proof": "Uses actual HasFDerivAt rho and actual HasFDerivAt (fderiv rho), then actual prod/clm_comp derivative. The mixed term is (B u).comp D; the original hR cancels both components of (Rv,R.comp(K-(B(Rv)).comp D)).",
+  "consumers": [
+    "Full general contract reproduced; invokes the public theorem.",
+    "Every actual rectangular pivot-open point, arbitrary material D; uses local C2 and vertical inr right inverse; no normal=0 premise.",
+    "Fin 0 -> real specialization invokes the theorem; subsingleton pays hR only.",
+    "Same rho(t)=t+t^2 and actual Phi: invokes theorem for onto, separately differentiates derivative field using clm_apply and evaluates the mixed direction to 2."
+  ],
+  "real_family_boundary": "No actual material-family germ, ambient parameter-jet rank, joint smoothness or global geometry is inferred from this model.",
+  "native_risks": [
+    "Elaboration of CLM product/composition and DFunLike.congr_fun in producer happ.",
+    "Observer pointwise definitional reduction through smulRight, flip, comp and scalar action.",
+    "Tactic/import visibility and strict warnings.",
+    "Actual full type and axiom outputs, exact joint target union and ordinary Lake gate."
+  ],
+  "canonical_preparation_only": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetPostcomposition.lean",
+      "remove_first_bytes": 28,
+      "bytes": 2285,
+      "git": "67d46ec778a4c6a0229d5029139a5796cd617868",
+      "sha256": "cabfd7f0b608f9fbeaceda8ccb376762a3f208985d646466cd47c37f3634c4b2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetPostcompositionChecks.lean",
+      "remove_first_bytes": 28,
+      "bytes": 5178,
+      "git": "af3daa084db087d46422c1e1f4a6e7eefd558cf2",
+      "sha256": "a0ad5983d7dfb1132031369c2678b029353ef7dc47006a2ef3de5b21d1cf658f"
+    }
+  ],
+  "cache_preparation": {
+    "old_counts_preserved": [
+      113,
+      116
+    ],
+    "new_count": 120,
+    "new_identity": {
+      "bytes": 5019,
+      "git": "da548a6ed6deedefcf8af78340453e7086f27e0e",
+      "sha256": "32e636f71b4186d007844cc1fa2595776c182e7d02a1b04c4b7f683155a1e292"
+    },
+    "root_independent_reconstruction": true,
+    "new_project_source_full_reads": [
+      "a96c618885316203c51db6f362157b9627b314db",
+      "8c41be7da9f1f6c160e61022cbc6dbd2200aed16"
+    ],
+    "actual_cache_commands": 0
+  },
+  "latest_original_entry_check": {
+    "started_utc": "2026-12-06 11:21:01 UTC",
+    "completed_utc": "2026-12-06 11:21:06 UTC",
+    "command": "pwd",
+    "shell": "/bin/bash",
+    "login": false,
+    "workdir": "/",
+    "outcome": "HTTP 502 before process creation; internal gateway address omitted",
+    "Lean_or_Lake_commands": 0
+  },
+  "native_commands": 0,
+  "native_type_queries": 0,
+  "native_axiom_queries": 0,
+  "native_exits_available": 0,
+  "canonical_files_written": 0,
+  "accepted_delta": 0,
+  "B10_published_names": 98,
+  "last_completed_joint_axiom_names": 96,
+  "T18_R3": "UNKNOWN",
+  "T18_R4": "UNKNOWN",
+  "Theorem1": "OPEN"
+}

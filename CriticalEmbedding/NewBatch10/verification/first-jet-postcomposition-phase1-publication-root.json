@@ -1,0 +1,59 @@
+{
+  "scope": "T27 phase-one actual root postpublication",
+  "at_utc": "2026-12-06 11:20:52 UTC",
+  "CAS_actual_success": true,
+  "CAS_at_utc": "2026-12-06 11:20:15 UTC",
+  "expected_sha": "b24411a2d7df25a59651e8101e9d8d1e01daed11",
+  "force": false,
+  "main": "bc85feb0239914b3483960303a4454b9bf51e96d",
+  "sole_parent": "b24411a2d7df25a59651e8101e9d8d1e01daed11",
+  "tree": "19b5e078b35268b1b6dd9d253ccb24bc83fb5e38",
+  "parent_tree": "6efdc848d28b5c3694106567a6b995daa1a52f23",
+  "complete_trees": true,
+  "old_path_mode_type_size_sha_unchanged": 11047,
+  "new_files": 6,
+  "new_bytes": 40919,
+  "total_blobs": 11053,
+  "modified": 0,
+  "deleted": 0,
+  "full_immutable_path_GETs_equal": 6,
+  "all_git_and_sha256_matches": true,
+  "packet": {
+    "bytes": 46809,
+    "git": "5a25da79049a41b0b391174a586605d6bf0d0d0f",
+    "sha256": "c8d3241d7369a6fd6946121d8a2de6aacd8db1fa23cbcad5d8fd3d05b547e77b"
+  },
+  "fresh_preCAS_ledger": {
+    "at_utc": "2026-12-06 11:19:42 UTC",
+    "head": "b24411a2d7df25a59651e8101e9d8d1e01daed11",
+    "comments": 584,
+    "old_bodies_unchanged": 584,
+    "ordered_ledger_sha256": "b0c40f963706899da3baa4d7c7dd4341a15c72bcfe73b31d9b8e130d29dd17e7",
+    "new_comments": []
+  },
+  "independent_preCAS": {
+    "bytes": 1419,
+    "git": "a11573a8c9d4b70ae25cd9de2e189abb2415b14e",
+    "sha256": "1bf6ac309718b67b18739e5b48e4369581904088de593280b80c8b3078f40f30"
+  },
+  "claim": 7456453136,
+  "header": {
+    "bytes": 534,
+    "git": "bcb7d3ff91eda9e232fdd75d084e03d4d6de25b5",
+    "sha256": "bc11e941cd7460813857db29a5cafb67811b89d3152a8ce36d663e50ed415475"
+  },
+  "planned_public_theorems": 1,
+  "planned_anonymous_consumers": 4,
+  "proof_bodies_at_read": 0,
+  "canonical_Lean_added": 0,
+  "native_commands": 0,
+  "new_accepted_names": 0,
+  "body_authorized_at_this_root_read": false,
+  "authority": "Await actual independent post readback, then root may authorize the existing proof agent to implement only this frozen contract.",
+  "T18_R3": "UNKNOWN",
+  "T18_R4": "UNKNOWN",
+  "T19_through_T26": "uncompiled",
+  "B10_published_names": 98,
+  "last_completed_joint_names": 96,
+  "Theorem1": "OPEN"
+}
