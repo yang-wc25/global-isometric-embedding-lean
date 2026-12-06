@@ -1,0 +1,136 @@
+{
+  "purpose": "N02 first failed native run, minimal candidate repair, integration reviews; no new native acceptance",
+  "historical_prepared_base": "964e9ec0db76ee11332c1dc9b532e38446f15847",
+  "historical_prepared_tree": "7b6bacdc68d6e029215f6dd1730c3da997ddd3ed",
+  "actual_publication_parent": "recorded separately in publication receipt after latest-main CAS",
+  "canonical_lean_changes": 0,
+  "new_public_names": 0,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 15882,
+      "git_blob": "aef65e5c8fc73b2b6d0c7d488823d710e7df7dbd",
+      "sha256": "042e1944cd68b0e3f1115fa3a08571c9f0a4e4d1f86471fd06c215228ea94a21"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/CARRIER_NATIVE_FAILURE.md",
+      "bytes": 6778,
+      "git_blob": "e3e5fccf5d86c4c0324e936584831f23532af9ad",
+      "sha256": "3fa800d80981480d196383c2b37bf57145a5d3d4e4ca37516503cbb16dd130a3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-native01/original-records.json",
+      "bytes": 133497,
+      "git_blob": "8a08e4990ecb45410a3c03fdbb6c6de40d60e61b",
+      "sha256": "7e35f6f61d492d12ab69a5a31b68915eb1aa20c32945d85dc94560290f85dcaf"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-native01/manifest.json",
+      "bytes": 7569,
+      "git_blob": "56b95ca9f9dcc2b9b9383ebaac41157b9d474629",
+      "sha256": "dec9978bd9ae92101785db27890be16ffd45c2882d07ed47ef5bc48467feeef3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-native01/repaired-producer.lean.txt",
+      "bytes": 5752,
+      "git_blob": "a37c7b0978e710ce6af9c4ce8e98c7d459ec9cb0",
+      "sha256": "d779be772f2907128d3c0c4a57ab3958b24b53ed5ab67fc154bc8e14d8648ea8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-native01/independent-failure-review.md",
+      "bytes": 1989,
+      "git_blob": "0c2875774b3b48ad814fbef0ed1604054f80cb41",
+      "sha256": "d7f3873083d02e4fd5d73cbdf4fe56479762453db444c5e3ef982d41da242c99"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-segment-phase1-publication.json",
+      "bytes": 6771,
+      "git_blob": "21a4cfe0ee8d246031048e11dc37e7fc0780905c",
+      "sha256": "8b4bb5c33c69de0063466e55d01f8b46bda26752651a7ffd2a9c2708f39ab97d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-segment-phase1-independent.md",
+      "bytes": 1688,
+      "git_blob": "9a6125c6098390a4a2b9b6431298147bcc34714c",
+      "sha256": "a41dc92b776d81659ee24dac3d8c11b27bb965d10089d85ef82117519a5550d6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/original-carrier-typed-handoff.md",
+      "bytes": 3898,
+      "git_blob": "3fad0ce93c61a1aa8d15c247d812ed86742ebe0a",
+      "sha256": "510d2d2a42a2eab2444af3c59b61f5fcf573ba4e0994340d3bb3173fa1e65e7c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/determinant-guard-reuse.md",
+      "bytes": 3655,
+      "git_blob": "8ef43d75408444e89544ba8ef7c5b1eea30840b5",
+      "sha256": "863b45def797e35ce78581a76b6f2e1bbf7203252a7133dfa03944f0252b2664"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/n02-source-acceptance-matrix.md",
+      "bytes": 5012,
+      "git_blob": "94b7a4791de126a5a5325e83b98481b6801fe1d0",
+      "sha256": "3a9850a4295330a82037f20bc76628699e64dc6b2344186b6ab19e31a673d9fe"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/finite-return-exponent-order.md",
+      "bytes": 5853,
+      "git_blob": "34eea201301328e6e206771b4d38b38f6810bcc4",
+      "sha256": "fc3469185c4abd10b4b57243bd695e1bb20b9327a31abf450f178fd6c29ac776"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-ratio-draw-coordinate.md",
+      "bytes": 3537,
+      "git_blob": "daa6ef14405d578cdd05efd08ad6d41569e7a951",
+      "sha256": "39fd41ec6f7832e3ed224f884f58a329aec542c346095bd43ce97fde5dd86a6a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-ratio-sampling-direction.md",
+      "bytes": 6361,
+      "git_blob": "90df0f3f8d754ad3176ab43ea9118c788116a19b",
+      "sha256": "c995c9192a9b2600058577fc49b1f6fc8ad2c8c8944c9f6a9a9fffeeb213002f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-ratio-c1-opening.md",
+      "bytes": 7376,
+      "git_blob": "3706f4cc75cdff4ab16af7d05fd08821144c2f28",
+      "sha256": "2979a13ac86e4bd815376d54670fd3c9f1bd1969929c665c0575f726bba5c017"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-ratio-measure-bridge.md",
+      "bytes": 4099,
+      "git_blob": "c36532afff07b87f78e632b0524cc1c89b601d48",
+      "sha256": "afbf076ef5cf7cad5d22f262f17e11edbca5a884f418599dac42cd491f16d059"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/local-carrier-stress-interface-review.md",
+      "bytes": 3465,
+      "git_blob": "08ddaa59d64d53f9fef8947c53c6eb20362c3665",
+      "sha256": "cd2c5d4f386b84fae1d1f8abaf7c53c69ccae42f833afe4f65a3be4241c31615"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-native01/second-run-observation.json",
+      "bytes": 6173,
+      "git_blob": "c067a7494b8254c422998ec7ecdb8c5c343794d1",
+      "sha256": "63267788e5454dc0c8b41a7d33dabceec199d8c2978aa876d6933946c3a84909"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-native01/publication-pre-review.md",
+      "bytes": 3613,
+      "git_blob": "2510897ddee5fc0b7354662dbcfe3a6368858a3f",
+      "sha256": "c8f0c57b3c271e234089bf4ca67a6f258006f4c2e892ef047df74fe755285993"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-native01/initial-packet-files.json",
+      "bytes": 4658,
+      "git_blob": "11594458a857047a1c265f3cae7de1db06f1f861",
+      "sha256": "5ac7cd1c8722adb848e8d5bf002554b4b9a96f1df7c863c043f10d98b6d60930"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-native01/publication-preflight.json",
+      "bytes": 44670,
+      "git_blob": "d3025a5c6c2e94105feda7478c79f25ef76aeb38",
+      "sha256": "e997d27f78ae0390a32122e2b89ac1dd363271c57c087622ba8c6ee2775c11f1"
+    }
+  ]
+}
