@@ -1,0 +1,40 @@
+{
+  "review": "AH39 A2 phase-one independent static contract review",
+  "result": "pass",
+  "path": "CriticalEmbedding/NewBatch01/StressChartTransport/NativeConsumer.lean",
+  "header": {
+    "bytes": 4208,
+    "sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+    "git_blob": "bded5bbfa6440d5e94a4939d855fef3aac009566"
+  },
+  "plan_v2": {
+    "bytes": 5597,
+    "sha256": "e9de58d4cc52aa3e73ef42c4415b6f87a4b5d183fe166a38333ab9f0d805cb86",
+    "git_blob": "a31a8074d37847e5d67599701fc753d5853b8a3f",
+    "single_571_byte_context_insertion_into_v1": true,
+    "context_matches_published_AH38": true
+  },
+  "unchanged_registered_heads": {
+    "producer_sha256": "a946528db98bcaa6200bdafc82b9c6f3dfd682c6d19a49ff12e29a237e57c8d7",
+    "first_consumer_sha256": "59cbf0197d6d028fd75dbec39ea9d1c053d8c665af6a55d49447fa7e48f301d1"
+  },
+  "against_AH38_source": "5635bce51cd6b391aaaef33f7e504af9e0831922",
+  "model_types": 6,
+  "typeclass_binders": 17,
+  "new_FiniteDimensional_Y_or_CompleteSpace_Y_premise": false,
+  "normal_onto": "The caller supplies the entire center Riesz-normal surjectivity proposition for the same chart e. Transport uses the actual row equality Bfix(p0)=B(p0). Right-kernel equality alone does not provide it.",
+  "same_witness": "The planned single AH38 call yields d,U0 and for each supplied ordinary angle the same H,Psi,z0 before g,x,P. Transport the nullity predicate in the dependent target of H, then preserve the actual g, dual metric, psi, delta, closed ball, normalized covectors and Haar quantifier order.",
+  "duplicate_review": {
+    "main": "8e2be77798fdfa54dec6b2b6e5eee3d30fcf7cff",
+    "comments_read": 534,
+    "through": 7449677135,
+    "path_previously_absent": true,
+    "overlapping_claim_found": false
+  },
+  "subsequent_registration_reported_by_root": 7449805655,
+  "A2_production_lean_files": 0,
+  "actual_lean_commands": 0,
+  "axiom_queries": 0,
+  "new_public_names": 0,
+  "reviewer_remote_writes": 0
+}

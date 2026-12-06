@@ -1,0 +1,48 @@
+{
+  "scope": "AH39 A2 stage-one registration",
+  "status": "registered; snapshot at registration before implementation",
+  "issue_comment": 7449805655,
+  "baseline": "8e2be77798fdfa54dec6b2b6e5eee3d30fcf7cff",
+  "tree": "ab60750df93041b2a6c7790edeb0aeea7463a863",
+  "comments_before": 534,
+  "through_before": 7449677135,
+  "header": {
+    "bytes": 4208,
+    "lines": 65,
+    "sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+    "git_blob": "bded5bbfa6440d5e94a4939d855fef3aac009566"
+  },
+  "plan": {
+    "bytes": 5597,
+    "sha256": "e9de58d4cc52aa3e73ef42c4415b6f87a4b5d183fe166a38333ab9f0d805cb86",
+    "git_blob": "a31a8074d37847e5d67599701fc753d5853b8a3f"
+  },
+  "roles_reviewed": [
+    "root",
+    "proof",
+    "reuse_bridge",
+    "audit"
+  ],
+  "complete_native_output_tail_equal_after_three_raw_kernel_spellings": true,
+  "original_producer_header_unchanged": true,
+  "original_consumer_header_unchanged": true,
+  "source_files_created": 0,
+  "proof_implementation_started": false,
+  "actual_lean_commands": 0,
+  "axiom_queries": 0,
+  "local_sync_or_object_validation": false,
+  "expected_direct_imports": [
+    "CriticalEmbedding.NewBatch01.StressChartTransport.Fixed",
+    "CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Reference"
+  ],
+  "closure": {
+    "published_project": 102,
+    "uncompiled_project": 2,
+    "upstream_globalEmbedding": 32,
+    "upstream_Upgrade": 4,
+    "total_internal_including_proposal": 140,
+    "direct_mathlib_boundary": 102
+  },
+  "current_closed_world": false,
+  "theorem1_proved": false
+}

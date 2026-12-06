@@ -1,0 +1,40 @@
+{
+  "project_pin": "8e2be77798fdfa54dec6b2b6e5eee3d30fcf7cff",
+  "globalEmbedding_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "ah38_intake": {
+    "path": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Logs/dependency-intake.json",
+    "git_blob": "52fe8747f3461613d3663529df6c090d2fceea3c",
+    "prerequisite_sources_reread": 136,
+    "git_blobs_matched": 136,
+    "project": 100,
+    "GlobalEmbedding": 32,
+    "Upgrade": 4
+  },
+  "ah38_including_reference": {
+    "project": 101,
+    "upstream": 36,
+    "internal": 137,
+    "first_mathlib_imports": 100,
+    "reference_blob": "5635bce51cd6b391aaaef33f7e504af9e0831922"
+  },
+  "a2_including_candidate_roots": {
+    "published_project": 102,
+    "planned_project": 2,
+    "upstream": 36,
+    "internal": 140,
+    "first_mathlib_imports": 102
+  },
+  "added_published_project": {
+    "CriticalEmbedding.Foundations.Phase1.BundleKernel": "8121bd6efc93bd4792d780f1e83d896056bf4631"
+  },
+  "added_uncompiled": [
+    "CriticalEmbedding.NewBatch01.StressChartTransport.Fixed",
+    "CriticalEmbedding.NewBatch01.StressChartTransport.NativeConsumer"
+  ],
+  "added_first_mathlib_imports": {
+    "Mathlib.Geometry.Manifold.VectorBundle.Hom": "2a15891573ff6444260fa093091993fda8995653",
+    "Mathlib.Topology.Algebra.Module.Equiv.Submodule": "5fa2b2e0e33940015ad684341f6e45a6db3332d0"
+  },
+  "object_validation": "none; fixed-pin remote source import graph only"
+}

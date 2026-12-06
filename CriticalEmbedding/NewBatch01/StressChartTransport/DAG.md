@@ -102,3 +102,9 @@ On restoration, first inspect the existing environment and logs without restarti
 Before the first compiler invocation, persist the complete source/pin intake, both registered heads and this graph. Each actual strict producer/query/consumer attempt must retain its source, command, start/end, exit status and raw output. The independent audit must use a fresh verified prefix. The lead must run the explicit All/Checks Lake target, default Lake build and a fresh full-type/native-axiom query under the existing shared lock, with every source/control input checked before and after. Do not suppress warnings or hide failed attempts. Only an actually accepted source with standard Lean axioms can be added to completed exports.
 
 Publishing proof work must use a newly read main parent and `expected_sha` with `force=false`, then full immutable UTF-8, SHA and Git-blob readback plus exact path comparison and complete parent-tree conservation. The present phase-one documentation is not a substitute for any of these proof gates. Theorem 1 remains open.
+
+## A2 supplemental native consumer
+
+Registered in [Issue 1, comment 7449805655](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7449805655). The complete contract and fixed-context plan are in [NATIVE_CONSUMER_PLAN.md](NATIVE_CONSUMER_PLAN.md). This adds one anonymous check path and no public declaration; the original C0-C6/A0-A1 heads are unchanged.
+
+NC0 freezes and deduplicates the native consumer; NC1 calls AH39 once; NC2 transports the center row/onto/corank/whole normal proposition; NC3 calls AH38 once; NC4 transports the full kernel family and dependent H predicate; NC5 retains all original native metric, readout, guard and Haar outputs; NC6 performs actual strict/independent/canonical validation after restoration. Edges are NC0->NC1->NC2->NC3, NC1+NC3->NC4->NC5->NC6. NC0 is registered; no A2 production file or Lean verification is asserted by this phase-one record.

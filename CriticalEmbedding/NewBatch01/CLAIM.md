@@ -522,3 +522,11 @@ The generic normed-space contract constructs the literal fixed row using the inv
 Status at registration: **zero new production/consumer Lean files, zero elaborations, zero compiler commands**. The three existing direct agents and the lead completed static reviews only. The execution environment is offline; source/pin inspection was remote and is not local synchronization or object validation. Restore and inspect the same environment before implementation. Complete build, fresh type/axiom and independent gates remain mandatory.
 
 The latest completed B01 proof publication remains AH38 at `a69a96586741466ef1421610e27ea22ec6d5e19e`; both immutable readbacks are complete. This phase-one record does not increase the number of compiled theorems or close Theorem 1.
+
+## AH39 A2: full native moving-coordinate anonymous consumer
+
+Supplemental stage-one registration is [Issue 1, comment 7449805655](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7449805655). The one additional exclusive check path is `StressChartTransport/NativeConsumer.lean`; it adds no public name. The existing producer and first consumer contracts and candidate bytes remain unchanged. The 4208-byte full anonymous head and NC0-NC6 graph are fixed in `StressChartTransport/NATIVE_CONSUMER_PLAN.md`.
+
+The check consumes AH39 and AH38 once each and transports the dependent ordinary-stratum target using the true kernel family. It preserves the same chart/readout/native metric/closed guard and Haar quantifier order. The caller still supplies the actual final center and whole angular normal-onto premise; that premise is transported by the center row equality, not inferred from kernel equality. The original physical election and all other windows' paths remain theirs.
+
+At registration the source implementation and Lean command counts were zero. The exact head and reuse closure were independently reviewed by the existing three roles and the lead at main 8e2be777. The same executor is offline; subsequent draft text must stay explicitly uncompiled. Actual strict source/consumer checks, independent validation and canonical gates remain pending. No new team, descendant, branch or automated activity is started.
