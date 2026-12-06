@@ -79,3 +79,13 @@ After the immutable PI1 interface commit and both complete readbacks, its one pr
 Claim 7465193850 adds one planned public result in `FullNormalStressKernel.lean` and one anonymous full-strain recipient in `FullNormalStressKernelChecks.lean`. Actual entry-map injectivity makes the actual normal-column synthesis injective; the genuine immersion normal rank and the exact column count make that same synthesis surjective. Hence all column readings of true II(Q) vanish exactly when true II(Q)=0. PI1 remains the separate row-image criterion and the original B09 theorem remains the full-strain consumer.
 
 The complete no-body heads and four-step algebraic dependency graph are frozen below. Existing full frames transported by the same actual polar equivalence already give a separate spanning route and are reused directly. The new criterion is for the different input consisting of actual normal columns, a full row floor and full codimension count. It neither constructs a forcing nor proves its physical kernel annihilation. PI2 has no body or native result at this phase-one publication; the original nineteen candidates and all three evidence archives are unchanged. Exact Theorem 1 remains OPEN.
+
+
+## PI2 candidate implementation and same-field reuse checkpoint
+
+After both complete immutable phase-one readbacks, the physical full-normal kernel producer and its anonymous canonical-strain recipient were implemented under their unchanged 1342/2010-byte heads. Their complete 3951/4056-byte bodies and original records are preserved in `verification/pi2-candidate-snapshot-01/`. Both remain IMPLEMENTED_UNCOMPILED. Two independently reviewed source handoffs trace the actual Q03 restriction input and the same normal field through the existing velocity, self-Gram and original-metric interfaces. They preserve the actual comparison, scale, half coefficient and signs. They introduce no new public declaration or claim. The twenty-one-source counts are static; all earlier sources and three archives remain unchanged. Exact Theorem 1 is OPEN.
+
+
+### Subsequent independent native result
+
+The earlier pending snapshot is retained at its original capture time. The independent first velocity command subsequently exited 1 during import resolution, before checking the proof. Its complete terminal record, original report and error log are preserved in `verification/pi2-candidate-snapshot-01/native-after-capture.json`. One corrected retry is waiting on the original host lock at the later capture. The earlier successful canonical Checks build remains a separate result. No new source or theorem is accepted by this recovery checkpoint.

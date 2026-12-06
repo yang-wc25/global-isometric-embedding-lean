@@ -663,7 +663,7 @@
       "file": "FullNormalStressKernel.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero",
       "claim": 7465193850,
-      "status": "phase1-registered-no-body-no-native",
+      "status": "implementation-uncompiled",
       "contract_sha256": "9ecc18f2b29260e6ed0c2394dbb860126963c596e4c7389163e83a7b031d529a",
       "contract_git_blob": "34b580f384e03f32b82356594771615c5704ba30",
       "dependencies": [
@@ -705,7 +705,8 @@
         "supply the full normal count and the actual row floor or entry injectivity",
         "produce the physical forcing kernel annihilation",
         "original Q03/Q04 and exact Theorem1"
-      ]
+      ],
+      "implementation_sha256": "1fde723c933d3df65ab6d9b9d7dfe055dc6ee57db26ddee11e5932389b6cb2d3"
     },
     {
       "id": "T3.09.PI2.C",
@@ -713,7 +714,7 @@
       "file": "FullNormalStressKernelChecks.lean",
       "kind": "anonymous-same-comparison-complete-normal-kernel-to-full-strain",
       "public_constants_added": 0,
-      "status": "phase1-registered-no-body-no-native",
+      "status": "implementation-uncompiled",
       "contract_sha256": "2b3d317dbd9786a56167e31d2b5a173785292be194d030ac6ee33bf5bfeb5d20",
       "contract_git_blob": "672f81061226b6ed72e517fb5076f043114d8c0d",
       "dependencies": [
@@ -759,7 +760,8 @@
         "actual mean and mixed forcing producers",
         "support extension and manifold gluing",
         "self-Gram/Q04 estimates and exact Theorem1"
-      ]
+      ],
+      "implementation_sha256": "9a558bb9c432917f8293b1d049147433efb0f6c8cb10e6fe4c2cba0629e40998"
     }
   ],
   "additional_claims": [
@@ -797,6 +799,16 @@
     "source_count": 2,
     "canonical_lean_added": 0,
     "accepted_proofs_added": 0,
+    "native_status": "NOT_RUN",
+    "theorem1": "OPEN"
+  },
+  "pi2_candidate_archive": {
+    "path": "verification/pi2-candidate-snapshot-01/manifest.json",
+    "captured_utc": "2026-12-06T21:48:54.931575+00:00",
+    "source_count": 2,
+    "canonical_lean_added": 0,
+    "accepted_proofs_added": 0,
+    "new_handoff_declarations": 0,
     "native_status": "NOT_RUN",
     "theorem1": "OPEN"
   }

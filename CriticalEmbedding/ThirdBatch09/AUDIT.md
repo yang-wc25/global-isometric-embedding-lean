@@ -1062,3 +1062,19 @@ These two original POST records complete the preceding 844703e0 data archive. Th
   "historical_trial_report_sha256": "ca3837ead14593b6e3d3303a831c732f3cdd7f35560dcbf4aff220fc38064b85"
 }
 ```
+
+
+## PI2 implemented source checkpoint; no native promotion
+
+The immutable data capture is 2026-12-06T21:48:54.931575+00:00. Two bodies total 8007 bytes; twenty-two full original records include complete frozen heads, phase-one and source review receipts, three prepared probe files, three superseded no-body drafts, and two source handoffs with both independent reviews. All are verbatim records with individual SHA256 and Git blob identities. The producer SHA256 is `1fde723c933d3df65ab6d9b9d7dfe055dc6ee57db26ddee11e5932389b6cb2d3` and consumer is `9a558bb9c432917f8293b1d049147433efb0f6c8cb10e6fe4c2cba0629e40998`. Root source review is `2b0d20b6ec403698ffdc253e648cdad8e33a4e5a41cb29c67c7cd9330bd346c0`; independent source review is `04cd0653dff9971a6e9f52ffbd6ead570e652ac47d1509df6d8990e18b5b8e86`.
+
+The mechanically named private consumer restores the whole 4056-byte original after reversing its single declaration token. Its 1757-byte original proof body has SHA256 `87e9bd5293c53eff5a2f0d5573f434f8127571bf3620d9e5672998d75e0f72da`; all three original axiom directives are retained. Both public and private probes are PREPARED_NOT_EXECUTED. The static combined coverage is 21 sources, 10 public theorem declarations, 11 consumer modules with 12 anonymous examples, 11 type directives and 57 axiom directives. None of these counts is an acceptance claim.
+
+The original independent velocity trial remains pending at the captured report. Its complete historical JSON and frozen driver/helper identities are included; absence of a persisted module start or exit does not identify the live lock/Lean phase. PI2 has no started or exited native command. The earlier canonical Checks exit0 stays separately recorded, including its abbreviated V2 type, while the original fresh trial, later explicit/default Lake and exact Theorem1 remain distinct open gates. This checkpoint adds no canonical Lean source, proof acceptance, claim or new public name.
+
+
+## Post-capture native import failure and single recovery queue
+
+At 21:49:35 UTC the original independent velocity session 9183 actually terminated with exit 1. Its sole V1 command failed to resolve NativeFiniteReturnBounds.olean under the fresh top-level project directory; no target proof was elaborated, no fresh olean was produced, and the other four planned steps did not run. Full terminal five-field output, all six original snapshots and their hashes are archived additively. The 21:48:54 source checkpoint and historical pending report are unchanged.
+
+The sole corrective session 89980 uses a single project root with readonly canonical foreign subtrees and readonly package layers. All three output targets lie in a distinct real private directory. The read-only Python preflight checked 127 canonical oleans, and the independent source traversal checked the 45 foreign project modules plus 82 upper package objects; neither operation is a Lean proof check. The driver keeps the same host lock for three strict sources and two full type/axiom queries, saving each start before launch. It queued at 21:51:29.674723 UTC before receiving a later internal request for root pre-launch review. Root and independent reviews occurred after queueing; this chronology is preserved. At the later 2026-12-06T22:00:49.472853+00:00 snapshot it remains pending with no lock-acquired timestamp or module record. No second request, replacement lock, source mutation, canonical promotion or new proof acceptance is recorded. All later SC1/default and subsequent gates remain unstarted. Exact Theorem1 is OPEN.

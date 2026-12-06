@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "scope": "CriticalEmbedding/ThirdBatch09",
+  "claim": 7465193850,
+  "phase1_commit": "03b50c55449ba9051c89551a1872682370bc7208",
+  "captured_utc": "2026-12-06T21:48:54.931575+00:00",
+  "status": "TWO_ADDITIONAL_CANDIDATES_IMPLEMENTED_UNCOMPILED",
+  "previous_source_archives": [
+    {
+      "commit": "1fa89f9435aa79a0248ed6c41c71debd0d42faff",
+      "path": "verification/candidate-snapshot-01/sources.json",
+      "sources": 17,
+      "sha256": "456325d6eff8a0f38780a568ec860484b511ac9adfe166ffe6d0a23369ded54f"
+    },
+    {
+      "commit": "844703e0a3920be3a4ec03133ed5d5ab0f7ba75f",
+      "path": "verification/pi1-candidate-snapshot-01/sources.json",
+      "sources": 2,
+      "sha256": "5e7aed6bb1a67bd44dc508a51ecfe7bc329a34d5051ef099e096cbe59e71d451"
+    }
+  ],
+  "sources": [
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/FullNormalStressKernel.lean",
+      "role": "OWNED_CANDIDATE_IMPLEMENTED_UNCOMPILED",
+      "bytes": 3951,
+      "sha256": "1fde723c933d3df65ab6d9b9d7dfe055dc6ee57db26ddee11e5932389b6cb2d3",
+      "git_blob": "7e721ebed2bb740c9cc65d7801b1e32dc781845f",
+      "content_utf8": "import CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis\nimport GlobalEmbedding.Paper.ImmersionNormalRank\nimport Mathlib.LinearAlgebra.Finsupp.LinearCombination\n\nnoncomputable section\nopen Manifold GlobalEmbedding.Paper\nopen scoped ContDiff\nnamespace CriticalEmbedding.ThirdBatch09\n\nopen Installation NewBatch09\n\nvariable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]\n\ntheorem full_normal_row_readings_zero_iff_true_second_form_zero\n    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)\n    (e : OpenPartialHomeomorph M (E n))\n    (_he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)\n    (c : E n) (s : {r : ℝ // 0 < r}) (z : e.target)\n    (μ : ℝ) (U : Fin q → E n → E p) (hcount : q = p - n) :\n    let x := e.symm (z : E n)\n    let y := (s : ℝ)⁻¹ • ((z : E n) - c)\n    let f := nativePosition (F ∘ (e.symm : E n → M)) c s\n    Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E p) F x) →\n    (∀ i, U i y ∈ normalSpace (I := 𝓘(ℝ, E n)) F x) →\n    Function.Injective (normalRowEntryMap μ f U y) →\n    ∀ Q : SymmetricSquare (TangentSpace 𝓘(ℝ, E n) x),\n      (∀ i : Fin q, inner ℝ (U i y) (trueSecondForm F hF x Q : E p) = 0) ↔\n        trueSecondForm F hF x Q = 0\n    := by\n  classical\n  intro x y f himm hn hinj\n  let N := normalSpace (I := 𝓘(ℝ, E n)) F x\n  let P : (Fin q → ℝ) →ₗ[ℝ] N :=\n    Fintype.linearCombination ℝ (fun i => (⟨U i y, hn i⟩ : N))\n  let coords := EuclideanSpace.equiv (Fin q) ℝ\n  have hP (a : Fin q → ℝ) :\n      (P a : E p) = Finset.univ.sum (fun i => a i • U i y) := by\n    simp only [P, Fintype.linearCombination_apply, Submodule.coe_sum, Submodule.coe_smul_of_tower]\n  have hfactor (a : Fin q → ℝ) :\n      normalRowSynthesis μ f U y (coords.symm a) =\n        μ⁻¹ • normalHessianPair (P a : E p) (nativeSecondFormArray f y) := by\n    rw [normalRowSynthesis_apply, hP]\n    apply ContinuousLinearMap.ext\n    intro v\n    apply ContinuousLinearMap.ext\n    intro w\n    simp only [_root_.sum_apply, normalizedNormalShapeRow, _root_.smul_apply,\n      normalHessianPair_apply, smul_eq_mul, sum_inner, real_inner_smul_left, Finset.mul_sum]\n    apply Finset.sum_congr rfl\n    intro i _\n    change a i * (μ⁻¹ * inner ℝ (U i y) (nativeSecondFormArray f y v w)) =\n      μ⁻¹ * (a i * inner ℝ (U i y) (nativeSecondFormArray f y v w))\n    ring\n  have hPinj : Function.Injective P := by\n    intro a b hab\n    have hforms : normalRowSynthesis μ f U y (coords.symm a) =\n        normalRowSynthesis μ f U y (coords.symm b) := by\n      rw [hfactor a, hfactor b, hab]\n    exact coords.symm.injective (hinj (congrArg (bilinearEntries n) hforms))\n  have hdim : Module.finrank ℝ (Fin q → ℝ) = Module.finrank ℝ N := by\n    calc\n      Module.finrank ℝ (Fin q → ℝ) = q := by simp [Module.finrank_pi]\n      _ = p - n := hcount\n      _ = Module.finrank ℝ N := by\n        simpa only [N, finrank_euclideanSpace_fin] using (immersion_normal_rank F x himm).symm\n  have honto : Function.Surjective P :=\n    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hPinj\n  intro Q\n  constructor\n  · intro hread\n    let v : N := trueSecondForm F hF x Q\n    obtain ⟨a, ha⟩ := honto v\n    have hsum : (v : E p) = Finset.univ.sum (fun i => a i • U i y) :=\n      (congrArg (fun t : N => (t : E p)) ha).symm.trans (hP a)\n    have hself : inner ℝ (v : E p) (v : E p) = 0 := by\n      calc\n        inner ℝ (v : E p) (v : E p) =\n            inner ℝ (Finset.univ.sum (fun i => a i • U i y)) (v : E p) :=\n          congrArg (fun t : E p => inner ℝ t (v : E p)) hsum\n        _ = 0 := by\n          simp only [sum_inner, real_inner_smul_left, v, hread, mul_zero, Finset.sum_const_zero]\n    exact Subtype.ext (inner_self_eq_zero.mp hself)\n  · intro hQ i\n    simp [hQ]\n\nend CriticalEmbedding.ThirdBatch09\n",
+      "module": "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+      "status": "IMPLEMENTED_UNCOMPILED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/FullNormalStressKernelChecks.lean",
+      "role": "OWNED_CANDIDATE_IMPLEMENTED_UNCOMPILED",
+      "bytes": 4056,
+      "sha256": "9a558bb9c432917f8293b1d049147433efb0f6c8cb10e6fe4c2cba0629e40998",
+      "git_blob": "b7fc4059d5739fcdce09550bd436cb0aaace1d66",
+      "content_utf8": "import CriticalEmbedding.ThirdBatch09.FullNormalStressKernel\nimport CriticalEmbedding.ThirdBatch09.PhysicalStressImage\nimport CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain\n\nnoncomputable section\nopen Set Manifold GlobalEmbedding.Paper\nopen scoped ContDiff BigOperators\nnamespace CriticalEmbedding.ThirdBatch09\n\nopen Installation NewBatch09\n\nvariable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]\n\nexample\n    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)\n    (e : OpenPartialHomeomorph M (E n))\n    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)\n    (c : E n) (s : {r : ℝ // 0 < r}) (μ : ℝ) (hμ : μ ≠ 0)\n    (U : Fin q → E n → E p) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ)\n    (hcount : q = p - n) (O : Set (E n)) (hO : IsOpen O)\n    (hchart : MapsTo (fun y : E n => c + (s : ℝ) • y) O e.target)\n    (himm : ∀ y ∈ O, Function.Injective\n      (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E p) F (e.symm (c + (s : ℝ) • y))))\n    (hW : ContDiffOn ℝ 1 W O) (hsym : ∀ y ∈ O, (W y).toLinearMap₁₂.IsSymm)\n    (hU : ∀ i, DifferentiableOn ℝ (U i) O) :\n    let f := nativePosition (F ∘ (e.symm : E n → M)) c s\n    (∀ i, ∀ y ∈ O, U i y ∈ (LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ) →\n    (∀ i, ContDiffOn ℝ 1 (normalizedNormalShapeRow μ f (U i)) O) →\n    (∀ y ∈ O, Function.Injective (normalRowEntryMap μ f U y)) →\n    (∀ y, ∀ hy : y ∈ O,\n      let x := e.symm (c + (s : ℝ) • y)\n      let L := mvfderiv 𝓘(ℝ, E n) (fun z : M => (s : ℝ)⁻¹ • (e z - c)) x\n      ∀ Q ∈ (trueSecondForm F hF x).ker,\n          symmetricBilinearDescend (W y).toLinearMap₁₂ (hsym y hy).eq\n            (symmetricSquareLinearMap L.toLinearMap Q) = 0) →\n    EqOn (fun y => μ⁻¹ • normalMixedTensor f\n      (fun z => ∑ i, (inImageNormalCoefficient μ f U W z) i • U i z) y)\n      (fun y => -W y) O\n    := by\n  intro f hn hrow hinj hstress\n  have hf : ContDiffOn ℝ 2 f O := by\n    intro y hy\n    have hcoord : ContDiffAt ℝ 2 (F ∘ (e.symm : E n → M)) (c + (s : ℝ) • y) :=\n      (((hF _).comp _ (contMDiffAt_symm_of_mem_maximalAtlas he (hchart hy))).contDiffAt).of_le\n        (by norm_num)\n    have haff : ContDiffAt ℝ 2 (fun z : E n => c + (s : ℝ) • z) y :=\n      contDiffAt_const.add (contDiffAt_id.const_smul (s : ℝ))\n    change ContDiffWithinAt ℝ 2 (fun z : E n => (s : ℝ)⁻¹ •\n      ((F ∘ (e.symm : E n → M)) (c + (s : ℝ) • z) - (F ∘ (e.symm : E n → M)) c)) O y\n    exact (((hcoord.comp y haff).sub contDiffAt_const).const_smul _).contDiffWithinAt\n  apply inImage_normal_strain_eqOn μ f U W hO hf hU hn hrow hW hinj\n  intro y hy\n  let x := e.symm (c + (s : ℝ) • y)\n  have hx : x ∈ e.source := e.map_target (hchart hy)\n  have hxy : c + (s : ℝ) • y = e x := (e.right_inv (hchart hy)).symm\n  have hnormal : ∀ i, U i y ∈ normalSpace (I := 𝓘(ℝ, E n)) F x := by\n    intro i\n    rw [← native_firstJetNormal_eq F e he c s y (hchart hy) ((hF x).mdifferentiableAt (by simp))]\n    exact hn i y hy\n  have hyrescale : (s : ℝ)⁻¹ • ((c + (s : ℝ) • y) - c) = y := by\n    rw [add_sub_cancel_left, smul_smul, inv_mul_cancel₀ s.property.ne', one_smul]\n  have hkernel := full_normal_row_readings_zero_iff_true_second_form_zero F hF e he c s\n    ⟨c + (s : ℝ) • y, hchart hy⟩ μ U hcount\n  dsimp only at hkernel\n  rw [hyrescale] at hkernel\n  apply (native_row_image_iff_physical_stress_annihilation F hF e he x hx c s y hxy\n    μ hμ U (W y) (hsym y hy)).2\n  intro Q hread\n  apply hstress y hy Q\n  change trueSecondForm F hF x Q = 0\n  exact (hkernel (himm y hy) hnormal (hinj y hy) Q).1 hread\n\n#check @full_normal_row_readings_zero_iff_true_second_form_zero\n#print axioms full_normal_row_readings_zero_iff_true_second_form_zero\n#print axioms native_row_image_iff_physical_stress_annihilation\n#print axioms NewBatch09.inImage_normal_strain_eqOn\n\nend CriticalEmbedding.ThirdBatch09\n",
+      "module": "CriticalEmbedding.ThirdBatch09.FullNormalStressKernelChecks",
+      "status": "IMPLEMENTED_UNCOMPILED"
+    }
+  ],
+  "static_combined_coverage": {
+    "source_files": 21,
+    "public_theorem_declarations": 10,
+    "consumer_modules": 11,
+    "anonymous_examples": 12,
+    "type_query_directives": 11,
+    "axiom_query_directives": 57,
+    "interpretation": "STATIC_COVERAGE_ONLY_NOT_ACCEPTED_PROOFS"
+  },
+  "new_canonical_lean_files": 0,
+  "new_accepted_proofs": 0,
+  "exact_theorem1": "OPEN"
+}
