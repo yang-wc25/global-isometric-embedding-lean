@@ -278,6 +278,20 @@
       ],
       "consumer": "SignedPencils:P01.04.c single-witness representative and pre-equation coordinate count",
       "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.WP1",
+      "file": "WholePComplexReadingsChecks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "Mathlib.LinearAlgebra.Complex.Module",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower",
+        "Mathlib.LinearAlgebra.Span.Basic"
+      ],
+      "interfaceAlignment": "T306.PHYSICAL1 and F.compLeft in T306.FW2",
+      "consumer": "SignedPencils:P01.04.a/b whole-plane freezing on original unmasked complexified labels",
+      "status": "specified-uncompiled"
     }
   ]
 }

@@ -1,0 +1,94 @@
+{
+  "kind": "Independent immutable stage-one file readback",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "verified_utc": "2026-12-06T18:56:12.019625+00:00",
+  "commit": "ba435ad3c1dc87394be85d8b3d03207254fa402e",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ProjectiveWitnessConsumerPlan.md",
+      "ref": "ba435ad3c1dc87394be85d8b3d03207254fa402e",
+      "utf8_bytes": 5517,
+      "sha256": "0478528f30c80628b706640ae3b9725dd0f6af8280559479d4fd62a5b6153487",
+      "git_blob": "5c5427b2105fddc9e5dbe3d85442b85c29cad359",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ProjectiveWitnessConsumerReview.md",
+      "ref": "ba435ad3c1dc87394be85d8b3d03207254fa402e",
+      "utf8_bytes": 2739,
+      "sha256": "941eb93c0745e6d8dc11c64c52b24d206e7b54418ddb7fa0cc44dc6f5b0d580c",
+      "git_blob": "74e422579afe9a8d3e67b563e29c8957fe00ea2c",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicProjectiveWitnessReuse.md",
+      "ref": "ba435ad3c1dc87394be85d8b3d03207254fa402e",
+      "utf8_bytes": 11599,
+      "sha256": "0d7cd8cd26ed545542915520214e97befb95d6bf1a27cdcf2285f3856e60d5a1",
+      "git_blob": "e5e6af10bd9ac4399278aa511ca83ba5a1614c0d",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "ref": "ba435ad3c1dc87394be85d8b3d03207254fa402e",
+      "utf8_bytes": 7999,
+      "sha256": "7c54810fa9b538282a760a9eab5dbf66751f121e5b1e5fa706de66a5d5b0d815",
+      "git_blob": "8edbd4f5457ecd60b99d4bbd4c89999cf55e7deb",
+      "exact_local_bytes": true
+    }
+  ],
+  "verified_files": 4,
+  "verified_total_utf8_bytes": 27854,
+  "commit_changed_paths_from_provider": [
+    "CriticalEmbedding/ThirdBatch06/CubicExistingElectionReuse.md",
+    "CriticalEmbedding/ThirdBatch06/CubicProjectiveWitnessReuse.md",
+    "CriticalEmbedding/ThirdBatch06/ProjectiveWitnessConsumerPlan.md",
+    "CriticalEmbedding/ThirdBatch06/ProjectiveWitnessConsumerReview.md",
+    "CriticalEmbedding/ThirdBatch06/dag.json",
+    "CriticalEmbedding/ThirdBatch06/verification/cubic-handoff-independent-readback.json",
+    "CriticalEmbedding/ThirdBatch06/verification/cubic-handoff-publication.json"
+  ],
+  "parent_dag_readback": {
+    "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+    "ref": "bd96b4002e9908c6f53c4d659eb5de3fd60c1cb7",
+    "utf8_bytes": 7276,
+    "sha256": "60f64a5209678f9be42a87162b9e1779e6b36ea46663d62ea6613182ae459af9",
+    "git_blob": "ce37625f49ac9d70573bd492d03398c69563853d"
+  },
+  "dag_comparison": {
+    "previous_node_count": 19,
+    "new_node_count": 20,
+    "unchanged_prior_nodes": 15,
+    "updated_prior_nodes": [
+      "T306.FW1",
+      "T306.FW2",
+      "T306.FW3",
+      "T306.FW-AUDIT"
+    ],
+    "only_updated_fields": [
+      "status",
+      "publishedCommit"
+    ],
+    "old_status": "native-verified-prepublication",
+    "new_status": "published-native-verified",
+    "published_commit": "d0ec2707e700a314bcbb668288c7f52f08c3329d",
+    "archived_frozen_publication_check_sha256": "03091f06428fe6880c5d4429620bff3f2fd6f92d0f0c22482058094949d1c7f8",
+    "sole_appended_node": {
+      "id": "T306.PJ1",
+      "file": "ProjectiveWitnessChecks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "T306.CT2",
+        "Mathlib.Logic.Equiv.Prod",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.LinearAlgebra.Dimension.Constructions"
+      ],
+      "consumer": "SignedPencils:P01.04.c single-witness representative and pre-equation coordinate count",
+      "status": "specified-uncompiled"
+    },
+    "unchanged_other_top_level_fields": true
+  },
+  "native_invocations": 0,
+  "scope": "Four complete UTF-8 files, a separate predecessor DAG fetch and the seven path names at the immutable projective statement commit. This receipt was created after that commit."
+}

@@ -1,0 +1,79 @@
+{
+  "status": "Phase-one same-witness anonymous consumer published and completely read back",
+  "commit": "ba435ad3c1dc87394be85d8b3d03207254fa402e",
+  "parent": "bd96b4002e9908c6f53c4d659eb5de3fd60c1cb7",
+  "tree": "ba49155ed40a3c59e7b460530153840d554b8206",
+  "update_ref": {
+    "expected_sha": "bd96b4002e9908c6f53c4d659eb5de3fd60c1cb7",
+    "force": false,
+    "success": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ProjectiveWitnessConsumerPlan.md",
+      "blob": "5c5427b2105fddc9e5dbe3d85442b85c29cad359",
+      "sha256": "0478528f30c80628b706640ae3b9725dd0f6af8280559479d4fd62a5b6153487",
+      "bytes": 5517
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ProjectiveWitnessConsumerReview.md",
+      "blob": "74e422579afe9a8d3e67b563e29c8957fe00ea2c",
+      "sha256": "941eb93c0745e6d8dc11c64c52b24d206e7b54418ddb7fa0cc44dc6f5b0d580c",
+      "bytes": 2739
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicProjectiveWitnessReuse.md",
+      "blob": "e5e6af10bd9ac4399278aa511ca83ba5a1614c0d",
+      "sha256": "0d7cd8cd26ed545542915520214e97befb95d6bf1a27cdcf2285f3856e60d5a1",
+      "bytes": 11599
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicExistingElectionReuse.md",
+      "blob": "209af2fbd28c960c1a5e10a72de1223a1ad4bf34",
+      "sha256": "a07d7fca4a47c21950df8a505d0b2c96cf591fd4acccba3a2cc57b7b1587b797",
+      "bytes": 12725
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "blob": "8edbd4f5457ecd60b99d4bbd4c89999cf55e7deb",
+      "sha256": "7c54810fa9b538282a760a9eab5dbf66751f121e5b1e5fa706de66a5d5b0d815",
+      "bytes": 7999
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-handoff-publication.json",
+      "blob": "83a2c90c3bb2c918f9d5e5feb3be7f71bd071003",
+      "sha256": "82bbb532a15c04dc276653fc1d5dc1f257765e746817ca3937fc1f5966a13a9e",
+      "bytes": 2443
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-handoff-independent-readback.json",
+      "blob": "17ad7aa01c9578b73c7099dcc4873fbcd12386f6",
+      "sha256": "af3a220d9632efdebc7fabdd210089571331a854f9b4846d8810d7ccec39fa9d",
+      "bytes": 3104
+    }
+  ],
+  "complete_owned_file_count": 91,
+  "foreign_changes": 0,
+  "scope_verification": "Complete root and CriticalEmbedding sibling trees preserve path/mode/type/size/SHA; recursive own subtree matches all expected files.",
+  "dag": {
+    "previous_nodes": 19,
+    "nodes": 20,
+    "added_anonymous_node": "T306.PJ1",
+    "historical_status_corrections": [
+      "T306.FW1",
+      "T306.FW2",
+      "T306.FW3",
+      "T306.FW-AUDIT"
+    ],
+    "historical_publication": "d0ec2707e700a314bcbb668288c7f52f08c3329d"
+  },
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "file_count": 7
+  },
+  "observed_main_after_update": "ba435ad3c1dc87394be85d8b3d03207254fa402e",
+  "new_lean_sources": 0,
+  "new_public_declarations": 0,
+  "note": "Generated after this commit; archive in a subsequent publication."
+}
