@@ -1,0 +1,64 @@
+{
+  "status": "verified_postpublication",
+  "observed_at_utc": "2026-12-06 02:44:12 UTC",
+  "branch": "main",
+  "commit": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+  "observed_head": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+  "sole_parent": "3b9f2fa0d28934f8c4b6eb552f31742acfd9910f",
+  "tree": "b72dc6739783f354be88f5ccea3951811b1980b6",
+  "parent_tree": "23f79436d02588e825814bfe39e5cab96a259eac",
+  "full_tree_nontruncated": true,
+  "old_blobs": 10837,
+  "new_blobs": 10843,
+  "added": 6,
+  "modified": 0,
+  "deleted": 0,
+  "all_existing_blob_modes_and_sizes_preserved": true,
+  "files_fulltext_git_sha1_sha256_verified": 6,
+  "total_utf8_bytes": 61716,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProducts.lean.txt",
+      "bytes": 4320,
+      "git_blob_sha1": "8ad659478fee48bbcd0eefeaf09621420906044e",
+      "sha256": "7ceb28bb0e30fa099287168d5ba0b6a08f149de7feaffa2c57f4bb42b8308edc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProductsChecks.lean.txt",
+      "bytes": 2274,
+      "git_blob_sha1": "04f537aebacd8d001b1ae05b144bbf4793ef6d55",
+      "sha256": "08d42bbd19ed41087dbeb6061532fd125186475566fd004386b2b2acf5e42dde"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/STATUS.md",
+      "bytes": 11481,
+      "git_blob_sha1": "7960d9cb68a05ccb6755cf4716ff66d379bb80d7",
+      "sha256": "abb89796338434b8f5e2178afbd2a62d8772975d17a4e610875d16dcdef16f30"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/REVIEW.json",
+      "bytes": 40931,
+      "git_blob_sha1": "d6665f9e906bd4dd5adaccb48f7eea6719098e14",
+      "sha256": "c0b6d1f4277b84a89fbdde54b12a0b2d0182eb2bf2ab35a059214789ba1faa0a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-implementation-publication-root.json",
+      "bytes": 1904,
+      "git_blob_sha1": "5c3fb24de0ba0c07059fb1901b0b710be6d57292",
+      "sha256": "1102b8cc7a1bd708137e06566a466729d7c076f0f7485b16d9c185e6f6c3fd8b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-implementation-publication-independent.json",
+      "bytes": 806,
+      "git_blob_sha1": "da232b4c0a4c900cce7678d3f739dd1f1ce5a7e2",
+      "sha256": "685a8ec72c1fd6154896801c233101fca15514c49f884ffe5c8d297f375a180d"
+    }
+  ],
+  "actual_CAS_success": true,
+  "expected_sha": "3b9f2fa0d28934f8c4b6eb552f31742acfd9910f",
+  "force": false,
+  "T19_Lean_commands": 0,
+  "T19_native_axiom_queries": 0,
+  "T18_postpublication_round3_exit": null,
+  "Theorem1": "OPEN"
+}

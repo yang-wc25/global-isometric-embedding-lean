@@ -1,0 +1,226 @@
+{
+  "schema": "B10-T20-phase1-registration-v1",
+  "status": "Registered complementary leaf; no complete candidate proof text or canonical source at this record",
+  "plan_prepared_at_utc": "2026-12-06 02:51:18 UTC",
+  "registration": {
+    "id": 7450314156,
+    "created_at": "2026-12-06T02:55:58Z",
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7450314156",
+    "body": "【新增 B10 T20 阶段一互补单叶登记｜任意有限向量族的实际系数一阶数据导数】\n\n新认领仅 `CriticalEmbedding/NewBatch10/FirstJetParameter.lean` 与 `CriticalEmbedding/NewBatch10/FirstJetParameterChecks.lean`。公开名唯一 `CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul`，一个匿名仿射消费例，不增加具名Q/jet结构或onto包装。原#3/#4具体scalar atlas与named affine接口原样复用；原Reference L15/L16的实际全局有限族、bundle读出、联合C∞、坏层和覆盖仍原owner负责。\n\n02:55:03 UTC读回当前main `ba67e4b9a90c647852772ae372deaee24ad698a7`，其完整非截断tree `b72dc6739783f354be88f5ccea3951811b1980b6` 含10843 blobs，两新路径缺席，root/Lake/pins不变，AGENTS.md/claims目录在全树中均不存在；统一Issue1即认领表。已全读539条至7450191868，旧正文无变化，ID/body摘要f3a73d7f2569099441537bc6e81e72df5694d87fa355484054636ab28d600b5d。原三角色全部批准，独审回执1657B/SHA4b5a7cee60c8f6dcf6ba30d62acb1d3ec332a76eefb9ff747ca165501fb43c67。\n\n先冻结完整计划 `CriticalEmbedding/NewBatch10/FirstJetParameterPlan.md`，immutable blob `ec09d439da3ac7404e99f20dba0e798167cfc68b`，18033B，SHA256 `0d436a00a7eaa74573d2613729d4a112834d5a7a148fcfe1a3b4d772de3960c5`。独审唯一修正是明确hg反例在系数c=(1,1)处不连续，两头与数学范围均未改。图为PJD0冻结去重/认领→PJD1实际材料有限和求导→PJD2全系数函数J_x=Q→PJD3 Q.hasFDerivAt→PJD4实际可微背景的固定jet及jointspan消费→PJD5恢复后的真实strict/原生/合并门。注册前完整候选稿、canonical源码、Lean/type/axiom命令均0。\n\n【唯一公开完整头】521 UTF-8B，无末LF；SHA256 a6ad5be9fffeb6597bc62b6c5b074fdf61ad631bb09218be807af9a9b131a524。\n```lean\ntheorem hasFDerivAt_firstJet_sum_smul {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]\n    (g : ι → X → F) (x : X) (hg : ∀ i, DifferentiableAt ℝ (g i) x)\n    (c₀ : ι → ℝ) :\n    HasFDerivAt\n      (fun c : ι → ℝ ↦\n        ((∑ i, c i • g i x), fderiv ℝ (fun y ↦ ∑ i, c i • g i y) x))\n      (LinearMap.toContinuousLinearMap\n        (Fintype.linearCombination ℝ (fun i ↦ (g i x, fderiv ℝ (g i) x))))\n      c₀\n```\n\n【唯一匿名完整头】572 UTF-8B，无末LF；SHA256 883867709388922d2807c496260fc7d85979b02f4fc5ecd0ef5e87e8c8f0499c。\n```lean\nexample {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]\n    (g : ι → X → F) (u₀ : X → F) (x : X)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) x)\n    (hu₀ : DifferentiableAt ℝ u₀ x)\n    (hspan : Submodule.span ℝ\n      (Set.range fun i ↦ (g i x, fderiv ℝ (g i) x)) = ⊤)\n    (c₀ : ι → ℝ) :\n    Function.Surjective\n      (fderiv ℝ (fun c : ι → ℝ ↦\n        (u₀ x + (∑ i, c i • g i x),\n          fderiv ℝ (fun y ↦ u₀ y + ∑ i, c i • g i y) x)) c₀)\n```\n\nproducer仅4个normed类及Fintype，X/F允许无限维，系数域有限维使既有LinearMap可连续化；任意c₀，空ι和零域均保留。hg确实用于实际材料导数；hu₀只归匿名消费，先计算u₀的材料jet，再把这个固定值从外层参数导数分出。完整J_x=Q先于参数求导，原jointspan给同一Q onto，绝不从函数值满射直接推参数导数满射。\n\n复用范围：原reuse读33相关项目源189987B，root另完整读7核心源46980B并逐33项核当前树；6份Mathlib API源118170B、4份邻近globalEmbedding源及固定Tex/Foundations资产清单/Reference义务/本窗Blueprint均有完整hash。局部JanetCartan、平行化旧端点及SphereEversion边界沿用共享已核inventory；无新增package或第三方实现拷贝。两public imports固定为 `Mathlib.Analysis.Calculus.FDeriv.Add` 与 `Mathlib.Topology.Algebra.Module.FiniteDimension`，observer只有ordinary producer import。T20两头独立于T19，后者未来仅可提供g_ij情形的hspan。\n\n【登记后的准备与执行纪律】同一原三直属现在可在此冻结合同下拟两份完整证明文本，root与独审逐字核。执行器未恢复时只归档本窗verification下带 `-- UNCOMPILED OFFLINE DRAFT` 的 `.lean.txt`、STATUS/审查证据，不创建canonical .lean、不计作编译或新增已证名。此安排从本叶阶段一就明确，不借用别窗权限。root唯一Git写者和实际编译者；future gates为两Mathlib依赖、producer/observer各-j1且warningAsError、再显式两个Lake目标及全类型/原生公理核验。每次真实失败保留源与raw输出。\n\n原执行器02:45 UTC仍在进程创建前502；未建替代环境。恢复先查T18未知postpublication r3旧会话/receipt/raw logs与产物，再同步真实最新源，在原共享锁中单线程编译。当前T19只有两个未编草稿，T20仍0稿/0源/0命令，已发布完成名98、最近联合原生96，Theorem1 OPEN。无新团队、孙代理、分支、强推、定时或自动唤醒；继续推进此补充叶。",
+    "bytes": 5150,
+    "sha256": "854aaa1ef0f3b9ee4a4e6499abb06dc704cc8b02f4e85ec651e2c961dd384048",
+    "full_exact_body_readback": true
+  },
+  "plan": {
+    "path": "CriticalEmbedding/NewBatch10/FirstJetParameterPlan.md",
+    "bytes": 18033,
+    "git_blob_sha1": "ec09d439da3ac7404e99f20dba0e798167cfc68b",
+    "sha256": "0d436a00a7eaa74573d2613729d4a112834d5a7a148fcfe1a3b4d772de3960c5"
+  },
+  "frozen_headers": [
+    {
+      "role": "producer",
+      "text": "theorem hasFDerivAt_firstJet_sum_smul {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]\n    (g : ι → X → F) (x : X) (hg : ∀ i, DifferentiableAt ℝ (g i) x)\n    (c₀ : ι → ℝ) :\n    HasFDerivAt\n      (fun c : ι → ℝ ↦\n        ((∑ i, c i • g i x), fderiv ℝ (fun y ↦ ∑ i, c i • g i y) x))\n      (LinearMap.toContinuousLinearMap\n        (Fintype.linearCombination ℝ (fun i ↦ (g i x, fderiv ℝ (g i) x))))\n      c₀",
+      "bytes": 521,
+      "sha256": "a6ad5be9fffeb6597bc62b6c5b074fdf61ad631bb09218be807af9a9b131a524"
+    },
+    {
+      "role": "anonymous_affine_consumer",
+      "text": "example {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]\n    (g : ι → X → F) (u₀ : X → F) (x : X)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) x)\n    (hu₀ : DifferentiableAt ℝ u₀ x)\n    (hspan : Submodule.span ℝ\n      (Set.range fun i ↦ (g i x, fderiv ℝ (g i) x)) = ⊤)\n    (c₀ : ι → ℝ) :\n    Function.Surjective\n      (fderiv ℝ (fun c : ι → ℝ ↦\n        (u₀ x + (∑ i, c i • g i x),\n          fderiv ℝ (fun y ↦ u₀ y + ∑ i, c i • g i y) x)) c₀)",
+      "bytes": 572,
+      "sha256": "883867709388922d2807c496260fc7d85979b02f4fc5ecd0ef5e87e8c8f0499c"
+    }
+  ],
+  "current_main_before_registration": {
+    "commit": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+    "tree": "b72dc6739783f354be88f5ccea3951811b1980b6",
+    "complete_tree_blobs": 10843,
+    "tree_nontruncated": true,
+    "tree_provenance": "Root's complete immutable ba67 publication tree readback at 02:44:12 UTC, reused after fresh main at 02:55:03 confirmed that exact same head. All 33 reused source blob/size bindings rechecked against it.",
+    "canonical_paths_absent": true,
+    "AGENTS_md_paths": [],
+    "claims_directory_paths": [],
+    "root_controls": [
+      {
+        "path": "CriticalEmbedding.lean",
+        "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+        "mode": "100644",
+        "size": 44
+      },
+      {
+        "path": "CriticalEmbedding/Foundations/Target.lean",
+        "sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "mode": "100644",
+        "size": 1675
+      },
+      {
+        "path": "lakefile.lean",
+        "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+        "mode": "100644",
+        "size": 360
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+        "mode": "100644",
+        "size": 3531
+      },
+      {
+        "path": "lean-toolchain",
+        "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "mode": "100644",
+        "size": 25
+      }
+    ],
+    "coordination_sources": [
+      {
+        "path": "COORDINATION.md",
+        "sha": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+        "mode": "100644",
+        "size": 2276
+      },
+      {
+        "path": "DEPENDENCY_GRAPH.md",
+        "sha": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+        "mode": "100644",
+        "size": 3843
+      }
+    ]
+  },
+  "complete_ledger_before_registration": {
+    "observed_at_utc": "2026-12-06 02:55:03 UTC",
+    "comments": 539,
+    "last_id": 7450191868,
+    "id_body_pairs_sha256": "f3a73d7f2569099441537bc6e81e72df5694d87fa355484054636ab28d600b5d",
+    "hash_method": "SHA256 UTF8(JSON.stringify(comments.map(c=>[c.id,c.body]))) in API order",
+    "all_previous_body_strings_unchanged": true,
+    "new_claim_comment_appended_after_this_observation": 7450314156
+  },
+  "independent_pre_registration_review": {
+    "bytes": 1657,
+    "git_blob_sha1": "86201dde8469da2c555dcbccbdad651b2f38714c",
+    "sha256": "4b5a7cee60c8f6dcf6ba30d62acb1d3ec332a76eefb9ff747ca165501fb43c67",
+    "exact_single_line_utf8_no_final_lf": "{\"status\":\"approved_for_phase_one_registration\",\"observed_at_utc\":\"2026-12-06 02:53:07 UTC\",\"review\":\"Independent static pre-registration review\",\"main\":\"ba67e4b9a90c647852772ae372deaee24ad698a7\",\"ledger_comments\":539,\"ledger_last_id\":7450191868,\"ledger_pairs_sha256\":\"f3a73d7f2569099441537bc6e81e72df5694d87fa355484054636ab28d600b5d\",\"plan\":{\"bytes\":18033,\"git_blob_sha1\":\"ec09d439da3ac7404e99f20dba0e798167cfc68b\",\"sha256\":\"0d436a00a7eaa74573d2613729d4a112834d5a7a148fcfe1a3b4d772de3960c5\"},\"sole_text_change\":\"The hg counterexample specifies discontinuity at c=(1,1); off-diagonal coefficient points have open neighborhoods on which the material derivative is zero.\",\"frozen_headers\":[{\"role\":\"sole_public_producer\",\"bytes\":521,\"sha256\":\"a6ad5be9fffeb6597bc62b6c5b074fdf61ad631bb09218be807af9a9b131a524\",\"unchanged\":true},{\"role\":\"anonymous_affine\",\"bytes\":572,\"sha256\":\"883867709388922d2807c496260fc7d85979b02f4fc5ecd0ef5e87e8c8f0499c\",\"unchanged\":true}],\"scope\":\"One arbitrary finite vector-family coefficient derivative; fixed material point, arbitrary coefficient point, five class binders, four normed-space assumptions and Fintype. Only the anonymous application adds differentiability of the background and spanning of the joint jets. No T19 dependency.\",\"ownership\":\"Published Incidence and Coefficients results retain their scalar atlas and named affine families; original Reference owns global and geometric assembly.\",\"canonical_paths_absent_in_full_baseline_tree\":true,\"T20_shared_claim_at_review\":false,\"T20_complete_candidate_texts\":0,\"T20_canonical_Lean_files\":0,\"T20_Lean_commands\":0,\"T20_native_axiom_queries\":0,\"T20_compiler_exit\":null}"
+  },
+  "role_plan_approvals": {
+    "definitions_bridge": {
+      "final_plan": "ec09d439da3ac7404e99f20dba0e798167cfc68b",
+      "bytes": 18033,
+      "headers": [
+        521,
+        572
+      ],
+      "approved": true,
+      "scope": "Complete immutable plan readback, source/import/ownership and boundary review only"
+    },
+    "theorem_proof": {
+      "final_plan": "ec09d439da3ac7404e99f20dba0e798167cfc68b",
+      "bytes": 18033,
+      "headers": [
+        521,
+        572
+      ],
+      "approved": true,
+      "scope": "Complete immutable plan readback, mathematical proof graph and boundary review only"
+    },
+    "independent_audit": {
+      "bytes": 1657,
+      "git_blob_sha1": "86201dde8469da2c555dcbccbdad651b2f38714c",
+      "sha256": "4b5a7cee60c8f6dcf6ba30d62acb1d3ec332a76eefb9ff747ca165501fb43c67",
+      "approved": true,
+      "receipt_status": "approved_for_phase_one_registration"
+    }
+  },
+  "sole_math_prose_correction": {
+    "kind": "independent mathematical prose precision",
+    "before": "so the coefficient-to-jet map is not continuous there.",
+    "after": "so the coefficient-to-jet map is discontinuous at c=(1,1).",
+    "header_changes": 0,
+    "proof_scope_changes": 0,
+    "prior_blob": "67e9c08f0f4ee5de76b8268deb09a1c84dbed636",
+    "prior_sha256": "dab9bdfc1f2c129b3f24d67080ec3a92d37f01256432258d60d9237ac43ddef6",
+    "final_blob": "ec09d439da3ac7404e99f20dba0e798167cfc68b",
+    "final_sha256": "0d436a00a7eaa74573d2613729d4a112834d5a7a148fcfe1a3b4d772de3960c5"
+  },
+  "owned_scope": {
+    "producer": "CriticalEmbedding/NewBatch10/FirstJetParameter.lean",
+    "observer": "CriticalEmbedding/NewBatch10/FirstJetParameterChecks.lean",
+    "sole_public_name": "CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul",
+    "anonymous_examples": 1,
+    "public_imports": [
+      "Mathlib.Analysis.Calculus.FDeriv.Add",
+      "Mathlib.Topology.Algebra.Module.FiniteDimension"
+    ],
+    "observer_imports": [
+      "CriticalEmbedding.NewBatch10.FirstJetParameter"
+    ],
+    "no_T19_import": true,
+    "geometric_owner_paths_unchanged": true
+  },
+  "execution_boundary": {
+    "original_executor_latest_probe": "2026-12-06 02:45 UTC",
+    "command": "pwd",
+    "result": "HTTP 502 before process creation; internal connection endpoint omitted",
+    "unredacted_diagnostic_sha256": "8ad8daf1a14adbc483a754d4e18771b85a4051bf9b67a88bf4cf6290863c04b7",
+    "unredacted_diagnostic_utf8_bytes": 348,
+    "replacement_environment_created": false,
+    "local_source_sync": "No current remote-to-local synchronization is claimed; last complete observed foreign sync remains f0c850cff2b84692d17d762f44a7e0209e06e466, 2151 files.",
+    "T18_postpublication_round3_exit": null,
+    "T18_postpublication_round3_first_recovery_action": "Inspect old session 84598, original receipt/raw logs/processes/objects before restarting anything.",
+    "T19_complete_uncompiled_texts": 2,
+    "T19_canonical_Lean_files": 0,
+    "T20_complete_candidate_texts": 0,
+    "T20_canonical_Lean_files": 0,
+    "T20_Lean_commands": 0,
+    "T20_native_type_queries": 0,
+    "T20_native_axiom_queries": 0,
+    "T20_compiler_exit": null,
+    "T20_axioms": null,
+    "public_completed_B10_names": 98,
+    "last_joint_native_scope": 96,
+    "Theorem1": "OPEN"
+  },
+  "after_registration_policy": {
+    "candidate_preparation": "Only the existing proof and definitions roles may prepare two complete uncompiled candidate texts under the frozen contracts after this stage-one publication. Root and the existing independent role review the exact text before any archive publication.",
+    "offline_archive": "verification/first-jet-parameter-offline-draft-01/*.lean.txt, each beginning -- UNCOMPILED OFFLINE DRAFT; no canonical integration or compiled-name increment while the original executor is unavailable.",
+    "root_only_native_compiler": true,
+    "shared_lock": "/workspace/shared/critical-lean-build.lock",
+    "native_commands_pending": [
+      "lake build Mathlib.Analysis.Calculus.FDeriv.Add Mathlib.Topology.Algebra.Module.FiniteDimension",
+      "lake env lean -j 1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch10/FirstJetParameter.olean CriticalEmbedding/NewBatch10/FirstJetParameter.lean",
+      "lake env lean -j 1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch10/FirstJetParameterChecks.olean CriticalEmbedding/NewBatch10/FirstJetParameterChecks.lean",
+      "lake build CriticalEmbedding.NewBatch10.FirstJetParameterChecks CriticalEmbedding"
+    ],
+    "actual_commands": []
+  },
+  "previous_T19_publication": {
+    "commit": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+    "sole_parent": "3b9f2fa0d28934f8c4b6eb552f31742acfd9910f",
+    "tree": "b72dc6739783f354be88f5ccea3951811b1980b6",
+    "files": 6,
+    "utf8_bytes": 61716,
+    "root_receipt": {
+      "bytes": 2716,
+      "git_blob_sha1": "00428d22a6005b9666a8d690751cb0810103cab6",
+      "sha256": "98a82471d0e545da206313b03e1d4df319be6e06af882791020c5ea4bc35ca5f"
+    },
+    "independent_receipt": {
+      "bytes": 1008,
+      "git_blob_sha1": "6152f09951c93cc23e22e8a6a58132e276710e64",
+      "sha256": "a65291471786af79d7bf1c13dbedfb5e4ee47b7ec4cfbbc05e71a3a514ffdebf"
+    },
+    "independent_serialization": "Exact actual 1008-byte compact transmission, no final LF; not pretty-printed.",
+    "publication_notice": {
+      "id": 7450191868,
+      "created_at": "2026-12-06T02:46:01Z",
+      "sha256": "08fd22371a6489f4bd87867ddc9d78a20a4e3b7ff5eddf82f3f659b51e6bc492"
+    }
+  },
+  "publication_intent": {
+    "branch": "main",
+    "expected_sha": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+    "force": false,
+    "scope": "Five new owned phase-one/receipt documents; no existing or canonical Lean source, no root or package changes. Recheck head and complete claims before CAS.",
+    "actual_CAS_in_this_record": false
+  }
+}

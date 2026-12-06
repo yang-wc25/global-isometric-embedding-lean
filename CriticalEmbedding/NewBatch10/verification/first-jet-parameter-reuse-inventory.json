@@ -1,0 +1,512 @@
+{
+  "schema": "B10-T20-phase1-reuse-inventory-v1",
+  "status": "Fixed-source inspection and interface review only; not source integration, compilation, or axiom validation",
+  "plan": {
+    "path": "CriticalEmbedding/NewBatch10/FirstJetParameterPlan.md",
+    "bytes": 18033,
+    "git_blob_sha1": "ec09d439da3ac7404e99f20dba0e798167cfc68b",
+    "sha256": "0d436a00a7eaa74573d2613729d4a112834d5a7a148fcfe1a3b4d772de3960c5"
+  },
+  "exact_contracts": [
+    {
+      "role": "producer",
+      "text": "theorem hasFDerivAt_firstJet_sum_smul {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]\n    (g : ι → X → F) (x : X) (hg : ∀ i, DifferentiableAt ℝ (g i) x)\n    (c₀ : ι → ℝ) :\n    HasFDerivAt\n      (fun c : ι → ℝ ↦\n        ((∑ i, c i • g i x), fderiv ℝ (fun y ↦ ∑ i, c i • g i y) x))\n      (LinearMap.toContinuousLinearMap\n        (Fintype.linearCombination ℝ (fun i ↦ (g i x, fderiv ℝ (g i) x))))\n      c₀",
+      "bytes": 521,
+      "sha256": "a6ad5be9fffeb6597bc62b6c5b074fdf61ad631bb09218be807af9a9b131a524"
+    },
+    {
+      "role": "anonymous_affine_consumer",
+      "text": "example {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]\n    (g : ι → X → F) (u₀ : X → F) (x : X)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) x)\n    (hu₀ : DifferentiableAt ℝ u₀ x)\n    (hspan : Submodule.span ℝ\n      (Set.range fun i ↦ (g i x, fderiv ℝ (g i) x)) = ⊤)\n    (c₀ : ι → ℝ) :\n    Function.Surjective\n      (fderiv ℝ (fun c : ι → ℝ ↦\n        (u₀ x + (∑ i, c i • g i x),\n          fderiv ℝ (fun y ↦ u₀ y + ∑ i, c i • g i y) x)) c₀)",
+      "bytes": 572,
+      "sha256": "883867709388922d2807c496260fc7d85979b02f4fc5ecd0ef5e87e8c8f0499c"
+    }
+  ],
+  "producer_imports": [
+    "Mathlib.Analysis.Calculus.FDeriv.Add",
+    "Mathlib.Topology.Algebra.Module.FiniteDimension"
+  ],
+  "observer_imports": [
+    "CriticalEmbedding.NewBatch10.FirstJetParameter"
+  ],
+  "direct_T19_dependency": false,
+  "project_reuse_role_reads": {
+    "read_ref": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+    "current_tree_verified_ref": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+    "read_by": "definitions_bridge",
+    "count": 33,
+    "bytes": 189987,
+    "records": [
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ActualJetIncidence.lean",
+        "git_blob_sha1": "fe94ab80bf8f830af30fa3a2c4e9920914b9fe5e",
+        "bytes": 7395
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean",
+        "git_blob_sha1": "d7084685f34e275f2b420ab9b7d16e5aad1feedc",
+        "bytes": 5163
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/AffineJetElection.lean",
+        "git_blob_sha1": "fab602ee5336ee80ae910172ee68eb9f97a0c166",
+        "bytes": 3074
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean",
+        "git_blob_sha1": "f14064543b49acddf286bbadcc618947b8d1e773",
+        "bytes": 3616
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean",
+        "git_blob_sha1": "a918bbac51d8436a5059352ee906ac07abf89f90",
+        "bytes": 5965
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ChartSprayIncidence.lean",
+        "git_blob_sha1": "da7265fd1da20b2ea6e4a75339d417b747ce9662",
+        "bytes": 5296
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/CommonElection.lean",
+        "git_blob_sha1": "f7abb1e736bd2a037a94d7d34d7b351272c02352",
+        "bytes": 5323
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean",
+        "git_blob_sha1": "96336fab3d17cac216b4a51202dea94411fd9870",
+        "bytes": 7069
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean",
+        "git_blob_sha1": "c949b3b5751db91c6466bc736e93b17bf7afe6ee",
+        "bytes": 7462
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/DependentCommonElection.lean",
+        "git_blob_sha1": "e904fa81c53c1af77fbcb5b51db15dfae02167f1",
+        "bytes": 2683
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean",
+        "git_blob_sha1": "254425f603894362167d558184e45c0d5a8be12c",
+        "bytes": 3662
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean",
+        "git_blob_sha1": "d8adac9c930d4b454de7bf6cfa04674153351ff9",
+        "bytes": 3422
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean",
+        "git_blob_sha1": "bb42381ecbe35acfe0f79d866e5422993f7c1989",
+        "bytes": 4565
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean",
+        "git_blob_sha1": "85284379fe7e11be4367371bbf07f0143c868634",
+        "bytes": 5860
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetIncidence.lean",
+        "git_blob_sha1": "e47e126c9501b423f1c539622de6f65139a522c0",
+        "bytes": 5912
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.lean",
+        "git_blob_sha1": "0664bfeef1d5011d49603704164b2dc711e1c40e",
+        "bytes": 3639
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean",
+        "git_blob_sha1": "3afeb88250a1530d97c1443b812674e28dddb345",
+        "bytes": 9715
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/OldIncidenceShifts.lean",
+        "git_blob_sha1": "6eaf333494f0c733e7f4a89e9ffde68e805b5edd",
+        "bytes": 5503
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/RectangularRankIncidence.lean",
+        "git_blob_sha1": "0a01094449bd7e91c2e6a38d3190d425922dd545",
+        "bytes": 4761
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean",
+        "git_blob_sha1": "28d12d7c799df41d7bd624e57cb6ab8a41c3626f",
+        "bytes": 3017
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean",
+        "git_blob_sha1": "bd16ad3b11d25052527231f225706e8398559684",
+        "bytes": 4464
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/SelectorJetElection.lean",
+        "git_blob_sha1": "c9cf2913a481aa0dad4e0ff44122e144e1cd3ce4",
+        "bytes": 4518
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean",
+        "git_blob_sha1": "af674c7c1467a606be63329631c36e67cf167aee",
+        "bytes": 3344
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean",
+        "git_blob_sha1": "491191b34b246c7c1245f380a6369b26dc47acf4",
+        "bytes": 9748
+      },
+      {
+        "path": "CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean",
+        "git_blob_sha1": "94b401601107dfb182d90dab4d37c1236b3ee608",
+        "bytes": 4591
+      },
+      {
+        "path": "CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean",
+        "git_blob_sha1": "266d4c71af33aa8118347f771544cc6be841b191",
+        "bytes": 7704
+      },
+      {
+        "path": "CriticalEmbedding/Incidence/FiniteJetFamily.lean",
+        "git_blob_sha1": "26d06b2cf3aaa345fbd719789c4d2b86b0a7497d",
+        "bytes": 11292
+      },
+      {
+        "path": "CriticalEmbedding/Incidence/FlagSecondJets.lean",
+        "git_blob_sha1": "3b30634ecee8a1edcf340f6fdca02bf1b838ad68",
+        "bytes": 9861
+      },
+      {
+        "path": "CriticalEmbedding/Incidence/JointJetFamily.lean",
+        "git_blob_sha1": "1a22e99583909a989db937d936c2332e1dbc809e",
+        "bytes": 9789
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch09/Normal/SupportedNormalJets.lean",
+        "git_blob_sha1": "52e96ecb6027e88d32f483b912f05c1f955b22fc",
+        "bytes": 1436
+      },
+      {
+        "path": "CriticalEmbedding/Stress/BundleSupportedVariations.lean",
+        "git_blob_sha1": "567e1c4a603ed944e47a091c55a3c175354405c1",
+        "bytes": 4993
+      },
+      {
+        "path": "CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean",
+        "git_blob_sha1": "7f9eb5e968ed58912105f113c52d174cf4db91ad",
+        "bytes": 9736
+      },
+      {
+        "path": "CriticalEmbedding/Stress/ReferenceNormalVariations.lean",
+        "git_blob_sha1": "35585f171e70c9bcfae88cf4fe19db901a9e2ac4",
+        "bytes": 5409
+      }
+    ],
+    "root_same_file_full_reads": 7
+  },
+  "root_complete_project_reads": {
+    "count": 7,
+    "bytes": 46980,
+    "records": [
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+        "path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean",
+        "bytes": 3017,
+        "git_blob_sha1": "28d12d7c799df41d7bd624e57cb6ab8a41c3626f",
+        "sha256": "3300b2bae0f6b3d91d0fb1cd309733ace8cd17b02c5e7e621d1e7407eee0b051"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+        "path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean",
+        "bytes": 4464,
+        "git_blob_sha1": "bd16ad3b11d25052527231f225706e8398559684",
+        "sha256": "75fc740df5a510cee9d774fc61f3a14cc7d25afc3800fb92aa19e5fdbfc851f9"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+        "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean",
+        "bytes": 5860,
+        "git_blob_sha1": "85284379fe7e11be4367371bbf07f0143c868634",
+        "sha256": "b64cc5556ebba9339c95258a244bab811cfd184b9fac965e8f22f7b1bac04e50"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+        "path": "CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean",
+        "bytes": 5163,
+        "git_blob_sha1": "d7084685f34e275f2b420ab9b7d16e5aad1feedc",
+        "sha256": "2a18645c5e15e032146e86e06592277adf0ba333b6f1a75b70813b50a633c551"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+        "path": "CriticalEmbedding/Coefficients/Continuation/ActualJetIncidence.lean",
+        "bytes": 7395,
+        "git_blob_sha1": "fe94ab80bf8f830af30fa3a2c4e9920914b9fe5e",
+        "sha256": "cb4b3619e340310f38ee27be024ebbaa9bdaf1a2a1b46ed4ee033389d38d7d71"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+        "path": "CriticalEmbedding/Incidence/FiniteJetFamily.lean",
+        "bytes": 11292,
+        "git_blob_sha1": "26d06b2cf3aaa345fbd719789c4d2b86b0a7497d",
+        "sha256": "0ef4c35355455ef141cf775e8bc345e1b1f4e574c41f2c1608c7dc67d05442e8"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+        "path": "CriticalEmbedding/Incidence/JointJetFamily.lean",
+        "bytes": 9789,
+        "git_blob_sha1": "1a22e99583909a989db937d936c2332e1dbc809e",
+        "sha256": "36e12cef89c6b4ef3a6790804964503aaa7c9148e7945808ad610d29a4d41369"
+      }
+    ]
+  },
+  "root_mathlib_API_reads": {
+    "count": 6,
+    "bytes": 118170,
+    "records": [
+      {
+        "repository_full_name": "leanprover-community/mathlib4",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "path": "Mathlib/Analysis/Calculus/FDeriv/Add.lean",
+        "bytes": 36524,
+        "git_blob_sha1": "6c618f99932a6194b79259d87105439623a040b6",
+        "sha256": "90822d16e3df96240fbfae33eda542b3d8864fd911a8f24f2306c5d57fe5b1e0"
+      },
+      {
+        "repository_full_name": "leanprover-community/mathlib4",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "path": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+        "bytes": 40074,
+        "git_blob_sha1": "14ed5b52791ce6824bdd67e73021ccabdb947644",
+        "sha256": "4c37eb90287932214ecf2a1efe28f1ddb8943147e071ceeb1490334b18bf367b"
+      },
+      {
+        "repository_full_name": "leanprover-community/mathlib4",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "path": "Mathlib/Algebra/BigOperators/Pi.lean",
+        "bytes": 9334,
+        "git_blob_sha1": "c0b60e4692b9431caa7ad7e6b15aad0800bd3ebf",
+        "sha256": "42f603e7f2b4ad2a6144eeb10efdda02317527b9ad234556f2dd2afe48f4049a"
+      },
+      {
+        "repository_full_name": "leanprover-community/mathlib4",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "path": "Mathlib/Analysis/Calculus/FDeriv/Linear.lean",
+        "bytes": 4472,
+        "git_blob_sha1": "f0f78fdab141575c21f16a99dc2d1f88a62674dd",
+        "sha256": "df53c9bc6a1b7969ab1169640a608479f7c796e736345ea85646a586f782cc4c"
+      },
+      {
+        "repository_full_name": "leanprover-community/mathlib4",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "path": "Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean",
+        "bytes": 23295,
+        "git_blob_sha1": "b2f10b42abe6248a281a8479a270c323730b38d6",
+        "sha256": "0097ed68f824af66ce0446fecab8f694a09b5f4802fd66bdc4f2d70e8d351b29"
+      },
+      {
+        "repository_full_name": "leanprover-community/mathlib4",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "path": "Mathlib/Algebra/Notation/Prod.lean",
+        "bytes": 4471,
+        "git_blob_sha1": "39ac1f9b4c4b508bd3a2f9797008f84804e24dff",
+        "sha256": "04b328557e18a8f75955a89484cda74bfeb9bb685e62d0b59ab70f01477dfd4a"
+      }
+    ],
+    "source_reuse": "Three exact complete texts from the ongoing T19 source review were reused in memory; Linear, Finsupp LinearCombination and product notation were read during this T20 plan. All hashes are pinned and current imports are identified in the plan."
+  },
+  "current_public_import_edges": [
+    [
+      "Mathlib/Analysis/Calculus/FDeriv/Add.lean",
+      "Mathlib/Analysis/Calculus/FDeriv/Linear.lean"
+    ],
+    [
+      "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+      "Mathlib/Topology/Algebra/Module/Simple.lean"
+    ],
+    [
+      "Mathlib/Topology/Algebra/Module/Simple.lean",
+      "Mathlib/Topology/Algebra/Module/Basic.lean"
+    ],
+    [
+      "Mathlib/Topology/Algebra/Module/Basic.lean",
+      "Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean"
+    ],
+    [
+      "Mathlib/Topology/Algebra/Module/Basic.lean",
+      "Mathlib/LinearAlgebra/Pi.lean"
+    ],
+    [
+      "Mathlib/LinearAlgebra/Pi.lean",
+      "Mathlib/Algebra/BigOperators/GroupWithZero/Action.lean"
+    ],
+    [
+      "Mathlib/Algebra/BigOperators/GroupWithZero/Action.lean",
+      "Mathlib/Algebra/BigOperators/Finprod.lean"
+    ],
+    [
+      "Mathlib/Algebra/BigOperators/Finprod.lean",
+      "Mathlib/Algebra/BigOperators/Pi.lean"
+    ]
+  ],
+  "prior_full_import_source_inventory": {
+    "commit": "6df50dd7155ca8194d7033299ebcd125454f94de",
+    "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-implementation-supplement.json",
+    "git_blob_sha1": "ebacbcbb2e6544e3ab56d994aff4acead8b7912a",
+    "bytes": 51300,
+    "sha256": "e3b0fb1eb6375d448f83fa6d3956474f27b034c88a7a8dc3c5efece30768b6a2",
+    "scope": "Exact public-import source identities and their historical independent source review; not a new native build."
+  },
+  "broader_asset_context": {
+    "records": [
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+        "path": "CriticalEmbedding/Foundations/Phase1/ReuseInventory.md",
+        "bytes": 31323,
+        "git_blob_sha1": "bdaf1c8224b8fdc00fb47b69edbd3b8e0970ab1e",
+        "sha256": "cb8f76c67b462575f157000ae54064d59f4e942693c2fef14b2c28d717f985b5"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+        "path": "CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+        "bytes": 31827,
+        "git_blob_sha1": "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+        "sha256": "44ca4a096e3a4203cbc73503bd7cb60414a6151383b5e2162f7ccc3dfb1fe999"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+        "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+        "bytes": 22352,
+        "git_blob_sha1": "312766e026d0198884c06f5efb6310ee414740a9",
+        "sha256": "ab4070a0452b035ae300733c4b9afb5d8e316d7b2ed703c7bd3cfc285aedee0d"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-isometric-embedding",
+        "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+        "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+        "bytes": 262476,
+        "git_blob_sha1": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+        "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b"
+      }
+    ],
+    "reuse_scope": "Original public foundations inventory records local JanetCartan, Yang parallelizable/global export and SphereEversion. The root reread the inventory at ba67; historical upstream compilation/license reports are attributed to that inventory, not claimed as current T20 executions.",
+    "no_new_package": true,
+    "no_new_implementation_copy": true,
+    "mathlib_license": {
+      "repository_full_name": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "LICENSE",
+      "bytes": 11357,
+      "git_blob_sha1": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    }
+  },
+  "pinned_upstream_context": {
+    "repository_full_name": "yang-wc25/global-embedding-lean",
+    "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "complete_tree": {
+      "sha": "4af74e0c89804e909b502f78fc5934eafacaaeb1",
+      "truncated": false,
+      "entries": 3898,
+      "blobs": 3802
+    },
+    "records": [
+      {
+        "repository_full_name": "yang-wc25/global-embedding-lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "path": "src/Analysis/Smoothing/ParameterJetIdentities.lean",
+        "bytes": 7517,
+        "git_blob_sha1": "4c47951b874595183bf3a3603bb412bb58ade9f3",
+        "sha256": "18afe2f1de1b964e76876b5748b2ec3d4308267ea9ddf2003e23f442cbfb43fe"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-embedding-lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "path": "src/Foundations/GlobalEmbedding/Paper/SmoothLocalParameterMap.lean",
+        "bytes": 2475,
+        "git_blob_sha1": "c32236aa89ae652ea9e60fb94f73d499d97c37f8",
+        "sha256": "5da6083227aecb298b3c15e74b833cfb19aaf404d768e2f3bf78387cd3d11a95"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-embedding-lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "path": "src/Foundations/GlobalEmbedding/Paper/SmoothParameterDerivative.lean",
+        "bytes": 1325,
+        "git_blob_sha1": "cee9144629d30076144e17da07101f9e227a46cd",
+        "sha256": "0b02c0dc430346e936c37bbe04d4d5e46c366697b508fc6938b9ebc418b1fcda"
+      },
+      {
+        "repository_full_name": "yang-wc25/global-embedding-lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "path": "src/Foundations/GlobalEmbedding/Paper/SupportedRadicalEvaluationLift.lean",
+        "bytes": 2791,
+        "git_blob_sha1": "d982367c90c3d674c3f10a244f360c4c54bb2b61",
+        "sha256": "b08b84148134144f108861408e6eeb3f2c596f1cd971715e3cd8cab4e61541ee"
+      }
+    ],
+    "direct_match_found_in_these_files": false,
+    "not_new_imports": true
+  },
+  "code_search": {
+    "queries": [
+      {
+        "query": "firstJet_sum_smul",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "results": 0
+      },
+      {
+        "query": "fderiv linearCombination",
+        "repository": "yang-wc25/global-embedding-lean",
+        "results": 0
+      },
+      {
+        "query": "firstJet fderiv",
+        "repository": "yang-wc25/global-embedding-lean",
+        "results": 0
+      }
+    ],
+    "scope": "Search service defaults to a repository's default branch; empty results are not an exhaustive absence proof. Fixed sources and full claims establish the targeted reuse boundary."
+  },
+  "necessary_assumptions": {
+    "hg": "Without each generator differentiable at x, totalized fderiv need not distribute over the material sum. The absolute-value example in the plan is discontinuous at coefficient (1,1).",
+    "hu0": "The actual material derivative of the background must exist before its first jet is a fixed additive parameter term.",
+    "finite_index": "Fintype supplies finite sums and finite dimensionality of the coefficient domain. No finite dimensionality of X or F is assumed by the producer.",
+    "hspan": "Only the anonymous affine consumer assumes the exact joint-jet span. Neither the producer nor a function-value surjectivity assumption substitutes for the actual parameter derivative."
+  },
+  "preserved_scope_amendment": {
+    "kind": "independent mathematical prose precision",
+    "before": "so the coefficient-to-jet map is not continuous there.",
+    "after": "so the coefficient-to-jet map is discontinuous at c=(1,1).",
+    "header_changes": 0,
+    "proof_scope_changes": 0,
+    "prior_blob": "67e9c08f0f4ee5de76b8268deb09a1c84dbed636",
+    "prior_sha256": "dab9bdfc1f2c129b3f24d67080ec3a92d37f01256432258d60d9237ac43ddef6",
+    "final_blob": "ec09d439da3ac7404e99f20dba0e798167cfc68b",
+    "final_sha256": "0d436a00a7eaa74573d2613729d4a112834d5a7a148fcfe1a3b4d772de3960c5"
+  },
+  "implementation_state": {
+    "complete_candidate_texts": 0,
+    "canonical_Lean_files": 0,
+    "Lean_commands": 0,
+    "native_type_queries": 0,
+    "native_axiom_queries": 0,
+    "compiler_exit": null,
+    "axioms": null,
+    "original_executor": "Offline; latest pwd probe around 2026-12-06 02:45 UTC returned HTTP 502 before process creation.",
+    "replacement_environment": false,
+    "T19": "Two uncompiled archived texts at ba67, no canonical source or native result.",
+    "T18_postpublication_round3_exit": null,
+    "public_completed_B10_names": 98,
+    "last_joint_native_scope": 96,
+    "Theorem1": "OPEN"
+  }
+}
