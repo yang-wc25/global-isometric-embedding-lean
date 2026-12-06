@@ -1,0 +1,33 @@
+normal-dimension
+nullity
+main-header
+/workspace/scratch/bba1b095a077/proof_notes/native-ordinary-probe-01.lean:155:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (40000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/bba1b095a077/proof_notes/native-ordinary-probe-01.lean:49:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (40000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+body-line 0
+body-line 1
+body-line 3
+body-line 4
+body-line 6
+body-line 7
+body-line 8
+body-line 9
+body-line 10
+body-line 11
+body-line 12
+body-line 13
+body-line 15
+body-line 16
+body-line 17
+body-line 18
+body-line 19
+body-line 20
+body-line 21
+body-line 22

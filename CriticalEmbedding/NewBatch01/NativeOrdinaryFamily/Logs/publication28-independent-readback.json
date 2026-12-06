@@ -1,0 +1,265 @@
+{
+  "commit": "8cd239c54f3707dfdd32f36b4bae7b37ada637dc",
+  "parent": "ed00e69ea91fdf3ae009eae7c063aac07321d212",
+  "tree": "eb8b5d9e853e43570e775ddcec7ebc08f817191f",
+  "producer_receipt_sha256": "d3f8175a14c8e351a982aab864ef70a30d3da2afe4d8658fa8b424777e11909b",
+  "packet_sha256": "00f9d0c178d8f9f8cd0302fa19396f7a07934af57811d448d05a4e52da4eda17",
+  "manifest_sha256": "d4e7791ad4447fbc27143ebcf972a86d36a20c88e5d2155359bd25739ef6e956",
+  "independent_frozen_review_sha256": "8e98476045fc3beaf487d423ee32d5e0c128074f20cb2c621dff9a99dffe3e9b",
+  "independently_fetched_remote_parent_blobs": 10153,
+  "independently_fetched_remote_child_blobs": 10192,
+  "remote_paths_added": 39,
+  "remote_paths_modified": 5,
+  "remote_paths_removed": 0,
+  "all_other_remote_tree_blobs_preserved": true,
+  "immutable_remote_UTF8_blob_bytes_verified_by_size_and_SHA256": 44,
+  "verified_paths": {
+    "CriticalEmbedding/NewBatch01/BUILD.md": [
+      "c945fccbf208b2eb0469f1069117a64fb4e4b8ac",
+      "f0178a815c3cf0f8c393f5396eaf1fa69c9dbd0cacb02e87bb2aaf65ae605cbd",
+      25921
+    ],
+    "CriticalEmbedding/NewBatch01/CLAIM.md": [
+      "e114581502bc81b8979a22eb2b72f5d3b2dd6b0c",
+      "fcdec51b71147f79630968e40b50a82f3d6295d1bbb39496826a6f241d67645e",
+      33880
+    ],
+    "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/canonical-axioms.log": [
+      "01e35e1a4e7ab0baa3e2a7ff5056f2a1c25429fb",
+      "3befc553933d72cc8da20bc5c2dca28ec0da925098432dc8916edbb97ffc163a",
+      1314
+    ],
+    "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/default.log": [
+      "225b7a7f7b2e099c4627ac5a1d9b9306f4a8475e",
+      "8f32fc554b263b887c53f6e50de33b102525c29f70ed0e2699d4949c9b23bc07",
+      1859
+    ],
+    "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/receipt.json": [
+      "c538f4675ec0f5486dd57236a7207bab68ef8e44",
+      "8310ff1ee92e72bb21cf540a11f10724d3aee050fed8892ea3234d5d0be8313b",
+      15960
+    ],
+    "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/recentered-schur.log": [
+      "8024aec972ac9103e9f049235612ffdb2be3d069",
+      "df888ec7609353844386c63b178d5ebfa30d98b68f6badc923bef9a64001a950",
+      24178
+    ],
+    "CriticalEmbedding/NewBatch01/Logs/publication-a994be8f.json": [
+      "226a848a57835d17ec605329c81aab9cb2277386",
+      "1d5566181f8c1a01f29195e0adfc303347105a81b39672517440a615bb5f2b5e",
+      16653
+    ],
+    "CriticalEmbedding/NewBatch01/REUSE.md": [
+      "f21afa12b21e9c03e26ca17ed61cf77f546b3107",
+      "bfee37c447458b8569980be0d8450edec84b396e01951f67f72e020e240ada2c",
+      25360
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/All.lean": [
+      "757b8132b815e1fa0025143e50622ec52cbcda4d",
+      "c2cf70a2bf089e8150b297b2b6282895a514ae06a9bd87ff83964675d71d7c1f",
+      62
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Audit.md": [
+      "c544259d8a821540d9ad65fc04bfa3e7d490a89e",
+      "5f1493646fa5bbc08c0a977485fc7f3c389efc69a63ce4b57f204798fc1810af",
+      3921
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/BUILD.md": [
+      "a8ea97be337b6efad1e237e530830ab62850e995",
+      "a16814e63aad770e5456c6548f2e7fa8dff8c399c72741229bea93562d86c6f9",
+      5239
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/CLAIM.md": [
+      "1d08824bb9abe0b6aed94f36c1ac58ebaa9438e6",
+      "40fda1c4260e69342dd815cd8bddf8ed14fc43ba93b2bdda979188bdf3412269",
+      1030
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Checks.lean": [
+      "e6bd3462b6b20a99c9ae79445650339af1d21d7b",
+      "3210fd5bcbcddd030c4b8c4d7aba0652578c62b789a13ecea5f85a8dd67d9d5e",
+      281
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/DAG.md": [
+      "ef5ba63ac1f362f4af277f2ebeb4604b809ecc35",
+      "0b099e48daef2379d5d161555fcd9d376f59d7a60a48ab4ea5039459dac095d8",
+      11602
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Exports.json": [
+      "765ff06dbd6d49d662418bf0767767ff85bf422c",
+      "a783fc3bdd0c71ecff4d59ab8158a3239aac86070bb3ce9f22b11349db6b9542",
+      1062
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/Audit.lean": [
+      "b88160650458031976577707b9fcbfffd5b71b7c",
+      "1bde756dff63bf300145cca781c553bf1cdb85b1cde2e41c224135807d1fe7d7",
+      274
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/Audit.log": [
+      "36be9379c2e17071511aa5ced544c42467ef1906",
+      "575eccc0093818a046e806359b0eee6f25ff4b2b92c46401d4f01a445460c225",
+      1332
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/Physical.log": [
+      "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      0
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/graph.json": [
+      "846279a61511c3709d41c55eee0a7f04e7786b23",
+      "7b2ba994a3099b4cec4d776ec161ac7ce8dec7794885f6c86c2a40704ade843a",
+      31518
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/receipt.json": [
+      "06dfa8a6e5c066184c9ad79dd42f1a73af340506",
+      "3b63b576a6e725bbbdc50b6143ba7ef349e2fc7c32c5f5e837e0b0553a8884e9",
+      2000
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/phase1.json": [
+      "a759b4f98b9509c0b760870e5adf6f4e6c361de6",
+      "a5e0ce2c3ab439e5b747b404d23c54cd2865e547e236c5b72d37a4975a78f32e",
+      709
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/Queries.lean": [
+      "39ba8396c3046bf5d8426cd2415267ac93093e82",
+      "da9bfa922c84acc8d1d42060bdb9eb7e538587f6eb6c8cb324c4fce9b9b7273d",
+      270
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/author_runner.py": [
+      "75af5b3a305ba468ac61334821b7baf0bdf75c38",
+      "7c970c9838873a5ab1f7be4a1119d0ec3624900f2fd57ab88373a4cd9df69c99",
+      6531
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-Physical.lean.txt": [
+      "5d25cc399822c24f86c153694a7ef02dfcfc64b6",
+      "290ae2bf0688b89769e33c8921e6710c871efe53c76cc4c8d9e765b6ff92116d",
+      4029
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-Physical.log": [
+      "2c4f105353eb4e7793cc1ce0f2707c1e29234047",
+      "541b1726977d452482b55cc7c3e7e55935224f327ac18af02276c86b1f79b413",
+      669
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-input-intake.json": [
+      "fa74c5c1116d7c53883c24a7803422721f030d19",
+      "86a802007e5158b8fd3eddf8015ed93d0695a3de0f7a4dc992a5aaa9590aec79",
+      145561
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-receipt.json": [
+      "da3c57a413555a1dbdd31d7d72641dd98d0bbe19",
+      "0f1401a50db05e3085990da20aa85bdba8c2495871c31bb9db0f0406f97b47a1",
+      2256
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-runner.log": [
+      "73fb0aa718f295063f1925cfb26e24b800b69ace",
+      "e2e7d327039055035161bad8381cd26a758ca460875b49fe29dd1c6aa2c48f89",
+      126
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-Physical.lean.txt": [
+      "7e7c13caa5a3dd8b15f8a48c57a57ef895d2caaf",
+      "1a9f385dc0bbb053339edd9cb001360d6c9982b67c3f4ae8b6ae33bab0c963bc",
+      4194
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-Physical.log": [
+      "4598b3af6c19bafc997d57b1c5c81f1d79e4ff01",
+      "9e5e23dc6b7ac69f13ba5758718263a213a7f49ffc9a1a8a13f46ddb182aba13",
+      417
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-input-intake.json": [
+      "398595a82212a09190c683870e5869331e1396d5",
+      "dbfa52fe8c6193ce0d6b4d7358199b7e1c02eba9c7b1987b3dc7e5f234605e2a",
+      145561
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-receipt.json": [
+      "1805156a0445c254e598befac5d763749d6ea46b",
+      "3d7627755b7e1d3b8f90cfa3a42d0b2d83f95d1b2c65013048d73305b7f9ffb7",
+      2260
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-runner.log": [
+      "56f5c34a32331e78ea0798730060de16633cbe2d",
+      "fd2e2825ac1fc32d5d0ebbdcfa4d3958d2f0a4cf6affd1899bc2f7c29e2c3476",
+      126
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Physical.lean.txt": [
+      "d4a1afa25c0f1d35a8651fb790608282e7f7e63a",
+      "7dd902bbb17209a173bac3124445cd191df2bba433afa0b6f691703338b35554",
+      4378
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Physical.log": [
+      "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      0
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Queries.lean.txt": [
+      "39ba8396c3046bf5d8426cd2415267ac93093e82",
+      "da9bfa922c84acc8d1d42060bdb9eb7e538587f6eb6c8cb324c4fce9b9b7273d",
+      270
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Queries.log": [
+      "6b431c0882b5e31e0a2daca8b441620408d7fd61",
+      "3d1b37257595c24d411e0fe8fce672bbd1df08bc7fbde4256e2a8fc99d296961",
+      1460
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-input-intake.json": [
+      "e41120dbcdf937e6c81bb5166c50a149ce8284e5",
+      "621d10d7a25520cea249033fcabf27ddaf2deff1222f623c9eebb362353e5d31",
+      145561
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-receipt.json": [
+      "df3a1274266e2a50efb86d962360e972a30d52f3",
+      "bbee640ff7f957773412df023c6c6d4d8d3c086dea6322773bed27c63ff7499b",
+      4174
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-runner.log": [
+      "442727efe6ce514d5ec64c89dd3362fee6f8261b",
+      "82c1afe96824a702d442e32f5207205998f3ef834f095a663dcbf70854a9303d",
+      206
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean": [
+      "d4a1afa25c0f1d35a8651fb790608282e7f7e63a",
+      "7dd902bbb17209a173bac3124445cd191df2bba433afa0b6f691703338b35554",
+      4378
+    ],
+    "CriticalEmbedding/NewBatch01/RecenteredSchur/REUSE.md": [
+      "a3b3abf0d3fe3d429aa6c393e3559cb4dbe20be5",
+      "e278e8b8291d841ab23b6d873a8e5d709b2562663432330f6cba73e6096ba5f1",
+      2092
+    ],
+    "CriticalEmbedding/NewBatch01/Verification/build_continuation.py": [
+      "28929508d8121e1707c6b0fea584a19946d19c88",
+      "a93420189112608ea5fedd7b492dea8a77db30b717ff0449bd44ffa274ebbe79",
+      9109
+    ],
+    "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py": [
+      "734cdd089afef2aeee80f3411027cd6700959dfa",
+      "1886ab633b0038719f7dc908da2880588d160b631b0c11bfa19738ff04c89813",
+      23114
+    ]
+  },
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "files": 44,
+    "verified_path_status_blob_sha256": "f4ef0fe7c4eff4f518d123c745323309cceb08e6a7270354432c3776883616bc"
+  },
+  "postfreeze": {
+    "before": "9ded5c45e50c7af100d8e6199d923ed46fa49285",
+    "after": "ed00e69ea91fdf3ae009eae7c063aac07321d212",
+    "source_blob_count": 10037,
+    "final_blob_count": 10153,
+    "added": 116,
+    "modified": 6,
+    "removed": 0,
+    "existing_lean_changed": [],
+    "owner_directories": [
+      "CriticalEmbedding/NewBatch05",
+      "CriticalEmbedding/NewBatch09"
+    ],
+    "all_122_local_receipt_and_remote_delta_blob_matches": true,
+    "overlap_31_gate_inputs": [],
+    "overlap_44_payload_paths": [],
+    "verified_delta_sha256": "a66126b90ce37e6ca61439f42adaf746b7a0ab3f282d38e20e9382124b704fe0",
+    "sync_receipt_sha256": "1c0361c21f8fabe5ab05660970b8e5bd43f1eb6062a3d8e5e53a4c4019a97eca"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/BinderV2.lean"
+  ],
+  "exit_code": 1,
+  "source_sha256": "d972148bbc7239b5b4796930d0481c395bc860bfdff459526e2cab89996df571",
+  "raw_log_sha256": "a32e06c118506c0aba26a35ec5ccecd0eb84beeb61beed5d522ceb74e8eb06dc"
+}

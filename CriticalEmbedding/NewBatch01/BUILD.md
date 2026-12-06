@@ -311,3 +311,35 @@ and fresh strict query2.832592187 seconds, with31 unchanged inputs. Its
 single native closure contains only propext, Classical.choice and Quot.sound.
 The mathematical output is the common pre-election angular neighborhood,
 not an election of an ordinary point or a proof of the global embedding.
+
+RecenteredSchur was published as `8cd239c54f3707dfdd32f36b4bae7b37ada637dc`
+with44 complete immutable readbacks and exact compare/full-tree preservation.
+The independent reviewer then fetched all44 actual remote blobs, both
+complete parent/child trees and the one-commit compare. The result is39
+new paths,5 modified paths and zero deletions; the other10148 parent blobs
+are unchanged. The122 post-freeze B05/B09 updates were also
+independently checked:116 new and6 modified paths, zero existing Lean
+changes, no31-input or44-payload overlap. The independent receipt is
+[NativeOrdinaryFamily/Logs/publication28-independent-readback.json](NativeOrdinaryFamily/Logs/publication28-independent-readback.json).
+
+AH38 production is now in progress under its two explicit registrations
+7448012862 and7448073143. The initial3986-byte header was strengthened
+before the first compiler call to expose its same readout's analyticity.
+The current4011-byte header and all previous zero-compile drafts are
+recorded in the phase-one receipts. No AH38 success or global embedding
+proof is claimed by this work-in-progress entry.
+
+AH38 NativeOrdinaryFamily has now completed its author, independent and
+canonical gates. Its one13204-byte production source has one public
+declaration; the separate anonymous consumer actually calls AH38 and
+AH34 with the same angle, host, prescribed metric, coordinate family and
+original guard. The consumer's initial binder-elaboration failures and
+explicit-forall correction are preserved; its full mathematical type is
+unchanged up to that binder notation and bound proof names. The final
+production4011-byte head matches the explicitly strengthened registration.
+The canonical3234-job build took156.332729453 seconds, the default2608-job
+build7.202132203 seconds, and the fresh single-name strict query
+32.665368099 seconds. All114 inputs are unchanged; both target axiom
+reports contain only the three standard Lean axioms. All actual failures
+and source snapshots remain in the scope logs. The complete original
+global embedding theorem is still open.

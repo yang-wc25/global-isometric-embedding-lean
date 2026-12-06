@@ -1,0 +1,8 @@
+foreign fvars []
+type-sort D Type u_1
+type-sort E Type u_2
+type-sort V Type u_3
+type-sort S Type u_4
+type-sort Y Type u_5
+type-sort M Type u_6
+instance-count 17

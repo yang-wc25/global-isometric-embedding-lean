@@ -1,0 +1,6 @@
+import CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Reference
+open CriticalEmbedding.NewBatch01
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+#check @exists_native_ordinary_family_at_elected_mixedStress_angle
+#print axioms exists_native_ordinary_family_at_elected_mixedStress_angle

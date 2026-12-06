@@ -1,0 +1,69 @@
+{
+  "started": "2026-12-06T00:12:36.000380+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "isolated_prefix": "/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o",
+  "fresh_sources": {
+    "CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Reference": "7594666ea7a5831f9c3ab31b9e5c3b6cf66a1fabd081e2eed6812eb3b3f3f795",
+    "CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Consumer": "0ae4938da547561b93508917a4eb04f77f5d878899e6326a09287e585a9a36ee"
+  },
+  "graph_sha256": "be92adb698b404eb2509d1f647238416e5598a3c6cdecbc1a217971e40cfd802",
+  "entries": [
+    {
+      "name": "Reference",
+      "queued_utc": "2026-12-06T00:12:36.038008+00:00",
+      "acquired_utc": "2026-12-06T00:12:36.057263+00:00",
+      "finish_utc": "2026-12-06T00:13:02.776277+00:00",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.olean",
+        "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.lean"
+      ],
+      "timeout_seconds": 55,
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object_sha256": "3a08e93955e9796684d2d44890ce3346f7f9dcb3e48b44a6d233bf5368319236"
+    },
+    {
+      "name": "Audit",
+      "queued_utc": "2026-12-06T00:13:02.794025+00:00",
+      "acquired_utc": "2026-12-06T00:13:11.117433+00:00",
+      "finish_utc": "2026-12-06T00:13:17.656303+00:00",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/Audit.lean"
+      ],
+      "timeout_seconds": 55,
+      "exit_code": 0,
+      "log_sha256": "15a8fd93b8de79c874d140383c36b4ce941cc1205ed76219262aea22258db12b"
+    },
+    {
+      "name": "Consumer",
+      "queued_utc": "2026-12-06T00:13:17.657854+00:00",
+      "acquired_utc": "2026-12-06T00:13:17.676647+00:00",
+      "finish_utc": "2026-12-06T00:13:22.921639+00:00",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Consumer.olean",
+        "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Consumer.lean"
+      ],
+      "timeout_seconds": 55,
+      "exit_code": 1,
+      "log_sha256": "da5425d186f78e95d0de2bd8b6e24852a359dd61e5e646cc8355eded93612f35"
+    }
+  ],
+  "axioms": {
+    "exists_native_ordinary_family_at_elected_mixedStress_angle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

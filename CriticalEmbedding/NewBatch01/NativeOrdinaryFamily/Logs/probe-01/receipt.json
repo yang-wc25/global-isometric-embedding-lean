@@ -1,0 +1,12 @@
+{
+  "source_sha": "3ff17279f003955ecca24de0d1f6b14fe8f1de5f60d90a5de9fc4dccac4966a1",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/bba1b095a077/proof_notes/native-ordinary-probe-01.lean"
+  ],
+  "elapsed": 17.36758158399607,
+  "exit": 1,
+  "raw_sha": "7dce70682c5f96ba7106ec6ce74d2ac70b4bbec1916119e1272c3dd4c4307210"
+}

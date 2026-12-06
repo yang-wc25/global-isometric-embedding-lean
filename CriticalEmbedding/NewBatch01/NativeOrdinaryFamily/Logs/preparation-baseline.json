@@ -1,0 +1,40 @@
+{
+  "base_commit": "ab9f2c8d71a7a96fe1df94b4fa97efae5cd76db8",
+  "base_tree": "b644bb4688fe111add72c858e76fc5fbbb2ab7b8",
+  "base_blobs": 10506,
+  "selected_baseline_kind": "Complete immutable-tree selection covering every previously published path the scope preparation may select; new scope and canonical log folder absent.",
+  "selected_prior_paths": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "type": "blob",
+      "sha": "c945fccbf208b2eb0469f1069117a64fb4e4b8ac"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "type": "blob",
+      "sha": "e114581502bc81b8979a22eb2b72f5d3b2dd6b0c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "type": "blob",
+      "sha": "f21afa12b21e9c03e26ca17ed61cf77f546b3107"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/build_continuation.py",
+      "type": "blob",
+      "sha": "28929508d8121e1707c6b0fea584a19946d19c88"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "type": "blob",
+      "sha": "734cdd089afef2aeee80f3411027cd6700959dfa"
+    }
+  ],
+  "latest_sync_files": 37,
+  "latest_sync_receipt_sha256": "bd2895dcc8fae55a722e6eaa7c9b394893a06e90e52a88c302261625b58ad232",
+  "all_114_canonical_inputs_unchanged": true,
+  "comments_read": 515,
+  "last_comment_read": 7448402381,
+  "owned_scope_unpublished_at_base": true,
+  "disk_inspection_mutations": 0
+}

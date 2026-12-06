@@ -1,0 +1,28 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.lean",
+      "source_sha256": "afd9a6c3bbdf2990f1c9156f83a7eef4aaff0d24f9918fc1796e559ece967b44",
+      "pre_source_sha256": "afd9a6c3bbdf2990f1c9156f83a7eef4aaff0d24f9918fc1796e559ece967b44",
+      "log": "Source.log",
+      "sha256": "450e33af01513c73f51edbaa70eeb4c67076544aad2c05529f1d7a6049b6c2e8",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/native-ordinary-olean/CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.olean",
+        "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-06T00:06:28.084069+00:00",
+      "finish_utc": "2026-12-06T00:07:02.314052+00:00",
+      "elapsed": 34.22999,
+      "exit": 124
+    }
+  ],
+  "dependency_intake_sha256": "907570864002ad632ce05a7c87bc0dc0a3faa77a4d4111d09276ac4a950c3638",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/native-ordinary-olean"
+}

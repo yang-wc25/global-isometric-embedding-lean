@@ -1,0 +1,88 @@
+free_before #[]
+Reached refine ⟨d,
+Reached intro θ
+Reached intro g
+Reached refine ⟨U,
+Reached obtain ⟨U₁
+Reached exact ⟨U₁
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:22:13: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:24:17: warning: Variable name `hO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:24:33: warning: Variable name `hpO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hpO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:25:5: warning: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:25:31: warning: Variable name `honto` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _honto
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:26:5: warning: Variable name `hsquare` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsquare
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:28:5: warning: Variable name `hcorank` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcorank
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:29:5: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:75:2: warning: Unused tactic linter: `run_tac
+  Lean.Elab.Tactic.withMainContext do
+      let t ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)
+      let ctx ← Lean.getLCtx
+      IO.eprintln
+          s!"free_before {(Lean.collectFVars { } t).fvarIds.filter (fun id => !ctx.contains id) |>.map
+              (fun k => k.name)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:83:2: warning: Unused tactic linter: `run_tac
+  IO.eprintln "Reached refine ⟨d,"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:87:2: warning: Unused tactic linter: `run_tac
+  IO.eprintln "Reached intro θ"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:91:2: warning: Unused tactic linter: `run_tac
+  IO.eprintln "Reached intro g"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:95:2: warning: Unused tactic linter: `run_tac
+  IO.eprintln "Reached refine ⟨U,"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:106:4: warning: Unused tactic linter: `run_tac
+  IO.eprintln "Reached obtain ⟨U₁"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ExplicitForallCases.lean:113:4: warning: Unused tactic linter: `run_tac
+  IO.eprintln "Reached exact ⟨U₁"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

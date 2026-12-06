@@ -1,0 +1,11 @@
+import CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.All
+import CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Consumer
+
+set_option pp.deepTerms true
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @exists_native_ordinary_family_at_elected_mixedStress_angle
+#print axioms exists_native_ordinary_family_at_elected_mixedStress_angle
+
+end CriticalEmbedding.NewBatch01

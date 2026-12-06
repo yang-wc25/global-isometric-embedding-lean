@@ -1,0 +1,56 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.lean",
+      "source_sha256": "7594666ea7a5831f9c3ab31b9e5c3b6cf66a1fabd081e2eed6812eb3b3f3f795",
+      "pre_source_sha256": "7594666ea7a5831f9c3ab31b9e5c3b6cf66a1fabd081e2eed6812eb3b3f3f795",
+      "log": "Source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/native-ordinary-olean/CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.olean",
+        "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-06T00:09:34.670198+00:00",
+      "finish_utc": "2026-12-06T00:10:09.493729+00:00",
+      "elapsed": 34.82354,
+      "exit": 0
+    },
+    {
+      "step": "Query",
+      "input": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Logs/Queries.lean",
+      "source_sha256": "fbd8e4a2c8a991b4c808c088e810a72387cf51af5ae7453fea5dd68fe3ac333d",
+      "pre_source_sha256": "fbd8e4a2c8a991b4c808c088e810a72387cf51af5ae7453fea5dd68fe3ac333d",
+      "log": "Query.log",
+      "sha256": "76b69140890dca5b8247c62a1e838b9bd886c59c2667460d5259de814b85e7af",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Logs/Queries.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-06T00:10:24.423087+00:00",
+      "finish_utc": "2026-12-06T00:10:40.981273+00:00",
+      "elapsed": 16.55819,
+      "exit": 0
+    }
+  ],
+  "dependency_intake_sha256": "907570864002ad632ce05a7c87bc0dc0a3faa77a4d4111d09276ac4a950c3638",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/native-ordinary-olean",
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.exists_native_ordinary_family_at_elected_mixedStress_angle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/native-ordinary-olean/CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.olean",
+  "object_sha256": "3a08e93955e9796684d2d44890ce3346f7f9dcb3e48b44a6d233bf5368319236"
+}

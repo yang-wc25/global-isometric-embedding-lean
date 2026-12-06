@@ -1,0 +1,41 @@
+{
+  "scope": "anonymous integration example only",
+  "original_plan_sha256": "2b90d6335bd4e1f07a794667ae3bb03c36498c4454479161494e3de630dffcef",
+  "plan_with_both_headers_sha256": "e847e4e96453bb5d54aac89b3c4f7e203754b94224147930b9b17bb59c00a8a9",
+  "original_example_header_bytes": 3735,
+  "original_example_header_sha256": "566fd15f17bc42c668498936d83b299af25f62ac38ca8c5f7616b8161305784a",
+  "new_example_header_bytes": 3748,
+  "new_example_header_sha256": "6899515efed753cd077d6e4a8205292339e471190a690b2c62e9701df94eadae",
+  "old_header_reconstructed_exactly_by_reversing_outer_forall_and_bound_proof_names": true,
+  "alpha_renamed_bound_proofs": {
+    "hr": "_hr",
+    "hO": "_hO",
+    "hpO": "_hpO",
+    "hB": "_hB",
+    "honto": "_honto",
+    "hsquare": "_hsquare",
+    "hcorank": "_hcorank",
+    "hn": "_hn"
+  },
+  "separate_universes": {
+    "D": "u_1",
+    "E": "u_2",
+    "V": "u_3",
+    "S": "u_4",
+    "Y": "u_5",
+    "M": "u_6"
+  },
+  "typeclass_binders": 17,
+  "original_goal_free_local_before_proof": true,
+  "explicit_forall_goal_free_locals": [],
+  "diagnostics": {
+    "old_goal": "042076be7a275e29c292d7781e1516f4bf774cea1574af35b12e906089b90dfd",
+    "successful_scratch_proof_with_diagnostic_messages": "0141bae1f9bb23ff26430ab403afb80783d066a4421e30e1e114bd260008420a",
+    "closed_type_universes_and_classes": "67a7ef57472a6b796473c9d566daf50c87668858292631ffc0bec58f4e07431d",
+    "scratch_strict_before_merging_consecutive_intros": "a32e06c118506c0aba26a35ec5ccecd0eb84beeb61beed5d522ceb74e8eb06dc"
+  },
+  "production_source_sha256": "7594666ea7a5831f9c3ab31b9e5c3b6cf66a1fabd081e2eed6812eb3b3f3f795",
+  "old_consumer_source_sha256_at_replacement": "fe29219db1be9833803876008b0b8045d3efd8077c36c1cc9f3d94b26f2a4606",
+  "planned_consumer_source_sha256": "015336b341b55a8fb8f51e75dcd8c1bb9105669a4f02887d1773fb20141caca3",
+  "formal_revised_consumer_compiled_before_this_record": false
+}

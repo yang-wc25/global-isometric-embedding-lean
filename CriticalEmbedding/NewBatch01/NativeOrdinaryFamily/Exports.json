@@ -1,0 +1,41 @@
+{
+  "scope": "NativeOrdinaryFamily",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.lean",
+      "bytes": 13204,
+      "sha256": "7594666ea7a5831f9c3ab31b9e5c3b6cf66a1fabd081e2eed6812eb3b3f3f795",
+      "git_blob": "5635bce51cd6b391aaaef33f7e504af9e0831922",
+      "declarations": [
+        "exists_native_ordinary_family_at_elected_mixedStress_angle"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/All.lean",
+      "bytes": 67,
+      "sha256": "7614683f467c21eeebc53cf144933ab5aaab18be97e587437c878504d30a9dd2",
+      "git_blob": "d196eebc8121890073fd23b627224dc4bc7cda49",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Checks.lean",
+      "bytes": 372,
+      "sha256": "94e915e0ff464880d164d0af84d2f43eeab65d69e47e0c4d9be317c1564d4e2e",
+      "git_blob": "770e77438b034cfc92441833bc8d6e906da7fe8a",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Consumer.lean",
+      "bytes": 5970,
+      "sha256": "015336b341b55a8fb8f51e75dcd8c1bb9105669a4f02887d1773fb20141caca3",
+      "git_blob": "e8030853ad7501a0311b70376bf34e4b2b313abf",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "anonymous_integration_consumer_count": 1,
+  "main_theorem_proved": false
+}

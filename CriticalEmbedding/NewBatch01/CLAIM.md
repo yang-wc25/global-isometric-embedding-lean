@@ -447,3 +447,68 @@ in StabilizedNormalColumns.lean. Every other byte is unchanged and that
 module is outside all31 current gate inputs. No owned, root-control or pin
 path changed. This is recorded as a real source visibility change, not as
 zero existing-source changes. AH38 remains a separate planning-only scope.
+
+RecenteredSchur is published as8cd239c54f3707dfdd32f36b4bae7b37ada637dc,
+parent/expecteded00e69ea91fdf3ae009eae7c063aac07321d212, force=false,
+with44 complete immutable readbacks and exact full-tree preservation
+(Issue7447917768). Its2660/default2608/fresh1 canonical gates all exit0.
+The122 disjoint B05/B09 post-freeze updates have zero existing Lean or
+31 gate-input/44 payload overlap. The sole actual ref update succeeded.
+
+AH38 NativeOrdinaryFamily is separately registered asIssue7448012862
+on fresh main840273db0a38a5a8555462d01ed97ef893b70495 after reading502
+Issue comments through7447937652. Its15901-byte DAG is frozen as
+2b1fed5acf79a96eea44f304481df4115785636c1e84ad47dd2b42e03b79e2d5
+while Reference.lean is absent and no production compiler command has run.
+The82 intervening B03 blobs were copied only after immutable Git-blob
+matching; all three modified paths are documents, with no owned/control
+change or deletion. Six direct predecessors including the now published
+AH37 were checked against the fixed complete main tree and local bytes.
+The original proof agent now implements one theorem accepting the
+externally elected ordinary mark after a common accumulating high
+neighborhood. Its metric-independent chart precedes the actual native
+metric, and its whole readout fiber is characterized by moving physical
+corank two. The same selected family and closed guard carry the native
+unit kernel and angular Haar bound. Original signed physical election,
+full-frame Hessian, common low-data class and sampling laws remain with
+their existing owners. No extra dimension-only bound on the finite
+angular derivative order is claimed or required by the cited exponent
+choice. The same three direct agents continue; no new team, descendant,
+branch or scheduled activity is created.
+
+AH38's explicit pre-compilation strengthening is separately registered as
+Issue7448073143, after504 comments through7448018638 on the same main840273db.
+DAGb0f1bca9a9fa5216b203887611209f037a197434c61940c9626a143891812aa9
+returns the same readout's AnalyticAt property at the nominated angle,
+before every metric. The original inputs and outputs are unchanged.
+All four current reviewers checked the exact AH34 application; its only
+missing public evidence was this already proved AH13 fact. At this
+revision the first author draft exists and has run zero compiler commands.
+The original phase1.json, DAG2b1fed5 and complete uncompiled source/query
+are retained. Logs/phase1-v2.json records that actual state and the
+supplemental Issue; only after this record does the author update the
+production head and start its first strict compiler gate.
+
+AH38 now has successful author, independent and canonical validation,
+including a true anonymous AH38-to-AH34 integration check. The sole
+production head is the registered4011-byte v2 statement. The consumer
+keeps its full planned logical type; its recorded elaboration repair
+uses explicit outer forall syntax and alpha-renames eight bound proof
+names. It adds no production public name. Before the canonical commands,
+main advanced9751ff93 to2de2f3e8 through185 B03/B05/B09 paths; every new
+blob was synchronized against the fixed complete tree, and all nine
+modified paths are documents. There is no existing Lean, owned or
+root-control change or deletion. The canonical gates all exit0 with114
+unchanged inputs; independent Audit.md is frozen as
+873f1a7dc578cd7dc85cf53c5e3f03f7376db353b7fbbe4fbf1300240823f807.
+The pending release remains scoped to NativeOrdinaryFamily plus its
+exact records and this window's coordination metadata.
+
+Before freezing release29, the latest main is
+ab9f2c8d71a7a96fe1df94b4fa97efae5cd76db8. The37 intervening B09 blobs
+are synchronized exactly:35 new files and two document changes, with no
+existing Lean, owned, root-control change or deletion. All114 canonical
+inputs remain exactly the checked bytes. Issue515 comments have been
+read through7448402381, including B03's CP27 incidence registration and
+this window's measured shared-disk notice. No new overlapping claim was
+found. The low-space inspection changed or deleted zero cached objects.

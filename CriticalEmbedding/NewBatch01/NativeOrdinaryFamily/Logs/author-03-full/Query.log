@@ -1,0 +1,137 @@
+@exists_native_ordinary_family_at_elected_mixedStress_angle : ∀ {D : Type u_1} {E : Type u_2} {V : Type u_3}
+  {S : Type u_4} {Y : Type u_5} {M : Type u_6} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D]
+  [CompleteSpace D] [inst_3 : NormedAddCommGroup E] [inst_4 : NormedSpace ℝ E] [inst_5 : FiniteDimensional ℝ E]
+  [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V] [inst_8 : FiniteDimensional ℝ V]
+  [inst_9 : NormedAddCommGroup S] [inst_10 : InnerProductSpace ℝ S] [inst_11 : FiniteDimensional ℝ S]
+  [inst_12 : NormedAddCommGroup Y] [inst_13 : InnerProductSpace ℝ Y] [inst_14 : TopologicalSpace M]
+  [inst_15 : ChartedSpace V M] [inst_16 : IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M] {r : ℕ},
+  4 ≤ r →
+    ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (B : D → S →L[ℝ] Y) (p₀ : D) {O : Set D},
+      IsOpen O →
+        p₀ ∈ O →
+          ContDiffOn ℝ (↑⊤) B O →
+            Function.Surjective ⇑(B p₀) →
+              Module.finrank ℝ S = Module.finrank ℝ Y + Module.finrank ℝ V →
+                ∀ (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V),
+                  Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j (B p₀) (e (1, 0)))).ker = r →
+                    Function.Surjective
+                        ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock ((mixedStressRieszPencil j (B p₀)) (e (1, 0))) ∘SL
+                            mixedStressRieszPencil j (B p₀)) →
+                      have κ := fun p θ =>
+                        Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j (B p) (e (1, θ)))).ker;
+                      ∃ d U₀,
+                        IsOpen U₀ ∧
+                          0 ∈ U₀ ∧
+                            0 ∈ closure (U₀ ∩ {θ | κ p₀ θ = 2}) ∧
+                              let Z :=
+                                CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ);
+                              Module.finrank ℝ Z + 5 = Module.finrank ℝ V ∧
+                                ∀ θ ∈ U₀,
+                                  κ p₀ θ = 2 →
+                                    ∃ H Ψ,
+                                      ∃ z₀ ∈ H.source,
+                                        ↑(↑H z₀) = θ ∧
+                                          AnalyticAt ℝ Ψ θ ∧
+                                            ∀
+                                              (g :
+                                                Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ V) (↑⊤) V
+                                                  (TangentSpace (modelWithCornersSelf ℝ V)))
+                                              (x : D → M) (P : Set D),
+                                              IsOpen P →
+                                                p₀ ∈ P →
+                                                  ContMDiffOn (modelWithCornersSelf ℝ D) (modelWithCornersSelf ℝ V) (↑⊤)
+                                                      x P →
+                                                    let Fₜ := TangentSpace (modelWithCornersSelf ℝ V);
+                                                    have i := x p₀;
+                                                    have P' := P ∩ x ⁻¹' (trivializationAt V Fₜ i).baseSet;
+                                                    have A := fun p =>
+                                                      ContinuousLinearMap.inCoordinates V Fₜ (StrongDual ℝ V)
+                                                        (fun y => StrongDual ℝ (Fₜ y)) i (x p) i (x p) (g.inner (x p));
+                                                    have G := fun p =>
+                                                      LinearMap.BilinMap.toQuadraticMap
+                                                        (ContinuousLinearMap.toLinearMap₁₂
+                                                          (CriticalEmbedding.Phase1.dualMetricInCoordinates (A p)));
+                                                    ∃ U W X ψ δ,
+                                                      IsOpen U ∧
+                                                        p₀ ∈ U ∧
+                                                          U ⊆ O ∩ P' ∧
+                                                            IsOpen W ∧
+                                                              z₀ ∈ W ∧
+                                                                W ⊆ H.source ∧
+                                                                  IsOpen X ∧
+                                                                    θ ∈ X ∧
+                                                                      0 < δ ∧
+                                                                        IsCompact (Metric.closedBall z₀ δ) ∧
+                                                                          Metric.closedBall z₀ δ ⊆ W ∧
+                                                                            ContDiffOn ℝ (↑⊤) ψ (U ×ˢ W) ∧
+                                                                              (∀ z ∈ W, ψ (p₀, z) = ↑(↑H z)) ∧
+                                                                                (∀ p ∈ U,
+                                                                                    ∀ z ∈ W,
+                                                                                      ψ (p, z) ∈ X ∧
+                                                                                        Ψ (ψ (p, z)) = z ∧
+                                                                                          ∀ y ∈ X,
+                                                                                            κ p y = 2 ∧ Ψ y = z ↔
+                                                                                              ψ (p, z) = y) ∧
+                                                                                  have ξ := fun q => e (1, ψ q);
+                                                                                  have ν := fun q =>
+                                                                                    (√((G q.1) (ξ q)))⁻¹ • ξ q;
+                                                                                  ContDiffOn ℝ (↑⊤) ν (U ×ˢ W) ∧
+                                                                                    (∀ q ∈ U ×ˢ W,
+                                                                                        (G q.1) (ν q) = 1 ∧
+                                                                                          (↑(CriticalEmbedding.Phase1.mixedStressPencil
+                                                                                                    j (B q.1)
+                                                                                                    (ν q))).ker =
+                                                                                              (↑(CriticalEmbedding.Phase1.mixedStressPencil
+                                                                                                    j (B q.1)
+                                                                                                    (ξ q))).ker ∧
+                                                                                            Module.finrank ℝ
+                                                                                                ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil
+                                                                                                        j (B q.1)
+                                                                                                        (ν q))).ker =
+                                                                                              2) ∧
+                                                                                      ∀ (T : Set D),
+                                                                                        IsCompact T →
+                                                                                          T ⊆ U →
+                                                                                            ∀
+                                                                                              (μ :
+                                                                                                MeasureTheory.Measure
+                                                                                                  Z),
+                                                                                              μ.IsAddHaarMeasure →
+                                                                                                ∃ C₀ ε N,
+                                                                                                  0 < C₀ ∧
+                                                                                                    0 < ε ∧
+                                                                                                      0 < N ∧
+                                                                                                        ∀ p ∈ T,
+                                                                                                          ∀
+                                                                                                            (Q :
+                                                                                                              QuadraticForm
+                                                                                                                ℝ
+                                                                                                                (StrongDual
+                                                                                                                  ℝ V)),
+                                                                                                            homogeneousCoefficientNorm
+                                                                                                                  (QuadraticMap.comp
+                                                                                                                    Q
+                                                                                                                    ↑↑e) =
+                                                                                                                1 →
+                                                                                                              ∀ (t : ℝ),
+                                                                                                                0 < t →
+                                                                                                                  t <
+                                                                                                                      ε →
+                                                                                                                    μ
+                                                                                                                        {z |
+                                                                                                                          z ∈
+                                                                                                                              Metric.closedBall
+                                                                                                                                z₀
+                                                                                                                                δ ∧
+                                                                                                                            |Q
+                                                                                                                                  (ν
+                                                                                                                                    (p,
+                                                                                                                                      z))| ≤
+                                                                                                                              t} ≤
+                                                                                                                      ENNReal.ofReal
+                                                                                                                        (C₀ *
+                                                                                                                          t ^
+                                                                                                                            (↑N)⁻¹)
+'CriticalEmbedding.NewBatch01.exists_native_ordinary_family_at_elected_mixedStress_angle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

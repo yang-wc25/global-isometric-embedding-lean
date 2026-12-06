@@ -34,7 +34,8 @@ def main() -> None:
                                            'RadialFamilySublevel', 'NativeRadialSublevel',
                                            'MovingPencil', 'RadialFamilyImmersion', 'MovingSchur',
                                            'MovingGram', 'NativeRadialImmersion', 'SchurScaling',
-                                           'SchurNormalTransport', 'RecenteredSchur'],
+                                           'SchurNormalTransport', 'RecenteredSchur',
+                                           'NativeOrdinaryFamily'],
                         default='Continuation')
     args = parser.parse_args()
     assert args.gate_attempt == '01' or args.scope in {'GramCoefficients', 'NativeGram'}
@@ -64,7 +65,8 @@ def main() -> None:
                                      'NativeRadialImmersion': (1, 1),
                                      'SchurScaling': (1, 1),
                                      'SchurNormalTransport': (1, 1),
-                                     'RecenteredSchur': (1, 1)}[args.scope]
+                                     'RecenteredSchur': (1, 1),
+                                     'NativeOrdinaryFamily': (1, 1)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
                   'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure',
@@ -87,7 +89,8 @@ def main() -> None:
                   'NativeRadialImmersion': 'native-radial-immersion',
                   'SchurScaling': 'schur-scaling',
                   'SchurNormalTransport': 'schur-normal-transport',
-                  'RecenteredSchur': 'recentered-schur'}[args.scope]
+                  'RecenteredSchur': 'recentered-schur',
+                  'NativeOrdinaryFamily': 'native-ordinary-family'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -273,6 +276,11 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-a994be8f.json',
         ]}
+    if args.scope == 'NativeOrdinaryFamily':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-8cd239c5.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py', '.txt'}:
             selected.add(path)
@@ -338,7 +346,8 @@ def main() -> None:
             assert '/SchurNormalTransport/' not in relative
         if args.scope != 'RecenteredSchur':
             assert '/RecenteredSchur/' not in relative
-        assert '/NativeOrdinaryFamily/' not in relative
+        if args.scope != 'NativeOrdinaryFamily':
+            assert '/NativeOrdinaryFamily/' not in relative
         if args.scope != 'PencilGeometry':
             assert '/RadialHosts/' not in relative
             assert '/ImmersedPencils/' not in relative
@@ -393,7 +402,7 @@ def main() -> None:
               'native_radial_measure_excluded': True,
               'schur_normal_transport_excluded': args.scope != 'SchurNormalTransport',
               'recentered_schur_excluded': args.scope != 'RecenteredSchur',
-              'native_ordinary_family_excluded': True,
+              'native_ordinary_family_excluded': args.scope != 'NativeOrdinaryFamily',
               'main_theorem_proved': False}
     (result / 'preparation-review.json').write_text(json.dumps(review, indent=2) + '\n')
     print(json.dumps(review))

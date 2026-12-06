@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/UniverseDiagnostic2.lean"
+  ],
+  "exit_code": 0,
+  "source_sha256": "a817a549ae244a6388a6cf57151a5d2c4ffb7297ecae2ab767ce488f88d8254f",
+  "raw_log_sha256": "67a7ef57472a6b796473c9d566daf50c87668858292631ffc0bec58f4e07431d"
+}

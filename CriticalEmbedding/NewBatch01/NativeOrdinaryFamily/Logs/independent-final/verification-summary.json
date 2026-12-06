@@ -1,0 +1,30 @@
+{
+  "production_source_sha256": "7594666ea7a5831f9c3ab31b9e5c3b6cf66a1fabd081e2eed6812eb3b3f3f795",
+  "sole_public_name": "exists_native_ordinary_family_at_elected_mixedStress_angle",
+  "fresh_source_command_exit": 0,
+  "fresh_source_object_sha256": "3a08e93955e9796684d2d44890ce3346f7f9dcb3e48b44a6d233bf5368319236",
+  "production_header_bytes": 4011,
+  "production_header_sha256": "ebd67e493a3b7fdc0633f5a28436da4770d50678b0bf23e557c4b764757cb0d1",
+  "full_native_query_exit": 0,
+  "full_native_query_sha256": "15a8fd93b8de79c874d140383c36b4ce941cc1205ed76219262aea22258db12b",
+  "native_query_bytes": 13467,
+  "native_query_lines": 137,
+  "native_query_unabridged": true,
+  "native_axioms": {
+    "exists_native_ordinary_family_at_elected_mixedStress_angle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "initial_receipt_sha256": "79878a3f8c0a3448b68050dd87a416b7bf2638baea8a9867198910d2685bd5ac",
+  "success_consumer_receipt_sha256": "a7496efa3d491330adf4c877e3183a1fbac14ddc8422e241265977bf0cd73c0c",
+  "revised_consumer_exit": 0,
+  "revised_consumer_source_sha256": "015336b341b55a8fb8f51e75dcd8c1bb9105669a4f02887d1773fb20141caca3",
+  "revised_consumer_object_sha256": "a4822b348fbc735861ad06268e6499a88aea6aa1db9302cb6b1cb78f92261278",
+  "anonymous_header_bytes": 3748,
+  "anonymous_header_sha256": "6899515efed753cd077d6e4a8205292339e471190a690b2c62e9701df94eadae",
+  "final_source_and_all_prior_objects_checked": true,
+  "verified_graph_sha256": "5158dd5b9faf1c9ecb379e67fd5a7f01f5830a599669b1541dde0173a7d2f0f5",
+  "expanded_note": "The raw retry graph inherits the old anonymous signature summary from the first run. The revised source hash in its module row is correct. verified-graph.json recomputes both header fields directly from the exact final source and rechecks all 143 source fingerprints and 141 prerequisite objects."
+}

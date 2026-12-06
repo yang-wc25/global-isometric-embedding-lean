@@ -1,0 +1,49 @@
+foreign fvars []
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ClosureDiagnostic.lean:35:13: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ClosureDiagnostic.lean:37:17: warning: Variable name `hO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ClosureDiagnostic.lean:37:33: warning: Variable name `hpO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hpO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ClosureDiagnostic.lean:38:5: warning: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ClosureDiagnostic.lean:38:31: warning: Variable name `honto` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _honto
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ClosureDiagnostic.lean:39:5: warning: Variable name `hsquare` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsquare
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ClosureDiagnostic.lean:41:5: warning: Variable name `hcorank` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcorank
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/bba1b095a077/audit_notes/native-ordinary-ue9dwc8o/ClosureDiagnostic.lean:42:5: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

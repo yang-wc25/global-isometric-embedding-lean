@@ -314,3 +314,19 @@ local equivalence with that anchor's physical kernel dimension. It does not
 claim a single lower-rank pivot throughout the whole high neighborhood.
 The same result can be used before the original signed opening selects its
 mark and afterward by the planned same-elected native-family consumer.
+
+AH38 combines one AH32 moving kernel trivialization with the common AH37
+high neighborhood and the existing AH13 host at the original owner's
+elected ordinary angle. Its same H/Ψ/z₀ precede every metric. The AH13
+readout's analyticity is now an explicit output before that metric
+quantifier, which the published AH34 radial-readout interface needs.
+The actual ordinary kernel dimension gives a four-dimensional Schur
+output by central squareness and rank-nullity. On the whole local
+material/readout product, the invertible-pivot rank identity and the
+actual moving-kernel equality identify Schur zero with physical corank
+two. One AH29 family and guard supply the quantitative bound; AH33
+identifies the native unit covectors with the same moving B(p) kernels.
+[The exact reuse order](NativeOrdinaryFamily/REUSE.md) and
+[the paper's exponent order](NativeOrdinaryFamily/EXPONENT_REUSE.md)
+retain the original owners' common low-data class, signed physical
+election, full determinant Hessian and actual sampling law obligations.

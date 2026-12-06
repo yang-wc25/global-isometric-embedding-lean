@@ -1,0 +1,52 @@
+{
+  "phase": "supplement-registered-before-first-compile",
+  "issue_comment": 7448073143,
+  "main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "tree": "9709a69441cfc93cc2309bd7b69f85f8ab524293",
+  "issue_comments_read": 504,
+  "last_comment_read": 7448018638,
+  "dag_sha256": "b0f1bca9a9fa5216b203887611209f037a197434c61940c9626a143891812aa9",
+  "dag_bytes": 17601,
+  "public_header_sha256": "ebd67e493a3b7fdc0633f5a28436da4770d50678b0bf23e557c4b764757cb0d1",
+  "public_header_utf8_bytes": 4011,
+  "public_header": "theorem exists_native_ordinary_family_at_elected_mixedStress_angle\n    {D E V S Y M : Type*}\n    [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D]\n    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]\n    [TopologicalSpace M] [ChartedSpace V M] [IsManifold 𝓘(ℝ, V) ∞ M]\n    {r : ℕ} (hr : 4 ≤ r)\n    (j : S ≃ₗ[ℝ] SymmetricSquare V) (B : D → S →L[ℝ] Y) (p₀ : D)\n    {O : Set D} (hO : IsOpen O) (hpO : p₀ ∈ O)\n    (hB : ContDiffOn ℝ ∞ B O) (honto : Function.Surjective (B p₀))\n    (hsquare : finrank ℝ S = finrank ℝ Y + finrank ℝ V)\n    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)\n    (hcorank : finrank ℝ (mixedStressPencil j (B p₀) (e (1,0))).ker = r)\n    (hn : Function.Surjective\n      ((rankQNormalBlock (mixedStressRieszPencil j (B p₀) (e (1,0)))).comp\n        (mixedStressRieszPencil j (B p₀)))) :\n    let κ := fun p : D => fun θ : E =>\n      finrank ℝ (mixedStressPencil j (B p) (e (1,θ))).ker\n    ∃ (d : ℕ) (U₀ : Set E), IsOpen U₀ ∧ (0 : E) ∈ U₀ ∧\n      (0 : E) ∈ closure (U₀ ∩ {θ : E | κ p₀ θ = 2}) ∧\n      let Z := RectPivotData (r - 2) 2 2 × (Fin d → ℝ)\n      finrank ℝ Z + 5 = finrank ℝ V ∧\n      ∀ θ ∈ U₀, κ p₀ θ = 2 →\n        ∃ (H : OpenPartialHomeomorph Z {y : E // κ p₀ y = 2})\n          (Ψ : E → Z) (z₀ : Z),\n          z₀ ∈ H.source ∧ (H z₀).val = θ ∧ AnalyticAt ℝ Ψ θ ∧\n          ∀ (g : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V\n              (TangentSpace 𝓘(ℝ, V) : M → Type _))\n            (x : D → M) (P : Set D), IsOpen P → p₀ ∈ P →\n            ContMDiffOn 𝓘(ℝ, D) 𝓘(ℝ, V) ∞ x P →\n            let Fₜ := (TangentSpace 𝓘(ℝ, V) : M → Type _)\n            let i := x p₀\n            let P' := P ∩ x ⁻¹' (trivializationAt V Fₜ i).baseSet\n            let A := fun p : D => ContinuousLinearMap.inCoordinates V Fₜ\n              (StrongDual ℝ V) (fun y => StrongDual ℝ (Fₜ y))\n              i (x p) i (x p) (g.inner (x p))\n            let G := fun p : D => LinearMap.BilinMap.toQuadraticMap\n              (CriticalEmbedding.Phase1.dualMetricInCoordinates (A p)).toLinearMap₁₂\n            ∃ (U : Set D) (W : Set Z) (X : Set E) (ψ : D × Z → E) (δ : ℝ),\n              IsOpen U ∧ p₀ ∈ U ∧ U ⊆ O ∩ P' ∧\n              IsOpen W ∧ z₀ ∈ W ∧ W ⊆ H.source ∧ IsOpen X ∧ θ ∈ X ∧\n              0 < δ ∧ IsCompact (Metric.closedBall z₀ δ) ∧\n              Metric.closedBall z₀ δ ⊆ W ∧ ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧\n              (∀ z ∈ W, ψ (p₀,z) = (H z).val) ∧\n              (∀ p ∈ U, ∀ z ∈ W, ψ (p,z) ∈ X ∧ Ψ (ψ (p,z)) = z ∧\n                ∀ y ∈ X, (κ p y = 2 ∧ Ψ y = z) ↔ ψ (p,z) = y) ∧\n              let ξ := fun q : D × Z => e (1, ψ q)\n              let ν := fun q : D × Z => (Real.sqrt (G q.1 (ξ q)))⁻¹ • ξ q\n              ContDiffOn ℝ ∞ ν (U ×ˢ W) ∧\n              (∀ q ∈ U ×ˢ W, G q.1 (ν q) = 1 ∧\n                (mixedStressPencil j (B q.1) (ν q)).ker =\n                  (mixedStressPencil j (B q.1) (ξ q)).ker ∧\n                finrank ℝ (mixedStressPencil j (B q.1) (ν q)).ker = 2) ∧\n              ∀ T : Set D, IsCompact T → T ⊆ U → ∀ μ : Measure Z, IsAddHaarMeasure μ →\n                ∃ (C₀ ε : ℝ) (N : ℕ), 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧\n                  ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),\n                    homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →\n                    ∀ t : ℝ, 0 < t → t < ε →\n                      μ {z ∈ Metric.closedBall z₀ δ | |Q (ν (p,z))| ≤ t} ≤\n                        ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))",
+  "production_source_exists": true,
+  "lean_commands_run": 0,
+  "root_full_contract_review": true,
+  "original_proof_review": true,
+  "original_reuse_review": true,
+  "original_independent_review": true,
+  "direct_import_published_blobs": {
+    "MovingSchur/Transport.lean": "bff9fc7e556cd813e5d49913442c70f8398b6e60",
+    "RecenteredSchur/Physical.lean": "d4a1afa25c0f1d35a8651fb790608282e7f7e63a",
+    "ImmersedPencils/MixedStress.lean": "2d91966d7da24f381206be4fab73c52b37342730",
+    "HostRefinements/QuadraticNormalization.lean": "e200c136ec0f7cb6410ce63351e8cdfb1f60aeea",
+    "NativeRadialSublevel/Reference.lean": "b51462fcc9d3a1578d0265def4c096f47bead41e",
+    "MovingGram/Family.lean": "8717b88188ea7e229ed2067fed0105ba8677ab53"
+  },
+  "AH37_commit": "8cd239c54f3707dfdd32f36b4bae7b37ada637dc",
+  "AH37_full_readback_verified": true,
+  "foreign_sync_count": 82,
+  "foreign_sync_receipt_sha256": "15d16d6e2d6569c9c296f8a21a83e3ff5345c044d091d1dc067da17c1fdc4656",
+  "foreign_existing_lean_changes": [],
+  "exponent_reuse_sha256": "03e09ceeb56463b0cab44928ed2a74ea3610fd849f69ef5e0fa785f1c341a677",
+  "author": "/root/proof",
+  "observed_utc": "2026-12-06T00:05:17.727849+00:00",
+  "previous_issue_comment": 7448012862,
+  "production_header_not_yet_updated": true,
+  "old_uncompiled_source_sha256": "4cbcd11d60be93e2b969fc4df7ae4665e920dd527353c50b29bc17e52e3c9ded",
+  "old_uncompiled_query_sha256": "fbd8e4a2c8a991b4c808c088e810a72387cf51af5ae7453fea5dd68fe3ac333d",
+  "change": "Add the sole conclusion AnalyticAt ℝ Ψ θ before every metric; inputs and all earlier conclusions unchanged.",
+  "AH34_full_parameter_review_by": [
+    "/root",
+    "/root/proof",
+    "/root/reuse_bridge",
+    "/root/audit"
+  ],
+  "pre_registration_tool_failure": {
+    "kind": "JavaScript parse error before execution",
+    "message": "SyntaxError: Unexpected identifier 'z'",
+    "lean_commands": 0,
+    "github_calls": 0
+  }
+}

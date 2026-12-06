@@ -1,0 +1,11 @@
+{
+  "dag_sha256": "b0f1bca9a9fa5216b203887611209f037a197434c61940c9626a143891812aa9",
+  "dag_bytes": 17601,
+  "header_sha256": "ebd67e493a3b7fdc0633f5a28436da4770d50678b0bf23e557c4b764757cb0d1",
+  "header_bytes": 4011,
+  "old_source_snapshot_sha256": "4cbcd11d60be93e2b969fc4df7ae4665e920dd527353c50b29bc17e52e3c9ded",
+  "old_query_snapshot_sha256": "fbd8e4a2c8a991b4c808c088e810a72387cf51af5ae7453fea5dd68fe3ac333d",
+  "source_exists": true,
+  "actual_AH38_compiler_invocations": 0,
+  "observed_utc": "2026-12-06T00:04:35.828118+00:00"
+}

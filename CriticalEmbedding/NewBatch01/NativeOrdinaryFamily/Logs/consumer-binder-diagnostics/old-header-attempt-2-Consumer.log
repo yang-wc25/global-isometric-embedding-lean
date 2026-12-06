@@ -1,0 +1,186 @@
+CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Consumer.lean:78:2: error: Tactic `generalize` failed: result is not type correct
+  ∃ d U₀,
+    IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U₀ ∧
+      0 ∈ U₀ ∧
+        0 ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (U₀ ∩ {θ | κ p₀ θ = 2}) ∧
+          let Z := RectPivotData (r - 2) 2 2 × (Fin d → ℝ);
+          finrank ℝ Z + 5 = finrank ℝ V ∧
+            ∀ θ ∈ U₀,
+              κ p₀ θ = 2 →
+                ∃ H Ψ,
+                  ∃ z₀ ∈ H.source,
+                    ↑(↑H z₀) = θ ∧
+                      ∀ (g : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V (TangentSpace 𝓘(ℝ, V))) (x : D → M) (P : Set D),
+                        IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] P →
+                          p₀ ∈ P →
+                            ContMDiffOn 𝓘(ℝ, D) 𝓘(ℝ, V) ∞ x P →
+                              let Fₜ := TangentSpace 𝓘(ℝ, V);
+                              let i := x p₀;
+                              let A := fun p =>
+                                ContinuousLinearMap.inCoordinates V Fₜ (StrongDual ℝ V) (fun y => StrongDual ℝ (Fₜ y)) i
+                                  (x p) i (x p) (g.inner (x p));
+                              let G := fun p =>
+                                LinearMap.BilinMap.toQuadraticMap
+                                  (ContinuousLinearMap.toLinearMap₁₂ (dualMetricInCoordinates (A p)));
+                              ∃ U W X ψ δ,
+                                0 < δ ∧
+                                  Metric.closedBall z₀ δ ⊆ W ∧
+                                    (∀ z ∈ W, ψ (p₀, z) = ↑(↑H z)) ∧
+                                      (∀ p ∈ U, ∀ z ∈ W, ∀ y ∈ X, κ p y = 2 ∧ Ψ y = z ↔ ψ (p, z) = y) ∧
+                                        let ξ := fun q => e (1, ψ q);
+                                        let ν := fun q => (√((G q.1) (ξ q)))⁻¹ • ξ q;
+                                        let χ := fun q => q.2.1 • ν (q.1, q.2.2);
+                                        let π := fun ζ => (e.symm ζ).1⁻¹ • (e.symm ζ).2;
+                                        let Λ := fun q => (√((G q.1) q.2), Ψ (π q.2));
+                                        ∃ U₁ W₁ δ₁,
+                                          IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U₁ ∧
+                                            p₀ ∈ U₁ ∧ U₁ ⊆ U ∧ IsOpen W₁ ∧ z₀ ∈ W₁ ∧ W₁ ⊆ W ∧ 0 < δ₁ ∧ δ₁ < δ ∧ ⋯ ∧ ⋯
+
+D : Type u_1
+E : Type u_2
+V : Type u_3
+S : Type u_4
+Y : Type u_5
+M : Type u_6
+inst✝¹⁶ : NormedAddCommGroup D
+inst✝¹⁵ : NormedSpace ℝ D
+inst✝¹⁴ : CompleteSpace D
+inst✝¹³ : NormedAddCommGroup E
+inst✝¹² : NormedSpace ℝ E
+inst✝¹¹ : FiniteDimensional ℝ E
+inst✝¹⁰ : NormedAddCommGroup V
+inst✝⁹ : NormedSpace ℝ V
+inst✝⁸ : FiniteDimensional ℝ V
+inst✝⁷ : NormedAddCommGroup S
+inst✝⁶ : InnerProductSpace ℝ S
+inst✝⁵ : FiniteDimensional ℝ S
+inst✝⁴ : NormedAddCommGroup Y
+inst✝³ : InnerProductSpace ℝ Y
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace V M
+inst✝ : IsManifold 𝓘(ℝ, V) ∞ M
+r : ℕ
+hr : 4 ≤ r
+j : S ≃ₗ[ℝ] SymmetricSquare V
+B : D → S →L[ℝ] Y
+p₀ : D
+O : Set D
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+hpO : p₀ ∈ O
+hB : ContDiffOn ℝ ∞ B O
+honto : Function.Surjective ⇑(B p₀)
+hsquare : finrank ℝ S = finrank ℝ Y + finrank ℝ V
+e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V
+hcorank : finrank ℝ ↥(↑(mixedStressPencil j (B p₀) (e (1, 0)))).ker = r
+hn :
+  Function.Surjective
+    ⇑(rankQNormalBlock ((mixedStressRieszPencil j (B p₀)) (e (1, 0))) ∘SL mixedStressRieszPencil j (B p₀))
+ordinary :
+  have κ := fun p θ => finrank ℝ ↥(↑(mixedStressPencil j (B p) (e (1, θ)))).ker;
+  ∃ d U₀,
+    IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U₀ ∧
+      0 ∈ U₀ ∧
+        0 ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (U₀ ∩ {θ | κ p₀ θ = 2}) ∧
+          let Z := RectPivotData (r - 2) 2 2 × (Fin d → ℝ);
+          finrank ℝ Z + 5 = finrank ℝ V ∧
+            ∀ θ ∈ U₀,
+              κ p₀ θ = 2 →
+                ∃ H Ψ,
+                  ∃ z₀ ∈ H.source,
+                    ↑(↑H z₀) = θ ∧
+                      AnalyticAt ℝ Ψ θ ∧
+                        ∀ (g : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V (TangentSpace 𝓘(ℝ, V))) (x : D → M) (P : Set D),
+                          IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] P →
+                            p₀ ∈ P →
+                              ContMDiffOn 𝓘(ℝ, D) 𝓘(ℝ, V) ∞ x P →
+                                let Fₜ := TangentSpace 𝓘(ℝ, V);
+                                have i := x p₀;
+                                have P' := P ∩ x ⁻¹' (trivializationAt V Fₜ i).baseSet;
+                                have A := fun p =>
+                                  ContinuousLinearMap.inCoordinates V Fₜ (StrongDual ℝ V) (fun y => StrongDual ℝ (Fₜ y))
+                                    i (x p) i (x p) (g.inner (x p));
+                                have G := fun p =>
+                                  LinearMap.BilinMap.toQuadraticMap
+                                    (ContinuousLinearMap.toLinearMap₁₂ (dualMetricInCoordinates (A p)));
+                                ∃ U W X ψ δ,
+                                  IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U ∧
+                                    p₀ ∈ U ∧
+                                      U ⊆ O ∩ P' ∧
+                                        IsOpen W ∧
+                                          z₀ ∈ W ∧
+                                            W ⊆ H.source ∧
+                                              IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] X ∧
+                                                θ ∈ X ∧
+                                                  0 < δ ∧
+                                                    IsCompact (Metric.closedBall z₀ δ) ∧
+                                                      Metric.closedBall z₀ δ ⊆ W ∧
+                                                        ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧
+                                                          (∀ z ∈ W, ψ (p₀, z) = ↑(↑H z)) ∧
+                                                            (∀ p ∈ U, ∀ z ∈ W, ⋯) ∧
+                                                              have ξ := fun q => e (1, ψ q);
+                                                              have ν := fun q => ⋯ • ξ q;
+                                                              ContDiffOn ℝ ∞ ν (U ×ˢ W) ∧ ⋯ ∧ ⋯
+κ : D → E → ℕ := fun p θ => finrank ℝ ↥(↑(mixedStressPencil j (B p) (e (1, θ)))).ker
+⊢ ∃ d U₀,
+    IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U₀ ∧
+      0 ∈ U₀ ∧
+        0 ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (U₀ ∩ {θ | κ p₀ θ = 2}) ∧
+          let Z := RectPivotData (r - 2) 2 2 × (Fin d → ℝ);
+          finrank ℝ Z + 5 = finrank ℝ V ∧
+            ∀ θ ∈ U₀,
+              κ p₀ θ = 2 →
+                ∃ H Ψ,
+                  ∃ z₀ ∈ H.source,
+                    ↑(↑H z₀) = θ ∧
+                      ∀ (g : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V (TangentSpace 𝓘(ℝ, V))) (x : D → M) (P : Set D),
+                        IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] P →
+                          p₀ ∈ P →
+                            ContMDiffOn 𝓘(ℝ, D) 𝓘(ℝ, V) ∞ x P →
+                              let Fₜ := TangentSpace 𝓘(ℝ, V);
+                              let i := x p₀;
+                              let A := fun p =>
+                                ContinuousLinearMap.inCoordinates V Fₜ (StrongDual ℝ V) (fun y => StrongDual ℝ (Fₜ y)) i
+                                  (x p) i (x p) (g.inner (x p));
+                              let G := fun p =>
+                                LinearMap.BilinMap.toQuadraticMap
+                                  (ContinuousLinearMap.toLinearMap₁₂ (dualMetricInCoordinates (A p)));
+                              ∃ U W X ψ δ,
+                                0 < δ ∧
+                                  Metric.closedBall z₀ δ ⊆ W ∧
+                                    (∀ z ∈ W, ψ (p₀, z) = ↑(↑H z)) ∧
+                                      (∀ p ∈ U, ∀ z ∈ W, ∀ y ∈ X, κ p y = 2 ∧ Ψ y = z ↔ ψ (p, z) = y) ∧
+                                        let ξ := fun q => e (1, ψ q);
+                                        let ν := fun q => (√((G q.1) (ξ q)))⁻¹ • ξ q;
+                                        let χ := fun q => q.2.1 • ν (q.1, q.2.2);
+                                        let π := fun ζ => (e.symm ζ).1⁻¹ • (e.symm ζ).2;
+                                        let Λ := fun q => (√((G q.1) q.2), Ψ (π q.2));
+                                        ∃ U₁ W₁ δ₁,
+                                          IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U₁ ∧
+                                            p₀ ∈ U₁ ∧ U₁ ⊆ U ∧ IsOpen W₁ ∧ z₀ ∈ W₁ ∧ W₁ ⊆ W ∧ 0 < δ₁ ∧ δ₁ < δ ∧ ⋯ ∧ ⋯
+CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Consumer.lean:15:0: error: (kernel) declaration has free variables 'CriticalEmbedding.NewBatch01._example', expression: 
+  ∀ {D : Type u_1} {E : Type u_2} {V : Type u_3} {S : Type u_4} {Y : Type u_5} {M : Type u_6}
+    [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [CompleteSpace D] [inst_3 : NormedAddCommGroup E]
+    [inst_4 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V]
+    [inst_8 : FiniteDimensional ℝ V] [inst_9 : NormedAddCommGroup S] [inst_10 : InnerProductSpace ℝ S]
+    [inst_11 : FiniteDimensional ℝ S] [inst_12 : NormedAddCommGroup Y] [inst_13 : InnerProductSpace ℝ Y]
+    [inst_14 : TopologicalSpace M] [inst_15 : ChartedSpace V M] [inst_16 : IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M]
+    {r : ℕ},
+    4 ≤ r →
+      ∀ (j : S ≃ₗ[ℝ] SymmetricSquare V) (B : D → S →L[ℝ] Y) (p₀ : D) {O : Set D},
+        IsOpen O →
+          p₀ ∈ O →
+            ContDiffOn ℝ (↑⊤) B O →
+              Function.Surjective ⇑(B p₀) →
+                finrank ℝ S = finrank ℝ Y + finrank ℝ V →
+                  ∀ (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V),
+                    finrank ℝ ↥(↑(mixedStressPencil j (B p₀) (e (1, 0)))).ker = r →
+                      Function.Surjective
+                          ⇑(rankQNormalBlock ((mixedStressRieszPencil j (B p₀)) (e (1, 0))) ∘SL
+                              mixedStressRieszPencil j (B p₀)) →
+                        let κ := fun p θ => finrank ℝ ↥(↑(mixedStressPencil j (B p) (e (1, θ)))).ker;
+                        ∃ d U₀,
+                          IsOpen U₀ ∧
+                            0 ∈ U₀ ∧
+                              0 ∈ closure (U₀ ∩ {θ | κ p₀ θ = 2}) ∧
+                                let Z := RectPivotData (r - 2) 2 2 × (Fin d → ℝ);
+                                finrank ℝ Z + 5 = finrank ℝ V ∧ ∀ θ ∈ U₀, κ p₀ θ = 2 → ∃ H Ψ z₀, ⋯
