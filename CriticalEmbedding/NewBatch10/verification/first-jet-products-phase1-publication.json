@@ -1,0 +1,245 @@
+{
+  "status": "phase_one_documents_published_and_read_back",
+  "source_commit": "5ebd18f357e07942814540c1f33176b36b0c1d87",
+  "root_actual_readback": {
+    "commit": "5ebd18f357e07942814540c1f33176b36b0c1d87",
+    "expected_sha": "56cac98b25024e6971166a75148baad6f2f57331",
+    "force": false,
+    "update_ref_success": true,
+    "actual_sole_parent": "56cac98b25024e6971166a75148baad6f2f57331",
+    "tree": "4c65f7c21eff4a74fffd6a697a957b5508b07731",
+    "finished_at": {
+      "current_time": "2026-12-06 01:38:57 UTC"
+    },
+    "head_at_readback": "5ebd18f357e07942814540c1f33176b36b0c1d87",
+    "files": [
+      {
+        "path": "CriticalEmbedding/NewBatch10/FirstJetProductsRemotePlan.md",
+        "bytes": 13138,
+        "git_blob_sha1": "9e219b56db22916dff298986a1bcc506a8e1730f",
+        "sha256": "7f8229b2717c02e2c21ce3d1e8d9a2e0ffe79b23328fcbed3a22735ef1eb6e95",
+        "literal_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-reuse-inventory.json",
+        "bytes": 41685,
+        "git_blob_sha1": "a485b1a08176a3f917714ec44ed0186a1c166f8c",
+        "sha256": "b675377d928a922d51785626f88b06d27e0bf467b8c7d8d7664a75b4bc200786",
+        "literal_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-remote-source-inventory.json",
+        "bytes": 41108,
+        "git_blob_sha1": "db0217f4d75e9643bbfe3516981c1a45694b5957",
+        "sha256": "204c38b64bb912670f42213dcecdafde95373a8b508b1812f07603ef67e2786d",
+        "literal_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-phase1-remote-before-registration.json",
+        "bytes": 10840,
+        "git_blob_sha1": "33604c887d5db41e622ec07474546cf9803f0eda",
+        "sha256": "88d3c823d928de6e37108a415607e9244f0910e4e2fd5441738467cd1e0fa60c",
+        "literal_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-phase1-remote-registration.json",
+        "bytes": 13918,
+        "git_blob_sha1": "aaeb1884af29c0c4b25bcbefaee5fc58a77c1fd0",
+        "sha256": "6939028c21ea9c1abf43dfe8aefe777acb5425318198c87ffdb9ea4c82170ffe",
+        "literal_equal": true
+      }
+    ],
+    "file_count": 5,
+    "total_utf8_bytes": 120689,
+    "source_changes": 0,
+    "phase": "one_documents_only",
+    "actual_local_sync": false,
+    "actual_lean_executed": false,
+    "Theorem1": "OPEN"
+  },
+  "root_readback_canonical_record_hash": {
+    "bytes": 2213,
+    "git_blob_sha1": "3bcd24af400c5522a032266a3183f83f8b6ba542",
+    "sha256": "b6cad675984569b9537b8378a2e66e9e07b9caf4519e480282cebc71cbce354c"
+  },
+  "independent_postpublication_readback": {
+    "status": "verified_post_publication",
+    "checked_at_utc": "2026-12-06 01:39:33 UTC",
+    "commit": "5ebd18f357e07942814540c1f33176b36b0c1d87",
+    "unique_parent": [
+      "56cac98b25024e6971166a75148baad6f2f57331"
+    ],
+    "tree": "4c65f7c21eff4a74fffd6a697a957b5508b07731",
+    "main_ref": "5ebd18f357e07942814540c1f33176b36b0c1d87",
+    "registration_comment": 7449289335,
+    "parent_blob_count": 10803,
+    "child_blob_count": 10808,
+    "added": 5,
+    "modified": 0,
+    "deleted": 0,
+    "unchanged_parent_blob_sha_and_mode": 10803,
+    "full_payload_bytes": 120689,
+    "files": [
+      {
+        "path": "CriticalEmbedding/NewBatch10/FirstJetProductsRemotePlan.md",
+        "bytes": 13138,
+        "git_blob_sha1": "9e219b56db22916dff298986a1bcc506a8e1730f",
+        "sha256": "7f8229b2717c02e2c21ce3d1e8d9a2e0ffe79b23328fcbed3a22735ef1eb6e95"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-reuse-inventory.json",
+        "bytes": 41685,
+        "git_blob_sha1": "a485b1a08176a3f917714ec44ed0186a1c166f8c",
+        "sha256": "b675377d928a922d51785626f88b06d27e0bf467b8c7d8d7664a75b4bc200786"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-remote-source-inventory.json",
+        "bytes": 41108,
+        "git_blob_sha1": "db0217f4d75e9643bbfe3516981c1a45694b5957",
+        "sha256": "204c38b64bb912670f42213dcecdafde95373a8b508b1812f07603ef67e2786d"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-phase1-remote-before-registration.json",
+        "bytes": 10840,
+        "git_blob_sha1": "33604c887d5db41e622ec07474546cf9803f0eda",
+        "sha256": "88d3c823d928de6e37108a415607e9244f0910e4e2fd5441738467cd1e0fa60c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-phase1-remote-registration.json",
+        "bytes": 13918,
+        "git_blob_sha1": "aaeb1884af29c0c4b25bcbefaee5fc58a77c1fd0",
+        "sha256": "6939028c21ea9c1abf43dfe8aefe777acb5425318198c87ffdb9ea4c82170ffe"
+      }
+    ],
+    "complete_remote_text_equal_to_approved_blobs": true,
+    "source_created": false,
+    "new_lean_results": 0,
+    "published_names": 98,
+    "joint_scope": 96,
+    "T18_postpublication_r3_exit": null,
+    "Theorem1": "open"
+  },
+  "independent_record_provenance": "Independent auditor supplied this JSON content in its actual postpublication review message; root canonicalized its formatting. No offline local file write is claimed.",
+  "independent_canonical_record_hash": {
+    "bytes": 2221,
+    "git_blob_sha1": "30d92247a0eaae76df8bc69fab0f8a9bca09c746",
+    "sha256": "5038bd9acc2c2ae74111e0e8615e5954542baddabb9335e18ef7cd8bba6b1aee"
+  },
+  "root_publication_packet": {
+    "bytes": 129441,
+    "sha256": "f678381703f5fed750cae4108fd30a10a5fcf62d76b35e75d3b4b56803cc66cb"
+  },
+  "independent_packet_serialization_recomputed": false,
+  "full_shared_issue_announcement_readback": {
+    "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7449365995",
+    "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7449365995",
+    "issue_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1",
+    "id": 7449365995,
+    "node_id": "IC_kwDOWG6pJM8AAAABvARN6w",
+    "user": {
+      "login": "yang-wc25",
+      "id": 255954657,
+      "node_id": "U_kgDOD0GO4Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/255954657?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/yang-wc25",
+      "html_url": "https://github.com/yang-wc25",
+      "followers_url": "https://api.github.com/users/yang-wc25/followers",
+      "following_url": "https://api.github.com/users/yang-wc25/following{/other_user}",
+      "gists_url": "https://api.github.com/users/yang-wc25/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/yang-wc25/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/yang-wc25/subscriptions",
+      "organizations_url": "https://api.github.com/users/yang-wc25/orgs",
+      "repos_url": "https://api.github.com/users/yang-wc25/repos",
+      "events_url": "https://api.github.com/users/yang-wc25/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/yang-wc25/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-06T01:40:49Z",
+    "updated_at": "2026-12-06T01:40:49Z",
+    "author_association": "OWNER",
+    "body": "【新增 B10 T19 阶段一五文档已发｜实际读回5/5，源码和编译仍未开始】\n\n登记 7449289335 已归档。main-only 实际提交 `5ebd18f357e07942814540c1f33176b36b0c1d87`，唯一父提交/expected_sha `56cac98b25024e6971166a75148baad6f2f57331`，tree `4c65f7c21eff4a74fffd6a697a957b5508b07731`，force=false，update_ref一次成功。\n\n恰5个新增本窗阶段一文档/证据文件，共120,689 UTF-8字节，完整树10803→10808；原10803个blob的SHA与mode全部保留，无删除、Lean、根控制或他窗路径修改。主控01:38:57 UTC、指定独审01:39:33 UTC分别完成不可变commit下全文5/5读回，并逐项核字节、Gitblob、SHA256、sole parent/tree。主控序列化发布包129441B/SHA256 f678381703f5fed750cae4108fd30a10a5fcf62d76b35e75d3b4b56803cc66cb；独审核对五内容对象，不冒称重算未发送的整包序列化。root读回回执2213B/SHA256 b6cad675984569b9537b8378a2e66e9e07b9caf4519e480282cebc71cbce354c，完整独审回执已收取，留待下次本窗证据归档。\n\n四份原先批准的计划/复用盘点/远端源码库存/登记前记录完全不变；第五份为实际Issue登记正文与读回证据。生产/匿名头仍596/634B，与65c851d4交接逐字一致。84份固定源码与控制文件、单独许可证、39项复用声明和31条public import边已由主控/三角色核对。阶段一查明 κ 空时hvector强迫F=0；生产者允许无限ι与无限维X。匿名例的有限ι和标量联合张成是条件，其可实现输入并不覆盖任意无限维X。\n\n当前T19实际源文件0、Lean命令0、公理查询0，未把静态源审查写成形式化成功。原执行器仍未恢复，最近一次轻量检查01:33:21 UTC为进程创建前502。T18既发r2通过证据保留，发布后r3退出结果仍UNKNOWN；恢复时须先检查旧会话日志，不能覆盖它重新宣称通过。名称仍98，最近联合原生核验仍96，Theorem 1 OPEN。\n\n原三直属继续同一细叶的API适配、实际几何输入与relative jet边界复核；原Reference L15/L16、Coefficients/Incidence与Stress的职责保持。无新团队/孙代理、分支、强推、定时器、自动唤醒或替代执行环境。\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7449365995/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "pin": null
+  },
+  "announcement_hash": {
+    "bytes": 2219,
+    "sha256": "f1f0969b9c43f84848fd86498e1cbb5789be069ee7dca9120ac8370ac2ccb64a"
+  },
+  "actual_Lean_commands_added_by_publication": 0,
+  "actual_local_current_main_sync": false,
+  "published_B10_names": 98,
+  "latest_joint_native_audit_scope": 96,
+  "Theorem1": "OPEN"
+}

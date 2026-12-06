@@ -1,0 +1,443 @@
+{
+  "scope": "T19 registered phase-one implementation/reuse documentation and historical receipts",
+  "window": "new-batch-10-of-10",
+  "owned_prefix": "CriticalEmbedding/NewBatch10/",
+  "registration": 7449289335,
+  "status": "prepublication review; no new Lean source, source integration or formal result",
+  "reviewed_content_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetProductsImplementationGuide.md",
+      "bytes": 28087,
+      "git_blob_sha1": "f59662fafed0baa9a76c2cee9db391d4eaef64bf",
+      "sha256": "cbc1a6f3d2d5135873c8c17b5f889efbebe42ded496a8e817267171551b4cc60"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-implementation-supplement.json",
+      "bytes": 51300,
+      "git_blob_sha1": "ebacbcbb2e6544e3ab56d994aff4acead8b7912a",
+      "sha256": "e3b0fb1eb6375d448f83fa6d3956474f27b034c88a7a8dc3c5efece30768b6a2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-phase1-publication.json",
+      "bytes": 12490,
+      "git_blob_sha1": "f40f308d5f95a1d00522c5626f47e15a10756800",
+      "sha256": "b4124fd3baa9fe178a9c755d48b2bca29b92a1b7968055d4212ada4d8fbf701f"
+    }
+  ],
+  "review_record_path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-implementation-review.json",
+  "role_reviews": {
+    "definitions_reuse": {
+      "approved": true,
+      "final_guide_bytes": 28087,
+      "supplement_bytes": 51300,
+      "source_files": 28,
+      "source_bytes": 420632,
+      "historical_records": 22,
+      "historical_bytes": 261716,
+      "summary": "Final guide and supplemental inventory approved. Actual API/import paths, original/current source identity, historical failures and warnings, and licensing/dependency scope were checked."
+    },
+    "theorem_proof": {
+      "approved": true,
+      "final_guide_git_blob_sha1": "f59662fafed0baa9a76c2cee9db391d4eaef64bf",
+      "summary": "FJP1-4, same R and c, whole parameter-function equality before differentiation, joint codimension, zero/empty cases, fixed parameters and the two relative routes approved; no new public statement or compile claim."
+    },
+    "independent_audit": {
+      "approved": true,
+      "three_content_files_total_bytes": 91877,
+      "source_and_history_objects_independently_read": 50,
+      "source_and_history_bytes": 682348,
+      "additional_original_Reference_plan_bytes": 31827,
+      "summary": "All three final files and their exact bytes/hashes approved. The scope sentence was corrected before approval; independent prior publication receipt agrees structurally with the actual auditor message and Issue announcement."
+    }
+  },
+  "unique_guide_scope_correction": {
+    "old": {
+      "bytes": 27965,
+      "git_blob_sha1": "bae9337d80fc39009a061f21b5ba02ac17919abe",
+      "sha256": "97396db3a10d33a6b4d9c14a179dd688a0cf132ef93fa3f77a80493a0eb6062b"
+    },
+    "new": {
+      "bytes": 28087,
+      "git_blob_sha1": "f59662fafed0baa9a76c2cee9db391d4eaef64bf",
+      "sha256": "cbc1a6f3d2d5135873c8c17b5f889efbebe42ded496a8e817267171551b4cc60"
+    },
+    "old_sentence": "Compactness and local nondegeneracy then give finiteness of the zero set; oriented index/cobordism work is also separate.",
+    "new_sentences": "For L15, compactness and isolated nondegenerate zeros give a finite zero set. For the L16 homotopies, the transverse zero locus is a compact one-manifold, with boundary in the end slices. The oriented index and cobordism steps remain separate.",
+    "unique_literal_replacement_verified": true,
+    "all_remaining_text_equal": true,
+    "reason": "Restrict finite zero set to L15; L16 homotopies have compact one-dimensional zero loci with boundary.",
+    "complete_Lean_headers_unchanged": true,
+    "source_proof_changes": 0
+  },
+  "frozen_full_headers_check_after_runtime_reset": {
+    "plan_git_blob_sha1": "9e219b56db22916dff298986a1bcc506a8e1730f",
+    "plan_bytes": 13138,
+    "heads": [
+      {
+        "role": "producer",
+        "bytes": 596,
+        "sha256": "3528928818e045af4fd32dff5eb32a0719d1f155bdffb0a7bd0a9dd7630d2441"
+      },
+      {
+        "role": "anonymous_application",
+        "bytes": 634,
+        "sha256": "edbc7d9804fd429bc2cf0550c60d249f718401975fb463a99fbfee4487f116a1"
+      }
+    ],
+    "both_literal_equal": true
+  },
+  "current_remote_baseline": {
+    "base_commit": "8e2be77798fdfa54dec6b2b6e5eee3d30fcf7cff",
+    "base_tree": "ab60750df93041b2a6c7790edeb0aeea7463a863",
+    "prior_B10_commit": "5ebd18f357e07942814540c1f33176b36b0c1d87",
+    "prior_blobs": 10808,
+    "current_blobs": 10815,
+    "added": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/Consumer.lean.txt",
+        "sha": "55e4be8fe793502ab7591d917651d0e4a3e65b15",
+        "mode": "100644",
+        "size": 2749
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/Fixed.lean.txt",
+        "sha": "5295966ce89bf35fefe20db70a5f74b89358af8f",
+        "mode": "100644",
+        "size": 4608
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/STATUS.md",
+        "sha": "80d27888247f83348ea06d26bda8b5bb45f53ba1",
+        "mode": "100644",
+        "size": 7456
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/prepublication-review.json",
+        "sha": "1901724f71ad3893fb6042b30db5b667d6b5e74a",
+        "mode": "100644",
+        "size": 1370
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/static-review.json",
+        "sha": "62ca9673aaaa82442ed8f9cd3c46bf1c1fc9ad0f",
+        "mode": "100644",
+        "size": 2805
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/phase1-postpublication-independent.json",
+        "sha": "ffbe39ce394224dd5a2b4820e88a7a67f31aa7b1",
+        "mode": "100644",
+        "size": 2062
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/phase1-postpublication-root.json",
+        "sha": "af46b8c1f9e024c7e427e370633df86de5bfbc5b",
+        "mode": "100644",
+        "size": 6140
+      }
+    ],
+    "modified": [],
+    "deleted": [],
+    "all_parent_mode_and_sha_equal": true,
+    "sourcechecks": [
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ActualJetIncidence.lean",
+        "expected": "fe94ab80bf8f830af30fa3a2c4e9920914b9fe5e",
+        "actual": "fe94ab80bf8f830af30fa3a2c4e9920914b9fe5e",
+        "bytes": 7395,
+        "actual_bytes": 7395
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/RectangularRankIncidence.lean",
+        "expected": "0a01094449bd7e91c2e6a38d3190d425922dd545",
+        "actual": "0a01094449bd7e91c2e6a38d3190d425922dd545",
+        "bytes": 4761,
+        "actual_bytes": 4761
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetIncidence.lean",
+        "expected": "e47e126c9501b423f1c539622de6f65139a522c0",
+        "actual": "e47e126c9501b423f1c539622de6f65139a522c0",
+        "bytes": 5912,
+        "actual_bytes": 5912
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/CommonElection.lean",
+        "expected": "f7abb1e736bd2a037a94d7d34d7b351272c02352",
+        "actual": "f7abb1e736bd2a037a94d7d34d7b351272c02352",
+        "bytes": 5323,
+        "actual_bytes": 5323
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean",
+        "expected": "a96c618885316203c51db6f362157b9627b314db",
+        "actual": "a96c618885316203c51db6f362157b9627b314db",
+        "bytes": 6379,
+        "actual_bytes": 6379
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean",
+        "expected": "f14064543b49acddf286bbadcc618947b8d1e773",
+        "actual": "f14064543b49acddf286bbadcc618947b8d1e773",
+        "bytes": 3616,
+        "actual_bytes": 3616
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean",
+        "expected": "35d056f0de41208c2c33aa07207121bb59d48330",
+        "actual": "35d056f0de41208c2c33aa07207121bb59d48330",
+        "bytes": 2263,
+        "actual_bytes": 2263
+      }
+    ],
+    "controls": [
+      {
+        "path": "CriticalEmbedding.lean",
+        "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+        "unchanged": true
+      },
+      {
+        "path": "CriticalEmbedding/Foundations/Target.lean",
+        "sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "unchanged": true
+      },
+      {
+        "path": "lakefile.lean",
+        "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+        "unchanged": true
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+        "unchanged": true
+      },
+      {
+        "path": "lean-toolchain",
+        "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "unchanged": true
+      }
+    ],
+    "proposed_docs_absent": [
+      "CriticalEmbedding/NewBatch10/FirstJetProductsImplementationGuide.md",
+      "CriticalEmbedding/NewBatch10/verification/first-jet-products-implementation-supplement.json",
+      "CriticalEmbedding/NewBatch10/verification/first-jet-products-phase1-publication.json",
+      "CriticalEmbedding/NewBatch10/verification/first-jet-products-implementation-review.json"
+    ],
+    "future_Lean_absent": [
+      "CriticalEmbedding/NewBatch10/FirstJetProducts.lean",
+      "CriticalEmbedding/NewBatch10/FirstJetProductsChecks.lean"
+    ],
+    "complete_issue_comments": 534,
+    "latest_comment": 7449677135,
+    "latest_foreign_claim_scope": "B01 AH39 archive and P02 read-only handoff; explicitly no new claim or owner transfer",
+    "no_overlap_found": true,
+    "AGENTS_or_claims": []
+  },
+  "foreign_increment_full_readback": {
+    "files": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/Consumer.lean.txt",
+        "bytes": 2749,
+        "git_blob_sha1": "55e4be8fe793502ab7591d917651d0e4a3e65b15",
+        "sha256": "ad23711b8f0ac819cd5858d52c4e337d2c0d74f0c68c06573764378ba07cd367",
+        "full_immutable_text_downloaded": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/Fixed.lean.txt",
+        "bytes": 4608,
+        "git_blob_sha1": "5295966ce89bf35fefe20db70a5f74b89358af8f",
+        "sha256": "3ccef8108b9040fa1a7510899b7159a642cc61f5d1b3fb574ac1e7c0ad4fa324",
+        "full_immutable_text_downloaded": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/STATUS.md",
+        "bytes": 7456,
+        "git_blob_sha1": "80d27888247f83348ea06d26bda8b5bb45f53ba1",
+        "sha256": "3f74ec1932a3aebd195b9abad5f36b35529f8f382bef25773f6980be3980ed77",
+        "full_immutable_text_downloaded": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/prepublication-review.json",
+        "bytes": 1370,
+        "git_blob_sha1": "1901724f71ad3893fb6042b30db5b667d6b5e74a",
+        "sha256": "840a576caa778714f1758e291f94b378dfaa32bc24ef74772a24792544bb9c90",
+        "full_immutable_text_downloaded": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/static-review.json",
+        "bytes": 2805,
+        "git_blob_sha1": "62ca9673aaaa82442ed8f9cd3c46bf1c1fc9ad0f",
+        "sha256": "8a0f4b6f32dba058f6d7ecefeda1786ae50d95454fd4e2f1b49cbebc6de5b2ad",
+        "full_immutable_text_downloaded": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/phase1-postpublication-independent.json",
+        "bytes": 2062,
+        "git_blob_sha1": "ffbe39ce394224dd5a2b4820e88a7a67f31aa7b1",
+        "sha256": "0d63386ea6acc59114b55c6b61d71967d705deb28dcc4b3916f865e1d778d005",
+        "full_immutable_text_downloaded": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/phase1-postpublication-root.json",
+        "bytes": 6140,
+        "git_blob_sha1": "af46b8c1f9e024c7e427e370633df86de5bfbc5b",
+        "sha256": "8de136bbb7ceda63bfed99f2fedbc030e27d3506c9070f31a54b148a4ab86ad7",
+        "full_immutable_text_downloaded": true
+      }
+    ],
+    "count": 7,
+    "total_utf8_bytes": 27190,
+    "no_existing_file_change": true,
+    "no_T19_overlap": true
+  },
+  "issue_snapshot": {
+    "count": 534,
+    "latest_id": 7449677135,
+    "full_six_pages_downloaded": true,
+    "canonical_body_digest_method": "SHA256 of UTF8(JSON.stringify(comments.map(c => [c.id, c.body]))) in API order",
+    "canonical_body_digest_sha256": "4943ec3770edab1d2dca8787600973c1f1269d06c076cd8bdb04ce5298ef3dfc",
+    "new_foreign_comments_reviewed": [
+      {
+        "id": 7449413717,
+        "body_sha256": "6d8e85b501c5a1bac841334226f46ac86d70bb55be9d8640a770dbff64224958",
+        "title": "【新增批 #1 / AH39 未编译候选归档完成；同一几何数据的接入复核】"
+      },
+      {
+        "id": 7449677135,
+        "body_sha256": "79e481294d38a27feae67ec227483e3c0c6d9ca12376213149391df07d237aad",
+        "title": "【新增批 #1：P02核心证明与现成库接口的只读交接，原#6认领保持】"
+      }
+    ],
+    "overlap_found": false,
+    "read_at": {
+      "current_time": "2026-12-06 02:08:44 UTC"
+    }
+  },
+  "orchestration_runtime_recovery": {
+    "event": "Read-only current-main inventory call lost its h2 response stream; code-mode then reported its runtime was replaced and stored values/running cells were lost.",
+    "interrupted_operation_had_no_Git_mutation": true,
+    "three_approved_content_blobs_recovered_in_full": true,
+    "integrity_validation": {
+      "checked_at": {
+        "current_time": "2026-12-06 02:06:42 UTC"
+      },
+      "standard_vectors": [
+        {
+          "algorithm": "sha1",
+          "input": "",
+          "expected": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+          "actual": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+          "equal": true
+        },
+        {
+          "algorithm": "sha1",
+          "input": "abc",
+          "expected": "a9993e364706816aba3e25717850c26c9cd0d89d",
+          "actual": "a9993e364706816aba3e25717850c26c9cd0d89d",
+          "equal": true
+        },
+        {
+          "algorithm": "sha256",
+          "input": "",
+          "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "equal": true
+        },
+        {
+          "algorithm": "sha256",
+          "input": "abc",
+          "expected": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+          "actual": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+          "equal": true
+        },
+        {
+          "algorithm": "blob",
+          "input": "",
+          "expected": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "actual": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "equal": true
+        }
+      ],
+      "recovered_approved_files": [
+        {
+          "path": "CriticalEmbedding/NewBatch10/FirstJetProductsImplementationGuide.md",
+          "bytes": 28087,
+          "git_blob_sha1": "f59662fafed0baa9a76c2cee9db391d4eaef64bf",
+          "sha256": "cbc1a6f3d2d5135873c8c17b5f889efbebe42ded496a8e817267171551b4cc60"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-implementation-supplement.json",
+          "bytes": 51300,
+          "git_blob_sha1": "ebacbcbb2e6544e3ab56d994aff4acead8b7912a",
+          "sha256": "e3b0fb1eb6375d448f83fa6d3956474f27b034c88a7a8dc3c5efece30768b6a2"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-phase1-publication.json",
+          "bytes": 12490,
+          "git_blob_sha1": "f40f308d5f95a1d00522c5626f47e15a10756800",
+          "sha256": "b4124fd3baa9fe178a9c755d48b2bca29b92a1b7968055d4212ada4d8fbf701f"
+        }
+      ],
+      "total_bytes": 91877,
+      "all_matches": true,
+      "original_blob_texts_recovered_in_full": true,
+      "no_current_Lean_result_inferred": true
+    },
+    "independent_recovery_review": {
+      "definitions_reuse": "Re-read all three blobs and independently recomputed every byte count, Git SHA and SHA256 after its own store reset; all matched.",
+      "independent_audit": "Fresh complete trees and Issue ledger; exact seven foreign additions and unchanged source/control paths confirmed."
+    },
+    "hash_helper": {
+      "usage": "Evaluate Function(function_body_source)() to obtain utf8, sha1, sha256 and blob functions. It is pure deterministic JavaScript with no filesystem, network, environment or compiler action.",
+      "function_body_source": "return (()=>{\n const utf8=s=>{const a=[];for(let i=0;i<s.length;i++){let c=s.charCodeAt(i);if(c>=0xd800&&c<=0xdbff){const d=s.charCodeAt(i+1);if(d>=0xdc00&&d<=0xdfff){c=0x10000+((c-0xd800)<<10)+(d-0xdc00);i++;}else c=0xfffd;}else if(c>=0xdc00&&c<=0xdfff)c=0xfffd;if(c<0x80)a.push(c);else if(c<0x800)a.push(0xc0|(c>>6),0x80|(c&63));else if(c<0x10000)a.push(0xe0|(c>>12),0x80|((c>>6)&63),0x80|(c&63));else a.push(0xf0|(c>>18),0x80|((c>>12)&63),0x80|((c>>6)&63),0x80|(c&63));}return a;};\n const pad=a=>{let b=a.slice(),n=b.length;b.push(128);while(b.length%64!==56)b.push(0);let hi=Math.floor(n/0x20000000),lo=(n*8)>>>0;for(let j=3;j>=0;j--)b.push((hi>>>(j*8))&255);for(let j=3;j>=0;j--)b.push((lo>>>(j*8))&255);return b;};\n const hex=h=>h.map(v=>(v>>>0).toString(16).padStart(8,\"0\")).join(\"\");\n const rol=(x,n)=>(x<<n)|(x>>>(32-n)),ror=(x,n)=>(x>>>n)|(x<<(32-n));\n const sha1Bytes=a=>{const b=pad(a),h=[0x67452301,0xefcdab89,0x98badcfe,0x10325476,0xc3d2e1f0],w=new Array(80);for(let z=0;z<b.length;z+=64){for(let i=0;i<16;i++)w[i]=(b[z+4*i]<<24)|(b[z+4*i+1]<<16)|(b[z+4*i+2]<<8)|b[z+4*i+3];for(let i=16;i<80;i++)w[i]=rol(w[i-3]^w[i-8]^w[i-14]^w[i-16],1);let [A,B,C,D,E]=h;for(let i=0;i<80;i++){let f,k;if(i<20){f=(B&C)|(~B&D);k=0x5a827999;}else if(i<40){f=B^C^D;k=0x6ed9eba1;}else if(i<60){f=(B&C)|(B&D)|(C&D);k=0x8f1bbcdc;}else{f=B^C^D;k=0xca62c1d6;}const v=(rol(A,5)+f+E+k+w[i])|0;E=D;D=C;C=rol(B,30);B=A;A=v;}h[0]=(h[0]+A)|0;h[1]=(h[1]+B)|0;h[2]=(h[2]+C)|0;h[3]=(h[3]+D)|0;h[4]=(h[4]+E)|0;}return hex(h);};\n const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];\n const sha256Bytes=a=>{const b=pad(a),h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],w=new Array(64);for(let z=0;z<b.length;z+=64){for(let i=0;i<16;i++)w[i]=(b[z+4*i]<<24)|(b[z+4*i+1]<<16)|(b[z+4*i+2]<<8)|b[z+4*i+3];for(let i=16;i<64;i++){const s0=ror(w[i-15],7)^ror(w[i-15],18)^(w[i-15]>>>3),s1=ror(w[i-2],17)^ror(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}let[A,B,C,D,E,F,G,J]=h;for(let i=0;i<64;i++){let s1=ror(E,6)^ror(E,11)^ror(E,25),ch=(E&F)^(~E&G),t1=(J+s1+ch+K[i]+w[i])|0,s0=ror(A,2)^ror(A,13)^ror(A,22),maj=(A&B)^(A&C)^(B&C),t2=(s0+maj)|0;J=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0;}const q=[A,B,C,D,E,F,G,J];for(let i=0;i<8;i++)h[i]=(h[i]+q[i])|0;}return hex(h);};\n return {utf8,sha1:s=>sha1Bytes(utf8(s)),sha256:s=>sha256Bytes(utf8(s)),blob:s=>{const b=utf8(s);return sha1Bytes(utf8(\"blob \"+b.length+\"\\0\").concat(b));}};\n})();",
+      "source_utf8_bytes": 3123,
+      "source_sha256": "15b3670e972088e264fb5abfc8893584f5bda4c9a52cf982cb651e89772f5852",
+      "standard_vectors_and_known_objects_validated": true
+    },
+    "runtime_event_was_not_a_Lean_compilation_or_compiler_result": true,
+    "previously_published_Lean_receipts_remain_in_immutable_repository_objects": true
+  },
+  "actual_executor": {
+    "last_lightweight_check": {
+      "recovered": false,
+      "result": "HTTP 502 before process creation",
+      "operation": "pwd in original workspace only",
+      "no_new_environment_created": true
+    },
+    "clock_observed_during_call": {
+      "current_time": "2026-12-06 02:07:59 UTC"
+    },
+    "existing_executor_recovered": false,
+    "replacement_Lean_environment_created": false,
+    "last_complete_local_foreign_sync": {
+      "commit": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+      "files": 2151
+    },
+    "current_local_state_unknown": true
+  },
+  "formal_status": {
+    "T19_source_files_created": 0,
+    "T19_Lean_commands": 0,
+    "T19_axiom_queries": 0,
+    "T19_compiler_exit": null,
+    "T18_postpublication_round3_exit": null,
+    "T18_postpublication_round3_status": "UNKNOWN; preserve original attempt and logs upon recovery",
+    "published_B10_names": 98,
+    "latest_joint_native_audit_names": 96,
+    "Theorem1": "OPEN"
+  },
+  "publication_constraints": {
+    "main_only": true,
+    "expected_sha": "8e2be77798fdfa54dec6b2b6e5eee3d30fcf7cff",
+    "force": false,
+    "all_four_paths_previously_absent": true,
+    "only_owned_documentation_and_JSON_evidence": true,
+    "no_Lean_or_existing_file_change": true,
+    "final_fresh_head_and_claim_check_required": true,
+    "full_immutable_readback_and_independent_review_required": true,
+    "no_new_agents_or_descendants_or_automation": true
+  },
+  "prepared_at": {
+    "current_time": "2026-12-06 02:10:49 UTC"
+  }
+}
