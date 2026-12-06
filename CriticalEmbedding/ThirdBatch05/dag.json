@@ -410,6 +410,99 @@
       "previous_candidate_check_git_blob": "46cbd74fa81526b19ba3f23054c4468708f65ad7",
       "style_revision": "verification/letI-style-corrections.json",
       "candidate_archive": "verification/t1-candidate.json"
+    },
+    {
+      "id": "T05-Z1",
+      "parent": "Incidence",
+      "file": "RegularZeroManifold.lean",
+      "checks": "Z1Checks.lean",
+      "plan": "Z1_BLUEPRINT.md",
+      "frozen_head": "z1-declaration.txt",
+      "frozen_head_sha256": "04847d53737c40288d725caf7f6e768ba9937c6074b3f64326327df5879f6964",
+      "frozen_consumer_head": "z1-checks-declaration.txt",
+      "frozen_consumer_head_sha256": "72424d1461d9fb1e5dfcb3c65b9546a874ff6f251f6310c262917197669640f4",
+      "dependencies": [
+        "CriticalEmbedding.NewBatch01.exists_linear_coordinate_completion",
+        "CriticalEmbedding.NewBatch01.submersionPredicateChart",
+        "CriticalEmbedding.NewBatch01.submersionPredicateChart_apply",
+        "CriticalEmbedding.NewBatch01.submersionPredicateChart_symm_apply",
+        "Mathlib.ContDiffAt.hasStrictFDerivAt'",
+        "Mathlib.HasStrictFDerivAt.toOpenPartialHomeomorph",
+        "Mathlib.OpenPartialHomeomorph.contDiffAt_symm",
+        "Mathlib.isManifold_of_contDiffOn",
+        "Mathlib.Manifold.IsImmersionAtOfComplement.mk_of_continuousAt",
+        "Mathlib.Manifold.IsImmersionOfComplement.isImmersion"
+      ],
+      "public_import_roots": [
+        "CriticalEmbedding.NewBatch01.Continuation.SubmersionRankChart",
+        "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+        "Mathlib.Geometry.Manifold.SmoothEmbedding"
+      ],
+      "private_obligations": [
+        "Z1.1 rank-nullity and reused completion to the same dimension-difference model",
+        "Z1.2 actual centered paired map, exact derivative and actual inverse chart",
+        "Z1.3 one open block with both directions smooth throughout their domains",
+        "Z1.4 actual zero-subtype chart using existing predicate restriction and guarded inverse laws",
+        "Z1.5 one range atlas on the existing subspace topology, including the empty case",
+        "Z1.6 all points of every chart overlap are smoothly compatible",
+        "Z1.7 full chart-target normal form of the literal inclusion with fixed complement F",
+        "Z1.8 global native smooth embedding, nonzero-level reflection consumer and actual gates"
+      ],
+      "private_dependency_edges": {
+        "Z1.1": [
+          "existing B01 linear coordinate completion",
+          "rank-nullity"
+        ],
+        "Z1.2": [
+          "Z1.1",
+          "strict inverse function theorem"
+        ],
+        "Z1.3": [
+          "Z1.2",
+          "open invertibility locus",
+          "smooth inverse at every target point"
+        ],
+        "Z1.4": [
+          "Z1.3",
+          "existing B01 predicate chart",
+          "open subtype restriction"
+        ],
+        "Z1.5": [
+          "Z1.4"
+        ],
+        "Z1.6": [
+          "Z1.3",
+          "Z1.4",
+          "Z1.5"
+        ],
+        "Z1.7": [
+          "Z1.1",
+          "Z1.3",
+          "Z1.4",
+          "Z1.6"
+        ],
+        "Z1.8": [
+          "Z1.5",
+          "Z1.6",
+          "Z1.7",
+          "existing immersion smoothness reflection"
+        ]
+      },
+      "output": "one native smooth atlas on the actual regular zero subtype with its inherited topology, and native smooth embedding of the same literal inclusion",
+      "owner": "proof",
+      "status": "phase-one-claimed-complete-heads-and-plan-awaiting-fixed-commit-dual-readback",
+      "public_name": "CriticalEmbedding.ThirdBatch05.exists_regular_zero_set_smooth_embedding",
+      "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465652930",
+      "claim_intake_main": "ad925355140465b3f258efca84231fbf17e86b27",
+      "ownership_boundary": "generic fixed-target finite-dimensional real equations only; actual moving bundle-section incidence J, its atlas/frame gluing, projection, discriminant normal bundle and Thom remain with original Stress owners",
+      "semantic_boundary": "actual U-intersect-zero subtype and its existing topology; same selected atlas for manifold and embedding; regularity only at its points; no nonempty, connected, compact or global-smoothness hypothesis",
+      "consumer_scope": "one anonymous regular-level-c consumer with arbitrary real normed parameter space and intrinsic/ambient smoothness equivalence for the same map and atlas",
+      "upstream_source_provenance": "verification/z1-upstream-root-readback.json",
+      "reuse_inventory": "verification/z1-reuse-dependencies.json",
+      "registration_history": "verification/z1-claim-registration.json",
+      "publication_gate": "full root and independent fixed-commit phase-one readback before bodies; actual fresh strict producer/reader, full type and standard-axiom query, explicit --no-cache --wfail Lake and separately scoped default Lake before proved canonical release",
+      "implementation_started": false,
+      "native_started": false
     }
   ],
   "unpaid": [

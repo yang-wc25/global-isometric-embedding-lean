@@ -1,0 +1,72 @@
+{
+  "schema": "tb05-r1-reuse-handoff-publication-v1",
+  "recorded_utc": "2026-12-06 21:51:09 UTC",
+  "publication": {
+    "sha": "e8f83e3956d7709bea0cfee3e867b6fe4d941f94",
+    "parent": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+    "tree": "c56bf52be5119ac6548f62be8fb4953051bdff1e",
+    "force": false
+  },
+  "actual_update_ref_result": {
+    "success": true
+  },
+  "immediate_main_readback": "e8f83e3956d7709bea0cfee3e867b6fe4d941f94",
+  "root_tree": "c56bf52be5119ac6548f62be8fb4953051bdff1e",
+  "critical_embedding_tree": "001a50475f458ec8fe0ff38cd74ffe11c8484c9e",
+  "owned_tree": "f2b1494e7d0e33dbb2f07819720c6b1feb99c1bf",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/GEOMETRIC_HANDOFF.md",
+      "bytes": 39627,
+      "git_blob": "9b135507db806d99a5330d380f7e79fb88b25037",
+      "sha256": "42b96aae0520510f100d49f9e5c30cd27ba1d1f3483063c9527c7c77c6df4d9d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/fresh20-failure-publication.json",
+      "bytes": 11243,
+      "git_blob": "169bf8d0ae2f1db320ceb19d994ca52cb29ac854",
+      "sha256": "659316807a79acf24b31b43acc63f7437aa1e79e82b1c7b8c82bdfbc4e466cb8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/fresh20-failure-independent-publication.json",
+      "bytes": 46415,
+      "git_blob": "6083e26f0f75cb6a3795214a8f18c33cc4bc95bb",
+      "sha256": "011064d0a13df5615cab919d7abf8cc9e769e60e012226d943d5b1b32b71b8d4"
+    }
+  ],
+  "root_full_readback_files": 3,
+  "root_full_readback_bytes": 97285,
+  "independent_full_readback_files": 3,
+  "independent_full_readback_bytes": 97285,
+  "merkle_tree_positions_per_reviewer": 48,
+  "distinct_tree_hashes_per_reviewer": 24,
+  "tree_preservation": {
+    "parent_leaves": 179,
+    "child_leaves": 181,
+    "old_unchanged": 178,
+    "modified": [
+      "GEOMETRIC_HANDOFF.md"
+    ],
+    "added": [
+      "verification/fresh20-failure-independent-publication.json",
+      "verification/fresh20-failure-publication.json"
+    ],
+    "deleted": [],
+    "root_siblings_preserved": 12,
+    "critical_siblings_preserved": 29,
+    "geometric_handoff_prefix_bytes": 25971,
+    "geometric_handoff_append_bytes": 13656
+  },
+  "claim_status": "R1 remains an unclaimed reuse proposal for the original Stress owner; no body or native acceptance.",
+  "issue_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465395114",
+  "accepted_public_declarations": 18,
+  "new_native_acceptances": 0,
+  "exact_theorem1": "OPEN",
+  "native_snapshot": {
+    "tag": "fresh20-02",
+    "session": 2020,
+    "observed_utc": "2026-12-06 21:48:15 UTC",
+    "state": "running without new output since the initial waiting-for-lock message; no result inferred"
+  }
+}
+

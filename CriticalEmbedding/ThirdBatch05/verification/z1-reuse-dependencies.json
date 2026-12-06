@@ -1,0 +1,1026 @@
+{
+  "purpose": "Read-only source and primary .olean inventory for a prospective regular zero-set atlas. No build, claim, proof acceptance or object copying occurred. Peer and shared .olean existence does not establish compatibility or accepted provenance.",
+  "pins": {
+    "target_main": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "lean": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  },
+  "three_root_preferred": {
+    "source_closure_counts": {
+      "external": 280,
+      "mathlib": 2338,
+      "runtime": 204,
+      "target": 14
+    },
+    "object_missing_counts": {
+      "mathlib": 32,
+      "target": 14
+    },
+    "mathlib_olean_missing": [
+      "Mathlib.Algebra.Module.LocalizedModule.Basic",
+      "Mathlib.Algebra.Module.LocalizedModule.IsLocalization",
+      "Mathlib.Algebra.Module.LocalizedModule.Submodule",
+      "Mathlib.Algebra.Order.Star.Pi",
+      "Mathlib.Analysis.Analytic.Uniqueness",
+      "Mathlib.Analysis.Matrix.Normed",
+      "Mathlib.Analysis.Normed.Module.ContinuousInverse",
+      "Mathlib.Analysis.Normed.Module.Shrink",
+      "Mathlib.Analysis.Normed.Module.TransferInstance",
+      "Mathlib.Geometry.Manifold.Immersion",
+      "Mathlib.Geometry.Manifold.ImmersionDiff",
+      "Mathlib.Geometry.Manifold.LocalSourceTargetProperty",
+      "Mathlib.Geometry.Manifold.SmoothEmbedding",
+      "Mathlib.GroupTheory.MonoidLocalization.Away",
+      "Mathlib.LinearAlgebra.Basis.Bilinear",
+      "Mathlib.LinearAlgebra.Dimension.Localization",
+      "Mathlib.LinearAlgebra.LinearIndependent.Algebra",
+      "Mathlib.LinearAlgebra.Matrix.Bilinear",
+      "Mathlib.LinearAlgebra.Matrix.DotProduct",
+      "Mathlib.LinearAlgebra.Matrix.Rank",
+      "Mathlib.LinearAlgebra.Matrix.SesquilinearForm",
+      "Mathlib.LinearAlgebra.QuadraticForm.Basic",
+      "Mathlib.RingTheory.IsTensorProduct",
+      "Mathlib.RingTheory.Localization.Away.Basic",
+      "Mathlib.RingTheory.Localization.BaseChange",
+      "Mathlib.RingTheory.Localization.Module",
+      "Mathlib.RingTheory.OreLocalization.OreSet",
+      "Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear",
+      "Mathlib.Topology.Algebra.Module.TransferInstance",
+      "Mathlib.Topology.Homeomorph.TransferInstance",
+      "Mathlib.Topology.Instances.Shrink",
+      "Mathlib.Topology.MetricSpace.TransferInstance"
+    ],
+    "all_pinned_nonruntime_sources_resolved": true,
+    "roots": [
+      "CriticalEmbedding.NewBatch01.Continuation.SubmersionRankChart",
+      "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+      "Mathlib.Geometry.Manifold.SmoothEmbedding"
+    ]
+  },
+  "four_root_alternative": {
+    "source_closure_counts": {
+      "external": 280,
+      "mathlib": 2341,
+      "runtime": 204,
+      "target": 14
+    },
+    "object_missing_counts": {
+      "mathlib": 35,
+      "target": 14
+    },
+    "mathlib_olean_missing": [
+      "Mathlib.Algebra.Module.LocalizedModule.Basic",
+      "Mathlib.Algebra.Module.LocalizedModule.IsLocalization",
+      "Mathlib.Algebra.Module.LocalizedModule.Submodule",
+      "Mathlib.Algebra.Order.Star.Pi",
+      "Mathlib.Analysis.Analytic.Uniqueness",
+      "Mathlib.Analysis.Calculus.Implicit",
+      "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff",
+      "Mathlib.Analysis.Matrix.Normed",
+      "Mathlib.Analysis.Normed.Module.Complemented",
+      "Mathlib.Analysis.Normed.Module.ContinuousInverse",
+      "Mathlib.Analysis.Normed.Module.Shrink",
+      "Mathlib.Analysis.Normed.Module.TransferInstance",
+      "Mathlib.Geometry.Manifold.Immersion",
+      "Mathlib.Geometry.Manifold.ImmersionDiff",
+      "Mathlib.Geometry.Manifold.LocalSourceTargetProperty",
+      "Mathlib.Geometry.Manifold.SmoothEmbedding",
+      "Mathlib.GroupTheory.MonoidLocalization.Away",
+      "Mathlib.LinearAlgebra.Basis.Bilinear",
+      "Mathlib.LinearAlgebra.Dimension.Localization",
+      "Mathlib.LinearAlgebra.LinearIndependent.Algebra",
+      "Mathlib.LinearAlgebra.Matrix.Bilinear",
+      "Mathlib.LinearAlgebra.Matrix.DotProduct",
+      "Mathlib.LinearAlgebra.Matrix.Rank",
+      "Mathlib.LinearAlgebra.Matrix.SesquilinearForm",
+      "Mathlib.LinearAlgebra.QuadraticForm.Basic",
+      "Mathlib.RingTheory.IsTensorProduct",
+      "Mathlib.RingTheory.Localization.Away.Basic",
+      "Mathlib.RingTheory.Localization.BaseChange",
+      "Mathlib.RingTheory.Localization.Module",
+      "Mathlib.RingTheory.OreLocalization.OreSet",
+      "Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear",
+      "Mathlib.Topology.Algebra.Module.TransferInstance",
+      "Mathlib.Topology.Homeomorph.TransferInstance",
+      "Mathlib.Topology.Instances.Shrink",
+      "Mathlib.Topology.MetricSpace.TransferInstance"
+    ],
+    "all_pinned_nonruntime_sources_resolved": true,
+    "roots": [
+      "CriticalEmbedding.NewBatch01.Continuation.SubmersionRankChart",
+      "Mathlib.Analysis.Calculus.Implicit",
+      "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff",
+      "Mathlib.Geometry.Manifold.SmoothEmbedding"
+    ]
+  },
+  "only_in_four_root_closure": [
+    "Mathlib.Analysis.Calculus.Implicit",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff",
+    "Mathlib.Analysis.Normed.Module.Complemented"
+  ],
+  "missing_olean_inventory_four_root_union": [
+    {
+      "module": "CriticalEmbedding.NewBatch01.AnalyticRankCone",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/AnalyticRankCone.lean",
+      "source_git_blob": "100855a4daddee863ef2b70cffafe8c690565682",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.AnalyticSubmersion",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean",
+      "source_git_blob": "bcce802fe080239dc4efe64d65b2319b5a3ce80c",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.Continuation.SubmersionRankChart",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean",
+      "source_git_blob": "c293eb00d94a1acc9b47e8c278834ebdd278b444",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.CoordinateDetection",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/CoordinateDetection.lean",
+      "source_git_blob": "279695deed53a8ccc0ca339e772ad32f1034dec3",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateDetection.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.CoordinateGerm",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/CoordinateGerm.lean",
+      "source_git_blob": "c3a07a470c12aac44523a6f65a221f9d4914c6f2",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.LowRankCone",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/LowRankCone.lean",
+      "source_git_blob": "e5df52ce214e6db1c37a875b48e5daef185f2b9e",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/LowRankCone.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.OrdinaryHost",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/OrdinaryHost.lean",
+      "source_git_blob": "eb87bea520332062e5bddbf2bc0ff7b30fcff63b",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryHost.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.OrdinaryQuadratic",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean",
+      "source_git_blob": "05dad170ffc503586fe8e01625077f0a1161db77",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.ProjectiveQuadratic",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean",
+      "source_git_blob": "85792952fffe8e111c926ad37e6bdc9ecb6c9c49",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.QuadraticDetection",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/QuadraticDetection.lean",
+      "source_git_blob": "741cef5a29683a5e864aca0c4e3f1a258cbd9cc1",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.RankClosure",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/RankClosure.lean",
+      "source_git_blob": "a743caecb1d2ac4016a1f7d5bddaf3c14a25beea",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankClosure.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.RankFactorization",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/RankFactorization.lean",
+      "source_git_blob": "630509a2be50a6090836c2ec68d4b919f46ba83d",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankFactorization.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.SchurCoordinateGerm",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean",
+      "source_git_blob": "090277fe9218ae2bd085558895521b3a80df3233",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.SubmersiveOrdinary",
+      "source": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.lean",
+      "source_git_blob": "adb75c2ac6dc347f13ea45d89a496a848e9561c2",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": null,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "Mathlib.Algebra.Module.LocalizedModule.Basic",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Algebra/Module/LocalizedModule/Basic.lean",
+      "source_git_blob": "75e53501d5683101413725b9b63cada1ca602430",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Basic.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Basic.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Basic.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Basic.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Basic.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Basic.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Basic.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Module.LocalizedModule.IsLocalization",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.lean",
+      "source_git_blob": "89f0714709261a063858892aef142fb4170470dd",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Module.LocalizedModule.Submodule",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Algebra/Module/LocalizedModule/Submodule.lean",
+      "source_git_blob": "ec794b33f2336713852da08022629e0be89205a6",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Star.Pi",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Algebra/Order/Star/Pi.lean",
+      "source_git_blob": "6dab3a376ae8ecdea2912a41a6f5f012e5f8761c",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Star/Pi.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Star/Pi.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Star/Pi.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Star/Pi.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Star/Pi.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Star/Pi.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Star/Pi.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Analytic.Uniqueness",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Analysis/Analytic/Uniqueness.lean",
+      "source_git_blob": "fdc0cb497563fea12c2a6d5425ce53e8fcf36594",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.Implicit",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Implicit.lean",
+      "source_git_blob": "6c2c4a59ebd7f881cda286d6ee9091e25811c678",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Implicit.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Implicit.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Implicit.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/ContDiff.lean",
+      "source_git_blob": "add6679659423f2fa4d6ac3f2150ade77e93d7ae",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/InverseFunctionTheorem/ContDiff.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "Mathlib.Analysis.Matrix.Normed",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Analysis/Matrix/Normed.lean",
+      "source_git_blob": "8c650b1f1df281498fe6697e24127ed0d0b74312",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Module.Complemented",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/Complemented.lean",
+      "source_git_blob": "1979af8e5997a39c40d0d3d7f8c9d80da2c6d8f6",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Complemented.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Complemented.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Complemented.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Module.ContinuousInverse",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/ContinuousInverse.lean",
+      "source_git_blob": "1f47cae669e249a07337177dabaa7b533bc4668d",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/ContinuousInverse.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/ContinuousInverse.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Module.Shrink",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/Shrink.lean",
+      "source_git_blob": "6140f5e86ce0733260144e354785f41ccfa71ad6",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Shrink.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Module.TransferInstance",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/TransferInstance.lean",
+      "source_git_blob": "52b4687a2f88f6d651fce5af056c5bd371768b08",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/TransferInstance.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "Mathlib.Geometry.Manifold.Immersion",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/Immersion.lean",
+      "source_git_blob": "535373e822f5049e9bce389afa334629c395d72a",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Immersion.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "Mathlib.Geometry.Manifold.ImmersionDiff",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/ImmersionDiff.lean",
+      "source_git_blob": "76a0c973fc46aa12f610d99b789902f00d526f6c",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/ImmersionDiff.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "Mathlib.Geometry.Manifold.LocalSourceTargetProperty",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/LocalSourceTargetProperty.lean",
+      "source_git_blob": "72df890c93d70eb2965f0bd7ec30aded4a9b5cfd",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/LocalSourceTargetProperty.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "Mathlib.Geometry.Manifold.SmoothEmbedding",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/SmoothEmbedding.lean",
+      "source_git_blob": "1691d51b373d628db4964b06f4421c9ea5f9d316",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/SmoothEmbedding.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": []
+    },
+    {
+      "module": "Mathlib.GroupTheory.MonoidLocalization.Away",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/GroupTheory/MonoidLocalization/Away.lean",
+      "source_git_blob": "7da3b199ba081b9ed8dd98f9307b5c61387a6fb3",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/MonoidLocalization/Away.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/MonoidLocalization/Away.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/MonoidLocalization/Away.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/MonoidLocalization/Away.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/MonoidLocalization/Away.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/MonoidLocalization/Away.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/MonoidLocalization/Away.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Basis.Bilinear",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Basis/Bilinear.lean",
+      "source_git_blob": "04b653f3ed8423b70dbee9d9a37aee4f49a5418b",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Bilinear.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Bilinear.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Bilinear.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Bilinear.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Bilinear.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Bilinear.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Bilinear.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.Localization",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Localization.lean",
+      "source_git_blob": "52a24c792a44fc4d178ce8f282bc186f75eed313",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Localization.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Localization.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Localization.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Localization.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Localization.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Localization.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Localization.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.LinearIndependent.Algebra",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/LinearIndependent/Algebra.lean",
+      "source_git_blob": "036b20fdc43ac7703ea342b3bbccbafde494cb65",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/LinearIndependent/Algebra.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/LinearIndependent/Algebra.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/LinearIndependent/Algebra.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/LinearIndependent/Algebra.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/LinearIndependent/Algebra.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/LinearIndependent/Algebra.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/LinearIndependent/Algebra.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Bilinear",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Bilinear.lean",
+      "source_git_blob": "6d61890da1c4f74a85fb43c8a8df2f0b4b979fc6",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Bilinear.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Bilinear.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.DotProduct",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/DotProduct.lean",
+      "source_git_blob": "bba70e711905f1f32bc7b96aa6148a8681018273",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/DotProduct.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/DotProduct.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/DotProduct.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/DotProduct.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/DotProduct.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/DotProduct.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/DotProduct.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Rank",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Rank.lean",
+      "source_git_blob": "a8e14c43f0691063d81c08cb1fae57f663518077",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.SesquilinearForm",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/SesquilinearForm.lean",
+      "source_git_blob": "82cd47aca8bef8ea7278b444fd4ddad6008866fb",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/SesquilinearForm.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/SesquilinearForm.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/SesquilinearForm.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/SesquilinearForm.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/SesquilinearForm.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/SesquilinearForm.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/SesquilinearForm.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.QuadraticForm.Basic",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/QuadraticForm/Basic.lean",
+      "source_git_blob": "bdf8022d67a8de08b90eb856447002562136ea9a",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.IsTensorProduct",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/RingTheory/IsTensorProduct.lean",
+      "source_git_blob": "b14705894aa57fa04c8ec079915d720788f18759",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IsTensorProduct.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IsTensorProduct.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IsTensorProduct.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IsTensorProduct.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IsTensorProduct.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IsTensorProduct.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IsTensorProduct.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Localization.Away.Basic",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/RingTheory/Localization/Away/Basic.lean",
+      "source_git_blob": "ecefc99fa654cd827349509a73045c1b6f9d04b1",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Away/Basic.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Away/Basic.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Away/Basic.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Away/Basic.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Away/Basic.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Away/Basic.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Away/Basic.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Localization.BaseChange",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/RingTheory/Localization/BaseChange.lean",
+      "source_git_blob": "36919686bf91d71448f519650c41345bbab6115b",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/BaseChange.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/BaseChange.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/BaseChange.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/BaseChange.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/BaseChange.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/BaseChange.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/BaseChange.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Localization.Module",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/RingTheory/Localization/Module.lean",
+      "source_git_blob": "6d9055bdd28a0979f6b81a21484941407124b68c",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Module.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Module.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Module.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Module.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Module.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Module.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Module.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.OreLocalization.OreSet",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/RingTheory/OreLocalization/OreSet.lean",
+      "source_git_blob": "c24ebbb7a6f2a82ebeed763b733119554ddfbe08",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/OreLocalization/OreSet.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/OreLocalization/OreSet.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/OreLocalization/OreSet.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/OreLocalization/OreSet.olean",
+        "/workspace/scratch/b1a940cedd9f/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/OreLocalization/OreSet.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/OreLocalization/OreSet.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/OreLocalization/OreSet.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.lean",
+      "source_git_blob": "406b522ef7d5a3ec8f9e77134a1145a5f741a117",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/378bf485b28d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean",
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.TransferInstance",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Topology/Algebra/Module/TransferInstance.lean",
+      "source_git_blob": "e0c46df513a6e6ff47608007b893e37c3cde4b7b",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/TransferInstance.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/TransferInstance.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/TransferInstance.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/TransferInstance.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Homeomorph.TransferInstance",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Topology/Homeomorph/TransferInstance.lean",
+      "source_git_blob": "1a6c499954c4ef9f8ba4cec726b070bf4ec2e904",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Homeomorph/TransferInstance.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Homeomorph/TransferInstance.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Homeomorph/TransferInstance.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Homeomorph/TransferInstance.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Instances.Shrink",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Topology/Instances/Shrink.lean",
+      "source_git_blob": "cd3665a0934ea2e3e527ccf16d4b195c056e7069",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Shrink.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": true,
+      "other_workspace_oleans_present_unverified_identity": [
+        "/workspace/scratch/5af0eac9da0c/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Shrink.olean",
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Shrink.olean",
+        "/workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Shrink.olean"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.TransferInstance",
+      "source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Topology/MetricSpace/TransferInstance.lean",
+      "source_git_blob": "9058726a3784a2dd8547879adc4544661f4049c9",
+      "workspace_olean": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/TransferInstance.olean",
+      "workspace_olean_present": false,
+      "fixed_shared_olean_present": false,
+      "other_workspace_oleans_present_unverified_identity": []
+    }
+  ],
+  "project_sources": [
+    {
+      "module": "CriticalEmbedding.NewBatch01.AnalyticRankCone",
+      "published_path": "CriticalEmbedding/NewBatch01/AnalyticRankCone.lean",
+      "git_blob": "100855a4daddee863ef2b70cffafe8c690565682",
+      "published_sha256": "ca72917b8612433207d7bf4add606256d3e185d46cf6ab33c38b852d0d541a2a",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [
+        "CriticalEmbedding.NewBatch01.RankClosure",
+        "CriticalEmbedding.NewBatch01.RankFactorization"
+      ],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/AnalyticRankCone.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.AnalyticSubmersion",
+      "published_path": "CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean",
+      "git_blob": "bcce802fe080239dc4efe64d65b2319b5a3ce80c",
+      "published_sha256": "de30340b5e54b38c9c3e642338200f99bfc60aeb61c2ac16fbf640804e69f2db",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.Continuation.SubmersionRankChart",
+      "published_path": "CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean",
+      "git_blob": "c293eb00d94a1acc9b47e8c278834ebdd278b444",
+      "published_sha256": "7f238b653b3861177d7f98c5fa8a97b67908dfb35fa61e33b18d857392634564",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [
+        "CriticalEmbedding.NewBatch01.OrdinaryHost"
+      ],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/Continuation/SubmersionRankChart.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.CoordinateDetection",
+      "published_path": "CriticalEmbedding/NewBatch01/CoordinateDetection.lean",
+      "git_blob": "279695deed53a8ccc0ca339e772ad32f1034dec3",
+      "published_sha256": "e4bf4991e09501b616ddb554133a3c055a22deb6e9ecaed3af50396406a82144",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [
+        "CriticalEmbedding.NewBatch01.QuadraticDetection"
+      ],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/CoordinateDetection.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.CoordinateGerm",
+      "published_path": "CriticalEmbedding/NewBatch01/CoordinateGerm.lean",
+      "git_blob": "c3a07a470c12aac44523a6f65a221f9d4914c6f2",
+      "published_sha256": "c7b117cf104a5f302318b0b8f4cff9c62849fcce3bc987a8f3525168680eb481",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [
+        "CriticalEmbedding.NewBatch01.CoordinateDetection"
+      ],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/CoordinateGerm.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.LowRankCone",
+      "published_path": "CriticalEmbedding/NewBatch01/LowRankCone.lean",
+      "git_blob": "e5df52ce214e6db1c37a875b48e5daef185f2b9e",
+      "published_sha256": "9c612cbb85e9326226fb10b9f809bfce1915ae446fe50715a390dbf811f9225d",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/LowRankCone.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.OrdinaryHost",
+      "published_path": "CriticalEmbedding/NewBatch01/OrdinaryHost.lean",
+      "git_blob": "eb87bea520332062e5bddbf2bc0ff7b30fcff63b",
+      "published_sha256": "4ffd8217407ff02fe2212b7832813e3e3ed07ee5608f15e8f64eec507f3d0e2c",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [
+        "CriticalEmbedding.NewBatch01.SubmersiveOrdinary"
+      ],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/OrdinaryHost.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.OrdinaryQuadratic",
+      "published_path": "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean",
+      "git_blob": "05dad170ffc503586fe8e01625077f0a1161db77",
+      "published_sha256": "7dc4173b52286896f270d22225b7f73c7d4ef3a60ed8e741e984224abd5af91d",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [
+        "CriticalEmbedding.NewBatch01.AnalyticRankCone",
+        "CriticalEmbedding.NewBatch01.ProjectiveQuadratic"
+      ],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.ProjectiveQuadratic",
+      "published_path": "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean",
+      "git_blob": "85792952fffe8e111c926ad37e6bdc9ecb6c9c49",
+      "published_sha256": "d138e1a3631a0b3cd6271f6c2e872ab2c1b86aa6b8a896011d29cef60d441c78",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [
+        "CriticalEmbedding.NewBatch01.SchurCoordinateGerm"
+      ],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.QuadraticDetection",
+      "published_path": "CriticalEmbedding/NewBatch01/QuadraticDetection.lean",
+      "git_blob": "741cef5a29683a5e864aca0c4e3f1a258cbd9cc1",
+      "published_sha256": "4dc81d32f9f33dfcb35b825734920aba9a84af6dbd16f2441ecc6749cfff1c1a",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/QuadraticDetection.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.RankClosure",
+      "published_path": "CriticalEmbedding/NewBatch01/RankClosure.lean",
+      "git_blob": "a743caecb1d2ac4016a1f7d5bddaf3c14a25beea",
+      "published_sha256": "0161764ef731d1c54ebbafa718fd0a8de5e7f0f36ccb7871402ad0652339e6a7",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [
+        "CriticalEmbedding.NewBatch01.LowRankCone"
+      ],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/RankClosure.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.RankFactorization",
+      "published_path": "CriticalEmbedding/NewBatch01/RankFactorization.lean",
+      "git_blob": "630509a2be50a6090836c2ec68d4b919f46ba83d",
+      "published_sha256": "5e5cc5c8d3b59ab46989533549eb735eca77c229e991218c664c7846e90c0034",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/RankFactorization.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.SchurCoordinateGerm",
+      "published_path": "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean",
+      "git_blob": "090277fe9218ae2bd085558895521b3a80df3233",
+      "published_sha256": "e91080f137ba9a399149565591005aacf85dd7243e0513d51d7c37d555c2d542",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [
+        "CriticalEmbedding.NewBatch01.CoordinateGerm",
+        "CriticalEmbedding.NewBatch01.LowRankCone"
+      ],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch01.SubmersiveOrdinary",
+      "published_path": "CriticalEmbedding/NewBatch01/SubmersiveOrdinary.lean",
+      "git_blob": "adb75c2ac6dc347f13ea45d89a496a848e9561c2",
+      "published_sha256": "3054c81f07ab0135ff4de952922ede0fe62080ba2a4a3e361e271988cefce9bb",
+      "published_modern_module": true,
+      "fixed_remote_get_matched_local_blob": true,
+      "direct_project_public_imports": [
+        "CriticalEmbedding.NewBatch01.AnalyticSubmersion",
+        "CriticalEmbedding.NewBatch01.OrdinaryQuadratic"
+      ],
+      "workspace_source_here": false,
+      "available_source_original_bytes": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.lean",
+      "workspace_object_present": false,
+      "historical_exit_code": 0,
+      "historical_receipt": "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json"
+    }
+  ],
+  "historic_receipts": {
+    "CriticalEmbedding/NewBatch01/Logs/audit-final/receipt.json": "9a70c2bb02d62b0018c0af9bc715d54ac70a68e0",
+    "CriticalEmbedding/NewBatch01/Logs/audit-final/axioms.json": "03809cc7a7ecbf9baea28a1228c3164630fc1ba6",
+    "CriticalEmbedding/NewBatch01/Logs/lead-strict05/receipt.json": "62ce5d4afd71fd9e432582cc2255f7a29a9cbd99",
+    "CriticalEmbedding/NewBatch01/Logs/reuse-final/receipt.json": "9f0ff44e051263b9fe3dbbb0dedc07f4a109c2b8",
+    "CriticalEmbedding/NewBatch01/Logs/continuation-host-chain-01/receipt.json": "5c7451cc50c1c6ef18fbb04dce94990ea44c741d",
+    "CriticalEmbedding/NewBatch01/Logs/continuation-archive/schur-independent/receipt.json": "c71534d64d38ef9df1674f3eb0e596ea95c07535"
+  },
+  "historical_axiom_evidence": {
+    "audit-final/axioms.json": {
+      "requested": 50,
+      "printed": 50,
+      "all_declarations_checked": true,
+      "distinct_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "schur-independent/receipt.json": {
+      "all_verified": true,
+      "checked_declarations": [
+        "CriticalEmbedding.NewBatch01.submersionPredicateChart",
+        "CriticalEmbedding.NewBatch01.submersionPredicateChart_apply",
+        "CriticalEmbedding.NewBatch01.submersionPredicateChart_symm_apply"
+      ],
+      "distinct_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "public_import_paths": {
+    "CriticalEmbedding.NewBatch01.exists_linear_coordinate_completion": [
+      "CriticalEmbedding.NewBatch01.Continuation.SubmersionRankChart",
+      "CriticalEmbedding.NewBatch01.OrdinaryHost",
+      "CriticalEmbedding.NewBatch01.SubmersiveOrdinary",
+      "CriticalEmbedding.NewBatch01.AnalyticSubmersion"
+    ],
+    "HasStrictFDerivAt.toOpenPartialHomeomorph": [
+      "CriticalEmbedding.NewBatch01.Continuation.SubmersionRankChart",
+      "CriticalEmbedding.NewBatch01.OrdinaryHost",
+      "CriticalEmbedding.NewBatch01.SubmersiveOrdinary",
+      "CriticalEmbedding.NewBatch01.AnalyticSubmersion",
+      "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv"
+    ],
+    "ContDiffAt.hasStrictFDerivAt": [
+      "Mathlib.Analysis.Calculus.ContDiff.RCLike"
+    ],
+    "OpenPartialHomeomorph.contDiffAt_symm": [
+      "Mathlib.Geometry.Manifold.SmoothEmbedding",
+      "Mathlib.Geometry.Manifold.Immersion",
+      "Mathlib.Geometry.Manifold.LocalSourceTargetProperty",
+      "Mathlib.Geometry.Manifold.IsManifold.Basic",
+      "Mathlib.Analysis.Calculus.ContDiff.Operations"
+    ],
+    "isManifold_of_contDiffOn": [
+      "Mathlib.Geometry.Manifold.SmoothEmbedding",
+      "Mathlib.Geometry.Manifold.Immersion",
+      "Mathlib.Geometry.Manifold.LocalSourceTargetProperty",
+      "Mathlib.Geometry.Manifold.IsManifold.Basic"
+    ],
+    "Manifold.IsImmersionAtOfComplement.mk_of_continuousAt": [
+      "Mathlib.Geometry.Manifold.SmoothEmbedding",
+      "Mathlib.Geometry.Manifold.Immersion"
+    ],
+    "OpenPartialHomeomorph.subtypeRestr": [
+      "Mathlib.Geometry.Manifold.SmoothEmbedding",
+      "Mathlib.Geometry.Manifold.Immersion",
+      "Mathlib.Geometry.Manifold.LocalSourceTargetProperty",
+      "Mathlib.Geometry.Manifold.IsManifold.Basic",
+      "Mathlib.Geometry.Manifold.HasGroupoid",
+      "Mathlib.Geometry.Manifold.ChartedSpace",
+      "Mathlib.Topology.OpenPartialHomeomorph.Constructions"
+    ],
+    "Manifold.IsSmoothEmbedding": [
+      "Mathlib.Geometry.Manifold.SmoothEmbedding"
+    ]
+  },
+  "runtime_count_definition": "Distinct direct Lean/Std/Init/Lake namespace references in the parsed package import closure, not the recursive compiler distribution closure."
+}
