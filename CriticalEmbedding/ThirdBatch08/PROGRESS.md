@@ -398,3 +398,14 @@ other windows' evidence, not this window's results. No new native queue, branch,
 forced ref update, automation, descendant, or competing claim was created.
 Theorem 1 and its complete end-to-end validation remain OPEN; work continues
 through the original pending requests and the previously frozen next gates.
+
+
+## Actual B03 / D01 and repair02 evidence (2026-12-06)
+
+This entry follows the PendingSnapshot01 capture chronologically; its historical bytes are preserved. B `b-checks-03` actually completed at 20:39:37.633768 UTC with native/wrapper exit 0. Its 147-byte public axiom report contains exactly `[propext, Classical.choice, Quot.sound]`; receipt SHA-256 `63521cb8e27923e2ccc0c90d0dfe7f31762fe7999aa3bd15a9149e641b07607b`. The earlier B producer pass remains separate. B's explicit Lake gate is still outstanding.
+
+D `d-native-01` actually returned 1 at 20:39:57.597447 UTC. Hermite.Basic and Hermite.Gaussian passed first and supplied genuine five-facet native outputs; the 384-byte GaussianVacuum diagnostic identifies its missing explicit real argument. GaussianVacuumChecks was not started. The sole repair inserts the four ASCII bytes `|x| ` in the call to `Real.pow_div_factorial_le_exp`; the public head and all assumptions remain unchanged. The new 4130-byte candidate is `05d6d51a3f59656a693d1f8688ab7f6a3423704cc44d56a9ea43b3687dfa79a7`, while the failed snapshot remains `9e02cdb5948508ee8e2accaa1a53ed06211711266ccf7aab0966d203fef25e1c`. The original D02 request queued at 20:42:01.180004 UTC is the only native request of this window. Its separately timestamped archived waiting observation has no steps or exit result and is not counted as success.
+
+`Validation/ActualBD01/` retains the complete actual receipts/logs/frozen inputs and the independent actual-event audit, plus the distinct repair and historical waiting records as UTF-8 data. There is no new canonical Lean publication or accepted theorem in this evidence entry. BCD's real six-target/default gate, J1 and E still follow actual D success. Source review confirms zero downstream configuration edits are required by the four-byte repair; the actual BCD snapshots must record the new source hash.
+
+The already posted N01.C2 handoff is now recorded in `N01_C2_QUANTITATIVE_REUSE.md` and `INDEPENDENT_N01_C2_ORIENTATION.md`: with `L=1+U`, `L⁻²≤spectralRatio(u,4)≤L²`, derivative floor `α/L³`, and the sufficient J1 cutoff `0≤ε≤L⁻²`. A real moving-frame change needs an actual ambient-germ identity and continuous nonzero determinant to preserve the absolute normalized variable and derivative. Pointwise/within/ae identities alone do not supply this derivative assertion; the physical source law and joint measurability are still required. These are mathematical/source reviews of existing claims, not new implementations. All other owners and original three-agent roles are preserved. Exact Theorem1 and the full chain remain OPEN; work continues.

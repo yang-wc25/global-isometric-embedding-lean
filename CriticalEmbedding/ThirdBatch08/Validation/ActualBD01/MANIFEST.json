@@ -1,0 +1,43 @@
+{
+  "schema": "third-batch08-actual-B03-D01-archive-manifest-v1",
+  "created_utc": "2026-12-06T21:11:38.359600+00:00",
+  "records": 28,
+  "embedded_raw_bytes": 142258,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/ActualBD01/README.md",
+      "bytes": 3988,
+      "git_blob": "d4c8446bb219718fdf8713ae7e791570d6532fc2",
+      "sha256": "2110af9c08c7a077aebe9e72dcbb8d90a0640b8f5e6034119b19051547dfd5fa"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/ActualBD01/records.json",
+      "bytes": 159724,
+      "git_blob": "11bffc4ed059347404c31685999e1bebb3960f12",
+      "sha256": "fc113aeed7aab34d05efec347a9686d0388b242b6788426562c2debd83b4051b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/N01_C2_QUANTITATIVE_REUSE.md",
+      "bytes": 4207,
+      "git_blob": "f7d5358c3c2250d93c1676fe719b17dd62be72af",
+      "sha256": "82d1616c4d9ad337edbc9e23d4ca514e4e4a7f016fdebf3bc077e27083a66c0e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/INDEPENDENT_N01_C2_ORIENTATION.md",
+      "bytes": 3035,
+      "git_blob": "7ff5915c999f29d91069ff3004b855d9aacb74ea",
+      "sha256": "dda31c909cb18c852a3ada89f09dfce2efafa573592c5019dfcc2f7b900b653f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/PROGRESS.md",
+      "bytes": 31267,
+      "git_blob": "4b4df13421328d058bd258aa64f3d5848c5b0952",
+      "sha256": "4836d2e48d2e23510c7a701a594d0ba8e51ba6ea12aadc718de31673798d0a6a"
+    }
+  ],
+  "progress_old_bytes": 28625,
+  "progress_old_sha256": "ab9102e072a925b380e44e3bd454f81c63400dc5506295ca7cc42a087648208f",
+  "source_checkpoint_sha256": "6f18b56c4b662465c9528a868c81c0bbcc65a3067be5c351c943f07e4108d055",
+  "no_canonical_lean_change": true,
+  "no_new_acceptance": true
+}
