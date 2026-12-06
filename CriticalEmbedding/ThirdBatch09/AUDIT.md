@@ -698,3 +698,12 @@ These two original post-publication receipts complete the 320affb4 evidence arch
   "scope": "Only completed canonical Checks is newly recorded. All fresh strict/public/private gates, later targets, default and Theorem 1 retain their own statuses."
 }
 ```
+
+
+## PI1 implemented candidates, without native acceptance
+
+The delta archive records exactly two complete candidate bodies (9851 bytes), fourteen original phase-one/source-review/probe records, and a precisely timed snapshot of the original independent velocity trial. Its capture is 2026-12-06T21:09:56.210297+00:00. No canonical Lean file or public name is added to the remote tree. The pointwise producer is SHA256 `100f1b7b47d3ab6e133873eb4821a692cd58adf585f4a55cfe69ae44076fd299`; the anonymous actual canonical-strain consumer is `e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f`. The source-only root receipt is `843df6cf1604499244ba6900178dec5d5200f07cea923d8e589ed58b54e64ed9`; independent source review is `101d800eeb8e7fec76d119c799db154bfa491db5fcb1edc2d481e0f5b8264e80`.
+
+Both full signatures retain their exact binders and conclusions. The public source uses the existing dual coordinate equivalence `LinearEquiv.piRing`, the genuine field dual range/annihilator theorem, both actual chart tangent slots, and the explicit nonzero `s*mu` coefficient factor. The anonymous body derives native C2 and actual image membership, then calls the unchanged full negative-strain theorem. The mechanically renamed private consumer restores the complete original 3187-byte source when its single theorem token is reversed; the 1073-byte proof body has SHA256 `e77234f5c1a24600c114fc68c311aec6abeb68ba9e59193128cb8a78c954550f`. Its public and private probes remain prepared, not executed.
+
+The nineteen local sources have nine public theorem declarations, ten consumer modules containing eleven anonymous examples, ten type directives and fifty-four axiom directives. These are static coverage counts only. The original independent velocity report at the capture still records its first queued module and no module exit; the running driver and query helper hashes are frozen and included. This snapshot does not establish whether Lean has started after acquiring the host lock. The completed earlier canonical Checks target stays exit0 with the recorded V2 type abbreviation; no later or default target is promoted by this archive.

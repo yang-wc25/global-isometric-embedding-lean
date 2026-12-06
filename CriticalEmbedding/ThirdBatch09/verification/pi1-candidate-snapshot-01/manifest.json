@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "scope": "CriticalEmbedding/ThirdBatch09",
+  "captured_utc": "2026-12-06T21:09:56.210297+00:00",
+  "phase1_commit": "0362b7b126f6638711c580d6e9ab20cae6ff405f",
+  "claim": 7464743439,
+  "status": "RECOVERABLE_CANDIDATES_ONLY_IMPLEMENTED_UNCOMPILED",
+  "previous_archives_preserved": [
+    "candidate-snapshot-01@1fa89f9435aa79a0248ed6c41c71debd0d42faff",
+    "canonical-checks-02@320affb4cd9c4e282a0b8b8d834c79b1b1675d2d"
+  ],
+  "files": {
+    "sources.json": {
+      "bytes": 11816,
+      "sha256": "5e7aed6bb1a67bd44dc508a51ecfe7bc329a34d5051ef099e096cbe59e71d451",
+      "git_blob": "fdf6c18dc2bc606516c7f89a42a91b7f9fe9ba71"
+    },
+    "records.json": {
+      "bytes": 62072,
+      "sha256": "d407a9beedd488116035fbf7d3afea3427baa7b7123bee42a4044f7b0b58c048",
+      "git_blob": "e684323dec9235ed7e543812c17c245626dc716b"
+    }
+  },
+  "source_count": 2,
+  "source_bytes": 9851,
+  "original_record_count": 14,
+  "original_record_bytes": 51686,
+  "full_source_metadata": [
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean",
+      "role": "OWNED_CANDIDATE_IMPLEMENTED_UNCOMPILED",
+      "bytes": 6664,
+      "sha256": "100f1b7b47d3ab6e133873eb4821a692cd58adf585f4a55cfe69ae44076fd299",
+      "git_blob": "5e7b5e258f43e631cdc1da18edc3c62de023566f",
+      "module": "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+      "status": "IMPLEMENTED_UNCOMPILED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.lean",
+      "role": "OWNED_CANDIDATE_IMPLEMENTED_UNCOMPILED",
+      "bytes": 3187,
+      "sha256": "e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f",
+      "git_blob": "f54e1d605c04127bd29624a39f0a69b89738f490",
+      "module": "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks",
+      "status": "IMPLEMENTED_UNCOMPILED"
+    }
+  ],
+  "full_record_metadata": [
+    {
+      "path": "phase1/physical-stress-image-signature.lean.txt",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 1496,
+      "sha256": "9d9c59029c12030a76c6c52eabd07e5c20e0611e9cdf65a67df66f4aecb58341",
+      "git_blob": "e2231fa9a88ef578988953ae95b89b69aa590424"
+    },
+    {
+      "path": "phase1/physical-stress-image-consumer.lean.txt",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 1905,
+      "sha256": "cceecf3ff9f083d5ea84364032afd1a64b70e2bd2fcbc0c73f5b1c9f906c874d",
+      "git_blob": "13ad4e0abb576cd9f3e6bbe9c8fe2e225fb089a0"
+    },
+    {
+      "path": "phase1/physical-stress-image-review.md",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 13795,
+      "sha256": "71e41c54db5740020612f42027aafb3113a0c35893bd253025ead3bd70280911",
+      "git_blob": "65972ed065a7b4d9e208b8256bfe4b47ae91788e"
+    },
+    {
+      "path": "phase1/physical-stress-image-publication-metadata.json",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 3630,
+      "sha256": "5c09c452f193aab5857b6efc2c72a5e482b85cf4d35f016e813511d207c43a22",
+      "git_blob": "9c8e9e2221b2de4e5e225492159e66cd63b3b3df"
+    },
+    {
+      "path": "audit-notes/physical-stress-image-six-local.json",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 1916,
+      "sha256": "990e80bec5dcab3b8c22985de75089d1ef66dfd9c04cf7bcb1365c424c6b6a02",
+      "git_blob": "9ba37efa99a92c84221a6ffdec2d458135b4491a"
+    },
+    {
+      "path": "audit-notes/physical-stress-image-phase1-independent.json",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 8465,
+      "sha256": "ce79c758aa7cdd057eb8e250710dccd7def5f241283ffe83c5e16520232c04ae",
+      "git_blob": "354dec1fd80d1d07a292b19c0fd95cc5574ee3a1"
+    },
+    {
+      "path": "audit-notes/physical-stress-image-consumer-independent.json",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 3713,
+      "sha256": "a604a6540c3506d8f427dd60090a933492ebf66b15ebec29920eb0d4e988834f",
+      "git_blob": "7f90792039516084533feff2a5f420a8fdf07be4"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/physical-stress-image-phase1-publication.json",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 2759,
+      "sha256": "c347ffda90b8647d4d3da9cb7af282ec53ef62c16d2ac01f19080c5c7f7b2a83",
+      "git_blob": "39488cce0003fe2aca6ce6594c1b9bca64e820dc"
+    },
+    {
+      "path": "audit-notes/physical-stress-image-independent-immutable-readback.json",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 3196,
+      "sha256": "27314e8380feeb2d68cf2904c72962cb2427260a49e1772b7545b8b68db9948f",
+      "git_blob": "abfabb49cf63d0d4183c24a0c9a4d96769004f1e"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/physical-stress-image-root-source-review.json",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 2917,
+      "sha256": "843df6cf1604499244ba6900178dec5d5200f07cea923d8e589ed58b54e64ed9",
+      "git_blob": "f350fe195fedde6a9c629e9cdc05a386ae35b078"
+    },
+    {
+      "path": "audit-notes/physical-stress-image-source-independent.json",
+      "role": "ORIGINAL_PHASE1_OR_STATIC_SOURCE_RECORD",
+      "bytes": 2599,
+      "sha256": "101d800eeb8e7fec76d119c799db154bfa491db5fcb1edc2d481e0f5b8264e80",
+      "git_blob": "580a23535721a3245e5f7de6ab96c0c5dc82d643"
+    },
+    {
+      "path": "audit-notes/pi-query-preparation/query-preparation.json",
+      "role": "PREPARED_NOT_EXECUTED_QUERY",
+      "bytes": 1439,
+      "sha256": "59f983d32c4297b5246232332cb811b115b9a62fe9842f9f2fb8612907b4c806",
+      "git_blob": "98e039bc303738216d94a2ffd446a9e4a9d94e37"
+    },
+    {
+      "path": "audit-notes/pi-query-preparation/FullPublicTypes.lean",
+      "role": "PREPARED_NOT_EXECUTED_QUERY",
+      "bytes": 366,
+      "sha256": "a7d04f5946b58e0db056edd9c50312de2a4269ff33a08835a75f4a77efe7ee63",
+      "git_blob": "ca5cf6475c21abd1ac92a1e8ce91bd6648ef7171"
+    },
+    {
+      "path": "audit-notes/pi-query-preparation/PrivateConsumers.lean",
+      "role": "PREPARED_NOT_EXECUTED_QUERY",
+      "bytes": 3490,
+      "sha256": "cdf03e633a15e00d9287c6564d24979d6269047f6da493a08885ad5bab7097bb",
+      "git_blob": "4c1c078c4480c898702539459e4e9c91cfbfed54"
+    }
+  ],
+  "fresh_velocity_trial_snapshot": {
+    "path": "audit-notes/independent-1796588500677999391/report.json",
+    "role": "HISTORICAL_FRESH_VELOCITY_TRIAL_REPORT_SNAPSHOT",
+    "bytes": 2181,
+    "sha256": "ca3837ead14593b6e3d3303a831c732f3cdd7f35560dcbf4aff220fc38064b85",
+    "git_blob": "292b5874e5846d8b78f12c728b7f35e758f51c9c"
+  },
+  "static_coverage": {
+    "source_files": 19,
+    "public_theorem_declarations": 9,
+    "consumer_modules": 10,
+    "anonymous_examples": 11,
+    "type_query_directives": 10,
+    "axiom_query_directives": 54,
+    "interpretation": "STATIC_COVERAGE_ONLY_NOT_ACCEPTED_PROOFS"
+  },
+  "new_canonical_lean_files": 0,
+  "new_public_names_in_tree": 0,
+  "new_accepted_proofs": 0,
+  "native_status": "PI NOT RUN; original fresh velocity package pending",
+  "exact_theorem1": "OPEN"
+}

@@ -564,7 +564,7 @@
       "file": "PhysicalStressImage.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
       "claim": 7464743439,
-      "status": "phase1-registered-no-body-no-native",
+      "status": "implementation-uncompiled",
       "contract_sha256": "9d9c59029c12030a76c6c52eabd07e5c20e0611e9cdf65a67df66f4aecb58341",
       "contract_git_blob": "e2231fa9a88ef578988953ae95b89b69aa590424",
       "dependencies": [
@@ -607,7 +607,8 @@
         "actual forcing annihilation on the same comparison",
         "full normal spanning/strength before identifying the joint kernel with ker II",
         "complex-carrier realification and original Q03/Q04"
-      ]
+      ],
+      "implementation_sha256": "100f1b7b47d3ab6e133873eb4821a692cd58adf585f4a55cfe69ae44076fd299"
     },
     {
       "id": "T3.09.PI1.C",
@@ -615,7 +616,7 @@
       "file": "PhysicalStressImageChecks.lean",
       "kind": "anonymous-same-native-canonical-normal-strain-consumer",
       "public_constants_added": 0,
-      "status": "phase1-registered-no-body-no-native",
+      "status": "implementation-uncompiled",
       "contract_sha256": "cceecf3ff9f083d5ea84364032afd1a64b70e2bd2fcbc0c73f5b1c9f906c874d",
       "contract_git_blob": "13ad4e0abb576cd9f3e6bbe9c8fe2e225fb089a0",
       "dependencies": [
@@ -653,7 +654,8 @@
         "genuine physical forcing producer",
         "support extension and manifold gluing",
         "exact Theorem 1"
-      ]
+      ],
+      "implementation_sha256": "e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f"
     }
   ],
   "additional_claims": [
@@ -682,6 +684,15 @@
     "finished": "2026-12-06T20:21:13.534593+00:00",
     "full_log_sha256": "20235ff1af26439da0bf54126947c12ce8e58a2326a822990c5266c74be7e39e",
     "independent_package": "PENDING",
+    "theorem1": "OPEN"
+  },
+  "pi1_candidate_archive": {
+    "path": "verification/pi1-candidate-snapshot-01/manifest.json",
+    "captured_utc": "2026-12-06T21:09:56.210297+00:00",
+    "source_count": 2,
+    "canonical_lean_added": 0,
+    "accepted_proofs_added": 0,
+    "native_status": "NOT_RUN",
     "theorem1": "OPEN"
   }
 }

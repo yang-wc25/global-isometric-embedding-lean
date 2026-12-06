@@ -67,3 +67,8 @@ The added REUSE section connects the actual coefficient and transported columns 
 Claim 7464743439 refines the comparison-map normal-forcing edge of the existing L01/AC1 graph. The planned `PhysicalStressImage.lean` has one public iff: membership of the same complete ordered-entry row image is equivalent to annihilation of the same physical stress kernel after both true rescaled chart differentials. `PhysicalStressImageChecks.lean` is a single anonymous use of that iff in the existing full normal-strain theorem. Complete body-free heads are in INTERFACES; the source and seven-leaf plan are in BLUEPRINT.
 
 The producer permits arbitrary ambient columns, nonimmersive maps and every nonzero real amplitude. The actual strain consumer retains normality, regularity and entry injectivity. No actual forcing decomposition or geometric spanning property is supplied by this interface. The original 17 candidates, completed canonical Checks evidence and separate pending fresh-independent trial are unchanged. PI1 has no body or native result at this phase-one publication. Theorem 1 remains OPEN.
+
+
+## PI1 candidate implementation checkpoint
+
+After the immutable PI1 interface commit and both complete readbacks, its one producer and one anonymous full-strain consumer were implemented under the unchanged heads. Their 6664/3187-byte sources are preserved verbatim as data in `verification/pi1-candidate-snapshot-01/`. Root and the three original roles have read the actual bodies. The new 19-source coverage counts are static; neither PI source nor its prepared complete-type/private-axiom query has run. The older 17 candidates and both earlier evidence archives remain unchanged. The original native queue continues, and Theorem 1 remains OPEN.
