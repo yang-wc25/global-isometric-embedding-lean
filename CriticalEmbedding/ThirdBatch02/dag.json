@@ -45,7 +45,7 @@
     {
       "id": "C02-VI",
       "parent": "Reference L07, input to L12",
-      "status": "phase1_frozen_not_implemented",
+      "status": "native_producer_strict_consumer_and_combined_Lake_accepted",
       "file": "ProjectedImmersion/Local.lean",
       "name": "CriticalEmbedding.ThirdBatch02.ae_injective_fderiv_linear_postcomp_of_finrank_eq_twice",
       "depends": [
@@ -56,7 +56,8 @@
         "actual radial-slice derivative and fderiv_comp"
       ],
       "plan": "ProjectedImmersion/PLAN.md",
-      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461159014"
+      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461159014",
+      "receipt": "Verification/velocity/attempt03/receipt.json"
     },
     {
       "id": "C02-DK",
@@ -74,6 +75,21 @@
         "actual finite square normalization"
       ],
       "plan": "MetricDictionary/PLAN.md"
+    },
+    {
+      "id": "C02-BD",
+      "parent": "Reference L44, TeX249-255 actual buffered phases",
+      "status": "phase1_frozen_not_implemented",
+      "file": "MetricDictionary/Buffered.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.exists_buffered_primitive_dictionary",
+      "depends": [
+        "C02-DK",
+        "Convergence.Smoothing.exists_buffer_cutoff",
+        "actual fderiv germ equality",
+        "compact support zero germ and smooth composition"
+      ],
+      "plan": "MetricDictionary/BufferedPlan.md",
+      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461527620"
     }
   ],
   "native_status": {

@@ -1,0 +1,114 @@
+⚠ [2564/2594] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2636] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2636] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2618/2636] Replayed CriticalEmbedding.Reference.MetricReserve
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Analysis.LocallyConvex.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2633/2671] Replayed CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
+info: CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean:79:0: 'CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2634/2671] Replayed CriticalEmbedding.ThirdBatch02.NormalTube.OffsetChord
+info: CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.lean:93:0: 'CriticalEmbedding.ThirdBatch02.exists_local_normal_offset_chord_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2635/2671] Replayed CriticalEmbedding.ThirdBatch02.Checks
+info: CriticalEmbedding/ThirdBatch02/Checks.lean:80:0: @CriticalEmbedding.ThirdBatch02.contracted_horizontal_metric_reserve : ∀ {n : ℕ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] (g' : CriticalEmbedding.Reference.Draft.Metric n M)
+  (H : CriticalEmbedding.Phase1.CovariantTwoTensorField n M),
+  CriticalEmbedding.Phase1.IsSmoothSymmetricTensor H →
+    ∀ (Fhat : M → CriticalEmbedding.E (2 * n - 1)),
+      ContMDiff 𝓘(ℝ, CriticalEmbedding.E n) 𝓘(ℝ, CriticalEmbedding.E (2 * n - 1)) ∞ Fhat →
+        ∀ {C L A : ℝ},
+          0 ≤ C →
+            0 ≤ L →
+              0 < A →
+                (1 + C + L) * A ^ 2 ≤ 1 / 2 →
+                  (∀ (x : M) (v : TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x),
+                      |((H x) v) v| ≤ L * A ^ 2 * ((g'.inner x) v) v) →
+                    (∀ (x : M) (v : TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x),
+                        |((GlobalEmbedding.Paper.inducedMetric Fhat x) v) v - ((g'.inner x) v) v| ≤
+                          C * A ^ 2 * ((g'.inner x) v) v) →
+                      have K := 1 + C + L;
+                      have P := fun x => (1 - K * A ^ 2) • Fhat x;
+                      have Γ := fun Q => GlobalEmbedding.Paper.inducedMetric Q;
+                      ∃ t,
+                        t.inner = g'.inner - H ∧
+                          ContMDiff 𝓘(ℝ, CriticalEmbedding.E n) 𝓘(ℝ, CriticalEmbedding.E (2 * n - 1)) ∞ P ∧
+                            (∀ (x : M), Function.Injective ⇑(mfderiv% P x)) ∧
+                              (∀ (x : M) (v w : TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x),
+                                  ((Γ P x) v) w = (1 - K * A ^ 2) ^ 2 * ((Γ Fhat x) v) w) ∧
+                                ∀ (x : M) (v : TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x),
+                                  A ^ 2 * ((g'.inner x) v) v ≤ ((t.inner x) v) v - ((Γ P x) v) v ∧
+                                    ((t.inner x) v) v - ((Γ P x) v) v ≤ (2 * K + C + L) * A ^ 2 * ((g'.inner x) v) v ∧
+                                      ((g'.inner x) v) v / 8 ≤ ((Γ P x) v) v
+info: CriticalEmbedding/ThirdBatch02/Checks.lean:81:0: @CriticalEmbedding.ThirdBatch02.exists_local_normal_offset_chord_lower : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace ℝ F] {f : E → F} {a : E},
+  ContDiffAt ℝ 2 f a →
+    Function.Injective ⇑(fderiv ℝ f a) →
+      ∃ r c,
+        0 < r ∧
+          0 < c ∧
+            ∃ U ∈ 𝓝 a,
+              ∀ x ∈ U,
+                ∀ y ∈ U,
+                  ∀ (v w : F),
+                    v ∈ (↑(fderiv ℝ f x)).rangeᗮ →
+                      w ∈ (↑(fderiv ℝ f y)).rangeᗮ → ‖v‖ ≤ r → c * ‖x - y‖ ≤ ‖f x + v - (f y + w)‖
+info: CriticalEmbedding/ThirdBatch02/Checks.lean:82:0: 'CriticalEmbedding.ThirdBatch02.contracted_horizontal_metric_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch02/Checks.lean:83:0: 'CriticalEmbedding.ThirdBatch02.exists_local_normal_offset_chord_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2638/2671] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2688/2702] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2847/2851] Replayed CriticalEmbedding.NewBatch10.EqualDimRegularZeros
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean: imports `Mathlib.MeasureTheory.Function.Jacobian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean:119:0: 'CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2848/2851] Replayed CriticalEmbedding.ThirdBatch02.ProjectedImmersion.Local
+warning: CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean: imports `Mathlib.Analysis.LocallyConvex.SeparatingDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2851/2851] Built CriticalEmbedding.ThirdBatch02.ProjectedImmersion.Checks (23s)
+info: CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean:40:0: @CriticalEmbedding.ThirdBatch02.ae_injective_fderiv_linear_postcomp_of_finrank_eq_twice : ∀ {p : ℕ} {E : Type u_1}
+  {F : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_6 : NormedAddCommGroup Y]
+  [inst_7 : NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (e : (Fin p → ℝ) ≃L[ℝ] F →L[ℝ] Y),
+  Module.finrank ℝ Y = 2 * Module.finrank ℝ E →
+    ∀ {U : Set E},
+      IsOpen U →
+        ∀ (f : E → F),
+          ContDiffOn ℝ ∞ f U →
+            (∀ x ∈ U, Function.Injective ⇑(fderiv ℝ f x)) →
+              ∀ᵐ (t : Fin p → ℝ), ∀ x ∈ U, Function.Injective ⇑(fderiv ℝ (⇑(e t) ∘ f) x)
+info: CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean:41:0: 'CriticalEmbedding.ThirdBatch02.ae_injective_fderiv_linear_postcomp_of_finrank_eq_twice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2851 jobs).

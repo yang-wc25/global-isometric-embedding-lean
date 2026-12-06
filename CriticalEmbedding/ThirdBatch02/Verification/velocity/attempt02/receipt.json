@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/workspace/shared/critical-lean-runtime-v4.35.0/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean"
+  ],
+  "cwd": "/workspace/scratch/777bb40701e5/repo",
+  "created_at": "2026-12-06T17:02:47.823269+00:00",
+  "inputs_before": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean": "c9b328ae63578211b2f165f310423e95989c8cc3729a6fe9023f8e6532370610",
+    "CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean": "c4245e30cd50709fd6e9fa60acca5ae7484b401e5315f3c3bb3eed4c27a12599",
+    "CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean": "37675628d12ab9b8901fb3042d1e7db65089a3354ed41900f9cb9358382e081e"
+  },
+  "runtime": "/workspace/shared/critical-lean-runtime-v4.35.0/lean-4.35.0-linux",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "lock_acquired_at": "2026-12-06T17:04:12.831766+00:00",
+  "lock_inode": 934756,
+  "exit_code": 0,
+  "seconds": 6.733135974000106,
+  "completed_at": "2026-12-06T17:04:19.564975+00:00",
+  "log_sha256": "ccd870d1f1b041c341ff065e54c42c508ee9c20969e99560191622f3ce5294d4",
+  "inputs_after": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean": "c9b328ae63578211b2f165f310423e95989c8cc3729a6fe9023f8e6532370610",
+    "CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean": "c4245e30cd50709fd6e9fa60acca5ae7484b401e5315f3c3bb3eed4c27a12599",
+    "CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean": "37675628d12ab9b8901fb3042d1e7db65089a3354ed41900f9cb9358382e081e"
+  },
+  "input_bytes_unchanged": true
+}
