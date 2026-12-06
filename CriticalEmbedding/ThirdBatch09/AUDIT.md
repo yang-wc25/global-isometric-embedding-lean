@@ -707,3 +707,358 @@ The delta archive records exactly two complete candidate bodies (9851 bytes), fo
 Both full signatures retain their exact binders and conclusions. The public source uses the existing dual coordinate equivalence `LinearEquiv.piRing`, the genuine field dual range/annihilator theorem, both actual chart tangent slots, and the explicit nonzero `s*mu` coefficient factor. The anonymous body derives native C2 and actual image membership, then calls the unchanged full negative-strain theorem. The mechanically renamed private consumer restores the complete original 3187-byte source when its single theorem token is reversed; the 1073-byte proof body has SHA256 `e77234f5c1a24600c114fc68c311aec6abeb68ba9e59193128cb8a78c954550f`. Its public and private probes remain prepared, not executed.
 
 The nineteen local sources have nine public theorem declarations, ten consumer modules containing eleven anonymous examples, ten type directives and fifty-four axiom directives. These are static coverage counts only. The original independent velocity report at the capture still records its first queued module and no module exit; the running driver and query helper hashes are frozen and included. This snapshot does not establish whether Lean has started after acquiring the host lock. The completed earlier canonical Checks target stays exit0 with the recorded V2 type abbreviation; no later or default target is promoted by this archive.
+
+
+## PI2 phase-one source review before any body
+
+The unique public head and unique anonymous head in claim 7465193850 are preserved verbatim. The source/mathematics reviews below precede that claim and retain their original then-unregistered status as historical facts. They are static evidence only. The candidate canonical paths do not yet exist, and neither new body nor native command has run. Nineteen existing source files, all old heads and all three prior evidence archives remain unchanged.
+
+The genuine synthesis, dimension and self-inner-product route has been independently checked. Empty source or observation domains, empty column types, zero normal rank, mu=0 in the public result and impossible p<n immersion are not excluded by new assumptions. The anonymous output keeps the exact same comparison and the full -W tensor. The premise that W annihilates the actual physical kernel remains displayed and is not produced here.
+
+Future native work remains after the existing original queue and PI1; it will not be started as a parallel request. The original fresh velocity trial remains pending at the current observation, independently of the earlier actual canonical Checks exit0. Its full V2 type and mechanically named private consumers still need actual native verification. Default Lake, later consumers and exact Theorem1 remain OPEN. Existing fixed dependency packages and locks are not modified by this phase-one data publication.
+
+### Original root source and mathematics review
+
+```json
+{
+  "status": "PASS_ROOT_PRECLAIM_SOURCE_AND_MATHEMATICS_REVIEW",
+  "utc": "2026-12-06T21:22:36.894140+00:00",
+  "heads": {
+    "full-normal-stress-image-signature.lean.txt": {
+      "bytes": 1342,
+      "sha256": "9ecc18f2b29260e6ed0c2394dbb860126963c596e4c7389163e83a7b031d529a",
+      "git_blob": "34b580f384e03f32b82356594771615c5704ba30"
+    },
+    "full-normal-stress-image-consumer.lean.txt": {
+      "bytes": 2010,
+      "sha256": "2b3d317dbd9786a56167e31d2b5a173785292be194d030ac6ee33bf5bfeb5d20",
+      "git_blob": "672f81061226b6ed72e517fb5076f043114d8c0d"
+    },
+    "full-normal-stress-image-review.md": {
+      "bytes": 10843,
+      "sha256": "4621ee9566d079742fd1335ac828acc78c44bca7837320dab02be2c751955f74",
+      "git_blob": "4cf70e7e18d8016893f9e1ee0d2b621182675c4a"
+    }
+  },
+  "directly_read_pinned_sources": {
+    "CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean": {
+      "bytes": 3563,
+      "sha256": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac",
+      "git_blob": "038a4c1c4586eaa20541bb61622fd69db74e9a28"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/HessianPair.lean": {
+      "bytes": 2548,
+      "sha256": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d",
+      "git_blob": "c1cb7282debc322a7ddc698166893ea359c3c106"
+    },
+    "CriticalEmbedding/Installation/NativeNaturality.lean": {
+      "bytes": 10161,
+      "sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+      "git_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4"
+    },
+    "globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean": {
+      "bytes": 1967,
+      "sha256": "92e956bc161e0f26adc930d99f09351331656eb54370a60623e131a90d94f966",
+      "git_blob": "b7b94cd40c2c5e8e3f0a9c3d33f9741c75ada1d3"
+    },
+    "globalEmbedding/src/Probes/NormalPolar/ConstructionNormalEquiv.lean": {
+      "bytes": 4732,
+      "sha256": "bc332c4d1e42cce253d0ac865fdc212b1f84af6c05d4ab1b12a49215b31620c8",
+      "git_blob": "1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5"
+    },
+    "mathlib/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean": {
+      "bytes": 19652,
+      "sha256": "2b8605db6e6ab3af905c1eeef5e66b3cffe59218ec0a0b7d7569e802d2271b54",
+      "git_blob": "df7fee03d9459669352f630d7631741e9f96314c"
+    },
+    "mathlib/Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean": {
+      "bytes": 23295,
+      "sha256": "0097ed68f824af66ce0446fecab8f694a09b5f4802fd66bdc4f2d70e8d351b29",
+      "git_blob": "b2f10b42abe6248a281a8479a270c323730b38d6"
+    }
+  },
+  "independent_header_review": {
+    "bytes": 7703,
+    "sha256": "932905f76498c2721651468ee3fd803fbc6233523b8180658998d1b3846fc638",
+    "git_blob": "f52c05c3255b4da0fbf0270f773504e144f4b646"
+  },
+  "findings": [
+    "True entry operator factors through the supplied normal-column synthesis; entry injectivity implies synthesis injectivity without dividing by mu.",
+    "Actual immersion_normal_rank gives the dimension p minus n; exact q count makes the same synthesis surjective.",
+    "True II(Q) belongs to that actual normal subtype; all column readings zero therefore imply II(Q)=0 by the self-inner-product, with converse immediate.",
+    "Keep the same physical x=e.symm z and native y=s inverse times(z-c). The public legal-chart certificate is scope only; the anonymous normal conversion and PI1 actually use it.",
+    "The anonymous full-strain recipient keeps same F/U/W/NC and minus W. Its true kernel-annihilation premise is not produced here.",
+    "The existing full old frame with the same actualNormalPolarEquiv already gives spanning via map_span; do not create a second transport wrapper.",
+    "No connectedness, orientation, nonempty index set, positive codimension or positive mu assumption is added. Empty source/observation sets remain allowed.",
+    "Restricted held columns alone are insufficient. Use the full q=p-n count; no Q03 mean/mixed, global support/gluing or Q04 production is claimed."
+  ],
+  "new_canonical_files": 0,
+  "proof_bodies": 0,
+  "native_commands": 0,
+  "claim_status": "not yet posted at this review",
+  "exact_theorem1": "OPEN"
+}
+```
+
+### Original independent full-head and source review
+
+```json
+{
+  "status": "PASS_TWO_CANDIDATE_HEADERS_AND_PLAN_SOURCE_ONLY",
+  "utc": "2026-12-06T21:18:53.492804+00:00",
+  "files": {
+    "public": {
+      "bytes": 1342,
+      "sha256": "9ecc18f2b29260e6ed0c2394dbb860126963c596e4c7389163e83a7b031d529a"
+    },
+    "consumer": {
+      "bytes": 2010,
+      "sha256": "2b3d317dbd9786a56167e31d2b5a173785292be194d030ac6ee33bf5bfeb5d20"
+    },
+    "review": {
+      "bytes": 10843,
+      "sha256": "4621ee9566d079742fd1335ac828acc78c44bca7837320dab02be2c751955f74"
+    }
+  },
+  "public_header": "import CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis\nimport GlobalEmbedding.Paper.ImmersionNormalRank\nimport Mathlib.LinearAlgebra.Finsupp.LinearCombination\n\nnoncomputable section\nopen Manifold GlobalEmbedding.Paper\nopen scoped ContDiff\nnamespace CriticalEmbedding.ThirdBatch09\n\nopen Installation NewBatch09\n\nvariable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]\n\ntheorem full_normal_row_readings_zero_iff_true_second_form_zero\n    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)\n    (e : OpenPartialHomeomorph M (E n))\n    (_he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)\n    (c : E n) (s : {r : ℝ // 0 < r}) (z : e.target)\n    (μ : ℝ) (U : Fin q → E n → E p) (hcount : q = p - n) :\n    let x := e.symm (z : E n)\n    let y := (s : ℝ)⁻¹ • ((z : E n) - c)\n    let f := nativePosition (F ∘ (e.symm : E n → M)) c s\n    Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E p) F x) →\n    (∀ i, U i y ∈ normalSpace (I := 𝓘(ℝ, E n)) F x) →\n    Function.Injective (normalRowEntryMap μ f U y) →\n    ∀ Q : SymmetricSquare (TangentSpace 𝓘(ℝ, E n) x),\n      (∀ i : Fin q, inner ℝ (U i y) (trueSecondForm F hF x Q : E p) = 0) ↔\n        trueSecondForm F hF x Q = 0\n",
+  "consumer_header": "import CriticalEmbedding.ThirdBatch09.FullNormalStressKernel\nimport CriticalEmbedding.ThirdBatch09.PhysicalStressImage\nimport CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain\n\nnoncomputable section\nopen Set Manifold GlobalEmbedding.Paper\nopen scoped ContDiff BigOperators\nnamespace CriticalEmbedding.ThirdBatch09\n\nopen Installation NewBatch09\n\nvariable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]\n\nexample\n    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)\n    (e : OpenPartialHomeomorph M (E n))\n    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)\n    (c : E n) (s : {r : ℝ // 0 < r}) (μ : ℝ) (hμ : μ ≠ 0)\n    (U : Fin q → E n → E p) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ)\n    (hcount : q = p - n) (O : Set (E n)) (hO : IsOpen O)\n    (hchart : MapsTo (fun y : E n => c + (s : ℝ) • y) O e.target)\n    (himm : ∀ y ∈ O, Function.Injective\n      (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E p) F (e.symm (c + (s : ℝ) • y))))\n    (hW : ContDiffOn ℝ 1 W O) (hsym : ∀ y ∈ O, (W y).toLinearMap₁₂.IsSymm)\n    (hU : ∀ i, DifferentiableOn ℝ (U i) O) :\n    let f := nativePosition (F ∘ (e.symm : E n → M)) c s\n    (∀ i, ∀ y ∈ O, U i y ∈ (LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ) →\n    (∀ i, ContDiffOn ℝ 1 (normalizedNormalShapeRow μ f (U i)) O) →\n    (∀ y ∈ O, Function.Injective (normalRowEntryMap μ f U y)) →\n    (∀ y, ∀ hy : y ∈ O,\n      let x := e.symm (c + (s : ℝ) • y)\n      let L := mvfderiv 𝓘(ℝ, E n) (fun z : M => (s : ℝ)⁻¹ • (e z - c)) x\n      ∀ Q ∈ (trueSecondForm F hF x).ker,\n          symmetricBilinearDescend (W y).toLinearMap₁₂ (hsym y hy).eq\n            (symmetricSquareLinearMap L.toLinearMap Q) = 0) →\n    EqOn (fun y => μ⁻¹ • normalMixedTensor f\n      (fun z => ∑ i, (inImageNormalCoefficient μ f U W z) i • U i z) y)\n      (fun y => -W y) O\n",
+  "transitive_pinned_import_witnesses": {
+    "GlobalEmbedding.Paper.ImmersionNormalRank": {
+      "chain": [
+        "GlobalEmbedding.Paper.ImmersionNormalRank"
+      ],
+      "git_blob": "b7b94cd40c2c5e8e3f0a9c3d33f9741c75ada1d3"
+    },
+    "Mathlib.LinearAlgebra.Finsupp.LinearCombination": {
+      "chain": [
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination"
+      ],
+      "git_blob": "b2f10b42abe6248a281a8479a270c323730b38d6"
+    },
+    "CriticalEmbedding.Installation.Bridges": {
+      "chain": [
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+        "CriticalEmbedding.Installation.DonorJets",
+        "CriticalEmbedding.Installation.Bridges"
+      ],
+      "git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5"
+    },
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas": {
+      "chain": [
+        "GlobalEmbedding.Paper.ImmersionNormalRank",
+        "GlobalEmbedding.Paper.NormalSpace",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ],
+      "git_blob": "df7fee03d9459669352f630d7631741e9f96314c"
+    },
+    "CriticalEmbedding.Installation.NativeNaturality": {
+      "chain": [
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+        "CriticalEmbedding.Installation.InitialShapeRadius",
+        "CriticalEmbedding.Installation.NativeShapeTransform",
+        "CriticalEmbedding.Installation.NativeNaturality"
+      ],
+      "git_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4"
+    },
+    "GlobalEmbedding.Paper.TrueSecondFormChart": {
+      "chain": [
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+        "CriticalEmbedding.Installation.InitialShapeRadius",
+        "CriticalEmbedding.Installation.NativeShapeTransform",
+        "GlobalEmbedding.Paper.TrueSecondFormChart"
+      ],
+      "git_blob": "09caff13de80c04bdd79ce821eef1b91a88249b9"
+    }
+  },
+  "findings": [
+    "The actual row operator factors through the actual normal-column synthesis P by linearity of normalHessianPair in the supplied column. Actual entry-map injection implies P injective.",
+    "The genuine mfderiv immersion gives normal fiber finrank p−n; q=p−n upgrades P to surjective. Every actual normal vector orthogonal to the U_i is zero. Applying to trueSecondForm Q gives the displayed joint-kernel iff without any choice of strength.",
+    "Public _he preserves legitimate chart scope; algebraic P-count argument does not require _he. The consumer uses he for chart inverse germs, native-to-physical normals and the previous PI1 same-map criterion. x=e.symm z and y=s⁻¹(z−c) agree with z=c+s y in the actual application.",
+    "No positive rank/dimension is required. q=0 forces the true normal space to have rank zero. For μ=0 the normalized row operator is zero, hence injectivity forces q=0. For p<n immersion at x is impossible. For n=0 all Q vanish. Both empty M and empty O present no exceptional step.",
+    "Consumer retains its own μ≠0, actual normality, regularity, injectivity and full-kernel vanishing before recovering exact local strain −W with the original canonical coefficients. Partial held columns cannot be promoted. Old common full polar frame/strength is a separate reuse route. Realization of Q03 forcing and global support/glue remains upstream."
+  ],
+  "new_claims": 0,
+  "new_canonical_sources": 0,
+  "PI2_native_execution": "none"
+}
+```
+
+### Previous PI1 candidate archive: actual root immutable readback
+
+These two original POST records complete the preceding 844703e0 data archive. They certify the complete candidate-data publication; they assert no new Lean acceptance and are not PI2 runtime results.
+
+```json
+{
+  "status": "PASS_ROOT_COMPLETE_IMMUTABLE_READBACK",
+  "publication": "844703e0a3920be3a4ec03133ed5d5ab0f7ba75f",
+  "expected_sha": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+  "force": false,
+  "observed_immediate_main": "844703e0a3920be3a4ec03133ed5d5ab0f7ba75f",
+  "raw_archive": {
+    "path": "intake/pi1-candidate-snapshot-immutable-readback.json",
+    "bytes": 246000,
+    "sha256": "545f8fb99b0f24171888808bc3fcf9791df76903d941ca1b93f686765e79afb0"
+  },
+  "full_files": {
+    "README.md": {
+      "bytes": 13217,
+      "characters": 13205,
+      "sha256": "5c340ea0a39f83deff3563f1e2124c1d07777efc44863fa169ef70575059c568",
+      "git_blob": "73df8733dcff3ae392a90deb2075e33a58f96fbb"
+    },
+    "AUDIT.md": {
+      "bytes": 69388,
+      "characters": 68609,
+      "sha256": "6d32c5f8b538c4b1f703b8c2367284aab443e220c008fef6c2fcdad74d95a536",
+      "git_blob": "6a79d2d3fdda2fed9d180bb96dc43a74655c3c49"
+    },
+    "dependencies.json": {
+      "bytes": 31103,
+      "characters": 31101,
+      "sha256": "18ba6fa5644a938fcd8a6f964969ac72f9b2bb6cc05a615d8dfee9979edf0f91",
+      "git_blob": "d945d8513e8a18b62a15c896812bd7bf07971c68"
+    },
+    "verification/pi1-candidate-snapshot-01/sources.json": {
+      "bytes": 11816,
+      "characters": 11276,
+      "sha256": "5e7aed6bb1a67bd44dc508a51ecfe7bc329a34d5051ef099e096cbe59e71d451",
+      "git_blob": "fdf6c18dc2bc606516c7f89a42a91b7f9fe9ba71"
+    },
+    "verification/pi1-candidate-snapshot-01/records.json": {
+      "bytes": 62072,
+      "characters": 60827,
+      "sha256": "d407a9beedd488116035fbf7d3afea3427baa7b7123bee42a4044f7b0b58c048",
+      "git_blob": "e684323dec9235ed7e543812c17c245626dc716b"
+    },
+    "verification/pi1-candidate-snapshot-01/manifest.json": {
+      "bytes": 7048,
+      "characters": 7048,
+      "sha256": "3e152f570ed48e7e86cbb63186c1b679619080e599b893dd2f653553a211f9ac",
+      "git_blob": "1d329afc3dcf18e1e7474297972e1f70778fa1a9"
+    }
+  },
+  "total_bytes": 194644,
+  "recomputed_git_trees": {
+    "parent_root": "33a8dbe41c6de1827b9c007bb243dbe7c1a22cbf",
+    "parent_ce": "c79930f0b1d83853399140a96ef34d6508e24741",
+    "parent_own": "e6fba3f2a36b86b783403d4c128c3348fe38733e",
+    "parent_verification": "cc7054e245a7d45f778a5a69263c976d4e3e1c5c",
+    "root": "8e0a05a270d945173220a164863956f17c555005",
+    "ce": "f858c3d48b7fc82524812819639335a5a836368d",
+    "own": "fbada486fd3dc7f9cc75ff25850444efa1908b76",
+    "verification": "deec429b060293c030b7952dc33d72fd7f8e0043",
+    "new_archive": "53f48b72342cb2f4f72a4b09142072c0bda280a1"
+  },
+  "root_siblings_unchanged": 12,
+  "critical_embedding_siblings_unchanged": 29,
+  "old_archives_unchanged": [
+    "candidate-snapshot-01",
+    "canonical-checks-02"
+  ],
+  "exact_changes": "3 modified documents and 3 added JSON data files; no deletions",
+  "full_source_bodies": 2,
+  "source_bytes": 9851,
+  "full_original_records": 14,
+  "new_canonical_lean_files": 0,
+  "new_accepted_proofs": 0,
+  "PI_status": "IMPLEMENTED_UNCOMPILED",
+  "prior_checks_status": "actual canonical exit0; separate original independent package pending at recorded capture",
+  "exact_theorem1": "OPEN"
+}
+```
+
+### Previous PI1 candidate archive: actual independent immutable readback
+
+```json
+{
+  "status": "PASS_INDEPENDENT_IMMUTABLE_PI1_DATA_ARCHIVE",
+  "utc": "2026-12-06T21:19:39.693935+00:00",
+  "commit": "844703e0a3920be3a4ec03133ed5d5ab0f7ba75f",
+  "sole_parent": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+  "force": false,
+  "publication_archive_sha256": "545f8fb99b0f24171888808bc3fcf9791df76903d941ca1b93f686765e79afb0",
+  "local_receipt_sha256": "b588c3e6ce1972d2231bad8c464a949a461fa105ef3b6c7cd08cdc17072b17f0",
+  "raw_field": "files[name].content",
+  "total_utf8_bytes": 194644,
+  "complete_files": {
+    "README.md": {
+      "bytes": 13217,
+      "characters": 13205,
+      "sha256": "5c340ea0a39f83deff3563f1e2124c1d07777efc44863fa169ef70575059c568",
+      "git_blob": "73df8733dcff3ae392a90deb2075e33a58f96fbb"
+    },
+    "AUDIT.md": {
+      "bytes": 69388,
+      "characters": 68609,
+      "sha256": "6d32c5f8b538c4b1f703b8c2367284aab443e220c008fef6c2fcdad74d95a536",
+      "git_blob": "6a79d2d3fdda2fed9d180bb96dc43a74655c3c49"
+    },
+    "dependencies.json": {
+      "bytes": 31103,
+      "characters": 31101,
+      "sha256": "18ba6fa5644a938fcd8a6f964969ac72f9b2bb6cc05a615d8dfee9979edf0f91",
+      "git_blob": "d945d8513e8a18b62a15c896812bd7bf07971c68"
+    },
+    "verification/pi1-candidate-snapshot-01/sources.json": {
+      "bytes": 11816,
+      "characters": 11276,
+      "sha256": "5e7aed6bb1a67bd44dc508a51ecfe7bc329a34d5051ef099e096cbe59e71d451",
+      "git_blob": "fdf6c18dc2bc606516c7f89a42a91b7f9fe9ba71"
+    },
+    "verification/pi1-candidate-snapshot-01/records.json": {
+      "bytes": 62072,
+      "characters": 60827,
+      "sha256": "d407a9beedd488116035fbf7d3afea3427baa7b7123bee42a4044f7b0b58c048",
+      "git_blob": "e684323dec9235ed7e543812c17c245626dc716b"
+    },
+    "verification/pi1-candidate-snapshot-01/manifest.json": {
+      "bytes": 7048,
+      "characters": 7048,
+      "sha256": "3e152f570ed48e7e86cbb63186c1b679619080e599b893dd2f653553a211f9ac",
+      "git_blob": "1d329afc3dcf18e1e7474297972e1f70778fa1a9"
+    }
+  },
+  "git_trees_recomputed": {
+    "parent_root": "33a8dbe41c6de1827b9c007bb243dbe7c1a22cbf",
+    "parent_ce": "c79930f0b1d83853399140a96ef34d6508e24741",
+    "parent_own": "e6fba3f2a36b86b783403d4c128c3348fe38733e",
+    "parent_verification": "cc7054e245a7d45f778a5a69263c976d4e3e1c5c",
+    "root": "8e0a05a270d945173220a164863956f17c555005",
+    "ce": "f858c3d48b7fc82524812819639335a5a836368d",
+    "own": "fbada486fd3dc7f9cc75ff25850444efa1908b76",
+    "verification": "deec429b060293c030b7952dc33d72fd7f8e0043",
+    "new_archive": "53f48b72342cb2f4f72a4b09142072c0bda280a1"
+  },
+  "unchanged_root_siblings": 12,
+  "unchanged_ce_siblings": 29,
+  "existing_verification_subtrees_untouched": {
+    "candidate-snapshot-01": "20e00273557c69a5160fa37f9220ad2e1f731af7",
+    "canonical-checks-02": "e6b57acc5fced9d76c55ec873221895f1bc888ed"
+  },
+  "old_docs_changed": [
+    "README.md",
+    "AUDIT.md",
+    "dependencies.json"
+  ],
+  "old_own_docs_unchanged": [
+    "BLUEPRINT.md",
+    "INTERFACES.md",
+    "REUSE.md"
+  ],
+  "new_data_files": 3,
+  "canonical_source_paths_added": 0,
+  "promoted_results": 0,
+  "complete_PI_sources": 2,
+  "PI_source_bytes": 9851,
+  "original_raw_records": 14,
+  "prepared_not_executed_query_files": 3,
+  "historical_trial_as_of": "2026-12-06T21:09:56.210297+00:00",
+  "historical_trial_report_sha256": "ca3837ead14593b6e3d3303a831c732f3cdd7f35560dcbf4aff220fc38064b85"
+}
+```

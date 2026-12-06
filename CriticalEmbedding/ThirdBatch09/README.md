@@ -72,3 +72,10 @@ The producer permits arbitrary ambient columns, nonimmersive maps and every nonz
 ## PI1 candidate implementation checkpoint
 
 After the immutable PI1 interface commit and both complete readbacks, its one producer and one anonymous full-strain consumer were implemented under the unchanged heads. Their 6664/3187-byte sources are preserved verbatim as data in `verification/pi1-candidate-snapshot-01/`. Root and the three original roles have read the actual bodies. The new 19-source coverage counts are static; neither PI source nor its prepared complete-type/private-axiom query has run. The older 17 candidates and both earlier evidence archives remain unchanged. The original native queue continues, and Theorem 1 remains OPEN.
+
+
+## PI2: identify the physical stress kernel using the complete actual normal columns
+
+Claim 7465193850 adds one planned public result in `FullNormalStressKernel.lean` and one anonymous full-strain recipient in `FullNormalStressKernelChecks.lean`. Actual entry-map injectivity makes the actual normal-column synthesis injective; the genuine immersion normal rank and the exact column count make that same synthesis surjective. Hence all column readings of true II(Q) vanish exactly when true II(Q)=0. PI1 remains the separate row-image criterion and the original B09 theorem remains the full-strain consumer.
+
+The complete no-body heads and four-step algebraic dependency graph are frozen below. Existing full frames transported by the same actual polar equivalence already give a separate spanning route and are reused directly. The new criterion is for the different input consisting of actual normal columns, a full row floor and full codimension count. It neither constructs a forcing nor proves its physical kernel annihilation. PI2 has no body or native result at this phase-one publication; the original nineteen candidates and all three evidence archives are unchanged. Exact Theorem 1 remains OPEN.

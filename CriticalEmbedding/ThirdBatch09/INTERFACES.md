@@ -959,3 +959,88 @@ example
 ```
 
 The body will produce the actual image hypothesis from the displayed physical stress readings. The same native F, the same columns and the canonical coefficient remain in the output. The chosen-column joint kernel is not silently replaced by all-normal ker II. No support extension or global manifold update is asserted.
+
+
+## PI2: complete actual normal columns identify the true physical kernel
+
+Claim 7465193850. The public producer is `FullNormalStressKernel.lean`; the one anonymous recipient is `FullNormalStressKernelChecks.lean`. No new definition or second image criterion is introduced. Full imports, namespace, instances, all binders and the complete conclusions are included. The public no-body head is 1342 UTF-8 bytes, SHA256 `9ecc18f2b29260e6ed0c2394dbb860126963c596e4c7389163e83a7b031d529a`, Git blob `34b580f384e03f32b82356594771615c5704ba30`. The anonymous no-body head is 2010 bytes, SHA256 `2b3d317dbd9786a56167e31d2b5a173785292be194d030ac6ee33bf5bfeb5d20`, Git blob `672f81061226b6ed72e517fb5076f043114d8c0d`.
+
+### Public physical kernel identification
+
+```lean
+import CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis
+import GlobalEmbedding.Paper.ImmersionNormalRank
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+noncomputable section
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+
+open Installation NewBatch09
+
+variable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+
+theorem full_normal_row_readings_zero_iff_true_second_form_zero
+    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)
+    (e : OpenPartialHomeomorph M (E n))
+    (_he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (c : E n) (s : {r : ℝ // 0 < r}) (z : e.target)
+    (μ : ℝ) (U : Fin q → E n → E p) (hcount : q = p - n) :
+    let x := e.symm (z : E n)
+    let y := (s : ℝ)⁻¹ • ((z : E n) - c)
+    let f := nativePosition (F ∘ (e.symm : E n → M)) c s
+    Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E p) F x) →
+    (∀ i, U i y ∈ normalSpace (I := 𝓘(ℝ, E n)) F x) →
+    Function.Injective (normalRowEntryMap μ f U y) →
+    ∀ Q : SymmetricSquare (TangentSpace 𝓘(ℝ, E n) x),
+      (∀ i : Fin q, inner ℝ (U i y) (trueSecondForm F hF x Q : E p) = 0) ↔
+        trueSecondForm F hF x Q = 0
+```
+
+### Same-comparison canonical field and full negative strain
+
+```lean
+import CriticalEmbedding.ThirdBatch09.FullNormalStressKernel
+import CriticalEmbedding.ThirdBatch09.PhysicalStressImage
+import CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain
+
+noncomputable section
+open Set Manifold GlobalEmbedding.Paper
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.ThirdBatch09
+
+open Installation NewBatch09
+
+variable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+
+example
+    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)
+    (e : OpenPartialHomeomorph M (E n))
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (c : E n) (s : {r : ℝ // 0 < r}) (μ : ℝ) (hμ : μ ≠ 0)
+    (U : Fin q → E n → E p) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ)
+    (hcount : q = p - n) (O : Set (E n)) (hO : IsOpen O)
+    (hchart : MapsTo (fun y : E n => c + (s : ℝ) • y) O e.target)
+    (himm : ∀ y ∈ O, Function.Injective
+      (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E p) F (e.symm (c + (s : ℝ) • y))))
+    (hW : ContDiffOn ℝ 1 W O) (hsym : ∀ y ∈ O, (W y).toLinearMap₁₂.IsSymm)
+    (hU : ∀ i, DifferentiableOn ℝ (U i) O) :
+    let f := nativePosition (F ∘ (e.symm : E n → M)) c s
+    (∀ i, ∀ y ∈ O, U i y ∈ (LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ) →
+    (∀ i, ContDiffOn ℝ 1 (normalizedNormalShapeRow μ f (U i)) O) →
+    (∀ y ∈ O, Function.Injective (normalRowEntryMap μ f U y)) →
+    (∀ y, ∀ hy : y ∈ O,
+      let x := e.symm (c + (s : ℝ) • y)
+      let L := mvfderiv 𝓘(ℝ, E n) (fun z : M => (s : ℝ)⁻¹ • (e z - c)) x
+      ∀ Q ∈ (trueSecondForm F hF x).ker,
+          symmetricBilinearDescend (W y).toLinearMap₁₂ (hsym y hy).eq
+            (symmetricSquareLinearMap L.toLinearMap Q) = 0) →
+    EqOn (fun y => μ⁻¹ • normalMixedTensor f
+      (fun z => ∑ i, (inImageNormalCoefficient μ f U W z) i • U i z) y)
+      (fun y => -W y) O
+```
+
+The public conclusion is a pointwise kernel equivalence and carries no W or symmetry premise and no nonzero-amplitude premise. The anonymous recipient separately retains PI1's mu nonzero, symmetry and regularity assumptions. Both use the same F and actual chart point, and the recipient has the same given U, W, canonical coefficient and -W output as the prior PI1 recipient. The supplied annihilation on ker(trueSecondForm) is an explicit remaining upstream obligation. No restricted held family is silently treated as a complete normal frame.

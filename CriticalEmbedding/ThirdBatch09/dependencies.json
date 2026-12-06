@@ -656,6 +656,110 @@
         "exact Theorem 1"
       ],
       "implementation_sha256": "e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f"
+    },
+    {
+      "id": "T3.09.PI2",
+      "parent": "L01 complete physical normal-row kernel identification",
+      "file": "FullNormalStressKernel.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero",
+      "claim": 7465193850,
+      "status": "phase1-registered-no-body-no-native",
+      "contract_sha256": "9ecc18f2b29260e6ed0c2394dbb860126963c596e4c7389163e83a7b031d529a",
+      "contract_git_blob": "34b580f384e03f32b82356594771615c5704ba30",
+      "dependencies": [
+        "NewBatch09.normalRowEntryMap_apply",
+        "NewBatch09.normalRowSynthesis_apply",
+        "NewBatch09.normalHessianPair",
+        "Mathlib.Fintype.linearCombination",
+        "GlobalEmbedding.Paper.immersion_normal_rank",
+        "Mathlib.LinearMap.injective_iff_surjective_of_finrank_eq_finrank",
+        "GlobalEmbedding.Paper.trueSecondForm normal-subtype codomain"
+      ],
+      "micrograph": [
+        {
+          "id": "T3.09.PI2.1",
+          "goal": "construct the supplied normal-column synthesis P and factor the same actual native row operator through it"
+        },
+        {
+          "id": "T3.09.PI2.2",
+          "goal": "actual entry-map injectivity implies P injective without division by mu"
+        },
+        {
+          "id": "T3.09.PI2.3",
+          "goal": "the same immersed differential gives normal finrank p-n; q=p-n upgrades P to surjective"
+        },
+        {
+          "id": "T3.09.PI2.4",
+          "goal": "express true II(Q) using P and use its zero self-inner-product to identify the two actual kernels"
+        }
+      ],
+      "retained_inputs": [
+        "same global smooth F and legal chart target point z, x=e.symm z and y=s^-1(z-c)",
+        "same actual mfderiv injectivity at x",
+        "every supplied U_i(y) lies in that physical normalSpace",
+        "exact full normal count q=p-n",
+        "same actual normalRowEntryMap is injective"
+      ],
+      "output": "for every actual physical Q, all supplied column true-II readings vanish iff trueSecondForm F hF x Q=0",
+      "remaining_obligations": [
+        "supply the full normal count and the actual row floor or entry injectivity",
+        "produce the physical forcing kernel annihilation",
+        "original Q03/Q04 and exact Theorem1"
+      ]
+    },
+    {
+      "id": "T3.09.PI2.C",
+      "parent": "T3.09.PI2",
+      "file": "FullNormalStressKernelChecks.lean",
+      "kind": "anonymous-same-comparison-complete-normal-kernel-to-full-strain",
+      "public_constants_added": 0,
+      "status": "phase1-registered-no-body-no-native",
+      "contract_sha256": "2b3d317dbd9786a56167e31d2b5a173785292be194d030ac6ee33bf5bfeb5d20",
+      "contract_git_blob": "672f81061226b6ed72e517fb5076f043114d8c0d",
+      "dependencies": [
+        "T3.09.PI2",
+        "T3.09.PI1",
+        "Installation.native_firstJetNormal_eq",
+        "NewBatch09.inImage_normal_strain_eqOn",
+        "Mathlib true inverse-chart smoothness and affine rescaling"
+      ],
+      "micrograph": [
+        {
+          "id": "T3.09.PI2.C1",
+          "goal": "same z=c+s*y gives the identical x and native y, and converts actual native normality to physical normality"
+        },
+        {
+          "id": "T3.09.PI2.C2",
+          "goal": "true-kernel identification and the caller physical annihilation instantiate the existing PI1 reverse implication for actual himage"
+        },
+        {
+          "id": "T3.09.PI2.C3",
+          "goal": "the original canonical coefficient on the same columns gives full normalized mixed tensor equal to -W on O"
+        },
+        {
+          "id": "T3.09.PI2.AUDIT",
+          "goal": "actual strict and explicit/default Lake, full public type and same-body named private type/standard-only axioms"
+        }
+      ],
+      "retained_inputs": [
+        "O open with affine coordinates in the true chart target",
+        "same F immersed at all observed points",
+        "q=p-n",
+        "mu!=0, W C1 and symmetric, columns differentiable and actually normal",
+        "actual rows C1 and entry maps injective",
+        "W pulled through both true material tangent slots annihilates the actual ker II"
+      ],
+      "derived_inputs": [
+        "physical full-column joint kernel equals actual ker II",
+        "same native comparison C2",
+        "actual full row-image membership"
+      ],
+      "output": "EqOn (mu^-1 normalMixedTensor f (sum canonical_coefficient_i U_i)) (-W) O",
+      "remaining_obligations": [
+        "actual mean and mixed forcing producers",
+        "support extension and manifold gluing",
+        "self-Gram/Q04 estimates and exact Theorem1"
+      ]
     }
   ],
   "additional_claims": [
@@ -667,7 +771,8 @@
     7462944129,
     7463250213,
     7463565451,
-    7464743439
+    7464743439,
+    7465193850
   ],
   "candidate_source_archive": {
     "path": "verification/candidate-snapshot-01/manifest.json",
