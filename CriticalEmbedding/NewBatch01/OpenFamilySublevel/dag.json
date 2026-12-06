@@ -1,0 +1,145 @@
+{
+  "schema": "AH41_registered_phase_one_dag_v1",
+  "claim": 7460368786,
+  "status": "REGISTERED_PENDING_IMPLEMENTATION",
+  "source_snapshot": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "source_tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
+  "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
+  "public_name": "CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound",
+  "public_count": 1,
+  "anonymous_count": 1,
+  "signature_identities": {
+    "context": {
+      "bytes": 648,
+      "git": "4d6d26adff64eb834ae7665edd3f6b63b375a120",
+      "sha256": "6790313656d0420fcbd0874e22d666589d0a669f66ecc640d92f8e9dc6eeddc2"
+    },
+    "producer": {
+      "bytes": 1397,
+      "git": "6dbcf5a40ea5605a453455477c08181d395aa4e2",
+      "sha256": "909d7f6e30ae77cedd43da685e1ddb5611d3cb856b5f2cea223a30d78abddfd4"
+    },
+    "anonymous": {
+      "bytes": 1963,
+      "git": "d769d4a9922cc5b919baefdbfa8811941831828e",
+      "sha256": "60bce4dfc32c6af6ac6327fdcbf1dd610b6de735e2d8aa12f9110a083d21e1cc"
+    }
+  },
+  "planned_paths": {
+    "producer": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Gram.lean",
+    "anonymous_consumer": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/SecondHostConsumer.lean",
+    "public_entry": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/All.lean",
+    "checks": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Checks.lean"
+  },
+  "nodes": [
+    {
+      "id": "AH41.1",
+      "depends_on": [
+        "AH17"
+      ],
+      "goal": "Apply the published actual Gram-family theorem once with the original inputs; retain its open material neighborhood V, same ξ and ν, and its bound for every compact T⊆V and the fixed μ.",
+      "reuse": "exists_persistent_gram_unit_mixedStress_sublevel_bound",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.2",
+      "depends_on": [
+        "AH41.1"
+      ],
+      "goal": "For k:ℕ put a_k=(k+1:ℝ), W_k=V∩Metric.ball p₀(a_k⁻¹). Prove a_k>0, W_k open and containing p₀, and W_k×K⊆O. Define the unit-Q estimate P_k(p) with C=a_k, cutoff=a_k⁻¹, N=k+1.",
+      "reuse": "Original normed D metric topology and existing open-ball/product APIs; no local compactness assumption.",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.3",
+      "depends_on": [
+        "AH41.2"
+      ],
+      "goal": "If no W_k works, choose only p_k∈W_k with ¬P_k(p_k); keep the Q and t quantifiers inside P_k. The distance bound implies p_k→p₀.",
+      "reuse": "tendsto_one_div_add_atTop_nhds_zero_nat and metric convergence; standard Classical.choice only.",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.4",
+      "depends_on": [
+        "AH41.1",
+        "AH41.3"
+      ],
+      "goal": "T=insert p₀(range p) is compact and contained in V. Apply the retained compact-family estimate to this one T and the already fixed μ, obtaining B,ε*,A>0.",
+      "reuse": "Filter.Tendsto.isCompact_insert_range; the actual AH17 compact-set hypothesis.",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.5",
+      "depends_on": [
+        "AH41.4"
+      ],
+      "goal": "Choose one k with B≤a_k, A≤k+1, a_k⁻¹≤ε*. For every tested 0<t<a_k⁻¹, use t<ε*, t≤1 and a_k⁻¹≤(A:ℝ)⁻¹ to prove B*t^(1/A)≤a_k*t^(1/(k+1)); use ENNReal.ofReal monotonicity to contradict ¬P_k(p_k).",
+      "reuse": "Archimedean/filter bounds; Real.rpow_le_rpow_of_exponent_ge; ENNReal.ofReal_le_ofReal.",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.6",
+      "depends_on": [
+        "AH41.2",
+        "AH41.5"
+      ],
+      "goal": "Return the successful W_k and its positive constants as the unique public theorem, preserving the literal ν and K. The argument permits K=∅ and does not assert the original V or AH16's particular N is retained.",
+      "reuse": "Local facts inside the producer; no new generic finite-cover or measure theorem.",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.7",
+      "depends_on": [
+        "AH41.6",
+        "AH40.4"
+      ],
+      "goal": "One anonymous consumer calls the new producer once, retains its unit estimate and all witnesses, then calls AH40 with T=U for each b,M>0. AH40's T has no compactness requirement.",
+      "reuse": "second_host_sublevel_of_bounded_directional_witness; currently an uncompiled pending predecessor.",
+      "role": "reuse_bridge",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.8",
+      "depends_on": [
+        "AH41.6",
+        "AH41.7"
+      ],
+      "goal": "After original-entry recovery and actual AH40 closure, root runs strict author/independent prefixes, All/Checks, explicit and default Lake, full public type and actual #print axioms. Independent review checks the real logs and unchanged headers.",
+      "reuse": "Existing original executor and shared lock; no alternative executor or fabricated output.",
+      "role": "audit",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    }
+  ],
+  "quantifier_contract": {
+    "measure_before_neighborhood": true,
+    "constants_before_p_Q_t": true,
+    "same_e_G_sigma_nu_K_mu": true,
+    "requires_material_compactness": false,
+    "requires_finite_dimensional_material": false,
+    "requires_complete_material": false,
+    "requires_nonempty_K": false,
+    "preserves_AH16_order": false,
+    "preserves_AH17_original_neighborhood": false
+  },
+  "boundaries": [
+    "The measure is fixed before the returned neighborhood and all numerical witnesses. No μ-independent neighborhood or constant is claimed.",
+    "The successful neighborhood can shrink the original AH17 neighborhood. It need not be compact, and D need not be finite dimensional, complete, proper or locally compact.",
+    "The new positive natural N is not asserted to equal AH16's previously elected order. Constants precede every p, Q and threshold t.",
+    "The literal e, G, σ, ξ, ν, K and fixed μ are unchanged. K=∅ is permitted; no new interior or global measurability premise is introduced.",
+    "An actual application still must put its real comparison records inside the returned open neighborhood and identify the same physical cometric/chart/measure.",
+    "The pointwise physical witness for AH40, its b,M and the actual full determinant/frame identities remain external geometric obligations.",
+    "The anonymous integration imports AH40's eventual canonical producer. Its draft text is not an accepted library theorem; the consumer native gate is blocked until AH40 is actually checked.",
+    "No new restriction on the absolute dimension threshold, connectedness, orientability, parallelizability or the original metric is introduced. Theorem 1 remains OPEN."
+  ],
+  "canonical_sources": 0,
+  "proof_implementations": 0,
+  "native_runs": 0,
+  "Theorem1": "OPEN"
+}

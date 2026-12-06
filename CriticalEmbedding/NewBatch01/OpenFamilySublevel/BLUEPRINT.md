@@ -1,0 +1,98 @@
+# AH41: a sublevel bound on a smaller open material neighborhood
+
+## Frozen contract and status
+
+B01 reserves only `CriticalEmbedding/NewBatch01/OpenFamilySublevel/` under [Issue 1 / 7460368786](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460368786). The reviewed input snapshot is `22fcd03a065211a384c9747eb23875d787b5e384`, tree `c349c7f641f8f05f8950c0931dda843bd359a505`. The unique planned public declaration is `CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound`; the sole integration declaration is an anonymous example using AH40.
+
+This phase-one release contains the graph, exact declaration documentation and review evidence, with **zero proof implementations, zero canonical Lean sources, and zero AH41 Lean/Lake/type/axiom runs**. The three declaration text files have no proof bodies or placeholder proofs. Their exact bytes are frozen in the reviewed [proposal](Logs/ah41-phase1-01/proposal-v1.json):
+
+| Text | UTF-8 bytes | SHA256 |
+|---|---:|---|
+| [Context](Logs/ah41-phase1-01/Context.lean.txt) | 648 | `6790313656d0420fcbd0874e22d666589d0a669f66ecc640d92f8e9dc6eeddc2` |
+| [Public header](Logs/ah41-phase1-01/Gram.header.lean.txt) | 1397 | `909d7f6e30ae77cedd43da685e1ddb5611d3cb856b5f2cea223a30d78abddfd4` |
+| [Anonymous header](Logs/ah41-phase1-01/SecondHostConsumer.header.lean.txt) | 1963 | `60bce4dfc32c6af6ac6327fdcbf1dd610b6de735e2d8aa12f9110a083d21e1cc` |
+
+The headers include one final LF. Any later source must retain these contracts or record a separately reviewed revision. The proposal remains historically labeled NOT_REGISTERED; the actual later claim is recorded separately. Static mathematical approval does not imply Lean elaboration.
+
+## Why this local adapter is needed
+
+Published AH17, [FamilySublevel/Gram.lean](../FamilySublevel/Gram.lean), provides an open neighborhood `V` of the reference material record `p₀`, with `V ×ˢ K ⊆ O`. For every compact material set `T ⊆ V` and every Haar measure it then provides common positive constants and a positive natural exponent denominator.
+
+In an infinite-dimensional normed material space, an arbitrary small closed ball need not be compact. One cannot apply AH17 to that ball without supplying the actual compactness proof. AH41 derives the useful local consequence directly from AH17: **fix the Haar measure first**, then obtain a possibly smaller open neighborhood `U` carrying one uniform estimate for every material record in `U`. This is a consequence of the existing compact-family theorem in the metric topology. It does not construct new physical records or replace the paper's global argument.
+
+The source family, chart and metric stay literal:
+`ξ(p,z) = e(1, σ(p,z))` and
+`ν(p,z) = (sqrt (G(p)(ξ(p,z))))⁻¹ • ξ(p,z)`.
+The compact angular set `K` and fixed measure `μ` also stay unchanged. The hypotheses on `G,σ,O`, reference analyticity and nonzero quadratic germs are precisely AH17's hypotheses; the producer adds only the already available choice of `μ` and its Haar property.
+
+The conclusion chooses `U,C₀,ε,N` before all `p,Q,t`, with `U` open, `p₀∈U`, `U×K⊆O`, and `C₀,ε,N>0`. For every `p∈U`, every quadratic form whose coefficient norm in the same frame `e` equals one, and every `0<t<ε`, it gives
+
+```text
+μ {z ∈ K | |Q (ν (p,z))| ≤ t}
+  ≤ ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹)).
+```
+
+The measure precedes the new neighborhood and constants. The result does not retain AH17's entire original neighborhood, does not preserve AH16's particular elected order, and makes no claim of a measure-independent neighborhood. It allows an empty angular set.
+
+## Dependency graph and proof obligations
+
+The [machine-readable DAG](dag.json) has eight nodes. Steps 1–6 belong inside the producer, with private facts as needed; no extra general analytic theorem is exported.
+
+| Node | Inputs | Goal |
+|---|---|---|
+| AH41.1 | AH17 | Apply its exact producer once; retain `V`, its guard, and its estimates on every compact subset for the fixed measure. |
+| AH41.2 | AH41.1 | Set `aₖ=(k+1:ℝ)`, `Wₖ=V∩ball p₀(aₖ⁻¹)`. Each `Wₖ` is open, contains `p₀`, and keeps the original angular guard. Define the universal unit-form estimate `Pₖ(p)` using `(C,ε,N)=(aₖ,aₖ⁻¹,k+1)`. |
+| AH41.3 | AH41.2 | If every `Wₖ` fails, choose only a material point `pₖ∈Wₖ` with `¬Pₖ(pₖ)`. Prove `pₖ→p₀` from its distance bound. |
+| AH41.4 | AH41.1, AH41.3 | The single set `T=insert p₀(range p)` is compact and lies in `V`; apply AH17 to it and the fixed `μ`, obtaining `B,ε*,A>0`. |
+| AH41.5 | AH41.4 | Choose `k` large enough that `B≤aₖ`, `A≤k+1`, `aₖ⁻¹≤ε*`. Transfer the compact-set estimate to `Pₖ(pₖ)`, a contradiction. |
+| AH41.6 | AH41.2, AH41.5 | Return the successful `Wₖ` and its positive constants, with the original `ν,K,μ`. |
+| AH41.7 | AH41.6, AH40.4 | One anonymous consumer retains all witnesses and the unit bound, then applies AH40 with `T=U` for every positive `b,M`. |
+| AH41.8 | AH41.6–7 | Run the actual native, full-type, axiom, build and publication gates after original-entry recovery and real acceptance of AH40. |
+
+For the contradiction, the selected points satisfy
+`dist (pₖ) p₀ < 1/(k+1)`.
+The pinned Mathlib theorem `tendsto_one_div_add_atTop_nhds_zero_nat` supplies the limit of the right side, and `Filter.Tendsto.isCompact_insert_range` supplies compactness of the range plus limit. Neither theorem requires finite-dimensional or complete material space, and no compact-ball assertion is made.
+
+After AH17 returns `B,ε*,A`, the three lower/upper requirements on one natural `k` are compatible by the Archimedean property. For every threshold tested by `Pₖ`, strict `t<aₖ⁻¹≤ε*` allows application of the original estimate, and `aₖ≥1` gives `t≤1`. Since `A≤k+1` and `A>0`, one has `aₖ⁻¹≤(A:ℝ)⁻¹`. The actual real-power inequality is
+
+```text
+B * t ^ ((A : ℝ)⁻¹)
+  ≤ aₖ * t ^ ((A : ℝ)⁻¹)
+  ≤ aₖ * t ^ (aₖ⁻¹).
+```
+
+Use `Real.rpow_le_rpow_of_exponent_ge` in this direction: for a base between zero and one, the larger exponent gives the smaller value. Multiplication uses the positive/nonnegative factors; `ENNReal.ofReal_le_ofReal` transfers the bound. All quadratic-form and threshold quantifiers stay inside `Pₖ`; the construction does not select a measurable family of forms, thresholds or directional witnesses.
+
+## Anonymous integration and actual owner boundaries
+
+The consumer uses the new producer once and retains `U,C₀,ε,N` and the complete unit estimate. For each `b,M>0`, AH40 supplies the explicit coordinate floor
+
+```text
+L = (homogeneousCoordinateEquiv E).toContinuousLinearMap.comp
+      e.symm.toContinuousLinearMap
+m = b / (((1 + ‖L‖) * M) ^ 2)
+s = (N : ℝ)⁻¹.
+```
+
+It retains positive `m,s,C₀*m^(-s),m*ε` and yields the same-set, same-measure estimate for each original physical quadratic with a pointwise witness `∃v, ‖v‖≤M ∧ b≤|Q v|`. AH40 accepts an arbitrary parameter set, so `T=U` requires no compactness proof. That form's physical witness may depend on the form and material point. The consumer does not identify it with either sampled host direction.
+
+**AH40 is still an uncompiled predecessor.** Its complete candidate is documented under BroadQuadratic, but no canonical producer has yet been accepted. The planned consumer imports the future accepted canonical module; this phase-one packet does not treat a text candidate as a proved library result.
+
+The actual full determinant Hessian, physical ambient directions, frames and uniform bounds stay with original #6. Actual comparison records, the same physical cometric and membership in the returned `U` stay with original #7. The actual two-label radial coefficient, sampling law, density and joint measurable event stay with original #8/B07. AH41 leaves every such condition explicit and does not edit another owner's path.
+
+## Planned module and validation boundaries
+
+| Canonical path, currently absent | Planned role |
+|---|---|
+| `Gram.lean` | One public theorem. Import AH17 and the pinned limit/compactness APIs actually used. |
+| `SecondHostConsumer.lean` | One anonymous example. Import `Gram` and AH40's accepted canonical producer. |
+| `All.lean` | Import `Gram` only. |
+| `Checks.lean` | Import `All` and the anonymous consumer; request the complete public signature and actual axioms. |
+
+[REUSE.md](REUSE.md) fixes the direct and comparison sources and the earlier external-asset alignment. The existing Lean 4.35.0 / Mathlib / globalEmbedding pins are retained. This leaf changes no toolchain, Lake file, shared definition, root coordination document or foreign source.
+
+Only the original three direct reviewers are used. Root alone may publish or run Lean/Lake, under the existing shared build lock in the original environment. The current execution observation is archived separately: the original `pwd` probe at 15:56:33 UTC was rejected before process creation with an exec-server missing-file diagnostic. There is no command exit status and no native acceptance to report.
+
+After this graph/interface packet has been actually published and read back, proof text may be developed. While native execution is unavailable, it remains explicitly uncompiled archival text. Acceptance requires real strict producer and consumer compilation in author and independently seeded prefixes; actual All/Checks, explicit joint and default Lake builds; fresh complete public type and `#print axioms`; exact source and input identity checks; and fresh post-publication full reads by root and independent audit. Standard Lean axioms alone are permitted.
+
+**Theorem 1 remains OPEN.** This local adapter does not produce the global map, close the installation or convergence dependencies, or select the absolute dimension threshold. No connectedness, orientability, parallelizability, compact material ball or changed metric is introduced. Work continues after this phase-one release and after any future local acceptance.

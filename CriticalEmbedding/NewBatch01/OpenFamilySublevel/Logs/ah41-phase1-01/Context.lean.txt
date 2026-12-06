@@ -1,0 +1,15 @@
+noncomputable section
+
+open GlobalEmbedding.Paper CriticalEmbedding.Phase1 Set Filter Topology MeasureTheory Measure
+open scoped ContDiff
+
+namespace CriticalEmbedding.NewBatch01
+
+variable {D Z V S W E : Type*}
+  [NormedAddCommGroup D] [NormedSpace ℝ D]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Nontrivial Z]
+  [MeasurableSpace Z] [BorelSpace Z]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

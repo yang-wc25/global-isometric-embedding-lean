@@ -1,0 +1,27 @@
+{
+  "kind": "AH41_phase1_original_entry_observation",
+  "batch_clock": "2026-12-06 15:56:33 UTC",
+  "command": {
+    "cmd": "pwd",
+    "workdir": "/workspace/scratch/bba1b095a077",
+    "shell": "/bin/bash",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 1000
+  },
+  "outcome": "REJECTED_BEFORE_PROCESS_CREATION",
+  "exact_error": "exec_command failed: CreateProcess { message: \"Rejected(\\\"Failed to create unified exec process: exec-server rejected request (-32603): No such file or directory (os error 2)\\\")\" }",
+  "error_identity": {
+    "bytes": 180,
+    "git": "4027ed9854970df89d3727248bbd128c3f5f325b",
+    "sha256": "f1087be39726326daf752acdcfb363cdaafe699660bbb5f8a2e7bf20e45d01f8"
+  },
+  "exit_code": null,
+  "process_created": false,
+  "last_historical_observation": "2026-12-06 15:32:55 UTC: HTTP 502 before process creation. The latest observation has a different exec-server missing-file diagnostic; neither is a Lean result.",
+  "native_commands_for_AH40_and_AH41": 0,
+  "canonical_AH40_and_AH41_sources": 0,
+  "alternative_executor": false,
+  "automation": false,
+  "environment_content": "Not newly observed; no inference that the original working tree or toolchain has been restored."
+}

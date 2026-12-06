@@ -1,0 +1,54 @@
+{
+  "schema": "AH41_phase1_actual_registration",
+  "claim": {
+    "id": 7460368786,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460368786",
+    "created_at": "2026-12-06T16:01:53Z",
+    "updated_at": "2026-12-06T16:01:53Z",
+    "bytes": 5805,
+    "git": "e3f177fc7c4a2ac9e2112b08485fd44b8da82392",
+    "sha256": "403ec666a30d971259fd35eafdd340e05318b8d5573c39aeb6ad72d3d5da84bb"
+  },
+  "readback_utc": "2026-12-06 16:01:59 UTC",
+  "root_actual_full_get": true,
+  "root_body_exact": true,
+  "main_at_readback": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "preclaim_guard": {
+    "clock": "2026-12-06 16:01:02 UTC",
+    "main": "22fcd03a065211a384c9747eb23875d787b5e384",
+    "tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
+    "entries": 12115,
+    "leaves": 11421,
+    "comments": 600,
+    "pages": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      0
+    ],
+    "last": 7460056458,
+    "digest": "af26bf43879eec07241d95130449a0669789f3ad8b03d5814c589b49d032a4af",
+    "matches": 0,
+    "proposed_path_entries": 0,
+    "controls_read": true,
+    "reviews_actual_readback": true
+  },
+  "proposal": {
+    "bytes": 21360,
+    "git": "a3c1530a579e51b183e810297593e7693a5b10d5",
+    "sha256": "62130eef23cdd8beb2c6730f2e9c1c93047c8b819b573b3adb640e926167073d"
+  },
+  "review_bundle": {
+    "bytes": 8404,
+    "git": "2e828d1447a0e54d56ca90b271d811e1d8410646",
+    "sha256": "15e60611c84315b64a92f4c997f3d07d6fae00e3a3eebe19a9b589909ee9bd5a"
+  },
+  "registered_scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
+  "canonical_sources": 0,
+  "proof_implementations": 0,
+  "Lean_Lake_type_axiom_commands": 0,
+  "Theorem1": "OPEN"
+}

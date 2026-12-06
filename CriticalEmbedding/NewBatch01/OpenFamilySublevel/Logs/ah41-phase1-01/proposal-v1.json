@@ -1,0 +1,355 @@
+{
+  "kind": "B01_AH41_phase1_proposal_v1_NOT_REGISTERED",
+  "source_snapshot": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "source_tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "intent": "For the same supplied Gram-normalized family, upgrade the compact-material estimates to one estimate on a smaller open neighborhood after fixing the Haar measure. This removes a compact-material-set premise from this local application; it is not an actual geometric-family construction or closure of Theorem 1.",
+  "scope": {
+    "proposed_prefix": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
+    "public_file": "Gram.lean",
+    "public_name": "CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound",
+    "anonymous_file": "SecondHostConsumer.lean",
+    "public_count": 1,
+    "anonymous_count": 1,
+    "other_planned_files": [
+      "All.lean (imports Gram only)",
+      "Checks.lean (imports All and SecondHostConsumer; full signature and axioms)",
+      "BLUEPRINT.md",
+      "dag.json",
+      "declarations.txt",
+      "REUSE.md",
+      "Logs/"
+    ],
+    "no_shared_or_foreign_edits": true,
+    "not_yet_claimed": true,
+    "proof_bodies_written": 0,
+    "canonical_sources_written": 0
+  },
+  "ownership": {
+    "root_full_ledger_pages": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      0
+    ],
+    "count": 600,
+    "last_id": 7460056458,
+    "ordered_id_body_sha256": "af26bf43879eec07241d95130449a0669789f3ad8b03d5814c589b49d032a4af",
+    "exact_AH41_path_name_matches": 0,
+    "proposed_directory_entries": 0,
+    "complete_tree_entries": 12115,
+    "complete_tree_leaves": 11421,
+    "lean_paths_enumerated": 1558,
+    "AH17_registration": 7444251877,
+    "AH17_published_notice": 7444875334,
+    "coverage": "Complete ledger and path enumeration plus the listed targeted declaration/API comparisons. No claim of reading every repository source; the earlier GitHub code index was incomplete.",
+    "excluded_owners": "Original #6 keeps full determinant Hessian, physical directions/frames and actual Schur identifications. Original #7 keeps actual comparison records and neighborhood membership. Original #8/B07 keep physical laws, two-label events, densities and finite-menu analysis. AH40 remains separately claimed and pending native verification."
+  },
+  "headers": {
+    "context": {
+      "bytes": 648,
+      "git": "4d6d26adff64eb834ae7665edd3f6b63b375a120",
+      "sha256": "6790313656d0420fcbd0874e22d666589d0a669f66ecc640d92f8e9dc6eeddc2",
+      "text": "noncomputable section\n\nopen GlobalEmbedding.Paper CriticalEmbedding.Phase1 Set Filter Topology MeasureTheory Measure\nopen scoped ContDiff\n\nnamespace CriticalEmbedding.NewBatch01\n\nvariable {D Z V S W E : Type*}\n  [NormedAddCommGroup D] [NormedSpace ℝ D]\n  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Nontrivial Z]\n  [MeasurableSpace Z] [BorelSpace Z]\n  [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n  [NormedAddCommGroup W] [InnerProductSpace ℝ W]\n  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n"
+    },
+    "producer": {
+      "bytes": 1397,
+      "git": "6dbcf5a40ea5605a453455477c08181d395aa4e2",
+      "sha256": "909d7f6e30ae77cedd43da685e1ddb5611d3cb856b5f2cea223a30d78abddfd4",
+      "text": "theorem exists_open_gram_unit_mixedStress_sublevel_bound\n    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] W)\n    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)\n    (G : D → QuadraticForm ℝ (StrongDual ℝ V)) (σ : D × Z → E)\n    (p₀ : D) {K : Set Z} {O : Set (D × Z)}\n    (hK : IsCompact K) (hO : IsOpen O) (hguard : {p₀} ×ˢ K ⊆ O)\n    (hσ : ContDiffOn ℝ ∞ σ O)\n    (hcoeff : ContDiffOn ℝ ∞ (fun w : D × Z =>\n      quadraticCoefficientFunctional ((G w.1).comp\n        (e.symm.trans (homogeneousCoordinateEquiv E)).symm.toLinearMap)) O)\n    (hG : ∀ w ∈ O, (G w.1).PosDef)\n    (ha : ∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x)\n    (hne : ∀ Q : QuadraticForm ℝ (StrongDual ℝ V), Q ≠ 0 → ∀ x ∈ K,\n      ¬ (fun y => Q (e (1,σ (p₀,y)))) =ᶠ[𝓝 x] 0)\n    (μ : Measure Z) (hμ : IsAddHaarMeasure μ) :\n    let ξ := fun w : D × Z => e (1, σ w)\n    let ν := fun w : D × Z => (Real.sqrt (G w.1 (ξ w)))⁻¹ • ξ w\n    ∃ (U : Set D) (C₀ ε : ℝ) (N : ℕ),\n      IsOpen U ∧ p₀ ∈ U ∧ U ×ˢ K ⊆ O ∧ 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧\n      ∀ p ∈ U, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),\n        homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →\n        ∀ t : ℝ, 0 < t → t < ε →\n          μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤\n            ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))\n"
+    },
+    "anonymous": {
+      "bytes": 1963,
+      "git": "d769d4a9922cc5b919baefdbfa8811941831828e",
+      "sha256": "60bce4dfc32c6af6ac6327fdcbf1dd610b6de735e2d8aa12f9110a083d21e1cc",
+      "text": "example\n    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] W)\n    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)\n    (G : D → QuadraticForm ℝ (StrongDual ℝ V)) (σ : D × Z → E)\n    (p₀ : D) {K : Set Z} {O : Set (D × Z)}\n    (hK : IsCompact K) (hO : IsOpen O) (hguard : {p₀} ×ˢ K ⊆ O)\n    (hσ : ContDiffOn ℝ ∞ σ O)\n    (hcoeff : ContDiffOn ℝ ∞ (fun w : D × Z =>\n      quadraticCoefficientFunctional ((G w.1).comp\n        (e.symm.trans (homogeneousCoordinateEquiv E)).symm.toLinearMap)) O)\n    (hG : ∀ w ∈ O, (G w.1).PosDef)\n    (ha : ∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x)\n    (hne : ∀ Q : QuadraticForm ℝ (StrongDual ℝ V), Q ≠ 0 → ∀ x ∈ K,\n      ¬ (fun y => Q (e (1,σ (p₀,y)))) =ᶠ[𝓝 x] 0)\n    (μ : Measure Z) (hμ : IsAddHaarMeasure μ) :\n    let ξ := fun w : D × Z => e (1, σ w)\n    let ν := fun w : D × Z => (Real.sqrt (G w.1 (ξ w)))⁻¹ • ξ w\n    ∃ (U : Set D) (C₀ ε : ℝ) (N : ℕ),\n      IsOpen U ∧ p₀ ∈ U ∧ U ×ˢ K ⊆ O ∧ 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧\n      (∀ p ∈ U, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),\n        homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →\n        ∀ t : ℝ, 0 < t → t < ε →\n          μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤\n            ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))) ∧\n      ∀ (b M : ℝ), 0 < b → 0 < M →\n        let L := (homogeneousCoordinateEquiv E).toContinuousLinearMap.comp\n          e.symm.toContinuousLinearMap\n        let m := b / (((1 + ‖L‖) * M) ^ 2)\n        let s := (N : ℝ)⁻¹\n        0 < m ∧ 0 < s ∧ 0 < C₀ * m ^ (-s) ∧ 0 < m * ε ∧\n          ∀ p ∈ U, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),\n            (∃ v : StrongDual ℝ V, ‖v‖ ≤ M ∧ b ≤ |Q v|) →\n            ∀ t : ℝ, 0 < t → t < m * ε →\n              μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤\n                ENNReal.ofReal ((C₀ * m ^ (-s)) * t ^ s)\n"
+    },
+    "status": "Declarations for review only, with no proof bodies or gap placeholders. No typechecking is claimed."
+  },
+  "dependency_graph": [
+    {
+      "id": "AH41.1",
+      "depends_on": [
+        "AH17"
+      ],
+      "goal": "Apply the published actual Gram-family theorem once with the original inputs; retain its open material neighborhood V, same ξ and ν, and its bound for every compact T⊆V and the fixed μ.",
+      "reuse": "exists_persistent_gram_unit_mixedStress_sublevel_bound",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.2",
+      "depends_on": [
+        "AH41.1"
+      ],
+      "goal": "For k:ℕ put a_k=(k+1:ℝ), W_k=V∩Metric.ball p₀(a_k⁻¹). Prove a_k>0, W_k open and containing p₀, and W_k×K⊆O. Define the unit-Q estimate P_k(p) with C=a_k, cutoff=a_k⁻¹, N=k+1.",
+      "reuse": "Original normed D metric topology and existing open-ball/product APIs; no local compactness assumption.",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.3",
+      "depends_on": [
+        "AH41.2"
+      ],
+      "goal": "If no W_k works, choose only p_k∈W_k with ¬P_k(p_k); keep the Q and t quantifiers inside P_k. The distance bound implies p_k→p₀.",
+      "reuse": "tendsto_one_div_add_atTop_nhds_zero_nat and metric convergence; standard Classical.choice only.",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.4",
+      "depends_on": [
+        "AH41.1",
+        "AH41.3"
+      ],
+      "goal": "T=insert p₀(range p) is compact and contained in V. Apply the retained compact-family estimate to this one T and the already fixed μ, obtaining B,ε*,A>0.",
+      "reuse": "Filter.Tendsto.isCompact_insert_range; the actual AH17 compact-set hypothesis.",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.5",
+      "depends_on": [
+        "AH41.4"
+      ],
+      "goal": "Choose one k with B≤a_k, A≤k+1, a_k⁻¹≤ε*. For every tested 0<t<a_k⁻¹, use t<ε*, t≤1 and a_k⁻¹≤(A:ℝ)⁻¹ to prove B*t^(1/A)≤a_k*t^(1/(k+1)); use ENNReal.ofReal monotonicity to contradict ¬P_k(p_k).",
+      "reuse": "Archimedean/filter bounds; Real.rpow_le_rpow_of_exponent_ge; ENNReal.ofReal_le_ofReal.",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.6",
+      "depends_on": [
+        "AH41.2",
+        "AH41.5"
+      ],
+      "goal": "Return the successful W_k and its positive constants as the unique public theorem, preserving the literal ν and K. The argument permits K=∅ and does not assert the original V or AH16's particular N is retained.",
+      "reuse": "Local facts inside the producer; no new generic finite-cover or measure theorem.",
+      "role": "proof",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.7",
+      "depends_on": [
+        "AH41.6",
+        "AH40.4"
+      ],
+      "goal": "One anonymous consumer calls the new producer once, retains its unit estimate and all witnesses, then calls AH40 with T=U for each b,M>0. AH40's T has no compactness requirement.",
+      "reuse": "second_host_sublevel_of_bounded_directional_witness; currently an uncompiled pending predecessor.",
+      "role": "reuse_bridge",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "AH41.8",
+      "depends_on": [
+        "AH41.6",
+        "AH41.7"
+      ],
+      "goal": "After original-entry recovery and actual AH40 closure, root runs strict author/independent prefixes, All/Checks, explicit and default Lake, full public type and actual #print axioms. Independent review checks the real logs and unchanged headers.",
+      "reuse": "Existing original executor and shared lock; no alternative executor or fabricated output.",
+      "role": "audit",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    }
+  ],
+  "reuse": {
+    "direct_inputs": [
+      {
+        "role": "proved source input",
+        "key": "AH17",
+        "path": "CriticalEmbedding/NewBatch01/FamilySublevel/Gram.lean",
+        "git_blob": "439ab18e1dde5e2729420f3082bea3aaf342bfd1",
+        "bytes": 8904,
+        "sha256": "586e45159b5f2c599349e82290c0864d2d52652d25f47edc755f1b9059dd1de0"
+      },
+      {
+        "role": "uncompiled consumer dependency",
+        "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-draft-01/SecondHost.lean.txt",
+        "bytes": 5217,
+        "git": "5a0e012596f66f564919c169462fb74759cc4fd2",
+        "sha256": "a744341d6ef20779e381b0dbd2b1c9a0191e558c88b2670f8ad023b4a97f7c08"
+      },
+      {
+        "role": "pinned Mathlib API",
+        "key": "compact",
+        "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Compactness/Compact.lean",
+        "bytes": 65709,
+        "git": "bc10c2cf9ae9bc1ad939d49e94c53238a00f51c1",
+        "sha256": "7ef84d960ea9d82555538957ff85cdfefd5e1814f626e95d5477810450c2cfd6"
+      },
+      {
+        "role": "pinned Mathlib API",
+        "key": "limits",
+        "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecificLimits/Basic.lean",
+        "bytes": 37207,
+        "git": "10f0d97c9257bfe67c6b1d1320e748fd726fafdd",
+        "sha256": "7a5d61c23552efa7618812a47172581188948b067b59ec581f18e517b819c969"
+      },
+      {
+        "role": "pinned Mathlib API",
+        "key": "rpow",
+        "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Pow/Real.lean",
+        "bytes": 50402,
+        "git": "97c12aed7085a7fc77727567d87e508064b49a18",
+        "sha256": "f8a26d662fb7966fa5b45aef95c8d7cf0383c9921fa3e9ee1cd2c41561e9fbfd"
+      }
+    ],
+    "comparison_inputs": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/GramFamily/Persistence.lean",
+        "bytes": 5023,
+        "git": "d8feff3f2bd970e441564f9ec8302416f7ae65e0",
+        "sha256": "081e81f7db66fb0d4ed080b3bc08b119d9f602db6c18c329d2a22ace780e064e"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/HostRefinements/QuadraticPersistence.lean",
+        "bytes": 7591,
+        "git": "2293f247b5518a990e760f10d9e536e9989d2e0b",
+        "sha256": "121e52a8f3bd376405eaaedfe7285136d4dd96df710be4e4dce92b1450266d10"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch07/Sublevel/ParametricCover.lean",
+        "bytes": 6311,
+        "git": "8e601e8bc554b2370c66cd3bb1303b639c17f762",
+        "sha256": "a25eedf3fe63209f39f87147b237f987f0204cc7d021c9a7793d7a5f8bc85550"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch07/Sublevel/ParametricBoxes.lean",
+        "bytes": 6486,
+        "git": "698eb355989ce0e3fd55f5a290d640c40da16dcf",
+        "sha256": "33501e362c04a92ce37406f3a4b986f13a978b9d537a1e942d93e72b19789597"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch07/Sublevel/LocalizedFamily.lean",
+        "bytes": 1870,
+        "git": "98a56d15738c62c573ef9eb1420c9041957d5dd7",
+        "sha256": "1d083486bc06b0615a410070f6067dec8512fbdcad21deb515c388ef4f1a293b"
+      },
+      {
+        "path": "CriticalEmbedding/Installation/UniformMargins.lean",
+        "bytes": 6163,
+        "git": "7d8ee88370eb268351262a23f4637fdd74438130",
+        "sha256": "07a0e6be2d4d0952f2048c9a86617a806110c658131febd3405f52cc9755e6c4"
+      },
+      {
+        "path": "CriticalEmbedding/Stress/Phase1/TopologyChecks.lean",
+        "bytes": 2524,
+        "git": "7f95a54d77b5ffcca499d926bcbb31920327236e",
+        "sha256": "adabb3fb4b5e1b05eb35c27da8fdbb7b101b29799017fc97adff649cef6bb45e"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Continuation/CompactHostJetGuard.lean",
+        "bytes": 2071,
+        "git": "0c3eadaebc5690ff0386a724c5fd628f91b10325",
+        "sha256": "38f2c25baa2332bf15c06085b0f0f7b30002fa6f10236bed0a1f717d9955da41"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/ActualHosts/QuadraticFamilySublevel.lean",
+        "git": "230acb799c27b04d9a873a3e00d8644697e639d4",
+        "bytes": 6724,
+        "sha256": "dee66dff236818842ed704c86997e8974f87d7df243cff9205b167a4d93216ad"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch07/Sublevel/UniformAnalyticSublevel.lean",
+        "git": "f3e466516152ed2493f5220cc031b28b7c71cb2b",
+        "bytes": 3374,
+        "sha256": "72cf7fc9f09af80d948dadae5a834a220b336ebbe59b5e64bfc48bc900a92a26"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.lean",
+        "git": "e0afbfcef6e9e4449d69928ebc20354dcd4cf85f",
+        "bytes": 7042,
+        "sha256": "455873edd9bcaea4d82a9298e6bf958b06fc1fac8d5915e047d2f42c74053b98"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch07/Sublevel/NormalizedFamilySublevel.lean",
+        "git": "5f63f0531545753e065e00179574b48463401ef8",
+        "bytes": 3049,
+        "sha256": "6c8430610c87c292678825fddb31e5a4d105b4ef4beca219769f58034794a9fe"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/NativeSublevel/Reference.lean",
+        "git": "8e1594bb946697214b101f8e84b6efb9147afeea",
+        "bytes": 5804,
+        "sha256": "a1ab2aa663ed775af786567d42462652783f81cfaa2094d33d50cd3d5fb7e5ed"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.lean",
+        "git": "5635bce51cd6b391aaaef33f7e504af9e0831922",
+        "bytes": 13204,
+        "sha256": "7594666ea7a5831f9c3ab31b9e5c3b6cf66a1fabd081e2eed6812eb3b3f3f795"
+      },
+      {
+        "path": "CriticalEmbedding/Correction/Phase1/PROOF_BLUEPRINT.md",
+        "git": "0ad4c6d53de15cfb94b9ff029734b2c0d92e4f27",
+        "bytes": 39851,
+        "sha256": "f12d17b514a98b4a24340fb3b49370080ca9f5f16d4051ddb47742a506abbdb6"
+      },
+      {
+        "role": "AH19 comparison",
+        "key": "AH19",
+        "path": "CriticalEmbedding/NewBatch01/ReferenceSublevel/Gram.lean",
+        "git_blob": "38237481664c4bb00410c4d99d8b58e3d2070327",
+        "bytes": 6111,
+        "sha256": "54da038c05190e497fe982be6493e5c1bbc6927380845f5429a4491164141ab9"
+      },
+      {
+        "role": "prior external asset alignment",
+        "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/REUSE.md",
+        "bytes": 5934,
+        "git": "75858d0e61e2c424581c5be77a9f98b38ee3a3ff",
+        "sha256": "953fb0425d9b50f4073fa854c95b4081cc593088ef5284cebd32a1e2469eb37f"
+      }
+    ],
+    "preferred_route": "Use AH17 once and a converging sequence with its compact range-plus-limit. Do not reproduce B07's analytic derivative, divided-difference, finite-cover, Haar or localization constructions.",
+    "alternative_not_selected": "AH16 and existing B07 parameter boxes/finite-menu sum can also be assembled around the compact coefficient-sphere × angular guard. That route could place the material neighborhood before μ, but this proposed fixed-μ target does not require that stronger ordering.",
+    "external_assets": "Retain the prior aligned JanetCartan local, configured globalEmbedding parallelizable/Schur, Mathlib and adapted SphereEversion inventories. Their scope/license/full-endpoint limitations remain. This task adds no package and substitutes none of those endpoints for the requested theorem.",
+    "pins": {
+      "lean": "4.35.0",
+      "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "lakefile_changed": false,
+      "manifest_changed": false
+    }
+  },
+  "mathematical_boundaries": [
+    "The measure is fixed before the returned neighborhood and all numerical witnesses. No μ-independent neighborhood or constant is claimed.",
+    "The successful neighborhood can shrink the original AH17 neighborhood. It need not be compact, and D need not be finite dimensional, complete, proper or locally compact.",
+    "The new positive natural N is not asserted to equal AH16's previously elected order. Constants precede every p, Q and threshold t.",
+    "The literal e, G, σ, ξ, ν, K and fixed μ are unchanged. K=∅ is permitted; no new interior or global measurability premise is introduced.",
+    "An actual application still must put its real comparison records inside the returned open neighborhood and identify the same physical cometric/chart/measure.",
+    "The pointwise physical witness for AH40, its b,M and the actual full determinant/frame identities remain external geometric obligations.",
+    "The anonymous integration imports AH40's eventual canonical producer. Its draft text is not an accepted library theorem; the consumer native gate is blocked until AH40 is actually checked.",
+    "No new restriction on the absolute dimension threshold, connectedness, orientability, parallelizability or the original metric is introduced. Theorem 1 remains OPEN."
+  ],
+  "execution_order": [
+    "Obtain three fixed-proposal reviews, refresh main and the entire claim ledger, then register only if the scope remains unclaimed.",
+    "Publish the agreed phase-one DAG, exact context and headers before implementing proof bodies.",
+    "Keep the same three direct agents. Root alone publishes and runs the original executor under the existing shared build lock.",
+    "While the original entry is unavailable, preserve any later proof text only as explicitly uncompiled archival text. Do not materialize canonical sources or report successful native gates.",
+    "On recovery, inspect the actual environment and pinned inputs, close AH40 and the new producer, validate the consumer, audit real full signatures/axioms and perform guarded publication with actual full readback."
+  ],
+  "current_status": {
+    "Theorem1": "OPEN",
+    "registered": false,
+    "canonical_lean": 0,
+    "proof_implementations": 0,
+    "Lean_commands": 0,
+    "Lake_commands": 0,
+    "type_queries": 0,
+    "axiom_queries": 0,
+    "original_entry_last_observation": "2026-12-06 15:32:55 UTC: HTTP 502 before process creation.",
+    "agents": [
+      "/root/proof",
+      "/root/reuse_bridge",
+      "/root/audit"
+    ],
+    "new_agents": 0,
+    "descendants": 0,
+    "automations": 0
+  }
+}

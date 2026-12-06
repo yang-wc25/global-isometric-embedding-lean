@@ -1,0 +1,259 @@
+{
+  "kind": "AH40_reuse02_root_actual_post_publication_full_readback",
+  "observed_start_utc": "2026-12-06 15:35:37 UTC",
+  "observed_end_utc": "2026-12-06 15:35:39 UTC",
+  "main_before": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "main_after": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "commit": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "sole_parent": "97cc6e4017229e9963d2ea0f18dfeee938b36e06",
+  "tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
+  "actual_update_request": {
+    "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+    "branch_name": "main",
+    "sha": "22fcd03a065211a384c9747eb23875d787b5e384",
+    "expected_sha": "97cc6e4017229e9963d2ea0f18dfeee938b36e06",
+    "force": false
+  },
+  "actual_update_start_clock": "2026-12-06 15:34:33 UTC",
+  "actual_update_end_clock": "2026-12-06 15:34:34 UTC",
+  "actual_update_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "success": true
+    },
+    "isError": false
+  },
+  "last_completed_pre_CAS_guard": {
+    "kind": "AH40_reuse02_candidate02_last_completed_pre_CAS_guard",
+    "clock": "2026-12-06 15:34:22 UTC",
+    "main": "97cc6e4017229e9963d2ea0f18dfeee938b36e06",
+    "candidate": "22fcd03a065211a384c9747eb23875d787b5e384",
+    "tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
+    "ledger_count": 599,
+    "last_id": 7459929462,
+    "ordered_id_body_sha256": "ad79551c924917c0786bb55cb0b3a2b9efe5f75b18cc043a2c39da3e29fe9083",
+    "root_pre_exact": true,
+    "independent_pre_exact": true,
+    "expected_sha": "97cc6e4017229e9963d2ea0f18dfeee938b36e06",
+    "force": false,
+    "update_ref_calls_so_far": 0
+  },
+  "superseded_candidate_guard": {
+    "clock": "2026-12-06 15:29:40 UTC",
+    "expected_parent": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+    "observed_main": "97cc6e4017229e9963d2ea0f18dfeee938b36e06",
+    "superseded_candidate": "cebc996a22ca46cf582a70fe9d86579385ab1090",
+    "update_ref_calls": 0,
+    "action": "Guard aborted before any update_ref request; inspect new main and rebuild the same reviewed additions on its tree."
+  },
+  "packet": {
+    "git": "ac0a2a611926ddec5920b58be89e5f64ffb873aa",
+    "bytes": 90027,
+    "sha256": "48b4c760036ee610345fee1009808c836434007f247c8f5cdf9e1ddac2205b7b",
+    "historical_prepared_parent": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+    "all_23_published_bodies_unchanged_after_rebase": true
+  },
+  "fresh_reads": {
+    "main_before": true,
+    "commit": true,
+    "complete_parent_tree": true,
+    "complete_child_tree": true,
+    "body_GETs": 23,
+    "body_bytes": 77200,
+    "main_after": true
+  },
+  "tree_result": {
+    "old_leaves": 11398,
+    "new_leaves": 11421,
+    "old_all_preserved": true,
+    "new_only": 23,
+    "modified": 0,
+    "deleted": 0,
+    "scope": "CriticalEmbedding/NewBatch01/BroadQuadratic/ACTUAL_HOST_REUSE.md and Logs/ah40-reuse-02/"
+  },
+  "manifest": {
+    "nonself_files": 22,
+    "nonself_bytes": 69812,
+    "all_identity_checks_passed": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/ACTUAL_HOST_REUSE.md",
+      "bytes": 10892,
+      "git": "387f195451719755df15a67f7f0cdc10addecad0",
+      "sha256": "73fd050454ba76667bd9e734ee65994a385832f0e4bac690310f11a849cf9381",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/README.md",
+      "bytes": 4008,
+      "git": "c7ce0084361fc8a94cfbf0b1f77617fc16a613d3",
+      "sha256": "4eed5f7bf84a4d511cd7318b0eaf0c3f7825dfb8ed0509cb782967512e6ebad0",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/NATIVE_VALIDATION_PLAN.md",
+      "bytes": 6382,
+      "git": "660662654907a1ca5d0930d54aa52093ffca68eb",
+      "sha256": "4ce6d192c40d2004513ff78a2e573ad7b1ed96a3d0c6738abf895e72ee8950a7",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/All.lean.txt",
+      "bytes": 62,
+      "git": "6b6ae8058c6885fade4e3505ad06206517bc4661",
+      "sha256": "40967f0081216f365d463d0e931788a40327600869ce870a7a19f507c105184c",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/Checks.lean.txt",
+      "bytes": 398,
+      "git": "28c18bbcf035d08af4033b5c44472896567caa27",
+      "sha256": "262a971446239db976be420800c2932aa1d927d8375899e4e0c6a24b02e14a2c",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/native-inputs.json",
+      "bytes": 3217,
+      "git": "773e1ce21db87a280b51dc5612f3beb27c61d337",
+      "sha256": "5c5890f27f134c0a25724715a468db865835bdd388cd2d50fe68c4feffdf41ab",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/source-intake.json",
+      "bytes": 6132,
+      "git": "d59a8e58fee73894d2ddb2702012d235e7c840a6",
+      "sha256": "277f458dd2ad425d7ce636b70bfe5d1b47c1cf729479656191a630c75e739246",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/reuse-review.json",
+      "bytes": 817,
+      "git": "90e8e442aa07f643d35e42f1a4ff431df97ae161",
+      "sha256": "fdeda664368c008a56748fec83995a340dccfe407a812cd886afe4e02a6451cf",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/proof-review.json",
+      "bytes": 1161,
+      "git": "cd10917b44c7cf0a37691b6b37257e1ca9b9902e",
+      "sha256": "e0cdd7284c08bb5376a12181fa663adcb684963a296d773e408bb10eb3f9b91d",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/independent-review.json",
+      "bytes": 1686,
+      "git": "b69dfaf97cff59653120b2f6485c8a0c68217216",
+      "sha256": "afc603d4ac0692295b180e5ed1307ea48816ef23040d881a2c2e293f11986ce9",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/ownership-root.json",
+      "bytes": 907,
+      "git": "b7b1a33b1a966b1a197167d02bef0d8df7218d58",
+      "sha256": "b629954adbf7b65184a033880c09321b99b02d6abab89afcbb4e6399035fe5df",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/ownership-independent.json",
+      "bytes": 1291,
+      "git": "46ab3d3c5f3942f0d4ab0a4b4f548460b46fc49c",
+      "sha256": "eb7f3ea785d635929e52d81dcea1d5d3c4e8d7f9e4efadaf624da0810a1bef9f",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/previous-draft-root-actual-post.json",
+      "bytes": 9528,
+      "git": "80778ef88d08b6e9cec6050076b96b54e85af26a",
+      "sha256": "b44457e5ef5f0d59d593874e871e820d373320347fb92262552d6a0215988663",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/previous-draft-independent-actual-post.json",
+      "bytes": 1672,
+      "git": "a56ca1b69a8075d722b79d09f413c1b533359601",
+      "sha256": "66f2542dcdd08f15a5bdf6cd24bb715bd4a3c9ddbe7d5e95401d4e340e40e835",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/previous-publication-comment.md",
+      "bytes": 4587,
+      "git": "457bc5119e47b210bf29b0c46f0845ba0a9d9e54",
+      "sha256": "a3a99c39d91adf774d95501cb75ed080428260bf39ed276332c34d62747502d3",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/previous-publication-comment-readback.json",
+      "bytes": 676,
+      "git": "a74a3b186a84a4a7002f11d4d78f5ac992a09913",
+      "sha256": "8abbce774c2353fe881e6cbb59277540d4f02c1ecd7adb408ed467da3708f61d",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/executor-observations.json",
+      "bytes": 2197,
+      "git": "b0298a7d9ee09d81d11858bbb406a976f86e43b6",
+      "sha256": "645160459ece542056abb36ad27fb0eac4a673ebfb82c73a436968bfb1bb4d9e",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/status.json",
+      "bytes": 1812,
+      "git": "18d5149d9b527bedbbcd24f4f6291c1682a12332",
+      "sha256": "8f4d683779b23135e0eb64b4c19e153c403e3088cc7883de33607b2c34ef6406",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/foreign-f9-root-readback.json",
+      "bytes": 9430,
+      "git": "bc1d1139212f9407b7e0f7c576be6fe362796c26",
+      "sha256": "60f23e015b1aff11096d787cb09fd82560288dccd9556e14eedf7ea89d388661",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/foreign-f9-independent-readback.json",
+      "bytes": 970,
+      "git": "4fa44a81b41e690dc1145685b5bb469bf41a0324",
+      "sha256": "37390ed5bb9c608257f0a8053904d3af385acae7844bf4c88f832c186b0d32dd",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/superseded-v1-reuse-review.json",
+      "bytes": 975,
+      "git": "69368a55014cb802c00f7ae9d36e5def58ab90bf",
+      "sha256": "662e4e437ebd8787f5e4fc314ae3ad7d42e933b309746dc4e06637521b031dab",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/superseded-v1-redaction-request.json",
+      "bytes": 1012,
+      "git": "a1b4eb8c227d892227bf3b692272660dd8998c6d",
+      "sha256": "8f68e03aaf12c16b36e04191f299225e74bbfcdbee0295eea10ee4d579d2a472",
+      "literal_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/ah40-reuse-02/MANIFEST.json",
+      "bytes": 7388,
+      "git": "b764e681bb9b3ede03ffcc378064858428203b83",
+      "sha256": "4f98c85f2962d8c9ef38540f2763e1b15bc7d8971e004fced17dd5edf3a903f8",
+      "literal_match": true
+    }
+  ],
+  "native_status": {
+    "new_canonical_Lean_files": 0,
+    "AH40_Lean_commands": 0,
+    "AH40_Lake_commands": 0,
+    "AH40_type_queries": 0,
+    "AH40_axiom_queries": 0,
+    "planned_gates": 12,
+    "all_planned_gates": "NOT RUN",
+    "Theorem1": "OPEN"
+  },
+  "previous_draft_CAS_ack": "UNKNOWN; this new successful receipt does not recover the earlier draft-01 response.",
+  "actual_post_not_pre_or_prediction": true
+}

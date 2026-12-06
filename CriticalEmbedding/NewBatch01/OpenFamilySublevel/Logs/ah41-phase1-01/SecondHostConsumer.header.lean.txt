@@ -1,0 +1,35 @@
+example
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] W)
+    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)
+    (G : D → QuadraticForm ℝ (StrongDual ℝ V)) (σ : D × Z → E)
+    (p₀ : D) {K : Set Z} {O : Set (D × Z)}
+    (hK : IsCompact K) (hO : IsOpen O) (hguard : {p₀} ×ˢ K ⊆ O)
+    (hσ : ContDiffOn ℝ ∞ σ O)
+    (hcoeff : ContDiffOn ℝ ∞ (fun w : D × Z =>
+      quadraticCoefficientFunctional ((G w.1).comp
+        (e.symm.trans (homogeneousCoordinateEquiv E)).symm.toLinearMap)) O)
+    (hG : ∀ w ∈ O, (G w.1).PosDef)
+    (ha : ∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x)
+    (hne : ∀ Q : QuadraticForm ℝ (StrongDual ℝ V), Q ≠ 0 → ∀ x ∈ K,
+      ¬ (fun y => Q (e (1,σ (p₀,y)))) =ᶠ[𝓝 x] 0)
+    (μ : Measure Z) (hμ : IsAddHaarMeasure μ) :
+    let ξ := fun w : D × Z => e (1, σ w)
+    let ν := fun w : D × Z => (Real.sqrt (G w.1 (ξ w)))⁻¹ • ξ w
+    ∃ (U : Set D) (C₀ ε : ℝ) (N : ℕ),
+      IsOpen U ∧ p₀ ∈ U ∧ U ×ˢ K ⊆ O ∧ 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧
+      (∀ p ∈ U, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+        homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →
+        ∀ t : ℝ, 0 < t → t < ε →
+          μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤
+            ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))) ∧
+      ∀ (b M : ℝ), 0 < b → 0 < M →
+        let L := (homogeneousCoordinateEquiv E).toContinuousLinearMap.comp
+          e.symm.toContinuousLinearMap
+        let m := b / (((1 + ‖L‖) * M) ^ 2)
+        let s := (N : ℝ)⁻¹
+        0 < m ∧ 0 < s ∧ 0 < C₀ * m ^ (-s) ∧ 0 < m * ε ∧
+          ∀ p ∈ U, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+            (∃ v : StrongDual ℝ V, ‖v‖ ≤ M ∧ b ≤ |Q v|) →
+            ∀ t : ℝ, 0 < t → t < m * ε →
+              μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤
+                ENNReal.ofReal ((C₀ * m ^ (-s)) * t ^ s)

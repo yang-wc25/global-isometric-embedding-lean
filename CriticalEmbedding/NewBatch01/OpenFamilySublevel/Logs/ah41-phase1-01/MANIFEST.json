@@ -1,0 +1,123 @@
+{
+  "kind": "AH41_phase1_complete_nonself_manifest",
+  "claim": 7460368786,
+  "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
+  "source_snapshot": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "representation": "Git UTF-8 text blobs; bytes/hash are computed over content including its actual final LF.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/BLUEPRINT.md",
+      "bytes": 10081,
+      "sha256": "e2cf8e2340c10dfd7ea0bb2b20018a0174f5b66f81eb20f51c0fbba7f2ca309a",
+      "git_blob": "88a6062c3fde09e7074f1c533e85e220de0f6f9e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/dag.json",
+      "bytes": 7002,
+      "sha256": "4a39eba22d30f7f32a7f12220cf58a1cb7f3566d751e14ff3aff654764df813e",
+      "git_blob": "ea686bdb693a21daceab56abe3dcd74512cfdc85"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/declarations.txt",
+      "bytes": 907,
+      "sha256": "f5553e53a389a51fea31c3855b3943f95c6be9556bbfd36b38bbfdf4667015d3",
+      "git_blob": "9c00d700969ec559c2131be141b845d0a5a32c0d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/REUSE.md",
+      "bytes": 5630,
+      "sha256": "3f59b729d3e8a4dbee4eaae9dac755a2c7ed08817dff8ea95efa8ebeec920e6e",
+      "git_blob": "2b52d713556cfed7cc84ff195a978a3798d7ef80"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/Context.lean.txt",
+      "bytes": 648,
+      "sha256": "6790313656d0420fcbd0874e22d666589d0a669f66ecc640d92f8e9dc6eeddc2",
+      "git_blob": "4d6d26adff64eb834ae7665edd3f6b63b375a120"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/Gram.header.lean.txt",
+      "bytes": 1397,
+      "sha256": "909d7f6e30ae77cedd43da685e1ddb5611d3cb856b5f2cea223a30d78abddfd4",
+      "git_blob": "6dbcf5a40ea5605a453455477c08181d395aa4e2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/SecondHostConsumer.header.lean.txt",
+      "bytes": 1963,
+      "sha256": "60bce4dfc32c6af6ac6327fdcbf1dd610b6de735e2d8aa12f9110a083d21e1cc",
+      "git_blob": "d769d4a9922cc5b919baefdbfa8811941831828e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/proposal-v1.json",
+      "bytes": 21360,
+      "sha256": "62130eef23cdd8beb2c6730f2e9c1c93047c8b819b573b3adb640e926167073d",
+      "git_blob": "a3c1530a579e51b183e810297593e7693a5b10d5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/reviews.json",
+      "bytes": 8404,
+      "sha256": "15e60611c84315b64a92f4c997f3d07d6fae00e3a3eebe19a9b589909ee9bd5a",
+      "git_blob": "2e828d1447a0e54d56ca90b271d811e1d8410646"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/claim.md",
+      "bytes": 5805,
+      "sha256": "403ec666a30d971259fd35eafdd340e05318b8d5573c39aeb6ad72d3d5da84bb",
+      "git_blob": "e3f177fc7c4a2ac9e2112b08485fd44b8da82392"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/registration.json",
+      "bytes": 1713,
+      "sha256": "9155f95d29b3c883092fe05c09e3ca712df1951fa67cf80838fca68f04d3f134",
+      "git_blob": "f2c6698e7f30965c1d50208510c03e9c1485261a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/source-intake.json",
+      "bytes": 3619,
+      "sha256": "8ebbc704e633f07e2870045c9f2283b746ba459649c41e10b93b06461e130a82",
+      "git_blob": "9880898d91c5940e6022f778f7e237e2e40d67ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/execution-state.json",
+      "bytes": 1235,
+      "sha256": "3b1eb61fefa588ca0b983be00e077162ddaccf1ed0289eea68330884ec4812a9",
+      "git_blob": "ee0b64d275517f935ad5a8b8f4b17ecaa4d73144"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/previous-ah40-root-actual-post.json",
+      "bytes": 10548,
+      "sha256": "621b9be2ce5e7053e667a11b831474dea82a9cc021f77a811c1572968a0fee4f",
+      "git_blob": "73c4c53da707766db69b831de565218173490555"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/previous-ah40-independent-actual-post.json",
+      "bytes": 1815,
+      "sha256": "bf04eec944b415b5871776c6321087f29e36f7275807b7850b96e14c87ab0a00",
+      "git_blob": "b24ccb2c1f0bc4c62712752d56896da76aa06e7e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/previous-ah40-publication-comment.md",
+      "bytes": 4698,
+      "sha256": "b29f569554a1dee85e607f9109f544c7811c2c8f62bb0c3c20fa6dcf9a0f33eb",
+      "git_blob": "62d2d439ba7b288101f9fe8dd66bd755bd7333f6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/independent-registration.json",
+      "bytes": 2059,
+      "sha256": "6b7a166af80bcfdab224c216f82b3546d44fbdac6a2156fdd4b788b6b54b4d3e",
+      "git_blob": "a7cd6a20805394429705a4069684a49525332195"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-phase1-01/README.md",
+      "bytes": 1510,
+      "sha256": "ce5d487b0cb3fa4aeab18a0a378482175f595054a984decf7069f3df0580e574",
+      "git_blob": "3ef8a077dfd40a3bddf7a1afee71430d0d9a68d7"
+    }
+  ],
+  "nonself_files": 18,
+  "nonself_bytes": 90394,
+  "canonical_lean": 0,
+  "proof_bodies": 0,
+  "native_runs": 0,
+  "Theorem1": "OPEN"
+}

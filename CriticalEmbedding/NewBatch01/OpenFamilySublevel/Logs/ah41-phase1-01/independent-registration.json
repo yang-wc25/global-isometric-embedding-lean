@@ -1,0 +1,51 @@
+{
+  "kind": "AH41_independent_registration_and_previous_notice_readback",
+  "decision": "PASS",
+  "observed_start_utc": "2026-12-06T16:02:13.125Z",
+  "observed_end_utc": "2026-12-06T16:02:39.881Z",
+  "fresh_main": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "matching_complete_tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
+  "proposed_path_entries_at_registration": 0,
+  "registration": {
+    "id": 7460368786,
+    "created": "2026-12-06T16:01:53Z",
+    "updated": "2026-12-06T16:01:53Z",
+    "bytes": 5805,
+    "sha256": "403ec666a30d971259fd35eafdd340e05318b8d5573c39aeb6ad72d3d5da84bb",
+    "git": "e3f177fc7c4a2ac9e2112b08485fd44b8da82392"
+  },
+  "issue1": {
+    "page_lengths": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      1,
+      0
+    ],
+    "count": 601,
+    "ordered_ids_bodies_sha256": "3bb0aae3eae6d004100825e9673dfc12234a9efb86835ffcc2a5ca114d667b53",
+    "prior_600_sha256": "af26bf43879eec07241d95130449a0669789f3ad8b03d5814c589b49d032a4af",
+    "all_600_unchanged": true,
+    "only_new_id": 7460368786
+  },
+  "scope": "OpenFamilySublevel/ only, one proposed public Gram.lean theorem and one anonymous SecondHostConsumer.lean. Fixed Haar measure precedes smaller U,C,eps,N. AH40 remains an uncompiled predecessor of the consumer; original #6/#7/#8/B07 roles retained.",
+  "previous_publication_notice_new_GET": {
+    "id": 7460056458,
+    "created": "2026-12-06T15:40:42Z",
+    "updated": "2026-12-06T15:40:42Z",
+    "bytes": 4698,
+    "sha256": "b29f569554a1dee85e607f9109f544c7811c2c8f62bb0c3c20fa6dcf9a0f33eb",
+    "git": "62d2d439ba7b288101f9fe8dd66bd755bd7333f6"
+  },
+  "evidence_boundary": "Both comments retrieved in this readback and cross-checked against the ledger. 22fcd's actual publication is distinct from the earlier 4b43 UNKNOWN ACK. The registration records the newer pre-process ENOENT separately from the older HTTP 502.",
+  "registered_stage": {
+    "proof_bodies": 0,
+    "canonical_sources": 0,
+    "Lean_Lake_type_axiom_commands": 0,
+    "theorem1": "OPEN"
+  },
+  "reader_writes": 0
+}

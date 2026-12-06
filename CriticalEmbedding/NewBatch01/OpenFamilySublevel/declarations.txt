@@ -1,0 +1,18 @@
+AH41 registered phase-one declaration contract
+Claim: 7460368786
+Status: documentation only; zero canonical Lean sources and zero proof bodies.
+
+Planned public producer (exactly one):
+CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound
+Canonical path: CriticalEmbedding/NewBatch01/OpenFamilySublevel/Gram.lean
+Frozen header: Logs/ah41-phase1-01/Gram.header.lean.txt
+
+Planned anonymous consumer (exactly one; no public name):
+Canonical path: CriticalEmbedding/NewBatch01/OpenFamilySublevel/SecondHostConsumer.lean
+Frozen header: Logs/ah41-phase1-01/SecondHostConsumer.header.lean.txt
+
+Shared context: Logs/ah41-phase1-01/Context.lean.txt
+All.lean imports Gram only. Checks.lean imports All and SecondHostConsumer.
+No additional public analytic, compactness or measure theorem is reserved.
+AH40 canonical acceptance remains a prerequisite of the anonymous consumer.
+Theorem 1: OPEN.

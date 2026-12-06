@@ -1,0 +1,103 @@
+{
+  "kind": "AH41_phase1_root_input_and_ownership_intake",
+  "source_snapshot": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "source_tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
+  "proposal": {
+    "bytes": 21360,
+    "git": "a3c1530a579e51b183e810297593e7693a5b10d5",
+    "sha256": "62130eef23cdd8beb2c6730f2e9c1c93047c8b819b573b3adb640e926167073d"
+  },
+  "direct_and_comparison_source_inventory": "All five direct and seventeen comparison immutable identities are retained verbatim in proposal-v1.json; those sources were actually fetched before proposal freeze. The independent reuse report separately records twenty-two fresh full body reads.",
+  "control_files": [
+    {
+      "path": "COORDINATION.md",
+      "bytes": 2276,
+      "git": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+      "actual_full_get": true
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "bytes": 3843,
+      "git": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+      "actual_full_get": true
+    }
+  ],
+  "config_files": [
+    {
+      "key": "lakefile",
+      "bytes": 360,
+      "git": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "actual_full_get": true
+    },
+    {
+      "key": "manifest",
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "actual_full_get": true
+    },
+    {
+      "key": "toolchain",
+      "bytes": 25,
+      "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "actual_full_get": true
+    }
+  ],
+  "absent_controls": {
+    "AGENTS_md": true,
+    "claims_directory": true,
+    "observation": "Complete current tree path enumeration; no such files are fabricated."
+  },
+  "preclaim_guard": {
+    "clock": "2026-12-06 16:01:02 UTC",
+    "main": "22fcd03a065211a384c9747eb23875d787b5e384",
+    "tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
+    "entries": 12115,
+    "leaves": 11421,
+    "comments": 600,
+    "pages": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      0
+    ],
+    "last": 7460056458,
+    "digest": "af26bf43879eec07241d95130449a0669789f3ad8b03d5814c589b49d032a4af",
+    "matches": 0,
+    "proposed_path_entries": 0,
+    "controls_read": true,
+    "reviews_actual_readback": true
+  },
+  "root_actual_proposal_and_review_blob_readback": true,
+  "previous_publication_receipts": {
+    "root": {
+      "bytes": 10548,
+      "git": "73c4c53da707766db69b831de565218173490555",
+      "sha256": "621b9be2ce5e7053e667a11b831474dea82a9cc021f77a811c1572968a0fee4f"
+    },
+    "independent": {
+      "bytes": 1815,
+      "git": "b24ccb2c1f0bc4c62712752d56896da76aa06e7e",
+      "sha256": "bf04eec944b415b5871776c6321087f29e36f7275807b7850b96e14c87ab0a00"
+    },
+    "actual_fresh_get_body_equal_to_preserved_originals": true
+  },
+  "previous_publication_comment": {
+    "id": 7460056458,
+    "bytes": 4698,
+    "git": "62d2d439ba7b288101f9fe8dd66bd755bd7333f6",
+    "sha256": "b29f569554a1dee85e607f9109f544c7811c2c8f62bb0c3c20fa6dcf9a0f33eb",
+    "created_at": "2026-12-06T15:40:42Z",
+    "updated_at": "2026-12-06T15:40:42Z",
+    "root_actual_individual_get_and_full_ledger_match": true
+  },
+  "coverage_limit": "No repository-wide source-body review or native compilation is claimed.",
+  "Theorem1": "OPEN"
+}

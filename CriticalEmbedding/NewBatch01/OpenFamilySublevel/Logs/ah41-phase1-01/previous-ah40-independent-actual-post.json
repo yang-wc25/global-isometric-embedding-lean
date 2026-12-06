@@ -1,0 +1,47 @@
+{
+  "kind": "independent_actual_postpublication",
+  "result": "PASS",
+  "read_started_utc": "2026-12-06T15:35:25Z",
+  "read_ended_utc": "2026-12-06T15:36:22.797Z",
+  "main_first": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "main_last": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "actual_commit": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "sole_parent": "97cc6e4017229e9963d2ea0f18dfeee938b36e06",
+  "old_tree": "51b97bde8e12992809ebe78d4daf7f7c5e31e4d9",
+  "new_tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 23,
+    "modified": 0,
+    "deleted": 0
+  },
+  "recursive_trees": {
+    "both_complete": true,
+    "parent_leaves": 11398,
+    "child_leaves": 11421,
+    "old_paths_retained_with_type_mode_size_git": 11398
+  },
+  "frozen_packet": {
+    "git": "ac0a2a611926ddec5920b58be89e5f64ffb873aa",
+    "bytes": 90027,
+    "sha256": "48b4c760036ee610345fee1009808c836434007f247c8f5cdf9e1ddac2205b7b"
+  },
+  "actual_new_file_readbacks": {
+    "full_GETs": 23,
+    "utf8_bytes": 77200,
+    "literal_contents_match_packet": true,
+    "all_git_sha1_sha256_bytes_tree_mode_match": true
+  },
+  "manifest": {
+    "git": "b764e681bb9b3ede03ffcc378064858428203b83",
+    "sha256": "4f98c85f2962d8c9ef38540f2763e1b15bc7d8971e004fced17dd5edf3a903f8",
+    "bytes": 7388,
+    "matching_nonself_entries": 22,
+    "nonself_utf8_bytes": 69812
+  },
+  "scope": "BroadQuadratic/ACTUAL_HOST_REUSE.md and Logs/ah40-reuse-02 only. Zero canonical Lean files, new public declarations or claims. All 12 planned native gates remain unrun.",
+  "evidence_boundary": "Actual post-CAS GETs by reviewer. Root reports a saved success:true ACK for this release. The earlier 4b43 draft-release ACK remains UNKNOWN.",
+  "reader_native_commands": 0,
+  "reader_remote_writes": 0
+}
