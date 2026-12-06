@@ -1,0 +1,32 @@
+import CriticalEmbedding.ThirdBatch04.GramRegularity.SchurGram
+import CriticalEmbedding.ThirdBatch04.GramRegularity.PivotGramZero
+import CriticalEmbedding.Coefficients.Continuation.AncillaryIncidenceNull
+
+namespace CriticalEmbedding.ThirdBatch04.GramRegularity
+
+open CriticalEmbedding.Coefficients.Continuation Set MeasureTheory
+open scoped ContDiff Matrix.Norms.Elementwise
+
+theorem gramHomogeneousRankBadProjectionNull {p c m n : ℕ} {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
+    (Q : (Fin p → ℝ) × X → Matrix (Fin (c + n)) (Fin (c + n)) ℝ)
+    (read : (Fin p → ℝ) × X → RectPivotData c m n × RectBlock m n)
+    (hQ : ContDiffOn ℝ ∞ Q U) (hread : ContDiffOn ℝ ∞ read U) :
+    let fullRows : (RectPivotData c m n × RectBlock m n) →
+        Matrix (Fin c ⊕ Fin m) (Fin (c + n)) ℝ := fun w =>
+      (Matrix.fromBlocks (Matrix.of w.1.1) (Matrix.of w.1.2.1)
+        (Matrix.of w.1.2.2) (Matrix.of w.2)).submatrix
+        id (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c + n)).symm
+    (∀ z ∈ U, read z ∈ rectangularPivotOpen c m n →
+      (Q z).IsSymm → (Q z).det ≠ 0 → (fullRows (read z)).rank = c →
+      fullRows (read z) * Q z * (fullRows (read z)).transpose = 0 →
+      ∀ W : RectPivotData c m n × RectBlock m n, ∃ δ : Fin p → ℝ,
+        fderiv ℝ Q z (δ, 0) = 0 ∧ fderiv ℝ read z (δ, 0) = W) →
+    Module.finrank ℝ X < m * n + c * (c + 1) / 2 →
+    volume (Prod.fst '' {z : (Fin p → ℝ) × X | z ∈ U ∧
+      read z ∈ rectangularPivotOpen c m n ∧ (Q z).IsSymm ∧
+      (Q z).det ≠ 0 ∧ (fullRows (read z)).rank = c ∧
+      fullRows (read z) * Q z * (fullRows (read z)).transpose = 0}) = 0
+
+end CriticalEmbedding.ThirdBatch04.GramRegularity
