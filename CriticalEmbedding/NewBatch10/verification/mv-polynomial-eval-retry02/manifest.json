@@ -1,0 +1,23 @@
+{
+  "schema": "B10.T28.retry02-preparation-manifest.v1",
+  "scope": "One owned review update plus two owned evidence additions; no canonical Lean or accepted-count change",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/MvPolynomialEvalReview.md",
+      "bytes": 14083,
+      "git_sha": "9bcc4cfd69ca5abf3465b5ab1e6de4a7804cdc7e",
+      "sha256": "ee34a09a53b3985a5201e65b9c56f82fe32372ac870ed20d9de375e25ed9d6c2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-retry02/original-records.json",
+      "bytes": 162569,
+      "git_sha": "bde2af5eb2b07bf53fca821baabfe950183405c3",
+      "sha256": "6049910d0ec6120da70168a852924944c1290785137b87c23cd3c02b0aa192b4"
+    }
+  ],
+  "manifest_lists_itself": false,
+  "native01_exit": 1,
+  "T28_new_accepted_names": 0,
+  "accepted_public_names": 106,
+  "Theorem1": "OPEN"
+}
