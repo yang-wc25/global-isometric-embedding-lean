@@ -1,0 +1,139 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "immutable_commit": "0982920bc3d4c1da4d26384507e78ffe2558767b",
+  "parent_compare_base": "fab51465d2c96d5558af6fb0f5a3fee7c4b46292",
+  "verified_full_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/PHASE1_E.md",
+      "bytes": 11776,
+      "git": "aa43dcb3fbb7e15c43e95eb675be8200fc91955d",
+      "sha256": "8e936c41dac133a437711dce4d14718f3ae4a2f20faa147214fd12f0f30a69c8",
+      "remote_get_git": "aa43dcb3fbb7e15c43e95eb675be8200fc91955d",
+      "body_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/INDEPENDENT_E_PHASE1.md",
+      "bytes": 4878,
+      "git": "9317cf8b406de4df15b427f305659c75abadea4b",
+      "sha256": "6aeeb8cba6de6918eaa6d1425a7ebabc97eb10d39f1b8ddb607e23bc6fe0fece",
+      "remote_get_git": "9317cf8b406de4df15b427f305659c75abadea4b",
+      "body_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/ORIENTED_PHYSICAL_GRAM_REUSE.md",
+      "bytes": 18294,
+      "git": "4caa8bfb1fdc6d6b85a29d37d81e05ee3ac449fb",
+      "sha256": "f930e9030c3a78320ce0721715dbd754f65bf673a367c7c2227e5af66f2b831b",
+      "remote_get_git": "4caa8bfb1fdc6d6b85a29d37d81e05ee3ac449fb",
+      "body_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Specifications/OrientedPhysicalGram.lean.txt",
+      "bytes": 728,
+      "git": "388dce8f6364c4873dbf15b9006107ccc42ccac0",
+      "sha256": "00125684e9d8a5eb23551f5070bfff047ffab2d73719c9a2ccb184d6b265ee45",
+      "remote_get_git": "388dce8f6364c4873dbf15b9006107ccc42ccac0",
+      "body_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Specifications/OrientedPhysicalGramChecks.lean.txt",
+      "bytes": 1554,
+      "git": "79223c580be4e59d5fc871cc47f5e011fe5efd1d",
+      "sha256": "1443159f2eef73a53b6f6022c47980caf7b53bc92b982468071bfd4fb393bbf5",
+      "remote_get_git": "79223c580be4e59d5fc871cc47f5e011fe5efd1d",
+      "body_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/PROGRESS.md",
+      "bytes": 19240,
+      "git": "7ee03bbbdbd2e4900d5e04bc6a19c3a76d1bb81a",
+      "sha256": "43f3ac1bb195ecf431d35e4f99616885ced0fac115dfcb80ff8f25cf615eb18d",
+      "remote_get_git": "7ee03bbbdbd2e4900d5e04bc6a19c3a76d1bb81a",
+      "body_utf8_equal": true
+    }
+  ],
+  "total_files": 6,
+  "total_bytes": 56470,
+  "progress_parent": {
+    "path": "meta/e-progress-before.md",
+    "bytes": 15107,
+    "git": "32c9ec3db96a559fc6f651c1df135f81049f0e5d",
+    "sha256": "30c6145c3ffebf67c4f2d1242c331f17dc9ffd28b6e95b7d868821c71726c068",
+    "remote_get_git": "32c9ec3db96a559fc6f651c1df135f81049f0e5d",
+    "body_utf8_equal": true,
+    "parent_full_get": true,
+    "retained_as_complete_prefix": true,
+    "appended_bytes": 4133
+  },
+  "existing_j1": {
+    "path": "repo/CriticalEmbedding/ThirdBatch08/Specifications/DominatedShiftedCurlChecks.lean.txt",
+    "bytes": 1527,
+    "git": "7d9014694e00362fb178a024f09a59442a15e395",
+    "sha256": "d4ee1e9017e8e0b57d704d395e7877ddb1f178876ddc0b5ddeb12373919d5981",
+    "remote_get_git": "7d9014694e00362fb178a024f09a59442a15e395",
+    "body_utf8_equal": true,
+    "parent_full_get_git": "7d9014694e00362fb178a024f09a59442a15e395",
+    "child_full_get_git": "7d9014694e00362fb178a024f09a59442a15e395",
+    "full_bytes_agree_at_both_refs": true
+  },
+  "both_complete_spec_files_occur_exactly_once_as_dag_code_blocks": true,
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "merge_base": "fab51465d2c96d5558af6fb0f5a3fee7c4b46292",
+    "files": [
+      {
+        "filename": "CriticalEmbedding/ThirdBatch08/INDEPENDENT_E_PHASE1.md",
+        "status": "added",
+        "additions": 25,
+        "deletions": 0,
+        "changes": 25,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch08/ORIENTED_PHYSICAL_GRAM_REUSE.md",
+        "status": "added",
+        "additions": 59,
+        "deletions": 0,
+        "changes": 59,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch08/PHASE1_E.md",
+        "status": "added",
+        "additions": 108,
+        "deletions": 0,
+        "changes": 108,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch08/PROGRESS.md",
+        "status": "modified",
+        "additions": 62,
+        "deletions": 0,
+        "changes": 62,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch08/Specifications/OrientedPhysicalGram.lean.txt",
+        "status": "added",
+        "additions": 20,
+        "deletions": 0,
+        "changes": 20,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch08/Specifications/OrientedPhysicalGramChecks.lean.txt",
+        "status": "added",
+        "additions": 37,
+        "deletions": 0,
+        "changes": 37,
+        "previous_filename": null
+      }
+    ],
+    "exact_whitelist": true
+  },
+  "kind": "Independent immutable phase-one document readback; no E implementation or compilation."
+}

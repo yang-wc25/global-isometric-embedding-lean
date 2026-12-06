@@ -308,3 +308,33 @@ native or Lake invocation has run. Its eventual source, complete type and actual
 `#print axioms` query, independent numeric consumers, and explicit Lake targets
 will be recorded under separate actual runs. Theorem 1 and its outstanding
 geometric, inverse and convergence dependencies remain open.
+
+## 2026-12-06 — fixed Gaussian and orientation-sampling reuse follow-up
+
+This entry preserves the complete 19,240-byte prior progress record from E phase-one commit `0982920bc3d4c1da4d26384507e78ffe2558767b`. It adds no claim, public Lean declaration or acceptance result. The new documents extend the existing D/E reuse discussion and retain the original owners of physical phases, sampling, the two-row inverse and global geometry.
+
+- `COMPLEX_GAUSSIAN_REUSE_SUPPLEMENT.md` independently checks the four TB10 notes at `d01c3f7a7a25701f3a7c4bf3c88d04cb76c82484`. Their explicit seminorm estimate is valid for a real covector, symmetric continuous real-bilinear complex form and a common positive coercivity constant. The two zero indices give the sharp value one. Applying the estimate to the full carrier in material coordinates requires the actual linear coefficient `ell * xi / d`. The stripped envelope can use zero linear coefficient. The normalized whitened vacuum additionally contributes `(ell / pi)^(n/4)` to each seminorm. The original physical identification, parameter derivatives and Jacobian are still required.
+- `ORIENTATION_SAMPLING_CALLERS.md` reviews the original condition-A callers and recommends no additional arithmetic reciprocal theorem. Each label uses its actual ordered rows and actual sampled ratio; constant row combinations in the displayed inverse occur after the small-divisor step. If the actual chosen frame gives the reciprocal ratio, its own derivative and range can feed B before the sample is chosen. On a whole protected slice with `0 < L <= kappa <= U` and derivative floor `c`, this gives reciprocal floor `c/U^2`; the actual frame, law and closed-slice hypotheses remain geometric obligations.
+
+Issue `7463918262` records TB10's request that the original physical-Gaussian owner release a separate general quantitative leaf. It is explicitly a request, and no release was observed in the coordination readback for this entry. This window neither claims that leaf nor grants the original owner's scope. T8-D retains its already registered real radial Gaussian statement.
+
+### Actual validation boundary
+
+At **2026-12-06 20:12:23 UTC**, the original B `b-checks-03` and D `d-native-01` receipts both read `waiting-for-existing-lock`, had empty step lists and had no actual exit code. The original sessions are 9458 and 63280. Their frozen source bytes and the device 65040/inode 934756 lock are unchanged. C's earlier four native steps remain actual exit-zero records; its public theorem's actual axiom query reported only the three standard Lean axioms. No BCD combined Lake gate has executed, and neither J1 nor E has a native or Lake result.
+
+After the published E specifications had both complete readbacks, the original roles prepared and statically reviewed the 3,994-byte producer and 6,376-byte checks. Removing the proof insertions restores the published 728-byte and 1,554-byte specifications exactly. The producer and checks SHA-256 values remain `ed952399c732d49bdf88f64827f6499fdfb5ddb06434a28915109a3fc73c6b7d` and `f047db7163665b4c02f43c41f9d23382eb8333c4a68985aba4119c3e8ebfc416`. They have not been promoted as verified modules.
+
+The prospective validation scripts are statically prepared locally, with these hashes:
+
+| Gate | SHA-256 | Current status |
+| --- | --- | --- |
+| J1 strict native consumer | `244832a7c6e0a4d2d0ca27ff1a94c6df9ca9e9e5f4f84d9a493cd3f3226fa7af` | Not executed |
+| J1 explicit Lake consumer | `d24a1b8489569724a9e414328b71f00dc599268be34152ca79da4c0fcd468012` | Not executed |
+| E strict native producer/checks and typed query | `381e555d9a597c799cae41752485bca4464a01277b838b4f07759af7f0071794` | Not executed |
+| E explicit two-target Lake gate | `39928aa8785673d9bd487dd66fddda012186e8795fce8f35046ed3529b4c15d4` | Not executed |
+
+The E query retains the same-head anonymous consumer, actual `#print sig`, `#check @` and `#print axioms`. Only the axiom command locally disables universe/all printing, keeping the strict three-name whitelist. Its exact 997-byte source has SHA-256 `dd9d45a4e52293d18f4bdeda390f3240a6e4fea41e0ef1bc97a0487f7ab9b13f`. Expanded proof-term printing is not an additional gate. The separate E Lake preparation will use exactly 18 original project source files in a read-only source layer, copied genuine caches and its own writable project output. Static checks reject any extra source-layer file, directory, symlink or special node and bind the eventual native result to the same Lake sources. These design and review facts are not build evidence.
+
+The execution order remains the existing B/D requests, actual BCD explicit and default Lake stages, J1 strict native and separate explicit Lake, then E strict native/query and its own two-target Lake. Actual failures retain their original logs and exits before any repair. No additional native queue, lock replacement, team, descendant agent, branch or automation was created.
+
+The unchanged root entry point still imports the proposition definition `PrescribedMetricTarget`. Its threshold precedes the manifold and metric, it keeps the exact critical dimension and the same map for embedding and metric equality, and it has no orientation, connectedness or parallelization assumption. It is not a proved main theorem. Theorem 1 and its remaining geometric/analytic dependencies stay open.
