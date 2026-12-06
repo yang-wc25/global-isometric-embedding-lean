@@ -1,0 +1,61 @@
+{
+  "main": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "tree": "55d7baabf249b57957bc6fdd5c83ba18e0a8a427",
+  "truncated": false,
+  "files": 11282,
+  "checks": [
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectorGroupCompletion.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectorRestriction.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectorMapExtension.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ClosedClassExtension.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/NormalizedContraction.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/UnitaryStableSymbol.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/FredholmCompositionSquare.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereKoszulSymbol.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereToeplitzParametrix.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereMatrixAntipodal.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereKoszulAntipodal.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereTensorToeplitzAmplification.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereTensorToeplitzAmplifiedCompact.lean",
+      "present": false
+    }
+  ],
+  "scope": "path presence only; ownership retained"
+}

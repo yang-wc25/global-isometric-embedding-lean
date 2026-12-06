@@ -1,0 +1,20 @@
+{
+  "entry": "tools.exec_command",
+  "cmd": "pwd",
+  "workdir": "/workspace/scratch/b4ae3891f810",
+  "shell": "/bin/bash",
+  "login": false,
+  "process_created": false,
+  "output_received": false,
+  "error": "failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket: HTTP error: 502 Bad Gateway",
+  "source": "actual tool error returned in this turn",
+  "native_result": "not started",
+  "timestamp": "No exact clock timestamp captured for this probe; preserve the actual error without inventing a start/end time.",
+  "native_evidence": "No Lean/Lake or theorem query was created by this probe.",
+  "historical_status": {
+    "R3": "UNKNOWN",
+    "R4": "UNKNOWN",
+    "original_R5": "UNEXECUTED",
+    "joint_57_106_02": "completed and published; unchanged"
+  }
+}

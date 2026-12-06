@@ -1,0 +1,1370 @@
+{
+  "schema": "B10.root-actual-post-CAS-full-readback.v1",
+  "started_utc": "2026-12-06 13:33:36 UTC",
+  "finished_utc": "2026-12-06 13:34:40 UTC",
+  "actual_main": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "commit": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "parent": "0063ce8c2c21cc1b75c8de290796997fb3f2e859",
+  "tree": "55d7baabf249b57957bc6fdd5c83ba18e0a8a427",
+  "old_files_unchanged": 11116,
+  "new_files": 166,
+  "full_files": 11282,
+  "actual_main_before_and_after_equal": true,
+  "independent_post_audit": "PASS_ACTUAL_POST_PUBLICATION_166_FILES",
+  "force": false,
+  "expected_sha": "0063ce8c2c21cc1b75c8de290796997fb3f2e859",
+  "full_read_files": 166,
+  "distinct_blobs": 152,
+  "stored_bytes": 6006515,
+  "original_bytes": 23353028,
+  "all_remote_file_contents_equal_locally_verified_payload": true,
+  "gzip_files": 25,
+  "new_canonical_lean": 14,
+  "new_public_names": 8,
+  "published_B10_names": 106,
+  "Theorem1": "OPEN",
+  "post_read_transport_event": {
+    "index": 145,
+    "tool_error": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/github.fetch_blob`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+        }
+      ],
+      "isError": true
+    },
+    "ordinary_same_blob_retry": "exact bytes obtained; remaining full read completed",
+    "note": "Exact returned MCP -32603 Internal error recorded; no native result was affected."
+  },
+  "files": [
+    {
+      "i": 0,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetProducts.lean",
+      "sha": "9bf0972710cf14187d94f299bdd6e72a0ca1766c",
+      "bytes": 4292,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 1,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetProductsChecks.lean",
+      "sha": "3609269bc592ca7e64a3245a293431cf9966ae05",
+      "bytes": 2246,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 2,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetParameter.lean",
+      "sha": "3e8fd950048b7fada8f2f4333aea82e2774fbc3b",
+      "bytes": 2018,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 3,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetParameterChecks.lean",
+      "sha": "ebd3d6a9c287727efb39ac6099c03bee7e62110e",
+      "bytes": 2086,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 4,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetSpacetimeChecks.lean",
+      "sha": "f2d6e4a58782ce7cfbf7f9694108db56ec781d28",
+      "bytes": 5948,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 5,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetScalarWeight.lean",
+      "sha": "71abb309e547c55095d36ed23f0f493966700aa6",
+      "bytes": 2023,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 6,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetCoordinateChange.lean",
+      "sha": "8228428df8b82131baa90f1c262c920c7af244f8",
+      "bytes": 2377,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 7,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetReparametrization.lean",
+      "sha": "53ea1fc3e3925e230cb5f0d940f0e2ba29f97bf7",
+      "bytes": 2243,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 8,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetRegularZeros.lean",
+      "sha": "9f44e462205cc0b76b28e2c63bbed8311e6c56ee",
+      "bytes": 8273,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 9,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetRegularZerosChecks.lean",
+      "sha": "1b969800fba759a746e360aa9d8899df6ccca97a",
+      "bytes": 3919,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 10,
+      "path": "CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean",
+      "sha": "332fd9c63ab975698d2d7d51e5ce4acf5c773a8c",
+      "bytes": 5650,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 11,
+      "path": "CriticalEmbedding/NewBatch10/EqualDimRegularZerosChecks.lean",
+      "sha": "60b6abc3366da8a5a01ac11cb6171159371a09b2",
+      "bytes": 3076,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 12,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetPostcomposition.lean",
+      "sha": "67d46ec778a4c6a0229d5029139a5796cd617868",
+      "bytes": 2285,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 13,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetPostcompositionChecks.lean",
+      "sha": "af3daa084db087d46422c1e1f4a6e7eefd558cf2",
+      "bytes": 5178,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 14,
+      "path": "CriticalEmbedding/NewBatch10/FirstJetNativeRelease.md",
+      "sha": "e9397493755906d16d39814a5a5c31f9bda2934b",
+      "bytes": 8650,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 15,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/clone-package-Cli.log",
+      "sha": "b972d9732c7898a0d09882e4949de81d327fbab9",
+      "bytes": 654,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 16,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/clone-package-LeanSearchClient.log",
+      "sha": "3306c229c70720348cdd31fdcd694f82bfb484cf",
+      "bytes": 667,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 17,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/clone-package-Qq.log",
+      "sha": "f9502c60fc2c4aa83f299ccb5739ba217c408f8f",
+      "bytes": 653,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 18,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/clone-package-aesop.log",
+      "sha": "fe8ba661f19ba3109291b70f9cbeb6e08b91e319",
+      "bytes": 656,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 19,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/clone-package-batteries.log",
+      "sha": "9c990eb1ed80574ac8c1f3e064d85d0fe4549965",
+      "bytes": 660,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 20,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/clone-package-globalEmbedding.log",
+      "sha": "73bed0d03bb127f69895491770cdccd4a4bc2754",
+      "bytes": 666,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 21,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/clone-package-importGraph.log",
+      "sha": "4fb4b6639b8c5a8940b4717da40c62839345dcab",
+      "bytes": 662,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 22,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/clone-package-mathlib.log",
+      "sha": "ad95a218feb8ffde13594fd253a6b5385ff8f19f",
+      "bytes": 658,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 23,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/clone-package-plausible.log",
+      "sha": "bcc44e8214d544c9d7d42d505cb3bd41bc39f9ce",
+      "bytes": 660,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 24,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/clone-package-proofwidgets.log",
+      "sha": "ef6ab6cb8e88e5fc179a60ff98fd341169404056",
+      "bytes": 663,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 25,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/entry-restoration.json",
+      "sha": "581b75d86db074e85c084f019f522bfefff13dd1",
+      "bytes": 487,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 26,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/expected-main-tree-0063ce8c.json.gz",
+      "sha": "687d6365ab06a9c04e254443abe97cfc35ac0846",
+      "bytes": 384441,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 27,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/expected-main-tree.json.gz",
+      "sha": "27a081045e32b1de06188705b2e3c49a4696f909",
+      "bytes": 380268,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 28,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/foreign-main-0063ce8c-blobs.receipt.json",
+      "sha": "383e047be162a390a0f477c3fb5c531e5281ce32",
+      "bytes": 246,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 29,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/full-main-materialization-0063ce8c.json",
+      "sha": "9cf8b35f94229c654e91c3fb5fbcba2358423c73",
+      "bytes": 460,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 30,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/full-main-materialization-final.json",
+      "sha": "76fef448ae8f907a34dc07b2f1403e9811f24826",
+      "bytes": 366,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 31,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/immutable-blob-upload-checkpoint.json",
+      "sha": "36a0473008860af04204bc1165f89193e130fe8b",
+      "bytes": 18088,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 32,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/independent-foreign-main-0063ce8c.json",
+      "sha": "2f830f8b19962a8f33af53ea1e0efdf9c40ce3ef",
+      "bytes": 942,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 33,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/independent-joint-native.json",
+      "sha": "afd206dfca0d700f96dcf2a6584d1cf719f2206c",
+      "bytes": 2091,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 34,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/independent-joint02-native.json",
+      "sha": "384c3df5f6a8685f4da56c768fe6090cfdb460d7",
+      "bytes": 1779,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 35,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/independent-source-baseline.json",
+      "sha": "e6a993d924966bd4ded895f0ab04428550412c44",
+      "bytes": 1520,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 36,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/main-clone.json",
+      "sha": "773238073501e32779ccc531f6bc0ade818abf95",
+      "bytes": 697,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 37,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/main-clone.log",
+      "sha": "4759dfeb61a5cd65236c424906fa2199edce777c",
+      "bytes": 138,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 38,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/materialize_main_blobs.py.txt",
+      "sha": "c3571a12dc15185a5757994e0e3ef4bca5fbc227",
+      "bytes": 1628,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 39,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/mathlib-frontier-120.txt",
+      "sha": "da548a6ed6deedefcf8af78340453e7086f27e0e",
+      "bytes": 5019,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 40,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/native-joint-lease-root-readback.json",
+      "sha": "c7a59b9bb88ba0320aef9ece2a1aa6969cecf1ba",
+      "bytes": 3951,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 41,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/official-toolchain-download.log",
+      "sha": "e8493a279b5a16ced67943f60fd2e6421693c540",
+      "bytes": 59,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 42,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/official-toolchain-extract.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 43,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/package-source-recovery.json",
+      "sha": "85baf170eca6e14fd40d08c82c6ce9b6fd48a696",
+      "bytes": 8471,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 44,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/partial-main-after-rate-limit.json.gz",
+      "sha": "425a4ac9e4078560ce5fc7867f0c386f555628f3",
+      "bytes": 9026,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 45,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/pinned-package-manifest.json",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "bytes": 3531,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 46,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/recover_official_cache.py.txt",
+      "sha": "17b2a9beb6ee96cd93c26594e2f424269ae0a680",
+      "bytes": 5676,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 47,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/restore_pinned_packages.py.txt",
+      "sha": "b920c10129b458640bf1b4124fc86bc125b14d8c",
+      "bytes": 2796,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 48,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/toolchain-recovery.json",
+      "sha": "853bf66c8fcdf96a1b3e863db2293ce949c24783",
+      "bytes": 2522,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 49,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/cache-recovery-01/lake-version.log",
+      "sha": "f1eb7e69401edd5f9d72650e44c3993ab29395bf",
+      "bytes": 53,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 50,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/cache-recovery-01/lean-version.log",
+      "sha": "6081cfbd1bdb79493f0c1f89530d0306670dede0",
+      "bytes": 106,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 51,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/cache-recovery-01/official-cache-get-120.log",
+      "sha": "b56b2770a011efec368908b64447cb329be51fcb",
+      "bytes": 6309,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 52,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/cache-recovery-01/receipt.json.gz",
+      "sha": "a1be8f11ee4c3f648d9504ccef5c195c724d0c12",
+      "bytes": 244024,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 53,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-01/receipt.json",
+      "sha": "fc532b992c4e62c7ec2e51751f1e835a826cd89a",
+      "bytes": 14157,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 54,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-02/accepted-98-axioms-strict.log",
+      "sha": "f743850f1db84db34df9f8d5e2ef84fa2bcca48b",
+      "bytes": 12106,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 55,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-02/joint-43-targets.log.gz",
+      "sha": "6e148704001d749f3cf4773cb900443033992fae",
+      "bytes": 30058,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 56,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-02/receipt.json.gz",
+      "sha": "bf579c7ef3a7c62e62055c9522f9a71cd10b5706",
+      "bytes": 265027,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 57,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-preparation/Accepted98Axioms.lean.txt",
+      "sha": "b212d0820463702aa1cf98dbc83f11776f4d63c8",
+      "bytes": 9913,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 58,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-preparation/plan.json",
+      "sha": "99e20d4fed134197ebbe9f5a8d30f4ea96ca4749",
+      "bytes": 13399,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 59,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-preparation/verify_source_baseline.py.txt",
+      "sha": "adb0e06c3a0d3fccf592c01d37bb75f18716e347",
+      "bytes": 8607,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 60,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-preparation-02/Accepted98Axioms.lean.txt",
+      "sha": "b212d0820463702aa1cf98dbc83f11776f4d63c8",
+      "bytes": 9913,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 61,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-preparation-02/plan.json",
+      "sha": "14985a6a7a85784a0e6f6025a3d36e841775715f",
+      "bytes": 13801,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 62,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-preparation-02/verify_source_baseline.py.txt",
+      "sha": "832fdca2c7cc2d408fbd6d6610accfb29fb89ac5",
+      "bytes": 8806,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 63,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/r5-preparation/Accepted98Axioms.lean.txt",
+      "sha": "b212d0820463702aa1cf98dbc83f11776f4d63c8",
+      "bytes": 9913,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 64,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/r5-preparation/plan.json",
+      "sha": "7889c182e6b9e339d8647146725a8057cbabc65f",
+      "bytes": 11616,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 65,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/r5-preparation/verify_fresh_baseline.py.txt",
+      "sha": "5314ddedb9d113a99336630d6badb0904d9629e7",
+      "bytes": 8124,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 66,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-groups-preparation/plan.json",
+      "sha": "d4ffdf534e16cf0933a9696991e455ed8a0c92bd",
+      "bytes": 30095,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 67,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-groups-preparation/plan_v2.json",
+      "sha": "8b934ccdbee19ce23783f9eb8b359de3c69ce997",
+      "bytes": 33296,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 68,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-groups-preparation/run_group.py.txt",
+      "sha": "88300f6ff2c7d41413dcfb20ce6cb926a2a8fdb7",
+      "bytes": 11228,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 69,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-groups-preparation/run_group_v2.py.txt",
+      "sha": "06afea2e0b3d1d2577b855c738a443ccf7d5b574",
+      "bytes": 11691,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 70,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-groups-preparation/run_group_v3.py.txt",
+      "sha": "73397ff4bc23db3d3f3ff00655082d0cfbf7a9a0",
+      "bytes": 12141,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 71,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-preparation/plan.json",
+      "sha": "f583dde28aa12900434f77839fa49fbc619d29d4",
+      "bytes": 37019,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 72,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-preparation/verify_joint.py.txt",
+      "sha": "2465be3495e6fd9bc5d1ece3ea91ae8ad377c492",
+      "bytes": 10497,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 73,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-01/Joint106Axioms-strict.log",
+      "sha": "5e4069c721149cbc77bbcda100d31907a2dd9c2f",
+      "bytes": 13152,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 74,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-01/NewEightFullTypes-strict.log",
+      "sha": "b5cbdd0602e7581c8cec51248dcf3eac872bdb63",
+      "bytes": 10742,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 75,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-01/joint-57-targets.log.gz",
+      "sha": "cbeef34fd1d0a4350eb754584f2f1cdbf7697471",
+      "bytes": 35004,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 76,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-01/receipt.json.gz",
+      "sha": "0bfe8b2f6ad2a4ec3e51e432e798143d4952803f",
+      "bytes": 254181,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 77,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-01/whole-default-lake-build.log",
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "bytes": 1859,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 78,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-preparation-02/plan.json",
+      "sha": "8e353a9043d4afc29f6fc2a1c1eb2cb5e5b52066",
+      "bytes": 37515,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 79,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-preparation-02/verify_joint.py.txt",
+      "sha": "2a8ba9f9f8416827cefdcdfeb9900e69144cbc86",
+      "bytes": 10587,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 80,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-02/Joint106Axioms-strict.log",
+      "sha": "5e4069c721149cbc77bbcda100d31907a2dd9c2f",
+      "bytes": 13152,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 81,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-02/NewEightFullTypes-strict.log",
+      "sha": "b5cbdd0602e7581c8cec51248dcf3eac872bdb63",
+      "bytes": 10742,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 82,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-02/joint-57-targets.log.gz",
+      "sha": "7ef9f649e7cae8ac843f3c8985bc0c1456213623",
+      "bytes": 35075,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 83,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-02/receipt.json.gz",
+      "sha": "d499b3d9aabe8ade245a3af7c852d5ff5536d70b",
+      "bytes": 255372,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 84,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-02/whole-default-lake-build.log",
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "bytes": 1859,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 85,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T19/attempt-01/FirstJetProducts-dependencies.log",
+      "sha": "58fe2cc6322d29c94ade56b12acaa9289f8df961",
+      "bytes": 42,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 86,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T19/attempt-01/FirstJetProducts-lake.log",
+      "sha": "8ee23cd825a9a6216a008b0610883f767dc1b734",
+      "bytes": 293,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 87,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T19/attempt-01/FirstJetProducts-strict.log",
+      "sha": "c23e593844b00a8c55768580609f06f467da0475",
+      "bytes": 113,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 88,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T19/attempt-01/FirstJetProductsChecks-lake.log",
+      "sha": "647a83203f1b83b579ea191e34425771d28b317c",
+      "bytes": 1306,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 89,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T19/attempt-01/FirstJetProductsChecks-strict.log",
+      "sha": "992673f03775a60c21d5ea61a7a794362c9d96e3",
+      "bytes": 798,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 90,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T19/attempt-01/receipt.json.gz",
+      "sha": "29c858d7998d0229d2f829065582aece607fc62e",
+      "bytes": 247540,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 91,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T20/attempt-01/FirstJetParameter-dependencies.log",
+      "sha": "6dadb8bae40303f662f712d16706efce74dd174c",
+      "bytes": 42,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 92,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T20/attempt-01/FirstJetParameter-lake.log",
+      "sha": "c33e3c388af219d0beb3317b36655b9881be9756",
+      "bytes": 302,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 93,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T20/attempt-01/FirstJetParameter-strict.log",
+      "sha": "209639f11531a4d9a0504b2a83053f888ec6ed04",
+      "bytes": 120,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 94,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T20/attempt-01/FirstJetParameterChecks-lake.log",
+      "sha": "ac2d59cad83d86e08230479d6da2e07220349562",
+      "bytes": 1222,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 95,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T20/attempt-01/FirstJetParameterChecks-strict.log",
+      "sha": "17810771086856cdf993a2a7845365755e209feb",
+      "bytes": 702,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 96,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T20/attempt-01/receipt.json.gz",
+      "sha": "c7f61bd1712c617ed0b879bae8a09b8cd7eb5601",
+      "bytes": 247549,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 97,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T21/attempt-01/FirstJetSpacetimeChecks-lake.log",
+      "sha": "0856603763776903dd8786b6d624992674ecf72f",
+      "bytes": 2411,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 98,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T21/attempt-01/FirstJetSpacetimeChecks-strict.log",
+      "sha": "c1af46ebd55e5c37f72c34b064654a8332861601",
+      "bytes": 1500,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 99,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T21/attempt-01/receipt.json.gz",
+      "sha": "94d0ea202faa49dbb674c0187d3d27a5c69afe94",
+      "bytes": 246279,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 100,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-01/FirstJetScalarWeight-dependencies.log",
+      "sha": "771d6f9eff157badf692eeae58d4bb934a89c9ab",
+      "bytes": 42,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 101,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-01/FirstJetScalarWeight-lake.log",
+      "sha": "317cfce1d58218437a3821f160498f0e939d339e",
+      "bytes": 309,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 102,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-01/FirstJetScalarWeight-public-type-strict.log.gz",
+      "sha": "d6f9c460f60416eb7e812fc94f3d616fca82b443",
+      "bytes": 2972,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 103,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-01/FirstJetScalarWeight-strict.log",
+      "sha": "829baf48731546f2f44159f21bdc54237abf8bba",
+      "bytes": 121,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 104,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-01/receipt.json.gz",
+      "sha": "5a32366a6dfd3ab5d883ef45319c1f95e813266e",
+      "bytes": 245746,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 105,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-02/FirstJetScalarWeight-dependencies.log",
+      "sha": "771d6f9eff157badf692eeae58d4bb934a89c9ab",
+      "bytes": 42,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 106,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-02/FirstJetScalarWeight-lake.log",
+      "sha": "9b2263861a6566f8658676c1b08ba42d897cfc90",
+      "bytes": 305,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 107,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-02/FirstJetScalarWeight-public-type-strict.log",
+      "sha": "fd7629649078c0b9ce8db7c5ed81bbfb521c91b3",
+      "bytes": 1181,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 108,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-02/FirstJetScalarWeight-strict.log",
+      "sha": "829baf48731546f2f44159f21bdc54237abf8bba",
+      "bytes": 121,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 109,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-02/receipt.json.gz",
+      "sha": "874c9d455705ec0f1a8e7271bd6043f5ab5ef181",
+      "bytes": 246341,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 110,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-01/FirstJetCoordinateChange-dependencies.log",
+      "sha": "e57867037f34dcef9e4ec8c1c91542073e84dbe7",
+      "bytes": 42,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 111,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-01/FirstJetCoordinateChange-lake.log",
+      "sha": "a4b05fd8a32c010807d0de235c9acfa1278858dd",
+      "bytes": 324,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 112,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-01/FirstJetCoordinateChange-public-type-strict.log.gz",
+      "sha": "fd07dd5b9404b5d56bde90b38f506f44da6db759",
+      "bytes": 3380,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 113,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-01/FirstJetCoordinateChange-strict.log",
+      "sha": "18cda3a444e404ffec46831c3864f293149489b1",
+      "bytes": 128,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 114,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-01/receipt.json.gz",
+      "sha": "e4767909f59b522476d045a70bcc253d38e0236b",
+      "bytes": 245754,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 115,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-02/FirstJetCoordinateChange-dependencies.log",
+      "sha": "e57867037f34dcef9e4ec8c1c91542073e84dbe7",
+      "bytes": 42,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 116,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-02/FirstJetCoordinateChange-lake.log",
+      "sha": "caed3bbfea56ccb6f5e720a0469417a89fa746a1",
+      "bytes": 320,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 117,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-02/FirstJetCoordinateChange-public-type-strict.log",
+      "sha": "cc703283a8c136c6f624640885e40a5841bda51b",
+      "bytes": 1328,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 118,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-02/FirstJetCoordinateChange-strict.log",
+      "sha": "18cda3a444e404ffec46831c3864f293149489b1",
+      "bytes": 128,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 119,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-02/receipt.json.gz",
+      "sha": "995567dae8fdfdc4d3aade1da69488ea557df5cd",
+      "bytes": 246345,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 120,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T24/attempt-01/FirstJetReparametrization-dependencies.log",
+      "sha": "3e925729397d3a7196c63d417a9489cd22b5b5f2",
+      "bytes": 42,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 121,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T24/attempt-01/FirstJetReparametrization-lake.log",
+      "sha": "a19b1842bf306515f7f0581d9d7ae1f84ec3ccae",
+      "bytes": 319,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 122,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T24/attempt-01/FirstJetReparametrization-public-type-strict.log",
+      "sha": "946cfe38df9001cd5d10d233c1b64a9c631ac51e",
+      "bytes": 1273,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 123,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T24/attempt-01/FirstJetReparametrization-strict.log",
+      "sha": "b457c76ef82d3418af6be8c9bcc77712c6f9c6b3",
+      "bytes": 121,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 124,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T24/attempt-01/receipt.json.gz",
+      "sha": "2704e2ee41ea94601f58680ca550ee55b5af280d",
+      "bytes": 246341,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 125,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-01/FirstJetRegularZeros-dependencies.log",
+      "sha": "2b5a311fcc369d8d55085b6742e33dc4a235aaf4",
+      "bytes": 3910,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 126,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-01/FirstJetRegularZeros-lake.log",
+      "sha": "23c653dca556e98d1448d9b487f81cad0fff591f",
+      "bytes": 4435,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 127,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-01/FirstJetRegularZeros-strict.log",
+      "sha": "ba8d8cbba603272e133021e26f207664907e12bf",
+      "bytes": 144,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 128,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-01/FirstJetRegularZerosChecks-strict.log",
+      "sha": "7cc157d8087497a73af5cbb942c6c4a2a3cae4c8",
+      "bytes": 11514,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 129,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-01/receipt.json.gz",
+      "sha": "3f15d38307ce1f45d55ee1fcbc79fc498c79cec0",
+      "bytes": 245253,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 130,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-02/FirstJetRegularZeros-dependencies.log",
+      "sha": "431fcaa13fbc3eea6852b1d471db1ebfcb12f727",
+      "bytes": 3910,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 131,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-02/FirstJetRegularZeros-lake.log",
+      "sha": "0ee5550e4b157c662f4fec76e9f011498790b312",
+      "bytes": 4431,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 132,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-02/FirstJetRegularZeros-strict.log",
+      "sha": "ba8d8cbba603272e133021e26f207664907e12bf",
+      "bytes": 144,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 133,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-02/FirstJetRegularZerosChecks-lake.log",
+      "sha": "57411e2b9522850fd81a238a5ce25c17f8761625",
+      "bytes": 15976,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 134,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-02/FirstJetRegularZerosChecks-strict.log",
+      "sha": "c8c45e21f295d55cc615910b6d08e363597011ab",
+      "bytes": 11314,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 135,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T25/attempt-02/receipt.json.gz",
+      "sha": "0ac0562e86b5adbab602e688ab99f59528db1195",
+      "bytes": 245877,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 136,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-01/EqualDimRegularZeros-dependencies.log",
+      "sha": "d04040a7d7812d981577c54388d995b1c74b99f4",
+      "bytes": 2558,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 137,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-01/EqualDimRegularZeros-lake.log",
+      "sha": "7dcc0aca6a9775cd555aa76b83fe6a60a477b00f",
+      "bytes": 3100,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 138,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-01/EqualDimRegularZeros-strict.log",
+      "sha": "707bc5682fd61092fda2b0f3d048ffdf15fefcb0",
+      "bytes": 155,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 139,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-01/EqualDimRegularZerosChecks-strict.log",
+      "sha": "8554a54ea34eb559926a2bf25d5521c91a8dc3e8",
+      "bytes": 10186,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 140,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-01/receipt.json.gz",
+      "sha": "6ad3018c4ba44dc30dfe54d116a3a8c1b87ffafe",
+      "bytes": 245286,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 141,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-02/EqualDimRegularZeros-dependencies.log",
+      "sha": "c02db8312e69cc76613536681aae7ed36f93eefd",
+      "bytes": 2558,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 142,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-02/EqualDimRegularZeros-lake.log",
+      "sha": "3ba2efff2b871292d4ced233cc6dbb8b4e5e65bd",
+      "bytes": 3096,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 143,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-02/EqualDimRegularZeros-strict.log",
+      "sha": "707bc5682fd61092fda2b0f3d048ffdf15fefcb0",
+      "bytes": 155,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 144,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-02/EqualDimRegularZerosChecks-lake.log",
+      "sha": "04c6493e8a2a83a0843668cd2c6ce709feb2d4e2",
+      "bytes": 13150,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 145,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-02/EqualDimRegularZerosChecks-strict.log",
+      "sha": "036916e1f4d570c62daf745fa15377c58f99f5b0",
+      "bytes": 9823,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 146,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T26/attempt-02/receipt.json.gz",
+      "sha": "8afff4bb7545ad428e8209dce6d3335e28d4d842",
+      "bytes": 245883,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 147,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T27/attempt-01/FirstJetPostcomposition-dependencies.log",
+      "sha": "fbf46136c4a27d3327d9cccbb55444d22ab5ec83",
+      "bytes": 42,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 148,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T27/attempt-01/FirstJetPostcomposition-lake.log",
+      "sha": "bf061c8a9385a89867504f759a72aac735fc1495",
+      "bytes": 338,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 149,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T27/attempt-01/FirstJetPostcomposition-strict.log",
+      "sha": "da286f6d8db3efb1d1bca7e475532c5078ff02a0",
+      "bytes": 144,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 150,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T27/attempt-01/FirstJetPostcompositionChecks-dependencies.log",
+      "sha": "3d6aa7711fae4046714237ee07a360e837a995ac",
+      "bytes": 1816,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 151,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T27/attempt-01/FirstJetPostcompositionChecks-lake.log",
+      "sha": "e09e2f88c120edf77e173349c3af3d898bd53b68",
+      "bytes": 3113,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 152,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T27/attempt-01/FirstJetPostcompositionChecks-strict.log",
+      "sha": "a96e16fc1e0536e90cd4347116f58378e361eb5a",
+      "bytes": 771,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 153,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T27/attempt-01/receipt.json.gz",
+      "sha": "b9e7763c5be756eb20eee9ec3c8f79bb81d94a6d",
+      "bytes": 247751,
+      "encoding": "base64",
+      "exact_payload": true
+    },
+    {
+      "i": 154,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-01/Joint106Axioms.lean.txt",
+      "sha": "a152b105f5575206b98928c0b190b11cdafc0fe7",
+      "bytes": 11407,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 155,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-01/NewEightFullTypes.lean.txt",
+      "sha": "4f8e19e5056291cc7039224f0b45a07f55618310",
+      "bytes": 2210,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 156,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-02/Joint106Axioms.lean.txt",
+      "sha": "a152b105f5575206b98928c0b190b11cdafc0fe7",
+      "bytes": 11407,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 157,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/joint-57-106-02/NewEightFullTypes.lean.txt",
+      "sha": "4f8e19e5056291cc7039224f0b45a07f55618310",
+      "bytes": 2210,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 158,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-01/FirstJetScalarWeightPublicType.lean.txt",
+      "sha": "2129f7e16f4278e33d300695423ab1f9a578bdab",
+      "bytes": 261,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 159,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T22/attempt-02/FirstJetScalarWeightPublicType.lean.txt",
+      "sha": "32e75a71868c3d7662c0710698b46127bdeb5442",
+      "bytes": 442,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 160,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-01/FirstJetCoordinateChangePublicType.lean.txt",
+      "sha": "dcea8f2e095721497fb6b2204c01285f9882bfe9",
+      "bytes": 275,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 161,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T23/attempt-02/FirstJetCoordinateChangePublicType.lean.txt",
+      "sha": "31119a47124344572b28ae2ddd1f66852964be3f",
+      "bytes": 456,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 162,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/T24/attempt-01/FirstJetReparametrizationPublicType.lean.txt",
+      "sha": "6508e08e174e4d008eee2202d9e979687858ad2f",
+      "bytes": 447,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 163,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/source-baseline-02/Accepted98Axioms.lean.txt",
+      "sha": "b212d0820463702aa1cf98dbc83f11776f4d63c8",
+      "bytes": 9913,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 164,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/main-materialization-receipts.json",
+      "sha": "ad5145208cf90db8e2b7f7dc16f591c429e901c4",
+      "bytes": 47878,
+      "encoding": "utf-8",
+      "exact_payload": true
+    },
+    {
+      "i": 165,
+      "path": "CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/publication-manifest.json",
+      "sha": "e71c01ea7fa57056fd4f6f177f3f134e10bbff55",
+      "bytes": 197286,
+      "encoding": "utf-8",
+      "exact_payload": true
+    }
+  ]
+}
