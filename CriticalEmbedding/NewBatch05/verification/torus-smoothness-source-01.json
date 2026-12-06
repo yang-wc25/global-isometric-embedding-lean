@@ -1,0 +1,31 @@
+{
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/TorusSmoothness.olean",
+    "CriticalEmbedding/NewBatch05/TorusSmoothness.lean"
+  ],
+  "outer_flock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "b1b3f3fcbb16a76a5be162a4106d71ba139cbbcfc3962f2e57ecfc03246864d5",
+  "reader_sha256": "14fc0caa867902c788bc084bc624b016d242d7dea2e9aee0cc5211999e820499",
+  "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSmoothness-01.lean",
+  "snapshot_sha256": "b1b3f3fcbb16a76a5be162a4106d71ba139cbbcfc3962f2e57ecfc03246864d5",
+  "object_before": null,
+  "object_after": null,
+  "inputs": {
+    "UT27_source": "1f5bdc58bf9dd4af3a82f6269358ca52899e678919fda08f28d561135a22db49",
+    "UT27_object": "29edb0d6ba486d59b7c9727e211561332410a0c9e8b84263e4f645dbc057f1cd",
+    "plan": "7fcb67174b39c79986d81e3d449280c9862ce018ec2dc53d1a720af170e6f29b"
+  },
+  "inputs_after": {
+    "UT27_source": "1f5bdc58bf9dd4af3a82f6269358ca52899e678919fda08f28d561135a22db49",
+    "UT27_object": "29edb0d6ba486d59b7c9727e211561332410a0c9e8b84263e4f645dbc057f1cd",
+    "plan": "7fcb67174b39c79986d81e3d449280c9862ce018ec2dc53d1a720af170e6f29b"
+  },
+  "exit_code": 1,
+  "elapsed_seconds": 25.418122489005327,
+  "raw_log_sha256": "bb0fa4c28372c9327029a8bbe360e473893eb6713fd79780816e2ee32d426e0e"
+}

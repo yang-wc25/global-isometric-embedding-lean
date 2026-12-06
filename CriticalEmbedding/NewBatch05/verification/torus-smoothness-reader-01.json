@@ -1,0 +1,29 @@
+{
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/TorusSmoothnessImport.lean"
+  ],
+  "outer_flock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "b55d5a1cfbc24c89158b3a7baba27d11ffdb275af084211341e315d7e36f7448",
+  "reader_sha256": "14fc0caa867902c788bc084bc624b016d242d7dea2e9aee0cc5211999e820499",
+  "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSmoothnessReader-01.lean",
+  "snapshot_sha256": "14fc0caa867902c788bc084bc624b016d242d7dea2e9aee0cc5211999e820499",
+  "object_before": "bf10f3d22478d09be73741e14fdc5279a0df53acd351a9f44745ab0f8fbdf74d",
+  "object_after": "bf10f3d22478d09be73741e14fdc5279a0df53acd351a9f44745ab0f8fbdf74d",
+  "inputs": {
+    "UT27_source": "1f5bdc58bf9dd4af3a82f6269358ca52899e678919fda08f28d561135a22db49",
+    "UT27_object": "29edb0d6ba486d59b7c9727e211561332410a0c9e8b84263e4f645dbc057f1cd",
+    "plan": "7fcb67174b39c79986d81e3d449280c9862ce018ec2dc53d1a720af170e6f29b"
+  },
+  "inputs_after": {
+    "UT27_source": "1f5bdc58bf9dd4af3a82f6269358ca52899e678919fda08f28d561135a22db49",
+    "UT27_object": "29edb0d6ba486d59b7c9727e211561332410a0c9e8b84263e4f645dbc057f1cd",
+    "plan": "7fcb67174b39c79986d81e3d449280c9862ce018ec2dc53d1a720af170e6f29b"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 21.86532051600807,
+  "raw_log_sha256": "d54eea8ee157b8e91f3cdbf017aa37ff2d91375544c7e66cb1a93ded3c517612"
+}

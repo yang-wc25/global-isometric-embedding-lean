@@ -1,0 +1,34 @@
+{
+  "utc": "2026-12-05T23:41:45.047721+00:00",
+  "root_full_source_and_plan_reviewed": true,
+  "root_full_import_reader_reviewed": true,
+  "full_public_header_matches_plan": true,
+  "source_sha256": "b55d5a1cfbc24c89158b3a7baba27d11ffdb275af084211341e315d7e36f7448",
+  "plan_sha256": "7fcb67174b39c79986d81e3d449280c9862ce018ec2dc53d1a720af170e6f29b",
+  "receipt_sha256": "c5acb6ff1d180b2f7e5b053e1980c89d0ac0c33f6bbda1e6d575e7458acb6e68",
+  "reader_receipt_sha256": "ba2b46b6df27d035ba813e7c3cc9bee2976605d7fdcdb1b431652dfba4c5e487",
+  "raw_log_sha256": "d54eea8ee157b8e91f3cdbf017aa37ff2d91375544c7e66cb1a93ded3c517612",
+  "reader_raw_log_sha256": "d54eea8ee157b8e91f3cdbf017aa37ff2d91375544c7e66cb1a93ded3c517612",
+  "whole_strict_exit": 0,
+  "whole_import_exit": 0,
+  "inputs": {
+    "UT27_source": "1f5bdc58bf9dd4af3a82f6269358ca52899e678919fda08f28d561135a22db49",
+    "UT27_object": "29edb0d6ba486d59b7c9727e211561332410a0c9e8b84263e4f645dbc057f1cd",
+    "plan": "7fcb67174b39c79986d81e3d449280c9862ce018ec2dc53d1a720af170e6f29b"
+  },
+  "all_historical_inputs_equal_current_before_canonical": true,
+  "native_object_sha256": "bf10f3d22478d09be73741e14fdc5279a0df53acd351a9f44745ab0f8fbdf74d",
+  "native_queries": {
+    "CriticalEmbedding.NewBatch05.contMDiff_integerRowCharacter_and_torusPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "edge_readings": [
+    "full exact public type",
+    "Fin 1 negative frequency -1 at analytic order",
+    "Fin 0 original arbitrary polynomial at analytic order"
+  ],
+  "first_failed_attempt_preserved": true
+}

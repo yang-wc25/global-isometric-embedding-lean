@@ -1,0 +1,140 @@
+{
+  "from_commit": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "to_commit": "9751ff9398a77ec7823f7a10d1e911391458afae",
+  "tree": "6aff174df181712ac1d21c6d31d048e0dbe6e51d",
+  "utc": "2026-12-06T00:14:33.247041+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "sha": "a26d3af4f2b89d40821b5a31585463ec38fdaa70",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/NewBatch10/BLUEPRINT.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "sha": "c2d9eb54b0fdacdca632da1b92725c84f9d43404",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/NewBatch10/BUILD_STATUS.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean",
+      "sha": "65f72476ddbd37e08817ea56ee6c7a6e7000b873",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityAudit.md",
+      "sha": "f8fcaaa704b327384ccfefa3983bb8ef09435034",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/NewBatch10/LocalImmersionCoercivityAudit.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean",
+      "sha": "acec152c5ba4108f40d085863691974a83a88efb",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityPlan.md",
+      "sha": "16c5a736cf8f8b9941f6271ee65e34d3b3e8231b",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/NewBatch10/LocalImmersionCoercivityPlan.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityRelease.md",
+      "sha": "0f218f64bb2c5ae4c75dbf30911c32d23d6f1a6c",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/NewBatch10/LocalImmersionCoercivityRelease.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalNormalChordReuse.md",
+      "sha": "f477614c5bde7a74784f0d5190848117fa309b81",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/NewBatch10/LocalNormalChordReuse.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivity-strict.log",
+      "sha": "731c7cd94786275347e48d88262e3a593d09e2d2",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivity-strict.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivity.lean.txt",
+      "sha": "65f72476ddbd37e08817ea56ee6c7a6e7000b873",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivity.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivityChecks-strict.log",
+      "sha": "09562a01abe1b0264b459579d77272f3278480f5",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivityChecks-strict.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivityChecks.lean.txt",
+      "sha": "acec152c5ba4108f40d085863691974a83a88efb",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivityChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/lake-build.log",
+      "sha": "6a02ff80e958a574aaceea5056488a7f588d65ff",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/lake-build.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/published-dependencies.log",
+      "sha": "abfd372f232a43e2209f47a0f40e1ffe0cbcb3a0",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/published-dependencies.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/receipt.json",
+      "sha": "8e7b9eae294582fb816bcca7940842e0dedf0817",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/runner.py.txt",
+      "sha": "26a40e39067852a04a9de2bc5fb79293653c4940",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/runner.py.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-audit.json",
+      "sha": "caf8763c447e288c2101c2cce6a58658d33ca42c",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-audit.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-phase1-before-registration.json",
+      "sha": "470d04f434d46be66b300a07d83e3319e31d76a2",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-phase1-before-registration.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-phase1.json",
+      "sha": "cb98fb623045767db299b864296f9322e5bd0560",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-phase1.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-publication-preparation.json",
+      "sha": "2be983b51faa443a53ed62fff9b3623fb45a310b",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-publication-preparation.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-registration.json",
+      "sha": "86957a4816efb63d80759b767ec184146279f345",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-registration.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-7243.json",
+      "sha": "99de1684b32db95136ac4be781f16447370b5385",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/main-source-sync-7243.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-840273db-t17.json",
+      "sha": "c4c41721a9aeef029d335fda3ceb8c38be61e617",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/main-source-sync-840273db-t17.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/normal-inclusion-export-packet-audit.json",
+      "sha": "f2c3c5d3dd2689b45945fe515f6b99b7147af2a2",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/normal-inclusion-export-packet-audit.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/normal-inclusion-export-publication-readback.json",
+      "sha": "c0d239b0e0deea115509719356da0c67e8452b20",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/normal-inclusion-export-publication-readback.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_local_immersion_coercivity.py",
+      "sha": "26a40e39067852a04a9de2bc5fb79293653c4940",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/NewBatch10/verify_local_immersion_coercivity.py"
+    }
+  ],
+  "all_git_blobs_match": true,
+  "own_subtree_untouched": true
+}

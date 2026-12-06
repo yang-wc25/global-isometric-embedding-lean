@@ -1,0 +1,36 @@
+CriticalEmbedding/NewBatch05/TorusSmoothness.lean:88:23: error: Invalid argument name `s` for function `ContMDiff.sum`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `ι`: s̵ι̲
+  • `𝕜`: s̵𝕜̲
+  • `n`: s̵n̲
+  • `H`: s̵H̲
+  • `E`: s̵E̲
+  • `I`: s̵I̲
+  • `G`: s̵G̲
+  • `E'`: s̵E̲'̲
+  • `H'`: s̵H̲'̲
+  • `I'`: s̵I̲'̲
+  • `M`: s̵M̲
+  • `t`: s̵t̲
+  • `f`: s̵f̲
+  • `h`: s̵h̲
+  • `x`: s̵x̲
+CriticalEmbedding/NewBatch05/TorusSmoothness.lean:80:10: error: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.Angle.coe_toCircle]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch05/TorusSmoothness.lean:85:10: error: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.Angle.coe_toCircle]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.NewBatch05.contMDiff_integerRowCharacter_and_torusPolynomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

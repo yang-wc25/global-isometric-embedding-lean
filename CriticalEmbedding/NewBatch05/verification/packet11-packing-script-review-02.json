@@ -1,0 +1,53 @@
+{
+  "result": "passed_static_delta_review",
+  "utc": "2026-12-05T23:59:47.859884+00:00",
+  "stage": "Independent review of one prebuild time-budget change. No packaging helper, compiler, build, or publication was executed.",
+  "previous_script_sha256": "63073470bfe4f25a8d27eec8bd31aee48791ab44a70ae657a5458ea4ab46107b",
+  "previous_script_archive": "prepare_packet11_revision3.py",
+  "previous_independent_review": {
+    "path": "packet11-packing-script-review-01.json",
+    "sha256": "9263e801f5860dab3d3eb167af1ad1c7f64c48f06713c12e96e07f31edf5cd60"
+  },
+  "updated_script_sha256": "72481d45526621961243488a2b7c23ad7d5e44ae453b087e71b66901c55156ff",
+  "actual_changed_python_functions": [
+    "lake_evidence"
+  ],
+  "budget": {
+    "filename": "packet11-prebuild-reader-time-budget-01.json",
+    "sha256": "a0f729570ac41c4c06240a7717ca0749476a08eb1a6231bc2b90f6d5a970ee64",
+    "reader_source_sha256_verified_against_original_and_before_after": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+    "original_whole_exit_code": 124,
+    "original_exact_command": [
+      "timeout",
+      "55s",
+      "lake",
+      "build",
+      "+CriticalEmbedding.NewBatch05.ChecksTorusSmoothness:leanArts"
+    ],
+    "original_receipt": "packet11-prebuild-reader-01.json",
+    "original_receipt_sha256": "8d2e0ef108d316304a7031c044b060a5dc4f8546441a34e26c89063e09bf0d70",
+    "original_raw_log_sha256": "0fd7d3cf9175fa97ca31da98b367ff50050bcc1dbef382503e7231022c1e91e8",
+    "original_elapsed_seconds": 55.02182320700376,
+    "original_log_has_full_completion_line": false,
+    "retry_tag": "packet11-prebuild-reader-02",
+    "retry_exact_command": [
+      "timeout",
+      "90s",
+      "lake",
+      "build",
+      "+CriticalEmbedding.NewBatch05.ChecksTorusSmoothness:leanArts"
+    ],
+    "retry_reported_as_success_by_budget_record": false,
+    "other_existing_90_second_command": "The previous single named producer smoothness-03 exception stays independent. All unmatched producer and reader attempts keep their registered 55-second exact commands."
+  },
+  "retained_checks": [
+    "Original three-query native evidence and five actual compiler snapshots",
+    "Real packet-10 reconstruction and its post-download integration",
+    "Initial mathematical manifest compared across parent refreshes",
+    "Exact target-bound commands and contiguous prebuild grades",
+    "Latest prebuild of each of two kinds must actually finish with exit 0 and a Lake completion line",
+    "Independent exact thirteen-target exit 0, completion line and 64 before/after/current source matches",
+    "Current measured objects remain distinct in provenance from historical native output; completion of a canonical artifact requires separate actual trace evidence."
+  ],
+  "thirteen_target_result_established_by_this_review": false
+}

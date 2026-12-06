@@ -1,0 +1,66 @@
+CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean:113:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace W fun z => V z.1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean:113:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle W fun z => V z.1
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean:113:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  VectorBundle ℝ W fun z => V z.1
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean:82:85: error: unsolved goals
+P : Type u_1
+inst✝¹³ : Fintype P
+m : ℕ
+τ : Fin m → AngularTorus P
+p : Fin m → ((P → ℤ) →₀ ℝ) × ((P → ℤ) →₀ ℝ)
+S : Finset (P → ℤ)
+G : Type u_2
+H : Type u_3
+Y : Type u_4
+W : Type u_5
+inst✝¹² : NormedAddCommGroup G
+inst✝¹¹ : NormedSpace ℝ G
+inst✝¹⁰ : TopologicalSpace H
+I : ModelWithCorners ℝ G H
+inst✝⁹ : TopologicalSpace Y
+inst✝⁸ : ChartedSpace H Y
+inst✝⁷ : NormedAddCommGroup W
+inst✝⁶ : NormedSpace ℝ W
+V : Y → Type u_6
+inst✝⁵ : (y : Y) → TopologicalSpace (V y)
+inst✝⁴ : (y : Y) → AddCommGroup (V y)
+inst✝³ : (y : Y) → Module ℝ (V y)
+inst✝² : TopologicalSpace (TotalSpace W V)
+inst✝¹ : FiberBundle W V
+inst✝ : VectorBundle ℝ W V
+F : (y : Y) → AngularTorus P → V y
+hτ : ∀ (j : Fin m), ContMDiff I (I.prod 𝓘(ℝ, W)) ∞ (T% F)
+x✝⁴ : ChartedSpace AngleModel Real.Angle := realAngleChartedSpace
+x✝³ : ChartedSpace (P → AngleModel) (AngularTorus P) := ⋯
+IT : ModelWithCorners ℝ (P → AngleModel) (P → AngleModel) := ⋯
+J : ModelWithCorners ℝ (G × (P → AngleModel)) (ModelProd H (P → AngleModel)) := ⋯
+B : Type (max u_4 u_1) := ⋯
+πY : C^∞⟮J, B; I, Y⟯ := ⋯
+x✝² : FiberBundle W (⇑πY *ᵖ V) := ⋯
+x✝¹ : (z : B) → AddCommGroup ((⇑πY *ᵖ V) z) := ⋯
+x✝ : VectorBundle ℝ W (⇑πY *ᵖ V) := ⋯
+a : (P → ℤ) → (y : Y) → V y := ⋯
+b : (P → ℤ) → (y : Y) → V y := ⋯
+hcoeff : ∀ (c : Fin m → ℝ), ContMDiff I (I.prod 𝓘(ℝ, W)) ∞ fun y => ⟨y, ∑ j, c j • F y (τ j)⟩
+ha : ∀ (k : P → ℤ), ContMDiff I (I.prod 𝓘(ℝ, W)) ∞ fun y => ⟨y, ∑ j, (p j).1 k • F y (τ j)⟩
+hb : ∀ (k : P → ℤ), ContMDiff I (I.prod 𝓘(ℝ, W)) ∞ fun y => ⟨y, ∑ j, (p j).2 k • F y (τ j)⟩
+hpull : ∀ (s : (y : Y) → V y), ContMDiff I (I.prod 𝓘(ℝ, W)) ∞ (T% s) → ContMDiff J (J.prod 𝓘(ℝ, W)) ∞ (T% s)
+⊢ VectorBundle ℝ W fun z => V z.1
+'CriticalEmbedding.NewBatch05.contMDiff_integerRowCharacter_and_torusPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksTorusSmoothness.exists_analytic_torus_sampling_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksTorusSmoothness.contMDiff_sampled_frequency_sections' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

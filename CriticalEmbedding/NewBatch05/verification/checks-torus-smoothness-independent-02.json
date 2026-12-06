@@ -1,0 +1,59 @@
+{
+  "start_utc": "2026-12-05T23:36:13.398358+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/independent_review/build/CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.olean",
+    "CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean"
+  ],
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+  "exit_code": 0,
+  "inputs_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+    "CriticalEmbedding/NewBatch05/TorusSmoothness.lean": "b55d5a1cfbc24c89158b3a7baba27d11ffdb275af084211341e315d7e36f7448",
+    "CriticalEmbedding/NewBatch05/TorusSmoothness.olean": "bf10f3d22478d09be73741e14fdc5279a0df53acd351a9f44745ab0f8fbdf74d",
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.olean": "f035c5485e150466ffabe95cf859b45dbcaa63fda3344182c75c1362ba469ca9",
+    "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+    "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.olean": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336",
+    "Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.lean": "38dbc0e533de0143f706920f672a4fa859c6cb05317aeb436fd4cedd5a9051bd",
+    "Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.olean": "72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c"
+  },
+  "inputs_after_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+    "CriticalEmbedding/NewBatch05/TorusSmoothness.lean": "b55d5a1cfbc24c89158b3a7baba27d11ffdb275af084211341e315d7e36f7448",
+    "CriticalEmbedding/NewBatch05/TorusSmoothness.olean": "bf10f3d22478d09be73741e14fdc5279a0df53acd351a9f44745ab0f8fbdf74d",
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.olean": "f035c5485e150466ffabe95cf859b45dbcaa63fda3344182c75c1362ba469ca9",
+    "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+    "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.olean": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336",
+    "Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.lean": "38dbc0e533de0143f706920f672a4fa859c6cb05317aeb436fd4cedd5a9051bd",
+    "Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.olean": "72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c"
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "a0ad79845da97099b4af77e08f7a9bac2e1eac20811baea33c2f3e43e6b0eb6a",
+  "axioms": {
+    "CriticalEmbedding.NewBatch05.contMDiff_integerRowCharacter_and_torusPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness.exists_analytic_torus_sampling_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness.contMDiff_sampled_frequency_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_queries_verified": true,
+  "elapsed_seconds": 33.80997093000042,
+  "consumer_object_sha256": "01454f2f8a1555c7de335c4bf257362a7b17f6d08c43747a105305dc9499bbd4"
+}

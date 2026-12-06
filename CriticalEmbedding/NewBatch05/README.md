@@ -6,48 +6,54 @@ The mathematical source remains 60a95780c6dbbfca98a43b67b6837965cf17ff1d, TeX bl
 
 ## Current integration boundary
 
-Nine packets are published. The latest is
-`b9bee3773debda321e6c110cda2e4ce3fa0f70e5`, with expected parent
-`a994be8f5ea5261a788b96f783e41bfbf994c4df` and `force=false`.
-All 50 submitted files, totaling 878,183 UTF-8 bytes, were read in full
+Ten packets are published. The latest is
+`72434fcd59c7bdb2bf80658d04a458e937236d13`, with expected parent
+`9ded5c45e50c7af100d8e6199d923ed46fa49285` and `force=false`.
+All 82 submitted files, totaling 1,400,379 UTF-8 bytes, were read in full
 at that immutable commit and compared literally with the frozen content.
 Their Git blobs and the exact owned tree delta match. Independent binary
-reconstruction of 532 tree objects returns the same root tree. After three
-downloaded Lean files were materialized, the same eleven-target Lake command
-passed again: 4,139 jobs in 9.351137 seconds, exit 0.
-All 56 published source hashes remained unchanged. The nine published
-scopes contain 177 native axiom queries; the onto-substitution lemma has
+reconstruction of 540 tree objects returns the same root tree. After five
+downloaded Lean files were materialized, the same twelve-target Lake command
+passed again: 4,152 jobs in 9.549255 seconds, exit 0.
+All 61 published source hashes remained unchanged. The ten published
+scopes contain 182 native axiom queries; the onto-substitution lemma has
 an empty closure, and the others use only the standard Lean axioms. These
 are scope query counts, not a claim that the global theorem is proved.
 
 | Subsequent fixed scope | Independent native gate | Actual integration gate | Publication status at this checkpoint |
 | --- | --- | --- | --- |
-| UT28–29, prescribed two-metric floor and actual metric-projection extension | Four queries, whole-file strict attempt 03, exit 0; two substantive numerical consumers | Ten targets, 53 frozen sources, 4,136 jobs, 24.212691 seconds, exit 0 | Published as `114d1653` and fully read back |
 | UT30 and the original material comparison/extension/floor consumer | Two queries, whole-file strict attempt 03, exit 0 | Eleven targets, 56 frozen sources, 4,139 jobs, 67.874713 seconds, exit 0 | Published as `b9bee377` and fully read back |
-| UT31–33, physical Fourier character, scalar density and target-independent finite sampling | Five queries including two consumers, first whole-file strict attempt, 18.964632 seconds, exit 0 | Twelve targets, 61 frozen sources, 4,152 jobs, 38.513080 seconds, exit 0 | Preparing packet 10 |
-| UT34 and selected analytic weights / smooth sections in the actual pullback | Three queries, whole-file strict reader attempt 02, 33.809971 seconds, exit 0; first failed attempt retained | Later scope; separate canonical integration pending | Registered in comments 7447415206 and 7447652770 |
+| UT31–33, physical Fourier character, scalar density and target-independent finite sampling | Five queries including two consumers, first whole-file strict attempt, 18.964632 seconds, exit 0 | Twelve targets, 61 frozen sources, 4,152 jobs, 38.513080 seconds, exit 0 | Published as `72434fcd` and fully read back |
+| UT34 and selected analytic weights / smooth sections in the actual pullback | Three queries, whole-file strict reader attempt 02, 33.809971 seconds, exit 0; first failed attempt retained | Thirteen targets, 64 frozen sources, 4,156 jobs, 74.042043 seconds, exit 0; all three earlier canonical timeouts retained | Registered in comments 7447415206 and 7447652770 |
 
 The eleven independently checked local scopes contain 185 native queries.
-The eighth consumer keeps the same actual line bundle with two distinct
-metrics and computes the adjoint `9y/4`; its other example computes the
-non-diagonal plane extension `v₀+v₁/2`. The ninth selects the comparison
-before every given reference row, then keeps the same metric extension
-and restricted adjoint with a global positive physical floor. The tenth
-uses one finite frequency set for each observation family and one set of
-sampling weights before the target fiber and query are introduced.
-Different supports and the required negative imaginary Fourier
-coefficient are preserved. In that fiber the displayed sample and
-variation bounds still have to be supplied.
+The ninth selects the comparison before every given reference row, then
+keeps the same metric extension and restricted adjoint with a global
+positive physical floor. The tenth uses one finite frequency set for each
+observation family and one set of sampling weights before the target fiber
+and query are introduced. Different supports and the required negative
+imaginary Fourier coefficient are preserved. In that fiber the displayed
+sample and variation bounds still have to be supplied.
 
-UT34 and the eleventh consumer are later implementation scopes, excluded
-from the tenth publication payload. The eleventh preserves the same
-selected weights and proves their angular analyticity. For given sample
-sections that are smooth in the slow base, it proves the original finite
-coefficient sections and the identical frequency expression smooth in
-the true pullback bundle along the first projection. Its anonymous
-application takes the tenth witness once and retains that expression's
-sample-sum identity and conditional error bound. Pure angular analyticity
-does not promote slow-variable smoothness to analyticity.
+The eleventh preserves the same selected weights and proves their angular
+analyticity. For given sample sections that are smooth in the slow base,
+it proves the original finite coefficient sections and the identical
+frequency expression smooth in the true pullback bundle along the first
+projection. Its anonymous application takes the tenth witness once and
+retains that expression's sample-sum identity and conditional error bound.
+Pure angular analyticity does not promote slow smoothness to analyticity.
+
+UT35 was separately registered in comment 7447897868, with its complete
+operator-norm continuity plan fixed before its source existed. Its
+strict producer and separate full-header import now both pass, with one
+standard-three axiom query each. Its implementation remains outside the
+eleventh scope. UT36, the two-endpoint pullback/material Hom atlas bridge,
+was subsequently registered in comment 7448117500 before source creation. The
+original paper's residual target bundle is generally nontrivial; only the
+named held row has the trivial target. Actual physical target metrics are
+material, while the more general ninth contract permits an angularly
+varying metric. The reuse notes distinguish these cases and explain why a
+sample bound in its own metric cannot replace a bound in a query metric.
 
 The original smooth onto geometric held table, physical common bounds
 and angular modulus, endpoint assembly and the global theorem remain

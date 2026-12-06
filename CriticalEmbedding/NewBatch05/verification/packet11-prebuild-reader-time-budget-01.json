@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-05T23:58:40.150677+00:00",
+  "previous_actual_attempt": {
+    "receipt": "packet11-prebuild-reader-01.json",
+    "receipt_sha256": "8d2e0ef108d316304a7031c044b060a5dc4f8546441a34e26c89063e09bf0d70",
+    "exit_code": 124,
+    "elapsed_seconds": 55.02182320700376,
+    "raw_log_sha256": "0fd7d3cf9175fa97ca31da98b367ff50050bcc1dbef382503e7231022c1e91e8"
+  },
+  "source_sha256": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+  "changed_lean_source": false,
+  "next_exact_command": [
+    "timeout",
+    "90s",
+    "lake",
+    "build",
+    "+CriticalEmbedding.NewBatch05.ChecksTorusSmoothness:leanArts"
+  ],
+  "next_tag": "packet11-prebuild-reader-02",
+  "reason": "The actual first consumer canonical prebuild exhausted its 55-second process budget without a completion line. Keep that failed receipt and unchanged source; this single named retry has a 90-second process budget with the same one outer shared lock.",
+  "canonical_trace_synthesized": false
+}

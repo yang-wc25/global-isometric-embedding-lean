@@ -1,0 +1,149 @@
+{
+  "result": "passed_static_review",
+  "utc": "2026-12-05T23:50:30.317030+00:00",
+  "stage": "Independent source review; the helper was never imported or executed. Existing records were read and independently rehashed. No Lean, Lake, packaging, publication or post-publication action was taken by this audit.",
+  "initial_script_sha256": "1765ebb82807028f689d7d7664c073de247e12bfe3c8ab2ea0d445e6e18de33f",
+  "intermediate_script_sha256": "1216f8f9a1e0269b9d7089e4130000544cedb261e3b54205ee0501f587169d0e",
+  "final_script_sha256": "63073470bfe4f25a8d27eec8bd31aee48791ab44a70ae657a5458ea4ab46107b",
+  "verified_reused_helper_sha256": "997020e8d4c02d0d0191a9a492d368f487a33fb81e29de2f174eb657def7588a",
+  "historical_candidate_gate": "The initial version compared the historical initial audit, candidate and manifest to every new parent. The correction binds the archived three files to their own original Git IDs and immutable digests, and compares the refreshed mathematical manifest after substituting only its parent. The final helper retains this correction.",
+  "historical_ninth_and_tenth_audit_schema_compatibility": true,
+  "frozen_math": {
+    "native_compiler_invocations": [
+      {
+        "receipt": "torus-smoothness-source-01.json",
+        "receipt_sha256": "7f3cebb4cb67189c3a7add1a97d256c247591515336123fcf647e313f48630d8",
+        "log_sha256": "bb0fa4c28372c9327029a8bbe360e473893eb6713fd79780816e2ee32d426e0e",
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSmoothness-01.lean",
+        "snapshot_sha256": "b1b3f3fcbb16a76a5be162a4106d71ba139cbbcfc3962f2e57ecfc03246864d5",
+        "whole_exit_code": 1
+      },
+      {
+        "receipt": "torus-smoothness-source-02.json",
+        "receipt_sha256": "c5acb6ff1d180b2f7e5b053e1980c89d0ac0c33f6bbda1e6d575e7458acb6e68",
+        "log_sha256": "d54eea8ee157b8e91f3cdbf017aa37ff2d91375544c7e66cb1a93ded3c517612",
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSmoothness-02.lean",
+        "snapshot_sha256": "b55d5a1cfbc24c89158b3a7baba27d11ffdb275af084211341e315d7e36f7448",
+        "whole_exit_code": 0
+      },
+      {
+        "receipt": "torus-smoothness-reader-01.json",
+        "receipt_sha256": "ba2b46b6df27d035ba813e7c3cc9bee2976605d7fdcdb1b431652dfba4c5e487",
+        "log_sha256": "d54eea8ee157b8e91f3cdbf017aa37ff2d91375544c7e66cb1a93ded3c517612",
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSmoothnessReader-01.lean",
+        "snapshot_sha256": "14fc0caa867902c788bc084bc624b016d242d7dea2e9aee0cc5211999e820499",
+        "whole_exit_code": 0
+      },
+      {
+        "receipt": "checks-torus-smoothness-independent-01.json",
+        "receipt_sha256": "04c400574e8715094319a0f4caec92883bd359ee5d74ec0c2d442927826b4973",
+        "log_sha256": "a75176c30f574555013732db6fd6ad412aa5c6d3bb211cd5bfd8e1618ff4e740",
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksTorusSmoothness-01.lean",
+        "snapshot_sha256": "2611b53e91593bffe17ffa586532c8231cea40f9bd2ddb02082e74a275720791",
+        "whole_exit_code": 1
+      },
+      {
+        "receipt": "checks-torus-smoothness-independent-02.json",
+        "receipt_sha256": "0c202161460c893a0cf2e49ad16e01591bd1485d49317f71b5f89b28452c1659",
+        "log_sha256": "a0ad79845da97099b4af77e08f7a9bac2e1eac20811baea33c2f3e43e6b0eb6a",
+        "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksTorusSmoothness-02.lean",
+        "snapshot_sha256": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+        "whole_exit_code": 0
+      }
+    ],
+    "query_map_from_successful_reader": {
+      "CriticalEmbedding.NewBatch05.contMDiff_integerRowCharacter_and_torusPolynomial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness.exists_analytic_torus_sampling_weights": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness.contMDiff_sampled_frequency_sections": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "reader_actual_inputs_at_its_strict_run": {
+      "CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+      "CriticalEmbedding/NewBatch05/TorusSmoothness.lean": "b55d5a1cfbc24c89158b3a7baba27d11ffdb275af084211341e315d7e36f7448",
+      "CriticalEmbedding/NewBatch05/TorusSmoothness.olean": "bf10f3d22478d09be73741e14fdc5279a0df53acd351a9f44745ab0f8fbdf74d",
+      "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+      "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.olean": "f035c5485e150466ffabe95cf859b45dbcaa63fda3344182c75c1362ba469ca9",
+      "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+      "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.olean": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336",
+      "Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.lean": "38dbc0e533de0143f706920f672a4fa859c6cb05317aeb436fd4cedd5a9051bd",
+      "Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.olean": "72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c"
+    },
+    "nine_unchanged_before_after": true,
+    "historical_reader_output_sha256": "01454f2f8a1555c7de335c4bf257362a7b17f6d08c43747a105305dc9499bbd4",
+    "source_scope_before_aggregate": 64,
+    "scope_inherited": 61,
+    "scope_added": 3,
+    "public_declarations_for_this_scope": 3,
+    "cumulative_queries_when_counting_eleven_independently_verified_local_scopes": 185
+  },
+  "canonical_prebuild_budget": {
+    "receipt": "packet11-prebuild-time-budget-01.json",
+    "sha256": "8282de1ed9a3556461263692f887b7d015548e298d8a8bd2cef4cbe70480fe68",
+    "two_actual_55_second_timeouts": [
+      {
+        "receipt": "packet11-prebuild-smoothness-01.json",
+        "receipt_sha256": "79c33f580283a062e66e41741ae555ed6c8f6ec6d0d14932dd432283476bdc30",
+        "exit_code": 124,
+        "elapsed_seconds": 55.030420769995544,
+        "raw_log_sha256": "458f59461f3d06b8f20dbfcc314ebd25dec0b02f50ff3038afa4da3457ad3892"
+      },
+      {
+        "receipt": "packet11-prebuild-smoothness-02.json",
+        "receipt_sha256": "706ef96d7918d4f20e7c36a3c6537780f1a4c70a19f556ed5895e665b7d97ebb",
+        "exit_code": 124,
+        "elapsed_seconds": 55.016289499995764,
+        "raw_log_sha256": "126add30dcd8bd92e26784ccd13878397054d37cfa8c0618b9a2392d85da2523"
+      }
+    ],
+    "single_named_90s_tag": "packet11-prebuild-smoothness-03",
+    "single_named_90s_command": [
+      "timeout",
+      "90s",
+      "lake",
+      "build",
+      "+CriticalEmbedding.NewBatch05.TorusSmoothness:leanArts"
+    ],
+    "reader_and_other_grades_retain_default_55s_exact_command": true,
+    "complete_current_object_provenance": "Historical nine inputs and independent reader output are kept separately from observed common objects. The packaging observation alone does not certify who produced those bytes. Canonical-artifact provenance also needs the actual successful prebuild and its actual object/trace evidence."
+  },
+  "tenth_publication_gate": {
+    "commit": "72434fcd59c7bdb2bf80658d04a458e937236d13",
+    "tree": "a8ae49751c0cf1277c4160fb4383ff3c8c779dc1",
+    "readback_sha256": "e8c2a426ca562961795d51e47c45a79881e8a0d3a519a2be3bd4d8766fb2c56f",
+    "readback_gate_changed_files_is_explicit_path_list": true,
+    "initial_count": 76,
+    "initial_batches": 87,
+    "initial_unicode_parts": 130,
+    "initial_candidate_sha256": "b582f19159b086d4083e7ffdc604a8702711103826e7888e9144f33216245db8",
+    "extra_metadata_from_first_overlay": 4,
+    "file_replacements_in_final_overlay": 1,
+    "file_additions_in_final_overlay": 2,
+    "all_final_paths_sha256_utf8_gitblobs_checked_independently": 82,
+    "final_bytes": 1400379,
+    "exported_source_contents_rechecked": 5,
+    "prior_post_download_gate": "The script separately requires an actual 12-target zero exit, a native completion line, and 61 frozen before/after/current source identities bound to the immutable readback."
+  },
+  "eleventh_integration_gate": {
+    "target_count": 13,
+    "registered_prebuild_attempt_exit_codes_visible_at_review": {
+      "packet11-prebuild-smoothness-01.json": 124,
+      "packet11-prebuild-smoothness-02.json": 124
+    },
+    "exact_native_completion_receipt_and_64_matching_sources_required": true,
+    "actual_complete_eleventh_package_helper_execution_in_this_review": false,
+    "actual_successful_thirteen_target_build_certified_in_this_review": false,
+    "eleventh_package_publication_certified": false
+  },
+  "source_scope_and_allowlist": "Only TorusSmoothness, ChecksTorusSmoothness and AllTorusSmoothness are production-directory Lean additions. The five native attempt snapshots are separately fixed. Other allowed entries consist of explicit previous-packet evidence, registered plans, two reuse notes, selected own metadata and corresponding exact raw logs. No future endpoint proof is certified."
+}

@@ -267,5 +267,55 @@ frequency expression in the fst-pullback bundle. Only selected sample
 sections need slow smoothness. A checked anonymous application uses the
 tenth witness once to combine that regularity with its same-expression
 identity and conditional approximation. The eleventh strict reader passed
-attempt 02 with three standard-axiom closures; canonical integration is
-still pending. It is outside packet 10's implementation payload.
+attempt 02 with three standard-axiom closures. Its actual thirteen-target
+canonical integration now passes: 4,156 jobs, 74.042043 seconds, exit 0.
+It is outside packet 10's implementation payload.
+
+## Tenth publication and physical norm reading dependency
+
+Packet 10 (`72434fcd59c7bdb2bf80658d04a458e937236d13`) has full immutable
+82-file readback and actual twelve-target post-download exit 0. Packet 11
+has fixed its three new source paths and 64-file scope; strict native
+closures are verified, and canonical integration has separately recorded
+gates and retained timeouts.
+
+The new UT35 plan, registered in comment 7447897868, adds exactly the
+missing scalar continuity statement for the actual operator norm on the
+original Hom total space. It depends on Mathlib's native Hom continuity
+criterion and the two near-one Riemannian chart distortion lemmas applied
+to each endpoint. Fixed-anchor operator norm continuity and two-sided
+`r²` comparisons close the order-filter limit, including zero fibers.
+The full plan precedes its implementation. Physical joint scalar readings
+still need actual parameterized Hom maps; the norm lemma alone does not
+supply the geometric field, compact constants or angular radius.
+
+The residual target `E` in the manuscript is the actual generally
+nontrivial material normal bundle of rank `n-1`; the trivial bundle of
+named held rows is a different target. The ninth consumer accordingly
+keeps both real bundles. Its abstract target metric may be more general
+than the material metric used in the manuscript. The two reuse reviews
+separate a metric fixed at the material point from a query-angle metric,
+and keep all differences in one full material Hom fiber.
+
+
+### Arbitrary material Hom over a changing parameter base
+
+UT36 (Issue 7448117500) compares the actual Hom atlas of two pullbacks with
+the original material Hom atlas for the same operator `L y`. Both source
+and target charts must be expanded over their simultaneous base sets.
+Mathlib's pullback inverse formula gives their coordinate identity;
+`contMDiffAt_hom_bundle` transfers it in each direction. The original
+Phase1 proof has the same two-endpoint calculation for `B (p y)` only.
+UT36 records the arbitrary-parameter case; UT11 then gives the equivalent
+single pullback of material Hom when needed. No global target frame or
+finite source dimension is required.
+
+UT35 now has strict source and independent import successes, including
+nonzero real-line and zero-fiber specializations. To read a given
+parameterized material Hom in prescribed physical metrics, install the
+two official Riemannian structures on the unchanged fiber topologies and
+compose this scalar continuity theorem. For the two-mark error, first
+lift the two material Hom maps to one common base pullback, subtract
+there, then lift the difference back before reading its norm. These
+subsequent applications remain outside packet 11. The original physical
+uniform bound and angular modulus still belong to their existing owners.

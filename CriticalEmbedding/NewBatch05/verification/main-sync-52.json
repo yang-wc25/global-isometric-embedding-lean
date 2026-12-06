@@ -1,0 +1,360 @@
+{
+  "from_commit": "9751ff9398a77ec7823f7a10d1e911391458afae",
+  "to_commit": "d52b9da6b0cb18e1cc7b33037e49c04adf385997",
+  "tree": "cb8ee7723f1fa0f72da4b056b24d83184451ed83",
+  "utc": "2026-12-06T00:15:44.628916+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "sha": "ab3ab8b499f17416d0c2ffcd13f538126abd90b2",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "sha": "6a50097a49d17eb2b7773b3a87e8409be04b33ad",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/DAG.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_POST_PUBLICATION_VERIFICATION.json",
+      "sha": "a39cb674af70932f836b08f72a9bc7eccd810f9e",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_POST_PUBLICATION_VERIFICATION.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/FiniteLocalLemma.lean.txt",
+      "sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/FiniteLocalLemma.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/FiniteLocalLemmaChecks.lean.txt",
+      "sha": "4a3896760b2896235a91269d7c41fdc53180fe64",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/FiniteLocalLemmaChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/lean.log",
+      "sha": "bd73acf24bb0a6f7e877d31797e54855f377b719",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/lean.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/query.lean.txt",
+      "sha": "1d3134070d496c102f7f3618d22575d053e2a2cb",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/query.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/receipt.json",
+      "sha": "7e8e8563e457e73dfc5054f3b274873c6fc63fa6",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/runner.py.txt",
+      "sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/runner.py.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/postreadback-reset.json",
+      "sha": "2fc8e3df8dce85d9d0bbfeee68db1cb377a4edc4",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemma/postreadback-reset.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/FiniteLocalLemmaExp.lean.txt",
+      "sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/FiniteLocalLemmaExp.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/FiniteLocalLemmaExpChecks.lean.txt",
+      "sha": "9737ef30567f64c878465b876e26e50d7f2156f2",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/FiniteLocalLemmaExpChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/lean.log",
+      "sha": "8eeee24bb3629472e7d2be5299dc4d760cb9f9f9",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/lean.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/query.lean.txt",
+      "sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/query.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/receipt.json",
+      "sha": "556c9794687d756499fa9cc1477db4d41b99a64b",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/runner.py.txt",
+      "sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/runner.py.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemma.lean.txt",
+      "sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemma.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemmaChecks.lean.txt",
+      "sha": "4a3896760b2896235a91269d7c41fdc53180fe64",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemmaChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemmaExp.lean.txt",
+      "sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemmaExp.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemmaExpChecks.lean.txt",
+      "sha": "9737ef30567f64c878465b876e26e50d7f2156f2",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemmaExpChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/lean.log",
+      "sha": "3e0db46c840ced63915c269d0678d31db498417a",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/lean.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/query.lean.txt",
+      "sha": "4e544f31f85811be358969748635fee8e837d7a2",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/query.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/receipt.json",
+      "sha": "29ef429e8da44935b3be7c879d81b06946f3a2db",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/runner.py.txt",
+      "sha": "00466db8fe78857eceeede6ff1d6df715c37c179",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/runner.py.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/revalidation.json",
+      "sha": "99887616d13b6ea3227d9ffeea4bdfafe02d244d",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/revalidation.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/revalidation.py.txt",
+      "sha": "d69d88d0552865847c3d7cf5464ac9fbe2a4f9a6",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/revalidation.py.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/PositiveMeanFiniteSupport.lean.txt",
+      "sha": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/PositiveMeanFiniteSupport.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/lean.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/lean.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/query.lean.txt",
+      "sha": "8ba37f6f97a215100ca4a7abd19c7fa0ca5a140f",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/query.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/receipt.json",
+      "sha": "d07888df82f8ec68368a629ac38d9f76c98f884f",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/runner.py.txt",
+      "sha": "d34d87f35112283475d64dfc2b30040e44bda174",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/runner.py.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/PositiveMeanFiniteSupport.lean.txt",
+      "sha": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/PositiveMeanFiniteSupport.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/PositiveMeanFiniteSupportChecks.lean.txt",
+      "sha": "3cc764b1c5389f48e10b39fb16cb7035fa352e23",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/PositiveMeanFiniteSupportChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/lean.log",
+      "sha": "24f2e117c8c5858fef483757d37d6dab8127a1c5",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/lean.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/query.lean.txt",
+      "sha": "8ba37f6f97a215100ca4a7abd19c7fa0ca5a140f",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/query.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/receipt.json",
+      "sha": "9cc774300616a02f493ef9d166bf2ed05b9d87c8",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/runner.py.txt",
+      "sha": "d34d87f35112283475d64dfc2b30040e44bda174",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/runner.py.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/PositiveMeanFiniteSupport.lean.txt",
+      "sha": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/PositiveMeanFiniteSupport.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/lean.log",
+      "sha": "48d6c1a6607d6970e1798ec75c1e9ff542886283",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/lean.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/query.lean.txt",
+      "sha": "8ba37f6f97a215100ca4a7abd19c7fa0ca5a140f",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/query.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/receipt.json",
+      "sha": "6798798b2fc5bafadf91c1f84a44f2f02310a501",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/runner.py.txt",
+      "sha": "d34d87f35112283475d64dfc2b30040e44bda174",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/runner.py.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/PositiveMeanFiniteSupport.lean.txt",
+      "sha": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/PositiveMeanFiniteSupport.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/PositiveMeanFiniteSupportChecks.lean.txt",
+      "sha": "a7e5ecd2e7a3e5fdc5d9f2f384a96f328f44a383",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/PositiveMeanFiniteSupportChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/lean.log",
+      "sha": "68ca0c4cc91e29d368b297faa421f117bc2a1873",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/lean.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/query.lean.txt",
+      "sha": "8ba37f6f97a215100ca4a7abd19c7fa0ca5a140f",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/query.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/receipt.json",
+      "sha": "60af827256a4a2492fd1c5cf181887bb679944fa",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/runner.py.txt",
+      "sha": "d34d87f35112283475d64dfc2b30040e44bda174",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/runner.py.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/PositiveMeanFiniteSupport.lean.txt",
+      "sha": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/PositiveMeanFiniteSupport.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/PositiveMeanFiniteSupportChecks.lean.txt",
+      "sha": "a7e5ecd2e7a3e5fdc5d9f2f384a96f328f44a383",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/PositiveMeanFiniteSupportChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/lean.log",
+      "sha": "8fdf7c0269cc2242b8ad91a9aabc704d09eabc6d",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/lean.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/query.lean.txt",
+      "sha": "8ba37f6f97a215100ca4a7abd19c7fa0ca5a140f",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/query.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/receipt.json",
+      "sha": "183abf0e083b292663c639eb30cf7553212e331c",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/runner.py.txt",
+      "sha": "d34d87f35112283475d64dfc2b30040e44bda174",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/runner.py.txt"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/positive-mean-finite-support-registration.json",
+      "sha": "c5104be798d82220f82c353e8643df67441bf056",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/positive-mean-finite-support-registration.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_BALL_LAW_REUSE.md",
+      "sha": "c6e3c8b2b2f89ac2ffc55e12e8f6748d260bfa35",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_BALL_LAW_REUSE.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_AUDIT.md",
+      "sha": "274abe24d6fecb8bac8ffe63ca6387b1533c2ac4",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_AUDIT.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_CONSUMER_PLAN.md",
+      "sha": "c81b2009ee4af27a15a2fedfc1fb29d4e30a94d6",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_CONSUMER_PLAN.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_EXPORTS.json",
+      "sha": "04eaff3e04fc64bc3d744a5a7733d43c4147ce5c",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_EXPORTS.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PACKET_MANIFEST.json",
+      "sha": "41d033478dd839c505c8ed428b0c9130bb9122a2",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PACKET_MANIFEST.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PACKET_VERIFICATION.json",
+      "sha": "223e08d9e9c3d47f2b6d34100e86b1555bbfb2e4",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PACKET_VERIFICATION.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PHASE1.json",
+      "sha": "fba198ff74f258d97f8ae383ab4c4057689aa281",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PHASE1.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PLAN.md",
+      "sha": "7c8b776a379e1738582208e5e2a0fcda2c6847e5",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PLAN.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_SCOPE.md",
+      "sha": "84d073c2d4e71ff2adab5bc632affcade150d9f0",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_SCOPE.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_VERIFICATION.json",
+      "sha": "e5b4a431bf6dec021fb96c5ab694e8fa2fd4ad55",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_VERIFICATION.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_POLYNOMIAL_REUSE.md",
+      "sha": "843a2b6a864f29ea13f8e6bba92ae5bd604b3806",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_POLYNOMIAL_REUSE.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.lean",
+      "sha": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.lean"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean",
+      "sha": "a7e5ecd2e7a3e5fdc5d9f2f384a96f328f44a383",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_FINITE_LOCAL_LEMMA.json",
+      "sha": "41311c9b50c7ff39f2495dcf1dad0b5c5352abbe",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/READBACK_FINITE_LOCAL_LEMMA.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "sha": "83cd8b5e0cc718adbaed44d20505529ea66f65cf",
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/README.md"
+    }
+  ],
+  "all_git_blobs_match": true,
+  "own_subtree_untouched": true
+}

@@ -1,0 +1,69 @@
+{
+  "utc": "2026-12-06T00:01:13.882449+00:00",
+  "historical_reader_receipt_sha256": "0c202161460c893a0cf2e49ad16e01591bd1485d49317f71b5f89b28452c1659",
+  "source_inputs_unchanged": true,
+  "objects": [
+    {
+      "path": "CriticalEmbedding/NewBatch05/TorusSmoothness.olean",
+      "historical_independent_object_sha256": "bf10f3d22478d09be73741e14fdc5279a0df53acd351a9f44745ab0f8fbdf74d",
+      "current_actual_canonical_object_sha256": "7942d416440bd57f8a80c5a1ca2c4ada75985d85adf976abfef57e54ae5992e8",
+      "object_bytes_equal": false,
+      "source_sha256": "b55d5a1cfbc24c89158b3a7baba27d11ffdb275af084211341e315d7e36f7448",
+      "canonical_trace_sha256": "bac53f1bc31c609c6a3a83c3ae57ad3970a6b1444df64123a470803587b9e67f",
+      "trace_is_actual_lake_output": true,
+      "actual_prebuild_receipt": "packet11-prebuild-smoothness-03.json",
+      "actual_prebuild_receipt_sha256": "e7ec6b743cdb1ff69e581df0ad1a582e3c59402108997a65d4ef75aa79923b75",
+      "actual_prebuild_command": [
+        "timeout",
+        "90s",
+        "lake",
+        "build",
+        "+CriticalEmbedding.NewBatch05.TorusSmoothness:leanArts"
+      ],
+      "actual_prebuild_exit_code": 0,
+      "actual_prebuild_elapsed_seconds": 73.50616019999143,
+      "actual_prebuild_jobs": 3967,
+      "actual_prebuild_raw_log_sha256": "672eba75a82d420e72dd2243be99129f95429d0b84f627ab413d52aec2117859"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.olean",
+      "historical_independent_object_sha256": "01454f2f8a1555c7de335c4bf257362a7b17f6d08c43747a105305dc9499bbd4",
+      "current_actual_canonical_object_sha256": "4550b4c0a82c6add0465b4f2e40a7d1e949deb972c0482cb1d0ec9e881fb184b",
+      "object_bytes_equal": false,
+      "source_sha256": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+      "canonical_trace_sha256": "441a1c637f702004ab5540a549f16d90e6ca82bb4c211297f6904d83a24135c9",
+      "trace_is_actual_lake_output": true,
+      "actual_prebuild_receipt": "packet11-prebuild-reader-02.json",
+      "actual_prebuild_receipt_sha256": "7c6bc3dedb1a8244dad1d66ae8fec28fb980a96d5760e77376b848536198276c",
+      "actual_prebuild_command": [
+        "timeout",
+        "90s",
+        "lake",
+        "build",
+        "+CriticalEmbedding.NewBatch05.ChecksTorusSmoothness:leanArts"
+      ],
+      "actual_prebuild_exit_code": 0,
+      "actual_prebuild_elapsed_seconds": 89.59741088800365,
+      "actual_prebuild_jobs": 4029,
+      "actual_prebuild_raw_log_sha256": "28322b231fe24b55613b793d6700cfc283809d27a6cf68f8e64d6e05a676f3ad"
+    }
+  ],
+  "canonical_consumer_native_queries_reparsed": {
+    "CriticalEmbedding.NewBatch05.contMDiff_integerRowCharacter_and_torusPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness.exists_analytic_torus_sampling_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness.contMDiff_sampled_frequency_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "claim": "The historical independently compiled objects and the later actual Lake objects are separately recorded. The two completed prebuilds and actual traces bind the canonical observations; earlier timeouts are not successes."
+}

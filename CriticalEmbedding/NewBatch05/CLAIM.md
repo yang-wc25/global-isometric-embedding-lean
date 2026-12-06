@@ -125,3 +125,60 @@ Its source and implementation evidence are excluded from packet 10.
 The original Stress held geometric input, prescribed physical norm bounds
 and angular modulus, reference epimorphism, endpoint and Theorem 1 remain
 with their existing owners. This window continues complementary work.
+
+## Continued lease: tenth published and UT35 registered before implementation
+
+Packet 10 is published at `72434fcd59c7bdb2bf80658d04a458e937236d13`,
+expected/sole parent `9ded5c45e50c7af100d8e6199d923ed46fa49285` and
+`force=false`. All 82 submitted files were read in full and compared by
+literal content and Git blob. The exact twelve-target build after five
+downloaded sources were materialized completed 4,152 jobs in 9.549255354
+seconds, exit 0. Its frozen scope is 61 sources; ten published scopes have
+182 native axiom queries.
+
+UT35 is registered in Issue #1 comment 7447897868, after the full plan,
+source absence and fresh main/claim review. Plan SHA-256:
+`633df50990817c0e3984100590ba5918e1a934b85ae2d26dd32f20b4d79cd2bb`.
+The single future public name is `continuous_hom_bundle_opNorm`, in
+`OperatorNormContinuity.lean`. It reads the norm of a real continuous
+linear operator between the two original continuous Riemannian fibers.
+Its two-sided local comparison uses the existing near-one chart estimates;
+no finite-dimensionality, completeness, compactness, global frame or
+nontriviality premise is added. The original proof agent implements this
+registered leaf; the original reuse and audit agents review it. Its
+implementation is outside the separately frozen eleventh scope.
+
+The registration snapshot is main `8cd239c54f3707dfdd32f36b4bae7b37ada637dc`,
+after synchronizing all 84 intervening B01/B09 files by published Git blob.
+The current main had no owned or existing Lean/control/pin changes, and
+498 Issue comments were read by ID. The reader/aggregate eleventh claim
+remains 7447652770. No extra team, descendant agent, branch, timer or
+wake-up job was introduced. Original Stress physical bounds, modulus,
+reference epimorphism and endpoint ownership are preserved.
+
+
+## Continued lease: UT36 registered and eleventh integration completed
+
+The fresh fixed main is `840273db0a38a5a8555462d01ed97ef893b70495`,
+tree `9709a69441cfc93cc2309bd7b69f85f8ab524293`. The 82 intervening
+B03 files were synchronized by their exact published Git blobs; this
+window, root controls and dependency pins remain unchanged. The Issue
+was read by ID through all 505 comments, including 7448073143.
+
+UT36 was registered and fully read back in comment 7448117500 before
+`PullbackHomAtlas.lean` existed. Its complete context and public iff
+header were reviewed by root and the original three direct agents;
+plan SHA-256 is `dd08486b9cfd6488453d464dc2230a6fbdd72b8ac5bbd6c1bd4fde84a4451ed0`.
+The sole new name is `contMDiff_pullback_bundleHom_iff_material_lift`.
+It preserves both genuine bundles and an arbitrary parameter-dependent
+operator, deriving the smoothness of the intermediate base map in the
+forward direction. The existing reuse agent implements this leaf, outside
+the frozen eleventh scope. UT35 strict source and full-header import
+succeeded; their first failures are retained. No fourth agent or new team
+was created.
+
+The eleventh exact thirteen-target gate actually passes 4,156 jobs in
+74.04204280699196 seconds, exit 0. Its three native queries bring the
+local independent scope count to 185; 182 remain published at this
+checkpoint. The two-endpoint atlas, metric-reading consumers and their
+future integration do not enlarge the eleventh 64-source publication.

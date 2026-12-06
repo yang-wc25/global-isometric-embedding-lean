@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-05T23:41:45.047721+00:00",
+  "root_full_source_and_plan_reviewed": true,
+  "root_full_producer_source_and_audit_document_reviewed": true,
+  "full_public_headers_match_plan": true,
+  "header_sha256": {
+    "exists_analytic_torus_sampling_weights": "6fa84f607b187b7528b42a27947b80ae95c0b2bdf9bb7b869a43d42bbd7bb3d8",
+    "contMDiff_sampled_frequency_sections": "4a25a15097b2e6479dba87b7678e7db557761dcb0f4f7fd0ef81d3537be93bd9"
+  },
+  "source_sha256": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+  "plan_sha256": "f78f6de5738a45a8a2fbc0b90f54d9d0b5a7d14cbd7bbfdeba16b0adcfcd90c2",
+  "receipt_sha256": "0c202161460c893a0cf2e49ad16e01591bd1485d49317f71b5f89b28452c1659",
+  "raw_log_sha256": "a0ad79845da97099b4af77e08f7a9bac2e1eac20811baea33c2f3e43e6b0eb6a",
+  "whole_strict_exit": 0,
+  "inputs_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+    "CriticalEmbedding/NewBatch05/TorusSmoothness.lean": "b55d5a1cfbc24c89158b3a7baba27d11ffdb275af084211341e315d7e36f7448",
+    "CriticalEmbedding/NewBatch05/TorusSmoothness.olean": "bf10f3d22478d09be73741e14fdc5279a0df53acd351a9f44745ab0f8fbdf74d",
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.olean": "f035c5485e150466ffabe95cf859b45dbcaa63fda3344182c75c1362ba469ca9",
+    "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+    "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.olean": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336",
+    "Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.lean": "38dbc0e533de0143f706920f672a4fa859c6cb05317aeb436fd4cedd5a9051bd",
+    "Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.olean": "72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c"
+  },
+  "all_nine_historical_inputs_equal_current_before_canonical": true,
+  "audit_sha256": "80eccc822c98bcd1c070e0fd7323a64cef26b1304b28eda8157a223aac3167c6",
+  "native_queries": {
+    "CriticalEmbedding.NewBatch05.contMDiff_integerRowCharacter_and_torusPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness.exists_analytic_torus_sampling_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness.contMDiff_sampled_frequency_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "same_witness_anonymous_application_reviewed": true,
+  "actual_fst_pullback_and_inherited_fiber_instances_reviewed": true,
+  "first_failed_attempt_preserved": true
+}

@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-05T23:47:21.738503+00:00",
+  "previous_actual_attempts": [
+    {
+      "receipt": "packet11-prebuild-smoothness-01.json",
+      "receipt_sha256": "79c33f580283a062e66e41741ae555ed6c8f6ec6d0d14932dd432283476bdc30",
+      "exit_code": 124,
+      "elapsed_seconds": 55.030420769995544,
+      "raw_log_sha256": "458f59461f3d06b8f20dbfcc314ebd25dec0b02f50ff3038afa4da3457ad3892"
+    },
+    {
+      "receipt": "packet11-prebuild-smoothness-02.json",
+      "receipt_sha256": "706ef96d7918d4f20e7c36a3c6537780f1a4c70a19f556ed5895e665b7d97ebb",
+      "exit_code": 124,
+      "elapsed_seconds": 55.016289499995764,
+      "raw_log_sha256": "126add30dcd8bd92e26784ccd13878397054d37cfa8c0618b9a2392d85da2523"
+    }
+  ],
+  "source_sha256": "b55d5a1cfbc24c89158b3a7baba27d11ffdb275af084211341e315d7e36f7448",
+  "changed_lean_source": false,
+  "next_exact_command": [
+    "timeout",
+    "90s",
+    "lake",
+    "build",
+    "+CriticalEmbedding.NewBatch05.TorusSmoothness:leanArts"
+  ],
+  "next_tag": "packet11-prebuild-smoothness-03",
+  "reason": "Two actual 55-second canonical prebuilds timed out without completion or a produced module trace. Retain both failed attempts and allow this one named canonical attempt a 90-second process budget; the tool yields while it runs and the single shared lock is released when it ends.",
+  "canonical_trace_synthesized": false
+}

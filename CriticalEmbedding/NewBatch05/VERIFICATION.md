@@ -872,3 +872,81 @@ three axioms, and nine actual direct input hashes equal before and after.
 Attempt 01 failed on actual pullback typeclass inference and remains a
 failure, with its source and complete raw diagnostic output retained.
 This later implementation is outside the tenth publication scope.
+
+## Tenth immutable publication and post-download gate
+
+The tenth packet is published at `72434fcd59c7bdb2bf80658d04a458e937236d13`,
+sole expected parent `9ded5c45e50c7af100d8e6199d923ed46fa49285`, tree
+`a8ae49751c0cf1277c4160fb4383ff3c8c779dc1`, with one `force=false` main
+update. All 82 files (1,400,379 UTF-8 bytes) were fetched in full at that
+commit; literal contents and actual Git-blob bytes match. The exact 82-file
+change is confined to this window. The 540 reconstructed directory objects
+return the same root. Readback receipt SHA-256:
+`e8c2a426ca562961795d51e47c45a79881e8a0d3a519a2be3bd4d8766fb2c56f`.
+Final manifest SHA-256:
+`ca7cdda65bcfa108f6f210c6dd89447e0a724e0f98eabe4c9abf528625b71450`.
+
+The independent audit covers the initial 76-file candidate, SHA-256
+`b582f19159b086d4083e7ffdc604a8702711103826e7888e9144f33216245db8`,
+and initial manifest `884915d3dfa8184b1e615eef4cdd35acfda60fc695af8b55302763298139f6b3`.
+The audit SHA-256 is
+`b7991b3c19cdb5cc38661d79eb93a461386c1b3fbe571ab14a3b6c9d55246d55`.
+After review, only the audit, the initial candidate/manifest copies and
+three precise external-main sync/impact records were appended. The sole
+changed manifest field was its expected parent. All audited source and
+status-document bytes stayed fixed. The final 82-file candidate SHA-256
+is `b531c53e41517a3813b1121b3fcb1061f58f4661c00c886c32af2f914509403f`.
+
+The intervening NewBatch10 update removes only `private ` from its
+existing `contMDiff_normalTotalInclusion`. Its source is outside the
+138-file project import closure of packets 10 and 11 and the default
+entry. `main-sync-48-impact-01.json` records the literal single change and
+all of that closure's source digests; public controls and dependency pins
+are unchanged. No existing B05 source was rebuilt on a modified foreign
+premise.
+
+After materializing the five downloaded Lean files, the exact twelve
+targets completed 4,152 jobs in 9.54925535399525 seconds, exit 0. Raw SHA-256:
+`284993a983078385710daba1f591a44ffd0448e417efa90230fb57dc48719e34`.
+All 61 scope hashes agree before, after and current; the runner's actual
+inventory is 64 and is not rewritten to 61. The scope record SHA-256 is
+`e362564d3837e17f1802e5fb0f20ead3a39852f73a613098e2eb69b6fe33ed85`.
+
+The eleventh producer canonical prebuild attempts 01 and 02 truly timed
+out at 55 seconds, each exit 124 without completion. Their raw logs and
+receipts remain. A separately recorded budget allowed only the named
+third producer attempt 90 seconds; it completed 3,967 jobs in
+73.50616019999143 seconds, exit 0, raw SHA-256
+`672eba75a82d420e72dd2243be99129f95429d0b84f627ab413d52aec2117859`.
+The source is unchanged throughout. The consumer's canonical gate and
+complete thirteen-target integration have separate subsequent evidence.
+
+
+## Eleventh exact integration before immutable publication
+
+The consumer canonical prebuild attempt 01 timed out at 55 seconds with
+exit 124 and no completion; raw SHA-256
+`0fd7d3cf9175fa97ca31da98b367ff50050bcc1dbef382503e7231022c1e91e8`.
+Its separately recorded 90-second budget permits only attempt 02. That
+attempt completed 4,029 jobs in 89.59741088800365 seconds, exit 0, raw
+`28322b231fe24b55613b793d6700cfc283809d27a6cf68f8e64d6e05a676f3ad`.
+The three own native queries list only the standard three axioms.
+Together with the two earlier producer timeouts, every actual failure
+remains archived and excluded from the successful-attempt count.
+
+The successful producer and consumer canonical objects differ from their
+earlier strict native objects. Their actual bytes and real nonsynthetic
+Lake traces are distinguished in `packet11-prebuild-object-transition-01.json`,
+SHA-256 `75311e68890a3a63d29e0ce4558c344d115a591e97152764c73bb7d016ab10f5`.
+The independently reviewed packing helper permits the two named 90-second
+attempts only; it does not relabel older failures or relax any proof gate.
+
+The exact thirteen-target command subsequently completed 4,156 jobs in
+74.04204280699196 seconds, exit 0. Raw SHA-256:
+`6256e975a07100d514faa282831954170773f7be556ded8387ea72c5b47fc5bc`.
+The fixed 64-source scope agrees before, after and current. The runner
+actually inventories 65 files, with the later UT35 source outside scope.
+That raw inventory is kept intact. The separate scope receipt SHA-256 is
+`933cda331dd98caf6fe4748780944fee5bd85ca3dacc0f109b20f525e4444014`.
+The current packet still awaits immutable publication, full readback and
+the exact post-download command. Main Theorem 1 remains open.
