@@ -1,0 +1,470 @@
+{
+  "schema": "B10.T22.phase1-registration.v1",
+  "prepared_at_utc": "2026-12-06 04:35:48 UTC",
+  "stage": "REGISTERED FROZEN PLAN; PROPOSED PHASE-ONE PUBLICATION; NO PROOF BODY",
+  "owner": "new batch 10, original existing root plus definitions_bridge/theorem_proof/independent_audit",
+  "claimed_path": "CriticalEmbedding/NewBatch10/FirstJetScalarWeight.lean",
+  "planned_public_name": "CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff",
+  "planned_public_theorems": 1,
+  "actual_new_accepted_public_names": 0,
+  "Checks_files": 0,
+  "anonymous_examples": 0,
+  "named_private_helpers": 0,
+  "frozen_header": {
+    "bytes": 504,
+    "lines": 9,
+    "terminal_LF": false,
+    "git_blob_sha1": "d9a590b2ea7f590471765b1b9ec034ae5298e2ce",
+    "sha256": "6a7646ab89f4f621e5105c50b4a4986202be5edabd171da392df83dc3e57228a",
+    "text": "theorem span_firstJets_smul_eq_top_iff {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (η : X → ℝ) (g : ι → X → F) (x : X)\n    (hη : DifferentiableAt ℝ η x)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) x) (hηx : η x ≠ 0) :\n    Submodule.span ℝ (Set.range fun i ↦\n      (η x • g i x, fderiv ℝ (fun y ↦ η y • g i y) x)) = ⊤ ↔\n    Submodule.span ℝ (Set.range fun i ↦ (g i x, fderiv ℝ (g i) x)) = ⊤"
+  },
+  "plan": {
+    "path": "CriticalEmbedding/NewBatch10/FirstJetScalarWeightPlan.md",
+    "bytes": 19897,
+    "git_blob_sha1": "0110eff1006ec9c4a73d680a1b9f74271c45e9d0",
+    "sha256": "16c6d4e765293bcc6b6cfd14406abc4e9b9f1987dd89db07dd755d33774a7ce4"
+  },
+  "reuse_inventory": {
+    "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-reuse-inventory.json",
+    "bytes": 34160,
+    "git_blob_sha1": "8e5021c7945677c74faa78e9644d2afa8ba46a52",
+    "sha256": "7268e556e5970b088748d0cbf8c52f49931834e1b4688fc04c404abb39aa9882"
+  },
+  "claim": {
+    "issue": 1,
+    "id": 7451610876,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7451610876",
+    "created_at": "2026-12-06T04:34:04Z",
+    "bytes": 5535,
+    "git_blob_sha1": "f16a6c3434fbc395d3101e02345f5fdcb2a65d7e",
+    "sha256": "5516f59dab9e6d200696b67b41b7bc9b3872a788a64ff9a9ad812771c9525da8",
+    "body": "【新增 B10 T22 阶段一互补单叶认领｜共同非零标量权重下的实际一阶联合张成 iff】\n\n仅认领 `CriticalEmbedding/NewBatch10/FirstJetScalarWeight.lean`；拟公开名唯一 `CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff`。1个producer、0个Checks文件、0个匿名例、0个具名private helper，不另造剪切、逆或两方向wrapper。本叶直接复用Mathlib，独立于尚未编译的T19/T20/T21。原Reference R02.b/L15–L16（7415607827）的实际全局族、法丛、共同图域、相对端区、uniform buffer及共同正则参数仍归原owner。\n\nroot于2026-12-06 04:33:17 UTC读取最新main `8877b8baf671d4dd63861a22fe93174ee8357e27`，完整非截断tree `a7401203dddee5e0c7764ee3db080e93dc707822`共10884 blobs；目标路径缺席。完整550条Issue评论至7451413425，ID/body SHA256 `7153d238957c7d8e787c01ea9f3bedf5b275544f97bb319ab8147a7dc502ba8b`，前550条正文未变，无同名/同路径认领。定义复用角色已按固定谓词全读相关7子树297份生产源1503376B，未见同式API；root复算完整tree-only manifest并核三个最近接口，不冒称自己重读全部297正文。原控制文件/Lake/pins不变，完整树无AGENTS.md/claims目录；遵守COORDINATION.md、DEPENDENCY_GRAPH.md和本Issue。\n\n三原角色已全文批准完整计划 `FirstJetScalarWeightPlan.md`：19897B，Git `0110eff1006ec9c4a73d680a1b9f74271c45e9d0`，SHA256 `16c6d4e765293bcc6b6cfd14406abc4e9b9f1987dd89db07dd755d33774a7ce4`。独审原始回执1867B/SHA256 `cb54ac989dba6e9060b6beac1f2db3ff05c92bef97c2f12a124d8eebabdc9e04`。复用清单全文已由root读回，34160B/Git `8e5021c7945677c74faa78e9644d2afa8ba46a52`/SHA256 `7268e556e5970b088748d0cbf8c52f49931834e1b4688fc04c404abb39aa9882`，角色最终清单审查正在完成；不启动正文。\n\n【唯一完整头】504 UTF-8B，9行，无末LF；Git `d9a590b2ea7f590471765b1b9ec034ae5298e2ce`，SHA256 `6a7646ab89f4f621e5105c50b4a4986202be5edabd171da392df83dc3e57228a`。\n```lean\ntheorem span_firstJets_smul_eq_top_iff {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (η : X → ℝ) (g : ι → X → F) (x : X)\n    (hη : DifferentiableAt ℝ η x)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) x) (hηx : η x ≠ 0) :\n    Submodule.span ℝ (Set.range fun i ↦\n      (η x • g i x, fderiv ℝ (fun y ↦ η y • g i y) x)) = ⊤ ↔\n    Submodule.span ℝ (Set.range fun i ↦ (g i x, fderiv ℝ (g i) x)) = ⊤\n```\n\n四个normed/实向量空间类都在头内；ι任意，不添Finite/Fintype/Nonempty、X/F有限维或完备性、权重正性/全局非零/统一倒数界。所有生成元共用同一η、一标记x，左端是实际乘积函数的fderiv。空ι两边span均⊥；F平凡两边亦⊤，无另设非平凡前提。\n\n冻结DAG为SW0去重/登记/阶段一发布→SW1既有单位smul与skewProd组成同一E；SW1+hη+hg→SW2真实加权jet=E(原jet)→SW3同一range/span映像→SW4 map_eq_top_iff给完整iff→SW5实际native gate。只需单一 `public import Mathlib.Analysis.Calculus.FDeriv.Mul`。Mathlib已有 `ContinuousLinearEquiv.skewProd`、单位作用和 `ContinuousLinearMap.smulRightL`，点上E(v,A)=(a•v,a•A+(Dη).smulRight v)，a=ηx；下块作用于原v。已有逆和span-map API全部复用，无新的等价定理。\n\n库存有22个选定完整源码540593B：18个Mathlib公开导入见证475178B、额外FDeriv.Basic44688B用于核不可微处total fderiv=0、3个最近工程源码20727B。17条public import逐边已核；16个见证和1个工程源复用原完整读，5个新读85088B。另2个旧aggregate共938B单列，不混入选定源数。297生产源是去重范围，不是完整仓库或Mathlib传递闭包。局部JanetCartan、parallelization/globalEmbedding、SphereEversion继承既有Foundations复用对齐，不加package、不复制第三方实现、不把旧端点当本结论。\n\n必要边界已核：ηx=0可能丢掉值方向；各列只分别非零的不同权重可以降低也可以增加joint秩；hη/hg不能在通用陈述中任意删去。共同cutoff非零区的点态可逆不等于端区横截或uniform C1小量控制。上述为纸面/源码级审查，未计作Lean实例或原生结果。\n\n【严格阶段二边界】先完成最终库存审查、root阶段一发布与root/独审两次实际读回，之后才准原proof角色准备唯一完整候选。原执行器不可用时只允许verification下显式UNCOMPILED OFFLINE DRAFT的.lean.txt，经三角色核字节后归档；不创建canonical .lean，不增加已证名或伪报原生结果。\n\n最新手动pwd 04:27:48–04:27:54 UTC仍在创建进程前HTTP502，0Lean命令；T18发布后R3 UNKNOWN。恢复先查原receipt/logs/process/objects，再核真实磁盘/pins/最新源，于原共享锁单线程运行Mul依赖、strict producer(-j1且warningAsError)、独立单import完整#check/#print axioms、显式当前42个canonical B10模块+新叶+CriticalEmbedding共44目标以及default lake build。44是待执行多目标build，不伪称fresh全部98名axiom query；旧PublishedAll文档仍只覆盖91。保留所有失败源与原始日志。\n\n当前T22完整正文0、canonical0、Lean/type/axiom命令0；T19/T20各2未编稿，T21一未编稿，B10已发布完成名98、最近联合原生96，Theorem1 OPEN。本登记续报同一原团队持续工作；root唯一发布者/编译者，无新代理/孙代理、分支、强推、定时或自动唤醒。",
+    "root_full_literal_readback_matched": true,
+    "inventory_review_status_at_body_preparation": "Final role inventory reviews were in progress when the claim was prepared; both actual approvals are recorded below before publication or proof preparation."
+  },
+  "preclaim_checkpoint": {
+    "at_utc": "2026-12-06 04:33:17 UTC",
+    "head": "8877b8baf671d4dd63861a22fe93174ee8357e27",
+    "tree": "a7401203dddee5e0c7764ee3db080e93dc707822",
+    "blobs": 10884,
+    "comments": 550,
+    "last": 7451413425,
+    "comments_sha256": "7153d238957c7d8e787c01ea9f3bedf5b275544f97bb319ab8147a7dc502ba8b",
+    "prior_550_bodies_unchanged": true
+  },
+  "postclaim_checkpoint": {
+    "at_utc": "2026-12-06 04:34:53 UTC",
+    "head": "8877b8baf671d4dd63861a22fe93174ee8357e27",
+    "comments": 552,
+    "last": 7451611221,
+    "comments_sha256": "02ff384f6024ef8eab693e7f1d4e1d448d1ed3443312141cda105cf8113bba6f",
+    "prior_550_bodies_unchanged": true
+  },
+  "plan_role_approvals": {
+    "definitions_bridge": {
+      "decision": "approve unchanged full phase-one plan",
+      "bytes": 19897,
+      "git_blob_sha1": "0110eff1006ec9c4a73d680a1b9f74271c45e9d0",
+      "sha256": "16c6d4e765293bcc6b6cfd14406abc4e9b9f1987dd89db07dd755d33774a7ce4",
+      "header_exact_once": true,
+      "full_FDeriv_Basic_independently_read": true,
+      "counterexamples_checked": true,
+      "targets_verified_against_full_tree": 44,
+      "current_B10_modules": 42,
+      "multi_target_build_not_fresh_all_name_axiom_query": true,
+      "body_or_Lean_commands": 0
+    },
+    "theorem_proof": {
+      "decision": "approve unchanged full phase-one plan",
+      "bytes": 19897,
+      "git_blob_sha1": "0110eff1006ec9c4a73d680a1b9f74271c45e9d0",
+      "sha256": "16c6d4e765293bcc6b6cfd14406abc4e9b9f1987dd89db07dd755d33774a7ce4",
+      "header_exact_once": true,
+      "SW1_SW4_same_existing_E_actual_jets_and_map": true,
+      "counterexamples_checked": true,
+      "distinct_planned_targets": 44,
+      "one_producer_no_Checks_no_helpers": true,
+      "body_or_Lean_commands": 0
+    },
+    "independent_audit": {
+      "original_receipt": "{\"at\":\"2026-12-06T04:30:44Z\",\"decision\":\"approve_phase1_plan_for_registration_after_fresh_ref_and_ledger\",\"head\":\"8877b8baf671d4dd63861a22fe93174ee8357e27\",\"tree\":\"a7401203dddee5e0c7764ee3db080e93dc707822\",\"full_tree_blobs\":10884,\"ledger\":[550,7451413425,\"7153d238957c7d8e787c01ea9f3bedf5b275544f97bb319ab8147a7dc502ba8b\"],\"exact_name_or_path_claims\":0,\"canonical_target_absent\":true,\"plan\":[19897,\"0110eff1006ec9c4a73d680a1b9f74271c45e9d0\",\"16c6d4e765293bcc6b6cfd14406abc4e9b9f1987dd89db07dd755d33774a7ce4\"],\"sole_header\":[504,9,false,\"d9a590b2ea7f590471765b1b9ec034ae5298e2ce\",\"6a7646ab89f4f621e5105c50b4a4986202be5edabd171da392df83dc3e57228a\"],\"header_occurrences\":1,\"contract\":{\"public_theorems\":1,\"named_helpers\":0,\"Checks_files\":0,\"caller_classes\":4,\"arbitrary_index\":true,\"only_public_import\":\"Mathlib.Analysis.Calculus.FDeriv.Mul\"},\"math\":\"One shared invertible skew product scales value and derivative by the unit eta(x); the off-diagonal sends the original value v to the map h -> Deta(h) smul v. fderiv_fun_smul, map_span and map_eq_top_iff have the required orientations. All five counterexample rows, trivial F and empty index checked; nondifferentiable total fderiv is zero under pinned Basic:233.\",\"source_scope\":{\"reported_selected_inputs\":22,\"arithmetic_bytes\":540593,\"additional_FDeriv_Basic\":44688,\"independent_aggregate_files_bytes\":[315,623],\"ownership_scan_297_files_by\":\"definitions_bridge\"},\"gates\":{\"exact_existing_B10_modules\":42,\"new_leaf\":1,\"root_target\":1,\"total_distinct\":44,\"default_lake_build_planned\":true,\"actual_T22_candidates\":0,\"actual_T22_canonical\":0,\"actual_T22_Lean_commands\":0,\"actual_T22_native_queries\":0},\"Reference_L16_claim\":7415607827,\"geometric_collar_uniformity_and_common_parameter\":\"remain_open_with_original_owner\",\"published_B10\":98,\"last_joint_native\":96,\"T18_postpublication_round3\":\"UNKNOWN\",\"Theorem1\":\"OPEN\"}",
+      "hash": {
+        "bytes": 1867,
+        "git_blob_sha1": "1afa9d6d0571d6f779dbf56a6c73238389601329",
+        "sha256": "cb54ac989dba6e9060b6beac1f2db3ff05c92bef97c2f12a124d8eebabdc9e04"
+      },
+      "parsed": {
+        "at": "2026-12-06T04:30:44Z",
+        "decision": "approve_phase1_plan_for_registration_after_fresh_ref_and_ledger",
+        "head": "8877b8baf671d4dd63861a22fe93174ee8357e27",
+        "tree": "a7401203dddee5e0c7764ee3db080e93dc707822",
+        "full_tree_blobs": 10884,
+        "ledger": [
+          550,
+          7451413425,
+          "7153d238957c7d8e787c01ea9f3bedf5b275544f97bb319ab8147a7dc502ba8b"
+        ],
+        "exact_name_or_path_claims": 0,
+        "canonical_target_absent": true,
+        "plan": [
+          19897,
+          "0110eff1006ec9c4a73d680a1b9f74271c45e9d0",
+          "16c6d4e765293bcc6b6cfd14406abc4e9b9f1987dd89db07dd755d33774a7ce4"
+        ],
+        "sole_header": [
+          504,
+          9,
+          false,
+          "d9a590b2ea7f590471765b1b9ec034ae5298e2ce",
+          "6a7646ab89f4f621e5105c50b4a4986202be5edabd171da392df83dc3e57228a"
+        ],
+        "header_occurrences": 1,
+        "contract": {
+          "public_theorems": 1,
+          "named_helpers": 0,
+          "Checks_files": 0,
+          "caller_classes": 4,
+          "arbitrary_index": true,
+          "only_public_import": "Mathlib.Analysis.Calculus.FDeriv.Mul"
+        },
+        "math": "One shared invertible skew product scales value and derivative by the unit eta(x); the off-diagonal sends the original value v to the map h -> Deta(h) smul v. fderiv_fun_smul, map_span and map_eq_top_iff have the required orientations. All five counterexample rows, trivial F and empty index checked; nondifferentiable total fderiv is zero under pinned Basic:233.",
+        "source_scope": {
+          "reported_selected_inputs": 22,
+          "arithmetic_bytes": 540593,
+          "additional_FDeriv_Basic": 44688,
+          "independent_aggregate_files_bytes": [
+            315,
+            623
+          ],
+          "ownership_scan_297_files_by": "definitions_bridge"
+        },
+        "gates": {
+          "exact_existing_B10_modules": 42,
+          "new_leaf": 1,
+          "root_target": 1,
+          "total_distinct": 44,
+          "default_lake_build_planned": true,
+          "actual_T22_candidates": 0,
+          "actual_T22_canonical": 0,
+          "actual_T22_Lean_commands": 0,
+          "actual_T22_native_queries": 0
+        },
+        "Reference_L16_claim": 7415607827,
+        "geometric_collar_uniformity_and_common_parameter": "remain_open_with_original_owner",
+        "published_B10": 98,
+        "last_joint_native": 96,
+        "T18_postpublication_round3": "UNKNOWN",
+        "Theorem1": "OPEN"
+      }
+    }
+  },
+  "inventory_role_approvals": {
+    "definitions_bridge": {
+      "decision": "approve exact final 34160-byte inventory, no revisions",
+      "inventory_git_blob_sha1": "8e5021c7945677c74faa78e9644d2afa8ba46a52",
+      "inventory_sha256": "7268e556e5970b088748d0cbf8c52f49931834e1b4688fc04c404abb39aa9882",
+      "selected_source_full_body_hashes_matched": 22,
+      "selected_bytes": 540593,
+      "public_edges_matched": 17,
+      "reused_sources": [
+        17,
+        455505
+      ],
+      "new_sources": [
+        5,
+        85088
+      ],
+      "stored_body_manifest_rehashed": true,
+      "tree_manifest_rehashed": true,
+      "full_297_reread_this_inventory_review": false,
+      "aggregate_files_refetched": [
+        315,
+        623
+      ],
+      "future_build_targets": 44,
+      "planned_public": 1,
+      "accepted_public": 0,
+      "proof_or_Lean_commands": 0
+    },
+    "independent_audit": {
+      "decision": "approve exact final inventory for registration/archival, no revisions",
+      "reported_at_utc": "2026-12-06 04:33:36 UTC",
+      "inventory_git_blob_sha1": "8e5021c7945677c74faa78e9644d2afa8ba46a52",
+      "inventory_sha256": "7268e556e5970b088748d0cbf8c52f49931834e1b4688fc04c404abb39aa9882",
+      "full_ref_path_retrievals": 25,
+      "full_retrieval_bytes": 572854,
+      "each_bytes_git_sha1_sha256_matched": true,
+      "selected_distinct_sources": 22,
+      "selected_bytes": 540593,
+      "separate_context_bytes": 32261,
+      "public_edges_verified": 17,
+      "reachable_witness_nodes": 18,
+      "seven_API_rows_verified": true,
+      "broad_297_tree_manifest_verified": true,
+      "broad_297_full_body_reread": false,
+      "future_build_targets_not_full_98_name_axiom_query": true,
+      "proof_or_Lean_commands": 0
+    }
+  },
+  "intervening_readonly_comment": {
+    "bytes": 13347,
+    "git_blob_sha1": "18d2c136276d6dcdb6dc393a6e61b57d7b9560e3",
+    "sha256": "c5b6ce4cb4a804bc97c449a391f7a54b124f8ba75d560182316cb803a2fdfecd",
+    "id": 7451611221,
+    "created_at": "2026-12-06T04:34:05Z",
+    "new_claims": 0,
+    "T22_overlap": false,
+    "findings_attributed_to": "B01; not new B10 proof results",
+    "full_body_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7451611221",
+    "root_full_body_read": true,
+    "summary": "B01 lease/read-only handoff on full stress rows, angular surjectivity, the same high/ordinary center, nonorientable reference data and a repairable H2 wording issue; no new claim. Original geometric owners retained. Findings are attributed to B01 and are not new B10 proof results."
+  },
+  "base_tree": {
+    "commit": "8877b8baf671d4dd63861a22fe93174ee8357e27",
+    "tree": "a7401203dddee5e0c7764ee3db080e93dc707822",
+    "blobs": 10884,
+    "truncated": false,
+    "canonical_target_absent": true,
+    "no_AGENTS_or_claims_directory": true
+  },
+  "shared_controls": [
+    {
+      "path": "COORDINATION.md",
+      "sha": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "mode": "100644",
+      "size": 2276
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "mode": "100644",
+      "size": 44
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "mode": "100644",
+      "size": 1675
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "sha": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "mode": "100644",
+      "size": 3843
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "mode": "100644",
+      "size": 3531
+    },
+    {
+      "path": "lakefile.lean",
+      "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "mode": "100644",
+      "size": 360
+    },
+    {
+      "path": "lean-toolchain",
+      "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "mode": "100644",
+      "size": 25
+    }
+  ],
+  "scope": {
+    "only_public_import": "Mathlib.Analysis.Calculus.FDeriv.Mul",
+    "caller_classes": 4,
+    "arbitrary_index": true,
+    "one_common_scalar_weight": true,
+    "actual_product_fderiv": true,
+    "no_T19_T20_T21_imports": true,
+    "no_new_package_or_Lake_configuration": true,
+    "no_global_geometric_claim": true,
+    "original_Reference_issue_owner": 7415607827
+  },
+  "DAG": [
+    {
+      "id": "SW0",
+      "dependencies": [],
+      "goal": "Fresh ownership, exact contract/source freeze, shared registration, phase-one publication and both actual readbacks before body."
+    },
+    {
+      "id": "SW1",
+      "dependencies": [
+        "SW0"
+      ],
+      "inputs": [
+        "hηx",
+        "existing unit action",
+        "smulRightL",
+        "skewProd"
+      ],
+      "goal": "One local existing continuous linear equivalence of the full value/derivative space."
+    },
+    {
+      "id": "SW2",
+      "dependencies": [
+        "SW1"
+      ],
+      "inputs": [
+        "hη",
+        "hg"
+      ],
+      "goal": "Actual weighted jet of every generator is the same equivalence applied to its original jet."
+    },
+    {
+      "id": "SW3",
+      "dependencies": [
+        "SW2"
+      ],
+      "goal": "Map the same original generating set and span."
+    },
+    {
+      "id": "SW4",
+      "dependencies": [
+        "SW3"
+      ],
+      "goal": "Use existing map_eq_top_iff to obtain the frozen iff."
+    },
+    {
+      "id": "SW5",
+      "dependencies": [
+        "SW4"
+      ],
+      "goal": "Actual original-environment strict/import/full-type/native-axiom/joint/default Lake acceptance with retained logs."
+    }
+  ],
+  "implementation_boundary": {
+    "body_authorized_now": false,
+    "body_start_condition": "Root publishes complete phase-one package, then root and independent actually read it back. Only then the existing proof role may prepare one complete candidate.",
+    "while_original_executor_unavailable": "Only a fully reviewed explicitly UNCOMPILED .lean.txt archive. No canonical source, accepted theorem or invented execution result.",
+    "T22_native_dependency_on_uncompiled_predecessors": false,
+    "root_sole_ref_and_Issue_writer": true,
+    "root_actual_compiler": true,
+    "existing_direct_roles": 3,
+    "new_agents": 0,
+    "descendants": 0,
+    "schedules": 0,
+    "automatic_wakeups": 0
+  },
+  "native_gate": {
+    "lock": "/workspace/shared/critical-lean-build.lock",
+    "Lean_workers": 1,
+    "strict_flags": [
+      "-j 1",
+      "-DwarningAsError=true"
+    ],
+    "dependency_target": "Mathlib.Analysis.Calculus.FDeriv.Mul",
+    "producer_target": "CriticalEmbedding.NewBatch10.FirstJetScalarWeight",
+    "fresh_single_import_check_and_axioms_name": "CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff",
+    "complete_unelided_type": true,
+    "only_standard_Lean_axioms_allowed": true,
+    "proposed_multi_target_Lake_modules": [
+      "CriticalEmbedding.NewBatch10.FirstJetScalarWeight",
+      "CriticalEmbedding.NewBatch10.All",
+      "CriticalEmbedding.NewBatch10.BundleProductProjections",
+      "CriticalEmbedding.NewBatch10.BundleProductProjectionsChecks",
+      "CriticalEmbedding.NewBatch10.CancellationChecks",
+      "CriticalEmbedding.NewBatch10.Checks",
+      "CriticalEmbedding.NewBatch10.ExtensionChecks",
+      "CriticalEmbedding.NewBatch10.HermiteWickChecks",
+      "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+      "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+      "CriticalEmbedding.NewBatch10.LocalImmersionCoercivity",
+      "CriticalEmbedding.NewBatch10.LocalImmersionCoercivityChecks",
+      "CriticalEmbedding.NewBatch10.NormalInclusionExportChecks",
+      "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+      "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+      "CriticalEmbedding.NewBatch10.OperatorEvaluationRange",
+      "CriticalEmbedding.NewBatch10.OperatorEvaluationRangeChecks",
+      "CriticalEmbedding.NewBatch10.PolynomialFactorialPairing",
+      "CriticalEmbedding.NewBatch10.PolynomialFactorialPairingChecks",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegreeChecks",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivativeChecks",
+      "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+      "CriticalEmbedding.NewBatch10.PublishedAll",
+      "CriticalEmbedding.NewBatch10.PublishedChecks",
+      "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+      "CriticalEmbedding.NewBatch10.SectionZeroDerivativeChecks",
+      "CriticalEmbedding.NewBatch10.SectionZeroNaturality",
+      "CriticalEmbedding.NewBatch10.SectionZeroNaturalityChecks",
+      "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+      "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+      "CriticalEmbedding.NewBatch10.StabilizedNormalChecks",
+      "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+      "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+      "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+      "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+      "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+      "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "CriticalEmbedding"
+    ],
+    "proposed_multi_target_count": 44,
+    "default_lake_build": true,
+    "multi_target_build_not_fresh_all_98_public_axiom_query": true,
+    "preserve_all_failures_and_raw_logs": true,
+    "actual_status": "NOT RUN"
+  },
+  "latest_original_executor_probe": {
+    "start_utc": "2026-12-06 04:27:48 UTC",
+    "end_utc": "2026-12-06 04:27:54 UTC",
+    "command": "pwd",
+    "workdir": "/workspace/scratch/b4ae3891f810",
+    "outcome": "CreateProcess failed while querying exec-server capabilities; HTTP 502 before process creation",
+    "process_created": false,
+    "exit_code": null,
+    "raw_diagnostic_bytes": 348,
+    "raw_diagnostic_sha256": "8ad8daf1a14adbc483a754d4e18771b85a4051bf9b67a88bf4cf6290863c04b7",
+    "internal_endpoint_omitted": true,
+    "Lean_commands": 0
+  },
+  "T18_unknown_gate": {
+    "postpublication_round3": "UNKNOWN",
+    "original_session": 84598,
+    "empty_poll_at_utc": "2026-12-06 03:27:57 UTC",
+    "result": "Unknown process id; no Lean exit or log recovered",
+    "first_recovery_action": "Inspect original round-3 receipt/logs/processes/objects before retry or overwrite."
+  },
+  "status": {
+    "T22_complete_candidates": 0,
+    "T22_canonical_sources": 0,
+    "T22_Lean_commands": 0,
+    "T22_type_queries": 0,
+    "T22_axiom_queries": 0,
+    "T19_complete_uncompiled_candidates": 2,
+    "T20_complete_uncompiled_candidates": 2,
+    "T21_complete_uncompiled_candidates": 1,
+    "completed_published_B10_names": 98,
+    "last_joint_native_scope": 96,
+    "Theorem1": "OPEN",
+    "fatal_counterexample": null,
+    "user_stop": false
+  },
+  "previous_actual_postpublication_receipts_carried_unchanged": {
+    "commit": "8877b8baf671d4dd63861a22fe93174ee8357e27",
+    "root": {
+      "bytes": 2492,
+      "git_blob_sha1": "f86da2c0029d85684abe52160dc59bd869518d26",
+      "sha256": "8069a851c241cdd423dcd9cc05c4a36a93996d2f8619ed889400788d3c51978a"
+    },
+    "independent": {
+      "bytes": 982,
+      "git_blob_sha1": "c689109a1c6b8b16135da75e9ec54c416683eeb7",
+      "sha256": "e06d4f3aafd8b83cf3daec9e661495c59192f17bbe2ce2d2585100a6819a6cf0"
+    }
+  },
+  "publication_gate": {
+    "fresh_head_and_complete_Issue_ledger": true,
+    "sole_current_main_parent": true,
+    "expected_sha": true,
+    "force": false,
+    "only_owned_paths": true,
+    "root_and_independent_full_postpublication_readbacks": true
+  }
+}
