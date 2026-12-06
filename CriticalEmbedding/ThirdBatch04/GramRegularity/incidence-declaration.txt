@@ -1,0 +1,27 @@
+-- Proposed exact header for Incidence.lean.
+-- Required imports and scope are shown. This plan contains no proof body.
+import CriticalEmbedding.ThirdBatch04.GramRegularity.Differential
+import CriticalEmbedding.Coefficients.Continuation.AncillaryIncidenceNull
+
+namespace CriticalEmbedding.ThirdBatch04.GramRegularity
+
+open Set MeasureTheory
+open scoped ContDiff Matrix.Norms.Elementwise
+
+theorem gramAffineBadProjectionNull {p a v : ℕ} {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
+    (anc : (Fin p → ℝ) × X →
+      Matrix (Fin v) (Fin v) ℝ × Matrix (Fin a) (Fin a) ℝ)
+    (Y : (Fin p → ℝ) × X → Matrix (Fin a) (Fin v) ℝ)
+    (ha : ContDiffOn ℝ ∞ anc U) (hY : ContDiffOn ℝ ∞ Y U)
+    (hlift : ∀ z ∈ U, (anc z).1.IsSymm → (anc z).2.det ≠ 0 →
+      Y z * (anc z).1 * (Y z).transpose = (anc z).2 →
+      ∀ Z : Matrix (Fin a) (Fin v) ℝ, ∃ δ : Fin p → ℝ,
+        fderiv ℝ anc z (δ, 0) = 0 ∧ fderiv ℝ Y z (δ, 0) = Z)
+    (hfee : Module.finrank ℝ X < a * (a + 1) / 2) :
+    volume (Prod.fst '' {z : (Fin p → ℝ) × X | z ∈ U ∧
+      (anc z).1.IsSymm ∧ (anc z).2.det ≠ 0 ∧
+      Y z * (anc z).1 * (Y z).transpose = (anc z).2}) = 0
+
+end CriticalEmbedding.ThirdBatch04.GramRegularity
