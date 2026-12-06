@@ -1,0 +1,85 @@
+import CriticalEmbedding.NewBatch01.ReferenceSublevel.Gram
+import CriticalEmbedding.NewBatch01.OpenFamilySublevel.Gram
+import CriticalEmbedding.NewBatch01.BroadQuadratic.SecondHost
+
+noncomputable section
+
+open GlobalEmbedding.Paper CriticalEmbedding.Phase1 Set Filter Topology Module MeasureTheory Measure
+open scoped ContDiff
+
+namespace CriticalEmbedding.NewBatch01
+
+variable {D E F Z V S Y : Type*}
+  [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [Nontrivial Z] [MeasurableSpace Z] [BorelSpace Z]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+
+example
+    (R : D × E → F) (σ₀ : Z → E) (Ψ : E → Z) (p₀ : D) (z₀ : Z)
+    {O : Set (D × E)} (hO : IsOpen O) (hbase : (p₀, σ₀ z₀) ∈ O)
+    (hR : ContDiffOn ℝ ∞ R O)
+    (hσ : AnalyticAt ℝ σ₀ z₀) (hΨ : AnalyticAt ℝ Ψ (σ₀ z₀))
+    (hroot : (fun z => R (p₀, σ₀ z)) =ᶠ[𝓝 z₀] 0)
+    (hleft : Ψ ∘ σ₀ =ᶠ[𝓝 z₀] id)
+    (honto : Function.Surjective (fderiv ℝ (fun x => R (p₀, x)) (σ₀ z₀)))
+    (hdim : finrank ℝ E = finrank ℝ F + finrank ℝ Z)
+    {B : Set Z} (hB : IsOpen B) (hzB : z₀ ∈ B)
+    (hquad : ∀ Q : QuadraticForm ℝ (ℝ × E), Q ≠ 0 → ∀ z ∈ B,
+      ¬ (fun y => Q (1, σ₀ y)) =ᶠ[𝓝 z] 0)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] Y)
+    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V) (G : D → QuadraticForm ℝ (StrongDual ℝ V))
+    {P : Set D} (hP : IsOpen P) (hpP : p₀ ∈ P)
+    (hcoeff : ContDiffOn ℝ ∞ (fun p : D => quadraticCoefficientFunctional
+      ((G p).comp (e.symm.trans (homogeneousCoordinateEquiv E)).symm.toLinearMap)) P)
+    (hG : ∀ p ∈ P, (G p).PosDef) :
+    ∃ (U : Set D) (W : Set Z) (X : Set E) (ψ : D × Z → E),
+      IsOpen U ∧ p₀ ∈ U ∧ IsOpen W ∧ z₀ ∈ W ∧ W ⊆ B ∧
+      IsOpen X ∧ σ₀ z₀ ∈ X ∧ U ×ˢ X ⊆ O ∧
+      ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧
+      (∀ p ∈ U, ∀ z ∈ W, ψ (p, z) ∈ X ∧ R (p, ψ (p, z)) = 0 ∧
+        Ψ (ψ (p, z)) = z ∧ ∀ x ∈ X, (R (p, x) = 0 ∧ Ψ x = z) ↔ ψ (p, z) = x) ∧
+      (∀ z ∈ W, ψ (p₀, z) = σ₀ z) ∧ AnalyticOnNhd ℝ (fun z => ψ (p₀, z)) W ∧
+      (∀ Q : QuadraticForm ℝ (StrongDual ℝ V), Q ≠ 0 → ∀ z ∈ W,
+        ¬ (fun y => Q (e (1, ψ (p₀, y)))) =ᶠ[𝓝 z] 0) ∧
+      ∃ δ : ℝ, 0 < δ ∧
+        let K := Metric.closedBall z₀ δ
+        IsCompact K ∧ K ⊆ W ∧
+        ∃ V₀ : Set D, IsOpen V₀ ∧ p₀ ∈ V₀ ∧ V₀ ⊆ U ∩ P ∧
+          let ξ := fun w : D × Z => e (1, ψ w)
+          let ν := fun w : D × Z => (Real.sqrt (G w.1 (ξ w)))⁻¹ • ξ w
+          (∀ p ∈ V₀, ∀ z ∈ W, G p (ν (p, z)) = 1 ∧
+            (mixedStressPencil j C (ν (p, z))).ker = (mixedStressPencil j C (ξ (p, z))).ker) ∧
+          (∀ T : Set D, IsCompact T → T ⊆ V₀ →
+            ∀ μ : Measure Z, IsAddHaarMeasure μ →
+              ∃ (C₀ ε : ℝ) (A : ℕ), 0 < C₀ ∧ 0 < ε ∧ 0 < A ∧
+                ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+                  homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →
+                    ∀ t : ℝ, 0 < t → t < ε →
+                      μ {z ∈ K | |Q (ν (p, z))| ≤ t} ≤
+                        ENNReal.ofReal (C₀ * t ^ ((A : ℝ)⁻¹))) ∧
+          ∀ μ : Measure Z, IsAddHaarMeasure μ →
+            ∃ (Vμ : Set D) (C₀ ε : ℝ) (N : ℕ),
+              IsOpen Vμ ∧ p₀ ∈ Vμ ∧ Vμ ⊆ V₀ ∧ 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧
+              (∀ p ∈ Vμ, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+                homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →
+                  ∀ t : ℝ, 0 < t → t < ε →
+                    μ {z ∈ K | |Q (ν (p, z))| ≤ t} ≤
+                      ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))) ∧
+              ∀ (b M : ℝ), 0 < b → 0 < M →
+                let L := (homogeneousCoordinateEquiv E).toContinuousLinearMap.comp
+                  e.symm.toContinuousLinearMap
+                let m := b / (((1 + ‖L‖) * M) ^ 2)
+                let s := (N : ℝ)⁻¹
+                0 < m ∧ 0 < s ∧ 0 < C₀ * m ^ (-s) ∧ 0 < m * ε ∧
+                  ∀ p ∈ Vμ, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+                    (∃ v : StrongDual ℝ V, ‖v‖ ≤ M ∧ b ≤ |Q v|) →
+                      ∀ t : ℝ, 0 < t → t < m * ε →
+                        μ {z ∈ K | |Q (ν (p, z))| ≤ t} ≤
+                          ENNReal.ofReal ((C₀ * m ^ (-s)) * t ^ s)
+
+end CriticalEmbedding.NewBatch01

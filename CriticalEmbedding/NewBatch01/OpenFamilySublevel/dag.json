@@ -1,13 +1,13 @@
 {
-  "schema": "AH41_registered_phase_one_dag_v1",
+  "schema": "AH41_registered_phase_one_dag_with_reference_consumer_v2",
   "claim": 7460368786,
-  "status": "REGISTERED_PENDING_IMPLEMENTATION",
+  "status": "CORE_AUTHOR_PASSED_INDEPENDENT_AND_LAKE_PENDING; ADDITIONAL_REFERENCE_CONSUMER_PHASE_ONE",
   "source_snapshot": "22fcd03a065211a384c9747eb23875d787b5e384",
   "source_tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
   "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
   "public_name": "CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound",
   "public_count": 1,
-  "anonymous_count": 1,
+  "anonymous_count": 2,
   "signature_identities": {
     "context": {
       "bytes": 648,
@@ -23,13 +23,26 @@
       "bytes": 1963,
       "git": "d769d4a9922cc5b919baefdbfa8811941831828e",
       "sha256": "60bce4dfc32c6af6ac6327fdcbf1dd610b6de735e2d8aa12f9110a083d21e1cc"
+    },
+    "reference_consumer": {
+      "complete_context_and_statement": {
+        "bytes": 4994,
+        "git": "7d5be49c9d39933809400f9c24bcc8c5f9823b94",
+        "sha256": "0a9f0146b445a0ab389bff71da00fb5592f7fc1ba342b89998813972dfe20e11"
+      },
+      "anonymous_head": {
+        "bytes": 4031,
+        "git": "2fe815f8f3d5b87d4d71e53d9f0a76b1d0e0c22a",
+        "sha256": "c6643ec4c01ebd636a83f7e3624551452a02ba0b524ae5001aa172390fc75c29"
+      }
     }
   },
   "planned_paths": {
     "producer": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Gram.lean",
     "anonymous_consumer": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/SecondHostConsumer.lean",
     "public_entry": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/All.lean",
-    "checks": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Checks.lean"
+    "checks": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Checks.lean",
+    "reference_consumer": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
   },
   "nodes": [
     {
@@ -40,7 +53,7 @@
       "goal": "Apply the published actual Gram-family theorem once with the original inputs; retain its open material neighborhood V, same ξ and ν, and its bound for every compact T⊆V and the fixed μ.",
       "reuse": "exists_persistent_gram_unit_mixedStress_sublevel_bound",
       "role": "proof",
-      "status": "PLANNED_NOT_IMPLEMENTED"
+      "status": "COVERED_BY_ACTUAL_CORE_AUTHOR_COMPILATION; INDEPENDENT_AND_LAKE_PENDING"
     },
     {
       "id": "AH41.2",
@@ -50,7 +63,7 @@
       "goal": "For k:ℕ put a_k=(k+1:ℝ), W_k=V∩Metric.ball p₀(a_k⁻¹). Prove a_k>0, W_k open and containing p₀, and W_k×K⊆O. Define the unit-Q estimate P_k(p) with C=a_k, cutoff=a_k⁻¹, N=k+1.",
       "reuse": "Original normed D metric topology and existing open-ball/product APIs; no local compactness assumption.",
       "role": "proof",
-      "status": "PLANNED_NOT_IMPLEMENTED"
+      "status": "COVERED_BY_ACTUAL_CORE_AUTHOR_COMPILATION; INDEPENDENT_AND_LAKE_PENDING"
     },
     {
       "id": "AH41.3",
@@ -60,7 +73,7 @@
       "goal": "If no W_k works, choose only p_k∈W_k with ¬P_k(p_k); keep the Q and t quantifiers inside P_k. The distance bound implies p_k→p₀.",
       "reuse": "tendsto_one_div_add_atTop_nhds_zero_nat and metric convergence; standard Classical.choice only.",
       "role": "proof",
-      "status": "PLANNED_NOT_IMPLEMENTED"
+      "status": "COVERED_BY_ACTUAL_CORE_AUTHOR_COMPILATION; INDEPENDENT_AND_LAKE_PENDING"
     },
     {
       "id": "AH41.4",
@@ -71,7 +84,7 @@
       "goal": "T=insert p₀(range p) is compact and contained in V. Apply the retained compact-family estimate to this one T and the already fixed μ, obtaining B,ε*,A>0.",
       "reuse": "Filter.Tendsto.isCompact_insert_range; the actual AH17 compact-set hypothesis.",
       "role": "proof",
-      "status": "PLANNED_NOT_IMPLEMENTED"
+      "status": "COVERED_BY_ACTUAL_CORE_AUTHOR_COMPILATION; INDEPENDENT_AND_LAKE_PENDING"
     },
     {
       "id": "AH41.5",
@@ -81,7 +94,7 @@
       "goal": "Choose one k with B≤a_k, A≤k+1, a_k⁻¹≤ε*. For every tested 0<t<a_k⁻¹, use t<ε*, t≤1 and a_k⁻¹≤(A:ℝ)⁻¹ to prove B*t^(1/A)≤a_k*t^(1/(k+1)); use ENNReal.ofReal monotonicity to contradict ¬P_k(p_k).",
       "reuse": "Archimedean/filter bounds; Real.rpow_le_rpow_of_exponent_ge; ENNReal.ofReal_le_ofReal.",
       "role": "proof",
-      "status": "PLANNED_NOT_IMPLEMENTED"
+      "status": "COVERED_BY_ACTUAL_CORE_AUTHOR_COMPILATION; INDEPENDENT_AND_LAKE_PENDING"
     },
     {
       "id": "AH41.6",
@@ -92,7 +105,7 @@
       "goal": "Return the successful W_k and its positive constants as the unique public theorem, preserving the literal ν and K. The argument permits K=∅ and does not assert the original V or AH16's particular N is retained.",
       "reuse": "Local facts inside the producer; no new generic finite-cover or measure theorem.",
       "role": "proof",
-      "status": "PLANNED_NOT_IMPLEMENTED"
+      "status": "COVERED_BY_ACTUAL_CORE_AUTHOR_COMPILATION; INDEPENDENT_AND_LAKE_PENDING"
     },
     {
       "id": "AH41.7",
@@ -101,9 +114,9 @@
         "AH40.4"
       ],
       "goal": "One anonymous consumer calls the new producer once, retains its unit estimate and all witnesses, then calls AH40 with T=U for each b,M>0. AH40's T has no compactness requirement.",
-      "reuse": "second_host_sublevel_of_bounded_directional_witness; currently an uncompiled pending predecessor.",
+      "reuse": "second_host_sublevel_of_bounded_directional_witness; exact frozen AH40 producer passed author and independent compilation, but its full consumer/Lake/canonical gates remain open.",
       "role": "reuse_bridge",
-      "status": "PLANNED_NOT_IMPLEMENTED"
+      "status": "COVERED_BY_ACTUAL_CORE_AUTHOR_COMPILATION; INDEPENDENT_AND_LAKE_PENDING"
     },
     {
       "id": "AH41.8",
@@ -114,7 +127,101 @@
       "goal": "After original-entry recovery and actual AH40 closure, root runs strict author/independent prefixes, All/Checks, explicit and default Lake, full public type and actual #print axioms. Independent review checks the real logs and unchanged headers.",
       "reuse": "Existing original executor and shared lock; no alternative executor or fabricated output.",
       "role": "audit",
-      "status": "PLANNED_NOT_IMPLEMENTED"
+      "status": "PENDING_INDEPENDENT_LAKE_AND_CANONICAL_ACCEPTANCE"
+    },
+    {
+      "id": "AH41.RC0",
+      "depends_on": [
+        "AH19"
+      ],
+      "goal": "Call the published AH19 producer once; keep the literal U,W,X,ψ,δ,K,V₀, residual R/readout Ψ identities, uniqueness, reference equality/analyticity and every nonzero physical quadratic germ.",
+      "role": "proof",
+      "status": "REGISTERED_NOT_IMPLEMENTED",
+      "claim": 7462560929,
+      "canonical_path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
+    },
+    {
+      "id": "AH41.RC1",
+      "depends_on": [
+        "AH41.RC0"
+      ],
+      "goal": "Forward the Gram-unit and original mixed-stress kernel equalities, and the entire old compact-T branch on V₀ with its separately quantified constants and exponent.",
+      "role": "proof",
+      "status": "REGISTERED_NOT_IMPLEMENTED",
+      "claim": 7462560929,
+      "canonical_path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
+    },
+    {
+      "id": "AH41.RC2",
+      "depends_on": [
+        "AH41.RC0"
+      ],
+      "goal": "Use open O′=V₀×W, its singleton×K guard and ψ smoothness restricted through V₀⊆U∩P.",
+      "role": "proof",
+      "status": "REGISTERED_NOT_IMPLEMENTED",
+      "claim": 7462560929,
+      "canonical_path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
+    },
+    {
+      "id": "AH41.RC3",
+      "depends_on": [
+        "AH41.RC0",
+        "AH41.RC2"
+      ],
+      "goal": "Compose the original coefficient regularity with the first projection into P, restrict positivity, and use K⊆W for the public analytic and physical-germ outputs.",
+      "role": "proof",
+      "status": "REGISTERED_NOT_IMPLEMENTED",
+      "claim": 7462560929,
+      "canonical_path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
+    },
+    {
+      "id": "AH41.RC4",
+      "depends_on": [
+        "AH41.RC2",
+        "AH41.RC3",
+        "AH41.6"
+      ],
+      "goal": "For each now fixed Haar μ, call AH41 once on the same e,G,ψ,K; obtain V′,C₀,ε,N and the literal same ν.",
+      "role": "proof",
+      "status": "REGISTERED_NOT_IMPLEMENTED",
+      "claim": 7462560929,
+      "canonical_path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
+    },
+    {
+      "id": "AH41.RC5",
+      "depends_on": [
+        "AH41.RC0",
+        "AH41.RC4"
+      ],
+      "goal": "Take Vμ=V′∩V₀, preserving both inclusions, center, openness and the common unit estimate; no compact material neighborhood or new angular ball.",
+      "role": "proof",
+      "status": "REGISTERED_NOT_IMPLEMENTED",
+      "claim": 7462560929,
+      "canonical_path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
+    },
+    {
+      "id": "AH41.RC6",
+      "depends_on": [
+        "AH41.RC5",
+        "AH40.4"
+      ],
+      "goal": "For all positive b,M, call AH40 once with the same e,ν,μ,Vμ,K,C₀,ε,N and return the unchanged directional witness estimate.",
+      "role": "proof",
+      "status": "REGISTERED_NOT_IMPLEMENTED",
+      "claim": 7462560929,
+      "canonical_path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
+    },
+    {
+      "id": "AH41.RC.V",
+      "depends_on": [
+        "AH41.RC1",
+        "AH41.RC6"
+      ],
+      "goal": "After phase-one publication/readback, implement one anonymous example only. Validate strict author and independently staged consumer compilation, complete actual AH19/AH40/AH41 signatures and axioms, explicit consumer Lake and default Lake, then independent evidence review. Keep original eight-source gates unchanged.",
+      "role": "audit",
+      "status": "REGISTERED_NOT_IMPLEMENTED",
+      "claim": 7462560929,
+      "canonical_path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean"
     }
   ],
   "quantifier_contract": {
@@ -135,11 +242,59 @@
     "The literal e, G, σ, ξ, ν, K and fixed μ are unchanged. K=∅ is permitted; no new interior or global measurability premise is introduced.",
     "An actual application still must put its real comparison records inside the returned open neighborhood and identify the same physical cometric/chart/measure.",
     "The pointwise physical witness for AH40, its b,M and the actual full determinant/frame identities remain external geometric obligations.",
-    "The anonymous integration imports AH40's eventual canonical producer. Its draft text is not an accepted library theorem; the consumer native gate is blocked until AH40 is actually checked.",
-    "No new restriction on the absolute dimension threshold, connectedness, orientability, parallelizability or the original metric is introduced. Theorem 1 remains OPEN."
+    "The original AH41 anonymous consumer passed its strict author check against the tested AH40 producer. The new reference consumer has no implementation or native result. AH40's remaining consumer, Lake and canonical acceptance gates are separate; archived candidate texts alone do not establish canonical acceptance.",
+    "No new restriction on the absolute dimension threshold, connectedness, orientability, parallelizability or the original metric is introduced. Theorem 1 remains OPEN.",
+    "The added reference consumer uses one AH19 family and angular ball before μ, preserves all old compact-T conclusions, and then chooses an open Vμ inside V₀ after μ. It adds no public name and does not change the original eight-source validation plan."
   ],
   "canonical_sources": 0,
-  "proof_implementations": 0,
-  "native_runs": 0,
-  "Theorem1": "OPEN"
+  "proof_implementations": 2,
+  "native_runs": 4,
+  "Theorem1": "OPEN",
+  "current_evidence": {
+    "scope": "AH41 core author target commands only; two complete noncanonical proof implementations",
+    "archive_commit": "6f35c247ea166a6eac10aa9b839dc17486d273d1",
+    "archive": "Logs/ah41-native-progress-01/README.md",
+    "author_targets": [
+      "Gram",
+      "SecondHostConsumer",
+      "All",
+      "Checks"
+    ],
+    "independent_AH41_targets_completed": 0,
+    "Lake_completed": 0,
+    "canonical_sources": 0,
+    "reference_consumer_body": 0,
+    "reference_consumer_native": 0,
+    "original_phase1_status_fields": "Earlier statuses in the original snapshot were historical; source/header identities and the original eight-goal contract are retained.",
+    "observation_basis": "The archived attempt04 author receipts and later attempt05 failure; results of the queued recovery batch are not included in this frozen phase-one observation."
+  },
+  "additional_reference_consumer": {
+    "claim": 7462560929,
+    "registration_created_utc": "2026-12-06T18:31:34Z",
+    "preclaim_main": "8af627fbbff082f9bf6f72f49736efc8788897ed",
+    "preclaim_tree": "661dfbb965eefd003857917ecef3d67be06ce7ea",
+    "public_names": 0,
+    "anonymous_examples": 1,
+    "existing_eight_input_changes": 0,
+    "requires_complete_D": "Inherited from AH19 only; the AH41 public contract is unchanged",
+    "same_witnesses_before_measure": [
+      "U",
+      "W",
+      "X",
+      "ψ",
+      "δ",
+      "K",
+      "V₀",
+      "ξ",
+      "ν"
+    ],
+    "measure_dependent_witnesses": [
+      "Vμ",
+      "C₀",
+      "ε",
+      "N"
+    ],
+    "original_compact_branch_preserved": true,
+    "new_geometric_or_probability_inputs_proved": false
+  }
 }

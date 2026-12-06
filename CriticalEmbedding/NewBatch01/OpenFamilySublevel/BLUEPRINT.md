@@ -1,5 +1,15 @@
 # AH41: a sublevel bound on a smaller open material neighborhood
 
+## Current additive reference-consumer plan
+
+The original phase-one description below is retained as a historical record of commit `d168aac74c00c613596481203a011b8d9bff09c8`. Actual later author gates and full proof texts are preserved in [native progress archive 01](Logs/ah41-native-progress-01/README.md), published at `6f35c247ea166a6eac10aa9b839dc17486d273d1`. The public theorem has passed its four author-side targets. Independent and Lake acceptance remain unfinished; canonical AH41 Lean sources are still absent.
+
+[Supplemental claim 7462560929](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7462560929) adds exactly one anonymous `ReferenceConsumer.lean` verification module. AH41 therefore retains one planned public declaration and now has two planned anonymous consumers. The new [reference-consumer plan](ReferenceConsumerPlan.md) joins the actual AH19 residual/readout family to AH41 and AH40, retaining one selected `ψ,δ,K,ν` before the measure and all of the original compact-material conclusions. The existing eight AH40/AH41 inputs and their original gates stay frozen; the added example is validated separately.
+
+This supplement contains its full statement and seven-step dependency graph before any proof body. The new example currently has zero implementation and zero native commands. Its measure-specific open neighborhood may shrink inside the original material guard. Theorem 1 remains OPEN.
+
+## Original phase-one record
+
 ## Frozen contract and status
 
 B01 reserves only `CriticalEmbedding/NewBatch01/OpenFamilySublevel/` under [Issue 1 / 7460368786](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460368786). The reviewed input snapshot is `22fcd03a065211a384c9747eb23875d787b5e384`, tree `c349c7f641f8f05f8950c0931dda843bd359a505`. The unique planned public declaration is `CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound`; the sole integration declaration is an anonymous example using AH40.

@@ -1,0 +1,19 @@
+{
+  "id": 7462560929,
+  "created_at": "2026-12-06T18:31:34Z",
+  "updated_at": "2026-12-06T18:31:34Z",
+  "body_identity": {
+    "bytes": 8860,
+    "git": "0174e1d6de97ec9e25ad1090cb8b1111bd7e8ae1",
+    "sha256": "64fce802a17db7f6dfec66962c77f716d8a2fb39e392266974afe9038f096f66"
+  },
+  "root_full_body_readback_equal": true,
+  "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
+  "additional_canonical_path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean",
+  "previous_claim": 7460368786,
+  "preclaim_main": "8af627fbbff082f9bf6f72f49736efc8788897ed",
+  "preclaim_tree": "661dfbb965eefd003857917ecef3d67be06ce7ea",
+  "tree_entries": 13072,
+  "claims_read": 741,
+  "no_competing_claim": true
+}

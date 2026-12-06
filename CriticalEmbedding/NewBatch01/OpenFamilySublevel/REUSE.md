@@ -1,5 +1,9 @@
 # AH41 reuse and interface boundary
 
+The earlier inventory below records the original phase-one freeze. The current additive reference consumer is specified in [ReferenceConsumerPlan.md](ReferenceConsumerPlan.md), under supplemental claim 7462560929. It directly reuses AH19's actual `ψ`, closed angular ball, analytic and physical-germ conclusions, then AH41 on `V₀ × W` and AH40 on `Vμ`. No new external dependency, implicit-function theorem or generic compactness proof is introduced. Existing full proof texts and actual author outputs are in [native progress archive 01](Logs/ah41-native-progress-01/README.md); pending canonical/independent/Lake acceptance is explicit there. The supplemental anonymous body has not been written.
+
+## Original phase-one inventory
+
 The local endpoint is the same Gram-normalized family as AH17, now on a smaller open material neighborhood after fixing its Haar measure. Existing compact-family estimates supply the entire analytic and measure argument. The new proof only uses the metric topology, compactness of a convergent sequence with its limit, and a cofinal choice of quantitative constants.
 
 ## Direct inputs

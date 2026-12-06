@@ -1,0 +1,28 @@
+{
+  "kind": "ROOT_PHASE_ONE_REFERENCE_CONSUMER_REVIEW",
+  "decision": "PASS_FOR_PHASE_ONE_DOCUMENTATION",
+  "claim": 7462560929,
+  "header": {
+    "bytes": 4994,
+    "git": "7d5be49c9d39933809400f9c24bcc8c5f9823b94",
+    "sha256": "0a9f0146b445a0ab389bff71da00fb5592f7fc1ba342b89998813972dfe20e11"
+  },
+  "caller_and_old_branch": "AH19 caller context and all existing geometric and compact-subfamily conclusions preserved; the new conjunction is additive.",
+  "witness_order": "One AH19 ψ,δ,K,V₀ and literal ξ,ν before μ; for each Haar μ one AH41 call, Vμ=V′∩V₀, then AH40 for all b,M.",
+  "proof_body_written": false,
+  "new_native_commands": 0,
+  "new_public_names": 0,
+  "additional_anonymous": 1,
+  "existing_eight_inputs_or_gates_changed": 0,
+  "root_and_foreign_paths_changed": 0,
+  "Theorem1": "OPEN",
+  "prepublication_corrections": {
+    "unpublished_v1_packet_sha256": "0b51862a5beeeb1a6bb6540eca49deab6acd96a3184b44002d88e6536249d2ea",
+    "changes": [
+      "Update the historical AH40 blocking sentence in current dag boundaries to the actual author/independent-producer evidence and remaining gates.",
+      "Make final RC.V depend on both RC1 (retained compact/geometric branch) and RC6 (new open branch).",
+      "State the frozen native observation basis explicitly."
+    ],
+    "canonical_inputs_or_header_changes": 0
+  }
+}

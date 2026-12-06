@@ -1,0 +1,65 @@
+{
+  "decision": "PASS_PHASE_ONE_STATIC_REFERENCE_CONSUMER_PROPOSAL",
+  "review_role": "theorem proof",
+  "identity_columns": [
+    "source_or_document",
+    "bytes",
+    "git_blob",
+    "sha256"
+  ],
+  "frozen_proposal": [
+    [
+      "ReferenceConsumer.lean.header.txt",
+      4994,
+      "7d5be49c9d39933809400f9c24bcc8c5f9823b94",
+      "0a9f0146b445a0ab389bff71da00fb5592f7fc1ba342b89998813972dfe20e11"
+    ],
+    [
+      "anonymous declaration head with final LF",
+      4031,
+      "2fe815f8f3d5b87d4d71e53d9f0a76b1d0e0c22a",
+      "c6643ec4c01ebd636a83f7e3624551452a02ba0b524ae5001aa172390fc75c29"
+    ],
+    [
+      "PROPOSAL.md",
+      5801,
+      "3a3ffcfcf610aa804344b295f9ef96dbf048149d",
+      "eef4770eb1fbecc64b1f40a7e4cf0f29c6ba34df089a2452be082a605e629066"
+    ]
+  ],
+  "actual_producers": [
+    [
+      "CriticalEmbedding.NewBatch01.ReferenceSublevel.Gram",
+      6111,
+      "38237481664c4bb00410c4d99d8b58e3d2070327",
+      "54da038c05190e497fe982be6493e5c1bbc6927380845f5429a4491164141ab9"
+    ],
+    [
+      "CriticalEmbedding.NewBatch01.OpenFamilySublevel.Gram",
+      5491,
+      "720c92dbdd851b87e82133bd60f07c5c4ef7d14b",
+      "f7b1791adde3031766e4a9dceab06eab352e003a2deded4d0f4d0432530acc2e"
+    ],
+    [
+      "CriticalEmbedding.NewBatch01.BroadQuadratic.SecondHost",
+      5185,
+      "bfc5534d4b0fb60295db236684e50f5c3b5a168f",
+      "04fe35c2fb5e64e17430f5be371870157bd3cc1fe816ee0a20f6283dba9b3c9e"
+    ]
+  ],
+  "compact_transfer": "Text comparison verified the original AH19 quantified compact-T branch verbatim, with only enclosing parentheses and the conjunction added outside the branch. Its witnesses and estimates on every compact T contained in V₀ are retained. The new neighborhood branch quantifies its constants separately.",
+  "dag_review": [
+    "RC0. A single AH19 application supplies U,W,X,ψ,δ,K,V₀, R=0, the same Ψ and uniqueness on X, and ψ(p₀,z)=σ₀(z) on W, all before μ.",
+    "RC1. Copy the compact-T branch and Gram-unit and actual mixed-pencil kernel identities on V₀×W from that call.",
+    "RC2. V₀×W is open, contains {p₀}×K and inherits smoothness of ψ by V₀⊆U∩P and K⊆W.",
+    "RC3. First projection lands in P for the coefficient and positivity hypotheses. AH19's analytic and physical nonzero-germ conclusions on W restrict to K.",
+    "RC4. Fix μ with Haar evidence, then use AH41 once for the same ψ,G,K and Gram normalization ν. V′,C₀,ε,N may depend on μ.",
+    "RC5. Vμ=V′∩V₀ contains p₀, is open and lies in both sets. Restrict AH41's unit estimate to Vμ. The original δ,K and physical readings stay fixed.",
+    "RC6. For all b,M>0, apply AH40 to the identical e,ν,μ,Vμ,K,C₀,ε,N. It yields the directional bound at cutoff mε with exponent 1/N."
+  ],
+  "boundaries": {
+    "caller_premises": "Exactly AH19's context and assumptions; completeness of D is inherited by the reference-family consumer. No new geometric, measure or compact-material premise.",
+    "scope": "One proposed anonymous example, zero public declarations, zero proof bodies, zero Lean/Lake commands, zero changes to the existing eight sources and gates. This review creates only this receipt.",
+    "pending": "Coordinator claim and overlap clearance, phase-one publication and confirmed readback must precede any implementation. Source feasibility is static; elaboration, native validation and integration of this candidate are unverified."
+  }
+}

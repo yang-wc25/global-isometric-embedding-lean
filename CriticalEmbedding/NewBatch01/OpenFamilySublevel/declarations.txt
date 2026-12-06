@@ -1,3 +1,23 @@
+AH41 current additive declaration registry
+Primary claim: 7460368786
+Supplemental reference-consumer claim: 7462560929
+Planned public names: 1 (unchanged).
+Planned anonymous examples: 2.
+Current canonical AH41 Lean sources: 0.
+Core full proof texts and actual author results: Logs/ah41-native-progress-01/.
+Additional reference-consumer implementations/native commands: 0.
+
+Additional anonymous verification (no new public name):
+Canonical path: CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumer.lean
+Complete statement/context: Logs/ah41-reference-consumer-phase1-01/ReferenceConsumer.lean.header.txt
+Complete text: 4994 UTF-8 bytes, Git 7d5be49c9d39933809400f9c24bcc8c5f9823b94.
+Example head: 4031 UTF-8 bytes, Git 2fe815f8f3d5b87d4d71e53d9f0a76b1d0e0c22a.
+Direct producers: AH19 ReferenceSublevel.Gram, AH41 OpenFamilySublevel.Gram, AH40 BroadQuadratic.SecondHost.
+One AH19 witness family/ball precedes μ. The old compact-material branch remains; the new open branch uses the same ψ,K,ν and one fixed μ.
+The original eight inputs, All/Checks and their gates are unchanged. This additional module has its own later validation and is not a new prerequisite for those gates.
+Theorem 1: OPEN.
+
+Original phase-one declaration record (historical):
 AH41 registered phase-one declaration contract
 Claim: 7460368786
 Status: documentation only; zero canonical Lean sources and zero proof bodies.
