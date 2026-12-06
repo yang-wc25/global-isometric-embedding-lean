@@ -1,0 +1,124 @@
+{
+  "label": "C07.H7Cross.R10 phase-one private proof and full anonymous consumer",
+  "commit": "2bad8056373601284a02c23dfff6881fef236b36",
+  "parent": "c172f36a7b6105b212f5e6e99f22c58f1d87b231",
+  "expected_sha": "c172f36a7b6105b212f5e6e99f22c58f1d87b231",
+  "force": false,
+  "tree": "b36db9984f4b15d76101e7652832a538b7df4de9",
+  "update": {
+    "success": true
+  },
+  "files": 5,
+  "utf8_bytes": 47037,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MASKED_TANGENT_STRAIN_BLUEPRINT.md",
+      "bytes": 14106,
+      "expected_git": "4d85273bc4b14a3c8d5aefb615cd6ae6f2d85e10",
+      "remote_git": "4d85273bc4b14a3c8d5aefb615cd6ae6f2d85e10",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/OLD_MIXED_REUSE.md",
+      "bytes": 10098,
+      "expected_git": "c2fba86b05ab2898d8613e8c1966ca9a705e18ad",
+      "remote_git": "c2fba86b05ab2898d8613e8c1966ca9a705e18ad",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/TANGENT_STRAIN_REUSE.md",
+      "bytes": 8627,
+      "expected_git": "f8be7d7652886540d67898b35f857db9bd52fee3",
+      "remote_git": "f8be7d7652886540d67898b35f857db9bd52fee3",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/INSTALLATION_DICTIONARY.md",
+      "bytes": 11718,
+      "expected_git": "fc5231f5aa0c1e68c151e36a932e83640ddba2bf",
+      "remote_git": "fc5231f5aa0c1e68c151e36a932e83640ddba2bf",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/installation-dictionary-post.json",
+      "bytes": 2488,
+      "expected_git": "ba44dd08042ca95b97afd872a4338677ced19c4e",
+      "remote_git": "ba44dd08042ca95b97afd872a4338677ced19c4e",
+      "full_content_equal": true,
+      "ok": true
+    }
+  ],
+  "independent": {
+    "agent": "/root/audit",
+    "files": 5,
+    "all_equal": true,
+    "utf8_bytes": 47037
+  },
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/INSTALLATION_DICTIONARY.md",
+        "sha": "fc5231f5aa0c1e68c151e36a932e83640ddba2bf",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/MASKED_TANGENT_STRAIN_BLUEPRINT.md",
+        "sha": "4d85273bc4b14a3c8d5aefb615cd6ae6f2d85e10",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/OLD_MIXED_REUSE.md",
+        "sha": "c2fba86b05ab2898d8613e8c1966ca9a705e18ad",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/TANGENT_STRAIN_REUSE.md",
+        "sha": "f8be7d7652886540d67898b35f857db9bd52fee3",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/installation-dictionary-post.json",
+        "sha": "ba44dd08042ca95b97afd872a4338677ced19c4e",
+        "status": "added"
+      }
+    ]
+  },
+  "claim": {
+    "id": 7463599752,
+    "amended_context_and_full_readback": true
+  },
+  "heads": {
+    "anonymous_with_final_lf": {
+      "bytes": 2191,
+      "git": "d66030ceab9c0aea7c7153973a5052d0761c3f7f",
+      "sha256": "d5aeec3e56b0bf11af7e462eb3267eed28d2e8399f1528f4395dbc55f4dc9de6"
+    },
+    "anonymous_without_final_lf": {
+      "bytes": 2190,
+      "git": "1ebcd4223b015218cf0aec964094158123905149",
+      "sha256": "2078690e47019eb518dbcdd354e7ed51ccf873b44d2991618135a067e79c567e"
+    },
+    "private_with_final_lf": {
+      "bytes": 2230,
+      "git": "ca790b402cdacbc7cdd5f6f73f103a515ab21856",
+      "sha256": "66788ffa5802e6a25640012f9fa8b59c0e72e2528d21459e5f0c9fe4e945340a"
+    }
+  },
+  "status_at_publication": {
+    "producer_body": 0,
+    "anonymous_consumer_body": 0,
+    "native_commands": 0,
+    "accepted_theorems": 10,
+    "accepted_definitions": 5,
+    "global_theorem_1_closed": false
+  },
+  "public_names_added": 0,
+  "publication_corrects_previous_dictionary_timeline": true
+}
