@@ -1,0 +1,287 @@
+{
+  "status": "RECOVERY_ONLY_NOT_ACCEPTED_NATIVE_OUTCOME_UNKNOWN",
+  "node": "R6.F",
+  "phase_one_commit": "7f9a8e57a588793efb260807a2a099aed038a02c",
+  "claim_issue_comment": 7465702482,
+  "phase_one_readback_issue_comment": 7465781537,
+  "theorem_1": "OPEN",
+  "source": {
+    "archive_path": "AnalyticPivotFamilyChecks.lean.txt",
+    "future_canonical_path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotFamilyChecks.lean",
+    "bytes": 6605,
+    "characters": 6251,
+    "git_blob": "47e1a76fef383fcbd0a2ce70196cc2bdc075ea39",
+    "sha256": "f2278eb613f7be35c44a30df5d88a710beaceec6a586d9dea833631b260e184e",
+    "native_acceptance": "NOT_ESTABLISHED"
+  },
+  "generator": {
+    "archive_path": "prepare_analytic_family_query.py",
+    "bytes": 5198,
+    "characters": 5198,
+    "git_blob": "44d9de8e86086c0d8a2cbcdbda4d10df0f732198",
+    "sha256": "cf8e0704f29fa0468ff868b95cfc0f4243c008e46cc444a38ffcbbbc0fb9cab1",
+    "executed": false
+  },
+  "phase_one_independent_receipt": {
+    "archive_path": "phase1-independent-readback.json",
+    "bytes": 2831,
+    "characters": 2831,
+    "git_blob": "074151080bd4fd55ecae9ea52e9d7571ac46eced",
+    "sha256": "1cff91eca951415af90b6f4f00232ec43a974cdc7cd9fede9d5e6a6285915c5b",
+    "exact_original_bytes_recovered": true
+  },
+  "phase_one_root_publication_receipt": {
+    "original_local_path": "intake/analytic-family-phase1-publication.json",
+    "original_bytes": 6915,
+    "original_git_blob": "062c0e7012e78492bf431ac9232db841de43dda5",
+    "original_sha256": "888e01492622bec70d75ff8a12138136586626975dcfd2465d09a8ef9949ba99",
+    "original_full_text_currently_available": false,
+    "explanation": "The original receipt file is on the offline executor. Its previously observed exact digests and the surviving full-readback results are retained here; this record is not claimed to reproduce that original receipt byte for byte.",
+    "original_full_readback_results": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotFamilyCheckPlan.md",
+        "bytes": 9013,
+        "git_blob": "c5b77398cb7d1c58eda9bc45b5138a76cf5a40d7",
+        "sha256": "5d200147662b63b05b4e348f135dac835b5ad78a64a610d0acd967e17982f88e",
+        "full_content_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/INTERFACES.md",
+        "bytes": 5558,
+        "git_blob": "d2359eefc4d6027f3ce1248b29c999d41068fb5c",
+        "sha256": "f74337f64c978fd13d9fbf126b87a74ca370eb4e7d23132519ef97915daef39f",
+        "full_content_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/README.md",
+        "bytes": 19318,
+        "git_blob": "b8e7e9aa41844e702960b377896dd82bde589682",
+        "sha256": "047679b0d592c9a4669d1883890c95f006670f81834f1a4c6fc508fc80f4d426",
+        "full_content_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-pivot-publication.json",
+        "bytes": 15238,
+        "git_blob": "bc453a4c3c1e4f35487dc345224294b3633a5e7a",
+        "sha256": "9dcdb873bbf7c4f46b03d99e658d68fcbc9b136e1a287bc25303768e8a258a16",
+        "full_content_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-pivot-independent-readback.json",
+        "bytes": 5977,
+        "git_blob": "6cc3af4b34c0dd47f2fe9fae0e3254820be0806c",
+        "sha256": "3ce9b15dbd0abd5bd14384f633736d64831b59a8d2504cc0c4797ef29369ee7b",
+        "full_content_equal": true
+      }
+    ],
+    "tree_guards": [
+      {
+        "parent": "f182a8b8d3ca060e865b3326c327b94dac23b1db",
+        "tree_positions_verified": [
+          {
+            "label": "oldRoot",
+            "sha": "f18db606a4b538cf9a0876bfe6dc2a14989d1508",
+            "entries": 13
+          },
+          {
+            "label": "oldCe",
+            "sha": "fe5ecec2fcaf183223e5e81b14adeac1e4a13c83",
+            "entries": 30
+          },
+          {
+            "label": "oldOwn",
+            "sha": "7d10837e525607195c0bb8b74b658b6732f0f99e",
+            "entries": 21
+          },
+          {
+            "label": "newRoot",
+            "sha": "4c8256ff260e62639e922c44b189ff00620322bd",
+            "entries": 13
+          },
+          {
+            "label": "newCe",
+            "sha": "c81887528a00f83b9714fc3f003a04e41ab32710",
+            "entries": 30
+          },
+          {
+            "label": "newOwn",
+            "sha": "a65554424068893ee70ff976ff25698075008b96",
+            "entries": 22
+          },
+          {
+            "label": "oldOwn/verification",
+            "sha": "3e81ce90d9329e7be0b2f8420f4fcb029da7af3d",
+            "entries": 18
+          },
+          {
+            "label": "newOwn/verification",
+            "sha": "6cb92263fe0555f754d89d595a66902543ef5d4c",
+            "entries": 20
+          }
+        ],
+        "root_siblings_preserved": 12,
+        "critical_siblings_preserved": 29,
+        "old_leaves": 38,
+        "unchanged_old_leaves": 36,
+        "new_leaves": 41
+      },
+      {
+        "parent": "fc78b79558df23e508b5bfba48847156e1a956f8",
+        "tree_positions_verified": [
+          {
+            "label": "oldRoot",
+            "sha": "bd2efad81629bf47806374ade1b8d6aa36bebf4e",
+            "entries": 13
+          },
+          {
+            "label": "oldCe",
+            "sha": "35cedcee06b44f785265a74d9ddaa55f5561c93e",
+            "entries": 30
+          },
+          {
+            "label": "newRoot",
+            "sha": "ab7d1fe744a9057cbf97c665ca7a7fbd06b28a3e",
+            "entries": 13
+          },
+          {
+            "label": "newCe",
+            "sha": "7475a820dd34dfe9cdb01c910288b7c832fa4c3f",
+            "entries": 30
+          }
+        ],
+        "root_siblings_preserved": 12,
+        "critical_siblings_preserved": 29
+      }
+    ]
+  },
+  "preflight": {
+    "checked_at_utc": "2026-12-06T22:06:00.294134+00:00",
+    "phase_one_commit": "7f9a8e57a588793efb260807a2a099aed038a02c",
+    "old_native_inputs_unchanged": 24,
+    "pins": [
+      {
+        "name": "globalEmbedding",
+        "rev": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "tracked_clean": true
+      },
+      {
+        "name": "mathlib",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "tracked_clean": true
+      },
+      {
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "tracked_clean": true
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "tracked_clean": true
+      },
+      {
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "tracked_clean": true
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "tracked_clean": true
+      },
+      {
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "tracked_clean": true
+      },
+      {
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "tracked_clean": true
+      },
+      {
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "tracked_clean": true
+      },
+      {
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "tracked_clean": true
+      }
+    ],
+    "source": {
+      "path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotFamilyChecks.lean",
+      "bytes": 6605,
+      "git_blob": "47e1a76fef383fcbd0a2ce70196cc2bdc075ea39",
+      "sha256": "f2278eb613f7be35c44a30df5d88a710beaceec6a586d9dea833631b260e184e"
+    },
+    "frozen_head_bytes": 1863,
+    "lock_device": 65040,
+    "lock_inode": 934756,
+    "status": "PROMOTED_UNCOMPILED",
+    "native_started": false
+  },
+  "original_native_request": {
+    "session_id": 77845,
+    "lease": "analytic-family-lease-01",
+    "submitted_command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.ThirdBatch01.AnalyticPivotFamilyChecks"
+    ],
+    "command_label": "analytic-family-lease-01-build-01",
+    "last_receipt_observation_clock_utc": "2026-12-06 22:09:35 UTC",
+    "last_observed_receipt": {
+      "label": "analytic-family-lease-01",
+      "state": "WAITING_FOR_LOCK",
+      "requested_at_utc": "2026-12-06T22:06:00.511162+00:00",
+      "runner_sha256": "76edce934a2b2314c92c61f4ae618da84ad83f2bf87249a37da8c03e3eeaeb4e",
+      "idle_release_seconds": 300,
+      "commands": []
+    },
+    "command_started_observed": false,
+    "native_exit_code": null,
+    "command_log_obtained": false,
+    "source_snapshot_obtained": false,
+    "collection_error": {
+      "message": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+      "session_id": 77845,
+      "reason": "Environment disconnected while original request was waiting; native outcome unverified."
+    },
+    "disconnect_observed_at_utc": "2026-12-06 22:11:05 UTC",
+    "tool_session_inventory_after_disconnect": "None",
+    "interpretation": "The last successful read found only a waiting lease with commands=[]. Later environment disconnection prevented outcome collection. Neither successful execution, a Lean failure, nor a final normal process exit is established."
+  },
+  "source_recovery": {
+    "method": "Copied the complete pre-disconnection tool text into the surviving orchestration context; recomputed UTF-8 length, Git blob and SHA-256, and matched all three against the independently reviewed original fingerprints.",
+    "candidate_and_generator_match_original": true,
+    "canonical_source_on_main_added": false
+  },
+  "pending_gates": [
+    "Recover the same executor and read the original lease, command receipt and raw output before deciding whether a replacement request is necessary.",
+    "Obtain an actual successful targeted Lake build on the exact frozen family source, retaining every real failed attempt.",
+    "Only after that success, run the exact archived generator with the successful build input SHA-256 and verify its identity receipt.",
+    "Execute the planned private full-type and #print axioms query; require only the standard Lean axioms and preserve the full output."
+  ],
+  "remaining_boundaries": [
+    "The actual C04 register family and its local smoothness proof remain with the original owner.",
+    "Held equations, nonzero-stress incidence intersections, complex/projective dimension, real-locus descent and projection estimates are not supplied by this consumer.",
+    "The repository root remains a target definition; the exact global theorem and full dependency assembly are open."
+  ],
+  "frozen_head": {
+    "bytes": 1863,
+    "characters": 1758,
+    "git_blob": "80812296fff0737f9aa9bd7b9220110d1731b8b4",
+    "sha256": "e44d52a531e5d2d9ffa008d41429e831b8986695dc57290368f6bb5de777172a",
+    "exact_prefix_of_candidate": true
+  },
+  "preexisting_runner": {
+    "archive_commit": "0d15805485ff565dbad158b764bee1d405d503a8",
+    "archive_path": "CriticalEmbedding/ThirdBatch01/verification/analytic-pivot-native-records.json",
+    "member_path": "intake/native_lease.py",
+    "bytes": 6038,
+    "sha256": "76edce934a2b2314c92c61f4ae618da84ad83f2bf87249a37da8c03e3eeaeb4e"
+  },
+  "publication_scope": "Only existing ThirdBatch01 documentation and a verification recovery folder. No new public declaration, canonical Lean source, branch, automation or additional native request."
+}

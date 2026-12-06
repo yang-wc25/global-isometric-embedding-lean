@@ -259,3 +259,37 @@ They preserve the actual root and independent full-readback evidence for the
 accepted R6 publication at 0d15805485ff565dbad158b764bee1d405d503a8. These are
 publication receipts, not new native runs. No native session is active at this
 phase-one preparation.
+
+## R6.F candidate and executor disconnection, 2026-12-06
+
+The frozen family consumer now has one 6605-byte candidate. Both independent
+static reviews retained the complete 1863-byte header and the same-parameter
+inverse and rank-image arguments. This is implementation evidence only. The
+candidate and the 5198-byte same-body private query generator are preserved in
+`verification/analytic-family-recovery-01/`, together with the exact phase-one
+independent readback and a record of the original request and remaining gates.
+
+The sole native lease `analytic-family-lease-01` (session 77845) was submitted on
+the existing shared lock at 22:06 UTC. The last successful observation, at
+22:09:35 UTC, still reported `WAITING_FOR_LOCK` and `commands=[]`. The executor
+then disconnected; collecting the session outcome failed with a transport
+recovery timeout. There is no obtained Lean exit code or command log. The
+candidate remains unaccepted; its final execution outcome is unknown.
+No replacement native request has been started. Recovery must inspect the
+original lease and any resulting command records before deciding what to run.
+
+The complete candidate and generator were recovered from the surviving tool
+text, with their UTF-8 lengths, Git blobs and SHA-256 values recomputed and
+matched to the original fingerprints. The original 6915-byte root phase-one
+publication receipt is still on the offline executor; the recovery record
+retains its exact known fingerprints and the surviving full-readback results,
+without claiming to reproduce that original receipt. The independent 2831-byte
+receipt is recovered byte for byte.
+
+`MovingRegisterHandoff.md` also records existing projectivization and finite
+coordinate APIs for the original C04 owner. Nonzero Q is equivalent to a
+nonzero pair (z,D) on a nonsingular pivot fiber; the rank identification further
+uses rank A = r. Normalizing all original Q entries covers the D = 0, z ≠ 0
+axis and must include off-diagonal entries. Actual held-intersection dimensions,
+real descent and the common parameter election remain open. No new public
+mathematical claim or Theorem 1 completion is asserted.
