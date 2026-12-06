@@ -1,0 +1,258 @@
+{
+  "status": "KERNEL_TARGETS_ACCEPTED_JOINT_COMMAND_EXIT_1",
+  "scope": "Exactly two new public matrix theorems and their two existing anonymous consumers.",
+  "fixed_paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "fixed_paper_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "stage_one_commit": "e4e77477c01763ebb5523aa1348473903bdeae1c",
+  "owned_sources": [
+    "MovingRegisterKernel.lean",
+    "MovingRegisterKernelDimension.lean",
+    "KernelChecks.lean"
+  ],
+  "project_and_configuration_inputs": {
+    "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean": {
+      "bytes": 5538,
+      "sha256": "15250823ea7835dc3d21c9e5eb7190470ebfeaa8ecaf0ddc7469d1485f7e9872",
+      "git_blob": "573a8312ae4ce00840679d101b34030ea4ed12a8"
+    },
+    "CriticalEmbedding/ThirdBatch01/MovingRegisterKernel.lean": {
+      "bytes": 5851,
+      "sha256": "8ad10d743e4a9d4679548f782c0a0e100379c0346515d0cb38afa93e5c7d64cb",
+      "git_blob": "b0d3288332d4f84b3c02ad6ede43e78739fa3af6"
+    },
+    "CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean": {
+      "bytes": 3062,
+      "sha256": "08c85d4e538dc8630c53a60dd458690aa5bb3b2215240d59d5e7191ca9b9495d",
+      "git_blob": "2f70e19fe2416db558da90722bd6b97eb82047ba"
+    },
+    "CriticalEmbedding/ThirdBatch01/KernelChecks.lean": {
+      "bytes": 2107,
+      "sha256": "7cc8181122f61a32e1b251ca358a26e59c38a26c2b95d56a669899d336fb6ecb",
+      "git_blob": "6c7d0464ecd7da860531a03d9901653f7e012b77"
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean": {
+      "bytes": 2084,
+      "sha256": "fe5a1a8072da48a2e015a3e88a705b468fdde689b14926cfd16dccc59a083c7e",
+      "git_blob": "d1a84e6596b530958cc61c1f2a21cfec1d733604"
+    },
+    "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean": {
+      "bytes": 2263,
+      "sha256": "0138c5da45c75a214ef6f51d9731736b0b43031ea9f158d2e17b33be62f44f0d",
+      "git_blob": "35d056f0de41208c2c33aa07207121bb59d48330"
+    },
+    "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean": {
+      "bytes": 3850,
+      "sha256": "ab044800a0239c8baf6783e643d0bf2d977fb3f5002e7a9c862c61cb57ab5a90",
+      "git_blob": "8c41be7da9f1f6c160e61022cbc6dbd2200aed16"
+    },
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "bytes": 1675,
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "external_packages": {
+    "checked_at_utc": "2026-12-06T19:06:22.616284+00:00",
+    "packages": [
+      {
+        "name": "globalEmbedding",
+        "expected": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "actual": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "pin_ok": true,
+        "tracked_changes": "",
+        "status_exit": 0,
+        "stderr": ""
+      },
+      {
+        "name": "mathlib",
+        "expected": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "actual": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "pin_ok": true,
+        "tracked_changes": "",
+        "status_exit": 0,
+        "stderr": ""
+      },
+      {
+        "name": "plausible",
+        "expected": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "actual": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "pin_ok": true,
+        "tracked_changes": "",
+        "status_exit": 0,
+        "stderr": ""
+      },
+      {
+        "name": "LeanSearchClient",
+        "expected": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "actual": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "pin_ok": true,
+        "tracked_changes": "",
+        "status_exit": 0,
+        "stderr": ""
+      },
+      {
+        "name": "importGraph",
+        "expected": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "actual": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "pin_ok": true,
+        "tracked_changes": "",
+        "status_exit": 0,
+        "stderr": ""
+      },
+      {
+        "name": "proofwidgets",
+        "expected": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "actual": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "pin_ok": true,
+        "tracked_changes": "",
+        "status_exit": 0,
+        "stderr": ""
+      },
+      {
+        "name": "aesop",
+        "expected": "4a174c490d8707121c4a9290800489f105d85e07",
+        "actual": "4a174c490d8707121c4a9290800489f105d85e07",
+        "pin_ok": true,
+        "tracked_changes": "",
+        "status_exit": 0,
+        "stderr": ""
+      },
+      {
+        "name": "Qq",
+        "expected": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "actual": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "pin_ok": true,
+        "tracked_changes": "",
+        "status_exit": 0,
+        "stderr": ""
+      },
+      {
+        "name": "batteries",
+        "expected": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "actual": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "pin_ok": true,
+        "tracked_changes": "",
+        "status_exit": 0,
+        "stderr": ""
+      },
+      {
+        "name": "Cli",
+        "expected": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "actual": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "pin_ok": true,
+        "tracked_changes": "",
+        "status_exit": 0,
+        "stderr": ""
+      }
+    ],
+    "all_pins_and_tracked_sources_match": true
+  },
+  "actual_native_results": {
+    "R4": {
+      "state": "LEAN_ACCEPTED",
+      "original_log": "kernel-build-01.log",
+      "reported_build_seconds": 7.5
+    },
+    "R5": {
+      "state": "LEAN_ACCEPTED",
+      "original_log": "successors-build-01.log",
+      "reported_build_seconds": 142
+    },
+    "KernelChecks": {
+      "state": "LEAN_ACCEPTED",
+      "original_log": "successors-build-01.log",
+      "reported_build_seconds": 162
+    },
+    "joint_command": {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.KernelChecks",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotChecks"
+      ],
+      "started_at_utc": "2026-12-06T18:24:23.274235+00:00",
+      "finished_at_utc": "2026-12-06T18:29:31.212400+00:00",
+      "exit_code": 1,
+      "seconds": 307.9378297530002,
+      "lock_inode": 934756,
+      "log_sha256": "3b9f81bba84d0ced35f40356c067ddf00e7b6a4daf761adfd85e3bff04657406"
+    },
+    "failed_joint_target": "CriticalEmbedding.ThirdBatch01.MovingRegisterAnalyticPivot",
+    "AnalyticPivotChecks": "NOT_RUN_AFTER_FAILED_DEPENDENCY",
+    "dedicated_kernel_exit_zero_command": "PENDING; not a claimed result of this source release"
+  },
+  "source_hashes_unchanged_during_joint_command": true,
+  "source_placeholders_and_custom_axiom_declarations": [],
+  "actual_print_axioms": {
+    "CriticalEmbedding.ThirdBatch01.registerSymmetricKernelCoordinates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.ThirdBatch01.registerSymmetricKernelFinrank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "type_queries": {
+    "options": [
+      "pp.universes true",
+      "pp.explicit true"
+    ],
+    "coordinate_theorem": "Query executed successfully; original pretty-printed type has 38 ellipses. A no-elision readable query is pending.",
+    "dimension_theorem": "Query executed successfully; original pretty-printed type has no ellipses.",
+    "accepted_complete_statements": "The two producer sources retain the frozen complete mathematical statements."
+  },
+  "warnings": {
+    "R5": [
+      "One legacy/module import warning",
+      "Five letI-in-Prop style warnings"
+    ],
+    "KernelChecks": [
+      "Two legacy/module import warnings"
+    ],
+    "G4": [
+      "Three legacy/module import warnings"
+    ]
+  },
+  "default_build": {
+    "historical_actual_result": "first-packet-05/default-build-05 exited 0; its original records are already published in the first packet.",
+    "fresh_default_in_this_release": "NOT_RUN",
+    "scope": "Unchanged root imports only Foundations.Target, a proposition definition. It does not import R4/R5 and proves no endpoint."
+  },
+  "release_excludes": [
+    "MovingRegisterAnalyticPivot.lean",
+    "AnalyticPivotChecks.lean",
+    "AnalyticPivotRealChecks.lean"
+  ],
+  "remaining": [
+    "Repair and actually validate R6",
+    "Run the no-elision readable R4 type query",
+    "Implement and validate the already-published real-smooth anonymous consumer after its prerequisite gate",
+    "Actual geometry, rank-stratum dimension, projective and real descent, common parameter elections, and Theorem 1"
+  ],
+  "independent_audit": "../KernelAudit.md",
+  "original_records": "kernel-release-native-records.json",
+  "theorem1_status": "OPEN"
+}
