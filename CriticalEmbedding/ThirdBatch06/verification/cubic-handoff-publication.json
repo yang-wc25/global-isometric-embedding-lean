@@ -1,0 +1,60 @@
+{
+  "status": "Source-level reuse and consumer-boundary handoff published and completely read back",
+  "commit": "808c645bc5e823720b2b890875630906ad3ab32d",
+  "parent": "e1af118636d31c460dc513a4e1f30730b15814c9",
+  "tree": "75e23269fa6ee08913e9e9d7471827a02e2cf0c5",
+  "update_ref": {
+    "expected_sha": "e1af118636d31c460dc513a4e1f30730b15814c9",
+    "force": false,
+    "success": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/README.md",
+      "blob": "665563f4d0d85508af35305fb406a69b1878d16c",
+      "sha256": "9c4aa87e9a0dac335010069fb69be81ccae2947ede8f215b8a15a00d4bb0700f",
+      "bytes": 7516
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md",
+      "blob": "8b64b6836a479d07b2e59075e6f20d30772bbf9d",
+      "sha256": "fd8d111c1023e75348f75225dc56d953305c2b9241e5a56e54c001b3a4a29059",
+      "bytes": 12945
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicConsumerBoundaryAudit.md",
+      "blob": "56ca37a2ad6ac0f95d0ec0f54dc3fe97273f33a6",
+      "sha256": "8b071f29770d7271e85699ea8c23705cbfbf73a77a3b80587f258822361f1a67",
+      "bytes": 11763
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicBidegreeReuse.md",
+      "blob": "00cf6069b8e9baad6190c91a64629d13354ccc3a",
+      "sha256": "eeb1a3e210abb4939881290812d577308e848b014be93cd830982e359feb59af",
+      "bytes": 5927
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/physical-phase1-publication.json",
+      "blob": "a5e824d12ec3fc8a9d55398ee2e21030ed8b9e75",
+      "sha256": "89145a58ca4d981be69119651f166ac3e8c35e75140f6bcad5b869a8bd705090",
+      "bytes": 2427
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/physical-phase1-independent-readback.json",
+      "blob": "256db04d372a479dd7d5c3a694d698de32fb12fe",
+      "sha256": "286801f018b6a1b13c8416baec2be86ea29b1fd750b62a05e1081036adfd3c2e",
+      "bytes": 1191
+    }
+  ],
+  "complete_owned_file_count": 85,
+  "foreign_changes": 0,
+  "scope_verification": "Complete root and CriticalEmbedding sibling trees preserve path/mode/type/size/SHA; recursive own subtree matches all 85 expected files.",
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "file_count": 6
+  },
+  "observed_main_after_update": "808c645bc5e823720b2b890875630906ad3ab32d",
+  "native_or_new_public_declarations_claimed": 0,
+  "note": "Generated after the subject commit. Archive in a later publication."
+}

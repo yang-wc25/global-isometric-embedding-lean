@@ -1,0 +1,51 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "immutable_ref": "808c645bc5e823720b2b890875630906ad3ab32d",
+  "sole_parent": "e1af118636d31c460dc513a4e1f30730b15814c9",
+  "root_tree_sha1": "75e23269fa6ee08913e9e9d7471827a02e2cf0c5",
+  "read_at_utc": "2026-12-06 18:38:16 UTC",
+  "scope": "Independent full-content GET and local byte comparison for the three handoff documents.",
+  "method": "Fetched each complete UTF-8 body and its immutable directory listing. Compared with the local bytes and recomputed SHA-256 and Git object SHA-1 from the blob header, a NUL byte, and the body.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md",
+      "remote_utf8_bytes": 12945,
+      "local_bytes": 12945,
+      "github_size": 12945,
+      "sha256": "fd8d111c1023e75348f75225dc56d953305c2b9241e5a56e54c001b3a4a29059",
+      "computed_remote_git_blob_sha1": "8b64b6836a479d07b2e59075e6f20d30772bbf9d",
+      "computed_local_git_blob_sha1": "8b64b6836a479d07b2e59075e6f20d30772bbf9d",
+      "github_git_blob_sha1": "8b64b6836a479d07b2e59075e6f20d30772bbf9d",
+      "matches_local_byte_for_byte": true,
+      "immutable_contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md?ref=808c645bc5e823720b2b890875630906ad3ab32d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicBidegreeReuse.md",
+      "remote_utf8_bytes": 5927,
+      "local_bytes": 5927,
+      "github_size": 5927,
+      "sha256": "eeb1a3e210abb4939881290812d577308e848b014be93cd830982e359feb59af",
+      "computed_remote_git_blob_sha1": "00cf6069b8e9baad6190c91a64629d13354ccc3a",
+      "computed_local_git_blob_sha1": "00cf6069b8e9baad6190c91a64629d13354ccc3a",
+      "github_git_blob_sha1": "00cf6069b8e9baad6190c91a64629d13354ccc3a",
+      "matches_local_byte_for_byte": true,
+      "immutable_contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding/ThirdBatch06/CubicBidegreeReuse.md?ref=808c645bc5e823720b2b890875630906ad3ab32d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicConsumerBoundaryAudit.md",
+      "remote_utf8_bytes": 11763,
+      "local_bytes": 11763,
+      "github_size": 11763,
+      "sha256": "8b071f29770d7271e85699ea8c23705cbfbf73a77a3b80587f258822361f1a67",
+      "computed_remote_git_blob_sha1": "56ca37a2ad6ac0f95d0ec0f54dc3fe97273f33a6",
+      "computed_local_git_blob_sha1": "56ca37a2ad6ac0f95d0ec0f54dc3fe97273f33a6",
+      "github_git_blob_sha1": "56ca37a2ad6ac0f95d0ec0f54dc3fe97273f33a6",
+      "matches_local_byte_for_byte": true,
+      "immutable_contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding/ThirdBatch06/CubicConsumerBoundaryAudit.md?ref=808c645bc5e823720b2b890875630906ad3ab32d"
+    }
+  ],
+  "files_verified": 3,
+  "total_utf8_bytes": 30635,
+  "native_lean_commands": 0,
+  "record_status": "All three documents matched. This receipt verifies publication bytes only and records no new formal proof."
+}

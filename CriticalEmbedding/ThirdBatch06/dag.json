@@ -93,8 +93,9 @@
         "Mathlib.LinearAlgebra.Pi"
       ],
       "consumer": "SignedPencils:P01.04.b",
-      "status": "native-verified-prepublication",
-      "evidence": "verification/frozen-independent-audit.json"
+      "status": "published-native-verified",
+      "evidence": "verification/frozen-independent-audit.json",
+      "publishedCommit": "d0ec2707e700a314bcbb668288c7f52f08c3329d"
     },
     {
       "id": "T306.FW2",
@@ -106,8 +107,9 @@
         "T306.FW1"
       ],
       "consumer": "SignedPencils:P01.04.b",
-      "status": "native-verified-prepublication",
-      "evidence": "verification/frozen-independent-audit.json"
+      "status": "published-native-verified",
+      "evidence": "verification/frozen-independent-audit.json",
+      "publishedCommit": "d0ec2707e700a314bcbb668288c7f52f08c3329d"
     },
     {
       "id": "T306.FW3",
@@ -121,8 +123,9 @@
         "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
       ],
       "consumer": "SignedPencils:P01.04.b",
-      "status": "native-verified-prepublication",
-      "evidence": "verification/frozen-independent-audit.json"
+      "status": "published-native-verified",
+      "evidence": "verification/frozen-independent-audit.json",
+      "publishedCommit": "d0ec2707e700a314bcbb668288c7f52f08c3329d"
     },
     {
       "id": "T306.FW-AUDIT",
@@ -132,8 +135,9 @@
         "T306.FW2",
         "T306.FW3"
       ],
-      "status": "native-verified-prepublication",
-      "evidence": "verification/frozen-independent-audit.json"
+      "status": "published-native-verified",
+      "evidence": "verification/frozen-independent-audit.json",
+      "publishedCommit": "d0ec2707e700a314bcbb668288c7f52f08c3329d"
     },
     {
       "id": "T306.CT1",
@@ -259,6 +263,20 @@
         "Mathlib.LinearAlgebra.Span.Defs"
       ],
       "consumer": "SignedPencils:P01.04.b active unmasked columns",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.PJ1",
+      "file": "ProjectiveWitnessChecks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "T306.CT2",
+        "Mathlib.Logic.Equiv.Prod",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.LinearAlgebra.Dimension.Constructions"
+      ],
+      "consumer": "SignedPencils:P01.04.c single-witness representative and pre-equation coordinate count",
       "status": "specified-uncompiled"
     }
   ]
