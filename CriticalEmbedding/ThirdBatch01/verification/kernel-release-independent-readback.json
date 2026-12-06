@@ -1,0 +1,52 @@
+{
+  "fixed_commit": "bea66577f7887b89401dccf32474ce948d21fba3",
+  "checked_at_utc": "2026-12-06T19:14:33.099559+00:00",
+  "read_method": "Complete GitHub base64 source comparison for every file, including all 302126 bytes of the raw records archive. Remote Git blob IDs equal locally recomputed IDs.",
+  "file_count": 7,
+  "total_bytes": 337520,
+  "files": {
+    "MovingRegisterKernel.lean": {
+      "bytes": 5851,
+      "git_blob": "b0d3288332d4f84b3c02ad6ede43e78739fa3af6",
+      "sha256": "8ad10d743e4a9d4679548f782c0a0e100379c0346515d0cb38afa93e5c7d64cb",
+      "remote_bytes_equal_local": true
+    },
+    "MovingRegisterKernelDimension.lean": {
+      "bytes": 3062,
+      "git_blob": "2f70e19fe2416db558da90722bd6b97eb82047ba",
+      "sha256": "08c85d4e538dc8630c53a60dd458690aa5bb3b2215240d59d5e7191ca9b9495d",
+      "remote_bytes_equal_local": true
+    },
+    "KernelChecks.lean": {
+      "bytes": 2107,
+      "git_blob": "6c7d0464ecd7da860531a03d9901653f7e012b77",
+      "sha256": "7cc8181122f61a32e1b251ca358a26e59c38a26c2b95d56a669899d336fb6ecb",
+      "remote_bytes_equal_local": true
+    },
+    "KernelAudit.md": {
+      "bytes": 3305,
+      "git_blob": "fc87d111230fe2e86fd5c78e9c4d083bc42409d7",
+      "sha256": "1a95f26f12b0b6858f453acc60ecc64d4e4ea47cf1b3c2c946c5534386a9c675",
+      "remote_bytes_equal_local": true
+    },
+    "README.md": {
+      "bytes": 11610,
+      "git_blob": "863b68079dddd63ffa2d1b07e462c65efc4cfedd",
+      "sha256": "aa999eec47963e08ee6b9ac781f8ef4504e7020daf5910380a180d3878147ed5",
+      "remote_bytes_equal_local": true
+    },
+    "verification/kernel-release-manifest.json": {
+      "bytes": 9459,
+      "git_blob": "18e0fa6e5e1a6e25e5b5babd10a22f1b5a17eb90",
+      "sha256": "2068f8d6d0514165b3d7fab8f7701fbca7feba357a6a95be6bac76d7226d1149",
+      "remote_bytes_equal_local": true
+    },
+    "verification/kernel-release-native-records.json": {
+      "bytes": 302126,
+      "git_blob": "f1a0c79ac9fa7cbb23cf3b966ed14a3cab78934f",
+      "sha256": "fba6d8a866a06751528c875ac24e8ff767835fddb65ab866d90044b8d9c7c83b",
+      "remote_bytes_equal_local": true
+    }
+  },
+  "native_semantics": "R4 built in kernel-build-01. R5 and KernelChecks built in successors-build-01. That command exited 1 due to R6. No additional native run is claimed."
+}

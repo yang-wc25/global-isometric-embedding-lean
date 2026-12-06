@@ -131,3 +131,88 @@ does not prove the real-locus dimension estimate for a complex projected
 incidence set. The real-defined algebraic or analytic structure, real
 descent, actual cover, and the common parameter choice must still be supplied
 by the original owners. No endpoint or Theorem 1 closure is asserted here.
+
+## Reusing the same interface after the proposed internal split change
+
+This section is a conditional mathematical handoff, not a new node claim or
+an accepted Lean result. It independently checks ThirdBatch02's proposal in
+[Issue 1 comment 7463278557](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7463278557)
+against the fixed paper commit
+`60a95780c6dbbfca98a43b67b6837965cf17ff1d`, in particular TeX lines
+985–1008, 1051–1085, 1198–1248, and 1305–1434. The final target dimension
+remains N = s_n. The proposed internal counts are
+
+    m' = 2n + 1,  q' = N - 2n - 1 = q - 2,
+    h' = n + 1 = h + 2,  w' = 2n + 1 = w + 2.
+
+The published R1–R5 declarations quantify over arbitrary finite matrix
+indices and the same actual matrix A. They do not contain q, h, or w and
+can be reused without changing their statements. The frozen R6 statement
+has the same property; its native acceptance remains separate. C1–C2 only
+require the mark direction to be finite dimensional, so their parameter
+and value spaces also permit this substitution. Constants and neighborhoods
+are obtained for the new instance, not asserted equal to earlier ones.
+
+For the n-by-p basic matrix, the determinantal codimension
+2(n-p+2) for rank at most p-2 is unchanged. This calculation still requires
+the new raw variables to produce the same actual independent basic firsts.
+On a fixed basic matrix A of actual rank r, for 0 <= k <= r the
+restriction-rank at most k condition still has codimension s_(r-k).
+For k >= r that condition has codimension zero. Its nonzero projective witness fee
+is at most N-1-s_(r-k), with the empty case treated separately as above.
+In all formulas in this section r-k is natural truncated subtraction,
+that is, max(r-k,0).
+Consequently the conditional net fee is
+
+    b_new + s_(r-k) - N + 1.
+
+Here b_new counts the surviving ordinary squares whose actual firsts remain
+independent on the same conditional raw-parameter fiber. Fix the structural
+choices, coefficient values permitted as base variables in the preceding
+stratification, material and mark data, allowed deletions, basic matrix A,
+and ancillary data outside those remaining ordinary firsts. The ordinary
+firsts themselves must still vary independently on that fiber. Their final
+common election occurs after the bad-set bounds and all required test
+families have been assembled; it is not a conditioning assumption here.
+Shared primary functions, special master names, protected slots, and
+changed or deleted names do not automatically supply additional such
+variables. Each counted input must obey its own proper-quadric equation
+for the same nonzero Q, and the variations must be independent across all
+counted inputs. The relation q' = q-2 alone proves neither b_new = b_old-2
+nor the required conditional independence.
+
+There is a useful sufficient comparison when the new layout is proved to
+be the very same actual family with two fixed, unprotected ordinary rows
+removed. After any common permitted deletion, its restricted rank drops
+by at most two on every plane, and b_new is at least b_old-2. Thus an old
+restricted-rank bound q-J gives the new bound q'-J. This rank argument does
+not require calling an old deletion test on m_*+2 names. In contrast,
+directly transporting an all-or-nothing avoidance, inertia, or full-span
+conclusion after the two further removals needs its own robustness proof
+or the corresponding stronger deletion test. Those conclusions do not
+follow merely from the inclusion of the remaining row lists.
+
+The dimension identities become
+
+    s_(n-1) = q' + h',  s_(n-2) = q' + 2.
+
+If the same newly elected family has restricted rank at least q'-J on all
+the relevant complex material planes, these identities give
+dim_C W_u <= h'+J for u != 0, and dim_C (W_u intersect W_v) <= J+2 for
+independent u,v. The +2 comes from the displayed dimension subtraction.
+If the restricted rank attains q', the common kernel has dimension two.
+Indeed the two readings Q(u,-), Q(v,-) share the scalar Q(u,v), so their
+combined rank is at most 2n-1; on any W' of dimension 2n+1 their common
+kernel has dimension at least two. An upper bound J would therefore need
+a stronger estimate or a redefined J; it does not follow from q'-J alone.
+
+The same-family and all-plane quantifiers remain essential. The reserve,
+both complete master lists, prefix choices made before each appended
+first, Grassmannian charge, common numerical open set, projection before
+real descent, and later detector choice retain the original owners. A
+generic choice made separately for each fixed plane does not supply them.
+For TeX line 1425 the expression becomes
+q'+k_0-N+1-a_0-b_0-2(Delta+1), exactly two below the old expression only
+after the new special-rank and ordinary-independence inputs are proved.
+This section does not assert those geometric inputs or the final common
+election, and leaves Theorem 1 open.

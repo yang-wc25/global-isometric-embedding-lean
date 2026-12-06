@@ -136,3 +136,36 @@ The original explicit/universe type queries ran successfully. The R5 type has no
 `KernelAudit.md`, `verification/kernel-release-manifest.json` and `verification/kernel-release-native-records.json` record the exact source and dependency hashes, warnings, original failed attempts, accepted targets, complete logs and remaining checks. The raw joint failure and its 21-source archive are preserved. Historical failed source recovered from a checkpoint or from exact hash-matching import transformations is identified by its provenance. All first-packet verification files retain their original contents.
 
 R6 continues under `MovingRegisterAnalyticPivotPlan.md`. `AnalyticPivotRealCheckPlan.md` adds one anonymous consumer of the same complex chart as a real smooth map; its interface was published before its body. The rank-stratum dimensions, actual raw geometry, projective and real descent, and common elections remain with the original owners. Theorem 1 remains OPEN.
+
+## Follow-up audit and reuse boundaries
+
+The same-scope follow-up documents the first failed analytic-pivot attempt
+in `AnalyticPivotAudit.md`. Its seven actual diagnostics, joint exit 1,
+unchanged inputs, accepted kernel targets, and unrun analytic consumers
+remain distinct. The repaired R6 proof has static review and awaits the
+original native queue; this documentation does not publish or accept that
+producer. The already published kernel sources and historical native
+records are unchanged.
+
+`MovingRegisterHandoff.md` now also checks the proposed internal split
+m' = 2n+1, q' = s_n-2n-1, h' = n+1, w' = 2n+1. The arbitrary-index matrix
+interfaces can be reused unchanged. The ordinary-square count must still
+come from the same conditional raw fiber, and the one- and two-direction
+kernel bounds become h'+J and J+2 if the new actual restricted rank is at
+least q'-J. The separate all-plane election, geometry, deletion robustness,
+and real descent remain open and owned by their original coordinators.
+
+The real-smooth consumer plan records the later sequencing adjustment:
+a proof candidate may be written and statically reviewed in intake after
+the immutable plan's two full readbacks. Its canonical promotion waits for
+the current R6 command to finish, and actual acceptance requires its R6
+dependency and the explicit consumer build. The mathematical header and
+one-witness statement are unchanged. Its current candidate is uncompiled.
+
+The verification directory now includes the original root and independent
+publication receipts for the accepted kernel bundle at
+`bea66577f7887b89401dccf32474ce948d21fba3` and the real-consumer plan at
+`bd96b4002e9908c6f53c4d659eb5de3fd60c1cb7`. These are immutable-content
+readback records, not new Lean runs. The R4 readable signature query, R6,
+its complex examples, and the real-smooth consumer remain pending at this
+follow-up. Theorem 1 remains open.

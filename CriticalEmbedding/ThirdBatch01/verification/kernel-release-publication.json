@@ -1,0 +1,152 @@
+{
+  "commit": "bea66577f7887b89401dccf32474ce948d21fba3",
+  "parent": "1c7467f0ef4fadc22045f17074487b1e94a4cc0b",
+  "tree": "1f4d00d421c35e2a79213ae055003f40148ea8b5",
+  "expected_sha": "1c7467f0ef4fadc22045f17074487b1e94a4cc0b",
+  "force": false,
+  "update_success": true,
+  "payload_bytes": 337520,
+  "readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterKernel.lean",
+      "git_blob": "b0d3288332d4f84b3c02ad6ede43e78739fa3af6",
+      "expected_blob": "b0d3288332d4f84b3c02ad6ede43e78739fa3af6",
+      "text_equal": true,
+      "bytes": 5851
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean",
+      "git_blob": "2f70e19fe2416db558da90722bd6b97eb82047ba",
+      "expected_blob": "2f70e19fe2416db558da90722bd6b97eb82047ba",
+      "text_equal": true,
+      "bytes": 3062
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/KernelChecks.lean",
+      "git_blob": "6c7d0464ecd7da860531a03d9901653f7e012b77",
+      "expected_blob": "6c7d0464ecd7da860531a03d9901653f7e012b77",
+      "text_equal": true,
+      "bytes": 2107
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/KernelAudit.md",
+      "git_blob": "fc87d111230fe2e86fd5c78e9c4d083bc42409d7",
+      "expected_blob": "fc87d111230fe2e86fd5c78e9c4d083bc42409d7",
+      "text_equal": true,
+      "bytes": 3305
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "git_blob": "863b68079dddd63ffa2d1b07e462c65efc4cfedd",
+      "expected_blob": "863b68079dddd63ffa2d1b07e462c65efc4cfedd",
+      "text_equal": true,
+      "bytes": 11610
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/kernel-release-manifest.json",
+      "git_blob": "18e0fa6e5e1a6e25e5b5babd10a22f1b5a17eb90",
+      "expected_blob": "18e0fa6e5e1a6e25e5b5babd10a22f1b5a17eb90",
+      "text_equal": true,
+      "bytes": 9459
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/kernel-release-native-records.json",
+      "git_blob": "f1a0c79ac9fa7cbb23cf3b966ed14a3cab78934f",
+      "expected_blob": "f1a0c79ac9fa7cbb23cf3b966ed14a3cab78934f",
+      "text_equal": true,
+      "bytes": 302126
+    }
+  ],
+  "main_after": "d6d8aabc2c9bc7f20580e819d5de348a26b1eccf",
+  "main_after_parents": [
+    "bea66577f7887b89401dccf32474ce948d21fba3"
+  ],
+  "candidate_guard": {
+    "root_siblings_preserved": 12,
+    "foreign_scopes_preserved": 29,
+    "old_own_leaves_preserved": 17,
+    "added": [
+      "CriticalEmbedding/ThirdBatch01/MovingRegisterKernel.lean",
+      "CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean",
+      "CriticalEmbedding/ThirdBatch01/KernelChecks.lean",
+      "CriticalEmbedding/ThirdBatch01/KernelAudit.md",
+      "CriticalEmbedding/ThirdBatch01/verification/kernel-release-manifest.json",
+      "CriticalEmbedding/ThirdBatch01/verification/kernel-release-native-records.json"
+    ],
+    "modified": [
+      "CriticalEmbedding/ThirdBatch01/README.md"
+    ],
+    "candidate_tree": "1f4d00d421c35e2a79213ae055003f40148ea8b5",
+    "payload_bytes": 337520
+  },
+  "input_guard": {
+    "head": "1c7467f0ef4fadc22045f17074487b1e94a4cc0b",
+    "tree": "9b454eba71761039157fa1f573766e8334e20ffa",
+    "complete_tree_entries": 13149,
+    "inputs": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean",
+        "state": "SAME_PUBLISHED_INPUT",
+        "git_blob": "573a8312ae4ce00840679d101b34030ea4ed12a8"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterKernel.lean",
+        "state": "NEW_OWN_ACCEPTED_SOURCE",
+        "git_blob": "b0d3288332d4f84b3c02ad6ede43e78739fa3af6"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean",
+        "state": "NEW_OWN_ACCEPTED_SOURCE",
+        "git_blob": "2f70e19fe2416db558da90722bd6b97eb82047ba"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/KernelChecks.lean",
+        "state": "NEW_OWN_ACCEPTED_SOURCE",
+        "git_blob": "6c7d0464ecd7da860531a03d9901653f7e012b77"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean",
+        "state": "SAME_PUBLISHED_INPUT",
+        "git_blob": "d1a84e6596b530958cc61c1f2a21cfec1d733604"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean",
+        "state": "SAME_PUBLISHED_INPUT",
+        "git_blob": "35d056f0de41208c2c33aa07207121bb59d48330"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean",
+        "state": "SAME_PUBLISHED_INPUT",
+        "git_blob": "8c41be7da9f1f6c160e61022cbc6dbd2200aed16"
+      },
+      {
+        "path": "CriticalEmbedding/Foundations/Target.lean",
+        "state": "SAME_PUBLISHED_INPUT",
+        "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+      },
+      {
+        "path": "CriticalEmbedding.lean",
+        "state": "SAME_PUBLISHED_INPUT",
+        "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+      },
+      {
+        "path": "lakefile.lean",
+        "state": "SAME_PUBLISHED_INPUT",
+        "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+      },
+      {
+        "path": "lake-manifest.json",
+        "state": "SAME_PUBLISHED_INPUT",
+        "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+      },
+      {
+        "path": "lean-toolchain",
+        "state": "SAME_PUBLISHED_INPUT",
+        "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+      }
+    ],
+    "old_own_leaves": 18
+  },
+  "result_scope": "Published the two individually accepted kernel proofs and checks; mixed native command exit 1 and pending queries remain explicitly recorded."
+}
+

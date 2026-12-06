@@ -1,0 +1,31 @@
+{
+  "commit": "bd96b4002e9908c6f53c4d659eb5de3fd60c1cb7",
+  "parent": "ad7f5142df31c6c5071157f4a104016d81b9b15c",
+  "tree": "8872c63ddad196d192e408c333c6988b353852e0",
+  "expected_sha": "ad7f5142df31c6c5071157f4a104016d81b9b15c",
+  "force": false,
+  "update_success": true,
+  "claim_issue_comment": 7462860747,
+  "changed": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotRealCheckPlan.md",
+      "bytes": 6969,
+      "git_blob": "9ed5673aca260c5d37128c735526e89d378e24be",
+      "sha256": "676b397b7bb700c6739cdee173cfeafcd1e521e46f2381882287bf292015852a",
+      "text_equal": true
+    }
+  ],
+  "main_at_readback": "bd96b4002e9908c6f53c4d659eb5de3fd60c1cb7",
+  "tree_guard": {
+    "root_siblings_preserved": 12,
+    "foreign_scopes_preserved": 29,
+    "old_own_leaves_preserved": 17,
+    "new_leaf": "CriticalEmbedding/ThirdBatch01/AnalyticPivotRealCheckPlan.md",
+    "blob": "9ed5673aca260c5d37128c735526e89d378e24be",
+    "candidate_tree": "8872c63ddad196d192e408c333c6988b353852e0"
+  },
+  "new_lean_sources": 0,
+  "new_public_declarations": 0,
+  "new_native_results": 0
+}
+

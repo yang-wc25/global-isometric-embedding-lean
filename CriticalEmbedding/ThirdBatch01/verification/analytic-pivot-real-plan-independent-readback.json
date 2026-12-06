@@ -1,0 +1,13 @@
+{
+  "independently_checked_at_utc": "2026-12-06T18:53:03.566752+00:00",
+  "fixed_commit": "bd96b4002e9908c6f53c4d659eb5de3fd60c1cb7",
+  "path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotRealCheckPlan.md",
+  "bytes": 6969,
+  "remote_git_blob": "9ed5673aca260c5d37128c735526e89d378e24be",
+  "sha256": "676b397b7bb700c6739cdee173cfeafcd1e521e46f2381882287bf292015852a",
+  "full_remote_content_matches_local": true,
+  "exact_frozen_header_occurrences": 1,
+  "header_bytes": 1727,
+  "header_sha256": "e9d9a780bbb8eb94bf11af714369a2dd9038c359d9ede69234ff1f13a1af5e29",
+  "scope": "Phase-one plan only. The anonymous consumer and native result remain pending."
+}
