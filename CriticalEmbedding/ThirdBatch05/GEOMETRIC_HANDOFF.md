@@ -84,3 +84,109 @@ With these identifications, the K4 contract gives closedness in \(H\) of the par
 [constant-rank]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/22fcd03a065211a384c9747eb23875d787b5e384/CriticalEmbedding/Foundations/Phase1/ConstantRankBundleKernel.lean#L238
 [constant-rank-inclusion]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/22fcd03a065211a384c9747eb23875d787b5e384/CriticalEmbedding/Foundations/Phase1/ConstantRankKernelMetric.lean#L60
 [euclid-model]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/22fcd03a065211a384c9747eb23875d787b5e384/CriticalEmbedding/Foundations/Phase1/ModelTransport.lean#L369
+## Keeping the full first equation in the local exceptional-set chart
+
+The original Stress S02 argument at TeX 1515–1522 needs a chart whose entire parameter domain satisfies the first marked equation. This allows the chart retaining the first mark to take values in the incidence space $J$. The following interface is a reuse proposal for that owner. There is no R1 claim, Lean source, declaration, native result, or change to the ThirdBatch05 release gates. The anonymous examples below are proposed consumer types. [Fixed manuscript, Git blob `c823daa54a9eac94ac2c2fc5926082c84ab415ab`][r1-paper]
+
+At main `0d15805485ff565dbad158b764bee1d405d503a8` the scope review covered Issue #1 through comment `7465156052`. The original Stress team retains the actual exceptional locus and both projected dimension estimates. [Original ownership boundary][r1-owner]
+
+### Candidate interface
+
+The three universes `uE uF uG` are independent. The signatures use `open Set` and `open scoped ContDiff`. The consumer below also uses an independent `uY`. The operator $A$ is the derivative of the actual pair of functions.
+
+```lean
+theorem exists_regular_containing_graph_preserving_first_zero
+    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {G : Type uG} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    {U : Set E} (hU : IsOpen U) {f₁ : E → F} {f₂ : E → G}
+    (h₁ : ContDiffOn ℝ ∞ f₁ U) (h₂ : ContDiffOn ℝ ∞ f₂ U)
+    {x : E} (hx : x ∈ U) (hz₁ : f₁ x = 0) (hz₂ : f₂ x = 0)
+    (hsurj : Function.Surjective (fderiv ℝ f₁ x)) :
+    let f := fun y : E => (f₁ y, f₂ y)
+    let A := fderiv ℝ f x
+    let K := A.ker
+    Module.finrank ℝ K + Module.finrank ℝ A.range = Module.finrank ℝ E ∧
+      ∃ (V : Set E) (W : Set K) (g : K → E),
+        IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ IsOpen W ∧ (0 : K) ∈ W ∧
+          ContDiffOn ℝ ∞ g W ∧ V ∩ f ⁻¹' {0} ⊆ g '' W ∧
+            g '' W ⊆ V ∩ f₁ ⁻¹' {0}
+```
+
+The displayed Lean header, including its final line feed, is 948 bytes, Git blob `4c2395829f5adfb63e481eed07178d12ec7ccf6e`, SHA-256 `764d5da00741791f1e43b3e11c722817ddd6f3014f588bb591ad282cedb4a0ca`.
+
+### Proof obligations and existing producers
+
+1. Write $P=Df_1(x)$, $Q=Df_2(x)$ and $T=Q|_{\ker P}$. The local differentiability given by the open set and the two smoothness hypotheses yields $A=P\mathbin{\mathrm{prod}}Q$. Give $F$ its finite-dimensional instance using the surjectivity of $P$. The space $K_2=\operatorname{range}T\subset G$ is finite-dimensional as the image of a finite-dimensional source. `Submodule.ClosedComplemented.of_finiteDimensional` on this real normed $G$ supplies a continuous linear `π : G →L[ℝ] K₂` satisfying `∀ k : K₂, π k = k`. Both codomains in the proposed header need only their displayed normed-space instances. [Hahn–Banach, blob `1e27b6fb5ced7c830c15f78e3771775e3ed3ed66`][r1-hb] · [Closed complement contract, blob `f8b9305f1ce1613b4fec4c97ca03ac903c6e7959`][r1-complement]
+2. Form the actual smooth map `r y = (f₁ y, π (f₂ y))` on the same $U$. On `P.ker` the second block `π.comp Q` agrees pointwise with `T.rangeRestrict`. The latter is onto by `LinearMap.surjective_rangeRestrict`. With surjectivity of $P$, the backward implication of `CriticalEmbedding.Stress.surjective_prod_iff_held_kernel` gives surjectivity of (Dr(x)). This uses the original Stress theorem directly. [Held-row theorem, blob `c3722abbfa214e303b9342bad9dbd2b2f817078b`][r1-held] · [Range restriction, blob `68da160ea35f390e4fed6b75165cc7cb048f752a`][r1-range]
+3. Prove the equality `(fderiv ℝ r x).ker = A.ker` as submodules of $E$. Once $Pz=0$, $Qz$ belongs to $K_2$, so $\pi(Qz)=0$ exactly when $Qz=0$. Ordinary `LinearMap.finrank_range_add_finrank_ker` on the original $A$, with the summands commuted, supplies the requested dimension identity. [Product kernels, blob `f8c185f261b25d8acec08802fbda20b3c4974188`][r1-prod] · [Rank–nullity, blob `df7fee03d9459669352f630d7631741e9f96314c`][r1-rank]
+4. Apply `GlobalEmbedding.Paper.regular_level_local_graph` to $r$ on $U$. It gives open $V,W$, $x\in V\subseteq U$, $0\in W$, and the same smooth $g$ with `g '' W = V ∩ r ⁻¹' {0}`. Before taking the existential witnesses apart, rewrite their dependent domain by the kernel equality from step 3. This puts $W$ and $g$ on the literal subtype `A.ker`. An explicit alternative is `ContinuousLinearEquiv.ofEq` from the actual kernel to the reduced kernel, followed by preimage of $W$ and precomposition of $g$. The rewrite avoids that extra import. [Yang regular graph, blob `47549bd8825463e0667aebfefadf76709de97932`][r1-graph] · [Continuous transport, blob `5fa2b2e0e33940015ad684341f6e45a6db3332d0`][r1-transport]
+5. If both original equations vanish at $y\in V$, then $r(y)=0$ and $y\in g(W)$. Conversely each $y\in g(W)$ lies in $V$ and the literal first component of $r(y)$ gives $f_1(y)=0$. These two inclusions are the information used by the projections to $H$ and $J$. The owner must still construct the true marked blocks and their ranks for each case, restrict the projection retaining the first mark to the resulting $J$, and establish the required dimension bound before countable extraction. [Fixed manuscript][r1-paper]
+
+### Anonymous consumer types for the original owner
+
+The first consumer uses one chart for the dimension bound, the exceptional subset and the projected image. Smoothness of `σ` is needed only on the first zero set inside $U$. Membership of $R$ in the full zero set replaces any extra regularity hypothesis on $R$.
+
+```lean
+example
+    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {G : Type uG} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    {Y : Type uY} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {U R : Set E} (hU : IsOpen U) {f₁ : E → F} {f₂ : E → G}
+    (h₁ : ContDiffOn ℝ ∞ f₁ U) (h₂ : ContDiffOn ℝ ∞ f₂ U)
+    {x : E} (hx : x ∈ U) (hz₁ : f₁ x = 0) (hz₂ : f₂ x = 0)
+    (hsurj : Function.Surjective (fderiv ℝ f₁ x))
+    (hR : ∀ y ∈ R, f₁ y = 0 ∧ f₂ y = 0)
+    (σ : E → Y) (hσ : ContDiffOn ℝ ∞ σ (U ∩ f₁ ⁻¹' {0}))
+    (r : ℕ) (hr : r ≤ Module.finrank ℝ (fderiv ℝ (fun y : E => (f₁ y, f₂ y)) x).range) :
+    let K := (fderiv ℝ (fun y : E => (f₁ y, f₂ y)) x).ker
+    Module.finrank ℝ K ≤ Module.finrank ℝ E - r ∧
+      ∃ (V : Set E) (W : Set K) (g : K → E),
+        IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ IsOpen W ∧ (0 : K) ∈ W ∧
+          ContDiffOn ℝ ∞ (σ ∘ g) W ∧ (∀ k ∈ W, f₁ (g k) = 0) ∧
+          σ '' (R ∩ V) ⊆ (σ ∘ g) '' W
+```
+
+The second consumer allows an infinite-dimensional second target. For $v\ne 0$, the joint zero is the origin and the derivative kernel is the vertical line. The reduced second block vanishes here, so the regular host obtained by steps 1–5 retains the entire first equation on its open kernel parameter domain.
+
+```lean
+example {G : Type uG} [NormedAddCommGroup G] [NormedSpace ℝ G] (v : G) :
+    let f := fun p : ℝ × ℝ => (p.1, (p.1 + p.2 ^ 2) • v)
+    let K := (fderiv ℝ f 0).ker
+    ∃ (V : Set (ℝ × ℝ)) (W : Set K) (g : K → ℝ × ℝ),
+      IsOpen V ∧ (0 : ℝ × ℝ) ∈ V ∧ IsOpen W ∧ (0 : K) ∈ W ∧
+        ContDiffOn ℝ ∞ g W ∧ V ∩ f ⁻¹' {0} ⊆ g '' W ∧
+          (∀ k ∈ W, (g k).1 = 0)
+```
+
+### Validation boundary at the fixed pins
+
+The direct candidate imports are `CriticalEmbedding.Stress.KernelSurjectivity`, `GlobalEmbedding.Paper.RegularLevelLocalGraph` and `Mathlib.Analysis.LocallyConvex.HahnBanach`. The first two files have ordinary imports and no `module` header. The project pins Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` and globalEmbedding `3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b` on Lean 4.35.0. The root default target is the `CriticalEmbedding` library, whose entry imports `CriticalEmbedding.Foundations.Target`. [Project configuration][r1-lake] · [Project release contract][r1-contract]
+
+The original Stress team has two positive, separately scoped precedents. Its isolated checks for the held-row lemma and for the fixed-mark graph using this Yang theorem each exited 0 under `lake env lean -j 1 -DwarningAsError=true`. Its explicit ordinary `lake build` of five named Phase1 Stress targets, including `FiberInterface`, also exited 0 and preserved the import warnings in its raw log. Its ordinary default `lake build` checked the default entry separately. A future original-owner implementation could run strict Lean on the actual producer and readers, query the theorem’s axioms, and run both explicit and default Lake commands with full logs. Each of these checks awaits a real R1 source and a new run. [Strict held-row receipt][r1-heldcheck] · [Strict fixed-mark graph receipt][r1-graphcheck] · [Explicit ordinary Lake receipt][r1-stresslake] · [Explicit raw warning log][r1-stresslog] · [Default Lake receipt][r1-defaultlake]
+
+Lean 4.35 rejects a modern `module` importing a legacy module. With a legacy entry, Lake visits the imports of both legacy dependencies and reports warnings on their direct Mathlib edges, since Mathlib sets `requiresModuleSystem := true`. Reading previously built objects still requires the dependency import information. ThirdBatch05 published separate gates for the unchanged default build and the explicit owned `--wfail` build. Its packet-03 owned build exited 1 on the same warning class. The ordinary Stress route retains its own evidence scope. ThirdBatch05 has made no R1 release, change to its runner, or addition to its modern `All` entry. [Lean loader][r1-loader] · [Lake import traversal][r1-traversal] · [Mathlib configuration][r1-mathlake] · [ThirdBatch05 release gates][r1-release] · [Observed warning failure][r1-warning]
+
+[r1-owner]: https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460570369
+[r1-paper]: https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex#L1515-L1522
+[r1-held]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/CriticalEmbedding/Stress/KernelSurjectivity.lean#L25-L46
+[r1-graph]: https://github.com/yang-wc25/global-embedding-lean/blob/3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b/src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean#L27-L37
+[r1-hb]: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/LocallyConvex/HahnBanach.lean#L120-L125
+[r1-complement]: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/Module/Complement.lean#L87-L88
+[r1-range]: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Module/Submodule/Range.lean#L461-L464
+[r1-rank]: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean#L170-L180
+[r1-prod]: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Prod.lean#L449-L454
+[r1-transport]: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/Module/Equiv/Submodule.lean#L28-L42
+[r1-lake]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/lakefile.lean
+[r1-contract]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/COORDINATION.md
+[r1-heldcheck]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/CriticalEmbedding/Stress/Verification/KernelSurjectivity.published-490bbbf.json
+[r1-graphcheck]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/CriticalEmbedding/Stress/Verification/NonpolarIncidenceGraph.strict08.json
+[r1-stresslake]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/CriticalEmbedding/Stress/Phase1/Verification/stress-lake-build.json
+[r1-stresslog]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/CriticalEmbedding/Stress/Phase1/Verification/stress-lake-build.log
+[r1-defaultlake]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/CriticalEmbedding/Stress/Phase1/Verification/lake-build-with-runtime.json
+[r1-loader]: https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Lean/Environment.lean#L2116-L2120
+[r1-traversal]: https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/lake/Lake/Build/Module.lean#L403-L431
+[r1-mathlake]: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/lakefile.lean#L66-L70
+[r1-release]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/CriticalEmbedding/ThirdBatch05/RELEASE.md#L39-L52
+[r1-warning]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/CriticalEmbedding/ThirdBatch05/verification/packet-03/lake-owned.json

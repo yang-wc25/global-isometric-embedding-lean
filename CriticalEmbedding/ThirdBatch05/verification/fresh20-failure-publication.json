@@ -1,0 +1,362 @@
+{
+  "schema": "tb05-fresh20-failure-publication-v1",
+  "recorded_utc": "2026-12-06 21:33:42 UTC",
+  "publication": {
+    "sha": "160af66deb43881d48e107c7bf0c49f4784b1429",
+    "parent": "ff8092bc7c110148c670df412abf8a82831fc7c7",
+    "tree": "dd9805736958484880c41d0f10fa41706eae374f",
+    "force": false
+  },
+  "actual_update_ref_result": {
+    "success": true
+  },
+  "immediate_main_readback": "160af66deb43881d48e107c7bf0c49f4784b1429",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/fresh20-01/records.json",
+      "bytes": 93703,
+      "git_blob": "ceb0921e04404f74513a977fce6e548ddea82c6e",
+      "sha256": "a5a3b96f7b8cccfc4e02c14e090ef1ae56a8e4e1acfc472c6a2b4f5aec180de9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/fresh20-02/input-records.json",
+      "bytes": 55753,
+      "git_blob": "83c4860453a2e2d6a88b5afacbea616e211123f6",
+      "sha256": "d92dc9521f7b3e29c99b390a18f1a6e3524ee8d2765a6d93b0e2369d1eb6ffd2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/letI-style-corrections.json",
+      "bytes": 59961,
+      "git_blob": "32861b828ef40d35fa7894970a1ece0f1027086a",
+      "sha256": "81bff4e3a16a68125bd423541f9827617750a6339391fa9db049f39b8c6e2cc5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/t1-candidate.json",
+      "bytes": 6632,
+      "git_blob": "40503ea85c99df14156f90f21a2a9e36c5b32f0d",
+      "sha256": "3f83c7ab83b6f04f6f13fb23b773161494f4fa7387689e3d97301e15fbc7890f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/t1-plan-publication.json",
+      "bytes": 3269,
+      "git_blob": "f5e71f86b1885aa82f1ce7a613613f452db6b7be",
+      "sha256": "7102e64523b63632b4970b9bcb0d2b870209160f8fc176b1f722db5e3b4feea7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/fresh_verify.py",
+      "bytes": 10055,
+      "git_blob": "1bbcceab2e2ca69ab1837ada13b704208ec1580a",
+      "sha256": "d9908520aa39bf0bc907cce583e2772fac9e9de9575f06c1ecf05fbf7c61bcdb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 26004,
+      "git_blob": "b6f853ad8db4b6d41eed5810f29bc830f3d87812",
+      "sha256": "4b44bfa139999b2e721bb1d43d3d998b8ac61199aa756c55da395f6602fa7197"
+    }
+  ],
+  "root_validation": {
+    "full_files": 7,
+    "full_bytes": 255377,
+    "nested_exact_content_records": 66,
+    "merkle_tree_positions": 46,
+    "distinct_tree_hashes": 24,
+    "positions": [
+      {
+        "tree": "parent_root",
+        "directory": "",
+        "sha": "4539190d8a0c3001cc6bd0d1f12bd0a707919287"
+      },
+      {
+        "tree": "parent_critical",
+        "directory": "",
+        "sha": "a1bcd044397b78a4b53b43cbabfa950007474e31"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "",
+        "sha": "021e41bcd82de0c46f88c1d3e81bbdff38918af7"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification",
+        "sha": "534fc5719489b31a7f7a2b72e7426eee2ea11030"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/equator-repair-01",
+        "sha": "4f78aa69118caab5e953c05e1c798ede66708632"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/exports-01",
+        "sha": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-01",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-02",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-03",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-04",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-05",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/first-06",
+        "sha": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/homotopy-cache-01",
+        "sha": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/independent-18-01",
+        "sha": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/k2-development-01",
+        "sha": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/packet-01",
+        "sha": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/packet-02",
+        "sha": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/packet-03",
+        "sha": "5b99beead36c081f84d44c0e9a0576d457713038"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/packet-04",
+        "sha": "b811474a0681268884b1ae8f53dd883db5ef7661"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/packet-05",
+        "sha": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/pending-candidates-01",
+        "sha": "603fb52bb9e9397a972881301a6a3672efe74651"
+      },
+      {
+        "tree": "parent_owned",
+        "directory": "verification/u1-release-01",
+        "sha": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+      },
+      {
+        "tree": "child_root",
+        "directory": "",
+        "sha": "dd9805736958484880c41d0f10fa41706eae374f"
+      },
+      {
+        "tree": "child_critical",
+        "directory": "",
+        "sha": "5a61870d07df813487100592c7c3692235acb7a1"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "",
+        "sha": "1b0c5fb6cd4b8261a893ba6d26df65bcbf134fff"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification",
+        "sha": "18a102e4622dc2c0eb08616549ff78295eead28e"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/equator-repair-01",
+        "sha": "4f78aa69118caab5e953c05e1c798ede66708632"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/exports-01",
+        "sha": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-01",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-02",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-03",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-04",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-05",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/first-06",
+        "sha": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/fresh20-01",
+        "sha": "4b32635efd69be4baabd8a24fad3fd2d321df97e"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/fresh20-02",
+        "sha": "402e1cebb30803b03a7c6cd70f56caf889327882"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/homotopy-cache-01",
+        "sha": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/independent-18-01",
+        "sha": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/k2-development-01",
+        "sha": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/packet-01",
+        "sha": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/packet-02",
+        "sha": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/packet-03",
+        "sha": "5b99beead36c081f84d44c0e9a0576d457713038"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/packet-04",
+        "sha": "b811474a0681268884b1ae8f53dd883db5ef7661"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/packet-05",
+        "sha": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/pending-candidates-01",
+        "sha": "603fb52bb9e9397a972881301a6a3672efe74651"
+      },
+      {
+        "tree": "child_owned",
+        "directory": "verification/u1-release-01",
+        "sha": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+      }
+    ]
+  },
+  "tree_preservation": {
+    "parent_leaves": 174,
+    "child_leaves": 179,
+    "old_unchanged": 172,
+    "modified": [
+      "dag.json",
+      "fresh_verify.py"
+    ],
+    "added": [
+      "verification/fresh20-01/records.json",
+      "verification/fresh20-02/input-records.json",
+      "verification/letI-style-corrections.json",
+      "verification/t1-candidate.json",
+      "verification/t1-plan-publication.json"
+    ],
+    "deleted": [],
+    "root_siblings_preserved": 12,
+    "critical_siblings_preserved": 29
+  },
+  "independent_validation": {
+    "file": "verification/fresh20-failure-independent-publication.json",
+    "bytes": 46415,
+    "git_blob": "6083e26f0f75cb6a3795214a8f18c33cc4bc95bb",
+    "sha256": "011064d0a13df5615cab919d7abf8cc9e769e60e012226d943d5b1b32b71b8d4",
+    "full_files": 7,
+    "full_bytes": 255377,
+    "nested_content_records": 66,
+    "tree_positions": 46,
+    "distinct_trees": 24
+  },
+  "issue_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465340895",
+  "accepted_public_declarations": 18,
+  "new_native_acceptances": 0,
+  "exact_theorem1": "OPEN",
+  "native_at_last_observation": {
+    "observed_utc": "2026-12-06 21:31:08 UTC",
+    "session": 2020,
+    "tag": "fresh20-02",
+    "state": "running, no new output since initial waiting-for-shared-lock message; no native result inferred"
+  },
+  "actual_previous_attempt": {
+    "session": 34458,
+    "tag": "fresh20-01",
+    "terminal_exit": 1,
+    "module_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "unreached": [
+      "K2",
+      "All",
+      "K2Checks",
+      "K3Checks",
+      "Checks",
+      "explicit Lake"
+    ],
+    "axiom_queries": 0
+  },
+  "no_candidate_lean_files_published": true
+}
+
