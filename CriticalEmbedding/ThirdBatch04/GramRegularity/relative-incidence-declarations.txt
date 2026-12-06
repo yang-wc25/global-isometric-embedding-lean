@@ -1,0 +1,62 @@
+import CriticalEmbedding.ThirdBatch04.GramRegularity.QuotientFamily
+import CriticalEmbedding.ThirdBatch04.GramRegularity.NondegenerateCover
+import CriticalEmbedding.Coefficients.Checks.PrincipalPivot
+import Mathlib.Topology.Instances.Matrix
+
+namespace CriticalEmbedding.ThirdBatch04.GramRegularity
+
+open CriticalEmbedding.Coefficients.Continuation Set MeasureTheory
+open scoped ContDiff Matrix.Norms.Elementwise
+
+theorem gramHomogeneousRankSubsetProjectionNull {p c m n : ℕ} {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
+    (Q : (Fin p → ℝ) × X → Matrix (Fin (c + n)) (Fin (c + n)) ℝ)
+    (read : (Fin p → ℝ) × X → RectPivotData c m n × RectBlock m n)
+    (hQ : ContDiffOn ℝ ∞ Q U) (hread : ContDiffOn ℝ ∞ read U)
+    (R : Set ((Fin p → ℝ) × X))
+    (hR : R ⊆ (let fullRows : (RectPivotData c m n × RectBlock m n) →
+        Matrix (Fin c ⊕ Fin m) (Fin (c + n)) ℝ := fun w =>
+      (Matrix.fromBlocks (Matrix.of w.1.1) (Matrix.of w.1.2.1)
+        (Matrix.of w.1.2.2) (Matrix.of w.2)).submatrix
+        id (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c + n)).symm;
+      {z : (Fin p → ℝ) × X | z ∈ U ∧
+        read z ∈ rectangularPivotOpen c m n ∧ (Q z).IsSymm ∧
+        (Q z).det ≠ 0 ∧ (fullRows (read z)).rank = c ∧
+        fullRows (read z) * Q z * (fullRows (read z)).transpose = 0}))
+    (hlift : ∀ z ∈ R, ∀ W : RectPivotData c m n × RectBlock m n,
+      ∃ δ : Fin p → ℝ, fderiv ℝ Q z (δ, 0) = 0 ∧ fderiv ℝ read z (δ, 0) = W)
+    (hfee : Module.finrank ℝ X < m * n + c * (c + 1) / 2) :
+    volume (Prod.fst '' R) = 0
+
+theorem gramNondegenerateSubsetProjectionNull {p a r : ℕ} {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
+    (Q : (Fin p → ℝ) × X → Matrix (Fin r) (Fin r) ℝ)
+    (Y : (Fin p → ℝ) × X → Matrix (Fin a) (Fin r) ℝ)
+    (hQ : ContDiffOn ℝ ∞ Q U) (hY : ContDiffOn ℝ ∞ Y U)
+    (R : Set ((Fin p → ℝ) × X))
+    (hR : R ⊆ {z : (Fin p → ℝ) × X | z ∈ U ∧
+      (Q z).IsSymm ∧ (Q z).det ≠ 0 ∧ Y z * Q z * (Y z).transpose = 0})
+    (hlift : ∀ z ∈ R, ∀ Z : Matrix (Fin a) (Fin r) ℝ, ∃ δ : Fin p → ℝ,
+      fderiv ℝ Q z (δ, 0) = 0 ∧ fderiv ℝ Y z (δ, 0) = Z)
+    (hfee : ∀ c : ℕ, c ≤ a → 2 * c ≤ r →
+      Module.finrank ℝ X < (a - c) * (r - c) + c * (c + 1) / 2) :
+    volume (Prod.fst '' R) = 0
+
+theorem gramOriginalRankStratumBadProjectionNull {p a v r : ℕ} {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
+    (D : (Fin p → ℝ) × X → Matrix (Fin v) (Fin v) ℝ)
+    (P : (Fin p → ℝ) × X → Matrix (Fin a) (Fin v) ℝ)
+    (hD : ContDiffOn ℝ ∞ D U) (hP : ContDiffOn ℝ ∞ P U)
+    (hlift : ∀ z ∈ U, (D z).IsSymm → (D z).rank = r →
+      P z * D z * (P z).transpose = 0 →
+      ∀ W : Matrix (Fin a) (Fin v) ℝ, ∃ δ : Fin p → ℝ,
+        fderiv ℝ D z (δ, 0) = 0 ∧ fderiv ℝ P z (δ, 0) = W)
+    (hfee : ∀ c : ℕ, c ≤ a → 2 * c ≤ r →
+      Module.finrank ℝ X < (a - c) * (r - c) + c * (c + 1) / 2) :
+    volume (Prod.fst '' {z : (Fin p → ℝ) × X | z ∈ U ∧ (D z).IsSymm ∧
+      (D z).rank = r ∧ P z * D z * (P z).transpose = 0}) = 0
+
+end CriticalEmbedding.ThirdBatch04.GramRegularity

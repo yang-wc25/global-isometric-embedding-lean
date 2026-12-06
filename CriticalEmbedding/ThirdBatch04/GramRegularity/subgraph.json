@@ -7,7 +7,7 @@
     1047
   ],
   "publicIntegration": false,
-  "status": "Ten public declarations published and post-verified; H3-H9 phase-one published; H4/H5 author strict source passed, independent and new aggregate acceptance pending; Theorem 1 open",
+  "status": "Ten public declarations published and post-verified; H3-H9 phase-one published; H4/H5 author strict source passed, independent and new aggregate acceptance pending; Theorem 1 open; H10.1-H10.3 arbitrary-marked-subset extension is phase-one only, with no new proof body or native result",
   "nodes": [
     {
       "id": "C02.3.G1",
@@ -277,6 +277,90 @@
         "the actual same raw delta fixes dD and realizes dP on the original bad set"
       ],
       "integration": "separate successor; excluded from the frozen fourteen-declaration aggregate"
+    },
+    {
+      "id": "C01.4.H10.1",
+      "publicDeclaration": "gramHomogeneousRankSubsetProjectionNull",
+      "source": "HomogeneousIncidence.lean",
+      "dependencies": [
+        "C01.4.H3",
+        "C01.4.H5",
+        "CriticalEmbedding.Coefficients.Continuation.ancillaryIncidenceProjectionNull",
+        "Mathlib.LinearMap.finrank_range_add_finrank_ker"
+      ],
+      "consumers": [
+        "C01.4.H10.2"
+      ],
+      "futureSpecializesExistingDeclaration": "C01.4.H6",
+      "status": "phase-one only; exact header and dependency plan; no proof body or native result",
+      "claimComment": 7463924886,
+      "sourceLines": [
+        925,
+        966
+      ],
+      "incidenceSourceLines": [
+        1199,
+        1230
+      ],
+      "integration": "excluded from frozen fourteen-name gate; isolated candidates only after dual phase-one readback; canonical/native after fourteen publication and G4 maintenance validation"
+    },
+    {
+      "id": "C01.4.H10.2",
+      "publicDeclaration": "gramNondegenerateSubsetProjectionNull",
+      "source": "NondegenerateCover.lean",
+      "dependencies": [
+        "C01.4.H10.1",
+        "C01.4.H2",
+        "C01.4.H4",
+        "CriticalEmbedding.Coefficients.Continuation.existsInvertibleRectangularPivot",
+        "CriticalEmbedding.Coefficients.Continuation.regroupRectangular_surjective",
+        "Mathlib.Matrix.reindexLinearEquiv",
+        "Mathlib.measure_iUnion_null"
+      ],
+      "consumers": [
+        "C01.4.H10.3"
+      ],
+      "futureSpecializesExistingDeclaration": "C01.4.H8",
+      "status": "phase-one only; exact header and dependency plan; no proof body or native result",
+      "claimComment": 7463924886,
+      "sourceLines": [
+        925,
+        966
+      ],
+      "incidenceSourceLines": [
+        1199,
+        1230
+      ],
+      "integration": "excluded from frozen fourteen-name gate; isolated candidates only after dual phase-one readback; canonical/native after fourteen publication and G4 maintenance validation"
+    },
+    {
+      "id": "C01.4.H10.3",
+      "publicDeclaration": "gramOriginalRankStratumBadProjectionNull",
+      "source": "QuotientIncidence.lean",
+      "dependencies": [
+        "C01.4.H10.2",
+        "C01.4.H7",
+        "CriticalEmbedding.Coefficients.Phase1Check.existsPrincipalPivot",
+        "Mathlib.HasFDerivAt.comp",
+        "Mathlib.measure_iUnion_null"
+      ],
+      "consumers": [
+        "C02.1",
+        "C02.2",
+        "C02.3"
+      ],
+      "futureSpecializesExistingDeclaration": "C01.4.H9",
+      "status": "phase-one only; exact header and dependency plan; no proof body or native result",
+      "claimComment": 7463924886,
+      "sourceLines": [
+        925,
+        966
+      ],
+      "incidenceSourceLines": [
+        1199,
+        1230
+      ],
+      "integration": "excluded from frozen fourteen-name gate; isolated candidates only after dual phase-one readback; canonical/native after fourteen publication and G4 maintenance validation"
     }
   ],
   "phaseOneCommit": "24609a3d7ce70f92c946130ae7989a41a3e6feb6",
@@ -289,5 +373,7 @@
   "schurGramPhaseOneCommit": "1cd68b060868be35f0c8db1619c878e752d39cab",
   "pivotGramPhaseOneCommit": "4b104ddf41c74d879a4e4ae2419ff7d039dcfd2f",
   "homogeneousIncidencePhaseOneCommit": "c281e23db6acb0985268a3250a8a39ba2f5d9d44",
-  "quotientFamilyPhaseOneCommit": "621e2f0496b338654b7cadf9d2e280243748096a"
+  "quotientFamilyPhaseOneCommit": "621e2f0496b338654b7cadf9d2e280243748096a",
+  "relativeIncidenceClaimComment": 7463924886,
+  "relativeIncidencePlan": "RelativeIncidencePlan.md"
 }
