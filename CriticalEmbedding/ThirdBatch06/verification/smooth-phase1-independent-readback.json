@@ -1,0 +1,469 @@
+{
+  "kind": "Independent immutable SM1 phase-one and candidate recovery-data readback",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "verified_utc": "2026-12-06T20:29:24.600446+00:00",
+  "commit": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+  "verified_files": 9,
+  "verified_total_utf8_bytes": 243182,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicJointSmoothnessConsumerPlan.md",
+      "ref": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "utf8_bytes": 6935,
+      "sha256": "c57be7a3951b6b734cb5c36f414393afece3d40a342f0d173212d20b4773bce8",
+      "git_blob": "04959aa87ccb9c21d2a561c15b70df091e93f4ae",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicJointSmoothnessConsumerReview.md",
+      "ref": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "utf8_bytes": 3177,
+      "sha256": "651e8d20d284caa5db5ae74e983cacf0e6c977c0527c2d20c0ee1db0eca22817",
+      "git_blob": "d41b16fb3ab86836a71b6a5ab5bcd88284cc2088",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "ref": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "utf8_bytes": 9764,
+      "sha256": "71502c87a7b1f29e51641ad36194dad0cdfdb308df755481429447f3e48680d6",
+      "git_blob": "1c68cd7fb1b8a7f1ef7618e544a70f8163a087ff",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/square-phase1-publication.json",
+      "ref": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "utf8_bytes": 4743,
+      "sha256": "7953700e37afcc39c87e1a5a00327bfdc0ce4b61b78caae6f10d0201542d379d",
+      "git_blob": "3b69c694883391af828766b4ac6f2da6770507fd",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/square-phase1-independent-readback.json",
+      "ref": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "utf8_bytes": 8724,
+      "sha256": "a256192a54484958533fa2dd17c032ca115975e9f53fe375eb66e06559a59d81",
+      "git_blob": "663b7c1dc3c61414f9150bbe375e03e28d0dbd87",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/claims-reconciliation-20261206.json",
+      "ref": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "utf8_bytes": 46967,
+      "sha256": "04abb0a4a4e5db9fdf9dd98b001a47a542baff098af0f6835713b4f33af6c548",
+      "git_blob": "eb4e55fd9a94ace69a58129c4f02c13604d4098a",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01/sources.json",
+      "ref": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "utf8_bytes": 72220,
+      "sha256": "2847dab21f3c43b2f22d656ec53d8b47a27b69d07f0a916c59520aeed3ccc656",
+      "git_blob": "3277784feed28037c380d7318106b1caeea06422",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01/records.json",
+      "ref": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "utf8_bytes": 86359,
+      "sha256": "f8bf1a167b7ed344f98663d49fab0b3da17d4a1be677ec34f182d38482421937",
+      "git_blob": "ee3a011a9aaa7b7b4f076aae6543462c58a8b384",
+      "exact_local_bytes": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01/manifest.json",
+      "ref": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "utf8_bytes": 4293,
+      "sha256": "56d3dbf0ab378776529aacb61643d313e0a2f2b32645b7cf12777a0ae51e3ead",
+      "git_blob": "79241965ce9d8dcbf931edce031e69c87b95c1ce",
+      "exact_local_bytes": true
+    }
+  ],
+  "fixed_base_comparison": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "base": "f94a0b7fac2e28073ac20278dc3d5cd48573eb3a",
+    "head": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+    "files": [
+      [
+        "CriticalEmbedding/ThirdBatch06/CubicJointSmoothnessConsumerPlan.md",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/CubicJointSmoothnessConsumerReview.md",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/dag.json",
+        "modified"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/claims-reconciliation-20261206.json",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01/manifest.json",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01/records.json",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01/sources.json",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/square-phase1-independent-readback.json",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/square-phase1-publication.json",
+        "added"
+      ]
+    ]
+  },
+  "foreign_changed_paths": 0,
+  "lean_changed_paths": 0,
+  "absent_sm1_body": {
+    "ref": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+    "path": "CriticalEmbedding/ThirdBatch06/CubicJointSmoothnessChecks.lean",
+    "contents_api_result": "404 NOT_FOUND"
+  },
+  "dag_comparison": {
+    "parent": {
+      "ref": "f94a0b7fac2e28073ac20278dc3d5cd48573eb3a",
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "utf8_bytes": 9212,
+      "sha256": "0e71c1bc825571602be79e1b1495a45b5217fa15bc3e265d36cdce07d4ce3d6a",
+      "git_blob": "1da2546165da2dd4fd8fc553cf9f813424dbfa34"
+    },
+    "previous_nodes_preserved": 22,
+    "current_node_count": 23,
+    "other_fields_preserved": true,
+    "appended_node": {
+      "id": "T306.SM1",
+      "file": "CubicJointSmoothnessChecks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "T306.CP2",
+        "Mathlib.Analysis.Analytic.Polynomial",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.LinearAlgebra.Matrix.FiniteDimensional"
+      ],
+      "consumer": "SignedPencils:P01.04.b/c fixed-coefficient joint smoothness in the same row table and witness",
+      "status": "specified-uncompiled"
+    }
+  },
+  "anonymous_header": {
+    "utf8_bytes": 762,
+    "sha256": "42a7048473ba4f65f78e1087f6e87cf38a5531de2424d1db45a18d825d1b4616",
+    "git_blob": "0c0e45042ec4ba32474c58069335d0557ad50e51"
+  },
+  "archived_claim_ledger": {
+    "archived_distinct_comment_count": 819,
+    "last_id": 7464049635
+  },
+  "nested_recovery_data": {
+    "captured_utc": "2026-12-06T20:24:47.936902+00:00",
+    "manifest_files_match_head_bytes": true,
+    "sources": [
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/Checks.lean",
+        "role": "historically-accepted-source",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/Checks.lean",
+        "utf8_bytes": 3590,
+        "sha256": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+        "git_blob": "be4b4bdb6d3c8b18126db513bd6aabbfa850bbfa",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean",
+        "role": "historically-accepted-source",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean",
+        "utf8_bytes": 4639,
+        "sha256": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+        "git_blob": "b9fab074defdfff0fd2384736b36655502e8c349",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean",
+        "role": "candidate-current-ten-file-batch",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean",
+        "utf8_bytes": 3736,
+        "sha256": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+        "git_blob": "dff32bd897019fd0f1247b6310f3250880f98906",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean",
+        "role": "candidate-current-ten-file-batch",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean",
+        "utf8_bytes": 3898,
+        "sha256": "bde718f8a7e01695f8b6b5ddec769fa9ab05a8d8afad8711e7458d2a18bcb767",
+        "git_blob": "9a7b69d716e56a2f80b7c47df02f2672399cfc33",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/CubicTensor.lean",
+        "role": "candidate-current-ten-file-batch",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/CubicTensor.lean",
+        "utf8_bytes": 4505,
+        "sha256": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+        "git_blob": "ef8b587d0a6befb0f923cab45cac887e3bd2d20e",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean",
+        "role": "candidate-current-ten-file-batch",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean",
+        "utf8_bytes": 6877,
+        "sha256": "405906037c13ddfee3efc3224ff1d04d55092ea42e99f6a793eb10c6574522bb",
+        "git_blob": "cbc67884da114a2742e96a3787ccc7316c28fae4",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/CubicWitness.lean",
+        "role": "historically-accepted-source",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/CubicWitness.lean",
+        "utf8_bytes": 3873,
+        "sha256": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+        "git_blob": "c880426a5a459fb0ce5da5da0898bda9e7b77bce",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean",
+        "role": "historically-accepted-source",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/FrozenChecks.lean",
+        "utf8_bytes": 4337,
+        "sha256": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+        "git_blob": "584cf10bbbecedc220d54a8660b3722966cda0c7",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean",
+        "role": "historically-accepted-source",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/FrozenWitness.lean",
+        "utf8_bytes": 5168,
+        "sha256": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+        "git_blob": "4a87afc6d95f6c41efa2b39d370870a3b72f7266",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean",
+        "role": "candidate-current-ten-file-batch",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean",
+        "utf8_bytes": 3482,
+        "sha256": "5ac724f00975d3d6bb3ba8c37f1e074d1c7ef9e77ae28df8796e599cec42095f",
+        "git_blob": "ee38d2c12615b7593ef0fac93a13023d2e815299",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/ProjectiveWitnessChecks.lean",
+        "role": "intake-only-canonical-consumer-candidate",
+        "source_at_capture": "intake/ProjectiveWitnessChecks-candidate.lean",
+        "utf8_bytes": 2478,
+        "sha256": "8d55395d0b4b080cc2aaa68036a0eb07c0527d52444e1713856b0f4600926764",
+        "git_blob": "b16ed9b26fb7a54a37c7518dae2119d9517f1a86",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/WholePComplexReadingsChecks.lean",
+        "role": "intake-only-canonical-consumer-candidate",
+        "source_at_capture": "intake/WholePComplexReadingsChecks-candidate.lean",
+        "utf8_bytes": 2272,
+        "sha256": "2ad093aba89da106950abb5eedf71419b20bea58501acd29d2097ac7ff422691",
+        "git_blob": "ef43949df342f0c95977a6db0175bf2a29db9ff3",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreChecks.lean",
+        "role": "intake-only-canonical-consumer-candidate",
+        "source_at_capture": "intake/ComplexSquareScoreChecks-candidate.lean",
+        "utf8_bytes": 4564,
+        "sha256": "4895d412e39454ce180660cdf916fbc8e6ad04a4a8e194e330cc3f0134957620",
+        "git_blob": "e012976ba4407b4773b649c11bb96ccaa34bd434",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "PJAuditReplay/Source_9e192374f70bf8568b88/ProjectiveWitnessAxiomAudit.lean",
+        "role": "intake-only-private-diagnostic-copy-not-run",
+        "source_at_capture": "intake/ProjectiveWitnessAxiomAudit-candidate.lean",
+        "utf8_bytes": 2638,
+        "sha256": "25a2e02f09f41e083c866d9cc1c14a911838262f217b0288fcbb4d578154689c",
+        "git_blob": "8430ba61750ad8fbc88c5f0277e3bd749917fe18",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "PJAuditReplay/Source_9e192374f70bf8568b88/WholePComplexReadingsAxiomAudit.lean",
+        "role": "intake-only-private-diagnostic-copy-not-run",
+        "source_at_capture": "intake/WholePComplexReadingsAxiomAudit-candidate.lean",
+        "utf8_bytes": 2444,
+        "sha256": "26f76c41e3488785d85402af9a0f2305c0877673ecbebb4da7d90732aa098f90",
+        "git_blob": "6c5cf0ab5d602c97e70d6cd54312ada7f820ada6",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "PJAuditReplay/Source_9e192374f70bf8568b88/ComplexSquareScoreAxiomAudit.lean",
+        "role": "intake-only-private-diagnostic-copy-not-run",
+        "source_at_capture": "intake/ComplexSquareScoreAxiomAudit-candidate.lean",
+        "utf8_bytes": 4727,
+        "sha256": "a1557c41c40f4b085c1eb6c514776d3cd6114734f3491b9444b997b6c9177cc6",
+        "git_blob": "1d721b9ed1566713cd0b0cc661a5f78d0cd8ac6c",
+        "exact_source_bytes": true
+      }
+    ],
+    "source_utf8_bytes_total": 63228,
+    "records": [
+      {
+        "key": "retained-native-driver",
+        "role": "retained-native-driver",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/verification/run_cubic_package.py",
+        "utf8_bytes": 9289,
+        "sha256": "e5d96f3f9e83e5a63d68ff98cbaf5f2486718d4b8d04782498b7440c94b481f5",
+        "git_blob": "ab30e766ed246783c5914744a260f66a447796f4",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "pending-ten-source-validator",
+        "role": "pending-ten-source-validator",
+        "source_at_capture": "intake/audit_combined-fulltypes.py",
+        "utf8_bytes": 16894,
+        "sha256": "6b0627c241e6f27f1c68df80937a0f052558674be7379e4607ddbd1d06b79df3",
+        "git_blob": "59341f17f69b16212d7303779a3e6acb5092f525",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "pending-triple-consumer-adapter",
+        "role": "pending-triple-consumer-adapter",
+        "source_at_capture": "intake/run_cubic_successors_triple.py",
+        "utf8_bytes": 7013,
+        "sha256": "df794cb3a146f9a34fcfa1bf2e18191cd05d2c0021411e26e3b7dd70918ac678",
+        "git_blob": "4f4739906d9dfbe89e85901c1a65375648dac7c5",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "triple-adapter-independent-static-review",
+        "role": "triple-adapter-independent-static-review",
+        "source_at_capture": "intake/CubicTripleSuccessorGateReview.md",
+        "utf8_bytes": 4152,
+        "sha256": "6ffed9d03cb9227548a6efbc34531fba3db69c9aaed47e47c2dd8f581b0b4339",
+        "git_blob": "d8a0e15eea41b4798ec0341571bc38ec4bac6ba3",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "private-display-option-history",
+        "role": "private-display-option-history",
+        "source_at_capture": "intake/CubicPrivateAxiomSuffixHistory.md",
+        "utf8_bytes": 2752,
+        "sha256": "c530988a7b5a13ba60d1cdd0a6c85669c0d0ed6d9cef9b95610782be23953b65",
+        "git_blob": "696e1baf0a161cd9885d92613b85a151e1bf93d6",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "sq1-candidate-original-static-review",
+        "role": "sq1-candidate-original-static-review",
+        "source_at_capture": "intake/ComplexSquareScoreCandidateReview.md",
+        "utf8_bytes": 2634,
+        "sha256": "3f5671d623da47f6614e03048ff0c2763e6b534a5b08f13bf618ba3e75db56bc",
+        "git_blob": "a45620b70315f068424089fe99921942d981a87b",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "pj1-candidate-static-review",
+        "role": "pj1-candidate-static-review",
+        "source_at_capture": "intake/ProjectiveGateReview.md",
+        "utf8_bytes": 6093,
+        "sha256": "f17afc20499dca2572659da3025eba907a2b7c73c33a2c0cd20a5a29aded5b30",
+        "git_blob": "288712a077f686486c132aa2454b370fcda7e0e1",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "earlier-two-consumer-gate-review",
+        "role": "earlier-two-consumer-gate-review",
+        "source_at_capture": "intake/CubicSuccessorGateReview.md",
+        "utf8_bytes": 4131,
+        "sha256": "57e66694be3cb7cf7868a1b52d2ea7a839c9aa79ff39204e603c9da37c1468e5",
+        "git_blob": "54f15b62287a5c1e31ba7ca1510ae2d45f17fa89",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "draft-not-release-notice",
+        "role": "draft-not-release-notice",
+        "source_at_capture": "intake/CubicRelease-Draft.md",
+        "utf8_bytes": 15734,
+        "sha256": "351ee776740844f47a051666975ffb3347c7a42263aaab5e284e41e68a51ff4a",
+        "git_blob": "e26dc93e862993349698e1fb90570f3ad1ef766e",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "prequeue-input-guard",
+        "role": "prequeue-input-guard",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/verification/source-sync-before-cubic-package.json",
+        "utf8_bytes": 1480,
+        "sha256": "50ea146ad324d9339df1aa72a131bbc810946af2bbd94fd755402ebaa04406df",
+        "git_blob": "17619c71875f5bcade93fe2fa1fda9fcd6c29f7d",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "earlier-waiting-input-guard",
+        "role": "earlier-waiting-input-guard",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/verification/source-sync-while-cubic-waiting.json",
+        "utf8_bytes": 1503,
+        "sha256": "79fcf953535356775e69ca1381911fc86845d476376e4b75ac8e10f91dd61f6a",
+        "git_blob": "2c30b9e5faaad660abaf2ad53798327a428ce1b2",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "completed-standalone-ct-producer-record",
+        "role": "completed-standalone-ct-producer-record",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T172919.497362Z-cubic-tensor-01.json",
+        "utf8_bytes": 2245,
+        "sha256": "d0ce892fc0ea5e36a765e1e35ec7c4b23c6ccfa5bf07ba7b0c3c71fb7c8b30b2",
+        "git_blob": "f3c9ad5c09c4cb3d70e25e263161c1b9fde96cd6",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "completed-standalone-ct-producer-raw-log",
+        "role": "completed-standalone-ct-producer-raw-log",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T172919.497362Z-cubic-tensor-01.log",
+        "utf8_bytes": 1012,
+        "sha256": "e4e0c548272e04d831efa825f03c0db9c0f8de5a7155cb234d84f57496b4f200",
+        "git_blob": "05b88746c7a444af0b2d9a4c028d7d5a44495842",
+        "exact_source_bytes": true
+      },
+      {
+        "key": "joint-attempt-summary-at-capture",
+        "role": "historical-in-progress-snapshot-not-final-result",
+        "source_at_capture": "repo/CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T183447.145269Z-cubic-package-01/summary.json",
+        "utf8_bytes": 3292,
+        "sha256": "591fcddbd34910ec99b2185fd0d6d124e6612c0c7a95d624b27dd7f6b430922a",
+        "git_blob": "d50f98f18c630af001cb8f2fca19f0f4ba72fb9c",
+        "comparison": "frozen capture verified against same attempt identity and initial inputs"
+      }
+    ],
+    "record_utf8_bytes_total": 78224,
+    "metadata": {
+      "static_public_names": 18,
+      "static_canonical_examples": 19,
+      "historical_public": 11,
+      "historical_examples": 6,
+      "snapshotted_sources": 16,
+      "canonical_sources_at_capture": 10
+    },
+    "historical_status": {
+      "captured_utc": "2026-12-06T20:24:47.936902+00:00",
+      "status": "waiting-for-existing-lock",
+      "completed_records": 0,
+      "exit_code": null
+    },
+    "historical_initial_ten_match_manifest": true,
+    "adds_new_native_acceptances": 0
+  },
+  "native_invocations_in_this_readback": 0,
+  "scope": "Nine complete immutable head files, predecessor DAG, changed-path comparison, absent source check and independent decoding of all thirty embedded payloads. The waiting summary is evidence at capture only. This receipt was made after the reviewed commit."
+}

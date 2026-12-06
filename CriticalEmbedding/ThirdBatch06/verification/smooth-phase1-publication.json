@@ -1,0 +1,220 @@
+{
+  "kind": "coordinator-full-publication-readback",
+  "verified_utc": "2026-12-06T20:34:02.036572+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+  "sole_parent_expected_sha": "f94a0b7fac2e28073ac20278dc3d5cd48573eb3a",
+  "force": false,
+  "update_success": true,
+  "observed_immediate_head": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+  "root_tree": "f43fae6309efd1b0464bcae02f1c7f392bbb2f42",
+  "critical_embedding_tree": "ca119ce4642fab799cdbda584408d98864b70ae2",
+  "owned_tree": "417c4173046cd818d883295ead7d644637f658e7",
+  "tree_reconstruction": {
+    "parent_root": [
+      {
+        "path": "",
+        "sha": "07a62b91bf4df5814d2d9246a73db5ea63d20901"
+      }
+    ],
+    "parent_ce": [
+      {
+        "path": "",
+        "sha": "2107696db0360b60a4e110fd222b816cd4d8c7d8"
+      }
+    ],
+    "parent_own": [
+      {
+        "path": "",
+        "sha": "5109256c68928834b1d89eef59b84de441655f1b"
+      },
+      {
+        "path": "verification",
+        "sha": "ed25daef417b60c51670ad26a7db0bb1e19a8e35"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      }
+    ],
+    "root": [
+      {
+        "path": "",
+        "sha": "f43fae6309efd1b0464bcae02f1c7f392bbb2f42"
+      }
+    ],
+    "ce": [
+      {
+        "path": "",
+        "sha": "ca119ce4642fab799cdbda584408d98864b70ae2"
+      }
+    ],
+    "own": [
+      {
+        "path": "",
+        "sha": "417c4173046cd818d883295ead7d644637f658e7"
+      },
+      {
+        "path": "verification",
+        "sha": "2af541efd7dcebfd34c1de1a07f69f104be9203a"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      }
+    ]
+  },
+  "tree_positions_verified": 11,
+  "foreign_siblings_unchanged": {
+    "root": 12,
+    "CriticalEmbedding": 29
+  },
+  "foreign_changed_paths": [],
+  "owned_leaf_count_before": 102,
+  "owned_leaf_count_after": 110,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicJointSmoothnessConsumerPlan.md",
+      "bytes": 6935,
+      "sha256": "c57be7a3951b6b734cb5c36f414393afece3d40a342f0d173212d20b4773bce8",
+      "git_blob": "04959aa87ccb9c21d2a561c15b70df091e93f4ae",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicJointSmoothnessConsumerReview.md",
+      "bytes": 3177,
+      "sha256": "651e8d20d284caa5db5ae74e983cacf0e6c977c0527c2d20c0ee1db0eca22817",
+      "git_blob": "d41b16fb3ab86836a71b6a5ab5bcd88284cc2088",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "bytes": 9764,
+      "sha256": "71502c87a7b1f29e51641ad36194dad0cdfdb308df755481429447f3e48680d6",
+      "git_blob": "1c68cd7fb1b8a7f1ef7618e544a70f8163a087ff",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/claims-reconciliation-20261206.json",
+      "bytes": 46967,
+      "sha256": "04abb0a4a4e5db9fdf9dd98b001a47a542baff098af0f6835713b4f33af6c548",
+      "git_blob": "eb4e55fd9a94ace69a58129c4f02c13604d4098a",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01/manifest.json",
+      "bytes": 4293,
+      "sha256": "56d3dbf0ab378776529aacb61643d313e0a2f2b32645b7cf12777a0ae51e3ead",
+      "git_blob": "79241965ce9d8dcbf931edce031e69c87b95c1ce",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01/records.json",
+      "bytes": 86359,
+      "sha256": "f8bf1a167b7ed344f98663d49fab0b3da17d4a1be677ec34f182d38482421937",
+      "git_blob": "ee3a011a9aaa7b7b4f076aae6543462c58a8b384",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01/sources.json",
+      "bytes": 72220,
+      "sha256": "2847dab21f3c43b2f22d656ec53d8b47a27b69d07f0a916c59520aeed3ccc656",
+      "git_blob": "3277784feed28037c380d7318106b1caeea06422",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/square-phase1-independent-readback.json",
+      "bytes": 8724,
+      "sha256": "a256192a54484958533fa2dd17c032ca115975e9f53fe375eb66e06559a59d81",
+      "git_blob": "663b7c1dc3c61414f9150bbe375e03e28d0dbd87",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/square-phase1-publication.json",
+      "bytes": 4743,
+      "sha256": "7953700e37afcc39c87e1a5a00327bfdc0ce4b61b78caae6f10d0201542d379d",
+      "git_blob": "3b69c694883391af828766b4ac6f2da6770507fd",
+      "full_remote_content_equals_local": true
+    }
+  ],
+  "changed_file_count": 9,
+  "changed_utf8_bytes": 243182,
+  "added": 8,
+  "modified": 1,
+  "deleted": 0,
+  "lean_source_changes": 0,
+  "dag_existing_nodes_preserved": 22,
+  "dag_only_added_node": {
+    "id": "T306.SM1",
+    "file": "CubicJointSmoothnessChecks.lean",
+    "names": [],
+    "kind": "anonymous-consumer",
+    "dependencies": [
+      "T306.CP2",
+      "Mathlib.Analysis.Analytic.Polynomial",
+      "Mathlib.Analysis.Calculus.ContDiff.Operations",
+      "Mathlib.Analysis.Matrix.Normed",
+      "Mathlib.LinearAlgebra.Matrix.FiniteDimensional"
+    ],
+    "consumer": "SignedPencils:P01.04.b/c fixed-coefficient joint smoothness in the same row table and witness",
+    "status": "specified-uncompiled"
+  },
+  "sm1_statement_utf8_bytes": 762,
+  "sm1_statement_sha256": "42a7048473ba4f65f78e1087f6e87cf38a5531de2424d1db45a18d825d1b4616",
+  "sm1_body_present": false,
+  "nested_snapshot": {
+    "captured_utc": "2026-12-06T20:24:47.936902+00:00",
+    "contents": [
+      {
+        "kind": "sources",
+        "count": 16,
+        "utf8_bytes": 63228,
+        "all_embedded_metadata_match": true
+      },
+      {
+        "kind": "records",
+        "count": 14,
+        "utf8_bytes": 78224,
+        "all_embedded_metadata_match": true
+      }
+    ],
+    "native_acceptances_added": 0
+  },
+  "public_declarations_accepted": 11,
+  "anonymous_examples_accepted": 6,
+  "current_native_attempt": {
+    "session": 21021,
+    "capture_status": "waiting-for-existing-lock",
+    "completed_records_at_capture": 0,
+    "exit_code_at_capture": null
+  },
+  "independent_readback": {
+    "path": "CriticalEmbedding/ThirdBatch06/verification/smooth-phase1-independent-readback.json",
+    "bytes": 20750,
+    "sha256": "aa0903faaad42a64b77ab5780bf3e16b006f032937d3d8c46fb2aaa8a4f6b2f3"
+  },
+  "preflight": {
+    "parent": "f94a0b7fac2e28073ac20278dc3d5cd48573eb3a",
+    "oldOwnedFiles": 102,
+    "changes": 9,
+    "newOwnedFiles": 110,
+    "totalChangedBytes": 243182,
+    "claimsReadCount": 829,
+    "claimsReadThrough": 7464283426,
+    "headerPreserved": true,
+    "existingDagNodesPreserved": 22,
+    "leanSourceChanges": 0,
+    "archiveIsDataOnly": true
+  },
+  "verification_input": {
+    "bytes": 658337,
+    "sha256": "975db3a9c22e331e67898f8ac55aa0b3aae9ffc0f7274327537acd3f09f8e033"
+  },
+  "native_invocations_for_this_publication_readback": 0,
+  "global_theorem_status": "OPEN; this publication does not close the main theorem or geometry dependencies"
+}
