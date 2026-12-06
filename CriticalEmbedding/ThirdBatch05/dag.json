@@ -246,6 +246,40 @@
           "ownership_boundary": "does not construct actual projective quotient lifts, smooth projectors, bundles, sections or Stress incidence"
         }
       ]
+    },
+    {
+      "id": "T05-I1",
+      "parent": "EmbeddedDiscriminant",
+      "file": "EuclideanImmersion.lean",
+      "checks": "I1Checks.lean",
+      "plan": "I1_BLUEPRINT.md",
+      "frozen_head": "i1-declaration.txt",
+      "dependencies": [
+        "Mathlib.FiniteDimensional.of_injective",
+        "Mathlib.ContinuousLinearMap.coprodSubtypeLEquivOfIsCompl",
+        "Mathlib.ContDiffAt.toOpenPartialHomeomorph",
+        "Mathlib.OpenPartialHomeomorph.contDiffAt_symm",
+        "Mathlib.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn",
+        "Mathlib.Manifold.IsImmersionAtOfComplement.mk_of_charts",
+        "Mathlib.Manifold.IsImmersionAtOfComplement.trans_F"
+      ],
+      "private_obligations": [
+        "I1.1 actual derivative complement and derived source finite-dimensionality",
+        "I1.2 actual same-map thickening with identity derivative",
+        "I1.3 one open inverse chart with both directions C^n",
+        "I1.4 complete native chart normal-form property",
+        "I1.5 fixed Fin(dim target-dim source) complement",
+        "I1.6 actual type/axiom/consumer/strict/fresh/Lake gates"
+      ],
+      "output": "actual local immersion charts for the same real Euclidean map, with a fixed dimension-difference complement",
+      "owner": "proof",
+      "status": "phase-one-claimed-head-and-dag-recorded-no-body-no-native",
+      "public_name": "CriticalEmbedding.ThirdBatch05.isImmersionAtOfComplement_of_injective_fderiv",
+      "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464087820",
+      "ownership_boundary": "Euclidean maps only; general manifold transport I2 unclaimed; original Stress actual incidence/projection/normal/Thom ownership retained",
+      "regularity_boundary": "same-neighborhood ContDiffAt at any nonzero order; not bare pointwise ContDiffAt infinity",
+      "publication_gate": "full plan/head/DAG fixed-commit root and independent readback before body; actual strict/fresh/type/axiom/explicit-Lake gates before source release",
+      "frozen_head_sha256": "f5c4ba4e367f6677420edb88542be89755fee541a000f70650243a2da016e173"
     }
   ],
   "unpaid": [

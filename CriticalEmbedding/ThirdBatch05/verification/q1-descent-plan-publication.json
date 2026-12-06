@@ -1,0 +1,87 @@
+{
+  "schema": "third-batch05-q1-descent-plan-publication-v1",
+  "claim_comment": 7463792141,
+  "commit": "d8b933786ca9e369e14772bed36036033ea39108",
+  "parent": "23d00dcc5ed1054293f44aa739183e13cc155c10",
+  "tree": "cd48425f543b2d3f4532c07deb4f20b8422b552f",
+  "expected_sha": "23d00dcc5ed1054293f44aa739183e13cc155c10",
+  "force": false,
+  "update_ref_success": true,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/Q1_DESCENT_BLUEPRINT.md",
+      "bytes": 8132,
+      "git_blob": "4957a8e68de380b234fdfd2c97e34eb2a808eec6",
+      "sha256": "bd1e041ff39b36622a0e28e9a0b97bdb2405b80f7a9262a2e0b0ba1ee76fb2d6",
+      "full_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/q1-descent-declaration.txt",
+      "bytes": 927,
+      "git_blob": "82489e3e5b7022e1be6741be6d41ea72383849b6",
+      "sha256": "c24eeed4cf21c11bcc5de3871cccb9d1c0b5924c2a4cac647efaa09201008253",
+      "full_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/Q1_BLUEPRINT.md",
+      "bytes": 15285,
+      "git_blob": "d8695e0206575eb40046079c1b95aff163145be1",
+      "sha256": "33ec97ed29eea813568a4a95f69d4e465532689639edcfaac3e31f681988ad70",
+      "full_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 14298,
+      "git_blob": "a7e766b6cd4ba943fd52daaa1b6b5444c572c65d",
+      "sha256": "13a32306ec1762a90c189f4a86abc280cf7df79f351f05d4792401f3f50f326b",
+      "full_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/geometric-handoff-publication.json",
+      "bytes": 9458,
+      "git_blob": "e07e83fc275d43f3669566d26c4188ce39bc1e60",
+      "sha256": "bac4857183244136b6024a7694ab8e3c9a3d22ccd645ae4e28fe95586324baa4",
+      "full_content_equal": true,
+      "git_blob_equal": true
+    }
+  ],
+  "independent_full_readback": {
+    "reviewer": "original direct audit agent",
+    "files": 5,
+    "bytes": 48100,
+    "base64_full_content_git_sha256_equal": true,
+    "reconstructed_git_tree_objects": 42
+  },
+  "tree_preservation": {
+    "commit": "d8b933786ca9e369e14772bed36036033ea39108",
+    "parent": "23d00dcc5ed1054293f44aa739183e13cc155c10",
+    "sole_parent": true,
+    "root_siblings": 12,
+    "critical_siblings": 29,
+    "root_preserved": true,
+    "critical_preserved": true,
+    "old_owned_leaves": 157,
+    "new_owned_leaves": 160,
+    "added": 3,
+    "modified": 2,
+    "deleted": 0,
+    "old_unmodified_leaves_preserved": true,
+    "changed_paths_exact": true,
+    "foreign_changes": 0,
+    "reconstructed_git_tree_objects": 42,
+    "method": "complete sibling Merkle preservation and complete owned subtree"
+  },
+  "frozen_consumer_prefix": {
+    "bytes": 927,
+    "git_blob": "82489e3e5b7022e1be6741be6d41ea72383849b6",
+    "sha256": "c24eeed4cf21c11bcc5de3871cccb9d1c0b5924c2a4cac647efaa09201008253"
+  },
+  "new_public_Lean_declarations": 0,
+  "new_native_executions": 0,
+  "consumer_source_absent_at_publication": true,
+  "body_authorized_after_both_full_readbacks": true
+}

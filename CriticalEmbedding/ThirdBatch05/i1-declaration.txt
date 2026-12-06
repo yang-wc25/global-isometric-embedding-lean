@@ -1,0 +1,10 @@
+theorem isImmersionAtOfComplement_of_injective_fderiv
+    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F]
+    (n : ℕ∞ω) (hn : n ≠ 0) (f : E → F) (x : E)
+    (hf : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ n f y)
+    (hinj : Function.Injective (fderiv ℝ f x)) :
+    Manifold.IsImmersionAtOfComplement
+      (Fin (Module.finrank ℝ F - Module.finrank ℝ E) → ℝ)
+      𝓘(ℝ, E) 𝓘(ℝ, F) n f x
