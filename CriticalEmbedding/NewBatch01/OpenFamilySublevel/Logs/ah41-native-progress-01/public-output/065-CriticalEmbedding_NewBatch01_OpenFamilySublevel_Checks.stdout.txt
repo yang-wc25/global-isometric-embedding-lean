@@ -1,0 +1,68 @@
+theorem CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound.{u_1, u_2, u_3, u_4, u_5, u_6} : ∀
+  {D : Type u_1} {Z : Type u_2} {V : Type u_3} {S : Type u_4} {W : Type u_5} {E : Type u_6}
+  [inst : NormedAddCommGroup.{u_1} D] [inst_1 : NormedSpace.{0, u_1} ℝ D] [inst_2 : NormedAddCommGroup.{u_2} Z]
+  [inst_3 : NormedSpace.{0, u_2} ℝ Z] [FiniteDimensional.{0, u_2} ℝ Z] [Nontrivial.{u_2} Z]
+  [inst_6 : MeasurableSpace.{u_2} Z] [BorelSpace.{u_2} Z] [inst_8 : NormedAddCommGroup.{u_3} V]
+  [inst_9 : NormedSpace.{0, u_3} ℝ V] [FiniteDimensional.{0, u_3} ℝ V] [inst_11 : NormedAddCommGroup.{u_4} S]
+  [inst_12 : InnerProductSpace.{0, u_4} ℝ S] [FiniteDimensional.{0, u_4} ℝ S] [inst_14 : NormedAddCommGroup.{u_5} W]
+  [inst_15 : InnerProductSpace.{0, u_5} ℝ W] [inst_16 : NormedAddCommGroup.{u_6} E] [inst_17 : NormedSpace.{0, u_6} ℝ E]
+  [inst_18 : FiniteDimensional.{0, u_6} ℝ E]
+  (j : LinearEquiv.{0, 0, u_4, u_3} (RingHom.id.{0} ℝ) S (GlobalEmbedding.Paper.SymmetricSquare.{u_3} V))
+  (C : ContinuousLinearMap.{0, 0, u_4, u_5} (RingHom.id.{0} ℝ) S W)
+  (e : ContinuousLinearEquiv.{0, 0, u_6, u_3} (RingHom.id.{0} ℝ) (Prod.{0, u_6} ℝ E) (StrongDual.{0, u_3} ℝ V))
+  (G : D → QuadraticForm.{0, u_3} ℝ (StrongDual.{0, u_3} ℝ V)) (σ : Prod.{u_1, u_2} D Z → E) (p₀ : D) {K : Set.{u_2} Z}
+  {O : Set.{max u_2 u_1} (Prod.{u_1, u_2} D Z)},
+  IsCompact.{u_2} K →
+    IsOpen.{max u_1 u_2} O →
+      SProd.sprod.{u_1, u_2, max u_2 u_1} (singleton.{u_1, u_1} p₀) K ⊆ O →
+        ContDiffOn.{0, max u_1 u_2, u_6} ℝ (↑Top.top.{0}) σ O →
+          ContDiffOn.{0, max u_1 u_2, 0} ℝ (↑Top.top.{0})
+              (fun w =>
+                CriticalEmbedding.NewBatch01.quadraticCoefficientFunctional
+                  (QuadraticMap.comp.{0, 0, u_3, 0} (G w.1)
+                    ↑↑(ContinuousLinearEquiv.symm.{0, 0, u_3, 0}
+                          (ContinuousLinearEquiv.trans.{0, 0, 0, u_3, u_6, 0}
+                            (ContinuousLinearEquiv.symm.{0, 0, u_6, u_3} e)
+                            (CriticalEmbedding.NewBatch01.homogeneousCoordinateEquiv.{u_6} E)))))
+              O →
+            (∀ (w : Prod.{u_1, u_2} D Z),
+                Membership.mem.{max u_1 u_2, max u_1 u_2} O w → QuadraticMap.PosDef.{0, u_3, 0} (G w.1)) →
+              (∀ (x : Z),
+                  Membership.mem.{u_2, u_2} K x → AnalyticAt.{0, u_2, u_6} ℝ (fun y => σ (Prod.mk.{u_1, u_2} p₀ y)) x) →
+                (∀ (Q : QuadraticForm.{0, u_3} ℝ (StrongDual.{0, u_3} ℝ V)),
+                    Ne.{u_3 + 1} Q 0 →
+                      ∀ (x : Z),
+                        Membership.mem.{u_2, u_2} K x →
+                          ¬Filter.EventuallyEq.{u_2, 0} (nhds.{u_2} x)
+                              (fun y => Q (e (Prod.mk.{0, u_6} 1 (σ (Prod.mk.{u_1, u_2} p₀ y))))) 0) →
+                  ∀ (μ : MeasureTheory.Measure.{u_2} Z),
+                    MeasureTheory.Measure.IsAddHaarMeasure.{u_2} μ →
+                      have ξ := fun w => e (Prod.mk.{0, u_6} 1 (σ w));
+                      have ν := fun w => HSMul.hSMul.{0, u_3, u_3} (Inv.inv.{0} √((G w.1) (ξ w))) (ξ w);
+                      ∃ U C₀ ε N,
+                        IsOpen.{u_1} U ∧
+                          Membership.mem.{u_1, u_1} U p₀ ∧
+                            SProd.sprod.{u_1, u_2, max u_1 u_2} U K ⊆ O ∧
+                              LT.lt.{0} 0 C₀ ∧
+                                LT.lt.{0} 0 ε ∧
+                                  LT.lt.{0} 0 N ∧
+                                    ∀ (p : D),
+                                      Membership.mem.{u_1, u_1} U p →
+                                        ∀ (Q : QuadraticForm.{0, u_3} ℝ (StrongDual.{0, u_3} ℝ V)),
+                                          Eq.{1}
+                                              (CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm.{u_6}
+                                                (QuadraticMap.comp.{0, u_6, u_3, 0} Q ↑↑e))
+                                              1 →
+                                            ∀ (t : ℝ),
+                                              LT.lt.{0} 0 t →
+                                                LT.lt.{0} t ε →
+                                                  LE.le.{0}
+                                                    (μ
+                                                      (Set.ofPred.{u_2} fun z =>
+                                                        Membership.mem.{u_2, u_2} K z ∧
+                                                          LE.le.{0} (abs.{0} (Q (ν (Prod.mk.{u_1, u_2} p z)))) t))
+                                                    (ENNReal.ofReal
+                                                      (HMul.hMul.{0, 0, 0} C₀ (HPow.hPow.{0, 0, 0} t (Inv.inv.{0} ↑N))))
+'CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

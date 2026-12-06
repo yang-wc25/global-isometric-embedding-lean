@@ -1,0 +1,10 @@
+{
+  "vote": "PASS_AH41_AUTHOR_GATE_READBACK",
+  "attempt": "attempt04, records 062-065",
+  "observed": "Read all four receipts and their separate raw stdout/stderr. Gram, SecondHostConsumer, All and Checks each used -DwarningAsError=true, exited 0 and did not time out. All four stderr streams and the first three stdout streams are empty. The four current input bodies independently match the source hashes recorded in the respective receipts.",
+  "public_query": "Checks stdout is 5045 UTF-8 bytes; independently recomputed SHA256 6a12ed39297ab2b574a9b538f5a1ceca13b6831f4ec76b8443070ecd82402300. The complete printed signature has no ellipsis. D has only NormedAddCommGroup and NormedSpace; no finite-dimensionality, completeness or local compactness binder. The Haar measure precedes U,C0,eps,N. The reported bound uses the same Gram normalization nu, K and mu, and all unit Q and 0<t<eps. Reported axioms are exactly propext, Classical.choice and Quot.sound.",
+  "consumer": "The compiled 3650 B source equals the reviewed candidate with only its leading draft comment removed. It retains the same U,C0,eps,N,hunit before b,M and applies AH40 to e,nu,mu,U,K. Gram is the unchanged 5491 B input. All imports only Gram; Checks imports All and the anonymous consumer.",
+  "scope": "Readback of the actual author prefix; no independent-prefix, final Lake or publication conclusion follows from these four records alone.",
+  "reviewer_compiler_runs": 0,
+  "reviewer_writes": 0
+}

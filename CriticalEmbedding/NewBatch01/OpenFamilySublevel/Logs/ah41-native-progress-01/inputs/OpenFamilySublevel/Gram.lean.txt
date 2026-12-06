@@ -1,0 +1,112 @@
+import CriticalEmbedding.NewBatch01.FamilySublevel.Gram
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Topology.Compactness.Compact
+
+noncomputable section
+
+open GlobalEmbedding.Paper CriticalEmbedding.Phase1 Set Filter Topology MeasureTheory Measure
+open scoped ContDiff
+
+namespace CriticalEmbedding.NewBatch01
+
+variable {D Z V S W E : Type*}
+  [NormedAddCommGroup D] [NormedSpace ℝ D]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Nontrivial Z]
+  [MeasurableSpace Z] [BorelSpace Z]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+theorem exists_open_gram_unit_mixedStress_sublevel_bound
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] W)
+    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)
+    (G : D → QuadraticForm ℝ (StrongDual ℝ V)) (σ : D × Z → E)
+    (p₀ : D) {K : Set Z} {O : Set (D × Z)}
+    (hK : IsCompact K) (hO : IsOpen O) (hguard : {p₀} ×ˢ K ⊆ O)
+    (hσ : ContDiffOn ℝ ∞ σ O)
+    (hcoeff : ContDiffOn ℝ ∞ (fun w : D × Z =>
+      quadraticCoefficientFunctional ((G w.1).comp
+        (e.symm.trans (homogeneousCoordinateEquiv E)).symm.toLinearMap)) O)
+    (hG : ∀ w ∈ O, (G w.1).PosDef)
+    (ha : ∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x)
+    (hne : ∀ Q : QuadraticForm ℝ (StrongDual ℝ V), Q ≠ 0 → ∀ x ∈ K,
+      ¬ (fun y => Q (e (1,σ (p₀,y)))) =ᶠ[𝓝 x] 0)
+    (μ : Measure Z) (hμ : IsAddHaarMeasure μ) :
+    let ξ := fun w : D × Z => e (1, σ w)
+    let ν := fun w : D × Z => (Real.sqrt (G w.1 (ξ w)))⁻¹ • ξ w
+    ∃ (U : Set D) (C₀ ε : ℝ) (N : ℕ),
+      IsOpen U ∧ p₀ ∈ U ∧ U ×ˢ K ⊆ O ∧ 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧
+      ∀ p ∈ U, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+        homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →
+        ∀ t : ℝ, 0 < t → t < ε →
+          μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤
+            ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))
+  := by
+  classical
+  intro ξ ν
+  obtain ⟨V₀, hV, hpV, hVK, hcompact⟩ :=
+    exists_persistent_gram_unit_mixedStress_sublevel_bound
+      j C e G σ p₀ hK hO hguard hσ hcoeff hG ha hne
+  let a (k : ℕ) : ℝ := ((k + 1 : ℕ) : ℝ)
+  let win (k : ℕ) : Set D := V₀ ∩ Metric.ball p₀ ((a k)⁻¹)
+  let good (k : ℕ) (p : D) : Prop :=
+    ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+      homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →
+      ∀ t : ℝ, 0 < t → t < (a k)⁻¹ →
+        μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤ ENNReal.ofReal (a k * t ^ (a k)⁻¹)
+  have hpos (k : ℕ) : 0 < a k := Nat.cast_pos.mpr (Nat.succ_pos k)
+  have hradius : Tendsto (fun k : ℕ => (a k)⁻¹) atTop (𝓝 0) := by
+    simpa only [a, Nat.cast_add, Nat.cast_one, one_div] using
+      (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  have hsmall (d : ℝ) (hd : 0 < d) : ∀ᶠ k : ℕ in atTop, (a k)⁻¹ < d :=
+    hradius.eventually (Iio_mem_nhds hd)
+  have hsuccess : ∃ k : ℕ, ∀ p ∈ win k, good k p := by
+    by_contra hnone
+    have hbad (k : ℕ) : ∃ p ∈ win k, ¬ good k p := by
+      by_contra hno
+      apply hnone
+      refine ⟨k, ?_⟩
+      intro p hp
+      by_contra hf
+      exact hno ⟨p, hp, hf⟩
+    choose ps hmem hfail using hbad
+    have hconv : Tendsto ps atTop (𝓝 p₀) := by
+      apply Metric.tendsto_nhds.mpr
+      intro d hd
+      exact (hsmall d hd).mono fun k hk => (Metric.mem_ball.mp (hmem k).2).trans hk
+    let T : Set D := insert p₀ (Set.range ps)
+    have hT : IsCompact T := hconv.isCompact_insert_range
+    have hTV : T ⊆ V₀ := by
+      intro q hq
+      rcases Set.mem_insert_iff.mp hq with rfl | ⟨k, rfl⟩
+      · exact hpV
+      · exact (hmem k).1
+    obtain ⟨B, ε, A, _, hε, hA, hbound⟩ := hcompact T hT hTV μ hμ
+    obtain ⟨nB, hnB⟩ := exists_nat_ge B
+    have hlarge : ∀ᶠ k : ℕ in atTop, nB ≤ k ∧ A ≤ k ∧ (a k)⁻¹ < min ε 1 :=
+      (eventually_ge_atTop nB).and
+        ((eventually_ge_atTop A).and (hsmall (min ε 1) (lt_min hε zero_lt_one)))
+    obtain ⟨k, hkB, hkA, hkε⟩ := hlarge.exists
+    have hnB' : (nB : ℝ) ≤ a k := Nat.cast_le.mpr (hkB.trans (Nat.le_succ k))
+    have hA' : (A : ℝ) ≤ a k := Nat.cast_le.mpr (hkA.trans (Nat.le_succ k))
+    have hApos : (0 : ℝ) < (A : ℝ) := Nat.cast_pos.mpr hA
+    have hinv : (a k)⁻¹ ≤ (A : ℝ)⁻¹ := inv_anti₀ hApos hA'
+    have hpk : ps k ∈ T := Set.mem_insert_iff.mpr (Or.inr ⟨k, rfl⟩)
+    apply hfail k
+    intro Q hQ t ht htk
+    have htmin : t < min ε 1 := htk.trans hkε
+    have htest := hbound (ps k) hpk Q hQ t ht (htmin.trans_le (min_le_left _ _))
+    have hpow : t ^ ((A : ℝ)⁻¹) ≤ t ^ (a k)⁻¹ :=
+      Real.rpow_le_rpow_of_exponent_ge ht (htmin.le.trans (min_le_right _ _)) hinv
+    exact htest.trans (ENNReal.ofReal_le_ofReal
+      (mul_le_mul (hnB.trans hnB') hpow (Real.rpow_nonneg ht.le _) (hpos k).le))
+  obtain ⟨k, hk⟩ := hsuccess
+  refine ⟨win k, a k, (a k)⁻¹, k + 1, hV.inter Metric.isOpen_ball,
+    ⟨hpV, Metric.mem_ball_self (inv_pos.mpr (hpos k))⟩, ?_,
+    hpos k, inv_pos.mpr (hpos k), Nat.succ_pos k, hk⟩
+  intro w hw
+  exact hVK ⟨hw.1.1, hw.2⟩
+
+end CriticalEmbedding.NewBatch01

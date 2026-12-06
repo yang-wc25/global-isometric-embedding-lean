@@ -1,0 +1,112 @@
+import CriticalEmbedding.NewBatch01.HostRefinements.QuadraticNormalization
+import Mathlib.Analysis.Normed.Group.Constructions
+import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.MeasureTheory.Measure.Basic
+import Mathlib.Tactic.Ring
+
+noncomputable section
+
+open MeasureTheory Set
+
+namespace CriticalEmbedding.NewBatch01
+
+theorem second_host_sublevel_of_bounded_directional_witness
+    {D E V Z : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [MeasurableSpace Z]
+    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)
+    (ν : D × Z → StrongDual ℝ V) (μ : Measure Z) (T : Set D) (K : Set Z)
+    {C ε : ℝ} {N : ℕ} (hC : 0 < C) (hε : 0 < ε) (hN : 0 < N)
+    (hunit : ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+      homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →
+      ∀ t : ℝ, 0 < t → t < ε →
+        μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤
+          ENNReal.ofReal (C * t ^ ((N : ℝ)⁻¹)))
+    (b M : ℝ) (hb : 0 < b) (hM : 0 < M) :
+    let L := (homogeneousCoordinateEquiv E).toContinuousLinearMap.comp
+      e.symm.toContinuousLinearMap
+    let m := b / (((1 + ‖L‖) * M) ^ 2)
+    let s := (N : ℝ)⁻¹
+    0 < m ∧ 0 < s ∧ 0 < C * m ^ (-s) ∧ 0 < m * ε ∧
+      ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+        (∃ v : StrongDual ℝ V, ‖v‖ ≤ M ∧ b ≤ |Q v|) →
+        ∀ t : ℝ, 0 < t → t < m * ε →
+          μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤
+            ENNReal.ofReal ((C * m ^ (-s)) * t ^ s)
+  := by
+  intro L m s
+  have hLM : 0 < (1 + ‖L‖) * M :=
+    mul_pos (add_pos_of_pos_of_nonneg zero_lt_one (norm_nonneg L)) hM
+  have hden : 0 < ((1 + ‖L‖) * M) ^ 2 := pow_pos hLM 2
+  have hm : 0 < m := div_pos hb hden
+  have hs : 0 < s := inv_pos.mpr (Nat.cast_pos.mpr hN : 0 < (N : ℝ))
+  refine ⟨hm, hs, mul_pos hC (Real.rpow_pos_of_pos hm _), mul_pos hm hε, ?_⟩
+  rintro p hp Q ⟨v, hv, hbQ⟩ t ht hsmall
+  let χ := homogeneousCoordinateEquiv E
+  let q := (Q.comp e.toLinearMap).comp χ.symm.toLinearEquiv.toLinearMap
+  let F := quadraticCoefficientFunctional q
+  let scale := homogeneousCoefficientNorm (Q.comp e.toLinearMap)
+  let u := L v
+  let w : (Fin (Module.finrank ℝ (ℝ × E)) × Fin (Module.finrank ℝ (ℝ × E))) → ℝ :=
+    fun ij => u ij.1 * u ij.2
+  have hread : F w = Q v := by
+    calc
+      F w = q u := quadraticCoefficientFunctional_apply_outer q u
+      _ = Q (e (χ.symm (χ (e.symm v)))) := rfl
+      _ = Q v := by rw [χ.symm_apply_apply, e.apply_symm_apply]
+  have hw : ‖w‖ ≤ ‖u‖ ^ 2 := by
+    apply (pi_norm_le_iff_of_nonneg (sq_nonneg ‖u‖)).2
+    intro ij
+    change ‖u ij.1 * u ij.2‖ ≤ ‖u‖ ^ 2
+    rw [norm_mul, pow_two]
+    exact mul_le_mul (norm_le_pi_norm u ij.1) (norm_le_pi_norm u ij.2)
+      (norm_nonneg _) (norm_nonneg _)
+  have hu : ‖u‖ ≤ (1 + ‖L‖) * M := by
+    calc
+      ‖u‖ ≤ ‖L‖ * ‖v‖ := L.le_opNorm v
+      _ ≤ ‖L‖ * M := mul_le_mul_of_nonneg_left hv (norm_nonneg L)
+      _ ≤ (1 + ‖L‖) * M := by
+        rw [add_mul, one_mul]
+        exact le_add_of_nonneg_left hM.le
+  have husq : ‖u‖ ^ 2 ≤ ((1 + ‖L‖) * M) ^ 2 := by
+    simpa only [pow_two] using mul_le_mul hu hu (norm_nonneg u) hLM.le
+  have hscale0 : 0 ≤ scale := norm_nonneg F
+  have hprice : b ≤ scale * ((1 + ‖L‖) * M) ^ 2 := by
+    calc
+      b ≤ |Q v| := hbQ
+      _ = ‖F w‖ := by rw [hread, Real.norm_eq_abs]
+      _ ≤ ‖F‖ * ‖w‖ := F.le_opNorm w
+      _ ≤ scale * ((1 + ‖L‖) * M) ^ 2 :=
+        mul_le_mul_of_nonneg_left (hw.trans husq) hscale0
+  have hms : m ≤ scale := (div_le_iff₀ hden).mpr hprice
+  have hscale : 0 < scale := hm.trans_le hms
+  let Qunit := scale⁻¹ • Q
+  have hcomp : Qunit.comp e.toLinearMap = scale⁻¹ • (Q.comp e.toLinearMap) :=
+    QuadraticMap.ext (fun _ => rfl)
+  have hnorm : homogeneousCoefficientNorm (Qunit.comp e.toLinearMap) = 1 := by
+    rw [hcomp, homogeneousCoefficientNorm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hscale)]
+    exact inv_mul_cancel₀ hscale.ne'
+  have hsubset : {z ∈ K | |Q (ν (p,z))| ≤ t} ⊆
+      {z ∈ K | |Qunit (ν (p,z))| ≤ t / m} := by
+    rintro z ⟨hz, hzQ⟩
+    refine ⟨hz, ?_⟩
+    change |scale⁻¹ * Q (ν (p,z))| ≤ t / m
+    rw [abs_mul, abs_of_pos (inv_pos.mpr hscale)]
+    calc
+      scale⁻¹ * |Q (ν (p,z))| ≤ scale⁻¹ * t :=
+        mul_le_mul_of_nonneg_left hzQ (inv_pos.mpr hscale).le
+      _ = t / scale := by rw [div_eq_mul_inv, mul_comm]
+      _ ≤ t / m := div_le_div_of_nonneg_left ht.le hm hms
+  have ht' : t / m < ε := (div_lt_iff₀ hm).mpr (by rwa [mul_comm ε m])
+  calc
+    μ {z ∈ K | |Q (ν (p,z))| ≤ t}
+        ≤ μ {z ∈ K | |Qunit (ν (p,z))| ≤ t / m} := measure_mono hsubset
+    _ ≤ ENNReal.ofReal (C * (t / m) ^ s) :=
+      hunit p hp Qunit hnorm (t / m) (div_pos ht hm) ht'
+    _ = ENNReal.ofReal ((C * m ^ (-s)) * t ^ s) := by
+      congr 1
+      rw [Real.div_rpow ht.le hm.le s, Real.rpow_neg hm.le s, div_eq_mul_inv]
+      ring
+
+end CriticalEmbedding.NewBatch01

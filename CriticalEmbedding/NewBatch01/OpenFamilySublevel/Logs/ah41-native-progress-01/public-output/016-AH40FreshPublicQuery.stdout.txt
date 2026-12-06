@@ -1,0 +1,59 @@
+theorem CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness.{u_1, u_2, u_3, u_4} : ∀
+  {D : Type u_1} {E : Type u_2} {V : Type u_3} {Z : Type u_4} [inst : NormedAddCommGroup.{u_2} E]
+  [inst_1 : NormedSpace.{0, u_2} ℝ E] [inst_2 : FiniteDimensional.{0, u_2} ℝ E] [inst_3 : NormedAddCommGroup.{u_3} V]
+  [inst_4 : NormedSpace.{0, u_3} ℝ V] [inst_5 : MeasurableSpace.{u_4} Z]
+  (e : ContinuousLinearEquiv.{0, 0, u_2, u_3} (RingHom.id.{0} ℝ) (Prod.{0, u_2} ℝ E) (StrongDual.{0, u_3} ℝ V))
+  (ν : Prod.{u_1, u_4} D Z → StrongDual.{0, u_3} ℝ V) (μ : MeasureTheory.Measure.{u_4} Z) (T : Set.{u_1} D)
+  (K : Set.{u_4} Z) {C ε : ℝ} {N : ℕ},
+  LT.lt.{0} 0 C →
+    LT.lt.{0} 0 ε →
+      LT.lt.{0} 0 N →
+        (∀ (p : D),
+            Membership.mem.{u_1, u_1} T p →
+              ∀ (Q : QuadraticForm.{0, u_3} ℝ (StrongDual.{0, u_3} ℝ V)),
+                Eq.{1}
+                    (CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm.{u_2}
+                      (QuadraticMap.comp.{0, u_2, u_3, 0} Q ↑↑e))
+                    1 →
+                  ∀ (t : ℝ),
+                    LT.lt.{0} 0 t →
+                      LT.lt.{0} t ε →
+                        LE.le.{0}
+                          (μ
+                            (Set.ofPred.{u_4} fun z =>
+                              Membership.mem.{u_4, u_4} K z ∧ LE.le.{0} (abs.{0} (Q (ν (Prod.mk.{u_1, u_4} p z)))) t))
+                          (ENNReal.ofReal (HMul.hMul.{0, 0, 0} C (HPow.hPow.{0, 0, 0} t (Inv.inv.{0} ↑N))))) →
+          ∀ (b M : ℝ),
+            LT.lt.{0} 0 b →
+              LT.lt.{0} 0 M →
+                have L :=
+                  ContinuousLinearMap.comp.{0, 0, 0, u_3, u_2, 0}
+                    ↑(CriticalEmbedding.NewBatch01.homogeneousCoordinateEquiv.{u_2} E)
+                    ↑(ContinuousLinearEquiv.symm.{0, 0, u_2, u_3} e);
+                have m :=
+                  HDiv.hDiv.{0, 0, 0} b
+                    (HPow.hPow.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (norm.{u_3} L)) M) 2);
+                have s := Inv.inv.{0} ↑N;
+                LT.lt.{0} 0 m ∧
+                  LT.lt.{0} 0 s ∧
+                    LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} C (HPow.hPow.{0, 0, 0} m (Neg.neg.{0} s))) ∧
+                      LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} m ε) ∧
+                        ∀ (p : D),
+                          Membership.mem.{u_1, u_1} T p →
+                            ∀ (Q : QuadraticForm.{0, u_3} ℝ (StrongDual.{0, u_3} ℝ V)),
+                              (∃ v, LE.le.{0} (norm.{u_3} v) M ∧ LE.le.{0} b (abs.{0} (Q v))) →
+                                ∀ (t : ℝ),
+                                  LT.lt.{0} 0 t →
+                                    LT.lt.{0} t (HMul.hMul.{0, 0, 0} m ε) →
+                                      LE.le.{0}
+                                        (μ
+                                          (Set.ofPred.{u_4} fun z =>
+                                            Membership.mem.{u_4, u_4} K z ∧
+                                              LE.le.{0} (abs.{0} (Q (ν (Prod.mk.{u_1, u_4} p z)))) t))
+                                        (ENNReal.ofReal
+                                          (HMul.hMul.{0, 0, 0}
+                                            (HMul.hMul.{0, 0, 0} C (HPow.hPow.{0, 0, 0} m (Neg.neg.{0} s)))
+                                            (HPow.hPow.{0, 0, 0} t s)))
+'CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

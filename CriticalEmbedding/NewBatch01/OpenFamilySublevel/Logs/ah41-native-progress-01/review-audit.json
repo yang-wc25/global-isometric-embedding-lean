@@ -1,0 +1,70 @@
+{
+  "verdict": "PASS_LOSSLESS_PROGRESS_ARCHIVE_ATTEMPTS_01_TO_04",
+  "review": "Independent local byte readback before publication",
+  "prepared_utc": "2026-12-06T17:56:30.731548+00:00",
+  "index": {
+    "bytes": 11492,
+    "sha256": "71fed3a3317af0d82de511d3bb24603592c17344393405985bea1864e2349876",
+    "git": "5008a3b0db76b882545d8c25fe81fb23597b5961"
+  },
+  "catalog": {
+    "bytes": 124907,
+    "sha256": "7de34518007a85fc29a1e2fe53a2e67d5cad6dcb3387084dec6adebb072b636c",
+    "git": "870269371b5520a671d734d7f4c53de410b5ff37"
+  },
+  "round_trip": {
+    "parts_verified": 47,
+    "part_file_bytes": 3039927,
+    "base64_characters": 3039880,
+    "xz_bytes": 2279908,
+    "xz_sha256": "d80426d2211c1ca05dfd18bd0b7d98036e2dfd917cd70d5f13389dae363857b4",
+    "xz_git": "5336420bf99cd35ddee8de262d965469c21b0d8d",
+    "tar_bytes": 42496000,
+    "tar_sha256": "187b69498eebe41c3eeb0c276d8783e4ba306daeb1d12d5e818e27a4b1791e8b",
+    "tar_git": "b32cee8316d016fdd5da298554cdd1da36e0b7ef",
+    "checks": "Individually verified all indexed part names, order, lengths, SHA256 and Git blobs. Strict base64 decoding individually and jointly yielded the on-disk XZ bytes. Its single complete stream decompressed to the on-disk tar with no trailing XZ data."
+  },
+  "members": {
+    "unique_regular": 484,
+    "bytes": 42206172,
+    "inputs": 9,
+    "native": 449,
+    "recovery": 3,
+    "supporting": 23,
+    "originals_verified": 484,
+    "checks": "Compared every catalog row to the tar entry and the corresponding original local file, byte for byte. All lengths, SHA256 and Git identities match. Member names are unique relative paths. All finished-attempt top-level records and stdout/stderr files are included."
+  },
+  "native": {
+    "outer_exit_codes": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "attempt01": "9 commands; 8 successful existing dependencies then exit 1 for the recorded missing import, zero new theorem gates.",
+    "attempt02": "16 successful commands; 13 dependencies and the 3 AH40 author gates, including the original 3632-byte full public query.",
+    "attempt03": "Zero Lean commands. The outer receipt retains PINNED_EXTERNAL_SOURCE_UNAVAILABLE Upgrade.RankQLegalSchurDerivative.",
+    "attempt04": "122 commands; 117 successful dependencies plus 4 successful AH41 author gates. Final AH38 dependency timed out at 240.15224898700035 s; null Lean exit, both streams empty, no artifact. The 5045-byte AH41 signature/axiom output is present.",
+    "attempt05": "No attempt05 member, native command receipt or accepted result; two status notes preserve historical queue observations only.",
+    "lake_gates": 0,
+    "canonical_new_lean_files": 0
+  },
+  "ah41_proof_inputs": {
+    "Gram": [
+      5491,
+      "720c92dbdd851b87e82133bd60f07c5c4ef7d14b"
+    ],
+    "SecondHostConsumer": [
+      3650,
+      "623813b02d3afc0c2ac480830feb42e8eee00101"
+    ],
+    "checks": "Both complete tested texts match sources-v1; restoring the recorded 32-byte draft prefix reproduces frozen blobs 39e90784dc26e67482b31c247cbe372892ac018c and f6c27e04fea26014ec0912467a62467459d1ce7b."
+  },
+  "boundary": "Evidence, proof inputs and artifact-identity manifests only. Archived phase-one publication receipts concern the earlier documentation commit. No canonical theorem publication or full package acceptance established; Theorem1 OPEN.",
+  "reviewer": {
+    "files_written": 0,
+    "remote_requests": 0,
+    "lean_lake_commands": 0,
+    "locks_acquired": 0
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "review": "AH40/AH41 attempt02 independent local evidence and artifact readback",
+  "verdict": "PASS_AH40_AUTHOR_PRODUCER_ALL_FRESH_QUERY",
+  "snapshot": "26ba8dabbf2117d6f66bd659dd1e9c6acc55caca",
+  "new_native_gates": 3,
+  "source": {
+    "bytes": 5185,
+    "git": "bfc5534d4b0fb60295db236684e50f5c3b5a168f",
+    "sha256": "04fe35c2fb5e64e17430f5be371870157bd3cc1fe816ee0a20f6283dba9b3c9e",
+    "registered_header_bytes": 1259,
+    "registered_header_git": "92a6ca63923da103329e36b6c90a701fccea0505",
+    "registered_header_sha256": "38d1331fbf1a1554403a4531fca26e9e515b4a3b5125ef7e4a908b69ac55b9ab"
+  },
+  "evidence": {
+    "files": 49,
+    "bytes": 14104230,
+    "catalog_sha256": "35b03f82ce18ceb057bfc92057456821cf307e1416065e3f57095b6c19516bf0",
+    "summary_bytes": 14057946,
+    "summary_git": "a84c2f8ea4b82c0783f85a85add087076d637696",
+    "summary_sha256": "445b199efc496e4a31904229077dd833ff05fec4fa025160cf895ec69e6d632c",
+    "records": 16,
+    "captured_streams": 32,
+    "all_records_match_summary": true,
+    "source_identities_rehashed": 18,
+    "pin_records_matching": 11,
+    "distinct_package_pins": 10
+  },
+  "native": {
+    "first_start_utc": "16:59:06.719462",
+    "last_end_utc": "16:59:58.515431",
+    "successful_dependency_builds": 13,
+    "successful_strict_commands": [
+      "SecondHost",
+      "All",
+      "AH40FreshPublicQuery"
+    ],
+    "exit_zero": 16,
+    "timed_out": 0,
+    "stderr_all_empty": true,
+    "public_name": "CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness",
+    "query_bytes": 3632,
+    "query_sha256": "4c6e9590f29526d8820f54407effdeffbc2118e8f17c482f4c9580fb05dffdbe",
+    "unfolded_output": "Full signature and exact axiom list; 4 universes, 6 typeclasses; common e,nu,mu,T,K; positive m,s,C*m^(-s),m*epsilon; original Q requires an actual bounded witness. No ellipsis.",
+    "axioms": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "producer_olean_sha256": "b608c03eb5e11fc87dd6c1b92e8dfc8c796de4dd7722b29bf291f895bdcc9535"
+  },
+  "view": {
+    "modules": 5765,
+    "artifact_links": 28521,
+    "bytes_rehashed": 4483256800,
+    "five_artifact_families": 5689,
+    "one_artifact_families": 76,
+    "prior_modules": 8,
+    "prior_artifacts": 28,
+    "new_regular_stage_files": 60,
+    "new_stage_bytes": 3622216,
+    "verification": "Every view leaf is a symlink to the declared resolved regular input or same-lane output. All current bytes match manifest SHA; no directory symlinks, no unlisted leaves. Every module family has one provider stem. New stage files are regular, nlink=1 and resolve inside the owned stage; producer and All objects in the view resolve to these outputs. Static post-run inspection does not prove absence of concurrent writes or output absence before launch."
+  },
+  "remaining": "AH40 anonymous consumer, Checks, independent native lane, canonical publication gates and AH41 theorem gates are outside this receipt. Old session 62332 UNKNOWN. Theorem1 OPEN.",
+  "access": {
+    "reviewer_Lean_Lake": 0,
+    "lock_acquisitions": 0,
+    "remote_calls": 0,
+    "writes": 0
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "vote": "PASS_ACTUAL01_04_REUSE_BOUNDARIES",
+  "scope": "AH40/AH41 progress archive through attempt04. All attempt numbers below refer to existing bare-Lean receipts.",
+  "snapshot": {
+    "commit": "26ba8dabbf2117d6f66bd659dd1e9c6acc55caca",
+    "tree": "7c62ed559a41ebddc7d21ad152391b5a6ded0cdb",
+    "entry_runtime_sha256": "52ad04e15c2925659b6d669f8a3d8be2cf84bb8060ced03a36e5fbade5f60072",
+    "verified_import_snapshot_sha256": "e26036ba4464410582b8ded97b08156def1959dc837552af6df28a14e491744f",
+    "package_pin_checks_passed": 10,
+    "initial_published_files": 106,
+    "separately_identified_candidate_files": 8
+  },
+  "supplement": {
+    "manifest_sha256": "019df6881aca49869ea0eab2b765485d246c5597441013f1fae9f06322d04aca",
+    "verification": "For all four paths, independently read both donor and recovered bytes, recomputed Git blob, SHA256 and size, and matched the supplement manifest. The retained untruncated published-tree listing at revision d168aac74c00c613596481203a011b8d9bff09c8 independently matches all four path/blob/size triples. Each corresponding attempt04 receipt records the identical input blob and native exit 0.",
+    "rows_path_bytes_git_attempt04_record": [
+      [
+        "CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean",
+        2707,
+        "42fd25dbab1d5256eb4ace5631d6d6dde971b628",
+        113
+      ],
+      [
+        "CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean",
+        7007,
+        "e5e1f814fedc447814ceffac47632d0bdd76d91a",
+        83
+      ],
+      [
+        "CriticalEmbedding/Stress/KernelSurjectivity.lean",
+        3520,
+        "c3722abbfa214e303b9342bad9dbd2b2f817078b",
+        82
+      ],
+      [
+        "CriticalEmbedding/Stress/Phase1/FiberInterface.lean",
+        2707,
+        "3d5f18f043b17903762e10abdd2882c350bb062c",
+        81
+      ]
+    ]
+  },
+  "globalEmbedding": {
+    "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "lakefile_git": "13f8d8089b864257387440640f91afa503cb941b",
+    "mapping": "lakefile.lean lines 36–39 map GlobalEmbedding.* to src/Foundations/GlobalEmbedding/*.lean. Lines 105–107 map Upgrade.* to src/Upgrade/Upgrade/*.lean. The module path is appended to its library srcDir. Attempt04 used these declared package-relative roots and recorded 23 GlobalEmbedding and 4 Upgrade compilations."
+  },
+  "historical_missing_field": "attempt04-runner.py line 162 copies missing_other_branch_inputs directly from the initial intake's unavailable_sources. Its two entries describe the 16:46:50 UTC snapshot. The successful attempt04 records 83 and 113 establish that both were subsequently present and consumed.",
+  "native_boundary": {
+    "attempt01": "8 dependency exits 0, then Mathlib.LinearAlgebra.Matrix.Bilinear exited 1.",
+    "attempt02": "16 records, including exits 0 for the AH40 author producer, All, and fresh public query.",
+    "attempt03": "PREPARED_BEFORE_LEAN, 0 native command records.",
+    "attempt04_summary_sha256": "4da3cf190cb094b55824ecdff34b257eb888f0330464d20c47db35ef31408158",
+    "attempt04": "121 exits 0, including AH41 Gram, SecondHostConsumer, All and Checks at records 62–65. Record 122 for the published predecessor NativeOrdinaryFamily.Reference timed out after 240.152 seconds, with null exit code and empty stdout/stderr.",
+    "lake": "The local v1–v3 Lake preflight/probe texts are PREPARED-NOT-RUN. The compressed evidence archive excludes lake-* files. Actual Lake runs and completed joint or whole/default Lake gates in this archive: 0.",
+    "canonical_lean_publications_in_archive": 0,
+    "original_session_62332": "UNKNOWN",
+    "theorem_1": "OPEN"
+  },
+  "reviewer": {
+    "lean_lake_runs": 0,
+    "writes": 0,
+    "remote_requests": 0,
+    "new_claims": 0,
+    "new_agents": 0
+  }
+}

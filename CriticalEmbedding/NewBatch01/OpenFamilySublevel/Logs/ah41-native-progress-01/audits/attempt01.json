@@ -1,0 +1,53 @@
+{
+  "review": "AH40/AH41 attempt01 independent local readback and proposed overlay review",
+  "verdict": "Verified dependency-import failure. New AH40/AH41 theorem gates executed: 0.",
+  "read_only": true,
+  "commands_run_by_reviewer": {
+    "lean": 0,
+    "lake": 0,
+    "git_remote": 0,
+    "shared_lock": 0
+  },
+  "archive": {
+    "files": 28,
+    "bytes": 74176,
+    "summary_bytes": 43432,
+    "summary_sha256": "f008d911f0eee77688e9a230842f2394da1d7c45c5e34d1c71694576a93fce95",
+    "summary_git_blob": "6cc13aa70b15858813bcd4c246a587a5d0413390",
+    "sorted_name_bytes_sha256_git_catalog_sha256": "43701b613f19665307bb8556d2a120d0161d7565924ba4b1f395186fea1e571d",
+    "per_command_json": 9,
+    "stdout_stderr_files": 18,
+    "record_vs_summary": "9/9 equal",
+    "source_files_validated": 9,
+    "log_sizes_hashes_validated": 18
+  },
+  "native": {
+    "first_start_utc": "16:52:16.812318",
+    "last_end_utc": "16:52:41.567717",
+    "per_command_exit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "timeouts": 0,
+    "session_43853_outer_exit": "1 reported by root",
+    "successes": "Eight existing project dependency modules. Each stdout/stderr empty. 28 recorded artifacts now match size and SHA, totaling 2120728 bytes, all lstat regular, nlink=1, with self-resolving paths.",
+    "failure": {
+      "module": "Mathlib.LinearAlgebra.Matrix.Bilinear",
+      "stdout_bytes": 242,
+      "stdout_sha256": "435e90fb5819006c4b48d0471e318b062d6d29613154a9d1c43dd9a442dc8285",
+      "stderr_bytes": 0,
+      "recorded_output_artifacts": 0,
+      "resolved_missing": "baseline/lib/lean/Mathlib/Algebra/Algebra/Bilinear.olean",
+      "donor_leaf_currently_exists": true
+    }
+  },
+  "evidence_boundary": "The 22 borrowed import entries record paths. They establish neither the effective selected object families nor external object immutability throughout the run. The per-command records bind no absent-before target. This audit rechecked current artifact bytes. It observed no lock state and attributes the dev/inode pair to the runner records.",
+  "proposed_overlay": "Use one effective artifact namespace per lane, including earlier same-lane producers. Select each module's applicable companions from one compatible provider, binding pinned source, effective path and object hashes. Resolve differing provider bytes explicitly or rebuild locally. Use individual read-only input links; create all output directories locally. A symlink or hardlink is not write isolation. Before native execution verify target and implicit companion paths cannot follow a donor link or alias an existing object. Use a fresh owned output location, then verify successful exit, actual regular local outputs and digests. Reused outputs from attempt01 retain their dependency provenance. No replacement overlay has been executed or certified in this review."
+}

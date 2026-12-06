@@ -1,0 +1,75 @@
+{
+  "decision": "PASS_STATIC_MATHEMATICAL_REVIEW_FOR_EVIDENCE_ARCHIVE",
+  "source_root": "recovery/ah40-ah41-native/sources-v1/CriticalEmbedding/NewBatch01/",
+  "source_count": 8,
+  "source_total_bytes": 21665,
+  "source_identity_fields": [
+    "relative_path",
+    "utf8_bytes",
+    "git_blob",
+    "sha256"
+  ],
+  "source_identity": [
+    [
+      "BroadQuadratic/SecondHost.lean",
+      5185,
+      "bfc5534d4b0fb60295db236684e50f5c3b5a168f",
+      "04fe35c2fb5e64e17430f5be371870157bd3cc1fe816ee0a20f6283dba9b3c9e"
+    ],
+    [
+      "BroadQuadratic/NativeConsumer.lean",
+      6415,
+      "878da58518728c104da59353ad6464bc99fc2c4c",
+      "49009fbd8214ce50c08fd23e284ca387072bc595eabf225475e7f31f74d450fc"
+    ],
+    [
+      "BroadQuadratic/All.lean",
+      62,
+      "6b6ae8058c6885fade4e3505ad06206517bc4661",
+      "40967f0081216f365d463d0e931788a40327600869ce870a7a19f507c105184c"
+    ],
+    [
+      "BroadQuadratic/Checks.lean",
+      398,
+      "28c18bbcf035d08af4033b5c44472896567caa27",
+      "262a971446239db976be420800c2932aa1d927d8375899e4e0c6a24b02e14a2c"
+    ],
+    [
+      "OpenFamilySublevel/Gram.lean",
+      5491,
+      "720c92dbdd851b87e82133bd60f07c5c4ef7d14b",
+      "f7b1791adde3031766e4a9dceab06eab352e003a2deded4d0f4d0432530acc2e"
+    ],
+    [
+      "OpenFamilySublevel/SecondHostConsumer.lean",
+      3650,
+      "623813b02d3afc0c2ac480830feb42e8eee00101",
+      "984077e53f6dd33b713c6ca1020a1a891315c559d82f1459043bc0ee4712d126"
+    ],
+    [
+      "OpenFamilySublevel/All.lean",
+      60,
+      "83fac3345f80726d527476dbcf8b4224b971ab93",
+      "96a76fa008c07f29530229a2a4bcbd8735f5574e24e6bdf599c55b41b332e5a4"
+    ],
+    [
+      "OpenFamilySublevel/Checks.lean",
+      404,
+      "9deaf6c94125f47200515f6f22f249bac1f3c3fb",
+      "627f57608713c9d7b4576abb870da449f5b9214249949e6e2bca51bfbd79d285"
+    ]
+  ],
+  "handoff": [
+    "supporting-evidence/MATHEMATICAL_HANDOFF-v1.md",
+    5118,
+    "d9c726c8ef8f0c926dc96e10879ac93f935819a693c7d99fe565875e8003287a"
+  ],
+  "source_audit": "Two named theorems, two anonymous examples, two single-import All modules and two signature/axiom Checks modules. The eight literal source texts contain zero sorry, admit, sorryAx or custom axiom declarations. Existing author public queries for both named theorems list exactly propext, Classical.choice and Quot.sound.",
+  "AH40": "For fixed e,ν,μ,T,K and b,M>0, an actual v with norm at most M and b≤|Q v| gives 0<m=b/(((1+‖L‖)M)^2)≤λ, where λ is the homogeneous coefficient norm of Q.comp e. Normalize the original Q by λ⁻¹. The unnormalized sublevel at t is contained in the normalized sublevel at t/m because t/λ≤t/m; hunit is applied at t/m. For 0<t<mε this yields the same s=1/N with coefficient C*m^(-s). No regular choice of v is used.",
+  "AH41": "After fixing the Gram family, reference germs, compact angular K, actual ν and Haar μ, there exist open U containing p₀ and joint constants C,ε,N>0 with U×K⊆O for all p∈U, unit Q and 0<t<ε. Only the failing materials pₖ are chosen. The limit plus their range is compact inside AH17's initial neighborhood. For sufficiently large k, B≤k+1, 1/(k+1)<min(ε*,1), A≤k+1 and t^(1/A)≤t^(1/(k+1)). D has no finite-dimensionality, completeness or local-compactness premise; U can depend on μ, and N may change.",
+  "consumers": "OpenFamilySublevel.SecondHostConsumer returns the original U,C,ε,N and hunit, then uses AH40 with T=U and the identical e,ν,μ,K for all positive b,M. BroadQuadratic.NativeConsumer's source preserves the AH38 marked H,Ψ,z₀, actual g,ψ,δ and its compact T, then passes the same ν,μ,T,closedBall z₀ δ and constants to AH40; its native check is still pending in this evidence range.",
+  "unpaid_application": "#6 must supply the actual full mixed determinant Hessian, its physical marked frames, and uniformly bounded directions with a strictly positive witness reading. #7 must put all installed/comparison records in this specific returned U at one common scale/radius; a genuine reference reserve in U and quantitative physical drift are required by UniformMargins. A fixed C³ comparison radius alone does not yield convergence of every record to p₀. #8/B07 must supply the actual sampling laws, density and normalization, two-label events and threshold conversion. AH40/AH41 alone neither construct the global prescribed-metric embedding nor supply a proof of the uniform n₀ theorem.",
+  "evidence_boundary": "AH41 author's producer, anonymous consumer, All and Checks passed. AH40 author's producer, All and separate fresh public query passed. Attempt04 record122 timed out externally on published AH38 after 240.152248987s, with null exit code, two empty streams and no output object. AH40 NativeConsumer and its importing Checks were unrun in this record. Independent verification and canonical Lake/publication gates remain separate and unclaimed; this PASS covers archive text and source mathematics only.",
+  "new_lean_lake_commands": 0,
+  "writes": 0
+}

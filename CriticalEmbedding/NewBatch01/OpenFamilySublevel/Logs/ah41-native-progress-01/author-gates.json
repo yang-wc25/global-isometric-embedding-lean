@@ -1,0 +1,285 @@
+{
+  "attempt02": {
+    "status": "AH40_AUTHOR_PRODUCER_ALL_AND_FRESH_QUERY_COMPLETED; OTHER_GATES_PENDING",
+    "records": [
+      {
+        "module": "CriticalEmbedding.NewBatch01.BroadQuadratic.SecondHost",
+        "gate": "AH40_author_producer",
+        "argv": [
+          "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+          "-DmaxRecDepth=4096",
+          "-DmaxHeartbeats=8000000",
+          "-DwarningAsError=true",
+          "-o",
+          "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/outputs/lib/lean/CriticalEmbedding/NewBatch01/BroadQuadratic/SecondHost.olean",
+          "CriticalEmbedding/NewBatch01/BroadQuadratic/SecondHost.lean"
+        ],
+        "cwd": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1",
+        "LEAN_PATH": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/view/lib/lean",
+        "source": {
+          "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1/CriticalEmbedding/NewBatch01/BroadQuadratic/SecondHost.lean",
+          "bytes": 5185,
+          "git": "bfc5534d4b0fb60295db236684e50f5c3b5a168f",
+          "sha256": "04fe35c2fb5e64e17430f5be371870157bd3cc1fe816ee0a20f6283dba9b3c9e"
+        },
+        "start_utc": "2026-12-06T16:59:49.875341+00:00",
+        "end_utc": "2026-12-06T16:59:53.869865+00:00",
+        "duration_seconds": 3.9945213380001405,
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/014-CriticalEmbedding_NewBatch01_BroadQuadratic_SecondHost.stdout",
+        "stderr_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/014-CriticalEmbedding_NewBatch01_BroadQuadratic_SecondHost.stderr",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_artifacts": [
+          {
+            "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/outputs/lib/lean/CriticalEmbedding/NewBatch01/BroadQuadratic/SecondHost.olean",
+            "bytes": 311296,
+            "sha256": "b608c03eb5e11fc87dd6c1b92e8dfc8c796de4dd7722b29bf291f895bdcc9535"
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.NewBatch01.BroadQuadratic.All",
+        "gate": "AH40_author_All",
+        "argv": [
+          "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+          "-DmaxRecDepth=4096",
+          "-DmaxHeartbeats=8000000",
+          "-DwarningAsError=true",
+          "-o",
+          "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/outputs/lib/lean/CriticalEmbedding/NewBatch01/BroadQuadratic/All.olean",
+          "CriticalEmbedding/NewBatch01/BroadQuadratic/All.lean"
+        ],
+        "cwd": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1",
+        "LEAN_PATH": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/view/lib/lean",
+        "source": {
+          "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1/CriticalEmbedding/NewBatch01/BroadQuadratic/All.lean",
+          "bytes": 62,
+          "git": "6b6ae8058c6885fade4e3505ad06206517bc4661",
+          "sha256": "40967f0081216f365d463d0e931788a40327600869ce870a7a19f507c105184c"
+        },
+        "start_utc": "2026-12-06T16:59:54.050073+00:00",
+        "end_utc": "2026-12-06T16:59:56.259982+00:00",
+        "duration_seconds": 2.209906380999655,
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/015-CriticalEmbedding_NewBatch01_BroadQuadratic_All.stdout",
+        "stderr_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/015-CriticalEmbedding_NewBatch01_BroadQuadratic_All.stderr",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_artifacts": [
+          {
+            "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/outputs/lib/lean/CriticalEmbedding/NewBatch01/BroadQuadratic/All.olean",
+            "bytes": 1392,
+            "sha256": "b469bb56f4d9df9d18680cfb7357739af6ea155f22aa46d0c30080fb849b7851"
+          }
+        ]
+      },
+      {
+        "module": "AH40FreshPublicQuery",
+        "gate": "AH40_fresh_public_query",
+        "argv": [
+          "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+          "-DmaxRecDepth=4096",
+          "-DmaxHeartbeats=8000000",
+          "-DwarningAsError=true",
+          "-o",
+          "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/outputs/lib/lean/AH40FreshPublicQuery.olean",
+          "AH40FreshPublicQuery.lean"
+        ],
+        "cwd": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1",
+        "LEAN_PATH": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/view/lib/lean",
+        "source": {
+          "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1/AH40FreshPublicQuery.lean",
+          "bytes": 332,
+          "git": "a4e99f2a12d1b49be586eb373c60bb9d7551b3d6",
+          "sha256": "777e6ecc94b4985a67f5d4bf00d9bf30b8d322a4bda20bbd438cf0fa8cd73043"
+        },
+        "start_utc": "2026-12-06T16:59:56.433090+00:00",
+        "end_utc": "2026-12-06T16:59:58.515431+00:00",
+        "duration_seconds": 2.082337241999994,
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/016-AH40FreshPublicQuery.stdout",
+        "stderr_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/016-AH40FreshPublicQuery.stderr",
+        "stdout_bytes": 3632,
+        "stderr_bytes": 0,
+        "stdout_sha256": "4c6e9590f29526d8820f54407effdeffbc2118e8f17c482f4c9580fb05dffdbe",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_artifacts": [
+          {
+            "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt02/outputs/lib/lean/AH40FreshPublicQuery.olean",
+            "bytes": 1384,
+            "sha256": "65ce3d274f049588599e1456bc23e6c7a1db3198f7cbf907784fca58c2222faf"
+          }
+        ]
+      }
+    ]
+  },
+  "attempt04": {
+    "status": "FAILED_WITH_ACTUAL_DIAGNOSTIC: LEAN_COMMAND_FAILED CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Reference",
+    "records": [
+      {
+        "module": "CriticalEmbedding.NewBatch01.OpenFamilySublevel.Gram",
+        "gate": "AH41_author_producer",
+        "argv": [
+          "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+          "-DmaxRecDepth=4096",
+          "-DmaxHeartbeats=8000000",
+          "-DwarningAsError=true",
+          "-o",
+          "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/outputs/lib/lean/CriticalEmbedding/NewBatch01/OpenFamilySublevel/Gram.olean",
+          "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Gram.lean"
+        ],
+        "cwd": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1",
+        "LEAN_PATH": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/view/lib/lean",
+        "source": {
+          "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1/CriticalEmbedding/NewBatch01/OpenFamilySublevel/Gram.lean",
+          "bytes": 5491,
+          "git": "720c92dbdd851b87e82133bd60f07c5c4ef7d14b",
+          "sha256": "f7b1791adde3031766e4a9dceab06eab352e003a2deded4d0f4d0432530acc2e"
+        },
+        "start_utc": "2026-12-06T17:08:30.412164+00:00",
+        "end_utc": "2026-12-06T17:08:33.196777+00:00",
+        "duration_seconds": 2.7846195540000735,
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/062-CriticalEmbedding_NewBatch01_OpenFamilySublevel_Gram.stdout",
+        "stderr_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/062-CriticalEmbedding_NewBatch01_OpenFamilySublevel_Gram.stderr",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_artifacts": [
+          {
+            "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/outputs/lib/lean/CriticalEmbedding/NewBatch01/OpenFamilySublevel/Gram.olean",
+            "bytes": 495184,
+            "sha256": "f0dde0dcb676eaf8ffab7333b760eedbdbe568a29a2678e42d6bb8b784bba6a7"
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.NewBatch01.OpenFamilySublevel.SecondHostConsumer",
+        "gate": "AH41_author_consumer",
+        "argv": [
+          "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+          "-DmaxRecDepth=4096",
+          "-DmaxHeartbeats=8000000",
+          "-DwarningAsError=true",
+          "-o",
+          "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/outputs/lib/lean/CriticalEmbedding/NewBatch01/OpenFamilySublevel/SecondHostConsumer.olean",
+          "CriticalEmbedding/NewBatch01/OpenFamilySublevel/SecondHostConsumer.lean"
+        ],
+        "cwd": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1",
+        "LEAN_PATH": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/view/lib/lean",
+        "source": {
+          "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1/CriticalEmbedding/NewBatch01/OpenFamilySublevel/SecondHostConsumer.lean",
+          "bytes": 3650,
+          "git": "623813b02d3afc0c2ac480830feb42e8eee00101",
+          "sha256": "984077e53f6dd33b713c6ca1020a1a891315c559d82f1459043bc0ee4712d126"
+        },
+        "start_utc": "2026-12-06T17:08:33.203331+00:00",
+        "end_utc": "2026-12-06T17:08:35.873147+00:00",
+        "duration_seconds": 2.6698484530002133,
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/063-CriticalEmbedding_NewBatch01_OpenFamilySublevel_SecondHostConsumer.stdout",
+        "stderr_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/063-CriticalEmbedding_NewBatch01_OpenFamilySublevel_SecondHostConsumer.stderr",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_artifacts": [
+          {
+            "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/outputs/lib/lean/CriticalEmbedding/NewBatch01/OpenFamilySublevel/SecondHostConsumer.olean",
+            "bytes": 5944,
+            "sha256": "5b1318fb871a309af356ce03f82f19a0fa9f517ff082481245f6f043e1b891a0"
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.NewBatch01.OpenFamilySublevel.All",
+        "gate": "AH41_author_All",
+        "argv": [
+          "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+          "-DmaxRecDepth=4096",
+          "-DmaxHeartbeats=8000000",
+          "-DwarningAsError=true",
+          "-o",
+          "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/outputs/lib/lean/CriticalEmbedding/NewBatch01/OpenFamilySublevel/All.olean",
+          "CriticalEmbedding/NewBatch01/OpenFamilySublevel/All.lean"
+        ],
+        "cwd": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1",
+        "LEAN_PATH": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/view/lib/lean",
+        "source": {
+          "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1/CriticalEmbedding/NewBatch01/OpenFamilySublevel/All.lean",
+          "bytes": 60,
+          "git": "83fac3345f80726d527476dbcf8b4224b971ab93",
+          "sha256": "96a76fa008c07f29530229a2a4bcbd8735f5574e24e6bdf599c55b41b332e5a4"
+        },
+        "start_utc": "2026-12-06T17:08:35.878820+00:00",
+        "end_utc": "2026-12-06T17:08:38.280881+00:00",
+        "duration_seconds": 2.4023908450003546,
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/064-CriticalEmbedding_NewBatch01_OpenFamilySublevel_All.stdout",
+        "stderr_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/064-CriticalEmbedding_NewBatch01_OpenFamilySublevel_All.stderr",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_artifacts": [
+          {
+            "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/outputs/lib/lean/CriticalEmbedding/NewBatch01/OpenFamilySublevel/All.olean",
+            "bytes": 1392,
+            "sha256": "8b29cd4168a2ec962cc951c1411c1348019a3e779b275bd570f682d9f8c212b0"
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.NewBatch01.OpenFamilySublevel.Checks",
+        "gate": "AH41_author_Checks",
+        "argv": [
+          "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+          "-DmaxRecDepth=4096",
+          "-DmaxHeartbeats=8000000",
+          "-DwarningAsError=true",
+          "-o",
+          "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/outputs/lib/lean/CriticalEmbedding/NewBatch01/OpenFamilySublevel/Checks.olean",
+          "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Checks.lean"
+        ],
+        "cwd": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1",
+        "LEAN_PATH": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/view/lib/lean",
+        "source": {
+          "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1/CriticalEmbedding/NewBatch01/OpenFamilySublevel/Checks.lean",
+          "bytes": 404,
+          "git": "9deaf6c94125f47200515f6f22f249bac1f3c3fb",
+          "sha256": "627f57608713c9d7b4576abb870da449f5b9214249949e6e2bca51bfbd79d285"
+        },
+        "start_utc": "2026-12-06T17:08:38.363806+00:00",
+        "end_utc": "2026-12-06T17:08:40.494151+00:00",
+        "duration_seconds": 2.130343369000002,
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/065-CriticalEmbedding_NewBatch01_OpenFamilySublevel_Checks.stdout",
+        "stderr_path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/065-CriticalEmbedding_NewBatch01_OpenFamilySublevel_Checks.stderr",
+        "stdout_bytes": 5045,
+        "stderr_bytes": 0,
+        "stdout_sha256": "6a12ed39297ab2b574a9b538f5a1ceca13b6831f4ec76b8443070ecd82402300",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_artifacts": [
+          {
+            "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/attempt04/outputs/lib/lean/CriticalEmbedding/NewBatch01/OpenFamilySublevel/Checks.olean",
+            "bytes": 1512,
+            "sha256": "859aa8e2c80d07872fe81f0bfa52cd587a119bf9b3c95be842f1b5501ff0eaf1"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+import CriticalEmbedding.NewBatch01.OpenFamilySublevel.All
+import CriticalEmbedding.NewBatch01.OpenFamilySublevel.SecondHostConsumer
+
+set_option pp.deepTerms true
+set_option pp.universes true
+set_option pp.maxSteps 100000
+
+#print sig CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound
+#print axioms CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound

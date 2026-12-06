@@ -1,0 +1,585 @@
+{
+  "kind": "AH40_AH41_PROGRESS_01_CONTENT_MANIFEST",
+  "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/",
+  "Theorem1": "OPEN",
+  "canonical_new_lean_files": 0,
+  "contents": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/inputs/BroadQuadratic/SecondHost.lean.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 5185,
+      "git_blob": "bfc5534d4b0fb60295db236684e50f5c3b5a168f",
+      "sha256": "04fe35c2fb5e64e17430f5be371870157bd3cc1fe816ee0a20f6283dba9b3c9e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/inputs/BroadQuadratic/NativeConsumer.lean.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 6415,
+      "git_blob": "878da58518728c104da59353ad6464bc99fc2c4c",
+      "sha256": "49009fbd8214ce50c08fd23e284ca387072bc595eabf225475e7f31f74d450fc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/inputs/OpenFamilySublevel/Gram.lean.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 5491,
+      "git_blob": "720c92dbdd851b87e82133bd60f07c5c4ef7d14b",
+      "sha256": "f7b1791adde3031766e4a9dceab06eab352e003a2deded4d0f4d0432530acc2e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/inputs/OpenFamilySublevel/SecondHostConsumer.lean.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 3650,
+      "git_blob": "623813b02d3afc0c2ac480830feb42e8eee00101",
+      "sha256": "984077e53f6dd33b713c6ca1020a1a891315c559d82f1459043bc0ee4712d126"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/inputs/BroadQuadratic/All.lean.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 62,
+      "git_blob": "6b6ae8058c6885fade4e3505ad06206517bc4661",
+      "sha256": "40967f0081216f365d463d0e931788a40327600869ce870a7a19f507c105184c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/inputs/BroadQuadratic/Checks.lean.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 398,
+      "git_blob": "28c18bbcf035d08af4033b5c44472896567caa27",
+      "sha256": "262a971446239db976be420800c2932aa1d927d8375899e4e0c6a24b02e14a2c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/inputs/OpenFamilySublevel/All.lean.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 60,
+      "git_blob": "83fac3345f80726d527476dbcf8b4224b971ab93",
+      "sha256": "96a76fa008c07f29530229a2a4bcbd8735f5574e24e6bdf599c55b41b332e5a4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/inputs/OpenFamilySublevel/Checks.lean.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 404,
+      "git_blob": "9deaf6c94125f47200515f6f22f249bac1f3c3fb",
+      "sha256": "627f57608713c9d7b4576abb870da449f5b9214249949e6e2bca51bfbd79d285"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/MATHEMATICAL_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 5118,
+      "git_blob": "2bec93d4ca3ad530c6fc06df34251c1325c2d1d5",
+      "sha256": "d9c726c8ef8f0c926dc96e10879ac93f935819a693c7d99fe565875e8003287a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/audits/attempt01.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2894,
+      "git_blob": "f46dc1a925826883898ab469b7d99c1966a62973",
+      "sha256": "21558315b5920fa10e4e37fe21a7833c5bb10629dcd760e3ada2f547b49709fc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/audits/attempt02.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 3133,
+      "git_blob": "71d0cdd2448421ff0f79a3e792dc2bc7c3fb08c3",
+      "sha256": "c1199d369273290a1e6ca0074d5c69e90d72a5a8d5dd8aa570f303b5f83bb684"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/audits/attempt04.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 4011,
+      "git_blob": "57c32c4a7feb9fa24b2824da5e70eb65b6c6d324",
+      "sha256": "98aa140da2654478abc6099a3a00aa6c4a00792d0954216bcfaec53cc501808c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/audits/attempt04-proof-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1479,
+      "git_blob": "0ee5c1b040daabf24e946af04aab1181ec62bda1",
+      "sha256": "71bfd96f7e2984617f761471789119883b6ab0c967b5ab4944744de2cf019560"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/prior-publication/ah41-phase1-root-actual-post.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 8467,
+      "git_blob": "f920524b127a6c4b0b47f703921dd90664177c56",
+      "sha256": "069bb58efed3e619050a6fd106d65c15bdbd5cdd22f9de1440841a9d4b25a77d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/prior-publication/ah41-phase1-independent-actual-post.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2015,
+      "git_blob": "84a61449ed72208a3cbc310108cf32f8168fb5c3",
+      "sha256": "e5889801671103609c686f10af679d5a84cb0c930c494e2242d784055b2d8da5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/archive-index.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 11492,
+      "git_blob": "5008a3b0db76b882545d8c25fe81fb23597b5961",
+      "sha256": "71fed3a3317af0d82de511d3bb24603592c17344393405985bea1864e2349876"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/review-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 3472,
+      "git_blob": "410b8df1bec1e0c9690d1271297b77e107529c7b",
+      "sha256": "de6bfd0d6eb89b4b9f88088b39e1819dcb0a36322dd9c6913819601e4210c847"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/review-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 5009,
+      "git_blob": "e737b19e29009c737fc404da36619f76dcff831c",
+      "sha256": "0e866b4296ab3fa0240e1f165d1bcb5a371ad3442990623ca77240cad2186378"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/review-reuse.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 3770,
+      "git_blob": "d409bb0e1c55641f24024159b98c0dab7e7ab554",
+      "sha256": "60cca0e4299ecb7bba397784fbb1cc0522790edf9b7ac3107368d23d97ad60f0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/public-output/016-AH40FreshPublicQuery.stdout.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 3632,
+      "git_blob": "a6f84e2cff5cee1dc827deea463b5cd94328850e",
+      "sha256": "4c6e9590f29526d8820f54407effdeffbc2118e8f17c482f4c9580fb05dffdbe"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/public-output/065-CriticalEmbedding_NewBatch01_OpenFamilySublevel_Checks.stdout.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 5045,
+      "git_blob": "ee62144ee74eba9829f9218acd30870a029b81ed",
+      "sha256": "6a12ed39297ab2b574a9b538f5a1ceca13b6831f4ec76b8443070ecd82402300"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/author-gates.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 15903,
+      "git_blob": "e49e0099f15cbd1186c82cc7fb8077bc3df7ad0d",
+      "sha256": "f08f2426684105b32b2cd2cbd4a51e8a10e9ab115d5cc91028ce0078ca2ce004"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/archive-members.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 124907,
+      "git_blob": "870269371b5520a671d734d7f4c53de410b5ff37",
+      "sha256": "7de34518007a85fc29a1e2fe53a2e67d5cad6dcb3387084dec6adebb072b636c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part001.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65537,
+      "sha256": "08e8ce695451866d65d15a7b7ba084fc5bc671455863ad24b9a890e96a1ad1d5",
+      "git_blob": "e06e520547d15c427be6325c43cd1082091387bd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part002.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65537,
+      "sha256": "fa0218ce853842a7f0670c1a2280d93bd710f97317be10def8e1adf04dbc7699",
+      "git_blob": "1d088506a6baa0bc46ecc774234e47054c31040b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part003.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65537,
+      "sha256": "20cafb6e74b1ed84c44b5eb6d48b6cbade8c022a6f00048338517c2661741625",
+      "git_blob": "6e9a56a8bb9a330d9a2fb4ae36948f36aeece4c3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part004.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65537,
+      "sha256": "e67db2c1c96c424e6f8f02a6e89481ec8978320c2c1acb0efed04664318db428",
+      "git_blob": "01f86a077a8b38ff57d8e8565b3afd9e2db3513f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part005.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65537,
+      "sha256": "6d4d0007d2e5a90d04b83c0d08e28af25bb211968a071c3c9eef3ac1ac460791",
+      "git_blob": "af1b8ebdb88340c0995f100e2a5b31d5238b3384"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part006.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65537,
+      "sha256": "d5c92ab7da303f3589d166fa97c51dfe15309d8d9ebaf66b02d71d62e2f1e96d",
+      "git_blob": "317ded86894f8be65336ba0bbc629eb19e4c1df0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part007.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65537,
+      "sha256": "e5a826743813090d6e421da455831b1a7a05051096341b5483ea4c0df40c5e26",
+      "git_blob": "de53c95efd88030fd7297cc5aa7f91aa6ee05a9e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part008.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65537,
+      "sha256": "df66456103faa4b336732735938cd91e4edab5fad56358da25205aba66aa318b",
+      "git_blob": "bed1d652c0de9ca79c3b62bda47084ad06a9b7e5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part009.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65537,
+      "sha256": "cdec936bf809e6b75520ee696fb1c94d11e9d6cd60c4fe575d895088b7245c19",
+      "git_blob": "a4c01acd1d0d74441146f968caf2c410b0d30fc4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part010.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65537,
+      "sha256": "5e6e5c621fd262b55824d8f24a1a6671409a8911eea3dbdf9a889b96221c4568",
+      "git_blob": "c5ebfc0b83c82e820ebb4d97c3f615db727fefd2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part011.txt",
+      "bytes": 65537,
+      "sha256": "8217938a1f55ba09cd50a44bbd1580dd9f8fe2d6bc500f7aae2fd9c252c9bd15",
+      "git_blob": "19075e91788fc9cd7e5f6595a9c4c8a64281c5d4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part012.txt",
+      "bytes": 65537,
+      "sha256": "7efd255f429b739bc9a490c78ddf7ca8e5217fbcdd44c430b8b62cab46e1fb3d",
+      "git_blob": "c7a463837c6e3da5d71d96011ee1404a10b4d6d5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part013.txt",
+      "bytes": 65537,
+      "sha256": "65b16b29cb0b0572f71bb84510c2164074d0ebc2f48b24da17d683d1942ac020",
+      "git_blob": "d0771703587939f362a44d7f3b7773350c0013b1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part014.txt",
+      "bytes": 65537,
+      "sha256": "cc2c097efecc4ce6c04cf47deae0fd8d2a28f4050e8fc54590217d0fa7d76ce1",
+      "git_blob": "c03d91033f0b0ab7c42c862134e879275f07fc49",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part015.txt",
+      "bytes": 65537,
+      "sha256": "a0161192a5b3d0600f52df63cdd7aaef4368e20576eed22da7456b89b2e46489",
+      "git_blob": "e6ad740df1e7f59e85f20f928cd60d74c771860d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part016.txt",
+      "bytes": 65537,
+      "sha256": "a8b5bfff7d9f3541065141bb0a3fafd7b74eab862a14c46ff88171ea22deb796",
+      "git_blob": "7142f490e78f359be65ac8f7b0b1ffb19f524728",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part017.txt",
+      "bytes": 65537,
+      "sha256": "7f95a4148c89cb980245ae05aaa7a3a3a80bd1fcf08255abf570744319206a8c",
+      "git_blob": "913620898cc7829ab344aea5b6510dde68657411",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part018.txt",
+      "bytes": 65537,
+      "sha256": "e12493c9d443d3ebd42dbb307f43c58ac9f5db56b834f00d40e2cef47a1c5c58",
+      "git_blob": "8e9bbac9668bab43df59564d03ba13eae9bebc60",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part019.txt",
+      "bytes": 65537,
+      "sha256": "a3c20bea4ae939e947ee700ec718d435efbc663d302f22cc9b8c615434b957e8",
+      "git_blob": "2f33eae7dbb4cbb7552d282384368430b4754754",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part020.txt",
+      "bytes": 65537,
+      "sha256": "2c93ab774899c66b0d9365a48d0b50f3e704b827be0050b3b456d80eaee88199",
+      "git_blob": "e64dc7626e5c1f8d0449872ded83e8c917be63f7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part021.txt",
+      "bytes": 65537,
+      "sha256": "641ad5c8f413ef85611790ad70064d19b6f014e87a0f4983763b7a41b3fb932e",
+      "git_blob": "0db1edb3560531924fa1706e2c083a8e7f9e91dc",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part022.txt",
+      "bytes": 65537,
+      "sha256": "c32d0dc642ac85c1af743372ca157b68244e0cc4b448b87242563b5f3c65fa63",
+      "git_blob": "35489a3bcdaf7ae31f3a84220dd8e4ff7f3310f1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part023.txt",
+      "bytes": 65537,
+      "sha256": "17dcb2ecfa231868b90c14a2125542f1833469c7abd91105c18e0ac7a909defc",
+      "git_blob": "a392c981d4bcf735d2e5a1d9b27e784d49b57f65",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part024.txt",
+      "bytes": 65537,
+      "sha256": "84531c30785dc2d91770bfbd2ebee40299300aa26968511ccd690cb654c09f3f",
+      "git_blob": "ac85e5adbe5d13d2b33d168b9b1b4be2cb500470",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part025.txt",
+      "bytes": 65537,
+      "sha256": "9262ec8855be77025314b0182fe58d0b1825b6c5635e5d4367d8bb59cf5e3531",
+      "git_blob": "072b1eb98fbc660332f992bc1f87378522961ffc",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part026.txt",
+      "bytes": 65537,
+      "sha256": "8e6ebf42980d54a3fd8434df34754578693334a4ad27d6922eba717c79a4ceb7",
+      "git_blob": "b81ccb8630f5afe28eef1fb3c1a06a928687b631",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part027.txt",
+      "bytes": 65537,
+      "sha256": "c849df8a0583a5d514558bda02d45a365cdfb10d48a23d029609478d14622897",
+      "git_blob": "a8128393da30f0de0109799c9fcecef2ecd1e6e6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part028.txt",
+      "bytes": 65537,
+      "sha256": "d2d3e7ecd56b69aebfd5326da9801a84e7a213c63e7c13e8930c2514197942cb",
+      "git_blob": "ff3eeb0460ce7caa6cec9d9b04cb277490b421a6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part029.txt",
+      "bytes": 65537,
+      "sha256": "a40defed10e997f6e98f345380b43cc9925fa660346f55684cca2d9ce08553a4",
+      "git_blob": "198190c7fbe1db85e69fb7c52998e34ec10d31f3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part030.txt",
+      "bytes": 65537,
+      "sha256": "8ead14a678506460634d66e45c3e76b599a962a454deace71c7af724dde7e59d",
+      "git_blob": "4c081253e7d385a36835d1a72125e61b2fabd3d8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part031.txt",
+      "bytes": 65537,
+      "sha256": "e6081191f65c658f971ae54dea22fa425b9d96be5680f8717500e62b8aaaa4b5",
+      "git_blob": "3fd5960bd0f8e06b57881a77d2448d9a6302034e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part032.txt",
+      "bytes": 65537,
+      "sha256": "4acf216a64773ef22d1de85739bd85288742088ea4343824e7285f374709dfbd",
+      "git_blob": "068f4c6d345f749f475125eae1958de5c3fde966",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part033.txt",
+      "bytes": 65537,
+      "sha256": "9b986fdb71f5d278ec72a3b7ec373d3874bef93403ae786141e542cbaf2952e3",
+      "git_blob": "0f2b0b2f8d6e54719f0975f2d7fc8714fc18225c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part034.txt",
+      "bytes": 65537,
+      "sha256": "8ccfe55f62b059f2addea90e2f3f6cfeffc5ab3b0298129f633778c0d70358fe",
+      "git_blob": "7e55653dff63dbfd0a2c71e7d77e03e6a80d1dff",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part035.txt",
+      "bytes": 65537,
+      "sha256": "8ae828e75545221ecf55fb720ec175032e3be34f6c5e585929c1dc1f861d3d25",
+      "git_blob": "82b4480b89ddbb4de79421c98b0a15a81f3ad088",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part036.txt",
+      "bytes": 65537,
+      "sha256": "dc68522111ae3f0756f8e18add4b11494d156987ffac84b0b57c5c76ee1461e9",
+      "git_blob": "eecdfe0d532e8a08a418c48b4db7e882c8d5ab40",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part037.txt",
+      "bytes": 65537,
+      "sha256": "8aadbda63ef9fdf042e88f654470f1eca58f113866e2233dad8f1c05b9a83e27",
+      "git_blob": "7c6f9044e178c40e482ea2cf378830657cd7202f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part038.txt",
+      "bytes": 65537,
+      "sha256": "e24e48b93baa6ca513c8a2abf56335ce025dd91ce0be4c5c5d4e6354e00a83ab",
+      "git_blob": "20440e5f874d722452d2909eb5fcadf5cb408852",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part039.txt",
+      "bytes": 65537,
+      "sha256": "f81fe092281145ac7ec48f504eae54fca3569427f91c0fa247713b5291d191da",
+      "git_blob": "a123c388e5bf7c6daafec787a448b20bda24940c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part040.txt",
+      "bytes": 65537,
+      "sha256": "8af6f46813372e69889ccec52fec4bca1f53e2cebdb9c2dad33e3e2a2995df2e",
+      "git_blob": "0d30966a5d5edad0c4bebfebd120ab43e247599d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part041.txt",
+      "bytes": 65537,
+      "sha256": "32956bc2da51076df639bc42bafab82a42112d9908860ecc1ba4acddea9b852c",
+      "git_blob": "ea7b67759c75e999cb0be1ae12db8a192ce69547",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part042.txt",
+      "bytes": 65537,
+      "sha256": "d98a1b3fed834c929528306a7da9591417c03d6a9ed47203ab7791b0e8f39cde",
+      "git_blob": "43c6e3c12ecba8c05869f8666a36e26b3b54e7ab",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part043.txt",
+      "bytes": 65537,
+      "sha256": "2eeda41a6d6dc95918999b8feafd55a557788b3ed6fcf622f751fd08d9b701d1",
+      "git_blob": "9dae5159458fed13479bd65b5e909ddc62584ad9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part044.txt",
+      "bytes": 65537,
+      "sha256": "b0f021d35c678126415153ad6cd8a417ee993737815a3da0022485b05be1cfe7",
+      "git_blob": "5d02124fd16d08ed273fcc152cf1c28921369f6d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part045.txt",
+      "bytes": 65537,
+      "sha256": "e8d3e4cb132c0f7b9f09d948533802c8cf7afcb103d96c9281736736790142fd",
+      "git_blob": "540f6fbdf8442064bf52a6269c9893492a0acb34",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part046.txt",
+      "bytes": 65537,
+      "sha256": "94d7bcd84bb55b724e8fbdb3295231f10afbef8b74e269138607162aa48eca7c",
+      "git_blob": "43a8c2093c50d1e155fb9fac34c2f3046a97c8d2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/evidence.tar.xz.b64.part047.txt",
+      "bytes": 25225,
+      "sha256": "ce759d4c48344e073dff9f40b5fa9f4a5cc0a4da8785773e54e48b307b91e6ce",
+      "git_blob": "9c71a0889c806cf581359cb5c597e90d910fcda8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 6562,
+      "git_blob": "b0d7c8a31ed932193757fb01e69d0c1a9fbcb379",
+      "sha256": "195ef119a83c29bc74051883340398b3594f7b63be833a285d660d0553bbd230"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-native-progress-01/EXECUTION_STATUS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 20191,
+      "git_blob": "73b89ca28a9e4a985d5a7b0d020d79617fbf7a71",
+      "sha256": "9e164918915e64c55d3ac32b5737e8a41c9e859e4e515798471a7444ab0e16ac"
+    }
+  ],
+  "manifest_excludes_itself": true
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "AH41_phase_one_independent_actual_postpublication",
+  "verdict": "PASS",
+  "read_started_utc": "2026-12-06T16:06:52.432Z",
+  "read_ended_utc": "2026-12-06T16:07:27.568Z",
+  "main_first": "d168aac74c00c613596481203a011b8d9bff09c8",
+  "main_last": "d168aac74c00c613596481203a011b8d9bff09c8",
+  "actual_commit": "d168aac74c00c613596481203a011b8d9bff09c8",
+  "sole_parent": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "parent_tree": "c349c7f641f8f05f8950c0931dda843bd359a505",
+  "child_tree": "e4a68b0c468f4e2a3f4a6b92280d00492095f324",
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 19,
+    "modified": 0,
+    "deleted": 0
+  },
+  "complete_recursive_trees": {
+    "old_leaves": 11421,
+    "new_leaves": 11440,
+    "unchanged_old_path_type_mode_size_git": 11421
+  },
+  "frozen_packet": {
+    "bytes": 107936,
+    "sha256": "b3769d04c31d93d75f48b7c2cadec86e898559cc0fc9bacd8f45c4db270cd420",
+    "git": "48b38c6004075becb174d087de565c4bb90adaf6"
+  },
+  "published_bodies": {
+    "new_full_GETs": 19,
+    "utf8_bytes": 95911,
+    "all_literals_sha256_git_size_mode_match": true
+  },
+  "published_manifest": {
+    "bytes": 5517,
+    "sha256": "1e75abe3fc8a14404a136ce9d9e07686492e95aa668b12163bb1892c75f38ab4",
+    "git": "350e21354af51165bf4b0c8bca3a7b79c39a12e4",
+    "nonself_entries": 18,
+    "nonself_bytes": 90394
+  },
+  "published_headers": "Shared context 648 bytes, public header 1397 bytes, anonymous header 1963 bytes; each is byte-identical to the reviewed proposal. All 19 paths are new documentation in OpenFamilySublevel/.",
+  "previous_evidence": "Both 22fcd actual post receipts and independent AH41 registration receipt are verbatim. No claim of recovering the earlier 4b43 update ACK.",
+  "status": {
+    "canonical_Lean": 0,
+    "proof_bodies": 0,
+    "native_or_axiom_commands": 0,
+    "Theorem1": "OPEN"
+  },
+  "scope": "Independent fresh post-CAS reads; prior candidate review is separate. Root reports a saved success:true CAS response.",
+  "reader_remote_writes": 0
+}

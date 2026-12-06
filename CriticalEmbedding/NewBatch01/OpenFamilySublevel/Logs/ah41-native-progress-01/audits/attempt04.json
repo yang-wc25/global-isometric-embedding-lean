@@ -1,0 +1,94 @@
+{
+  "review": "attempt04 independent local evidence readback",
+  "verdict": "PASS_FOUR_AH41_AUTHOR_GATES_AND_CONFIRM_AH38_DEPENDENCY_TIMEOUT",
+  "outer_session_exit": "1 reported by root",
+  "interval_utc": [
+    "17:05:10.341866",
+    "17:16:57.115542"
+  ],
+  "files": {
+    "top_level": 369,
+    "bytes": 14296326,
+    "sorted_name_bytes_git_sha256_catalog_digest": "ebd00b360de6c1160dd48b034d280ccb319323643720214cb7aab01946112da4",
+    "summary_bytes": 471376,
+    "summary_sha256": "4da3cf190cb094b55824ecdff34b257eb888f0330464d20c47db35ef31408158",
+    "summary_git": "387287adb5603375e11911004f776d8f2ee5ea58",
+    "per_command_records_and_streams": "122/122 records equal summary, 244/244 log bytes and SHA verified; all stderr empty. Existing dependency stdout retained including warnings."
+  },
+  "successful": {
+    "dependency_commands": 117,
+    "from_this_attempt_strict_AH41": [
+      "062 Gram",
+      "063 SecondHostConsumer",
+      "064 All",
+      "065 Checks"
+    ],
+    "total_exit_zero": 121,
+    "all_4_strict": true,
+    "common_context_bytes": 648,
+    "common_context_git": "4d6d26adff64eb834ae7665edd3f6b63b375a120",
+    "producer_header": [
+      1397,
+      "6dbcf5a40ea5605a453455477c08181d395aa4e2"
+    ],
+    "anonymous_header": [
+      1963,
+      "d769d4a9922cc5b919baefdbfa8811941831828e"
+    ],
+    "producer_source": [
+      5491,
+      "720c92dbdd851b87e82133bd60f07c5c4ef7d14b",
+      "f7b1791adde3031766e4a9dceab06eab352e003a2deded4d0f4d0432530acc2e"
+    ],
+    "consumer_source": [
+      3650,
+      "623813b02d3afc0c2ac480830feb42e8eee00101",
+      "984077e53f6dd33b713c6ca1020a1a891315c559d82f1459043bc0ee4712d126"
+    ],
+    "draft_identity": "Prepending the archived 32-byte comment recovered both previously audited full draft blobs exactly."
+  },
+  "query": {
+    "name": "CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound",
+    "bytes": 5045,
+    "git": "ee62144ee74eba9829f9218acd30870a029b81ed",
+    "sha256": "6a12ed39297ab2b574a9b538f5a1ceca13b6831f4ec76b8443070ecd82402300",
+    "axioms": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "scope": "Complete signature, 6 universes and 19 typeclasses. Fix Haar measure before choosing U,C,epsilon,N; same e,G,sigma,K,nu and unit-Q estimate. No finite-dimensional D requirement. The anonymous consumer applies the previous AH40 producer to these same witnesses."
+  },
+  "timeout": {
+    "command": 122,
+    "module": "CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Reference",
+    "duration_seconds": 240.15224898700035,
+    "timed_out": true,
+    "exit_code": null,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "artifacts": 0,
+    "view_entry": false,
+    "meaning": "Wall-clock timeout for a published prerequisite. No Lean type or proof diagnostic. AH40 NativeConsumer/Checks did not run here."
+  },
+  "view": {
+    "initial_modules": 5764,
+    "initial_artifacts": 28520,
+    "initial_view_sha256": "58ea30816acd2c045102a20acdc8e7fd4c547a153f1cae558d97dd35a76010da",
+    "prior_native_modules": 23,
+    "prior_artifacts_rehashed": 87,
+    "new_module_additions": 121,
+    "new_owned_single_link_regular_artifacts_rehashed": 193,
+    "new_artifact_bytes": 75453344,
+    "final_view_links_checked": 28713,
+    "scope": "All inherited artifact metadata match audited attempt02 except one deliberately omitted query module. Checked link targets and sizes across this view; rehashed all current new outputs and prior locally built inputs, not the entire unchanged external cache again."
+  },
+  "supplement": "Four source/target pairs verified. The two missing_other_branch_inputs entries refer to the original intake; they do not describe the restored state. Original receipts unchanged.",
+  "pending": "AH40 anonymous consumer and Checks; independent native checks and canonical Lake gates outside this attempt. Theorem1 OPEN; historical 62332 UNKNOWN.",
+  "reader": {
+    "native": 0,
+    "writes": 0,
+    "locks": 0,
+    "remote": 0
+  }
+}
