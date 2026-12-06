@@ -1,0 +1,135 @@
+{
+  "decision": "PASS_ACTUAL_POST_CLOUD",
+  "utc": "2026-12-06 22:29:26 UTC",
+  "commit": "9ab87131f7ad3b77839dafb80ca9cd1a32619eb2",
+  "sole_parent_expected_sha": "62accf91a6ff3405d1917ddf94b9619f7bcd54a5",
+  "force": false,
+  "cas_attempts": 1,
+  "api_success": true,
+  "immediate_main_exact": true,
+  "fresh_fixed_file_GETs": 11,
+  "utf8_bytes": 72866,
+  "all_file_texts_git_sha256_match_frozen_payloads": true,
+  "manifest_entries": 10,
+  "manifest_listed_bytes": 68613,
+  "ordered_identity": {
+    "bytes": 2278,
+    "git_sha": "c797097638f6c856d50984e19c3100e697fcb7b6",
+    "sha256": "3cd458c3d86f1f6ff2b42763cb6c819988161434174e74deef66e6230eecb1c7"
+  },
+  "root_CE": [
+    {
+      "scope": "root",
+      "before": "2fe210bf91cd10b281e88039c7d4b0a7c0d73736",
+      "after": "021ab11c0a5483d39b8131bdada80e3cfeda60e5",
+      "siblings": 12
+    },
+    {
+      "scope": "CE",
+      "before": "f4f2c4eff9df3c193f3aefe7382e74a3d33aacee",
+      "after": "3491e2f49c33e8a8fb77027af574baed27862525",
+      "siblings": 29
+    }
+  ],
+  "owned": {
+    "before": "b59860a571af0008bf0efd7dbad5f96b91db66e1",
+    "after": "bd4f78b3239a27032ad09f105bad0d6483f9ff79",
+    "parent_blobs": 976,
+    "child_blobs": 987,
+    "parent_tree_positions": 125,
+    "child_tree_positions": 126,
+    "all_tree_objects_rehashed": true,
+    "old_976_entries_unchanged": true,
+    "added": 11,
+    "modified": 0,
+    "deleted": 0
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/README.md",
+      "bytes": 3530,
+      "git_sha": "ffe632b4c9a35c60b4a94a7702380ee0fe219b1a",
+      "sha256": "99e094bb8c04b887f80121312821d4a4f23400712e9c9a3849ea631ad732c26e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/finite-correction-independent-supplement-01.json",
+      "bytes": 2595,
+      "git_sha": "1c04ef960cb56ed4fd2145273d329aefc614b6db",
+      "sha256": "1dd679f3ace735b0d9c2ba2976d22baebedf3bf5d6962e091e2152c0d40b1ef6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/finite-correction-initial-scale-audit-01.md",
+      "bytes": 9991,
+      "git_sha": "c91df9da0ec2494512bd251b31dcfa864b23f1df",
+      "sha256": "44890c1c7a87e72b1640c6633e128a8c9511383271d3922b3056751b8a68f71b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/finite-correction-reuse-audit-01.md",
+      "bytes": 11580,
+      "git_sha": "ab4884492bf4138390350affa6c5d9e4d52c30e9",
+      "sha256": "2ee58a16a18ba998678874b0519a2ee0dba1a5d656e619b09003fbc0610281f2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/handoff-publication-api-responses.json",
+      "bytes": 22296,
+      "git_sha": "8dfec044d3be18e841f8519ad2807d31c8a0051d",
+      "sha256": "5ba3827e073b99f420448862de8c07a5a05bcae49c6e10be37c5c9f0b7d945db"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/independent-actual-post.json",
+      "bytes": 1857,
+      "git_sha": "fb4904ac5c46fb8d20fda97826b1b466edc5fde9",
+      "sha256": "7578d378958e020da24d37714c54d4fb9df7fa33b4fda533123218b8c2f83255"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/manifest.json",
+      "bytes": 4253,
+      "git_sha": "8d783858d623465d38435e50547b518e5cde3649",
+      "sha256": "fad46407d59012810b403cb82552fa20c78770cf3f42cbf004a6ec22c4ec4ff2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/root-cloud-actual-post.json",
+      "bytes": 8344,
+      "git_sha": "ab78cebefc34220d96b29410a51628b5aa4ea3fc",
+      "sha256": "add1114a0fc8c053f3633c561c2b28f7a6d5d7a56abfda56f6dccdce93d3378d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/root-cloud-hash-function-body.txt",
+      "bytes": 4522,
+      "git_sha": "4c058717974bb6f59be05303a5413edae13c98af",
+      "sha256": "abce1f96ac767b267729c531155ac69257d5040f67efe640649de936f6466b4e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/runtime-interruption.json",
+      "bytes": 2066,
+      "git_sha": "cb240a2bcdf15da4a89818bc2b93c109874b2d44",
+      "sha256": "cc5f5ee4b1cabc98df7f36b4873562497819a8bcadd794c781f2572052b7f9d3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/unavailable-local-records.json",
+      "bytes": 1832,
+      "git_sha": "c0738f390b6c129a8250000ac7a6dd02a9e1b436",
+      "sha256": "df52e458a050f154d3d4e4c8e21cb76256590bd54312410594af4e6e85f8a15f"
+    }
+  ],
+  "independent_content_pre": {
+    "bytes": 1236,
+    "git_sha": "b1e1c9e9761f995989e46607343ed2ee98b92e7b",
+    "sha256": "4ff9c26b64441aa37e4f0f77b1a99b081c354628fd38d889609d031f853f4bd5"
+  },
+  "math_stage_qualification": {
+    "bytes": 2595,
+    "git_sha": "1c04ef960cb56ed4fd2145273d329aefc614b6db",
+    "sha256": "1dd679f3ace735b0d9c2ba2976d22baebedf3bf5d6962e091e2152c0d40b1ef6"
+  },
+  "actual_previous_post_sizes": [
+    8344,
+    1857
+  ],
+  "runtime_scope": "Cloud-only document publication and verification. No host process creation or local file write is asserted. S1 final native exit remains unknown after transport loss.",
+  "accepted_public_names": 107,
+  "S1_T29": "UNACCEPTED",
+  "Theorem1": "OPEN",
+  "new_native": 0,
+  "new_claims": 0
+}

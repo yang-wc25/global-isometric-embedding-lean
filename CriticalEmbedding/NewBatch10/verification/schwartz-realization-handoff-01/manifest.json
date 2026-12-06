@@ -1,0 +1,105 @@
+{
+  "schema": "B10.schwartz-realization-handoff.v1",
+  "created_utc": "2026-12-06 22:54:46 UTC",
+  "status": "SOURCE_HANDOFF_ONLY_UNCOMPILED",
+  "scope": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/",
+  "original_owners_preserved": true,
+  "new_claims": 0,
+  "new_native": 0,
+  "new_public_names_accepted": 0,
+  "accepted_public_names": 107,
+  "accepted_theorems_including_historical_named_checks": 90,
+  "accepted_definitions": 17,
+  "Theorem1": "OPEN",
+  "S1": "UNACCEPTED_FINAL_NATIVE_STATE_UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "T29": "UNACCEPTED_NOT_EXECUTED",
+  "source_pins": {
+    "paper": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "previous_publication": "9ab87131f7ad3b77839dafb80ca9cd1a32619eb2",
+  "listed_file_count": 12,
+  "listed_utf8_bytes": 60320,
+  "identity_format": "sorted full path TAB byte length TAB Git blob SHA1 TAB SHA256 LF",
+  "ordered_identity": {
+    "bytes": 2626,
+    "git_sha": "288a08d9ae3d7b1f66af6bceb510abafdcdc695f",
+    "sha256": "5b650861ad5323e7c3006bc32c17b7d91ab121168d1ac6166e9f415645527cb9"
+  },
+  "manifest_excludes_itself": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/README.md",
+      "bytes": 4448,
+      "git_sha": "5e20c0643532162e04f005e8c47a0b9778f809b6",
+      "sha256": "54c9c958a725736fdfccae5539e657180c98b97735fb2e285b1221aee153ed1d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/gaussian-hermite-api-handoff-01.md",
+      "bytes": 12836,
+      "git_sha": "62e60d59f673c36cab574b422bbefc54f2c2e21d",
+      "sha256": "bdc85ede88a2ae41211b9274124ed88c6e07ad43f9039bef1ecdcc43e8bc8ef7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/gaussian-hermite-independent-01.json",
+      "bytes": 1845,
+      "git_sha": "9a4aae1fe796cf6ce7ad2a857aaa7849e43d20f8",
+      "sha256": "b88d6ff58acf5d2c7c03116a680456e5627977fb8836dff0d84f25a6910b4c78"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/physical-inverse-mathematical-audit-01.md",
+      "bytes": 9852,
+      "git_sha": "7b82f39021e2892fc9aa8f7523edc03f3314b919",
+      "sha256": "d36ae7702da49c2b30d4dc6a8e80bef1682cecabe838f53b3d6e05c8a2267c15"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/physical-pair-independent-01.json",
+      "bytes": 2832,
+      "git_sha": "37250ae3d61cfdc8fd5974245daa43dc4550c27b",
+      "sha256": "c17b60cb123f83c4a1eb652e91e15261da05380832231cd312ca5604e5e76eaa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/physical-schwartz-uniformity-audit-01.md",
+      "bytes": 13096,
+      "git_sha": "860805a33ea46c465dedfe6bd1a3b790653eb14c",
+      "sha256": "3804968ffbefb2a91dbc90695059c0fc805d092498ab47e429a7bfdf1a1e668e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/physical-source-independent-01.json",
+      "bytes": 1881,
+      "git_sha": "6e8f4c24f24e308894980e3b609753127670963a",
+      "sha256": "6bd25f2ae6dabdd9b1ed7ed52c55389646eb244c304a6c509998ff3506a5c61a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/previous-independent-actual-post.json",
+      "bytes": 1297,
+      "git_sha": "8747a66ad052569df6f650ae7b8e1c1b81210bf7",
+      "sha256": "046c6bc8d5180be6381d16bb3c14192b180df4bb2ca51cf33115e56443e65e77"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/previous-root-actual-post.json",
+      "bytes": 5388,
+      "git_sha": "264aff4b2c34b330225ac5db953f76de7d964952",
+      "sha256": "fec0d6f5adbb410c069112e76d808eeee98ea9a6996a58d7f30d61e804ae3b81"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/same-sample-cubature-audit-01.md",
+      "bytes": 3140,
+      "git_sha": "0b8f5b370be9b055c31650a193643c1f66c647a5",
+      "sha256": "0966157b2fa6e2242b20e1de81148f3c3f51190d27bb224eb03bd8176ac0b39d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/same-sample-independent-01.json",
+      "bytes": 1052,
+      "git_sha": "99d14dfeb350b92e46a1e95a14e9c3e2acc97477",
+      "sha256": "a7f955ce901cfd510efb0ba65bbb35aa68152464b965ab7cca15e27afdf3a574"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/schwartz-realization-handoff-01/t29-strict-bound-source-note-01.md",
+      "bytes": 2653,
+      "git_sha": "a9b1b0057c7f83f0b6ffb852e6986fa48a17a875",
+      "sha256": "32a1f04cf3ad8a32af3fdd86e744d571a9098748878e20fa3aa9e688549f287a"
+    }
+  ]
+}
