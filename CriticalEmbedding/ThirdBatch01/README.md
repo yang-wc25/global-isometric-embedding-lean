@@ -232,3 +232,30 @@ real-locus dimension descent. Rank-stratum charts, projective witness dimensions
 the common numerical choice on the actual raw parameter fiber, the physical
 geometry and the final Theorem 1 assembly remain with their original owners and
 remain open. No endpoint completion is claimed.
+
+## R6.F open-host family consumer: frozen plan, 2026-12-06
+
+The next edge of the existing R6 chain is a single anonymous consumer with an
+arbitrary matrix family A(p) smooth on an open parameter host O. Its complete
+1863-byte file head and internal dependency steps are frozen in
+`AnalyticPivotFamilyCheckPlan.md`; Issue #1 comment 7465702482 records the scope.
+Both directions retain the original p, even when different parameters have the
+same matrix A(p). The hypothesis is local smoothness on O; no global smoothness,
+finite-dimensional or complete parameter space, injectivity or submersion of A
+is added. The empty host and empty pivot are included, and the exact-rank
+condition remains on both sides of every bad-set image equality.
+
+This phase-one packet adds no Lean source, proof acceptance or public name. The
+implementation waits for both immutable full readbacks of this plan. Its future
+native checks are one explicit consumer Lake build and an exact same-body private
+declaration query for the actual type and axioms. The original R6 producer and
+accepted consumers are unchanged. The original Coefficients host still supplies
+the actual A and all held constraints; real descent, codimension and the common
+election are not supplied by this check. Theorem 1 remains open.
+
+The verification directory adds `analytic-pivot-publication.json` and
+`analytic-pivot-independent-readback.json`.
+They preserve the actual root and independent full-readback evidence for the
+accepted R6 publication at 0d15805485ff565dbad158b764bee1d405d503a8. These are
+publication receipts, not new native runs. No native session is active at this
+phase-one preparation.

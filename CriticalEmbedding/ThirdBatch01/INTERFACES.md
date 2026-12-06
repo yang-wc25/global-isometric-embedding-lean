@@ -74,3 +74,17 @@ theorem not_injective_vertical_fderiv_of_coalescing_collisions
 The complex checks cover the empty pivot and the sign of `[I]ᵀ Q [I]`. The accepted anonymous real consumer retains the same complex chart, kernel, forward and inverse formulas, and all rank cylinders. It exhibits global real `C∞` regularity of the forward map and real `C∞` regularity of the inverse on `e.target`. Real-locus dimension bounds and the common numerical and raw parameter election remain obligations of the original Coefficients nodes. [Complex checks](AnalyticPivotChecks.lean) · [Real check](AnalyticPivotRealChecks.lean)
 
 `ThirdBatch01.All` adds the public R6 import and thereby exposes R4 alongside R1–R3 and C1–C2. R5 is available by the legacy `ThirdBatch01.MovingRegisterKernelDimension` import, with `ThirdBatch01.KernelChecks` as its native consumer while G4 retains the legacy module format. The R6, aggregate and consumer records are indexed in the packet. [Release manifest](verification/analytic-pivot-release-manifest.json) · [Native records](verification/analytic-pivot-native-records.json)
+
+## R6.F: a smooth family on an open parameter host (phase one)
+
+Issue #1 comment 7465702482 registers one anonymous consumer of the accepted R6
+chart, with complete declaration and local dependency steps in
+[AnalyticPivotFamilyCheckPlan.md](AnalyticPivotFamilyCheckPlan.md). For an arbitrary
+real normed parameter space P, an open O and a matrix family A smooth only on O,
+the intended chart keeps p itself as its first coordinate. Its forward map is
+smooth on O times the symmetric-form space; its inverse is smooth on the actual
+pivot target. Both all-k rank sets retain rank(A(p)) = r. The concrete family A,
+the held/raw equations and downstream dimension estimates remain obligations of
+the original Coefficients host. This is not a new generic pullback theorem and
+does not change the public namespace. At this phase-one publication the future
+consumer and its private audit query have no proof body or native result.

@@ -1,0 +1,168 @@
+{
+  "fixed_commit": "0d15805485ff565dbad158b764bee1d405d503a8",
+  "sole_parent": "d6947e211407ab4b1a39ad8478d4589446c80876",
+  "verification_method": "Fetched each complete file at the immutable commit and compared its decoded bytes, recomputed Git blob and SHA-256 with the local frozen payload. Recovered archive members and nested source maps were checked separately.",
+  "tree_guard": {
+    "root_tree": "1f217998cf1f6b7efdc8742afd5db64a1a923914",
+    "parent_tree": "eac522ed5c4039f78703c3db72eb819da28b03e6",
+    "root_siblings_equal": 12,
+    "CriticalEmbedding_tree": "6ce3cdaa01be77688a221be6e28e9d82f59e5e23",
+    "critical_embedding_siblings_equal": 29,
+    "ThirdBatch01_tree": "7d10837e525607195c0bb8b74b658b6732f0f99e",
+    "previous_own_leaf_count": 29,
+    "own_leaf_count": 38,
+    "old_own_leaves_preserved_exact": 22,
+    "added_count": 9,
+    "appended_count": 7,
+    "deleted_count": 0,
+    "parent_prefixes_fetched_and_matched": 7
+  },
+  "file_count": 16,
+  "total_bytes": 419861,
+  "files": [
+    {
+      "path": "MovingRegisterAnalyticPivot.lean",
+      "bytes": 13923,
+      "git_blob": "e5341b3587a35ff9ce8c7dd7c6d9fbfce105b193",
+      "sha256": "bbee81b6130050362df382ae6602721d32ed23becfdf78b74b71e5e8303936a9",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "AnalyticPivotChecks.lean",
+      "bytes": 2874,
+      "git_blob": "d3def077e48a3610470557676848273d565b89ca",
+      "sha256": "31827e6999dd97f65fd8572cb7bcce04a82dbda6429e123d96be20f1bc1811de",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "AnalyticPivotRealChecks.lean",
+      "bytes": 2444,
+      "git_blob": "bb9e5d5740d7b5167502ab3b86da084a03f89321",
+      "sha256": "d004fbbde93d13cdf03b7a115650fd2780aed9ed0607f169ea20332512bad7cb",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "All.lean",
+      "bytes": 222,
+      "git_blob": "ad218e0480bf31a4e2e70ded24e1d7fccf4593f5",
+      "sha256": "eeb69ee0e192ac42f26e5a0c9f4e449c23df2e8cce4c9199f457346fcb578ff4",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "verification/KernelSignatureQuery.lean",
+      "bytes": 581,
+      "git_blob": "7d5bfc7aa2305b19a63f71cbfd7cb4b26731963f",
+      "sha256": "39ca1b605cbf2a44cae4242080ac76f7b279c823546fa4f95dd78baab00bf79b",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "verification/AnalyticPivotSignatureQuery.lean",
+      "bytes": 414,
+      "git_blob": "0ab22982871e2d9ba862c542c1018255dfc927c7",
+      "sha256": "b13affbe045b2887b09022ada590cd39386e5465c86900d492871ef0621bba81",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "AnalyticPivotAudit.md",
+      "bytes": 6922,
+      "git_blob": "5746cd7c28048e6e1573e6fe017fd50adb17f753",
+      "sha256": "0e6d721826272d893cead126b760d0899152a05313461743eedc627133654728",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "AnalyticPivotRealCheckPlan.md",
+      "bytes": 8892,
+      "git_blob": "914eb62459dec9b09468e1a5a0621159ebc8080c",
+      "sha256": "0ae36fcd54f78c8456751a81b98dbc3eba1d2837eb2036ffcfc1ea983ea49c6c",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "INTERFACES.md",
+      "bytes": 4633,
+      "git_blob": "903f1c86e3f46c3154a8d033fb6c2a1fed3d6cd2",
+      "sha256": "67442b969b00edfe84778efae40713d221ee04144c5bffd6484da26bd5a7dc1b",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "MovingRegisterHandoff.md",
+      "bytes": 13951,
+      "git_blob": "a3776e8c0917c17ff0d084a53342bcb67bb293fd",
+      "sha256": "9081255d1dc36546f531da7dff84b5f741dc4813038876221c7079374be40936",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 17657,
+      "git_blob": "bd85a09ccd76661573a000366eb6cfa4239c034d",
+      "sha256": "a0b4bcacf5df97c79f07be425874fcdd2c94837f2a2fd02ff915fd5a0ba947df",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "KernelAudit.md",
+      "bytes": 4951,
+      "git_blob": "14ae90c387e7c165e94cf8e8296c45cf048d054d",
+      "sha256": "b8a28531c486601e763460860ff20ffeb624907c1797b4cd82f88f862f522a47",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "verification/analytic-pivot-native-records.json",
+      "bytes": 300190,
+      "git_blob": "b2d9f8ac60bb6f09ad9408bcc152ea0c9e91eab8",
+      "sha256": "6f21c9edf716a616ffac4c72b4b5f4b41c66faa527bf28a7669fbb92ae1e4aab",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "verification/analytic-pivot-release-manifest.json",
+      "bytes": 33985,
+      "git_blob": "7bed1ed5d445d3b2d94d7e9564044c85d756b8ad",
+      "sha256": "296faded96b2a2291b395ae51eddaa1e828284608710e31193db58c8f503b85a",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "verification/followup-handoff-publication.json",
+      "bytes": 5882,
+      "git_blob": "d41ff15a8c199400e08dbad67785c19699579731",
+      "sha256": "a0cb63f457e10bd2cbac426219a418655ed7aa517b57d43ffa434da61759793c",
+      "full_remote_bytes_equal_local": true
+    },
+    {
+      "path": "verification/followup-handoff-independent-readback.json",
+      "bytes": 2340,
+      "git_blob": "d43d7f6c372576337d22fda9477e05b3e5fcc8e8",
+      "sha256": "9c6f4ef40be25c1ec384842fd6199bd3317b11f940fe569371e31aa8bd036a2f",
+      "full_remote_bytes_equal_local": true
+    }
+  ],
+  "native_results_added": 0,
+  "native_archive": {
+    "file_bytes": 300190,
+    "file_sha256": "6f21c9edf716a616ffac4c72b4b5f4b41c66faa527bf28a7669fbb92ae1e4aab",
+    "original_files": 30,
+    "original_bytes": 1437727,
+    "source_entries_rehashed": 202,
+    "commands": 9,
+    "source_count_in_lease_order": [
+      21,
+      21,
+      21,
+      22,
+      22,
+      23,
+      24,
+      24,
+      24
+    ],
+    "command_exit_codes_in_lease_order": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  "checked_at_utc": "2026-12-06T21:22:20.867540+00:00"
+}
