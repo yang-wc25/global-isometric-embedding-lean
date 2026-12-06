@@ -1,0 +1,4 @@
+CriticalEmbedding.ThirdBatch06.cubicOuterColumns
+CriticalEmbedding.ThirdBatch06.cubicWitnessWeights
+CriticalEmbedding.ThirdBatch06.cubicWitness_eq_transpose_mulVec
+CriticalEmbedding.ThirdBatch06.cubicWitness_kernel_finrank_and_span_iff
