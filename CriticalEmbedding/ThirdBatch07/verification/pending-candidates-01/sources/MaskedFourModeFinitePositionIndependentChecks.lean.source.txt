@@ -1,0 +1,46 @@
+import CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition
+
+/-! Independent consumption of all finite material and native position orders. -/
+
+noncomputable section
+open scoped BigOperators ContDiff Topology
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.DonorGramJets
+open CriticalEmbedding.Installation.NativeAccelerationJets
+open CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowVelocity
+open CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity
+
+namespace CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePositionIndependentChecks
+
+variable {n d N : ℕ}
+local notation "D" => EuclideanSpace ℝ (Fin n)
+local notation "F" => EuclideanSpace ℝ (Fin d)
+local notation "V" => EuclideanSpace ℝ (Fin N)
+
+#check @CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition.exists_masked_fourModePrimitive_finite_position_budget
+#print axioms CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition.exists_masked_fourModePrimitive_finite_position_budget
+
+example
+    (J : ℕ) (φ : D → ℝ) (K Ω : Set D) (hK : IsCompact K)
+    (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hφ : ContDiffOn ℝ ∞ φ Ω) :
+    ∃ H > (0 : ℝ), ∀ (M P R : ℝ) (c : D) (s rm rT ru : {w : ℝ // 0 < w}),
+      (s : ℝ) ≤ 1 → (s : ℝ) ≤ (rm : ℝ) → (s : ℝ) ≤ (rT : ℝ) → (s : ℝ) ≤ (ru : ℝ) →
+      ∀ (O S : Set D) (m : D → ℝ) (T : D → F →L[ℝ] V)
+        (u : D → (Fin 2 → F) × (Fin 2 → F)),
+      IsOpen O → S ⊆ O →
+      Set.MapsTo (fun y : D => c + (s : ℝ) • y) O Ω →
+      Set.MapsTo (fun y : D => c + (s : ℝ) • y) S K →
+      JetBudget (J + 1) rm Ω ((fun y : D => c + (s : ℝ) • y) '' S) m M →
+      JetBudget (J + 1) rT Ω ((fun y : D => c + (s : ℝ) • y) '' S) T P →
+      JetBudget (J + 1) ru Ω ((fun y : D => c + (s : ℝ) • y) '' S) u R →
+      ∀ angle : ℝ,
+      let k := fun i : Fin 2 => (i.val : ℤ) + 1
+      let L : Finset (Fin 2) := Finset.univ
+      let point := fun y : D => c + (s : ℝ) • y
+      let θ := fun y : D => angle + nativePhase φ c s y
+      let pos := fun y : D => m (point y) • T (point y)
+        (harmonicPrimitive L k (u (point y)).1 (u (point y)).2 (θ y))
+      JetBudget (J + 1) nativeScale O S pos (H * M * P * R) :=
+  CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition.exists_masked_fourModePrimitive_finite_position_budget
+    J φ K Ω hK hΩ hKΩ hφ
+
+end CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePositionIndependentChecks

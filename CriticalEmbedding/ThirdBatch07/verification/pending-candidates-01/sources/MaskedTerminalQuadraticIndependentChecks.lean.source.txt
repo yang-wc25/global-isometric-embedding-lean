@@ -1,0 +1,85 @@
+import CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic
+
+/-! Independent consumption of the physical masked main, donor, tangent, and signed fast Gram estimate. -/
+
+noncomputable section
+open Filter
+open scoped BigOperators ContDiff Topology
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
+open CriticalEmbedding.Installation.NativeCircleJets CriticalEmbedding.Installation.DonorGramJets
+open CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+namespace CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadraticIndependentChecks
+variable {n d N : ℕ} {ι κ : Type*}
+local notation "D" => EuclideanSpace ℝ (Fin n)
+local notation "F" => EuclideanSpace ℝ (Fin d)
+local notation "V" => EuclideanSpace ℝ (Fin N)
+local notation "Form" => D →L[ℝ] D →L[ℝ] ℝ
+private local instance dualNorm : NormedAddCommGroup (D →L[ℝ] ℝ) := inferInstance
+private local instance dualSpace : NormedSpace ℝ (D →L[ℝ] ℝ) := inferInstance
+private local instance formNorm : NormedAddCommGroup Form := ContinuousLinearMap.toNormedAddCommGroup
+private local instance formSpace : NormedSpace ℝ Form := inferInstance
+
+#check @CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic.exists_masked_terminal_quadratic_fast_gram_budget
+#print axioms CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic.exists_masked_terminal_quadratic_fast_gram_budget
+
+set_option synthInstance.maxHeartbeats 100000 in
+example
+    (J : ℕ) (I : Finset ι) (φ : ι → D → ℝ) (K Ω : Set D)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i ∈ I, ContDiffOn ℝ ∞ (φ i) Ω) :
+    ∃ Λ ≥ (1 : ℝ), ∀ (M P R : ι → ℝ) (c : D) (s : {w : ℝ // 0 < w})
+      (rm rT ru : ι → {w : ℝ // 0 < w}) (t : ℝ), (s : ℝ) ≤ 1 →
+      0 ≤ t → t ≤ 1 →
+      (∀ i ∈ I, (s : ℝ)/(rm i : ℝ) ≤ t ∧
+        (s : ℝ)/(rT i : ℝ) ≤ t ∧ (s : ℝ)/(ru i : ℝ) ≤ t) →
+      ∀ (O S : Set D) (m : ι → D → ℝ) (T : ι → D → F →L[ℝ] V)
+        (u : ι → D → (Fin 2 → F) × (Fin 2 → F)) (angle : ι → ℝ)
+        (L : Finset κ) (b : κ → D → ℝ) (Vd : κ → D → V) (B Q : κ → ℝ)
+        (old tangent : D → V) (μ C Lt : ℝ),
+      IsOpen O → S ⊆ O →
+      Set.MapsTo (fun y : D => c + (s : ℝ) • y) O Ω →
+      Set.MapsTo (fun y : D => c + (s : ℝ) • y) S K →
+      (∀ i ∈ I, JetBudget (J+1) (rm i) Ω ((fun y : D => c + (s : ℝ) • y) '' S) (m i) (M i)) →
+      (∀ i ∈ I, JetBudget (J+1) (rT i) Ω ((fun y : D => c + (s : ℝ) • y) '' S) (T i) (P i)) →
+      (∀ i ∈ I, JetBudget (J+1) (ru i) Ω ((fun y : D => c + (s : ℝ) • y) '' S) (u i) (R i)) →
+      0 < μ → μ ≤ 1 → 1 ≤ C → DifferentiableOn ℝ old O →
+      JetBudget (J+1) nativeScale O S tangent Lt →
+      (∀ j ∈ L, JetBudget (J+1) nativeScale O S (b j) (B j)) →
+      (∀ j ∈ L, ContDiffOn ℝ (J+1 : ℕ) (Vd j) O) →
+      (∀ j ∈ L, ∀ x ∈ S, ‖Vd j x‖ ≤ 1) → (∀ j ∈ L, 0 ≤ Q j) →
+      (∀ j ∈ L, positiveJets J S (Vd j) (t * Q j)) →
+      (∀ y ∈ O, ∀ i ∈ I, ∀ j ∈ L,
+        y ∈ tsupport (fun z => m i (c + (s : ℝ) • z)) → y ∈ tsupport (b j) →
+        ∀ z : F, inner ℝ (T i (c + (s : ℝ) • y) z) (Vd j y) = 0) →
+      let freq := fun k : Fin 2 => (k.val : ℤ) + 1
+      let modes : Finset (Fin 2) := Finset.univ
+      let point := fun y : D => c + (s : ℝ) • y
+      let θ := fun (i : ι) (y : D) => angle i + nativePhase (φ i) c s y
+      let pos := fun (y : D) => ∑ i ∈ I, m i (point y) • T i (point y)
+        (harmonicPrimitive modes freq (u i (point y)).1 (u i (point y)).2 (θ i y))
+      let fast := fun (y : D) => ∑ i ∈ I, (fderiv ℝ (φ i) (point y)).smulRight
+        (m i (point y) • T i (point y)
+          (harmonicPrimitiveVelocity modes freq (u i (point y)).1 (u i (point y)).2 (θ i y)))
+      let main := μ • pos
+      let strong := (μ/(2*C)) • packetPosition L b Vd
+      let Z := main + strong + μ^2 • tangent
+      let G := fun (Y : D → V) (y : D) => nativeChartGramForm (fderiv ℝ Y y)
+      let oldMixed := fun (y : D) =>
+        (ContinuousLinearMap.toSesqForm (fderiv ℝ Z y)).comp (fderiv ℝ old y) +
+        (ContinuousLinearMap.toSesqForm (fderiv ℝ old y)).comp (fderiv ℝ Z y)
+      let H := (2:ℝ)^J
+      let H₁ := (2:ℝ)^(J+1)
+      let W := ∑ i ∈ I, M i * P i * R i
+      let Am := (d:ℝ) * Λ * W
+      let B₀ := ∑ j ∈ L, B j
+      let B₁ := ∑ j ∈ L, B j * Q j
+      let Dp := B₀+B₁
+      JetBudget J nativeScale O S
+        (fun y => (μ^2)⁻¹ • (G (old+Z) y - G old y - oldMixed y) -
+          nativeChartGramForm (fast y))
+        (H^3*B₀^2/C^2 + t*H^3*(3*Am*Dp + 2*B₀*B₁ + B₁^2) +
+          μ*H*(2*(H₁*(Am+Dp/2))*Lt + Lt^2) + Λ*t*W^2) :=
+  CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic.exists_masked_terminal_quadratic_fast_gram_budget (n := n) (d := d) (N := N) (ι := ι) (κ := κ)
+    J I φ K Ω hK hΩ hKΩ hφ
+
+end CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadraticIndependentChecks

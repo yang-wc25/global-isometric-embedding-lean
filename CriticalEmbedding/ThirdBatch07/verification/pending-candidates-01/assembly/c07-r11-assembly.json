@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-06T20:14:39.288114+00:00",
+  "bytes": 7165,
+  "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+  "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22",
+  "private_head": {
+    "bytes": 1238,
+    "git": "357eeafb599eb47f67e3c19a2bfb2bf87a36a6d8",
+    "sha256": "fb66c378ba450febcb1e5bcc7757c0eba704f31f6914967aa44bd0d7452168ce"
+  },
+  "anonymous_head": {
+    "bytes": 1195,
+    "git": "92de1179232c1fb8bec3a8c0e1d2fd8a25c2b469",
+    "sha256": "d3cac08cdb18de7d59a5a58ddcef71b89ded6f8d7a340e727ce4ee3bc6ede6de"
+  },
+  "private_theorems": 2,
+  "public_declarations": 0,
+  "actual_private_queries_in_source": 1,
+  "native_commands": 0,
+  "first_private_source": {
+    "bytes": 5779,
+    "git": "97ea59da339c755d20fe0db9dd5777218438f206",
+    "sha256": "1e50ee9d413aa565c1d7ad1a27d3cd7a4dbfc38ecd7891b67b4ffe54ec040236"
+  },
+  "independent_example_fragment": {
+    "bytes": 1385,
+    "git": "7183eaa3be64b34b1977e25524b69473ffe3877c",
+    "sha256": "fff5724f84f908c94e4bd83d4a3cc0ab6870f63406927682c8211368f962b113"
+  },
+  "preparatory_guard": "An initial double-LF end guard failed before any canonical write; the actual single-LF ending was read and retained."
+}

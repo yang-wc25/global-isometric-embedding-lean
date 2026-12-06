@@ -1,0 +1,626 @@
+{
+  "snapshot_utc": "2026-12-06T20:24:27.611720+00:00",
+  "purpose": "Read-only review and recovery of pending candidate sources; no Lean acceptance or canonical promotion.",
+  "source_file_count": 20,
+  "source_rows": [
+    {
+      "node": "Q1",
+      "phase_one_commit": "9d5a55c5e917aadd5a58b73e2bd4b43a7b47fa99",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/TerminalQuadraticGram.lean.source.txt",
+          "bytes": 10451,
+          "git": "2327eae364c11842a840e2b8f9671545a998c971",
+          "sha256": "392b546853733e347f1ee37d2197809eebb4a312d3be5bb5745a59968d3658bc",
+          "source": "CriticalEmbedding/ThirdBatch07/TerminalQuadraticGram.lean",
+          "kind": "producer",
+          "source_public_theorem_declarations": [
+            "terminal_quadratic_remainder_jets"
+          ],
+          "source_private_theorem_count": 6
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/TerminalQuadraticIndependentChecks.lean.source.txt",
+          "bytes": 3137,
+          "git": "b9d9c770b00fa7e8d77e9e0baa4ef6635797857f",
+          "sha256": "0c84a1ed7695b32c16d5aa4c27b1ab39b51af8c2cfd6efcfbf4fba26afbfd75c",
+          "source": "CriticalEmbedding/ThirdBatch07/TerminalQuadraticIndependentChecks.lean",
+          "kind": "independent_consumer",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 0
+        }
+      ]
+    },
+    {
+      "node": "Q2",
+      "phase_one_commit": "114505e4dac5c4e472e221b1eb34c5d91adc1647",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongDonorGram.lean.source.txt",
+          "bytes": 5359,
+          "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+          "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b",
+          "source": "CriticalEmbedding/ThirdBatch07/StrongDonorGram.lean",
+          "kind": "producer",
+          "source_public_theorem_declarations": [
+            "strong_gramOperator_divided_slow_column_jets"
+          ],
+          "source_private_theorem_count": 1
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongDonorIndependentChecks.lean.source.txt",
+          "bytes": 1930,
+          "git": "30b88cc22f4cb2de9d9faeee099a78d55d2ce0b3",
+          "sha256": "dd86148dfc241f90f7bb22a5ca0daa888b0d1764baef1b0dbdcb2f5694135356",
+          "source": "CriticalEmbedding/ThirdBatch07/StrongDonorIndependentChecks.lean",
+          "kind": "independent_consumer",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 0
+        }
+      ]
+    },
+    {
+      "node": "Q3",
+      "phase_one_commit": "c40922afa842d9b3760a59d141765554a91b6766",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/TerminalQuadraticTensor.lean.source.txt",
+          "bytes": 12428,
+          "git": "421f64ca1cb5030ae6908a6c0c7d0aa8e0b8da6f",
+          "sha256": "9f748d2fdc09f2b79715d92b1519917d3a1cf7cbda21852f951e684b080bcca0",
+          "source": "CriticalEmbedding/ThirdBatch07/TerminalQuadraticTensor.lean",
+          "kind": "producer",
+          "source_public_theorem_declarations": [
+            "terminal_quadratic_divided_tensor_jets"
+          ],
+          "source_private_theorem_count": 5
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/TerminalQuadraticTensorIndependentChecks.lean.source.txt",
+          "bytes": 3624,
+          "git": "09e0a0216ff61ecab003c40cdee75c8688618e3f",
+          "sha256": "d4f30256e38973110f6419d7d490b3d274e13d81a292c5717dae6c8aedfe491a",
+          "source": "CriticalEmbedding/ThirdBatch07/TerminalQuadraticTensorIndependentChecks.lean",
+          "kind": "independent_consumer",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 0
+        }
+      ]
+    },
+    {
+      "node": "R4",
+      "phase_one_commit": "f14d0776b310e34f9efbed1e3a87f78ceb7eaecb",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/FourModeSlowVelocity.lean.source.txt",
+          "bytes": 10683,
+          "git": "70245e10e29deeaf70015074646790ab7c0f971e",
+          "sha256": "409420273ef6ce3bcf2961e0b4209f9a579995f55407ee831e777d6ff3454d35",
+          "source": "CriticalEmbedding/ThirdBatch07/FourModeSlowVelocity.lean",
+          "kind": "producer",
+          "source_public_theorem_declarations": [
+            "exists_fourModePrimitive_slow_velocity_budget"
+          ],
+          "source_private_theorem_count": 6
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/FourModeSlowIndependentChecks.lean.source.txt",
+          "bytes": 2338,
+          "git": "c7a28dc9204af05e2dd1ca296ecf440fa8a4878a",
+          "sha256": "a9974589a9af23360c7d4183a0fd127525a7b31e146d0a2defa7fcb4b1a6b468",
+          "source": "CriticalEmbedding/ThirdBatch07/FourModeSlowIndependentChecks.lean",
+          "kind": "independent_consumer",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 0
+        }
+      ]
+    },
+    {
+      "node": "R5",
+      "phase_one_commit": "4cf05a90b5303225678aab59af1731264893980e",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeSlowVelocity.lean.source.txt",
+          "bytes": 11267,
+          "git": "290ed4a61ae08468727ae8c1a85a2ee583e0019c",
+          "sha256": "4d7194102ef60ee42ed8affe289f11409ffb935ecf6309a4506368d831989b09",
+          "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeSlowVelocity.lean",
+          "kind": "producer",
+          "source_public_theorem_declarations": [
+            "exists_masked_fourModePrimitive_slow_velocity_budget"
+          ],
+          "source_private_theorem_count": 9
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeSlowIndependentChecks.lean.source.txt",
+          "bytes": 3042,
+          "git": "dceeec86a119319bd0175e2e4f96e0058b2beb2e",
+          "sha256": "483fa9e3192bd57db47af308e05fa32d2a25aa67332492a22c17159d376afa71",
+          "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeSlowIndependentChecks.lean",
+          "kind": "independent_consumer",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 0
+        }
+      ]
+    },
+    {
+      "node": "R6",
+      "phase_one_commit": "e1af118636d31c460dc513a4e1f30730b15814c9",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeFastVelocity.lean.source.txt",
+          "bytes": 9498,
+          "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+          "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7",
+          "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeFastVelocity.lean",
+          "kind": "producer",
+          "source_public_theorem_declarations": [
+            "exists_masked_fourModePrimitive_fast_velocity_budget"
+          ],
+          "source_private_theorem_count": 5
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeFastIndependentChecks.lean.source.txt",
+          "bytes": 2452,
+          "git": "f8dce899c720cda1f363130ba932c1ac3d40e53d",
+          "sha256": "3fdb22cabd87a2d087a3505a69e515c42aa20860456d1f0fed4d2c3f1a336f6d",
+          "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeFastIndependentChecks.lean",
+          "kind": "independent_consumer",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 0
+        }
+      ]
+    },
+    {
+      "node": "R7",
+      "phase_one_commit": "ad7f5142df31c6c5071157f4a104016d81b9b15c",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/FourModeResidualPacketGram.lean.source.txt",
+          "bytes": 13742,
+          "git": "dc33b71602d9c417890ec9822aad28268f46eb8d",
+          "sha256": "1ce7e8f5605f17aa3d1124659d7cac2751965a4364ece9916025f9389fd5c9d0",
+          "source": "CriticalEmbedding/ThirdBatch07/FourModeResidualPacketGram.lean",
+          "kind": "producer",
+          "source_public_theorem_declarations": [
+            "exists_residual_packet_fast_gram_comparison"
+          ],
+          "source_private_theorem_count": 5
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/FourModeResidualPacketGramIndependentChecks.lean.source.txt",
+          "bytes": 3444,
+          "git": "c1b7b55bf590a67775032928d5f57c77310efc34",
+          "sha256": "d17550080993c462cddd1362081c4b2c313a993a78963980e03579063877ed46",
+          "source": "CriticalEmbedding/ThirdBatch07/FourModeResidualPacketGramIndependentChecks.lean",
+          "kind": "independent_consumer",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 0
+        }
+      ]
+    },
+    {
+      "node": "R8",
+      "phase_one_commit": "7c85327330576c8e638509d8cee4cec5bcf3f434",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeFinitePosition.lean.source.txt",
+          "bytes": 10518,
+          "git": "56b25307ca19ce868640ee24cfccedccfed64c07",
+          "sha256": "73f568c480ffe0268e77c0ac98db5f89f9379d0f278454bb67b32afe9ea390e0",
+          "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeFinitePosition.lean",
+          "kind": "producer",
+          "source_public_theorem_declarations": [
+            "exists_masked_fourModePrimitive_finite_position_budget"
+          ],
+          "source_private_theorem_count": 3
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeFinitePositionIndependentChecks.lean.source.txt",
+          "bytes": 2498,
+          "git": "9839056edce298b4a67364fdce4086592f79d2a7",
+          "sha256": "e2becf7a38eda65a214125744d20bcca4bc13306ef30c709e7803a63f4c653fa",
+          "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeFinitePositionIndependentChecks.lean",
+          "kind": "independent_consumer",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 0
+        }
+      ]
+    },
+    {
+      "node": "R9",
+      "phase_one_commit": "c98f62256f31790bb2e0d3fe2240a5313854aa31",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedTerminalQuadratic.lean.source.txt",
+          "bytes": 15650,
+          "git": "78386809a31278f665aac905b1afe6a4238cd77f",
+          "sha256": "8675062926c1af04613488c8013ffc485b2acf99f86543bb3a3c5f01589b5314",
+          "source": "CriticalEmbedding/ThirdBatch07/MaskedTerminalQuadratic.lean",
+          "kind": "producer",
+          "source_public_theorem_declarations": [
+            "exists_masked_terminal_quadratic_fast_gram_budget"
+          ],
+          "source_private_theorem_count": 5
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedTerminalQuadraticIndependentChecks.lean.source.txt",
+          "bytes": 5134,
+          "git": "5866cb90ed856a593c1972651537952bd40e0321",
+          "sha256": "d0d9959a5c56b1ff3e600b50a79459a588c3598849ebad574c016c54db98e6d9",
+          "source": "CriticalEmbedding/ThirdBatch07/MaskedTerminalQuadraticIndependentChecks.lean",
+          "kind": "independent_consumer",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 0
+        }
+      ]
+    },
+    {
+      "node": "R10",
+      "phase_one_commit": "2bad8056373601284a02c23dfff6881fef236b36",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedTangentStrainChecks.lean.source.txt",
+          "bytes": 16025,
+          "git": "8374e0e0e79510a48413cd98e59a74b8d4a07ccc",
+          "sha256": "01687847fd57f0c79cffd3f53a3086c5c0debd48f6ae6508f8074b7115d1eeec",
+          "source": "CriticalEmbedding/ThirdBatch07/MaskedTangentStrainChecks.lean",
+          "kind": "combined_private_proof_and_independent_example",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 5
+        }
+      ]
+    },
+    {
+      "node": "R11",
+      "phase_one_commit": "2a79cf326d94da1899429c601d95594a5548657d",
+      "status": "UNVERIFIED_CURRENT_SOURCE",
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongCoefficientBudgetChecks.lean.source.txt",
+          "bytes": 7165,
+          "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+          "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22",
+          "source": "CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean",
+          "kind": "combined_private_proof_and_independent_example",
+          "source_public_theorem_declarations": [],
+          "source_private_theorem_count": 2
+        }
+      ]
+    }
+  ],
+  "queued_requests": [
+    {
+      "node": "Q1",
+      "label": "q1-attempt02",
+      "session": 90533,
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "source_inputs": 25,
+      "config_inputs": 3,
+      "full_sources_and_configs_equal_at_snapshot": true,
+      "producer_snapshot_equal": true,
+      "native_log_present": false
+    },
+    {
+      "node": "R4",
+      "label": "r4-attempt02",
+      "session": 33720,
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "source_inputs": 23,
+      "config_inputs": 3,
+      "full_sources_and_configs_equal_at_snapshot": true,
+      "producer_snapshot_equal": true,
+      "native_log_present": false
+    },
+    {
+      "node": "Q2",
+      "label": "q2-attempt02",
+      "session": 4767,
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "source_inputs": 23,
+      "config_inputs": 3,
+      "full_sources_and_configs_equal_at_snapshot": true,
+      "producer_snapshot_equal": true,
+      "native_log_present": false
+    },
+    {
+      "node": "R6",
+      "label": "r6-attempt01",
+      "session": 6837,
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "source_inputs": 23,
+      "config_inputs": 3,
+      "full_sources_and_configs_equal_at_snapshot": true,
+      "producer_snapshot_equal": true,
+      "native_log_present": false
+    }
+  ],
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/TerminalQuadraticGram.lean.source.txt",
+      "bytes": 10451,
+      "git": "2327eae364c11842a840e2b8f9671545a998c971",
+      "sha256": "392b546853733e347f1ee37d2197809eebb4a312d3be5bb5745a59968d3658bc",
+      "source": "CriticalEmbedding/ThirdBatch07/TerminalQuadraticGram.lean",
+      "kind": "producer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/TerminalQuadraticIndependentChecks.lean.source.txt",
+      "bytes": 3137,
+      "git": "b9d9c770b00fa7e8d77e9e0baa4ef6635797857f",
+      "sha256": "0c84a1ed7695b32c16d5aa4c27b1ab39b51af8c2cfd6efcfbf4fba26afbfd75c",
+      "source": "CriticalEmbedding/ThirdBatch07/TerminalQuadraticIndependentChecks.lean",
+      "kind": "independent_consumer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongDonorGram.lean.source.txt",
+      "bytes": 5359,
+      "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+      "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b",
+      "source": "CriticalEmbedding/ThirdBatch07/StrongDonorGram.lean",
+      "kind": "producer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongDonorIndependentChecks.lean.source.txt",
+      "bytes": 1930,
+      "git": "30b88cc22f4cb2de9d9faeee099a78d55d2ce0b3",
+      "sha256": "dd86148dfc241f90f7bb22a5ca0daa888b0d1764baef1b0dbdcb2f5694135356",
+      "source": "CriticalEmbedding/ThirdBatch07/StrongDonorIndependentChecks.lean",
+      "kind": "independent_consumer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/TerminalQuadraticTensor.lean.source.txt",
+      "bytes": 12428,
+      "git": "421f64ca1cb5030ae6908a6c0c7d0aa8e0b8da6f",
+      "sha256": "9f748d2fdc09f2b79715d92b1519917d3a1cf7cbda21852f951e684b080bcca0",
+      "source": "CriticalEmbedding/ThirdBatch07/TerminalQuadraticTensor.lean",
+      "kind": "producer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/TerminalQuadraticTensorIndependentChecks.lean.source.txt",
+      "bytes": 3624,
+      "git": "09e0a0216ff61ecab003c40cdee75c8688618e3f",
+      "sha256": "d4f30256e38973110f6419d7d490b3d274e13d81a292c5717dae6c8aedfe491a",
+      "source": "CriticalEmbedding/ThirdBatch07/TerminalQuadraticTensorIndependentChecks.lean",
+      "kind": "independent_consumer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/FourModeSlowVelocity.lean.source.txt",
+      "bytes": 10683,
+      "git": "70245e10e29deeaf70015074646790ab7c0f971e",
+      "sha256": "409420273ef6ce3bcf2961e0b4209f9a579995f55407ee831e777d6ff3454d35",
+      "source": "CriticalEmbedding/ThirdBatch07/FourModeSlowVelocity.lean",
+      "kind": "producer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/FourModeSlowIndependentChecks.lean.source.txt",
+      "bytes": 2338,
+      "git": "c7a28dc9204af05e2dd1ca296ecf440fa8a4878a",
+      "sha256": "a9974589a9af23360c7d4183a0fd127525a7b31e146d0a2defa7fcb4b1a6b468",
+      "source": "CriticalEmbedding/ThirdBatch07/FourModeSlowIndependentChecks.lean",
+      "kind": "independent_consumer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeSlowVelocity.lean.source.txt",
+      "bytes": 11267,
+      "git": "290ed4a61ae08468727ae8c1a85a2ee583e0019c",
+      "sha256": "4d7194102ef60ee42ed8affe289f11409ffb935ecf6309a4506368d831989b09",
+      "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeSlowVelocity.lean",
+      "kind": "producer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeSlowIndependentChecks.lean.source.txt",
+      "bytes": 3042,
+      "git": "dceeec86a119319bd0175e2e4f96e0058b2beb2e",
+      "sha256": "483fa9e3192bd57db47af308e05fa32d2a25aa67332492a22c17159d376afa71",
+      "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeSlowIndependentChecks.lean",
+      "kind": "independent_consumer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeFastVelocity.lean.source.txt",
+      "bytes": 9498,
+      "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+      "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7",
+      "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeFastVelocity.lean",
+      "kind": "producer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeFastIndependentChecks.lean.source.txt",
+      "bytes": 2452,
+      "git": "f8dce899c720cda1f363130ba932c1ac3d40e53d",
+      "sha256": "3fdb22cabd87a2d087a3505a69e515c42aa20860456d1f0fed4d2c3f1a336f6d",
+      "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeFastIndependentChecks.lean",
+      "kind": "independent_consumer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/FourModeResidualPacketGram.lean.source.txt",
+      "bytes": 13742,
+      "git": "dc33b71602d9c417890ec9822aad28268f46eb8d",
+      "sha256": "1ce7e8f5605f17aa3d1124659d7cac2751965a4364ece9916025f9389fd5c9d0",
+      "source": "CriticalEmbedding/ThirdBatch07/FourModeResidualPacketGram.lean",
+      "kind": "producer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/FourModeResidualPacketGramIndependentChecks.lean.source.txt",
+      "bytes": 3444,
+      "git": "c1b7b55bf590a67775032928d5f57c77310efc34",
+      "sha256": "d17550080993c462cddd1362081c4b2c313a993a78963980e03579063877ed46",
+      "source": "CriticalEmbedding/ThirdBatch07/FourModeResidualPacketGramIndependentChecks.lean",
+      "kind": "independent_consumer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeFinitePosition.lean.source.txt",
+      "bytes": 10518,
+      "git": "56b25307ca19ce868640ee24cfccedccfed64c07",
+      "sha256": "73f568c480ffe0268e77c0ac98db5f89f9379d0f278454bb67b32afe9ea390e0",
+      "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeFinitePosition.lean",
+      "kind": "producer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedFourModeFinitePositionIndependentChecks.lean.source.txt",
+      "bytes": 2498,
+      "git": "9839056edce298b4a67364fdce4086592f79d2a7",
+      "sha256": "e2becf7a38eda65a214125744d20bcca4bc13306ef30c709e7803a63f4c653fa",
+      "source": "CriticalEmbedding/ThirdBatch07/MaskedFourModeFinitePositionIndependentChecks.lean",
+      "kind": "independent_consumer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedTerminalQuadratic.lean.source.txt",
+      "bytes": 15650,
+      "git": "78386809a31278f665aac905b1afe6a4238cd77f",
+      "sha256": "8675062926c1af04613488c8013ffc485b2acf99f86543bb3a3c5f01589b5314",
+      "source": "CriticalEmbedding/ThirdBatch07/MaskedTerminalQuadratic.lean",
+      "kind": "producer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedTerminalQuadraticIndependentChecks.lean.source.txt",
+      "bytes": 5134,
+      "git": "5866cb90ed856a593c1972651537952bd40e0321",
+      "sha256": "d0d9959a5c56b1ff3e600b50a79459a588c3598849ebad574c016c54db98e6d9",
+      "source": "CriticalEmbedding/ThirdBatch07/MaskedTerminalQuadraticIndependentChecks.lean",
+      "kind": "independent_consumer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedTangentStrainChecks.lean.source.txt",
+      "bytes": 16025,
+      "git": "8374e0e0e79510a48413cd98e59a74b8d4a07ccc",
+      "sha256": "01687847fd57f0c79cffd3f53a3086c5c0debd48f6ae6508f8074b7115d1eeec",
+      "source": "CriticalEmbedding/ThirdBatch07/MaskedTangentStrainChecks.lean",
+      "kind": "combined_private_proof_and_independent_example"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongCoefficientBudgetChecks.lean.source.txt",
+      "bytes": 7165,
+      "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+      "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22",
+      "source": "CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean",
+      "kind": "combined_private_proof_and_independent_example"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/queued/q1-attempt02/receipt.json",
+      "bytes": 6473,
+      "git": "8302fb69ff5230da4a270643dd8ab6ac5cdac15f",
+      "sha256": "46e18440a5e34d855b1debf582ab8a972b8d57bbee74675ecb5076fa07619f37",
+      "source": "build-logs/q1-attempt02/receipt.json",
+      "kind": "actual_receipt_snapshot"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/queued/r4-attempt02/receipt.json",
+      "bytes": 6024,
+      "git": "c69779729e6eacba0257b2ed9a5d0b69bbc79c00",
+      "sha256": "3c2efa198395e6afa2b8393b9292d59c98827c76e3d1fe8de81044034e54d561",
+      "source": "build-logs/r4-attempt02/receipt.json",
+      "kind": "actual_receipt_snapshot"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/queued/q2-attempt02/receipt.json",
+      "bytes": 6013,
+      "git": "30b327e81cb48a09a5ab1bb79453e89294f71d5d",
+      "sha256": "cfa9578b32184665f719c1754ff756158fa8de9aee1157fd055707a4c8bc6e1a",
+      "source": "build-logs/q2-attempt02/receipt.json",
+      "kind": "actual_receipt_snapshot"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/queued/r6-attempt01/receipt.json",
+      "bytes": 6035,
+      "git": "c04f595147f4aaae3b11d1dd0356fafa05d7f70e",
+      "sha256": "f848deec5dc3746b135d9360eb4667f273d1fb0c1f8813e2b3e5711ca7658be9",
+      "source": "build-logs/r6-attempt01/receipt.json",
+      "kind": "actual_receipt_snapshot"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/configuration/lakefile.lean.source.txt",
+      "bytes": 360,
+      "git": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "source": "lakefile.lean",
+      "kind": "pinned_configuration_snapshot"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/configuration/lake-manifest.json.source.txt",
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "source": "lake-manifest.json",
+      "kind": "pinned_configuration_snapshot"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/configuration/lean-toolchain.source.txt",
+      "bytes": 25,
+      "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "source": "lean-toolchain",
+      "kind": "pinned_configuration_snapshot"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/runners/run-module-build-strict.py.source.txt",
+      "bytes": 2453,
+      "git": "7f3eba459af86835ae8b27c5e9ee24b1905864c2",
+      "sha256": "92452508256fb0fd01d408e03fbc5310a473023f6698e309b459cdc64b6fe2c4",
+      "source": "build-logs/run-module-build-strict.py",
+      "kind": "unmodified_runner_snapshot"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/runners/run-independent-consumer.py.source.txt",
+      "bytes": 6213,
+      "git": "3a6d6064db38cfe0b7a0c1623f887ecccbc1e1a4",
+      "sha256": "7df8581a05ee81563cb84abcc221bc314b05683b80da2b991950169a72e1bbcf",
+      "source": "build-logs/run-independent-consumer.py",
+      "kind": "unmodified_runner_snapshot"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/assembly/c07-r10-assembly.json",
+      "bytes": 466,
+      "git": "f98ac219a1d6b4db87dc176d5ef8936b837293b4",
+      "sha256": "d88e1506984697a8dd8d4e4a5bf24afdd512827075af2c7082c1003ff4e0060a",
+      "source": "intake/c07-r10-assembly.json",
+      "kind": "static_assembly_receipt"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/assembly/c07-r11-assembly.json",
+      "bytes": 1204,
+      "git": "7fe77f888ad6c292cf06a5219705956464a595a2",
+      "sha256": "07c6ea8491f58414bdde797da36dfc920233e2830b4c4f9f6205255875e70f99",
+      "source": "intake/c07-r11-assembly.json",
+      "kind": "static_assembly_receipt"
+    }
+  ],
+  "accepted_public_theorems": 10,
+  "accepted_public_definitions": 5,
+  "accepted_All": {
+    "bytes": 266,
+    "git": "5c4c5df1650ea53c7f1657f9ac80ba6631cf605d",
+    "sha256": "078588bf26177acc1d232fa630107fd97729983d4bfd3db8ac5395bb343768b4"
+  },
+  "accepted_Checks": {
+    "bytes": 2706,
+    "git": "c063866d87e0a2900923dcff9f65479f54bd5ff7",
+    "sha256": "050f7509d1c43dd4c1d84163e498021a8fac5cc92000531eb7abdfd44dc75121"
+  },
+  "new_native_commands": 0,
+  "new_axiom_results": 0,
+  "global_theorem_1_closed": false,
+  "first_native_failures_published_in": "ad7f5142df31c6c5071157f4a104016d81b9b15c",
+  "producer_runner_scope": "Records initial transitive source/config hashes, lock identity and Lake-to-strict commands; its own final automatic equality checks only the top producer. Full source/config equality at this snapshot is checked separately and recorded above. Raw log hashes and final full closure rechecks must be collected at actual completion.",
+  "independent_runner_scope": "Snapshots and rechecks all imported project sources/configurations before and after its actual strict command and parses the exact unique expected theorem axiom answer; no pending candidate has passed that independent gate.",
+  "remaining_gates": [
+    "actual producer Lake and strict success for the frozen source",
+    "independent complete consumer and actual exact-name standard-axiom result",
+    "full source/config and raw log digest collection at completion",
+    "explicit package integration and its actual Lake/strict gates before promotion"
+  ]
+}

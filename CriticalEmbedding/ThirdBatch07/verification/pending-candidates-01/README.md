@@ -1,0 +1,15 @@
+# Pending candidate sources — snapshot 01
+
+This directory preserves twenty exact Lean source texts for the existing ThirdBatch07 Q1–Q3 and R4–R11 leaves. Each proof head was published and independently read back before its body was written. These files have the `.lean.source.txt` extension for review and recovery. They do not become canonical Lean modules by being archived.
+
+**No candidate in this snapshot is accepted.** No new Lean/Lake command or axiom query is run by making this archive. The accepted inventory remains ten public theorems and five definitions, with the unchanged All/Checks hashes recorded in MANIFEST.json. The global Theorem 1 and its original geometric, installation, correction and convergence obligations remain open.
+
+Nine candidates have a producer and a separately authored complete consumer. R10 and R11 each have a private proof and the independently supplied complete anonymous consumer and exact-name axiom query in one assembled source. Their anonymous examples are not persistent declarations. The presence of a query in source is not its execution or an axiom result.
+
+At this snapshot the four original requests (Q1 repair 02, R4 repair 02, Q2 repair 02 and R6 attempt 01) were waiting for the unchanged shared lock and had executed zero commands. Each saved receipt is an actual byte copy, not a reconstructed report. All of its recursive project inputs and three configurations were independently rehashed at the snapshot and matched; the queued producer snapshot matched too. No missing native log has been replaced with a fabricated empty log. The manifest gives the exact time and session identifiers. These states describe the snapshot only, not a later claim about a still-active process.
+
+The first real Q1/R4/Q2 failures and their original raw logs were already published in ad7f5142df31c6c5071157f4a104016d81b9b15c. This archive preserves the current, still-unverified repairs; it does not replace those historical failures. Q3's current scalar inequality fix was a preventive source-level correction, not a newly observed Q3 compiler failure. The R11 assembly receipt records a pre-write EOF guard failure separately; it was not a Lean run.
+
+The two runner files are exact unmodified snapshots. The producer runner records initial source/configuration hashes and automatically rechecks only its top producer after running; it does not itself enforce complete recursive before/after equality or compute log digests. Those checks are separately required at completion and must be recorded truthfully. The independent consumer runner performs its own complete before/after closure check and exact private/public axiom-name validation. Neither runner is executed by this publication.
+
+No pending source is imported into the accepted All/Checks in this packet. No branch, forced update, additional native queue, descendant, timer or wake task is introduced. Original owners keep the actual signed allocations, chart identities, uniform geometric prices and the global theorem. Formal source inspection and mathematical review do not substitute for the remaining native gates.

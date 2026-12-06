@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-06T19:44:21.165214+00:00",
+  "bytes": 16025,
+  "git": "8374e0e0e79510a48413cd98e59a74b8d4a07ccc",
+  "sha256": "01687847fd57f0c79cffd3f53a3086c5c0debd48f6ae6508f8074b7115d1eeec",
+  "private_head_bytes": 2230,
+  "private_head_git": "ca790b402cdacbc7cdd5f6f73f103a515ab21856",
+  "anonymous_head_bytes": 2191,
+  "anonymous_head_git": "d66030ceab9c0aea7c7153973a5052d0761c3f7f",
+  "private_queries": 1,
+  "public_declarations": 0,
+  "native_runs": 0
+}

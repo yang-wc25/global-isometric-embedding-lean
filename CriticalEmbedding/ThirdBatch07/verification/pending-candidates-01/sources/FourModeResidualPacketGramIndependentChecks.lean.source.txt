@@ -1,0 +1,57 @@
+import CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram
+
+/-! Independent consumption of the full Gram comparison of the two finite packet sums. -/
+
+noncomputable section
+open Filter
+open scoped BigOperators ContDiff Topology
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
+open CriticalEmbedding.Installation.DonorGramJets
+namespace CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGramIndependentChecks
+variable {n d N : ℕ} {ι : Type*}
+local notation "D" => EuclideanSpace ℝ (Fin n)
+local notation "F" => EuclideanSpace ℝ (Fin d)
+local notation "V" => EuclideanSpace ℝ (Fin N)
+local notation "Form" => D →L[ℝ] D →L[ℝ] ℝ
+private local instance dualNorm : NormedAddCommGroup (D →L[ℝ] ℝ) := inferInstance
+private local instance dualSpace : NormedSpace ℝ (D →L[ℝ] ℝ) := inferInstance
+private local instance formNorm : NormedAddCommGroup Form := ContinuousLinearMap.toNormedAddCommGroup
+private local instance formSpace : NormedSpace ℝ Form := inferInstance
+
+#check @CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram.exists_residual_packet_fast_gram_comparison
+#print axioms CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram.exists_residual_packet_fast_gram_comparison
+
+set_option synthInstance.maxHeartbeats 100000 in
+example
+    (J : ℕ) (I : Finset ι) (φ : ι → D → ℝ) (K Ω : Set D)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i ∈ I, ContDiffOn ℝ ∞ (φ i) Ω) :
+    ∃ H > (0 : ℝ), ∀ (M P R : ι → ℝ) (c : D) (s : {w : ℝ // 0 < w})
+      (rm rT ru : ι → {w : ℝ // 0 < w}) (t : ℝ), (s : ℝ) ≤ 1 →
+      0 ≤ t → t ≤ 1 →
+      (∀ i ∈ I, (s : ℝ) / (rm i : ℝ) ≤ t ∧
+        (s : ℝ) / (rT i : ℝ) ≤ t ∧ (s : ℝ) / (ru i : ℝ) ≤ t) →
+      ∀ (O S : Set D) (m : ι → D → ℝ) (T : ι → D → F →L[ℝ] V)
+        (u : ι → D → (Fin 2 → F) × (Fin 2 → F)) (angle : ι → ℝ),
+      IsOpen O → S ⊆ O →
+      Set.MapsTo (fun y : D => c + (s : ℝ) • y) O Ω →
+      Set.MapsTo (fun y : D => c + (s : ℝ) • y) S K →
+      (∀ i ∈ I, JetBudget (J+1) (rm i) Ω ((fun y : D => c + (s : ℝ) • y) '' S) (m i) (M i)) →
+      (∀ i ∈ I, JetBudget (J+1) (rT i) Ω ((fun y : D => c + (s : ℝ) • y) '' S) (T i) (P i)) →
+      (∀ i ∈ I, JetBudget (J+1) (ru i) Ω ((fun y : D => c + (s : ℝ) • y) '' S) (u i) (R i)) →
+      let k := fun a : Fin 2 => (a.val : ℤ) + 1
+      let L : Finset (Fin 2) := Finset.univ
+      let point := fun y : D => c + (s : ℝ) • y
+      let θ := fun (i : ι) (y : D) => angle i + nativePhase (φ i) c s y
+      let pos := fun (y : D) => ∑ i ∈ I, m i (point y) • T i (point y)
+        (harmonicPrimitive L k (u i (point y)).1 (u i (point y)).2 (θ i y))
+      let fast := fun (y : D) => ∑ i ∈ I, (fderiv ℝ (φ i) (point y)).smulRight
+        (m i (point y) • T i (point y)
+          (harmonicPrimitiveVelocity L k (u i (point y)).1 (u i (point y)).2 (θ i y)))
+      JetBudget J nativeScale O S
+        (fun y => nativeChartGramForm (fderiv ℝ pos y) - nativeChartGramForm (fast y))
+        (H * t * (∑ i ∈ I, M i * P i * R i)^2) :=
+  CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram.exists_residual_packet_fast_gram_comparison
+    J I φ K Ω hK hΩ hKΩ hφ
+
+end CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGramIndependentChecks

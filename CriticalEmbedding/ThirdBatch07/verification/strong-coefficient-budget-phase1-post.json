@@ -1,0 +1,113 @@
+{
+  "label": "C07.H7Cross.R11 phase-one strong coefficient scalar consumer",
+  "commit": "2a79cf326d94da1899429c601d95594a5548657d",
+  "parent": "d8eda4fe8d4d06ad1f5cd24df07cd8214d6b40f9",
+  "expected_sha": "d8eda4fe8d4d06ad1f5cd24df07cd8214d6b40f9",
+  "force": false,
+  "tree": "f5b59361fdcce7d0d2a199af529f94cc73139bb3",
+  "update": {
+    "success": true
+  },
+  "prior_attempt": {
+    "candidate": "ea595a57e0b527dfbb944b599d6c1b5384558b25",
+    "parent": "82b5f30ce68011f1187ffa254ddda03d51bb34d2",
+    "expected_sha": "82b5f30ce68011f1187ffa254ddda03d51bb34d2",
+    "force": false,
+    "tree": "ae8802806be57ff6f0ced043b53563e0d3420ce4",
+    "update": {
+      "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T20:10:05Z. Please include `8E99:A30B7:6F64E8C:13AAC7F6:6B15C11C` when reporting this issue.'}]",
+      "error_code": "UNKNOWN"
+    },
+    "actual_head_after": "d8eda4fe8d4d06ad1f5cd24df07cd8214d6b40f9",
+    "compare": {
+      "status": "diverged",
+      "ahead_by": 1,
+      "behind_by": 1,
+      "merge_base": "82b5f30ce68011f1187ffa254ddda03d51bb34d2"
+    },
+    "published": false,
+    "recovery": "Rebuild unchanged three-file payload on independently read latest main; no force or branch"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/STRONG_COEFFICIENT_BUDGET_BLUEPRINT.md",
+      "bytes": 11479,
+      "git": "3856de9311fbf286a8f35eec3745d9dbc7e9b56f",
+      "sha256": "5b7604a67fd9532e134f88d7b0b995dbe36adb0e5c237948fd63aa07096a90fc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "bytes": 25668,
+      "git": "97be931526898c8341687ff8c102cad2ef5538c8",
+      "sha256": "e6a19e94e90e127779f1485ee2ad59e131d66eda8aeefca7e170ea197d938240"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/tangent-real-fourier-post.json",
+      "bytes": 2630,
+      "git": "f0b9c28e365ab202b18689b9f78bf6aee73e70aa",
+      "sha256": "7d78cd56b2222a263491c4c861a9707fdad42514ce986a03fc7db208488252a6"
+    }
+  ],
+  "utf8_bytes": 39777,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/STRONG_COEFFICIENT_BUDGET_BLUEPRINT.md",
+      "bytes": 11479,
+      "expected_git": "3856de9311fbf286a8f35eec3745d9dbc7e9b56f",
+      "remote_git": "3856de9311fbf286a8f35eec3745d9dbc7e9b56f",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "bytes": 25668,
+      "expected_git": "97be931526898c8341687ff8c102cad2ef5538c8",
+      "remote_git": "97be931526898c8341687ff8c102cad2ef5538c8",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/tangent-real-fourier-post.json",
+      "bytes": 2630,
+      "expected_git": "f0b9c28e365ab202b18689b9f78bf6aee73e70aa",
+      "remote_git": "f0b9c28e365ab202b18689b9f78bf6aee73e70aa",
+      "full_content_equal": true,
+      "ok": true
+    }
+  ],
+  "independent": {
+    "agent": "/root/audit",
+    "files": 3,
+    "utf8_bytes": 39777,
+    "full_equal": true,
+    "canonical_path_at_commit": "404",
+    "canonical_path_local_at_readback": "absent",
+    "compare": "ahead 1, behind 0; H7 note modified and two files added; all within ThirdBatch07"
+  },
+  "heads": {
+    "anonymous": {
+      "bytes": 1195,
+      "git": "92de1179232c1fb8bec3a8c0e1d2fd8a25c2b469",
+      "sha256": "d3cac08cdb18de7d59a5a58ddcef71b89ded6f8d7a340e727ce4ee3bc6ede6de"
+    },
+    "private": {
+      "bytes": 1238,
+      "git": "357eeafb599eb47f67e3c19a2bfb2bf87a36a6d8",
+      "sha256": "fb66c378ba450febcb1e5bcc7757c0eba704f31f6914967aa44bd0d7452168ce"
+    }
+  },
+  "status_at_publication": {
+    "canonical_proof_body": 0,
+    "anonymous_consumer_body": 0,
+    "native_commands": 0,
+    "accepted_public_theorems": 10,
+    "accepted_public_definitions": 5,
+    "global_theorem_1_closed": false
+  },
+  "proof_writing_released_only_after_double_full_readback": true,
+  "public_names_added": 0,
+  "claim": {
+    "id": 7464039870,
+    "original_body_fully_read_back": true
+  }
+}
