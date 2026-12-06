@@ -1,0 +1,102 @@
+{
+  "label": "C07.H7Cross.R6 phase-one plan; no native acceptance implied",
+  "commit": "e1af118636d31c460dc513a4e1f30730b15814c9",
+  "parent": "e404823831d22b2512d158d4d6337c9d815faa31",
+  "expected_sha": "e404823831d22b2512d158d4d6337c9d815faa31",
+  "force": false,
+  "tree": "71d872dade230036dbbcc67b532c07b1e06ea11f",
+  "update": {
+    "success": true
+  },
+  "files": 3,
+  "utf8_bytes": 36800,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/FAST_FOUR_MODE_BLUEPRINT.md",
+      "bytes": 12796,
+      "expected_git": "ccb1cc78de8903d30cedb078150838438d26a413",
+      "remote_git": "ccb1cc78de8903d30cedb078150838438d26a413",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/RESIDUAL_SELF_GRAM_REUSE.md",
+      "bytes": 8724,
+      "expected_git": "de61040473ae791a8f52dc8b77ece66d5ad5eba6",
+      "remote_git": "de61040473ae791a8f52dc8b77ece66d5ad5eba6",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/four-mode-packet-post.json",
+      "bytes": 15280,
+      "expected_git": "4e6af2d9e0bc2e149a7d34d4191e0593e9f37cc2",
+      "remote_git": "4e6af2d9e0bc2e149a7d34d4191e0593e9f37cc2",
+      "full_content_equal": true,
+      "ok": true
+    }
+  ],
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/FAST_FOUR_MODE_BLUEPRINT.md",
+        "status": "added",
+        "sha": "ccb1cc78de8903d30cedb078150838438d26a413"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/RESIDUAL_SELF_GRAM_REUSE.md",
+        "status": "added",
+        "sha": "de61040473ae791a8f52dc8b77ece66d5ad5eba6"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/four-mode-packet-post.json",
+        "status": "added",
+        "sha": "4e6af2d9e0bc2e149a7d34d4191e0593e9f37cc2"
+      }
+    ]
+  },
+  "independent": {
+    "agent": "/root/audit",
+    "commit": "e1af118636d31c460dc513a4e1f30730b15814c9",
+    "full_readback_files": 3,
+    "utf8_bytes": 36800,
+    "all_equal": true,
+    "blobs": [
+      "ccb1cc78de8903d30cedb078150838438d26a413",
+      "de61040473ae791a8f52dc8b77ece66d5ad5eba6",
+      "4e6af2d9e0bc2e149a7d34d4191e0593e9f37cc2"
+    ],
+    "compare": "ahead1 behind0, exactly the three listed additions"
+  },
+  "full_public_statement": {
+    "bytes": 1382,
+    "git": "9f3380072e33a01706f9abd2042eab4ba309b026",
+    "sha256": "4d0fcb82c90c3d836dd8307b93fb51d36d6342dd48a01e5cd31d80cf04378fb5"
+  },
+  "claim": {
+    "id": 7462601148,
+    "full_readback_equal": true
+  },
+  "first_ref_attempt": {
+    "expected_sha": "8af627fbbff082f9bf6f72f49736efc8788897ed",
+    "candidate": "b2fa8b6e3d92a7d07d0f8c55a852ce47590ca8ab",
+    "tree": "65a7dd8978ea361e497dfa90401a99f20dff28f4",
+    "force": false,
+    "result": "UNKNOWN GraphQL failure at 2026-12-06T18:34:55Z",
+    "observed_main": "e404823831d22b2512d158d4d6337c9d815faa31",
+    "candidate_vs_observed": "diverged, ahead1 behind1; candidate not published",
+    "old_base_vs_observed": "ahead1, only ThirdBatch04 H8 plan documents",
+    "recovery": "Rematerialized the same three payloads on the observed latest tree; one-parent non-forced CAS succeeded."
+  },
+  "status": {
+    "phase_one_complete": true,
+    "producer_authorized_after_double_readback": true,
+    "producer_native_passed": false,
+    "consumer_native_passed": false,
+    "global_theorem_1_closed": false
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "recorded_at_utc": "2026-12-06T18:45:10.129028+00:00",
+  "purpose": "Actual first-failure evidence; no candidate proof is accepted by this archive.",
+  "first_failures": [
+    {
+      "label": "q1-attempt01",
+      "module": "CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram",
+      "start": "2026-12-06T18:29:31.219066+00:00",
+      "end": "2026-12-06T18:32:10.528887+00:00",
+      "exit_code": 1,
+      "source_unchanged": true,
+      "files": {
+        "native.log": {
+          "bytes": 54012,
+          "git": "bd673a20cb0202327b2d286df9377ae733a746a7",
+          "sha256": "5e535247941d4dccc40810fd45730a03d6a3ebcbcf3d9bd9172d4706b63cc42d"
+        },
+        "producer.lean.txt": {
+          "bytes": 10471,
+          "git": "89ca2fd3746d85f6245ca1c904944ce6e517447d",
+          "sha256": "a7f96f8dc3958f8f760d3945ea738ce34114e0554fb0cb54f0265a1c43bf7f6a"
+        },
+        "receipt.json": {
+          "bytes": 7208,
+          "git": "3b0671295f34208f44af6e8e51ac0c823534ae75",
+          "sha256": "cdabdf7fe46380d4bd39bfffaacc264e6339562675bf24089cf0fe1ee07558b3"
+        }
+      }
+    },
+    {
+      "label": "r4-attempt01",
+      "module": "CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity",
+      "start": "2026-12-06T18:35:47.040747+00:00",
+      "end": "2026-12-06T18:37:47.573326+00:00",
+      "exit_code": 1,
+      "source_unchanged": true,
+      "files": {
+        "native.log": {
+          "bytes": 63239,
+          "git": "862a2f85a4ee84f3e4a44402e1c18178ae057297",
+          "sha256": "03ac13debd3860cbfae772bfd006bcc376a0bde715d946df36c87cb56c409b0e"
+        },
+        "producer.lean.txt": {
+          "bytes": 10575,
+          "git": "c43c0a19b84f377ea1fb3210f544eb2b3e8769f4",
+          "sha256": "74b2c19ef30257f3e053dde01c1f16754aa4476d50fa1fa0c23e3f64bf0ad8fa"
+        },
+        "receipt.json": {
+          "bytes": 6758,
+          "git": "771871981174fbf3211543537e4e65d70854682c",
+          "sha256": "f60d80501654e3b557c7d419d9f1db43351b6162c410ad0c2a319d131292783e"
+        }
+      }
+    },
+    {
+      "label": "q2-attempt01",
+      "module": "CriticalEmbedding.ThirdBatch07.StrongDonorGram",
+      "start": "2026-12-06T18:37:47.579719+00:00",
+      "end": "2026-12-06T18:39:57.593860+00:00",
+      "exit_code": 1,
+      "source_unchanged": true,
+      "files": {
+        "native.log": {
+          "bytes": 54248,
+          "git": "f3437fd810f891d35ed77fd509f4afd5aff776dc",
+          "sha256": "96c5e57f9b40062918dcf7931456a5d961d7e4c1a3b492169df950df1450c46e"
+        },
+        "producer.lean.txt": {
+          "bytes": 5359,
+          "git": "3be570080a8af343ecdbcc0c3272c567b11cb544",
+          "sha256": "01d438ff4dd94b9bf22cbad90843d1eea2e1e530369aa1dd8f40724f9a690215"
+        },
+        "receipt.json": {
+          "bytes": 6741,
+          "git": "79fb9c6cd43300b0e291e1a18d31641675f7b200",
+          "sha256": "90717a6b2036ca37d0cb501b8dd0b8b298086a4a82890121b5939462aa5f7b72"
+        }
+      }
+    }
+  ],
+  "later_attempt_snapshot": {
+    "q1-attempt02": {
+      "state": "WAITING_FOR_LOCK",
+      "queued": "2026-12-06T18:33:42.574436+00:00",
+      "started": null,
+      "ended": null,
+      "commands": [],
+      "source_unchanged": null,
+      "frozen_source": {
+        "bytes": 10451,
+        "git": "2327eae364c11842a840e2b8f9671545a998c971",
+        "sha256": "392b546853733e347f1ee37d2197809eebb4a312d3be5bb5745a59968d3658bc"
+      }
+    },
+    "r4-attempt02": {
+      "state": "WAITING_FOR_LOCK",
+      "queued": "2026-12-06T18:40:37.458224+00:00",
+      "started": null,
+      "ended": null,
+      "commands": [],
+      "source_unchanged": null,
+      "frozen_source": {
+        "bytes": 10683,
+        "git": "70245e10e29deeaf70015074646790ab7c0f971e",
+        "sha256": "409420273ef6ce3bcf2961e0b4209f9a579995f55407ee831e777d6ff3454d35"
+      }
+    },
+    "q2-attempt02": {
+      "state": "WAITING_FOR_LOCK",
+      "queued": "2026-12-06T18:41:24.005106+00:00",
+      "started": null,
+      "ended": null,
+      "commands": [],
+      "source_unchanged": null,
+      "frozen_source": {
+        "bytes": 5359,
+        "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+        "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b"
+      }
+    },
+    "r6-attempt01": {
+      "state": "WAITING_FOR_LOCK",
+      "queued": "2026-12-06T18:41:25.181575+00:00",
+      "started": null,
+      "ended": null,
+      "commands": [],
+      "source_unchanged": null,
+      "frozen_source": {
+        "bytes": 9498,
+        "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+        "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7"
+      }
+    }
+  },
+  "accepted_theorems": 10,
+  "accepted_definitions": 5,
+  "global_theorem_1_closed": false,
+  "q3_static_only": {
+    "original_archived_locally": "intake/q3-static01.lean.txt",
+    "old_git": "9c10374ec23ce878808f8d1382cbb18ec0774434",
+    "new_git": "421f64ca1cb5030ae6908a6c0c7d0aa8e0b8da6f",
+    "change": "Use add_le_add le_rfl for the right summand, as required by the actual Q2 API diagnostic; unchanged full public statement.",
+    "native_commands": 0
+  },
+  "diagnostics": {
+    "Q1": "dsimp only at raw made no progress; delete exactly that line.",
+    "R4": "Parenthesize both summands under Finset sum; remove a truly unused simp argument; explicitly lower smooth affine order from infinity to J+1; rewrite the same explicit affine-composite derivative.",
+    "Q2": "Replace add_le_add_left hslow _ with add_le_add le_rfl hslow.",
+    "R4_error_recovery": "sorry () and declaration uses sorry in the failed compiler transcript are elaborator error recovery after unknown i, not source proof terms. Neither frozen source contains a user-written sorry/admit/custom axiom."
+  },
+  "gate": "Each new native attempt still needs successful Lake, strict producer, independent full-head consumer, and actual standard-only #print axioms; later source release also has the explicit package gate."
+}
