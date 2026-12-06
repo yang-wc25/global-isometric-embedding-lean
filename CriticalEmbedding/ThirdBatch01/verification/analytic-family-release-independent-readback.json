@@ -1,0 +1,259 @@
+{
+  "fixed_commit": "0c2b50d40aebc1621b36ee0ce9f7730dbf4d5adb",
+  "sole_parent": "eae08f682909a5a1f8fcc53dcfe6c8f3b7a11ea6",
+  "independent_reviewed_at": "2026-12-06 23:35:44 UTC",
+  "method": "Fresh full file GETs by immutable commit, bytewise UTF-8 comparisons to the frozen payload, independently recomputed Git blob SHA-1 and SHA-256, ten direct parent/child tree GETs and complete recursive owned-tree guards.",
+  "file_count": 16,
+  "total_bytes": 252452,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 24580,
+      "git_blob": "25f5f51924b077ac892489e122af67d14a439ae2",
+      "sha256": "279bae9c8f03d5698af872518799e2408892c225d467043f5e9d2a05fe405f0c"
+    },
+    {
+      "path": "INTERFACES.md",
+      "bytes": 6839,
+      "git_blob": "e562c6853f4026252550823c752b79316719c9c8",
+      "sha256": "aade8102ff3055e3190a77e5e3012b80418cf5512b72f7323275ac1c9057b592"
+    },
+    {
+      "path": "MovingRegisterHandoff.md",
+      "bytes": 23453,
+      "git_blob": "e96aa473a583c49e73944a4c6c936335e92c1440",
+      "sha256": "bde9eca80861ee3c3655ec08455cc7b6d67fc68959465c07ff99a0b5cee0c5d1"
+    },
+    {
+      "path": "AnalyticPivotFamilyCheckPlan.md",
+      "bytes": 11011,
+      "git_blob": "98e9b738037cab46001de51d4f3c335959f40bc6",
+      "sha256": "3be47994d4c61bf6cbac46bc1f8f118634618253cd3d5fc79cb5a00f04da56ae"
+    },
+    {
+      "path": "AnalyticPivotFamilyChecks.lean",
+      "bytes": 6646,
+      "git_blob": "6eeee0d139ff402e78e23c3f700ee9a6fc7fa116",
+      "sha256": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0"
+    },
+    {
+      "path": "verification/AnalyticPivotFamilySignatureQuery.lean",
+      "bytes": 6932,
+      "git_blob": "e499c021ddd7a177f5e60b87cf9dfb049daa0fe0",
+      "sha256": "5010b2f347bbeead484b17b91af9ac80a3f25688f1d43124b4aa212a95b88b93"
+    },
+    {
+      "path": "verification/analytic-family-query-identity.json",
+      "bytes": 2322,
+      "git_blob": "5674c6a02bb68f2086d6052159f90528c2adcade",
+      "sha256": "153e0221ebcd3e6982f6a3894b4b4af8924ba31a58cc2341002d703f59194ef4"
+    },
+    {
+      "path": "verification/analytic-family-native-records.json",
+      "bytes": 115894,
+      "git_blob": "fc8dae123fd5b287e85858e937be7387da7b77b4",
+      "sha256": "acea65756bfb5185a92f82bf93c9c43bc2f8315697be22fa933d6fd087714a28"
+    },
+    {
+      "path": "verification/analytic-family-native-independent-review.json",
+      "bytes": 8225,
+      "git_blob": "7ff699cdc83facdc5ab816c02269c6097cd049cf",
+      "sha256": "43eb6e79deba819bd139b32b4a7546347717a1de5dd9c283e715f6f554962cd3"
+    },
+    {
+      "path": "verification/analytic-family-proof-review.md",
+      "bytes": 3132,
+      "git_blob": "e75e9834453d419ed18c7a92525c9865106156ee",
+      "sha256": "a23a89b0dfcbd3fe214d8dd7898c4cb7f6530238bcc55035cf9ac1ae8031603e"
+    },
+    {
+      "path": "verification/analytic-family-native-records-independent-decode.json",
+      "bytes": 1469,
+      "git_blob": "d460b40a4d51c2957a3f327e35edb77a5c6e1b0b",
+      "sha256": "be16c848ec3d7ef6a2686ffbfc3971bed912658e28e717d6230b8dc5768e36e8"
+    },
+    {
+      "path": "verification/analytic-family-native-records-root-verification.json",
+      "bytes": 7883,
+      "git_blob": "5bd3e401d5917b8500cde68a36b8e38490df7317",
+      "sha256": "90878faf52b003b98428a7ef5a9ee5862a5f5c7b023b847c96f650d5ddd9e6ef"
+    },
+    {
+      "path": "verification/analytic-family-recovery-01/phase1-publication.json",
+      "bytes": 6915,
+      "git_blob": "062c0e7012e78492bf431ac9232db841de43dda5",
+      "sha256": "888e01492622bec70d75ff8a12138136586626975dcfd2465d09a8ef9949ba99"
+    },
+    {
+      "path": "verification/analytic-family-application-publication.json",
+      "bytes": 5139,
+      "git_blob": "e9578f3a4a53e309ab1a9107e9d5dd03b9977112",
+      "sha256": "456288421caa7a87e2297041e128f603422d4ed97bbe3e748fa12aefd98e1386"
+    },
+    {
+      "path": "verification/analytic-family-application-independent-readback.json",
+      "bytes": 2387,
+      "git_blob": "3b5962955ee54e4cf3cf60adc7aed0cd1a55d25a",
+      "sha256": "837843eec2e21167e3c707a4165cfd03a41a32ce916eec0da63f1cf0c6d11272"
+    },
+    {
+      "path": "verification/analytic-family-release-manifest.json",
+      "bytes": 19625,
+      "git_blob": "1154ee3a45b71706b928bb07bc2a6fbb01fbadb4",
+      "sha256": "1a4bc012f9be3704aa7be481d7e1a81116b05263cc37865a5753e4c40bb26bb0"
+    }
+  ],
+  "full_payload_equal_by_bytes": true,
+  "direct_tree_pairs_parent_then_child": {
+    "root": [
+      {
+        "sha": "465b2ae16b897b81319d54279284a96c8a6840e8",
+        "entries": 13
+      },
+      {
+        "sha": "61e285a8f1e08b18b45ae5a0e0bed2603ae25ab5",
+        "entries": 13
+      }
+    ],
+    "CriticalEmbedding": [
+      {
+        "sha": "c29edbdb5fe2bf8d773e29f0a7244406c265c40d",
+        "entries": 30
+      },
+      {
+        "sha": "eb63c2f1cc3796e40523350edafae07a93dea8f3",
+        "entries": 30
+      }
+    ],
+    "ThirdBatch01": [
+      {
+        "sha": "0fd292bcae9fee25f2366b71a982666ff9bf0fa1",
+        "entries": 22
+      },
+      {
+        "sha": "66861139622de8f2a0b17a4c204319369dd262dd",
+        "entries": 23
+      }
+    ],
+    "verification": [
+      {
+        "sha": "e6fc149ab2b4b376a93ab5e0918d07a3c035aabd",
+        "entries": 21
+      },
+      {
+        "sha": "0358f908ddf475880234e70b9536f6a49637c316",
+        "entries": 31
+      }
+    ],
+    "analytic-family-recovery-01": [
+      {
+        "sha": "9087de752ceee94332840d4b738f88df5a7476c7",
+        "entries": 6
+      },
+      {
+        "sha": "01dae60e5e4e6f71c7363837692b196dd384290b",
+        "entries": 7
+      }
+    ]
+  },
+  "tree_guard": {
+    "root_siblings_preserved": 12,
+    "critical_embedding_siblings_preserved": 29,
+    "old_owned_leaves": 47,
+    "new_owned_leaves": 59,
+    "old_owned_leaves_preserved": 43,
+    "appended": [
+      "AnalyticPivotFamilyCheckPlan.md",
+      "INTERFACES.md",
+      "MovingRegisterHandoff.md",
+      "README.md"
+    ],
+    "added": [
+      "AnalyticPivotFamilyChecks.lean",
+      "verification/AnalyticPivotFamilySignatureQuery.lean",
+      "verification/analytic-family-application-independent-readback.json",
+      "verification/analytic-family-application-publication.json",
+      "verification/analytic-family-native-independent-review.json",
+      "verification/analytic-family-native-records-independent-decode.json",
+      "verification/analytic-family-native-records-root-verification.json",
+      "verification/analytic-family-native-records.json",
+      "verification/analytic-family-proof-review.md",
+      "verification/analytic-family-query-identity.json",
+      "verification/analytic-family-recovery-01/phase1-publication.json",
+      "verification/analytic-family-release-manifest.json"
+    ],
+    "deleted": 0,
+    "complete_old_prefixes_by_direct_parent_GET": {
+      "AnalyticPivotFamilyCheckPlan.md": {
+        "bytes": 9013,
+        "git_blob": "c5b77398cb7d1c58eda9bc45b5138a76cf5a40d7"
+      },
+      "INTERFACES.md": {
+        "bytes": 5558,
+        "git_blob": "d2359eefc4d6027f3ce1248b29c999d41068fb5c"
+      },
+      "MovingRegisterHandoff.md": {
+        "bytes": 22111,
+        "git_blob": "83aaed87f66fe7482f71ad93501bc627f5a4a76c"
+      },
+      "README.md": {
+        "bytes": 21469,
+        "git_blob": "3ecd4b1aa0146039650268846b3075f5a5a3aca2"
+      }
+    }
+  },
+  "actual_parent_input_files_verified_byte_for_byte": 24,
+  "verified_frozen_header_bytes": 1863,
+  "source_and_private_query": {
+    "anonymous_canonical_examples": 1,
+    "new_public_names": 0,
+    "binders_and_conclusion_identical_bytes": 1641,
+    "canonical_proof_body_identical_bytes": 4783,
+    "canonical_bytes_recovered_by_reversal": 6646
+  },
+  "archive_full_fixed_commit_payload_redecoded": {
+    "file_count": 22,
+    "raw_json_bytes": 349143,
+    "gzip_bytes": 79353,
+    "source_entries": [
+      25,
+      25,
+      26
+    ],
+    "source_entries_compared_to_original_bytes": 76
+  },
+  "previous_post_receipts": {
+    "restored_phase_one_root_bytes": 6915,
+    "application_root_bytes": 5139,
+    "application_independent_bytes": 2387,
+    "all_three_original_receipts_match": true
+  },
+  "original_lease": {
+    "label": "analytic-family-lease-01",
+    "last_state": "WAITING_FOR_LOCK",
+    "commands": [],
+    "native_exit_code": null,
+    "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS"
+  },
+  "recovery_lease": {
+    "label": "analytic-family-lease-02",
+    "true_command_exit_codes": [
+      1,
+      0,
+      0
+    ],
+    "accepted_gate_names": [
+      "02-build-02",
+      "02-query-01"
+    ],
+    "actual_same_body_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ellipsis_count": 0,
+    "released_explicitly": true
+  },
+  "new_native_runs_during_this_review": 0,
+  "theorem_1_status": "OPEN"
+}

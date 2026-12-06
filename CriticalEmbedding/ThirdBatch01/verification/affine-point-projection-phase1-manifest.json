@@ -1,0 +1,114 @@
+{
+  "kind": "TB01.A1 phase-one frozen statement and reuse packet",
+  "preparation_base": "df8fa802bbecfa3a8505d123d200b11d85b96fdf",
+  "preparation_root": "7299c91e2f58967159ccd67d5f9c59b6d248fc5b",
+  "preparation_CriticalEmbedding_tree": "37d7d59444f28ea4cfd1a860f7d0f4b9f8cb6b80",
+  "owned_old_tree": "66861139622de8f2a0b17a4c204319369dd262dd",
+  "claim_issue": 1,
+  "claim_comment": 7467433583,
+  "planned_public_name": "CriticalEmbedding.ThirdBatch01.pointToPoint_mem_comap_rename_image_iff",
+  "planned_public_count": 1,
+  "canonical_Lean_changes": 0,
+  "proof_bodies": 0,
+  "native_commands": 0,
+  "header": {
+    "bytes": 960,
+    "git": "f6c171bd9a87f203e221659ffec13c90c7540e7a",
+    "sha256": "1ce74c524c5f8f31bc9c39f9f08787c6540d831e9ad6203252baec27586116d5"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-projection-head.lean.txt",
+      "bytes": 960,
+      "git": "f6c171bd9a87f203e221659ffec13c90c7540e7a",
+      "sha256": "1ce74c524c5f8f31bc9c39f9f08787c6540d831e9ad6203252baec27586116d5",
+      "change": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/AffinePointProjectionPlan.md",
+      "bytes": 8493,
+      "git": "02b01d2675de774496ee298641f5434d8ee69b4d",
+      "sha256": "5d70272a83aa9a5760aadd2d0fdd991750a271d2c818248024fadede048eaca1",
+      "change": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-projection-reuse.md",
+      "bytes": 4623,
+      "git": "8b442ee61a33c365705b64390e1a9d59ec4456b7",
+      "sha256": "4c4231640fe382de194ea053d929da5a2537a05a842556d4946ae958fc7a466e",
+      "change": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-projection-phase1-audit.md",
+      "bytes": 2789,
+      "git": "03be7f99b467a40329d5d3a92495b6140786a3a9",
+      "sha256": "c8220022849fd27df724e1be428700066006b53dc10953fcc7dc264ff5dca2fe",
+      "change": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-family-release-publication.json",
+      "bytes": 6867,
+      "git": "906c1d66f525fc63b2fd68bb28603583fac0a094",
+      "sha256": "319608161766aa457cc3473edb2260a7fee0a3ad9493315e3f4e40985c1fffac",
+      "change": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-family-release-independent-readback.json",
+      "bytes": 8742,
+      "git": "574166f19407a2a2228a28fdf7b291aef092c821",
+      "sha256": "6f3ec62973828ed88a29c2b81b05cce6abc000d5e8a0065d9490ea2924b89135",
+      "change": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "bytes": 26168,
+      "git": "6fd53871d11f1ea763b66c1eb397034d0263dd13",
+      "sha256": "51c9d7269310c7f92361835bf4c3f0f4e59c81d58367717c626e890f01322585",
+      "change": "append",
+      "old": {
+        "bytes": 24580,
+        "git": "25f5f51924b077ac892489e122af67d14a439ae2",
+        "sha256": "279bae9c8f03d5698af872518799e2408892c225d467043f5e9d2a05fe405f0c"
+      },
+      "appended": {
+        "bytes": 1588,
+        "git": "4a1940f4429a0ae7e085e4d03dca1115899b1e9a",
+        "sha256": "4151a9a46f64a929529701707c12c144be5811a171bb46dda05929683ff7c402"
+      },
+      "prefix_preserved": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/INTERFACES.md",
+      "bytes": 7667,
+      "git": "3e15a2b2b13523585b79df20d5d7ac0469d2fa1a",
+      "sha256": "89b0c149584d38f020b4893f12e416194823906110f1f7f56c6c23ca7a108c6c",
+      "change": "append",
+      "old": {
+        "bytes": 6839,
+        "git": "e562c6853f4026252550823c752b79316719c9c8",
+        "sha256": "aade8102ff3055e3190a77e5e3012b80418cf5512b72f7323275ac1c9057b592"
+      },
+      "appended": {
+        "bytes": 828,
+        "git": "49666a5f5f6589dcfa6d88d42832f1f5dc9f0e6f",
+        "sha256": "267bdc544dbc7fc8d84ac81c1a61e97e801e7310e4df73f6e9f6243f653e356f"
+      },
+      "prefix_preserved": true
+    }
+  ],
+  "file_count_before_manifest": 8,
+  "bytes_before_manifest": 66309,
+  "expected_owned_leaf_counts": [
+    59,
+    66
+  ],
+  "expected_appends": 2,
+  "expected_additions_including_manifest": 7,
+  "expected_deletions": 0,
+  "unchanged_root_siblings": 12,
+  "unchanged_CriticalEmbedding_siblings": 29,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "implementation_gate": "Exact Issue registration and root plus independent full fixed-commit readbacks of this phase-one packet precede proof bodies. Final publication parent and post-readbacks are separate later records.",
+  "exact_global_theorem": "OPEN"
+}

@@ -1,0 +1,26 @@
+module
+
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.Spectrum.Prime.Jacobson
+public import Mathlib.RingTheory.Spectrum.Prime.ConstructibleSet
+
+@[expose] public section
+
+namespace CriticalEmbedding.ThirdBatch01
+
+universe u v w
+
+/-- A spectral projection over a fixed affine point has a witness with coordinates
+in the same algebraically closed field, retaining every given base coordinate. -/
+theorem pointToPoint_mem_comap_rename_image_iff
+    {I : Type u} {J : Type v} {K : Type w}
+    [Field K] [IsAlgClosed K] [Finite I] [Finite J]
+    (S : Set (PrimeSpectrum (MvPolynomial (I ⊕ J) K)))
+    (hS : Topology.IsConstructible S) (x : I → K) :
+    MvPolynomial.pointToPoint (k := K) x ∈
+        Set.image
+          (PrimeSpectrum.comap
+            (MvPolynomial.rename (R := K) (Sum.inl : I → I ⊕ J)).toRingHom)
+          S ↔
+      ∃ y : J → K,
+        MvPolynomial.pointToPoint (k := K) (Sum.elim x y) ∈ S
