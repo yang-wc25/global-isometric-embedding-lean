@@ -1,0 +1,242 @@
+{
+  "phase": "one_remote_contract_pre_registration",
+  "window": "new-batch-10-of-10",
+  "owned_prefix": "CriticalEmbedding/NewBatch10/",
+  "baseline": {
+    "commit": "56cac98b25024e6971166a75148baad6f2f57331",
+    "tree": "cf6035d6f62afdc68abd3fcaac5214d99f64b37a",
+    "complete_nontruncated_tree": true,
+    "blob_count": 10803
+  },
+  "registration": {
+    "status": "not_yet_posted",
+    "source_creation_authorized_by_this_record": false,
+    "proof_integration_authorized_by_this_record": false
+  },
+  "execution_boundary": {
+    "executor": "existing environment offline; no replacement environment started",
+    "last_complete_local_foreign_sync": {
+      "commit": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+      "files": 2151
+    },
+    "remote_source_alignment_only": true,
+    "local_current_source_and_object_state_unknown": true,
+    "T18_postpublication_round3_result": "unknown; no actual exit status obtained"
+  },
+  "scheduling_decision": "Only phase-one registration is advanced after complete remote source and rule review. Prior B10 promises to defer registration until recovery are explicitly superseded for this step; local synchronization, source creation/integration and every compiler gate still wait for the original executor.",
+  "graph": {
+    "FJP0": {
+      "depends": [],
+      "goal": "Freeze the exact contract, source inventory and non-overlapping claim."
+    },
+    "FJP1": {
+      "depends": [
+        "FJP0"
+      ],
+      "goal": "Actual product derivative and linear map of scalar joint jets into product-jet span."
+    },
+    "FJP2": {
+      "depends": [
+        "FJP0"
+      ],
+      "goal": "Finite value synthesis onto, target finite dimensionality, continuous linear right inverse."
+    },
+    "FJP3": {
+      "depends": [
+        "FJP1",
+        "FJP2"
+      ],
+      "goal": "Same value coefficients and moving-term-corrected covectors span every vector first jet."
+    },
+    "FJP4": {
+      "depends": [
+        "FJP3"
+      ],
+      "goal": "One finite coefficient array realizes the value and actual fderiv of the same finite-sum function."
+    }
+  },
+  "future_sources": [
+    "CriticalEmbedding/NewBatch10/FirstJetProducts.lean",
+    "CriticalEmbedding/NewBatch10/FirstJetProductsChecks.lean"
+  ],
+  "source_absence": {
+    "latest_remote_full_tree": true,
+    "last_actual_local_pre_outage_check": true,
+    "no_source_written_since_that_observation": true
+  },
+  "exact_public_name": "CriticalEmbedding.NewBatch10.span_firstJets_of_smul",
+  "exact_headers": [
+    {
+      "role": "producer",
+      "text": "theorem span_firstJets_of_smul {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [Finite κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x) (ht : ∀ j, DifferentiableAt ℝ (t j) x)\n    (hscalar : Submodule.span ℝ (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun j ↦ t j x) = ⊤) :\n    Submodule.span ℝ (Set.range fun p : ι × κ ↦\n      (s p.1 x • t p.2 x, fderiv ℝ (fun y ↦ s p.1 y • t p.2 y) x)) = ⊤",
+      "utf8_bytes_without_final_newline": 596,
+      "sha256_without_final_newline": "3528928818e045af4fd32dff5eb32a0719d1f155bdffb0a7bd0a9dd7630d2441"
+    },
+    {
+      "role": "anonymous_application",
+      "text": "example {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [Fintype ι] [Fintype κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x) (ht : ∀ j, DifferentiableAt ℝ (t j) x)\n    (hscalar : Submodule.span ℝ (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun j ↦ t j x) = ⊤) :\n    ∀ (v : F) (D : X →L[ℝ] F), ∃ c : ι × κ → ℝ,\n      let u : X → F := fun y ↦ ∑ p : ι × κ, c p • (s p.1 y • t p.2 y)\n      u x = v ∧ fderiv ℝ u x = D",
+      "utf8_bytes_without_final_newline": 634,
+      "sha256_without_final_newline": "edbc7d9804fd429bc2cf0550c60d249f718401975fb463a99fbfee4487f116a1"
+    }
+  ],
+  "planned_imports": {
+    "producer_public": [
+      "Mathlib.Analysis.Calculus.FDeriv.Mul",
+      "Mathlib.Topology.Algebra.Module.FiniteDimension"
+    ],
+    "observer_ordinary": [
+      "CriticalEmbedding.NewBatch10.FirstJetProducts"
+    ]
+  },
+  "prior_published_readable_contract": {
+    "commit": "65c851d461d8ae3329d489758d94cd5953f97e90",
+    "path": "CriticalEmbedding/NewBatch10/FirstJetProductsGeometricHandoff.md",
+    "git_blob_sha1": "94c17fca3011fac3400a27e5d05966e3e551a938",
+    "bytes": 11935
+  },
+  "historical_offline_plan": {
+    "bytes": 14825,
+    "git_blob_sha1": "0cf3758d19c43ddeacc748b58033a9fd10ce5393",
+    "newly_retrieved_from_disk": false,
+    "newly_retrieved_from_github": false,
+    "actual_pre_outage_three_agent_and_root_review": true
+  },
+  "artifacts": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetProductsRemotePlan.md",
+      "bytes": 13138,
+      "git_blob_sha1": "9e219b56db22916dff298986a1bcc506a8e1730f",
+      "sha256": "7f8229b2717c02e2c21ce3d1e8d9a2e0ffe79b23328fcbed3a22735ef1eb6e95"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-reuse-inventory.json",
+      "bytes": 41685,
+      "git_blob_sha1": "a485b1a08176a3f917714ec44ed0186a1c166f8c",
+      "sha256": "b675377d928a922d51785626f88b06d27e0bf467b8c7d8d7664a75b4bc200786"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-remote-source-inventory.json",
+      "bytes": 41108,
+      "git_blob_sha1": "db0217f4d75e9643bbfe3516981c1a45694b5957",
+      "sha256": "204c38b64bb912670f42213dcecdafde95373a8b508b1812f07603ef67e2786d"
+    }
+  ],
+  "claims_review": {
+    "full_comments_read": 529,
+    "previous_518_bodies_unchanged": true,
+    "latest_id": 7449077268,
+    "new_since_518": [
+      {
+        "id": 7448662254,
+        "updated_at": "2026-12-06T00:48:21Z",
+        "body_sha256": "400d5e19ee489f043055033715bd3e0686cb183a956f6fc8a61f44c6c85fc5ac",
+        "title": "【新增 B01 第29包已发89/89｜同一已选ordinary角点的真实材料族与原生度量读出】"
+      },
+      {
+        "id": 7448728956,
+        "updated_at": "2026-12-06T00:53:01Z",
+        "body_sha256": "a2cc8d6a3a460c2e095082eab3adda9963d0ac3e8dbb6f087a1b6c3abec3146a",
+        "title": "【新增 B09 运行状态续登记｜FL 三个最终进程均真通过，执行器断线，保留原认领】"
+      },
+      {
+        "id": 7448733036,
+        "updated_at": "2026-12-06T00:53:19Z",
+        "body_sha256": "389ecb1a64dd12d562195be7448540259a34ea102c1dfae9ea4031ceb55e46ff",
+        "title": "【新增 B10 T18 已发37/37｜实际算子求值导数的完整像空间；T19仍仅阶段一】"
+      },
+      {
+        "id": 7448761402,
+        "updated_at": "2026-12-06T00:55:11Z",
+        "body_sha256": "6f87525e0955b92dae11ffee5ac3c4d821e56309e1892403afb4dc3afddff73e",
+        "title": "【新增 B03 CP28 环境阻塞与租约续记｜保留同一团队及待核验会话】"
+      },
+      {
+        "id": 7448767273,
+        "updated_at": "2026-12-06T00:55:39Z",
+        "body_sha256": "43d7bff38b2f322b295d444f5156d83bd5b5fa4911ec07d9afc54ae9d22e6d87",
+        "title": "【新增 B05 第十二已发105/105｜双独立不可变读回通过｜执行器离线，后置门仍开放】"
+      },
+      {
+        "id": 7448847632,
+        "updated_at": "2026-12-06T01:02:02Z",
+        "body_sha256": "6eb2babec07a020680bc4075a23c6eb6c05fb02e0fc13c8448c3e50e99d0da96",
+        "title": "【新增 B03 → 原 #8 静态复用指引｜中心化非零单项式的真实系数列】"
+      },
+      {
+        "id": 7448951142,
+        "updated_at": "2026-12-06T01:09:42Z",
+        "body_sha256": "f1a82fe7fcfd7d42a3df1c67529fa7913c28f7a003294bcbd5c639f49df7c2e0",
+        "title": "【新增 B01 AH39 先图单叶认领｜移动应力坐标到同一固定行族；当前仅静审，零 Lean】"
+      },
+      {
+        "id": 7448955428,
+        "updated_at": "2026-12-06T01:10:02Z",
+        "body_sha256": "208ce33937bf7cf60502cc86bebcd4dc3ecc180c0f8930a6ffe60b8d530e3acd",
+        "title": "【新增 B09 离线阶段一设计补记｜原四项修正的全张量接桥；尚未认领或生成源码】"
+      },
+      {
+        "id": 7449001381,
+        "updated_at": "2026-12-06T01:13:40Z",
+        "body_sha256": "e2dc01876c9e93439e5e8e6cc3fc8f470020a581fa35350061c6da86e962f2ce",
+        "title": "【新增 B09 QF阶段一补记：完整匿名原g消费者与指数适配边界】"
+      },
+      {
+        "id": 7449015623,
+        "updated_at": "2026-12-06T01:14:47Z",
+        "body_sha256": "0d913be03ebf56b6d78fd91574f03ebbc5951e94f089e4cb46741536e8641ccc",
+        "title": "【新增 B05 → 原 S04 静态复用交接｜同一个材料 A、同一对物理度量、同一个实际核】"
+      },
+      {
+        "id": 7449077268,
+        "updated_at": "2026-12-06T01:18:53Z",
+        "body_sha256": "ed815c501f942134906a70904c2db8afc1c5365e3e56241063ab3a84281aa4f2",
+        "title": "【新增 B09 QF阶段一独立全文复核回执】"
+      }
+    ],
+    "overlap_with_exact_leaf_found": false
+  },
+  "rule_sources": [
+    "COORDINATION.md",
+    "DISPATCH.md",
+    "DEPENDENCY_GRAPH.md",
+    "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1"
+  ],
+  "ownership": {
+    "Reference_L15": {
+      "tex": "100–107",
+      "retained": "Actual normal sections, global finite perturbations, singular-jet strata and regular parameters."
+    },
+    "Reference_L16": {
+      "tex": "102–107, 122–124",
+      "retained": "Relative homotopies, end collars and the full difference-map transversality argument."
+    },
+    "Coefficients_and_Incidence": "Actual scalar families and simultaneous scalar parameter realizations.",
+    "Stress": "Actual globally supported finite spanning sections."
+  },
+  "reuse_pins": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "manuscript": "60a95780c6dbbfca98a43b67b6837965cf17ff1d"
+  },
+  "native_validation": {
+    "executed": false,
+    "expected_public_names": 1,
+    "expected_anonymous_consumers": 1,
+    "expected_type_queries": 1,
+    "expected_observer_axiom_queries": 1,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "no_sorry_or_admit_or_custom_axiom_allowed": true
+  },
+  "no_shared_or_foreign_source_edits": true,
+  "no_branch_or_force_or_automation_or_new_team": true,
+  "existing_public_names": 98,
+  "latest_joint_native_audit_scope": 96,
+  "Theorem1": "open",
+  "prepared_at": {
+    "current_time": "2026-12-06 01:26:57 UTC"
+  }
+}

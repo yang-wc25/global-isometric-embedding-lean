@@ -1,0 +1,687 @@
+{
+  "scope": "Read-only phase-one source and artifact inventory, with no Lean candidates, new claim, compiler, Lake build or cache operation.",
+  "plan": {
+    "source_path": "CriticalEmbedding/NewBatch10/FirstJetProductsPlan.md",
+    "bytes": 14825,
+    "git_blob": "0cf3758d19c43ddeacc748b58033a9fd10ce5393",
+    "sha256": "1dd0a21329df4dd44e9760e5c23a53ea6bae4692566292aabe1c51a16f20f852"
+  },
+  "original_proposal_prefix": {
+    "source_path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-plan-proposal.md",
+    "bytes": 12529,
+    "git_blob": "fa2da9cf1e2de40639e1dced75475ec7e9d08f7c",
+    "sha256": "4e825d8304b9c7d24d3f4d0a2cc0ad893951e9cb9f25ef9448376aeb37062543",
+    "both_lean_headers_unchanged": true
+  },
+  "candidate_paths_observed_absent": [
+    "CriticalEmbedding/NewBatch10/FirstJetProducts.lean",
+    "CriticalEmbedding/NewBatch10/FirstJetProductsChecks.lean"
+  ],
+  "verified_project_source_manifests": [
+    "ab9f2c8d71a7a96fe1df94b4fa97efae5cd76db8",
+    "f0c850cff2b84692d17d762f44a7e0209e06e466"
+  ],
+  "mathlib": {
+    "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source_verification": "SHA-1 of the Git blob object from each listed file’s local bytes equals its path entry in the pinned local Git tree.",
+    "suggested_direct_producer_imports": [
+      "Mathlib.Analysis.Calculus.FDeriv.Mul",
+      "Mathlib.Topology.Algebra.Module.FiniteDimension"
+    ],
+    "suggested_direct_observer_imports": [
+      "CriticalEmbedding.NewBatch10.FirstJetProducts"
+    ],
+    "import_scope": "Using public import for the two producer Mathlib roots makes all the pinned files listed below reachable along the indicated public import paths, including the observer finite-sum, constant-multiple, and synthesis rules. The chosen roots do not publicly import each other. This is static evidence for one explicit import arrangement, not a compiler check or a claim of global import minimality.",
+    "api_source_files": [
+      {
+        "module": "Mathlib.Analysis.Calculus.FDeriv.Mul",
+        "source_path": "Mathlib/Analysis/Calculus/FDeriv/Mul.lean",
+        "bytes": 36453,
+        "git_blob": "08c4f1637f4bdd20fbbdc2a2ad066b96a4f41152",
+        "sha256": "c9220bbf9211197f0ffc6602c04173d46ae4537e88d66db36f83599821ae05b0",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Mul.olean",
+          "present": true,
+          "bytes_if_present": 674488
+        },
+        "declarations": [
+          {
+            "declaration": "fderiv_fun_smul",
+            "source_line": 108,
+            "source_header_to_definition_line": "theorem fderiv_fun_smul (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :\n    fderiv 𝕜 (fun y => c y • f y) x = c x • fderiv 𝕜 f x + (fderiv 𝕜 c x).smulRight (f x) :=",
+            "use_or_distinction": "Actual derivative of fun y ↦ s i y • t j y. The first summand is s i x • D(t j) x and the second is the covector D(s i) x acting on t j x by smulRight."
+          },
+          {
+            "declaration": "DifferentiableAt.smul",
+            "source_line": 84,
+            "source_header_to_definition_line": "theorem DifferentiableAt.smul (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :\n    DifferentiableAt 𝕜 (c • f) x :=",
+            "use_or_distinction": "Differentiability of each genuine product at x in the observer."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Analysis.Calculus.FDeriv.Mul"
+        ]
+      },
+      {
+        "module": "Mathlib.Analysis.Normed.Operator.Bilinear",
+        "source_path": "Mathlib/Analysis/Normed/Operator/Bilinear.lean",
+        "bytes": 24642,
+        "git_blob": "756ecf959ff2430a658240b409efae3654e464fe",
+        "sha256": "5c4b2d1576adb8fb6637c468c928c82c5a5b9314da1d28664dc856cdfc27a701",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Bilinear.olean",
+          "present": true,
+          "bytes_if_present": 1917088
+        },
+        "declarations": [
+          {
+            "declaration": "ContinuousLinearMap.smulRightL",
+            "source_line": 511,
+            "source_header_to_definition_line": "def smulRightL : StrongDual 𝕜 E' →L[𝕜] Fₗ' →L[𝕜] E' →L[𝕜] Fₗ' :=",
+            "use_or_distinction": "Curried rank-one evaluation. Freezing v_j gives a linear map in the covector."
+          },
+          {
+            "declaration": "ContinuousLinearMap.flip",
+            "source_line": 188,
+            "source_header_to_definition_line": "def flip (f : E' →SL[σ₁₃] F' →SL[σ₂₃] G') : F' →SL[σ₂₃] E' →SL[σ₁₃] G' :=",
+            "use_or_distinction": "Interchange arguments of smulRightL to fix v_j."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Analysis.Calculus.FDeriv.Mul",
+          "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+          "Mathlib.Analysis.Normed.Module.Completion",
+          "Mathlib.Analysis.Normed.Operator.NormedSpace",
+          "Mathlib.Analysis.Normed.Operator.Bilinear"
+        ]
+      },
+      {
+        "module": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic",
+        "source_path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+        "bytes": 46308,
+        "git_blob": "3aa8a4b1764c8a47541336e448ad0af111121f0d",
+        "sha256": "c284f41e30b93676e25f733a55bf4d8478474a0b5ff3d056f519a795fc5e6bef",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.olean",
+          "present": true,
+          "bytes_if_present": 1962816
+        },
+        "declarations": [
+          {
+            "declaration": "ContinuousLinearMap.smulRight",
+            "source_line": 700,
+            "source_header_to_definition_line": "def smulRight (c : M₁ →L[R] S) (f : M₂) : M₁ →L[R] M₂ where",
+            "use_or_distinction": "Rank-one operator on X with value covector(h) • v_j."
+          },
+          {
+            "declaration": "ContinuousLinearMap.smulRight_apply",
+            "source_line": 704,
+            "source_header_to_definition_line": "theorem smulRight_apply {c : M₁ →L[R] S} {f : M₂} {x : M₁} :\n    (smulRight c f : M₁ → M₂) x = c x • f :=",
+            "use_or_distinction": "Read its action on a tangent direction in the derivative-component identity."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Topology.Algebra.Module.FiniteDimension",
+          "Mathlib.Topology.Algebra.Module.Complement",
+          "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent",
+          "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.Span.Basic",
+        "source_path": "Mathlib/LinearAlgebra/Span/Basic.lean",
+        "bytes": 41079,
+        "git_blob": "41164b1b77c2207f7d074a7cb3894c142869adb7",
+        "sha256": "fa19daee6f4397fff5f4cd846dd494c1a313064da5323e8e0a24f271095e2478",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/LinearAlgebra/Span/Basic.olean",
+          "present": true,
+          "bytes_if_present": 668576
+        },
+        "declarations": [
+          {
+            "declaration": "Submodule.map_span_le",
+            "source_line": 79,
+            "source_header_to_definition_line": "theorem map_span_le [RingHomSurjective σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) (s : Set M) (N : Submodule R₂ M₂) :\n    map f (span R s) ≤ N ↔ ∀ m ∈ s, f m ∈ N := image_span_subset f s N",
+            "use_or_distinction": "The image of a span under Φ_j lies in U iff the images of all generators lie in U."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Topology.Algebra.Module.FiniteDimension",
+          "Mathlib.Analysis.Normed.Module.Basic",
+          "Mathlib.Algebra.Algebra.RestrictScalars",
+          "Mathlib.Algebra.Algebra.Tower",
+          "Mathlib.LinearAlgebra.Span.Basic"
+        ]
+      },
+      {
+        "module": "Mathlib.Data.Fintype.EquivFin",
+        "source_path": "Mathlib/Data/Fintype/EquivFin.lean",
+        "bytes": 23529,
+        "git_blob": "80c4fd3f66ca34b754a300f1ac79312e7fcd920f",
+        "sha256": "891fdb687fc067b1511701992301e28de0d4fd6ab53d74a96f51be39d5aa8f92",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/Data/Fintype/EquivFin.olean",
+          "present": true,
+          "bytes_if_present": 167144
+        },
+        "declarations": [
+          {
+            "declaration": "Fintype.ofFinite",
+            "source_line": 179,
+            "source_header_to_definition_line": "noncomputable def Fintype.ofFinite (α : Type*) [Finite α] : Fintype α :=",
+            "use_or_distinction": "Obtain a local Fintype κ from the proposed statement’s [Finite κ]."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Topology.Algebra.Module.FiniteDimension",
+          "Mathlib.Analysis.SpecificLimits.Normed",
+          "Mathlib.Combinatorics.Enumerative.Stirling",
+          "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "Mathlib.Data.Fintype.Powerset",
+          "Mathlib.Data.Fintype.EquivFin"
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "source_path": "Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean",
+        "bytes": 23295,
+        "git_blob": "b2f10b42abe6248a281a8479a270c323730b38d6",
+        "sha256": "0097ed68f824af66ce0446fecab8f694a09b5f4802fd66bdc4f2d70e8d351b29",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/LinearCombination.olean",
+          "present": true,
+          "bytes_if_present": 470024
+        },
+        "declarations": [
+          {
+            "declaration": "Fintype.linearCombination",
+            "source_line": 313,
+            "source_header_to_definition_line": "protected def Fintype.linearCombination : (α → R) →ₗ[R] M where",
+            "use_or_distinction": "Finite value synthesis T. A second use reads out the product-jet synthesis in the observer."
+          },
+          {
+            "declaration": "Fintype.linearCombination_apply",
+            "source_line": 318,
+            "source_header_to_definition_line": "theorem Fintype.linearCombination_apply (f) : Fintype.linearCombination R v f = ∑ i, f i • v i :=",
+            "use_or_distinction": "Expand the same synthesis map as a finite weighted sum."
+          },
+          {
+            "declaration": "Fintype.range_linearCombination",
+            "source_line": 342,
+            "source_header_to_definition_line": "theorem Fintype.range_linearCombination :\n    LinearMap.range (Fintype.linearCombination R v) = Submodule.span R (Set.range v) := by",
+            "use_or_distinction": "The range of synthesis is the algebraic span of the supplied family."
+          },
+          {
+            "declaration": "span_range_eq_top_iff_surjective_fintypeLinearCombination",
+            "source_line": 347,
+            "source_header_to_definition_line": "theorem span_range_eq_top_iff_surjective_fintypeLinearCombination :\n    Submodule.span R (Set.range v) = ⊤ ↔\n      Function.Surjective (Fintype.linearCombination R v) := by",
+            "use_or_distinction": "Convert joint spanning into surjectivity for the finite synthesis."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Topology.Algebra.Module.FiniteDimension",
+          "Mathlib.Topology.Algebra.Module.Simple",
+          "Mathlib.Topology.Algebra.Module.Basic",
+          "Mathlib.LinearAlgebra.Finsupp.LinearCombination"
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+        "source_path": "Mathlib/LinearAlgebra/FiniteDimensional/Defs.lean",
+        "bytes": 9627,
+        "git_blob": "5a31310be11d1f1248eb1f8aa9f0959f1ba4e9de",
+        "sha256": "a3e88c4fe00ba476440d68a1568afecf6be685a488b5b8718f6b2ef969a15fa4",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Defs.olean",
+          "present": true,
+          "bytes_if_present": 82440
+        },
+        "declarations": [
+          {
+            "declaration": "FiniteDimensional.finiteDimensional_pi",
+            "source_line": 95,
+            "source_header_to_definition_line": "instance finiteDimensional_pi {ι : Type*} [Finite ι] : FiniteDimensional K (ι → K) :=",
+            "use_or_distinction": "Finite real coefficient functions form a finite-dimensional real space."
+          },
+          {
+            "declaration": "FiniteDimensional.of_surjective",
+            "source_line": 89,
+            "source_header_to_definition_line": "theorem of_surjective (f : V →ₗ[K] V₂) (w : Function.Surjective f) [FiniteDimensional K V] :\n    FiniteDimensional K V₂ :=",
+            "use_or_distinction": "Derive finite-dimensional F from the onto value synthesis T."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Topology.Algebra.Module.FiniteDimension",
+          "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+          "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+          "Mathlib.LinearAlgebra.FiniteDimensional.Defs"
+        ]
+      },
+      {
+        "module": "Mathlib.Topology.Algebra.Module.FiniteDimension",
+        "source_path": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+        "bytes": 40074,
+        "git_blob": "14ed5b52791ce6824bdd67e73021ccabdb947644",
+        "sha256": "4c37eb90287932214ecf2a1efe28f1ddb8943147e071ceeb1490334b18bf367b",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimension.olean",
+          "present": true,
+          "bytes_if_present": 592464
+        },
+        "declarations": [
+          {
+            "declaration": "LinearMap.toContinuousLinearMap",
+            "source_line": 307,
+            "source_header_to_definition_line": "def toContinuousLinearMap : (E →ₗ[𝕜] F') ≃ₗ[𝕜] E →L[𝕜] F' where",
+            "use_or_distinction": "Turn T into a continuous linear map using its finite-dimensional domain."
+          },
+          {
+            "declaration": "ContinuousLinearMap.exists_rightInverse_of_surjective",
+            "source_line": 583,
+            "source_header_to_definition_line": "theorem ContinuousLinearMap.exists_rightInverse_of_surjective [T2Space F] [FiniteDimensional 𝕜 F]\n    (f : E →L[𝕜] F) (hf : f.range = ⊤) : ∃ g : F →L[𝕜] E, f.comp g = ContinuousLinearMap.id 𝕜 F :=",
+            "use_or_distinction": "For range equal top and finite-dimensional Hausdorff target, supplies a continuous linear R with T.comp R = id. The needed scalar-field completeness holds over ℝ."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Topology.Algebra.Module.FiniteDimension"
+        ]
+      },
+      {
+        "module": "Mathlib.Algebra.Module.Submodule.Range",
+        "source_path": "Mathlib/Algebra/Module/Submodule/Range.lean",
+        "bytes": 20356,
+        "git_blob": "68da160ea35f390e4fed6b75165cc7cb048f752a",
+        "sha256": "d102207e038856c8ec73e3c9df02a9bcfdee2d1499fbaa169fac3916036260a7",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/Algebra/Module/Submodule/Range.olean",
+          "present": true,
+          "bytes_if_present": 457360
+        },
+        "declarations": [
+          {
+            "declaration": "LinearMap.range_eq_top",
+            "source_line": 90,
+            "source_header_to_definition_line": "theorem range_eq_top [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} :\n    range f = ⊤ ↔ Surjective f := by",
+            "use_or_distinction": "Convert the pointwise surjectivity certificate to the range hypothesis for the continuous right inverse."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Topology.Algebra.Module.FiniteDimension",
+          "Mathlib.Topology.Algebra.Module.Complement",
+          "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent",
+          "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic",
+          "Mathlib.Algebra.Module.LinearMap.DivisionRing",
+          "Mathlib.Algebra.Module.Submodule.Range"
+        ]
+      },
+      {
+        "module": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd",
+        "source_path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/PiProd.lean",
+        "bytes": 16742,
+        "git_blob": "fed3e38eeaca910d742a7f9c8c5a77532dfacc89",
+        "sha256": "5e963f64e5feb2548678fc4e17aa5f36e7284daeaffa2f3c9fd3f850075d4202",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/PiProd.olean",
+          "present": true,
+          "bytes_if_present": 737888
+        },
+        "declarations": [
+          {
+            "declaration": "ContinuousLinearMap.proj",
+            "source_line": 234,
+            "source_header_to_definition_line": "def proj (i : ι) : (∀ i, φ i) →L[R] φ i where",
+            "use_or_distinction": "Use the continuous j-th coordinate of the finite tuple R(D₀ h)."
+          },
+          {
+            "declaration": "ContinuousLinearMap.proj_apply",
+            "source_line": 238,
+            "source_header_to_definition_line": "theorem proj_apply (i : ι) (b : ∀ i, φ i) : (proj i : (∀ i, φ i) →L[R] φ i) b = b i :=",
+            "use_or_distinction": "Pointwise equation for that projection."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Topology.Algebra.Module.FiniteDimension",
+          "Mathlib.Topology.Algebra.Module.Complement",
+          "Mathlib.Topology.Algebra.Module.Equiv.Basic",
+          "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd"
+        ]
+      },
+      {
+        "module": "Mathlib.Analysis.Calculus.FDeriv.Add",
+        "source_path": "Mathlib/Analysis/Calculus/FDeriv/Add.lean",
+        "bytes": 36524,
+        "git_blob": "6c618f99932a6194b79259d87105439623a040b6",
+        "sha256": "90822d16e3df96240fbfae33eda542b3d8864fd911a8f24f2306c5d57fe5b1e0",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Add.olean",
+          "present": true,
+          "bytes_if_present": 555664
+        },
+        "declarations": [
+          {
+            "declaration": "fderiv_fun_const_smul",
+            "source_line": 122,
+            "source_header_to_definition_line": "theorem fderiv_fun_const_smul (h : DifferentiableAt 𝕜 f x) (c : R) :\n    fderiv 𝕜 (fun y => c • f y) x = c • fderiv 𝕜 f x :=",
+            "use_or_distinction": "In the observer the selected coefficient is constant during spatial differentiation."
+          },
+          {
+            "declaration": "fderiv_fun_sum",
+            "source_line": 450,
+            "source_header_to_definition_line": "theorem fderiv_fun_sum (h : ∀ i ∈ u, DifferentiableAt 𝕜 (A i) x) :\n    fderiv 𝕜 (fun y => ∑ i ∈ u, A i y) x = ∑ i ∈ u, fderiv 𝕜 (A i) x :=",
+            "use_or_distinction": "The actual Fréchet derivative of the synthesized function is the finite sum of the derivative contributions."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Analysis.Calculus.FDeriv.Mul",
+          "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+          "Mathlib.Analysis.Calculus.FDeriv.Add"
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.Basis.Basic",
+        "source_path": "Mathlib/LinearAlgebra/Basis/Basic.lean",
+        "bytes": 12313,
+        "git_blob": "5ea0c368565af8c06fea66d9c5503989d147d8b1",
+        "sha256": "9c94079a3f5e84b744d45f91ec579f6812dcac4e2743041650eb665f076ff727",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Basic.olean",
+          "present": true,
+          "bytes_if_present": 255032
+        },
+        "declarations": [
+          {
+            "declaration": "Module.Basis.span_eq",
+            "source_line": 72,
+            "source_header_to_definition_line": "protected theorem span_eq : span R (range b) = ⊤ :=",
+            "use_or_distinction": "Optional bridge from a basis of a finite-dimensional linear scalar parameter space to a finite scalar dictionary. Not needed by the pure producer."
+          }
+        ],
+        "selected_public_import_witness": [
+          "Mathlib.Topology.Algebra.Module.FiniteDimension",
+          "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+          "Mathlib.LinearAlgebra.Dimension.DivisionRing",
+          "Mathlib.LinearAlgebra.Basis.VectorSpace",
+          "Mathlib.LinearAlgebra.FreeModule.Basic",
+          "Mathlib.LinearAlgebra.Basis.Basic"
+        ]
+      }
+    ]
+  },
+  "original_project_handoffs": {
+    "role": "Consumers, input sources and prior art. No project import is needed for the pure producer.",
+    "file_verification": "Each file’s exact local Git blob matched both listed published source manifests.",
+    "modules": [
+      {
+        "module": "CriticalEmbedding.Coefficients.Continuation.ScalarJetSpray",
+        "source_path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean",
+        "bytes": 4464,
+        "git_blob": "bd16ad3b11d25052527231f225706e8398559684",
+        "sha256": "75fc740df5a510cee9d774fc61f3a14cc7d25afc3800fb92aa19e5fdbfc851f9",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.olean",
+          "present": false,
+          "bytes_if_present": null
+        },
+        "declarations": [
+          {
+            "declaration": "CriticalEmbedding.Coefficients.Continuation.existsAffineScalarJet",
+            "source_line": 26,
+            "source_header_to_definition_line": "theorem existsAffineScalarJet (b : M → V) (x : M)\n    (hb : ContMDiff I 𝓘(ℝ, V) ∞ b)\n    (hinj : Function.Injective (mfderiv I 𝓘(ℝ, V) b x))\n    (u : ℝ) (α : TangentSpace I x →L[ℝ] ℝ) :\n    ∃ (c : ℝ) (L : V →L[ℝ] ℝ),\n      c + L (b x) = u ∧\n      ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => c + L (b y)) ∧\n      HasMFDerivAt I 𝓘(ℝ, ℝ) (fun y => c + L (b y)) x α := by",
+            "use_or_distinction": "A smooth b into finite-dimensional V with injective differential at x gives an affine scalar c+L∘b with the prescribed joint value and manifold differential."
+          },
+          {
+            "declaration": "CriticalEmbedding.Coefficients.Continuation.surjectiveNamedAffineScalarJets",
+            "source_line": 53,
+            "source_header_to_definition_line": "theorem surjectiveNamedAffineScalarJets {J : Type*} (b : M → V) (x : M)\n    (hb : ContMDiff I 𝓘(ℝ, V) ∞ b)\n    (hinj : Function.Injective (mfderiv I 𝓘(ℝ, V) b x)) :\n    Function.Surjective (β := J → ℝ × (TangentSpace I x →L[ℝ] ℝ))\n      (fun θ : J → ℝ × (V →L[ℝ] ℝ) => fun j =>\n      ((θ j).1 + (θ j).2 (b x),\n        (by exact mfderiv I 𝓘(ℝ, ℝ) (fun y => (θ j).1 + (θ j).2 (b y)) x :\n          TangentSpace I x →L[ℝ] ℝ))) := by",
+            "use_or_distinction": "Actual scalar value and differential pairs can be prescribed for independent named parameters at the same x. J need not be finite here. This supplies scalar jet directions after chart comparison."
+          },
+          {
+            "declaration": "CriticalEmbedding.Coefficients.Continuation.existsPositiveCutoffScalarJet",
+            "source_line": 70,
+            "source_header_to_definition_line": "theorem existsPositiveCutoffScalarJet (b : M → V) (x : M)\n    (hb : ContMDiff I 𝓘(ℝ, V) ∞ b)\n    (hinj : Function.Injective (mfderiv I 𝓘(ℝ, V) b x))\n    (ρ : M → ℝ) (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x)\n    (hpos : 0 < ρ x) (α : TangentSpace I x →L[ℝ] ℝ) :\n    ∃ (c : ℝ) (L : V →L[ℝ] ℝ),\n      c + L (b x) = 0 ∧\n      ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => c + L (b y)) ∧\n      mfderiv I 𝓘(ℝ, ℝ) (fun y => ρ y * (c + L (b y))) x = α := by",
+            "use_or_distinction": "With positive cutoff, a fixed scalar perturbation can have zero value and arbitrary cutoff-product derivative. This covers one scalar special case."
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.Coefficients.Continuation.ScalarJetParameter",
+        "source_path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean",
+        "bytes": 3017,
+        "git_blob": "28d12d7c799df41d7bd624e57cb6ab8a41c3626f",
+        "sha256": "3300b2bae0f6b3d91d0fb1cd309733ace8cd17b02c5e7e621d1e7407eee0b051",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.olean",
+          "present": false,
+          "bytes_if_present": null
+        },
+        "declarations": [
+          {
+            "declaration": "CriticalEmbedding.Coefficients.Continuation.namedAffineJetAt",
+            "source_line": 22,
+            "source_header_to_definition_line": "noncomputable def namedAffineJetAt (b : M → V) (x : M)\n    (θ : J → ℝ × (V →L[ℝ] ℝ)) (j : J) : ℝ × (TangentSpace I x →L[ℝ] ℝ) :=",
+            "use_or_distinction": "The parameter readout contains each named scalar’s actual spatial manifold differential."
+          },
+          {
+            "declaration": "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_namedAffineJetAt",
+            "source_line": 40,
+            "source_header_to_definition_line": "theorem surjective_fderiv_namedAffineJetAt [Fintype J] [FiniteDimensional ℝ V]\n    (b : M → V) (x : M) (hb : ContMDiff I 𝓘(ℝ, V) ∞ b)\n    (hinj : Function.Injective (mfderiv I 𝓘(ℝ, V) b x)) (θ : J → ℝ × (V →L[ℝ] ℝ)) :\n    Function.Surjective (fderiv ℝ (namedAffineJetAt (J := J) (I := I) b x) θ) := by",
+            "use_or_distinction": "The derivative in θ is onto for finite J. Distinguish it from the proposed derivative in the spatial y of s_i(y) • t_j(y)."
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.Incidence.FiniteJetFamily",
+        "source_path": "CriticalEmbedding/Incidence/FiniteJetFamily.lean",
+        "bytes": 11292,
+        "git_blob": "26d06b2cf3aaa345fbd719789c4d2b86b0a7497d",
+        "sha256": "0ef4c35355455ef141cf775e8bc345e1b1f4e574c41f2c1608c7dc67d05442e8",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/Incidence/FiniteJetFamily.olean",
+          "present": false,
+          "bytes_if_present": null
+        },
+        "declarations": [
+          {
+            "declaration": "CriticalEmbedding.Incidence.finiteJetField_realizes_twoJets",
+            "source_line": 75,
+            "source_header_to_definition_line": "theorem finiteJetField_realizes_twoJets [I.Boundaryless] {z : M} (c : A.centers)\n    (hz : z ∈ (extChartAt I (c : M)).source) (hb : (A.bump c : M → ℝ) =ᶠ[𝓝 z] 1)\n    (a : ι → ℝ) (L : ι → E →L[ℝ] ℝ) (B : ι → E →L[ℝ] E →L[ℝ] ℝ)\n    (hsym : ∀ i u v, B i u v = B i v u) :\n    ∃ p : FiniteJetParameters A ι, ∀ i,\n      let f := finiteJetField A p i ∘ (extChartAt I (c : M)).symm\n      let x := extChartAt I (c : M) z\n      f x = a i ∧ fderiv ℝ f x = L i ∧ fderiv ℝ (fderiv ℝ f) x = B i := by",
+            "use_or_distinction": "Realizes scalar chart two-jets with a plateau chart."
+          },
+          {
+            "declaration": "CriticalEmbedding.Incidence.finiteJetField_realizes_firstJets",
+            "source_line": 113,
+            "source_header_to_definition_line": "theorem finiteJetField_realizes_firstJets [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]\n    (z : M) (a : ι → ℝ) (J : ι → TangentSpace I z →L[ℝ] ℝ) :\n    ∃ p : FiniteJetParameters A ι, ∀ i,\n      finiteJetField A p i z = a i ∧ mvfderiv I (finiteJetField A p i) z = J i := by",
+            "use_or_distinction": "One global finite array realizes arbitrary scalar values and intrinsic firsts at each marked point under its boundaryless-model and chart hypotheses."
+          },
+          {
+            "declaration": "CriticalEmbedding.Incidence.finiteJetField_firstJet_surjective",
+            "source_line": 192,
+            "source_header_to_definition_line": "theorem finiteJetField_firstJet_surjective [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]\n    (z : M) : Function.Surjective (fun p : FiniteJetParameters A ι => fun i =>\n      (finiteJetField A p i z, mvfderiv I (finiteJetField A p i) z)) := by",
+            "use_or_distinction": "At the fixed mark, scalar first-jet evaluation is onto."
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasChartRank",
+        "source_path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean",
+        "bytes": 3422,
+        "git_blob": "d8adac9c930d4b454de7bf6cfa04674153351ff9",
+        "sha256": "f472787ba13cd7f936de0ba65d6a7af965d79d90ba99281a8226f313e525703d",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.olean",
+          "present": false,
+          "bytes_if_present": null
+        },
+        "declarations": [
+          {
+            "declaration": "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasChartJets",
+            "source_line": 17,
+            "source_header_to_definition_line": "theorem surjective_fderiv_globalAtlasChartJets (A : FiniteJetAtlas I M) (c z : M)\n    (hz : z ∈ (extChartAt I c).source) (p : FiniteJetParameters A N) :\n    Function.Surjective (fderiv ℝ (fun q : FiniteJetParameters A N =>\n      globalAtlasChartJets A (extChartAt I c).symm (q, extChartAt I c z)) p) := by",
+            "use_or_distinction": "An onto derivative in finite parameters for scalar values and actual spatial Fréchet derivatives in a fixed chart. The proof identifies a linear jet readout. A basis of the linear parameter family gives the scalar spanning input."
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.Coefficients.Continuation.AffineGlobalJetFamily",
+        "source_path": "CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean",
+        "bytes": 5163,
+        "git_blob": "d7084685f34e275f2b420ab9b7d16e5aad1feedc",
+        "sha256": "2a18645c5e15e032146e86e06592277adf0ba333b6f1a75b70813b50a633c551",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.olean",
+          "present": false,
+          "bytes_if_present": null
+        },
+        "declarations": [
+          {
+            "declaration": "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_affineGlobalChartJets",
+            "source_line": 68,
+            "source_header_to_definition_line": "theorem surjective_fderiv_affineGlobalChartJets [I.Boundaryless] (A : FiniteJetAtlas I M)\n    (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (f₀ i)) (c x : M)\n    (hx : x ∈ (extChartAt I c).source) (p : FiniteJetParameters A N) :\n    Function.Surjective (fderiv ℝ (fun q : FiniteJetParameters A N =>\n      affineGlobalChartJets A f₀ (extChartAt I c).symm (q, extChartAt I c x)) p) := by",
+            "use_or_distinction": "Adding a fixed smooth background to the original finite scalar family retains its parameter derivative. Use the linear variation part for the spanning dictionary."
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.Stress.BundleSupportedVariations",
+        "source_path": "CriticalEmbedding/Stress/BundleSupportedVariations.lean",
+        "bytes": 4993,
+        "git_blob": "567e1c4a603ed944e47a091c55a3c175354405c1",
+        "sha256": "0b3b67a32264f09ae560cdd4f555f3383e2f2aed4364770292bb5050006fa3fd",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/Stress/BundleSupportedVariations.olean",
+          "present": false,
+          "bytes_if_present": null
+        },
+        "declarations": [
+          {
+            "declaration": "CriticalEmbedding.Stress.exists_finite_supported_spanning_sections",
+            "source_line": 61,
+            "source_header_to_definition_line": "theorem exists_finite_supported_spanning_sections [FiniteDimensional ℝ E]\n    [FiniteDimensional ℝ F] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]\n    [ContMDiffVectorBundle ∞ F V I] (U : M → Set M) (hU : ∀ x, U x ∈ 𝓝 x) :\n    ∃ (N : ℕ) (c : Fin N → M) (s : Fin N → (x : M) → V x),\n      (∀ i, ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (fun x ↦ (⟨x, s i x⟩ : TotalSpace F V))) ∧\n      (∀ i, closure {x : M | s i x ≠ 0} ⊆ U (c i) ∩ (trivializationAt F V (c i)).baseSet) ∧\n      ∀ x, Submodule.span ℝ (Set.range fun i ↦ s i x) = ⊤ := by",
+            "use_or_distinction": "The given smooth bundle on a compact Hausdorff finite-dimensional smooth base has one finite family of actual smooth sections with chart-supported closed supports and fiberwise spanning values. Pull them into the same chart for hvector. No full product first-jet conclusion is asserted here."
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.Coefficients.Continuation.RectangularRankIncidence",
+        "source_path": "CriticalEmbedding/Coefficients/Continuation/RectangularRankIncidence.lean",
+        "bytes": 4761,
+        "git_blob": "0a01094449bd7e91c2e6a38d3190d425922dd545",
+        "sha256": "77605b4b8bfcd1dd2e388b2a0d02d1dc7e71552c8a080f697bb349320245d9ee",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/RectangularRankIncidence.olean",
+          "present": false,
+          "bytes_if_present": null
+        },
+        "declarations": [
+          {
+            "declaration": "CriticalEmbedding.Coefficients.Continuation.rectangularRankBadProjectionNull",
+            "source_line": 39,
+            "source_header_to_definition_line": "theorem rectangularRankBadProjectionNull {p r m n : ℕ} {X : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]\n    (U : Set X) (hU : IsOpen U) (read : (Fin p → ℝ) × X → RectangularData r m n)\n    (hread : ContDiffOn ℝ ∞ read (univ ×ˢ U))\n    (hsub : ∀ z ∈ rectangularRankBadMarks U read, Function.Surjective (fderiv ℝ (fun q => read (q,z.2)) z.1))\n    (hdim : Module.finrank ℝ X < m*n) :\n    volume (Prod.fst '' rectangularRankBadMarks U read) = 0 := by",
+            "use_or_distinction": "Matrix-incidence comparison. Takes a submersive parameter derivative of its matrix readout at marks and returns a measure-zero bad projection. Does not supply a spanning first-jet family."
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.Reference.HeightExistence",
+        "source_path": "CriticalEmbedding/Reference/HeightExistence.lean",
+        "bytes": 8552,
+        "git_blob": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+        "sha256": "c44f86609ab7f09d2fe4e51fe534a2a2e65bf00af9493f6378274465d3ea5bc3",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/Reference/HeightExistence.olean",
+          "present": true,
+          "bytes_if_present": 823432
+        },
+        "declarations": [
+          {
+            "declaration": "CriticalEmbedding.Reference.heightExists_of_compact",
+            "source_line": 149,
+            "source_header_to_definition_line": "theorem heightExists_of_compact {n : ℕ} {M : Type*} [TopologicalSpace M]\n    [T2Space M] [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] :\n    Draft.heightExists n M := by",
+            "use_or_distinction": "May supply a smooth immersion b into Euclidean space with injective differential for the original affine scalar spray. The proposed product theorem itself assumes only the local real normed-space data."
+          }
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.Reference.InterfaceDraft",
+        "source_path": "CriticalEmbedding/Reference/InterfaceDraft.lean",
+        "bytes": 3407,
+        "git_blob": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+        "sha256": "212d7bd7f30b34831e6776de5ab9b443c455394d3c143e6955c3af8f51a9f5d7",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/Reference/InterfaceDraft.olean",
+          "present": true,
+          "bytes_if_present": 184640
+        },
+        "declarations": [
+          {
+            "declaration": "CriticalEmbedding.Reference.Draft.heightExists",
+            "source_line": 29,
+            "source_header_to_definition_line": "def heightExists (n : ℕ) (M : Type u) [TopologicalSpace M] [ChartedSpace (E n) M] : Prop :=",
+            "use_or_distinction": "Prop specifying an embedded smooth height map with injective differential. The separate heightExists_of_compact theorem proves it. Distinct from the transverse normal-section construction."
+          }
+        ]
+      }
+    ],
+    "obligations": {
+      "source_path": "CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+      "bytes": 31827,
+      "git_blob": "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+      "sha256": "44ca4a096e3a4203cbc73503bd7cb60414a6151383b5e2162f7ccc3dfb1fe999",
+      "kind": "Published obligation table; no olean",
+      "entries": [
+        {
+          "leaf": "L15",
+          "line": 48,
+          "source_text": "| L15 | R02.b | 100–107 | L03, L14 | `∃ smooth section s of ν, every zero has invertible vertical derivative`; compactness makes its zero set finite. Produce actual section by bump value/first-jet spanning and avoiding each singular-jet stratum (`codim ≥ n+1`). | AV applies after chartwise jet rank/stratification proof; bundle/index. |"
+        },
+        {
+          "leaf": "L16",
+          "line": 49,
+          "source_text": "| L16 | R02.b | 102–107, 122–124 | L03, L15 | Given two transverse endpoint sections and their smooth homotopy constant on end collars, perturb relative to collars to be transverse on the entire product. For intersection parity, perturb the entire difference map on the product relative to its endpoints; its intermediate values need not remain a difference of two separately parameterized maps. | AV and jets on interior. For `d≥r`, bad value/first-jet strata cost at least `r+(d−r+1)=d+1`; bundle/index. Restricting perturbations to the second immersion alone would require a separate quotient-rank argument. |"
+        }
+      ],
+      "owner": "Original Reference",
+      "scope": "L15 retains the actual normal section, bad-jet strata and transverse parameter election. L16 retains end collars, the relative perturbation and transversality. The pure pointwise normed-space theorem does not provide those elections."
+    }
+  },
+  "upstream_comparison": {
+    "revision": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "modules": [
+      {
+        "module": "GlobalEmbedding.External.SphereEversion.Global.OneJetBundle",
+        "source_path": "src/Foundations/GlobalEmbedding/External/SphereEversion/Global/OneJetBundle.lean",
+        "bytes": 30678,
+        "git_blob": "6f2c0d3ee3b6d283451afb1732c2712a8026bca9",
+        "sha256": "a0fb6be5bb89ef0b555fd906d10e66cd6bd2a6f9f680bb8d3149f554c7cbd9c1",
+        "local_olean": {
+          "path": ".lake/build/lib/lean/GlobalEmbedding/External/SphereEversion/Global/OneJetBundle.olean",
+          "present": false,
+          "bytes_if_present": null
+        },
+        "declarations": [
+          {
+            "declaration": "contMDiffAt_oneJetBundle_mk",
+            "source_line": 387,
+            "source_header_to_definition_line": "theorem contMDiffAt_oneJetBundle_mk {f : N → M} {g : N → M'} {ϕ : N → E →L[𝕜] E'} {x₀ : N} :\n    ContMDiffAt J ((I.prod I').prod 𝓘(𝕜, E →L[𝕜] E')) ∞\n        (fun x ↦ OneJetBundle.mk (f x) (g x) (ϕ x) : N → J¹MM') x₀ ↔\n      CMDiffAt ∞ f x₀ ∧ CMDiffAt ∞ g x₀ ∧ CMDiffAt ∞ (inTangentCoordinates I I' f g ϕ x₀) x₀ :=",
+            "use_or_distinction": "Coordinate smoothness test for an element of the one-jet bundle; no assertion about a span of function families."
+          },
+          {
+            "declaration": "oneJetExt",
+            "source_line": 403,
+            "source_header_to_definition_line": "def oneJetExt (f : M → M') : M → OneJetBundle I M I' M' := fun x ↦",
+            "use_or_distinction": "The one-jet extension of the actual function."
+          },
+          {
+            "declaration": "ContMDiff.oneJetExt",
+            "source_line": 412,
+            "source_header_to_definition_line": "theorem ContMDiff.oneJetExt {f : M → M'} (hf : CMDiff ∞ f) :\n    ContMDiff I ((I.prod I').prod 𝓘(𝕜, E →L[𝕜] E')) ∞ (oneJetExt I I' f) :=",
+            "use_or_distinction": "Smoothness of the jet extension of a given smooth map, with no claim about producing arbitrary product jets."
+          }
+        ]
+      }
+    ],
+    "role": "Pinned geometry and prior art; not a dependency of the proposed producer."
+  },
+  "artifact_status": "Each olean path is relative to the owning package or project. Presence and size denote a local cached file only. Absence is not evidence against publication. No elaboration or validity of the artifacts was tested."
+}

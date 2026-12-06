@@ -1,0 +1,145 @@
+{
+  "phase": "one_registered_remote_only",
+  "window": "new-batch-10-of-10",
+  "owned_prefix": "CriticalEmbedding/NewBatch10/",
+  "registration": {
+    "id": 7449289335,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7449289335",
+    "created_at": "2026-12-06T01:34:56Z",
+    "updated_at": "2026-12-06T01:34:56Z",
+    "full_readback_at": {
+      "current_time": "2026-12-06 01:36:10 UTC"
+    },
+    "utf8_bytes": 7559,
+    "sha256": "977bfa36c61ff3146abc7e9a7d7b8cf924f2ce9ef83abdd2402f27f39d0b2a3a",
+    "body": "【新增 B10 T19 阶段一单叶认领｜给定标量族与有限向量族的实际乘积一阶 jet】\n\n窗口：新增批 #10/10；继续原三名直属定义/复用桥接、定理证明、独立审查，不新增团队或孙代理。唯一源码前缀仍为 `CriticalEmbedding/NewBatch10/`。\n\n本条仅登记已冻结的阶段一合同，不是 Lean 源码或形式化完成报告。此前本窗 7448733036 与最初交接将“登记”也推迟到执行器恢复；现经完整远端源码、规则及认领复核，明确只提前这一步远端登记。原执行器恢复、实际本地同步、源码创建/证明集成与所有编译门仍是后续条件；不以别窗先例代替授权。2026-12-06 01:33:21 UTC 的一次原执行器轻量检查仍为进程创建前 HTTP 502。没有新建执行环境、Lean 进程或自动检查。\n\n基线：main `56cac98b25024e6971166a75148baad6f2f57331`，tree `cf6035d6f62afdc68abd3fcaac5214d99f64b37a`，完整非截断树 10,803 blobs；完整六页 Issue #1 共 530 条，至 7449251660，先前 529 正文未变。最新 B01 AH39 发布条目已全文读回，无本叶交集；完整树中无 AGENTS.md 或 claims/，两条拟议 Lean 路径及四份计划/证据路径均不存在。最新远端读取不冒充本地同步：最后实际完整本地外来源码同步仍是 f0c850cff2b84692d17d762f44a7e0209e06e466 的 2,151 文件。\n\n认领细 DAG：FJP0 冻结合同/复用/去重；FJP1 用实际乘积导数将联合标量 jet 的 span 线性送入乘积 jet span；FJP2 有限向量值合成满射推出目标有限维并取连续线性右逆；FJP3 用同一右逆补偿移动向量场项，覆盖任意目标联合 jet；FJP4 用同一有限系数数组实现实际合成函数的值和 fderiv。依赖边 FJP0→FJP1/FJP2，FJP1+FJP2→FJP3→FJP4。\n\n未来源码仅：\n- `CriticalEmbedding/NewBatch10/FirstJetProducts.lean`，唯一公开名 `CriticalEmbedding.NewBatch10.span_firstJets_of_smul`。\n- `CriticalEmbedding/NewBatch10/FirstJetProductsChecks.lean`，零命名声明、一个匿名同系数应用，以及该公开名的完整类型和原生公理查询。\n\n完整生产头（namespace CriticalEmbedding.NewBatch10，无额外 section 前提）：\n```lean\ntheorem span_firstJets_of_smul {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [Finite κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x) (ht : ∀ j, DifferentiableAt ℝ (t j) x)\n    (hscalar : Submodule.span ℝ (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun j ↦ t j x) = ⊤) :\n    Submodule.span ℝ (Set.range fun p : ι × κ ↦\n      (s p.1 x • t p.2 x, fderiv ℝ (fun y ↦ s p.1 y • t p.2 y) x)) = ⊤\n```\n\n完整匿名应用头（打开 BigOperators）：\n```lean\nexample {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [Fintype ι] [Fintype κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x) (ht : ∀ j, DifferentiableAt ℝ (t j) x)\n    (hscalar : Submodule.span ℝ (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun j ↦ t j x) = ⊤) :\n    ∀ (v : F) (D : X →L[ℝ] F), ∃ c : ι × κ → ℝ,\n      let u : X → F := fun y ↦ ∑ p : ι × κ, c p • (s p.1 y • t p.2 y)\n      u x = v ∧ fderiv ℝ u x = D\n```\n\n两头不含末尾换行分别 596B/SHA256 3528928818e045af4fd32dff5eb32a0719d1f155bdffb0a7bd0a9dd7630d2441、634B/SHA256 edbc7d9804fd429bc2cf0550c60d249f718401975fb463a99fbfee4487f116a1，逐字等于已发布 65c851d4 交接中的合同。ι 在公开定理中任意，κ 有限；F 的有限维只能在证明内推出，不额外要求 X 有限维、完备、内积、全局标架、独立性或非平凡性。使用代数 span，保留 a_j·Dt_j，匿名应用只选一次 c。\n\n原证明位置：固定论文 60a95780c6dbbfca98a43b67b6837965cf17ff1d，TeX 100–107 与 122–124，对接原 Reference L15/L16 的一个输入。原 Reference 保留真实法丛、全局扰动、秩分层、Sard 与所有点参数选取、相对端点 collar；Coefficients/Incidence 保留实际标量族及同时实现；Stress 保留全局支撑生成截面。未取得或宣称原 owner 让渡，未改其路径、根定义、Lake 或全局 Theorem 1。\n\n复用 pin：Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679；globalEmbedding 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b。生产者仅拟 public import Mathlib.Analysis.Calculus.FDeriv.Mul 与 Mathlib.Topology.Algebra.Module.FiniteDimension；检查器普通 import 生产者。复用 fderiv_fun_smul、Submodule.map_span_le、Fintype.linearCombination、有限维满射/连续线性右逆以及有限求和的实际导数。12 份 Mathlib API 源/22项、9份原项目源/14项、1份上游 prior-art 源/3项与31条 public-import 边均逐行审查；原项目和 globalEmbedding 比较文件不作为本生产者依赖。\n\n四份固定登记材料（均已由 root 与原三名直属按角色全文复核）：\n- `CriticalEmbedding/NewBatch10/FirstJetProductsRemotePlan.md`：13138B；Git 9e219b56db22916dff298986a1bcc506a8e1730f；SHA256 7f8229b2717c02e2c21ce3d1e8d9a2e0ffe79b23328fcbed3a22735ef1eb6e95。\n- `CriticalEmbedding/NewBatch10/verification/first-jet-products-reuse-inventory.json`：41685B；Git a485b1a08176a3f917714ec44ed0186a1c166f8c；SHA256 b675377d928a922d51785626f88b06d27e0bf467b8c7d8d7664a75b4bc200786。\n- `CriticalEmbedding/NewBatch10/verification/first-jet-products-remote-source-inventory.json`：41108B；Git db0217f4d75e9643bbfe3516981c1a45694b5957；SHA256 204c38b64bb912670f42213dcecdafde95373a8b508b1812f07603ef67e2786d。\n- `CriticalEmbedding/NewBatch10/verification/first-jet-products-phase1-remote-before-registration.json`：10840B；Git 33604c887d5db41e622ec07474546cf9803f0eda；SHA256 88d3c823d928de6e37108a415607e9244f0910e4e2fd5441738467cd1e0fa60c。\n\n最新源码库存共 84 份不可变全文、1,048,027 UTF-8 字节，另读同 pin Mathlib LICENSE 11,357B（Apache 2.0）；47份先前项目对象在新基线 SHA 全同。25份新增外来 Lean（含历史尝试）仅作盘点与去重，未当作已接受依赖。恢复的 41,685B 旧库存与停机前字节和散列精确相符；14/22 缓存存在属于历史观测，当前对象有效性未知。旧 14,825B 本地计划只保存历史散列，不冒称当前已读；可直接读取的两头来自已发布交接。\n\n后续必须在原执行器恢复后先读旧 T18 未知会话/原始日志，再同步实际最新 main，保留尝试，使用原共享锁、单 Lean 线程，按冻结计划执行两依赖构建、严格生产者、严格匿名应用与最终 lake build，保存真实退出码/日志/输入散列。未经实际执行，不填写成功、公理集合或闭合结论。期望只允许标准 Lean 公理；禁止 sorry/admit/自定义公理或弱化头。\n\n同时确认此前三份静态交接档已发布到 65c851d461d8ae3329d489758d94cd5953f97e90：恰3新增文件/53,886B，root 与独审均完整读回；未新增 Lean。T18 在 2ac0adfa 的发布前 r2 实际全门为0，但发布后 r3 无可核验退出码，继续标 UNKNOWN。既发公开名称仍98，最近联合原生核验范围仍96；T19尚无源码、编译或公理结果，论文 Theorem 1 仍 OPEN。本条续保同窗这一细叶，持续推进并保留原团队认领。\n"
+  },
+  "baseline": {
+    "commit": "56cac98b25024e6971166a75148baad6f2f57331",
+    "tree": "cf6035d6f62afdc68abd3fcaac5214d99f64b37a",
+    "blobs": 10803,
+    "complete_nontruncated": true
+  },
+  "pre_registration_check": {
+    "baseline": "56cac98b25024e6971166a75148baad6f2f57331",
+    "tree": "cf6035d6f62afdc68abd3fcaac5214d99f64b37a",
+    "blob_count": 10803,
+    "all_six_intended_paths_absent": true,
+    "comments": 530,
+    "previous_529_bodies_unchanged": true,
+    "new_comment": 7449251660,
+    "new_comment_body_sha256": "1cacf42ffeeff1a47d8eba8b4b1f21d863c30f7fba4df016fcc71be598cdeaec",
+    "new_comment_scope": "B01 AH39 phase-one publication, no T19 overlap",
+    "AGENTS_paths": [],
+    "claims_paths": [],
+    "source_implementation_or_compilation": false
+  },
+  "pre_registration_materials": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetProductsRemotePlan.md",
+      "bytes": 13138,
+      "git_blob_sha1": "9e219b56db22916dff298986a1bcc506a8e1730f",
+      "sha256": "7f8229b2717c02e2c21ce3d1e8d9a2e0ffe79b23328fcbed3a22735ef1eb6e95"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-reuse-inventory.json",
+      "bytes": 41685,
+      "git_blob_sha1": "a485b1a08176a3f917714ec44ed0186a1c166f8c",
+      "sha256": "b675377d928a922d51785626f88b06d27e0bf467b8c7d8d7664a75b4bc200786"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-remote-source-inventory.json",
+      "bytes": 41108,
+      "git_blob_sha1": "db0217f4d75e9643bbfe3516981c1a45694b5957",
+      "sha256": "204c38b64bb912670f42213dcecdafde95373a8b508b1812f07603ef67e2786d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-phase1-remote-before-registration.json",
+      "bytes": 10840,
+      "git_blob_sha1": "33604c887d5db41e622ec07474546cf9803f0eda",
+      "sha256": "88d3c823d928de6e37108a415607e9244f0910e4e2fd5441738467cd1e0fa60c"
+    }
+  ],
+  "independent_roles_review": {
+    "definition_reuse": {
+      "status": "approved",
+      "exact_blobs": 4,
+      "full_source_reads": 84,
+      "source_bytes": 1048027,
+      "license_bytes": 11357,
+      "retained_project_paths": 47,
+      "actual_lean": false,
+      "message_summary": "All four immutable blobs fully read and independently hashed; all 84 sources plus license re-fetched and checked, headers and 31 public edges agree."
+    },
+    "theorem_proof": {
+      "status": "approved",
+      "plan_blob": "9e219b56db22916dff298986a1bcc506a8e1730f",
+      "headers_exact": true,
+      "proof_nodes": [
+        "FJP1",
+        "FJP2",
+        "FJP3",
+        "FJP4"
+      ],
+      "actual_lean": false,
+      "message_summary": "Same R correction, same c actual function and derivative, finite vector-family target dimension derivation, imports and ownership all approved."
+    },
+    "independent_audit": {
+      "status": "approved",
+      "exact_blobs": 4,
+      "full_source_reads": 84,
+      "source_bytes": 1048027,
+      "license_bytes": 11357,
+      "comments_reviewed": 529,
+      "baseline": "56cac98b25024e6971166a75148baad6f2f57331",
+      "actual_lean": false,
+      "message_summary": "Four blobs, all full headers, 84 source objects, 39 excerpts, public imports and full prior ledger verified. No duplicate or hidden premise; root to refresh before registration."
+    }
+  },
+  "post_registration_head": "56cac98b25024e6971166a75148baad6f2f57331",
+  "implementation_status": {
+    "source_created": false,
+    "source_integrated": false,
+    "actual_local_current_main_synced": false,
+    "actual_lean_commands": 0,
+    "actual_axiom_queries": 0,
+    "compiler_result": null,
+    "axiom_result": null,
+    "original_executor_recovery_check": {
+      "finished_at": "2026-12-06 01:33:21 UTC",
+      "result": "HTTP 502 before process creation",
+      "replacement_environment_created": false
+    },
+    "last_actual_complete_local_foreign_source_sync": {
+      "commit": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+      "files": 2151
+    }
+  },
+  "mathematical_review": {
+    "empty_vector_index": "hvector forces F=0, so the target joint-jet space is zero; no Nonempty premise is needed.",
+    "finite_target": "Only finite kappa and hvector derive finite dimensionality of F inside the producer proof. The normed topology supplies all needed separation assumptions.",
+    "infinite_source": "The producer allows infinite iota and does not assume finite dimensionality or completeness of X. The finite-index observer remains conditional: finite scalar joint spanning itself restricts which X admit such inputs.",
+    "single_coefficient_array": "The observer obtains one preimage of the joint pair (v,D); neither coordinate chooses an independent c.",
+    "moving_derivative": "D0 = D - sum_j a_j * Dt_j; all scalar covectors use the same continuous linear right inverse.",
+    "unproved_status": "These are static mathematical and pinned-source reviews, not Lean proof certificates."
+  },
+  "earlier_results": {
+    "T18_published_commit": "2ac0adfa5cacf5ddb7afa59cb4e3079c0febbac6",
+    "T18_round2_actual_exit": 0,
+    "T18_postpublication_round3_exit": null,
+    "T18_postpublication_round3_status": "UNKNOWN; preserve original session and logs on recovery",
+    "published_public_names": 98,
+    "latest_joint_native_audit_names": 96,
+    "Theorem1": "OPEN"
+  },
+  "publication_constraints": {
+    "allowed_paths_prefix": "CriticalEmbedding/NewBatch10/",
+    "only_new_phase1_documents_and_evidence": true,
+    "no_lean_source_or_existing_document_edit": true,
+    "main_only": true,
+    "force": false,
+    "current_expected_sha_required": true,
+    "full_immutable_readback_required": true,
+    "new_team_or_descendants_or_automation": false
+  }
+}
