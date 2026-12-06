@@ -181,3 +181,23 @@ abstract groupoid lemma without reproducing their coordinate calculations.
 The complete fixed source map, licenses, ownership boundary and independent
 review are in the blueprint. No dependency/pin change or geometric projective
 atlas claim is made; this packet adds no proof body or native result.
+
+## Actual compression handoff and dependency evidence
+
+[GEOMETRIC_HANDOFF.md](GEOMETRIC_HANDOFF.md) maps the Q1 and K4 contracts to the
+same projective mark, literal line and held kernel, Hom target, ambient joint
+section and exceptional locus in the fixed manuscript. In particular, the
+existing Foundations constant-rank kernel prebundle applies to `1 - P` for a
+smooth fixed-rank idempotent `P`, without surjectivity. Equality of the two
+submodule families transports its atlas and literal smooth inclusions to the
+range family. The original Stress/P02 owner still supplies its actual smooth
+projector and section. No new image-bundle node or public wrapper is claimed.
+
+[NATIVE_DEPENDENCY_REVIEW.md](NATIVE_DEPENDENCY_REVIEW.md) preserves the actual
+C1 import failure, same-pin cache restoration and writable-metadata isolation
+with their raw evidence. It also identifies the three still missing Mathlib
+covering objects for Q1. These are dependency and filesystem records, with
+their stated zero native execution counts; the queued fresh20 batch and later
+K4/Q1 proof gates require their own actual exits and axiom output. At this
+handoff checkpoint the accepted public count remains eighteen and the exact
+Theorem 1 remains open.

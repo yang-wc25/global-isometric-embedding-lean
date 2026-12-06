@@ -1,0 +1,272 @@
+{
+  "reason": "dev01 actual import failure: absent RCLike.olean; two additional transitive modules absent",
+  "source_cache": "/workspace/shared/critical-lean-runtime-v4.35.0/packages/mathlib/.lake/build",
+  "destination_cache": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "runtime_byte_identical": {
+    "bin/lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "bin/lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+    "lib/lean/Init.olean": "84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5"
+  },
+  "source_byte_identical": [
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+      "source_git_blob": "3d28085d3bc1ee2b54d19cb0f956f67985aed896",
+      "source_sha256": "d6edae626a8205d182331f687c486cf0ad760047f8e2c4fc7cc448344d396f8a"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.MeanValue",
+      "source_git_blob": "7004c9f6d2bf12928f02be9ee35a814aed17e254",
+      "source_sha256": "0f10e5afeb80809192b023486b09e98939d0a6bd0920ab3882bddb41a715d947"
+    },
+    {
+      "module": "Mathlib.Topology.LocallyConstant.Basic",
+      "source_git_blob": "536041ba7dad518f8597cf36de33f0b4cf83a8d3",
+      "source_sha256": "e3bb2d2c51ec6c7a390319f826bf2564394cc486adb0ca524f128cf8fdbf8270"
+    }
+  ],
+  "copied_missing_facets": [
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.ilean",
+      "size": 23316,
+      "sha256": "060492c181a67730a3c9dbb3e587573ca5bd21971d8a75ed853ea7f1625a3a27"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.ilean.hash",
+      "size": 16,
+      "sha256": "c9b8b4e6d065c61873367a5300d3e85bc4b29bfdbc4efde1d3a50efe8f67570f"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.ir",
+      "size": 1768,
+      "sha256": "e4e1e35e689cacdf8f3c510df6060a19e512d0967c8fbcf64fec1fc5ed670b6c"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.ir.hash",
+      "size": 16,
+      "sha256": "300ddb59dc866de393b4a719052965df5ad5807c519c6f3359732cf62ade6956"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.ir.sig",
+      "size": 176,
+      "sha256": "17efef585743e2f78d9e33d0b214b6bd39fd1af3ae0a3e2f5157bb9fd75216b8"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.ir.sig.hash",
+      "size": 16,
+      "sha256": "075ebda9e3a584a54173772323ce065ad4f231052d692ada035ec7a586c052d7"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.olean",
+      "size": 106184,
+      "sha256": "10b2463f315ac6029d78fa0f6df07a2cbbd8b679f0261bfea332b1bbf897814c"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.olean.hash",
+      "size": 16,
+      "sha256": "99197065f2abbcf45b28cee3d3d687bc9a7ba5802566c26c5d6c683610726bbc"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.olean.private",
+      "size": 213944,
+      "sha256": "f441828778fe4e55662bb499ada00b7240fffce3f59616f091b6e3160d938363"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.olean.private.hash",
+      "size": 16,
+      "sha256": "05cd43f6eee47513e67c1a5d27736382ee91ee8c6c6a2dc158472135ac1974d5"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.olean.server",
+      "size": 7656,
+      "sha256": "0e85e05266412d38b1dbe4b0e031e46f429e1a6b2961fa513140d4a22751d62e"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.olean.server.hash",
+      "size": 16,
+      "sha256": "b9760dee1f02f6afc82e8a58df3e567976ea68a5bcd57389218ec3546feeb6b3"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.trace",
+      "size": 3813,
+      "sha256": "0ac5b409d978b7412bfbb3fc6e0fd86c657d730cb06cbad5cab0adeb355e612c"
+    },
+    {
+      "relative_path": "ir/Mathlib/Analysis/Calculus/ContDiff/RCLike.c",
+      "size": 3505,
+      "sha256": "761f48cb7db469fc0a0be74a45393fae7467c2c9a22727e68c514a454dbafcd3"
+    },
+    {
+      "relative_path": "ir/Mathlib/Analysis/Calculus/ContDiff/RCLike.c.hash",
+      "size": 16,
+      "sha256": "d17aa3c02cab6f9d8fba7fa0c62be2953aeb69ae774d3c1efbae6c7aae17302d"
+    },
+    {
+      "relative_path": "ir/Mathlib/Analysis/Calculus/ContDiff/RCLike.setup.json",
+      "size": 1161640,
+      "sha256": "552ca09f23b70859573c592239fbb0449759c8996073e3052f7425c14a71722b"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.ilean",
+      "size": 92624,
+      "sha256": "c607d06676e6f675f71474e95640f9b7fd3fab33766650d7af68c5c6cca1894d"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.ilean.hash",
+      "size": 16,
+      "sha256": "9978dec5763d17bdc8e6812dd784433c55299125568b75f5becabe458fc6e85a"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.ir",
+      "size": 2816,
+      "sha256": "f368fe99a9cada47eded8916e0f96d22561d1f69d6305311ea8154509b511599"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.ir.hash",
+      "size": 16,
+      "sha256": "4ffab4a9cba4c1377d855c36ef651aeaa6f35b601f5195df5c6eaad1f4a42a23"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.ir.sig",
+      "size": 176,
+      "sha256": "94bd4098f6e65d4245b5c2d1356b53b850d922f074d9f908f59e2e422669b785"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.ir.sig.hash",
+      "size": 16,
+      "sha256": "a6547501690ba8dea9e4cbf8c32473ef6585898f970f7d27c6c8e9445c30bab0"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.olean",
+      "size": 271224,
+      "sha256": "8ab15bfbf8cc0b3a5b12f88d7d337cd87822817b91f64d8bf87fa902885f7b2c"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.olean.hash",
+      "size": 16,
+      "sha256": "7a265939f3f8283058969827bd4c4388feee6df34f80f273eb427edbb2544cda"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.olean.private",
+      "size": 815360,
+      "sha256": "1b468d02f0ce0edf592510e3fb9f70e6fffe4acbcd39943bffa557e81c6578e9"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.olean.private.hash",
+      "size": 16,
+      "sha256": "7d86880770487a7637f645f004ce53c5540c795951c54213570d827803dafb01"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.olean.server",
+      "size": 32112,
+      "sha256": "c58169a2098262b3bc6a188ffaa52cf085280dc86af0a9cf84e81be0a0aaf2bf"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.olean.server.hash",
+      "size": 16,
+      "sha256": "3db2a375487bda58ce118d71da149e5d4e23a3299df64ea1eccfce4ba5e41741"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/Calculus/MeanValue.trace",
+      "size": 4888,
+      "sha256": "617694f09540a95df1b72dc2ff5dc797b7ba26822cd30afc80008260feb5e9bc"
+    },
+    {
+      "relative_path": "ir/Mathlib/Analysis/Calculus/MeanValue.c",
+      "size": 6574,
+      "sha256": "828ec11a17123a972b2aa76a3e7e6afd861fe57d44b0e84cb6f6d08d81c1f8e1"
+    },
+    {
+      "relative_path": "ir/Mathlib/Analysis/Calculus/MeanValue.c.hash",
+      "size": 16,
+      "sha256": "77845eef5c6d73ecc7e089d74372cb44da9534b040d63c8492ce15a2704e275a"
+    },
+    {
+      "relative_path": "ir/Mathlib/Analysis/Calculus/MeanValue.setup.json",
+      "size": 1160593,
+      "sha256": "8fe2ab46684e7e7a00ee6c35d34a6ac743ad8b926c66d8bc26436b29ac0d2509"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.ilean",
+      "size": 67970,
+      "sha256": "9a10268be593cb6667104e2de9ce5061ce450334834ea19dfc9c84d3a7f35c57"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.ilean.hash",
+      "size": 16,
+      "sha256": "93f458288e6ad89ef2cb2b33e49f79f908766d8717e47096b305b71db0097068"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.ir",
+      "size": 21680,
+      "sha256": "3376cfa87119b3c87a64280575c18a717d2314572d98fb470c8139db3e0c0f48"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.ir.hash",
+      "size": 16,
+      "sha256": "45da4f781c727f9df5b94e93b04642c25d4abdc459f05d032695801e4c2e845c"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.ir.sig",
+      "size": 176,
+      "sha256": "9d0ccafd805c32e7813aeb8e716c7cf0d09e6f6f5fe84b2e632413ee1bcb84a8"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.ir.sig.hash",
+      "size": 16,
+      "sha256": "10f6df8fb3f1217ae40f5f3e083df51702c3614ace934f3d5333fdff0765ccc4"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.olean",
+      "size": 381080,
+      "sha256": "3bc1c6fadc5d5ad8486d5eda6dd61b663f7ef560817189df7057f1c86f4ed0d7"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.olean.hash",
+      "size": 16,
+      "sha256": "55639d44a2b9ae0354e1566cac3c0de76fc5b6a76e9d28d6324940e9c0048437"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.olean.private",
+      "size": 425584,
+      "sha256": "58e8da6a39d3a41961b2441dd0de7b0f63310f2da72767fa617d3d757f2a0c4f"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.olean.private.hash",
+      "size": 16,
+      "sha256": "e0f64a1f8f4591130b543d4009031b3498e7a9b1f125e1532c4b2afef5bd9033"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.olean.server",
+      "size": 30472,
+      "sha256": "1671cdd177422f2c2968a724a34ae8a48176ffb22777eee9569c3d21a5365b50"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.olean.server.hash",
+      "size": 16,
+      "sha256": "fca3cdba89729ac8c8924e2e501fc8a2e8da1bbfd2aa2732e791f88dd4bf7f89"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Topology/LocallyConstant/Basic.trace",
+      "size": 3960,
+      "sha256": "9152005ed1efdece59289366d1e7d8d3e835b67cd34e495df601e820d0dcda54"
+    },
+    {
+      "relative_path": "ir/Mathlib/Topology/LocallyConstant/Basic.c",
+      "size": 36416,
+      "sha256": "f8c42e3ec8dac841b9a9e5c09cc70ac5bcbfaa6ec77917039f94c3d932f34446"
+    },
+    {
+      "relative_path": "ir/Mathlib/Topology/LocallyConstant/Basic.c.hash",
+      "size": 16,
+      "sha256": "f04636f0c55e195886d603e37eb01059fdd9f09228f976b10e9e6e748c5ec9fe"
+    },
+    {
+      "relative_path": "ir/Mathlib/Topology/LocallyConstant/Basic.setup.json",
+      "size": 500891,
+      "sha256": "28471d1e6da16e069b0384ac4a658f70b7cc604e5336635721d8ced2e2ae9129"
+    }
+  ],
+  "native_executions": 0,
+  "source_cache_modified": false
+}

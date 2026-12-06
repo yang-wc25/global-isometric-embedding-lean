@@ -1,0 +1,82 @@
+{
+  "complete": false,
+  "verification_scope": "upstream-candidate",
+  "expected_modules": 5,
+  "records": [
+    {
+      "module": "CriticalEmbedding.ThirdBatch05.UniformMarkSeparation",
+      "base_sha": "eec8e0561ac6299fbdd98d447f60ca8b032091f7",
+      "verification_scope": "upstream-candidate",
+      "command": [
+        "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/k2-development-01/compiled/CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.olean",
+        "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean"
+      ],
+      "cwd": "/workspace/scratch/ec7446f7885e/repo",
+      "exit_code": 0,
+      "elapsed_seconds": 6.49333119392395,
+      "source_sha256": "35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e",
+      "source_git_blob": "cce69086805b2272fc2b5551a08025aea4907535",
+      "source_unchanged": true,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "b20cd71cbb8c8c9f9f5d35ae94f1d7261cd61954c14f09b02d0db443cb798aeb",
+      "lock_device": 65040,
+      "lock_inode": 934756
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch05.CompactRootExceptions",
+      "base_sha": "eec8e0561ac6299fbdd98d447f60ca8b032091f7",
+      "verification_scope": "upstream-candidate",
+      "command": [
+        "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/k2-development-01/compiled/CriticalEmbedding/ThirdBatch05/CompactRootExceptions.olean",
+        "CriticalEmbedding/ThirdBatch05/CompactRootExceptions.lean"
+      ],
+      "cwd": "/workspace/scratch/ec7446f7885e/repo",
+      "exit_code": 0,
+      "elapsed_seconds": 1.4443671703338623,
+      "source_sha256": "8e42b81a32445c6b76cb75a9157e5b70d5585e986106fe1eaa12b213e48ab46b",
+      "source_git_blob": "d273031f1f2ed9a1b6d560881bffe3b53a63096a",
+      "source_unchanged": true,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "ae81660535f8ca01d6141a82fc3395ebf4173a2e3a0cba137df9e23973cdff90",
+      "lock_device": 65040,
+      "lock_inode": 934756
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch01.ParametricRootSeparation",
+      "base_sha": "eec8e0561ac6299fbdd98d447f60ca8b032091f7",
+      "verification_scope": "upstream-candidate",
+      "command": [
+        "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/k2-development-01/compiled/CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.olean",
+        "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean"
+      ],
+      "cwd": "/workspace/scratch/ec7446f7885e/repo",
+      "exit_code": 1,
+      "elapsed_seconds": 0.6811420917510986,
+      "source_sha256": "cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd",
+      "source_git_blob": "3947d5d401d1d04e8c8f9e4a543e4fadcf697b52",
+      "source_unchanged": true,
+      "log_bytes": 283,
+      "log_sha256": "53c5b958f7f1293d902819275805a78482974bec0bc7698b34545d6122b3400e",
+      "olean_sha256": null,
+      "lock_device": 65040,
+      "lock_inode": 934756
+    }
+  ]
+}

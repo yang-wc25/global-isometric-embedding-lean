@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "python3",
+    "-c",
+    "import os,json;print(json.dumps({k:os.getenv(k) for k in ['LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT','LD_LIBRARY_PATH']}))"
+  ],
+  "exit_code": 0,
+  "authored_output_excluded": "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean",
+  "fresh_prefix": "/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/k2-development-01/compiled",
+  "LEAN_PATH": "/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/k2-development-01/compiled:/workspace/scratch/ec7446f7885e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/lib/lean",
+  "lock_device": 65040,
+  "lock_inode": 934756
+}

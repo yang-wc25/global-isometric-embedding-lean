@@ -1,0 +1,25 @@
+{
+  "module": "CriticalEmbedding.ThirdBatch01.ParametricRootSeparation",
+  "base_sha": "eec8e0561ac6299fbdd98d447f60ca8b032091f7",
+  "verification_scope": "upstream-candidate",
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/k2-development-01/compiled/CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.olean",
+    "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean"
+  ],
+  "cwd": "/workspace/scratch/ec7446f7885e/repo",
+  "exit_code": 1,
+  "elapsed_seconds": 0.6811420917510986,
+  "source_sha256": "cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd",
+  "source_git_blob": "3947d5d401d1d04e8c8f9e4a543e4fadcf697b52",
+  "source_unchanged": true,
+  "log_bytes": 283,
+  "log_sha256": "53c5b958f7f1293d902819275805a78482974bec0bc7698b34545d6122b3400e",
+  "olean_sha256": null,
+  "lock_device": 65040,
+  "lock_inode": 934756
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "third-batch05-q1-plan-publication-v1",
+  "commit": "d6d8aabc2c9bc7f20580e819d5de348a26b1eccf",
+  "parent": "bea66577f7887b89401dccf32474ce948d21fba3",
+  "tree": "e43d15dcc08ae4df09b3386c45e7b7f6e9b8060e",
+  "expected_sha": "bea66577f7887b89401dccf32474ce948d21fba3",
+  "force": false,
+  "update_ref_success": true,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/Q1_BLUEPRINT.md",
+      "bytes": 14224,
+      "git_blob": "dde7ef810062b45f816dc9bd3f7dc21d8d186f16",
+      "sha256": "b2fd654e5769d90546bf73169cd277f0f5c62a6bad282c7d8217df351016d74c",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/q1-declaration.txt",
+      "bytes": 670,
+      "git_blob": "41d8a1ea5f90b4f262ef607a3f6e8b8d29ca9391",
+      "sha256": "f791f2ea3b4614efa513258a7c0199e9f6280c2b2a43c319fc2746e48564f5ac",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 12821,
+      "git_blob": "4c9a0e237a972fb70a5ef95fd30d327c8f587970",
+      "sha256": "d81d7a9ff19f3076e7a054264e5bb5a235261d670713d05ef9be798154e3305c",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/BLUEPRINT.md",
+      "bytes": 15328,
+      "git_blob": "108aac553464192fa9bdf1ebfdf6e1bace3572d6",
+      "sha256": "7b9883adef20fb96d593c5d3d6e8a68a37d32be57fb5fd64f6551984f27d0ed4",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/REUSE.md",
+      "bytes": 16482,
+      "git_blob": "19fc0df27ddd7824a00d8eeec9e6d685c86bccbc",
+      "sha256": "902848da334eb0af1b8267e6e659ef17eca848298120cd72aff33c65c7b30a86",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/k4-plan-publication.json",
+      "bytes": 2149,
+      "git_blob": "160552c93a9a6b7b9158d6fcfffc907bd89558e7",
+      "sha256": "fb2554a95684495bfbf8fbb998dbbf71647f6f699bbab7d12834b6d9ff238022",
+      "equal": true
+    }
+  ],
+  "independent_full_readback": {
+    "reviewer": "original direct audit agent",
+    "files": 6,
+    "bytes": 61674,
+    "full_content_git_sha256_equal": true,
+    "reconstructed_git_tree_objects": 40
+  },
+  "tree_preservation": {
+    "parent": "bea66577f7887b89401dccf32474ce948d21fba3",
+    "commit": "d6d8aabc2c9bc7f20580e819d5de348a26b1eccf",
+    "root_siblings": 12,
+    "critical_siblings": 29,
+    "old_owned_leaves": 133,
+    "new_owned_leaves": 136,
+    "added": 3,
+    "modified": 3,
+    "foreign_changes": 0,
+    "preserved": true,
+    "AGENTS": [],
+    "method": "complete sibling Merkle preservation and complete owned subtree"
+  },
+  "new_Lean_declarations": 0,
+  "new_native_executions": 0,
+  "claim_comment": 7463117653
+}
