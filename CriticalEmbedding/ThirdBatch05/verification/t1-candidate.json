@@ -1,0 +1,33 @@
+{
+  "schema": "tb05-pending-t1-source-archive-v1",
+  "recorded_utc": "2026-12-06T21:27:21.132588+00:00",
+  "published_phase_one": "1386d056809d1f390d24b2d00ac59dae75a11b69",
+  "plan_publication_receipt": "verification/t1-plan-publication.json",
+  "status": "Complete producer and two anonymous consumer bodies, statically reviewed by root, proof, reuse_bridge and audit; native not started.",
+  "public_declarations": 1,
+  "anonymous_consumers": 2,
+  "new_native_acceptances": 0,
+  "accepted_public_declarations": 18,
+  "semantic_boundary": "Actual full-scalar ambient tangentConeAt of the same fiber equals its strict derivative kernel. Does not assert a manifold tangent bundle, positive tangent cone, or actual Stress incidence construction.",
+  "missing_local_mathlib_objects_at_last_inspection": [
+    "Mathlib.Analysis.Calculus.Implicit",
+    "Mathlib.Analysis.Normed.Module.Complemented"
+  ],
+  "later_preparation_root": "Mathlib.Analysis.Calculus.Implicit",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/RegularFiberTangentCone.lean",
+      "content": "module\n\npublic import Mathlib.Analysis.Calculus.Implicit\npublic import Mathlib.Analysis.Calculus.FDeriv.Equiv\npublic import Mathlib.Analysis.Calculus.FDeriv.Const\n\n/-! # Tangent directions of a regular fiber -/\n\npublic section\n\nnamespace CriticalEmbedding.ThirdBatch05\n\nopen Filter Set\nopen scoped Topology\n\nuniverse u𝕜 uE uF\n\n/-- At a point with split surjective strict derivative, the tangent cone of the fiber\nthrough that point is the derivative kernel. -/\ntheorem tangentConeAt_fiber_eq_ker\n    {𝕜 : Type u𝕜} [NontriviallyNormedField 𝕜]\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]\n    {f : E → F} {x : E} {A : E →L[𝕜] F}\n    (hf : HasStrictFDerivAt f A x) (hA : A.range = ⊤)\n    (hK : A.ker.ClosedComplemented) :\n    tangentConeAt 𝕜 (f ⁻¹' {f x}) x = (A.ker : Set E)\n  := by\n  let S : Set E := f ⁻¹' {f x}\n  change tangentConeAt 𝕜 S x = (A.ker : Set E)\n  apply Set.Subset.antisymm\n  · have hzero : HasFDerivWithinAt f (0 : E →L[𝕜] F) S x :=\n      (hasFDerivWithinAt_const (𝕜 := 𝕜) (f x) x S).congr\n        (fun _ hy => Set.mem_singleton_iff.mp hy) rfl\n    intro v hv\n    exact hf.hasFDerivAt.hasFDerivWithinAt.unique_on hzero hv\n  · let g : A.ker → E := hf.implicitFunctionOfComplemented f A hA hK (f x)\n    have hg0 : g 0 = x := hf.implicitFunctionOfComplemented_apply_image hA hK\n    have hg : HasStrictFDerivAt g A.ker.subtypeL 0 := hf.to_implicitFunctionOfComplemented hA hK\n    let W : Set A.ker := g ⁻¹' S\n    have hι : Tendsto (fun k : A.ker => (f x, k)) (𝓝 0) (𝓝 (f x, (0 : A.ker))) :=\n      (Continuous.prodMk_right (Y := A.ker) (f x)).continuousAt\n    have hW : W ∈ 𝓝 (0 : A.ker) := by\n      change ∀ᶠ k : A.ker in 𝓝 0, f (g k) = f x\n      exact hι.eventually (p := fun q : F × A.ker =>\n        f (hf.implicitFunctionOfComplemented f A hA hK q.1 q.2) = q.1)\n        (hf.map_implicitFunctionOfComplemented_eq hA hK)\n    have hmaps : Set.MapsTo A.ker.subtypeL (tangentConeAt 𝕜 W 0)\n        (tangentConeAt 𝕜 (g '' W) (g 0)) :=\n      hg.hasFDerivAt.hasFDerivWithinAt.mapsTo_tangent_cone\n    intro v hv\n    let k : A.ker := ⟨v, hv⟩\n    have hk : k ∈ tangentConeAt 𝕜 W 0 :=\n      (tangentConeAt_of_mem_nhds (𝕜 := 𝕜) hW).ge (Set.mem_univ k)\n    have hcone : v ∈ tangentConeAt 𝕜 S (g 0) :=\n      tangentConeAt_mono (Set.image_preimage_subset g S) (hmaps hk)\n    simpa only [hg0] using hcone\n\nend CriticalEmbedding.ThirdBatch05\n",
+      "bytes": 2548,
+      "git_blob": "e20aebe15cbafbb05111722f8655009629c73fe4",
+      "sha256": "d6adc684d34b537cadbb968b786ce07b343bef07df89f3c06285033351e4e0a5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/T1Checks.lean",
+      "content": "module\n\nimport CriticalEmbedding.ThirdBatch05.RegularFiberTangentCone\n\nopen Filter Set\nopen scoped Topology\n\nnamespace CriticalEmbedding.ThirdBatch05\n\nuniverse uE uF uP uZ uD\n\nexample\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    (f : E → F) (x : E) (hf : HasStrictFDerivAt f (fderiv ℝ f x) x)\n    (hsurj : Function.Surjective (fderiv ℝ f x)) :\n    tangentConeAt ℝ (f ⁻¹' {f x}) x = ((fderiv ℝ f x).ker : Set E)\n  := by\n  let : CompleteSpace F := FiniteDimensional.complete ℝ F\n  exact tangentConeAt_fiber_eq_ker hf (LinearMap.range_eq_top.mpr hsurj)\n    (fderiv ℝ f x).ker_closedComplemented_of_finiteDimensional_range\n\nexample\n    {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [CompleteSpace P]\n    {Z : Type uZ} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]\n    {D : Type uD} [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimensional ℝ D]\n    (s : P × Z → D) (x : P × Z) (L : P →L[ℝ] D) (V : Z →L[ℝ] D)\n    (hs : HasStrictFDerivAt s (L.coprod V) x) (hx : s x = 0)\n    (hL : Function.Surjective L) (hV : Function.Injective V) :\n    tangentConeAt ℝ (s ⁻¹' ({0} : Set D)) x = {v : P × Z | L v.1 + V v.2 = 0} ∧\n      Set.InjOn (Prod.fst : P × Z → P) (tangentConeAt ℝ (s ⁻¹' ({0} : Set D)) x)\n  := by\n  let : CompleteSpace D := FiniteDimensional.complete ℝ D\n  have hsurj : Function.Surjective (L.coprod V) := by\n    intro d\n    obtain ⟨p, rfl⟩ := hL d\n    refine ⟨(p, 0), ?_⟩\n    change L p + V 0 = L p\n    rw [map_zero, add_zero]\n  have hcone := tangentConeAt_fiber_eq_ker hs (LinearMap.range_eq_top.mpr hsurj)\n    (L.coprod V).ker_closedComplemented_of_finiteDimensional_range\n  rw [hx] at hcone\n  change tangentConeAt ℝ (s ⁻¹' ({0} : Set D)) x = {v : P × Z | L v.1 + V v.2 = 0} at hcone\n  refine ⟨hcone, ?_⟩\n  rw [hcone]\n  rintro ⟨p, z⟩ hz ⟨q, w⟩ hw hpq\n  change p = q at hpq\n  subst q\n  change L p + V z = 0 at hz\n  change L p + V w = 0 at hw\n  exact Prod.ext rfl (hV (add_left_cancel (hz.trans hw.symm)))\n\nset_option pp.universes true in\nset_option pp.fullNames true in\nset_option pp.deepTerms true in\nset_option format.width 160 in\n#check @CriticalEmbedding.ThirdBatch05.tangentConeAt_fiber_eq_ker\n\n#print axioms CriticalEmbedding.ThirdBatch05.tangentConeAt_fiber_eq_ker\n\nend CriticalEmbedding.ThirdBatch05\n",
+      "bytes": 2441,
+      "git_blob": "7b397041c2fac9777f469470b8d2a64fd3e93aab",
+      "sha256": "514fae88ef30fd47a9789033c39e5b1ad6ff5e95ea9006c5d46b54bdbd9d40a4"
+    }
+  ]
+}

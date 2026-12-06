@@ -102,7 +102,7 @@
       ],
       "output": "closed double-or-singular zero parameter set for one actual ambient C1 equation on a compact mark subset",
       "owner": "proof",
-      "status": "id-map-candidate-frozen-in-fresh20-01-native-pending",
+      "status": "id-map-candidate-frozen-in-fresh20-02-native-pending",
       "upstream_public_name": "CriticalEmbedding.ThirdBatch01.exists_uniform_vertical_chord_lower",
       "upstream_module": "CriticalEmbedding.ThirdBatch01.ParametricRootSeparation",
       "upstream_status": "actual source published on main at 3228ff877023a81e4a83f22b55725fae5d70a810; exact 3947d5d4 blob independently matched",
@@ -111,7 +111,7 @@
       "planned_dependencies": [
         "T05-K3"
       ],
-      "planned_body": "id-parameter consumer; original public head unchanged; only after current frozen development run exits",
+      "planned_body": "Current source is the id-parameter consumer of K3; original public head unchanged.",
       "upstream_main_provenance": "verification/k2-c1-main-provenance.json",
       "initial_candidate_dependencies": [
         "T05-K1",
@@ -121,7 +121,9 @@
       ],
       "development_attempt": "verification/k2-development-01/summary.json",
       "development_result": "U1 and K1 strict exits 0; C1 import exit 1 for missing RCLike.olean; K2 and reader not reached",
-      "cache_restoration": "verification/k23-cache-restoration.json"
+      "cache_restoration": "verification/k23-cache-restoration.json",
+      "fresh20_01_result": "Not reached: six strict predecessors passed and K3 stopped the fail-fast runner with the haveILetI linter error.",
+      "fresh20_01_archive": "verification/fresh20-01/records.json"
     },
     {
       "id": "T05-E1N",
@@ -154,15 +156,21 @@
       ],
       "output": "closed preimage of actual singular-or-two-zero parameters using only ambient C1 germs along a continuous parameter map",
       "owner": "proof",
-      "status": "candidate-frozen-in-fresh20-01-native-pending",
+      "status": "one-byte-style-corrected-candidate-frozen-in-fresh20-02-native-pending",
       "public_name": "CriticalEmbedding.ThirdBatch05.isClosed_two_or_singular_marked_zero_preimage",
       "no_duplication": "K3 is the single proof producer; K2 becomes its id-map instance",
       "publication_gate": "plan exact head and full readback before implementation; actual C1 main input and strict/native/axiom gates before source release",
       "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461698936",
-      "candidate_source_git_blob": "96fb9f3a21c216972dc8fec524c43aa34d01c2ff",
+      "candidate_source_git_blob": "a3b6397542f5552161ecf766616ee1d8fe3e642c",
       "candidate_check_git_blob": "eaeed4e884b8cee0331e962f81d1f55768006bf2",
       "published_plan_commit": "cf896296a9687a6ccdf0c8a1c79b2e484d5986cf",
-      "plan_readback": "verification/k3-plan-publication.json"
+      "plan_readback": "verification/k3-plan-publication.json",
+      "fresh20_01_result": "Actual strict exit 1, sole 381-byte haveILetI diagnostic at line 36; no K3 olean and no axiom output in that attempt.",
+      "fresh20_01_archive": "verification/fresh20-01/records.json",
+      "previous_candidate_source_git_blob": "96fb9f3a21c216972dc8fec524c43aa34d01c2ff",
+      "candidate_source_sha256": "6b4af562b6ad0c36de01b1ea94573a950106f07931e060822be91d1b319104c0",
+      "candidate_source_bytes": 4179,
+      "style_revision": "verification/letI-style-corrections.json"
     },
     {
       "id": "T05-K4",
@@ -234,7 +242,7 @@
       "reuse_basis": "Mathlib 56a00585 TODO plus existing abstract atlas-composition lemma; Yang 3f5c2a6b planar and torus special cases retained",
       "published_plan_commit": "d6d8aabc2c9bc7f20580e819d5de348a26b1eccf",
       "plan_readback": "verification/q1-plan-publication.json",
-      "candidate_source_git_blob": "5592a184aa72735f1022937b0e8437e290bb1a86",
+      "candidate_source_git_blob": "b60421171e24ec17dfb6e9de30041fb9a8f373f6",
       "candidate_check_git_blob": "50a7d0142759113241d771b0f0764e5b583d7ddc",
       "geometric_handoff": "GEOMETRIC_HANDOFF.md",
       "consumer_extensions": [
@@ -262,11 +270,17 @@
           "ownership_boundary": "does not construct actual projective quotient lifts, smooth projectors, bundles, sections or Stress incidence",
           "published_plan_commit": "d8b933786ca9e369e14772bed36036033ea39108",
           "plan_readback": "verification/q1-descent-plan-publication.json",
-          "candidate_git_blob": "47eb2447eb78dbc7177ad6af3de6b241753317f3",
-          "candidate_sha256": "d287b644ccd9563f35aae86f9d12ad9cbe60e2b12df5fcbd662d72493126e5ec",
-          "candidate_bytes": 1606
+          "candidate_git_blob": "6a0ec0439f2616c2499f00fd18b221d4df8207d9",
+          "candidate_sha256": "790c82e8442efd4e4caf93269108e8f7206a0b1359a4ba51dea45490af8674c2",
+          "candidate_bytes": 1605,
+          "previous_candidate_git_blob": "47eb2447eb78dbc7177ad6af3de6b241753317f3",
+          "style_revision": "verification/letI-style-corrections.json"
         }
-      ]
+      ],
+      "previous_candidate_source_git_blob": "5592a184aa72735f1022937b0e8437e290bb1a86",
+      "candidate_source_sha256": "aee36cea75397cf5158cdab4854ba7849fa670d2f96e796dc9fcd05b17dd8bee",
+      "candidate_source_bytes": 9161,
+      "style_revision": "verification/letI-style-corrections.json"
     },
     {
       "id": "T05-I1",
@@ -303,10 +317,13 @@
       "frozen_head_sha256": "f5c4ba4e367f6677420edb88542be89755fee541a000f70650243a2da016e173",
       "published_plan_commit": "5e1f6a23931413bf43c943258433638545f700ea",
       "plan_readback": "verification/i1-plan-publication.json",
-      "candidate_source_git_blob": "5c694e8b35cfed9439782795c191f22451b1253b",
+      "candidate_source_git_blob": "b95ea0af91268e9d80e349d273a03d071be0d968",
       "candidate_check_git_blob": "db8f6ba8955357cbf7ddc8729611d6686d484344",
-      "candidate_source_bytes": 6882,
-      "candidate_check_bytes": 1871
+      "candidate_source_bytes": 6881,
+      "candidate_check_bytes": 1871,
+      "previous_candidate_source_git_blob": "5c694e8b35cfed9439782795c191f22451b1253b",
+      "candidate_source_sha256": "d41ef6cbedc5a0246034f9a47436dc95d9c41bc090c60de6f4cea96ad21fb443",
+      "style_revision": "verification/letI-style-corrections.json"
     },
     {
       "id": "T05-I2",
@@ -336,7 +353,7 @@
       "status": "complete-local-candidate-static-reviewed-native-not-started",
       "public_name": "CriticalEmbedding.ThirdBatch05.isImmersionAtOfComplement_of_injective_mfderiv",
       "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464415023",
-      "upstream_status": "I1 exact head published at 5e1f6a23931413bf43c943258433638545f700ea; 5c694e8b local producer candidate static-reviewed but native not started or released",
+      "upstream_status": "I1 exact head published at 5e1f6a23931413bf43c943258433638545f700ea; b95ea0af local producer has one tactic letI style correction, independently reviewed; native not started or released.",
       "ownership_boundary": "generic self-model real manifold chart transfer only; original Stress actual incidence/projection/normal/Thom ownership retained",
       "publication_gate": "full phase-one fixed-commit dual readback before body; actual I1/I2 strict/fresh/type/axiom/explicit-Lake gates before proved source release",
       "frozen_head_sha256": "b18e5b010643f4aa650d0b2753273fec9ac012dcaec8f35688d5a24e6ea090f4",
@@ -347,7 +364,8 @@
       "candidate_source_bytes": 4928,
       "candidate_check_git_blob": "309325cf9990d9e72009fe7fabeb488b9f05750a",
       "candidate_check_sha256": "71d2f445085d0f2d29584c4e099a14a65a6f633c5a2381960ecdc81d0dc7588b",
-      "candidate_check_bytes": 2588
+      "candidate_check_bytes": 2588,
+      "upstream_status_before_style_correction": "I1 exact head published at 5e1f6a23931413bf43c943258433638545f700ea; 5c694e8b local producer candidate static-reviewed but native not started or released"
     },
     {
       "id": "T05-T1",
@@ -375,12 +393,23 @@
       ],
       "output": "full-scalar ambient tangent cone of the same regular fiber equals the actual strict derivative kernel",
       "owner": "proof",
-      "status": "phase-one-interface-frozen-body-not-written-native-not-started",
+      "status": "complete-local-candidate-static-reviewed-native-not-started",
       "public_name": "CriticalEmbedding.ThirdBatch05.tangentConeAt_fiber_eq_ker",
       "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464765042",
       "ownership_boundary": "generic actual fiber only; original Stress moving incidence/manifold tangent map/smooth normal quotient/orientation/Thom ownership retained",
       "semantic_boundary": "Mathlib all-scalar tangentConeAt, not posTangentConeAt or an asserted manifold tangent bundle",
-      "publication_gate": "root and independent fixed-commit full phase-one readback before producer/reader bodies; actual strict/fresh/type/axiom/explicit-Lake gates before proved canonical release"
+      "publication_gate": "root and independent fixed-commit full phase-one readback before producer/reader bodies; actual strict/fresh/type/axiom/explicit-Lake gates before proved canonical release",
+      "published_plan_commit": "1386d056809d1f390d24b2d00ac59dae75a11b69",
+      "plan_readback": "verification/t1-plan-publication.json",
+      "candidate_source_git_blob": "e20aebe15cbafbb05111722f8655009629c73fe4",
+      "candidate_source_sha256": "d6adc684d34b537cadbb968b786ce07b343bef07df89f3c06285033351e4e0a5",
+      "candidate_source_bytes": 2548,
+      "candidate_check_git_blob": "7b397041c2fac9777f469470b8d2a64fd3e93aab",
+      "candidate_check_sha256": "514fae88ef30fd47a9789033c39e5b1ad6ff5e95ea9006c5d46b54bdbd9d40a4",
+      "candidate_check_bytes": 2441,
+      "previous_candidate_check_git_blob": "46cbd74fa81526b19ba3f23054c4468708f65ad7",
+      "style_revision": "verification/letI-style-corrections.json",
+      "candidate_archive": "verification/t1-candidate.json"
     }
   ],
   "unpaid": [
@@ -405,11 +434,19 @@
       "completion": "not claimed"
     }
   ],
-  "local_status_time_utc": "2026-12-06 20:46:48 UTC",
+  "local_status_time_utc": "2026-12-06T21:27:21.132588+00:00",
   "published_phase_one_commit": "9ada607fcffe86521c6c8625c0f011717e5c8e41",
-  "latest_intake_main": "2c2993bf15ec85ebd665717c88641f42cec2521b",
+  "latest_intake_main": "b9168e342030df8a1ed78ca6c948c9ea14aa172e",
   "continuation_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461022390",
   "release_note": "RELEASE.md",
   "published_U1_commit": "7793831c64ea1a9e96f47eb5c00ccff357395841",
-  "published_eighteen_commit": "eec8e0561ac6299fbdd98d447f60ca8b032091f7"
+  "published_eighteen_commit": "eec8e0561ac6299fbdd98d447f60ca8b032091f7",
+  "current_native_attempt": {
+    "tag": "fresh20-02",
+    "session": 2020,
+    "status_at_2026_12_06_212532_utc": "waiting for the existing shared lock; no native outcome observed",
+    "frozen_inputs_archive": "verification/fresh20-02/input-records.json",
+    "previous_actual_failure_archive": "verification/fresh20-01/records.json",
+    "accepted_public_declarations": 18
+  }
 }

@@ -1,0 +1,89 @@
+{
+  "kind": "T05-T1-phase-one-publication-with-dual-full-readback",
+  "recorded_utc": "2026-12-06 20:59:49 UTC",
+  "commit": "1386d056809d1f390d24b2d00ac59dae75a11b69",
+  "sole_parent": "0362b7b126f6638711c580d6e9ab20cae6ff405f",
+  "expected_sha": "0362b7b126f6638711c580d6e9ab20cae6ff405f",
+  "force": false,
+  "update_ref_success": true,
+  "root_tree": "4de13cfa0a8dc3c681123cbde0fb658ac31e80b2",
+  "critical_embedding_tree": "4c9080432436114fda7bc3637c394d344fe49329",
+  "owned_tree": "021e41bcd82de0c46f88c1d3e81bbdff38918af7",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/T1_BLUEPRINT.md",
+      "bytes": 16377,
+      "git_blob": "1d9fb7e447467b79041ac96e112fff7832968757",
+      "sha256": "262b5d3443ebc9b5687b461ed5f72405f4ac0211f2ef491d74d3d9e0e85de1cb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/t1-declaration.txt",
+      "bytes": 451,
+      "git_blob": "7747e50d9c4386b9e644d0c4e75d60ad6662101b",
+      "sha256": "150a32f736cbe2ec7a6fad61da69b7f1b59f14037c60da359cf935c3eaa0e4ff"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 23154,
+      "git_blob": "b905684cb2353789c1eb2697cba5a1092d08436f",
+      "sha256": "7403cc964a68d5721de2337d8dd3eabe3f63ed3d35e7acd917594b670c7208f0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/pending-candidates-publication.json",
+      "bytes": 3326,
+      "git_blob": "f8d0d98d248592228559dc3ecaffe01fe911a734",
+      "sha256": "c2cd7799d0deee03839f99427826d9bf33f33f2a1fabcf0f31dc87abffa38a2d"
+    }
+  ],
+  "total_bytes": 43308,
+  "root_fixed_commit_full_readback": true,
+  "independent_fixed_commit_full_readback": true,
+  "tree_positions_recomputed_each_reviewer": 44,
+  "distinct_git_tree_sha_each_reviewer": 22,
+  "preservation": {
+    "oldLeaves": 171,
+    "newLeaves": 174,
+    "preservedOld": 170,
+    "changed": [
+      "dag.json"
+    ],
+    "added": [
+      "T1_BLUEPRINT.md",
+      "t1-declaration.txt",
+      "verification/pending-candidates-publication.json"
+    ],
+    "deleted": 0,
+    "rootSiblings": 12,
+    "criticalSiblings": 29,
+    "oldDagNodesPreserved": 11,
+    "newDagNodes": 12,
+    "canonicalBodiesAbsent": true
+  },
+  "old_dag_nodes_and_all_other_top_fields_preserved": true,
+  "canonical_proof_files_absent_at_both_fixed_commit_reads": true,
+  "body_authorized_only_after_both_post_reviews": true,
+  "body_paths": [
+    "RegularFiberTangentCone.lean",
+    "T1Checks.lean"
+  ],
+  "public_head_git_blob": "7747e50d9c4386b9e644d0c4e75d60ad6662101b",
+  "public_head_sha256": "150a32f736cbe2ec7a6fad61da69b7f1b59f14037c60da359cf935c3eaa0e4ff",
+  "static_dependency_inventory": {
+    "mathlib_modules": 2098,
+    "other_package_modules": 280,
+    "unresolved_imports": 0,
+    "missing_local_mathlib_objects": [
+      "Mathlib.Analysis.Calculus.Implicit",
+      "Mathlib.Analysis.Normed.Module.Complemented"
+    ],
+    "future_minimal_target": "+Mathlib.Analysis.Calculus.Implicit",
+    "status": "read-only source/object inventory, no preparation or compilation"
+  },
+  "existing_native_queue": 34458,
+  "frozen_inputs_unchanged": 15,
+  "existing_runner_unchanged": true,
+  "new_native_commands": 0,
+  "new_accepted_public_declarations": 0,
+  "accepted_public_declarations": 18,
+  "theorem1": "OPEN"
+}
