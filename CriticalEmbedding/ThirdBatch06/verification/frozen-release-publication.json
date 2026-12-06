@@ -13,13 +13,13 @@
       "path": "CriticalEmbedding/ThirdBatch06/AUDIT.md",
       "blob": "fd49a448765cb59ea209b61fa1587d5a5fc92559",
       "sha256": "c82a22223c449a24df192028d357f5515662272aa0dd8d5ee69f067de2f8af18",
-      "bytes": 5110
+      "bytes": 5118
     },
     {
       "path": "CriticalEmbedding/ThirdBatch06/README.md",
       "blob": "e62644ddce4fdba8d5fd18afc5324ea9d94afedc",
       "sha256": "d4ecc77eb553a426a94d0c15a78570fa987a64f54e87cec7e9fa01876ad3ff99",
-      "bytes": 5419
+      "bytes": 5431
     },
     {
       "path": "CriticalEmbedding/ThirdBatch06/dag.json",
@@ -31,19 +31,19 @@
       "path": "CriticalEmbedding/ThirdBatch06/FROZEN_RELEASE.md",
       "blob": "55ac36a2ba9b0b2a98829ed9a33549eb3491478c",
       "sha256": "7da340fa6d5ef05aa590366f6c56ad539c76f6798b763c8d60cb291133eb8b06",
-      "bytes": 5879
+      "bytes": 5884
     },
     {
       "path": "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean",
       "blob": "584cf10bbbecedc220d54a8660b3722966cda0c7",
       "sha256": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
-      "bytes": 4197
+      "bytes": 4337
     },
     {
       "path": "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean",
       "blob": "4a87afc6d95f6c41efa2b39d370870a3b72f7266",
       "sha256": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
-      "bytes": 4998
+      "bytes": 5168
     },
     {
       "path": "CriticalEmbedding/ThirdBatch06/frozen-declarations.txt",
@@ -73,7 +73,7 @@
       "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164834.777367Z-frozen-explicit-01.log",
       "blob": "5e2b4bdf03d8efa65e20413946f0c86629155b55",
       "sha256": "8d8c6e95a7c73d24e58f00db7ffe1eddab8e002351186e662381604280086bba",
-      "bytes": 15431
+      "bytes": 15722
     },
     {
       "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165200.193768Z-frozen-strict-01.json",
@@ -85,7 +85,7 @@
       "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165200.193768Z-frozen-strict-01.log",
       "blob": "3dad38800c9a42378f32709de756f49e5cc870b6",
       "sha256": "4360551beb74594ebbbafaccc66988b979f893499bcaa49a70fef975e087dec7",
-      "bytes": 3495
+      "bytes": 3615
     },
     {
       "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165355.264782Z-default-release-02.json",
@@ -97,7 +97,7 @@
       "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165355.264782Z-default-release-02.log",
       "blob": "48449ca4ac10a219b64a5bc2838ffaa2f6b96231",
       "sha256": "ca84070c344d971bf893f863efb8e4b5f63b89b9d05be828d19e1814fac82d40",
-      "bytes": 2867
+      "bytes": 2871
     },
     {
       "path": "CriticalEmbedding/ThirdBatch06/verification/first-release-independent-readback.json",
@@ -145,7 +145,7 @@
       "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170154.337480Z-frozen-rebase-build-01.log",
       "blob": "51bf7158020c68de6530060d2209145d98375516",
       "sha256": "fd5c2b2d7ce7bdb781adabdd13a291e31f63a1a3a03b2c7ecfdeefaafb77a259",
-      "bytes": 17168
+      "bytes": 17461
     },
     {
       "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170736.429641Z-frozen-rebase-build-02.json",
@@ -157,7 +157,7 @@
       "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170736.429641Z-frozen-rebase-build-02.log",
       "blob": "09ac460a407fe0f342ba9332672af720399b4cd5",
       "sha256": "45f83b4689daf2eadce484ab5f260562ae56011b2e1371dff76f84713a719f89",
-      "bytes": 17168
+      "bytes": 17461
     },
     {
       "path": "CriticalEmbedding/ThirdBatch06/verification/ct-phase1-independent-readback.json",
@@ -341,5 +341,6 @@
     "foreign_changes": 0
   },
   "observed_main_after_update": "d0ec2707e700a314bcbb668288c7f52f08c3329d",
-  "note": "This post-publication receipt was created after the commit and will be archived in a later package. CubicTensor production was excluded; four definitions/theorems remain phase-one plans."
+  "note": "This post-publication receipt was created after the commit and will be archived in a later package. CubicTensor production was excluded; four definitions/theorems remain phase-one plans.",
+  "byte_count_correction": "The originally archived bytes fields used JavaScript string length. These fields are corrected to UTF-8 byte counts; content equality, Git blobs, SHA256 and native verification are unchanged."
 }

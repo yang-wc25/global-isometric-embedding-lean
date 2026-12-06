@@ -1,0 +1,59 @@
+{
+  "status": "Phase-one specifications only, successfully published and fully read back",
+  "commit": "b3bac41089c463c89203b89e805d67d391adc85d",
+  "parent": "3228ff877023a81e4a83f22b55725fae5d70a810",
+  "tree": "0b98e91b43c4e810f04bd69e6866385a319d26c4",
+  "update_ref": {
+    "expected_sha": "3228ff877023a81e4a83f22b55725fae5d70a810",
+    "force": false,
+    "success": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicPolynomialBlueprint.md",
+      "blob": "74c3a3e7654713c9e96708019779d8ae253ad211",
+      "sha256": "6db43c28256541bc733144b538c5bf51349514d70e5a9898fe2c77c7405a2bc2",
+      "bytes": 6572
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicPolynomialReview.md",
+      "blob": "f9ad8ffe83a3326ba5e35286ad17667a2d5c70a6",
+      "sha256": "94a5c1e33f51dfa20b8a8b08b20086958f43ed000ed9e99c494d0bd7926e397c",
+      "bytes": 3669
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/cubic-polynomial-declarations.txt",
+      "blob": "b9699c2a8874a69ac08e25e125615a71792716f8",
+      "sha256": "d33a1219a9dadffe2b920c13491834bc75aedb8eacd10adb7314bd1f2fe3f17f",
+      "bytes": 179
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "blob": "a076de93be3e3f4d4d404499f2885477072fd606",
+      "sha256": "cafaf0425a6ed5fa7b5a8def2a160c36f2e990d64ab2766312325e3875c467fd",
+      "bytes": 6520
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-release-publication.json",
+      "blob": "58d77825b1a307abd7fbdb1c69eeb01dea28cce1",
+      "sha256": "3599eb04fd09de92faf85d89e96a814028819b6b0dc768021e26e9ee2ae6fce8",
+      "bytes": 14550
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-release-independent-readback.json",
+      "blob": "d4b5b29fa58a72c730f2985bf22cd70e6fe341bb",
+      "sha256": "03091f06428fe6880c5d4429620bff3f2fd6f92d0f0c22482058094949d1c7f8",
+      "bytes": 2828
+    }
+  ],
+  "full_owned_file_count": 76,
+  "foreign_changes": 0,
+  "tree_method": "Full root and CriticalEmbedding sibling Merkle comparisons, then complete own recursive subtree; all unmodified path/mode/type/size/SHA entries preserved.",
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "file_count": 6
+  },
+  "main_after_update": "b3bac41089c463c89203b89e805d67d391adc85d",
+  "note": "Post-publication receipt for a later commit; this phase contains no new Lean source."
+}

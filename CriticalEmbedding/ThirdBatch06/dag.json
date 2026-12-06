@@ -234,6 +234,32 @@
         "T306.CP3"
       ],
       "status": "planned-not-run"
+    },
+    {
+      "id": "T306.PHYSICAL1",
+      "file": "PhysicalCubicChecks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "T306.CT1",
+        "T306.CT2",
+        "Mathlib.LinearAlgebra.BilinearMap",
+        "Mathlib.LinearAlgebra.Dual.Defs"
+      ],
+      "consumer": "SignedPencils:P01.04.b actual whole-P frozen readings",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.PHYSICAL2",
+      "file": "PhysicalCubicChecks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "T306.CT1",
+        "Mathlib.LinearAlgebra.Span.Defs"
+      ],
+      "consumer": "SignedPencils:P01.04.b active unmasked columns",
+      "status": "specified-uncompiled"
     }
   ]
 }
