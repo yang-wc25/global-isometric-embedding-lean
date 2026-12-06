@@ -1,0 +1,79 @@
+{
+  "label": "C07 actual tangent Fourier and same-map wiring publication",
+  "commit": "23d00dcc5ed1054293f44aa739183e13cc155c10",
+  "parent": "92e1092aa84bc7bcbe359a0c4ea3ea541f7251e9",
+  "expected_sha": "92e1092aa84bc7bcbe359a0c4ea3ea541f7251e9",
+  "force": false,
+  "tree": "7988b1d75b8207a84562d384ed4d0f21384150a1",
+  "update": {
+    "success": true
+  },
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/TANGENT_REAL_FOURIER.md",
+      "bytes": 11504,
+      "expected_git": "7c066f35f3a2e9d76c528bd42c57a332f1efefea",
+      "remote_git": "7c066f35f3a2e9d76c528bd42c57a332f1efefea",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+      "bytes": 17805,
+      "expected_git": "4e1ad880b7ce2dd343cf220957dec870879f6ad3",
+      "remote_git": "4e1ad880b7ce2dd343cf220957dec870879f6ad3",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-tangent-strain-phase1-post.json",
+      "bytes": 4049,
+      "expected_git": "813321eba3c40952d0cc4b4a5c30e00dbcff90e2",
+      "remote_git": "813321eba3c40952d0cc4b4a5c30e00dbcff90e2",
+      "full_content_equal": true,
+      "ok": true
+    }
+  ],
+  "independent_full_readback": {
+    "agent": "/root/audit",
+    "files": 3,
+    "utf8_bytes": 33358,
+    "all_equal": true,
+    "compare": "two added, one modified; all within ThirdBatch07"
+  },
+  "main_packet_wiring_prefix": {
+    "bytes": 10440,
+    "git_prefix": "fbcfe7d8",
+    "preserved_verbatim": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/TANGENT_REAL_FOURIER.md",
+      "bytes": 11504,
+      "git": "7c066f35f3a2e9d76c528bd42c57a332f1efefea",
+      "sha256": "f17115728bed4540653e690764e837f347a0e8c300d46cd17b0e06cbc78db2dc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+      "bytes": 17805,
+      "git": "4e1ad880b7ce2dd343cf220957dec870879f6ad3",
+      "sha256": "271aad993b93ac765a93defb27f8f9a6e23441948cf8cbdedeccf0730374ec60"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-tangent-strain-phase1-post.json",
+      "bytes": 4049,
+      "git": "813321eba3c40952d0cc4b4a5c30e00dbcff90e2",
+      "sha256": "89bb1053b05595dea688e9bfaf595f5905b4cc57b534d7c886dcc30044f2a136"
+    }
+  ],
+  "canonical_lean_changes": 0,
+  "public_names_added": 0,
+  "new_native_commands": 0,
+  "accepted_theorems": 10,
+  "accepted_definitions": 5,
+  "global_theorem_1_closed": false,
+  "notice": {
+    "id": 7463828327,
+    "body_fully_read_back": true
+  }
+}
