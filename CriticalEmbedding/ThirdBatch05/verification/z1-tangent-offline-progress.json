@@ -1,0 +1,112 @@
+{
+  "schema": "third-batch05.z1t-offline-progress.v1",
+  "recorded_utc": "2026-12-06 23:04:48 UTC",
+  "previous_full_record": "verification/offline-recovery-01.json",
+  "original_session": 2020,
+  "original_tag": "fresh20-02",
+  "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "actual_lean_exit_code": null,
+  "actual_wrapper_exit_code": null,
+  "summary_obtained": false,
+  "manual_recovery_probe": {
+    "command": "pwd",
+    "workdir": "/workspace/scratch/ec7446f7885e",
+    "clock_sample": {
+      "current_time": "2026-12-06 22:51:13 UTC"
+    },
+    "process_creation_result": {
+      "status": "rejected",
+      "reason": "exec_command failed: CreateProcess { message: \"Io(Custom { kind: Other, error: \\\"failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket `wss://10-225-18-84-1d2d10b40a384f0384739ab98f4b7f94-20490.gateway.applied-caas48.internal.api.openai.org/`: HTTP error: 502 Bad Gateway\\\" })\" }"
+    },
+    "execution_exit_code": null,
+    "meaning": "The read-only connectivity probe failed at CreateProcess with HTTP 502. It provides no Lean result, no original-process termination proof and no lock-release observation."
+  },
+  "phase_one_publication": {
+    "commit": "2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b",
+    "actual_update_attempts": [
+      {
+        "target": "8103af713b3e3ff8b8d05f79ea29db2823fb4b53",
+        "expected_sha": "473bc7d2d83d13832cdae4681fe223e5c818856c",
+        "force": false,
+        "tool_result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T22:46:06Z. Please include `C8F0:35BC4C:1C3AD3E:4F6D691:6B15E5AE` when reporting this issue.'}]"
+            }
+          ],
+          "structuredContent": {
+            "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T22:46:06Z. Please include `C8F0:35BC4C:1C3AD3E:4F6D691:6B15E5AE` when reporting this issue.'}]",
+            "error_code": "UNKNOWN"
+          },
+          "isError": true
+        },
+        "immediate_main": "be34784b83a75c6c2d271c52473595b7eb79a79b",
+        "outcome": "GraphQL UNKNOWN; publication success not established"
+      },
+      {
+        "target": "2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b",
+        "expected_sha": "be34784b83a75c6c2d271c52473595b7eb79a79b",
+        "force": false,
+        "tool_result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "success": true
+          },
+          "isError": false
+        },
+        "immediate_main": "2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b",
+        "outcome": "tool success:true"
+      }
+    ],
+    "dual_readback_completed_utc": "2026-12-06 22:49:14 UTC",
+    "root_post": {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-tangent-phase1-publication.json",
+      "bytes": 13849,
+      "git_blob": "724d8f0721e9cfed3702716f5a7bdcdb1c84cbb1",
+      "sha256": "2f0224f9df286a4adc7e923bdda872bcaa3cf5fc0b17580cd62e14cea8d75593"
+    },
+    "independent_post": {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-tangent-phase1-independent-publication.json",
+      "bytes": 4286,
+      "git_blob": "3c83491becb8f1db240bfd7943fe2bf3669d00ee",
+      "sha256": "78d5c45d2115ce50ed797179cbee8ee0375f751f6b2c972ae426407bf3d5e974"
+    },
+    "timing_note": "Root post at 22:48:07 records the independent final post pending then. Its complete 4286-byte raw transfer, seven-row reconciliation and dual gate completed at 22:49:14; the original root post has not been rewritten."
+  },
+  "actual_publication_comment": {
+    "id": 7466488730,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7466488730",
+    "created_at": "2026-12-06T22:50:52Z",
+    "body": "【第三批 #5/10｜Z1T 阶段一已 main 双全文读回，原三角色进入匿名正文；原范围续租】\n\n实际发布提交 2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b，sole parent/expected_sha=be34784b83a75c6c2d271c52473595b7eb79a79b，root 5657039d503ca32f0599e8697c1c09c6c689dd18。第一次向旧父473bc7d2的ref调用返回GitHub GraphQL UNKNOWN，立即读回新main be34784为该父的他窗直接子提交，8103af71候选未发布。已保存真实返回；完整读取最新父/root/CE并保留其改动，以同七个blob重建。第二次ref实际success:true，force=false，即时GET main同2afb。没有把第一次UNKNOWN说成成功或仅一次尝试，无新分支/强推。\n\nroot和原audit在最终2afb分别完整GET7/7，共83169 UTF-8B，逐原串/byte/Git blob/SHA256一致。双方独立重编码父子48树位置；12根/29CE旁支保持，192→198叶，191旧叶完全保持，仅dag修改及6新增、0删除。三个canonical Z1/Z1Checks/Z1TangentChecks仍缺席。root实际云侧POST13849B/Git724d8f0721e9cfed3702716f5a7bdcdb1c84cbb1/SHA2f0224f9df286a4adc7e923bdda872bcaa3cf5fc0b17580cd62e14cea8d75593；独立POST4286B/Git3c83491becb8f1db240bfd7943fe2bf3669d00ee/SHA78d5c45d2115ce50ed797179cbee8ee0375f751f6b2c972ae426407bf3d5e974已root全文收取再核，并逐七行合账。这两份新POST待后续证据归档；未声称离线host执行或落盘。\n\n原7923B蓝图前缀逐字保留，744B冻结头恰一次；六义务、四实际门及零public/一anonymous保持。旧13个DAG节点中10个完整不变；K2/K3只补UNKNOWN终态，Z1只补已归档未编译候选状态与既有证据，旧数学头/输出/依赖全部不变。新增Z1T只消费同一A、同一包含映射与原方程，给实际mvfderiv像=原fderiv核，不替Stress支付实际J、π、变纤维gluing、normal或Thom，不碰#6 R1.F及T1 ambient tangent cone。固定9个API原文件的322823B均经root与独审实读重算；79+18完整模块盘点仍明确归原reuse来源。\n\n前次ec223归档真实root12088B和独审3962B原票本次已原字发布；22:20:07票当时等待完整独审传文与22:21:39传齐后的真实状态分别保留。Z1的11821B producer和2527B非零level reader仍只是完整源码候选，没有新native接受。\n\n最终双读门完成22:49:14 UTC之后才授权原reuse写唯一匿名body、原proof核数学/类型、原audit核同体可逆private定理查询副本。额外已从实际固定原字逐跳确认两个普通imports全public到TangentSpace.vectorBundle及VectorBundle.continuousLinearEquivAt，无需新增第三import或改冻结头。正文将作为明确未编译候选审查；不会将匿名example的验证替换成生产者公理列表。\n\n原2020/fresh20-02仍UNKNOWN_AFTER_TRANSPORT_LOSS，真实Lean/wrapper退出码及完整summary未取到。环境offline；没有第二native、重排、换环境、替换锁或自动唤醒。恢复后先对账原请求/进程/锁/产物/冻结输入与pins，再续原串行顺序，Z1真实验收后才跑Z1T四门。已验收公共对象仍18，新增native接受0，精确Theorem1端到端OPEN；原三直属持续原范围，不停止其他窗。\n\nhttps://github.com/yang-wc25/global-isometric-embedding-lean/tree/2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b/CriticalEmbedding/ThirdBatch05\n",
+    "bytes": 3317,
+    "git_blob": "d370ba7d0d232d2cb4355e26e762141994b99448",
+    "sha256": "238cc50be39bf45b2a66af38119668376159c53c71ae741dec67b92e7192f3d0",
+    "fixed_readback_matches": true
+  },
+  "no_native_successor_started": true,
+  "no_new_environment": true,
+  "original_team_retained": true,
+  "no_scheduled_automation": true,
+  "source_only_progress": {
+    "current_canonical_candidate": {
+      "path": "CriticalEmbedding/ThirdBatch05/Z1TangentChecks.lean",
+      "bytes": 2987,
+      "git_blob": "181f6792e22fc3995330298512a4f5feb118efe5",
+      "sha256": "d4668205fc663071bb98223784e108470d1f5de5dada4736ae8efc99ade8088c"
+    },
+    "same_body_private_query": {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-tangent-candidate-01/Z1TangentAudit.lean.txt",
+      "bytes": 3356,
+      "git_blob": "d7365b28bc99e19b8791060b2c7e9d0171330ab6",
+      "sha256": "3f9d9134fd3303ed26d0df57cd953af0804c37543d47bc61940019e067f44334"
+    },
+    "accepted_public_objects": 18,
+    "exact_theorem1": "OPEN"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schema": "third-batch05.z1t-public-import-reachability.v1",
+  "recorded_utc": "2026-12-06 22:55:45 UTC",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "method": "Actual root fixed-source full retrieval and UTF-8/Git/SHA rehash; each public import edge checked against the preserved full source string. The original reuse, proof and audit roles independently reported the same path.",
+  "ordinary_reader_imports": [
+    "CriticalEmbedding.ThirdBatch05.RegularZeroManifold",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace"
+  ],
+  "root_sources": [
+    {
+      "path": "Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean",
+      "bytes": 46097,
+      "git_blob": "b1ec1dd904929e996fe376f7ebbfcdab40246e57",
+      "sha256": "856146e6f387754f8d7d9d3a169bc687987efd48da226a3ce759243d11818e15"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/Algebra/SMul.lean",
+      "bytes": 18309,
+      "git_blob": "8af77368743d4fa9e8637d59b521ed7f0f9a033e",
+      "sha256": "2bd22d00346701d586381fee3368453e733e84e105c9a132dd6be3ef6e966f32"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/Diffeomorph.lean",
+      "bytes": 26489,
+      "git_blob": "97fe2e03355245188575150a5079419d23c84171",
+      "sha256": "bc401d42cc5cd86c3d02951e1234c5fe947b0ffd147b937fa1f4f14287d9a162"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/MFDeriv/UniqueDifferential.lean",
+      "bytes": 9560,
+      "git_blob": "c0d805b0fe47769aff89a8e74f34b290f3613400",
+      "sha256": "ad2a97df42c2d37a6ed6cb4f72748e1dd4356cc9ce8c7cc5503ff22d7a8b0b08"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/MFDeriv/Atlas.lean",
+      "bytes": 22192,
+      "git_blob": "ee96bd21ac23630bf3ff4871463db6b6e61b57c3",
+      "sha256": "90f479316d81250bd4b2403e588cdf55c56bb2299c83fb60e57e6deed69149ba"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/VectorBundle/Tangent.lean",
+      "bytes": 24883,
+      "git_blob": "08a2bb52fbe4ccf7d8e96ce3a185ef61d4ccc476",
+      "sha256": "aff67c451b1a2f4de0b73bbf4db5f547a448ec0234f0365bb48dda988f48f722"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/VectorBundle/Basic.lean",
+      "bytes": 34649,
+      "git_blob": "d92d5ddd8741ccf5cf789d38c5c70db93b435092",
+      "sha256": "0c9db8bde7e36e44d3e0964dca6d77001b294a7053728ed155af61f5a537f0af"
+    },
+    {
+      "path": "Mathlib/Topology/VectorBundle/Constructions.lean",
+      "bytes": 9351,
+      "git_blob": "9845f0bff4e0c105c5eeb73bbed0778073998ef1",
+      "sha256": "b4d15c41f08977e3bc254706cd9651f3be57138cbfef59c942980b3ff9349bc0"
+    },
+    {
+      "path": "Mathlib/Topology/VectorBundle/Basic.lean",
+      "bytes": 45356,
+      "git_blob": "1d7abae47792f25c6c5902929043d0e78a8d9b14",
+      "sha256": "46d087d777ebeb41ba6a240f69d82a583bd220500044045880f05047685fc218"
+    }
+  ],
+  "source_bytes": 236886,
+  "public_edges": [
+    {
+      "from": "Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean",
+      "to": "Mathlib/Geometry/Manifold/Algebra/SMul.lean",
+      "line": 8,
+      "actual_line": "public import Mathlib.Geometry.Manifold.Algebra.SMul"
+    },
+    {
+      "from": "Mathlib/Geometry/Manifold/Algebra/SMul.lean",
+      "to": "Mathlib/Geometry/Manifold/Diffeomorph.lean",
+      "line": 9,
+      "actual_line": "public import Mathlib.Geometry.Manifold.Diffeomorph"
+    },
+    {
+      "from": "Mathlib/Geometry/Manifold/Diffeomorph.lean",
+      "to": "Mathlib/Geometry/Manifold/MFDeriv/UniqueDifferential.lean",
+      "line": 9,
+      "actual_line": "public import Mathlib.Geometry.Manifold.MFDeriv.UniqueDifferential"
+    },
+    {
+      "from": "Mathlib/Geometry/Manifold/MFDeriv/UniqueDifferential.lean",
+      "to": "Mathlib/Geometry/Manifold/MFDeriv/Atlas.lean",
+      "line": 8,
+      "actual_line": "public import Mathlib.Geometry.Manifold.MFDeriv.Atlas"
+    },
+    {
+      "from": "Mathlib/Geometry/Manifold/MFDeriv/Atlas.lean",
+      "to": "Mathlib/Geometry/Manifold/VectorBundle/Tangent.lean",
+      "line": 10,
+      "actual_line": "public import Mathlib.Geometry.Manifold.VectorBundle.Tangent"
+    },
+    {
+      "from": "Mathlib/Geometry/Manifold/VectorBundle/Tangent.lean",
+      "to": "Mathlib/Geometry/Manifold/VectorBundle/Basic.lean",
+      "line": 8,
+      "actual_line": "public import Mathlib.Geometry.Manifold.VectorBundle.Basic"
+    },
+    {
+      "from": "Mathlib/Geometry/Manifold/VectorBundle/Basic.lean",
+      "to": "Mathlib/Topology/VectorBundle/Constructions.lean",
+      "line": 10,
+      "actual_line": "public import Mathlib.Topology.VectorBundle.Constructions"
+    },
+    {
+      "from": "Mathlib/Topology/VectorBundle/Constructions.lean",
+      "to": "Mathlib/Topology/VectorBundle/Basic.lean",
+      "line": 10,
+      "actual_line": "public import Mathlib.Topology.VectorBundle.Basic"
+    }
+  ],
+  "targets": [
+    {
+      "path": "Mathlib/Geometry/Manifold/VectorBundle/Tangent.lean",
+      "lines": [
+        186,
+        189
+      ],
+      "declarations": [
+        "TangentSpace.fiberBundle",
+        "TangentSpace.vectorBundle"
+      ]
+    },
+    {
+      "path": "Mathlib/Topology/VectorBundle/Basic.lean",
+      "line": 538,
+      "declaration": "VectorBundle.continuousLinearEquivAt"
+    }
+  ],
+  "scope": "This proves public-source reachability of the named library declarations, not Lean elaboration or module object availability in the offline host.",
+  "third_import_added": false,
+  "native_started": false
+}

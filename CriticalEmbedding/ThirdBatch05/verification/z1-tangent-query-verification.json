@@ -1,0 +1,140 @@
+{
+  "schema": "third-batch05.z1t-query-plan-and-source-review.v1",
+  "recorded_utc": "2026-12-06 23:04:48 UTC",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "source_method": "Root actual full fixed-source retrieval, UTF-8 byte/Git blob/SHA-256 verification; independent original audit examined the same pinned implementation.",
+  "sources": [
+    {
+      "path": "src/Lean/PrettyPrinter/Delaborator/Options.lean",
+      "bytes": 14900,
+      "git_blob": "4475cbe095664e277abe916a551a472f7177a2fb",
+      "sha256": "d0a49b7a18cc5d9efa691c86be8bd64cccef4ec982cfbebb6c412813819f3f50"
+    },
+    {
+      "path": "src/Lean/PrettyPrinter/Delaborator/Basic.lean",
+      "bytes": 22505,
+      "git_blob": "e87733225cc617102091038a60873514f8df2a02",
+      "sha256": "92e19f6a1359fbad4685f5b33457e25b07a344786e4aaa1c7d9360adbffc316a"
+    },
+    {
+      "path": "src/Lean/Elab/Print.lean",
+      "bytes": 16179,
+      "git_blob": "70faa957b6ee67297e670474a31ec553578c7786",
+      "sha256": "fe14f5d5a25f4d5c3448a4eef029500e67d55e53a6e4a53ec3b6644c549fd703"
+    }
+  ],
+  "observed_defaults": {
+    "pp_maxSteps": 5000,
+    "pp_deepTerms": false,
+    "pp_deepTerms_threshold": 50,
+    "pp_proofs": false,
+    "pp_instances": true
+  },
+  "maxDepth_scope": "The inspected pinned Options.lean does not declare pp.maxDepth; the implementation shown uses pp.deepTerms.threshold.",
+  "actual_elision_implementation": "Delaborator.Basic first tests steps >= pp.maxSteps and emits a maxSteps omission; zero is not an unlimited budget. It separately checks deep terms and proofs. Elab.Print realizes the actual constant then collectAxioms for #print axioms.",
+  "canonical": {
+    "path": "CriticalEmbedding/ThirdBatch05/Z1TangentChecks.lean",
+    "bytes": 2987,
+    "git_blob": "181f6792e22fc3995330298512a4f5feb118efe5",
+    "sha256": "d4668205fc663071bb98223784e108470d1f5de5dada4736ae8efc99ade8088c"
+  },
+  "original_private_copy": {
+    "path": "CriticalEmbedding/ThirdBatch05/verification/z1-tangent-candidate-01/Z1TangentAudit.lean.txt",
+    "bytes": 3261,
+    "git_blob": "1e77686c0ff9922594070b26243e57dda95eddb9",
+    "sha256": "edb327d4e22b7e54dd5a3f33c7ed0bd9cc4bc9fa246ea3f9cfaea71383ffd7c2"
+  },
+  "revised_private_copy": {
+    "path": "CriticalEmbedding/ThirdBatch05/verification/z1-tangent-candidate-01/Z1TangentAudit.lean.txt",
+    "bytes": 3356,
+    "git_blob": "d7365b28bc99e19b8791060b2c7e9d0171330ab6",
+    "sha256": "3f9d9134fd3303ed26d0df57cd953af0804c37543d47bc61940019e067f44334"
+  },
+  "query_block": {
+    "content": "set_option pp.universes true in\nset_option pp.fullNames true in\nset_option pp.privateNames true in\nset_option pp.explicit true in\nset_option pp.deepTerms true in\nset_option pp.proofs true in\nset_option pp.maxSteps 1000000 in\n#check @z1TangentAudit\n\nset_option pp.fullNames true in\nset_option pp.privateNames true in\n#print axioms z1TangentAudit\n",
+    "bytes": 345,
+    "git_blob": "5d6c77d703f5fba634b8bd2b76fc23eb3b8eb581",
+    "sha256": "7fb5a572aa9755be182ae28c5f2fb0cf1e94e51e4247d6c97a011487121d8071"
+  },
+  "body_identity": {
+    "bytes": 1998,
+    "git_blob": "43f0eb3bd03481d770aeeeb1eb7598529f8829f2",
+    "sha256": "3a1c9fcd7281ccec9e9d654e4ce0e5603fcafaff88034b39bf88651406ff169d"
+  },
+  "mechanical_transformation": {
+    "unique_original_line": "example",
+    "replacement_line": "private theorem z1TangentAudit",
+    "append_query_before_existing_namespace_end": true,
+    "body_changed": false,
+    "complete_reverse_exact": true,
+    "reverse_git_blob": "181f6792e22fc3995330298512a4f5feb118efe5"
+  },
+  "printer_revision": {
+    "source_review_only": true,
+    "canonical_unchanged": true,
+    "old": "1e77686c0ff9922594070b26243e57dda95eddb9",
+    "new": "d7365b28bc99e19b8791060b2c7e9d0171330ab6",
+    "inserted_before_check": "set_option pp.deepTerms true in\nset_option pp.proofs true in\nset_option pp.maxSteps 1000000 in\n",
+    "bytes_added": 95,
+    "whole_file_reverse_exact": true,
+    "proof_identity": {
+      "bytes": 1998,
+      "git_blob": "43f0eb3bd03481d770aeeeb1eb7598529f8829f2",
+      "sha256": "3a1c9fcd7281ccec9e9d654e4ce0e5603fcafaff88034b39bf88651406ff169d"
+    },
+    "maxSteps_is_finite": 1000000,
+    "required_future_output_checks": [
+      "raw complete process output",
+      "no Unicode ⋯ elision",
+      "no transport/output-layer truncation",
+      "full declared universes and exact terminal range/kernel equation",
+      "actual private theorem axiom closure contains only standard Lean axioms"
+    ],
+    "native_output_obtained": false
+  },
+  "gates": [
+    {
+      "order": 1,
+      "required": "Canonical anonymous source strict fresh-prefix elaboration with -DwarningAsError=true",
+      "status": "NOT_RUN"
+    },
+    {
+      "order": 2,
+      "required": "Mechanical private copy strict fresh-prefix elaboration, actual complete #check @ with universes/fullNames/privateNames/explicit/deepTerms/proofs plus finite pp.maxSteps 1000000, and actual #print axioms on its private theorem",
+      "status": "NOT_RUN"
+    },
+    {
+      "order": 3,
+      "required": "lake --no-cache --wfail build CriticalEmbedding.ThirdBatch05.Z1TangentChecks",
+      "status": "NOT_RUN"
+    },
+    {
+      "order": 4,
+      "required": "Default lake build, separately recorded with root target coverage and existing warnings",
+      "status": "NOT_RUN"
+    }
+  ],
+  "actual_output_acceptance": {
+    "must_obtain_full_stdout_stderr_and_terminal_exit": true,
+    "detect_Unicode_ellipsis": "⋯",
+    "reject_output_transport_truncation": true,
+    "verify_full_head_and_all_universes_against_frozen_744_bytes": true,
+    "private_axiom_query_required": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reject_sorryAx_or_other_custom_axioms": true,
+    "never_substitute_producer_axioms": true,
+    "if_finite_budget_exhausted": "Increase only the documented printer budget and repeat the actual same-body type-query gate; preserve the truncated output as a real failed coverage attempt."
+  },
+  "native_preconditions": [
+    "Recover the same environment and reconcile original session 2020, receipts, source freeze, real process and shared lock.",
+    "Retain original serial order; complete actual Z1 producer/reader gates before attempting this consumer."
+  ],
+  "native_results": [],
+  "native_commands_started": 0,
+  "accepted_public_objects": 18,
+  "exact_theorem1": "OPEN"
+}

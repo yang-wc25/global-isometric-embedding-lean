@@ -190,3 +190,90 @@ Lean 4.35 rejects a modern `module` importing a legacy module. With a legacy ent
 [r1-mathlake]: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/lakefile.lean#L66-L70
 [r1-release]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/CriticalEmbedding/ThirdBatch05/RELEASE.md#L39-L52
 [r1-warning]: https://github.com/yang-wc25/global-isometric-embedding-lean/blob/0d15805485ff565dbad158b764bee1d405d503a8/CriticalEmbedding/ThirdBatch05/verification/packet-03/lake-owned.json
+
+## The surviving marked incidence projects properly (TeX 1513–1531)
+
+Fix the slow parameter and take either of the paper's spaces `H`. Write `B` for the compact mark space, `D_z` for the actual equation fiber, and `s(a,z)` for the same equation used to define the incidence and the exceptional parameters. Put `H' = H ∖ T` with its subspace topology. The argument uses the relation `R = {(a,z) : H' × B | s(a.val,z) = 0}` and the first projection `p : R → H'`. The original Stress owner supplies the section, the topology and smooth atlas of the actual incidence, and the identification of its given projection with this one. [Fixed paper](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex#L1497-L1531)
+
+**Identify the entire zero set.** Membership in `J' = J|H'` gives a root and nonpolarity. Conversely a point of `R` has a parameter outside `D_low ⊆ T`, so each actual coefficient has rank at least three. At a pole its four energy columns are a scalar multiple of the single height Riesz tensor for the nominated mark. Specialize `CriticalEmbedding.Stress.rank_le_of_mem_heightRiesz_span` to `Fin 1` with that one tensor. Its span contains these columns, so the coefficient's rank is at most one. This proves nonpolarity once the owner identifies the pole formula for the actual four columns. Thus both directions use the same equation, and `J'` contains every root over `H'`. Identify the nested subtypes on their existing topologies. If the implementation gives a homeomorphism `e : J' ≃ₜ R`, also give the commuting equation `π = p ∘ e`. The closedness used below is relative to the full product `H' × B`; simply restricting a proper map to an open nonpolar source would not supply it. [Original rank estimate, blob `2ee73fdbce1045ec63a8539f1fcfdc49575bc3d9`](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b/CriticalEmbedding/Stress/TwoHeightTangents.lean#L49-L72)
+
+**Prove relative closedness and mark uniqueness separately.** In a fixed bundle chart the fiber coordinate of the continuous section is continuous on that open chart. Fiberwise linear equivalence detects the zero vector. Its zero set is the inverse image of the closed singleton in the normed model fiber. Glue these relative statements with `TopologicalSpace.IsOpenCover.isClosed_iff_coe_preimage`. This uses the T1 property of the model fiber. It adds no separation assumption on the entire total space, `B`, or `H'`. Alternatively, a direct equality-of-two-continuous-maps proof using `isClosed_eq` requires a T2 target. The K4 contract `CriticalEmbedding.ThirdBatch05.isClosed_two_or_singular_section_zero_preimage` concerns the set of *parameters* with a double or singular root. With the original bundle data, the parameter pullback and the separate closedness of `D_low`, it gives closedness of `T` in `H`. Its double-root disjunct excluded at `a : H'` gives at most one marked root. This is uniqueness conditional on existence; parameters in the good locus can have none. Its singular-root disjunct excluded at an actual root gives injectivity of the mark derivative there. [K4 contract](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/8af627fbbff082f9bf6f72f49736efc8788897ed/CriticalEmbedding/ThirdBatch05/K4_BLUEPRINT.md#L30-L53) · [Relative closedness, blob `91b48d8ac7a0f9e352619fdcaa561a7ec0082c7f`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/LocalAtTarget.lean#L99-L122)
+
+**Apply the existing topological APIs.** For any topological `H'` and `B` with `[CompactSpace B]`, a proof `hR : IsClosed R` and pointwise uniqueness give the following call site. To obtain `hinj`, take two members of `R` with the same first coordinate, apply uniqueness in that fiber, then use `Prod.ext` and `Subtype.ext`.
+
+~~~lean
+have hp : IsProperMap (fun x : R ↦ x.val.1) :=
+  isProperMap_fst_of_compactSpace.restrict hR
+have he : Topology.IsClosedEmbedding (fun x : R ↦ x.val.1) :=
+  Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
+    hp.continuous hinj hp.isClosedMap
+have hΔ : IsClosed (Set.range (fun x : R ↦ x.val.1)) := hp.isClosed_range
+~~~
+
+If a homeomorphism is used, `hp.comp e.isProperMap` supplies properness for `p ∘ e`. Transport it along the given equality for `π`, and apply the same criterion with its injectivity. The properness and closed-range lines work before uniqueness. No T1/T2 hypothesis on the source or base, compactness of `H'` or `J'`, or nonemptiness of either `B` or `J'` appears. For compact `C ⊆ H'`, `hp.isCompact_preimage hC` gives compactness of its entire marked preimage. The original `CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed {P : Type u} {K : Type v} [TopologicalSpace P] [TopologicalSpace K] [CompactSpace K] {C : Set (P × K)} (hC : IsClosed C)` concludes `IsClosed {p : P | ∃ k : K, (p,k) ∈ C}`. Its proof uses the closedness of `Prod.fst '' C`. The original isolated `lean -j 1` receipt reports exit 0 in 2.213 s for source blob `7f95a54d77b5ffcca499d926bcbb31920327236e`, at source base `9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed` and Lean `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. It certifies that file only. [Proper maps, blob `2eb4065081b2e32d0aeb7708b7af3a81234fba0f`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Maps/Proper/Basic.lean#L251-L335) · [Closed embedding criterion, blob `33da0803bf54c6f12a4c6157cbe55c0d95f17219`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Maps/Basic.lean#L843-L857) · [Original projection fragment](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b/CriticalEmbedding/Stress/Phase1/TopologyChecks.lean#L20-L29) · [Original receipt, blob `7c8e7855dd334205af320544916fa43803698ea1`](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b/CriticalEmbedding/Stress/Phase1/Verification/TopologyChecks.json)
+
+**Assemble a smooth embedding for that same map.** Use the given smooth inclusion `j : J' → H' × B`. At an actual root, if `Dπ v = 0`, write `Dj v = (0,w)` in product tangent coordinates. Differentiating the same zero equation in a fixed target frame yields `d_zs(w) = 0`. Simplicity gives `w = 0`, and injectivity of `Dj` gives `v = 0`. This implication suffices for injectivity of `Dπ`. Identifying its *whole kernel* with the vertical kernel, or deriving the normal quotient, additionally needs the actual incidence tangent-space identification and chart transport. The zero-set consumer Z1T concerns an equation into a fixed normed space; application to the nontrivial equation bundle requires this original geometric work.
+
+With boundaryless real self-models on the given domain and finite-dimensional target, apply the I2 contract `CriticalEmbedding.ThirdBatch05.isImmersionAtOfComplement_of_injective_mfderiv` pointwise using joint local smoothness of `π` on a common neighborhood, at every point. A globally smooth `π` gives that neighborhood premise immediately. Its complement `Fin (dim H' - dim J') → ℝ` uses the fixed model dimensions. Assemble `Manifold.IsImmersionOfComplement` with this one complement and then use `.isImmersion`. For the topology of this same `π`, the native final structure is `⟨hImmersion, he.isEmbedding⟩ : Manifold.IsSmoothEmbedding I J ∞ π`. Record closedness of `Δ = Set.range π` separately. The paper's codimension, complement identity with `G`, induced normal bundle, and small-slice identifications remain with the original S03 owner. The existing DAG records K4 and I2 as source candidates; Z1T also awaits native validation. This note adds no declaration or native result. [I2 contract](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2c2993bf15ec85ebd665717c88641f42cec2521b/CriticalEmbedding/ThirdBatch05/I2_BLUEPRINT.md#L9-L23) · [Native smooth embedding](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Geometry/Manifold/SmoothEmbedding.lean#L67-L73) · [Original S03 obligations, blob `09df8aff933d0c8a5cd1846f8e47f6e5d65483aa`](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b/CriticalEmbedding/Stress/Phase1/Nodes.json#L381-L404)
+
+### Coordinate transport for the whole projection kernel
+
+The preceding injectivity argument needs only the smooth inclusion and the differentiated zero equation. The stronger statement in TeX 1531 identifies two different tangent kernels by a linear equivalence. It is not definitional equality of the underlying Lean types.
+
+Choose actual product charts for `H × B`, with normed models `P × N`, and a target-bundle frame with model `V`. Let `σ : P × N → V` be the coordinate expression of the original section on an open domain `U`. At its actual zero `r = (p,n)`, define
+\[
+L=D\sigma_r,\qquad C\xi=L(\xi,0),\qquad V_0\eta=L(0,\eta).
+\]
+Thus \(L(\xi,\eta)=C\xi+V_0\eta\). The symbol \(V_0\) is a continuous linear map; it is not an independently chosen substitute for the mark derivative.
+
+For the zero subtype `Z = {x // x ∈ U ∧ σ x = 0}` equipped with the atlas returned by Z1, put `i = Subtype.val` and `t = mvfderiv I_Z i j`. The Z1T proof pattern gives
+\[
+\operatorname{range}t=\ker L,
+\]
+and the same Z1 embedding gives injectivity of `t`. In these product coordinates `π₀ = Prod.fst ∘ i`, so the actual chain rule and the derivative of the first projection give
+\[
+d\pi_0=\mathrm{pr}_1\circ t.
+\]
+For \(u\in\ker(d\pi_0)\), write \(tu=(0,\eta)\); then \(V_0\eta=L(tu)=0\). Conversely, \(V_0\eta=0\) puts \((0,\eta)\) in \(\ker L=\operatorname{range}t\); there is a unique \(u\) with \(tu=(0,\eta)\), and it lies in the projection kernel. These two assignments are inverse and linear. The actual tangent model and the mark model are finite dimensional, so the resulting linear equivalence and its inverse are continuous. This gives \(\ker(d\pi_0)\simeq_L\ker V_0\) at this point. It makes no assertion that kernels of varying rank already form a bundle.
+
+To state the intrinsic result, the original geometric implementation must supply an actual identification `α` from its incidence patch to `Z`, with both directions smooth in the fixed atlases. Write `χ_H, χ_B` for the chosen product charts and `e_z : D_z ≃L[ℝ] V` for the chosen target frame at the mark. The required commuting derivative formulas are
+\[
+d\chi_H(a)\circ d\pi_j
+ =\mathrm{pr}_1\circ t_{\alpha(j)}\circ d\alpha_j,
+\qquad
+d_zs(a,\cdot)
+ =e_z^{-1}\circ V_0\circ d\chi_B(z).
+\]
+Consequently the intrinsic kernel equivalence sends
+\[
+u\longmapsto
+ (d\chi_B(z))^{-1}\bigl(\mathrm{pr}_2(t_{\alpha(j)}(d\alpha_j u))\bigr).
+\]
+Every derivative here belongs to the displayed original map. Chart derivatives and frame changes are the particular continuous linear equivalences obtained from the actual chart domains and their membership proofs. They cannot be replaced by unconnected dimension-counting equivalences.
+
+On an overlap of product charts let `κ = (κ_H,κ_B)` and let `G` be the actual change of target frame. The function identity is `σ' ∘ κ = G · σ`. At the common zero it differentiates to
+\[
+L'\circ(D\kappa_H\oplus D\kappa_B)=G(r)\circ L,
+\qquad V'_0\circ D\kappa_B=G(r)\circ V_0.
+\]
+The product-rule term \(DG[\cdot]\sigma(r)\) vanishes because this is the same actual zero. This is the frame-independent reason for the intrinsic mark derivative. The existing B10 `sectionVerticalDerivativeAtZero_eq` supplies a native equality for two valid bundle trivializations of a differentiable actual section. The owner must instantiate its real section and chart guards; the result alone does not construct `H,B,D,s,J` or an incidence atlas. [B10 fixed source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/66946b1e200430e6e62fca66f76831aebafd5aab/CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean#L28-L39)
+
+Each invocation of Z1 chooses an atlas on one local fixed-target zero subtype. These separate existential choices do not provide a global atlas for the physical nontrivial bundle. Overlap identifications must preserve the actual ambient coordinates and topology. One available compatibility route is the existing smoothness-reflection API for an immersion, after restriction to the valid open overlaps: continuity of the subtype map, smoothness of its composite with the same inclusion, and the corresponding reverse conditions establish the two smooth transition directions. These hypotheses and all source/target guards remain explicit obligations of the original incidence construction.
+
+**Status of the reuse interface.** Z1T is one anonymous source consumer, not a public theorem name to be imported and called by Stress. Its body demonstrates the range/kernel derivation from the named Z1 producer and pinned Mathlib APIs. A later owner can adapt those established API calls to its actual maps after their native validation; this document does not invent an exported Z1T lemma or promote the anonymous declaration. Z1, K4 and I2 are still source candidates. The two pointwise arguments above are mathematical handoff instructions, not new compiled Lean declarations.
+
+### What remains with the original incidence owner
+
+| Obligation for the actual data | Consequence once paid | Existing reuse route |
+| --- | --- | --- |
+| Actual `H,B,D,s`, product charts, target frames and joint smoothness; the full differential onto at nonpolar roots | The local zero-subtype model has dimension `v + m - w = v - c` at every actual root | Z1 candidate and the original nonpolar height/row-span results |
+| Both directions of the physical incidence/zero-subtype chart identifications, the overlap guards and their smooth compatibility | A single physical atlas and the same smooth inclusion, with the pointwise tangent-kernel relation | Z1 embedding and existing immersion smoothness reflection; Z1T proof pattern |
+| Exclusion of the actual singular-root event, at the current root | Injective actual mark derivative, then injective actual `mfderiv π` | K4 candidate, B10 zero-section derivative comparison and the kernel calculation above |
+| Smoothness of the same `π` on a neighborhood of every point, in real self-models with a finite-dimensional target model | Native immersion with one fixed finite complement | I2 candidate; no isolated infinite-smoothness germ is used to create a common neighborhood |
+| Exclusion of the actual two-root event | Point-set injectivity of `π`, with no assertion of surjectivity onto `H'` | The actual double-root clause in K4 |
+| Actual pole formula, original rank condition, relative closedness of the complete zero relation and `CompactSpace B` | The same `π` is proper and closed; its injectivity then gives a closed embedding | Existing Stress rank-span theorem and Mathlib compact projection/restriction APIs |
+| Smooth normal quotient, its chart/frame compatibility, slice transversality and orientation local systems | The normal-bundle and Thom comparison required later in the paper | Original S03 and later Stress nodes; not discharged by a pointwise kernel calculation |
+
+Closedness of `Δ` in this paragraph is relative to `H'`; it need not be closed in all of `H`. Neither `H'` nor `J'` is assumed compact. Empty mark and incidence spaces remain allowed, and no point is selected globally merely to prove a dimension inequality. The absolute tail in the main theorem, the actual small/large constructions, the prescribed metric and final global embedding remain separate obligations in the shared DAG.
+
+The original 39,627-byte handoff prefix (Git `9b135507db806d99a5330d380f7e79fb88b25037`, SHA-256 `42b96aae0520510f100d49f9e5c30cd27ba1d1f3483063c9527c7c77c6df4d9d`) is unchanged. The preceding 8,574-byte proper-projection note was supplied in full by the original reuse role, Git `7170588a07655aff4d9120f1acf96385d4e710ec`, SHA-256 `5e0d163ae88abdb54524ba8bb0c7e12c582c2c6f363f1ad676a98df4113e9512`. Root rehashed it and independently retrieved the cited project source, original receipt and pinned topology APIs. This coordinate supplement is based on the original proof and audit roles' independent mathematical review. The complete appended document will receive fixed-commit review before publication. No new claim, public declaration or native result is created by this handoff.

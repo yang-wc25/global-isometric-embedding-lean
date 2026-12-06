@@ -1,0 +1,30 @@
+{
+  "schema": "TB05-outer-native-wrapper",
+  "recorded_utc": "2026-12-06 23:29:29 UTC",
+  "tag": "fresh20-04",
+  "base_sha": "959b005a8d55336bdc26a352695e6eaaefb4c164",
+  "status_at_creation": "NOT_STARTED",
+  "command": "/usr/bin/bwrap --ro-bind / / --dev /dev --tmpfs /tmp --bind /workspace/scratch/ec7446f7885e /workspace/scratch/ec7446f7885e --bind /workspace/shared/critical-lean-build.lock /workspace/shared/critical-lean-build.lock --chdir /workspace/scratch/ec7446f7885e/repo python3 CriticalEmbedding/ThirdBatch05/fresh_verify.py --tag fresh20-04 --base-sha 959b005a8d55336bdc26a352695e6eaaefb4c164 --verification-scope published-upstream-local-candidates --modules CriticalEmbedding/ThirdBatch05/UniformMarkSeparation CriticalEmbedding/ThirdBatch05/CompactRootExceptions CriticalEmbedding/ThirdBatch01/ParametricRootSeparation CriticalEmbedding/ThirdBatch05/EquatorialRetraction CriticalEmbedding/ThirdBatch05/EquatorialHomotopy CriticalEmbedding/ThirdBatch05/EquatorialNaturality CriticalEmbedding/ThirdBatch05/ParametrizedRootExceptions CriticalEmbedding/ThirdBatch05/CompactDifferentialRootExceptions CriticalEmbedding/ThirdBatch05/All CriticalEmbedding/ThirdBatch05/K2Checks CriticalEmbedding/ThirdBatch05/K3Checks CriticalEmbedding/ThirdBatch05/Checks --lake-targets CriticalEmbedding.ThirdBatch05.All CriticalEmbedding.ThirdBatch05.Checks CriticalEmbedding.ThirdBatch05.K2Checks CriticalEmbedding.ThirdBatch05.K3Checks",
+  "inner_runner": {
+    "path": "CriticalEmbedding/ThirdBatch05/fresh_verify.py",
+    "bytes": 10055,
+    "git_blob": "1bbcceab2e2ca69ab1837ada13b704208ec1580a",
+    "sha256": "d9908520aa39bf0bc907cce583e2772fac9e9de9575f06c1ecf05fbf7c61bcdb"
+  },
+  "repair_report": {
+    "path": "CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-02.json",
+    "bytes": 4512192,
+    "git_blob": "a7c76c917775923a08757a0f987b780ccd70dfa4",
+    "sha256": "c6e4084d36141c67db1210c9aea21ac4cf09826d40ac359b8705396051a847cc",
+    "actual_wrapper_exit": 0,
+    "changed_local_data_links": 15281
+  },
+  "original_lock": {
+    "device": 65040,
+    "inode": 934756,
+    "path": "/workspace/shared/critical-lean-build.lock"
+  },
+  "recovery_decision": "One newly labelled serial verification attempt, under the same original lock, after observed same-environment recovery and actual local cache repair. The earlier fresh20-02 final exit remains unknown. No exactly-once or historical process-death inference is made from a missing tool session or current process view.",
+  "write_scope": "Read-only root bind; only this window workspace and original lock file writable, plus private /dev and /tmp. Stable donor remains read-only during every inherited Lean/Lake subprocess.",
+  "native_results": "None asserted by this pre-execution wrapper record; consult actual fresh20-04 receipts and captured wrapper final result."
+}

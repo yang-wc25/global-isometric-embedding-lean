@@ -1,0 +1,154 @@
+{
+  "schema": "third-batch05.same-environment-recovery.v1",
+  "recorded_utc": "2026-12-06 23:13:43 UTC",
+  "workspace": "/workspace/scratch/ec7446f7885e",
+  "original_attempt": {
+    "tag": "fresh20-02",
+    "session_id": 2020,
+    "base_sha": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+    "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "lean_exit_code": null,
+    "wrapper_exit_code": null,
+    "summary_obtained": false
+  },
+  "actual_recovery": {
+    "pwd": {
+      "chunk_id": "12b134",
+      "wall_time_seconds": 0.000034102,
+      "exit_code": 0,
+      "original_token_count": 8,
+      "output": "/workspace/scratch/ec7446f7885e\n"
+    },
+    "readonly_round_1": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "1753e8",
+          "wall_time_seconds": 0.000032409,
+          "exit_code": 0,
+          "original_token_count": 54,
+          "output": "CriticalEmbedding/ThirdBatch05/verification/fresh20-failure-publication.json\nCriticalEmbedding/ThirdBatch05/verification/fresh20-failure-independent-publication.json\nCriticalEmbedding/ThirdBatch05/fresh_verify.py\n"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "99feba",
+          "wall_time_seconds": 0.000032639,
+          "exit_code": 0,
+          "original_token_count": 453,
+          "output": "3: import argparse\n13: p = argparse.ArgumentParser()\n19: p.add_argument('--verification-scope', choices=['published-inputs', 'upstream-candidate',\n27: out = scope / 'verification' / a.tag\n64: (out / 'input-freeze.json').write_text(json.dumps(input_hashes, indent=2) + '\\n')\n69: lock = open('/workspace/shared/critical-lean-build.lock', 'r+')\n71: fcntl.flock(lock, fcntl.LOCK_EX)\n79:           \"import os,json;print(json.dumps({k:os.getenv(k) for k in ['LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT','LD_LIBRARY_PATH','LAKE_ARTIFACT_CACHE']}))\"]\n83:     (out / 'environment.json').write_text(json.dumps({'command': envcmd, 'exit_code': envproc.returncode}) + '\\n')\n94: (out / 'environment.json').write_text(json.dumps({\n98:     'lock_device': os.fstat(lock.fileno()).st_dev,\n99:     'lock_inode': os.fstat(lock.fileno()).st_ino,\n107:     with logpath.open('wb') as log:\n113:         'verification_scope': a.verification_scope, 'command': cmd, 'cwd': str(repo),\n119:         'lock_device': os.fstat(lock.fileno()).st_dev,\n120:         'lock_inode': os.fstat(lock.fileno()).st_ino,\n125:         (out / 'summary.json').write_text(json.dumps({\n126:             'complete': False, 'verification_scope': a.verification_scope,\n143:     with logpath.open('wb') as log:\n148:         'verification_scope': a.verification_scope,\n157:         'lock_device': os.fstat(lock.fileno()).st_dev,\n158:         'lock_inode': os.fstat(lock.fileno()).st_ino,\n173:     with logpath.open('wb') as log:\n179:         'verification_scope': a.verification_scope, 'command': cmd, 'cwd': str(repo),\n185:         'lock_device': os.fstat(lock.fileno()).st_dev,\n186:         'lock_inode': os.fstat(lock.fileno()).st_ino,\n192: (out / 'summary.json').write_text(json.dumps({'complete': complete,\n193:     'verification_scope': a.verification_scope,\n"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "8fa478",
+          "wall_time_seconds": 0.000038658,
+          "exit_code": 0,
+          "original_token_count": 41,
+          "output": "{\"lock_exists\": true, \"stat\": {\"dev\": 65040, \"inode\": 934756, \"mode\": 33188, \"size\": 0}}\n{\"matching_proc_locks\": []}\n{\"matching_original_attempt_processes\": []}\n"
+        }
+      }
+    ],
+    "readonly_round_2": [
+      {
+        "status": "rejected",
+        "reason": "write_stdin failed: Unknown process id 2020"
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "eda209",
+          "wall_time_seconds": 0.000053221,
+          "exit_code": 0,
+          "original_token_count": 487,
+          "output": "CriticalEmbedding/ThirdBatch05/verification/fresh20-02/input-records.json\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/runner.py.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/input-freeze.json\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/lake-manifest.json.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__CompactRootExceptions.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__EquatorialRetraction.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__EquatorialHomotopy.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__Checks.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch01__ParametricRootSeparation.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__ParametrizedRootExceptions.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__CompactDifferentialRootExceptions.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/lean-toolchain.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__K2Checks.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__EquatorialNaturality.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__K3Checks.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/lakefile.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__All.lean.txt\nCriticalEmbedding/ThirdBatch05/verification/fresh20-02/sources/CriticalEmbedding__ThirdBatch05__UniformMarkSeparation.lean.txt\n"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "c65699",
+          "wall_time_seconds": 0.000032449,
+          "exit_code": 0,
+          "original_token_count": 2436,
+          "output": "{\"runner_bytes\": 10055, \"runner_sha256\": \"d9908520aa39bf0bc907cce583e2772fac9e9de9575f06c1ecf05fbf7c61bcdb\"}\n1: #!/usr/bin/env python3\n2: \"\"\"Recompile the owned public entry without access to its authored olean directory.\"\"\"\n3: import argparse\n4: import fcntl\n5: import hashlib\n6: import json\n7: import os\n8: from pathlib import Path\n9: import re\n10: import subprocess\n11: import time\n12: \n13: p = argparse.ArgumentParser()\n14: p.add_argument('--tag', required=True)\n15: p.add_argument('--base-sha', required=True)\n16: p.add_argument('--modules', nargs='+')\n17: p.add_argument('--lake-targets', nargs='+', default=[])\n18: p.add_argument('--prepare-mathlib-modules', nargs='+', default=[])\n19: p.add_argument('--verification-scope', choices=['published-inputs', 'upstream-candidate',\n20:                                                'published-upstream-local-candidates'],\n21:                default='published-inputs')\n22: a = p.parse_args()\n23: if not re.fullmatch(r'[A-Za-z0-9_-]+', a.tag):\n24:     raise ValueError('invalid tag')\n25: repo = Path(__file__).resolve().parents[2]\n26: scope = repo / 'CriticalEmbedding/ThirdBatch05'\n27: out = scope / 'verification' / a.tag\n28: out.mkdir(parents=True, exist_ok=False)\n29: fresh = out / 'compiled'\n30: fresh.mkdir()\n31: runtime = repo.parent / 'toolchain/lean-4.35.0-linux/bin'\n32: env = os.environ.copy()\n33: # Keep every writable build artifact local to this checkout.\n34: env['LAKE_ARTIFACT_CACHE'] = 'false'\n35: env['PATH'] = str(runtime) + os.pathsep + env['PATH']\n36: names = ['UniformMarkSeparation', 'CompactRootExceptions', 'EquatorialRetraction',\n37:          'EquatorialHomotopy', 'EquatorialNaturality', 'All', 'Checks']\n38: modules = ['CriticalEmbedding/ThirdBatch05/' + x for x in names]\n39: modules += ['CriticalEmbedding/Foundations/Target', 'CriticalEmbedding']\n40: if a.modules:\n41:     if any(not re.fullmatch(r'CriticalEmbedding(?:/[A-Za-z0-9_]+)*', x) for x in a.modules):\n42:         raise ValueError('invalid module path')\n43:     modules = a.modules\n44: if any(not re.fullmatch(r'CriticalEmbedding(?:\\.[A-Za-z0-9_]+)*', x) for x in a.lake_targets):\n45:     raise ValueError('invalid Lake target')\n46: if any(not re.fullmatch(r'Mathlib(?:\\.[A-Za-z0-9_]+)+', x)\n47:        for x in a.prepare_mathlib_modules):\n48:     raise ValueError('invalid Mathlib preparation target')\n49: tracked = [name + '.lean' for name in modules]\n50: tracked += ['.lake/packages/mathlib/' + name.replace('.', '/') + '.lean'\n51:             for name in a.prepare_mathlib_modules]\n52: tracked += ['lakefile.lean', 'lake-manifest.json', 'lean-toolchain']\n53: frozen = {name: (repo / name).read_bytes() for name in tracked}\n54: snapshots = out / 'sources'\n55: snapshots.mkdir()\n56: input_hashes = {}\n57: for name, raw in frozen.items():\n58:     snapshot_name = name.replace('/', '__').removeprefix('.') + '.txt'\n59:     (snapshots / snapshot_name).write_bytes(raw)\n60:     input_hashes[name] = {\n61:         'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),\n62:         'git_blob': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\\0' + raw).hexdigest(),\n63:     }\n64: (out / 'input-freeze.json').write_text(json.dumps(input_hashes, indent=2) + '\\n')\n65: (out / 'runner.py.txt').write_bytes(Path(__file__).read_bytes())\n66: def inputs_unchanged():\n67:     return all((repo / name).read_bytes() == raw for name, raw in frozen.items())\n68: \n69: lock = open('/workspace/shared/critical-lean-build.lock', 'r+')\n70: print('WAITING_FOR_SHARED_LOCK; native_started=false', flush=True)\n71: fcntl.flock(lock, fcntl.LOCK_EX)\n72: print('ACQUIRED_SHARED_LOCK', flush=True)\n73: if not inputs_unchanged():\n74:     (out / 'input-mismatch.json').write_text(json.dumps({\n75:         'native_started': False, 'reason': 'frozen input changed while waiting',\n76:     }) + '\\n')\n77:     raise SystemExit(1)\n78: envcmd = [str(runtime / 'lake'), 'env', 'python3', '-c',\n79:           \"import os,json;print(json.dumps({k:os.getenv(k) for k in ['LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT','LD_LIBRARY_PATH','LAKE_ARTIFACT_CACHE']}))\"]\n80: envproc = subprocess.run(envcmd, cwd=repo, env=env, capture_output=True)\n81: (out / 'environment.log').write_bytes(envproc.stdout + envproc.stderr)\n82: if envproc.returncode:\n83:     (out / 'environment.json').write_text(json.dumps({'command': envcmd, 'exit_code': envproc.returncode}) + '\\n')\n84:     raise SystemExit(envproc.returncode)\n85: lakeenv = json.loads(envproc.stdout)\n86: for k, v in lakeenv.items():\n87:     if v is not None:\n88:         env[k] = v\n89: lakebuildenv = env.copy()\n90: authored = (repo / '.lake/build/lib/lean').resolve()\n91: oldpaths = env['LEAN_PATH'].split(os.pathsep)\n92: paths = [x for x in oldpaths if (repo / x).resolve() != authored]\n93: env['LEAN_PATH'] = os.pathsep.join([str(fresh)] + paths)\n94: (out / 'environment.json').write_text(json.dumps({\n95:     'command': envcmd, 'exit_code': 0, 'authored_output_excluded': str(authored),\n96:     'fresh_prefix': str(fresh), 'LEAN_PATH': env['LEAN_PATH'],\n97:     'LAKE_ARTIFACT_CACHE': env['LAKE_ARTIFACT_CACHE'],\n98:     'lock_device': os.fstat(lock.fileno()).st_dev,\n99:     'lock_inode': os.fstat(lock.fileno()).st_ino,\n100: }, indent=2) + '\\n')\n101: prepare_record = None\n102: if a.prepare_mathlib_modules:\n103:     cmd = [str(runtime / 'lake'), '--no-cache', '--wfail', 'build'] + [\n104:         '+' + x for x in a.prepare_mathlib_modules]\n105:     logpath = out / 'prepare-mathlib.log'\n106:     started = time.time()\n107:     with logpath.open('wb') as log:\n108:         proc = subprocess.run(cmd, cwd=repo, env=lakebuildenv,\n190: complete = strict_complete and (not a.lake_targets or (\n191:     lake_record['exit_code'] == 0 and lake_record['all_frozen_inputs_unchanged']))\n192: (out / 'summary.json').write_text(json.dumps({'complete': complete,\n193:     'verification_scope': a.verification_scope,\n194:     'expected_modules': len(modules), 'records': records,\n195:     'prepare_mathlib_modules': a.prepare_mathlib_modules, 'prepare_record': prepare_record,\n196:     'lake_targets': a.lake_targets, 'lake_record': lake_record}, indent=2) + '\\n')\n197: raise SystemExit(0 if complete else 1)\n{\"name\": \"compiled\", \"is_file\": false, \"bytes\": 4096}\n{\"name\": \"input-freeze.json\", \"is_file\": true, \"bytes\": 3279}\n{\"name\": \"input-records.json\", \"is_file\": true, \"bytes\": 55753}\n{\"name\": \"runner.py.txt\", \"is_file\": true, \"bytes\": 10055}\n{\"name\": \"sources\", \"is_file\": false, \"bytes\": 4096}\ninput-freeze.json\n{\n  \"CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean\": {\n    \"bytes\": 2213,\n    \"sha256\": \"35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e\",\n    \"git_blob\": \"cce69086805b2272fc2b5551a08025aea4907535\"\n  },\n  \"CriticalEmbedding/ThirdBatch05/CompactRootExceptions.lean\": {\n    \"bytes\": 3593,\n    \"sha256\": \"8e42b81a32445c6b76cb75a9157e5b70d5585e986106fe1eaa12b213e48ab46b\",\n    \"git_blob\": \"d273031f1f2ed9a1b6d560881bffe3b53a63096a\"\n  },\n  \"CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean\": {\n    \"bytes\": 3239,\n    \"sha256\": \"cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd\",\n    \"git_blob\": \"3947d5d401d1d04e8c8f9e4a543e4fadcf697b52\"\n  },\n  \"CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean\": {\n    \"bytes\": 5055,\n    \"sha256\": \"7a4009c0210f9e8b28d6ef32126490500eb4b7427f21ac7f1a7366cdaa59ae63\",\n    \"git_blob\": \"475c7841a52000cfa31f9b96dcf33d66cfe295b8\"\n  },\n  \"CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean\": {\n    \"bytes\": 3609,\n    \"sha256\": \"e2f4781565c4827a52bd56c3c80c5de31d427cb686a708637956a51a8a025e86\",\n    \"git_blob\": \"140a552889437316262e97a608501faa4e743506\"\n  },\n  \"CriticalEmbedding/ThirdBatch05/EquatorialNaturality.lean\": {\n    \"bytes\": 1088,\n    \"sha256\": \"b6b9a7a13ed97708c0d03c28f86f106ed9abb0b7a89e1b3e6c706d8c8b2d0d27\",\n    \"git_blob\": \"3241146c0ffb6d4470c7e1963cd3a301885296f8\"\n  },\n  \"CriticalEmbedding/ThirdBatch05/ParametrizedRootExceptions.lean\": {\n    \"bytes\": 4179,\n    \"sha256\": \"6b4af562b6ad0c36de01b1ea94573a950106f07931e060822be91d1b319104c0\",\n    \"git_blob\": \"a3b6397542f5552161ecf766616ee1d8fe3e642c\"\n  },\n  \"CriticalEmbedding/ThirdBatch05/CompactDifferentialRootExceptions.lean\": {\n    \"bytes\": 1093,\n    \"sha256\": \"4e86db406a9058c764f27369c962527974e0432e9581632269addc44aaf90c7c\",\n    \"git_blob\": \"d4fcf9c22e15d61620dd688f4088aaf0ae363e12\"\n  },\n  \"CriticalEmbedding/ThirdBatch05/All.lean\": {\n    \"bytes\": 489,\n    \"sha256\": \"0951cf46fedbd0137f72c8921926969e34e79b8e1c1bccc4c9746c4f6fd8a9ab\",\n    \"git_blob\": \"130f944f78d4e73c31c066d57c636c1e4fffbbfe\"\n  },\n  \"CriticalEmbedding/ThirdBatch05/K2Checks.lean\": {\n    \"bytes\": 1161,\n    \"sha256\": \"7f7834dcff85c38fb3bc2970871d6e7721eaa609380c0642df289d24e65821e4\",\n    \"git_blob\": \"5b561853540d59f9a5be5a1470467677429e7c17\"\n  },\n  \"CriticalEmbedding/ThirdBatch05/K3Checks.lean\": {\n    \"bytes\": 1805,\n    \"sha256\": \"ccc8acd0029ad679386aa2767ae05658deaa6268d4225b47ab82fb3035774de8\",\n    \"git_blob\": \"eaeed4e884b8cee0331e962f81d1f55768006bf2\"\n  },\n  \"CriticalEmbedding/ThirdBatch05/Checks.lean\": {\n    \"bytes\": 2650,\n    \"sha256\": \"2209d2b551fb178378d16c6ad345ba3e22d212b642d49faf027d13d6959d6450\",\n    \"git_blob\": \"ea70b7325875f83bfcabf67f8088ed9585c3ea3c\"\n  },\n  \"lakefile.lean\": {\n    \"bytes\": 360,\n    \"sha256\": \"8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82\",\n    \"git_blob\": \"2828c4903efb104bdf07630ebc7ebe733de92d07\"\n  },\n  \"lake-manifest.json\": {\n    \"bytes\": 3531,\n    \"sha256\": \"dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329\",\n    \"git_blob\": \"a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0\"\n  },\n  \"lean-toolchain\": {\n    \"bytes\": 25,\n    \"sha256\": \"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\",\n    \"git_blob\": \"a6aff065db2882c535684f8c5bcd4f16e9a23915\"\n  }\n}\n\n"
+        }
+      }
+    ],
+    "readonly_round_3": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "0df2e3",
+          "wall_time_seconds": 0.000037066,
+          "exit_code": 0,
+          "original_token_count": 2301,
+          "output": "{\"all_frozen_inputs_unchanged\": true, \"files\": 15, \"total_bytes\": 34090, \"rows\": [{\"path\": \"CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean\", \"expected\": {\"bytes\": 2213, \"sha256\": \"35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e\", \"git_blob\": \"cce69086805b2272fc2b5551a08025aea4907535\"}, \"actual\": {\"bytes\": 2213, \"sha256\": \"35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e\", \"git_blob\": \"cce69086805b2272fc2b5551a08025aea4907535\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch05/CompactRootExceptions.lean\", \"expected\": {\"bytes\": 3593, \"sha256\": \"8e42b81a32445c6b76cb75a9157e5b70d5585e986106fe1eaa12b213e48ab46b\", \"git_blob\": \"d273031f1f2ed9a1b6d560881bffe3b53a63096a\"}, \"actual\": {\"bytes\": 3593, \"sha256\": \"8e42b81a32445c6b76cb75a9157e5b70d5585e986106fe1eaa12b213e48ab46b\", \"git_blob\": \"d273031f1f2ed9a1b6d560881bffe3b53a63096a\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean\", \"expected\": {\"bytes\": 3239, \"sha256\": \"cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd\", \"git_blob\": \"3947d5d401d1d04e8c8f9e4a543e4fadcf697b52\"}, \"actual\": {\"bytes\": 3239, \"sha256\": \"cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd\", \"git_blob\": \"3947d5d401d1d04e8c8f9e4a543e4fadcf697b52\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean\", \"expected\": {\"bytes\": 5055, \"sha256\": \"7a4009c0210f9e8b28d6ef32126490500eb4b7427f21ac7f1a7366cdaa59ae63\", \"git_blob\": \"475c7841a52000cfa31f9b96dcf33d66cfe295b8\"}, \"actual\": {\"bytes\": 5055, \"sha256\": \"7a4009c0210f9e8b28d6ef32126490500eb4b7427f21ac7f1a7366cdaa59ae63\", \"git_blob\": \"475c7841a52000cfa31f9b96dcf33d66cfe295b8\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean\", \"expected\": {\"bytes\": 3609, \"sha256\": \"e2f4781565c4827a52bd56c3c80c5de31d427cb686a708637956a51a8a025e86\", \"git_blob\": \"140a552889437316262e97a608501faa4e743506\"}, \"actual\": {\"bytes\": 3609, \"sha256\": \"e2f4781565c4827a52bd56c3c80c5de31d427cb686a708637956a51a8a025e86\", \"git_blob\": \"140a552889437316262e97a608501faa4e743506\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch05/EquatorialNaturality.lean\", \"expected\": {\"bytes\": 1088, \"sha256\": \"b6b9a7a13ed97708c0d03c28f86f106ed9abb0b7a89e1b3e6c706d8c8b2d0d27\", \"git_blob\": \"3241146c0ffb6d4470c7e1963cd3a301885296f8\"}, \"actual\": {\"bytes\": 1088, \"sha256\": \"b6b9a7a13ed97708c0d03c28f86f106ed9abb0b7a89e1b3e6c706d8c8b2d0d27\", \"git_blob\": \"3241146c0ffb6d4470c7e1963cd3a301885296f8\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch05/ParametrizedRootExceptions.lean\", \"expected\": {\"bytes\": 4179, \"sha256\": \"6b4af562b6ad0c36de01b1ea94573a950106f07931e060822be91d1b319104c0\", \"git_blob\": \"a3b6397542f5552161ecf766616ee1d8fe3e642c\"}, \"actual\": {\"bytes\": 4179, \"sha256\": \"6b4af562b6ad0c36de01b1ea94573a950106f07931e060822be91d1b319104c0\", \"git_blob\": \"a3b6397542f5552161ecf766616ee1d8fe3e642c\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch05/CompactDifferentialRootExceptions.lean\", \"expected\": {\"bytes\": 1093, \"sha256\": \"4e86db406a9058c764f27369c962527974e0432e9581632269addc44aaf90c7c\", \"git_blob\": \"d4fcf9c22e15d61620dd688f4088aaf0ae363e12\"}, \"actual\": {\"bytes\": 1093, \"sha256\": \"4e86db406a9058c764f27369c962527974e0432e9581632269addc44aaf90c7c\", \"git_blob\": \"d4fcf9c22e15d61620dd688f4088aaf0ae363e12\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch05/All.lean\", \"expected\": {\"bytes\": 489, \"sha256\": \"0951cf46fedbd0137f72c8921926969e34e79b8e1c1bccc4c9746c4f6fd8a9ab\", \"git_blob\": \"130f944f78d4e73c31c066d57c636c1e4fffbbfe\"}, \"actual\": {\"bytes\": 489, \"sha256\": \"0951cf46fedbd0137f72c8921926969e34e79b8e1c1bccc4c9746c4f6fd8a9ab\", \"git_blob\": \"130f944f78d4e73c31c066d57c636c1e4fffbbfe\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch05/K2Checks.lean\", \"expected\": {\"bytes\": 1161, \"sha256\": \"7f7834dcff85c38fb3bc2970871d6e7721eaa609380c0642df289d24e65821e4\", \"git_blob\": \"5b561853540d59f9a5be5a1470467677429e7c17\"}, \"actual\": {\"bytes\": 1161, \"sha256\": \"7f7834dcff85c38fb3bc2970871d6e7721eaa609380c0642df289d24e65821e4\", \"git_blob\": \"5b561853540d59f9a5be5a1470467677429e7c17\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch05/K3Checks.lean\", \"expected\": {\"bytes\": 1805, \"sha256\": \"ccc8acd0029ad679386aa2767ae05658deaa6268d4225b47ab82fb3035774de8\", \"git_blob\": \"eaeed4e884b8cee0331e962f81d1f55768006bf2\"}, \"actual\": {\"bytes\": 1805, \"sha256\": \"ccc8acd0029ad679386aa2767ae05658deaa6268d4225b47ab82fb3035774de8\", \"git_blob\": \"eaeed4e884b8cee0331e962f81d1f55768006bf2\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"CriticalEmbedding/ThirdBatch05/Checks.lean\", \"expected\": {\"bytes\": 2650, \"sha256\": \"2209d2b551fb178378d16c6ad345ba3e22d212b642d49faf027d13d6959d6450\", \"git_blob\": \"ea70b7325875f83bfcabf67f8088ed9585c3ea3c\"}, \"actual\": {\"bytes\": 2650, \"sha256\": \"2209d2b551fb178378d16c6ad345ba3e22d212b642d49faf027d13d6959d6450\", \"git_blob\": \"ea70b7325875f83bfcabf67f8088ed9585c3ea3c\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"lakefile.lean\", \"expected\": {\"bytes\": 360, \"sha256\": \"8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82\", \"git_blob\": \"2828c4903efb104bdf07630ebc7ebe733de92d07\"}, \"actual\": {\"bytes\": 360, \"sha256\": \"8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82\", \"git_blob\": \"2828c4903efb104bdf07630ebc7ebe733de92d07\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"lake-manifest.json\", \"expected\": {\"bytes\": 3531, \"sha256\": \"dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329\", \"git_blob\": \"a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0\"}, \"actual\": {\"bytes\": 3531, \"sha256\": \"dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329\", \"git_blob\": \"a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0\"}, \"snapshot_equal\": true, \"match\": true}, {\"path\": \"lean-toolchain\", \"expected\": {\"bytes\": 25, \"sha256\": \"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\", \"git_blob\": \"a6aff065db2882c535684f8c5bcd4f16e9a23915\"}, \"actual\": {\"bytes\": 25, \"sha256\": \"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\", \"git_blob\": \"a6aff065db2882c535684f8c5bcd4f16e9a23915\"}, \"snapshot_equal\": true, \"match\": true}]}\n{\"compiled_files\": [], \"environment_json\": false, \"environment_log\": false, \"summary_json\": false, \"input_mismatch_json\": false}\n{\"runtime_path\": \"/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean\", \"resolved\": \"/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean\", \"bytes\": 9024, \"sha256\": \"bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38\"}\n{\"runtime_path\": \"/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake\", \"resolved\": \"/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake\", \"bytes\": 13416, \"sha256\": \"8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1\"}\n{\"runtime_path\": \"/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/lib/lean/Init.olean\", \"resolved\": \"/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/lib/lean/Init.olean\", \"bytes\": 5632, \"sha256\": \"84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5\"}\n{\"package_pins\": [{\"name\": \"globalEmbedding\", \"expected\": \"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\", \"actual\": \"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\", \"exit_code\": 0, \"stderr\": \"\"}, {\"name\": \"mathlib\", \"expected\": \"56a005855ea17e0b0958f73ec801ae140b0a1679\", \"actual\": \"56a005855ea17e0b0958f73ec801ae140b0a1679\", \"exit_code\": 0, \"stderr\": \"\"}, {\"name\": \"plausible\", \"expected\": \"dfa4f38190d07c37e315953e08b90fe2d95b3c24\", \"actual\": \"dfa4f38190d07c37e315953e08b90fe2d95b3c24\", \"exit_code\": 0, \"stderr\": \"\"}, {\"name\": \"LeanSearchClient\", \"expected\": \"d6b4c7be5be75ec4917c873ac50c756dc1436372\", \"actual\": \"d6b4c7be5be75ec4917c873ac50c756dc1436372\", \"exit_code\": 0, \"stderr\": \"\"}, {\"name\": \"importGraph\", \"expected\": \"a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\", \"actual\": \"a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\", \"exit_code\": 0, \"stderr\": \"\"}, {\"name\": \"proofwidgets\", \"expected\": \"df72b022e558978a1c50264cfc4d7fec86fa8e04\", \"actual\": \"df72b022e558978a1c50264cfc4d7fec86fa8e04\", \"exit_code\": 0, \"stderr\": \"\"}, {\"name\": \"aesop\", \"expected\": \"4a174c490d8707121c4a9290800489f105d85e07\", \"actual\": \"4a174c490d8707121c4a9290800489f105d85e07\", \"exit_code\": 0, \"stderr\": \"\"}, {\"name\": \"Qq\", \"expected\": \"dce0ad79c486cb1fb504af04f953c3466b0c6db8\", \"actual\": \"dce0ad79c486cb1fb504af04f953c3466b0c6db8\", \"exit_code\": 0, \"stderr\": \"\"}, {\"name\": \"batteries\", \"expected\": \"66e469188fe07963e5cf666c7d4433f45b8131c5\", \"actual\": \"66e469188fe07963e5cf666c7d4433f45b8131c5\", \"exit_code\": 0, \"stderr\": \"\"}, {\"name\": \"Cli\", \"expected\": \"c24fe6078c630e89b489bffe59b3e20ac30d12c8\", \"actual\": \"c24fe6078c630e89b489bffe59b3e20ac30d12c8\", \"exit_code\": 0, \"stderr\": \"\"}]}\n{\"shared_lock_probe\": {\"probe\": \"exclusive nonblocking acquisition then immediate release on existing inode\", \"acquired\": true, \"device\": 65040, \"inode\": 934756}, \"inode_preserved\": true}\n"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "content": "{\"ref\":\"refs/heads/main\",\"node_id\":\"REF_kwDOWG6pJK9yZWZzL2hlYWRzL21haW4\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/refs/heads/main\",\"object\":{\"sha\":\"959b005a8d55336bdc26a352695e6eaaefb4c164\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/959b005a8d55336bdc26a352695e6eaaefb4c164\"}}",
+            "title": "main",
+            "modified_date": null,
+            "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main",
+            "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main",
+            "display_title": "main",
+            "structuredContent": {
+              "title": "main",
+              "content": "{\"ref\":\"refs/heads/main\",\"node_id\":\"REF_kwDOWG6pJK9yZWZzL2hlYWRzL21haW4\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/refs/heads/main\",\"object\":{\"sha\":\"959b005a8d55336bdc26a352695e6eaaefb4c164\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/959b005a8d55336bdc26a352695e6eaaefb4c164\"}}",
+              "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main"
+            }
+          },
+          "isError": false
+        }
+      }
+    ]
+  },
+  "findings": {
+    "same_cwd_reachable": true,
+    "old_tool_session_unavailable": true,
+    "matching_original_attempt_processes": 0,
+    "old_environment_log_or_summary_present": false,
+    "old_compiled_files": 0,
+    "frozen_inputs": 15,
+    "frozen_bytes": 34090,
+    "all_source_and_snapshot_digests_equal": true,
+    "runner_bytes": 10055,
+    "runner_sha256": "d9908520aa39bf0bc907cce583e2772fac9e9de9575f06c1ecf05fbf7c61bcdb",
+    "runtime_and_Init_hashes_match": true,
+    "package_pins_match": 10,
+    "shared_lock_device": 65040,
+    "shared_lock_inode": 934756,
+    "exclusive_nonblocking_probe_acquired_and_immediately_released": true,
+    "lock_inode_unchanged": true
+  },
+  "latest_main": {
+    "sha": "959b005a8d55336bdc26a352695e6eaaefb4c164",
+    "root": "5608624739822f1695d5f45de15be3002cc3e7a1",
+    "critical": "92d2c9b57c2fa8ee12d20955c4312d39b7a1a754",
+    "owned": "a440dd7ac1d49743e75138d3eb79d26391ce7881",
+    "controls_preserved": true,
+    "latest_c1": {
+      "bytes": 3239,
+      "git_blob": "3947d5d401d1d04e8c8f9e4a543e4fadcf697b52",
+      "sha256": "cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd"
+    },
+    "new_root_and_critical_merkle_checks": 2,
+    "reused_owned_merkle_positions": 22
+  },
+  "interpretation": "The original terminal result remains unknown and is not retroactively classified as pass or failure. The recovered host has no matching original process, no old native artifacts/receipt, exact frozen source and runtime identities, and an actual availability observation for the same shared lock. The next native run may use a new immutable attempt directory and the original serialized module order; it is not a duplicate active request or a replay under the old tag.",
+  "new_native_run_at_record_time": "NOT_STARTED",
+  "accepted_public_objects": 18,
+  "exact_theorem1": "OPEN"
+}

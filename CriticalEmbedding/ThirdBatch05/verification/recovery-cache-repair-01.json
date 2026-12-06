@@ -1,0 +1,132 @@
+{
+  "bwrap_argv": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/",
+    "/",
+    "--bind",
+    "/workspace/scratch/ec7446f7885e",
+    "/workspace/scratch/ec7446f7885e",
+    "--bind",
+    "/workspace/shared/critical-lean-build.lock",
+    "/workspace/shared/critical-lean-build.lock",
+    "--chdir",
+    "/workspace/scratch/ec7446f7885e/repo",
+    "python3",
+    "/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-01.py"
+  ],
+  "changed": {},
+  "changed_payloads": 0,
+  "data_entry_order": [
+    "old_local_inode",
+    "new_local_inode",
+    "donor_stat_dev_inode_size_mtime_mode_uid_gid_nlink",
+    "payload_sha256"
+  ],
+  "error": {
+    "message": "Command '['git', '-C', '/workspace/scratch/ec7446f7885e/repo/.lake/packages/Cli', 'rev-parse', 'HEAD']' returned non-zero exit status 128.",
+    "type": "CalledProcessError"
+  },
+  "finished_utc": "2026-12-06T23:28:12.653552+00:00",
+  "inventory": {
+    "bytes": 3454779,
+    "git_blob": "702290bc5e3bde8b55a9e7b64c7ef4a0691d233b",
+    "sha256": "6805da61ac7bed3f4d94e7a2a63d1bdbf2401583a48395c82aabcc3ded09db7b"
+  },
+  "lock": {
+    "device": 65040,
+    "exclusive_acquired_utc": "2026-12-06T23:28:12.650134+00:00",
+    "inode": 934756,
+    "nonblocking": true,
+    "released_after_report_utc": "2026-12-06T23:28:12.653552+00:00"
+  },
+  "native_result": "No Lean or Lake process is invoked by this repair program.",
+  "old_fresh20_02_status": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "pins_before": {},
+  "program": {
+    "bytes": 10549,
+    "git_blob": "cd426dbf09a332edfd49b60522c8f7901f085627",
+    "sha256": "523805222a7667654669b276fcb09ed9c462e0c620952aadbfa5ffc491b87a06"
+  },
+  "schema": "TB05-local-cache-repair-01",
+  "scope": "Only inventoried local dangling data symlinks. Donor and all metadata stay unchanged.",
+  "source_freeze_before": {
+    "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean": {
+      "bytes": 3239,
+      "git_blob": "3947d5d401d1d04e8c8f9e4a543e4fadcf697b52",
+      "sha256": "cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd"
+    },
+    "CriticalEmbedding/ThirdBatch05/All.lean": {
+      "bytes": 489,
+      "git_blob": "130f944f78d4e73c31c066d57c636c1e4fffbbfe",
+      "sha256": "0951cf46fedbd0137f72c8921926969e34e79b8e1c1bccc4c9746c4f6fd8a9ab"
+    },
+    "CriticalEmbedding/ThirdBatch05/Checks.lean": {
+      "bytes": 2650,
+      "git_blob": "ea70b7325875f83bfcabf67f8088ed9585c3ea3c",
+      "sha256": "2209d2b551fb178378d16c6ad345ba3e22d212b642d49faf027d13d6959d6450"
+    },
+    "CriticalEmbedding/ThirdBatch05/CompactDifferentialRootExceptions.lean": {
+      "bytes": 1093,
+      "git_blob": "d4fcf9c22e15d61620dd688f4088aaf0ae363e12",
+      "sha256": "4e86db406a9058c764f27369c962527974e0432e9581632269addc44aaf90c7c"
+    },
+    "CriticalEmbedding/ThirdBatch05/CompactRootExceptions.lean": {
+      "bytes": 3593,
+      "git_blob": "d273031f1f2ed9a1b6d560881bffe3b53a63096a",
+      "sha256": "8e42b81a32445c6b76cb75a9157e5b70d5585e986106fe1eaa12b213e48ab46b"
+    },
+    "CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean": {
+      "bytes": 3609,
+      "git_blob": "140a552889437316262e97a608501faa4e743506",
+      "sha256": "e2f4781565c4827a52bd56c3c80c5de31d427cb686a708637956a51a8a025e86"
+    },
+    "CriticalEmbedding/ThirdBatch05/EquatorialNaturality.lean": {
+      "bytes": 1088,
+      "git_blob": "3241146c0ffb6d4470c7e1963cd3a301885296f8",
+      "sha256": "b6b9a7a13ed97708c0d03c28f86f106ed9abb0b7a89e1b3e6c706d8c8b2d0d27"
+    },
+    "CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean": {
+      "bytes": 5055,
+      "git_blob": "475c7841a52000cfa31f9b96dcf33d66cfe295b8",
+      "sha256": "7a4009c0210f9e8b28d6ef32126490500eb4b7427f21ac7f1a7366cdaa59ae63"
+    },
+    "CriticalEmbedding/ThirdBatch05/K2Checks.lean": {
+      "bytes": 1161,
+      "git_blob": "5b561853540d59f9a5be5a1470467677429e7c17",
+      "sha256": "7f7834dcff85c38fb3bc2970871d6e7721eaa609380c0642df289d24e65821e4"
+    },
+    "CriticalEmbedding/ThirdBatch05/K3Checks.lean": {
+      "bytes": 1805,
+      "git_blob": "eaeed4e884b8cee0331e962f81d1f55768006bf2",
+      "sha256": "ccc8acd0029ad679386aa2767ae05658deaa6268d4225b47ab82fb3035774de8"
+    },
+    "CriticalEmbedding/ThirdBatch05/ParametrizedRootExceptions.lean": {
+      "bytes": 4179,
+      "git_blob": "a3b6397542f5552161ecf766616ee1d8fe3e642c",
+      "sha256": "6b4af562b6ad0c36de01b1ea94573a950106f07931e060822be91d1b319104c0"
+    },
+    "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean": {
+      "bytes": 2213,
+      "git_blob": "cce69086805b2272fc2b5551a08025aea4907535",
+      "sha256": "35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "started_utc": "2026-12-06T23:28:12.612430+00:00",
+  "status": "FAIL_OR_PARTIAL"
+}

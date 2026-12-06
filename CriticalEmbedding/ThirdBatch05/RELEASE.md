@@ -1,4 +1,65 @@
-# Marked-root and single-sphere packet: 18 verified declarations
+# Marked-root and single-sphere packet: 20 verified declarations
+
+The current packet contains fifteen theorems, four definitions and one
+abbreviation. The two additional theorems are the registered K3 producer and
+its K2 identity-parameter instance. Both retain their frozen public heads.
+
+| New module | Actual result and boundary |
+| --- | --- |
+| ParametrizedRootExceptions (K3) | The preimage of the double-root-or-singular-root parameter set is closed under a continuous map from an arbitrary topological parameter space. The single ambient equation need only be C1 at the points on that map's image and the compact mark subset. Only the mark model is finite dimensional. |
+| CompactDifferentialRootExceptions (K2) | The same exceptional parameter set is closed, by applying K3 to the identity map. This adds no second proof producer. Compact marks may be empty or have boundary. |
+
+The actual ThirdBatch01 C1 dependency is the published
+`ParametricRootSeparation.lean` blob
+`3947d5d401d1d04e8c8f9e4a543e4fadcf697b52`. It was freshly recompiled as
+an upstream input; this release does not modify its owner's path.
+
+## Current verification
+
+The `fresh20-04` attempt used the pinned compiler and unchanged manifest,
+the original shared lock, a new empty compilation prefix, and a read-only
+mount of the shared donor cache. All twelve strict commands
+(`lean -j 1 -DwarningAsError=true`) exited 0. The four explicit Lake targets
+All, Checks, K2Checks and K3Checks passed together with
+`lake --no-cache --wfail build` (2507 jobs, exit 0). All fifteen frozen source
+and configuration inputs stayed byte-identical.
+
+The aggregate reader actually printed all twenty axiom closures, each exactly
+`[propext, Classical.choice, Quot.sound]`, and ten complete types. Each
+dedicated K2/K3 reader printed its complete type and axiom list separately.
+The independent original audit role checked the raw logs, frozen heads,
+sources, compiled object hashes and all command receipts. It did not run a
+second concurrent compiler.
+
+[Full actual records](verification/fresh20-04/records.json) retain all 47
+text files with exact identities, including the runner, frozen sources,
+environment, stdout/stderr, individual receipts, summary and actual tool
+execution transcript. [Independent review](verification/fresh20-04/independent-audit.json)
+records the separate source and evidence checks.
+
+The earlier `fresh20-01` K3 style failure, `fresh20-02` unknown final outcome,
+and `fresh20-03` missing-import failure remain distinct historical records.
+The [cache evidence index](verification/recovery-cache-evidence-index.json)
+preserves the failed first repair, successful bounded retry, complete
+compressed inventories and independent data rehash. Cache restoration itself
+is not counted as a proof.
+
+The default root and its configuration remain unchanged. Its prior actual
+default build is retained in the earlier release record below; no new default
+build is claimed for this attempt. The prescribed-metric Theorem 1 remains
+open, and the default root still only defines its target proposition.
+K4, Q1, I1, I2, T1, Z1 and Z1T require their own remaining native gates.
+[Geometric handoff](GEOMETRIC_HANDOFF.md) records the route to the original
+Stress owner's actual incidence/projection obligations.
+
+## Retained earlier release record
+
+The following eighteen-declaration record describes the earlier publication
+at `eec8e0561ac6299fbdd98d447f60ca8b032091f7`. Its statement that K2 is a
+subsequent unreleased candidate is historical; the verified extension above
+supersedes that status.
+
+### Earlier packet: 18 verified declarations
 
 The five production modules below contain thirteen theorems, four definitions
 and one abbreviation. They passed strict native Lean checks, the explicit

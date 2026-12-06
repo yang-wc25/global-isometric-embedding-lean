@@ -1,0 +1,396 @@
+{
+  "schema": "third-batch05.z1t-phase-one-root-publication.v1",
+  "recorded_utc": "2026-12-06 22:48:07 UTC",
+  "commit": "2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b",
+  "sole_parent_expected_sha": "be34784b83a75c6c2d271c52473595b7eb79a79b",
+  "force": false,
+  "initial_pre_review_candidate": "8103af713b3e3ff8b8d05f79ea29db2823fb4b53",
+  "actual_update_attempts": [
+    {
+      "target": "8103af713b3e3ff8b8d05f79ea29db2823fb4b53",
+      "expected_sha": "473bc7d2d83d13832cdae4681fe223e5c818856c",
+      "force": false,
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T22:46:06Z. Please include `C8F0:35BC4C:1C3AD3E:4F6D691:6B15E5AE` when reporting this issue.'}]"
+          }
+        ],
+        "structuredContent": {
+          "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T22:46:06Z. Please include `C8F0:35BC4C:1C3AD3E:4F6D691:6B15E5AE` when reporting this issue.'}]",
+          "error_code": "UNKNOWN"
+        },
+        "isError": true
+      },
+      "immediate_main": "be34784b83a75c6c2d271c52473595b7eb79a79b",
+      "outcome": "GraphQL UNKNOWN; publication success not established"
+    },
+    {
+      "target": "2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b",
+      "expected_sha": "be34784b83a75c6c2d271c52473595b7eb79a79b",
+      "force": false,
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      },
+      "immediate_main": "2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b",
+      "outcome": "tool success:true"
+    }
+  ],
+  "first_attempt_followup": {
+    "commit": "be34784b83a75c6c2d271c52473595b7eb79a79b",
+    "sole_parent": "473bc7d2d83d13832cdae4681fe223e5c818856c",
+    "message": "Preserve complete compact-family material H1 proof candidate",
+    "interpretation": "The first call returned GraphQL UNKNOWN, not success. The immediately observed main was another window's direct child of the expected old parent. The prepared 8103 candidate was not an ancestor of that observed main. Root rebuilt the same seven file blobs on the actual fresh parent before the second call."
+  },
+  "actual_second_update_success": true,
+  "immediate_main": "2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b",
+  "root": "5657039d503ca32f0599e8697c1c09c6c689dd18",
+  "critical_embedding": "4f4aac6f4ac332053f57731c6792434c3448026e",
+  "owned": "a440dd7ac1d49743e75138d3eb79d26391ce7881",
+  "full_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/Z1_TANGENT_BLUEPRINT.md",
+      "bytes": 11605,
+      "git_blob": "7d0e7297587d36da2d8ac65a276fb01c502ea76f",
+      "sha256": "6134280e47586a7a24ea66b09ee37dd9f871eb95c56fd37283388d6eca633302"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/z1-tangent-declaration.txt",
+      "bytes": 744,
+      "git_blob": "580d0b2e92987835f8e966ca33d3f570678d2b62",
+      "sha256": "b96af28e08d23895e7ccbfb28e65078d979cedb8addb3df9dd35e3fd7f583464"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 36795,
+      "git_blob": "175487275b2a90e907016c4f7354868ec44ba651",
+      "sha256": "b07f51c5acfd508ddbe596a967f3328216ec82a3f957317356d5f673e008776c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-tangent-reuse.json",
+      "bytes": 7194,
+      "git_blob": "5c78287c921a2f0863b5edba88271a84c4dbb844",
+      "sha256": "7dd9eba5b8932b20d0b4e6692d100229a9733b23a79d7cd074f33a0909676dad"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-tangent-claim-registration.json",
+      "bytes": 10781,
+      "git_blob": "e2c6edb08c6ea215955262f44d8070972a6c6a87",
+      "sha256": "d589cce5cf6630505762aae64935e4c4b33ffe3281b0f67603a3d6648c7c52b7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-offline-archive-publication.json",
+      "bytes": 12088,
+      "git_blob": "73b621344027581184e4be815abbe52f3af7266f",
+      "sha256": "272a5f98fce1bea21989146e84b7c8bf8a6c907f59e1f6d00c218806be43bd70"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-offline-archive-independent-publication.json",
+      "bytes": 3962,
+      "git_blob": "5fc47f7e59beecb23dea6d1f329e1c267d3ce6b7",
+      "sha256": "3051cae1d51b2d08dd56e22c29556386021aafbb87898d8e9ac782a9e65721df"
+    }
+  ],
+  "full_utf8_bytes": 83169,
+  "actual_root_full_readback": "Seven complete fixed-final-commit UTF-8 contents, compared exactly to submitted strings and freshly rehashed for byte length, Git blob and SHA-256; not a metadata-only check.",
+  "trees": [
+    {
+      "where": "parent/root",
+      "sha": "0c427bfe199b6e61252d758702340fcdd3b54b76"
+    },
+    {
+      "where": "parent/CE",
+      "sha": "d5a825d977264b1a975d8805c3e92c26b73ba353"
+    },
+    {
+      "where": "parent/ThirdBatch05",
+      "sha": "954a2bdb180394658be2216033b06ed505c21fae"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification",
+      "sha": "cf4e73010b4ce1fbf1d0b1c70fdf85a05ee87696"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/equator-repair-01",
+      "sha": "4f78aa69118caab5e953c05e1c798ede66708632"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/exports-01",
+      "sha": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/first-01",
+      "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/first-02",
+      "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/first-03",
+      "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/first-04",
+      "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/first-05",
+      "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/first-06",
+      "sha": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/fresh20-01",
+      "sha": "4b32635efd69be4baabd8a24fad3fd2d321df97e"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/fresh20-02",
+      "sha": "402e1cebb30803b03a7c6cd70f56caf889327882"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/homotopy-cache-01",
+      "sha": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/independent-18-01",
+      "sha": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/k2-development-01",
+      "sha": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/packet-01",
+      "sha": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/packet-02",
+      "sha": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/packet-03",
+      "sha": "5b99beead36c081f84d44c0e9a0576d457713038"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/packet-04",
+      "sha": "b811474a0681268884b1ae8f53dd883db5ef7661"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/packet-05",
+      "sha": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/pending-candidates-01",
+      "sha": "603fb52bb9e9397a972881301a6a3672efe74651"
+    },
+    {
+      "where": "parent/ThirdBatch05/verification/u1-release-01",
+      "sha": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+    },
+    {
+      "where": "published/root",
+      "sha": "5657039d503ca32f0599e8697c1c09c6c689dd18"
+    },
+    {
+      "where": "published/CE",
+      "sha": "4f4aac6f4ac332053f57731c6792434c3448026e"
+    },
+    {
+      "where": "published/ThirdBatch05",
+      "sha": "a440dd7ac1d49743e75138d3eb79d26391ce7881"
+    },
+    {
+      "where": "published/ThirdBatch05/verification",
+      "sha": "93a8db7be71c60405eda0780f33cc67de6b112fb"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/equator-repair-01",
+      "sha": "4f78aa69118caab5e953c05e1c798ede66708632"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/exports-01",
+      "sha": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/first-01",
+      "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/first-02",
+      "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/first-03",
+      "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/first-04",
+      "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/first-05",
+      "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/first-06",
+      "sha": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/fresh20-01",
+      "sha": "4b32635efd69be4baabd8a24fad3fd2d321df97e"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/fresh20-02",
+      "sha": "402e1cebb30803b03a7c6cd70f56caf889327882"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/homotopy-cache-01",
+      "sha": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/independent-18-01",
+      "sha": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/k2-development-01",
+      "sha": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/packet-01",
+      "sha": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/packet-02",
+      "sha": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/packet-03",
+      "sha": "5b99beead36c081f84d44c0e9a0576d457713038"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/packet-04",
+      "sha": "b811474a0681268884b1ae8f53dd883db5ef7661"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/packet-05",
+      "sha": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/pending-candidates-01",
+      "sha": "603fb52bb9e9397a972881301a6a3672efe74651"
+    },
+    {
+      "where": "published/ThirdBatch05/verification/u1-release-01",
+      "sha": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+    }
+  ],
+  "delta": {
+    "old_leaves": 192,
+    "new_leaves": 198,
+    "unchanged_old_leaves": 191,
+    "added": [
+      {
+        "path": "Z1_TANGENT_BLUEPRINT.md",
+        "sha": "7d0e7297587d36da2d8ac65a276fb01c502ea76f"
+      },
+      {
+        "path": "verification/z1-offline-archive-independent-publication.json",
+        "sha": "5fc47f7e59beecb23dea6d1f329e1c267d3ce6b7"
+      },
+      {
+        "path": "verification/z1-offline-archive-publication.json",
+        "sha": "73b621344027581184e4be815abbe52f3af7266f"
+      },
+      {
+        "path": "verification/z1-tangent-claim-registration.json",
+        "sha": "e2c6edb08c6ea215955262f44d8070972a6c6a87"
+      },
+      {
+        "path": "verification/z1-tangent-reuse.json",
+        "sha": "5c78287c921a2f0863b5edba88271a84c4dbb844"
+      },
+      {
+        "path": "z1-tangent-declaration.txt",
+        "sha": "580d0b2e92987835f8e966ca33d3f570678d2b62"
+      }
+    ],
+    "modified": [
+      {
+        "path": "dag.json",
+        "before": "1b6d434053fe3703abdeb25eb8f53d398dd4d0ed",
+        "after": "175487275b2a90e907016c4f7354868ec44ba651"
+      }
+    ],
+    "deleted": [],
+    "root_siblings": 12,
+    "critical_embedding_siblings": 29,
+    "canonical_three_lean_absent": true
+  },
+  "dag_review": {
+    "old_node_count": 13,
+    "new_node_count": 14,
+    "unchanged_old_nodes": [
+      "T05-U1",
+      "T05-K1",
+      "T05-E1",
+      "T05-E1H",
+      "T05-E1N",
+      "T05-K4",
+      "T05-Q1",
+      "T05-I1",
+      "T05-I2",
+      "T05-T1"
+    ],
+    "runtime_updates": [
+      "T05-K2",
+      "T05-K3"
+    ],
+    "candidate_evidence_update": "T05-Z1",
+    "prior_heads_outputs_dependencies_preserved": true,
+    "new_node": "T05-Z1T",
+    "new_public_names": [],
+    "anonymous_examples": 1
+  },
+  "blueprint": {
+    "original_prefix_bytes": 7923,
+    "original_prefix_git_blob": "058daf0b672bcbc126eb53b2e584ea13e0ef3461",
+    "prefix_exact": true,
+    "head_bytes": 744,
+    "head_git_blob": "580d0b2e92987835f8e966ca33d3f570678d2b62",
+    "head_occurrences_in_blueprint": 1
+  },
+  "claim": {
+    "id": 7466339739,
+    "full_body_readback": true,
+    "bytes": 4019,
+    "git_blob": "771924d28d7d8e1c88d175fc9499caba6054188b",
+    "sha256": "ca59bf9f75fb1cfb9ae90c98c5494f4caa90e3ebc189f7f7cec3b13f6e90b9f0"
+  },
+  "independent_review_status": "Original audit fully pre-reviewed the unchanged seven files at 8103. Final 2afb full readback and full independent post transfer are pending at this record's timestamp.",
+  "implementation_authorized": false,
+  "native": {
+    "environment": "offline",
+    "session": 2020,
+    "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "lean_exit_code": null,
+    "wrapper_exit_code": null,
+    "new_native_started": false,
+    "z1_accepted": false,
+    "z1t_accepted": false
+  },
+  "accepted_public_objects": 18,
+  "exact_theorem1": "OPEN"
+}

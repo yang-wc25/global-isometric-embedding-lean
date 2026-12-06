@@ -5,3 +5,5 @@ public import CriticalEmbedding.ThirdBatch05.CompactRootExceptions
 public import CriticalEmbedding.ThirdBatch05.EquatorialRetraction
 public import CriticalEmbedding.ThirdBatch05.EquatorialHomotopy
 public import CriticalEmbedding.ThirdBatch05.EquatorialNaturality
+public import CriticalEmbedding.ThirdBatch05.ParametrizedRootExceptions
+public import CriticalEmbedding.ThirdBatch05.CompactDifferentialRootExceptions

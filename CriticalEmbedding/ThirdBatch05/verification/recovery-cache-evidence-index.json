@@ -1,0 +1,135 @@
+{
+  "schema": "third-batch05.recovery-cache-evidence-index.v1",
+  "compression": "RFC1952 gzip, Python gzip.compress(compresslevel=9,mtime=0). Decompression was actually checked byte-for-byte before upload. The uncompressed names denote original local evidence, retained in full in the compressed files, not additional independently committed copies.",
+  "archives": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/recovery-cache-inventory-01.json.gz",
+      "compressed": {
+        "bytes": 1243822,
+        "git_blob": "5539bc87e2b073369789954a899d362ccf5c7c82",
+        "sha256": "6bec5437f8787cdcd9f31354cfc4a0e0d4a1536996cd31872d6369055a4bdae3"
+      },
+      "uncompressed_path": "CriticalEmbedding/ThirdBatch05/verification/recovery-cache-inventory-01.json",
+      "uncompressed": {
+        "bytes": 3454779,
+        "git_blob": "702290bc5e3bde8b55a9e7b64c7ef4a0691d233b",
+        "sha256": "6805da61ac7bed3f4d94e7a2a63d1bdbf2401583a48395c82aabcc3ded09db7b"
+      },
+      "status": null,
+      "changed_payloads": null,
+      "counts": {
+        "bad_secondaries_where_primary_present": [],
+        "data_dangling_local_and_readable_regular_in_donor": 15281,
+        "direct_explicit_stdlib_imports_unexpanded": 204,
+        "external_package_sources": 280,
+        "external_primaries_present": 280,
+        "matched_local_donor_pinned_sources": 2183,
+        "mathlib": 2200,
+        "mathlib_primaries_present": 17,
+        "mathlib_stems_with_dangling_primary": 2183,
+        "metadata_pairs_compared_bytewise": 17464,
+        "missing_project_or_dependency_sources": [],
+        "project": 12,
+        "reusable_payload_bytes": 1842500723
+      },
+      "preflight": null,
+      "postflight": null,
+      "lock": null,
+      "read_only_probe": null,
+      "base64_length": 1658432
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-02.json.gz",
+      "compressed": {
+        "bytes": 960966,
+        "git_blob": "51737737c4d2ee27e689e49922755773191d4540",
+        "sha256": "c0eca375d97d1d21c150cabf31a4322df0f7eccdb876779efa184d8e74830821"
+      },
+      "uncompressed_path": "CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-02.json",
+      "uncompressed": {
+        "bytes": 4512192,
+        "git_blob": "a7c76c917775923a08757a0f987b780ccd70dfa4",
+        "sha256": "c6e4084d36141c67db1210c9aea21ac4cf09826d40ac359b8705396051a847cc"
+      },
+      "status": "PASS_LOCAL_CACHE_REPAIRED",
+      "changed_payloads": 15281,
+      "counts": null,
+      "preflight": {
+        "all_original_links_and_donor_stats_match_inventory": true,
+        "finished_utc": "2026-12-06T23:28:58.442640+00:00",
+        "hashed_payload_bytes": 1842500723,
+        "hashed_payloads": 15281,
+        "metadata_byte_pairs": 17464,
+        "sources": 2183
+      },
+      "postflight": {
+        "all_new_links_resolve_exact_original_regular_donor": true,
+        "donor_stats_all_unchanged": true,
+        "finished_utc": "2026-12-06T23:29:00.904423+00:00",
+        "frozen_inputs_unchanged": true,
+        "legacy_links_unmodified": true,
+        "metadata_file_stats_unchanged": true,
+        "metadata_pairs_still_identical": 17464,
+        "payloads_sha256_hashed_before_mutation_only": true
+      },
+      "lock": {
+        "device": 65040,
+        "exclusive_acquired_utc": "2026-12-06T23:28:48.580526+00:00",
+        "inode": 934756,
+        "nonblocking": true,
+        "released_after_report_utc": "2026-12-06T23:29:00.904434+00:00"
+      },
+      "read_only_probe": {
+        "errno": 30,
+        "name": "EROFS",
+        "operation": "open O_WRONLY only; no write or truncate"
+      },
+      "base64_length": 1281288
+    }
+  ],
+  "original_attempt": {
+    "program": "CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-01.py",
+    "report": "CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-01.json",
+    "wrapper": {
+      "chunk_id": "22206f",
+      "wall_time_seconds": 0,
+      "exit_code": 1,
+      "original_token_count": 414,
+      "output": "fatal: could not open '/dev/null' for reading and writing: Permission denied\n{\"status\": \"FAIL_OR_PARTIAL\", \"changed_payloads\": 0, \"report_path\": \"/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-01.json\", \"bytes\": 5365, \"git_blob\": \"3c14b598e6d7db1639d72051407e2543f7505bb6\", \"sha256\": \"285c08f64bc1140bf969290dba25479778d1039322c908b77068ae7ac81d2435\"}\nTraceback (most recent call last):\n  File \"/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-01.py\", line 69, in <module>\n    got={\"local\":get_head(REPO/\".lake/packages\"/name),\"donor\":get_head(donor.parents[2]/name)}\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-01.py\", line 20, in get_head\n    return subprocess.check_output([\"git\",\"-C\",str(p),\"rev-parse\",\"HEAD\"],text=True).strip()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/ec7446f7885e/repo/.lake/packages/Cli', 'rev-parse', 'HEAD']' returned non-zero exit status 128.\n"
+    },
+    "changed_payloads": 0,
+    "reason": "Git could not open /dev/null in the initial read-only root bind; no cache replacement occurred."
+  },
+  "retry": {
+    "program": "CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-02.py",
+    "command": "/usr/bin/bwrap --ro-bind / / --dev /dev --tmpfs /tmp --bind /workspace/scratch/ec7446f7885e /workspace/scratch/ec7446f7885e --bind /workspace/shared/critical-lean-build.lock /workspace/shared/critical-lean-build.lock --chdir /workspace/scratch/ec7446f7885e/repo python3 /workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-02.py",
+    "start": {
+      "chunk_id": "8417d3",
+      "wall_time_seconds": 1.001227219,
+      "session_id": 40047,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "final": {
+      "chunk_id": "a70ba8",
+      "wall_time_seconds": 0.000021693,
+      "exit_code": 0,
+      "original_token_count": 115,
+      "output": "{\"stage\": \"preflight_pass\", \"sources\": 2183, \"metadata\": 17464, \"payloads\": 15281, \"payload_bytes\": 1842500723}\n{\"status\": \"PASS_LOCAL_CACHE_REPAIRED\", \"changed_payloads\": 15281, \"report_path\": \"/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/recovery-cache-repair-02.json\", \"bytes\": 4512192, \"git_blob\": \"a7c76c917775923a08757a0f987b780ccd70dfa4\", \"sha256\": \"c6e4084d36141c67db1210c9aea21ac4cf09826d40ac359b8705396051a847cc\"}\n"
+    },
+    "read_only_device_tmp_probe": {
+      "command": "/usr/bin/bwrap --ro-bind / / --dev /dev --tmpfs /tmp --bind /workspace/scratch/ec7446f7885e /workspace/scratch/ec7446f7885e --bind /workspace/shared/critical-lean-build.lock /workspace/shared/critical-lean-build.lock --chdir /workspace/scratch/ec7446f7885e/repo python3 - <<'PY'\nimport os,errno,subprocess,json,tempfile,pathlib\np='/workspace/shared/critical-lean-runtime-v4.35.0/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Congr.olean'\nf=os.open('/dev/null',os.O_RDWR);os.close(f)\ntry:\n f=os.open(p,os.O_WRONLY)\nexcept OSError as e:\n assert e.errno==errno.EROFS\n ro=e.errno\nelse:\n os.close(f);raise AssertionError('donor writable')\nx=subprocess.run(['git','-C','.lake/packages/mathlib','rev-parse','HEAD'],capture_output=True,text=True)\nassert x.returncode==0 and x.stdout.strip()=='56a005855ea17e0b0958f73ec801ae140b0a1679'\nwith tempfile.NamedTemporaryFile() as t:\n t.write(b'tb05 isolated tmp probe');t.flush();assert pathlib.Path(t.name).read_bytes()==b'tb05 isolated tmp probe'\nprint(json.dumps({'dev_null_rdwr':True,'donor_write_open_errno':ro,'git_exit':x.returncode,'mathlib_HEAD':x.stdout.strip(),'private_tmp_write_read_delete':True}))\nPY",
+      "result": {
+        "chunk_id": "d3ecc3",
+        "wall_time_seconds": 0.000035634,
+        "exit_code": 0,
+        "original_token_count": 42,
+        "output": "{\"dev_null_rdwr\": true, \"donor_write_open_errno\": 30, \"git_exit\": 0, \"mathlib_HEAD\": \"56a005855ea17e0b0958f73ec801ae140b0a1679\", \"private_tmp_write_read_delete\": true}\n"
+      }
+    }
+  },
+  "independent_audit": "CriticalEmbedding/ThirdBatch05/verification/recovery-cache-independent-audit.json",
+  "boundary": "Only local inventoried data links changed. Sources, package pins, toolchain, existing shared lock, all donor data and all local/donor metadata unchanged. Root actually SHA256-read all donor payloads before replacement; the independent original audit role separately read and rehashed all 1842500723 bytes afterward. These are cache provenance checks, not theorem proofs.",
+  "native_follow_up": "verification/fresh20-04/records.json",
+  "previous_session_2020": "UNKNOWN_AFTER_TRANSPORT_LOSS"
+}

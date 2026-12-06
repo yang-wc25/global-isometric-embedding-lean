@@ -37,3 +37,10 @@ set_option pp.universes true in
 #check @CriticalEmbedding.ThirdBatch05.nonpolarEquatorialHomotopy_apply
 set_option pp.universes true in
 #check @CriticalEmbedding.ThirdBatch05.equatorialRetraction_map_linearIsometry
+
+#print axioms CriticalEmbedding.ThirdBatch05.isClosed_two_or_singular_marked_zero_preimage
+#print axioms CriticalEmbedding.ThirdBatch05.isClosed_two_or_singular_marked_zero_parameters
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.isClosed_two_or_singular_marked_zero_preimage
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.isClosed_two_or_singular_marked_zero_parameters

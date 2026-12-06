@@ -1,0 +1,177 @@
+{
+  "schema": "third-batch05.z1t-complete-candidate-snapshot.v1",
+  "recorded_utc": "2026-12-06 23:04:48 UTC",
+  "phase_one_commit": "2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b",
+  "phase_one_dual_readback": {
+    "recorded_utc": "2026-12-06 22:49:14 UTC",
+    "commit": "2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b",
+    "files": 7,
+    "bytes": 83169,
+    "independent_full_record_transferred": true,
+    "native_added": 0,
+    "accepted_public_objects": 18,
+    "implementation_authorized": false
+  },
+  "implementation_authorization": {
+    "recorded_utc": "2026-12-06 22:50:52 UTC",
+    "phase_one_commit": "2afb6a4ed3c42133a1a2fb1052fd686b87d38b0b",
+    "dual_readback_completed_utc": "2026-12-06 22:49:14 UTC",
+    "source_owner": "/root/reuse_bridge",
+    "proof_reviewer": "/root/proof",
+    "independent_reviewer": "/root/audit",
+    "canonical_head_git_blob": "580d0b2e92987835f8e966ca33d3f570678d2b62",
+    "ordinary_imports": 2,
+    "public_names": [],
+    "anonymous_examples": 1,
+    "canonical_three_files_absent_at_phase_one_readback": true,
+    "native_authorized_now": false,
+    "reason_native_blocked": "Reconcile session 2020 UNKNOWN after transport loss and require actual Z1 acceptance in the original serial queue."
+  },
+  "records": [
+    {
+      "role": "canonical-original-source-review-version",
+      "path": "CriticalEmbedding/ThirdBatch05/Z1TangentChecks.lean",
+      "content": "module\n\nimport CriticalEmbedding.ThirdBatch05.RegularZeroManifold\nimport Mathlib.Geometry.Manifold.MFDeriv.NormedSpace\n\nopen scoped ContDiff Manifold\n\nnamespace CriticalEmbedding.ThirdBatch05\n\nuniverse uE uF\n\nexample\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    (hreg : ∀ x ∈ U, f x = 0 → Function.Surjective (fderiv ℝ f x)) :\n    let Z := {x : E // x ∈ U ∧ f x = 0}\n    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A\n      IsManifold 𝓘(ℝ, D) ∞ Z ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E) ∧\n        ∀ z : Z, (mvfderiv 𝓘(ℝ, D) (Subtype.val : Z → E) z).range = (fderiv ℝ f z.val).ker\n  := by\n  let Z := {x : E // x ∈ U ∧ f x = 0}\n  let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n  obtain ⟨A, hman, hemb⟩ := exists_regular_zero_set_smooth_embedding hU hf hreg\n  let : ChartedSpace D Z := A\n  let i : Z → E := Subtype.val\n  have hzero : f ∘ i = fun _ : Z => (0 : F) := funext fun z => z.property.2\n  refine ⟨A, hman, hemb, ?_⟩\n  intro z\n  let P := fderiv ℝ f (i z)\n  let L := mvfderiv 𝓘(ℝ, D) i z\n  change L.range = P.ker\n  have hdf : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, F) f (i z) :=\n    ((hf.contDiffAt (hU.mem_nhds z.property.1)).differentiableAt (by decide)).mdifferentiableAt\n  have hdi : MDifferentiableAt 𝓘(ℝ, D) 𝓘(ℝ, E) i z :=\n    hemb.contMDiff.mdifferentiableAt (by decide)\n  have hle : L.range ≤ P.ker := by\n    rintro _ ⟨v, rfl⟩\n    change P (L v) = 0\n    have hv := mvfderiv_comp_apply z hdf hdi v\n    rw [hzero, mvfderiv_const, mvfderiv_eq_fderiv] at hv\n    exact hv.symm\n  have hinj : Function.Injective L :=\n    (NormedSpace.fromTangentSpace (𝕜 := ℝ) (i z)).injective.comp\n      (hemb.isImmersion.mfderiv_injective (by decide) z)\n  let T := (TangentSpace 𝓘(ℝ, D) : Z → Type _)\n  let e : T z ≃L[ℝ] D := VectorBundle.continuousLinearEquivAt (R := ℝ) D T z\n  have htop : P.toLinearMap.range = ⊤ :=\n    LinearMap.range_eq_top.mpr (hreg (i z) z.property.1 z.property.2)\n  have hdim := P.toLinearMap.finrank_range_add_finrank_ker\n  rw [htop, finrank_top] at hdim\n  change Module.finrank ℝ F + Module.finrank ℝ P.ker = Module.finrank ℝ E at hdim\n  have hD : Module.finrank ℝ D = Module.finrank ℝ E - Module.finrank ℝ F := finrank_fin_fun ℝ\n  apply Submodule.eq_of_le_of_finrank_eq hle\n  calc\n    Module.finrank ℝ L.range = Module.finrank ℝ (T z) :=\n      LinearMap.finrank_range_of_inj (f := L.toLinearMap) hinj\n    _ = Module.finrank ℝ D := e.toLinearEquiv.finrank_eq\n    _ = Module.finrank ℝ P.ker := by omega\n\nend CriticalEmbedding.ThirdBatch05\n",
+      "bytes": 2930,
+      "git_blob": "93f81a03365699dcf5ef373bf24430834babba95",
+      "sha256": "9f15b7c70201774e14bd7f382c989cf1ea3bcbe227e6de6140f0f63910454627",
+      "status": "Superseded only by the two recorded source-review edits; never compiled."
+    },
+    {
+      "role": "canonical-current-candidate",
+      "path": "CriticalEmbedding/ThirdBatch05/Z1TangentChecks.lean",
+      "content": "module\n\nimport CriticalEmbedding.ThirdBatch05.RegularZeroManifold\nimport Mathlib.Geometry.Manifold.MFDeriv.NormedSpace\n\nopen scoped ContDiff Manifold\n\nnamespace CriticalEmbedding.ThirdBatch05\n\nuniverse uE uF\n\nexample\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    (hreg : ∀ x ∈ U, f x = 0 → Function.Surjective (fderiv ℝ f x)) :\n    let Z := {x : E // x ∈ U ∧ f x = 0}\n    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A\n      IsManifold 𝓘(ℝ, D) ∞ Z ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E) ∧\n        ∀ z : Z, (mvfderiv 𝓘(ℝ, D) (Subtype.val : Z → E) z).range = (fderiv ℝ f z.val).ker\n  := by\n  let Z := {x : E // x ∈ U ∧ f x = 0}\n  let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n  obtain ⟨A, hman, hemb⟩ := exists_regular_zero_set_smooth_embedding hU hf hreg\n  let : ChartedSpace D Z := A\n  let : IsManifold 𝓘(ℝ, D) ∞ Z := hman\n  let i : Z → E := Subtype.val\n  have hzero : f ∘ i = fun _ : Z => (0 : F) := funext fun z => z.property.2\n  refine ⟨A, hman, hemb, ?_⟩\n  intro z\n  let P := fderiv ℝ f (i z)\n  let L := mvfderiv 𝓘(ℝ, D) i z\n  change L.range = P.ker\n  have hdf : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, F) f (i z) :=\n    ((hf.contDiffAt (hU.mem_nhds z.property.1)).differentiableAt (by decide)).mdifferentiableAt\n  have hdi : MDifferentiableAt 𝓘(ℝ, D) 𝓘(ℝ, E) i z :=\n    hemb.contMDiff.mdifferentiableAt (by decide)\n  have hle : L.range ≤ P.ker := by\n    rintro _ ⟨v, rfl⟩\n    change P (L v) = 0\n    have hv := mvfderiv_comp_apply z hdf hdi v\n    rw [hzero, mvfderiv_const, mvfderiv_eq_fderiv] at hv\n    exact hv.symm\n  have hinj : Function.Injective L :=\n    (NormedSpace.fromTangentSpace (𝕜 := ℝ) (i z)).injective.comp\n      (hemb.isImmersion.mfderiv_injective (by decide) z)\n  let T := (TangentSpace 𝓘(ℝ, D) : Z → Type _)\n  let e : T z ≃L[ℝ] D := VectorBundle.continuousLinearEquivAt (R := ℝ) D T z\n  have htop : P.toLinearMap.range = ⊤ :=\n    LinearMap.range_eq_top.mpr (hreg (i z) z.property.1 z.property.2)\n  have hdim := P.toLinearMap.finrank_range_add_finrank_ker\n  rw [htop, finrank_top] at hdim\n  change Module.finrank ℝ F + Module.finrank ℝ P.ker = Module.finrank ℝ E at hdim\n  have hD : Module.finrank ℝ D = Module.finrank ℝ E - Module.finrank ℝ F :=\n    Module.finrank_fin_fun ℝ\n  apply Submodule.eq_of_le_of_finrank_eq hle\n  calc\n    Module.finrank ℝ L.range = Module.finrank ℝ (T z) :=\n      LinearMap.finrank_range_of_inj (f := L.toLinearMap) hinj\n    _ = Module.finrank ℝ D := e.toLinearEquiv.finrank_eq\n    _ = Module.finrank ℝ P.ker := by omega\n\nend CriticalEmbedding.ThirdBatch05\n",
+      "bytes": 2987,
+      "git_blob": "181f6792e22fc3995330298512a4f5feb118efe5",
+      "sha256": "d4668205fc663071bb98223784e108470d1f5de5dada4736ae8efc99ade8088c",
+      "status": "Complete static-reviewed source, never compiled; not a canonical Lean file on main."
+    },
+    {
+      "role": "same-body-private-query-original",
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-tangent-candidate-01/Z1TangentAudit.lean.txt",
+      "content": "module\n\nimport CriticalEmbedding.ThirdBatch05.RegularZeroManifold\nimport Mathlib.Geometry.Manifold.MFDeriv.NormedSpace\n\nopen scoped ContDiff Manifold\n\nnamespace CriticalEmbedding.ThirdBatch05\n\nuniverse uE uF\n\nprivate theorem z1TangentAudit\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    (hreg : ∀ x ∈ U, f x = 0 → Function.Surjective (fderiv ℝ f x)) :\n    let Z := {x : E // x ∈ U ∧ f x = 0}\n    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A\n      IsManifold 𝓘(ℝ, D) ∞ Z ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E) ∧\n        ∀ z : Z, (mvfderiv 𝓘(ℝ, D) (Subtype.val : Z → E) z).range = (fderiv ℝ f z.val).ker\n  := by\n  let Z := {x : E // x ∈ U ∧ f x = 0}\n  let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n  obtain ⟨A, hman, hemb⟩ := exists_regular_zero_set_smooth_embedding hU hf hreg\n  let : ChartedSpace D Z := A\n  let : IsManifold 𝓘(ℝ, D) ∞ Z := hman\n  let i : Z → E := Subtype.val\n  have hzero : f ∘ i = fun _ : Z => (0 : F) := funext fun z => z.property.2\n  refine ⟨A, hman, hemb, ?_⟩\n  intro z\n  let P := fderiv ℝ f (i z)\n  let L := mvfderiv 𝓘(ℝ, D) i z\n  change L.range = P.ker\n  have hdf : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, F) f (i z) :=\n    ((hf.contDiffAt (hU.mem_nhds z.property.1)).differentiableAt (by decide)).mdifferentiableAt\n  have hdi : MDifferentiableAt 𝓘(ℝ, D) 𝓘(ℝ, E) i z :=\n    hemb.contMDiff.mdifferentiableAt (by decide)\n  have hle : L.range ≤ P.ker := by\n    rintro _ ⟨v, rfl⟩\n    change P (L v) = 0\n    have hv := mvfderiv_comp_apply z hdf hdi v\n    rw [hzero, mvfderiv_const, mvfderiv_eq_fderiv] at hv\n    exact hv.symm\n  have hinj : Function.Injective L :=\n    (NormedSpace.fromTangentSpace (𝕜 := ℝ) (i z)).injective.comp\n      (hemb.isImmersion.mfderiv_injective (by decide) z)\n  let T := (TangentSpace 𝓘(ℝ, D) : Z → Type _)\n  let e : T z ≃L[ℝ] D := VectorBundle.continuousLinearEquivAt (R := ℝ) D T z\n  have htop : P.toLinearMap.range = ⊤ :=\n    LinearMap.range_eq_top.mpr (hreg (i z) z.property.1 z.property.2)\n  have hdim := P.toLinearMap.finrank_range_add_finrank_ker\n  rw [htop, finrank_top] at hdim\n  change Module.finrank ℝ F + Module.finrank ℝ P.ker = Module.finrank ℝ E at hdim\n  have hD : Module.finrank ℝ D = Module.finrank ℝ E - Module.finrank ℝ F :=\n    Module.finrank_fin_fun ℝ\n  apply Submodule.eq_of_le_of_finrank_eq hle\n  calc\n    Module.finrank ℝ L.range = Module.finrank ℝ (T z) :=\n      LinearMap.finrank_range_of_inj (f := L.toLinearMap) hinj\n    _ = Module.finrank ℝ D := e.toLinearEquiv.finrank_eq\n    _ = Module.finrank ℝ P.ker := by omega\n\nset_option pp.universes true in\nset_option pp.fullNames true in\nset_option pp.privateNames true in\nset_option pp.explicit true in\n#check @z1TangentAudit\n\nset_option pp.fullNames true in\nset_option pp.privateNames true in\n#print axioms z1TangentAudit\n\nend CriticalEmbedding.ThirdBatch05\n",
+      "bytes": 3261,
+      "git_blob": "1e77686c0ff9922594070b26243e57dda95eddb9",
+      "sha256": "edb327d4e22b7e54dd5a3f33c7ed0bd9cc4bc9fa246ea3f9cfaea71383ffd7c2",
+      "status": "Superseded only by documented printer settings; never executed."
+    },
+    {
+      "role": "same-body-private-query-current",
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-tangent-candidate-01/Z1TangentAudit.lean.txt",
+      "content": "module\n\nimport CriticalEmbedding.ThirdBatch05.RegularZeroManifold\nimport Mathlib.Geometry.Manifold.MFDeriv.NormedSpace\n\nopen scoped ContDiff Manifold\n\nnamespace CriticalEmbedding.ThirdBatch05\n\nuniverse uE uF\n\nprivate theorem z1TangentAudit\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    (hreg : ∀ x ∈ U, f x = 0 → Function.Surjective (fderiv ℝ f x)) :\n    let Z := {x : E // x ∈ U ∧ f x = 0}\n    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A\n      IsManifold 𝓘(ℝ, D) ∞ Z ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E) ∧\n        ∀ z : Z, (mvfderiv 𝓘(ℝ, D) (Subtype.val : Z → E) z).range = (fderiv ℝ f z.val).ker\n  := by\n  let Z := {x : E // x ∈ U ∧ f x = 0}\n  let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n  obtain ⟨A, hman, hemb⟩ := exists_regular_zero_set_smooth_embedding hU hf hreg\n  let : ChartedSpace D Z := A\n  let : IsManifold 𝓘(ℝ, D) ∞ Z := hman\n  let i : Z → E := Subtype.val\n  have hzero : f ∘ i = fun _ : Z => (0 : F) := funext fun z => z.property.2\n  refine ⟨A, hman, hemb, ?_⟩\n  intro z\n  let P := fderiv ℝ f (i z)\n  let L := mvfderiv 𝓘(ℝ, D) i z\n  change L.range = P.ker\n  have hdf : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, F) f (i z) :=\n    ((hf.contDiffAt (hU.mem_nhds z.property.1)).differentiableAt (by decide)).mdifferentiableAt\n  have hdi : MDifferentiableAt 𝓘(ℝ, D) 𝓘(ℝ, E) i z :=\n    hemb.contMDiff.mdifferentiableAt (by decide)\n  have hle : L.range ≤ P.ker := by\n    rintro _ ⟨v, rfl⟩\n    change P (L v) = 0\n    have hv := mvfderiv_comp_apply z hdf hdi v\n    rw [hzero, mvfderiv_const, mvfderiv_eq_fderiv] at hv\n    exact hv.symm\n  have hinj : Function.Injective L :=\n    (NormedSpace.fromTangentSpace (𝕜 := ℝ) (i z)).injective.comp\n      (hemb.isImmersion.mfderiv_injective (by decide) z)\n  let T := (TangentSpace 𝓘(ℝ, D) : Z → Type _)\n  let e : T z ≃L[ℝ] D := VectorBundle.continuousLinearEquivAt (R := ℝ) D T z\n  have htop : P.toLinearMap.range = ⊤ :=\n    LinearMap.range_eq_top.mpr (hreg (i z) z.property.1 z.property.2)\n  have hdim := P.toLinearMap.finrank_range_add_finrank_ker\n  rw [htop, finrank_top] at hdim\n  change Module.finrank ℝ F + Module.finrank ℝ P.ker = Module.finrank ℝ E at hdim\n  have hD : Module.finrank ℝ D = Module.finrank ℝ E - Module.finrank ℝ F :=\n    Module.finrank_fin_fun ℝ\n  apply Submodule.eq_of_le_of_finrank_eq hle\n  calc\n    Module.finrank ℝ L.range = Module.finrank ℝ (T z) :=\n      LinearMap.finrank_range_of_inj (f := L.toLinearMap) hinj\n    _ = Module.finrank ℝ D := e.toLinearEquiv.finrank_eq\n    _ = Module.finrank ℝ P.ker := by omega\n\nset_option pp.universes true in\nset_option pp.fullNames true in\nset_option pp.privateNames true in\nset_option pp.explicit true in\nset_option pp.deepTerms true in\nset_option pp.proofs true in\nset_option pp.maxSteps 1000000 in\n#check @z1TangentAudit\n\nset_option pp.fullNames true in\nset_option pp.privateNames true in\n#print axioms z1TangentAudit\n\nend CriticalEmbedding.ThirdBatch05\n",
+      "bytes": 3356,
+      "git_blob": "d7365b28bc99e19b8791060b2c7e9d0171330ab6",
+      "sha256": "3f9d9134fd3303ed26d0df57cd953af0804c37543d47bc61940019e067f44334",
+      "status": "Future query source only; no actual type or axiom output."
+    },
+    {
+      "role": "frozen-anonymous-head",
+      "path": "CriticalEmbedding/ThirdBatch05/z1-tangent-declaration.txt",
+      "content": "example\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    (hreg : ∀ x ∈ U, f x = 0 → Function.Surjective (fderiv ℝ f x)) :\n    let Z := {x : E // x ∈ U ∧ f x = 0}\n    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A\n      IsManifold 𝓘(ℝ, D) ∞ Z ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E) ∧\n        ∀ z : Z, (mvfderiv 𝓘(ℝ, D) (Subtype.val : Z → E) z).range = (fderiv ℝ f z.val).ker\n",
+      "bytes": 744,
+      "git_blob": "580d0b2e92987835f8e966ca33d3f570678d2b62",
+      "sha256": "b96af28e08d23895e7ccbfb28e65078d979cedb8addb3df9dd35e3fd7f583464"
+    },
+    {
+      "role": "current-query-block",
+      "path": "virtual/query-block.txt",
+      "content": "set_option pp.universes true in\nset_option pp.fullNames true in\nset_option pp.privateNames true in\nset_option pp.explicit true in\nset_option pp.deepTerms true in\nset_option pp.proofs true in\nset_option pp.maxSteps 1000000 in\n#check @z1TangentAudit\n\nset_option pp.fullNames true in\nset_option pp.privateNames true in\n#print axioms z1TangentAudit\n",
+      "bytes": 345,
+      "git_blob": "5d6c77d703f5fba634b8bd2b76fc23eb3b8eb581",
+      "sha256": "7fb5a572aa9755be182ae28c5f2fb0cf1e94e51e4247d6c97a011487121d8071"
+    }
+  ],
+  "raw_record_bytes": 13623,
+  "source_revision": {
+    "basis": "Static source review, not native diagnostics",
+    "from_git_blob": "93f81a03365699dcf5ef373bf24430834babba95",
+    "to_git_blob": "181f6792e22fc3995330298512a4f5feb118efe5",
+    "edits": [
+      {
+        "before": "  let : ChartedSpace D Z := A\n",
+        "after": "  let : ChartedSpace D Z := A\n  let : IsManifold 𝓘(ℝ, D) ∞ Z := hman\n"
+      },
+      {
+        "before": ":= finrank_fin_fun ℝ\n",
+        "after": ":=\n    Module.finrank_fin_fun ℝ\n"
+      }
+    ],
+    "head_unchanged": true,
+    "native_executions": 0
+  },
+  "private_copy_revision": {
+    "source_review_only": true,
+    "canonical_unchanged": true,
+    "old": "1e77686c0ff9922594070b26243e57dda95eddb9",
+    "new": "d7365b28bc99e19b8791060b2c7e9d0171330ab6",
+    "inserted_before_check": "set_option pp.deepTerms true in\nset_option pp.proofs true in\nset_option pp.maxSteps 1000000 in\n",
+    "bytes_added": 95,
+    "whole_file_reverse_exact": true,
+    "proof_identity": {
+      "bytes": 1998,
+      "git_blob": "43f0eb3bd03481d770aeeeb1eb7598529f8829f2",
+      "sha256": "3a1c9fcd7281ccec9e9d654e4ce0e5603fcafaff88034b39bf88651406ff169d"
+    },
+    "maxSteps_is_finite": 1000000,
+    "required_future_output_checks": [
+      "raw complete process output",
+      "no Unicode ⋯ elision",
+      "no transport/output-layer truncation",
+      "full declared universes and exact terminal range/kernel equation",
+      "actual private theorem axiom closure contains only standard Lean axioms"
+    ],
+    "native_output_obtained": false
+  },
+  "source_review": {
+    "root": "Complete received original v1 and exact two-edit reconstruction of v2; both hashes checked, fixed 744-byte head and same proof body checked.",
+    "proof": "Original /root/proof independently reconstructed all 2987 bytes, 65 LF and checked actual fixed API names, chain rule, same atlas, rank-nullity and the empty case.",
+    "audit": "Original /root/audit independently reconstructed all 2987 bytes and built both same-body private copies; whole-file reverse transforms and 1998-byte identical proof body checked.",
+    "not_native": true
+  },
+  "canonical_static_properties": {
+    "ordinary_imports": 2,
+    "anonymous_examples": 1,
+    "new_public_declarations": [],
+    "z1_calls": 1,
+    "frozen_head_bytes": 744,
+    "same_returned_atlas_and_manifold": true,
+    "same_literal_inclusion": true,
+    "regularity_only_at_actual_zero": true,
+    "no_nonempty_connected_compact_or_global_smoothness_assumption": true,
+    "forbidden_source_tokens_found": []
+  },
+  "upstream": {
+    "z1_candidate_archive_commit": "ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+    "z1_producer": {
+      "path": "CriticalEmbedding/ThirdBatch05/RegularZeroManifold.lean",
+      "bytes": 11821,
+      "git_blob": "de05e93d3839c8c6b4bff78d0e3469f62a44bab0",
+      "sha256": "ad93bb2a1d5318dd6abab865a7b8a6a0d9bdf6ef02dcdaf67eb0e56b21ea7cf4"
+    },
+    "z1_native_accepted": false
+  },
+  "actual_source_checks": {
+    "private_whole_file_reverse_exact": true,
+    "proof_body_identity": {
+      "bytes": 1998,
+      "git_blob": "43f0eb3bd03481d770aeeeb1eb7598529f8829f2",
+      "sha256": "3a1c9fcd7281ccec9e9d654e4ce0e5603fcafaff88034b39bf88651406ff169d"
+    },
+    "public_import_evidence": "verification/z1-tangent-public-imports.json",
+    "query_evidence": "verification/z1-tangent-query-verification.json"
+  },
+  "native": {
+    "environment": "offline",
+    "original_session": 2020,
+    "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "lean_exit_code": null,
+    "wrapper_exit_code": null,
+    "summary_obtained": false,
+    "source_build_results": [],
+    "query_outputs": [],
+    "new_commands_started": 0,
+    "restart_started": false
+  },
+  "accepted_public_objects": 18,
+  "exact_theorem1": "OPEN"
+}
