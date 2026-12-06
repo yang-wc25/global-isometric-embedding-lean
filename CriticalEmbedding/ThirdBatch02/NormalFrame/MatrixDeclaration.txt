@@ -1,0 +1,18 @@
+import CriticalEmbedding.ThirdBatch02.NormalFrame.Ball
+import CriticalEmbedding.Reference.GraphSeed
+
+open scoped ContDiff InnerProductSpace
+
+namespace CriticalEmbedding.ThirdBatch02
+
+theorem exists_smooth_normal_pair_for_injective_family_on_ball
+    {d n m : ℕ} (A : E d → E n →L[ℝ] E m) (c : E d)
+    {s r : ℝ} (hs : 0 < s) (hsr : s < r)
+    (hA : ContDiffOn ℝ ∞ A (Metric.ball c r))
+    (hi : ∀ z ∈ Metric.ball c r, Function.Injective (A z))
+    (hdim : n + 2 ≤ m) :
+    ∃ e : Fin 2 → E d → E m,
+      (∀ i, ContDiffOn ℝ ∞ (e i) (Metric.ball c s)) ∧
+      ∀ z ∈ Metric.ball c s,
+        (∀ i, e i z ∈ (LinearMap.range (A z).toLinearMap)ᗮ) ∧
+        Orthonormal ℝ (fun i ↦ e i z)

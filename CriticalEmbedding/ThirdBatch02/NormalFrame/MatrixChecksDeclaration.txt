@@ -1,0 +1,21 @@
+import CriticalEmbedding.ThirdBatch02.NormalFrame.MatrixBall
+
+open scoped ContDiff InnerProductSpace
+
+namespace CriticalEmbedding.ThirdBatch02
+
+open Reference
+
+example {k n m : ℕ} (G : E (k+n) → E m) (c : E (k+n))
+    {s r : ℝ} (hs : 0 < s) (hsr : s < r)
+    (hG : ContDiffOn ℝ ∞ G (Metric.ball c r))
+    (hi : ∀ (p : E k) (x : E n), graphConcat k n (p, x) ∈ Metric.ball c r →
+      Function.Injective (fderiv ℝ (fun y : E n ↦ G (graphConcat k n (p, y))) x))
+    (hdim : n + 2 ≤ m) :
+    ∃ e : Fin 2 → E (k+n) → E m,
+      (∀ i, ContDiffOn ℝ ∞ (e i) (Metric.ball c s)) ∧
+      ∀ (p : E k) (x : E n), graphConcat k n (p, x) ∈ Metric.ball c s →
+        (∀ i, e i (graphConcat k n (p, x)) ∈
+          (LinearMap.range
+            (fderiv ℝ (fun y : E n ↦ G (graphConcat k n (p, y))) x).toLinearMap)ᗮ) ∧
+        Orthonormal ℝ (fun i ↦ e i (graphConcat k n (p, x)))

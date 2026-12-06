@@ -181,6 +181,26 @@
       "plan": "InitialSeed/Plan.md",
       "declaration": "InitialSeed/Declaration.txt",
       "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464966677"
+    },
+    {
+      "id": "C02-MP",
+      "parent": "Reference L31/L44 normal-section input after a supplied jointly smooth injective matrix family",
+      "status": "phase1_frozen_no_proof_body",
+      "file": "NormalFrame/MatrixBall.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.exists_smooth_normal_pair_for_injective_family_on_ball",
+      "depends": [
+        "C02-NP",
+        "Reference.graphConcat and graphHorizontal/graphHeight",
+        "HasFDerivAt.clm_apply for the actual auxiliary immersion",
+        "ball_prod_same and Module.finrank_prod",
+        "actual zero-slice derivative and graphConcat_inner",
+        "ContDiffOn.fderiv_of_isOpen and the actual material-slice chain rule"
+      ],
+      "plan": "NormalFrame/MatrixPlan.md",
+      "declaration": "NormalFrame/MatrixDeclaration.txt",
+      "consumer_declaration": "NormalFrame/MatrixChecksDeclaration.txt",
+      "consumer_file": "NormalFrame/MatrixChecks.lean",
+      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465285345"
     }
   ],
   "native_status": {
