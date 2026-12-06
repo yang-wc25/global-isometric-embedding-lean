@@ -1,0 +1,157 @@
+{
+  "schema": "B10.post-T28-validation-preparation-release.v1",
+  "prepared_utc": "2026-12-06T21:39:20.438583+00:00",
+  "destination_prefix": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/",
+  "status": {
+    "T28_published_acceptance_commit": "77cf41ce1f7580bf15ce4837bc4dd9855d5ad222",
+    "accepted_public_names": 107,
+    "S1": "not accepted at this checkpoint",
+    "T29": "not accepted at this checkpoint",
+    "Theorem1": "OPEN",
+    "kind": "Local recovery and consumer handoff package. Publication is a separate action by root."
+  },
+  "release_file_count_including_this_manifest": 17,
+  "existing_preparation_package": {
+    "files_including_its_manifest": 15,
+    "bytes_including_its_manifest": 1182590,
+    "original_manifest": {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/manifest.json",
+      "bytes": 21998,
+      "git_sha": "eeedf5071ea1fd54a58b86aeacfd066366d60c99",
+      "sha256": "5be98f2d630f0bf73edaca99f77ccc491237cba5a85cea6f6c9b5bf5413b7084"
+    },
+    "scope": "The enclosed original manifest retains its original bytes. Its 14 listed payloads plus the historical manifest are the original 15 files."
+  },
+  "added_proof_review": {
+    "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/reuse-next-consumer-proof-review.md",
+    "bytes": 4140,
+    "git_sha": "411cf5a4c66b79164f7775200d841d8c0d9b8a2c",
+    "sha256": "f098cb4f36e38ac59715310ec4828fc412d750e16d80cdb4666ee1d26a721d1e"
+  },
+  "historical_S1_wait_snapshot": {
+    "read_utc": "2026-12-06T21:31:35.685430+00:00",
+    "receipt_created_utc": "2026-12-06T21:27:32.091061+00:00",
+    "session_id": 86928,
+    "state_at_that_read": "WAITING_FOR_EXISTING_LOCKS",
+    "native_started_at_that_read": false,
+    "commands_at_that_read": [],
+    "snapshot_sha256": "af773a92b0ab9187562a9d4c62044b1af998573cdb17529535a983aec822ba1d",
+    "note": "The snapshot is an observation at its sampling time; the live receipt may subsequently advance."
+  },
+  "contents_excluding_this_outer_manifest": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/README.md",
+      "bytes": 1669,
+      "git_sha": "eb33729e70e184d60b7611aaaac5d6f29bf4b1f9",
+      "sha256": "598a5979940b395b4f3da4eb85aa556992abc15e70f63b69350483b41a8db70f",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/handoffs.json",
+      "bytes": 68117,
+      "git_sha": "053cf28a84d56127249be0bd1ed9ea1814ca619a",
+      "sha256": "37ff18fbc94c20aa7971086e1f8bb124b96815a2a21f2be199cda495dbb1ca31",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/helper-guides-and-reviews.json",
+      "bytes": 57660,
+      "git_sha": "84e537891eb731f8eabca589309819c2fd46afb4",
+      "sha256": "2bb6b0b46449b32154da79166fa530b4ba1755a6330912fb8011d5e6a17eff10",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/helpers-v1.json",
+      "bytes": 62587,
+      "git_sha": "dd450d84a078bb6042c5ece56176363c59157127",
+      "sha256": "8d45844cfe60adf7588e0007c8ce55d2f24f1b173bdc8c1a620f538198b4f881",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/helpers-v2.json",
+      "bytes": 63254,
+      "git_sha": "2f83ca8f7378d329189cccf6b4bae37fa00fa6da",
+      "sha256": "0df87714ea9d1ecd1661e6f854000e24303b2b00c1a7d68b8694305cefb1ba0c",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/helpers-v3.json",
+      "bytes": 74573,
+      "git_sha": "6ebc41e43422af0955a5b99476493856fae30615",
+      "sha256": "224067dda64bb058f344dfcef7cbf8a5bb4f14484ab8c6a63db209be766ae04b",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/manifest.json",
+      "bytes": 21998,
+      "git_sha": "eeedf5071ea1fd54a58b86aeacfd066366d60c99",
+      "sha256": "5be98f2d630f0bf73edaca99f77ccc491237cba5a85cea6f6c9b5bf5413b7084",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/readiness-index.json",
+      "bytes": 4879,
+      "git_sha": "c6ccb39c0fc44a07d2634c09fc70abf03b51ca5d",
+      "sha256": "ccc61594bfd4c86dcc28075c3ee9b899046e710f64c89789cf04d19fe1731ab7",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/records.json",
+      "bytes": 125260,
+      "git_sha": "1af1eb1559c8fd39a5ced05fe29896aae23f8c14",
+      "sha256": "85856926a8b137ba80467d779a956c385e76036a5aa62481ba1b0adeb387799f",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/reuse-next-consumer-proof-review.md",
+      "bytes": 4140,
+      "git_sha": "411cf5a4c66b79164f7775200d841d8c0d9b8a2c",
+      "sha256": "f098cb4f36e38ac59715310ec4828fc412d750e16d80cdb4666ee1d26a721d1e",
+      "group": "added source-only consumer review"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/s1-readiness-part-001.json",
+      "bytes": 93134,
+      "git_sha": "6217ce0aabce883580ea75f8fb4730c5968fab89",
+      "sha256": "841b4fd467ab904816278a19b94099814000849edd7861c57fb6ef80910016cc",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/t29-readiness-part-001.json",
+      "bytes": 144256,
+      "git_sha": "eb0628ca430b361a28f01209cf84d922d43c8cae",
+      "sha256": "6915fe3fc5094fd55a3a8a5c5f3f0bfdc1f08810bd8466ad1e8a5d01d77c2af9",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/t29-readiness-part-002.json",
+      "bytes": 144261,
+      "git_sha": "0c810087e8319436cd181ce553c6dca9400bbb38",
+      "sha256": "56bacc4218638a8763830670e5d65a26160c5c43da5cca4bf4884b3683752d94",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/t29-readiness-part-003.json",
+      "bytes": 144261,
+      "git_sha": "1a9d9446e367f62f3af442864d1f6956c93f109c",
+      "sha256": "37f6fef49e9f81340d1e900da632f0748f0e3e7faae6e60b6514a595fea7bfca",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/t29-readiness-part-004.json",
+      "bytes": 144261,
+      "git_sha": "4883d9346cc76f87a6bf76a9cab47713fd37145d",
+      "sha256": "1530d43df4ebf04336254a991ef9271323c3a704b66ab27c9961752b65d06008",
+      "group": "original 15, byte-preserved"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/t29-readiness-part-005.json",
+      "bytes": 32420,
+      "git_sha": "454ea202e2c84dbb5803f4890e5d3c84b51653de",
+      "sha256": "075a51a01490d7d6f4eab4a4b6ae1f0c1843066f421963651d9ba1626c9d72dc",
+      "group": "original 15, byte-preserved"
+    }
+  ],
+  "contents_bytes_excluding_this_outer_manifest": 1186730,
+  "scope": "The original cache readiness files describe source and artifact observations. The additional reader checked the consumer handoff at source level. The packaging step ran no native or cache helper and adds no claim or public declaration."
+}

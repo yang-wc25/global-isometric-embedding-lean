@@ -1,0 +1,117 @@
+{
+  "schema": "B10.readiness-index.v1",
+  "max_part_file_bytes_ascii": 150000,
+  "max_base64_characters_per_part": 144000,
+  "inputs": [
+    {
+      "input": "s1",
+      "original": {
+        "label": "t28-schwartz-plan/cache-readiness.json",
+        "source_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-schwartz-plan/cache-readiness.json",
+        "bytes": 150232,
+        "git_sha": "5f307484031b3dede18be28486a095583492be25",
+        "sha256": "fa6828a8bcfdb20fdf2194f2c6db9fe7cf2dd8fdb5f1d1857c80637ec3884865",
+        "read_utc": "2026-12-06T21:31:35.719215+00:00"
+      },
+      "compression": "gzip / deflate level 9, MTIME 0, empty filename, OS 255",
+      "compressed": {
+        "bytes": 69660,
+        "git_sha": "4276c408436b5339b7a9a9365b0d89efa1e4af9a",
+        "sha256": "40929eeb6b8fb7a20dea31a81a85a09692c48b21bdd43aa960df3196d5e85780"
+      },
+      "base64": {
+        "bytes": 92880,
+        "git_sha": "3c789a75708a6bc26efdfb6196e779dce1a26fa6",
+        "sha256": "5b38baa8da4adc7859e1649e5e403a5f3df29abf0ca82e890437c62c940ca6d2",
+        "format": "RFC 4648, single padded stream, no line breaks"
+      },
+      "parts": [
+        {
+          "file": "s1-readiness-part-001.json",
+          "bytes": 93134,
+          "git_sha": "6217ce0aabce883580ea75f8fb4730c5968fab89",
+          "sha256": "841b4fd467ab904816278a19b94099814000849edd7861c57fb6ef80910016cc",
+          "ordinal": 1,
+          "base64_characters": 92880,
+          "ascii_offset": 0,
+          "base64_sha256": "5b38baa8da4adc7859e1649e5e403a5f3df29abf0ca82e890437c62c940ca6d2"
+        }
+      ]
+    },
+    {
+      "input": "t29",
+      "original": {
+        "label": "excess-one-sard-audit/t29-cache-readiness.json",
+        "source_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/excess-one-sard-audit/t29-cache-readiness.json",
+        "bytes": 1298015,
+        "git_sha": "5d178e187f45c3a926fb0466235946e09d648655",
+        "sha256": "76ca681c54faf32bddb66c664e82c59f195901cf17ee2257dfb78b1a346ac2d7",
+        "read_utc": "2026-12-06T21:31:35.739405+00:00"
+      },
+      "compression": "gzip / deflate level 9, MTIME 0, empty filename, OS 255",
+      "compressed": {
+        "bytes": 456118,
+        "git_sha": "773f6d761b8fdca7195ca6f64bf07de1e59c38e5",
+        "sha256": "9bc7e24d008fbd37a195b6ba69fe1ed27f4511968f1eb788688d34a8cd3f5a7e"
+      },
+      "base64": {
+        "bytes": 608160,
+        "git_sha": "8f75a51f50110be31f6229c4769d0d746069e748",
+        "sha256": "a0a1f04e267060e357877a8fffcf25d951ea8f8a3b4259ea510754dfb648c793",
+        "format": "RFC 4648, single padded stream, no line breaks"
+      },
+      "parts": [
+        {
+          "file": "t29-readiness-part-001.json",
+          "bytes": 144256,
+          "git_sha": "eb0628ca430b361a28f01209cf84d922d43c8cae",
+          "sha256": "6915fe3fc5094fd55a3a8a5c5f3f0bfdc1f08810bd8466ad1e8a5d01d77c2af9",
+          "ordinal": 1,
+          "base64_characters": 144000,
+          "ascii_offset": 0,
+          "base64_sha256": "650538030be83312cedd6b505a3739825cf448d191a0a6fe50f3da69cd7af4d1"
+        },
+        {
+          "file": "t29-readiness-part-002.json",
+          "bytes": 144261,
+          "git_sha": "0c810087e8319436cd181ce553c6dca9400bbb38",
+          "sha256": "56bacc4218638a8763830670e5d65a26160c5c43da5cca4bf4884b3683752d94",
+          "ordinal": 2,
+          "base64_characters": 144000,
+          "ascii_offset": 144000,
+          "base64_sha256": "5c6fcad6715434355cffb5fcb0cabeb487b5be2df72d9cd32b7f857443496e7a"
+        },
+        {
+          "file": "t29-readiness-part-003.json",
+          "bytes": 144261,
+          "git_sha": "1a9d9446e367f62f3af442864d1f6956c93f109c",
+          "sha256": "37f6fef49e9f81340d1e900da632f0748f0e3e7faae6e60b6514a595fea7bfca",
+          "ordinal": 3,
+          "base64_characters": 144000,
+          "ascii_offset": 288000,
+          "base64_sha256": "21aec956fb2649e6e154f726688459503fd975cf01f46d13181e08845347c73a"
+        },
+        {
+          "file": "t29-readiness-part-004.json",
+          "bytes": 144261,
+          "git_sha": "4883d9346cc76f87a6bf76a9cab47713fd37145d",
+          "sha256": "1530d43df4ebf04336254a991ef9271323c3a704b66ab27c9961752b65d06008",
+          "ordinal": 4,
+          "base64_characters": 144000,
+          "ascii_offset": 432000,
+          "base64_sha256": "af3177892bdce90de8cc98cec7cff21a1db4b46913ae5f7247ec35ebf5027d85"
+        },
+        {
+          "file": "t29-readiness-part-005.json",
+          "bytes": 32420,
+          "git_sha": "454ea202e2c84dbb5803f4890e5d3c84b51653de",
+          "sha256": "075a51a01490d7d6f4eab4a4b6ae1f0c1843066f421963651d9ba1626c9d72dc",
+          "ordinal": 5,
+          "base64_characters": 32160,
+          "ascii_offset": 576000,
+          "base64_sha256": "34250d9f114b6e73aabe64ce517cbbb2839149bd688d25f0158d41504c66bb55"
+        }
+      ]
+    }
+  ]
+}
