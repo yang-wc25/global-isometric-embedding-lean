@@ -1,0 +1,200 @@
+{
+  "scope": "MeanCorrectionReuseReview linked primary sources",
+  "read_started_utc": "2026-12-06 15:22:11 UTC",
+  "read_completed_utc": "2026-12-06 15:22:15 UTC",
+  "source_count": 21,
+  "total_source_bytes": 654480,
+  "source_only": true,
+  "new_native_commands": 0,
+  "sources": [
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+      "path": "CriticalEmbedding/NewBatch10/SignedMenuReuseReview.md",
+      "bytes": 10786,
+      "git_sha": "0effe424e644940a2190c3e68bc46cb6f2668dcb",
+      "sha256": "96c89c05b4859ad39eb5982a3891d3db066119fd32e9cb37a1d824c4dc0f81ac",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentCalculus.lean",
+      "bytes": 5537,
+      "git_sha": "d16b9792a833303500e51febc5cd2ea1fccb82fe",
+      "sha256": "6e64705edfef1335e5271846dbb75e91faeeca3329fb7f3f9cd9d9e39f559f74",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentMinimizer.lean",
+      "bytes": 8495,
+      "git_sha": "b0eb8db5d7906f6dc2d2a3667781e5313b30c3b4",
+      "sha256": "258f46bfa3f6e5a61cec3a914f2399b139a2a34f081ae9e5b01b2d8608542743",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/MatrixExponentialMomentSmoothInverse.lean",
+      "bytes": 9146,
+      "git_sha": "de82bc55eff9b5e44da1b146e7450e5a819264ae",
+      "sha256": "035e5b81ed830e2f45a6dd2038235c0b6c0bdce53790071954d316cae80ad78b",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/MatrixPositiveMomentDensity.lean",
+      "bytes": 14789,
+      "git_sha": "18f7a0071bbc133fa03a83657a46751ab319b266",
+      "sha256": "63155db2743cdd894bc669f994098ba550f1360bf9e0db0a8ce87fc7ded53417",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "bytes": 48633,
+      "git_sha": "2995bf49eda5fd6260b55c717ab3b384f665d0e8",
+      "sha256": "e14354dd8e35f68858ca8b264f65b165d7aac56da2f65934b62fc66dd75c0c45",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/VectorBundle/Basic.lean",
+      "bytes": 45356,
+      "git_sha": "1d7abae47792f25c6c5902929043d0e78a8d9b14",
+      "sha256": "46d087d777ebeb41ba6a240f69d82a583bd220500044045880f05047685fc218",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Geometry/Manifold/VectorBundle/Basic.lean",
+      "bytes": 34649,
+      "git_sha": "d92d5ddd8741ccf5cf789d38c5c70db93b435092",
+      "sha256": "0c9db8bde7e36e44d3e0964dca6d77001b294a7053728ed155af61f5a537f0af",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean",
+      "bytes": 6126,
+      "git_sha": "b9d10b40ddc67c113d1c9086b59657a3b1e65e50",
+      "sha256": "fb0b4347bad1735111bafbf46aacb08a369550a101749ab408bc19bc354061f2",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean",
+      "bytes": 3603,
+      "git_sha": "4f3af343033c50dd3842b36ab7a6a6f731c8972b",
+      "sha256": "d206a06d4700d1b3727a0d59446c5e8918c6a6567b4f9b05c966da97f1548256",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding",
+      "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+      "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+      "bytes": 262476,
+      "git_sha": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+      "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+      "path": "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean",
+      "bytes": 3417,
+      "git_sha": "b02f6ac0483c5ad1f12f8cc011601353e2d9311e",
+      "sha256": "7d1f9a6c3bd48688e7815eb51c1a98d315347a119571bf55730cdf9ff9877ed4",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+      "bytes": 72737,
+      "git_sha": "19442aedbfc1558f989ec33ee6df119e0f1f5508",
+      "sha256": "7e46dfb89df86399622c463d2ac657ab679eb2c0151266c82e896634be6d5965",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Algebra/BigOperators/NatAntidiagonal.lean",
+      "bytes": 2319,
+      "git_sha": "736cc001776b3b01154c58289dc2a3b2f4dea1d8",
+      "sha256": "815ad7ba011987bdd5f53df4d9aeffc0dab13c4ee2bae07e3a8073a05e0c2c2d",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+      "path": "CriticalEmbedding/NewBatch08/ProjectedCovectorCutoff.lean",
+      "bytes": 3806,
+      "git_sha": "7608b74db9c6ef05c8f7bde5e0275e83eff46f0f",
+      "sha256": "12bf104db9d6aefa317600d50b45bd5f65589a5eab075bebc3c7b4921238e910",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/HANDOFF.md",
+      "bytes": 24983,
+      "git_sha": "b1eb1fbef4a8214b9d3fee0fe807e33e5d8944cb",
+      "sha256": "d911f205d1380b86ba7e684a9663053e4d9cc65adc3cdf14fd8b04b16aca3f6b",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean",
+      "bytes": 6618,
+      "git_sha": "13c3213beb1a7dbaabd1e3cd6710bd3e4d4c494a",
+      "sha256": "3892fe8c21a44780051f4fc0432cab478dd8f281d2c48731cc84e79f84ab89ed",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean",
+      "bytes": 12652,
+      "git_sha": "108f997c5552566cd3d7ff4961b1db9928fedf11",
+      "sha256": "0e1a7d03ea8bc39b829a93af29bbd998eef729b7a52d919e312e1802e2dfe045",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+      "path": "CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean",
+      "bytes": 10913,
+      "git_sha": "76d5b31d432a7d5435644dd121cbe8016e575e0c",
+      "sha256": "aa0a30101281ac88d35e301b08453f2d4f16658eb38f00841546e08ebac7c9ee",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+      "path": "CriticalEmbedding/Correction/Phase1/PROOF_BLUEPRINT.md",
+      "bytes": 39851,
+      "git_sha": "0ad4c6d53de15cfb94b9ff029734b2c0d92e4f27",
+      "sha256": "f12d17b514a98b4a24340fb3b49370080ca9f5f16d4051ddb47742a506abbdb6",
+      "full_utf8_get": true
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+      "path": "CriticalEmbedding/Correction/Phase1/INDEPENDENT_AUDIT.md",
+      "bytes": 27588,
+      "git_sha": "124bfd9468f8f86debbb6e2700bd164195ffc57f",
+      "sha256": "6f7027dbaaff623bab0f371041c16ba53add5e956abe7ed00ab0213bd685873b",
+      "full_utf8_get": true
+    }
+  ]
+}

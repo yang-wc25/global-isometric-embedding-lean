@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-12-06 15:22:15 UTC",
+  "completed_utc": "2026-12-06 15:22:15 UTC",
+  "entry": "/workspace/scratch/b4ae3891f810",
+  "command": "pwd",
+  "raw_error_identity": {
+    "bytes": 350,
+    "git_sha": "f477a5aa41d158e2ea9b00b50495b26d77977cdf",
+    "sha256": "6d146fcfebb64ce2d82641ff71526e48d12d7c5acb1e7d1b90620970afd2386b"
+  },
+  "failure_before_process": true,
+  "new_native_runs": 0,
+  "error_display": "exec_command failed: CreateProcess { message: \"Io(Custom { kind: Other, error: \\\"failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket `wss://<redacted-internal-route>/`: HTTP error: 502 Bad Gateway\\\" })\" }",
+  "redaction_note": "Only the internal websocket route is redacted from this displayed copy. The recorded identity is for the exact original error string, not this copy."
+}
