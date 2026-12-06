@@ -1,0 +1,534 @@
+{
+  "schema": "B10-first-jet-geometry-handoff-static-review-v1",
+  "prepared_at_utc": "2026-12-06 03:36:47 UTC",
+  "status": "STATIC GEOMETRY/REUSE HANDOFF; ZERO NEW CLAIMS OR LEAN RESULTS",
+  "document": {
+    "path": "CriticalEmbedding/NewBatch10/FirstJetGeometryHandoff.md",
+    "bytes": 20926,
+    "git_blob_sha1": "daaa956517392086bcc383a3d379276364b87b3c",
+    "sha256": "567946113803d04f2c7bf11c7f08925f7f0cb947ad9ab29defc932bb6d243112"
+  },
+  "ownership": {
+    "original_reference_claim": 7415607827,
+    "original_owner": "original #2 Reference",
+    "retained_nodes": [
+      "R02.b",
+      "L15",
+      "L16",
+      "L14/L17 orientation and index consumers"
+    ],
+    "B10_paths": "CriticalEmbedding/NewBatch10/ only",
+    "new_node_claims": [],
+    "new_Lean_files": [],
+    "shared_controls_changed": []
+  },
+  "artifact_history": {
+    "initial_definition_role_text": {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetGeometryHandoff.md",
+      "bytes": 18091,
+      "git_blob_sha1": "23712fd1b89167ac9877497f5d2aea671bf9b9c3",
+      "sha256": "9ea3aa653c99cd7c6af0417a03f76bcefcab55d995caa3935cf129374b5b2b89"
+    },
+    "first_root_amendment": {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetGeometryHandoff.md",
+      "bytes": 20389,
+      "git_blob_sha1": "e9c6a96a3806b9afb62b702cf3e7386f856da2d5",
+      "sha256": "0a9c2e4db1dd3eb59bdf87e55b7e586e4a589b4f0f289acc51210c7361ca2e8c"
+    },
+    "root_changes": "Make the common open-domain quantifiers explicit; distinguish fixed-bundle section homotopy from ambient whole-difference homotopy; distinguish pointwise mask inverse from compact C1 buffer protection; retain original owners and uncompiled counts.",
+    "final_review_changes": "The original atlas route uses both finiteFirstJet_hasFDerivAt and finiteFirstJet_vertical_surjective, with the extra I.Boundaryless premise, then takes a fixed basis. In a rectangular matrix choose rows and columns independently to form a square k-by-k invertible minor. Empty M has its unique empty section.",
+    "transmitted_hash_correction": "The definitions role once pasted a prefix from another plan while reporting the intermediate e9c6 document. It explicitly corrected the full SHA256 after a new read. The actual document bytes did not change from that reporting correction.",
+    "no_candidate_Lean_text_changed": true
+  },
+  "root_primary_readback": {
+    "at_utc": "2026-12-06 03:32:32 UTC",
+    "unique_complete_primary_files": 25,
+    "total_utf8_bytes": 434442,
+    "fresh_this_call": 7,
+    "fresh_this_call_bytes": 95886,
+    "reused_immutable_prior_complete_reads": 18,
+    "all_git_and_size_equal": true,
+    "main_binding": "All 14 project source blobs are present unchanged in the full a9c53cc2 tree."
+  },
+  "primary_sources": [
+    {
+      "id": "A01",
+      "git_blob_sha1": "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+      "bytes": 31827,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+      "sha256": "44ca4a096e3a4203cbc73503bd7cb60414a6151383b5e2162f7ccc3dfb1fe999",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "A02",
+      "git_blob_sha1": "d244a8a97ec6af2f06b51004843df94cb2a935b0",
+      "bytes": 19631,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Reference/BLUEPRINT.md",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Reference/BLUEPRINT.md",
+      "sha256": "687ea772909692cc7a517289b7a80dffa99bb4640b283f22839db7eadf9d79ed",
+      "read_provenance": "fresh root complete fixed-file download"
+    },
+    {
+      "id": "A03",
+      "git_blob_sha1": "3808fc3964eb0c7e934359a421fdba27e5101b73",
+      "bytes": 10040,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Foundations/Phase1/NormalBundle.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean",
+      "sha256": "6037a0e72eb1747b2a78a7837ed672d2c519fd1f88c6890fc3bc199792dba4dd",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "A04",
+      "git_blob_sha1": "567e1c4a603ed944e47a091c55a3c175354405c1",
+      "bytes": 4993,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Stress/BundleSupportedVariations.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Stress/BundleSupportedVariations.lean",
+      "sha256": "0b3b67a32264f09ae560cdd4f555f3383e2f2aed4364770292bb5050006fa3fd",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "A05",
+      "git_blob_sha1": "bd16ad3b11d25052527231f225706e8398559684",
+      "bytes": 4464,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean",
+      "sha256": "75fc740df5a510cee9d774fc61f3a14cc7d25afc3800fb92aa19e5fdbfc851f9",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "A06",
+      "git_blob_sha1": "a918bbac51d8436a5059352ee906ac07abf89f90",
+      "bytes": 5965,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean",
+      "sha256": "ff8786d04565f60777c3c9c297f48e3b6201e4bf0e830f4f5a83e57d8d0303cf",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "A07",
+      "git_blob_sha1": "bb42381ecbe35acfe0f79d866e5422993f7c1989",
+      "bytes": 4565,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean",
+      "sha256": "eb77014091af6b2dc67d721c8382f1520811274edb1727fe90fb40f89492c367",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "A08",
+      "git_blob_sha1": "e47e126c9501b423f1c539622de6f65139a522c0",
+      "bytes": 5912,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Coefficients/Continuation/GlobalJetIncidence.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetIncidence.lean",
+      "sha256": "a10ae36f66e393a8572e2e351d2d05e6d2946ce388c0a603f32bf208c55f7a4e",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "A09",
+      "git_blob_sha1": "fe94ab80bf8f830af30fa3a2c4e9920914b9fe5e",
+      "bytes": 7395,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Coefficients/Continuation/ActualJetIncidence.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Coefficients/Continuation/ActualJetIncidence.lean",
+      "sha256": "cb4b3619e340310f38ee27be024ebbaa9bdaf1a2a1b46ed4ee033389d38d7d71",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "A10",
+      "git_blob_sha1": "f7abb1e736bd2a037a94d7d34d7b351272c02352",
+      "bytes": 5323,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Coefficients/Continuation/CommonElection.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Coefficients/Continuation/CommonElection.lean",
+      "sha256": "20fadf507d7ecbd7853784df8c78bd7621308fff0e8e746fa196b76c359c5330",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "A11",
+      "git_blob_sha1": "f14064543b49acddf286bbadcc618947b8d1e773",
+      "bytes": 3616,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean",
+      "sha256": "eea9dce39e3c4a89bbbd05642298bcf450b4981fca58dcec9e3ddb14e5232d34",
+      "read_provenance": "fresh root complete fixed-file download"
+    },
+    {
+      "id": "A12",
+      "git_blob_sha1": "35585f171e70c9bcfae88cf4fe19db901a9e2ac4",
+      "bytes": 5409,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Stress/ReferenceNormalVariations.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Stress/ReferenceNormalVariations.lean",
+      "sha256": "5fd47e6b58c03f9802bc61ced4dd20edb9b45de32fb26a2e60bb27179c5e0eec",
+      "read_provenance": "fresh root complete fixed-file download"
+    },
+    {
+      "id": "A13",
+      "git_blob_sha1": "7f9eb5e968ed58912105f113c52d174cf4db91ad",
+      "bytes": 9736,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean",
+      "sha256": "12a2c6e1cce9e863e2da4f9f961e1edad6e839fee98cc6c7742bcf1331185bf2",
+      "read_provenance": "fresh root complete fixed-file download"
+    },
+    {
+      "id": "A14",
+      "git_blob_sha1": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+      "bytes": 5512,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/2d06e071983c8bce106f1a2df065f7a408610197/CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean",
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean",
+      "sha256": "b3ea4f2dadad7a297bf1d3e1975530b7b82e494ef62584ff94552d0144982206",
+      "read_provenance": "fresh root complete fixed-file download"
+    },
+    {
+      "id": "B01",
+      "git_blob_sha1": "a846fe5f64c2d49e593e20ef4e875db28282a5e8",
+      "bytes": 2320,
+      "url": "https://github.com/yang-wc25/global-embedding-lean/blob/3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b/src/Foundations/GlobalEmbedding/Paper/FixedChartDerivativeInjective.lean",
+      "repo": "yang-wc25/global-embedding-lean",
+      "commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/FixedChartDerivativeInjective.lean",
+      "sha256": "7b458c0cde73877fbe18d16d7afa5ace422c45cd4a8574d5692e514663e4ef31",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "B02",
+      "git_blob_sha1": "9056fd07dc9437b8cffc8c813b5099cac2bff893",
+      "bytes": 1483,
+      "url": "https://github.com/yang-wc25/global-embedding-lean/blob/3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b/src/Foundations/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.lean",
+      "repo": "yang-wc25/global-embedding-lean",
+      "commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.lean",
+      "sha256": "9fae2f71be9fe2679291f9674d1d08d433c829c01dd6c4319c3d9358d9413c5e",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "B03",
+      "git_blob_sha1": "810ffaf26e495d5b8e9b61b5d02032272a409a42",
+      "bytes": 1930,
+      "url": "https://github.com/yang-wc25/global-embedding-lean/blob/3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b/src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+      "repo": "yang-wc25/global-embedding-lean",
+      "commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+      "sha256": "044d86937fc34bda2aa2cb832d2e2b2ba3ee32dbcedc27c1f59795fdb8a9c9ba",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "C01",
+      "git_blob_sha1": "d92d5ddd8741ccf5cf789d38c5c70db93b435092",
+      "bytes": 34649,
+      "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Geometry/Manifold/VectorBundle/Basic.lean",
+      "repo": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Geometry/Manifold/VectorBundle/Basic.lean",
+      "sha256": "0c9db8bde7e36e44d3e0964dca6d77001b294a7053728ed155af61f5a537f0af",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "C02",
+      "git_blob_sha1": "1d7abae47792f25c6c5902929043d0e78a8d9b14",
+      "bytes": 45356,
+      "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/VectorBundle/Basic.lean",
+      "repo": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/VectorBundle/Basic.lean",
+      "sha256": "46d087d777ebeb41ba6a240f69d82a583bd220500044045880f05047685fc218",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "C03",
+      "git_blob_sha1": "c12096bdcf965e1e87796b566289cc6447cf8927",
+      "bytes": 14891,
+      "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/FDeriv/Congr.lean",
+      "repo": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Congr.lean",
+      "sha256": "7dfbf7697655649ad619e8a37a807bbd8bf23ee19669a8e29e640da99df05db6",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "C04",
+      "git_blob_sha1": "a53e487ac5a111d4b27e8f5dd42d0cb21becb383",
+      "bytes": 19213,
+      "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Geometry/Manifold/ContMDiff/Atlas.lean",
+      "repo": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Geometry/Manifold/ContMDiff/Atlas.lean",
+      "sha256": "cc8e308c53b4ccd0b3c4a1b99e12f168a9af39458150529870cbbf60bcbeb9d2",
+      "read_provenance": "fresh root complete fixed-file download"
+    },
+    {
+      "id": "C05",
+      "git_blob_sha1": "e6c0c59e63096669d9f85c48ec8e52c43624d987",
+      "bytes": 44691,
+      "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/Comp.lean",
+      "repo": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Comp.lean",
+      "sha256": "8872dfd6fab21e7e267d5bbe898dc70d2f695e405f5f34588518c9ace8deda92",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "C06",
+      "git_blob_sha1": "c36d516222b580b03d899cddcf972f6447575dc9",
+      "bytes": 48056,
+      "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+      "repo": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+      "sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    },
+    {
+      "id": "C07",
+      "git_blob_sha1": "45aa7155c8026f4898151b11e63f2a6c368d2155",
+      "bytes": 32769,
+      "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/Basic.lean",
+      "repo": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Basic.lean",
+      "sha256": "e360504bf5e164fe039b06bc7e87c3c686cca943575a465ab56452f5697279f4",
+      "read_provenance": "fresh root complete fixed-file download"
+    },
+    {
+      "id": "C08",
+      "git_blob_sha1": "c589e5644a4a5d3317e398c306ec04bea45041fd",
+      "bytes": 64696,
+      "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "repo": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "sha256": "c436e0c185d3a52da5be9be371a3c954e7a63714288aaba7ae67bc769f32b825",
+      "read_provenance": "exact immutable full-text reused from root's earlier read"
+    }
+  ],
+  "root_additional_linked_sources": [
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "path": "CriticalEmbedding/Incidence/JointJetFamily.lean",
+      "bytes": 9789,
+      "git_blob_sha1": "1a22e99583909a989db937d936c2332e1dbc809e",
+      "sha256": "36e12cef89c6b4ef3a6790804964503aaa7c9148e7945808ad610d29a4d41369",
+      "provenance": "Previously retrieved complete root text, immutable Git/UTF8 hash bound to current a9c53 tree; full relevant headers reread."
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "commit": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+      "path": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean",
+      "bytes": 2263,
+      "git_blob_sha1": "35d056f0de41208c2c33aa07207121bb59d48330",
+      "sha256": "0138c5da45c75a214ef6f51d9731736b0b43031ea9f158d2e17b33be62f44f0d"
+    }
+  ],
+  "definition_role_final_approval": {
+    "bytes": 20926,
+    "git_blob_sha1": "daaa956517392086bcc383a3d379276364b87b3c",
+    "sha256": "567946113803d04f2c7bf11c7f08925f7f0cb947ad9ab29defc932bb6d243112",
+    "entire_document_readback": true,
+    "table_and_links_unchanged": true,
+    "reported_primary_sources": 25,
+    "reported_primary_bytes": 434442,
+    "reported_additional_reference_sources": 21,
+    "reported_additional_reference_bytes": 201285,
+    "not_added_to_root_counts": true
+  },
+  "independent_exact_receipt": {
+    "bytes": 1631,
+    "git_blob_sha1": "4c300fcf5fe9bf7ec27adf9b70b49e039d9d431b",
+    "sha256": "96df564778424e5f3cd1a3d2e5d21d22769e5ff308908b7d638433784c4e479d",
+    "serialization": "Exact actual compact transmitted JSON; no final LF.",
+    "text": "{\"status\":\"approved_static_geometry_handoff\",\"observed_at_utc\":\"2026-12-06 03:32:36 UTC\",\"owned_path\":\"CriticalEmbedding/NewBatch10/FirstJetGeometryHandoff.md\",\"bytes\":20926,\"git_blob_sha1\":\"daaa956517392086bcc383a3d379276364b87b3c\",\"sha256\":\"567946113803d04f2c7bf11c7f08925f7f0cb947ad9ab29defc932bb6d243112\",\"reference_owner_claim\":7415607827,\"paper_commit\":\"60a95780c6dbbfca98a43b67b6837965cf17ff1d\",\"other_project_sources_at\":\"2d06e071983c8bce106f1a2df065f7a408610197\",\"pinned_source_tables_recomputed\":{\"project\":[14,124388],\"upstream\":[3,5733],\"mathlib\":[8,304321],\"additional_reference\":[21,201285],\"total\":[46,635727],\"unit\":\"distinct full UTF-8 sources, bytes\"},\"additional_linked_sources_read\":[[\"JointJetFamily.lean\",\"1a22e99583909a989db937d936c2332e1dbc809e\",9789],[\"RectangularMinorCover.lean\",\"35d056f0de41208c2c33aa07207121bb59d48330\",2263]],\"findings\":\"Accepted fixed-immersion normal bundle, shared chart domain and coefficient, independent proof of joint smoothness, separate relative section and ambient difference homotopies, square k-by-k pivots, empty source, pointwise mask inverse, compact C1 buffer and one common volume. The scalar-atlas theorem remains specific to that family. The original Reference owner retains global and incidence assembly.\",\"new_claims\":0,\"new_Lean_declarations\":0,\"Lean_commands_in_review\":0,\"T19_complete_uncompiled_texts\":2,\"T20_complete_uncompiled_texts\":2,\"T19_T20_canonical_Lean_files\":0,\"T19_T20_native_results\":null,\"T18_postpublication_round3_exit\":null,\"unknown_old_process_id_is_not_Lean_exit\":true,\"published_B10_names\":98,\"last_joint_native_scope\":96,\"Theorem1\":\"OPEN\"}"
+  },
+  "mathematical_scope": {
+    "fixed_normal_bundle": "Use one immersion i and one literal immersionNormalPrebundle, installing that prebundle's topology and smooth bundle instances. No global tangent or normal frame is supplied.",
+    "fixed_dictionary": "A finite basis of real affine functionals on the fixed ambient space gives globally smooth scalar functions. Alternatively preserve the original finite scalar atlas and use both its derivative-identification and surjectivity APIs.",
+    "supported_vectors": "The existing theorem chooses one finite family of global smooth sections spanning the true fiber at every point; their supports may be subordinated to specified neighborhoods. The top submodule is in the actual normal fiber, not the ambient space.",
+    "shared_domain": "One material chart inverse q and one parameter-independent bundle chart e give W = chart.target intersect q-preimage(e.baseSet). Only on W is the coordinate expression expanded using fiber linearity. For every coefficient and every point of W, germ equality identifies the actual material derivatives.",
+    "joint_smoothness": "Joint smoothness of G on coefficient-space times W is separately proved from the finite sum. The total derivative precomposed with fixed inr identifies the full material derivative. The existing scalar-atlas theorem is a worked source pattern, not a generic theorem accepting arbitrary vector G.",
+    "parameter_coordinates": "Choose one continuous linear equivalence from Fin p -> real to the coefficient space before all material charts; express all exceptional sets in that one Euclidean parameter volume. No arbitrary CLE is claimed to preserve volume.",
+    "relative_mask": "On eta > 0, the jet map (v,D) -> (eta*v, eta*D + deta tensor v) is pointwise invertible. On protected collars preserve the already transverse background. Extra compact buffer protection needs its own uniform C1 estimate and small coefficient region.",
+    "source_cases": "No connectedness or orientability assumption is added for spans and avoidance. Signed counts use the original relative orientation local-system obligations. Empty M uses the empty section."
+  },
+  "existing_and_remaining_DAG": [
+    {
+      "node": "same normal atlas",
+      "status": "existing source interface",
+      "dependency": "same smooth immersion and actual injective mfderiv",
+      "owner": "original Foundations/Reference"
+    },
+    {
+      "node": "one supported finite vector family",
+      "status": "existing source interface; application to chosen normal atlas still required",
+      "dependency": "actual smooth bundle, compact T2 base and finite models",
+      "owner": "original Stress interface; Reference specialization"
+    },
+    {
+      "node": "one scalar dictionary and its chart jet span",
+      "status": "existing affine/atlas APIs; geometric specialization still required",
+      "dependency": "same immersion or original finite atlas, valid open chart",
+      "owner": "original Coefficients/Incidence interfaces; Reference specialization"
+    },
+    {
+      "node": "product first-jet span",
+      "status": "T19 complete UNCOMPILED candidates",
+      "dependency": "same-chart scalar joint span and moving-vector value span",
+      "owner": "B10 conditional leaf"
+    },
+    {
+      "node": "actual parameter derivative of finite jets",
+      "status": "T20 complete UNCOMPILED candidates",
+      "dependency": "same finite functions, same coefficients, actual pointwise material differentiability",
+      "owner": "B10 conditional leaf"
+    },
+    {
+      "node": "joint smoothness and actual bundle-coordinate germs",
+      "status": "remaining geometric composition with existing Mathlib APIs",
+      "dependency": "common W and parameter-independent bundle chart",
+      "owner": "original Reference"
+    },
+    {
+      "node": "zero-value plus singular-rank incidence charts",
+      "status": "remaining actual NormalJetChart instances and countable cover",
+      "dependency": "independent row/column square minors, actual equation kernel and vertical codimension",
+      "owner": "original Reference"
+    },
+    {
+      "node": "one global parameter",
+      "status": "existing null/election APIs; actual family inputs and feasible positive-measure region still required",
+      "dependency": "all bad sets in the same parameter volume",
+      "owner": "original Reference"
+    },
+    {
+      "node": "L15 finite zeros",
+      "status": "OPEN geometric output",
+      "dependency": "regular zeros of the selected global section plus compact closed zero locus",
+      "owner": "original Reference"
+    },
+    {
+      "node": "L16 relative transverse homotopies",
+      "status": "OPEN geometric output",
+      "dependency": "fixed pullback-bundle or entire ambient-difference branch, time direction, protected collars",
+      "owner": "original Reference"
+    }
+  ],
+  "L16_domains": [
+    {
+      "branch": "normal section homotopy",
+      "paper_lines": "100-107",
+      "bundle": "pr_M^* nu for the same fixed immersion i",
+      "material_dimension": "n+1",
+      "target_rank": "n",
+      "minimum_bad_codimension": "n+2"
+    },
+    {
+      "branch": "intersection parity with entire difference perturbation",
+      "paper_lines": "122-124",
+      "target": "fixed ambient real^(2n)",
+      "material_dimension": "2n+1",
+      "target_rank": "2n",
+      "minimum_bad_codimension": "2n+2",
+      "qualification": "The owner's plan allows the intermediate perturbed map to cease being a difference of two separately parameterized maps; restricting to only one map requires a separate rank proof."
+    }
+  ],
+  "executor_observations": {
+    "latest_manual_pwd": {
+      "started_at_utc": "2026-12-06 03:33:20 UTC",
+      "observed_at_utc": "2026-12-06 03:33:25 UTC",
+      "result": "HTTP 502 before process creation",
+      "raw_diagnostic_bytes": 348,
+      "raw_diagnostic_sha256": "8ad8daf1a14adbc483a754d4e18771b85a4051bf9b67a88bf4cf6290863c04b7",
+      "internal_endpoint_omitted": true
+    },
+    "old_original_session_poll": {
+      "started_at_utc": "2026-12-06 03:27:57 UTC",
+      "observed_at_utc": "2026-12-06 03:27:57 UTC",
+      "session_id": 84598,
+      "chars": "",
+      "result": "write_stdin failed: Unknown process id 84598",
+      "provides_no_process_exit_or_Lean_log": true
+    },
+    "replacement_environment_created": false,
+    "T18_postpublication_round3_status": "UNKNOWN",
+    "first_recovery_action": "Inspect original round3 receipt/log/process/object state; the session lookup response is not a Lean exit and is not permission to overwrite the old run.",
+    "last_complete_observed_local_foreign_sync": {
+      "commit": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+      "files": 2151
+    },
+    "current_remote_head_materialized_locally": false
+  },
+  "prior_T20_publication": {
+    "commit": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+    "notice": 7450656655,
+    "root_receipt": {
+      "bytes": 2747,
+      "git_blob_sha1": "3ae608f48e06c3cc6d4c08b9e90035201f5a8b60",
+      "sha256": "404cdfed8c8317e627822111f94467d5dabefeee639218da3e466843d35ddc54"
+    },
+    "independent_receipt": {
+      "bytes": 1169,
+      "git_blob_sha1": "ac0c718624d39182b0736e0cd7327ab3212d8fe2",
+      "sha256": "8e39391d015865c46a5f63e4c118940670fdef874a9dc8fd877bd3b348cadec9"
+    },
+    "receipt_scope": "These exact actual postpublication receipts are two separate files in this packet."
+  },
+  "remote_preparation_baseline": {
+    "at_utc": "2026-12-06 03:33:25 UTC",
+    "head": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+    "comments": 543,
+    "last_comment": 7450704006,
+    "all_prior_541_unchanged": true,
+    "comments_sha256": "2e9e9ed6feb66330ba4285cb4402c198650efda558f8cbc04cda38038c032193",
+    "tree": "6cc4f4a1cd61247951d3b88767d3cf955c2e4c64",
+    "full_tree_blobs": 10854,
+    "tree_provenance": "The complete immutable root postpublication tree is reused after a fresh head observation confirmed the same commit.",
+    "claims_note": "Two comments after the prior 541: own T20 publication 7450656655 and B01 read-only handoff/lease 7450704006. B01 adds no mathematical node or path claim; its planned AH39 anonymous consumer does not overlap this documentary packet."
+  },
+  "verification": {
+    "new_Lean_commands": [],
+    "new_native_type_queries": [],
+    "new_native_axiom_queries": [],
+    "T19_complete_uncompiled_texts": 2,
+    "T20_complete_uncompiled_texts": 2,
+    "T19_T20_canonical_Lean_files": 0,
+    "T19_T20_actual_native_results": null,
+    "completed_published_B10_names": 98,
+    "latest_joint_native_scope": 96,
+    "Theorem1": "OPEN",
+    "fatal_counterexample_found": false
+  },
+  "publication_intent": {
+    "branch": "main",
+    "expected_sha": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+    "force": false,
+    "planned_files": 4,
+    "existing_files_modified": 0,
+    "shared_roots_changed": 0,
+    "actual_CAS_asserted_here": false
+  }
+}

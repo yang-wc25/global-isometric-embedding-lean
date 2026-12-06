@@ -1,0 +1,65 @@
+{
+  "schema": "B10-T20-uncompiled-archive-root-postpublication-v1",
+  "observed_at_utc": "2026-12-06 03:22:13 UTC",
+  "main": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+  "unique_parent": "2d06e071983c8bce106f1a2df065f7a408610197",
+  "tree": "6cc4f4a1cd61247951d3b88767d3cf955c2e4c64",
+  "tree_nontruncated": true,
+  "tree_blobs": 10854,
+  "preserved_existing_blobs": 10848,
+  "added_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameter.lean.txt",
+      "bytes": 2046,
+      "git_blob_sha1": "4818833abfad6aec7f81196f8d8c56f83a492c82",
+      "sha256": "1d999c99b9fd0b43880deaed15f02abdfd98bce4aa4356db47b724eb8017a205"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameterChecks.lean.txt",
+      "bytes": 2114,
+      "git_blob_sha1": "243d6ae7c5a38936c08a8afe1c08076dd494bea5",
+      "sha256": "6b017ac49a09554005233b16c054a407172989d4c69d72fa9a02a9c1da14c9a9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/STATUS.md",
+      "bytes": 9215,
+      "git_blob_sha1": "ba9da3dfb1074f3e948a192acdc2ee8f57096587",
+      "sha256": "a4d7e3b9903fda96a71bb87ed5c455c118e5fa4e858379fc6ae0d12ab445be83"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/REVIEW.json",
+      "bytes": 16100,
+      "git_blob_sha1": "bb1ba4e22dd9ac212b480993e2668c8984188340",
+      "sha256": "0b3770e85568cc515a55b8f98c1b1bbddacd7554543c8b36e5543f64cbd95833"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-phase1-publication-root.json",
+      "bytes": 2422,
+      "git_blob_sha1": "81926bbcd43af15eee94c109eac4fe19082075b5",
+      "sha256": "70f33b4c641c572ea958d8413cbc15c546e9a3a1dd3ccb102a68ec77a4c42822"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-phase1-publication-independent.json",
+      "bytes": 1040,
+      "git_blob_sha1": "85e8e2afb8c893843fb1da5683426f77d996a33e",
+      "sha256": "2ea69305eaae618ecd0261d8bcb5f6680eac245f7d0ee942b686e978b6b0e5b1"
+    }
+  ],
+  "added_total_bytes": 32937,
+  "changed_existing_files": 0,
+  "deleted_existing_files": 0,
+  "actual_CAS": {
+    "expected_sha": "2d06e071983c8bce106f1a2df065f7a408610197",
+    "force": false,
+    "success": true,
+    "observed_at_utc": "2026-12-06 03:21:45 UTC"
+  },
+  "T20_complete_uncompiled_texts": 2,
+  "T20_canonical_files": 0,
+  "T20_actual_Lean_commands": 0,
+  "T20_native_type_or_axiom_queries": 0,
+  "T18_postpublication_round3_status": "UNKNOWN",
+  "completed_published_B10_names": 98,
+  "last_joint_native_scope": 96,
+  "Theorem1": "OPEN"
+}
