@@ -159,6 +159,28 @@
       "plan": "NormalFrame/FixedFamilyPlan.md",
       "declaration": "NormalFrame/FixedFamilyDeclaration.txt",
       "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464682843"
+    },
+    {
+      "id": "C02-IS",
+      "parent": "Reference initial seed; proposed kappa=2 internal split, unchanged critical target",
+      "status": "phase1_frozen_no_proof_body",
+      "file": "InitialSeed/Diagonal.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.exists_critical_short_diagonal_seed",
+      "depends": [
+        "Reference.heightExists_of_compact",
+        "Reference.verticalHeightInclusion",
+        "Reference.exists_strictly_short_reference_graph",
+        "Reference.inducedMetric_referenceGraph",
+        "Reference.inducedMetric_linear_isometry",
+        "Reference.exists_heightMargins_of_injective_immersion",
+        "Reference.heightMargins_referenceGraph",
+        "actual constant linear plane and derivative range inclusion",
+        "GlobalEmbedding.Paper.immersion_normal_rank",
+        "finite-dimensional orthogonal complement basis and dimension"
+      ],
+      "plan": "InitialSeed/Plan.md",
+      "declaration": "InitialSeed/Declaration.txt",
+      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464966677"
     }
   ],
   "native_status": {

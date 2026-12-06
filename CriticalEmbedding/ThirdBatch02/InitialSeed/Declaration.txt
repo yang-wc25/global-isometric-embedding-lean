@@ -1,0 +1,45 @@
+import CriticalEmbedding.Reference.CriticalSeed
+import GlobalEmbedding.Paper.ImmersionNormalRank
+
+noncomputable section
+
+open Manifold Bundle Topology GlobalEmbedding.Paper
+open scoped ContDiff InnerProductSpace
+
+namespace CriticalEmbedding.ThirdBatch02
+
+open Reference
+
+theorem exists_critical_short_diagonal_seed
+    {n : ℕ} (hn : 8 ≤ n) {M : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] (g : Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let m := 2*n+1
+    let q := criticalDim n - m
+    ∃ (hq : m ≤ q) (hN : m + q = criticalDim n) (b : M → E m)
+      (δ t cb db : ℝ) (g' : Draft.Metric n M),
+      let j := verticalHeightInclusion hq
+      let J : E (m+q) ≃ₗᵢ[ℝ] E (criticalDim n) :=
+        LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr hN)
+      let F : M → E (criticalDim n) := J ∘ referenceGraph (t • b) (j ∘ b) δ
+      let H := (graphHeight m q).comp J.symm.toContinuousLinearEquiv.toContinuousLinearMap
+      let d := fun x y ↦ (riemannianEDist 𝓘(ℝ, E n) x y).toReal
+      ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ b ∧ IsClosedEmbedding b ∧
+      (∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E m) b x)) ∧
+      0 < δ ∧ 0 < t ∧
+      (∀ x v w, g'.inner x v w = g.inner x v w - δ^2 * inducedMetric (I := 𝓘(ℝ, E n)) b x v w) ∧
+      (∀ x v, (1/2 : ℝ) * g.inner x v v ≤ g'.inner x v v) ∧
+      (∀ x v, (1/4 : ℝ) * g.inner x v v ≤ g'.inner x v v -
+        inducedMetric (I := 𝓘(ℝ, E n)) (t • b) x v v) ∧
+      ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F ∧ IsClosedEmbedding F ∧
+      (∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) F x)) ∧
+      (∀ x v, (1/4 : ℝ) * g.inner x v v ≤ g.inner x v v -
+        inducedMetric (I := 𝓘(ℝ, E n)) F x v v) ∧
+      ‖H‖ ≤ 1 ∧ (∀ x, H (F x) = δ • j (b x)) ∧
+      Draft.heightMargins (H ∘ F) d cb db ∧ Draft.heightMargins F d cb db ∧
+      ∃ c : Fin q → E (criticalDim n), Orthonormal ℝ c ∧
+        (∀ x i, c i ∈ normalSpace (I := 𝓘(ℝ, E n)) F x) ∧
+        ∀ x, Module.finrank ℝ
+          ((Submodule.span ℝ (Set.range c))ᗮ ⊓ normalSpace (I := 𝓘(ℝ, E n)) F x :
+            Submodule ℝ (E (criticalDim n))) = n + 1
