@@ -1,0 +1,72 @@
+{
+  "label": "C07.H7Cross.R9 phase-one actual masked terminal quadratic bridge",
+  "commit": "c98f62256f31790bb2e0d3fe2240a5313854aa31",
+  "parent": "964e9ec0db76ee11332c1dc9b532e38446f15847",
+  "expected_sha": "964e9ec0db76ee11332c1dc9b532e38446f15847",
+  "force": false,
+  "tree": "d5bc956ed83d381ec875fe166dbb8f6236b5b3c5",
+  "update": {
+    "success": true
+  },
+  "files": 2,
+  "utf8_bytes": 24002,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MASKED_TERMINAL_QUADRATIC_BLUEPRINT.md",
+      "bytes": 21269,
+      "expected_git": "b1f41944ca662e2c168e77587e559f7cb35262e9",
+      "remote_git": "b1f41944ca662e2c168e77587e559f7cb35262e9",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/finite-position-phase1-post.json",
+      "bytes": 2733,
+      "expected_git": "ef4b4447bbdf9c966496e291e4b80844542e75a3",
+      "remote_git": "ef4b4447bbdf9c966496e291e4b80844542e75a3",
+      "full_content_equal": true,
+      "ok": true
+    }
+  ],
+  "independent": {
+    "agent": "/root/audit",
+    "full_readback_files": 2,
+    "all_equal": true,
+    "utf8_bytes": 24002
+  },
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/MASKED_TERMINAL_QUADRATIC_BLUEPRINT.md",
+        "sha": "b1f41944ca662e2c168e77587e559f7cb35262e9",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/finite-position-phase1-post.json",
+        "sha": "ef4b4447bbdf9c966496e291e4b80844542e75a3",
+        "status": "added"
+      }
+    ]
+  },
+  "claim": {
+    "id": 7463295683,
+    "full_readback_equal": true
+  },
+  "public_head": {
+    "bytes": 3473,
+    "git": "7945674ac7e664757b780f2015f876a14431f369",
+    "sha256": "b18c7aac799c3ee636494a6cc9c6a9a96ae2fe25eb560ebf78f51b91be2a7ed8"
+  },
+  "status_at_publication": {
+    "producer_body": 0,
+    "consumer_body": 0,
+    "native_commands": 0,
+    "accepted_theorems": 10,
+    "accepted_definitions": 5,
+    "global_theorem_1_closed": false
+  },
+  "implementation_authorization": "Only after root and original independent auditor each completed immutable full readbacks: original proof writes sole producer; original audit writes full consumer; original reuse checks actual geometry."
+}

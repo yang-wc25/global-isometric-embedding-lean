@@ -1,0 +1,53 @@
+{
+  "reviewer": "C",
+  "recorded_at": "2026-12-06T19:21:55.792356+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "c98f62256f31790bb2e0d3fe2240a5313854aa31",
+  "compared_to": "964e9ec0db76ee11332c1dc9b532e38446f15847",
+  "method": "Fixed-commit full UTF-8 fetch on both paths compared to complete local cat output. Independently inspected compare_commits file statuses and counts. Local UTF-8 byte lengths and digests follow.",
+  "comparison": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/MASKED_TERMINAL_QUADRATIC_BLUEPRINT.md",
+        "status": "added",
+        "additions": 146,
+        "deletions": 0
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/finite-position-phase1-post.json",
+        "status": "added",
+        "additions": 85,
+        "deletions": 0
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MASKED_TERMINAL_QUADRATIC_BLUEPRINT.md",
+      "bytes": 21269,
+      "git_blob": "b1f41944ca662e2c168e77587e559f7cb35262e9",
+      "sha256": "0c2a02d0324ca115e55a7762d79ba6097e088f98b03d9e84e57c91caa026cd19",
+      "remote_git_blob": "b1f41944ca662e2c168e77587e559f7cb35262e9",
+      "full_text_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/finite-position-phase1-post.json",
+      "bytes": 2733,
+      "git_blob": "ef4b4447bbdf9c966496e291e4b80844542e75a3",
+      "sha256": "63556ca6519fad95e243a2e95c0af76dca510242add7ead2c1599e7e3102489b",
+      "remote_git_blob": "ef4b4447bbdf9c966496e291e4b80844542e75a3",
+      "full_text_identical": true
+    }
+  ],
+  "total_bytes": 24002,
+  "complete_theorem_head": {
+    "bytes": 3473,
+    "git_blob": "7945674ac7e664757b780f2015f876a14431f369",
+    "sha256": "b18c7aac799c3ee636494a6cc9c6a9a96ae2fe25eb560ebf78f51b91be2a7ed8",
+    "matches_original_candidate": true
+  }
+}
