@@ -1,0 +1,55 @@
+namespace CriticalEmbedding.ThirdBatch04.GramRegularity
+
+-- Algebra.lean, reuses Coefficients.Phase1Check.gramDifferential.
+theorem gramRightInverse {K : Type*} [Field K] [CharZero K] {a v : ℕ}
+    (Y : Matrix (Fin a) (Fin v) K) (D : Matrix (Fin v) (Fin v) K)
+    (G : Matrix (Fin a) (Fin a) K)
+    (hlevel : Y * D * Y.transpose = G) (hG : G.det ≠ 0) :
+    (Y * D) * (Y.transpose * G⁻¹) = 1
+
+theorem gramTangentLift {K : Type*} [Field K] [CharZero K] {a v : ℕ}
+    (Y : Matrix (Fin a) (Fin v) K) (D : Matrix (Fin v) (Fin v) K)
+    (G : Matrix (Fin a) (Fin a) K)
+    (hlevel : Y * D * Y.transpose = G) (hG : G.det ≠ 0)
+    (hD : D.IsSymm) (H : Matrix (Fin a) (Fin a) K) (hH : H.IsSymm) :
+    let Z := (2 : K)⁻¹ • (H * (Y.transpose * G⁻¹).transpose)
+    Z * D * Y.transpose + Y * D * Z.transpose = H
+
+theorem gramRankObstruction {K : Type*} [Field K] [CharZero K] {a v : ℕ}
+    (Y : Matrix (Fin a) (Fin v) K) (D : Matrix (Fin v) (Fin v) K)
+    (G : Matrix (Fin a) (Fin a) K)
+    (hlevel : Y * D * Y.transpose = G) (hG : G.det ≠ 0) :
+    a ≤ D.rank
+
+-- Dimension.lean: existing Mathlib submodule, ordinary transpose.
+theorem symmetricMatrix_finrank {K : Type*} [Field K] {a : ℕ} :
+    Module.finrank K (selfAdjointMatricesSubmodule
+      (1 : Matrix (Fin a) (Fin a) K)) = a * (a + 1) / 2
+
+-- Differential.lean: real affine Gram level; no complex-codimension claim.
+theorem gramFDeriv_apply {a v : ℕ}
+    (D : Matrix (Fin v) (Fin v) ℝ)
+    (Y Z : Matrix (Fin a) (Fin v) ℝ) :
+    fderiv ℝ (fun W : Matrix (Fin a) (Fin v) ℝ =>
+      W * D * W.transpose) Y Z =
+      Z * D * Y.transpose + Y * D * Z.transpose
+
+theorem gramFDeriv_range {a v : ℕ}
+    (Y : Matrix (Fin a) (Fin v) ℝ) (D : Matrix (Fin v) (Fin v) ℝ)
+    (G : Matrix (Fin a) (Fin a) ℝ)
+    (hlevel : Y * D * Y.transpose = G) (hG : G.det ≠ 0)
+    (hD : D.IsSymm) :
+    LinearMap.range (fderiv ℝ (fun W : Matrix (Fin a) (Fin v) ℝ =>
+      W * D * W.transpose) Y).toLinearMap =
+      selfAdjointMatricesSubmodule (1 : Matrix (Fin a) (Fin a) ℝ)
+
+theorem gramFDeriv_finrank {a v : ℕ}
+    (Y : Matrix (Fin a) (Fin v) ℝ) (D : Matrix (Fin v) (Fin v) ℝ)
+    (G : Matrix (Fin a) (Fin a) ℝ)
+    (hlevel : Y * D * Y.transpose = G) (hG : G.det ≠ 0)
+    (hD : D.IsSymm) :
+    Module.finrank ℝ (LinearMap.range
+      (fderiv ℝ (fun W : Matrix (Fin a) (Fin v) ℝ =>
+        W * D * W.transpose) Y).toLinearMap) = a * (a + 1) / 2
+
+end CriticalEmbedding.ThirdBatch04.GramRegularity

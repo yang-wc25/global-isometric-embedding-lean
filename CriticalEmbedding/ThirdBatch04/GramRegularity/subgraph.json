@@ -1,0 +1,72 @@
+{
+  "parent": "C02.3",
+  "scope": "ThirdBatch04/GramRegularity",
+  "sourceCommit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "sourceLines": [
+    1038,
+    1047
+  ],
+  "publicIntegration": false,
+  "status": "phase-one",
+  "nodes": [
+    {
+      "id": "C02.3.G1",
+      "dependencies": [
+        "Mathlib.Matrix.mul_nonsing_inv"
+      ]
+    },
+    {
+      "id": "C02.3.G2",
+      "dependencies": [
+        "C02.3.G1",
+        "CriticalEmbedding.Coefficients.Phase1Check.gramDifferential"
+      ]
+    },
+    {
+      "id": "C02.3.G3",
+      "dependencies": [
+        "Mathlib.Matrix.rank_mul_le_left",
+        "Mathlib.Matrix.rank_mul_le_right"
+      ]
+    },
+    {
+      "id": "C02.3.G4",
+      "dependencies": [
+        "Mathlib.selfAdjointMatricesSubmodule",
+        "Mathlib.Sym2"
+      ]
+    },
+    {
+      "id": "C02.3.G5",
+      "dependencies": [
+        "Mathlib.FDeriv"
+      ]
+    },
+    {
+      "id": "C02.3.G6",
+      "dependencies": [
+        "C02.3.G2",
+        "C02.3.G5"
+      ]
+    },
+    {
+      "id": "C02.3.G7",
+      "dependencies": [
+        "C02.3.G4",
+        "C02.3.G6"
+      ]
+    },
+    {
+      "id": "C02.3.G8",
+      "dependencies": [
+        "C02.3.G1",
+        "C02.3.G2",
+        "C02.3.G3",
+        "C02.3.G4",
+        "C02.3.G5",
+        "C02.3.G6",
+        "C02.3.G7"
+      ]
+    }
+  ]
+}
