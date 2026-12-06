@@ -1,0 +1,3 @@
+'CriticalEmbedding.NewBatch05.contMDiff_pullback_bundleHom_iff_material_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

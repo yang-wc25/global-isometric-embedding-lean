@@ -1,0 +1,4 @@
+⚠ [2100/2100] Built CriticalEmbedding.NewBatch05.OperatorNormContinuity (4.6s)
+warning: CriticalEmbedding/NewBatch05/OperatorNormContinuity.lean: imports `Mathlib.Topology.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch05/OperatorNormContinuity.lean:105:0: 'CriticalEmbedding.NewBatch05.continuous_hom_bundle_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2100 jobs).

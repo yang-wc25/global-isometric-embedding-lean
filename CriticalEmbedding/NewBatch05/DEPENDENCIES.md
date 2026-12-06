@@ -319,3 +319,28 @@ lift the two material Hom maps to one common base pullback, subtract
 there, then lift the difference back before reading its norm. These
 subsequent applications remain outside packet 11. The original physical
 uniform bound and angular modulus still belong to their existing owners.
+
+
+## Twelfth material norm handoff
+
+The eleventh packet now has full immutable readback and a successful
+post-download thirteen-target build. Its 64-source map is the exact
+inheritance map for the twelfth 68-source scope. Four-query native
+verification and a separate import of both complete consumer signatures
+have succeeded. The exact fourteen-target canonical command has now
+completed 4,160 jobs in 108.923431069 seconds, exit 0, with all 68 selected
+source hashes unchanged. Publication and the same post-download command
+remain separate gates.
+
+UT35 supplies the real norm of an original Hom component. UT36 uses the
+same source and target pullback charts to return an arbitrary parameterized
+operator to the original material Hom atlas. C1 installs the two supplied
+continuous material metrics using the official topology-preserving
+Riemannian constructors, then composes UT35 with the given continuous
+Hom map. C2 obtains that Hom map from the actual pulled operator, composes
+with two marked projections, lifts both to one common pullback of Hom,
+subtracts by Mathlib section arithmetic, and returns the literal difference
+to the material base. C1 gives both scalar continuities in the same pair
+of metrics. At equal marks the original operator-specific zero-norm lemma
+gives zero. These exact heads do not assert the existence of the paper's
+geometric operator or its quantitative common bounds.

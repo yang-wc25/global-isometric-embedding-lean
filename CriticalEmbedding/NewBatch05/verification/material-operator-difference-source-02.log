@@ -1,0 +1,104 @@
+CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean:132:74: error: unsolved goals
+M : Type u_1
+K : Type u_2
+Θ : Type u_3
+EM : Type u_4
+HM : Type u_5
+EK : Type u_6
+HK : Type u_7
+ET : Type u_8
+HT : Type u_9
+inst✝³⁴ : NormedAddCommGroup EM
+inst✝³³ : NormedSpace ℝ EM
+inst✝³² : TopologicalSpace HM
+inst✝³¹ : TopologicalSpace M
+inst✝³⁰ : ChartedSpace HM M
+IM : ModelWithCorners ℝ EM HM
+inst✝²⁹ : NormedAddCommGroup EK
+inst✝²⁸ : NormedSpace ℝ EK
+inst✝²⁷ : TopologicalSpace HK
+inst✝²⁶ : TopologicalSpace K
+inst✝²⁵ : ChartedSpace HK K
+IK : ModelWithCorners ℝ EK HK
+inst✝²⁴ : NormedAddCommGroup ET
+inst✝²³ : NormedSpace ℝ ET
+inst✝²² : TopologicalSpace HT
+inst✝²¹ : TopologicalSpace Θ
+inst✝²⁰ : ChartedSpace HT Θ
+IT : ModelWithCorners ℝ ET HT
+F : Type u_10
+G : Type u_11
+inst✝¹⁹ : NormedAddCommGroup F
+inst✝¹⁸ : NormedSpace ℝ F
+inst✝¹⁷ : NormedAddCommGroup G
+inst✝¹⁶ : NormedSpace ℝ G
+V : M → Type u_12
+E : M → Type u_13
+inst✝¹⁵ : (x : M) → TopologicalSpace (V x)
+inst✝¹⁴ : (x : M) → AddCommGroup (V x)
+inst✝¹³ : (x : M) → Module ℝ (V x)
+inst✝¹² : ∀ (x : M), IsTopologicalAddGroup (V x)
+inst✝¹¹ : ∀ (x : M), ContinuousConstSMul ℝ (V x)
+inst✝¹⁰ : (x : M) → TopologicalSpace (E x)
+inst✝⁹ : (x : M) → AddCommGroup (E x)
+inst✝⁸ : (x : M) → Module ℝ (E x)
+inst✝⁷ : ∀ (x : M), IsTopologicalAddGroup (E x)
+inst✝⁶ : ∀ (x : M), ContinuousSMul ℝ (E x)
+inst✝⁵ : TopologicalSpace (TotalSpace F V)
+inst✝⁴ : FiberBundle F V
+inst✝³ : VectorBundle ℝ F V
+inst✝² : TopologicalSpace (TotalSpace G E)
+inst✝¹ : FiberBundle G E
+inst✝ : VectorBundle ℝ G E
+b : C^∞⟮IK, K; IM, M⟯
+A : (z : K × Θ) → V (b z.1) →L[ℝ] E (b z.1)
+hA : ContMDiff (IK.prod IT) ((IK.prod IT).prod 𝓘(ℝ, F →L[ℝ] G)) ∞ (T% A)
+gV : ContinuousRiemannianMetric F V
+gE : ContinuousRiemannianMetric G E
+D : Type (max u_2 u_3) := K × Θ × Θ
+ID : ModelWithCorners ℝ (EK × ET × ET) (ModelProd HK (ModelProd HT HT)) := IK.prod (IT.prod IT)
+β : C^∞⟮ID, D; IM, M⟯ := ⟨fun t => b t.1, ⋯⟩
+H : M → Type (max u_12 u_13) := fun m => V m →L[ℝ] E m
+PH : D → Type (max u_12 u_13) := ⇑β *ᵖ H
+this✝⁶ : FiberBundle (F →L[ℝ] G) PH := FiberBundle.pullback β
+this✝⁵ : VectorBundle ℝ (F →L[ℝ] G) PH := VectorBundle.pullback ℝ β
+hMat : ContMDiff (IK.prod IT) (IM.prod 𝓘(ℝ, F →L[ℝ] G)) ∞ (T% A)
+iτ : D → K × Θ := fun t => (t.1, t.2.2)
+iθ : D → K × Θ := fun t => (t.1, t.2.1)
+hτ : ContMDiff ID (IK.prod IT) ∞ iτ
+hθ : ContMDiff ID (IK.prod IT) ∞ iθ
+sτ : (t : D) → PH t := fun t => A (iτ t)
+sθ : (t : D) → PH t := fun t => A (iθ t)
+hsτ : ContMDiff ID (ID.prod 𝓘(ℝ, F →L[ℝ] G)) ∞ (T% sτ)
+hsθ : ContMDiff ID (ID.prod 𝓘(ℝ, F →L[ℝ] G)) ∞ (T% sθ)
+hdiff : ContMDiff ID (ID.prod 𝓘(ℝ, F →L[ℝ] G)) ∞ fun x => ⟨x, (sτ - sθ) x⟩
+hdiffMat : ContMDiff ID (IM.prod 𝓘(ℝ, F →L[ℝ] G)) ∞ fun y => Pullback.lift ⇑β ⟨y, (sτ - sθ) y⟩
+k : K
+θ : Θ
+this✝⁴ : RiemannianBundle V := { g := gV.toRiemannianMetric }
+this✝³ : (x : M) → NormedAddCommGroup (V x) :=
+  fun x => instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+this✝² : (x : M) → InnerProductSpace ℝ (V x) := fun x => instInnerProductSpaceReal x
+this✝¹ : RiemannianBundle E := { g := gE.toRiemannianMetric }
+this✝ : (x : M) → NormedAddCommGroup (E x) :=
+  fun x => instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+this : (x : M) → InnerProductSpace ℝ (E x) := fun x => instInnerProductSpaceReal x
+⊢ ‖0‖ = 0
+CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean:182:23: error: This simp argument is unused:
+  norm_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.NewBatch05.continuous_hom_bundle_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.contMDiff_pullback_bundleHom_iff_material_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_opNorm_of_prescribed_metrics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_marked_opNorm_and_difference' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

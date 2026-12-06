@@ -1,0 +1,152 @@
+{
+  "utc": "2026-12-06T00:25:07.112632+00:00",
+  "reviewer": "root",
+  "source_sha256": "0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8",
+  "source_and_original_C1_proof_preserved": true,
+  "both_registered_complete_public_heads_literal_match": true,
+  "source_read_in_full": true,
+  "audit_sha256": "f78a5c5fdcc164c169c45f94c94ca01935bc8326405667b7e990eff3008eaa57",
+  "attempts": [
+    {
+      "stem": "material-operator-difference-source-01",
+      "exit_code": 1,
+      "elapsed_seconds": 16.10231968399603,
+      "receipt_sha256": "3c91e31381152e3c5f2b7d6ac05c664219688893fe2ae1a844ba56114783c153",
+      "snapshot_sha256": "be151c0b91a88454169a5c982837b9a52f93d5829d96d33493dc9e44e62e8eee",
+      "raw_log_sha256": "e4bb0b040d799e436626f3326a7056f1947cdc66efab54aaea3f6f2bc709a6c0",
+      "native_queries": {
+        "CriticalEmbedding.NewBatch05.continuous_hom_bundle_opNorm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.contMDiff_pullback_bundleHom_iff_material_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_opNorm_of_prescribed_metrics": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_marked_opNorm_and_difference": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "actual_recorded_input_count": 16,
+      "recorded_before_after_inputs_equal": true
+    },
+    {
+      "stem": "material-operator-difference-source-02",
+      "exit_code": 1,
+      "elapsed_seconds": 16.42861121900205,
+      "receipt_sha256": "31873107a30c5e7ceaa639027d39c9bb5994c0c8793be0b482ea9d039d6e0d7e",
+      "snapshot_sha256": "a0a50cf98d711785629ef6443b3b4422bb2e9220683ad8ec5587e9b57d34eccf",
+      "raw_log_sha256": "2db32cc2b1a47d67f424c0b1288a77630d47f0035cc8d54a29a2cd85804b673b",
+      "native_queries": {
+        "CriticalEmbedding.NewBatch05.continuous_hom_bundle_opNorm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.contMDiff_pullback_bundleHom_iff_material_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_opNorm_of_prescribed_metrics": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_marked_opNorm_and_difference": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "actual_recorded_input_count": 16,
+      "recorded_before_after_inputs_equal": true
+    },
+    {
+      "stem": "material-operator-difference-source-03",
+      "exit_code": 0,
+      "elapsed_seconds": 16.689362933000666,
+      "receipt_sha256": "51acbba131df4c3e00c204ef5a46aa136559afbe0d023fb237451cc3a9c02f35",
+      "snapshot_sha256": "0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8",
+      "raw_log_sha256": "8ec41b722660a926e0d2f34424948787a0ce33548f1612ef9627e27d5dd326a4",
+      "native_queries": {
+        "CriticalEmbedding.NewBatch05.continuous_hom_bundle_opNorm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.contMDiff_pullback_bundleHom_iff_material_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_opNorm_of_prescribed_metrics": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_marked_opNorm_and_difference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "actual_recorded_input_count": 16,
+      "recorded_before_after_inputs_equal": true
+    },
+    {
+      "stem": "material-operator-difference-reader-01",
+      "exit_code": 0,
+      "elapsed_seconds": 15.148534564999864,
+      "receipt_sha256": "904dd48e353fd2b2b07bb722b8244f1139edd52efd52577162574cfb5297ec3b",
+      "snapshot_sha256": "225358f118fe445b2077330a84c9ff71e268f73e42c619c883462e335eda4136",
+      "raw_log_sha256": "8ec41b722660a926e0d2f34424948787a0ce33548f1612ef9627e27d5dd326a4",
+      "native_queries": {
+        "CriticalEmbedding.NewBatch05.continuous_hom_bundle_opNorm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.contMDiff_pullback_bundleHom_iff_material_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_opNorm_of_prescribed_metrics": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_marked_opNorm_and_difference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "actual_recorded_input_count": 16,
+      "recorded_before_after_inputs_equal": true
+    }
+  ],
+  "final_native_query_count": 4,
+  "only_standard_axioms_on_success": true,
+  "mathematical_review": [
+    "C1 uses original Hom topology and supplied independent gV/gE; official structures preserve topology and real modules.",
+    "UT36 with k=id gives the same given A in original material Hom before any metric choice.",
+    "Both parameter maps share the same β(t)=b(t.1), so two UT11 lifts inhabit one β*Hom.",
+    "sub_section subtracts sample at tau minus query at theta in one actual full fiber; UT11 reads that literal difference back.",
+    "C1 applies twice with precisely the same gV/gE; diagonal uses original sub_self and explicit CLM.opNorm_zero.",
+    "No new finite-dimensional, compactness, nonempty, global-frame, actualR or quantitative modulus premise."
+  ],
+  "canonical_and_publication_gate_pending": true
+}

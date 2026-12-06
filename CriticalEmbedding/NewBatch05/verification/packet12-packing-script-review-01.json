@@ -1,0 +1,187 @@
+{
+  "utc": "2026-12-06T00:30:03.444385+00:00",
+  "stage": "Independent static packing helper review before a packet12 candidate",
+  "result": "passed",
+  "helper": "prepare_packet12.py",
+  "reviewed_revisions": [
+    {
+      "path": "prepare_packet12_revision1.py",
+      "sha256": "7b59975bc09ec786b2b04676832b790561264206a6d1f3a4fe456a737ee5ec5f",
+      "result": "revision requested",
+      "finding": "Two combined groups accepted a variable count of later receipts and object identities despite a frozen history."
+    },
+    {
+      "path": "prepare_packet12.py",
+      "sha256": "0c37ccb898574ddf3005bf61a9c6ed1c23d753276300f669b07ccddd030d2fb1",
+      "bytes": 41250,
+      "lines": 654,
+      "result": "passed",
+      "correction": "All fifteen stems and snapshot identities are mandatory. The 3+1 combined attempts, seven whole-file failures, terminal object and full root review are bound."
+    }
+  ],
+  "reviewer": "independent_audit",
+  "method": "Read the helper and revision diff in full without importing or executing it. Independently inspected the pinned AST constants, source/receipt/trace formats, direct commands, local stored files and immutable predecessor reconstruction.",
+  "helper_imported_or_executed_by_reviewer": false,
+  "lean_or_lake_launched_by_reviewer": false,
+  "git_operation_by_reviewer": false,
+  "current_packet_candidate_or_publication_certified": false,
+  "packet12_exact14_integration_certified_by_this_static_review": false,
+  "prior_packet": {
+    "commit": "2de2f3e8d384b3edb841d19e9eaebbd993950c5c",
+    "parent": "7b318b60e5a9b453e08a76d76500ca70d4e5832f",
+    "tree": "1cd0251254eae66d273b900f0504fc3955eead27",
+    "recursive_trees": 581,
+    "actual_new_sources": 3,
+    "independently_reassembled_final_upload_batches": 102,
+    "verified_files": 64,
+    "utf8_bytes": 1573719,
+    "native_query_count_prior": 185,
+    "post_lake_jobs": 4156,
+    "post_lake_elapsed_seconds": 9.048992454001564,
+    "post_lake_raw_sha256": "5b081bf6723cf6619ea1ed9ff4f96efae2b448855faf30ae1a605edfe2573226",
+    "post_lake_raw_inventory": 67,
+    "post_lake_frozen_scope": 64,
+    "post_lake_target_count": 13
+  },
+  "fixed_native_history": {
+    "attempts": [
+      {
+        "stem": "operator-norm-continuity-source-01",
+        "exit": 1,
+        "receipt_sha256": "b8028f294ba2fd3c219032d320b30f2aec2aa90bdc14adc4db565df4e9123207",
+        "snapshot_sha256": "d5fa6c2d0415e357a8728c00753c5b8463150c94b2534bd0fa0e854db1309d3e"
+      },
+      {
+        "stem": "operator-norm-continuity-source-02",
+        "exit": 0,
+        "receipt_sha256": "ee3e9e8c9de7845ac9190df26b929d08cca4cd7dd7b6643d0333f533ae79886a",
+        "snapshot_sha256": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283"
+      },
+      {
+        "stem": "operator-norm-continuity-reader-01",
+        "exit": 1,
+        "receipt_sha256": "e1ae3ad01905799b25bbeaeab7ed7577990deb00c4f18fcbf4e52f105ac438fb",
+        "snapshot_sha256": "6a85d9bac45c2cf6899ee7d290089fb15295e2ea66ecb1300af18ee97157fe8b"
+      },
+      {
+        "stem": "operator-norm-continuity-reader-02",
+        "exit": 0,
+        "receipt_sha256": "49c0189136a459168b816ff89d524f7baefb8e1127d615ff869ebd3f18e5ea66",
+        "snapshot_sha256": "80060fa2874aa12b27805c220ddbf6b45eafa6cdafaa307f37ef22f19c4fef0b"
+      },
+      {
+        "stem": "pullback-hom-atlas-01",
+        "exit": 1,
+        "receipt_sha256": "2e0a8455aa6e21cf4e6d85af425b07dee3320d5e6cae0c58fb76520019bb0f93",
+        "snapshot_sha256": "3a02398444879d5a2469e02c150ce5c49b07bb60edc59316a1fcfaecaf4040bc"
+      },
+      {
+        "stem": "pullback-hom-atlas-02",
+        "exit": 0,
+        "receipt_sha256": "9eee00b95aa587382ad71d9cfacccef71ed9cbeb851292fb2a739bb9e418fe8d",
+        "snapshot_sha256": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40"
+      },
+      {
+        "stem": "pullback-hom-atlas-independent-01",
+        "exit": 1,
+        "receipt_sha256": "c82c0bf01587b50484685099ed8cc8112f3c7d194f05fb0608e36ede00e7fcbf",
+        "snapshot_sha256": "94a0b1355a8181e31a9463f750cabc370bc9fbd55a0be7efb68234ad68f221e2"
+      },
+      {
+        "stem": "pullback-hom-atlas-independent-02",
+        "exit": 0,
+        "receipt_sha256": "64b43b424905340d01236d0b337bc383a8a61112fa1df190f88e649c40736b3a",
+        "snapshot_sha256": "fd7856fe99d9f08ad22412a0ac29504efda397a056ffc260e619f6651c2cf608"
+      },
+      {
+        "stem": "material-operator-norm-c1-source-01",
+        "exit": 1,
+        "receipt_sha256": "2088fef91a316d02729187cbac48f09a07a600d46d015a6b7960c637be57e2a7",
+        "snapshot_sha256": "c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd"
+      },
+      {
+        "stem": "material-operator-norm-c1-source-02",
+        "exit": 0,
+        "receipt_sha256": "01a161e6c26c19e52612c8494471fa3aad935b8d05658a1ba74d4fbde8051ddb",
+        "snapshot_sha256": "c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd"
+      },
+      {
+        "stem": "material-operator-norm-c1-reader-01",
+        "exit": 0,
+        "receipt_sha256": "100e94c2e8b714ce927e6e68bc9bbf22635fd09ea598c6c1bd5ec8fc44a71132",
+        "snapshot_sha256": "607c3792c29a8ac5c1fd24795587d3308a4b0d00a78c48100889c331dcc1e77c"
+      },
+      {
+        "stem": "material-operator-difference-source-01",
+        "exit": 1,
+        "receipt_sha256": "3c91e31381152e3c5f2b7d6ac05c664219688893fe2ae1a844ba56114783c153",
+        "snapshot_sha256": "be151c0b91a88454169a5c982837b9a52f93d5829d96d33493dc9e44e62e8eee"
+      },
+      {
+        "stem": "material-operator-difference-source-02",
+        "exit": 1,
+        "receipt_sha256": "31873107a30c5e7ceaa639027d39c9bb5994c0c8793be0b482ea9d039d6e0d7e",
+        "snapshot_sha256": "a0a50cf98d711785629ef6443b3b4422bb2e9220683ad8ec5587e9b57d34eccf"
+      },
+      {
+        "stem": "material-operator-difference-source-03",
+        "exit": 0,
+        "receipt_sha256": "51acbba131df4c3e00c204ef5a46aa136559afbe0d023fb237451cc3a9c02f35",
+        "snapshot_sha256": "0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8"
+      },
+      {
+        "stem": "material-operator-difference-reader-01",
+        "exit": 0,
+        "receipt_sha256": "904dd48e353fd2b2b07bb722b8244f1139edd52efd52577162574cfb5297ec3b",
+        "snapshot_sha256": "225358f118fe445b2077330a84c9ff71e268f73e42c619c883462e335eda4136"
+      }
+    ],
+    "count": 15,
+    "whole_file_failures": 7,
+    "UT36_reader_snapshot_provenance": "Two nested readers are bound by the actual compiler command path and the independently rehashed archive. The two UT36 producer inventories bound their source bytes. All eleven other receipts bind the snapshot digest directly.",
+    "terminal_combined_object": "716b1d72b832c535feeaf5ae16116608324e88b110a2ce453f743b9ed71998a3",
+    "root_review_sha256": "fb39c438355f6325eeab95a76b7876c73823b4a7a51c4fbc39dec42b303c530a",
+    "final_audit_sha256": "f78a5c5fdcc164c169c45f94c94ca01935bc8326405667b7e990eff3008eaa57",
+    "combined_input_count_per_run": 16,
+    "successful_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "canonical_and_selection_review": {
+    "scope_before_build_sha256": "a746b3f12dbf8c3b418e49164bba83fed4c988ac6f97b7335e69e207e1acac7a",
+    "inherited_sources": 64,
+    "source_count": 68,
+    "addition_paths": [
+      "CriticalEmbedding/NewBatch05/AllMaterialOperatorNorm.lean",
+      "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean",
+      "CriticalEmbedding/NewBatch05/OperatorNormContinuity.lean",
+      "CriticalEmbedding/NewBatch05/PullbackHomAtlas.lean"
+    ],
+    "query_count": 4,
+    "total_native": 189,
+    "expected_14_target_command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.NewBatch05.AllMaterialOperatorNorm",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm",
+      "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness",
+      "CriticalEmbedding.NewBatch05.ChecksTorusApproximation",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialFloor",
+      "CriticalEmbedding.NewBatch05.ChecksMetricOperators",
+      "CriticalEmbedding.NewBatch05.ChecksHomAngle",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialComparison",
+      "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison",
+      "CriticalEmbedding.NewBatch05.ChecksKernelChain",
+      "CriticalEmbedding.NewBatch05.ChecksCancellation",
+      "CriticalEmbedding.NewBatch05.ChecksNext",
+      "CriticalEmbedding.NewBatch05.Checks",
+      "CriticalEmbedding"
+    ],
+    "registration_count": 5,
+    "stage_boundary": "Native object and canonical object hashes are entered separately. Final successful Lake receipt must satisfy every fixed source before, after and current, exact command and real completion. Current trace gates check module name, command and olean/ilean/C output identities.",
+    "allowlist": "Only four new top-level Lean paths, scoped evidence/archives, five claim/plan sets, two fixed audits, and explicitly approved docs and metadata. Future application/packet13 proof code excluded.",
+    "final_selection_refresh": "Publication inputs must use an immutable packet11 manifest/readback, a fresh parent and an unchanged mathematical manifest relative to the independently audited candidate."
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "from_commit": "2de2f3e8d384b3edb841d19e9eaebbd993950c5c",
+  "to_commit": "ab9f2c8d71a7a96fe1df94b4fa97efae5cd76db8",
+  "tree": "b644bb4688fe111add72c858e76fc5fbbb2ab7b8",
+  "utc": "2026-12-06T00:37:40.368291+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "sha": "796a0b72e260153c6aca75da7e6f0c6029d36402",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_BUDGET_PLAN.md",
+      "sha": "96c94b7b241b893eadc6fcd41bb5f99529831b08",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_BUDGET_PLAN.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_CHANGE_AUDIT.md",
+      "sha": "e51067d9f03c3a7f0773c0fbd9c24191a3537c83",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_CHANGE_AUDIT.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-budget-phase1.json",
+      "sha": "5d4443068af08cd24f1fb86b6654222c1a979413",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-budget-phase1.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-budget-registration.json",
+      "sha": "d9d4c71a03d2e57ab046ead2216aa9afd7046ccb",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-budget-registration.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-audit.json",
+      "sha": "a2b3a72c9574c41eb68210e628d1345c3068dd03",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-audit.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/lake.log",
+      "sha": "861bf10cf89d0a0ea02399178bafc7ebfea6e935",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/lake.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/receipts.json",
+      "sha": "48620467089af4972fd74dd51993181a5cc35ec6",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/receipts.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/runner.py",
+      "sha": "8eb11ad1faf32320d4efd3f329ffc27e1f29064b",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/runner.py"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/source-snapshots.json",
+      "sha": "f1d946872deb94ca57f5cb53459e79292fe53aca",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/source-snapshots.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/sources/FinitePhysicalChange.lean.txt",
+      "sha": "6fe711b6afcb5d6b74458dd1be56e627a719cc36",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/sources/FinitePhysicalChange.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/sources/FinitePhysicalChangeChecks.lean.txt",
+      "sha": "b0254dc04fc34dab39afcf04da23bb5bc3a8fe6b",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/sources/FinitePhysicalChangeChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/lake.log",
+      "sha": "40af859b81971efbe2a206fe6cf5a2a5061fc8a9",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/lake.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/receipts.json",
+      "sha": "043d82b9084cdeea4c19ddea3590c029d286892a",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/receipts.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/runner.py",
+      "sha": "8eb11ad1faf32320d4efd3f329ffc27e1f29064b",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/runner.py"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/source-snapshots.json",
+      "sha": "bb554d5acc5ef290295088a7eab4a24ea07c1242",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/source-snapshots.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/sources/FinitePhysicalChange.lean.txt",
+      "sha": "bcd392576e999ec34d1baa6627768b1cc40d8961",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/sources/FinitePhysicalChange.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/sources/FinitePhysicalChangeChecks.lean.txt",
+      "sha": "0b9ac650c581345be0da52199f307c077ebdf59e",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/sources/FinitePhysicalChangeChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-source-scan.json",
+      "sha": "7c13ef59d16306a9af1081033c0846a45f105eb0",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-source-scan.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/lake.log",
+      "sha": "5e7f94edf8def06a7e0f5dab0d56d973b4fcd9bd",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/lake.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/receipts.json",
+      "sha": "0bee74b6b910ee887a0bd0235df85d923ccfef26",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/receipts.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/runner.py",
+      "sha": "8eb11ad1faf32320d4efd3f329ffc27e1f29064b",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/runner.py"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/source-snapshots.json",
+      "sha": "d8993ec095f8abc7a328e79830bef63a71357c86",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/source-snapshots.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/sources/FinitePhysicalChange.lean.txt",
+      "sha": "80d9b7d0f4b5eda6f9f166014a5b929eb9c9b7f5",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/sources/FinitePhysicalChange.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/sources/FinitePhysicalChangeChecks.lean.txt",
+      "sha": "0c897750701a8ce38bf551a92573cb7148464add",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/sources/FinitePhysicalChangeChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/strict-FinitePhysicalChange.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/strict-FinitePhysicalChange.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/strict-FinitePhysicalChangeChecks.log",
+      "sha": "3bcd29fdf80c56510b8ac6df7fbdfd0020253aa5",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/strict-FinitePhysicalChangeChecks.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-2de.json",
+      "sha": "1932dee3eeda3f5f9d1678d872cef3c448d63fae",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/main-sync-2de.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-nineteenth-audit.json",
+      "sha": "9ffbe23696806411513e3f3add31017adf62ca51",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/publication-nineteenth-audit.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-nineteenth-preflight.json",
+      "sha": "5e286c615c7059767a35a1a9cb1699bbc024c72c",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/publication-nineteenth-preflight.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-readback-eighteenth.json",
+      "sha": "e370c24e539af39ef7ec5c160657538ce9501aaa",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/publication-readback-eighteenth.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.lean",
+      "sha": "80d9b7d0f4b5eda6f9f166014a5b929eb9c9b7f5",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChangeChecks.lean",
+      "sha": "0c897750701a8ce38bf551a92573cb7148464add",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChangeChecks.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "sha": "7b8e68efb81697c6b829b1f0c0f4d48f9a647548",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/README.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/FINITE_PHYSICAL_CHANGE_BUILD_REPORT.md",
+      "sha": "f5c234f9c38118b1c7e6f79467edd1c6755afbe5",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Verification/FINITE_PHYSICAL_CHANGE_BUILD_REPORT.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_finite_physical_change.py",
+      "sha": "1ec36cd62d94ce4a9cbf970f8d9fbb91617388ec",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Verification/validate_finite_physical_change.py"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/verify_finite_physical_change.py",
+      "sha": "8eb11ad1faf32320d4efd3f329ffc27e1f29064b",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Verification/verify_finite_physical_change.py"
+    }
+  ],
+  "all_git_blobs_match": true,
+  "own_subtree_untouched": true
+}

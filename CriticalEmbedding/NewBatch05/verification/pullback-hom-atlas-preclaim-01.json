@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-06T00:08:20.102220+00:00",
+  "node": "B05-UT36",
+  "main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "tree": "9709a69441cfc93cc2309bd7b69f85f8ab524293",
+  "issue_comments_fully_read": 505,
+  "latest_read_comment_id": 7448073143,
+  "target": "CriticalEmbedding/NewBatch05/PullbackHomAtlas.lean",
+  "local_and_immutable_main_source_absent": true,
+  "actual_source_attempts": 0,
+  "plan_sha256": "dd08486b9cfd6488453d464dc2230a6fbdd72b8ac5bbd6c1bd4fde84a4451ed0",
+  "plan_bytes": 13870,
+  "complete_context_sha256": "25b8e0a36b2e65130b13e11ad596c31261dd8cc94c4cb3470ab20cb61d1d8575",
+  "direct_import": "CriticalEmbedding.NewBatch05.PullbackKernelAtlas",
+  "all_original_direct_agents_and_root_full_review": true,
+  "only_public_name": "contMDiff_pullback_bundleHom_iff_material_lift",
+  "root_controls_sha256": {
+    "AGENTS.md": null,
+    "COORDINATION.md": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+    "DEPENDENCY_GRAPH.md": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "new_teams_or_grandchildren": false
+}

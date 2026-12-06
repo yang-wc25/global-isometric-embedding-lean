@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-06T00:22:55.608690+00:00",
+  "node": "B05-packet12-aggregate-and-scope",
+  "main": "2de2f3e8d384b3edb841d19e9eaebbd993950c5c",
+  "tree": "1cd0251254eae66d273b900f0504fc3955eead27",
+  "issue_comments_fully_read": 511,
+  "aggregate_path": "CriticalEmbedding/NewBatch05/AllMaterialOperatorNorm.lean",
+  "aggregate_local_and_main_absent": true,
+  "aggregate_source_and_compiler_invocations": 0,
+  "aggregate_expected_sha256": "923dbd2a42cfa85f32c44ba99e5a49521f353b8528848b9297c6382ad7a4f80a",
+  "plan_sha256": "edf2ba6b7fac92286021fc1f2473a664d04b7df3cac2556abd59632b47e99e89",
+  "plan_bytes": 12876,
+  "all_original_direct_agents_and_root_full_review": true,
+  "scope_source_count": 68,
+  "new_source_paths": [
+    "OperatorNormContinuity.lean",
+    "PullbackHomAtlas.lean",
+    "ChecksMaterialOperatorNorm.lean",
+    "AllMaterialOperatorNorm.lean"
+  ],
+  "whole_combined_source03_exit": 0,
+  "fresh_combined_reader01_exit": 0,
+  "combined_source_sha256": "0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8",
+  "native_query_count": 4,
+  "prior_published_query_count": 185,
+  "next_local_query_count": 189,
+  "canonical_target_count": 14,
+  "canonical_and_publication_pending": true
+}

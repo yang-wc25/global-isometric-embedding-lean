@@ -1,0 +1,982 @@
+{
+  "packet": 12,
+  "owner": "NewBatch05",
+  "prepublication_parent": "a69a96586741466ef1421610e27ea22ec6d5e19e",
+  "compiler": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "runtime_evidence": {
+    "actual_record": "torus-import-dependencies-version-01.json",
+    "raw_sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a",
+    "lake_manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean_toolchain_sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "previous_published_packet": {
+    "commit": "2de2f3e8d384b3edb841d19e9eaebbd993950c5c",
+    "tree": "1cd0251254eae66d273b900f0504fc3955eead27",
+    "final_batches": 102,
+    "readback_files": 64,
+    "bytes": 1573719,
+    "reconstructed_directories": 581,
+    "downloaded_sources": 3,
+    "readback_sha256": "35c8db59fd750e88a238204ab8f14859f66364946759e4d40d67307bba27a811",
+    "manifest_entry": {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-manifest.json",
+      "bytes": 22704,
+      "git_blob": "78e607206db16c424571be46c689c160963343d2",
+      "sha256": "acc01643eaca1512585a8a904165d6763e86ea5050bc568bbe27b88b556a7048",
+      "remote_git_blob": "78e607206db16c424571be46c689c160963343d2",
+      "full_utf8_equal": true
+    },
+    "post_readback": {
+      "receipt": "packet11-post-readback-lake.json",
+      "receipt_sha256": "d577690220a60361cbc9114d356757e1d39884e493355e5da5696ad0cdef0afb",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch05.AllTorusSmoothness",
+        "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness",
+        "CriticalEmbedding.NewBatch05.ChecksTorusApproximation",
+        "CriticalEmbedding.NewBatch05.ChecksMaterialFloor",
+        "CriticalEmbedding.NewBatch05.ChecksMetricOperators",
+        "CriticalEmbedding.NewBatch05.ChecksHomAngle",
+        "CriticalEmbedding.NewBatch05.ChecksMaterialComparison",
+        "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison",
+        "CriticalEmbedding.NewBatch05.ChecksKernelChain",
+        "CriticalEmbedding.NewBatch05.ChecksCancellation",
+        "CriticalEmbedding.NewBatch05.ChecksNext",
+        "CriticalEmbedding.NewBatch05.Checks",
+        "CriticalEmbedding"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "5b081bf6723cf6619ea1ed9ff4f96efae2b448855faf30ae1a605edfe2573226",
+      "elapsed_seconds": 9.048992454001564,
+      "jobs": 4156,
+      "extra_source_inventory_before": [
+        "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean",
+        "CriticalEmbedding/NewBatch05/OperatorNormContinuity.lean",
+        "CriticalEmbedding/NewBatch05/PullbackHomAtlas.lean"
+      ],
+      "extra_source_inventory_after": [
+        "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean",
+        "CriticalEmbedding/NewBatch05/OperatorNormContinuity.lean",
+        "CriticalEmbedding/NewBatch05/PullbackHomAtlas.lean"
+      ]
+    }
+  },
+  "registered_claims": [
+    {
+      "id": 7447897868,
+      "plan": "OPERATOR_NORM_CONTINUITY_PLAN.md",
+      "plan_sha256": "633df50990817c0e3984100590ba5918e1a934b85ae2d26dd32f20b4d79cd2bb",
+      "registration_sha256": "a8052983512c8419ada79cea3d7c4b81f01c45ed0702f04ad48c83b355f6e568",
+      "preclaim_sha256": "106dee4343367aeb26aff7e135515c94a91c65842825cfeeb73e08ab076ead41"
+    },
+    {
+      "id": 7448117500,
+      "plan": "PULLBACK_HOM_ATLAS_PLAN.md",
+      "plan_sha256": "dd08486b9cfd6488453d464dc2230a6fbdd72b8ac5bbd6c1bd4fde84a4451ed0",
+      "registration_sha256": "de496788530c1ce006950d10556f3cd0814c0dc46f023538aace4f48079f1fec",
+      "preclaim_sha256": "47d08b16cd22ebc17e158db53494aaa4a107e4be69ebfdb4c997add1189e86b9"
+    },
+    {
+      "id": 7448158335,
+      "plan": "MATERIAL_OPERATOR_NORM_CONSUMER_PLAN.md",
+      "plan_sha256": "832f41eaf4228bb78d19d93dc29d7541aaa7f9dd96344b5c6a08acc4ea3f9b52",
+      "registration_sha256": "e407e799e0945a824511fcf20bc06251cd90aff86adbc5ca2085410374212fc4",
+      "preclaim_sha256": "4aeafee6cfa4b807a8416e2b586f566d8dd697996e0bf8bdf03bfd3ab6cfffd6"
+    },
+    {
+      "id": 7448228707,
+      "plan": "MATERIAL_OPERATOR_DIFFERENCE_PLAN.md",
+      "plan_sha256": "ec95d7cce7bb4c77f738102af3f2c966f0378ed226d50badc25da55bafe644ad",
+      "registration_sha256": "88f5d4336e5f8afabcf68c6fdfa9fc4dee0045d41d37cceb054ca6e558c08be6",
+      "preclaim_sha256": "5b652f0bdf197b08f6577974087480ea585ededf3e98500f67b7120487c3d5c7"
+    },
+    {
+      "id": 7448317333,
+      "plan": "MATERIAL_OPERATOR_NORM_PACKET_PLAN.md",
+      "plan_sha256": "edf2ba6b7fac92286021fc1f2473a664d04b7df3cac2556abd59632b47e99e89",
+      "registration_sha256": "450438260384f556dcdc74284fd246395171cbca68d1639edaddfa99d23f5b4c",
+      "preclaim_sha256": "2aeb8fcc3a270fdbb9ee63d6866f59db7688f74a9c25d7f263e5679431468d2e"
+    }
+  ],
+  "producer_modules": [
+    "OperatorNormContinuity",
+    "PullbackHomAtlas"
+  ],
+  "producer_declarations": 2,
+  "independent_consumers": 2,
+  "independent_query_count": 4,
+  "total_with_frozen_packets1_through11": 189,
+  "native_axiom_queries": {
+    "CriticalEmbedding.NewBatch05.continuous_hom_bundle_opNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.contMDiff_pullback_bundleHom_iff_material_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_opNorm_of_prescribed_metrics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_marked_opNorm_and_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch05/All.lean": "903cf58f8fd29c1587a3d6a11ae13c538c450e0e0f938156c7db3e5792f7296c",
+    "CriticalEmbedding/NewBatch05/Checks.lean": "dcc78d4c07f1f9b4812b23fc69d2f9dd6e0f9ce019dab038eaa9357c56549482",
+    "CriticalEmbedding/NewBatch05/UnitSubdivision.lean": "7f431af5bb8a32e3ca032164a40e7952c8f5aa98204a4832c1a46a00565689c2",
+    "CriticalEmbedding/NewBatch05/FiniteTransport.lean": "062dfc99e18c4ba1319c6df56a771a38176b158d469fb3fed24cbc02c1a7986a",
+    "CriticalEmbedding/NewBatch05/BundleTransport.lean": "9091110c10334e3b9db1e7fe31be0a40c04953b1f4aac8360c373265ccd677e7",
+    "CriticalEmbedding/NewBatch05/TwoStepBridge.lean": "c19bba3df7e735e171bc724a7ab9d3c9f3c636b9b204a4a20000301c881dde69",
+    "CriticalEmbedding/NewBatch05/PullbackInterval.lean": "e21e9499cbf3a0daf3dd1491b886b35a1bc0be4c6df484361415d7b51fe19e47",
+    "CriticalEmbedding/NewBatch05/TwoLineElection.lean": "d6bce400939fe969d4bdeeac34377c473a398fac9f56c474184e1e74de3b2db5",
+    "CriticalEmbedding/NewBatch05/HemisphereApproximation.lean": "fbeac72ed25c18a679675770ec69409d9db8b68728aa603caa58754553685001",
+    "CriticalEmbedding/NewBatch05/PullbackTransport.lean": "26c12adff0104679ede57d6f4a9f93f7d4c87334beba78886a297d678e0649de",
+    "CriticalEmbedding/NewBatch05/RelativePullbackTransport.lean": "3d54cd319ae782063f1b97bdd8c232b968198cd57d3371660d324c0474956f4e",
+    "CriticalEmbedding/NewBatch05/ContinuousUnitTransport.lean": "9243a2000647c85d5c6e2cafb1bab0bc244e0727b33c016a74856241774ac105",
+    "CriticalEmbedding/NewBatch05/DimensionPulseTransport.lean": "e0cc4df49eac162216a85d985e5cd0a4daaff97d40a59b1e0e5c8fe0f98fe47e",
+    "CriticalEmbedding/NewBatch05/PositivePairingSelection.lean": "d4963f1d7788e6e5683c8d2edf7dcd2bad236a12063bb4a3fc6107ef56682f43",
+    "CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.lean": "050e082339c067012a9744a68398d52d8a7928a839be253f07b202b69d4d827a",
+    "CriticalEmbedding/NewBatch05/AllNext.lean": "9e62084ae03d487b7024e70a70aadf40e63ea9d15b1dc53de87f4b5bfd775c13",
+    "CriticalEmbedding/NewBatch05/ChecksNext.lean": "1da64a5afb55b2ad7da7d7f75e5e2d0a4d3a3b18fa076fc56a7706e24fdd9020",
+    "CriticalEmbedding/NewBatch05/NamedLineCancellation.lean": "581c1edea66f1213814745d15588c5dcd05d2ced7fbd34a63875fe30a26eb29f",
+    "CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean": "6b4b84ffddee752c72bcb22b3c65cc57ffd3b2ee251bcbdbd4927fa9d185c63d",
+    "CriticalEmbedding/NewBatch05/RieszRowSplitting.lean": "0e28e558afa67efea86eba130e4d0db1b5015ddcfa00ecfab82d8debbc8a73b0",
+    "CriticalEmbedding/NewBatch05/HeldRowPrefixes.lean": "38d57fd9737b1c50ea96cdee7a2b7c727c89c3aa0defa942b58f2a8dad8a1394",
+    "CriticalEmbedding/NewBatch05/ChecksCancellation.lean": "9ec714dddb16ee403da78cb2323edb17f30909828aa7f52c375b1f830218b556",
+    "CriticalEmbedding/NewBatch05/AllCancellation.lean": "d4b496a3d374718bc95796aa38fa380f36bd40bd414eeee1b3fe32c6e2942519",
+    "CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean": "3408be4d7e1ffe52e9e15429f7ea30e6a09a69c8e6848448b30393e30dbfa4eb",
+    "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+    "CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean": "4019a743de97b84554b2206b51c81389f7731b812953b881e530cc00af5b3bfa",
+    "CriticalEmbedding/NewBatch05/PullbackStableEquivalence.lean": "fe8714982b94c6da62270d6b95df017f501df96a2f90acc6bc19e6aa3f01a461",
+    "CriticalEmbedding/NewBatch05/FiniteLineCancellation.lean": "a37f38a9f541d14a3f0df3c8c93cf3986298b6ab560d1e797e6fb9c26c054100",
+    "CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.lean": "bd40618bb70f131ee7836624ff9ea8dff2d4a1a2a37258e59536e6e0ec1813e3",
+    "CriticalEmbedding/NewBatch05/ChecksKernelChain.lean": "60f565e67de64553eae68f76fc5d71de3334ed760865b5896b02e4f937eb630f",
+    "CriticalEmbedding/NewBatch05/AllKernelChain.lean": "d0d80086b6162e4847da843e6b35de49e606e74450ddec4bab3e51cc56e648b4",
+    "CriticalEmbedding/NewBatch05/HeldKernelComparison.lean": "2c6a6032e862ddaf21a9dcc6453f69f3453e3408788079fe413c348e174eb0f2",
+    "CriticalEmbedding/NewBatch05/MaterialRowPullback.lean": "75f8fb2789e9e0d40a15faa2a55feddc39dde78d3003a45b3ffbea093659be9d",
+    "CriticalEmbedding/NewBatch05/MetricBundleSmoothing.lean": "6e01871aacfdd400503322091a989ae96bd77a0fe126879267a66b0b93f57855",
+    "CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.lean": "299cbd6c0637118154269858627ea7248ddb2ec8e28d98e6d8a2928f8c04609b",
+    "CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean": "190d552ea2b844dc9f08432a67d4b8acd6f47111ac03b3d6b5929cef5c12935a",
+    "CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean": "c2c929ef1f823561006d2b6e7af8fa73e5753af3916c12eab390a5b6593ac8b6",
+    "CriticalEmbedding/NewBatch05/AllFullKernelComparison.lean": "7da671f595f430e54212d5b4e9622c1f44b6a74fb8550d74e05b4a9767715910",
+    "CriticalEmbedding/NewBatch05/IteratedMaterialKernelPullback.lean": "5ab31824971661c13d0efbe64c86ff26d957e60a7097e3336d0ad683d0e86364",
+    "CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean": "6a93cc3acdea687e4a643a2453c3a5c0df5e68f4459801486e13063f593dc460",
+    "CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean": "062aaba023d67487a757bbe8711e82b8eb374e4f6537c64a2cff6c9471cbc488",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelComparison.lean": "5525b0b4e56625adbc1767d3855777edd27eee1e105aa906eb11f98c0eeaada5",
+    "CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean": "1b2acda4f38ab9a3c3e7aebe86fd2c46775de7fab3aa6df4c8ed580f62c64be0",
+    "CriticalEmbedding/NewBatch05/AllMaterialComparison.lean": "dd888eb97a84ecd700f6162ae0a0867ffafa421b4a2778f7825daf5dde8522e7",
+    "CriticalEmbedding/NewBatch05/HomEvaluation.lean": "7ccccc7c9c1d126947a71a937d305e6e2a67317789ab83a7e5e334bee39768bf",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelHom.lean": "98dcdabcdfd19e82e68bc1bf053abcf3cd194750564eed396e0f0eda7badff12",
+    "CriticalEmbedding/NewBatch05/AngleAtlas.lean": "1f5bdc58bf9dd4af3a82f6269358ca52899e678919fda08f28d561135a22db49",
+    "CriticalEmbedding/NewBatch05/ChecksHomAngle.lean": "b47420a4c725cf089ae62fc441056bb66d5a1f629b916fa51a0315f3a775d2fa",
+    "CriticalEmbedding/NewBatch05/AllHomAngle.lean": "9aa7615774be9841b0780da8039e0b69371ba3cb71b31e501c21fa59d3955743",
+    "CriticalEmbedding/NewBatch05/PrescribedMetricFloor.lean": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+    "CriticalEmbedding/NewBatch05/MetricKernelExtension.lean": "4e596f4a01d7fa123b241e7279ae7c514ab854af49ab52693d3f7a662084f26c",
+    "CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean": "f99c2f2e168cb5d8ba511625e32b69544153b9760fca1e96736915c6d47e476f",
+    "CriticalEmbedding/NewBatch05/AllMetricOperators.lean": "ac7b572468c94c3f90ebbe986c945f0e108ba150b6cc05b6234d393a4e0e3b09",
+    "CriticalEmbedding/NewBatch05/CompactMetricFloor.lean": "6fc72d3b399e1f6431d41bb52a19b786c38bccc219cad97455239499176c7148",
+    "CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean": "1e102f095a3564ec4ea8790df13f151a162e812763a6e96e5135a2eef058818d",
+    "CriticalEmbedding/NewBatch05/AllMaterialFloor.lean": "c3d6c5655493636b4830867fcef8ce7b158001ea4a6fc9befbf617ba9c272701",
+    "CriticalEmbedding/NewBatch05/FourierAngleBridge.lean": "41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd",
+    "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.lean": "9d8aaa67d34f67cab87d757b50bc1f13bd360204335cc333498544834981af66",
+    "CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean": "41b32f25759d6f023ad5bc2d43e3adcd4e937b377baa12e0429116f51b39cc3b",
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean": "fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c",
+    "CriticalEmbedding/NewBatch05/AllTorusApproximation.lean": "f141e444f54df82c05991d9dcc68d6b0c6d8838157b62052492651f609feadfc",
+    "CriticalEmbedding/NewBatch05/TorusSmoothness.lean": "b55d5a1cfbc24c89158b3a7baba27d11ffdb275af084211341e315d7e36f7448",
+    "CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean": "8c667d67c2c01b0cb3c9e8030fad803b3bb66f618a970a2041edcb19620b90a7",
+    "CriticalEmbedding/NewBatch05/AllTorusSmoothness.lean": "152e4bc7c17567a49b22b9ae92d2995fb73b45d8b647e78ab86116492fac6c74",
+    "CriticalEmbedding/NewBatch05/OperatorNormContinuity.lean": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+    "CriticalEmbedding/NewBatch05/PullbackHomAtlas.lean": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+    "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean": "0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8",
+    "CriticalEmbedding/NewBatch05/AllMaterialOperatorNorm.lean": "923dbd2a42cfa85f32c44ba99e5a49521f353b8528848b9297c6382ad7a4f80a"
+  },
+  "source_count": 68,
+  "native_compiler_attempts_with_archived_input": 15,
+  "native_attempts": [
+    {
+      "stage": "operator-norm-continuity-source",
+      "receipt": "operator-norm-continuity-source-01.json",
+      "receipt_sha256": "b8028f294ba2fd3c219032d320b30f2aec2aa90bdc14adc4db565df4e9123207",
+      "exit": 1,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/OperatorNormContinuity.olean",
+        "CriticalEmbedding/NewBatch05/OperatorNormContinuity.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/OperatorNormContinuity-01.lean",
+      "archive_sha256": "d5fa6c2d0415e357a8728c00753c5b8463150c94b2534bd0fa0e854db1309d3e",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "99a2d85e3dcb6e99c19835ea3fe069b7994781621c49818fe30b57037a3b947c",
+      "recorded_object_before": null,
+      "recorded_object_after": null
+    },
+    {
+      "stage": "operator-norm-continuity-source",
+      "receipt": "operator-norm-continuity-source-02.json",
+      "receipt_sha256": "ee3e9e8c9de7845ac9190df26b929d08cca4cd7dd7b6643d0333f533ae79886a",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/OperatorNormContinuity.olean",
+        "CriticalEmbedding/NewBatch05/OperatorNormContinuity.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/OperatorNormContinuity-02.lean",
+      "archive_sha256": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "f2ca75adf2bc8ec0a1d3e9c9d7a9327b4fdd65004d2fc79ae61689d2d3af7528",
+      "recorded_object_before": null,
+      "recorded_object_after": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4"
+    },
+    {
+      "stage": "operator-norm-continuity-reader",
+      "receipt": "operator-norm-continuity-reader-01.json",
+      "receipt_sha256": "e1ae3ad01905799b25bbeaeab7ed7577990deb00c4f18fcbf4e52f105ac438fb",
+      "exit": 1,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/OperatorNormContinuityImport.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/OperatorNormContinuityReader-01.lean",
+      "archive_sha256": "6a85d9bac45c2cf6899ee7d290089fb15295e2ea66ecb1300af18ee97157fe8b",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "5b6dca40761d2de558de1c1a7e1126b75680de9872c0ec868e92480896cace82",
+      "recorded_object_before": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "recorded_object_after": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4"
+    },
+    {
+      "stage": "operator-norm-continuity-reader",
+      "receipt": "operator-norm-continuity-reader-02.json",
+      "receipt_sha256": "49c0189136a459168b816ff89d524f7baefb8e1127d615ff869ebd3f18e5ea66",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/OperatorNormContinuityImport.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/OperatorNormContinuityReader-02.lean",
+      "archive_sha256": "80060fa2874aa12b27805c220ddbf6b45eafa6cdafaa307f37ef22f19c4fef0b",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "f2ca75adf2bc8ec0a1d3e9c9d7a9327b4fdd65004d2fc79ae61689d2d3af7528",
+      "recorded_object_before": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "recorded_object_after": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4"
+    },
+    {
+      "stage": "pullback-hom-atlas",
+      "receipt": "pullback-hom-atlas-01.json",
+      "receipt_sha256": "2e0a8455aa6e21cf4e6d85af425b07dee3320d5e6cae0c58fb76520019bb0f93",
+      "exit": 1,
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch05/PullbackHomAtlas.olean",
+        "CriticalEmbedding/NewBatch05/PullbackHomAtlas.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/PullbackHomAtlas-01.lean",
+      "archive_sha256": "3a02398444879d5a2469e02c150ce5c49b07bb60edc59316a1fcfaecaf4040bc",
+      "hash_binding": "original before/after source inventory",
+      "raw_sha256": "485022ea8d5f698d4f053024b76d03f73b154d2062e0f964fe9ca6d9f16523ca",
+      "recorded_object_before": null,
+      "recorded_object_after": null
+    },
+    {
+      "stage": "pullback-hom-atlas",
+      "receipt": "pullback-hom-atlas-02.json",
+      "receipt_sha256": "9eee00b95aa587382ad71d9cfacccef71ed9cbeb851292fb2a739bb9e418fe8d",
+      "exit": 0,
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch05/PullbackHomAtlas.olean",
+        "CriticalEmbedding/NewBatch05/PullbackHomAtlas.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/PullbackHomAtlas-02.lean",
+      "archive_sha256": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+      "hash_binding": "original before/after source inventory",
+      "raw_sha256": "44cfaa4a0b20a37b7d3992bf8f19297da59bf72222a65acd4a23486fae915215",
+      "recorded_object_before": null,
+      "recorded_object_after": null
+    },
+    {
+      "stage": "pullback-hom-atlas-independent",
+      "receipt": "pullback-hom-atlas-independent-01.json",
+      "receipt_sha256": "c82c0bf01587b50484685099ed8cc8112f3c7d194f05fb0608e36ede00e7fcbf",
+      "exit": 1,
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch05/verification/consumer-sources/PullbackHomAtlasAudit-01.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/consumer-sources/PullbackHomAtlasAudit-01.lean",
+      "archive_sha256": "94a0b1355a8181e31a9463f750cabc370bc9fbd55a0be7efb68234ad68f221e2",
+      "hash_binding": "original command path; archive digest independently measured",
+      "raw_sha256": "eb1efe2af8b0556a4ec1dabd75e45deb37c51ea7a22e8fd59ed3f9119ce0d753",
+      "recorded_object_before": null,
+      "recorded_object_after": null
+    },
+    {
+      "stage": "pullback-hom-atlas-independent",
+      "receipt": "pullback-hom-atlas-independent-02.json",
+      "receipt_sha256": "64b43b424905340d01236d0b337bc383a8a61112fa1df190f88e649c40736b3a",
+      "exit": 0,
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch05/verification/consumer-sources/PullbackHomAtlasAudit-02.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/consumer-sources/PullbackHomAtlasAudit-02.lean",
+      "archive_sha256": "fd7856fe99d9f08ad22412a0ac29504efda397a056ffc260e619f6651c2cf608",
+      "hash_binding": "original command path; archive digest independently measured",
+      "raw_sha256": "48b704e2deb77d014b60bf86fd7bb802aba1fc1c5d9fdb2516256546323546d6",
+      "recorded_object_before": null,
+      "recorded_object_after": null
+    },
+    {
+      "stage": "material-operator-norm-c1-source",
+      "receipt": "material-operator-norm-c1-source-01.json",
+      "receipt_sha256": "2088fef91a316d02729187cbac48f09a07a600d46d015a6b7960c637be57e2a7",
+      "exit": 1,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/verified-material-operator-norm-c1/CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.olean",
+        "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialOperatorNormC1-01.lean",
+      "archive_sha256": "c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "95c96bfdd891c39119aac9a5115eba92bc65b0827fd497fbf4d22f564e8cef70",
+      "recorded_object_before": null,
+      "recorded_object_after": null
+    },
+    {
+      "stage": "material-operator-norm-c1-source",
+      "receipt": "material-operator-norm-c1-source-02.json",
+      "receipt_sha256": "01a161e6c26c19e52612c8494471fa3aad935b8d05658a1ba74d4fbde8051ddb",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.olean",
+        "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialOperatorNormC1-02.lean",
+      "archive_sha256": "c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "1fcdffad715bf27a0d61dce06b48a206ef385c9cce59f65e2a30198952c766ca",
+      "recorded_object_before": null,
+      "recorded_object_after": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014"
+    },
+    {
+      "stage": "material-operator-norm-c1-reader",
+      "receipt": "material-operator-norm-c1-reader-01.json",
+      "receipt_sha256": "100e94c2e8b714ce927e6e68bc9bbf22635fd09ea598c6c1bd5ec8fc44a71132",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/ChecksMaterialOperatorNormImport.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialOperatorNormC1Reader-01.lean",
+      "archive_sha256": "607c3792c29a8ac5c1fd24795587d3308a4b0d00a78c48100889c331dcc1e77c",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "1fcdffad715bf27a0d61dce06b48a206ef385c9cce59f65e2a30198952c766ca",
+      "recorded_object_before": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014",
+      "recorded_object_after": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014"
+    },
+    {
+      "stage": "material-operator-difference-source",
+      "receipt": "material-operator-difference-source-01.json",
+      "receipt_sha256": "3c91e31381152e3c5f2b7d6ac05c664219688893fe2ae1a844ba56114783c153",
+      "exit": 1,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.olean",
+        "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialOperatorNormC2-01.lean",
+      "archive_sha256": "be151c0b91a88454169a5c982837b9a52f93d5829d96d33493dc9e44e62e8eee",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "e4bb0b040d799e436626f3326a7056f1947cdc66efab54aaea3f6f2bc709a6c0",
+      "recorded_object_before": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014",
+      "recorded_object_after": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014"
+    },
+    {
+      "stage": "material-operator-difference-source",
+      "receipt": "material-operator-difference-source-02.json",
+      "receipt_sha256": "31873107a30c5e7ceaa639027d39c9bb5994c0c8793be0b482ea9d039d6e0d7e",
+      "exit": 1,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.olean",
+        "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialOperatorNormC2-02.lean",
+      "archive_sha256": "a0a50cf98d711785629ef6443b3b4422bb2e9220683ad8ec5587e9b57d34eccf",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "2db32cc2b1a47d67f424c0b1288a77630d47f0035cc8d54a29a2cd85804b673b",
+      "recorded_object_before": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014",
+      "recorded_object_after": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014"
+    },
+    {
+      "stage": "material-operator-difference-source",
+      "receipt": "material-operator-difference-source-03.json",
+      "receipt_sha256": "51acbba131df4c3e00c204ef5a46aa136559afbe0d023fb237451cc3a9c02f35",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.olean",
+        "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialOperatorNormC2-03.lean",
+      "archive_sha256": "0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "8ec41b722660a926e0d2f34424948787a0ce33548f1612ef9627e27d5dd326a4",
+      "recorded_object_before": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014",
+      "recorded_object_after": "716b1d72b832c535feeaf5ae16116608324e88b110a2ce453f743b9ed71998a3"
+    },
+    {
+      "stage": "material-operator-difference-reader",
+      "receipt": "material-operator-difference-reader-01.json",
+      "receipt_sha256": "904dd48e353fd2b2b07bb722b8244f1139edd52efd52577162574cfb5297ec3b",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/ChecksMaterialOperatorNormFullImport.lean"
+      ],
+      "input_archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialOperatorNormC2Reader-01.lean",
+      "archive_sha256": "225358f118fe445b2077330a84c9ff71e268f73e42c619c883462e335eda4136",
+      "hash_binding": "original receipt snapshot digest",
+      "raw_sha256": "8ec41b722660a926e0d2f34424948787a0ce33548f1612ef9627e27d5dd326a4",
+      "recorded_object_before": "716b1d72b832c535feeaf5ae16116608324e88b110a2ce453f743b9ed71998a3",
+      "recorded_object_after": "716b1d72b832c535feeaf5ae16116608324e88b110a2ce453f743b9ed71998a3"
+    }
+  ],
+  "archived_custom_runners": {
+    "CriticalEmbedding/NewBatch05/verification/operator_norm_continuity_check.py": {
+      "archive_sha256": "94a141d59599bea703e25f484fd78c99eaabf4559d496118a6541360e20d21f0",
+      "corresponding_attempts": [
+        "operator-norm-continuity-source-01",
+        "operator-norm-continuity-source-02",
+        "operator-norm-continuity-reader-01"
+      ],
+      "original_receipts_record_runner_byte_hash": false
+    },
+    "CriticalEmbedding/NewBatch05/verification/operator_norm_continuity_subspace_check.py": {
+      "archive_sha256": "94a88d3d5f916887c4d82d07a129dc37bce5477117a260c1cc2c8bd5a68c2768",
+      "corresponding_attempts": [
+        "operator-norm-continuity-reader-02"
+      ],
+      "original_receipts_record_runner_byte_hash": false
+    },
+    "CriticalEmbedding/NewBatch05/verification/material_operator_norm_c1_first_check.py": {
+      "archive_sha256": "bc7daa125006819e59f5f1e6e348c7a653a3360e7254e8b9c231789f56596d5c",
+      "corresponding_attempts": [
+        "material-operator-norm-c1-source-01"
+      ],
+      "original_receipts_record_runner_byte_hash": false
+    },
+    "CriticalEmbedding/NewBatch05/verification/material_operator_norm_c1_check.py": {
+      "archive_sha256": "e6939622dbe38d30d0c2ca8a9ff00db7a42b55e49058b39b4ea1ee88c1222137",
+      "corresponding_attempts": [
+        "material-operator-norm-c1-source-02",
+        "material-operator-norm-c1-reader-01"
+      ],
+      "original_receipts_record_runner_byte_hash": false
+    },
+    "CriticalEmbedding/NewBatch05/verification/material_operator_difference_check.py": {
+      "archive_sha256": "f13fd191a767ea86ea9eceb6004fddcb7aa48a7246d6f70f44b0a550b08f88db",
+      "corresponding_attempts": [
+        "material-operator-difference-source-01",
+        "material-operator-difference-source-02",
+        "material-operator-difference-source-03",
+        "material-operator-difference-reader-01"
+      ],
+      "original_receipts_record_runner_byte_hash": false
+    }
+  },
+  "native_historical_inputs": {
+    "operator-norm-continuity-source-01": {
+      "source": "0843d63047ded5737ec11933b101f258748f6efa8a31c4934893d044ff44b2e5",
+      "object": "36f46b280575b96c248f5ee3f01e4ee8cbeefb321034f248aad4a942d8132e77",
+      "plan": "633df50990817c0e3984100590ba5918e1a934b85ae2d26dd32f20b4d79cd2bb",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "operator-norm-continuity-source-02": {
+      "source": "0843d63047ded5737ec11933b101f258748f6efa8a31c4934893d044ff44b2e5",
+      "object": "36f46b280575b96c248f5ee3f01e4ee8cbeefb321034f248aad4a942d8132e77",
+      "plan": "633df50990817c0e3984100590ba5918e1a934b85ae2d26dd32f20b4d79cd2bb",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "operator-norm-continuity-reader-01": {
+      "source": "0843d63047ded5737ec11933b101f258748f6efa8a31c4934893d044ff44b2e5",
+      "object": "36f46b280575b96c248f5ee3f01e4ee8cbeefb321034f248aad4a942d8132e77",
+      "plan": "633df50990817c0e3984100590ba5918e1a934b85ae2d26dd32f20b4d79cd2bb",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "operator-norm-continuity-reader-02": {
+      "source": "0843d63047ded5737ec11933b101f258748f6efa8a31c4934893d044ff44b2e5",
+      "object": "36f46b280575b96c248f5ee3f01e4ee8cbeefb321034f248aad4a942d8132e77",
+      "plan": "633df50990817c0e3984100590ba5918e1a934b85ae2d26dd32f20b4d79cd2bb",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "subspace_source": "f8aee306655d3a872a3b7dab813611eb9658ccced082067111a7eb88285fdb8b",
+      "subspace_object": "501087a9f5e71f8ae96cf640586594526e002488808032141fd263e98e145030"
+    },
+    "material-operator-norm-c1-source-01": {
+      "UT35_source": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "UT35_object": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "plan": "832f41eaf4228bb78d19d93dc29d7541aaa7f9dd96344b5c6a08acc4ea3f9b52",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "registration": "e407e799e0945a824511fcf20bc06251cd90aff86adbc5ca2085410374212fc4"
+    },
+    "material-operator-norm-c1-source-02": {
+      "UT35_source": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "UT35_object": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "plan": "832f41eaf4228bb78d19d93dc29d7541aaa7f9dd96344b5c6a08acc4ea3f9b52",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "registration": "e407e799e0945a824511fcf20bc06251cd90aff86adbc5ca2085410374212fc4"
+    },
+    "material-operator-norm-c1-reader-01": {
+      "UT35_source": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "UT35_object": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "plan": "832f41eaf4228bb78d19d93dc29d7541aaa7f9dd96344b5c6a08acc4ea3f9b52",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "registration": "e407e799e0945a824511fcf20bc06251cd90aff86adbc5ca2085410374212fc4"
+    },
+    "material-operator-difference-source-01": {
+      "UT35_source": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "UT35_object": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "plan": "832f41eaf4228bb78d19d93dc29d7541aaa7f9dd96344b5c6a08acc4ea3f9b52",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "registration": "e407e799e0945a824511fcf20bc06251cd90aff86adbc5ca2085410374212fc4",
+      "UT36_source": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+      "UT36_object": "e46cc66189bd4b8815ff28560ce0df569034ed2ee5d4151f347b0bfcfe5bef99",
+      "UT11_source": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+      "UT11_object": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336",
+      "ContMDiffSection_source": "38dbc0e533de0143f706920f672a4fa859c6cb05317aeb436fd4cedd5a9051bd",
+      "ContMDiffSection_object": "72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c",
+      "C2_plan": "ec95d7cce7bb4c77f738102af3f2c966f0378ed226d50badc25da55bafe644ad",
+      "C2_registration": "88f5d4336e5f8afabcf68c6fdfa9fc4dee0045d41d37cceb054ca6e558c08be6",
+      "C1_historical_source": "c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd",
+      "C1_historical_object": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014"
+    },
+    "material-operator-difference-source-02": {
+      "UT35_source": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "UT35_object": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "plan": "832f41eaf4228bb78d19d93dc29d7541aaa7f9dd96344b5c6a08acc4ea3f9b52",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "registration": "e407e799e0945a824511fcf20bc06251cd90aff86adbc5ca2085410374212fc4",
+      "UT36_source": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+      "UT36_object": "e46cc66189bd4b8815ff28560ce0df569034ed2ee5d4151f347b0bfcfe5bef99",
+      "UT11_source": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+      "UT11_object": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336",
+      "ContMDiffSection_source": "38dbc0e533de0143f706920f672a4fa859c6cb05317aeb436fd4cedd5a9051bd",
+      "ContMDiffSection_object": "72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c",
+      "C2_plan": "ec95d7cce7bb4c77f738102af3f2c966f0378ed226d50badc25da55bafe644ad",
+      "C2_registration": "88f5d4336e5f8afabcf68c6fdfa9fc4dee0045d41d37cceb054ca6e558c08be6",
+      "C1_historical_source": "c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd",
+      "C1_historical_object": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014"
+    },
+    "material-operator-difference-source-03": {
+      "UT35_source": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "UT35_object": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "plan": "832f41eaf4228bb78d19d93dc29d7541aaa7f9dd96344b5c6a08acc4ea3f9b52",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "registration": "e407e799e0945a824511fcf20bc06251cd90aff86adbc5ca2085410374212fc4",
+      "UT36_source": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+      "UT36_object": "e46cc66189bd4b8815ff28560ce0df569034ed2ee5d4151f347b0bfcfe5bef99",
+      "UT11_source": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+      "UT11_object": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336",
+      "ContMDiffSection_source": "38dbc0e533de0143f706920f672a4fa859c6cb05317aeb436fd4cedd5a9051bd",
+      "ContMDiffSection_object": "72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c",
+      "C2_plan": "ec95d7cce7bb4c77f738102af3f2c966f0378ed226d50badc25da55bafe644ad",
+      "C2_registration": "88f5d4336e5f8afabcf68c6fdfa9fc4dee0045d41d37cceb054ca6e558c08be6",
+      "C1_historical_source": "c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd",
+      "C1_historical_object": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014"
+    },
+    "material-operator-difference-reader-01": {
+      "UT35_source": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "UT35_object": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "plan": "832f41eaf4228bb78d19d93dc29d7541aaa7f9dd96344b5c6a08acc4ea3f9b52",
+      "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "registration": "e407e799e0945a824511fcf20bc06251cd90aff86adbc5ca2085410374212fc4",
+      "UT36_source": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+      "UT36_object": "e46cc66189bd4b8815ff28560ce0df569034ed2ee5d4151f347b0bfcfe5bef99",
+      "UT11_source": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+      "UT11_object": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336",
+      "ContMDiffSection_source": "38dbc0e533de0143f706920f672a4fa859c6cb05317aeb436fd4cedd5a9051bd",
+      "ContMDiffSection_object": "72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c",
+      "C2_plan": "ec95d7cce7bb4c77f738102af3f2c966f0378ed226d50badc25da55bafe644ad",
+      "C2_registration": "88f5d4336e5f8afabcf68c6fdfa9fc4dee0045d41d37cceb054ca6e558c08be6",
+      "C1_historical_source": "c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd",
+      "C1_historical_object": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014"
+    }
+  },
+  "historical_vs_current_inputs": {
+    "source": {
+      "native": "0843d63047ded5737ec11933b101f258748f6efa8a31c4934893d044ff44b2e5",
+      "current": "0843d63047ded5737ec11933b101f258748f6efa8a31c4934893d044ff44b2e5",
+      "same_bytes": true,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Topology/VectorBundle/Riemannian.lean"
+    },
+    "object": {
+      "native": "36f46b280575b96c248f5ee3f01e4ee8cbeefb321034f248aad4a942d8132e77",
+      "current": "36f46b280575b96c248f5ee3f01e4ee8cbeefb321034f248aad4a942d8132e77",
+      "same_bytes": true,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/VectorBundle/Riemannian.olean"
+    },
+    "subspace_source": {
+      "native": "f8aee306655d3a872a3b7dab813611eb9658ccced082067111a7eb88285fdb8b",
+      "current": "f8aee306655d3a872a3b7dab813611eb9658ccced082067111a7eb88285fdb8b",
+      "same_bytes": true,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Subspace.lean"
+    },
+    "subspace_object": {
+      "native": "501087a9f5e71f8ae96cf640586594526e002488808032141fd263e98e145030",
+      "current": "501087a9f5e71f8ae96cf640586594526e002488808032141fd263e98e145030",
+      "same_bytes": true,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Subspace.olean"
+    },
+    "UT35_source": {
+      "native": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "current": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "same_bytes": true,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/OperatorNormContinuity.lean"
+    },
+    "UT35_object": {
+      "native": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "current": "9fb693c85d4b6a6457ffae83c12b0cccda63ff43793ccba45287f0be72072d2d",
+      "same_bytes": false,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/OperatorNormContinuity.olean"
+    },
+    "ContMDiffSection_source": {
+      "native": "38dbc0e533de0143f706920f672a4fa859c6cb05317aeb436fd4cedd5a9051bd",
+      "current": "38dbc0e533de0143f706920f672a4fa859c6cb05317aeb436fd4cedd5a9051bd",
+      "same_bytes": true,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.lean"
+    },
+    "ContMDiffSection_object": {
+      "native": "72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c",
+      "current": "72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c",
+      "same_bytes": true,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.olean"
+    },
+    "UT36_source": {
+      "native": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+      "current": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+      "same_bytes": true,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/PullbackHomAtlas.lean"
+    },
+    "UT36_object": {
+      "native": "e46cc66189bd4b8815ff28560ce0df569034ed2ee5d4151f347b0bfcfe5bef99",
+      "current": "d14c5fb2d00e4f2a23e55001092a5b20af81d7aca367a84b95d68a7ea62f99c4",
+      "same_bytes": false,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/PullbackHomAtlas.olean"
+    },
+    "UT11_source": {
+      "native": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+      "current": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+      "same_bytes": true,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean"
+    },
+    "UT11_object": {
+      "native": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336",
+      "current": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336",
+      "same_bytes": true,
+      "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.olean"
+    },
+    "UT35 producer": {
+      "historical_source": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "current_source": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "native": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+      "current": "9fb693c85d4b6a6457ffae83c12b0cccda63ff43793ccba45287f0be72072d2d",
+      "source_equal": true,
+      "same_bytes": false
+    },
+    "UT36 producer": {
+      "historical_source": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+      "current_source": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+      "native": "e46cc66189bd4b8815ff28560ce0df569034ed2ee5d4151f347b0bfcfe5bef99",
+      "current": "d14c5fb2d00e4f2a23e55001092a5b20af81d7aca367a84b95d68a7ea62f99c4",
+      "source_equal": true,
+      "same_bytes": false
+    },
+    "C1-only stage": {
+      "historical_source": "c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd",
+      "current_source": "0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8",
+      "native": "9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014",
+      "current": "346e5e746badce8995adb0515f4d20238ac30c8bf572263c1f8d4042c2ec1ec5",
+      "source_equal": false,
+      "same_bytes": false
+    },
+    "combined reader": {
+      "historical_source": "0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8",
+      "current_source": "0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8",
+      "native": "716b1d72b832c535feeaf5ae16116608324e88b110a2ce453f743b9ed71998a3",
+      "current": "346e5e746badce8995adb0515f4d20238ac30c8bf572263c1f8d4042c2ec1ec5",
+      "source_equal": true,
+      "same_bytes": false
+    }
+  },
+  "successful_combined_native_object": "716b1d72b832c535feeaf5ae16116608324e88b110a2ce453f743b9ed71998a3",
+  "root_review_sha256": "fb39c438355f6325eeab95a76b7876c73823b4a7a51c4fbc39dec42b303c530a",
+  "canonical_prebuild_attempts": {
+    "OperatorNormContinuity": [
+      {
+        "receipt": "packet12-prebuild-norm-01.json",
+        "receipt_sha256": "aa901500785500ecbec4ec31e31b0386546162fba7605d9e505ff04c92c339ff",
+        "command": [
+          "timeout",
+          "55s",
+          "lake",
+          "build",
+          "+CriticalEmbedding.NewBatch05.OperatorNormContinuity:leanArts"
+        ],
+        "exit_code": 0,
+        "raw_sha256": "aec08a0fd48ea003e67ca81daaf0ab722079df5f83cd5f5b30c24a29969e9cf3",
+        "elapsed_seconds": 9.876091668003937,
+        "jobs": 2100,
+        "extra_source_inventory_before": [],
+        "extra_source_inventory_after": []
+      }
+    ],
+    "PullbackHomAtlas": [
+      {
+        "receipt": "packet12-prebuild-atlas-01.json",
+        "receipt_sha256": "452a0037b189a28d5195ad5f31d0ce1daa5a656d1bdf4897c0959abc42e71ac2",
+        "command": [
+          "timeout",
+          "55s",
+          "lake",
+          "build",
+          "+CriticalEmbedding.NewBatch05.PullbackHomAtlas:leanArts"
+        ],
+        "exit_code": 0,
+        "raw_sha256": "fc82d0cc8cac4c503eb7f63fb6433a77eb4a8f70f46253bd73c42e3a4d4a67fe",
+        "elapsed_seconds": 44.19574341199768,
+        "jobs": 2911,
+        "extra_source_inventory_before": [],
+        "extra_source_inventory_after": []
+      }
+    ],
+    "ChecksMaterialOperatorNorm": [
+      {
+        "receipt": "packet12-prebuild-reader-01.json",
+        "receipt_sha256": "8104aaef763eb7266d2637193458b24fbc0f6f78eebb774d59f2efc783516e9e",
+        "command": [
+          "timeout",
+          "55s",
+          "lake",
+          "build",
+          "+CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm:leanArts"
+        ],
+        "exit_code": 0,
+        "raw_sha256": "5a9d8413f9735cfeb080bd1c0aa9cb2879d6cea8131f878bfcc6a31ee6b4dc21",
+        "elapsed_seconds": 38.8069881679985,
+        "jobs": 2914,
+        "extra_source_inventory_before": [],
+        "extra_source_inventory_after": []
+      }
+    ]
+  },
+  "canonical_module_traces": {
+    "OperatorNormContinuity": {
+      "trace_sha256": "e25faf2e3e2de1fee35aced8a3de2e66b44228f22b432c559b8ab53c844e882e",
+      "synthetic": false,
+      "dependency_hash": "62873389d44b3470",
+      "source_sha256": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "outputs": {
+        "OperatorNormContinuity.olean": {
+          "sha256": "9fb693c85d4b6a6457ffae83c12b0cccda63ff43793ccba45287f0be72072d2d",
+          "lake_output": "e3f93b994ce55f4c.olean",
+          "hash_file_sha256": "e7645021654e57a206b082b32d1f2c9fae3c937944e547aa222ced6829bf1704"
+        },
+        "OperatorNormContinuity.ilean": {
+          "sha256": "2eae13d543166a4b58d3a569cae028e4b7b2ff473f63e3b98c888183adb8ba24",
+          "lake_output": "6fb4d21dbff28eb0.ilean",
+          "hash_file_sha256": "d4217d5e51019a8693d30562b7dd6e54191353a7ef152f63a967def8cc16177e"
+        },
+        "OperatorNormContinuity.c": {
+          "sha256": "a0c51efb644a1c64d9e3917d0e924f92d66c871bf0c6409dd0bc9a738e6b7d0e",
+          "lake_output": "cdff81e78688afef.c",
+          "hash_file_sha256": "02740cbe089f8a44ce44ab189fa40b4c01d502cae03db8000f252c138ac03c99"
+        }
+      }
+    },
+    "PullbackHomAtlas": {
+      "trace_sha256": "a12f1dbb955e1d28798626359faae7b872eaf4bf2674fb7647fd70cf165281fd",
+      "synthetic": false,
+      "dependency_hash": "65d845dcde0d5fb3",
+      "source_sha256": "eb735d64762a484c8ab0dd39299f799b98ced09ce724ede4d61c62a76112db40",
+      "outputs": {
+        "PullbackHomAtlas.olean": {
+          "sha256": "d14c5fb2d00e4f2a23e55001092a5b20af81d7aca367a84b95d68a7ea62f99c4",
+          "lake_output": "be2a834b10efb24a.olean",
+          "hash_file_sha256": "cef5a88a4a541ce1b63cb3d220751eb50ac79da559d004bfe87ce36ac67f712e"
+        },
+        "PullbackHomAtlas.ilean": {
+          "sha256": "4fcee19dbc15421d6ae0a87546a6ae9dec134b96f57270d10e98ba6ea4ba2a5b",
+          "lake_output": "1e43502f64543bbb.ilean",
+          "hash_file_sha256": "b5bc5c8297db66da8bc32bc8b5b8be9734ce662e20127044107b936f89c49ff5"
+        },
+        "PullbackHomAtlas.c": {
+          "sha256": "f38e177feeb130f9c0a8d1a8ab80f125634476226726d410ac91137e2272743d",
+          "lake_output": "eb79ccce156e6878.c",
+          "hash_file_sha256": "b4403a5d28e587bb071d4492242cbec6ef94669b4be38c0256cdf279656b5b3f"
+        }
+      }
+    },
+    "ChecksMaterialOperatorNorm": {
+      "trace_sha256": "03d51ecbbfeed344cf004c2164f5bb1c985a7b921e36c34a600f9977a5123159",
+      "synthetic": false,
+      "dependency_hash": "5e35ef9187498da9",
+      "source_sha256": "0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8",
+      "outputs": {
+        "ChecksMaterialOperatorNorm.olean": {
+          "sha256": "346e5e746badce8995adb0515f4d20238ac30c8bf572263c1f8d4042c2ec1ec5",
+          "lake_output": "1cb9326f1096090a.olean",
+          "hash_file_sha256": "9654557e9b47af36fcc359b46528e3177276a19c131e24a4ebd1aa5067fc25ed"
+        },
+        "ChecksMaterialOperatorNorm.ilean": {
+          "sha256": "17b94d2382ecc948ed3dc96bbc65622eeeb612761f33d53d93f499da8fdef1f2",
+          "lake_output": "03ffe0f27a4cbddc.ilean",
+          "hash_file_sha256": "d1977182d2949b156d9da5d72fab0b9c4b6a26270023da61c147b2fe40d91e01"
+        },
+        "ChecksMaterialOperatorNorm.c": {
+          "sha256": "5ef4292b4147378bb7d0cb299a152cab0ed4ca4f21bfff6c7ce0fd73db79a49d",
+          "lake_output": "c37e3200a5da299a.c",
+          "hash_file_sha256": "a6a8de04073578040f487e7d2822bcb796ab6c65d356cecdc0019863db3586cb"
+        }
+      }
+    },
+    "AllMaterialOperatorNorm": {
+      "trace_sha256": "4ffa2b9a74af8342de20a95a389f9e9ec7594e4e57c9530b2b9de9c9c1df4b93",
+      "synthetic": false,
+      "dependency_hash": "2ac0836d8841fae5",
+      "source_sha256": "923dbd2a42cfa85f32c44ba99e5a49521f353b8528848b9297c6382ad7a4f80a",
+      "outputs": {
+        "AllMaterialOperatorNorm.olean": {
+          "sha256": "f6d497d46bf60d7882aefaf61233ec401a0b7cc07a74c69f0d1151b870e335b2",
+          "lake_output": "e01c815705d9f2bf.olean",
+          "hash_file_sha256": "85db9a56168c956e9b1d8c52ddeee2926564fe2574f3da9b956f4e5a75ac4290"
+        },
+        "AllMaterialOperatorNorm.ilean": {
+          "sha256": "3387112681cce000d33de7eda857f04b5801b822740577d222d0060bbce83a0f",
+          "lake_output": "0cb2e1522b7a6420.ilean",
+          "hash_file_sha256": "029482bd7ffc6998847421c2846ca079ae181183026b42c7e72b1a96390f60d6"
+        },
+        "AllMaterialOperatorNorm.c": {
+          "sha256": "6905fe3bc1750b7644fb672b5d91c596f7d841a49e98783f526887a776db5556",
+          "lake_output": "9ad4e9ce713c1fa1.c",
+          "hash_file_sha256": "12dd795051898196177f7c7a7b6f1cb531902595362f5d13c2053982f6e1e728"
+        }
+      }
+    }
+  },
+  "lake_command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch05.AllMaterialOperatorNorm",
+    "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm",
+    "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness",
+    "CriticalEmbedding.NewBatch05.ChecksTorusApproximation",
+    "CriticalEmbedding.NewBatch05.ChecksMaterialFloor",
+    "CriticalEmbedding.NewBatch05.ChecksMetricOperators",
+    "CriticalEmbedding.NewBatch05.ChecksHomAngle",
+    "CriticalEmbedding.NewBatch05.ChecksMaterialComparison",
+    "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison",
+    "CriticalEmbedding.NewBatch05.ChecksKernelChain",
+    "CriticalEmbedding.NewBatch05.ChecksCancellation",
+    "CriticalEmbedding.NewBatch05.ChecksNext",
+    "CriticalEmbedding.NewBatch05.Checks",
+    "CriticalEmbedding"
+  ],
+  "lake_target_count": 14,
+  "lake_exit": 0,
+  "lake_jobs": 4160,
+  "lake_elapsed_seconds": 108.92343106900807,
+  "lake_receipt": "packet12-lake-01.json",
+  "lake_log_sha256": "8a396812def6c24c5087cbcf66e6c6e96e62cc4e8c192adb1e3fc9111de9b6af",
+  "integration_attempts": [
+    {
+      "receipt": "packet12-lake-01.json",
+      "receipt_sha256": "d6dac525ec74ee12019d3607836b35d055439af02e683a668cb548c7f6e73bbd",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch05.AllMaterialOperatorNorm",
+        "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm",
+        "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness",
+        "CriticalEmbedding.NewBatch05.ChecksTorusApproximation",
+        "CriticalEmbedding.NewBatch05.ChecksMaterialFloor",
+        "CriticalEmbedding.NewBatch05.ChecksMetricOperators",
+        "CriticalEmbedding.NewBatch05.ChecksHomAngle",
+        "CriticalEmbedding.NewBatch05.ChecksMaterialComparison",
+        "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison",
+        "CriticalEmbedding.NewBatch05.ChecksKernelChain",
+        "CriticalEmbedding.NewBatch05.ChecksCancellation",
+        "CriticalEmbedding.NewBatch05.ChecksNext",
+        "CriticalEmbedding.NewBatch05.Checks",
+        "CriticalEmbedding"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "8a396812def6c24c5087cbcf66e6c6e96e62cc4e8c192adb1e3fc9111de9b6af",
+      "elapsed_seconds": 108.92343106900807,
+      "jobs": 4160,
+      "extra_source_inventory_before": [],
+      "extra_source_inventory_after": [
+        "CriticalEmbedding/NewBatch05/ChecksMaterialPolynomial.lean"
+      ]
+    }
+  ],
+  "main_theorem_proved": false
+}

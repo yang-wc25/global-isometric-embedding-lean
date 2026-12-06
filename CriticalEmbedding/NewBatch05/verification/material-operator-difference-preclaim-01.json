@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-06T00:16:24.699079+00:00",
+  "node": "B05-material-operator-norm-consumer-C2",
+  "main": "d52b9da6b0cb18e1cc7b33037e49c04adf385997",
+  "tree": "cb8ee7723f1fa0f72da4b056b24d83184451ed83",
+  "issue_comments_fully_read": 508,
+  "latest_foreign_read_comment_id": 7448165353,
+  "target": "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean",
+  "target_exists_with_prior_C1": true,
+  "prior_C1_source_sha256": "c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd",
+  "prior_C1_strict_source_and_full_header_import_exit": 0,
+  "C2_declaration_absent": true,
+  "C2_compiler_invocations": 0,
+  "C2_plan_sha256": "ec95d7cce7bb4c77f738102af3f2c966f0378ed226d50badc25da55bafe644ad",
+  "complete_C2_context_sha256": "a4848ba6b777be47a594d2e6d9b569604a1578ab627660914015b38188f54931",
+  "all_original_direct_agents_and_root_full_review": true,
+  "prior_C1_public_head_must_remain_unchanged": true,
+  "two_producer_strict_source_and_import_exit": 0,
+  "outside_packet11_scope": true
+}

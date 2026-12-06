@@ -1,0 +1,4 @@
+'CriticalEmbedding.NewBatch05.continuous_hom_bundle_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_opNorm_of_prescribed_metrics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,128 @@
+{
+  "utc": "2026-12-06T00:38:11.334424+00:00",
+  "result": "passed",
+  "stage": "Independent incremental static review of the five custom-runner archive records",
+  "reviewer": "independent_audit",
+  "prior_review_sha256": "686a60e7b289c4bfa4b63e8ea9cccfed391c0c089e67465f6c4e4e81dd8d5101",
+  "reviewed_previous_helper": {
+    "path": "prepare_packet12_revision2.py",
+    "sha256": "0c37ccb898574ddf3005bf61a9c6ed1c23d753276300f669b07ccddd030d2fb1"
+  },
+  "reviewed_replacement_helper": {
+    "path": "prepare_packet12.py",
+    "sha256": "19ce267821131d8c07c118994b48c0b1edf1f36c9f356298a8863a78295c7b08",
+    "bytes": 43505,
+    "lines": 696
+  },
+  "delta": "Five fixed filenames and digests with a disjoint mapping to eleven historical commands, candidate selection, and manifest reporting. The original SHA-bound fifteen-run and 68-source gates and the preceding immutable-readback checks are unchanged.",
+  "archives_verified": {
+    "operator_norm_continuity_check.py": {
+      "bytes": 3543,
+      "archive_sha256": "94a141d59599bea703e25f484fd78c99eaabf4559d496118a6541360e20d21f0",
+      "mapped_historical_receipts": [
+        {
+          "receipt": "operator-norm-continuity-source-01.json",
+          "receipt_sha256": "b8028f294ba2fd3c219032d320b30f2aec2aa90bdc14adc4db565df4e9123207",
+          "inputs_at_run": 4,
+          "exit": 1
+        },
+        {
+          "receipt": "operator-norm-continuity-source-02.json",
+          "receipt_sha256": "ee3e9e8c9de7845ac9190df26b929d08cca4cd7dd7b6643d0333f533ae79886a",
+          "inputs_at_run": 4,
+          "exit": 0
+        },
+        {
+          "receipt": "operator-norm-continuity-reader-01.json",
+          "receipt_sha256": "e1ae3ad01905799b25bbeaeab7ed7577990deb00c4f18fcbf4e52f105ac438fb",
+          "inputs_at_run": 4,
+          "exit": 1
+        }
+      ]
+    },
+    "operator_norm_continuity_subspace_check.py": {
+      "bytes": 3950,
+      "archive_sha256": "94a88d3d5f916887c4d82d07a129dc37bce5477117a260c1cc2c8bd5a68c2768",
+      "mapped_historical_receipts": [
+        {
+          "receipt": "operator-norm-continuity-reader-02.json",
+          "receipt_sha256": "49c0189136a459168b816ff89d524f7baefb8e1127d615ff869ebd3f18e5ea66",
+          "inputs_at_run": 6,
+          "exit": 0
+        }
+      ]
+    },
+    "material_operator_norm_c1_first_check.py": {
+      "bytes": 3962,
+      "archive_sha256": "bc7daa125006819e59f5f1e6e348c7a653a3360e7254e8b9c231789f56596d5c",
+      "mapped_historical_receipts": [
+        {
+          "receipt": "material-operator-norm-c1-source-01.json",
+          "receipt_sha256": "2088fef91a316d02729187cbac48f09a07a600d46d015a6b7960c637be57e2a7",
+          "inputs_at_run": 6,
+          "exit": 1
+        }
+      ]
+    },
+    "material_operator_norm_c1_check.py": {
+      "bytes": 3922,
+      "archive_sha256": "e6939622dbe38d30d0c2ca8a9ff00db7a42b55e49058b39b4ea1ee88c1222137",
+      "mapped_historical_receipts": [
+        {
+          "receipt": "material-operator-norm-c1-source-02.json",
+          "receipt_sha256": "01a161e6c26c19e52612c8494471fa3aad935b8d05658a1ba74d4fbde8051ddb",
+          "inputs_at_run": 6,
+          "exit": 0
+        },
+        {
+          "receipt": "material-operator-norm-c1-reader-01.json",
+          "receipt_sha256": "100e94c2e8b714ce927e6e68bc9bbf22635fd09ea598c6c1bd5ec8fc44a71132",
+          "inputs_at_run": 6,
+          "exit": 0
+        }
+      ]
+    },
+    "material_operator_difference_check.py": {
+      "bytes": 6087,
+      "archive_sha256": "f13fd191a767ea86ea9eceb6004fddcb7aa48a7246d6f70f44b0a550b08f88db",
+      "mapped_historical_receipts": [
+        {
+          "receipt": "material-operator-difference-source-01.json",
+          "receipt_sha256": "3c91e31381152e3c5f2b7d6ac05c664219688893fe2ae1a844ba56114783c153",
+          "inputs_at_run": 16,
+          "exit": 1
+        },
+        {
+          "receipt": "material-operator-difference-source-02.json",
+          "receipt_sha256": "31873107a30c5e7ceaa639027d39c9bb5994c0c8793be0b482ea9d039d6e0d7e",
+          "inputs_at_run": 16,
+          "exit": 1
+        },
+        {
+          "receipt": "material-operator-difference-source-03.json",
+          "receipt_sha256": "51acbba131df4c3e00c204ef5a46aa136559afbe0d023fb237451cc3a9c02f35",
+          "inputs_at_run": 16,
+          "exit": 0
+        },
+        {
+          "receipt": "material-operator-difference-reader-01.json",
+          "receipt_sha256": "904dd48e353fd2b2b07bb722b8244f1139edd52efd52577162574cfb5297ec3b",
+          "inputs_at_run": 16,
+          "exit": 0
+        }
+      ]
+    }
+  },
+  "runner_archive_count": 5,
+  "covered_custom_invocations": 11,
+  "remaining_invocations": "Four UT36 generic wrapper runs are separately included in the fifteen frozen native attempts.",
+  "provenance": "Compared archival script text with each recorded command, outputs, and input structure. The native receipts record commands and inputs and do not authenticate Python wrapper bytes at invocation time. The manifest records those archive digests separately.",
+  "earlier_findings_resolved": true,
+  "packet12_source_count": 68,
+  "native_query_count": 4,
+  "historical_native_invocations": 15,
+  "exact_canonical_target_count": 14,
+  "this_review_did_not_execute_or_import_the_helper": true,
+  "this_review_did_not_launch_lean_or_lake": true,
+  "candidate_publication_and_postreadback_certified_by_this_review": false
+}

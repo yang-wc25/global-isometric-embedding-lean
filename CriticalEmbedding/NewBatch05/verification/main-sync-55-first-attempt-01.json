@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-06T00:43:50.176520+00:00",
+  "actual_first_sync": {
+    "chunk_id": "1290cf",
+    "wall_time_seconds": 0.419389496,
+    "exit_code": 1,
+    "original_token_count": 25,
+    "output": "{'tag': 'main-sync-55', 'matched': 66, 'missing': ['CriticalEmbedding/CompactParametrix/DAG.json']}\n"
+  },
+  "matched": 66,
+  "missing": [
+    "CriticalEmbedding/CompactParametrix/DAG.json"
+  ],
+  "not_a_Lean_or_Lake_result": true
+}

@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-06T00:43:50.176785+00:00",
+  "immutable_commit": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+  "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+  "downloaded_bytes": 38397,
+  "actual_git_blob": "636698b77111747037f5c83debce0a25630a76e4",
+  "source_sha256": "a51a85a07930b7734a12f71eb2e3a5f96b679bded94df4b0e1142ef0062fd658",
+  "first_attempt_receipt_sha256": "83930a0ec60bde7959bb34abbffbf86a58897f0161160f6572016b18e6040d7a",
+  "literal_utf8_written": true
+}

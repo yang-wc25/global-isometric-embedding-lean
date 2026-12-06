@@ -950,3 +950,123 @@ That raw inventory is kept intact. The separate scope receipt SHA-256 is
 `933cda331dd98caf6fe4748780944fee5bd85ca3dacc0f109b20f525e4444014`.
 The current packet still awaits immutable publication, full readback and
 the exact post-download command. Main Theorem 1 remains open.
+
+
+## Eleventh immutable publication and actual post-download gate
+
+Packet 11 is published at `2de2f3e8d384b3edb841d19e9eaebbd993950c5c`,
+sole expected parent `7b318b60e5a9b453e08a76d76500ca70d4e5832f`, tree
+`1cd0251254eae66d273b900f0504fc3955eead27`, with one `force=false` main
+update. All 64 files (1,573,719 UTF-8 bytes) were fetched completely at that
+commit and compared by literal content and actual Git blob. The 581
+independently rebuilt directory objects return the same root tree. Only
+this window's 64 paths changed. Readback SHA-256:
+`35c8db59fd750e88a238204ab8f14859f66364946759e4d40d67307bba27a811`.
+
+The initial 58-file candidate SHA-256 was
+`c6854f13661f936fed824b6e99d22b7760f82b8b28c578e80848152c62f118d5`,
+with manifest `31109dc8a69b26c73d280e0c53974924ab6e5e76063dcc14e0538b327871c1fa`.
+The final-selection audit is
+`0145d1bd4523cf39bf7008cca24f76c49bd528bbde993936c4ba223e5bfc8954`.
+The audit and exact initial candidate/manifest copies, plus foreign-main
+syncs 51, 52 and 53, were appended. Only the mathematical manifest's parent
+field changed; the other 57 initial file contents remained frozen. Those
+syncs comprise 26 B10 files, 70 B03 files and 51 B09 files, with no existing
+Lean, owned source, root control or dependency-pin changes. The final
+candidate is `2ca9c5c72dc00f8ce30eb17b2271db4ce48e7809ef8e8dba6ae723d8afa8d4f6`;
+final manifest is `acc01643eaca1512585a8a904165d6763e86ea5050bc568bbe27b88b556a7048`.
+
+After the three downloaded source files were materialized, the exact
+thirteen-target command completed 4,156 jobs in 9.048992454001564 seconds,
+exit 0. Raw SHA-256:
+`5b081bf6723cf6619ea1ed9ff4f96efae2b448855faf30ae1a605edfe2573226`.
+The 64 selected hashes match before, after and current. The actual runner
+inventoried 67 sources; the three subsequent material-norm sources are
+explicitly outside this published scope. Their inventory also did not
+change during the run. Scope receipt SHA-256:
+`8abc3f4964d5cd66fd6fdf32267811ae39f8ad1f8ca19ad2f5ce4b7c0cc9a359`.
+
+## Twelfth native proof and fixed canonical scope
+
+UT35, UT36 and the two material-norm consumers have 15 actual strict
+processes, retained with their exact sources, receipts and raw output:
+UT35 producer/import exits 1,0,1,0; UT36 exits 1,0,1,0; C1-only exits
+1,0,0; final combined source/import exits 1,1,0,0. The seven failures
+remain failures. The C1-only stage does not add a duplicate query count.
+
+The accepted combined source is
+`0e11e5ee1606f1c2af5ac5df700dbee714fa11db62988dbd0128fe543ac0b0b8`.
+Source attempt 03 exited 0 in 16.689362933000666 seconds; the separate
+full-header import exited 0 in 15.148534564999864 seconds. Both raw logs
+are byte-for-byte identical, SHA-256
+`8ec41b722660a926e0d2f34424948787a0ce33548f1612ef9627e27d5dd326a4`.
+All four prescribed names occur once, each with precisely the standard
+three axioms. Both public heads and the C2 private atlas context agree
+with their plans; the original C1 declaration and proof remain verbatim.
+The independent audit SHA-256 is
+`f78a5c5fdcc164c169c45f94c94ca01935bc8326405667b7e990eff3008eaa57`.
+
+After aggregate registration 7448317333 was read back, its exact three
+imports were created with SHA-256
+`923dbd2a42cfa85f32c44ba99e5a49521f353b8528848b9297c6382ad7a4f80a`.
+All 64 inherited sources were compared with the immutable eleventh tree;
+adding four new paths fixes 68 selected sources. The pre-Lake scope
+receipt is `a746b3f12dbf8c3b418e49164bba83fed4c988ac6f97b7335e69e207e1acac7a`.
+The three canonical objects now have successful actual Lake traces, and
+the exact fourteen-target build has passed. Remote publication and
+post-download verification remain subsequent gates. The local query
+count is 189; the published count is 185 at this checkpoint.
+
+
+### Actual twelfth canonical gates
+
+Each prebuild used the registered 55-second bounded command under the
+one shared outer compiler lock. All three completed without a timeout:
+
+| Module | Jobs | Actual seconds | Exit | Raw SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| `OperatorNormContinuity` | 2100 | 9.876091668003937 | 0 | `aec08a0fd48ea003e67ca81daaf0ab722079df5f83cd5f5b30c24a29969e9cf3` |
+| `PullbackHomAtlas` | 2911 | 44.19574341199768 | 0 | `fc82d0cc8cac4c503eb7f63fb6433a77eb4a8f70f46253bd73c42e3a4d4a67fe` |
+| `ChecksMaterialOperatorNorm` | 2914 | 38.8069881679985 | 0 | `5a9d8413f9735cfeb080bd1c0aa9cb2879d6cea8131f878bfcc6a31ee6b4dc21` |
+
+The generated canonical objects are recorded separately from the earlier
+strict native objects. Actual nonsynthetic Lake traces bind each module,
+its original source command and its olean, ilean and C output hash marks.
+The transition receipt is
+`a39ee0cac223be0de7871260c96859d3d69debf32fa9b1cbb0d3850cfcee88cc`.
+Ordinary-import compatibility messages and replayed earlier warnings
+remain in the raw Lake logs; these logs are not represented as the
+warning-free independent strict calls.
+
+The exact fourteen-target `packet12-lake-01` command completed 4,160 jobs
+in 108.92343106900807 seconds, exit 0. Raw SHA-256:
+`8a396812def6c24c5087cbcf66e6c6e96e62cc4e8c192adb1e3fc9111de9b6af`;
+actual process receipt SHA-256:
+`d6dac525ec74ee12019d3607836b35d055439af02e683a668cb548c7f6e73bbd`.
+The fixed 68-source map agrees before, after and currently. The raw
+inventory was 68 before and 69 after because the separately registered
+`ChecksMaterialPolynomial.lean` was created during this call. That source
+is excluded from this packet and this command does not certify it.
+The richer scope receipt has SHA-256 `a7595e58956f6b7a8f73e03c8d5187933305f4e85cd83efb2dcfa1513fe27aa9`.
+
+The five separately archived custom Python runners describe eleven of
+the original fifteen calls. Those Lean receipts record commands and
+inputs, not the runner file hashes at invocation time; the five archive
+digests are explicitly separate evidence. All four UT36 calls remain
+covered by their actual generic-runner receipts. The final packing helper
+`19ce267821131d8c07c118994b48c0b1edf1f36c9f356298a8863a78295c7b08`
+has two independent static review receipts,
+`686a60e7b289c4bfa4b63e8ea9cccfed391c0c089e67465f6c4e4e81dd8d5101`
+and `82446589a9b48c5ad5a950938301f6199fa50c5de3e587e532cb3ac0f83b45d4`.
+Static review alone is not publication or post-download verification.
+
+
+Before the initial twelfth candidate, the next 67-file B03 publication at
+`f0c850cff2b84692d17d762f44a7e0209e06e466` was synchronized. The first
+exact-blob search found 66 files and exited 1 because the original
+`CompactParametrix/DAG.json` bytes were no longer in a local checkout.
+The file was fetched at that immutable commit, its UTF-8 Git blob verified
+and its exact bytes written. The next synchronization matched all 67
+files, exit 0. Both the first failed synchronization and the actual
+immutable-download recovery are retained; neither is a Lean result.
+No existing Lean source, root control, pin or owned path changed.

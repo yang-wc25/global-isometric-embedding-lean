@@ -1,0 +1,5 @@
+/workspace/scratch/b3e2c98215a8/agent_theorem_proof/OperatorNormContinuityImport.lean:31:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (b : B) → InnerProductSpace ℝ (Trivial B ZeroModel b)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'CriticalEmbedding.NewBatch05.continuous_hom_bundle_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]

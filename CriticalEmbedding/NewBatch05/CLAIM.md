@@ -182,3 +182,44 @@ The eleventh exact thirteen-target gate actually passes 4,156 jobs in
 local independent scope count to 185; 182 remain published at this
 checkpoint. The two-endpoint atlas, metric-reading consumers and their
 future integration do not enlarge the eleventh 64-source publication.
+
+
+## Continued lease: eleventh publication and twelfth fixed scope
+
+Packet 11 is fully published and read back at
+`2de2f3e8d384b3edb841d19e9eaebbd993950c5c`: 64 files, 1,573,719 bytes,
+581 independently reconstructed directory objects and three downloaded
+new source files. The post-download exact thirteen-target Lake command
+completed 4,156 jobs in 9.048992454 seconds, exit 0. Its published scope
+is 64 sources with 185 cumulative native queries.
+
+The exact C1 and C2 consumer heads were separately registered and read
+back in comments 7448158335 and 7448228707. The first registration preceded
+the reader source; the second truthfully recorded the existing verified
+C1-only file and absence of the new C2 declaration. The final combined
+strict run and fresh dual-header import now pass, with four standard-only
+queries and all failed attempts retained.
+
+Comment 7448317333 then registers the complete twelfth scope and sole
+new aggregate before that aggregate existed. The plan SHA-256 is
+`edf2ba6b7fac92286021fc1f2473a664d04b7df3cac2556abd59632b47e99e89`.
+It inherits 64 sources and adds four, names exactly four native queries
+and fourteen canonical targets. Root and the original three direct
+agents reviewed the same plan. The fixed fresh main was the eleventh
+commit; all 511 prior Issue comments were read by ID. Root alone creates
+the aggregate and performs canonical integration and main-only publication.
+Only the existing three direct agents continue. Original geometric held
+inputs, actual reference epimorphism, physical common constants, angular
+modulus and endpoint assembly keep their prior owners.
+
+
+The registered exact fourteen-target gate has now completed 4,160 jobs
+in 108.92343106900807 seconds, exit 0. All 68 selected source hashes
+agree before, after and currently. The generic runner inventoried 68
+files before and 69 after; the additional separately registered
+`ChecksMaterialPolynomial.lean` is outside this fixed packet. It is not
+counted or certified by this gate. The latest synchronized main is
+`f0c850cff2b84692d17d762f44a7e0209e06e466`; the preceding 37 B09
+and subsequent 67 B03 changes match immutable Git blobs and change no
+existing Lean, root control, pin or owned file. The original three direct agents continue their disjoint
+roles while root prepares the reviewed main-only publication.

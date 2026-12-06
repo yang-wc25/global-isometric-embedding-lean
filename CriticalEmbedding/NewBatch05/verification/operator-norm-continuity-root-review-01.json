@@ -1,0 +1,59 @@
+{
+  "utc": "2026-12-06T00:11:16.880914+00:00",
+  "reviewer": "root",
+  "source_sha256": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+  "plan_sha256": "633df50990817c0e3984100590ba5918e1a934b85ae2d26dd32f20b4d79cd2bb",
+  "complete_public_head_literal_equal": true,
+  "public_head_sha256": "b13b9f0263cf374e8b1c836186a34d6476737a1bcbbfddcfc3799002cc533b6c",
+  "only_one_public_declaration": true,
+  "all_attempts": [
+    {
+      "name": "operator-norm-continuity-source-01",
+      "receipt_sha256": "b8028f294ba2fd3c219032d320b30f2aec2aa90bdc14adc4db565df4e9123207",
+      "whole_exit": 1,
+      "elapsed_seconds": 10.30881390698778,
+      "snapshot_sha256": "d5fa6c2d0415e357a8728c00753c5b8463150c94b2534bd0fa0e854db1309d3e",
+      "raw_log_sha256": "99a2d85e3dcb6e99c19835ea3fe069b7994781621c49818fe30b57037a3b947c"
+    },
+    {
+      "name": "operator-norm-continuity-source-02",
+      "receipt_sha256": "ee3e9e8c9de7845ac9190df26b929d08cca4cd7dd7b6643d0333f533ae79886a",
+      "whole_exit": 0,
+      "elapsed_seconds": 7.1640376430004835,
+      "snapshot_sha256": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+      "raw_log_sha256": "f2ca75adf2bc8ec0a1d3e9c9d7a9327b4fdd65004d2fc79ae61689d2d3af7528"
+    },
+    {
+      "name": "operator-norm-continuity-reader-01",
+      "receipt_sha256": "e1ae3ad01905799b25bbeaeab7ed7577990deb00c4f18fcbf4e52f105ac438fb",
+      "whole_exit": 1,
+      "elapsed_seconds": 7.438434562005568,
+      "snapshot_sha256": "6a85d9bac45c2cf6899ee7d290089fb15295e2ea66ecb1300af18ee97157fe8b",
+      "raw_log_sha256": "5b6dca40761d2de558de1c1a7e1126b75680de9872c0ec868e92480896cace82"
+    },
+    {
+      "name": "operator-norm-continuity-reader-02",
+      "receipt_sha256": "49c0189136a459168b816ff89d524f7baefb8e1127d615ff869ebd3f18e5ea66",
+      "whole_exit": 0,
+      "elapsed_seconds": 4.306901985008153,
+      "snapshot_sha256": "80060fa2874aa12b27805c220ddbf6b45eafa6cdafaa307f37ef22f19c4fef0b",
+      "raw_log_sha256": "f2ca75adf2bc8ec0a1d3e9c9d7a9327b4fdd65004d2fc79ae61689d2d3af7528"
+    }
+  ],
+  "successful_native_query_count_per_run": 1,
+  "actual_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof_review": [
+    "Actual physical V_b and E_b operator norm; model spaces only coordinate charts.",
+    "Four near-one chart comparisons yield X<=r²Y and Y<=r²X in correct directions.",
+    "Original chart inverse identities give both forward/backward factorizations.",
+    "Strict upper/lower order cuts work for signed lower cuts, zero norm and zero fibers without division.",
+    "No finite-dimensional, completeness, compactness, T2, nonempty or global frame premise.",
+    "Fresh reader checks entire head, arbitrary-base real-line trivial bundles, and both zero-model trivial bundles."
+  ],
+  "head_extraction_note": "Initial comparison included the plan namespace closing line and failed; exact theorem-only extraction above matches. This was no Lean invocation.",
+  "scope": "Future packet; excluded from frozen packet11."
+}

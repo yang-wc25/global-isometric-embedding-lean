@@ -1,0 +1,3 @@
+import CriticalEmbedding.NewBatch05.AllTorusSmoothness
+import CriticalEmbedding.NewBatch05.OperatorNormContinuity
+import CriticalEmbedding.NewBatch05.PullbackHomAtlas

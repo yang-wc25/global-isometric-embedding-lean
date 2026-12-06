@@ -1,0 +1,35 @@
+{
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/OperatorNormContinuityImport.lean"
+  ],
+  "outer_flock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "0acf599f255d1ee7ed7a2a025a0b5703c5e26c747efc2f354986aab5f214d283",
+  "reader_sha256": "80060fa2874aa12b27805c220ddbf6b45eafa6cdafaa307f37ef22f19c4fef0b",
+  "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/OperatorNormContinuityReader-02.lean",
+  "snapshot_sha256": "80060fa2874aa12b27805c220ddbf6b45eafa6cdafaa307f37ef22f19c4fef0b",
+  "object_before": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+  "object_after": "57f0d705754a3857e13629155f381fec2aba675271861503cf9062c5c8bf1ab4",
+  "inputs": {
+    "source": "0843d63047ded5737ec11933b101f258748f6efa8a31c4934893d044ff44b2e5",
+    "object": "36f46b280575b96c248f5ee3f01e4ee8cbeefb321034f248aad4a942d8132e77",
+    "plan": "633df50990817c0e3984100590ba5918e1a934b85ae2d26dd32f20b4d79cd2bb",
+    "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "subspace_source": "f8aee306655d3a872a3b7dab813611eb9658ccced082067111a7eb88285fdb8b",
+    "subspace_object": "501087a9f5e71f8ae96cf640586594526e002488808032141fd263e98e145030"
+  },
+  "inputs_after": {
+    "source": "0843d63047ded5737ec11933b101f258748f6efa8a31c4934893d044ff44b2e5",
+    "object": "36f46b280575b96c248f5ee3f01e4ee8cbeefb321034f248aad4a942d8132e77",
+    "plan": "633df50990817c0e3984100590ba5918e1a934b85ae2d26dd32f20b4d79cd2bb",
+    "pins": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "subspace_source": "f8aee306655d3a872a3b7dab813611eb9658ccced082067111a7eb88285fdb8b",
+    "subspace_object": "501087a9f5e71f8ae96cf640586594526e002488808032141fd263e98e145030"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 4.306901985008153,
+  "raw_log_sha256": "f2ca75adf2bc8ec0a1d3e9c9d7a9327b4fdd65004d2fc79ae61689d2d3af7528"
+}

@@ -1,0 +1,21 @@
+CriticalEmbedding/NewBatch05/verification/consumer-sources/PullbackHomAtlasAudit-01.lean:93:18: error(lean.unknownIdentifier): Unknown identifier `«IZ».prod`
+@CriticalEmbedding.NewBatch05.contMDiff_pullback_bundleHom_iff_material_lift : ∀ {EM : Type u_1} {HM : Type u_2}
+  {M : Type u_3} {EX : Type u_4} {HX : Type u_5} {X : Type u_6} {EY : Type u_7} {HY : Type u_8} {Y : Type u_9}
+  [inst : NormedAddCommGroup EM] [inst_1 : NormedSpace ℝ EM] [inst_2 : TopologicalSpace HM]
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace HM M] {IM : ModelWithCorners ℝ EM HM}
+  [inst_5 : NormedAddCommGroup EX] [inst_6 : NormedSpace ℝ EX] [inst_7 : TopologicalSpace HX]
+  [inst_8 : TopologicalSpace X] [inst_9 : ChartedSpace HX X] {IX : ModelWithCorners ℝ EX HX}
+  [inst_10 : NormedAddCommGroup EY] [inst_11 : NormedSpace ℝ EY] [inst_12 : TopologicalSpace HY]
+  [inst_13 : TopologicalSpace Y] [inst_14 : ChartedSpace HY Y] {F : Type u_10} {G : Type u_11}
+  [inst_15 : NormedAddCommGroup F] [inst_16 : NormedSpace ℝ F] [inst_17 : NormedAddCommGroup G]
+  [inst_18 : NormedSpace ℝ G] {V : M → Type u_12} {E : M → Type u_13} [inst_19 : (m : M) → AddCommGroup (V m)]
+  [inst_20 : (m : M) → Module ℝ (V m)] [inst_21 : (m : M) → TopologicalSpace (V m)]
+  [inst_22 : (m : M) → AddCommGroup (E m)] [inst_23 : (m : M) → Module ℝ (E m)]
+  [inst_24 : (m : M) → TopologicalSpace (E m)] [inst_25 : ∀ (m : M), IsTopologicalAddGroup (E m)]
+  [inst_26 : ∀ (m : M), ContinuousSMul ℝ (E m)] [inst_27 : TopologicalSpace (TotalSpace F V)]
+  [inst_28 : FiberBundle F V] [inst_29 : VectorBundle ℝ F V] [inst_30 : TopologicalSpace (TotalSpace G E)]
+  [inst_31 : FiberBundle G E] [inst_32 : VectorBundle ℝ G E] (J : ModelWithCorners ℝ EY HY) (p : C^∞⟮IX, X; IM, M⟯)
+  (k : Y → X), ⋯
+'CriticalEmbedding.NewBatch05.contMDiff_pullback_bundleHom_iff_material_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
