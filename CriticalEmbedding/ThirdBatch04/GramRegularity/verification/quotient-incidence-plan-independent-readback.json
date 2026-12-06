@@ -1,0 +1,54 @@
+{
+  "kind": "Independent phase-one documentation readback",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "1c7467f0ef4fadc22045f17074487b1e94a4cc0b",
+  "initial_full_comparison_utc_minute": "2026-12-06T19:11Z",
+  "immutable_content_recheck_utc": "2026-12-06 19:22:44 UTC",
+  "method": "At the initial readback each complete GitHub fetch_file UTF-8 result at this commit matched the local source text and its independently computed Git blob. The follow-up retrieved the same fixed commit and recomputed Git blob, SHA-256 and size on the complete immutable bytes.",
+  "working_tree_note": "The later working graph changed during preparation of a documentation checkpoint. The graph evidence here uses the immutable phase-one file.",
+  "file_count": 3,
+  "total_bytes": 17548,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/QuotientIncidencePlan.md",
+      "bytes": 7814,
+      "git_blob": "737b4625c3e610a14dc90b30d29ce60889d0a419",
+      "sha256": "ccc1e504fee44fdc02d0c14492ee622e1c06cdbc498d210920a55d0360749a3f",
+      "complete_remote_utf8_matched_local_at_initial_readback": true,
+      "git_hash_object_rechecked_on_immutable_contents": true,
+      "source_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/1c7467f0ef4fadc22045f17074487b1e94a4cc0b/CriticalEmbedding/ThirdBatch04/GramRegularity/QuotientIncidencePlan.md"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/quotient-incidence-declaration.txt",
+      "bytes": 1363,
+      "git_blob": "14916cac22d857c384ced4ec25d34d206888b078",
+      "sha256": "f293b9132ade6b51c8e5a111cd5590bc698f3398392115efe3c3f68ee97ea9b0",
+      "complete_remote_utf8_matched_local_at_initial_readback": true,
+      "git_hash_object_rechecked_on_immutable_contents": true,
+      "source_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/1c7467f0ef4fadc22045f17074487b1e94a4cc0b/CriticalEmbedding/ThirdBatch04/GramRegularity/quotient-incidence-declaration.txt"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+      "bytes": 8371,
+      "git_blob": "fb6443bb0bba6c2a4b5bc303b1fa16d14bee1a14",
+      "sha256": "a8bfc06499734caa806070bff444028d15ebe2c4c22bba1be185b2e447306f75",
+      "complete_remote_utf8_matched_local_at_initial_readback": true,
+      "git_hash_object_rechecked_on_immutable_contents": true,
+      "source_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/1c7467f0ef4fadc22045f17074487b1e94a4cc0b/CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json"
+    }
+  ],
+  "checks": {
+    "header_bytes": 942,
+    "header_sha256": "3b6a3c9ac10c08e6bf6f6653a5a9f0963e7beae5fce5c99e47fb0d430b2d89b9",
+    "exact_header_present_in_plan": true,
+    "graph_nodes": 18,
+    "h9_internal_dependencies": [
+      "C01.4.H7",
+      "C01.4.H8"
+    ],
+    "frozen_aggregate_size": 14,
+    "h9_in_frozen_aggregate": false
+  },
+  "native_commands": [],
+  "claim": "This receipt verifies the published header, design and graph only."
+}

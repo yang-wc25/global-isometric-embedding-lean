@@ -1,0 +1,81 @@
+{
+  "schema": "critical04-plan-publication-v1",
+  "node": "G-H9",
+  "commit": "1c7467f0ef4fadc22045f17074487b1e94a4cc0b",
+  "parent": "7c85327330576c8e638509d8cee4cec5bcf3f434",
+  "expected_sha": "7c85327330576c8e638509d8cee4cec5bcf3f434",
+  "force": false,
+  "tree": "9b454eba71761039157fa1f573766e8334e20ffa",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/QuotientIncidencePlan.md",
+      "size": 7814,
+      "git_blob": "737b4625c3e610a14dc90b30d29ce60889d0a419",
+      "sha256": "ccc1e504fee44fdc02d0c14492ee622e1c06cdbc498d210920a55d0360749a3f",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/quotient-incidence-declaration.txt",
+      "size": 1363,
+      "git_blob": "14916cac22d857c384ced4ec25d34d206888b078",
+      "sha256": "f293b9132ade6b51c8e5a111cd5590bc698f3398392115efe3c3f68ee97ea9b0",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+      "size": 8371,
+      "git_blob": "fb6443bb0bba6c2a4b5bc303b1fa16d14bee1a14",
+      "sha256": "a8bfc06499734caa806070bff444028d15ebe2c4c22bba1be185b2e447306f75",
+      "full_content_equal": true
+    }
+  ],
+  "full_readback": true,
+  "preservation": {
+    "parent": "7c85327330576c8e638509d8cee4cec5bcf3f434",
+    "base_tree": "a7e84c374387f57ab9d97f4abf3b046d12f44720",
+    "candidate_tree": "9b454eba71761039157fa1f573766e8334e20ffa",
+    "root_siblings_preserved": 12,
+    "CE_siblings_preserved": 29,
+    "previous_entries": 13147,
+    "candidate_entries": 13149,
+    "changed_files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/QuotientIncidencePlan.md",
+        "sha": "737b4625c3e610a14dc90b30d29ce60889d0a419"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/quotient-incidence-declaration.txt",
+        "sha": "14916cac22d857c384ced4ec25d34d206888b078"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+        "sha": "fb6443bb0bba6c2a4b5bc303b1fa16d14bee1a14"
+      }
+    ],
+    "deleted_paths": [],
+    "canonical_lean_changed": 0
+  },
+  "prior_nonpublished_attempts": [
+    {
+      "candidate": "2b18e013585093b0b8fab5df78c8f338114ecf1a",
+      "parent": "f8bd9844f150ae5524125e44c18b044991a83951",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T19:10:40Z. Please include `3765:1082BA:1E5D14B:5677BE0:6B15B32F` when reporting this issue.'}]"
+          }
+        ],
+        "structuredContent": {
+          "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T19:10:40Z. Please include `3765:1082BA:1E5D14B:5677BE0:6B15B32F` when reporting this issue.'}]",
+          "error_code": "UNKNOWN"
+        },
+        "isError": true
+      },
+      "observed_head": "7c85327330576c8e638509d8cee4cec5bcf3f434",
+      "published": false
+    }
+  ],
+  "native_validation": "not run; phase-one documents only; canonical proof body not yet written",
+  "readback_utc": "2026-12-06 19:11:28 UTC"
+}

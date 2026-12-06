@@ -1,0 +1,310 @@
+{
+  "commit": "600810263c56a531e9276bc9e67dea60f2a9aa89",
+  "parent": "c40922afa842d9b3760a59d141765554a91b6766",
+  "tree": "23842afab5d4ef8f063f6d0b5041b630d4f6e979",
+  "expected_sha": "c40922afa842d9b3760a59d141765554a91b6766",
+  "force": false,
+  "update": {
+    "success": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+      "okay": true,
+      "sha": "14b1341bef3150ccea7cec1c8c8dc0345f1950b8",
+      "bytes": 6402,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/RESULTS.md",
+      "okay": true,
+      "sha": "0b24ecefaffc98a60acf4edc4eef4a0715ecafc0",
+      "bytes": 15779,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/README.md",
+      "okay": true,
+      "sha": "ab486a586eb4cc015435f211e29124927bf31744",
+      "bytes": 6540,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/ten-publication-01.json",
+      "okay": true,
+      "sha": "fffb22ef20fb2222d673deb33bd744f0e7ca492d",
+      "bytes": 19545,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/pivot-gram-plan-publication.json",
+      "okay": true,
+      "sha": "50f48db6eed836ee27658a5321ecda4238bf1734",
+      "bytes": 766,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/homogeneous-incidence-plan-publication.json",
+      "okay": true,
+      "sha": "0a50afd8bab92cb23543daf2ed82236a031ae7c8",
+      "bytes": 1070,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/quotient-family-plan-publication.json",
+      "okay": true,
+      "sha": "a2e27e7581ef09863d1f8072fa64d572f3632cb6",
+      "bytes": 1056,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-10-post-01.json",
+      "okay": true,
+      "sha": "09596caeaf2eb2206d9ad30e34f4cd93511ab9a6",
+      "bytes": 10435,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-10-post-01.log",
+      "okay": true,
+      "sha": "1c0b2c72f91135f710f0f9451153eec9fafd4753",
+      "bytes": 22260,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-10-post-01.json",
+      "okay": true,
+      "sha": "32ca742bd243bca276a259a9965699a1e29136fe",
+      "bytes": 10312,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-10-post-01.log",
+      "okay": true,
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "bytes": 1859,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-10-post-01.json",
+      "okay": true,
+      "sha": "fd2500215511828f7f13fce5a8be230d48aeac3e",
+      "bytes": 20342,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-10-post-01.log",
+      "okay": true,
+      "sha": "6aa6b53215d01203310891327f052f8e6667b561",
+      "bytes": 9017,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-schur-01.json",
+      "okay": true,
+      "sha": "884bc373519f7afbec1b19dd749b59c6af7fa8cd",
+      "bytes": 6742,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-schur-01.log",
+      "okay": true,
+      "sha": "ccd42ae1baddeca1c6bee3734f2510fb18e32909",
+      "bytes": 411,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-rectangular-schur-01.json",
+      "okay": true,
+      "sha": "825dbfc45f1836f9eb631af456678d35364bdb87",
+      "bytes": 6683,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-rectangular-schur-01.log",
+      "okay": true,
+      "sha": "c2434722e502104a6363d8557a6b7e20f516e0b8",
+      "bytes": 1816,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/h3-gate-01.log",
+      "okay": true,
+      "sha": "748f259f205dfca3e98f1071115bbfa582836378",
+      "bytes": 28,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/h3-gate-01-cancelled.json",
+      "okay": true,
+      "sha": "f86332e5119f4bb900574aaf21c3717f39a75728",
+      "bytes": 451,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-schur-gram-01-source.txt",
+      "okay": true,
+      "sha": "262c2082e655ffc922d37929ed1b49249060f434",
+      "bytes": 6111,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-schur-gram-01.log",
+      "okay": true,
+      "sha": "0e73b7f8e0faba0e718c13c8a83a73afb3907221",
+      "bytes": 533,
+      "encoding": "utf-8"
+    }
+  ],
+  "all_files_okay": true,
+  "commit_okay": true,
+  "preservation": {
+    "root_other_entries": 12,
+    "ce_other_entries": 29,
+    "owned_before": 83,
+    "owned_after": 101,
+    "changed_paths": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+        "sha": "14b1341bef3150ccea7cec1c8c8dc0345f1950b8",
+        "sha256": "ce053e09844eadc2878d55777f6d1aa00e0b275e5fc4ab95e600b8b7dac0fd55",
+        "size": 6402
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/RESULTS.md",
+        "sha": "0b24ecefaffc98a60acf4edc4eef4a0715ecafc0",
+        "sha256": "2745a871698916378cd2cf6fd632c28d5ab6092a2fac62491d250dd82dbccded",
+        "size": 15779
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/README.md",
+        "sha": "ab486a586eb4cc015435f211e29124927bf31744",
+        "sha256": "e30aa35524f13b42e38168cc8c76c4ef2eba1c6c24958ae23430ba60e1fd0440",
+        "size": 6540
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/ten-publication-01.json",
+        "sha": "fffb22ef20fb2222d673deb33bd744f0e7ca492d",
+        "sha256": "9c853c276986a6d91cc088eb3e8fba39b0f2bed3b4b1cb8ffc1cab8d0b4d4c56",
+        "size": 19545
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/pivot-gram-plan-publication.json",
+        "sha": "50f48db6eed836ee27658a5321ecda4238bf1734",
+        "sha256": "ac8223e0b10a045cfdfca9435fa42ac1dc1de5490247a40e495cb245843e45f8",
+        "size": 766
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/homogeneous-incidence-plan-publication.json",
+        "sha": "0a50afd8bab92cb23543daf2ed82236a031ae7c8",
+        "sha256": "5765eacd47238580f9eae11975f35618307570c34c664926478326eaf6d66c6b",
+        "size": 1070
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/quotient-family-plan-publication.json",
+        "sha": "a2e27e7581ef09863d1f8072fa64d572f3632cb6",
+        "sha256": "ccdceaf0e9c45c3ca70d0aa1c1132a9914a0a71e6a5ec93267a996f90fe989b7",
+        "size": 1056
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-10-post-01.json",
+        "sha": "09596caeaf2eb2206d9ad30e34f4cd93511ab9a6",
+        "sha256": "d62cf87195745325f76202c14e48adf58a3128c1874bc3b5cfc10288208f0e44",
+        "size": 10435
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-10-post-01.log",
+        "sha": "1c0b2c72f91135f710f0f9451153eec9fafd4753",
+        "sha256": "1701475b323face45e0cbfc35d873b1051c67c89afd06469f273d47e0105d959",
+        "size": 22260
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-10-post-01.json",
+        "sha": "32ca742bd243bca276a259a9965699a1e29136fe",
+        "sha256": "d2eb4f2f6ab8c9980ac554bd5984ec202eecbaa9f4ec4c8afd490d820acd4aa2",
+        "size": 10312
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-10-post-01.log",
+        "sha": "edf47cd0eb65184b406252158a766c3a3bf512be",
+        "sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d",
+        "size": 1859
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-10-post-01.json",
+        "sha": "fd2500215511828f7f13fce5a8be230d48aeac3e",
+        "sha256": "16c0bfcf0f04b0254d77c7dbd7638b85e57302009119fe5f5219412ff44b670f",
+        "size": 20342
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-10-post-01.log",
+        "sha": "6aa6b53215d01203310891327f052f8e6667b561",
+        "sha256": "8e2547cf855f2d212b90f9a56795d3428ae8a813579c165ea57abb04de22019e",
+        "size": 9017
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-schur-01.json",
+        "sha": "884bc373519f7afbec1b19dd749b59c6af7fa8cd",
+        "sha256": "1062d4c2148b09460059a683dfefb05186535acb82cf555a4dcc11c256e224d4",
+        "size": 6742
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-schur-01.log",
+        "sha": "ccd42ae1baddeca1c6bee3734f2510fb18e32909",
+        "sha256": "315f3d79744dd0fbc1da0ffe6ce76c96937a5f9d73f59a51efb4ecf4353e6688",
+        "size": 411
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-rectangular-schur-01.json",
+        "sha": "825dbfc45f1836f9eb631af456678d35364bdb87",
+        "sha256": "f5336914be6fe723cc5801e49f2644b10eea3748abb1e97946d8a40854cdc9d1",
+        "size": 6683
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-rectangular-schur-01.log",
+        "sha": "c2434722e502104a6363d8557a6b7e20f516e0b8",
+        "sha256": "cb3e68a3ef0b4d0d82d7b0f964bfdd0641e5394dba873b6c29d32b645f1e629d",
+        "size": 1816
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/h3-gate-01.log",
+        "sha": "748f259f205dfca3e98f1071115bbfa582836378",
+        "sha256": "5ab6925b4fee6d48a96381ca98bb2d9039c6e4f1f5660f48090483c93544f194",
+        "size": 28
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/h3-gate-01-cancelled.json",
+        "sha": "f86332e5119f4bb900574aaf21c3717f39a75728",
+        "sha256": "18b47c3a12c88094e5836497c4eaac7bdaf685c0fb5a7ea705ddce2242a79c20",
+        "size": 451
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-schur-gram-01-source.txt",
+        "sha": "262c2082e655ffc922d37929ed1b49249060f434",
+        "sha256": "1d2031102d8fa08d43d5361c64047db41f0142f69028dbf32ebdba6f773163f5",
+        "size": 6111
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-schur-gram-01.log",
+        "sha": "0e73b7f8e0faba0e718c13c8a83a73afb3907221",
+        "sha256": "579f3304d5f48c603c94bf47bb5775be554554b92e0a1c2f3eaed16e68ee00fe",
+        "size": 533
+      }
+    ],
+    "all_other_leaf_mode_type_sha_preserved": true
+  },
+  "new_canonical_lean_sources": 0,
+  "native_gates_performed_for_this_documentation_commit": 0,
+  "earlier_failed_ref_attempts": [
+    {
+      "commit": "9f0a3c7444148de9c7b95a498932bb5112fc904f",
+      "parent": "4cf05a90b5303225678aab59af1731264893980e",
+      "observed_head_after_error": "e122074562acd22770a58c5cf5e35e64a338866a"
+    },
+    {
+      "commit": "71532016ad7162d279d11f4927976648b6348941",
+      "parent": "e122074562acd22770a58c5cf5e35e64a338866a",
+      "observed_head_after_error": "c40922afa842d9b3760a59d141765554a91b6766"
+    }
+  ]
+}

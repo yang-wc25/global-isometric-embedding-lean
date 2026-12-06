@@ -1,0 +1,40 @@
+@gram_eq_zero_iff_pivotRows.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {M : Type u_2} {N : Type u_3} [inst : Field.{u_1} K] [Fintype.{u_2} M]
+  [inst_2 : Fintype.{u_3} N] {c : ℕ} (P : Matrix.{u_2, u_3, u_1} M N K) (i : Function.Embedding.{1, u_2 + 1} (Fin c) M)
+  (j : Function.Embedding.{1, u_3 + 1} (Fin c) N) (Q : Matrix.{u_3, u_3, u_1} N N K),
+  Ne.{u_1 + 1} (Matrix.det.{u_1, 0} (Matrix.submatrix.{u_1, 0, u_2, u_3, 0} P ⇑i ⇑j)) 0 →
+    LE.le.{0} (Matrix.rank.{u_2, u_3, u_1} P) c →
+      (Eq.{max (u_1 + 1) (u_2 + 1)}
+          (HMul.hMul.{max (max u_1 u_2) u_3, max (max u_1 u_2) u_3, max u_1 u_2}
+            (HMul.hMul.{max (max u_1 u_2) u_3, max u_1 u_3, max (max u_1 u_2) u_3} P Q)
+            (Matrix.transpose.{u_1, u_2, u_3} P))
+          0 ↔
+        Eq.{u_1 + 1}
+          (HMul.hMul.{max u_1 u_3, max u_1 u_3, u_1}
+            (HMul.hMul.{max u_1 u_3, max u_1 u_3, max u_1 u_3}
+              (Matrix.submatrix.{u_1, 0, u_2, u_3, u_3} P (⇑i) id.{u_3 + 1}) Q)
+            (Matrix.transpose.{u_1, 0, u_3} (Matrix.submatrix.{u_1, 0, u_2, u_3, u_3} P (⇑i) id.{u_3 + 1})))
+          0)
+@rectangularRankAndGramZero_iff_jointZero : ∀ {c m n : ℕ}
+  (Q : Matrix.{0, 0, 0} (Fin (HAdd.hAdd.{0, 0, 0} c n)) (Fin (HAdd.hAdd.{0, 0, 0} c n)) ℝ)
+  (z : Prod.{0, 0} (RectPivotData c m n) (RectBlock m n)),
+  Membership.mem.{0, 0} (rectangularPivotOpen c m n) z →
+    have fullRows :=
+      Matrix.submatrix.{0, 0, 0, 0, 0}
+        (Matrix.fromBlocks.{0, 0, 0, 0, 0} (Matrix.of.{0, 0, 0} z.1.1) (Matrix.of.{0, 0, 0} z.1.2.1)
+          (Matrix.of.{0, 0, 0} z.1.2.2) (Matrix.of.{0, 0, 0} z.2))
+        id.{1} ⇑(Equiv.symm.{1, 1} finSumFinEquiv);
+    have topRows := fun w =>
+      Matrix.submatrix.{0, 0, 0, 0, 0}
+        (Matrix.fromCols.{0, 0, 0, 0} (Matrix.of.{0, 0, 0} w.1.1) (Matrix.of.{0, 0, 0} w.1.2.1)) id.{1}
+        ⇑(Equiv.symm.{1, 1} finSumFinEquiv);
+    Eq.{1} (Matrix.rank.{0, 0, 0} fullRows) c ∧
+        Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} fullRows Q) (Matrix.transpose.{0, 0, 0} fullRows)) 0 ↔
+      Eq.{1} (rectangularNormal z) 0 ∧
+        Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (topRows z) Q) (Matrix.transpose.{0, 0, 0} (topRows z))) 0
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gram_eq_zero_iff_pivotRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.rectangularRankAndGramZero_iff_jointZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

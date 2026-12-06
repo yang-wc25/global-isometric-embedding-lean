@@ -1,0 +1,135 @@
+{
+  "label": "pivot-gram-author-01",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/ThirdBatch04/GramRegularity/PivotGramZero.olean",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/PivotGramZero.lean"
+  ],
+  "cwd": "/workspace/scratch/6c2fc578a50e/critical-lean",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "lean_num_threads": 1,
+  "registered_plan_commit": "4b104ddf41c74d879a4e4ae2419ff7d039dcfd2f",
+  "waiting_for_lock_utc": "2026-12-06T17:26:22.899767+00:00",
+  "inputs": {
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/PivotGramPlan.md": {
+      "git_blob": "5a828d705f34e05d8aab9acd52fa096d81b932db",
+      "sha256": "1b907ed1814fd65c8c452ac6721a04014c4850cee532a9f068e78ff005991c99",
+      "size": 7241
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/pivot-gram-declarations.txt": {
+      "git_blob": "f52fd2ffb5db070e14df6451668ed6f3eb872aa9",
+      "sha256": "6ee2d5146eca9479c068921b21a7d344b01c8c5b1209c27322b3d1d0c5c28999",
+      "size": 1578
+    },
+    "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean": {
+      "git_blob": "8c41be7da9f1f6c160e61022cbc6dbd2200aed16",
+      "sha256": "ab044800a0239c8baf6783e643d0bf2d977fb3f5002e7a9c862c61cb57ab5a90",
+      "size": 3850
+    },
+    "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean": {
+      "git_blob": "a96c618885316203c51db6f362157b9627b314db",
+      "sha256": "f038d5964d17695ed6915a1675882310bed005835c37404c4ead373abf4827d2",
+      "size": 6379
+    },
+    "lakefile.lean": {
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "size": 360
+    },
+    "lean-toolchain": {
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "size": 25
+    },
+    "lake-manifest.json": {
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "size": 3531
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/PivotGramZero.lean": {
+      "git_blob": "9d092dfae6c4bcf2b2d4eeb11bd37c02240470ae",
+      "sha256": "18d093721bf2e5198823fbb37c5b74fc9dc174e70ad61deab5ce3900cb31e51e",
+      "size": 5002
+    }
+  },
+  "pins": {
+    "globalEmbedding": {
+      "locked": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "observed_head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+    },
+    "mathlib": {
+      "locked": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "observed_head": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    "plausible": {
+      "locked": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "observed_head": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    "LeanSearchClient": {
+      "locked": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "observed_head": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    "importGraph": {
+      "locked": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "observed_head": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    "proofwidgets": {
+      "locked": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "observed_head": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    "aesop": {
+      "locked": "4a174c490d8707121c4a9290800489f105d85e07",
+      "observed_head": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    "Qq": {
+      "locked": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "observed_head": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    "batteries": {
+      "locked": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "observed_head": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    "Cli": {
+      "locked": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "observed_head": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  },
+  "query_names": [
+    "gram_eq_zero_iff_pivotRows",
+    "rectangularRankAndGramZero_iff_jointZero"
+  ],
+  "frozen_heads_byte_equal": true,
+  "start_utc": "2026-12-06T18:24:09.003143+00:00",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "exit_code": 0,
+  "end_utc": "2026-12-06T18:24:23.233860+00:00",
+  "log_sha256": "8bdfce1016e442afef6f5ad48ad5c2266cdd77bddedfc5235c326751a8bb1179",
+  "log_bytes": 2491,
+  "inputs_unchanged": true,
+  "checked_declarations": [
+    {
+      "name": "gram_eq_zero_iff_pivotRows",
+      "printed_signature": "@gram_eq_zero_iff_pivotRows.{u_1, u_2,\n    u_3} : \u2200 {K : Type u_1} {M : Type u_2} {N : Type u_3} [inst : Field.{u_1} K] [Fintype.{u_2} M]\n  [inst_2 : Fintype.{u_3} N] {c : \u2115} (P : Matrix.{u_2, u_3, u_1} M N K) (i : Function.Embedding.{1, u_2 + 1} (Fin c) M)\n  (j : Function.Embedding.{1, u_3 + 1} (Fin c) N) (Q : Matrix.{u_3, u_3, u_1} N N K),\n  Ne.{u_1 + 1} (Matrix.det.{u_1, 0} (Matrix.submatrix.{u_1, 0, u_2, u_3, 0} P \u21d1i \u21d1j)) 0 \u2192\n    LE.le.{0} (Matrix.rank.{u_2, u_3, u_1} P) c \u2192\n      (Eq.{max (u_1 + 1) (u_2 + 1)}\n          (HMul.hMul.{max (max u_1 u_2) u_3, max (max u_1 u_2) u_3, max u_1 u_2}\n            (HMul.hMul.{max (max u_1 u_2) u_3, max u_1 u_3, max (max u_1 u_2) u_3} P Q)\n            (Matrix.transpose.{u_1, u_2, u_3} P))\n          0 \u2194\n        Eq.{u_1 + 1}\n          (HMul.hMul.{max u_1 u_3, max u_1 u_3, u_1}\n            (HMul.hMul.{max u_1 u_3, max u_1 u_3, max u_1 u_3}\n              (Matrix.submatrix.{u_1, 0, u_2, u_3, u_3} P (\u21d1i) id.{u_3 + 1}) Q)\n            (Matrix.transpose.{u_1, 0, u_3} (Matrix.submatrix.{u_1, 0, u_2, u_3, u_3} P (\u21d1i) id.{u_3 + 1})))\n          0)",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "rectangularRankAndGramZero_iff_jointZero",
+      "printed_signature": "@rectangularRankAndGramZero_iff_jointZero : \u2200 {c m n : \u2115}\n  (Q : Matrix.{0, 0, 0} (Fin (HAdd.hAdd.{0, 0, 0} c n)) (Fin (HAdd.hAdd.{0, 0, 0} c n)) \u211d)\n  (z : Prod.{0, 0} (RectPivotData c m n) (RectBlock m n)),\n  Membership.mem.{0, 0} (rectangularPivotOpen c m n) z \u2192\n    have fullRows :=\n      Matrix.submatrix.{0, 0, 0, 0, 0}\n        (Matrix.fromBlocks.{0, 0, 0, 0, 0} (Matrix.of.{0, 0, 0} z.1.1) (Matrix.of.{0, 0, 0} z.1.2.1)\n          (Matrix.of.{0, 0, 0} z.1.2.2) (Matrix.of.{0, 0, 0} z.2))\n        id.{1} \u21d1(Equiv.symm.{1, 1} finSumFinEquiv);\n    have topRows := fun w =>\n      Matrix.submatrix.{0, 0, 0, 0, 0}\n        (Matrix.fromCols.{0, 0, 0, 0} (Matrix.of.{0, 0, 0} w.1.1) (Matrix.of.{0, 0, 0} w.1.2.1)) id.{1}\n        \u21d1(Equiv.symm.{1, 1} finSumFinEquiv);\n    Eq.{1} (Matrix.rank.{0, 0, 0} fullRows) c \u2227\n        Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} fullRows Q) (Matrix.transpose.{0, 0, 0} fullRows)) 0 \u2194\n      Eq.{1} (rectangularNormal z) 0 \u2227\n        Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (topRows z) Q) (Matrix.transpose.{0, 0, 0} (topRows z))) 0",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

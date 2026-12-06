@@ -7,7 +7,7 @@
     1047
   ],
   "publicIntegration": false,
-  "status": "Ten public declarations published and post-verified; H3-H9 phase-one plans prepared or published, new proof acceptance pending; Theorem 1 open",
+  "status": "Ten public declarations published and post-verified; H3-H9 phase-one published; H4/H5 author strict source passed, independent and new aggregate acceptance pending; Theorem 1 open",
   "nodes": [
     {
       "id": "C02.3.G1",
@@ -158,7 +158,7 @@
         "C01.4.H8"
       ],
       "claimComment": 7461521841,
-      "status": "phase-one published; source validation pending"
+      "status": "author strict source and complete type/axiom queries passed; independent source/consumer gate pending"
     },
     {
       "id": "C01.4.H5",
@@ -176,7 +176,7 @@
         "C01.4.H6"
       ],
       "claimComment": 7461521841,
-      "status": "phase-one published; source validation pending"
+      "status": "author strict source and complete type/axiom queries passed; independent source/consumer gate pending"
     },
     {
       "id": "C01.4.H6",
@@ -225,7 +225,7 @@
     },
     {
       "id": "C01.4.H8",
-      "status": "phase-one plan; source validation pending",
+      "status": "phase-one published and doubly read back; local candidate, no native validation yet",
       "publicDeclaration": "gramNondegenerateBadProjectionNull",
       "claim": 7462575029,
       "sourceLines": [
@@ -251,7 +251,7 @@
     },
     {
       "id": "C01.4.H9",
-      "status": "phase-one plan; source validation pending",
+      "status": "phase-one published and doubly read back; local candidate, no native validation yet",
       "publicDeclaration": "gramOriginalRankBoundedBadProjectionNull",
       "claim": 7463008429,
       "sourceLines": [

@@ -1,0 +1,105 @@
+import CriticalEmbedding.Coefficients.Continuation.RectangularPivot
+import CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal
+import Mathlib.Data.Matrix.ColumnRowPartitioned
+import Mathlib.Logic.Equiv.Fin.Basic
+
+/-! On a named invertible pivot, reconstruct the full Gram equation from the selected rows.
+Both sides use the original coefficient matrix in the same column coordinates. -/
+
+namespace CriticalEmbedding.ThirdBatch04.GramRegularity
+open CriticalEmbedding.Coefficients.Continuation
+
+/-- The pivot rows test the full homogeneous Gram equation on the rank stratum. -/
+theorem gram_eq_zero_iff_pivotRows {K M N : Type*} [Field K]
+    [Fintype M] [Fintype N] {c : ℕ}
+    (P : Matrix M N K) (i : Fin c ↪ M) (j : Fin c ↪ N)
+    (Q : Matrix N N K) (hpiv : (P.submatrix i j).det ≠ 0)
+    (hr : P.rank ≤ c) :
+    P * Q * P.transpose = 0 ↔
+      (P.submatrix i id) * Q * (P.submatrix i id).transpose = 0 := by
+  classical
+  let R := P.submatrix i id
+  constructor
+  · intro hall
+    have hleft : R * Q = (P * Q).submatrix i id :=
+      Matrix.submatrix_mul_equiv P Q i (Equiv.refl N) id
+    calc
+      R * Q * R.transpose = (P * Q).submatrix i id * R.transpose :=
+        congrArg (fun T => T * R.transpose) hleft
+      _ = (P * Q * P.transpose).submatrix i i :=
+        Matrix.submatrix_mul_equiv (P * Q) P.transpose i (Equiv.refl N) i
+      _ = (0 : Matrix M M K).submatrix i i := congrArg (fun T : Matrix M M K => T.submatrix i i) hall
+      _ = 0 := rfl
+  · intro hrows
+    let L := P.submatrix id j * (P.submatrix i j)⁻¹
+    have hrecon : P = L * R := calc
+      P = P.submatrix id j * ((P.submatrix i j)⁻¹ * R) :=
+        reconstructRectangularAtPivot P i j hpiv hr
+      _ = L * R := (Matrix.mul_assoc _ _ _).symm
+    calc
+      P * Q * P.transpose = (L * R) * Q * (L * R).transpose :=
+        congrArg (fun T : Matrix M N K => T * Q * T.transpose) hrecon
+      _ = L * (R * Q * R.transpose) * L.transpose := by
+        simp only [Matrix.transpose_mul, Matrix.mul_assoc]
+      _ = 0 := by rw [show R * Q * R.transpose = 0 from hrows, Matrix.mul_zero, Matrix.zero_mul]
+
+/-- Identify the exact zero set of the Schur and selected-row Gram equations. -/
+theorem rectangularRankAndGramZero_iff_jointZero {c m n : ℕ}
+    (Q : Matrix (Fin (c + n)) (Fin (c + n)) ℝ)
+    (z : RectPivotData c m n × RectBlock m n)
+    (hz : z ∈ rectangularPivotOpen c m n) :
+    let fullRows : Matrix (Fin c ⊕ Fin m) (Fin (c + n)) ℝ :=
+      (Matrix.fromBlocks (Matrix.of z.1.1) (Matrix.of z.1.2.1)
+        (Matrix.of z.1.2.2) (Matrix.of z.2)).submatrix
+        id (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c + n)).symm
+    let topRows : RectPivotData c m n × RectBlock m n →
+        Matrix (Fin c) (Fin (c + n)) ℝ := fun w =>
+      (Matrix.fromCols (Matrix.of w.1.1) (Matrix.of w.1.2.1)).submatrix
+        id (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c + n)).symm
+    (fullRows.rank = c ∧ fullRows * Q * fullRows.transpose = 0) ↔
+      rectangularNormal z = 0 ∧ topRows z * Q * (topRows z).transpose = 0 := by
+  let A := Matrix.of z.1.1
+  let B := Matrix.of z.1.2.1
+  let P := Matrix.fromBlocks A B (Matrix.of z.1.2.2) (Matrix.of z.2)
+  let e : Fin c ⊕ Fin n ≃ Fin (c + n) := finSumFinEquiv
+  let F := P.submatrix id e.symm
+  let R := (Matrix.fromCols A B).submatrix id e.symm
+  change (F.rank = c ∧ F * Q * F.transpose = 0) ↔
+    rectangularNormal z = 0 ∧ R * Q * R.transpose = 0
+  let i : Fin c ↪ Fin c ⊕ Fin m := Function.Embedding.inl
+  let j : Fin c ↪ Fin (c + n) := Function.Embedding.inl.trans e.toEmbedding
+  have hpivot : F.submatrix i j = A := by
+    ext u v
+    exact congrArg (P (Sum.inl u)) (e.symm_apply_apply (Sum.inl v))
+  have hrows : F.submatrix i id = R := by
+    ext u v
+    change P (Sum.inl u) (e.symm v) = Matrix.fromCols A B u (e.symm v)
+    cases e.symm v <;> rfl
+  have hdet : (F.submatrix i j).det ≠ 0 := by
+    rw [hpivot]
+    exact hz
+  have hminor : (F.submatrix i j).rank = c := by
+    simpa only [Fintype.card_fin] using Matrix.rank_of_det_ne_zero hdet
+  have hlower : c ≤ F.rank := hminor.symm.le.trans (F.rank_submatrix_le i j)
+  have hreindex : F.rank = P.rank := Matrix.rank_submatrix P (Equiv.refl _) e.symm
+  have hschur : F.rank ≤ c ↔ rectangularNormal z = 0 := by
+    rw [hreindex]
+    exact (rectangularNormalChartSpec z hz).1
+  have hgram (hr : F.rank ≤ c) : F * Q * F.transpose = 0 ↔ R * Q * R.transpose = 0 := by
+    rw [← hrows]
+    exact gram_eq_zero_iff_pivotRows F i j Q hdet hr
+  constructor
+  · rintro ⟨hr, hall⟩
+    exact ⟨hschur.mp hr.le, (hgram hr.le).mp hall⟩
+  · rintro ⟨hs, htop⟩
+    have hr := hschur.mpr hs
+    exact ⟨hr.antisymm hlower, (hgram hr).mpr htop⟩
+
+set_option pp.universes true in
+#check @gram_eq_zero_iff_pivotRows
+set_option pp.universes true in
+#check @rectangularRankAndGramZero_iff_jointZero
+#print axioms gram_eq_zero_iff_pivotRows
+#print axioms rectangularRankAndGramZero_iff_jointZero
+
+end CriticalEmbedding.ThirdBatch04.GramRegularity

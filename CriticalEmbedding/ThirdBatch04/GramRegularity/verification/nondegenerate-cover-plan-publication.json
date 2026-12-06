@@ -1,0 +1,42 @@
+{
+  "parent": "8af627fbbff082f9bf6f72f49736efc8788897ed",
+  "tree": "8c8aaf349e1cbef9d8848dd58bff1398a4239eac",
+  "commit": "e404823831d22b2512d158d4d6337c9d815faa31",
+  "delta": [
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/NondegenerateCoverPlan.md",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/nondegenerate-cover-declaration.txt",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json"
+  ],
+  "expected_sha": "8af627fbbff082f9bf6f72f49736efc8788897ed",
+  "force": false,
+  "update": {
+    "success": true
+  },
+  "all_other_leaves_preserved": true,
+  "owned_before": 101,
+  "owned_after": 103,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/NondegenerateCoverPlan.md",
+      "okay": true,
+      "sha": "d09edd41ea03b3f72858b31570811c08f20ebc2b",
+      "bytes": 11343
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/nondegenerate-cover-declaration.txt",
+      "okay": true,
+      "sha": "4b5586178920e99791f7df2fc1ddd86db1a1f1d7",
+      "bytes": 1383
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+      "okay": true,
+      "sha": "32d4e095bada1365cb79ad343538511d48b852d1",
+      "bytes": 7307
+    }
+  ],
+  "all_files_okay": true,
+  "commit_okay": true,
+  "readback_time": "2026-12-06 18:34:54 UTC",
+  "proof_bodies_in_packet": 0
+}

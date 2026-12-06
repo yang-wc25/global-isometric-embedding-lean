@@ -1,6 +1,6 @@
 # Validation records
 
-The accepted sources are `Algebra`, `Dimension`, `Differential`, `Incidence`, `HomogeneousFrame`, `All`, and `Checks`. The current aggregate contains ten proved theorems; H3–H7 have published plans and local candidates, with no accepted native result yet. The initial seven declarations were planned in commit `24609a3d7ce70f92c946130ae7989a41a3e6feb6`; G9 was planned in `49a027ffa94a282ffe89fb7d72fb12d05785ea1e`. Source hashes and complete commands are recorded with each run.
+The accepted sources are `Algebra`, `Dimension`, `Differential`, `Incidence`, `HomogeneousFrame`, `All`, and `Checks`. The current aggregate contains ten proved theorems. H3–H9 have published plans and local candidates; H4/H5 have a successful actual author gate, while their independent gate is pending. None of these successors is counted in the accepted aggregate yet. The initial seven declarations were planned in commit `24609a3d7ce70f92c946130ae7989a41a3e6feb6`; G9 was planned in `49a027ffa94a282ffe89fb7d72fb12d05785ea1e`. Source hashes and complete commands are recorded with each run.
 
 ## Commands on the unmodified project configuration
 
@@ -46,3 +46,32 @@ The default root currently imports only the prescribed-metric target proposition
 `TenPacket.json`, like `AffinePacket.json`, is an immutable historical snapshot. The graph and documentation in this checkpoint describe later pending work, and are not substituted into earlier native receipts. The next intended aggregate has fourteen declarations (G1–G7, G9, H1–H6); H7 is a separate later successor. `All.lean` and `Checks.lean` remain at ten until the four new declarations have actually passed their gates.
 
 At the 18:17 UTC checkpoint, the original H3 strict request had actually run and exited 1 on one unused final `simp` argument. `failed-schur-gram-01-source.txt` and `failed-schur-gram-01.log` preserve that exact failed attempt; it is not an accepted proof or axiom gate. The sole correction removes the redundant argument, leaving the frozen theorem header unchanged. The second strict/query attempt is pending.
+
+## Subsequent actual author result and phase-one readbacks
+
+`pivot-gram-author-01.json` and its original log record the first strict H4/H5
+source run at 18:24:09–18:24:23 UTC on 2026-12-06. It exited zero, printed
+both complete theorem types and exactly `propext`, `Classical.choice`, and
+`Quot.sound` for each, and preserved every recorded input and all ten package
+pins. `pivot-gram-author-01-source.txt` is the exact 5002-byte source of that
+run, Git blob `9d092dfae6c4bcf2b2d4eeb11bd37c02240470ae`. This archive is
+not a new canonical Lean import. The separate fresh-prefix independent
+source/consumer gate is still pending, so this author result does not expand
+`All.lean` or `Checks.lean`.
+
+`documentation-checkpoint-publication.json` records the 21-file full readback
+of `600810263c56a531e9276bc9e67dea60f2a9aa89` and preservation of every other
+leaf. `nondegenerate-cover-plan-publication.json` and
+`quotient-incidence-plan-publication.json` record the three-file phase-one
+readbacks at `e404823831d22b2512d158d4d6337c9d815faa31` and
+`1c7467f0ef4fadc22045f17074487b1e94a4cc0b`. All three are document-only
+publication records, not native theorem gates.
+
+H8 covers the actual nondegenerate homogeneous Gram bad set by its rank and
+pivot charts. H9 composes H7 and H8 on an explicitly rank-bounded smooth form
+family, keeping the original equation `P D Pᵀ=0` and one common raw tangent.
+Their bodies and real degenerate/moving-pivot consumers are prepared locally
+after full plan readbacks but have not run in Lean. H7, H8 and H9 remain
+separate successors to the fourteen-declaration H1–H6 integration plan.
+The current accepted count is still ten; the root remains a target
+proposition rather than a proof of Theorem 1.
