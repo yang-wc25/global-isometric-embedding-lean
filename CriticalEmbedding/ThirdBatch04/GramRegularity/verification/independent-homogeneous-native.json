@@ -1,0 +1,110 @@
+{
+  "started_utc": "2026-12-06T16:46:16.610775+00:00",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "command_cwd": "/workspace/scratch/6c2fc578a50e/audit-notes/homogeneous-01/sources",
+  "compilation_lock": "/workspace/shared/critical-lean-build.lock",
+  "lean_path": "/workspace/scratch/6c2fc578a50e/audit-notes/homogeneous-01/olean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/lib/lean",
+  "project_olean_excluded": true,
+  "prefix_initially_empty": true,
+  "commands": [
+    {
+      "file": "CriticalEmbedding/Coefficients/Checks/GramDifferential.lean",
+      "source_sha256": "8c12e91aae70204e1f9eb6e69210bafb65e369f2363d9dc962635302405082fe",
+      "git_blob": "025e1ff76c5a666726436c4b98977c106b27a0f1",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/homogeneous-01/olean/CriticalEmbedding/Coefficients/Checks/GramDifferential.olean",
+        "CriticalEmbedding/Coefficients/Checks/GramDifferential.lean"
+      ],
+      "start_utc": "2026-12-06T16:48:28.267657+00:00",
+      "end_utc": "2026-12-06T16:48:30.211708+00:00",
+      "exit_code": 0,
+      "output_sha256": "89fd25c4228f730b6f66f243ed898c56fc3e5d545d6f54646045a729d09d8e9b",
+      "combined_stdout_stderr": "'CriticalEmbedding.Coefficients.Phase1Check.gramDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean",
+      "source_sha256": "5c6d20948b333db57282a6dbbdf53710b3d7e065273c235859dbeb11b593e77c",
+      "git_blob": "a9ff6331f0ebf203d1a9d69c85ba49d47c93ac7b",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/homogeneous-01/olean/CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.olean",
+        "CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean"
+      ],
+      "start_utc": "2026-12-06T16:48:30.229958+00:00",
+      "end_utc": "2026-12-06T16:48:32.513810+00:00",
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "combined_stdout_stderr": ""
+    },
+    {
+      "file": "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean",
+      "source_sha256": "fe5a1a8072da48a2e015a3e88a705b468fdde689b14926cfd16dccc59a083c7e",
+      "git_blob": "d1a84e6596b530958cc61c1f2a21cfec1d733604",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/homogeneous-01/olean/CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.olean",
+        "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean"
+      ],
+      "start_utc": "2026-12-06T16:48:32.514716+00:00",
+      "end_utc": "2026-12-06T16:48:34.550979+00:00",
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "combined_stdout_stderr": ""
+    },
+    {
+      "file": "CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean",
+      "source_sha256": "b8c394c8fed9b17cf30632b62ebbf8a463e99ef9b83989794e0e4fdb126b2678",
+      "git_blob": "4d008e159d8d62c6d36d33a61efbe97fb890c7a1",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/homogeneous-01/olean/CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.olean",
+        "CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean"
+      ],
+      "start_utc": "2026-12-06T16:48:34.551952+00:00",
+      "end_utc": "2026-12-06T16:48:38.142702+00:00",
+      "exit_code": 0,
+      "output_sha256": "6e167a61ca2f750cdc5d6aa7366be201f1dbdb5c6e70639baf79794125bcdf8c",
+      "combined_stdout_stderr": "@gramFDeriv_range_of_fullRowRank.{u_1} : ∀ {K : Type u_1} [inst : RCLike.{u_1} K] {c r : ℕ}\n  (Y : Matrix.{0, 0, u_1} (Fin c) (Fin r) K) (D : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),\n  Matrix.IsSymm.{u_1, 0} D →\n    Eq.{1} (Matrix.rank.{0, 0, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D)) c →\n      Eq.{u_1 + 1}\n        (LinearMap.range.{u_1, u_1, u_1, u_1}\n          ↑(fderiv.{u_1, u_1, u_1} K\n              (fun W => HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} W D) (Matrix.transpose.{u_1, 0, 0} W)) Y))\n        (selfAdjointMatricesSubmodule.{u_1, 0} 1)\n@isotropicFrame_rank_and_normalRank.{u_1} : ∀ {K : Type u_1} [inst : RCLike.{u_1} K] {c r : ℕ}\n  (Y : Matrix.{0, 0, u_1} (Fin c) (Fin r) K) (D : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),\n  Matrix.IsSymm.{u_1, 0} D →\n    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} D) 0 →\n      Eq.{1} (Matrix.rank.{0, 0, u_1} Y) c →\n        Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) 0 →\n          LE.le.{0} (HMul.hMul.{0, 0, 0} 2 c) r ∧\n            Eq.{1}\n              (Module.finrank.{u_1, u_1} K\n                ↥(LinearMap.range.{u_1, u_1, u_1, u_1}\n                    ↑(fderiv.{u_1, u_1, u_1} K\n                        (fun W =>\n                          HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} W D) (Matrix.transpose.{u_1, 0, 0} W))\n                        Y)))\n              (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} c (HAdd.hAdd.{0, 0, 0} c 1)) 2)\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range_of_fullRowRank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.isotropicFrame_rank_and_normalRank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "file": "Observer.lean",
+      "source_sha256": "a6fcddc408b8b2433e17def545906b2a15a574366768bdfd59e189dbeb6f427c",
+      "git_blob": "ae024c00b218cbd2c7913cdf6eed6440c1ab08f8",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/homogeneous-01/olean/Observer.olean",
+        "Observer.lean"
+      ],
+      "start_utc": "2026-12-06T16:48:38.144145+00:00",
+      "end_utc": "2026-12-06T16:48:40.670965+00:00",
+      "exit_code": 0,
+      "output_sha256": "05b35bfe89f299701bb2409037eec78adfd88c4dabd03f5aadad949a4286c1b5",
+      "combined_stdout_stderr": "@gramFDeriv_range_of_fullRowRank : ∀ {K : Type u_1} [inst : RCLike K] {c r : ℕ} (Y : Matrix (Fin c) (Fin r) K)\n  (D : Matrix (Fin r) (Fin r) K),\n  D.IsSymm → (Y * D).rank = c → (↑(fderiv K (fun W => W * D * W.transpose) Y)).range = selfAdjointMatricesSubmodule 1\n@isotropicFrame_rank_and_normalRank : ∀ {K : Type u_1} [inst : RCLike K] {c r : ℕ} (Y : Matrix (Fin c) (Fin r) K)\n  (D : Matrix (Fin r) (Fin r) K),\n  D.IsSymm →\n    D.det ≠ 0 →\n      Y.rank = c →\n        Y * D * Y.transpose = 0 →\n          2 * c ≤ r ∧ Module.finrank K ↥(↑(fderiv K (fun W => W * D * W.transpose) Y)).range = c * (c + 1) / 2\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range_of_fullRowRank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.isotropicFrame_rank_and_normalRank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  ],
+  "lock_acquired_utc": "2026-12-06T16:48:28.265853+00:00",
+  "canonical_snapshot_unchanged": true,
+  "finished_utc": "2026-12-06T16:48:40.673435+00:00",
+  "observer_source": "import CriticalEmbedding.ThirdBatch04.GramRegularity.HomogeneousFrame\nimport Mathlib.Analysis.Complex.Basic\n\nopen CriticalEmbedding.ThirdBatch04.GramRegularity\nopen scoped Matrix.Norms.Elementwise\n\n#check @gramFDeriv_range_of_fullRowRank\n#check @isotropicFrame_rank_and_normalRank\n#print axioms gramFDeriv_range_of_fullRowRank\n#print axioms isotropicFrame_rank_and_normalRank\n\nprivate noncomputable def row : Matrix (Fin 1) (Fin 2) ℂ :=\n  fun _ j => if j = 0 then 1 else Complex.I\n\nprivate noncomputable def col : Matrix (Fin 2) (Fin 1) ℂ :=\n  fun i _ => if i = 0 then 1 else 0\n\nexample :\n    Module.finrank ℂ (LinearMap.range\n      (fderiv ℂ (fun W : Matrix (Fin 1) (Fin 2) ℂ =>\n        W * (1 : Matrix (Fin 2) (Fin 2) ℂ) * W.transpose) row).toLinearMap) = 1 := by\n  have hinv : row * col = 1 := by\n    ext i j\n    have hij : i = j := Subsingleton.elim _ _\n    subst j\n    norm_num [row, col, Matrix.mul_apply, Matrix.one_apply, Fin.sum_univ_two]\n  have hr : row.rank = 1 := by\n    have hs : Function.Surjective row.mulVec :=\n      Matrix.mulVec_surjective_iff_exists_right_inverse.mpr ⟨col, hinv⟩\n    simpa only [Fintype.card_fin] using Matrix.mulVec_surjective_iff_rank_eq_card.mp hs\n  have hz : row * (1 : Matrix (Fin 2) (Fin 2) ℂ) * row.transpose = 0 := by\n    rw [Matrix.mul_one]\n    ext i j\n    norm_num [row, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two, Complex.I_mul_I]\n  exact (isotropicFrame_rank_and_normalRank row 1 (by simp) (by simp) hr hz).2\n\nexample {K : Type*} [RCLike K] {r : ℕ}\n    (Y : Matrix (Fin 0) (Fin r) K) (D : Matrix (Fin r) (Fin r) K)\n    (hs : D.IsSymm) (hd : D.det ≠ 0) :\n    Module.finrank K (LinearMap.range (fderiv K\n      (fun W : Matrix (Fin 0) (Fin r) K => W * D * W.transpose) Y).toLinearMap) = 0 := by\n  have hrank : Y.rank = 0 := Nat.eq_zero_of_le_zero Y.rank_le_height\n  have hzero : Y * D * Y.transpose = 0 := Subsingleton.elim _ _\n  exact (isotropicFrame_rank_and_normalRank Y D hs hd hrank hzero).2\n",
+  "public_headers_byte_identical": [
+    "gramFDeriv_range_of_fullRowRank",
+    "isotropicFrame_rank_and_normalRank"
+  ],
+  "phase_one_commit": "dbfdf3531fce194793aaf7dc8081da27004fa187"
+}

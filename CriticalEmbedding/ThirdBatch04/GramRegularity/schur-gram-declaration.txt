@@ -1,0 +1,27 @@
+import CriticalEmbedding.ThirdBatch04.GramRegularity.HomogeneousFrame
+import CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal
+import Mathlib.Data.Matrix.ColumnRowPartitioned
+import Mathlib.Logic.Equiv.Fin.Basic
+
+namespace CriticalEmbedding.ThirdBatch04.GramRegularity
+
+open CriticalEmbedding.Coefficients.Continuation
+open scoped Matrix.Norms.Elementwise
+
+theorem rectangularSchurGramFDeriv_range_finrank {c m n : ℕ}
+    (Q : Matrix (Fin (c + n)) (Fin (c + n)) ℝ)
+    (hQ : Q.IsSymm) (hdet : Q.det ≠ 0)
+    (z : RectPivotData c m n × RectBlock m n)
+    (hz : z ∈ rectangularPivotOpen c m n) :
+    let topRows : RectPivotData c m n × RectBlock m n →
+        Matrix (Fin c) (Fin (c + n)) ℝ := fun w =>
+      (Matrix.fromCols (Matrix.of w.1.1) (Matrix.of w.1.2.1)).submatrix
+        id (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c + n)).symm
+    let joint := fun w : RectPivotData c m n × RectBlock m n =>
+      (rectangularNormal w, topRows w * Q * (topRows w).transpose)
+    let R := LinearMap.range (fderiv ℝ joint z).toLinearMap
+    R = (⊤ : Submodule ℝ (RectBlock m n)).prod
+        (selfAdjointMatricesSubmodule (1 : Matrix (Fin c) (Fin c) ℝ)) ∧
+      Module.finrank ℝ R = m * n + c * (c + 1) / 2
+
+end CriticalEmbedding.ThirdBatch04.GramRegularity

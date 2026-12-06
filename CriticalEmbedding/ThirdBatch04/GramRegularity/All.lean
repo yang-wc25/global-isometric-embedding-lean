@@ -1,1 +1,2 @@
 import CriticalEmbedding.ThirdBatch04.GramRegularity.Incidence
+import CriticalEmbedding.ThirdBatch04.GramRegularity.HomogeneousFrame

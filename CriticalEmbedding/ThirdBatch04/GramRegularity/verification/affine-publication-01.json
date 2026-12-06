@@ -1,0 +1,472 @@
+{
+  "started": "2026-12-06 16:52:36 UTC",
+  "ended": "2026-12-06 16:52:40 UTC",
+  "commit": "4de6e08e7730b58b10643f4c2e6af3dbc7e8c3ca",
+  "parent": "813cf55a0c8a4289b81bda547e69b43043448424",
+  "tree": "520fd79036b6ffcf2e94be9fd5289bdc19a826a3",
+  "commitOkay": true,
+  "allFilesOkay": true,
+  "fileCount": 53,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean",
+      "okay": true,
+      "git_blob": "a9ff6331f0ebf203d1a9d69c85ba49d47c93ac7b",
+      "expected": "a9ff6331f0ebf203d1a9d69c85ba49d47c93ac7b",
+      "bytes": 2399
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/All.lean",
+      "okay": true,
+      "git_blob": "ced089c72e856f78fd901d97b7efb71f7a2baf54",
+      "expected": "ced089c72e856f78fd901d97b7efb71f7a2baf54",
+      "bytes": 63
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Audit.md",
+      "okay": true,
+      "git_blob": "e1370f7231eadd2de6e6fda91e289c78719aae12",
+      "expected": "e1370f7231eadd2de6e6fda91e289c78719aae12",
+      "bytes": 7195
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/BLUEPRINT.md",
+      "okay": true,
+      "git_blob": "c384ec692be4f1c257a9b4c1826fd7c84c8d77a0",
+      "expected": "c384ec692be4f1c257a9b4c1826fd7c84c8d77a0",
+      "bytes": 6742
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean",
+      "okay": true,
+      "git_blob": "6edc6c32d22e8904e14404124b04b145fd0cbaf4",
+      "expected": "6edc6c32d22e8904e14404124b04b145fd0cbaf4",
+      "bytes": 689
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean",
+      "okay": true,
+      "git_blob": "3024e7244ab16aaa2eb70573d61b2b7b2d883484",
+      "expected": "3024e7244ab16aaa2eb70573d61b2b7b2d883484",
+      "bytes": 3417
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean",
+      "okay": true,
+      "git_blob": "d1a84e6596b530958cc61c1f2a21cfec1d733604",
+      "expected": "d1a84e6596b530958cc61c1f2a21cfec1d733604",
+      "bytes": 2084
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/G9Audit.md",
+      "okay": true,
+      "git_blob": "191fa0a89a49d0cf4db9b7dff0164198181bfa56",
+      "expected": "191fa0a89a49d0cf4db9b7dff0164198181bfa56",
+      "bytes": 3744
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean",
+      "okay": true,
+      "git_blob": "1f24ac061a21b149d8b9ed8f4bd1a52665b19c65",
+      "expected": "1f24ac061a21b149d8b9ed8f4bd1a52665b19c65",
+      "bytes": 3605
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/IncidencePlan.md",
+      "okay": true,
+      "git_blob": "913699c526026cf4a7d991a1e509306c41d4d6b8",
+      "expected": "913699c526026cf4a7d991a1e509306c41d4d6b8",
+      "bytes": 5207
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/RESULTS.md",
+      "okay": true,
+      "git_blob": "bbbecf960db1838b5618f48d08734764605099cc",
+      "expected": "bbbecf960db1838b5618f48d08734764605099cc",
+      "bytes": 7892
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/declarations.txt",
+      "okay": true,
+      "git_blob": "2632b1404402f29f3d182304df0a3b3cc58a2e24",
+      "expected": "2632b1404402f29f3d182304df0a3b3cc58a2e24",
+      "bytes": 2485
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/incidence-declaration.txt",
+      "okay": true,
+      "git_blob": "4eb252e52aaade87eaa7ca52f9dbfbc332dd7e0b",
+      "expected": "4eb252e52aaade87eaa7ca52f9dbfbc332dd7e0b",
+      "bytes": 1344
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+      "okay": true,
+      "git_blob": "6811c1f5eacc65630d1c51d849d4ab0f0887bd31",
+      "expected": "6811c1f5eacc65630d1c51d849d4ab0f0887bd31",
+      "bytes": 2983
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/README.md",
+      "okay": true,
+      "git_blob": "0876d49d243022d07bb3447cc9c9ff72dca26f8f",
+      "expected": "0876d49d243022d07bb3447cc9c9ff72dca26f8f",
+      "bytes": 3082
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-algebra.log",
+      "okay": true,
+      "git_blob": "306a2169109360b89fb1a84acce222b32a77e3a7",
+      "expected": "306a2169109360b89fb1a84acce222b32a77e3a7",
+      "bytes": 1272
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-algebra.sh",
+      "okay": true,
+      "git_blob": "b7bac8d8bc3eebe5b535766273e56654f5292904",
+      "expected": "b7bac8d8bc3eebe5b535766273e56654f5292904",
+      "bytes": 1284
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-all-01.json",
+      "okay": true,
+      "git_blob": "d275286b6a9380f5b46c8e1b5ed5bfb7e4db3c51",
+      "expected": "d275286b6a9380f5b46c8e1b5ed5bfb7e4db3c51",
+      "bytes": 1936
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-all-01.log",
+      "okay": true,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-01.json",
+      "okay": true,
+      "git_blob": "cf1c4c9c1dac181934c363ea6455978f7cf55fec",
+      "expected": "cf1c4c9c1dac181934c363ea6455978f7cf55fec",
+      "bytes": 1805
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-01.log",
+      "okay": true,
+      "git_blob": "37a516b56f1d1a74d04d5af92e27c9ae71ebe97b",
+      "expected": "37a516b56f1d1a74d04d5af92e27c9ae71ebe97b",
+      "bytes": 5015
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-02.json",
+      "okay": true,
+      "git_blob": "6b88befb240f6b2de5a4e96d1b2df7d2bdf46585",
+      "expected": "6b88befb240f6b2de5a4e96d1b2df7d2bdf46585",
+      "bytes": 15379
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-02.log",
+      "okay": true,
+      "git_blob": "6344b6f8b7c9f1f4630771f0d2a9c6061a7e15a5",
+      "expected": "6344b6f8b7c9f1f4630771f0d2a9c6061a7e15a5",
+      "bytes": 7229
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-g9-lake.log",
+      "okay": true,
+      "git_blob": "b802e41519f7047220e43517674542678b410dad",
+      "expected": "b802e41519f7047220e43517674542678b410dad",
+      "bytes": 8938
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-g9-strict-02.log",
+      "okay": true,
+      "git_blob": "4f39f71b0035c6a32785f5ebdd8133fa8f5175f5",
+      "expected": "4f39f71b0035c6a32785f5ebdd8133fa8f5175f5",
+      "bytes": 1783
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-g9-strict.sh",
+      "okay": true,
+      "git_blob": "6672f77fef1a04cc957f03bbede0640fae98890c",
+      "expected": "6672f77fef1a04cc957f03bbede0640fae98890c",
+      "bytes": 1330
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-default-01.json",
+      "okay": true,
+      "git_blob": "aed51396c47ff3d317ca326f2245ed1cd3e01802",
+      "expected": "aed51396c47ff3d317ca326f2245ed1cd3e01802",
+      "bytes": 6075
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-default-01.log",
+      "okay": true,
+      "git_blob": "f5a5092a5fe46af44c73256512399deacc077c8c",
+      "expected": "f5a5092a5fe46af44c73256512399deacc077c8c",
+      "bytes": 650
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-gram-incidence-01.json",
+      "okay": true,
+      "git_blob": "ac7e4520290f5649f51f0e09cccfc98d64815cc8",
+      "expected": "ac7e4520290f5649f51f0e09cccfc98d64815cc8",
+      "bytes": 6465
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-gram-incidence-01.log",
+      "okay": true,
+      "git_blob": "61f263bab6d90f02ba333ec2ba3b25af4a66273d",
+      "expected": "61f263bab6d90f02ba333ec2ba3b25af4a66273d",
+      "bytes": 725
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/differential-dev-03.json",
+      "okay": true,
+      "git_blob": "223767fa057b13e7a986b3917e06198024927740",
+      "expected": "223767fa057b13e7a986b3917e06198024927740",
+      "bytes": 1969
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/differential-dev-03.log",
+      "okay": true,
+      "git_blob": "c9fa9178b8df84a876c9dc0d5082d47599802b0a",
+      "expected": "c9fa9178b8df84a876c9dc0d5082d47599802b0a",
+      "bytes": 380
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/dimension-dev-01.json",
+      "okay": true,
+      "git_blob": "31bd944fdc849c2874d366bb375986cc6f83254b",
+      "expected": "31bd944fdc849c2874d366bb375986cc6f83254b",
+      "bytes": 1957
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/dimension-dev-01.log",
+      "okay": true,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-derivative-only-01.log",
+      "okay": true,
+      "git_blob": "d2e23eabca6e09bb8f86bd01eaa0ae19ac3a5c9c",
+      "expected": "d2e23eabca6e09bb8f86bd01eaa0ae19ac3a5c9c",
+      "bytes": 1061
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-derivative-range-02.log",
+      "okay": true,
+      "git_blob": "10224d3f6a5e5199c527c871755256666baeb1bb",
+      "expected": "10224d3f6a5e5199c527c871755256666baeb1bb",
+      "bytes": 1218
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-g9-import-01.log",
+      "okay": true,
+      "git_blob": "460bedd10138e04553794c0ebcf5c00fe0ed894d",
+      "expected": "460bedd10138e04553794c0ebcf5c00fe0ed894d",
+      "bytes": 649
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/independent-g9-native.json",
+      "okay": true,
+      "git_blob": "1b7af0a764fb7eefc81f9f112ff7c894872a04a7",
+      "expected": "1b7af0a764fb7eefc81f9f112ff7c894872a04a7",
+      "bytes": 25683
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/independent-native.json",
+      "okay": true,
+      "git_blob": "bfce8cc6d7673177d7fa96b14ea86e8acb8df7a0",
+      "expected": "bfce8cc6d7673177d7fa96b14ea86e8acb8df7a0",
+      "bytes": 17674
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-ancillary-01.json",
+      "okay": true,
+      "git_blob": "3795b35956d79704848dd29fd2d43fd8a39babcf",
+      "expected": "3795b35956d79704848dd29fd2d43fd8a39babcf",
+      "bytes": 6215
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-ancillary-01.log",
+      "okay": true,
+      "git_blob": "bba7050960263c43ae7ea21df754c168b77be951",
+      "expected": "bba7050960263c43ae7ea21df754c168b77be951",
+      "bytes": 4814
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-01.json",
+      "okay": true,
+      "git_blob": "56a37e7d0533521a2ef18cbc87fdd77fbcb145c2",
+      "expected": "56a37e7d0533521a2ef18cbc87fdd77fbcb145c2",
+      "bytes": 5794
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-01.log",
+      "okay": true,
+      "git_blob": "780b679f46e06c86644d8d7d29ee54012f7916df",
+      "expected": "780b679f46e06c86644d8d7d29ee54012f7916df",
+      "bytes": 10007
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-02.json",
+      "okay": true,
+      "git_blob": "587f2115f54cf872cba044257c396c054d4be0b5",
+      "expected": "587f2115f54cf872cba044257c396c054d4be0b5",
+      "bytes": 7346
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-02.log",
+      "okay": true,
+      "git_blob": "f09cc51365c3060f08540c6fa092452d9efc6256",
+      "expected": "f09cc51365c3060f08540c6fa092452d9efc6256",
+      "bytes": 17093
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-01.json",
+      "okay": true,
+      "git_blob": "350e8081dfd6508542b91360de4bc6bd9a48e55f",
+      "expected": "350e8081dfd6508542b91360de4bc6bd9a48e55f",
+      "bytes": 5671
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-01.log",
+      "okay": true,
+      "git_blob": "6c101ae3d2848a525345e149bce3b382c33b4122",
+      "expected": "6c101ae3d2848a525345e149bce3b382c33b4122",
+      "bytes": 1914
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-02.json",
+      "okay": true,
+      "git_blob": "2a6fc33d0c9cecca62e21ef60cfb0b7e7de8c82f",
+      "expected": "2a6fc33d0c9cecca62e21ef60cfb0b7e7de8c82f",
+      "bytes": 7223
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-02.log",
+      "okay": true,
+      "git_blob": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "expected": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "bytes": 1859
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/run_lean.py",
+      "okay": true,
+      "git_blob": "72d8532f683b9183cdd6bc3776fc224aa366909d",
+      "expected": "72d8532f683b9183cdd6bc3776fc224aa366909d",
+      "bytes": 2649
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/affine-rebase-01.json",
+      "okay": true,
+      "git_blob": "e98c232a16e7ed012512dc20697adfbed658ec95",
+      "expected": "e98c232a16e7ed012512dc20697adfbed658ec95",
+      "bytes": 7367
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/affine-rebase-01.log",
+      "okay": true,
+      "git_blob": "7c3ea02c162373bcdfe1284b7818246595c6f1e1",
+      "expected": "7c3ea02c162373bcdfe1284b7818246595c6f1e1",
+      "bytes": 18827
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/AffinePacket.json",
+      "okay": true,
+      "git_blob": "8868d0f82a316bd9abed79ef41bf1498fa875324",
+      "expected": "8868d0f82a316bd9abed79ef41bf1498fa875324",
+      "bytes": 15444
+    }
+  ],
+  "update": {
+    "success": true
+  },
+  "expected_sha": "813cf55a0c8a4289b81bda547e69b43043448424",
+  "force": false,
+  "changed_paths": [
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/All.lean",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Audit.md",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/G9Audit.md",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/RESULTS.md",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/README.md",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-algebra.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-algebra.sh",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-all-01.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-all-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-01.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-02.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-02.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-g9-lake.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-g9-strict-02.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-g9-strict.sh",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-default-01.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-default-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-gram-incidence-01.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-gram-incidence-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/differential-dev-03.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/differential-dev-03.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/dimension-dev-01.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/dimension-dev-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-derivative-only-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-derivative-range-02.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-g9-import-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/independent-g9-native.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/independent-native.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-ancillary-01.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-ancillary-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-01.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-02.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-02.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-01.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-02.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-02.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/run_lean.py",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/affine-rebase-01.json",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/affine-rebase-01.log",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/AffinePacket.json"
+  ],
+  "first_failed_ref": {
+    "content": [
+      {
+        "type": "text",
+        "text": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T16:46:56Z. Please include `9912:2D711E:E66153D:2986E598:6B159180` when reporting this issue.'}]"
+      }
+    ],
+    "structuredContent": {
+      "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T16:46:56Z. Please include `9912:2D711E:E66153D:2986E598:6B159180` when reporting this issue.'}]",
+      "error_code": "UNKNOWN"
+    },
+    "isError": true
+  },
+  "rebase_validation": {
+    "receipt": "affine-rebase-01.json",
+    "exit_code": 0,
+    "actual_inputs_unchanged": true
+  },
+  "post_builds": {
+    "status": "passed",
+    "validated_commit": "4de6e08e7730b58b10643f4c2e6af3dbc7e8c3ca",
+    "receipts": [
+      "lake-coefficients-post-01.json",
+      "lake-default-post-01.json",
+      "author-checks-post-01.json"
+    ],
+    "all_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "strict_signature_axiom_queries": 8
+  }
+}

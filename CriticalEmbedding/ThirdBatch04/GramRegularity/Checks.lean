@@ -22,4 +22,9 @@ namespace CriticalEmbedding.ThirdBatch04.GramRegularity
 #print axioms gramFDeriv_finrank
 #print axioms gramAffineBadProjectionNull
 
+#check @gramFDeriv_range_of_fullRowRank
+#print axioms gramFDeriv_range_of_fullRowRank
+#check @isotropicFrame_rank_and_normalRank
+#print axioms isotropicFrame_rank_and_normalRank
+
 end CriticalEmbedding.ThirdBatch04.GramRegularity

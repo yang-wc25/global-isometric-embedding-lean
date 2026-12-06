@@ -1,0 +1,233 @@
+{
+  "packet": "C01.4 independent isotropic frame and ten-theorem aggregate",
+  "public_theorem_count": 10,
+  "new_public_theorems": [
+    "gramFDeriv_range_of_fullRowRank",
+    "isotropicFrame_rank_and_normalRank"
+  ],
+  "source_plan_commit": "dbfdf3531fce194793aaf7dc8081da27004fa187",
+  "previous_publication": "4de6e08e7730b58b10643f4c2e6af3dbc7e8c3ca",
+  "previous_packet_manifest": "AffinePacket.json at that immutable commit",
+  "scope": "CriticalEmbedding/ThirdBatch04/GramRegularity/",
+  "frozen_at_utc": "2026-12-06T17:02:24.981902+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/All.lean",
+      "sha": "ee285815c54ead7895a4567a74c2cfece24a5a92",
+      "sha256": "30b26c70a91ea723c825a019ab7e7dfbfd59de78db86499a0ad7be9037453014",
+      "size": 133
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean",
+      "sha": "63c9851ad10aa2e1c473665eda37001f29c4244b",
+      "sha256": "1dae171dd7eaaf73d960b552d7c85d3b0e0b316990f006fdfea62fa4fe531fbd",
+      "size": 868
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousAudit.md",
+      "sha": "561d589247e420d186ae7eb43337926d4f8ef847",
+      "sha256": "0e5448637cf5756868ec98bce2f2981bd0fe5d32086703ff14ca1d6314e7ea97",
+      "size": 2658
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean",
+      "sha": "4d008e159d8d62c6d36d33a61efbe97fb890c7a1",
+      "sha256": "b8c394c8fed9b17cf30632b62ebbf8a463e99ef9b83989794e0e4fdb126b2678",
+      "size": 4409
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/RESULTS.md",
+      "sha": "3fb3fae2859a7cf909d797173e41184b5a955e63",
+      "sha256": "b63d4ec54f00b4e0266f10373079f6b2c270afeb8d68f63632213af617ab0452",
+      "size": 11044
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/SchurGramPlan.md",
+      "sha": "eb9d148377373982735a7bc36998ad80b1380285",
+      "sha256": "54939c4ff88e860d0c191fc10ab31ae5b9804befe0d0d9286f1b465196701202",
+      "size": 7470
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/schur-gram-declaration.txt",
+      "sha": "c7a12caed982b287ee9f41ef8001f5036bbf5dac",
+      "sha256": "09401dee0abb8951ba3b77a0558f8fd2b52270678afdd4f7e636dabfe65392bc",
+      "size": 1296
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+      "sha": "d515dfaf410b337c320eb29c9933cbcb804d393a",
+      "sha256": "0db34be1beb689063830b297fa84b990467254f486d47d263e2595f030356302",
+      "size": 3634
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/README.md",
+      "sha": "5d0b14ea83170fe61211a965fba5ebc66e638b6d",
+      "sha256": "92725083efe644caab2a2a783a2bb022f1aacf49ea29ccd57f837d81f1ccc9bb",
+      "size": 4518
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/affine-publication-01.json",
+      "sha": "304be9683b318a9cf42ad0020184b9392382dadf",
+      "sha256": "e4867ecb588bb27480e7d6ebd8c03f5e3841fdcc4703d5afc6cf158305078c7b",
+      "size": 19902
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-10-01.json",
+      "sha": "b9131233d6b548557f0c696e40f8d8af97d0c7ad",
+      "sha256": "2ebe998690f43754e1348b8905bddb93f0edbe69c6d6b76aece90ca99d66be53",
+      "size": 20019
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-10-01.log",
+      "sha": "6aa6b53215d01203310891327f052f8e6667b561",
+      "sha256": "8e2547cf855f2d212b90f9a56795d3428ae8a813579c165ea57abb04de22019e",
+      "size": 9017
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-post-01.json",
+      "sha": "790c1d4fadf03384e114713eb8702813dcc01bb9",
+      "sha256": "5dc8cacab389c3b0b401678676b6794235d404f2ad863d4a207290740584dbd1",
+      "size": 15460
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-post-01.log",
+      "sha": "6344b6f8b7c9f1f4630771f0d2a9c6061a7e15a5",
+      "sha256": "c36b7ff25969ff819a711aa796f46d33ff715ad422a4603a6ef93f57bde936ce",
+      "size": 7229
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/homogeneous-author-01.json",
+      "sha": "359a0410b610aa63c902f41b79ed1386d7a995ee",
+      "sha256": "5b1a84466d534924a713bb7eccf457c8e02e4756ae7f0e699d57ea23a2d5b13d",
+      "size": 8692
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/homogeneous-author-01.log",
+      "sha": "741a717091868231cb8667a20d4066f3e76302ad",
+      "sha256": "6e167a61ca2f750cdc5d6aa7366be201f1dbdb5c6e70639baf79794125bcdf8c",
+      "size": 1772
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/independent-homogeneous-native.json",
+      "sha": "33db3e0cf6ede0ca9265f9afdbda1452af91771a",
+      "sha256": "e746ea2775cfe15c3dd56834c237fec7144987cc3e234980e014a693ee681a9e",
+      "size": 10913
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/independent-ten-native.json",
+      "sha": "accdd2c8f960dfd724173e15c7d5e2c3a3286773",
+      "sha256": "fff9fd15404b7cc2bfb756c2f8222ab8037b4934d8ae79b0bf81a57ed3c3e25d",
+      "size": 16100
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-10-01.json",
+      "sha": "700d3bb3a2cc13c9d9e3a11b5c35541bf8dc5cc8",
+      "sha256": "9758596d88eb6b0ce44df17b2ca2ec6e4d0af7deb8f837f153ee3e93d800d7cb",
+      "size": 10112
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-10-01.log",
+      "sha": "73989810c60f73fdb945187d04dd40ceb6da8f82",
+      "sha256": "6cff6637602dad185ae2011b1d6e17562f5c30cfd8a6367032f154e53a14d000",
+      "size": 22347
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-post-01.json",
+      "sha": "fd005c2a9ae727a71a94f5147c022b74fb01a0b7",
+      "sha256": "7cd2d33f926cf568a08cf51e6fba3fe55ae16e28aabc023f6cdf037306272c8d",
+      "size": 7427
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-post-01.log",
+      "sha": "652f719dd986edebbc9fc6ab22038128c4376409",
+      "sha256": "ad91638144944757365dc7bbb5651d700954bbfcfdaceaaaed3d64fcd31bbe24",
+      "size": 17010
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-10-01.json",
+      "sha": "19899b527713d5bf2d17289608170ffa63ff09b8",
+      "sha256": "0d1d7f26cde0be6988aa73d04fd0c19f36a8fad77ae414063088c1a8eb2d36e1",
+      "size": 9989
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-10-01.log",
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d",
+      "size": 1859
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-post-01.json",
+      "sha": "749534ab218b198b9ec5ea44caaf80086804071c",
+      "sha256": "914016fc5eba0eca568032186e2734c9aa6c044f5d444a0f3e1259b0f0a45c07",
+      "size": 7304
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-post-01.log",
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d",
+      "size": 1859
+    }
+  ],
+  "all_current_source_hashes": {
+    "Algebra.lean": {
+      "git_blob": "a9ff6331f0ebf203d1a9d69c85ba49d47c93ac7b",
+      "sha256": "5c6d20948b333db57282a6dbbdf53710b3d7e065273c235859dbeb11b593e77c",
+      "size": 2399
+    },
+    "Dimension.lean": {
+      "git_blob": "d1a84e6596b530958cc61c1f2a21cfec1d733604",
+      "sha256": "fe5a1a8072da48a2e015a3e88a705b468fdde689b14926cfd16dccc59a083c7e",
+      "size": 2084
+    },
+    "Differential.lean": {
+      "git_blob": "3024e7244ab16aaa2eb70573d61b2b7b2d883484",
+      "sha256": "285257bc6825fd4df745723fc4291610058c502a1b17e1490f7b2c2077c7e456",
+      "size": 3417
+    },
+    "Incidence.lean": {
+      "git_blob": "1f24ac061a21b149d8b9ed8f4bd1a52665b19c65",
+      "sha256": "d8289fdd7a9531b20832a70db5ffbb16ef6d54e29aa77713fe099dd285f33b66",
+      "size": 3605
+    },
+    "HomogeneousFrame.lean": {
+      "git_blob": "4d008e159d8d62c6d36d33a61efbe97fb890c7a1",
+      "sha256": "b8c394c8fed9b17cf30632b62ebbf8a463e99ef9b83989794e0e4fdb126b2678",
+      "size": 4409
+    },
+    "All.lean": {
+      "git_blob": "ee285815c54ead7895a4567a74c2cfece24a5a92",
+      "sha256": "30b26c70a91ea723c825a019ab7e7dfbfd59de78db86499a0ad7be9037453014",
+      "size": 133
+    },
+    "Checks.lean": {
+      "git_blob": "63c9851ad10aa2e1c473665eda37001f29c4244b",
+      "sha256": "1dae171dd7eaaf73d960b552d7c85d3b0e0b316990f006fdfea62fa4fe531fbd",
+      "size": 868
+    }
+  },
+  "post_run_metadata_edits": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+      "validated_run_sha256": "3686a7c63f778268ba2109991f3c37d3cea7b362d8e18f6d4995f80a6fb0172b",
+      "publication_sha256": "0db34be1beb689063830b297fa84b990467254f486d47d263e2595f030356302",
+      "reason": "After validation, marked H1/H2 verified and added the registered H3 plan. No Lean source, frozen header or configuration changed."
+    }
+  ],
+  "next_plan": {
+    "node": "C01.4.H3",
+    "claim": 7461192653,
+    "files": [
+      "SchurGramPlan.md",
+      "schur-gram-declaration.txt"
+    ],
+    "proof_bodies": 0,
+    "native_validation": 0
+  },
+  "validation": {
+    "author": "verification/author-checks-10-01.json",
+    "explicit_lake": "verification/lake-coefficients-10-01.json",
+    "default_lake": "verification/lake-default-10-01.json",
+    "independent_source": "verification/independent-homogeneous-native.json",
+    "independent_aggregate": "verification/independent-ten-native.json"
+  }
+}

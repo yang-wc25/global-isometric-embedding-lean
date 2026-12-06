@@ -1,6 +1,6 @@
 # Validation records
 
-The accepted source chain is `Algebra`, `Dimension`, `Differential`, `Incidence`, `All`, `Checks`. The initial seven declarations were planned in commit `24609a3d7ce70f92c946130ae7989a41a3e6feb6`; G9 was planned in `49a027ffa94a282ffe89fb7d72fb12d05785ea1e`. Source hashes and complete commands are recorded with each run.
+The accepted sources are `Algebra`, `Dimension`, `Differential`, `Incidence`, `HomogeneousFrame`, `All`, and `Checks`. The current aggregate contains ten proved theorems; the Schur/Gram joint-normal header is a plan only. The initial seven declarations were planned in commit `24609a3d7ce70f92c946130ae7989a41a3e6feb6`; G9 was planned in `49a027ffa94a282ffe89fb7d72fb12d05785ea1e`. Source hashes and complete commands are recorded with each run.
 
 ## Commands on the unmodified project configuration
 
@@ -16,7 +16,12 @@ The execution used Lean 4.35.0, `LEAN_NUM_THREADS=1`, and the existing shared bu
 
 | Files | Scope |
 |---|---|
-| `lake-coefficients-02`, `lake-default-02`, `author-checks-02` JSON/log pairs | Current eight-declaration package, actual formal Lake/strict commands, full signatures and individual kernel axiom lists. |
+| `lake-coefficients-10-01`, `lake-default-10-01`, `author-checks-10-01` JSON/log pairs | Current ten-declaration package; actual formal Lake/strict commands, full signatures, per-theorem kernel axioms and unchanged inputs. |
+| `independent-homogeneous-native.json`, `independent-ten-native.json` | Five-command fresh H1/H2 source/complex-boundary run, followed by a separately recorded three-command integration into the independent G9 output prefix. |
+| `homogeneous-author-01` JSON/log pair | H1/H2 author's first strict source attempt, matching frozen headers and both complete signature/axiom queries. |
+| `affine-publication-01.json`, `lake-coefficients-post-01`, `lake-default-post-01`, `author-checks-post-01` | Complete eight-theorem immutable-commit readback and real postpublication validation, all passed before expanding the aggregate to ten. |
+| `affine-rebase-01` JSON/log pair | Actual combined explicit/root rebuild after the first ref-update failure and observed concurrent main advance; exit zero, 2784 jobs. |
+| `lake-coefficients-02`, `lake-default-02`, `author-checks-02` JSON/log pairs | Eight-declaration package before its publication, with its own entry hashes, complete signatures and individual kernel axiom lists. |
 | `independent-native.json` | Original seven declarations, from an initially empty independent project output directory; full raw process output, source hashes, independent consumer and boundary examples. |
 | `independent-g9-native.json` | Separate G9 dependency-chain rebuild and the updated eight-declaration entry/query modules. |
 | `author-g9-lake.log`, `author-g9-strict-02.log`, `author-g9-strict.sh` | Author's initial G9 Lake build, strict source compile, frozen-signature example and axiom query. |
@@ -29,3 +34,5 @@ The execution used Lean 4.35.0, `LEAN_NUM_THREADS=1`, and the existing shared bu
 A log from a failed elaboration can mention `sorryAx`; that process failed and supplies no accepted declaration. The passing strict receipts enumerate each named theorem's actual kernel axioms. The accepted sources have no `sorry`, `admit`, or custom `axiom`.
 
 The default root currently imports only the prescribed-metric target proposition. Its successful build is recorded with that precise meaning; it is not an end-to-end proof of Theorem 1.
+
+`AffinePacket.json` records the files at immutable affine publication `4de6e08e7730b58b10643f4c2e6af3dbc7e8c3ca`. Later aggregate and report changes do not alter that historical receipt. The H1/H2 publication packet records its own new source and entry hashes separately.

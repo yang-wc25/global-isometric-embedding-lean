@@ -1,0 +1,30 @@
+@gramFDeriv_range_of_fullRowRank.{u_1} : ∀ {K : Type u_1} [inst : RCLike.{u_1} K] {c r : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin c) (Fin r) K) (D : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),
+  Matrix.IsSymm.{u_1, 0} D →
+    Eq.{1} (Matrix.rank.{0, 0, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D)) c →
+      Eq.{u_1 + 1}
+        (LinearMap.range.{u_1, u_1, u_1, u_1}
+          ↑(fderiv.{u_1, u_1, u_1} K
+              (fun W => HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} W D) (Matrix.transpose.{u_1, 0, 0} W)) Y))
+        (selfAdjointMatricesSubmodule.{u_1, 0} 1)
+@isotropicFrame_rank_and_normalRank.{u_1} : ∀ {K : Type u_1} [inst : RCLike.{u_1} K] {c r : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin c) (Fin r) K) (D : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),
+  Matrix.IsSymm.{u_1, 0} D →
+    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} D) 0 →
+      Eq.{1} (Matrix.rank.{0, 0, u_1} Y) c →
+        Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) 0 →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} 2 c) r ∧
+            Eq.{1}
+              (Module.finrank.{u_1, u_1} K
+                ↥(LinearMap.range.{u_1, u_1, u_1, u_1}
+                    ↑(fderiv.{u_1, u_1, u_1} K
+                        (fun W =>
+                          HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} W D) (Matrix.transpose.{u_1, 0, 0} W))
+                        Y)))
+              (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} c (HAdd.hAdd.{0, 0, 0} c 1)) 2)
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range_of_fullRowRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.isotropicFrame_rank_and_normalRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

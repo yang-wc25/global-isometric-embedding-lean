@@ -1,6 +1,6 @@
-# Real affine Gram regularity and parameter incidence
+# Gram regularity: affine levels and isotropic frames
 
-This leaf implements the matrix step at manuscript lines 1038–1049 and one explicit consumer of the existing parameter-avoidance machinery. It belongs to the original C02.3 subgraph. It does not prove the numerical-specialization producer C02.4 or Theorem 1.
+This packet implements the affine matrix step at manuscript lines 1038–1049 and one explicit consumer of the existing parameter-avoidance machinery in C02.3. It also supplies the independent isotropic-frame step at lines 946–955 in C01.4. There are ten proved public theorems; the subsequent joint Schur/Gram normal statement is still a registered plan. It does not prove the numerical-specialization producer C02.4 or Theorem 1.
 
 ## Registration and fixed inputs
 
@@ -12,7 +12,7 @@ Only `CriticalEmbedding/ThirdBatch04/GramRegularity/` is owned by this window. T
 
 ## What the statements establish
 
-All public names are in `CriticalEmbedding.ThirdBatch04.GramRegularity`. The complete headers are in [declarations.txt](declarations.txt) and [incidence-declaration.txt](incidence-declaration.txt).
+All public names are in `CriticalEmbedding.ThirdBatch04.GramRegularity`. The complete headers are in [declarations.txt](declarations.txt), [incidence-declaration.txt](incidence-declaration.txt), and [homogeneous-declarations.txt](homogeneous-declarations.txt).
 
 | Node | Declaration | Actual output |
 |---|---|---|
@@ -24,10 +24,12 @@ All public names are in `CriticalEmbedding.ThirdBatch04.GramRegularity`. The com
 | G6 | `gramFDeriv_range` | At the same nondegenerate affine level and with symmetric `D`, that actual derivative has range exactly the symmetric submodule. |
 | G7 | `gramFDeriv_finrank` | The range of that actual derivative has real dimension `a*(a+1)/2`. |
 | G9 | `gramAffineBadProjectionNull` | On the stated real parameter chart, the actual affine Gram bad set has null parameter projection if each matrix variation has an ancillary-preserving parameter lift and the marked dimension is less than `a*(a+1)/2`. |
+| H1 | `gramFDeriv_range_of_fullRowRank` | Over any `RCLike K`, symmetric `D` and full row rank of `Y*D` imply that the actual `K`-Fréchet Gram derivative has range exactly the ordinary symmetric submodule, including at Gram value zero. |
+| H2 | `isotropicFrame_rank_and_normalRank` | On the same independent isotropic `c`-frame for a nondegenerate symmetric form in dimension `r`, `2*c ≤ r` and the derivative range has `K`-dimension `c*(c+1)/2`. |
 
-G8 is the registered import/verification node, not a ninth theorem. `All.lean` imports the full eight-declaration chain. `Checks.lean` prints all eight complete types and their axioms.
+G8 is the registered import/verification node, not a theorem. `All.lean` now imports the affine/incidence chain and `HomogeneousFrame.lean`. `Checks.lean` prints all ten complete types and their axioms.
 
-The algebraic right-inverse and tangent-lift statements use a characteristic-zero field. G4 works in characteristic two as well. The present differential and incidence declarations use real scalars. Transpose always means ordinary transpose. In particular the derivative's target is the symmetric submodule, whose dimension is `a*(a+1)/2`; it is not all `a*a` matrix coordinates. Empty matrix sizes are included, and `D` may be singular.
+The algebraic right-inverse and tangent-lift statements use a characteristic-zero field. G4 works in characteristic two as well. The affine differential and incidence declarations use real scalars. H1/H2 use the same `RCLike K` for the matrices, derivative and dimension; their complex instance uses ordinary transpose as well. Transpose always means ordinary transpose. In particular the derivative's target is the symmetric submodule, whose dimension is `a*(a+1)/2`; it is not all `a*a` matrix coordinates. Empty matrix sizes are included, and `D` may be singular.
 
 ## How the incidence consumer uses the existing graph
 
@@ -39,7 +41,7 @@ Its derivative restricted to the `Y` variable is the fixed-`D` Gram derivative. 
 
 The lift input requires one and the same parameter direction to make `d(anc)` zero and to produce the requested value of `dY`. Both `D` and `G` may otherwise vary with parameters; the open set can couple the parameters and marks. The conclusion uses outer volume and does not assume the projected set is measurable. Every marked coordinate must be paid for by `finrank ℝ X`.
 
-This conditional application supplies no numerical election. Surjectivity in joint numerical/raw coordinates does not itself establish surjectivity at a fixed numerical tuple. The original producer must still supply the allowed named-template family, its common numerical open set, and the specialized raw-fiber estimates at lines 1051–1085. A geometric consumer must prove the displayed lifts for its own family. Homogeneous levels `G=0` with positive row count are outside G1–G7's nondegenerate-level hypothesis.
+This conditional application supplies no numerical election. Surjectivity in joint numerical/raw coordinates does not itself establish surjectivity at a fixed numerical tuple. The original producer must still supply the allowed named-template family, its common numerical open set, and the specialized raw-fiber estimates at lines 1051–1085. A geometric consumer must prove the displayed lifts for its own family. Homogeneous levels `G=0` with positive row count are outside G1–G7's nondegenerate-level hypothesis. H1/H2 handle the independent-frame calculation there using actual row rank instead.
 
 ## Verification and remaining work
 
@@ -51,6 +53,14 @@ Historical failed elaboration logs are retained as failed attempts. An axiom nam
 
 A successful default `lake build` here compiles the existing `CriticalEmbedding` root and `PrescribedMetricTarget` proposition. That root still does not import a proved Theorem 1. The existence of the final embedding, its exact target dimension, and all geometric, election, transport, correction and convergence producers remain governed by the original shared dependency graph.
 
-## Next registered leaf
+## Isotropic-frame validation and next registered leaf
 
-The separate [homogeneous-frame plan](HomogeneousPlan.md) and [two full headers](homogeneous-declarations.txt) were registered in Issue comment `7460936603`, published in `dbfdf3531fce194793aaf7dc8081da27004fa187`, and read back before starting their implementation. They extend C01.4 for the C02.1 consumer. These two statements are not counted among the eight verified affine declarations in this report.
+The separate [homogeneous-frame plan](HomogeneousPlan.md) and [two full headers](homogeneous-declarations.txt) were registered in Issue comment `7460936603`, published in `dbfdf3531fce194793aaf7dc8081da27004fa187`, and read back before implementation. Their accepted source is blob `4d008e159d8d62c6d36d33a61efbe97fb890c7a1`. The author strict source check exited zero on its first attempt. A separate initially empty project object directory rebuilt the original Gram identity, Algebra, Dimension, HomogeneousFrame and an independent consumer; all five strict commands exited zero. The consumer checks the genuine complex isotropic frame `(1,i)` for `D=I`, complex normal rank one, and an empty frame of normal rank zero over arbitrary `RCLike K`. See [HomogeneousAudit.md](HomogeneousAudit.md).
+
+The integrated ten-declaration entry point has also passed actual explicit Lake (2723 jobs), default Lake (2608 jobs), and a strict fresh `Checks.lean` process. Its complete ten signatures and individual axiom lists appear in `verification/author-checks-10-01.json`; each list is exactly `propext`, `Classical.choice`, and `Quot.sound`. The independent verifier added H1/H2 and rebuilt the new All/Checks on its own verified G9 prefix, with the canonical project object directory excluded; all three further commands passed. See `verification/independent-ten-native.json`.
+
+The next leaf is [SchurGramPlan.md](SchurGramPlan.md), registered in Issue comment `7461192653`, with one complete proposed header in [schur-gram-declaration.txt](schur-gram-declaration.txt). It will use the original rectangular Schur normal and H1 to specify the two normal components simultaneously. This is currently a plan, with no H3 proof or compile claim. A subsequent application must still identify the actual whole-sample Gram zero set in that chart, pass to the same quotient form, and account for marks, witnesses, and numerical specialization.
+
+## Publication history
+
+The eight-theorem affine packet is published at `4de6e08e7730b58b10643f4c2e6af3dbc7e8c3ca`. All 53 packet files were fully read back with matching contents and Git blobs; other owners' files were preserved. The explicit/default Lake and strict eight-theorem checks were then executed again and all exited zero. `AffinePacket.json` is a historical snapshot of that immutable commit, including its earlier eight-theorem All/Checks, rather than a hash list for later versions of those entry files. The publication/readback and subsequent native receipts are now kept under `verification/affine-publication-01.json` and the three `*-post-01` JSON/log pairs.

@@ -1,0 +1,13 @@
+# Independent review of the isotropic frame
+
+The two public headers in `HomogeneousFrame.lean`, blob `4d008e159d8d62c6d36d33a61efbe97fb890c7a1`, match the frozen declarations byte for byte. The first uses full row rank of $YD$. The second derives that rank from independence of the rows of $Y$ and invertibility of $D$. Both differentiate over the same field $K$ as the matrices. [Frozen signatures](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/dbfdf3531fce194793aaf7dc8081da27004fa187/CriticalEmbedding/ThirdBatch04/GramRegularity/homogeneous-declarations.txt)
+
+The proof differentiates the diagonal of the continuous $K$-bilinear map $(X,Z)\mapsto XDZ^{\mathsf T}$. Full row rank supplies a right inverse $R$ for $YD$. For each symmetric $H$, the original `Phase1Check.gramDifferential` gives the lift $HR^{\mathsf T}/2$. Symmetry of $D$ implies that every output is symmetric. At an isotropic frame, $(YD)Y^{\mathsf T}=0$ gives $\operatorname{rank}(YD)+\operatorname{rank}(Y^{\mathsf T})\le r$. Both ranks are $c$, giving $2c\le r$. The established symmetric-submodule dimension then gives the normal rank $c(c+1)/2$.
+
+The full sample in the manuscript may have more than $c$ rows. The frame calculation supplies its independent-row Gram contribution. Combining it with rectangular rank loss requires a joint rank-stratum calculation on the actual sample. Moving quotient forms and numerical specialization require additional inputs. [Manuscript lines 946–958](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex#L946-L958)
+
+## Native verification
+
+In an initially empty output directory, I compiled the original Gram check, `Algebra`, `Dimension`, `HomogeneousFrame` and a separate consumer. The search path excluded the project's canonical object directory. All five commands used one thread with warnings treated as errors and exited zero. Both the source and the consumer printed exactly `propext`, `Classical.choice` and `Quot.sound` for each of the two theorems.
+
+The consumer instantiated $Y=(1,i)$ and $D=I_2$ over $\mathbb C$. It checked the right inverse $(1,0)^{\mathsf T}$, the bilinear identity $YDY^{\mathsf T}=1+i^2=0$, and complex normal rank one. It also checked normal rank zero for an empty frame over arbitrary `RCLike K`. These two consumer examples introduce no public theorem. The receipt records this leaf's validation separately from validation of any subsequent combined entry point. [Commands, source hashes, raw output and consumer](verification/independent-homogeneous-native.json)
