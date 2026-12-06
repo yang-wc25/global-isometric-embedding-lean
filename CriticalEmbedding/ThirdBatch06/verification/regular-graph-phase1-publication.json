@@ -1,0 +1,358 @@
+{
+  "kind": "coordinator-full-regular-graph-phase-one-readback",
+  "verified_utc": "2026-12-06T21:59:28.732297+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "f182a8b8d3ca060e865b3326c327b94dac23b1db",
+  "sole_parent_expected_sha": "79c5c62feebe0eb61f30cd054bb67eb8ece0c8b3",
+  "force": false,
+  "update_success": true,
+  "observed_immediate_head": "f182a8b8d3ca060e865b3326c327b94dac23b1db",
+  "root_tree": "f18db606a4b538cf9a0876bfe6dc2a14989d1508",
+  "critical_embedding_tree": "fe5ecec2fcaf183223e5e81b14adeac1e4a13c83",
+  "owned_tree": "adcb813992fbed5e07bfae8f372b058d48d5e27a",
+  "tree_reconstruction": {
+    "parent_root": [
+      {
+        "path": "",
+        "sha": "7b3c6c8033767738c12214af159e4494d1a4d3f7"
+      }
+    ],
+    "parent_ce": [
+      {
+        "path": "",
+        "sha": "5189be69756f1990920644bd61420af3899bf324"
+      }
+    ],
+    "parent_own": [
+      {
+        "path": "",
+        "sha": "143a41e864c9f0e4cf80f7d6b5e4e44bf2f584eb"
+      },
+      {
+        "path": "verification",
+        "sha": "f45a258ca603e037d237cf941fa08510110588db"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      },
+      {
+        "path": "verification/unit-pivot-candidate-snapshot-01",
+        "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+      }
+    ],
+    "root": [
+      {
+        "path": "",
+        "sha": "f18db606a4b538cf9a0876bfe6dc2a14989d1508"
+      }
+    ],
+    "ce": [
+      {
+        "path": "",
+        "sha": "fe5ecec2fcaf183223e5e81b14adeac1e4a13c83"
+      }
+    ],
+    "own": [
+      {
+        "path": "",
+        "sha": "adcb813992fbed5e07bfae8f372b058d48d5e27a"
+      },
+      {
+        "path": "verification",
+        "sha": "69ccfc9b1f9318bcac963080e0757febfb51061d"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      },
+      {
+        "path": "verification/unit-pivot-candidate-snapshot-01",
+        "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+      }
+    ]
+  },
+  "tree_positions_verified": 20,
+  "foreign_siblings_unchanged": {
+    "root": 12,
+    "CriticalEmbedding": 29
+  },
+  "foreign_changed_paths": [],
+  "owned_leaf_count_before": 148,
+  "owned_leaf_count_after": 156,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphBlueprint.md",
+      "bytes": 6887,
+      "sha256": "7e08c472a50ef9ceca687b41076111ed06e03088a1fa7b00df92f8492a01080e",
+      "git_blob": "16187f5f15527b4d3fb694e8a510236ba6413345",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphConsumerPlan.md",
+      "bytes": 4731,
+      "sha256": "06e448c8d737f1af49d05018a05fb409c7965acc4bc7f8d21df2bd466053ede7",
+      "git_blob": "adc351e274896aa49334d524f75eea64ff26898a",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphReview.md",
+      "bytes": 3915,
+      "sha256": "ffdb98c121a46ef7300879b8d37979fe26c82821f02ee32598cbaa413993ef79",
+      "git_blob": "c5497c5c5917dc0ce180500c71da236b801e78bb",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphValidationPlan.md",
+      "bytes": 6949,
+      "sha256": "a9f4e4c84be19b0a4c609eb243f4e6a5efbd867f86adec0c4f55f897c7a3b234",
+      "git_blob": "599d6c280ab0b94eb30e71d66c7a22af9c6d6545",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "bytes": 16786,
+      "sha256": "231c0a16047e8cbb8242512f66b88b462942f17a9b5e2727a9f9020b8801e102",
+      "git_blob": "0166b196d87390c2467f42336be0d1283e10af8a",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/regular-graph-declarations.txt",
+      "bytes": 85,
+      "sha256": "65a615687a644a32ab5d4e53d1658cbeca59d57404ca41c9239bba0de9dc8807",
+      "git_blob": "5b8817c8aab05ce696b02976e71bcc649529f84c",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-phase1-proposals.json",
+      "bytes": 49072,
+      "sha256": "b764d40e22265094dfef7c710c98eff8b5024dd81f02f1eaa617fc400e1ad5f4",
+      "git_blob": "2bbe8722b085cb29e127f6b56ad65fa07bb1fbec",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-candidate-archive-independent-readback.json",
+      "bytes": 10820,
+      "sha256": "69053c19c306ca7853ad387692eb731c641397d5e89b2a2c4819bc9013d863a1",
+      "git_blob": "7786af922230a214272ddc5298eac32bf407f2b4",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-candidate-archive-publication.json",
+      "bytes": 6198,
+      "sha256": "06402e17363a1c89190b0a474f103a1ad23fbd75b37119aa28c5c92c00544ec4",
+      "git_blob": "35523aaedbd8bddf467208e543e1b3124cee2ea1",
+      "full_remote_content_equals_local": true
+    }
+  ],
+  "changed_file_count": 9,
+  "changed_utf8_bytes": 105443,
+  "added": 8,
+  "modified": 1,
+  "deleted": 0,
+  "lean_source_changes": 0,
+  "dag_existing_nodes_preserved": 32,
+  "dag_new_nodes": [
+    {
+      "id": "T306.R1-DERIV",
+      "file": "RegularContainingGraph.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "Mathlib.Analysis.Calculus.ContDiff.Defs",
+        "Mathlib.Analysis.Calculus.FDeriv.Prod",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Defs"
+      ],
+      "target": "The actual derivative of the original pair on U is P.prod Q; surjectivity of P supplies finite-dimensional F without a new premise",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1-REDUCE",
+      "file": "RegularContainingGraph.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.R1-DERIV",
+        "CriticalEmbedding.Stress.surjective_prod_iff_held_kernel",
+        "Mathlib.Analysis.LocallyConvex.HahnBanach"
+      ],
+      "target": "Project the actual range Q(ker P) continuously; retain f1 as the entire first component and prove the reduced derivative onto",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1-KERNEL",
+      "file": "RegularContainingGraph.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.R1-DERIV",
+        "T306.R1-REDUCE",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ],
+      "target": "The reduced and original derivative kernels are equal as submodules of E; rank-nullity is for the original pair",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1-GRAPH",
+      "file": "RegularContainingGraph.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.R1-REDUCE",
+        "T306.R1-KERNEL",
+        "GlobalEmbedding.Paper.regular_level_local_graph"
+      ],
+      "target": "Use the existing Yang local graph and transport the entire existential graph datum to the literal original kernel before choosing W and g",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1-INCLUSIONS",
+      "file": "RegularContainingGraph.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.R1-GRAPH"
+      ],
+      "target": "The same image contains the original joint zero locally and every point of that image satisfies the unmodified first equation",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.R1",
+      "file": "RegularContainingGraph.lean",
+      "names": [
+        "exists_regular_containing_graph_preserving_first_zero"
+      ],
+      "dependencies": [
+        "T306.R1-KERNEL",
+        "T306.R1-INCLUSIONS"
+      ],
+      "interfaceAlignment": "ThirdBatch05 unclaimed R1 handoff e8f83e3956d7709bea0cfee3e867b6fe4d941f94, original 948-byte theorem head unchanged",
+      "consumer": "Stress:S02 generic local containing graph only; actual marked blocks, ranks, incidence projections, countable extraction and codimension estimates retain original owners",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.R1-AUDIT",
+      "file": "RegularContainingGraphChecks.lean",
+      "dependencies": [
+        "T306.R1"
+      ],
+      "consumer": "Two full sole-import anonymous contracts: projection smooth only on the first zero set, and arbitrary normed second target; public and identical private type/axiom checks",
+      "status": "planned-not-run"
+    }
+  ],
+  "headers": [
+    {
+      "file": "RegularContainingGraphBlueprint.md",
+      "fence_index": 0,
+      "utf8_bytes": 1193,
+      "sha256": "f34cbee64ae9475d8206149c1a63d33a4d79aa4d8325090f106a7a6df7cb3314",
+      "original_declaration_utf8_bytes": 948,
+      "original_declaration_sha256": "764d5da00741791f1e43b3e11c722817ddd6f3014f588bb591ad282cedb4a0ca"
+    },
+    {
+      "file": "RegularContainingGraphConsumerPlan.md",
+      "fence_index": 0,
+      "utf8_bytes": 1297,
+      "sha256": "f4889a626be28bcb2749ca5b8f2537a57db8d36045ad9e887b5872534acc08cb",
+      "original_declaration_utf8_bytes": 1140,
+      "original_declaration_sha256": "a9123a82696c1dde87e82ac8be34cbe7d5af4ae696f820a09fca048658146b13"
+    },
+    {
+      "file": "RegularContainingGraphConsumerPlan.md",
+      "fence_index": 1,
+      "utf8_bytes": 423,
+      "sha256": "6e220c827f935394cb77aa81d19924bf712040bac0b2647e707e03612bf1fc46",
+      "original_declaration_utf8_bytes": 423,
+      "original_declaration_sha256": "6e220c827f935394cb77aa81d19924bf712040bac0b2647e707e03612bf1fc46"
+    }
+  ],
+  "original_handoff_declarations_preserved_utf8_bytes": [
+    948,
+    1140,
+    423
+  ],
+  "canonical_body_absence": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraph.lean",
+      "isError": true,
+      "error_code": "NOT_FOUND",
+      "status": "404"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphChecks.lean",
+      "isError": true,
+      "error_code": "NOT_FOUND",
+      "status": "404"
+    }
+  ],
+  "historical_proposals": {
+    "count": 7,
+    "raw_utf8_bytes": 44417,
+    "full_metadata_and_local_content_match": true
+  },
+  "public_declarations_accepted": 11,
+  "anonymous_examples_accepted": 6,
+  "new_native_acceptances": 0,
+  "native_attempt_observed": {
+    "session": 74499,
+    "status": "waiting-for-existing-lock",
+    "record_count": 0,
+    "exit_code": null,
+    "all_ten_hashes_unchanged": true
+  },
+  "preflight": {
+    "parent": "79c5c62feebe0eb61f30cd054bb67eb8ece0c8b3",
+    "root": "7b3c6c8033767738c12214af159e4494d1a4d3f7",
+    "ce": "5189be69756f1990920644bd61420af3899bf324",
+    "own": "143a41e864c9f0e4cf80f7d6b5e4e44bf2f584eb",
+    "old_leaves": 148,
+    "new_leaves": 156,
+    "changed_files": 9,
+    "changed_bytes": 105443,
+    "added": 8,
+    "modified": 1,
+    "claims_read_count": 894,
+    "claims_read_through": 7465702482,
+    "control_files_unchanged": true,
+    "canonical_paths_absent": true
+  },
+  "verification_input": {
+    "bytes": 932121,
+    "sha256": "1689a7f44c39d148a60dd3bc4eb892e07801b887d6e3d34cced46d442373ae19"
+  },
+  "native_invocations_for_this_publication_readback": 0,
+  "global_theorem_status": "OPEN"
+}

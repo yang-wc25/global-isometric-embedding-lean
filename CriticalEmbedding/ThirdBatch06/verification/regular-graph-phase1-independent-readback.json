@@ -1,0 +1,330 @@
+{
+  "kind": "independent-fixed-R1-phase-one-readback",
+  "verified_utc": "2026-12-06T22:00:07.559347+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "f182a8b8d3ca060e865b3326c327b94dac23b1db",
+  "sole_parent": "79c5c62feebe0eb61f30cd054bb67eb8ece0c8b3",
+  "tree": "f18db606a4b538cf9a0876bfe6dc2a14989d1508",
+  "method": "Independent full-file GETs at fixed child and parent commits, UTF-8 and byte comparison to preflight and local inputs, Git blob and parent/child Git tree reconstruction, fixed-commit 404 GETs on the two implementation paths.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphBlueprint.md",
+      "utf8_bytes": 6887,
+      "sha256": "7e08c472a50ef9ceca687b41076111ed06e03088a1fa7b00df92f8492a01080e",
+      "git_blob": "16187f5f15527b4d3fb694e8a510236ba6413345",
+      "full_fixed_commit_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphConsumerPlan.md",
+      "utf8_bytes": 4731,
+      "sha256": "06e448c8d737f1af49d05018a05fb409c7965acc4bc7f8d21df2bd466053ede7",
+      "git_blob": "adc351e274896aa49334d524f75eea64ff26898a",
+      "full_fixed_commit_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphReview.md",
+      "utf8_bytes": 3915,
+      "sha256": "ffdb98c121a46ef7300879b8d37979fe26c82821f02ee32598cbaa413993ef79",
+      "git_blob": "c5497c5c5917dc0ce180500c71da236b801e78bb",
+      "full_fixed_commit_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphValidationPlan.md",
+      "utf8_bytes": 6949,
+      "sha256": "a9f4e4c84be19b0a4c609eb243f4e6a5efbd867f86adec0c4f55f897c7a3b234",
+      "git_blob": "599d6c280ab0b94eb30e71d66c7a22af9c6d6545",
+      "full_fixed_commit_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/regular-graph-declarations.txt",
+      "utf8_bytes": 85,
+      "sha256": "65a615687a644a32ab5d4e53d1658cbeca59d57404ca41c9239bba0de9dc8807",
+      "git_blob": "5b8817c8aab05ce696b02976e71bcc649529f84c",
+      "full_fixed_commit_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "utf8_bytes": 16786,
+      "sha256": "231c0a16047e8cbb8242512f66b88b462942f17a9b5e2727a9f9020b8801e102",
+      "git_blob": "0166b196d87390c2467f42336be0d1283e10af8a",
+      "full_fixed_commit_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/regular-graph-phase1-proposals.json",
+      "utf8_bytes": 49072,
+      "sha256": "b764d40e22265094dfef7c710c98eff8b5024dd81f02f1eaa617fc400e1ad5f4",
+      "git_blob": "2bbe8722b085cb29e127f6b56ad65fa07bb1fbec",
+      "full_fixed_commit_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-candidate-archive-publication.json",
+      "utf8_bytes": 6198,
+      "sha256": "06402e17363a1c89190b0a474f103a1ad23fbd75b37119aa28c5c92c00544ec4",
+      "git_blob": "35523aaedbd8bddf467208e543e1b3124cee2ea1",
+      "full_fixed_commit_bytes_equal_local_and_preflight": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-candidate-archive-independent-readback.json",
+      "utf8_bytes": 10820,
+      "sha256": "69053c19c306ca7853ad387692eb731c641397d5e89b2a2c4819bc9013d863a1",
+      "git_blob": "7786af922230a214272ddc5298eac32bf407f2b4",
+      "full_fixed_commit_bytes_equal_local_and_preflight": true
+    }
+  ],
+  "verified_files": 9,
+  "verified_utf8_bytes": 105443,
+  "fixed_compare": {
+    "base": "79c5c62feebe0eb61f30cd054bb67eb8ece0c8b3",
+    "head": "f182a8b8d3ca060e865b3326c327b94dac23b1db",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "added": 8,
+    "modified": 1,
+    "removed": 0
+  },
+  "tree_verification": {
+    "owned_before": 148,
+    "owned_after": 156,
+    "outside_root_siblings_unchanged": 12,
+    "outside_critical_embedding_siblings_unchanged": 29,
+    "positions_reconstructed": 20,
+    "reconstructed": {
+      "child": {
+        "r": [
+          {
+            "path": "",
+            "sha": "f18db606a4b538cf9a0876bfe6dc2a14989d1508"
+          }
+        ],
+        "ce": [
+          {
+            "path": "",
+            "sha": "fe5ecec2fcaf183223e5e81b14adeac1e4a13c83"
+          }
+        ],
+        "own": [
+          {
+            "path": "",
+            "sha": "adcb813992fbed5e07bfae8f372b058d48d5e27a"
+          },
+          {
+            "path": "verification",
+            "sha": "69ccfc9b1f9318bcac963080e0757febfb51061d"
+          },
+          {
+            "path": "verification/attempts",
+            "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+          },
+          {
+            "path": "verification/cubic-candidate-snapshot-01",
+            "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+          },
+          {
+            "path": "verification/cubic-package-failure-and-repair02-01",
+            "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+          },
+          {
+            "path": "verification/nonzero-candidate-snapshot-01",
+            "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+          },
+          {
+            "path": "verification/smooth-candidate-snapshot-01",
+            "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+          },
+          {
+            "path": "verification/unit-pivot-candidate-snapshot-01",
+            "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+          }
+        ]
+      },
+      "parent": {
+        "r": [
+          {
+            "path": "",
+            "sha": "7b3c6c8033767738c12214af159e4494d1a4d3f7"
+          }
+        ],
+        "ce": [
+          {
+            "path": "",
+            "sha": "5189be69756f1990920644bd61420af3899bf324"
+          }
+        ],
+        "own": [
+          {
+            "path": "",
+            "sha": "143a41e864c9f0e4cf80f7d6b5e4e44bf2f584eb"
+          },
+          {
+            "path": "verification",
+            "sha": "f45a258ca603e037d237cf941fa08510110588db"
+          },
+          {
+            "path": "verification/attempts",
+            "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+          },
+          {
+            "path": "verification/cubic-candidate-snapshot-01",
+            "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+          },
+          {
+            "path": "verification/cubic-package-failure-and-repair02-01",
+            "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+          },
+          {
+            "path": "verification/nonzero-candidate-snapshot-01",
+            "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+          },
+          {
+            "path": "verification/smooth-candidate-snapshot-01",
+            "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+          },
+          {
+            "path": "verification/unit-pivot-candidate-snapshot-01",
+            "sha": "6fa8a8a43597aaf75706cc687181d431da9921d8"
+          }
+        ]
+      }
+    }
+  },
+  "foreign_changed_paths": [],
+  "lean_changed_paths": [],
+  "parent_dag": {
+    "utf8_bytes": 13407,
+    "sha256": "0b5afa65b4a67b19cb213ba1091cde9eb6bc58d8ac74f411358175c90cf29695",
+    "git_blob": "ec49bdf93479626710a750c62a0bbb25c33ab0d8"
+  },
+  "dag": {
+    "old_nodes_preserved": 32,
+    "new_ids": [
+      "T306.R1-DERIV",
+      "T306.R1-REDUCE",
+      "T306.R1-KERNEL",
+      "T306.R1-GRAPH",
+      "T306.R1-INCLUSIONS",
+      "T306.R1",
+      "T306.R1-AUDIT"
+    ],
+    "total": 39,
+    "non_node_fields_preserved": true,
+    "acyclic": true,
+    "all_new_T306_dependencies_resolve": true
+  },
+  "fixed_handoff": {
+    "repository": "yang-wc25/global-isometric-embedding-lean",
+    "commit": "e8f83e3956d7709bea0cfee3e867b6fe4d941f94",
+    "path": "CriticalEmbedding/ThirdBatch05/GEOMETRIC_HANDOFF.md",
+    "utf8_bytes": 39627,
+    "sha256": "42b96aae0520510f100d49f9e5c30cd27ba1d1f3483063c9527c7c77c6df4d9d",
+    "git_blob": "9b135507db806d99a5330d380f7e79fb88b25037"
+  },
+  "fully_restored_proposal_headers": [
+    {
+      "document": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphBlueprint.md",
+      "full": {
+        "utf8_bytes": 1193,
+        "sha256": "f34cbee64ae9475d8206149c1a63d33a4d79aa4d8325090f106a7a6df7cb3314",
+        "git_blob": "a4355cd935bf23e7318d1d3def28bb11c152e1ff"
+      },
+      "original_declaration": {
+        "utf8_bytes": 948,
+        "sha256": "764d5da00741791f1e43b3e11c722817ddd6f3014f588bb591ad282cedb4a0ca",
+        "git_blob": "4c2395829f5adfb63e481eed07178d12ec7ccf6e"
+      },
+      "same_declaration_occurs_once_in_fixed_handoff": true
+    },
+    {
+      "document": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphConsumerPlan.md",
+      "full": {
+        "utf8_bytes": 1297,
+        "sha256": "f4889a626be28bcb2749ca5b8f2537a57db8d36045ad9e887b5872534acc08cb",
+        "git_blob": "7fa93dcf18b4b169584e2f1101c7814078edb1d6"
+      },
+      "original_declaration": {
+        "utf8_bytes": 1140,
+        "sha256": "a9123a82696c1dde87e82ac8be34cbe7d5af4ae696f820a09fca048658146b13",
+        "git_blob": "d312c8eb7be5ad496e8a87c06433c17a735d4e1b"
+      },
+      "same_declaration_occurs_once_in_fixed_handoff": true
+    },
+    {
+      "document": "CriticalEmbedding/ThirdBatch06/RegularContainingGraphConsumerPlan.md",
+      "full": {
+        "utf8_bytes": 423,
+        "sha256": "6e220c827f935394cb77aa81d19924bf712040bac0b2647e707e03612bf1fc46",
+        "git_blob": "c51ac5105f93837ba315bc019830126d609dc09f"
+      },
+      "original_declaration": {
+        "utf8_bytes": 423,
+        "sha256": "6e220c827f935394cb77aa81d19924bf712040bac0b2647e707e03612bf1fc46",
+        "git_blob": "c51ac5105f93837ba315bc019830126d609dc09f"
+      },
+      "same_declaration_occurs_once_in_fixed_handoff": true
+    }
+  ],
+  "original_files": [
+    {
+      "file": "RegularContainingGraph-LegacyProposal.md",
+      "utf8_bytes": 8348,
+      "sha256": "1bfb3ca3354ba82342a933a6864a3c6ad9616d3974b2206e11b2ff27a1dea5d1",
+      "git_blob": "fecf9e65eab1d8f793f9f14508ead888c5f3f946",
+      "full_bytes_equal_original": true
+    },
+    {
+      "file": "RegularContainingGraphBlueprint.md",
+      "utf8_bytes": 6887,
+      "sha256": "7e08c472a50ef9ceca687b41076111ed06e03088a1fa7b00df92f8492a01080e",
+      "git_blob": "16187f5f15527b4d3fb694e8a510236ba6413345",
+      "full_bytes_equal_original": true
+    },
+    {
+      "file": "RegularContainingGraphConsumerPlan.md",
+      "utf8_bytes": 4731,
+      "sha256": "06e448c8d737f1af49d05018a05fb409c7965acc4bc7f8d21df2bd466053ede7",
+      "git_blob": "adc351e274896aa49334d524f75eea64ff26898a",
+      "full_bytes_equal_original": true
+    },
+    {
+      "file": "RegularContainingGraphIndependentReview.md",
+      "utf8_bytes": 3915,
+      "sha256": "ffdb98c121a46ef7300879b8d37979fe26c82821f02ee32598cbaa413993ef79",
+      "git_blob": "c5497c5c5917dc0ce180500c71da236b801e78bb",
+      "full_bytes_equal_original": true
+    },
+    {
+      "file": "RegularContainingGraph-ReuseInventory.md",
+      "utf8_bytes": 11642,
+      "sha256": "e8e2ede0389000acf8651b43d59f4cdfa9105958ef8c333637b52bd4371f983f",
+      "git_blob": "50a6dc351cfc659dfcaf15174e34e97a3c7e236b",
+      "full_bytes_equal_original": true
+    },
+    {
+      "file": "RegularContainingGraphGateReview.md",
+      "utf8_bytes": 1945,
+      "sha256": "c7b0120590952b482f55c7f5f7662e939fdbad6a74d49bce4be0d6c09a52c4d8",
+      "git_blob": "d29633fdc3559da288ccf18032ca8893bcfedbad",
+      "full_bytes_equal_original": true
+    },
+    {
+      "file": "RegularContainingGraphValidationPlan.md",
+      "utf8_bytes": 6949,
+      "sha256": "a9f4e4c84be19b0a4c609eb243f4e6a5efbd867f86adec0c4f55f897c7a3b234",
+      "git_blob": "599d6c280ab0b94eb30e71d66c7a22af9c6d6545",
+      "full_bytes_equal_original": true
+    }
+  ],
+  "original_files_count": 7,
+  "original_raw_utf8_bytes": 44417,
+  "sole_public_name_planned": "CriticalEmbedding.ThirdBatch06.exists_regular_containing_graph_preserving_first_zero",
+  "anonymous_readers_planned": 2,
+  "fixed_child_canonical_404": [
+    "CriticalEmbedding/ThirdBatch06/RegularContainingGraph.lean",
+    "CriticalEmbedding/ThirdBatch06/RegularContainingGraphChecks.lean"
+  ],
+  "phase_one_issue_comment": 7465663199,
+  "post_receipts_for": "d7e43854f46adb41acd43ab09fa7796da2901e01",
+  "stage_status": "PHASE_ONE_ONLY_NOT_NATIVE_ACCEPTANCE",
+  "implementation_sources_published": 0,
+  "new_native_acceptances": 0,
+  "native_invocations_in_this_readback": 0
+}

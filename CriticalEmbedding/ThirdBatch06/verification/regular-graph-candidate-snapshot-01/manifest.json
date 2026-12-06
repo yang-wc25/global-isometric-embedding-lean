@@ -1,0 +1,113 @@
+{
+  "schema": "regular-containing-graph-candidate-snapshot-manifest",
+  "captured_utc": "2026-12-06T22:05:58.742745+00:00",
+  "snapshot_file": "snapshot.json",
+  "snapshot_utf8_bytes": 45497,
+  "snapshot_sha256": "5d49107242513ae31cbd7705060bc0bb1d8c19e84d2b27a6e4b19ce257375cf2",
+  "snapshot_git_blob": "06917afc8a6caee82ced89b8763bd3b0b0cf488c",
+  "source_count": 3,
+  "canonical_candidate_count": 2,
+  "private_candidate_count": 1,
+  "source_raw_utf8_bytes": 11992,
+  "evidence_count": 5,
+  "evidence_raw_utf8_bytes": 28137,
+  "local_canonical_lean_count_at_capture": 10,
+  "canonical_sha256_at_capture": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": "0a98f1e979eaa19690046aac79e4dc72a2770b0f2ba8b75aa8b5ba700b212ad3",
+    "CriticalEmbedding/ThirdBatch06/CubicTensor.lean": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": "b546ee1620c2aa782eb6ad40485f40fb9d5923d07e221733067475681a7ddf1a",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": "e0cc14023e6b6e3caab1a3ebaa67dc08c516557ffcb6a88426b85a92c82c0680"
+  },
+  "source_identifiers": {
+    "CriticalEmbedding/ThirdBatch06/RegularContainingGraph.lean": {
+      "role": "prospective-canonical-producer",
+      "utf8_bytes": 4324,
+      "sha256": "57d368126a27d6e330ea5221dc88a98f7aed8a5a993a004b4b61603795bc6735",
+      "git_blob": "328fd69c84be037c6950da4303c3ae583e59f6b7"
+    },
+    "CriticalEmbedding/ThirdBatch06/RegularContainingGraphChecks.lean": {
+      "role": "prospective-canonical-reader",
+      "utf8_bytes": 3617,
+      "sha256": "f3e91bdd979967dd931ff6b403f53beff986fa8016a4a5065b55ca550d5c3fe7",
+      "git_blob": "735735d1a5568769ddba5732c2e8c3ba042bd175"
+    },
+    "R1AuditReplay/Source_f3e91bdd979967dd931f/RegularContainingGraphAudit.lean": {
+      "role": "prospective-private-audit",
+      "utf8_bytes": 4051,
+      "sha256": "471ae0b81273b932c046203de2c3d8640f9763dba1d1d859e82b023f9e553902",
+      "git_blob": "874f2918c277e2fbd00631de60e5c463023f3ffc"
+    }
+  },
+  "evidence_identifiers": {
+    "candidate-audit": {
+      "utf8_bytes": 3744,
+      "sha256": "20ef5b1e8219752c6358af9bd246b0eabce85b213ce0772d88a79bfbdf603eec",
+      "git_blob": "840206bcce7103c9f7ab4c378af80f8ca7d02abe"
+    },
+    "pending-r1-adapter": {
+      "utf8_bytes": 9380,
+      "sha256": "7f29de633ab715c18d0970eaa95881f8b62b5d71497127f7439e56a02050f8a2",
+      "git_blob": "7c69a7914511901a4bbf028626b8191c7f916d6c"
+    },
+    "first-unrun-adapter": {
+      "utf8_bytes": 9388,
+      "sha256": "1e63d51d9bac5da4d4b59a885d5fe5e46be8c0ba56fb04b2447bcc96f57555fc",
+      "git_blob": "6da85114e671a9c1c2e67d2536195cb3ea6aa0bb"
+    },
+    "adapter-static-review": {
+      "utf8_bytes": 2358,
+      "sha256": "608c62157e5f0c4f0e0b81c1bbca24536859dc9da0db64e80bec7d159727386f",
+      "git_blob": "76bac694a825cd8e716dc6e95cd05dad1f923d44"
+    },
+    "coordinator-mechanical-check": {
+      "utf8_bytes": 3267,
+      "sha256": "2115b4d66ee296f36be7dcb8953a61983c06367a6ad3abcd4e39ec026d746ca8",
+      "git_blob": "4faa0df8beaaa0cb95215e6f66b0d3ffe0f58c8d"
+    }
+  },
+  "joint_native_summary_at_capture": {
+    "session": 74499,
+    "created_utc": "2026-12-06T21:17:31.528713+00:00",
+    "status": "waiting-for-existing-lock",
+    "record_count": 0,
+    "exit_code": null
+  },
+  "preceding_candidate_archives": [
+    {
+      "commit": "b9168e342030df8a1ed78ca6c948c9ea14aa172e",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/cubic-package-failure-and-repair02-01"
+    },
+    {
+      "commit": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01"
+    },
+    {
+      "commit": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/smooth-candidate-snapshot-01"
+    },
+    {
+      "commit": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/nonzero-candidate-snapshot-01"
+    },
+    {
+      "commit": "d7e43854f46adb41acd43ab09fa7796da2901e01",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-candidate-snapshot-01"
+    }
+  ],
+  "intended_later_owned_canonical_count": 20,
+  "unchanged_original_dependencies_for_later_r1": 2,
+  "private_replay_inputs_for_later_r1": 1,
+  "total_later_r1_inputs": 23,
+  "actual_native_acceptances_added": 0,
+  "canonical_lean_paths_added": 0,
+  "public_names_added_to_canonical_source": 0,
+  "historically_accepted_public": 11,
+  "historically_accepted_anonymous": 6,
+  "global_theorem_status": "OPEN"
+}
