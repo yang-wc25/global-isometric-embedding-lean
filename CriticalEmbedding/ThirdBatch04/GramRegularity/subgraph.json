@@ -7,7 +7,7 @@
     1047
   ],
   "publicIntegration": false,
-  "status": "Ten public declarations published and post-verified; H3-H7 phase-one plans published, new proof acceptance pending; Theorem 1 open",
+  "status": "Ten public declarations published and post-verified; H3-H8 phase-one plans prepared or published, new proof acceptance pending; Theorem 1 open",
   "nodes": [
     {
       "id": "C02.3.G1",
@@ -117,7 +117,8 @@
         "Mathlib.Matrix.rank_transpose"
       ],
       "consumers": [
-        "C02.1"
+        "C02.1",
+        "C01.4.H8"
       ]
     },
     {
@@ -153,7 +154,8 @@
         955
       ],
       "consumers": [
-        "C01.4.H5"
+        "C01.4.H5",
+        "C01.4.H8"
       ],
       "claimComment": 7461521841,
       "status": "phase-one published; source validation pending"
@@ -194,7 +196,8 @@
         1230
       ],
       "consumers": [
-        "C02.1"
+        "C02.1",
+        "C01.4.H8"
       ],
       "claimComment": 7461756631,
       "status": "phase-one published; source validation pending"
@@ -218,6 +221,31 @@
       ],
       "claimComment": 7462067436,
       "status": "phase-one published; source validation pending"
+    },
+    {
+      "id": "C01.4.H8",
+      "status": "phase-one plan; source validation pending",
+      "publicDeclaration": "gramNondegenerateBadProjectionNull",
+      "claim": 7462575029,
+      "sourceLines": [
+        946,
+        966
+      ],
+      "dependencies": [
+        "C01.4.H2",
+        "C01.4.H4",
+        "C01.4.H6",
+        "CriticalEmbedding.Coefficients.Continuation.existsInvertibleRectangularPivot",
+        "CriticalEmbedding.Coefficients.Continuation.regroupRectangular_surjective",
+        "Mathlib.Matrix.reindexLinearEquiv",
+        "Mathlib.Matrix.ofLinearEquiv",
+        "Mathlib.Equiv.Perm.exists_extending_pair",
+        "Mathlib.measure_iUnion_null"
+      ],
+      "consumers": [
+        "C02.1"
+      ],
+      "integration": "separate successor; excluded from the frozen fourteen-declaration aggregate"
     }
   ],
   "phaseOneCommit": "24609a3d7ce70f92c946130ae7989a41a3e6feb6",

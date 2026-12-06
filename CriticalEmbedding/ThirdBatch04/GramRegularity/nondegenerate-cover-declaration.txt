@@ -1,0 +1,27 @@
+import CriticalEmbedding.ThirdBatch04.GramRegularity.HomogeneousIncidence
+import CriticalEmbedding.Coefficients.Continuation.RectangularMinorCover
+import CriticalEmbedding.Coefficients.Continuation.RectangularRankIncidence
+import Mathlib.LinearAlgebra.Matrix.Reindex
+
+namespace CriticalEmbedding.ThirdBatch04.GramRegularity
+
+open Set MeasureTheory CriticalEmbedding.Coefficients.Continuation
+open scoped ContDiff Matrix.Norms.Elementwise
+
+theorem gramNondegenerateBadProjectionNull {p a r : ℕ} {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
+    (Q : (Fin p → ℝ) × X → Matrix (Fin r) (Fin r) ℝ)
+    (Y : (Fin p → ℝ) × X → Matrix (Fin a) (Fin r) ℝ)
+    (hQ : ContDiffOn ℝ ∞ Q U) (hY : ContDiffOn ℝ ∞ Y U)
+    (hlift : ∀ z ∈ U, (Q z).IsSymm → (Q z).det ≠ 0 →
+      Y z * Q z * (Y z).transpose = 0 →
+      ∀ Z : Matrix (Fin a) (Fin r) ℝ, ∃ δ : Fin p → ℝ,
+        fderiv ℝ Q z (δ, 0) = 0 ∧ fderiv ℝ Y z (δ, 0) = Z)
+    (hfee : ∀ c : ℕ, c ≤ a → 2 * c ≤ r →
+      Module.finrank ℝ X < (a - c) * (r - c) + c * (c + 1) / 2) :
+    volume (Prod.fst '' {z : (Fin p → ℝ) × X | z ∈ U ∧
+      (Q z).IsSymm ∧ (Q z).det ≠ 0 ∧
+      Y z * Q z * (Y z).transpose = 0}) = 0
+
+end CriticalEmbedding.ThirdBatch04.GramRegularity
