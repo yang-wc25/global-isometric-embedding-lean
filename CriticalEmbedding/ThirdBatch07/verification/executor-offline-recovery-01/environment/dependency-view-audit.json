@@ -1,0 +1,430 @@
+{
+  "collected_utc": "2026-12-06T21:57:47.268328+00:00",
+  "manifest_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+  "strict_log_blob": "4009a383364041691e7db09ffee9af5ff0278da7",
+  "lean_path_observed_in": "build-logs/r4-attempt01/native.log",
+  "effective_build_paths_checked": [
+    "/workspace/shared/critical-mathlib-56a00585/packages/Cli/.lake/build/lib/lean",
+    "/workspace/shared/critical-mathlib-56a00585/packages/batteries/.lake/build/lib/lean",
+    "/workspace/shared/critical-mathlib-56a00585/packages/Qq/.lake/build/lib/lean",
+    "/workspace/shared/critical-mathlib-56a00585/packages/aesop/.lake/build/lib/lean",
+    "/workspace/shared/critical-mathlib-56a00585/packages/proofwidgets/.lake/build/lib/lean",
+    "/workspace/shared/critical-mathlib-56a00585/packages/importGraph/.lake/build/lib/lean",
+    "/workspace/shared/critical-mathlib-56a00585/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/workspace/shared/critical-mathlib-56a00585/packages/plausible/.lake/build/lib/lean",
+    "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean",
+    "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean",
+    "/workspace/scratch/d347d43f4c1d/repo/.lake/build/lib/lean",
+    "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/lib/lean"
+  ],
+  "seeds": [
+    "CriticalEmbedding.ThirdBatch07.All",
+    "CriticalEmbedding.ThirdBatch07.Checks",
+    "CriticalEmbedding.ThirdBatch07.FourModeIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualJets",
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram",
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGramIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.FourModeSlowIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity",
+    "CriticalEmbedding.ThirdBatch07.IndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePositionIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowVelocity",
+    "CriticalEmbedding.ThirdBatch07.MaskedTangentStrainChecks",
+    "CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic",
+    "CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadraticIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.MixedGramJets",
+    "CriticalEmbedding.ThirdBatch07.MixedGramTensor",
+    "CriticalEmbedding.ThirdBatch07.PhysicalMixedGram",
+    "CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks",
+    "CriticalEmbedding.ThirdBatch07.StrongDonorGram",
+    "CriticalEmbedding.ThirdBatch07.StrongDonorIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.StrongDonorUniformGramChecks",
+    "CriticalEmbedding.ThirdBatch07.TerminalMixedGram",
+    "CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram",
+    "CriticalEmbedding.ThirdBatch07.TerminalQuadraticIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensor",
+    "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensorIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.TransportIndependentChecks",
+    "CriticalEmbedding.ThirdBatch07.TransportedResidualGram"
+  ],
+  "closure_count_including_toolchain_import_names": 3998,
+  "packages": [
+    {
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "view": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding",
+      "backing": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding",
+      "head_matches": true,
+      "view_head_matches": true,
+      "backing_status_count": 0,
+      "view_status": {},
+      "untracked_nonbuild_entries": [],
+      "untracked_build_count": 0,
+      "status_stderr": "",
+      "tracked_lean_sources": 3784,
+      "checked_root_configs": [
+        "lake-manifest.json",
+        "lakefile.lean",
+        "lean-toolchain"
+      ],
+      "changed_lean_or_config": [],
+      "extra_backing_lean_outside_build_and_vendor": [],
+      "view_top_entries_differing_from_backing_excluding_layout": [],
+      "transitive_imports_checked": 68,
+      "tracked_import_mismatch": [],
+      "alternative_resolved_lean_source": [],
+      "unexpected_or_multiple_olean_search_location": [],
+      "no_olean_at_probe": []
+    },
+    {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "view": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib",
+      "backing": "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/mathlib",
+      "head_matches": true,
+      "view_head_matches": true,
+      "backing_status_count": 0,
+      "view_status": {
+        " D": 9380,
+        " T": 17,
+        "??": 51871
+      },
+      "untracked_nonbuild_entries": [
+        ".devcontainer",
+        ".docker",
+        ".github",
+        ".lake/config",
+        ".lake/packages",
+        ".vscode",
+        "Archive",
+        "Cache",
+        "Counterexamples",
+        "DownstreamTest",
+        "Mathlib",
+        "MathlibTest",
+        "Wanted",
+        "docs",
+        "scripts",
+        "widget"
+      ],
+      "untracked_build_count": 51855,
+      "status_stderr": "warning: unable to access '.gitignore': Too many levels of symbolic links",
+      "tracked_lean_sources": 9220,
+      "checked_root_configs": [
+        "lake-manifest.json",
+        "lakefile.lean",
+        "lean-toolchain"
+      ],
+      "changed_lean_or_config": [],
+      "extra_backing_lean_outside_build_and_vendor": [],
+      "view_top_entries_differing_from_backing_excluding_layout": [],
+      "transitive_imports_checked": 3371,
+      "tracked_import_mismatch": [],
+      "alternative_resolved_lean_source": [],
+      "unexpected_or_multiple_olean_search_location": [],
+      "no_olean_at_probe": []
+    },
+    {
+      "package": "plausible",
+      "pin": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "view": "/workspace/shared/critical-mathlib-56a00585/packages/plausible",
+      "backing": "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/plausible",
+      "head_matches": true,
+      "view_head_matches": true,
+      "backing_status_count": 0,
+      "view_status": {
+        " D": 27,
+        " T": 8,
+        "??": 199
+      },
+      "untracked_nonbuild_entries": [
+        ".github",
+        ".lake/packages",
+        "Plausible",
+        "PlausibleTest"
+      ],
+      "untracked_build_count": 195,
+      "status_stderr": "warning: unable to access '.gitignore': Too many levels of symbolic links",
+      "tracked_lean_sources": 28,
+      "checked_root_configs": [
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain"
+      ],
+      "changed_lean_or_config": [],
+      "extra_backing_lean_outside_build_and_vendor": [],
+      "view_top_entries_differing_from_backing_excluding_layout": [],
+      "transitive_imports_checked": 13,
+      "tracked_import_mismatch": [],
+      "alternative_resolved_lean_source": [],
+      "unexpected_or_multiple_olean_search_location": [],
+      "no_olean_at_probe": []
+    },
+    {
+      "package": "LeanSearchClient",
+      "pin": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "view": "/workspace/shared/critical-mathlib-56a00585/packages/LeanSearchClient",
+      "backing": "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/LeanSearchClient",
+      "head_matches": true,
+      "view_head_matches": true,
+      "backing_status_count": 0,
+      "view_status": {
+        " D": 7,
+        " T": 8,
+        "??": 64
+      },
+      "untracked_nonbuild_entries": [
+        ".github",
+        ".lake/packages",
+        "LeanSearchClient",
+        "LeanSearchClientTest"
+      ],
+      "untracked_build_count": 60,
+      "status_stderr": "warning: unable to access '.gitignore': Too many levels of symbolic links",
+      "tracked_lean_sources": 8,
+      "checked_root_configs": [
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain"
+      ],
+      "changed_lean_or_config": [],
+      "extra_backing_lean_outside_build_and_vendor": [],
+      "view_top_entries_differing_from_backing_excluding_layout": [],
+      "transitive_imports_checked": 4,
+      "tracked_import_mismatch": [],
+      "alternative_resolved_lean_source": [],
+      "unexpected_or_multiple_olean_search_location": [],
+      "no_olean_at_probe": []
+    },
+    {
+      "package": "importGraph",
+      "pin": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "view": "/workspace/shared/critical-mathlib-56a00585/packages/importGraph",
+      "backing": "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/importGraph",
+      "head_matches": true,
+      "view_head_matches": true,
+      "backing_status_count": 0,
+      "view_status": {
+        " D": 94,
+        " T": 11,
+        "??": 530
+      },
+      "untracked_nonbuild_entries": [
+        ".github",
+        ".lake/packages",
+        "ImportGraph",
+        "ImportGraphTest",
+        "html-template"
+      ],
+      "untracked_build_count": 525,
+      "status_stderr": "warning: unable to access '.gitignore': Too many levels of symbolic links",
+      "tracked_lean_sources": 86,
+      "checked_root_configs": [
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain"
+      ],
+      "changed_lean_or_config": [],
+      "extra_backing_lean_outside_build_and_vendor": [],
+      "view_top_entries_differing_from_backing_excluding_layout": [],
+      "transitive_imports_checked": 35,
+      "tracked_import_mismatch": [],
+      "alternative_resolved_lean_source": [],
+      "unexpected_or_multiple_olean_search_location": [],
+      "no_olean_at_probe": []
+    },
+    {
+      "package": "proofwidgets",
+      "pin": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "view": "/workspace/shared/critical-mathlib-56a00585/packages/proofwidgets",
+      "backing": "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/proofwidgets",
+      "head_matches": true,
+      "view_head_matches": true,
+      "backing_status_count": 0,
+      "view_status": {
+        " D": 103,
+        " T": 8,
+        "??": 202
+      },
+      "untracked_nonbuild_entries": [
+        ".github",
+        ".lake/packages",
+        ".vscode",
+        "ProofWidgets",
+        "doc",
+        "test",
+        "widget"
+      ],
+      "untracked_build_count": 195,
+      "status_stderr": "warning: unable to access '.gitignore': Too many levels of symbolic links",
+      "tracked_lean_sources": 46,
+      "checked_root_configs": [
+        "lake-manifest.json",
+        "lakefile.lean",
+        "lean-toolchain"
+      ],
+      "changed_lean_or_config": [],
+      "extra_backing_lean_outside_build_and_vendor": [],
+      "view_top_entries_differing_from_backing_excluding_layout": [],
+      "transitive_imports_checked": 13,
+      "tracked_import_mismatch": [],
+      "alternative_resolved_lean_source": [],
+      "unexpected_or_multiple_olean_search_location": [],
+      "no_olean_at_probe": []
+    },
+    {
+      "package": "aesop",
+      "pin": "4a174c490d8707121c4a9290800489f105d85e07",
+      "view": "/workspace/shared/critical-mathlib-56a00585/packages/aesop",
+      "backing": "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/aesop",
+      "head_matches": true,
+      "view_head_matches": true,
+      "backing_status_count": 0,
+      "view_status": {
+        " D": 251,
+        " T": 7,
+        "??": 1984
+      },
+      "untracked_nonbuild_entries": [
+        ".github",
+        ".lake/packages",
+        "Aesop",
+        "AesopTest"
+      ],
+      "untracked_build_count": 1980,
+      "status_stderr": "warning: unable to access '.gitignore': Too many levels of symbolic links",
+      "tracked_lean_sources": 250,
+      "checked_root_configs": [
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain"
+      ],
+      "changed_lean_or_config": [],
+      "extra_backing_lean_outside_build_and_vendor": [],
+      "view_top_entries_differing_from_backing_excluding_layout": [],
+      "transitive_imports_checked": 132,
+      "tracked_import_mismatch": [],
+      "alternative_resolved_lean_source": [],
+      "unexpected_or_multiple_olean_search_location": [],
+      "no_olean_at_probe": []
+    },
+    {
+      "package": "Qq",
+      "pin": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "view": "/workspace/shared/critical-mathlib-56a00585/packages/Qq",
+      "backing": "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/Qq",
+      "head_matches": true,
+      "view_head_matches": true,
+      "backing_status_count": 0,
+      "view_status": {
+        " D": 28,
+        " T": 7,
+        "??": 214
+      },
+      "untracked_nonbuild_entries": [
+        ".github",
+        ".lake/packages",
+        "Qq",
+        "QqTest"
+      ],
+      "untracked_build_count": 210,
+      "status_stderr": "warning: unable to access '.gitignore': Too many levels of symbolic links",
+      "tracked_lean_sources": 28,
+      "checked_root_configs": [
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain"
+      ],
+      "changed_lean_or_config": [],
+      "extra_backing_lean_outside_build_and_vendor": [],
+      "view_top_entries_differing_from_backing_excluding_layout": [],
+      "transitive_imports_checked": 14,
+      "tracked_import_mismatch": [],
+      "alternative_resolved_lean_source": [],
+      "unexpected_or_multiple_olean_search_location": [],
+      "no_olean_at_probe": []
+    },
+    {
+      "package": "batteries",
+      "pin": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "view": "/workspace/shared/critical-mathlib-56a00585/packages/batteries",
+      "backing": "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/batteries",
+      "head_matches": true,
+      "view_head_matches": true,
+      "backing_status_count": 0,
+      "view_status": {
+        " D": 291,
+        " T": 9,
+        "??": 1122
+      },
+      "untracked_nonbuild_entries": [
+        ".docker",
+        ".github",
+        ".lake/packages",
+        ".vscode",
+        "Batteries",
+        "BatteriesTest",
+        "docs",
+        "scripts"
+      ],
+      "untracked_build_count": 1114,
+      "status_stderr": "warning: unable to access '.gitignore': Too many levels of symbolic links",
+      "tracked_lean_sources": 271,
+      "checked_root_configs": [
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain"
+      ],
+      "changed_lean_or_config": [],
+      "extra_backing_lean_outside_build_and_vendor": [],
+      "view_top_entries_differing_from_backing_excluding_layout": [],
+      "transitive_imports_checked": 73,
+      "tracked_import_mismatch": [],
+      "alternative_resolved_lean_source": [],
+      "unexpected_or_multiple_olean_search_location": [],
+      "no_olean_at_probe": []
+    },
+    {
+      "package": "Cli",
+      "pin": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "view": "/workspace/shared/critical-mathlib-56a00585/packages/Cli",
+      "backing": "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/Cli",
+      "head_matches": true,
+      "view_head_matches": true,
+      "backing_status_count": 0,
+      "view_status": {
+        " D": 5,
+        " T": 7,
+        "??": 4
+      },
+      "untracked_nonbuild_entries": [
+        ".github",
+        ".lake/packages",
+        "Cli",
+        "CliTest"
+      ],
+      "untracked_build_count": 0,
+      "status_stderr": "warning: unable to access '.gitignore': Too many levels of symbolic links",
+      "tracked_lean_sources": 5,
+      "checked_root_configs": [
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain"
+      ],
+      "changed_lean_or_config": [],
+      "extra_backing_lean_outside_build_and_vendor": [],
+      "view_top_entries_differing_from_backing_excluding_layout": [],
+      "transitive_imports_checked": 0,
+      "tracked_import_mismatch": [],
+      "alternative_resolved_lean_source": [],
+      "unexpected_or_multiple_olean_search_location": [],
+      "no_olean_at_probe": []
+    }
+  ],
+  "unexpected_core_providers": {},
+  "unexpected_project_providers": {}
+}

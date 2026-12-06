@@ -1,0 +1,109 @@
+import CriticalEmbedding.ThirdBatch07.StrongDonorGram
+
+noncomputable section
+open scoped BigOperators ContDiff Topology
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
+open CriticalEmbedding.Installation.NativeCircleJets CriticalEmbedding.Installation.DonorGramJets
+open CriticalEmbedding.Installation.NormalStrain CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+namespace CriticalEmbedding.ThirdBatch07
+variable {n N : ℕ} {κ : Type*}
+local notation "D" => EuclideanSpace ℝ (Fin n)
+local notation "V" => EuclideanSpace ℝ (Fin N)
+
+private theorem strong_donor_uniform_gram_consumer
+    (J : ℕ) (L : Finset κ) (B : κ → ℝ) (hB : ∀ j ∈ L, 0 ≤ B j) :
+    ∃ K > (0 : ℝ), ∀ (Q : κ → ℝ), (∀ j ∈ L, 0 ≤ Q j) →
+      ∃ δ > (0 : ℝ), δ = (1 + ∑ j ∈ L, Q j)⁻¹ ∧ δ ≤ 1 ∧
+      ∀ (μ C t : ℝ), 0 < μ → 1 ≤ C → 0 ≤ t → t ≤ δ →
+        ∀ (O S : Set D) (b : κ → D → ℝ) (Vd : κ → D → V),
+          IsOpen O → S ⊆ O →
+          (∀ j ∈ L, JetBudget (J+1) nativeScale O S (b j) (B j)) →
+          (∀ j ∈ L, ContDiffOn ℝ (J+1 : ℕ) (Vd j) O) →
+          (∀ j ∈ L, ∀ x ∈ S, ‖Vd j x‖ ≤ 1) →
+          (∀ j ∈ L, positiveJets J S (Vd j) (t * Q j)) →
+          let strong := (μ/(2*C)) • packetPosition L b Vd
+          JetBudget J nativeScale O S
+            (fun x => (μ^2)⁻¹ • gramOperator strong x) (K / C^2) := by
+  classical
+  let H := (2 : ℝ)^J
+  let A := ∑ j ∈ L, B j
+  have hA : 0 ≤ A := Finset.sum_nonneg hB
+  have hH : 0 ≤ H := pow_nonneg (by norm_num) _
+  refine ⟨1+4*H^3*A^2, by positivity, ?_⟩
+  intro Q hQ
+  let denom := 1 + ∑ j ∈ L, Q j
+  have hone : 1 ≤ denom := le_add_of_nonneg_right (Finset.sum_nonneg hQ)
+  have hd : 0 < denom := zero_lt_one.trans_le hone
+  refine ⟨denom⁻¹, inv_pos.mpr hd, rfl, (inv_le_one₀ hd).2 hone, ?_⟩
+  intro μ C t hμ hC ht htδ O S b Vd hO hSO hb hV bV dV strong
+  have hCpos : 0 < C := zero_lt_one.trans_le hC
+  have columns (j : κ) (hj : j ∈ L) : positiveJets J S (Vd j) (1 * (1 : ℝ)) := by
+    have hq : Q j ≤ denom := (Finset.single_le_sum hQ hj).trans (le_add_of_nonneg_left zero_le_one)
+    have bounded : t*Q j ≤ 1 :=
+      (mul_le_mul_of_nonneg_right htδ (hQ j hj)).trans ((inv_mul_le_one₀ hd).2 hq)
+    have bound : t*Q j ≤ 1*(1:ℝ) := by simpa only [one_mul] using bounded
+    exact ⟨(mul_nonneg ht (hQ j hj)).trans bound,
+      fun k hk x hx => ((dV j hj).2 k hk x hx).trans bound⟩
+  have raw := StrongDonorGram.strong_gramOperator_divided_slow_column_jets J O S hO hSO
+    L b Vd B (fun _ => 1) (μ/C) 1 1 (div_pos hμ hCpos) le_rfl zero_le_one le_rfl
+    hb hV bV (fun _ _ => zero_le_one) columns
+  change JetBudget J nativeScale O S
+    (fun x => ((μ/C)^2)⁻¹ • gramOperator (((μ/C)/(2*(1:ℝ))) • packetPosition L b Vd) x)
+    (H^3*A^2/(1:ℝ)^2 + 1*H^3*(2*A*(∑ j ∈ L, B j*1) + (∑ j ∈ L, B j*1)^2)) at raw
+  have same : ((μ/C)/(2*(1:ℝ))) • packetPosition L b Vd = strong := by
+    have factor : (μ/C)/(2*(1:ℝ)) = μ/(2*C) := by field_simp [hCpos.ne'] <;> ring
+    exact congrArg (fun a : ℝ => a • packetPosition L b Vd) factor
+  have price : H^3*A^2/(1:ℝ)^2 + 1*H^3*(2*A*(∑ j ∈ L, B j*1) + (∑ j ∈ L, B j*1)^2) =
+      4*H^3*A^2 := by
+    simp only [A, mul_one, one_pow, div_one, one_mul]
+    ring
+  rw [same, price] at raw
+  have scaled := JetBudget.const_smul hO hSO (C^2)⁻¹ raw
+  have factor : (C^2)⁻¹ * ((μ/C)^2)⁻¹ = (μ^2)⁻¹ := by
+    field_simp [hCpos.ne', hμ.ne'] <;> ring
+  have normalized :
+      (C^2)⁻¹ • (fun x : D => ((μ/C)^2)⁻¹ • gramOperator strong x) =
+      (fun x : D => (μ^2)⁻¹ • gramOperator strong x) := by
+    funext x
+    change (C^2)⁻¹ • (((μ/C)^2)⁻¹ • gramOperator strong x) = (μ^2)⁻¹ • gramOperator strong x
+    rw [smul_smul, factor]
+  rw [normalized] at scaled
+  apply JetBudget.le scaled
+  rw [abs_of_nonneg (inv_nonneg.mpr (sq_nonneg C))]
+  calc
+    _ = (4*H^3*A^2)/C^2 := by ring
+    _ ≤ (1+4*H^3*A^2)/C^2 :=
+      div_le_div_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (sq_nonneg C)
+
+private theorem audit_consumer_witness
+    (J : ℕ) (L : Finset κ) (B : κ → ℝ) (hB : ∀ j ∈ L, 0 ≤ B j) :
+    ∃ K > (0 : ℝ), ∀ (Q : κ → ℝ), (∀ j ∈ L, 0 ≤ Q j) →
+      ∃ δ > (0 : ℝ), δ = (1 + ∑ j ∈ L, Q j)⁻¹ ∧ δ ≤ 1 ∧
+      ∀ (μ C t : ℝ), 0 < μ → 1 ≤ C → 0 ≤ t → t ≤ δ →
+        ∀ (O S : Set D) (b : κ → D → ℝ) (Vd : κ → D → V),
+          IsOpen O → S ⊆ O →
+          (∀ j ∈ L, JetBudget (J+1) nativeScale O S (b j) (B j)) →
+          (∀ j ∈ L, ContDiffOn ℝ (J+1 : ℕ) (Vd j) O) →
+          (∀ j ∈ L, ∀ x ∈ S, ‖Vd j x‖ ≤ 1) →
+          (∀ j ∈ L, positiveJets J S (Vd j) (t * Q j)) →
+          let strong := (μ/(2*C)) • packetPosition L b Vd
+          JetBudget J nativeScale O S
+            (fun x => (μ^2)⁻¹ • gramOperator strong x) (K / C^2) :=
+  strong_donor_uniform_gram_consumer (n := n) (N := N) (κ := κ) J L B hB
+
+set_option pp.all true in
+#check @strong_donor_uniform_gram_consumer
+
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms strong_donor_uniform_gram_consumer
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @audit_consumer_witness
+
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms audit_consumer_witness
+
+end CriticalEmbedding.ThirdBatch07

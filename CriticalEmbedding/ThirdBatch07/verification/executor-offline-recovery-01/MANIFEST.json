@@ -1,0 +1,116 @@
+{
+  "created_utc": "2026-12-06 22:18:34 UTC",
+  "status": "EXECUTOR_OFFLINE_NATIVE_RESULTS_UNCONFIRMED",
+  "new_native_results": 0,
+  "new_acceptances": 0,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/reuse/h6-actual-history-minimal-input.md",
+      "bytes": 7509,
+      "git": "46b282203aaf297ce0ff75b58692526c63dea90a",
+      "sha256": "075eca2de8999909dee04504eeb6c0331cadbeba00c970c018c49aa76cf5271c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/reuse/h6-actual-history-source-audit.json",
+      "bytes": 7234,
+      "git": "b52b46854117152d1bc76eac768b0b4bb0976f21",
+      "sha256": "b2f303d27323bef17c9caa42c13634d9fc2883290f4abeeb4a6ab0d92cfb7bfc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/environment/dependency-view-note.md",
+      "bytes": 4030,
+      "git": "03148f76bae1324b0707004e7d702482d87c87bc",
+      "sha256": "14eb198d74ec5b12699721389c71f0d337c52804ceafd258ee60f9ddf0073053"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/environment/dependency-view-audit.json",
+      "bytes": 16216,
+      "git": "1d93139a2d0b67a3ac31738172a47434e5887900",
+      "sha256": "2baf3e21e15823a3e69bc8d8260b2ba3bfb20b888b7687ba0dc3678198d506dc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/validation/collect-successor-completion.py.source.txt",
+      "bytes": 12856,
+      "git": "55b3a75b0bef4956beb860242cf90c96f8e0fb7b",
+      "sha256": "3a033dee2b2f65875e25c27db645c2ba267a84752cca0a1c3761405d11a97a6e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/validation/collector-guide.md",
+      "bytes": 2487,
+      "git": "4679208a50abe202226fef8b7d41bd1af769e982",
+      "sha256": "e7e13a587c5b4e4e08544ffabc2b76b534150d6f5db5126d7149fe53db12afb8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/anonymous/payloads/R10.lean.source.txt",
+      "bytes": 16246,
+      "git": "77becb67a2b06612380f272ba14cf4224029ac65",
+      "sha256": "0af71f6b770b974932757e03aa47ed847a2f403437dac766636b47692edd33c2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/anonymous/payloads/R11.lean.source.txt",
+      "bytes": 7386,
+      "git": "671719fe7eed1ad4dfef7a6a240d17fda50b39b4",
+      "sha256": "3555362154868964861d935eea64de25f8a96ab1c8f66e5158ed66856f6f0d6d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/anonymous/payloads/R12.lean.source.txt",
+      "bytes": 5547,
+      "git": "78ed68dc046d81469854b2211a2b432aa245b518",
+      "sha256": "6d291ffdba53a49ba342637439e8f1c1bede479dec0f5c5013e5ac9b0f4bf751"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/anonymous/CLOUD_RECOVERY_MANIFEST.json",
+      "bytes": 5252,
+      "git": "b80adef414061b0d24f4b362a89d746619f46425",
+      "sha256": "f641a444c4b3d1b8b9d9c01b79c96f8900941a898a4d34138354bad6b024f89b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/reviews/offline-independent-evidence-review.md",
+      "bytes": 3317,
+      "git": "e3b412e7a7f91ec00b765501297c66f1cf0bb81f",
+      "sha256": "e51c889fb1490050a6fa0788ed5143eed5bbd1bd333e71c98d800149db54f290"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/previous-publication/q2-r6-root-post.json",
+      "bytes": 38759,
+      "git": "9543ba7acedb53b81e50ff4ad2fe7be24152701a",
+      "sha256": "5d06644b87d7d91fcfa5bcadcbed80799595346acbecd11fc1d5a8eff714ed39"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/previous-publication/q2-r6-independent-post.json",
+      "bytes": 42162,
+      "git": "eb6d92feb12ae1c893855ab6168b7352c80675e2",
+      "sha256": "0c0b574443305acbe3070f452d3cb28c9c261b1218b2fd3a07fc0da3aa642a7d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/ENVIRONMENT_STATUS.json",
+      "bytes": 4825,
+      "git": "28316ca24b3c5812f8621acc2f76abcf6b73a5a8",
+      "sha256": "770c2f466fa8e2d3eed3bb5b353e37f466f1973b2d8d00ac5516de8b8cf107b8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/reuse/history-source-cloud-confirmation.json",
+      "bytes": 8536,
+      "git": "5fcb6e0722e39c176cb58752a1907dfe61728818",
+      "sha256": "aca13c87d4cb82bd6ddb874ca358426f9d39e86f30f779b424cfba656fbc5819"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+      "bytes": 54915,
+      "git": "9ff237b8f687c693b0a5ccb842245529cbdba0ea",
+      "sha256": "24d7ebdb79fc08b5ab158a42cbdeb0774222ce74f85a0bdc69347d10032e6bf3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/reuse/main-packet-wiring-append.json",
+      "bytes": 638,
+      "git": "1f1bd78c60b396d2b04dff3d178925b82bea8b07",
+      "sha256": "ad64e471ff86d2d979ef9c1dc0c5ee9ede1abc7b662a62d53efbac405c3a7380"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/README.md",
+      "bytes": 4076,
+      "git": "fe67cedb79ab74acd0169630b9df841f7afc180a",
+      "sha256": "61e1c7b2a9ec3b7b0ae6d1ebdfdd45cce9e8659512f2dbaff98ee4f4ad6da469"
+    }
+  ]
+}

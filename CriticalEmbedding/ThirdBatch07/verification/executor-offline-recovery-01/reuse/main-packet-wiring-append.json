@@ -1,0 +1,19 @@
+{
+  "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+  "old_prefix": {
+    "bytes": 47153,
+    "git": "60aab0c2cfbeded6ca247edf2fb2416080b70235",
+    "sha256": "2cc31ae684d36c454ec6d9d7c6b6375f8dcbdd8ea8e0b444b5acb85e99f4b82e"
+  },
+  "appendix": {
+    "bytes": 7762,
+    "git": "1c4ca1aa18c6b23d9ffda8334f92ba9b5b8451f4",
+    "sha256": "014c16c03ad22ce18d0c9269ad277f31cd5ccddaf4f4314a29007d51a8089d34"
+  },
+  "new": {
+    "bytes": 54915,
+    "git": "9ff237b8f687c693b0a5ccb842245529cbdba0ea",
+    "sha256": "24d7ebdb79fc08b5ab158a42cbdeb0774222ce74f85a0bdc69347d10032e6bf3"
+  },
+  "full_original_prefix_preserved": true
+}

@@ -159,3 +159,31 @@ Q(C)=\max_{1\le k\le J+1}\sum_{\pi\in\Pi_k} S_{|\pi|}(C)\prod_{B\in\pi}U_{|B|}.
 一种充分的统一形式为：固定有限模型和 C 后，**存在**有限原宽上界、共同 gap 及允许的强度区间，**对所有**随后合格的比率和 A、H2 所选真实 u，**存在** \(r_*(u,A,t,C)>0\)，**对所有** \(0<r_0\le r_*\)，同一逐步定义的 \(F_i^{(r_0)}\) 全部满足上述原始输入、H6 和签名表识别。若 H2 与后续选择联合构造，最低只需存在一个同时实现 H2 和上述实际家族估计的同一 u。单独的 H2 定理有存在量词，不能据此将任意 H2 见证代入后续。按阶段使用 \(J+6(m-i)\) 等足量阶数并扣除实际消耗。前价仅要对满足紧类/小增量条件的家族成立。具体数值阈值 \(r_*\) 可以等到 u 后求，原始价及决定终端宽比的上界须在比率前可用。
 
 尤其可先给与 u 无关的上界 \(Q_C+1\)，再证明实际 \(Q^{(r_0)}\le Q_C+E(u,A,t,r_0)\) 且对固定 u,A,t 有 \(E\to0\)，最后取 \(E\le1\)。初始慢误差的典型量是 \(s^k\|D^k(g'-H_A-\gamma(u))\|/\mu^2\ (k\ge1)\)、\(s^{k+1}\|D^{k+2}u\|/\mu\ (k\ge0)\)。未带正次绝对尺度的旧角导或真实转动成本必须在家族上先有界。若只证明“对各 \(r_0\) 存在 \(Q(r_0)\)”再以它决定已选的比率或反过来选择 \(r_0\)，量词不足。H6 对实际普通/脉冲更新的归纳、同缓冲区的 transported/signed 表和预算认证，属于原 Installation 的接线工作。这里定位的是现有输入接口与其实际生产者之间的缺口。
+
+
+---
+
+## H6 actual-history inputs and recentering: original-owner handoff
+
+The following source audit refines the same I02a/I02b/I02e interface. It introduces no new claim or compiled theorem. The actual common history remains an upstream obligation.
+
+# 给 I02a/b 原负责人的同史原宽接口
+
+固定原稿 60a95780 的 2024–2077、2148–2187、2249–2274 行。这里梳理可在原实际构造内部编排的已有定理，不另设第三批公开节点。原 Issue 1 评论 7415640545 已认领 Installation；本地固定 d168aac7 的 `CriticalEmbedding/Installation/Blueprint.md` 第45、46、49行分别把真实全局阶段序列/整组轴的搬运、同一序列的 H6 估计、一次实例化交给 I02a/b/e。这里只读核查，没有最新的独占性认领判断。
+
+## 一步需要保持的真实数据
+
+在将要观察的物理开缓冲区固定同一图、同一中心，\(r'=r_i\le r=r_{i-1}\)，\(t=r'/r\)。写 \(N_{r'}F(y)=[F(c+r'y)-F(c)]/r'\)。归纳不只包含 \(F_{i-1}\) 的形状误差，还要保全其全第一喷射场、当前 spare、held 列、弱法丛的局部等距嵌入及各局部真实物料的加权导数。物理域不必是固定的参数无关集合，但须有统一有界图控制和相应真实缓冲包含关系。只给 \(\mathrm{II}_{F_{i-1}}/L_*\) 不能控制切向连接、底盘的原始 Hessian 或法列沿底盘转动。
+
+1. 当 \(r^j\|D^{j+1}F_{i-1}\|\le M\)，则在同一个物理点 \(\|D^{j+1}N_{r'}F_{i-1}\|\le t^jM\)。原来在宽 r 控制的任一旧物料 \(\nu\) 类似有 \(\|D^j(\nu\circ\Phi_{r'})\|\le t^jQ\)。真实重标使用 `NativeJets.lean:27`、`NativeCircleJets.lean:101`，不需重新选图或改历史。
+2. **普通圈。** 单位公共位移取 `NativeCircleStage.lean:28` 的 signed `circlePosition w θ e p 1`。用 `NativeCircleProfilePrice.lean:34` 在相位、紧块和三项原宽价之后、新尺度/图/字段之前获得其 \(g+2\) 阶预算。此步确实要定名旧图中的 e、p、购买的径向 \(R=e\cos\theta+p\sin\theta\) 和新 spare \(T=-e\sin\theta+p\cos\theta\)。分别用固定正弦/余弦价与同旧 e,p 做双线性乘法，即得 R、T 原生宽价格，范数一和互相正交来自同一正交帧；得到新列族后再搬运到下一实际法空间。此处不除以 w 来制造单位列。
+3. **脉冲。** 在已实际选定的窗口编码中，`PulseNativeProfileJets.lean:29,40` 对真实脉冲的 \((aU,H)\) 给同一有限阶预算，直接形式使用具体 \(2\pi\) 周期的 `PulseWindowAcceleration.acceleration`。要对照所选物理 K 和其角归一，不能把任意 mean-zero K 直接交给此特化入口。`TangentLift.lean:108` 对旧 \(dF,d\psi\) 的真实 dual lift 给原宽预算。`PulsePhysicalStage.lean:70,78,101,114` 对齐同一物理图和该旧 lift，令 \(Z=aU+\mu_i H\,\mathrm{lift}(dF,d\psi)\)，便有新图单位位移真正只乘一次 \(\mu_i\)，切向项仍是 \(\mu_i^2\)。通过 `JetBudget.smul/add` 和 \(0\le\mu_i\le1\) 合并，得到不随后选斜率变化的 \(Z\) 单位价。脉冲还先在 \(\mathbb Rp\oplus E\) 内按 \(K/|K|\) 旋转。必须检查真正 p、局部 \(\omega_jv_j\)、旧角/掩膜及其真支撑；`PulseRotationBudget.lean:167` 对实际旋转给高阶界，`PulseWindowRotation.lean:57` 给等距嵌入下的自然性。
+4. 在每个这样的原生缓冲上写 \(A=dN_{r'}F_{i-1}\)、\(W=dZ\)。当真物理更新也在中心 c 成立（或使用全域定义的真 profile）时，才有 \(N_{r'}F_i=N_{r'}F_{i-1}+\mu_i(Z-Z(0))\)。若 \(0\notin O\) 且只知观测区域的更新 germ，精确式为 \(N_{r'}F_i=N_{r'}F_{i-1}+\mu_i Z-[F_i(c)-F_{i-1}(c)]/r'\)。对应的现成入口为 `NativeShapePhysicalization.lean:23,42`。前一条给全更新精确重心，后一条由仅在物理观测点成立的 germ 给一、二阶导数；更高正阶沿同一邻域相等及常值导数继续。两种情况在实际开域上都给 \(dN_{r'}F_i=A+\mu_iW\)。对普通/脉冲均只需实际 Z 的 \(g+2\) 阶价来付 W 的 \(g+1\) 阶价，通过 `norm_iteratedFDeriv_fderiv` 转换。于是 \(r'^j\|D^{j+1}F_i\|\le t^j M+\mu_i K_Z\)。零阶先固定类的下界 \(b\)，选择 \(\mu_i K_Z\le b/6\) 足以用 `PolarGap.lean:28,48` 给新图下界 \(b/2\) 及 projector 差 ≤1/2。原图层数有限，可逐层减半保一个正底；更精细的累计第一导数预算亦可。以上是**同一个** F 的导数结果，要求真实更新在 O 或所需点的邻域成立。
+5. `NativePolarDifferenceJets.lean:107` 已给高阶实际旧到新 polar 响应 \(D=\operatorname{actualPolarOperator}(P_{\rm new},P_{\rm old})-P_{\rm old}\)，于先给的共同斜率阈值 \(0\le\mu_i\le\delta_g\) 内价 \(K_g\mu_i\)，正则域为真实开 O，数值也在 O；其输入是 \(A,W\in C^\infty(O)\) 和两者的 \(g+1\) 阶界、b 下界。对任一上一步已适当构造的列 \(v\in N_{\rm old}\)（包括本步新造的径向/切向模型列或脉冲内旋转的弱列），其新列逐点为 \(v+Dv\)。真实等距列身份可用 `NormalColumns.lean:53,73` 的列/邻域身份配上真正 gap，或直接沿 `actualNormalPolarEquiv_operator` 配合旧法空间投影。由于输入是同一旧法列，\(P_{\rm old}v=v\)。用 `NativeAccelerationJets.lean:36` 的 `JetBudget.bilinear` 取算子评价，旧列价 \(Q_v\) 得新列全 g 阶价 \((1+2^gK_g\mu_i)Q_v\)，并当旧列为单位时由真实等距另保其**零阶为一**。把正阶放回物理原宽 \(r'\)；到终端再以 \(s/r'\) 购买小量。新列长度为一、落在新法空间与新列价须同时保留。\(\mu_i=0\) 不能从除以 \(\mu_i\) 的列响应推出身份，可用未分除的 polar 投影公式；原安装各 \(\mu_i>0\)。
+6. 纯算术只须有限地计算预定的 \(M_i,Q_i,K_i,\delta_i\)，各步用所需阶数的上一层预算，最后才对实际 \(r_0,A,t\) 实例化。第2–5步对具有所述具体模型的同史局部数据给了可复用的数值推进。有限的 held donor 各有自己的“出生”径向角与模型，其后每个圆上受共同 polar。真正的脉冲轴不是可用于支付 full-C 的 ordinary donor。旧轴、脉冲内弱空间与新图 polar 的组合必须按原稿顺序；把所有列都当不变常基或只从任意末图挑一组单位法列，将失去真实 b、旧行和对应的近似模型。
+
+## 剩余的最小实际生产输入
+
+原 I02a 要针对一条实际递归构造同时提供以下对象和身份：每次同一图的物理更新及在实际图缓冲上的 germ、真正随历史变化的 e/p/V 和局部等距弱空间、ordinary 购买/预留/脉冲身份、上列制式的先内旋转再 anchored polar、交图自然性和跟随标签。**初始**未移旋字段需在该 u 的真图上有光滑/正交和零阶类，正次绝对尺度可由同一 u 的全局平滑和有限紧图后选。随后的 genuine positive old-width costs 来自上述逐历史归纳。若入口只有每层各自存在一个带预算的 F 和列，缺少的是这些同域同史的身份，单个一般性极分解估计不能提供它们。若已有 I02a 真构造数据，可在原 owner 的归纳内部完成这些局部计算，无须再在 ThirdBatch07 定一个公名。现有 H6 还需该同史的旧模型/实际 shape error 与每阶段度量 debit；上述 raw 递推本身没有声称这两项。
+
+**归属核查。** 固定 d168aac7 的 Installation 生产源（包括上述精确出口）及可读 NewBatch09 normal 模块均未充当此原稿对象的全局阶段构造；原 #7 的公开 Blueprint 已把该对象和有限递推写入 I02a/b，第三批 #7 的已登记任务是互补的**终端**输入。没有据此发现可额外认领、又能补上真实历史选择的独立通用叶。

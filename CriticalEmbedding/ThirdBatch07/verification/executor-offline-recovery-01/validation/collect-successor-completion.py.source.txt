@@ -1,0 +1,239 @@
+"""Collect one terminal C07 successor. This entry point does not run Lean or acquire a lock."""
+
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+PREFIX = "CriticalEmbedding/ThirdBatch07/verification/"
+ANCHORS = {
+    "q1-attempt03": (
+        "d6947e211407ab4b1a39ad8478d4589446c80876",
+        "q1-attempt02-completion-01/successor/queued-receipt.json",
+        "af10345716ebfc065344a4119373e02a8dd1f3b4"),
+    "r4-consumer-r5-attempt01": (
+        "af1ffdddd046c60f47a354c4df2da7b631ce3024",
+        "r4-producer-native-02/successor/queued-receipt.json",
+        "04abad902bf43a09fb5f3891a1e75bcf9cb138e4"),
+    "q2-consumer-q3-attempt01": (
+        "fc78b79558df23e508b5bfba48847156e1a956f8",
+        "q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/receipt.json",
+        "9bc14896d5e2c546b809e57948486d9ea0f19367"),
+    "r6-consumer-r11-attempt01": (
+        "fc78b79558df23e508b5bfba48847156e1a956f8",
+        "q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/receipt.json",
+        "0594d034b7b3915a6729db2363e1ca0785e5294f"),
+}
+
+
+def pinned_helpers(filename, expected_git):
+    path = HERE / filename
+    data = path.read_bytes()
+    git = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+    if git != expected_git:
+        raise ValueError(f"Evidence helper changed: {filename}")
+    scope = {"__name__": "c07_evidence_helpers", "__file__": str(path)}
+    exec(compile(data, str(path), "exec"), scope)
+    return scope
+
+
+base = pinned_helpers("collect-producer-completion.py", "b8e463cc0d15f0ecd3f8dedb67ab627779216951")
+common = pinned_helpers("run-independent-consumer.py", "3a6d6064db38cfe0b7a0c1623f887ecccbc1e1a4")
+digest, require, stamp, repo = (base[k] for k in ("digest", "require", "stamp", "REPO"))
+now, parse_axioms, standard = (common[k] for k in ("now", "parse_axioms", "STANDARD"))
+
+
+def manifest_id(obj):
+    return digest(json.dumps(obj, sort_keys=True).encode())
+
+
+def observe_inputs(expected):
+    return {path: base["read_input"](path) for path in expected}
+
+
+def check_boundaries(anchor, receipt):
+    """Validate the driver's actual prefix of sampled checks, including its last failed check."""
+    checks = receipt["input_checks"]
+    order = ["queued", "lock_acquired"]
+    for item in anchor["plan"]:
+        order.extend(["before " + item["log"], "after " + item["log"]])
+    require(checks and checks[0] == anchor["input_checks"][0], "Initial check differs from its anchor")
+    require([x["stage"] for x in checks] == order[:len(checks)], "Out-of-order sampled checks")
+    limit = 2 + 2 * len(receipt["commands"])
+    require(len(checks) <= limit + (len(receipt["commands"]) < len(anchor["plan"])),
+            "Sampled checks extend beyond the possible executed prefix")
+    expected_id = manifest_id(anchor["before"])
+    previous = stamp(anchor["created"])
+    good = {}
+    for x in checks:
+        at = stamp(x["at"])
+        require(previous <= at <= stamp(receipt["ended"]), "Unordered check timestamp")
+        previous = at
+        flag = x["inputs_unchanged"] if "prior" in anchor else x["unchanged"]
+        require(type(flag) is bool and flag == (x["manifest"] == expected_id),
+                "Input-check flag disagrees with the manifest")
+        if not flag:
+            observed = x["observed_inputs"] if "prior" in anchor else x["observed"]
+            require(manifest_id(observed) == x["manifest"], "Observed changed manifest differs")
+        if "prior" in anchor:
+            prior = x["prior_unchanged"]
+            require(type(prior) is bool, "Missing prior check")
+            marks = anchor["prior"] if prior else x["observed_prior"]
+            require((marks == anchor["prior"]) == prior and x["prior_receipt"] == marks["receipt.json"],
+                    "Prior-check flag disagrees with its recorded identities")
+            flag = flag and prior
+        good[x["stage"]] = flag
+    require(all(list(good.values())[:-1]), "Driver continued after failed input/prior check")
+    if "lock_acquired" in receipt:
+        acquired = stamp(receipt["lock_acquired"])
+        require(stamp(anchor["queued"]) <= acquired <= stamp(receipt["ended"]), "Invalid lock timestamps")
+        if len(checks) > 1:
+            require(acquired <= stamp(checks[1]["at"]), "Post-lock check predates acquisition")
+    if receipt["commands"]:
+        require("lock_acquired" in receipt and good.get("lock_acquired"), "Command has no checked lock")
+    return good
+
+
+def collect(label):
+    require(label in ANCHORS, "Unknown successor label")
+    folder = HERE / label
+    path = folder / "receipt.json"
+    raw_receipt = path.read_bytes()
+    receipt = json.loads(raw_receipt)
+    require(receipt["state"] in {"PASSED", "FAILED"}, "No terminal successor receipt")
+    commit, relative, blob = ANCHORS[label]
+    anchor_path = repo / (PREFIX + relative)
+    raw_anchor = anchor_path.read_bytes()
+    require(digest(raw_anchor)["git"] == blob, "Published waiting anchor changed")
+    anchor = json.loads(raw_anchor)
+    require(anchor["state"] == "WAITING_FOR_LOCK" and anchor["commands"] == [],
+            "Expected the original waiting receipt")
+    mutable = {"state", "commands", "input_checks", "axioms"}
+    require(all(receipt[k] == v for k, v in anchor.items() if k not in mutable),
+            "Terminal receipt changed its frozen queue data")
+    require(stamp(anchor["queued"]) <= stamp(receipt["ended"]), "Completion predates the queue")
+    commands, plan = receipt["commands"], anchor["plan"]
+    require(len(commands) <= len(plan), "More executions than planned")
+    good = check_boundaries(anchor, receipt)
+    recorded_axes = receipt.get("axioms", {})
+    raw = {"receipt.json": raw_receipt, "queued-anchor.json": raw_anchor}
+    originals = {"receipt.json": path, "queued-anchor.json": anchor_path}
+
+    def preserve(name, source, expected):
+        data = source.read_bytes()
+        require(digest(data) == expected, f"Saved evidence differs from the queue: {source}")
+        raw[name], originals[name] = data, source
+
+    # Runner and initial source identities come from the fixed published anchor.
+    for name, identity in anchor["runners"].items():
+        preserve("runners/" + name, HERE / name, identity)
+    source_ids = anchor["before"]["sources"]
+    if "prior" in anchor:
+        for name, identity in anchor["prior"].items():
+            key = "prior-" + label.split("-", 1)[0] + "/" + name
+            preserve(key, folder / key, identity)
+        targets = {Path(entry["argv"][-1]).stem for entry in plan if entry["argv"][-1].endswith(".lean")}
+        for short in sorted(targets):
+            key = short + ".lean.txt"
+            preserve(key, folder / key, source_ids["CriticalEmbedding.ThirdBatch07." + short])
+        # The inherited producer is never strictly recompiled in these successor plans.
+        inherited = json.loads(raw["prior-" + label.split("-", 1)[0] + "/receipt.json"])["module"]
+        key = inherited.rsplit(".", 1)[-1] + ".lean.txt"
+        preserve(key, folder / key, source_ids[inherited])
+    else:
+        for role in ("producer", "consumer"):
+            name = role + ".lean.txt"
+            preserve(name, folder / name, source_ids[anchor[role]])
+    expected = {name.replace(".", "/") + ".lean": identity for name, identity in source_ids.items()}
+    expected.update(anchor["before"]["configs"])
+    first = observe_inputs(expected)
+    gates, used_queries = [], set()
+    for i, item in enumerate(plan):
+        name = item["log"]
+        query = item.get("axiom_query", anchor.get("theorem") if i == len(plan) - 1 else None)
+        if i >= len(commands):
+            require(not (folder / name).exists(), f"Unrecorded planned logfile exists: {name}")
+            gates.append({"log": name, "query": query, "status": "NOT_REACHED"})
+            continue
+        step = commands[i]
+        require(step["log"] == name and step["argv"] == item["argv"], "Command differs from frozen plan")
+        require(type(step.get("exit_code")) is int and type(step.get("pid")) is int and step["pid"] > 0,
+                "Actual command exit or PID is incomplete")
+        start, end = stamp(step["started"]), stamp(step["ended"])
+        before = next(x for x in receipt["input_checks"] if x["stage"] == "before " + name)
+        require(good[before["stage"]] and stamp(before["at"]) <= start <= end <= stamp(receipt["ended"]),
+                "Command lacks a valid sampled start or end")
+        after = next((x for x in receipt["input_checks"] if x["stage"] == "after " + name), None)
+        if after is not None:
+            require(end <= stamp(after["at"]), "Post-command check predates the recorded exit")
+        preserve(name, folder / name, step["log_digest"])
+        query_answer = None
+        query_error = None
+        if query:
+            used_queries.add(query)
+            try:
+                query_answer = parse_axioms(raw[name].decode(), query)
+            except ValueError as exc:
+                query_error = str(exc)
+            if query in recorded_axes:
+                require(step["exit_code"] == 0 and query_answer == recorded_axes[query],
+                        "Recorded named axioms disagree with the actual raw answer")
+        axes_ok = query is None or (query in recorded_axes and query_answer is not None
+                                     and set(query_answer) <= standard)
+        ok = step["exit_code"] == 0 and good.get("after " + name, False) and axes_ok
+        require(ok or i == len(commands) - 1, "Driver ran another command after a failed gate")
+        gates.append({"log": name, "query": query, "command": step,
+                      "raw_named_axiom_answer": query_answer, "query_diagnostic": query_error,
+                      "status": "PASSED" if ok else "FAILED_OR_INCOMPLETE"})
+    require(set(recorded_axes) <= used_queries, "Axiom answer belongs to an unexecuted query")
+    if receipt["state"] == "PASSED":
+        require(len(commands) == len(plan) and all(g["status"] == "PASSED" for g in gates),
+                "Successful terminal state contradicts actual gates")
+    else:
+        require(isinstance(receipt.get("diagnostic"), str) and receipt["diagnostic"],
+                "Failed terminal receipt has no diagnostic")
+
+    for name, source in originals.items():
+        require(source.read_bytes() == raw[name], f"Raw evidence changed during collection: {source}")
+    second = observe_inputs(expected)
+    input_checks, changed = [], []
+    for name, queued_id in expected.items():
+        a, ah, ae = first[name]
+        b, bh, be = second[name]
+        matches = ah == bh == queued_id and ae is None and be is None
+        if a is not None:
+            raw["inputs/" + name] = a
+        if b is not None and (a is None or b != a):
+            raw["second-inputs/" + name] = b
+        if not matches:
+            changed.append(name)
+        input_checks.append({"path": name, "queued": queued_id, "first": ah, "first_error": ae,
+                             "second": bh, "second_error": be, "both_reads_match": matches})
+    report = {
+        "attempt": label, "anchor": {"commit": commit, "path": PREFIX + relative, **digest(raw_anchor)},
+        "collected_utc": now(), "recorded_driver_state": receipt["state"],
+        "driver_diagnostic": receipt.get("diagnostic"), "executed_count": len(commands), "gates": gates,
+        "recorded_execution_boundary_checks": receipt["input_checks"],
+        "collection_input_checks": input_checks, "changed_or_missing_at_collection": changed,
+        "all_planned_gates_passed_for_frozen_inputs": receipt["state"] == "PASSED" and not changed,
+        "driver_process_exit": "External session result is separate from recorded command exits.",
+        "type_rendering": "NOT_ASSESSED", "anonymous_body_own_axioms": "NOT_ASSESSED",
+        "new_native_commands_run_by_collector": 0,
+        "scope": "Command results and named queries are per gate. Driver boundary checks and two "
+                 "collection reads are samples. This report does not certify an aggregate target.",
+        "raw_files": [{"path": name, **digest(data)} for name, data in sorted(raw.items())],
+    }
+    dest, data, reused = base["publish_snapshot"](folder, report, raw)
+    print(json.dumps({"path": str(dest), "report": digest(data), "reused": reused,
+                      "recorded_driver_state": receipt["state"],
+                      "all_planned_gates_passed_for_frozen_inputs": report["all_planned_gates_passed_for_frozen_inputs"]}))
+
+
+if __name__ == "__main__":
+    try:
+        require(len(sys.argv) == 2, "Supply exactly one preserved successor label")
+        collect(sys.argv[1])
+    except (OSError, ValueError, KeyError, TypeError, StopIteration) as error:
+        sys.exit(f"Successor completion collection refused or incomplete: {error}")

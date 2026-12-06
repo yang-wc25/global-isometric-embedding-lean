@@ -1,0 +1,81 @@
+{
+  "record_created_utc": "2026-12-06 22:18:34 UTC",
+  "client_environment_state": "offline",
+  "environment_id": "ccarenv_b64_Y2NhcmVudl82YWM2MWEwZjRjYTg4MTkxOTBmZDI5NjkzM2RkYTc5MQ",
+  "cwd": "/workspace/scratch/d347d43f4c1d",
+  "last_successful_native_receipt_observation": {
+    "utc": "2026-12-06T22:06:49.710641+00:00",
+    "all_four_states": "WAITING_FOR_LOCK",
+    "all_four_commands": [],
+    "started": null,
+    "ended": null
+  },
+  "native_requests": [
+    {
+      "session": 71955,
+      "run": "q1-attempt03",
+      "commit": "d6947e211407ab4b1a39ad8478d4589446c80876",
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/successor/queued-receipt.json",
+      "git": "af10345716ebfc065344a4119373e02a8dd1f3b4",
+      "recovery_result": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+      "current_native_result": "UNKNOWN_AFTER_EXECUTOR_DISCONNECTION",
+      "actual_new_lean_exit_code": null
+    },
+    {
+      "session": 54457,
+      "run": "r4-consumer-r5-attempt01",
+      "commit": "af1ffdddd046c60f47a354c4df2da7b631ce3024",
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r4-producer-native-02/successor/queued-receipt.json",
+      "git": "04abad902bf43a09fb5f3891a1e75bcf9cb138e4",
+      "recovery_result": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+      "current_native_result": "UNKNOWN_AFTER_EXECUTOR_DISCONNECTION",
+      "actual_new_lean_exit_code": null
+    },
+    {
+      "session": 99364,
+      "run": "q2-consumer-q3-attempt01",
+      "commit": "fc78b79558df23e508b5bfba48847156e1a956f8",
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/receipt.json",
+      "git": "9bc14896d5e2c546b809e57948486d9ea0f19367",
+      "recovery_result": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+      "current_native_result": "UNKNOWN_AFTER_EXECUTOR_DISCONNECTION",
+      "actual_new_lean_exit_code": null
+    },
+    {
+      "session": 29720,
+      "run": "r6-consumer-r11-attempt01",
+      "commit": "fc78b79558df23e508b5bfba48847156e1a956f8",
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/receipt.json",
+      "git": "0594d034b7b3915a6729db2363e1ca0785e5294f",
+      "recovery_result": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+      "current_native_result": "UNKNOWN_AFTER_EXECUTOR_DISCONNECTION",
+      "actual_new_lean_exit_code": null
+    }
+  ],
+  "read_only_request": {
+    "session": 47128,
+    "purpose": "rg file inventory, not Lean",
+    "recovery_result": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s"
+  },
+  "client_session_list_after_recovery_attempts": "None",
+  "interpretation": "The session transport failed and supplied no Lean command exit. The last observed waiting receipt is historical, not a live assertion. Client session disappearance is not proof of a Lean failure or success, and does not by itself establish the state of every process on the original host.",
+  "actions_taken": {
+    "restarted_native_requests": 0,
+    "replaced_lock_files": 0,
+    "new_teams": 0,
+    "new_descendants": 0,
+    "automations": 0,
+    "user_requested_to_restore_same_environment": true
+  },
+  "recovery_requirements": [
+    "Read original receipts, complete raw outputs and original session/process state before deciding whether a native request finished, was interrupted or remains live.",
+    "Preserve any incomplete or interrupted records under their original attempt names; never overwrite waiting or partial evidence with an invented terminal result.",
+    "Check the exact published queue anchors, source bytes, configuration pins, runner bytes and original shared lock identity before further execution.",
+    "Do not create a second request while the old process state is ambiguous. Requeue only after the old request is confirmed no longer executing, under a distinct attempt name.",
+    "Use the terminal collector only for genuine completed driver receipts; transport failure itself cannot satisfy its gate.",
+    "Keep original accepted counts and all open mathematical obligations unchanged until actual new native evidence is obtained."
+  ],
+  "accepted_public_theorems": 10,
+  "accepted_definitions": 5,
+  "exact_theorem1_status": "OPEN"
+}

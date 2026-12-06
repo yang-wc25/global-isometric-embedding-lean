@@ -1,0 +1,112 @@
+{
+  "status": "DATA_ONLY_NOT_STAGED_NOT_EXECUTED",
+  "provenance": "New cloud recovery manifest. It is not a byte-for-byte recovery of the original 35452-byte manifest. All three source payloads are byte-for-byte recoveries checked against the independent pre-offline identities.",
+  "original_manifest": {
+    "bytes": 35452,
+    "git": "467de2a3a29a24fd117581d7a870636f782a7223",
+    "sha256": "813b9896891eadea2e48f8d0f1822c47738e1495cc5d3a8bf5e7dc1ae245d94e"
+  },
+  "source_reads": [
+    {
+      "label": "R10",
+      "ref": "5dbe31fd39682adbf37ac63462b4b302421a42c8",
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/MaskedTangentStrainChecks.lean.source.txt",
+      "bytes": 16025,
+      "git": "8374e0e0e79510a48413cd98e59a74b8d4a07ccc",
+      "sha256": "01687847fd57f0c79cffd3f53a3086c5c0debd48f6ae6508f8074b7115d1eeec"
+    },
+    {
+      "label": "R11",
+      "ref": "5dbe31fd39682adbf37ac63462b4b302421a42c8",
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongCoefficientBudgetChecks.lean.source.txt",
+      "bytes": 7165,
+      "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+      "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22"
+    },
+    {
+      "label": "R12",
+      "ref": "193210cf92d1bf4258d334ff00a7c1384c63b086",
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/sources/StrongDonorUniformGramChecks.lean.source.txt",
+      "bytes": 5326,
+      "git": "b46d1fc9b0a4b33b3d52537d16fb14df14bd501c",
+      "sha256": "3c8194208d91b99e36234740cbad9121a1d48d22e8de5743410724a7b6c3fd8e"
+    }
+  ],
+  "staging_root_if_original_environment_restored": "/workspace/scratch/d347d43f4c1d/build-logs/anonymous-proof-audit-01/stage",
+  "cwd": "/workspace/scratch/d347d43f4c1d/repo",
+  "edits": {
+    "replace": "example",
+    "with": "private theorem audit_consumer_witness",
+    "insert_before": "end CriticalEmbedding.ThirdBatch07\n",
+    "insert": "set_option pp.all true in\nset_option pp.maxSteps 1000000 in\n#check @audit_consumer_witness\n\nset_option pp.all false in\nset_option pp.universes false in\n#print axioms audit_consumer_witness\n\n",
+    "net_added_utf8_bytes": 221
+  },
+  "payloads": [
+    {
+      "slot": "R10",
+      "bytes": 16246,
+      "git": "77becb67a2b06612380f272ba14cf4224029ac65",
+      "sha256": "0af71f6b770b974932757e03aa47ed847a2f403437dac766636b47692edd33c2",
+      "original": {
+        "bytes": 16025,
+        "git": "8374e0e0e79510a48413cd98e59a74b8d4a07ccc",
+        "sha256": "01687847fd57f0c79cffd3f53a3086c5c0debd48f6ae6508f8074b7115d1eeec"
+      },
+      "original_byte_offsets": [
+        13607,
+        15990
+      ],
+      "kernel_name": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.R10.0.CriticalEmbedding.ThirdBatch07.audit_consumer_witness",
+      "archive_path": "anonymous/payloads/R10.lean.source.txt",
+      "planned_module": "CriticalEmbedding.ThirdBatch07.AuditEvidence.R10",
+      "full_original_recovered_by_inverse": true
+    },
+    {
+      "slot": "R11",
+      "bytes": 7386,
+      "git": "671719fe7eed1ad4dfef7a6a240d17fda50b39b4",
+      "sha256": "3555362154868964861d935eea64de25f8a96ab1c8f66e5158ed66856f6f0d6d",
+      "original": {
+        "bytes": 7165,
+        "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+        "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22"
+      },
+      "original_byte_offsets": [
+        5744,
+        7130
+      ],
+      "kernel_name": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.R11.0.CriticalEmbedding.ThirdBatch07.audit_consumer_witness",
+      "archive_path": "anonymous/payloads/R11.lean.source.txt",
+      "planned_module": "CriticalEmbedding.ThirdBatch07.AuditEvidence.R11",
+      "full_original_recovered_by_inverse": true
+    },
+    {
+      "slot": "R12",
+      "bytes": 5547,
+      "git": "78ed68dc046d81469854b2211a2b432aa245b518",
+      "sha256": "6d291ffdba53a49ba342637439e8f1c1bede479dec0f5c5013e5ac9b0f4bf751",
+      "original": {
+        "bytes": 5326,
+        "git": "b46d1fc9b0a4b33b3d52537d16fb14df14bd501c",
+        "sha256": "3c8194208d91b99e36234740cbad9121a1d48d22e8de5743410724a7b6c3fd8e"
+      },
+      "original_byte_offsets": [
+        4182,
+        5291
+      ],
+      "kernel_name": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.R12.0.CriticalEmbedding.ThirdBatch07.audit_consumer_witness",
+      "archive_path": "anonymous/payloads/R12.lean.source.txt",
+      "planned_module": "CriticalEmbedding.ThirdBatch07.AuditEvidence.R12",
+      "full_original_recovered_by_inverse": true
+    }
+  ],
+  "execution_conditions": [
+    "Recover and verify original executor state before any native request.",
+    "Confirm original combined source and prerequisite gates actually passed on the exact frozen inputs.",
+    "Use the existing validated shared lock; do not create a duplicate request.",
+    "Query the retained C witness separately from the canonical B proof and its staged copy.",
+    "Inspect the actual complete printed type; pp.maxSteps is a setting, not evidence.",
+    "Record actual exit codes and transitive axiom lists; no preparation is counted as acceptance."
+  ],
+  "new_native_commands": 0
+}
