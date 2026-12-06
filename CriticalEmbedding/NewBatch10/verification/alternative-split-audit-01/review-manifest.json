@@ -1,0 +1,79 @@
+{
+  "schema": "B10.alternative-split.readonly-audit.v1",
+  "prepared_utc": "2026-12-06T19:51:44.483987+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "scope": "CriticalEmbedding/NewBatch10/verification/alternative-split-audit-01/",
+  "paper": {
+    "repository": "yang-wc25/global-isometric-embedding",
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "bytes": 262476,
+    "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b"
+  },
+  "proposal": {
+    "issue_comment": 7463278557,
+    "state": "unpublished local draft snapshot; not an adopted new construction",
+    "bytes": 4500,
+    "git_blob": "3fecf851ec14077d768eb774f438f94674c00e65",
+    "sha256": "84a237d8991faade72b5cc0082bfc1499af39be14630e4a1256cb5877f146d72"
+  },
+  "related_independent_owner_comment": 7463659240,
+  "clarification": "Deleting two fixed unprotected rows of an actual common table lowers each restricted rank by at most two without a larger deletion budget. Transport of full spanning, inertia or avoidance on the enlarged kernel is a different obligation. The reviews do not claim any of those elections have been constructed.",
+  "review_files": [
+    {
+      "path": "seed-api-review.md",
+      "bytes": 9555,
+      "git_blob": "10148e8df488f4f5db999380e209a4ddc4c2cf58",
+      "sha256": "148a72e64994c4f0e4f6af0630e5c3d61c2faae695b9270be21cdf34134cd863"
+    },
+    {
+      "path": "dimension-budget-review.md",
+      "bytes": 9390,
+      "git_blob": "ffd3fb85b0f67e6afc32e73b00ab53aa7f5dd233",
+      "sha256": "afce61fb5ad13b6f7e7a0bfb6842b0ea59957d24e76b253ce865dd2efee23d00"
+    },
+    {
+      "path": "downstream-split-independent.md",
+      "bytes": 6898,
+      "git_blob": "10b35dbd12d04f39d6b1dc2f48c2c7ba9d3c7716",
+      "sha256": "3db02d30962ab217ee324abea21f283c10605ead432d65476f9740ff3d1c64ea"
+    }
+  ],
+  "source_review_only": true,
+  "new_claims": 0,
+  "new_canonical_lean_files": 0,
+  "new_public_names": 0,
+  "native_commands_for_this_audit": 0,
+  "accepted_names": 106,
+  "T28_status": "UNACCEPTED; the existing combined-t28-02 session8794 remains the sole native queue",
+  "T28_S1_status": "local candidate only, uncompiled and unaccepted",
+  "Theorem1": "OPEN",
+  "ownership": "No changes to Reference, Installation, Coefficients, SignedPencils, correction owners, or the alternative-split proposal owner. These are source and mathematical reviews, not construction adoption or a paper counterexample.",
+  "previous_S1_phase1_publication": {
+    "commit": "6d6e2741de8aa1593a097eaa46b340a5ed13bded",
+    "parent": "0982920bc3d4c1da4d26384507e78ffe2558767b",
+    "root": "c9b72cf037922f75519ce5c1ac8941b59f8f2ddf",
+    "scope_tree": "e69611dd310cc84fb388918938d5e4a6541dfe26",
+    "raw_actual_post_records": [
+      {
+        "source": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-schwartz-plan/post/root-post-summary.json",
+        "identity": {
+          "bytes": 3734,
+          "git_blob": "c0043dd8ef6cf075ac34c68f358341ccbd54c7df",
+          "sha256": "547df54105de22934f159b633102a501ab0c7d036c03648ec343a16f2e8d6693"
+        },
+        "raw_utf8": "{\n  \"schema\": \"B10.T28.S1.root.actual-post.v1\",\n  \"completed_utc\": \"2026-12-06T19:34:38.513198+00:00\",\n  \"commit\": \"6d6e2741de8aa1593a097eaa46b340a5ed13bded\",\n  \"sole_parent\": \"0982920bc3d4c1da4d26384507e78ffe2558767b\",\n  \"tree\": \"c9b72cf037922f75519ce5c1ac8941b59f8f2ddf\",\n  \"own\": \"e69611dd310cc84fb388918938d5e4a6541dfe26\",\n  \"live_ref_observed\": \"6d6e2741de8aa1593a097eaa46b340a5ed13bded\",\n  \"files\": [\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/MvPolynomialSchwartzCheckPlan.md\",\n      \"bytes\": 6454,\n      \"git_sha\": \"804343eec58efe86413dc7e879c2ae5460268b38\",\n      \"sha256\": \"1ca9e7052d41e391c1f81847f91650427bdd07fd0ef863e2059f0f15c8d314d5\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/schwartz-check-declaration.txt\",\n      \"bytes\": 648,\n      \"git_sha\": \"50a43e0b569efae59f1736f55b26808f9bca95f1\",\n      \"sha256\": \"c217ef1db180f5eb51883c40b83961c443422ebe18fe11c38524991cd162448b\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/reuse-review.md\",\n      \"bytes\": 7854,\n      \"git_sha\": \"a15e2b46f6b5cd5ed1f2a0bf0aa9baf8552769f8\",\n      \"sha256\": \"6bbd1ad25bb54257671626f9854250e83b6d86c8fff250b6f4b6750bc012a805\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/proof-review.md\",\n      \"bytes\": 5004,\n      \"git_sha\": \"ecf449408a56eb6a53ef79ef97b44a13139e6ce8\",\n      \"sha256\": \"5250afbfaddfba08116c94217becad7e4308eecd05fbb5eb1918b07b394dc0cd\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/independent-review.md\",\n      \"bytes\": 3015,\n      \"git_sha\": \"7ab05011c85123074f2d49b8e3bd89ce9af8632a\",\n      \"sha256\": \"2bab18ac1b3fe7de97306835176358d6fb25d0b29ae9e19d88303d67edb831dd\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/previous-publication-post-records.json\",\n      \"bytes\": 5115,\n      \"git_sha\": \"b7ec6cf1021adac13b75bb8d85c2be99cb288c0f\",\n      \"sha256\": \"d0bd5f96099cebb35bc8136b4b329b28bc9d806ade1db00a44946d9c5709afa4\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-schwartz-plan-01/manifest.json\",\n      \"bytes\": 2092,\n      \"git_sha\": \"0a74085a50eef161c2a93b3278f71f5f3a4dc2ed\",\n      \"sha256\": \"de4274bda76e56e5cdbd8813cb5626d442727ec8dc81891e68f42a75d4605cb7\"\n    }\n  ],\n  \"checks\": {\n    \"root_other_12_same\": true,\n    \"ce_other_29_same\": true,\n    \"sole_expected_parent\": true,\n    \"old_blob_count\": 902,\n    \"new_blob_count\": 909,\n    \"oldUnchanged\": true,\n    \"new_paths\": [\n      \"verification/mv-polynomial-schwartz-plan-01/MvPolynomialSchwartzCheckPlan.md\",\n      \"verification/mv-polynomial-schwartz-plan-01/independent-review.md\",\n      \"verification/mv-polynomial-schwartz-plan-01/manifest.json\",\n      \"verification/mv-polynomial-schwartz-plan-01/previous-publication-post-records.json\",\n      \"verification/mv-polynomial-schwartz-plan-01/proof-review.md\",\n      \"verification/mv-polynomial-schwartz-plan-01/reuse-review.md\",\n      \"verification/mv-polynomial-schwartz-plan-01/schwartz-check-declaration.txt\"\n    ],\n    \"payloads_exact\": true,\n    \"owned_tree_complete\": true\n  },\n  \"recomputed_trees\": 121,\n  \"canonical_Lean_changes\": 0,\n  \"new_public_names\": 0,\n  \"accepted_names\": 106,\n  \"Theorem1\": \"OPEN\",\n  \"dated_native02_observation\": {\n    \"state\": \"WAITING_FOR_EXISTING_LOCKS\",\n    \"native_started\": false,\n    \"commands\": 0\n  },\n  \"prior_CAS01\": \"UNKNOWN response preserved; observed following main parent chain reached prior base without candidate01; rebuilt on observed main and candidate02 update returned success:true\"\n}\n"
+      },
+      {
+        "source": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-schwartz-plan/package-post-review.json",
+        "identity": {
+          "bytes": 1729,
+          "git_blob": "6f717be34a4c7099a4caa201333f7f421b6ec330",
+          "sha256": "959daf4126e1723fe381362adbd010d87a48f42ebc8efa736d9885e7611e8f8a"
+        },
+        "raw_utf8": "{\"review\":\"T28.S1 阶段一实际发布后独立读回\",\"observed_utc\":[\"2026-12-06 19:33:48 UTC\",\"2026-12-06 19:34:42 UTC\"],\"main_at_begin_and_end\":[\"6d6e2741de8aa1593a097eaa46b340a5ed13bded\",\"6d6e2741de8aa1593a097eaa46b340a5ed13bded\"],\"commit\":\"6d6e2741de8aa1593a097eaa46b340a5ed13bded\",\"sole_parent\":\"0982920bc3d4c1da4d26384507e78ffe2558767b\",\"root\":[\"f59b49bc490384e0c30b8add4f5ebe19d9132957\",\"c9b72cf037922f75519ce5c1ac8941b59f8f2ddf\"],\"CE\":[\"80ddab74432577c1cab3f35ee4d4ee436ec894b7\",\"3526d4783b3dcf0b33d59ea94d7bca8ec84bc7a8\"],\"owned\":[\"b8573e2f08689c26e9cb4098c807b1a1dd9fad60\",\"e69611dd310cc84fb388918938d5e4a6541dfe26\"],\"untruncated_sibling_directories_unchanged\":{\"at_root\":12,\"at_CE\":29},\"b10_blob_counts\":[902,909],\"added_paths\":7,\"changed_prior_blobs\":0,\"deleted_prior_blobs\":0,\"payload_utf8_bytes\":30182,\"scope\":\"固定提交的七个路径先由完整 B10 子树解析，再按对象 SHA 重新获取全文。原 B10 的 902 个叶节点逐 path/type/mode/size/SHA 均相同。所有远端读取发生于本次发布后。\",\"result\":\"PASS_ACTUAL_POST\",\"hashes_verified\":\"7/7 UTF-8 bytes, Git blob SHA-1 and SHA-256 against local frozen originals\",\"manifest_identity\":{\"bytes\":2092,\"git_sha\":\"0a74085a50eef161c2a93b3278f71f5f3a4dc2ed\",\"sha256\":\"de4274bda76e56e5cdbd8813cb5626d442727ec8dc81891e68f42a75d4605cb7\"},\"manifest_rows_excluding_self\":6,\"header_bytes\":648,\"header_terminal_lf\":2,\"prior_f8bd_post_records_byte_identical\":[1845,1929],\"published_new_lean\":0,\"published_proof_bodies\":0,\"published_public_names\":0,\"accepted_B10_count_at_publication\":106,\"native_commands_this_review\":0,\"prior_proposal_01\":\"Its update response remained UNKNOWN; this receipt covers the actual sole-parent commit 6d6e2741 only.\"}"
+      }
+    ]
+  }
+}
