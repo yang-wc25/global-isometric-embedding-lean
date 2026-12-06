@@ -1,0 +1,184 @@
+{
+  "status": "NATIVE_FIRST_PACKET_05_AND_PUBLISHED_CHORD_PACKET_01_PASSED",
+  "fixed_paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "fixed_paper_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "first_packet_owned_sources": [
+    "MovingRegisterRestriction.lean",
+    "ParametricRootSeparation.lean",
+    "All.lean",
+    "MatrixChecks.lean",
+    "Checks.lean"
+  ],
+  "project_and_configuration_inputs": {
+    "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean": {
+      "bytes": 5538,
+      "sha256": "15250823ea7835dc3d21c9e5eb7190470ebfeaa8ecaf0ddc7469d1485f7e9872",
+      "git_blob": "573a8312ae4ce00840679d101b34030ea4ed12a8"
+    },
+    "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean": {
+      "bytes": 3239,
+      "sha256": "cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd",
+      "git_blob": "3947d5d401d1d04e8c8f9e4a543e4fadcf697b52"
+    },
+    "CriticalEmbedding/ThirdBatch01/All.lean": {
+      "bytes": 149,
+      "sha256": "d2a4eec9065b18185a68393139f0066ed9611e69269852d3a0de02e2178ceed3",
+      "git_blob": "464ce1687d13a33a6d600394a93f351760777b7e"
+    },
+    "CriticalEmbedding/ThirdBatch01/MatrixChecks.lean": {
+      "bytes": 1296,
+      "sha256": "57106979fd8979e389eabc791ead077e7d8dcacdcb1a1200a0852b1f4ec28695",
+      "git_blob": "d78b952795401adc526b4cb60d4f11a71d8953d2"
+    },
+    "CriticalEmbedding/ThirdBatch01/Checks.lean": {
+      "bytes": 1329,
+      "sha256": "b8083acca67a69c5447823cdf9f420091075f731358204efd6819ce62a5c0bcc",
+      "git_blob": "5ebea4026908af48d632ccf484c628ed29d418c1"
+    },
+    "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean": {
+      "bytes": 2263,
+      "sha256": "0138c5da45c75a214ef6f51d9731736b0b43031ea9f158d2e17b33be62f44f0d",
+      "git_blob": "35d056f0de41208c2c33aa07207121bb59d48330"
+    },
+    "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean": {
+      "bytes": 3850,
+      "sha256": "ab044800a0239c8baf6783e643d0bf2d977fb3f5002e7a9c862c61cb57ab5a90",
+      "git_blob": "8c41be7da9f1f6c160e61022cbc6dbd2200aed16"
+    },
+    "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean": {
+      "bytes": 2213,
+      "sha256": "35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e",
+      "git_blob": "cce69086805b2272fc2b5551a08025aea4907535"
+    },
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "bytes": 1675,
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "input_scope": "The matrix producer imports exactly RectangularMinorCover and RectangularPivot from the old project. The analytic producer imports the ThirdBatch05 U1 producer. The root target imports GlobalEmbedding.Paper.InducedMetric plus Mathlib. All external source packages are fixed by lake-manifest; pins and tracked cleanliness are recorded below. Four other materialized old sources in early receipts are not in these import closures and are not asserted to have been built.",
+  "external_packages": [
+    {
+      "name": "globalEmbedding",
+      "expected": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "actual": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "pin_ok": true,
+      "tracked_changes": "",
+      "status_exit": 0
+    },
+    {
+      "name": "mathlib",
+      "expected": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "actual": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "pin_ok": true,
+      "tracked_changes": "",
+      "status_exit": 0
+    },
+    {
+      "name": "plausible",
+      "expected": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "actual": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "pin_ok": true,
+      "tracked_changes": "",
+      "status_exit": 0
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "actual": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "pin_ok": true,
+      "tracked_changes": "",
+      "status_exit": 0
+    },
+    {
+      "name": "importGraph",
+      "expected": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "actual": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "pin_ok": true,
+      "tracked_changes": "",
+      "status_exit": 0
+    },
+    {
+      "name": "proofwidgets",
+      "expected": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "actual": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "pin_ok": true,
+      "tracked_changes": "",
+      "status_exit": 0
+    },
+    {
+      "name": "aesop",
+      "expected": "4a174c490d8707121c4a9290800489f105d85e07",
+      "actual": "4a174c490d8707121c4a9290800489f105d85e07",
+      "pin_ok": true,
+      "tracked_changes": "",
+      "status_exit": 0
+    },
+    {
+      "name": "Qq",
+      "expected": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "actual": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "pin_ok": true,
+      "tracked_changes": "",
+      "status_exit": 0
+    },
+    {
+      "name": "batteries",
+      "expected": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "actual": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "pin_ok": true,
+      "tracked_changes": "",
+      "status_exit": 0
+    },
+    {
+      "name": "Cli",
+      "expected": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "actual": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "pin_ok": true,
+      "tracked_changes": "",
+      "status_exit": 0
+    }
+  ],
+  "actual_passed_gate": "first-packet-05",
+  "independent_audit": "../AUDIT.md",
+  "default_build_scope": "CriticalEmbedding.lean imports only Foundations.Target, a proposition definition; not a proof of Theorem 1.",
+  "existing_default_warnings": 7,
+  "theorem1_status": "OPEN",
+  "published_u1": {
+    "source_commit": "7793831c64ea1a9e96f47eb5c00ccff357395841",
+    "source_path": "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean",
+    "git_blob": "cce69086805b2272fc2b5551a08025aea4907535",
+    "sha256": "35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e",
+    "bytes": 2213,
+    "published_content_matches_first_packet_snapshot": true
+  },
+  "additional_repeat_status": "published-chord-packet-01 completed 2026-12-06 17:24:44–17:25:01 UTC with exit 0. Explicit All/Checks build and fresh warning-as-error Checks both exited 0; both inner source snapshots were unchanged. The fresh query log is byte-identical to chord-query-05.",
+  "release_excludes": [
+    "MovingRegisterKernel.lean",
+    "MovingRegisterKernelDimension.lean",
+    "KernelChecks.lean",
+    "MovingRegisterAnalyticPivot.lean",
+    "AnalyticPivotChecks.lean"
+  ],
+  "independent_release_guard": "first-release-independent-guard.json"
+}

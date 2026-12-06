@@ -1,0 +1,156 @@
+{
+  "independent_utc": "2026-12-06T17:24:58.700746+00:00",
+  "scope": "Five first-packet-05 source files, six declarations. R4/R5/R6 excluded. Theorem 1 open.",
+  "status": "PASS_FOR_FIRST_SIX_SOURCE_RELEASE",
+  "five_sources_match_published_audit_and_first_native_receipt": {
+    "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean": {
+      "bytes": 5538,
+      "git_blob": "573a8312ae4ce00840679d101b34030ea4ed12a8",
+      "sha256": "15250823ea7835dc3d21c9e5eb7190470ebfeaa8ecaf0ddc7469d1485f7e9872"
+    },
+    "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean": {
+      "bytes": 3239,
+      "git_blob": "3947d5d401d1d04e8c8f9e4a543e4fadcf697b52",
+      "sha256": "cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd"
+    },
+    "CriticalEmbedding/ThirdBatch01/All.lean": {
+      "bytes": 149,
+      "git_blob": "464ce1687d13a33a6d600394a93f351760777b7e",
+      "sha256": "d2a4eec9065b18185a68393139f0066ed9611e69269852d3a0de02e2178ceed3"
+    },
+    "CriticalEmbedding/ThirdBatch01/MatrixChecks.lean": {
+      "bytes": 1296,
+      "git_blob": "d78b952795401adc526b4cb60d4f11a71d8953d2",
+      "sha256": "57106979fd8979e389eabc791ead077e7d8dcacdcb1a1200a0852b1f4ec28695"
+    },
+    "CriticalEmbedding/ThirdBatch01/Checks.lean": {
+      "bytes": 1329,
+      "git_blob": "5ebea4026908af48d632ccf484c628ed29d418c1",
+      "sha256": "b8083acca67a69c5447823cdf9f420091075f731358204efd6819ce62a5c0bcc"
+    }
+  },
+  "all_fifteen_materialized_hashes_match_at_start_finish_and_current": true,
+  "project_local_import_closure_by_source": {
+    "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean": [
+      "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean",
+      "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean"
+    ],
+    "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean": [
+      "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean"
+    ],
+    "CriticalEmbedding/ThirdBatch01/All.lean": [
+      "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean",
+      "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean",
+      "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean",
+      "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean",
+      "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean"
+    ],
+    "CriticalEmbedding/ThirdBatch01/MatrixChecks.lean": [
+      "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean",
+      "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean",
+      "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean"
+    ],
+    "CriticalEmbedding/ThirdBatch01/Checks.lean": [
+      "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean",
+      "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean",
+      "CriticalEmbedding/ThirdBatch01/All.lean",
+      "CriticalEmbedding/ThirdBatch01/MatrixChecks.lean",
+      "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean",
+      "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean",
+      "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean"
+    ]
+  },
+  "independently_fetched_remote_project_dependencies": {
+    "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean": {
+      "immutable_main_commit": "3c5c8e161897fd0893fbfbdb8c1edfbf15902493",
+      "matches_local_bytes": true,
+      "bytes": 3850,
+      "git_blob": "8c41be7da9f1f6c160e61022cbc6dbd2200aed16",
+      "sha256": "ab044800a0239c8baf6783e643d0bf2d977fb3f5002e7a9c862c61cb57ab5a90"
+    },
+    "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean": {
+      "immutable_main_commit": "3c5c8e161897fd0893fbfbdb8c1edfbf15902493",
+      "matches_local_bytes": true,
+      "bytes": 2263,
+      "git_blob": "35d056f0de41208c2c33aa07207121bb59d48330",
+      "sha256": "0138c5da45c75a214ef6f51d9731736b0b43031ea9f158d2e17b33be62f44f0d"
+    },
+    "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean": {
+      "immutable_main_commit": "3c5c8e161897fd0893fbfbdb8c1edfbf15902493",
+      "matches_local_bytes": true,
+      "bytes": 2213,
+      "git_blob": "cce69086805b2272fc2b5551a08025aea4907535",
+      "sha256": "35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e"
+    }
+  },
+  "U1_first_main_publication": "7793831c64ea1a9e96f47eb5c00ccff357395841",
+  "first_native_receipts": {
+    "first-packet-05": {
+      "exit_code": 0,
+      "raw_log_sha256": "aca1f4963d38506f19d163eb737742b3a5811a3b8df982f53941fa11a6520039"
+    },
+    "joint-build-05": {
+      "exit_code": 0,
+      "raw_log_sha256": "e6aa8f30e0bd753e4cb27cdd532121c81146e921749d2d38ce1284bf6db0e152"
+    },
+    "default-build-05": {
+      "exit_code": 0,
+      "raw_log_sha256": "023e0aee22426a6d0968b753315b35527b1440be8e21d046e0a890b06f9a3533"
+    },
+    "chord-strict-05": {
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "matrix-query-05": {
+      "exit_code": 0,
+      "raw_log_sha256": "3669e9311d1f41bb87b8f8fb545284985a9d2e081d51f534c8d3eafb91f93fc3"
+    },
+    "chord-query-05": {
+      "exit_code": 0,
+      "raw_log_sha256": "351ea187c87fe0084c7c7d239f4a5c259c2cc4f9b4a13e84075e8ad3b0085ca1"
+    },
+    "entry-check-05": {
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "matrix-strict-01": {
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "printed_axioms": {
+    "CriticalEmbedding.ThirdBatch01.registerFormPullback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.ThirdBatch01.RegisterRestrictionAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.ThirdBatch01.registerRestrictionAtPivot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.ThirdBatch01.existsRegisterRestriction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.ThirdBatch01.exists_uniform_vertical_chord_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.ThirdBatch01.not_injective_vertical_fderiv_of_coalescing_collisions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "original_default_warnings": 7,
+  "duplicate_postpublication_check_observed": "RUNNING",
+  "duplicate_postpublication_check_used_in_release_guard": false
+}

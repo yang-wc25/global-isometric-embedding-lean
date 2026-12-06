@@ -1,0 +1,33 @@
+{
+  "commit": "e4e77477c01763ebb5523aa1348473903bdeae1c",
+  "parent": "4de6e08e7730b58b10643f4c2e6af3dbc7e8c3ca",
+  "tree": "496d3acbcfbb4a6ede3f92462440428f5bee22d8",
+  "expected_sha": "4de6e08e7730b58b10643f4c2e6af3dbc7e8c3ca",
+  "force": false,
+  "success": true,
+  "readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "sha": "c3f63600709d18684ef83b1f83ebf81322009cf6",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/INTERFACES.md",
+      "sha": "094fefef1644213e70f655bd905c86916898e7e4",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterKernelPlan.md",
+      "sha": "92a2a3793f8a3e54877cdd32fdfa5df41edf9391",
+      "matched": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/AUDIT.md",
+      "sha": "3ffd9fe7fff3f33f9a80d7c02f8fa4437fa18291",
+      "matched": true
+    }
+  ],
+  "main_after": "e4e77477c01763ebb5523aa1348473903bdeae1c",
+  "preserved_old_leaves": 11707,
+  "only_added_files": 4
+}

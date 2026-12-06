@@ -116,3 +116,11 @@ already registered K2 owns the compact-mark C¹ equation consumer. The local
 unregistered candidate for the same conclusion was withdrawn before a
 production file was created. Its wording or change of derivative notation
 does not create a distinct task. Only C1/C2 are retained here.
+
+## First source release
+
+The first source bundle contains MovingRegisterRestriction.lean, ParametricRootSeparation.lean, All.lean, MatrixChecks.lean and Checks.lean. Its two definitions and four theorems are the exact bytes accepted by first-packet-05 and described in AUDIT.md. The U1 publication gate was completed by immutable fetch at `7793831c64ea1a9e96f47eb5c00ccff357395841`; both the root and the independent reviewer compared the complete source with the tested snapshot and obtained the same blob. The actual imported project sources and public configuration were also compared with current main.
+
+`verification/first-packet-native-records.json` retains the original UTF-8 stdout and receipts, including every earlier failed attempt, with per-file byte counts and SHA-256 hashes. `first-packet-manifest.json` distinguishes the actual import closure from other merely materialized sources. A further published-chord repeat completed on 2026-12-06 at 17:25:01 UTC after the unchanged upstream source was published. The explicit All/Checks build and fresh warning-as-error Checks both exited zero, with unchanged inner source snapshots. Its fresh type/axiom output is byte-identical to chord-query-05. These additional original records are in published-chord-native-records.json; the independent source and dependency guard is in first-release-independent-guard.json.
+
+R4/R5 and the moving analytic pivot chart have separate plans and validation. Their source is excluded from this first release. A passed R4 build is not a passed R5 or whole-kernel packet. The main theorem, all actual geometry and common elections, and its final axiom check remain OPEN.
