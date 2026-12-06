@@ -1,0 +1,334 @@
+{
+  "commit": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "readback_sha256": "32ed6847d3491c374e48d1af0cf2c8e7c43e23d7eb64ad62eb9f1f18c906674c",
+  "source_paths": [
+    "CriticalEmbedding/CompactParametrix/FiniteLocalLemma.lean",
+    "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.lean",
+    "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.lean",
+    "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.lean"
+  ],
+  "cache_scope": "Exactly the derived artifacts for the four downloaded CP24/CP25 source names, in this checkout only. No prior, foreign or dependency caches.",
+  "files": [
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.c",
+      "bytes": 3107,
+      "sha256": "43b0ce3c925ee2eac2abde572bc399834d6c8f3d4fc673f01f64f9232e4677cb"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.c.hash",
+      "bytes": 16,
+      "sha256": "2d25f5f74591961fe86c065994fa6963603ff3648cbc99698a160a14f0ec58f5"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.setup.json",
+      "bytes": 942855,
+      "sha256": "fc9c55255e4694f41e06b10ecf82ffb14b6e70ac07f9834d87335b8f97fc0f9f"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.c",
+      "bytes": 44283,
+      "sha256": "28ced0d235cc5a3e1819ac011bc746d2c31383c60ee11694c26a582b727521d4"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.c.hash",
+      "bytes": 16,
+      "sha256": "a61e61458cd0b3e19b453c2f96984a1098334f0f17702174fd224640d83af3c6"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.setup.json",
+      "bytes": 1026005,
+      "sha256": "ee56cc2c52b793879fad09ad9b59b4f6221f641c7117b670908c65c283e97d57"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.c",
+      "bytes": 3773,
+      "sha256": "a0dc7eda204e5308606935a1b4481c046e5f9424cd8827774ebd6d4492a5a272"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.c.hash",
+      "bytes": 16,
+      "sha256": "aba719675a776e40f45acf07802ae1aae8478388c220d2171f4ef3845f4bad89"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.setup.json",
+      "bytes": 956247,
+      "sha256": "20e910a006096a614379f193fb55eb93d1758b130c88ee794fc7fb0b19299770"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.c",
+      "bytes": 5698,
+      "sha256": "17093c0944c5ea000b2be708280422abcf4268d39dddd730a46426776b85606a"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.c.hash",
+      "bytes": 16,
+      "sha256": "9b1d3ca7f147a3373437e23e202bee0a3aefb4f2a5b80a87cb5649ca3b8ed39b"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.setup.json",
+      "bytes": 1036093,
+      "sha256": "9d4a60526cdbe7a1a724060fc36a681da72136326a4d86acc1661d05eca13a7d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.ilean",
+      "bytes": 16004,
+      "sha256": "53e96f28e8ff0ab5fe05a020628733223326731968608e7aeda7d417f34779af"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.ilean.hash",
+      "bytes": 16,
+      "sha256": "9b43e0d22963e1aa4d012b168a3ca173ac7f07c8783ac60baa71b43f0d9c0e9c"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.ir",
+      "bytes": 1584,
+      "sha256": "492ce0185dd77da578f46d9cd004204498f1148ef0d72d81d2d6b82b8ad697c6"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.ir.hash",
+      "bytes": 16,
+      "sha256": "ddcc0c245747fe202b65b7307ad16cad79d89ac89fc71935ebe974639f11a5fb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.ir.sig",
+      "bytes": 176,
+      "sha256": "6e25e7129e0636ba2c5861bf37251f6a35478de208b082eabf71e375522a9fe2"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "fe7d594e009b7d58dbc3dc152f62d03083b2b3e6f635f0b0bd5d1fa8f3cba5af"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.olean",
+      "bytes": 23992,
+      "sha256": "b2aadcbdc120e42311adeeb23849f7e9f9e4c9451a1083005fa43e91db5a7f72"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.olean.hash",
+      "bytes": 16,
+      "sha256": "9843cb7e4dd7e1f58169e458749ddc22f818dfeda0f0dda8c41b7319010a12b6"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.olean.private",
+      "bytes": 164976,
+      "sha256": "963af2c4160129396fc2bbf3b664cfe98ddfe40f01cf359c18d61ffc53850c7a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.olean.private.hash",
+      "bytes": 16,
+      "sha256": "f55cd02f21b4535d7c0ac031540dc3d0b4f309bbcbc80d3a38d37e32c71faaec"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.olean.server",
+      "bytes": 2128,
+      "sha256": "3773ee811088a673f62603e546c4baca5110982ded9d0949606c61784ce2312f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.olean.server.hash",
+      "bytes": 16,
+      "sha256": "1ebc3d92a709ede6c77b013908441b68643e7180797b5e4c033cfd134ae58d9a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemma.trace",
+      "bytes": 2981,
+      "sha256": "4bed4a6beaf0cfb674fdc1f9176af33c38c22d6313efb35d9ea07022349b7b51"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.ilean",
+      "bytes": 25110,
+      "sha256": "07716cc98216da2903f0cf5a3b6755f18a573ab6d57d6158bc353c4202cf66cb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.ilean.hash",
+      "bytes": 16,
+      "sha256": "6f565604cb357b56d28fa27e1532a86e6d46ac964c7ec35c1038d4f85cfbc796"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.ir",
+      "bytes": 19808,
+      "sha256": "cf3d8feb05c231371bd7edd1fe81dfe13df09ced60de9f126d8c750e43df9821"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.ir.hash",
+      "bytes": 16,
+      "sha256": "7a5919601800c9b2ba2b9285d0aa24d620b03488da7c248f90daf700d68f12e5"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.ir.sig",
+      "bytes": 176,
+      "sha256": "cbf6fb3786497ce1582bbcc610a05d3d9dccfa3c5b014a8eb7147d5063770c6d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "4b4cf771cbe161c6b9c8019293cb2d2f9bccbb1708ed933b54814da2258fb3bc"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.olean",
+      "bytes": 13224,
+      "sha256": "662929eb663a43cfd6398c70fa8098fb920da3a1f5759f1d8591a2fba897edb9"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.olean.hash",
+      "bytes": 16,
+      "sha256": "98f7add8df692008d16c34bd55bf70a75aa9b0ec3486c3233de147d37612c49a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.olean.private",
+      "bytes": 94208,
+      "sha256": "18320c0feca38bf74f99de47ca3a8f64811059ce0abaa6b78083c8bb8d4f62f3"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.olean.private.hash",
+      "bytes": 16,
+      "sha256": "8ae29fed8599b83ca9737f10de010b78ce7b7d889ff744703a331fb626cd7efc"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.olean.server",
+      "bytes": 2560,
+      "sha256": "025498fe051d6e2d87e1787a7ecd6d95939dbede709c265389292d630a074105"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.olean.server.hash",
+      "bytes": 16,
+      "sha256": "5aa0219ad5150bb568686d90ee4c7e2da391112158c54bd2b1952320bc091a45"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.trace",
+      "bytes": 4985,
+      "sha256": "6674d5864e5cec42405fb49bb9acb1d2f73b52a24ba85914993d8a0764f62773"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.ilean",
+      "bytes": 13179,
+      "sha256": "0beb4431aa1b4f7fbc25db8b91c291e77675d198423ccd1ed6be27f57740abdb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.ilean.hash",
+      "bytes": 16,
+      "sha256": "5c4e72ef0011458a68bc61388b23cc2d4ce31faa8b772139b15c9e23cf93c23b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.ir",
+      "bytes": 1888,
+      "sha256": "61826eb538a988621ef4ce8d9fa8e5e19d5efe31d32db5f59c80d0c98751274a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.ir.hash",
+      "bytes": 16,
+      "sha256": "a79705f525ebff465b35b09d6fb77f7acbc24aefe111e4d1e8524807c3dfb69a"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.ir.sig",
+      "bytes": 176,
+      "sha256": "6b15bf9526c00c874f0854e0386db830de0c152bdcb70765e12ca8f57c67bafa"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "0dcdb39e3e6a649bc9d5146a6e47cb2ff395425bf262200924b5e92bb9463ea7"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.olean",
+      "bytes": 24152,
+      "sha256": "241baeca65de88ed38cb6f0e7ea6ae7bdca3a121d35e0ce2dd322d28eb6bcb2f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.olean.hash",
+      "bytes": 16,
+      "sha256": "2f9628021f7ba511b675fed63f49aff908dca02c06f77ea89795970e83bc46e7"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.olean.private",
+      "bytes": 141552,
+      "sha256": "087225035d248b72beff6305ffcd5dc8973647a255fd573181fdb8ef13f272cf"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.olean.private.hash",
+      "bytes": 16,
+      "sha256": "b19b87a1e7c59bd19024c0f77b17883b9a470563e42a063bc5cf5584f1715de1"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.olean.server",
+      "bytes": 1472,
+      "sha256": "867f42fdda573783b04d3e07899e7f848da78f56461f68ad7e4c3e273bfb53c6"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.olean.server.hash",
+      "bytes": 16,
+      "sha256": "a6fa6aacdf08957264e854153aded80bd461d8e23839b13ffbfc3866bfb13e9d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.trace",
+      "bytes": 3234,
+      "sha256": "ff97f70093c04bf2d5172ad0cf5830674aaec2d0ece3c5c718370d982459caba"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.ilean",
+      "bytes": 22238,
+      "sha256": "b8e17e2f84456da895571465ee2529e9b9d5c03f656688692b43fb85a03b464f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.ilean.hash",
+      "bytes": 16,
+      "sha256": "85cbdd47aab1836e4f9c320c2ea56af7c2f16339e1937289ecdbfcdb14ed3f05"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.ir",
+      "bytes": 2632,
+      "sha256": "d13554d79ad22cf360a8b8bcab39d6612d37d9f600789aad7d46c9b4099583bf"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.ir.hash",
+      "bytes": 16,
+      "sha256": "bdb96d874788efd0f52db20494e8da6d2c37df0fa196fce9e4fc7cf9023cd069"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.ir.sig",
+      "bytes": 176,
+      "sha256": "5a04c361df1203b716569dca28f3669df9848a8fe243ed6aa1f2af140ba9a543"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "09967ae95d98ae14f06c88732098853da938c8f175d23a481b0e696a86c344d3"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.olean",
+      "bytes": 6776,
+      "sha256": "12f17eb1b41fd4b26b67a90d87fe37b148041efdb682073d0fe30561b5a02a78"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.olean.hash",
+      "bytes": 16,
+      "sha256": "2f63b770fe25a5de231e91f3b25044e0f0107ea5de76a9d8f463455ee8dd709f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.olean.private",
+      "bytes": 37944,
+      "sha256": "b8b6a54d26d9ff1675d8a0fa3edf208a8ae2b2150ea1c8230996697b7a3d58b7"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.olean.private.hash",
+      "bytes": 16,
+      "sha256": "2228f1ca7b50d024d4d87e04d77aab49c5d8284583498c8217ce7ab6635fb7c6"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.olean.server",
+      "bytes": 1232,
+      "sha256": "18e5ed28eb4d8e5931a5ea61527431f6a8327148ae59fb424e32c3be04ca38ae"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.olean.server.hash",
+      "bytes": 16,
+      "sha256": "406851aa25c2c1f950bb7a970a48138a4c5fbfce70355e39f28bbd83eb49e58f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.trace",
+      "bytes": 5032,
+      "sha256": "4bd7f2c8a9ea88fc9632fd33af4fd729e01a15ff8f3c0aadc8f9465dcf9d98c5"
+    }
+  ],
+  "all_listed_derived_files_removed": true
+}

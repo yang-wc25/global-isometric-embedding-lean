@@ -1,0 +1,97 @@
+"""One actual CP26 gate; root alone owns the shared bounded compiler lease."""
+from pathlib import Path
+import datetime,fcntl,hashlib,json,os,re,signal,subprocess,sys,time
+root=Path('/workspace/scratch/279a81981324');repo=root/'repo';packet=repo/'CriticalEmbedding/CompactParametrix'
+tag,mode=sys.argv[1:3]
+assert re.fullmatch('attempt[0-9][0-9]',tag) and mode in {'producer','lake','checks','query'}
+out=packet/'Logs/PositiveMeanFiniteSupport'/tag;assert not out.exists();out.mkdir(parents=True)
+sha=lambda b:hashlib.sha256(b).hexdigest()
+digest=lambda p:sha(p.read_bytes())
+runner=Path(__file__).resolve();query=root/'bootstrap/positive_mean_finite_support_query.lean'
+phase_path=packet/'POSITIVE_MEAN_FINITE_SUPPORT_PHASE1.json';phase=json.loads(phase_path.read_text())
+plan=packet/phase['plan'];scope=packet/phase['scope']
+assert digest(phase_path)=='65a31229207b958afa69ef880eb3c4bfdec9c9028be31bbc0fdf0d14cc00f03c'
+assert phase['plan_sha256']==digest(plan) and phase['scope_sha256']==digest(scope)
+registration=packet/'Logs/positive-mean-finite-support-registration.json'
+reg=json.loads(registration.read_text());assert reg['id']==7447937652 and reg['full_body_readback']
+producer=packet/'PositiveMeanFiniteSupport.lean';consumer=packet/'PositiveMeanFiniteSupportChecks.lean'
+assert producer.is_file() and query.is_file()
+name='exists_finset_positive_inner_of_integral_eq_zero';fqn='CriticalEmbedding.CompactParametrix.'+name
+match=re.search(r'theorem '+name+r'\b(.*?)\s*:=\s*by',producer.read_text(),re.S)
+assert match and ('theorem '+name+match[1]).rstrip()==phase['public_header']
+sources=[producer]+([consumer] if mode in {'lake','checks'} else [])
+for p in sources:
+ assert p.is_file() and not re.search(r'\b(sorry|admit|axiom|native_decide)\b',p.read_text()),p
+pins={'mathlib':phase['mathlib_pin'],'globalEmbedding':phase['globalEmbedding_pin']}
+for package,pin in pins.items():
+ target=(repo/'.lake/packages'/package).resolve()
+ assert subprocess.check_output(['git','-C',str(target),'rev-parse','HEAD'],text=True).strip()==pin
+ pathspec=['Mathlib'] if package=='mathlib' else ['src']
+ assert not subprocess.check_output(['git','-C',str(target),'diff','--name-only','HEAD','--']+pathspec,text=True).strip()
+protected=phase['protected_existing_input_hashes']
+for rel,h in protected.items():assert digest(repo/rel)==h,rel
+mathlib=(repo/'.lake/packages/mathlib').resolve();global_package=(repo/'.lake/packages/globalEmbedding').resolve()
+math_imports=set();global_imports=set()
+def read_imports(source):
+ for line in source.read_text().splitlines():
+  m=re.match(r'\s*(?:public\s+)?import\s+((?:Mathlib|GlobalEmbedding)(?:\.[A-Za-z0-9_]+)*)',line)
+  if m:
+   (math_imports if m[1].startswith('Mathlib.') else global_imports).add(m[1])
+for p in sources:read_imports(p)
+global_sources=[];seen=set()
+while global_imports-seen:
+ n=sorted(global_imports-seen)[0];seen.add(n)
+ p=global_package/'src/Foundations'/(n.replace('.','/')+'.lean');assert p.is_file(),n
+ assert subprocess.check_output(['git','-C',str(global_package),'show',pins['globalEmbedding']+':'+p.relative_to(global_package).as_posix()])==p.read_bytes()
+ global_sources.append(p);read_imports(p)
+math_sources=[mathlib/(n.replace('.','/')+'.lean') for n in sorted(math_imports)]
+math_objects=[mathlib/'.lake/build/lib/lean'/(n.replace('.','/')+'.olean') for n in sorted(math_imports)]
+for p in math_sources:
+ assert subprocess.check_output(['git','-C',str(mathlib),'show',pins['mathlib']+':'+p.relative_to(mathlib).as_posix()])==p.read_bytes()
+global_objects=[global_package/'.lake/build/lib/lean'/(n.replace('.','/')+'.olean') for n in sorted(seen)]
+assert all(p.is_file() for p in math_objects+global_objects),'direct/pinned import object missing before compiler gate'
+tracked=sorted(set([repo/f for f in protected]+sources+math_sources+math_objects+global_sources+global_objects+[runner,query,phase_path,plan,scope,registration]+([packet/'POSITIVE_MEAN_FINITE_SUPPORT_CONSUMER_PLAN.md'] if (packet/'POSITIVE_MEAN_FINITE_SUPPORT_CONSUMER_PLAN.md').is_file() else [])))
+snapshot=lambda:{str(p):digest(p) for p in tracked}
+frozen=snapshot()
+for source in sources:(out/(source.name+'.txt')).write_bytes(source.read_bytes())
+(out/'runner.py.txt').write_bytes(runner.read_bytes());(out/'query.lean.txt').write_bytes(query.read_bytes())
+receipt={'tag':tag,'mode':mode,'claim':7447937652,'scope':'CP26 finite positive readings from the actual incoming probability law; full Theorem1 remains open','queued_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_frozen_hashes':{str(p.relative_to(repo)):digest(p) for p in sources},'source_snapshot_before_queue':frozen,'pins':pins,'mathlib_direct_imports':sorted(math_imports),'global_recursive_imports':sorted(seen),'tracked_source_changes':[],'shared_lock':'/workspace/shared/critical-lean-build.lock','lease_seconds':29,'plan_sha256':phase['plan_sha256'],'public_header_matches_phase1':True}
+bin_dir=Path('/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin')
+env=dict(os.environ,LEAN_NUM_THREADS='1');env['PATH']=str(bin_dir)+os.pathsep+env.get('PATH','');env.pop('LEAN_PATH',None)
+manifest=json.loads((repo/'lake-manifest.json').read_text())
+paths=[repo/'.lake/build/lib/lean']+[(repo/'.lake/packages'/x['name']/'.lake/build/lib/lean').resolve() for x in manifest['packages']]
+if mode=='lake':
+ command=[str(bin_dir/'lake'),'build','--fail-fast','+CriticalEmbedding.CompactParametrix.PositiveMeanFiniteSupport:olean','+CriticalEmbedding.CompactParametrix.PositiveMeanFiniteSupportChecks:olean','CriticalEmbedding']
+ receipt['warning_policy']='default Lake policy; no linter disabled'
+else:
+ env['LEAN_PATH']=os.pathsep.join(map(str,paths));source={'producer':producer,'checks':consumer,'query':query}[mode]
+ command=[str(bin_dir/'lean'),'-j1','-DwarningAsError=true',str(source)]
+ receipt['warning_policy']='warnings as errors; no linter disabled'
+receipt['command']=command;receipt['cwd']=str(repo)
+own_objects=[paths[0]/'CriticalEmbedding/CompactParametrix'/f'{n}.olean' for n in ['PositiveMeanFiniteSupport','PositiveMeanFiniteSupportChecks']]
+object_snapshot=lambda:{str(p):digest(p) for p in own_objects if p.is_file()}
+if mode in {'checks','query'}:assert own_objects[0].is_file(),'fresh reader requires the actual producer object'
+with (packet/'Logs/compile.lock').open('a') as local,Path(receipt['shared_lock']).open('r') as shared:
+ fcntl.flock(local,fcntl.LOCK_EX);fcntl.flock(shared,fcntl.LOCK_EX)
+ before=snapshot();assert before==frozen,'input changed while queued; compiler not started'
+ receipt['inputs_before']=before;receipt['own_objects_before']=object_snapshot()
+ receipt['actual_start']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+ print(json.dumps({'status':'started','tag':tag,'mode':mode,'actual_start':receipt['actual_start']}),flush=True)
+ begin=time.monotonic();raw=out/'lean.log'
+ with raw.open('w') as stream:
+  proc=subprocess.Popen(command,cwd=repo,env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+  try:code=proc.wait(timeout=29)
+  except subprocess.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL);proc.wait();code=124
+ receipt.update(exit_code=code,seconds=time.monotonic()-begin,completed=datetime.datetime.now(datetime.timezone.utc).isoformat(),inputs_after=snapshot(),own_objects_after=object_snapshot(),raw_sha256=digest(raw))
+receipt['inputs_unchanged']=receipt['inputs_before']==receipt['inputs_after']
+receipt['own_object_unchanged_for_direct_stage']=mode=='lake' or receipt['own_objects_before']==receipt['own_objects_after']
+data=raw.read_text();matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",data,re.S)
+receipt['axioms']={n:[a.strip() for a in s.split(',') if a.strip()] for n,s in matches}
+receipt['public_axiom_query_standard_only']=receipt['axioms'].get(fqn) is not None and set(receipt['axioms'][fqn])<= {'propext','Classical.choice','Quot.sound'}
+receipt['warnings']=len(re.findall(r'warning:',data))
+(out/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({k:receipt[k] for k in ['exit_code','seconds','inputs_unchanged','own_object_unchanged_for_direct_stage','warnings','public_axiom_query_standard_only','raw_sha256']}),flush=True)
+print(data,end='')
+ok=receipt['inputs_unchanged'] and receipt['own_object_unchanged_for_direct_stage']
+if mode in {'query','checks'}:ok=ok and receipt['public_axiom_query_standard_only']
+raise SystemExit(code or (0 if ok else 2))

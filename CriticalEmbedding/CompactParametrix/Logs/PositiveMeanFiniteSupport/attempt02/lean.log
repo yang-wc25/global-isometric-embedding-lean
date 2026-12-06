@@ -1,0 +1,46 @@
+⚠ [2975/2982] Replayed GlobalEmbedding.Paper.FinitePositiveSpanStability
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Analysis.Convex.Topology` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Analysis.LocallyConvex.Separation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Topology.Order.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2979/2982] Built CriticalEmbedding.CompactParametrix.PositiveMeanFiniteSupport (3.2s)
+✖ [2981/3019] Building CriticalEmbedding.CompactParametrix.PositiveMeanFiniteSupportChecks (15s)
+warning: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.SumMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean: imports `Mathlib.MeasureTheory.MeasurableSpace.Instances` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean: imports `Mathlib.Probability.UniformOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/279a81981324/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.olean -i /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.ilean -c /workspace/scratch/279a81981324/repo/.lake/build/ir/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.c --setup /workspace/scratch/279a81981324/repo/.lake/build/ir/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.setup.json --json
+error: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean:17:73: unsolved goals
+ω : Bool
+⊢ (uniformOn {false, true}) {ω} = 2⁻¹
+info: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean:87:0: @exists_finset_positive_inner_of_integral_eq_zero : ∀ {Ω : Type u_1} {E : Type u_2} [inst : TopologicalSpace Ω]
+  [inst_1 : MeasurableSpace Ω] [inst_2 : NormedAddCommGroup E] [inst_3 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (μ : Measure Ω) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure] (b : Ω → E),
+  Continuous b →
+    Integrable b μ →
+      ∫ (ω : Ω), b ω ∂μ = 0 →
+        Submodule.span ℝ (Set.range b) = ⊤ → ∃ s, s.Nonempty ∧ ∀ (ξ : E), ξ ≠ 0 → ∃ ω ∈ s, 0 < inner ℝ ξ (b ω)
+info: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean:88:0: 'CriticalEmbedding.CompactParametrix.exists_finset_positive_inner_of_integral_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2994/3019] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⊘ [3009/3030] Canceled Mathlib.Topology.FiberBundle.Constructions
+⊘ [3011/3030] Canceled Mathlib.Topology.VectorBundle.Constructions
+⊘ [3020/3030] Canceled Mathlib.Topology.VectorBundle.Hom
+✖ [3028/3030] Running CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'Mathlib.Geometry.Manifold.VectorBundle.Riemannian'
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary'
+✖ [3029/3030] Running CriticalEmbedding
+error: CriticalEmbedding.lean: bad import 'CriticalEmbedding.Foundations.Target'
+Some required targets logged failures:
+- CriticalEmbedding.CompactParametrix.PositiveMeanFiniteSupportChecks
+- CriticalEmbedding.Foundations.Target
+- CriticalEmbedding
+error: build failed

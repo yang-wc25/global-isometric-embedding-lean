@@ -818,11 +818,13 @@
     "independent_reader": "FiniteLocalLemmaChecks.lean",
     "public_theorems": 1,
     "public_definitions": 0,
-    "status": "verified-awaiting-publication",
+    "status": "published-and-postreadback-verified",
     "application_owner": "Original Correction Q02.05",
     "verification": "FINITE_LOCAL_LEMMA_VERIFICATION.json",
     "producer_sha256": "2c7de669fa62655fd1646cd25916c3643e1bf3413a5a8a287c20daa1ea450c85",
-    "standard_axioms_only": true
+    "standard_axioms_only": true,
+    "commit": "840273db0a38a5a8555462d01ed97ef893b70495",
+    "postpublication_verification": "FINITE_LOCAL_LEMMA_POST_PUBLICATION_VERIFICATION.json"
   },
   "cp25": {
     "node": "NB03.CP25",
@@ -836,11 +838,13 @@
     ],
     "public_theorems": 1,
     "public_definitions": 0,
-    "status": "verified-awaiting-publication",
+    "status": "published-and-postreadback-verified",
     "application_owner": "Original Correction Q02.05",
     "verification": "FINITE_LOCAL_LEMMA_EXP_VERIFICATION.json",
     "producer_sha256": "d4bdbb51d780db7a2c926130c9aea15bcaf3a18dfc10e7ab436b2baf0140f0f2",
-    "standard_axioms_only": true
+    "standard_axioms_only": true,
+    "commit": "840273db0a38a5a8555462d01ed97ef893b70495",
+    "postpublication_verification": "FINITE_LOCAL_LEMMA_POST_PUBLICATION_VERIFICATION.json"
   },
   "schur_local_lemma_handoff_publication": {
     "commit": "46036e0e7b3177e80ae7e2b70660c2f4256d3c3a",
@@ -855,6 +859,38 @@
     "new_public_definitions": 0,
     "new_source_check_files": 4,
     "original_application_owner": "Correction Q02.05",
+    "postpublication_rebuild": "all four downloaded sources actually rebuilt; two native closures independently validated",
+    "commit": "840273db0a38a5a8555462d01ed97ef893b70495",
+    "postpublication_verification": "FINITE_LOCAL_LEMMA_POST_PUBLICATION_VERIFICATION.json"
+  },
+  "cp26": {
+    "id": "NB03.CP26",
+    "status": "verified-awaiting-publication",
+    "claim": 7447937652,
+    "plan": "POSITIVE_MEAN_FINITE_SUPPORT_PLAN.md",
+    "phase1": "POSITIVE_MEAN_FINITE_SUPPORT_PHASE1.json",
+    "source": "PositiveMeanFiniteSupport.lean",
+    "checks": "PositiveMeanFiniteSupportChecks.lean",
+    "new_public_theorems": 1,
+    "new_public_definitions": 0,
+    "depends_on": [
+      "Mathlib zero-mean integral sign",
+      "Mathlib finite-dimensional sphere compactness"
+    ],
+    "feeds": "GlobalEmbedding.Paper.finite_positive_span_stable, then original Correction Q02 actual-law pipeline",
+    "original_owner_boundary": "No physical normalized-ball law, monomial rank, positive weight solver or election claimed",
+    "verification": "POSITIVE_MEAN_FINITE_SUPPORT_VERIFICATION.json",
+    "producer_sha256": "d3e754c27160428788f18a5018a9cfafbe07f96bb8f7646a4e3441343b9a38b3",
+    "reader_sha256": "0193edf9c59264029b5cddd094d36ddef4f7e82050a53b199889318277e6e37a",
+    "standard_axioms_only": true
+  },
+  "positive_mean_finite_support_packet": {
+    "verification": "POSITIVE_MEAN_FINITE_SUPPORT_PACKET_VERIFICATION.json",
+    "exports": "POSITIVE_MEAN_FINITE_SUPPORT_EXPORTS.json",
+    "new_public_theorems": 1,
+    "new_public_definitions": 0,
+    "new_source_check_files": 2,
+    "original_application_owner": "Correction Q02.02",
     "postpublication_rebuild": "required and pending"
   }
 }

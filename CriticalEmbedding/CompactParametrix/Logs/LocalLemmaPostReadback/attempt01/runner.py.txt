@@ -1,0 +1,55 @@
+"""Fresh native queries for both unchanged, actually rebuilt downloaded producers."""
+from pathlib import Path
+import datetime,fcntl,hashlib,json,os,re,signal,subprocess,time
+root=Path('/workspace/scratch/279a81981324');repo=root/'repo';p=repo/'CriticalEmbedding/CompactParametrix'
+out=p/'Logs/LocalLemmaPostReadback/attempt01';assert not out.exists();out.mkdir(parents=True)
+sha=lambda b:hashlib.sha256(b).hexdigest()
+digest=lambda p:sha(p.read_bytes())
+rn=p/'READBACK_FINITE_LOCAL_LEMMA.json';readback=json.loads(rn.read_text())
+assert readback['commit']=='840273db0a38a5a8555462d01ed97ef893b70495' and readback['full_readback_files']==82
+protected=json.loads((p/'FINITE_LOCAL_LEMMA_PACKET_VERIFICATION.json').read_text())['protected_existing_inputs']
+for rel,h in protected.items():assert digest(repo/rel)==h,rel
+source_rows=[x for x in readback['files'] if x['path'].endswith('.lean')];assert len(source_rows)==4
+sources=[repo/x['path'] for x in source_rows]
+for x in source_rows:assert digest(repo/x['path'])==x['sha256'],x['path']
+lake_receipts=[p/'Logs/LocalLemma/attempt06/receipt.json',p/'Logs/LocalLemmaExp/attempt06/receipt.json']
+objects=[]
+for f in lake_receipts:
+ r=json.loads(f.read_text());assert r['exit_code']==0 and r['inputs_unchanged']
+ for rel,h in r['source_frozen_hashes'].items():assert digest(repo/rel)==h,rel
+ assert not r['own_objects_before'],'a downloaded pair must actually rebuild after cache reset'
+ for name,h in r['own_objects_after'].items():
+  o=Path(name);assert digest(o)==h,name;objects.append(o)
+assert len(objects)==4
+query=root/'bootstrap/finite_local_lemma_postreadback_query.lean';runner=Path(__file__).resolve()
+tracked=sorted(set([repo/x for x in protected]+sources+objects+lake_receipts+[rn,p/'Logs/LocalLemma/postreadback-reset.json',query,runner]))
+snapshot=lambda:{str(f):digest(f) for f in tracked}
+frozen=snapshot()
+for source in sources:(out/(source.name+'.txt')).write_bytes(source.read_bytes())
+(out/'query.lean.txt').write_bytes(query.read_bytes());(out/'runner.py.txt').write_bytes(runner.read_bytes())
+bin_dir=Path('/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin')
+manifest=json.loads((repo/'lake-manifest.json').read_text())
+paths=[repo/'.lake/build/lib/lean']+[(repo/'.lake/packages'/x['name']/'.lake/build/lib/lean').resolve() for x in manifest['packages']]
+env=dict(os.environ,LEAN_NUM_THREADS='1',LEAN_PATH=os.pathsep.join(map(str,paths)))
+env['PATH']=str(bin_dir)+os.pathsep+env.get('PATH','')
+command=[str(bin_dir/'lean'),'-j1','-DwarningAsError=true',str(query)]
+r={'scope':'Only the two downloaded CP24/25 producers and all four rebuilt objects; old71-name observer is not rerun.','commit':readback['commit'],'mode':'post-readback-fresh-query','queued_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'command':command,'cwd':str(repo),'source_snapshot_before_queue':frozen,'shared_lock':'/workspace/shared/critical-lean-build.lock','lease_seconds':29,'expected_queries':2}
+with (p/'Logs/compile.lock').open('a') as local,Path(r['shared_lock']).open('r') as shared:
+ fcntl.flock(local,fcntl.LOCK_EX);fcntl.flock(shared,fcntl.LOCK_EX)
+ before=snapshot();assert before==frozen,'inputs changed while waiting; compiler not started'
+ r['inputs_before']=before;r['actual_start']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+ print(json.dumps({'status':'started','actual_start':r['actual_start']}),flush=True)
+ begin=time.monotonic();raw=out/'lean.log'
+ with raw.open('w') as stream:
+  proc=subprocess.Popen(command,cwd=repo,env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+  try:code=proc.wait(timeout=29)
+  except subprocess.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL);proc.wait();code=124
+ r.update(exit_code=code,seconds=time.monotonic()-begin,completed=datetime.datetime.now(datetime.timezone.utc).isoformat(),inputs_after=snapshot(),raw_sha256=digest(raw))
+data=raw.read_text();matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",data,re.S)
+r['axioms']={n:[a.strip() for a in s.split(',') if a.strip()] for n,s in matches}
+expected={'CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance','CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_exp_mul_lt_one'}
+r['exact_two_standard_queries']=len(matches)==2 and set(r['axioms'])==expected and all(set(x)=={'propext','Classical.choice','Quot.sound'} for x in r['axioms'].values())
+r['inputs_unchanged']=r['inputs_before']==r['inputs_after'];r['warnings']=len(re.findall(r'warning:',data))
+(out/'receipt.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({k:r[k] for k in ['exit_code','seconds','warnings','inputs_unchanged','exact_two_standard_queries','raw_sha256']}),flush=True);print(data,end='')
+raise SystemExit(code or (0 if r['inputs_unchanged'] and r['exact_two_standard_queries'] else 2))

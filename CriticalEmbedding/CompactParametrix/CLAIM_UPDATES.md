@@ -781,3 +781,91 @@ Only this claim suffix, packet verification and manifest metadata
 were refreshed. The other79 frozen entries, including all four
 Lean files, retain their exact audited contents. No CP26 source,
 claim or candidate document is included in this82-file release.
+
+## Finite actual nodes from a centered probability law
+
+PositiveMeanFiniteSupport.lean proves CP26. For a continuous,
+integrable, zero-mean vector map on an open-positive probability
+space with full finite-dimensional real span, it produces one
+finite nonempty set of actual sample points whose evaluations
+have a strictly positive inner product in every nonzero direction.
+The proof uses the original law in both integrals. It derives a
+positive reading from open positivity, covers the compact unit
+sphere by the resulting open hemispheres, and inserts an actual
+probability sample to retain nonemptiness in dimension zero.
+No finite sample family, sign choice, Borel/compact source
+condition or nontrivial target condition is an extra premise.
+
+The three anonymous consumers compute the real Boolean law
+with outputs-1,+1 and force both original points into the same
+returned set; check a zero-dimensional target; and pass the
+returned subtype directly to the existing positive-span stability
+theorem. The original probability law, nonconstant polynomial
+moment model, smooth positive weight family and election remain
+Correction Q02.02's concrete obligations. The two static reuse
+notes explain the open-ball subtype and a polynomial identity
+proof of full span without claiming those owner models are
+implemented. The constant mass row is kept separate.
+
+The producer passed strict compilation on its first attempt.
+A fresh strict import prints the exact registered public head
+and only the conventional three axioms. The first Lake build
+failed in the reader's singleton probability proof because
+normalization rewrote the Boolean universe before the uniform
+law formula. The one local proof edit applies that formula
+first. All example propositions, the law and the producer are
+unchanged. The failed source and all root import diagnostics
+remain archived. The corrected reader passes strict checking;
+the final Lake build completes3030 jobs. The three strict
+stages have zero warnings. Each Lake log retains11 existing
+module-format warnings plus4 from the new ordinary reader's
+direct Mathlib imports while consuming the legacy dependency.
+The five actual stages are four passes and one preserved failure.
+This source release adds1 public theorem and2 files, so the
+auxiliary published inventory becomes74 declarations and42
+producer/check/observer files when committed.
+
+## Postpublication checks of the finite local lemma pair
+
+The preceding82-file source release is commit840273db0a38a5a8555462d01ed97ef893b70495.
+All82 immutable files were read back and independently verified.
+Only the64 derived artifacts for its four new source names were
+removed. Both downloaded source pairs were then actually rebuilt
+in2712- and2713-job Lake gates, exit0, each with7 existing warnings.
+Each real reader printed the standard axiom closure. A combined
+fresh strict query printed both full types and both closures in
+1.580 seconds, exit0, with no warnings and64 stable inputs.
+Its original controller returned2 because the parser expected
+bare axiom names while pp.universes printed Classical.choice.{u}
+and Quot.sound.{u}. That receipt and raw output remain unchanged.
+An independently reviewed static revalidation accepts exactly
+the three literal tokens actually printed. It runs no new Lean
+process and does not turn the original controller exit into0.
+All four query input objects equal the actual rebuild outputs.
+The historical71-name observer remains unchanged; these records
+are not presented as a new joint74-name observation. Theorem1
+still needs its geometric, probabilistic and iterative assembly.
+
+CP26 was registered in Issue7447937652 at840273db after two
+actual fixed-commit404 results, local absence, the complete
+540-byte head and phase1 record, and501 comments checked.
+The final packet preflight reads506 comments through7448117500.
+B01 AH38's analytic output and B05 UT36's pullback Hom atlas
+are disjoint. All54 protected source/control hashes and the
+previous40 published source files are unchanged. Only the
+registered pair is included as new Lean source. No candidate
+next leaf, additional team, descendant, branch, force update,
+timer or automatic wakeup is introduced. Both downloaded CP26
+files must still be rebuilt after this packet's publication.
+
+The final preflight observed B10 T17 advancing main to
+9751ff9398a77ec7823f7a10d1e911391458afae before any Git write.
+The complete26-file delta has24 new files and2 owner documents;
+all9 selected sources/interfaces/scripts match their immutable
+Git blobs, with zero missing. No existing Lean source, protected
+input, root or pin changed. The508 Issue comments read through
+7448165353 include B05's material-norm consumer and this B10
+release, neither overlapping CP26. Only this suffix, the packet
+verification and manifest were refreshed. The other67 frozen
+entries, including the two new Lean files, are byte-identical
+to the independently approved840273db-parent payload.

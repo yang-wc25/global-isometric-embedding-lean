@@ -1,0 +1,48 @@
+{
+  "scope": "Independent static revalidation of the already executed native query output; zero additional compiler invocations.",
+  "verified_at": "2026-12-06T00:01:50.875278+00:00",
+  "raw_file": "attempt01/lean.log",
+  "raw_sha256": "0605a325056393f45d54935dc2e062bd7c55f879e72478131f6e598a7fda06e3",
+  "original_receipt_file": "attempt01/receipt.json",
+  "original_receipt_sha256": "5ad978ac5db31e577bbba9b6a734e8603043a9896754c943d248b9f3127cf392",
+  "actual_lean_exit": 0,
+  "original_controller_exit": 2,
+  "original_exact_two_standard_queries": false,
+  "failure_reason": "The bare-name parser rejected the exact standard names Classical.choice.{u} and Quot.sound.{u} emitted with pp.universes=true.",
+  "allowed_rule": "Accept exactly the three observed tokens propext, Classical.choice.{u}, Quot.sound.{u}; no arbitrary suffix normalization.",
+  "closures": [
+    {
+      "name": "CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance",
+      "literal_tokens": [
+        "propext",
+        "Classical.choice.{u}",
+        "Quot.sound.{u}"
+      ],
+      "primitive_axiom_names": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_exp_mul_lt_one",
+      "literal_tokens": [
+        "propext",
+        "Classical.choice.{u}",
+        "Quot.sound.{u}"
+      ],
+      "primitive_axiom_names": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "exact_two_standard_closures_revalidated": true,
+  "four_producer_and_reader_objects_match_actual_Lake_outputs": true,
+  "tracked_inputs": 64,
+  "all_tracked_hashes_equal": true,
+  "producer_sources_changed": false,
+  "original_receipt_and_raw_unchanged": true,
+  "additional_lean_runs": 0
+}

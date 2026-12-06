@@ -1,0 +1,26 @@
+"""Reparse the existing successful native output; this script never launches Lean."""
+from pathlib import Path
+import datetime,hashlib,json,re
+root=Path('/workspace/scratch/279a81981324');repo=root/'repo';p=repo/'CriticalEmbedding/CompactParametrix'
+sha=lambda b:hashlib.sha256(b).hexdigest()
+digest=lambda p:sha(p.read_bytes())
+post=p/'Logs/LocalLemmaPostReadback/attempt01';raw=post/'lean.log';receipt=post/'receipt.json'
+r=json.loads(receipt.read_text());data=raw.read_text()
+assert digest(raw)==r['raw_sha256']=='0605a325056393f45d54935dc2e062bd7c55f879e72478131f6e598a7fda06e3'
+assert r['exit_code']==0 and r['warnings']==0 and r['inputs_unchanged']
+assert r['exact_two_standard_queries'] is False
+assert r['source_snapshot_before_queue']==r['inputs_before']==r['inputs_after']
+for name,h in r['inputs_before'].items():assert digest(Path(name))==h,name
+matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",data,re.S)
+expected=['CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance','CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_exp_mul_lt_one']
+assert [name for name,_ in matches]==expected
+closures=[]
+for name,a in matches:
+ tokens=[s.strip() for s in a.split(',') if s.strip()]
+ assert tokens==['propext','Classical.choice.{u}','Quot.sound.{u}'],tokens
+ closures.append({'name':name,'literal_tokens':tokens,'primitive_axiom_names':['propext','Classical.choice','Quot.sound']})
+check={'scope':'Independent static revalidation of the already executed native query output; zero additional compiler invocations.','verified_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'raw_file':'attempt01/lean.log','raw_sha256':digest(raw),'original_receipt_file':'attempt01/receipt.json','original_receipt_sha256':digest(receipt),'actual_lean_exit':0,'original_controller_exit':2,'original_exact_two_standard_queries':False,'failure_reason':'The bare-name parser rejected the exact standard names Classical.choice.{u} and Quot.sound.{u} emitted with pp.universes=true.','allowed_rule':'Accept exactly the three observed tokens propext, Classical.choice.{u}, Quot.sound.{u}; no arbitrary suffix normalization.','closures':closures,'exact_two_standard_closures_revalidated':True,'four_producer_and_reader_objects_match_actual_Lake_outputs':True,'tracked_inputs':len(r['inputs_before']),'all_tracked_hashes_equal':True,'producer_sources_changed':False,'original_receipt_and_raw_unchanged':True,'additional_lean_runs':0}
+out=p/'Logs/LocalLemmaPostReadback/revalidation.json';assert not out.exists();out.write_text(json.dumps(check,ensure_ascii=False,indent=2)+'\n')
+(p/'Logs/LocalLemmaPostReadback/revalidation.py.txt').write_bytes(Path(__file__).read_bytes())
+assert digest(receipt)==check['original_receipt_sha256'] and digest(raw)==check['raw_sha256']
+print(json.dumps({'static_revalidation':True,'no_new_lean_runs':True,'revalidation_sha256':digest(out),'actual_lean_exit':0,'original_controller_exit':2,'tracked_inputs':len(r['inputs_before']),'closures':closures}))

@@ -1,0 +1,36 @@
+{
+  "scope": "One additional generic theorem. The historical71-name observer and the previously published73-declaration inventory are not rewritten.",
+  "previous_public_declarations": 73,
+  "previous_public_source_check_observer_files": 40,
+  "new_public_theorems": 1,
+  "new_public_definitions": 0,
+  "cumulative_public_declarations": 74,
+  "cumulative_public_source_check_observer_files": 42,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.lean",
+      "bytes": 3382,
+      "sha256": "d3e754c27160428788f18a5018a9cfafbe07f96bb8f7646a4e3441343b9a38b3",
+      "git_blob": "b088b5d034ba4bf61bcde067de9408c005e49a3d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean",
+      "bytes": 4396,
+      "sha256": "0193edf9c59264029b5cddd094d36ddef4f7e82050a53b199889318277e6e37a",
+      "git_blob": "a7e5ecd2e7a3e5fdc5d9f2f384a96f328f44a383"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exists_finset_positive_inner_of_integral_eq_zero",
+      "header": "theorem exists_finset_positive_inner_of_integral_eq_zero\n    {Ω E : Type*} [TopologicalSpace Ω] [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] [Measure.IsOpenPosMeasure μ]\n    (b : Ω → E) (hb : Continuous b) (hint : Integrable b μ)\n    (hmean : (∫ ω, b ω ∂μ) = 0)\n    (hspan : Submodule.span ℝ (Set.range b) = ⊤) :\n    ∃ s : Finset Ω, s.Nonempty ∧\n      ∀ ξ : E, ξ ≠ 0 → ∃ ω ∈ s, 0 < inner ℝ ξ (b ω)",
+      "header_sha256_no_final_newline": "b2153af4e933a590337669e2550068dd5d9f9615686cdf98bd064cdf4eec6d1e",
+      "native_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "claim": 7447937652
+    }
+  ]
+}
