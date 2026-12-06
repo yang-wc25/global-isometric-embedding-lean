@@ -538,6 +538,97 @@
         }
       ],
       "candidate_snapshot": "verification/candidate-snapshot-01/sources.json"
+    },
+    {
+      "id": "TB10.N01.C3",
+      "claim": 7465823737,
+      "parent": "Q02.03",
+      "new_public_declarations": 0,
+      "path": "CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean",
+      "header": "interfaces/N01ColumnJet.lean.txt",
+      "header_bytes": 1171,
+      "header_git_blob": "baef2f72ed9e0bf61c02b2f45846cf02fe38ccab",
+      "header_sha256": "2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc",
+      "status": "phase_one_registered_not_implemented",
+      "implementation_gate": "requires_root_and_independent_complete_fixed_commit_readback",
+      "plan": "COLUMN_JET_PLAN.md",
+      "plan_bytes": 5561,
+      "plan_sha256": "066d042d39522437c0709dd3069418e75a8a2d46850cb507bf8bde1768ab97ed",
+      "source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+      "source_lines": [
+        "1952-1957",
+        "2396-2414",
+        "2428-2441",
+        "2846-2851"
+      ],
+      "native_results": [],
+      "main_theorem_proved": false,
+      "nodes": [
+        {
+          "id": "C3.1",
+          "requires": [
+            "B06.phaseRowGram",
+            "Mathlib.Complex.conjCLE",
+            "Mathlib.HasFDerivAt.comp_hasDerivAt",
+            "Mathlib.HasDerivAt.fun_sum",
+            "actual_entrywise_X_and_F_derivatives"
+          ],
+          "goal": "actual four complex row-Gram entries have the explicit derivative D from the same two table jets"
+        },
+        {
+          "id": "C3.2",
+          "requires": [
+            "C3.1",
+            "Mathlib.Complex.imCLM",
+            "Mathlib.Complex.reCLM",
+            "Mathlib.Matrix.det_fin_two"
+          ],
+          "goal": "actual imaginary cross and real determinant have the displayed b-prime and four-term d-prime"
+        },
+        {
+          "id": "C3.3",
+          "requires": [
+            "C3.2",
+            "B06.spectralRatio_eq_square",
+            "B06.spectral_gap",
+            "Mathlib.HasDerivAt.sqrt",
+            "Mathlib.HasDerivAt.div",
+            "actual_positive_determinant"
+          ],
+          "goal": "the actual general scalar ratio has derivative R times (2 d b-prime minus b d-prime) divided by d sqrt(b squared plus d)"
+        },
+        {
+          "id": "C3.4",
+          "requires": [
+            "B06.sqrtWeightedColumns_gram_eq_phaseRowGram",
+            "actual_neighborhood_phase_graph_and_semidefinite_weight"
+          ],
+          "goal": "the same actual square-root-weighted columns give the same physical row Gram on one full parameter germ"
+        },
+        {
+          "id": "C3.5",
+          "requires": [
+            "C3.3",
+            "C3.4",
+            "Mathlib.HasDerivAt.congr_of_eventuallyEq"
+          ],
+          "goal": "transfer the computed first derivative to the exact weighted spectral-ratio function in the frozen anonymous head"
+        },
+        {
+          "id": "C3.6",
+          "requires": [
+            "C3.5"
+          ],
+          "goal": "actual target, strict whole source, identical private proof/full type and standard-axiom query, and default Lake"
+        }
+      ],
+      "remaining_owner_obligations": [
+        "actual selected physical angular slice and table-jet identity",
+        "uniform nonzero numerator throughout the buffered sampling box",
+        "same measurable sampling law and normalized density",
+        "actual N01 application and global iteration"
+      ],
+      "phase_one_evidence": "verification/column-jet-phase1-01/MANIFEST.json"
     }
   ]
 }

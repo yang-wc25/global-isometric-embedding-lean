@@ -1,0 +1,92 @@
+{
+  "kind": "TB10.N01.C3 phase-one exact anonymous interface and micro-DAG, no implementation",
+  "prepared_utc": "2026-12-06T22:07:54.324721+00:00",
+  "claim": 7465823737,
+  "claim_main": "1b080c00800a7333a683627f3576c51539f63fa6",
+  "previous_owned_tree": "bfae1796432cfeabf966ab3f3b39d39ef09969f3",
+  "paths_relative_to": "CriticalEmbedding/ThirdBatch10",
+  "frozen_header": {
+    "bytes": 1171,
+    "git_blob": "baef2f72ed9e0bf61c02b2f45846cf02fe38ccab",
+    "sha256": "2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc"
+  },
+  "new_public_declarations": 0,
+  "new_native_acceptance": 0,
+  "canonical_candidate_source_present": false,
+  "active_successor_inputs_preserved": 38,
+  "main_theorem": "OPEN",
+  "files": [
+    {
+      "path": "COLUMN_JET_PLAN.md",
+      "bytes": 5561,
+      "git_blob": "8e1699b9b7ea7c50a30326a80bad3f3cbc60479a",
+      "sha256": "066d042d39522437c0709dd3069418e75a8a2d46850cb507bf8bde1768ab97ed"
+    },
+    {
+      "path": "README.md",
+      "bytes": 20345,
+      "git_blob": "a161b3a462a1b0c3bd2cb740c854b27983218451",
+      "sha256": "384bc17a956a75c1a6bc3d5ea47c5ff8c206bffb7491d42d13b7696ed84f57ed"
+    },
+    {
+      "path": "interfaces/N01ColumnJet.lean.txt",
+      "bytes": 1171,
+      "git_blob": "baef2f72ed9e0bf61c02b2f45846cf02fe38ccab",
+      "sha256": "2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc"
+    },
+    {
+      "path": "reviews/column-jet-spectral-ratio-preclaim.md",
+      "bytes": 6415,
+      "git_blob": "63eb579af48b2a821fd2517d7202aa8a49401d81",
+      "sha256": "c48a3fd37af555a677d902018a206005c5f6c95a0a029b3646a6c7781b95629b"
+    },
+    {
+      "path": "reviews/global-target-quantifier.md",
+      "bytes": 7978,
+      "git_blob": "81f7a8ee226d346c8d5ce333b68423e23a4d8295",
+      "sha256": "2b268bc41502487eae9de0abb5c0db4ff20b8c769566dc80c0e67c053160b984"
+    },
+    {
+      "path": "reviews/opened-ratio-column-jet-reuse.md",
+      "bytes": 6403,
+      "git_blob": "69361f0194b7e9078e8a4cb73624e39fd80efb55",
+      "sha256": "3af542047c9fbf5527712ee71f8966f2f39d7d9ac8e9f1bf208fbe2044ac5916"
+    },
+    {
+      "path": "reviews/physical-gram-first-jet.md",
+      "bytes": 6256,
+      "git_blob": "74c0605395a357c066685c3e61f2fac58c05e0c3",
+      "sha256": "07f576cf79107d6825b4d271628df55e9f97ca12f255f8e20706be9d68ec177d"
+    },
+    {
+      "path": "subgraph.json",
+      "bytes": 21830,
+      "git_blob": "a3c95b420d717ae9752b3be12584d11326fd6d6d",
+      "sha256": "d6d51ad775789866817c949c8cb4a818ea13173c99eccca2e12575abc217d60e"
+    },
+    {
+      "path": "verification/column-jet-phase1-01/claim-readback.json",
+      "bytes": 8737,
+      "git_blob": "163f32c537f34b3bcc569d251ebee78a3d66d3c9",
+      "sha256": "ae2627cfba91cb26d4346d8693d2ca0427fe2091bb505d6f832f9f0e97f930bd"
+    },
+    {
+      "path": "verification/column-jet-phase1-01/dependency-originals.json",
+      "bytes": 110858,
+      "git_blob": "7902e137442225abf907b20c805624c53d500919",
+      "sha256": "ae5c190f335cc011b3390c1eedcdb3a0c39a15f454af7ba8357d44a7d771096e"
+    },
+    {
+      "path": "verification/column-jet-phase1-01/sampling-handoff-independent-postpublication.md",
+      "bytes": 4026,
+      "git_blob": "6c05ac0e59e1c16f93e49e5ab779c5f3ab3c4e85",
+      "sha256": "dc52cf6f02ee736d6f2b50fbfe92686719303b0b3f4dd12a28e66c19cbabcbf5"
+    },
+    {
+      "path": "verification/column-jet-phase1-01/sampling-handoff-root-postpublication.json",
+      "bytes": 3623,
+      "git_blob": "a1f77726123b2491c0a93853dddac2122ef769a9",
+      "sha256": "853313a5e519a335256241cec344952e0c6aad5103bfc77325f164c148ab17f6"
+    }
+  ]
+}

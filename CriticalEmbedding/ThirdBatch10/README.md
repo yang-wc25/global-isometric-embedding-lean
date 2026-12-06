@@ -173,3 +173,28 @@ The repaired normalized_carrier_fderiv_and_jet_bound and its three original anon
 verification/n02-author-02/ preserves the complete 35-file completed snapshot, exact source identities, all raw logs and the independent native review. The three canonical Lean sources have the same published heads. The first failed source and its real failure logs remain separate. verification/candidate-snapshot-01/ keeps the earlier six source candidates, five private queries, six interfaces and 15 review records, including the historical waiting receipt; those captures are not retroactively changed into completed results.
 
 J6d, J6e and N01.C2 remain outside the completed run and await their own native validation. The two new physical-ratio review files describe the determinant derivative required by normalization and the direct N01 route when B06 already gives the final-ratio floor. Original producer ownership and all nine historical manifests are preserved. The default entry remains a target proposition definition, the public DAG remains unfrozen, and Theorem 1 is OPEN.
+
+## TB10.N01.C3: actual column jets at a positive-determinant opening
+
+Issue #1 comment 7465823737 registers one further anonymous consumer,
+SpectralRatioColumnJetCheck.lean. The complete 1171-byte ordinary-import
+header is frozen in interfaces/N01ColumnJet.lean.txt; its six internal
+obligations are in COLUMN_JET_PLAN.md and the existing subgraph.json.
+It calculates the derivative of the same sqrt-weighted physical ratio
+from the actual entrywise first derivatives of X and F. The numerator
+retains 2 d b-prime minus b d-prime. The derivative is allowed to vanish.
+The actual sampled direction, a uniform nonzero floor, chart buffer and
+same source law remain physical-owner obligations. No new public name,
+producer, phase graph, eigenvalue definition or matrix-root regularity
+assumption is introduced.
+
+This is phase one only: no implementation body or new native acceptance
+is included. The coordinator and original independent reviewer must both
+read back the fixed publication completely before the original proof
+developer begins. The existing 38-input successor request remains intact.
+The five canonical B06 dependency sources and three ownership documents
+are preserved in verification/column-jet-phase1-01/dependency-originals.json.
+The two actual 79c5c62f postpublication receipts are copied unchanged.
+The global-target review records the same-history and branch-separation
+obligations; it neither changes Target nor claims its proof. Theorem 1
+and the public unfrozen DAG remain open.

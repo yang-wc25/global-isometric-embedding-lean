@@ -1,0 +1,29 @@
+import CriticalEmbedding.NewBatch06.PhysicalGram
+
+open Filter
+open scoped Topology ComplexOrder
+open CriticalEmbedding.NewBatch06
+
+namespace CriticalEmbedding.ThirdBatch10
+
+example
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (X F : ℝ → Matrix ι (Fin 2) ℂ) (H : ℝ → Matrix ι ι ℂ)
+    (t : ℝ) (X' F' : Matrix ι (Fin 2) ℂ)
+    (hX : ∀ i j, HasDerivAt (fun s => X s i j) (X' i j) t)
+    (hF : ∀ i j, HasDerivAt (fun s => F s i j) (F' i j) t)
+    (hphase : ∀ᶠ s in 𝓝 t, (H s).transpose = H s ∧ H s * X s = F s ∧
+      (phaseImaginaryWeight (H s)).PosSemidef)
+    (hd : 0 < (phaseRowGram (X t) (F t)).det.re) :
+    let T := phaseRowGram (X t) (F t)
+    let D := phaseRowGram X' (F t) + phaseRowGram (X t) F'
+    let b := (T 0 1).im
+    let d := T.det.re
+    let b' := (D 0 1).im
+    let d' := (D 0 0 * T 1 1 + T 0 0 * D 1 1 -
+      D 0 1 * T 1 0 - T 0 1 * D 1 0).re
+    let Z := fun s => sqrtWeightedColumns (phaseImaginaryWeight (H s)) (X s)
+    HasDerivAt (fun s => spectralRatio (gramCross (Z s)) (gramDet (Z s)))
+      (spectralRatio b d * (2 * d * b' - b * d') / (d * Real.sqrt (b ^ 2 + d))) t
+
+end CriticalEmbedding.ThirdBatch10
