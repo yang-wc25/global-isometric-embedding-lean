@@ -4,7 +4,7 @@
   "parent_graph": "CriticalEmbedding/Stress/Phase1/Nodes.json",
   "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460505316",
   "namespace": "CriticalEmbedding.ThirdBatch05",
-  "phase": "interfaces-reviewed-not-yet-elaborated",
+  "phase": "first-eleven-axiom-queries-passed-expanded-packet-pending",
   "nodes": [
     {
       "id": "T05-U1",
@@ -21,7 +21,9 @@
       ],
       "output": "shared parameter/mark neighborhoods and mu/2 chord lower bound",
       "owner": "proof",
-      "status": "planned"
+      "status": "strict-compiled-actual-standard-axioms-verified",
+      "verification": "verification/first-06/UniformMarkSeparation.json",
+      "axiom_reader": "verification/exports-01/Checks.log"
     },
     {
       "id": "T05-K1",
@@ -39,7 +41,9 @@
       ],
       "output": "closed projection of singular roots union parameters with distinct double roots",
       "owner": "root",
-      "status": "planned"
+      "status": "strict-compiled-actual-standard-axioms-verified",
+      "verification": "verification/first-06/CompactRootExceptions.json",
+      "axiom_reader": "verification/exports-01/Checks.log"
     },
     {
       "id": "T05-E1",
@@ -56,7 +60,55 @@
       ],
       "output": "actual-radius nonpolar single-sphere equatorial deformation, axis-sign invariant",
       "owner": "reuse_bridge",
-      "status": "planned"
+      "status": "strict-compiled-actual-standard-axioms-verified",
+      "verification": "verification/equator-repair-01/EquatorialRetraction.json",
+      "axiom_reader": "verification/exports-01/Checks.log"
+    },
+    {
+      "id": "T05-E1H",
+      "parent": "T05-E1",
+      "file": "EquatorialHomotopy.lean",
+      "dependencies": [
+        "T05-E1",
+        "Mathlib.ContinuousMap.HomotopyRel"
+      ],
+      "output": "typed continuous projection and equator-relative homotopy on the same nonpolar sphere",
+      "owner": "reuse_bridge",
+      "status": "first-native-failed-api-argument-repaired-recompile-queued",
+      "claim_scope": "refinement of already claimed E1 single-sphere output; no new geometric ownership",
+      "local_interface_recorded_utc": "2026-12-06T16:37:37Z",
+      "remote_registration": "refinement of existing E1; appendix written before local proof during API rate-limit interruption",
+      "first_native": "verification/packet-01/EquatorialHomotopy.json"
+    },
+    {
+      "id": "T05-K2",
+      "parent": "BadCover",
+      "file": "CompactDifferentialRootExceptions.lean",
+      "plan": "K2_BLUEPRINT.md",
+      "dependencies": [
+        "T05-K1",
+        "ThirdBatch01/TB01.C1",
+        "Mathlib.ContDiffAt.continuousAt_fderiv",
+        "Mathlib.ContinuousLinearMap.isOpen_injective"
+      ],
+      "output": "closed double-or-singular zero parameter set for one actual ambient C1 equation on a compact mark subset",
+      "owner": "proof",
+      "status": "reviewed-head-zero-proof-bodies",
+      "upstream_public_name": "awaiting ThirdBatch01 confirmation; not replaced by an axiom or duplicate proof"
+    },
+    {
+      "id": "T05-E1N",
+      "parent": "T05-E1",
+      "file": "EquatorialNaturality.lean",
+      "plan": "E1N_BLUEPRINT.md",
+      "dependencies": [
+        "T05-E1",
+        "Mathlib.LinearIsometry.inner_map_map",
+        "Mathlib.LinearIsometry.norm_map"
+      ],
+      "output": "equivariance of the same total formula under an arbitrary real linear isometry",
+      "owner": "reuse_bridge",
+      "status": "reviewed-head-zero-proof-bodies"
     }
   ],
   "unpaid": [
@@ -80,5 +132,9 @@
       "upstream_input": "T05-U1",
       "completion": "not claimed"
     }
-  ]
+  ],
+  "local_status_time_utc": "2026-12-06T16:45:21Z",
+  "published_phase_one_commit": "9ada607fcffe86521c6c8625c0f011717e5c8e41",
+  "latest_intake_main": "65a491cb1d53bda4c78cf98d9eb5d318b7bb3c5b",
+  "continuation_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461022390"
 }

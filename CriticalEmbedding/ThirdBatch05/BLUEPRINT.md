@@ -1,6 +1,19 @@
 # Third batch 05: model leaves for BadCover and Equator
 
-Status: phase-one mathematical signatures reviewed; no new Lean proof has yet been compiled.
+Status at 2026-12-06 16:45 UTC: U1, K1, and E1 have each passed native Lean
+compilation with `-DwarningAsError=true` at the pinned toolchain. The first
+All/Checks entry and all eleven actual axiom queries passed; only the standard
+`propext`, `Classical.choice`, and `Quot.sound` were reported. E1H first returned native exit 1 for an incorrect explicit argument to
+`ContinuousAt.comp`. The exact failed source and diagnostic were preserved;
+the one-argument repair is awaiting recompilation. Its expanded reader,
+Lake integration/default build and fresh-prefix verification are pending.
+The published phase-one snapshot is commit `9ada607fcffe86521c6c8625c0f011717e5c8e41`.
+The GitHub API resumed at 16:42 UTC. Main was refreshed to
+`65a491cb1d53bda4c78cf98d9eb5d318b7bb3c5b` (12,232 nontruncated tree entries,
+639 Issue comments); all shared control, root-entry and pinned configuration
+blobs match the previous intake. The mathematical sources remain local at this
+checkpoint. Exact successful and unsuccessful process receipts are in the local
+`verification/` directory; historical failures are retained.
 This is an extension of the existing DAG, not a replacement ledger.
 The public DAG and theorem entry remain unfrozen and unchanged.
 
@@ -141,6 +154,63 @@ No claim is made that this retraction preserves rank at least three.
 The source retracts the nonpolar incidence before deleting the exceptional set.
 Applying it to the entire incidence, scaling the polynomial, gluing moving
 fibers and handling the orientation local system remain with the original owner.
+
+### E1H: typed relative homotopy, a refinement of the claimed E1 leaf
+
+This interface was independently reviewed by the original reuse and audit
+agents and recorded here at 2026-12-06 16:37 UTC before implementation.
+It refines the already claimed single-sphere E1 output within the same owned
+path; it does not acquire any moving-incidence, projective-gluing, or original
+Stress path. GitHub is currently returning an account rate-limit error, so this
+local appendix was not yet published to main or Issue 1 at that time. It was
+not counted as a native verification; the single-sphere E1 claim remained in
+force throughout the rate-limit interruption.
+
+New file: `EquatorialHomotopy.lean`. Imports: E1 and
+`Mathlib.Topology.Homotopy.Basic`. For the same real inner product space E,
+arbitrary `u : E`, `R : ℝ`, set
+
+```lean
+abbrev NonpolarSphere (u : E) (R : ℝ) :=
+  {a : E // ‖a‖ = R ∧ a - ⟪u, a⟫_ℝ • u ≠ 0}
+def nonpolarEquator (u : E) (R : ℝ) : Set (NonpolarSphere u R) :=
+  {a | ⟪u, (a : E)⟫_ℝ = 0}
+```
+
+The remaining four public declarations use `hu : ‖u‖ = 1`:
+
+1. `equatorProjection` is a continuous map from `NonpolarSphere u R` to
+   `nonpolarEquator u R`, with value `equatorialRetraction 0 u a`.
+2. `equatorProjection_comp_subtypeVal` states that this projection composed
+   with the equator inclusion is the identity on the equator.
+3. `nonpolarEquatorialHomotopy` has type
+   `ContinuousMap.HomotopyRel (inclusion.comp projection)
+   (ContinuousMap.id (NonpolarSphere u R)) (nonpolarEquator u R)`.
+   At time zero it is inclusion after projection; at time one it is the
+   identity. Its reversal has the usual deformation-retraction direction.
+4. `nonpolarEquatorialHomotopy_apply` identifies its ambient value at
+   `(t, a) : unitInterval × NonpolarSphere u R` with
+   `equatorialRetraction (t : ℝ) u (a : E)`.
+
+Dependency edges: E1 norm and nonpolarity preserve the subtype; E1 joint
+continuity gives a continuous map on the time/product domain; E1 zero-height,
+time-one, and equator-fixed identities supply the projection and relative
+endpoints. No positivity, nonemptiness, completeness, or dimension assumption
+is added. In particular, empty spheres cause no exception. This packages the
+single-sphere result only and does not discharge the unpaid geometric edges.
+
+## Subsequent narrowly scoped leaves
+
+`K2_BLUEPRINT.md` specifies a compact-subset differential-equation consumer of
+K1 and ThirdBatch01's finite-dimensional C1 chord producer. It uses the actual
+ambient `fderiv` at points of `P × K`; no geometric bundle closedness is assumed
+to have been established. The finite-dimensional producer is not duplicated.
+
+`E1N_BLUEPRINT.md` specifies the actual E1 formula's naturality under a real
+linear isometry. It adds no moving-incidence or projective-gluing ownership.
+These heads were registered in Issue 1 comment 7461022390 after the latest
+claim review. The exact heads and dependency edges were reviewed before implementation;
+their Lean proof bodies remain unwritten at this checkpoint.
 
 ## Execution and release gates
 
