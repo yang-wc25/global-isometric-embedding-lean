@@ -699,7 +699,7 @@ and bundle section algebra give smoothness of the same normalized and
 raw errors. True-target W symmetry gives the literal forcing and both
 physical errors symmetry. The already proved full canonical normal
 strain identity supplies that W symmetry under its existing conditions,
-including zero scale. An independent consumer will join the two actual
+including zero scale. An independent consumer joins the two actual
 outputs in the existing smooth symmetric tensor interface. No generic
 algebra wrapper or new tensor definition is added. The sixteenth package
 contained only the plan, phase-one and registration. The seventeenth
@@ -734,7 +734,7 @@ the separate correctly signed comparison estimate and its stronger rate.
 The review is mathematical documentation, not a new Lean counterexample
 or a claimed flaw in Theorem 1.
 
-## Registered physical observation prices
+## Verified physical observation prices
 
 `PHYSICAL_OBSERVATION_PLAN.md` (7447789408) fixes two full public heads
 and three absent production paths. TO1 fixes genuine maximal charts and
@@ -743,9 +743,54 @@ sections and positive widths at most one. It reuses the original tensor
 transition and existing composition/Leibniz/cost lemmas. TO2 prices a
 whole compact observation set by intersecting with the same physical
 closed support buffer, then using the already proved zero germs outside.
-The same geometric constant applies to the actual Err and Raw. This
-seventeenth package carries only the plan, phase-one and registration;
-TO production and runtime are excluded.
+The same geometric constant applies to the actual Err and Raw. The
+seventeenth package carried only the plan, phase-one and registration.
+The eighteenth supplies three verified sources and all four attempt
+archives. Both public heads stayed unchanged. The first Lake failed
+after both producers built, at the nonlinear consumer's derivative
+proof. The second Lake passed; both producer strict processes passed,
+but the consumer's strict process rejected an unnecessary tactic
+combinator. Its only subsequent source change was the diagnosed single
+line. A third attempt stopped at a Python exact-byte guard before the
+shared lock or any Lean command: the guard expected an extra space
+before the replacement semicolon. That failure, all source snapshots
+and the attempted runner are retained separately from compiler records.
+
+Fourth Lake completed 3,847 jobs in 78.19 seconds and the revised fresh
+strict consumer passed in 65.53 seconds. The two producer strict gates
+are the successful second-attempt processes at 60.01 and 63.23 seconds,
+explicitly reused after checking their actual source/import/control
+hashes; they are not attributed to the fourth attempt. There are seven
+real compiler processes in total, twelve pre-command source copies and
+four runner copies. Every compiler boundary preserves the 43 project
+inputs and three controls. All accepted strict logs have no warnings;
+the final Lake preserves 115 notices from external dependencies. Two
+complete types, six standard-only native axiom queries and two anonymous
+consumers passed. One consumer applies the same selected constant to
+both actual physical errors. The other calculates the two-slot pullback
+under z+z^3, including its nonzero first derivative, to test the width
+restriction. Independent and root validators passed. See
+`PHYSICAL_OBSERVATION_AUDIT.md` and
+`Verification/PHYSICAL_OBSERVATION_BUILD_REPORT.md`.
+
+Across eighteen verified packages there are 110 Lean sources, 232 distinct
+public definitions/theorems and 310 successful consumer axiom-query
+occurrences, including 78 queries of reused declarations. These counts
+do not assert completion of Theorem 1.
+
+## Registered finite physical changes
+
+`FINITE_PHYSICAL_CHANGE_PLAN.md` (7448018638) fixes one complete public
+head and two absent production paths before implementation. It expands
+the actual residual change of F plus a finite batch about the same F as
+the sum of the individual changes minus every pair's complete original
+metricCrossTerm, each pair j<i counted once with scale mu^2. Existing
+actual-update, cross-difference and rescaling identities supply the
+proof; no disjointness, orthogonality or nonzero-scale premise is added.
+The independent consumer checks real equal/opposite increments and
+zero-scale/empty-prefix behavior. The eighteenth package includes only
+this plan, phase-one and registration. FB production and runtime are
+excluded from its verified counts and publication payload.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Simultaneous global localization and means, Q04 joint

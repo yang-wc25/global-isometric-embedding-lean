@@ -473,7 +473,7 @@ queries and three actual consumers passed; independent and root validators
 are zero. The separate sign review identifies the exact original Q04
 comparison receiver and the remaining target-sign and rate obligations.
 
-## TO1–3: registered full tensor prices in other observation charts
+## TO1–3: verified full tensor prices in other observation charts
 
 `PHYSICAL_OBSERVATION_PLAN.md` (7447789408) fixes two complete heads and
 three absent production paths. TO1 first fixes the compact genuine chart
@@ -488,5 +488,36 @@ without T2 M, and the exterior zero germ covers the complement. Both
 prices retain the same future-independent C. TO3 audits both heads and
 actual simultaneous-scale and nonlinear-transition consumers. No new
 cost, chart or tensor definition and no uniform arbitrary-chart price is
-introduced. The seventeenth package includes these three planning and
-registration records only.
+introduced. The seventeenth package included these three planning and
+registration records only. The eighteenth adds three verified sources
+and all four attempt archives. The first consumer proof failure and
+second consumer strict-lint failure remain archived. A third Python
+preflight rejected an incorrect space expectation before any lock or
+Lean command. The exact consumer line was already correct and did not
+change again. Fourth Lake3847/78.19s and fresh strict consumer65.53s
+passed. The second-attempt strict producers60.01s/63.23s are explicitly
+reused after verifying their unchanged sources, actual individual
+import closures and controls. Seven actual compiler processes preserve
+43 project inputs and three controls; twelve sources and four runners
+were archived before their respective attempts. Both public heads are
+unchanged; six native queries have only the standard three axioms.
+Both real error-price and nonlinear-coordinate consumers pass. The
+independent and root validators are zero.
+
+## FB1–2: registered finite physical changes with all mixed terms
+
+`FINITE_PHYSICAL_CHANGE_PLAN.md` (7448018638) fixes one complete public
+head while the two production paths are absent. FB1 uses the original
+actual induced-metric update identity to expand each step about the
+same incoming F and prescribed g. The original cross-difference
+identity supplies finite additivity, and original metric rescaling
+supplies the same-scale square without cancelling mu. Its full
+dependent tensor conclusion is the sum of the individual residual
+changes minus mu^2 times all original metricCrossTerm(Nj,Ni), j<i.
+Each such term already contains both ordered tangent-slot pairings.
+Only the finite active increments require smoothness; no separation,
+normality, injectivity, compactness or nonzero-scale premise is added.
+FB2 audits the full head and real equal/opposite-increment examples,
+including mu=0 and empty ranges. This is an exact identity with no
+numerical mixed-term estimate or Q04 contraction conclusion. The
+eighteenth package includes plan, phase-one and registration only.

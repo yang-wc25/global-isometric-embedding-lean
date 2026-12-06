@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-06T00:17:04.479Z",
+  "parent_main": "d52b9da6b0cb18e1cc7b33037e49c04adf385997",
+  "original_payload_sha256": "f8ed334fb6baa4aee06d2ff8b93e816530ae315aae4efdae35aadf839960ea26",
+  "original_entry_count": 48,
+  "original_manifest_sha256": "3a2a1a3f504b162ebdc7878e1d6acf3e1acdf9a050661dda0b650097de4ab704",
+  "independent_audit_sha256": "23e2ec19000fbf3ca65a9b38973734a949de4e5c39ab5629d28f787acef0034b",
+  "claim_count": 509,
+  "new_claim_ids": [
+    7448158335,
+    7448165353,
+    7448228707
+  ],
+  "post_audit_foreign_sync_count": 96,
+  "existing_foreign_lean_changes": 0,
+  "protected_inputs": "TO43+3 and FB5+3 unchanged; original48 and old1060 non-document own paths unchanged",
+  "audit_chronology": "Original48 preaudited; audit plus last-sync/preflight are three added metadata files. The last two are root post-audit metadata.",
+  "unicode_transfer": {
+    "codepoints": 648850,
+    "utf16_units": 648942,
+    "codepoint_count_checked": true
+  },
+  "scope": "TO verified; FB graph/phase1/registration only. FB production and runtime excluded."
+}

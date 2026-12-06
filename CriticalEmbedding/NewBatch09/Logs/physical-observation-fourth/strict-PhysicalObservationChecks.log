@@ -1,0 +1,54 @@
+@exists_chartTensorField_overlap_weightedJetBound : ∀ {n : ℕ} {M : Type u_2} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace D M] (a d : OpenPartialHomeomorph M D),
+  a ∈ maximalAtlas 𝓘(ℝ, D) ∞ M →
+    d ∈ maximalAtlas 𝓘(ℝ, D) ∞ M →
+      ∀ (K : Set D),
+        IsCompact K →
+          K ⊆ d.target ∩ ↑d.symm ⁻¹' a.source →
+            ∀ (J : ℕ),
+              ∃ C,
+                1 ≤ C ∧
+                  ∀ (R : TensorSection),
+                    ContDiffOn ℝ ∞ (chartTensorField a R) a.target →
+                      ∀ (δ : { r // 0 < r }),
+                        ↑δ ≤ 1 →
+                          ∀ (L : ℝ),
+                            WeightedJetBound J δ a.target (chartTensorField a R) L →
+                              WeightedJetBound J δ K (chartTensorField d R) (C * L)
+@exists_chartTensorField_supported_observer_weightedJetBound : ∀ {n : ℕ} {M : Type u_2} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace D M] (a d : OpenPartialHomeomorph M D),
+  a ∈ maximalAtlas 𝓘(ℝ, D) ∞ M →
+    d ∈ maximalAtlas 𝓘(ℝ, D) ∞ M →
+      ∀ (Kphys : Set M),
+        IsClosed Kphys →
+          Kphys ⊆ a.source →
+            ∀ (B : Set D),
+              IsCompact B →
+                B ⊆ d.target →
+                  ∀ (J : ℕ),
+                    ∃ C,
+                      1 ≤ C ∧
+                        ∀ (R : TensorSection),
+                          ContDiffOn ℝ ∞ (chartTensorField a R) a.target →
+                            closure {x | R x ≠ 0} ⊆ Kphys →
+                              ∀ (δ : { r // 0 < r }),
+                                ↑δ ≤ 1 →
+                                  ∀ (L : ℝ),
+                                    WeightedJetBound J δ a.target (chartTensorField a R) L →
+                                      WeightedJetBound J δ B (chartTensorField d R) (C * L)
+'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.bilinearPullback_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.tensorAtlasSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartTensorField_eventuallyEq_zero_off_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.exists_chartTensorField_overlap_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.exists_chartTensorField_supported_observer_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

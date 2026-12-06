@@ -1,0 +1,113 @@
+{
+  "scope": "TO1\u20133",
+  "passed": true,
+  "sources": {
+    "PhysicalOverlapBudget": {
+      "public": [
+        "CriticalEmbedding.NewBatch09.exists_chartTensorField_overlap_weightedJetBound"
+      ],
+      "forbidden": [],
+      "sha256": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+      "strict_process": {
+        "attempt": "second",
+        "dependencies": 32,
+        "source_sha256": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 60.01
+      }
+    },
+    "SupportedObservationBudget": {
+      "public": [
+        "CriticalEmbedding.NewBatch09.exists_chartTensorField_supported_observer_weightedJetBound"
+      ],
+      "forbidden": [],
+      "sha256": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e",
+      "strict_process": {
+        "attempt": "second",
+        "dependencies": 41,
+        "source_sha256": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 63.23
+      }
+    },
+    "PhysicalObservationChecks": {
+      "public": [],
+      "forbidden": [],
+      "sha256": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2"
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.exists_chartTensorField_overlap_weightedJetBound",
+    "CriticalEmbedding.NewBatch09.exists_chartTensorField_supported_observer_weightedJetBound"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 84,
+      "name": "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_transition",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 85,
+      "name": "CriticalEmbedding.Convergence.Smoothing.bilinearPullback_jet_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 86,
+      "name": "CriticalEmbedding.Convergence.Smoothing.tensorAtlasSum_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 87,
+      "name": "CriticalEmbedding.NewBatch09.chartTensorField_eventuallyEq_zero_off_carrier",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 88,
+      "name": "CriticalEmbedding.NewBatch09.exists_chartTensorField_overlap_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 89,
+      "name": "CriticalEmbedding.NewBatch09.exists_chartTensorField_supported_observer_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 2,
+  "query_count": 6,
+  "reused": [
+    "CriticalEmbedding.Convergence.Smoothing.bilinearPullback_jet_le",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_transition",
+    "CriticalEmbedding.Convergence.Smoothing.tensorAtlasSum_le",
+    "CriticalEmbedding.NewBatch09.chartTensorField_eventuallyEq_zero_off_carrier"
+  ],
+  "lake_jobs": 3847,
+  "every_query_reports_all_three": true
+}

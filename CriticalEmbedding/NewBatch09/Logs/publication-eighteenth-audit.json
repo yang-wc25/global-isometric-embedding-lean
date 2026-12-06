@@ -1,0 +1,448 @@
+{
+  "scope": "original48",
+  "base_main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "manifest_sha256": "3a2a1a3f504b162ebdc7878e1d6acf3e1acdf9a050661dda0b650097de4ab704",
+  "serialized_payload_sha256": "f8ed334fb6baa4aee06d2ff8b93e816530ae315aae4efdae35aadf839960ea26",
+  "serialized_payload_utf8_bytes": 655486,
+  "serialized_payload_codepoints": 648850,
+  "net_file_utf8_bytes": 635918,
+  "net_file_codepoints": 629282,
+  "file_count": 48,
+  "changes": {
+    "modified": 2,
+    "added": 46
+  },
+  "modified_files": [
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+    "CriticalEmbedding/NewBatch09/README.md"
+  ],
+  "lean_source_sha256": {
+    "PhysicalObservationChecks": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2",
+    "PhysicalOverlapBudget": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+    "SupportedObservationBudget": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e"
+  },
+  "verified_file_digests": {
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md": {
+      "sha256": "8142abdb500c7b339bcc16721ce52b02098bd22a2beed20e45d924bd28f1c765",
+      "git_blob": "7e20f7e18edf86e8a1b79143e6adc7b7bf138a0c",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_CHANGE_PLAN.md": {
+      "sha256": "e478861f522170e4d01238fde649dadd98948e343d13895276828a73941fa048",
+      "git_blob": "8096b217278343065a2116cdd495e548d76c75a5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-phase1.json": {
+      "sha256": "82cfb2ac2d03a11f30a9be0d47ac2ace36bdd064eeb980c0318ef876367d5e2f",
+      "git_blob": "048357d082bf6e06f875073d9b5ecd4f7bbfea94",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-registration.json": {
+      "sha256": "25ca384489e4b51852efc613193ea5bac1dc087a1bd6380d7b9b089dad21d320",
+      "git_blob": "803fc9060079673f16e09d082b4087f40ff37d8f",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/main-sync-840.json": {
+      "sha256": "4a92732db0cf9e9c652373a5e53a819d2154036f712694659dd427a9ade7bbc4",
+      "git_blob": "5a2e02421fe51d9adfd170929525a64a181e45a9",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-audit.json": {
+      "sha256": "b53d78699ae69219e2bddfe321779cbef6fc2bddbeb3ab879406a233dd40d538",
+      "git_blob": "f8793864b398a91f61580de06d0b25f4814a2d10",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-first/lake.log": {
+      "sha256": "299c8c89875b6f22a37b220f5f48533c13383deaeee94d55ed7f747f3f96bed8",
+      "git_blob": "b6161af2170b266c810681bcdce0e696cd2fa70c",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-first/receipts.json": {
+      "sha256": "35b7a19a12dcd36877bc1d2fffbc789c04cda0867f38484022d7e65bfa6be02c",
+      "git_blob": "1ede1cea00c814668f9f3bc22e1da5b217b9479f",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-first/runner.py": {
+      "sha256": "9af408ba3d33eecd8ebd2f028de0b0249f8c1131361bf68ad9ce7012fc50c4d7",
+      "git_blob": "b82095bf8ffab3e103627cf78ad78ba9ea99a5b6",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-first/source-snapshots.json": {
+      "sha256": "195a64bffc35549f308563c878c95adedf31f40dc7e25009324198ad803f20b1",
+      "git_blob": "4372ebe2d4dbcac2bdc25cf05c352bcfffc8d5c9",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-first/sources/PhysicalObservationChecks.lean.txt": {
+      "sha256": "853373e0dc04906ef122a7af331bb644a5dc25f0413cc157f26f791074ecabea",
+      "git_blob": "4e2e9cdff7dff5e7ee37a70cb95d4bf0fe877fa1",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-first/sources/PhysicalOverlapBudget.lean.txt": {
+      "sha256": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+      "git_blob": "5210c2f723ef7c3e8f765b69fb0ce7d86610aa20",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-first/sources/SupportedObservationBudget.lean.txt": {
+      "sha256": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e",
+      "git_blob": "e5c4d58f18b312f6e0a746c9d4b94d6e9082631e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-fourth/lake.log": {
+      "sha256": "7edfed764b80d9ee51924f7b58a3d94755a1214a59f9cc44a7873fb4601fa352",
+      "git_blob": "c9ab997787915db8734b39ecb7f5eae9e060ff37",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-fourth/receipts.json": {
+      "sha256": "4d410539f291fa6dbb3a664747aa9c378a33cb4749c12df71768823f46bff6e7",
+      "git_blob": "5b07891c8c61669b8f8bc7685d2da00e8762c689",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-fourth/runner.py": {
+      "sha256": "632c57b94938c6e77176ed5ba9a5ca1ffa6028544a64b3ed73deab3cde3e0e90",
+      "git_blob": "bf987f1c5c2178e3c6a70c1b70555c49e5d677d4",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-fourth/source-snapshots.json": {
+      "sha256": "0e316fa28b58930f1a4e613da3416f4f8bd6f53c3c8a3678598d1c93dbf3adb7",
+      "git_blob": "2dd8a4b2b7feefa283ac381a5c82e33c57f0d8ae",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-fourth/sources/PhysicalObservationChecks.lean.txt": {
+      "sha256": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2",
+      "git_blob": "2d8af69966afb0170ab41a95496f692e3ed7a46c",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-fourth/sources/PhysicalOverlapBudget.lean.txt": {
+      "sha256": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+      "git_blob": "5210c2f723ef7c3e8f765b69fb0ce7d86610aa20",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-fourth/sources/SupportedObservationBudget.lean.txt": {
+      "sha256": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e",
+      "git_blob": "e5c4d58f18b312f6e0a746c9d4b94d6e9082631e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-fourth/strict-PhysicalObservationChecks.log": {
+      "sha256": "6c6044d249ae86788a4b6870754dc82714961b1b6c25dcaaf7a691ff5d3e9b04",
+      "git_blob": "25a5142523f0e5895f0f4a54f8bb85b1ee12c6b2",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-second/lake.log": {
+      "sha256": "e3e2923cfbfc5c8e3852ea2cb5ecf7051c8de0eb5c6ff69d0fc2cce5edc89788",
+      "git_blob": "8d91a80a3bc5e598dd4c6e544f2d97812a472b0f",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-second/receipts.json": {
+      "sha256": "7596ba6d969f247095463961c890ca42f40428b95436fb88b878ebf170f56eb1",
+      "git_blob": "ae59d18906e2047158006f98970e574843125618",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-second/runner.py": {
+      "sha256": "9af408ba3d33eecd8ebd2f028de0b0249f8c1131361bf68ad9ce7012fc50c4d7",
+      "git_blob": "b82095bf8ffab3e103627cf78ad78ba9ea99a5b6",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-second/source-snapshots.json": {
+      "sha256": "aa7f9137e07a8e8be1db2fa50384b640e1ad0f88f432ace8863bff5607ff89ce",
+      "git_blob": "f5a189012655cdb99d1445ce473592a14f5784df",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-second/sources/PhysicalObservationChecks.lean.txt": {
+      "sha256": "234fd6fdc88e567e40e7c7a12997bb650f4e14a9bb4e82ddb5650910120f13a7",
+      "git_blob": "fc5a0c9d57a08ad430f0a8e4a95f9e247258573f",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-second/sources/PhysicalOverlapBudget.lean.txt": {
+      "sha256": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+      "git_blob": "5210c2f723ef7c3e8f765b69fb0ce7d86610aa20",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-second/sources/SupportedObservationBudget.lean.txt": {
+      "sha256": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e",
+      "git_blob": "e5c4d58f18b312f6e0a746c9d4b94d6e9082631e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-second/strict-PhysicalObservationChecks.log": {
+      "sha256": "c85194a2ed64818eba032985450f85fd4b8f9d047ce726ee97185c32b06d5306",
+      "git_blob": "303d6a8ed1fddedd0e71d81feb094691f711b51e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-second/strict-PhysicalOverlapBudget.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-second/strict-SupportedObservationBudget.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-source-scan.json": {
+      "sha256": "be3a87567d1e7c522eb047409ca31589db10340ae88ef8949eb6f68accf08e1c",
+      "git_blob": "86a69c2739126dd4a19559ee9ea0ff826b782ce6",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-third/preflight-failure.json": {
+      "sha256": "3b5a25b83a59e75f5fcdc8ce42d75a3df39017d20fb642aa17b36fa712257ffa",
+      "git_blob": "688e2af099235c3f699d7466d3e860fa5a2f6da7",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-third/runner.py": {
+      "sha256": "c00223606974f6dcf07434a6673a2ba7a85ced19940c34ab70935db52ea9a423",
+      "git_blob": "fe2dc597bb66d38a1594f4904c154a8d9c3cb8e8",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-third/source-snapshots.json": {
+      "sha256": "5ccd1166bb1844ed5902370893faef0e0730ecb3b946018994e2ef2934ef0ca7",
+      "git_blob": "5a8972fbe7764cc5a7b5b54a7ecfea55b06d022a",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-third/sources/PhysicalObservationChecks.lean.txt": {
+      "sha256": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2",
+      "git_blob": "2d8af69966afb0170ab41a95496f692e3ed7a46c",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-third/sources/PhysicalOverlapBudget.lean.txt": {
+      "sha256": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+      "git_blob": "5210c2f723ef7c3e8f765b69fb0ce7d86610aa20",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-observation-third/sources/SupportedObservationBudget.lean.txt": {
+      "sha256": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e",
+      "git_blob": "e5c4d58f18b312f6e0a746c9d4b94d6e9082631e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/publication-readback-seventeenth.json": {
+      "sha256": "b01a16310e0e2ca9709f1d70720219cc50c95f7464867e19ebe107112193c0b2",
+      "git_blob": "a154eb11fc822fd469ac6c9e76fea23e1032dbb1",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalObservationChecks.lean": {
+      "sha256": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2",
+      "git_blob": "2d8af69966afb0170ab41a95496f692e3ed7a46c",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalOverlapBudget.lean": {
+      "sha256": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+      "git_blob": "5210c2f723ef7c3e8f765b69fb0ce7d86610aa20",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/SupportedObservationBudget.lean": {
+      "sha256": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e",
+      "git_blob": "e5c4d58f18b312f6e0a746c9d4b94d6e9082631e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/PHYSICAL_OBSERVATION_AUDIT.md": {
+      "sha256": "467e636b999db30bc4e1a109d49d31a046201d6b2da4da944cb3cb38f7d2f7ef",
+      "git_blob": "ca4d0bae32483c13e2d4db3f84eb48269639afe5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/README.md": {
+      "sha256": "f8a4adb9ab1a3bb431a5f6bc1d269c78b151023a7468d554a1644beebfe45fcc",
+      "git_blob": "6de2a67c8f1565f64c06675465a167e9ed819e89",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/PHYSICAL_OBSERVATION_BUILD_REPORT.md": {
+      "sha256": "77d29f6f6e8b8ad5a6bd9b326aa5f178f1356a38b55b54377a62eb60023d1b4a",
+      "git_blob": "459794dc61faa4da04610d0ce9e45c1fd98f8d58",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/validate_physical_observation.py": {
+      "sha256": "85d99bdc864c15e68b32a8c7e4afd1f4d632448055694a1f51ba469b61f6fc77",
+      "git_blob": "161561cdc1e1d038a71b655b312a9fa921a69f6a",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/verify_physical_observation.py": {
+      "sha256": "9af408ba3d33eecd8ebd2f028de0b0249f8c1131361bf68ad9ce7012fc50c4d7",
+      "git_blob": "b82095bf8ffab3e103627cf78ad78ba9ea99a5b6",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/verify_physical_observation_consumer.py": {
+      "sha256": "632c57b94938c6e77176ed5ba9a5ca1ffa6028544a64b3ed73deab3cde3e0e90",
+      "git_blob": "bf987f1c5c2178e3c6a70c1b70555c49e5d677d4",
+      "status": "added"
+    }
+  },
+  "cumulative": {
+    "lean_sources": 110,
+    "distinct_public": 232,
+    "axiom_queries": 310,
+    "reused_queries": 78
+  },
+  "baseline_own_files": 1062,
+  "exact_registered_heads": [
+    "exists_chartTensorField_overlap_weightedJetBound",
+    "exists_chartTensorField_supported_observer_weightedJetBound"
+  ],
+  "accepted_producer_gates": {
+    "PhysicalOverlapBudget": {
+      "attempt": "second",
+      "dependencies": 32,
+      "source_sha256": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "source_unchanged": true,
+      "seconds": 60.01
+    },
+    "SupportedObservationBudget": {
+      "attempt": "second",
+      "dependencies": 41,
+      "source_sha256": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "source_unchanged": true,
+      "seconds": 63.23
+    }
+  },
+  "completed_consumer_and_lake": {
+    "receipt_sha256": "4d410539f291fa6dbb3a664747aa9c378a33cb4749c12df71768823f46bff6e7",
+    "runner_sha256": "632c57b94938c6e77176ed5ba9a5ca1ffa6028544a64b3ed73deab3cde3e0e90",
+    "snapshot_manifest_sha256": "0e316fa28b58930f1a4e613da3416f4f8bd6f53c3c8a3678598d1c93dbf3adb7",
+    "processes": {
+      "lake": {
+        "sha256": "7edfed764b80d9ee51924f7b58a3d94755a1214a59f9cc44a7873fb4601fa352",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 78.19
+      },
+      "strict-PhysicalObservationChecks": {
+        "sha256": "6c6044d249ae86788a4b6870754dc82714961b1b6c25dcaaf7a691ff5d3e9b04",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 65.53
+      }
+    }
+  },
+  "all_compiler_attempts": {
+    "first": {
+      "receipt_sha256": "35b7a19a12dcd36877bc1d2fffbc789c04cda0867f38484022d7e65bfa6be02c",
+      "runner_sha256": "9af408ba3d33eecd8ebd2f028de0b0249f8c1131361bf68ad9ce7012fc50c4d7",
+      "snapshot_manifest_sha256": "195a64bffc35549f308563c878c95adedf31f40dc7e25009324198ad803f20b1",
+      "processes": {
+        "lake": {
+          "sha256": "299c8c89875b6f22a37b220f5f48533c13383deaeee94d55ed7f747f3f96bed8",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 192.83
+        }
+      }
+    },
+    "second": {
+      "receipt_sha256": "7596ba6d969f247095463961c890ca42f40428b95436fb88b878ebf170f56eb1",
+      "runner_sha256": "9af408ba3d33eecd8ebd2f028de0b0249f8c1131361bf68ad9ce7012fc50c4d7",
+      "snapshot_manifest_sha256": "aa7f9137e07a8e8be1db2fa50384b640e1ad0f88f432ace8863bff5607ff89ce",
+      "processes": {
+        "lake": {
+          "sha256": "e3e2923cfbfc5c8e3852ea2cb5ecf7051c8de0eb5c6ff69d0fc2cce5edc89788",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 75.32
+        },
+        "strict-PhysicalOverlapBudget": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 60.01
+        },
+        "strict-SupportedObservationBudget": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 63.23
+        },
+        "strict-PhysicalObservationChecks": {
+          "sha256": "c85194a2ed64818eba032985450f85fd4b8f9d047ce726ee97185c32b06d5306",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 50.71
+        }
+      }
+    },
+    "fourth": {
+      "receipt_sha256": "4d410539f291fa6dbb3a664747aa9c378a33cb4749c12df71768823f46bff6e7",
+      "runner_sha256": "632c57b94938c6e77176ed5ba9a5ca1ffa6028544a64b3ed73deab3cde3e0e90",
+      "snapshot_manifest_sha256": "0e316fa28b58930f1a4e613da3416f4f8bd6f53c3c8a3678598d1c93dbf3adb7",
+      "processes": {
+        "lake": {
+          "sha256": "7edfed764b80d9ee51924f7b58a3d94755a1214a59f9cc44a7873fb4601fa352",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 78.19
+        },
+        "strict-PhysicalObservationChecks": {
+          "sha256": "6c6044d249ae86788a4b6870754dc82714961b1b6c25dcaaf7a691ff5d3e9b04",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 65.53
+        }
+      }
+    }
+  },
+  "third_precommand_only": {
+    "recorded_at": "2026-12-05T23:59:23.064879+00:00",
+    "phase": "precommand validation only",
+    "command": [
+      "python3",
+      "CriticalEmbedding/NewBatch09/Verification/verify_physical_observation_consumer.py",
+      "--tag",
+      "physical-observation-third",
+      "--base",
+      "840273db0a38a5a8555462d01ed97ef893b70495"
+    ],
+    "exit_code": 1,
+    "actual_lean_processes": 0,
+    "lock_acquired": false,
+    "compiler_receipt_written": false,
+    "guard_error": "assert current_consumer == original_consumer.replace(b'<;> norm_num', b'; norm_num')",
+    "cause": "The authorized one-line edit also removes the space immediately before the semicolon; this initial expected-byte transform retained it.",
+    "old_consumer_sha256": "234fd6fdc88e567e40e7c7a12997bb650f4e14a9bb4e82ddb5650910120f13a7",
+    "new_consumer_sha256": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2",
+    "exact_old_fragment": "using 1 <;> norm_num",
+    "exact_new_fragment": "using 1; norm_num",
+    "snapshot_preserved": true,
+    "production_source_further_changes": false
+  },
+  "archived_processes": 7,
+  "pre_command_source_copies": 12,
+  "runner_snapshots": 4,
+  "source_public": 2,
+  "anonymous_regressions": 2,
+  "native_queries": 6,
+  "reused_queries": [
+    "CriticalEmbedding.Convergence.Smoothing.bilinearPullback_jet_le",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_transition",
+    "CriticalEmbedding.Convergence.Smoothing.tensorAtlasSum_le",
+    "CriticalEmbedding.NewBatch09.chartTensorField_eventuallyEq_zero_off_carrier"
+  ],
+  "all_standard_three": true,
+  "local_project_inputs_each_attempt": 43,
+  "build_controls": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "report_links_verified": 49,
+  "synchronized_foreign_files": 126,
+  "existing_project_changes_before_final": "42 identical project inputs plus the recorded consumer proof punctuation change",
+  "prior_independent_postreadback": {
+    "commit": "ed00e69ea91fdf3ae009eae7c063aac07321d212",
+    "original_prepublication": 37,
+    "postpublication": 40
+  },
+  "finite_physical_change_included": "graph, path-absence and registration only",
+  "passed": true,
+  "all_payload_markdown_links": {
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md": 0,
+    "CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_CHANGE_PLAN.md": 0,
+    "CriticalEmbedding/NewBatch09/PHYSICAL_OBSERVATION_AUDIT.md": 13,
+    "CriticalEmbedding/NewBatch09/README.md": 0,
+    "CriticalEmbedding/NewBatch09/Verification/PHYSICAL_OBSERVATION_BUILD_REPORT.md": 49
+  },
+  "total_markdown_link_occurrences": 62,
+  "independent_remote_compare": {
+    "base": "ed00e69ea91fdf3ae009eae7c063aac07321d212",
+    "head": "840273db0a38a5a8555462d01ed97ef893b70495",
+    "all_126_paths_statuses_and_immutable_blob_ids_match": true,
+    "existing_lean_modifications": 0
+  }
+}

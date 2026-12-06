@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalOverlapBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-observation-third/sources/PhysicalOverlapBudget.lean.txt",
+      "sha256": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/SupportedObservationBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-observation-third/sources/SupportedObservationBudget.lean.txt",
+      "sha256": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalObservationChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-observation-third/sources/PhysicalObservationChecks.lean.txt",
+      "sha256": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2"
+    }
+  ],
+  "runner_sha256": "c00223606974f6dcf07434a6673a2ba7a85ced19940c34ab70935db52ea9a423",
+  "project_input_count": 43,
+  "snapshotted_before_first_command": true
+}

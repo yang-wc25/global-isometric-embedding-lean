@@ -1,0 +1,198 @@
+{
+  "scope": "TO1\u20133",
+  "base_main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "passed": true,
+  "attempts": {
+    "first": {
+      "receipt_sha256": "35b7a19a12dcd36877bc1d2fffbc789c04cda0867f38484022d7e65bfa6be02c",
+      "runner_sha256": "9af408ba3d33eecd8ebd2f028de0b0249f8c1131361bf68ad9ce7012fc50c4d7",
+      "snapshot_manifest_sha256": "195a64bffc35549f308563c878c95adedf31f40dc7e25009324198ad803f20b1",
+      "processes": {
+        "lake": {
+          "sha256": "299c8c89875b6f22a37b220f5f48533c13383deaeee94d55ed7f747f3f96bed8",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 192.83
+        }
+      }
+    },
+    "second": {
+      "receipt_sha256": "7596ba6d969f247095463961c890ca42f40428b95436fb88b878ebf170f56eb1",
+      "runner_sha256": "9af408ba3d33eecd8ebd2f028de0b0249f8c1131361bf68ad9ce7012fc50c4d7",
+      "snapshot_manifest_sha256": "aa7f9137e07a8e8be1db2fa50384b640e1ad0f88f432ace8863bff5607ff89ce",
+      "processes": {
+        "lake": {
+          "sha256": "e3e2923cfbfc5c8e3852ea2cb5ecf7051c8de0eb5c6ff69d0fc2cce5edc89788",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 75.32
+        },
+        "strict-PhysicalOverlapBudget": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 60.01
+        },
+        "strict-SupportedObservationBudget": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 63.23
+        },
+        "strict-PhysicalObservationChecks": {
+          "sha256": "c85194a2ed64818eba032985450f85fd4b8f9d047ce726ee97185c32b06d5306",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 50.71
+        }
+      }
+    },
+    "fourth": {
+      "receipt_sha256": "4d410539f291fa6dbb3a664747aa9c378a33cb4749c12df71768823f46bff6e7",
+      "runner_sha256": "632c57b94938c6e77176ed5ba9a5ca1ffa6028544a64b3ed73deab3cde3e0e90",
+      "snapshot_manifest_sha256": "0e316fa28b58930f1a4e613da3416f4f8bd6f53c3c8a3678598d1c93dbf3adb7",
+      "processes": {
+        "lake": {
+          "sha256": "7edfed764b80d9ee51924f7b58a3d94755a1214a59f9cc44a7873fb4601fa352",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 78.19
+        },
+        "strict-PhysicalObservationChecks": {
+          "sha256": "6c6044d249ae86788a4b6870754dc82714961b1b6c25dcaaf7a691ff5d3e9b04",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 65.53
+        }
+      }
+    }
+  },
+  "successful_producer_gates": {
+    "PhysicalOverlapBudget": {
+      "attempt": "second",
+      "dependencies": 32,
+      "source_sha256": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "source_unchanged": true,
+      "seconds": 60.01
+    },
+    "SupportedObservationBudget": {
+      "attempt": "second",
+      "dependencies": 41,
+      "source_sha256": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "source_unchanged": true,
+      "seconds": 63.23
+    }
+  },
+  "successful_lake_and_consumer": {
+    "receipt_sha256": "4d410539f291fa6dbb3a664747aa9c378a33cb4749c12df71768823f46bff6e7",
+    "runner_sha256": "632c57b94938c6e77176ed5ba9a5ca1ffa6028544a64b3ed73deab3cde3e0e90",
+    "snapshot_manifest_sha256": "0e316fa28b58930f1a4e613da3416f4f8bd6f53c3c8a3678598d1c93dbf3adb7",
+    "processes": {
+      "lake": {
+        "sha256": "7edfed764b80d9ee51924f7b58a3d94755a1214a59f9cc44a7873fb4601fa352",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 78.19
+      },
+      "strict-PhysicalObservationChecks": {
+        "sha256": "6c6044d249ae86788a4b6870754dc82714961b1b6c25dcaaf7a691ff5d3e9b04",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 65.53
+      }
+    }
+  },
+  "exact_registered_headers": {
+    "exists_chartTensorField_overlap_weightedJetBound": "e9f6e3425c5b1e85531de4cfc0b9801e035e557460bcae9b9e36f4668504c8ca",
+    "exists_chartTensorField_supported_observer_weightedJetBound": "3ac76e3a2cc665e16181fb5b4dbc9e0821ebf6fb9bb9b1df48617a131d592791"
+  },
+  "project_inputs_each_attempt": 43,
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "archived_processes": 7,
+  "pre_command_sources": 12,
+  "archived_runners": 4,
+  "precommand_failure": {
+    "recorded_at": "2026-12-05T23:59:23.064879+00:00",
+    "phase": "precommand validation only",
+    "command": [
+      "python3",
+      "CriticalEmbedding/NewBatch09/Verification/verify_physical_observation_consumer.py",
+      "--tag",
+      "physical-observation-third",
+      "--base",
+      "840273db0a38a5a8555462d01ed97ef893b70495"
+    ],
+    "exit_code": 1,
+    "actual_lean_processes": 0,
+    "lock_acquired": false,
+    "compiler_receipt_written": false,
+    "guard_error": "assert current_consumer == original_consumer.replace(b'<;> norm_num', b'; norm_num')",
+    "cause": "The authorized one-line edit also removes the space immediately before the semicolon; this initial expected-byte transform retained it.",
+    "old_consumer_sha256": "234fd6fdc88e567e40e7c7a12997bb650f4e14a9bb4e82ddb5650910120f13a7",
+    "new_consumer_sha256": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2",
+    "exact_old_fragment": "using 1 <;> norm_num",
+    "exact_new_fragment": "using 1; norm_num",
+    "snapshot_preserved": true,
+    "production_source_further_changes": false,
+    "raw_sha256": "3b5a25b83a59e75f5fcdc8ce42d75a3df39017d20fb642aa17b36fa712257ffa",
+    "runner_sha256": "c00223606974f6dcf07434a6673a2ba7a85ced19940c34ab70935db52ea9a423",
+    "snapshot_sha256": "5ccd1166bb1844ed5902370893faef0e0730ecb3b946018994e2ef2934ef0ca7"
+  },
+  "public_producers": 2,
+  "anonymous_regressions": 2,
+  "source_sha256": {
+    "PhysicalOverlapBudget": "7be703f83aae34d75762e0b2606cc6330fcac624466b505d9f04f97696e4fdc1",
+    "SupportedObservationBudget": "932db4a83eb0b5cd1630657d539aff8d3d4364cfe212692e5a369de78ddde03e",
+    "PhysicalObservationChecks": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2"
+  },
+  "query_count": 6,
+  "exact_axiom_sets": {
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_transition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.bilinearPullback_jet_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.tensorAtlasSum_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartTensorField_eventuallyEq_zero_off_carrier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.exists_chartTensorField_overlap_weightedJetBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.exists_chartTensorField_supported_observer_weightedJetBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lake_jobs": 3847,
+  "prior_module_warnings": {
+    "first": [],
+    "second": [
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalObservationChecks.lean:64:73: Unused tactic linter: `<;>` should be replaced with `;` or be removed.",
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalObservationChecks.lean:64:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+    ],
+    "fourth": []
+  }
+}

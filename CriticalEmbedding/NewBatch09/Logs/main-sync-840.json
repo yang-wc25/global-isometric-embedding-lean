@@ -1,0 +1,659 @@
+{
+  "from": "ed00e69ea91fdf3ae009eae7c063aac07321d212",
+  "to": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "compared_file_count": 126,
+  "compare_under_300": true,
+  "claims_read_count": 502,
+  "new_claim_ids": [
+    7447871540,
+    7447887625,
+    7447897868,
+    7447917768,
+    7447937652
+  ],
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "status": "modified",
+      "sha": "b6c732831f5a821449cfee2099dc944f48b6bb10"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "status": "modified",
+      "sha": "de8f57d2a2deba8b332f82e3d620390d7b47ee31"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_AUDIT.md",
+      "status": "added",
+      "sha": "1de9c536dfe36ff260db7b08eb2550a595b87788"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_CONSUMER_PLAN.md",
+      "status": "added",
+      "sha": "d65c84ec1191d7eb377f78105b139767d101786e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXPORTS.json",
+      "status": "added",
+      "sha": "b1cee692adaeeb32b98a1c446e6e0d0f0259f484"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXP_AUDIT.md",
+      "status": "added",
+      "sha": "13fd70d886102a57972ca6d2a10085f70ccf44a0"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXP_CONSUMER_PLAN.md",
+      "status": "added",
+      "sha": "4862d38a6f3ef4f8d1a591234b9babe0e3be5be7"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXP_PHASE1.json",
+      "status": "added",
+      "sha": "cbb7b7cd6dbeadfe5d4f520ebb44856c05629b1a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXP_PLAN.md",
+      "status": "added",
+      "sha": "65112fd6d17f7c7e1df440f109281d355866983e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXP_VERIFICATION.json",
+      "status": "added",
+      "sha": "970ab8373a0221bde4ad25d52d1f96555e682d0d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_PACKET_MANIFEST.json",
+      "status": "added",
+      "sha": "2483ff65cc356883e071339504728ff42730bf3f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_PACKET_VERIFICATION.json",
+      "status": "added",
+      "sha": "f4a33b53ed2882badef63e8563a31f83240a5867"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_PHASE1.json",
+      "status": "added",
+      "sha": "45a7be99683f504cdd2edc03a8624e6784771df8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_PLAN.md",
+      "status": "added",
+      "sha": "cad45b6ba30a8402d7aed3715e2d7c359dc5846f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_PROOF_REVIEW.md",
+      "status": "added",
+      "sha": "afd0e07750a74d52c24579cd16fe95027cca22fa"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_VERIFICATION.json",
+      "status": "added",
+      "sha": "cf9e3d938e9313c445b39d1d80b89108d8dc4d9f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemma.lean",
+      "status": "added",
+      "sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.lean",
+      "status": "added",
+      "sha": "4a3896760b2896235a91269d7c41fdc53180fe64"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.lean",
+      "status": "added",
+      "sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.lean",
+      "status": "added",
+      "sha": "9737ef30567f64c878465b876e26e50d7f2156f2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/GENERIC_LOCAL_LEMMA_REUSE.md",
+      "status": "added",
+      "sha": "51f90faf3b13d863370a2f6101677973cf1c3340"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/GENERIC_LOCAL_LEMMA_SCOPE.md",
+      "status": "added",
+      "sha": "f36c0a4e60ad70a035d727a6ac728094b3d4dbb7"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt01/FiniteLocalLemma.lean.txt",
+      "status": "added",
+      "sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt01/lean.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt01/query.lean.txt",
+      "status": "added",
+      "sha": "1d3134070d496c102f7f3618d22575d053e2a2cb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt01/receipt.json",
+      "status": "added",
+      "sha": "a2787883c65d617221c7be98b7874522d139bb25"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt01/runner.py.txt",
+      "status": "added",
+      "sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/FiniteLocalLemma.lean.txt",
+      "status": "added",
+      "sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/FiniteLocalLemmaChecks.lean.txt",
+      "status": "added",
+      "sha": "04b21c1d8cb944a6e1c887549242362f9b587cae"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/lean.log",
+      "status": "added",
+      "sha": "caf5761440f40689d10960f0d1eb09147edceb69"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/query.lean.txt",
+      "status": "added",
+      "sha": "1d3134070d496c102f7f3618d22575d053e2a2cb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/receipt.json",
+      "status": "added",
+      "sha": "6c9f96db5b35be207e18db0139262f1a2a362240"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/runner.py.txt",
+      "status": "added",
+      "sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt03/FiniteLocalLemma.lean.txt",
+      "status": "added",
+      "sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt03/lean.log",
+      "status": "added",
+      "sha": "8e90c0c6b44b9a28be5e14adf779ad517a604e9b"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt03/query.lean.txt",
+      "status": "added",
+      "sha": "1d3134070d496c102f7f3618d22575d053e2a2cb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt03/receipt.json",
+      "status": "added",
+      "sha": "0fefaacd71a95c1983861efe80ecb227d1fce092"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt03/runner.py.txt",
+      "status": "added",
+      "sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/FiniteLocalLemma.lean.txt",
+      "status": "added",
+      "sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/FiniteLocalLemmaChecks.lean.txt",
+      "status": "added",
+      "sha": "4a3896760b2896235a91269d7c41fdc53180fe64"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/lean.log",
+      "status": "added",
+      "sha": "e7a7a302f4aea6b192a21606e6626f25620a737f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/query.lean.txt",
+      "status": "added",
+      "sha": "1d3134070d496c102f7f3618d22575d053e2a2cb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/receipt.json",
+      "status": "added",
+      "sha": "2954e54916e7c6b720e5eba38ddeca666d4abb44"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/runner.py.txt",
+      "status": "added",
+      "sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/FiniteLocalLemma.lean.txt",
+      "status": "added",
+      "sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/FiniteLocalLemmaChecks.lean.txt",
+      "status": "added",
+      "sha": "4a3896760b2896235a91269d7c41fdc53180fe64"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/lean.log",
+      "status": "added",
+      "sha": "dacc2bb4aff440db264cf22ad1618bbbca355881"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/query.lean.txt",
+      "status": "added",
+      "sha": "1d3134070d496c102f7f3618d22575d053e2a2cb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/receipt.json",
+      "status": "added",
+      "sha": "fb902514b2d874e4ef3098acb0ed5f4a2f79eb36"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/runner.py.txt",
+      "status": "added",
+      "sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt01/FiniteLocalLemmaExp.lean.txt",
+      "status": "added",
+      "sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt01/lean.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt01/query.lean.txt",
+      "status": "added",
+      "sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt01/receipt.json",
+      "status": "added",
+      "sha": "847f465c6a8364c678691942e3c9efc8d5a252e0"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt01/runner.py.txt",
+      "status": "added",
+      "sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/FiniteLocalLemmaExp.lean.txt",
+      "status": "added",
+      "sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/FiniteLocalLemmaExpChecks.lean.txt",
+      "status": "added",
+      "sha": "5e34d390ac688fe34fa2138c86ec06179f446b15"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/lean.log",
+      "status": "added",
+      "sha": "e9e3ab4dcf2e771f80902cfb1d865186a6edb446"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/query.lean.txt",
+      "status": "added",
+      "sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/receipt.json",
+      "status": "added",
+      "sha": "851e72261454c24aff579101bb139ce3e43fde4e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/runner.py.txt",
+      "status": "added",
+      "sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt03/FiniteLocalLemmaExp.lean.txt",
+      "status": "added",
+      "sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt03/lean.log",
+      "status": "added",
+      "sha": "8e3e291c8834ed5668bd9464dfa1b5ff86057e47"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt03/query.lean.txt",
+      "status": "added",
+      "sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt03/receipt.json",
+      "status": "added",
+      "sha": "9aae0650d783f0d945dea6f0e9b74dd43e0fd7a2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt03/runner.py.txt",
+      "status": "added",
+      "sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/FiniteLocalLemmaExp.lean.txt",
+      "status": "added",
+      "sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/FiniteLocalLemmaExpChecks.lean.txt",
+      "status": "added",
+      "sha": "9737ef30567f64c878465b876e26e50d7f2156f2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/lean.log",
+      "status": "added",
+      "sha": "d80f4b114a0ea38c2a278ee1444fc9511bb1d578"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/query.lean.txt",
+      "status": "added",
+      "sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/receipt.json",
+      "status": "added",
+      "sha": "cd224aad7cd5a03583414fbed9c171b55789657a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/runner.py.txt",
+      "status": "added",
+      "sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/FiniteLocalLemmaExp.lean.txt",
+      "status": "added",
+      "sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/FiniteLocalLemmaExpChecks.lean.txt",
+      "status": "added",
+      "sha": "9737ef30567f64c878465b876e26e50d7f2156f2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/lean.log",
+      "status": "added",
+      "sha": "6765c1681a3092a969024d9f9fee4685755152e1"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/query.lean.txt",
+      "status": "added",
+      "sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/receipt.json",
+      "status": "added",
+      "sha": "55d0fb3a60179fa9cc04a5dc2c3a72671dc840e9"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/runner.py.txt",
+      "status": "added",
+      "sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/finite-local-lemma-exp-registration.json",
+      "status": "added",
+      "sha": "350521ad80aa2b2ba87c16b87b0ad8322736e7e8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/finite-local-lemma-registration.json",
+      "status": "added",
+      "sha": "cfa5b41872e2f9e09c3d8a0d225d8dd312d13dd8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_SCHUR_LOCAL_LEMMA_HANDOFF.json",
+      "status": "added",
+      "sha": "44010c849161a75b13bddd470f1aee14a114e206"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "status": "modified",
+      "sha": "047d056145810aeb9df3ebb3c5853a37f8ce1765"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "status": "modified",
+      "sha": "c945fccbf208b2eb0469f1069117a64fb4e4b8ac"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "status": "modified",
+      "sha": "e114581502bc81b8979a22eb2b72f5d3b2dd6b0c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/canonical-axioms.log",
+      "status": "added",
+      "sha": "01e35e1a4e7ab0baa3e2a7ff5056f2a1c25429fb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/default.log",
+      "status": "added",
+      "sha": "225b7a7f7b2e099c4627ac5a1d9b9306f4a8475e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/receipt.json",
+      "status": "added",
+      "sha": "c538f4675ec0f5486dd57236a7207bab68ef8e44"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/recentered-schur.log",
+      "status": "added",
+      "sha": "8024aec972ac9103e9f049235612ffdb2be3d069"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/publication-a994be8f.json",
+      "status": "added",
+      "sha": "226a848a57835d17ec605329c81aab9cb2277386"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "status": "modified",
+      "sha": "f21afa12b21e9c03e26ca17ed61cf77f546b3107"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/All.lean",
+      "status": "added",
+      "sha": "757b8132b815e1fa0025143e50622ec52cbcda4d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Audit.md",
+      "status": "added",
+      "sha": "c544259d8a821540d9ad65fc04bfa3e7d490a89e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/BUILD.md",
+      "status": "added",
+      "sha": "a8ea97be337b6efad1e237e530830ab62850e995"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/CLAIM.md",
+      "status": "added",
+      "sha": "1d08824bb9abe0b6aed94f36c1ac58ebaa9438e6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Checks.lean",
+      "status": "added",
+      "sha": "e6bd3462b6b20a99c9ae79445650339af1d21d7b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/DAG.md",
+      "status": "added",
+      "sha": "ef5ba63ac1f362f4af277f2ebeb4604b809ecc35"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Exports.json",
+      "status": "added",
+      "sha": "765ff06dbd6d49d662418bf0767767ff85bf422c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/Audit.lean",
+      "status": "added",
+      "sha": "b88160650458031976577707b9fcbfffd5b71b7c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/Audit.log",
+      "status": "added",
+      "sha": "36be9379c2e17071511aa5ced544c42467ef1906"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/Physical.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/graph.json",
+      "status": "added",
+      "sha": "846279a61511c3709d41c55eee0a7f04e7786b23"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/receipt.json",
+      "status": "added",
+      "sha": "06dfa8a6e5c066184c9ad79dd42f1a73af340506"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/phase1.json",
+      "status": "added",
+      "sha": "a759b4f98b9509c0b760870e5adf6f4e6c361de6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/Queries.lean",
+      "status": "added",
+      "sha": "39ba8396c3046bf5d8426cd2415267ac93093e82"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/author_runner.py",
+      "status": "added",
+      "sha": "75af5b3a305ba468ac61334821b7baf0bdf75c38"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-Physical.lean.txt",
+      "status": "added",
+      "sha": "5d25cc399822c24f86c153694a7ef02dfcfc64b6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-Physical.log",
+      "status": "added",
+      "sha": "2c4f105353eb4e7793cc1ce0f2707c1e29234047"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-input-intake.json",
+      "status": "added",
+      "sha": "fa74c5c1116d7c53883c24a7803422721f030d19"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-receipt.json",
+      "status": "added",
+      "sha": "da3c57a413555a1dbdd31d7d72641dd98d0bbe19"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-runner.log",
+      "status": "added",
+      "sha": "73fb0aa718f295063f1925cfb26e24b800b69ace"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-Physical.lean.txt",
+      "status": "added",
+      "sha": "7e7c13caa5a3dd8b15f8a48c57a57ef895d2caaf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-Physical.log",
+      "status": "added",
+      "sha": "4598b3af6c19bafc997d57b1c5c81f1d79e4ff01"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-input-intake.json",
+      "status": "added",
+      "sha": "398595a82212a09190c683870e5869331e1396d5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-receipt.json",
+      "status": "added",
+      "sha": "1805156a0445c254e598befac5d763749d6ea46b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-runner.log",
+      "status": "added",
+      "sha": "56f5c34a32331e78ea0798730060de16633cbe2d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Physical.lean.txt",
+      "status": "added",
+      "sha": "d4a1afa25c0f1d35a8651fb790608282e7f7e63a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Physical.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Queries.lean.txt",
+      "status": "added",
+      "sha": "39ba8396c3046bf5d8426cd2415267ac93093e82"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Queries.log",
+      "status": "added",
+      "sha": "6b431c0882b5e31e0a2daca8b441620408d7fd61"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-input-intake.json",
+      "status": "added",
+      "sha": "e41120dbcdf937e6c81bb5166c50a149ce8284e5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-receipt.json",
+      "status": "added",
+      "sha": "df3a1274266e2a50efb86d962360e972a30d52f3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-runner.log",
+      "status": "added",
+      "sha": "442727efe6ce514d5ec64c89dd3362fee6f8261b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean",
+      "status": "added",
+      "sha": "d4a1afa25c0f1d35a8651fb790608282e7f7e63a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/REUSE.md",
+      "status": "added",
+      "sha": "a3b3abf0d3fe3d429aa6c393e3559cb4dbe20be5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/build_continuation.py",
+      "status": "modified",
+      "sha": "28929508d8121e1707c6b0fea584a19946d19c88"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "status": "modified",
+      "sha": "734cdd089afef2aeee80f3411027cd6700959dfa"
+    }
+  ],
+  "checked_at": "2026-12-05T23:59:23.461763+00:00",
+  "complete": true,
+  "existing_lean_modified": [],
+  "physical_observation_project_inputs_unchanged": 42,
+  "authorized_consumer_lint_repair": {
+    "path": "CriticalEmbedding/NewBatch09/Normal/PhysicalObservationChecks.lean",
+    "old_sha256": "234fd6fdc88e567e40e7c7a12997bb650f4e14a9bb4e82ddb5650910120f13a7",
+    "new_sha256": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2",
+    "exact_change": "Only using 1 <;> norm_num becomes using 1; norm_num in the one diagnosed consumer line, including removal of the preceding space.",
+    "initial_sync_validation": "The original43-input guard first caught the separately authorized concurrent consumer repair after the missing immutable DAG was supplied. A second exact-replacement guard expected a retained space before the semicolon and rejected; an actual unified diff showed the one approved line also removed that space. The consumer repair runner rejected at the same precommand guard before any Lean process or lock. All historical snapshots are preserved; this exact full-line replacement is now checked, together with126 immutable foreign blobs,42 other project inputs and3 controls."
+  },
+  "controls_unchanged": 3,
+  "published_own_non_document_inputs_unchanged": 1060
+}

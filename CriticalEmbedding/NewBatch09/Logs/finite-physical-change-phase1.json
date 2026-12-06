@@ -1,0 +1,25 @@
+{
+  "frozen_at": "2026-12-06T00:00:48.795891+00:00",
+  "base_main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "plan_path": "CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_CHANGE_PLAN.md",
+  "plan_sha256": "e478861f522170e4d01238fde649dadd98948e343d13895276828a73941fa048",
+  "scratch_heads": {
+    "finite-physical-change-head.txt": "77a52a622b22d996a8fa8ec2c75734f70c9b9a823f1efe97851c83c0b937ba8b"
+  },
+  "production_paths_absent": {
+    "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChangeChecks.lean": true
+  },
+  "reviewed_by": [
+    "root",
+    "reuse_bridge",
+    "proof",
+    "audit"
+  ],
+  "new_public_theorems": 1,
+  "new_public_definitions": 0,
+  "compilation_attempts": 0,
+  "issue_claims_read": 502,
+  "foreign_sync_complete": 126,
+  "conflicting_claims_found": []
+}

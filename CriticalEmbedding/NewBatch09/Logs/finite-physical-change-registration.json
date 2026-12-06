@@ -1,0 +1,15 @@
+{
+  "registered_at": "2026-12-06T00:01:29.458631+00:00",
+  "base_main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "issue": 1,
+  "comment_id": 7448018638,
+  "plan_sha256": "e478861f522170e4d01238fde649dadd98948e343d13895276828a73941fa048",
+  "claim_count_before": 502,
+  "new_comments_read": [],
+  "production_paths_absent_at_phase1": true,
+  "production_authorized_after_comment": true,
+  "foreign_sync_complete": 126,
+  "immutable_DAG_fetched_and_verified": true,
+  "current_main_and_claims_unchanged_on_second_read": true,
+  "shared_team_unchanged": true
+}

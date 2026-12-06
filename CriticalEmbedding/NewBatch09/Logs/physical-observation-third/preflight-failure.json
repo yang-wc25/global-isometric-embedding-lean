@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-05T23:59:23.064879+00:00",
+  "phase": "precommand validation only",
+  "command": [
+    "python3",
+    "CriticalEmbedding/NewBatch09/Verification/verify_physical_observation_consumer.py",
+    "--tag",
+    "physical-observation-third",
+    "--base",
+    "840273db0a38a5a8555462d01ed97ef893b70495"
+  ],
+  "exit_code": 1,
+  "actual_lean_processes": 0,
+  "lock_acquired": false,
+  "compiler_receipt_written": false,
+  "guard_error": "assert current_consumer == original_consumer.replace(b'<;> norm_num', b'; norm_num')",
+  "cause": "The authorized one-line edit also removes the space immediately before the semicolon; this initial expected-byte transform retained it.",
+  "old_consumer_sha256": "234fd6fdc88e567e40e7c7a12997bb650f4e14a9bb4e82ddb5650910120f13a7",
+  "new_consumer_sha256": "26a4605473fe5a838a2e3d5256d6f18a2b1d0d302d94bf6c7059e7d3ebc974b2",
+  "exact_old_fragment": "using 1 <;> norm_num",
+  "exact_new_fragment": "using 1; norm_num",
+  "snapshot_preserved": true,
+  "production_source_further_changes": false
+}
