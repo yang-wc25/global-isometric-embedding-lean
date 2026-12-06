@@ -1,0 +1,29 @@
+{
+  "review": "AH39-A3 uncompiled candidate archive independent immutable postpublication readback",
+  "result": "pass",
+  "commit": "e33b4a589914d4fdfb608d9ed492cea70cb56619",
+  "sole_parent": "f27ba872c84eaa592c2cdac320db647f38322fc7",
+  "parent_tree": "09f7b1dbd308ab635b694efc991383cd48aebe5c",
+  "tree": "2543588ee6de71eeb3fbc698213d7e6074a05af8",
+  "packet": {"git_blob": "a69c776575dee80ebae0d398ef3283a80bf7fbee", "bytes": 43129, "sha256": "c5a5ba2e1ef10bf4cabfc697611085e2d85ab3183b9eb92ef53dfd32d99b17b8"},
+  "manifest": {"git_blob": "17ef5037126971e0d59dc24f5f332e19d88793ba", "bytes": 2530, "sha256": "2fb4e969f6dd301eaeb1e4d27191ac853c0a49f68533cf3a380fe7ea995edcc9"},
+  "immutable_readback": {
+    "distinct_files": 7,
+    "literal_utf8_bytes": 38525,
+    "literal_content_matches_packet": 7,
+    "recomputed_size_sha256_git_blob_matches_packet_manifest_and_tree": 7,
+    "mode_type_matches": 7,
+    "all_entries": "100644 blob",
+    "six_preaudited_files_byte_identical": true,
+    "additional_prepublication_review": {"bytes": 1819, "git_blob": "1ba8ddb74c1e2815583f54e46ff1eb5466c2dbbf", "sha256": "8697e81f5bbf5559330bfc14994c06dc312a36e1fafa2f30e1a174e5b0974705"},
+    "candidate": {"bytes": 8073, "git_blob": "3acb0153c434d8944fc66379840427b4436cf81b", "sha256": "a0d4c908ed96b017a5b75775c2f21203466f16374984c24fa34200e5ec031441", "byte_identical_to_reviewed_source": true, "exact_frozen_header_occurrences": 1}
+  },
+  "compare": {"ahead": 1, "behind": 0, "commits": 1, "merge_base_is_sole_parent": true, "exact_added_paths_status_blobs": 7},
+  "full_trees": {"untruncated": true, "parent_blobs": 10872, "child_blobs": 10879, "added": 7, "modified": 0, "removed": 0, "unchanged_parent_path_mode_type_size_sha": 10872},
+  "AH39_candidate_texts_archived_as_lean_txt": 4,
+  "AH39_canonical_lean_files": 0,
+  "actual_lean_commands": 0,
+  "axiom_queries": 0,
+  "new_compiled_public_names": 0,
+  "reviewer_remote_writes": 0
+}

@@ -1,0 +1,98 @@
+{
+  "kind": "AH39-A3 uncompiled draft archive root immutable postpublication readback",
+  "time_utc": "2026-12-06 04:13:17 UTC",
+  "commit": "e33b4a589914d4fdfb608d9ed492cea70cb56619",
+  "sole_parent": "f27ba872c84eaa592c2cdac320db647f38322fc7",
+  "parent_tree": "09f7b1dbd308ab635b694efc991383cd48aebe5c",
+  "tree": "2543588ee6de71eeb3fbc698213d7e6074a05af8",
+  "force": false,
+  "ref_update_calls": 1,
+  "ref_update_success": true,
+  "files_verified": 7,
+  "utf8_content_bytes": 38525,
+  "new_files": 7,
+  "modified_files": 0,
+  "removed_files": 0,
+  "parent_blobs": 10872,
+  "child_blobs": 10879,
+  "all_parent_path_mode_type_size_sha_preserved": 10872,
+  "full_trees_untruncated": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/SchurConsumer.lean.txt",
+      "bytes": 8073,
+      "git_sha": "3acb0153c434d8944fc66379840427b4436cf81b",
+      "sha256": "a0d4c908ed96b017a5b75775c2f21203466f16374984c24fa34200e5ec031441"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/static-review.json",
+      "bytes": 13500,
+      "git_sha": "1f962225da282ef39009aa6b6551b0f4e80b45f5",
+      "sha256": "89cdc1ea71dc2a29e8c76ced2921206a8c7fba269bf22dc593c655241d5b0871"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/STATUS.md",
+      "bytes": 3387,
+      "git_sha": "9d2f1ed75d1deacea934895de51b66cd69d872c0",
+      "sha256": "ef39cf5e90f5a3b69d99d3795cc27d008a90ce7ea7d56edc714ce2d216c73b0a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/INPUT_REUSE.md",
+      "bytes": 4866,
+      "git_sha": "f19a40546a0ecd8907c6b5f9e50ecd33fd23a5ec",
+      "sha256": "20dc533c91909fdf76ba8b2c338fa5d2470697cd14eae0d1c0879cd46e617d86"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-phase1-postpublication-root.json",
+      "bytes": 4883,
+      "git_sha": "48d8c0ecd96f232f83330e97d3304a5458d9ce9a",
+      "sha256": "237d4b277f03773d88450931475074f8187f8328e4f0eaed88534730affe73a9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-phase1-postpublication-independent.json",
+      "bytes": 1997,
+      "git_sha": "e41ef168fc54deb9e0abc562a4de5170036e2223",
+      "sha256": "c734832c8996042ef6f509387b412be60b98edca67233a6291c981d348ddcb5f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/prepublication-review.json",
+      "bytes": 1819,
+      "git_sha": "1ba8ddb74c1e2815583f54e46ff1eb5466c2dbbf",
+      "sha256": "8697e81f5bbf5559330bfc14994c06dc312a36e1fafa2f30e1a174e5b0974705"
+    }
+  ],
+  "packet": {
+    "bytes": 43129,
+    "sha256": "c5a5ba2e1ef10bf4cabfc697611085e2d85ab3183b9eb92ef53dfd32d99b17b8",
+    "git_sha": "a69c776575dee80ebae0d398ef3283a80bf7fbee"
+  },
+  "manifest": {
+    "bytes": 2530,
+    "sha256": "2fb4e969f6dd301eaeb1e4d27191ac853c0a49f68533cf3a380fe7ea995edcc9",
+    "git_sha": "17ef5037126971e0d59dc24f5f332e19d88793ba"
+  },
+  "candidate": {
+    "bytes": 8073,
+    "lines": 141,
+    "sha256": "a0d4c908ed96b017a5b75775c2f21203466f16374984c24fa34200e5ec031441",
+    "git_sha": "3acb0153c434d8944fc66379840427b4436cf81b",
+    "header_occurrences": 1,
+    "proof_calls": 1,
+    "schur_calls": 1,
+    "new_public_names": 0,
+    "lean_commands": 0
+  },
+  "AH39_canonical_paths_absent": [
+    "CriticalEmbedding/NewBatch01/StressChartTransport/Fixed.lean",
+    "CriticalEmbedding/NewBatch01/StressChartTransport/Consumer.lean",
+    "CriticalEmbedding/NewBatch01/StressChartTransport/NativeConsumer.lean",
+    "CriticalEmbedding/NewBatch01/StressChartTransport/SchurConsumer.lean"
+  ],
+  "AH39_complete_uncompiled_candidate_texts": 4,
+  "actual_lean_commands": 0,
+  "type_queries": 0,
+  "axiom_queries": 0,
+  "new_compiled_public_names": 0,
+  "last_actual_proof_publication": "a69a96586741466ef1421610e27ea22ec6d5e19e",
+  "theorem1": "OPEN"
+}

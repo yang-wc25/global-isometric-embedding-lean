@@ -1,0 +1,98 @@
+{
+  "kind": "B01 physical-input review payload manifest",
+  "version": 2,
+  "analysis_source_main": "4c8d66c363acdd5bfb06424c4fd661c4126811a3",
+  "publication_preflight_head": "6aae862cb5e539d41c8ab7ef46022f37865edd2a",
+  "corrections_issue": 7452314340,
+  "new_lean_files": 0,
+  "new_claims": 0,
+  "new_names": 0,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/physical-input-review-01/normal-onto.md",
+      "mode": "100644",
+      "bytes": 13347,
+      "sha256": "c5b6ce4cb4a804bc97c449a391f7a54b124f8ba75d560182316cb803a2fdfecd",
+      "git_sha": "18d2c136276d6dcdb6dc393a6e61b57d7b9560e3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/physical-input-review-01/uniform-h0.md",
+      "mode": "100644",
+      "bytes": 10570,
+      "sha256": "6ba045df4dd135241d0b460f9258145a33f17f2875afdda4dd0db02892e2922a",
+      "git_sha": "4f732383a2c1d3b8e4002a903ab81b1b9dfc86dd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/physical-input-review-01/sampling-lll.md",
+      "mode": "100644",
+      "bytes": 9774,
+      "sha256": "9f84a097a0e6542b430bf2f28287058871a54f592ffa0d2034f8235711fc7852",
+      "git_sha": "e6f45a3738d1b4f9cc3e96e79fb525589bb2e055"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/physical-input-review-01/gaussian-inverses.md",
+      "mode": "100644",
+      "bytes": 11688,
+      "sha256": "a2733b84e6f676b7d148a5b53b4efafbecc30cb9b98a56c9a785f9068adbd5f0",
+      "git_sha": "0af64017a18490f158b63abd7fa49f71223a2ad2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/physical-input-review-01/incidence-supports.md",
+      "mode": "100644",
+      "bytes": 10658,
+      "sha256": "05d824cfdf8f91444a8e441e7fe1636251fe161be83a3180292ddc7e1fdfe7f1",
+      "git_sha": "6c607e48cd4de316a8530884acf29e112b336f90"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/physical-input-review-01/numerical-election.md",
+      "mode": "100644",
+      "bytes": 12341,
+      "sha256": "80a4dbdad9de5cb1b5143c24e62e19002f7d04e71f6a5f817999ee4391b42ad2",
+      "git_sha": "45217ab473f755bacb1f7da1d4ac9bc297481129"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/physical-input-review-01/SOURCE_EVIDENCE.json",
+      "mode": "100644",
+      "bytes": 41839,
+      "sha256": "bf656db32ec6fde6695f1611621531b5a03090bc3ede82915648a97c3b482c3a",
+      "git_sha": "0f77b8925114abea6a845e6f13bed9dbbb0cf5fe"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/physical-input-review-01/STATUS.json",
+      "mode": "100644",
+      "bytes": 5970,
+      "sha256": "545ecd7ab7fbdf99d43a7e79d6389b98db191eb7bc2fd206087b9ec17e69af26",
+      "git_sha": "0c95e242298464d5ad2b3e62f3bd35c4e1172127"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/physical-input-review-01/README.md",
+      "mode": "100644",
+      "bytes": 4204,
+      "sha256": "05581900da246a7954f7c671be5bdc5167905a2c40b5bccdcf79b13c843e372b",
+      "git_sha": "2e01b3b45eadca95349661c257acb696ae961cca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-postpublication-root.json",
+      "mode": "100644",
+      "bytes": 4086,
+      "sha256": "77c8827c04df4294db39d29f22802f2a37bebab4cb1d2dfe980107c41fdce09d",
+      "git_sha": "914e7214bef17bbe6f1d0d6b63a145ff140734f4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-postpublication-independent.json",
+      "mode": "100644",
+      "bytes": 1939,
+      "sha256": "c18f75d34f303ef9293e1fffffc99b11145eb864822a13df4239598f58f44b15",
+      "git_sha": "27b6dc2b2308170559d47cf50f96d061de8cf75e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/physical-input-review-01/ERRATA.md",
+      "mode": "100644",
+      "bytes": 3423,
+      "sha256": "4db8603a0ecbe59f9c60cff5805023059fd88aaf73833b8c84183f12321397ff",
+      "git_sha": "77517d103b5aab34ef10e98c5eea5168f9a31537"
+    }
+  ],
+  "total_payload_utf8_bytes": 129839,
+  "self_excluded": true
+}

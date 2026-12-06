@@ -1,0 +1,154 @@
+{
+  "kind": "B01 actual-input review archive; documentation only",
+  "source_baseline": "4c8d66c363acdd5bfb06424c4fd661c4126811a3",
+  "parent_will_be_fresh_main_at_CAS": true,
+  "new_claims": 0,
+  "new_public_names": 0,
+  "new_lean_sources": 0,
+  "modified_existing_files": 0,
+  "actual_commands_in_this_review": {
+    "lean": 0,
+    "lake": 0,
+    "type_queries": 0,
+    "axiom_queries": 0
+  },
+  "last_original_executor_check": {
+    "started_utc": "2026-12-06 05:23:01 UTC",
+    "finished_utc": "2026-12-06 05:23:07 UTC",
+    "command": "pwd",
+    "workdir": "/workspace/scratch/bba1b095a077",
+    "processCreated": false,
+    "http502": true
+  },
+  "canonical_AH39_paths": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Fixed.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Consumer.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/NativeConsumer.lean",
+      "present": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/SchurConsumer.lean",
+      "present": false
+    }
+  ],
+  "uncompiled_AH39_candidates": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/NativeConsumer.lean.txt",
+      "blob": "f601931363e17a24051ad9ff8ac9392a61356c61",
+      "bytes": 9332,
+      "status": "UNCOMPILED OFFLINE DRAFT"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/Consumer.lean.txt",
+      "blob": "55e4be8fe793502ab7591d917651d0e4a3e65b15",
+      "bytes": 2749,
+      "status": "UNCOMPILED OFFLINE DRAFT"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/Fixed.lean.txt",
+      "blob": "5295966ce89bf35fefe20db70a5f74b89358af8f",
+      "bytes": 4608,
+      "status": "UNCOMPILED OFFLINE DRAFT"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/SchurConsumer.lean.txt",
+      "blob": "3acb0153c434d8944fc66379840427b4436cf81b",
+      "bytes": 8073,
+      "status": "UNCOMPILED OFFLINE DRAFT"
+    }
+  ],
+  "last_actual_B01_proof_publication": {
+    "release": 29,
+    "name": "AH38",
+    "commit": "a69a96586741466ef1421610e27ea22ec6d5e19e",
+    "canonical_jobs": 3234,
+    "default_jobs": 2608,
+    "canonical_exit_code": 0,
+    "default_exit_code": 0,
+    "fresh_type_axiom_exit_code": 0,
+    "input_objects": 114,
+    "unchanged": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "theorem1": "OPEN; Target is a proposition definition, not a proof",
+  "counterexample_scope": "Published moving-image ratio examples refute a general compactness inference. They do not instantiate the manuscript's actual stress model. Independent mathematical review supports a paid fixed-threshold refinement on an absolute large-dimension tail; its actual election and coupling consumers remain open.",
+  "ownership": [
+    {
+      "owner": "Original #2 Reference",
+      "remaining": "Actual global reference/normal family, charts and complete scalar-family production."
+    },
+    {
+      "owner": "Original #3 Incidence",
+      "remaining": "Actual baseline, eligible colored cores, protected copies, detector and all-angle full held rank; unpublished author-side continuations remain theirs."
+    },
+    {
+      "owner": "Original #4 Coefficients",
+      "remaining": "Actual intrinsic template seed, shared numerical fiber bounds, common raw election, real/complex restrictions and paid fixed rank refinement on the same data."
+    },
+    {
+      "owner": "Original #5 Stress and #6 SignedPencils",
+      "remaining": "Actual elected stress/residual/signed data, angular normal-onto and full determinant two-jet producers."
+    },
+    {
+      "owner": "Original #7 Installation",
+      "remaining": "Uniform actual class membership, same installed F and measured-array persistence."
+    },
+    {
+      "owner": "Original #8 Correction",
+      "remaining": "Actual physical Gaussian conjugation, occupation intertwining/Schwartz completion, sampling/mean/finite-return producers."
+    },
+    {
+      "owner": "B01",
+      "remaining": "Original frozen AH39 producer and three consumers; four uncompiled texts, awaiting the original execution environment and mandatory native gates."
+    },
+    {
+      "owner": "B06/B07/B08/B10",
+      "remaining": "Keep their registered physical phase/spectrum, actual sublevel law, physical grids/charts and polynomial/jet modules. New B10 T23 claim 7452132675 is distinct and unchanged."
+    }
+  ],
+  "unchanged_controls": [
+    "AGENTS.md absence in inspected tree",
+    "COORDINATION.md",
+    "DEPENDENCY_GRAPH.md",
+    "lakefile",
+    "lake-manifest and dependency pins",
+    "default entry and target theorem signature"
+  ],
+  "team": {
+    "root": "/root",
+    "direct": [
+      "/root/reuse_bridge",
+      "/root/proof",
+      "/root/audit"
+    ],
+    "additional_agents": 0,
+    "descendants": 0,
+    "branches_created": 0,
+    "force_push": false,
+    "automations_created": 0
+  },
+  "next": "Continue actual input/proof work; if the original executor recovers, take the shared lock and resume frozen source/type/axiom/build gates. No completion claim follows from this archive.",
+  "publication_preflight_head": "6aae862cb5e539d41c8ab7ef46022f37865edd2a",
+  "publication_preflight_tree": "5a7af2b1b7176541e8a12d2887a379c95751e316",
+  "explicit_corrections": {
+    "issue": 7452314340,
+    "path": "ERRATA.md",
+    "points": [
+      "Some nonflag support branches are already at most one-dimensional by sparsity, with no effective I reading needed.",
+      "The h-power is an upper bound for the numerical error factor and a lower bound for the achieved vanishing exponent."
+    ],
+    "historical_issue_bodies_rewritten": false,
+    "paper_theorem_or_proof_status_changed": false
+  }
+}
