@@ -1,0 +1,150 @@
+@gramRightInverse.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)
+  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),
+  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G →
+    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 →
+      Eq.{u_1 + 1}
+        (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D)
+          (HMul.hMul.{u_1, u_1, u_1} (Matrix.transpose.{u_1, 0, 0} Y) (Inv.inv.{u_1} G)))
+        1
+@gramTangentLift.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)
+  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),
+  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G →
+    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 →
+      Matrix.IsSymm.{u_1, 0} D →
+        ∀ (H : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),
+          Matrix.IsSymm.{u_1, 0} H →
+            have Z :=
+              HSMul.hSMul.{u_1, u_1, u_1} (Inv.inv.{u_1} 2)
+                (HMul.hMul.{u_1, u_1, u_1} H
+                  (Matrix.transpose.{u_1, 0, 0}
+                    (HMul.hMul.{u_1, u_1, u_1} (Matrix.transpose.{u_1, 0, 0} Y) (Inv.inv.{u_1} G))));
+            Eq.{u_1 + 1}
+              (HAdd.hAdd.{u_1, u_1, u_1}
+                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Z D) (Matrix.transpose.{u_1, 0, 0} Y))
+                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Z)))
+              H
+@gramRankObstruction.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)
+  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),
+  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G →
+    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 → LE.le.{0} a (Matrix.rank.{0, 0, u_1} D)
+@symmetricMatrix_finrank.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] {a : ℕ},
+  Eq.{1} (Module.finrank.{u_1, u_1} K ↥(selfAdjointMatricesSubmodule.{u_1, 0} 1))
+    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2)
+@gramFDeriv_apply : ∀ {a v : ℕ} (D : Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ) (Y Z : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ),
+  Eq.{1}
+    ((fderiv.{0, 0, 0} ℝ (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W)) Y) Z)
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Z D) (Matrix.transpose.{0, 0, 0} Y))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Z)))
+@gramFDeriv_range : ∀ {a v : ℕ} (Y : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ) (D : Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ)
+  (G : Matrix.{0, 0, 0} (Fin a) (Fin a) ℝ),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Y)) G →
+    Ne.{1} (Matrix.det.{0, 0} G) 0 →
+      Matrix.IsSymm.{0, 0} D →
+        Eq.{1}
+          (LinearMap.range.{0, 0, 0, 0}
+            ↑(fderiv.{0, 0, 0} ℝ (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W))
+                Y))
+          (selfAdjointMatricesSubmodule.{0, 0} 1)
+@gramFDeriv_finrank : ∀ {a v : ℕ} (Y : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ) (D : Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ)
+  (G : Matrix.{0, 0, 0} (Fin a) (Fin a) ℝ),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Y)) G →
+    Ne.{1} (Matrix.det.{0, 0} G) 0 →
+      Matrix.IsSymm.{0, 0} D →
+        Eq.{1}
+          (Module.finrank.{0, 0} ℝ
+            ↥(LinearMap.range.{0, 0, 0, 0}
+                ↑(fderiv.{0, 0, 0} ℝ
+                    (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W)) Y)))
+          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2)
+@gramAffineBadProjectionNull.{u_1} : ∀ {p a v : ℕ} {X : Type u_1} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [FiniteDimensional.{0, u_1} ℝ X] (U : Set.{u_1} (Prod.{0, u_1} (Fin p → ℝ) X)),
+  IsOpen.{u_1} U →
+    ∀
+      (anc :
+        Prod.{0, u_1} (Fin p → ℝ) X →
+          Prod.{0, 0} (Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ) (Matrix.{0, 0, 0} (Fin a) (Fin a) ℝ))
+      (Y : Prod.{0, u_1} (Fin p → ℝ) X → Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ),
+      ContDiffOn.{0, u_1, 0} ℝ (↑Top.top.{0}) anc U →
+        ContDiffOn.{0, u_1, 0} ℝ (↑Top.top.{0}) Y U →
+          (∀ (z : Prod.{0, u_1} (Fin p → ℝ) X),
+              Membership.mem.{u_1, u_1} U z →
+                Matrix.IsSymm.{0, 0} (anc z).1 →
+                  Ne.{1} (Matrix.det.{0, 0} (anc z).2) 0 →
+                    Eq.{1}
+                        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Y z) (anc z).1) (Matrix.transpose.{0, 0, 0} (Y z)))
+                        (anc z).2 →
+                      ∀ (Z : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ),
+                        ∃ δ,
+                          Eq.{1} ((fderiv.{0, u_1, 0} ℝ anc z) (Prod.mk.{0, u_1} δ 0)) 0 ∧
+                            Eq.{1} ((fderiv.{0, u_1, 0} ℝ Y z) (Prod.mk.{0, u_1} δ 0)) Z) →
+            LT.lt.{0} (Module.finrank.{0, u_1} ℝ X)
+                (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2) →
+              Eq.{1}
+                (MeasureTheory.volume.{0}
+                  (Set.image.{u_1, 0} Prod.fst.{0, u_1}
+                    (Set.ofPred.{u_1} fun z =>
+                      Membership.mem.{u_1, u_1} U z ∧
+                        Matrix.IsSymm.{0, 0} (anc z).1 ∧
+                          Ne.{1} (Matrix.det.{0, 0} (anc z).2) 0 ∧
+                            Eq.{1}
+                              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Y z) (anc z).1)
+                                (Matrix.transpose.{0, 0, 0} (Y z)))
+                              (anc z).2)))
+                0
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramRightInverse' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramTangentLift' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramRankObstruction' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.symmetricMatrix_finrank' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_finrank' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramAffineBadProjectionNull' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@gramFDeriv_range_of_fullRowRank.{u_1} : ∀ {K : Type u_1} [inst : RCLike.{u_1} K] {c r : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin c) (Fin r) K) (D : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),
+  Matrix.IsSymm.{u_1, 0} D →
+    Eq.{1} (Matrix.rank.{0, 0, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D)) c →
+      Eq.{u_1 + 1}
+        (LinearMap.range.{u_1, u_1, u_1, u_1}
+          ↑(fderiv.{u_1, u_1, u_1} K
+              (fun W => HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} W D) (Matrix.transpose.{u_1, 0, 0} W)) Y))
+        (selfAdjointMatricesSubmodule.{u_1, 0} 1)
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range_of_fullRowRank' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@isotropicFrame_rank_and_normalRank.{u_1} : ∀ {K : Type u_1} [inst : RCLike.{u_1} K] {c r : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin c) (Fin r) K) (D : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),
+  Matrix.IsSymm.{u_1, 0} D →
+    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} D) 0 →
+      Eq.{1} (Matrix.rank.{0, 0, u_1} Y) c →
+        Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) 0 →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} 2 c) r ∧
+            Eq.{1}
+              (Module.finrank.{u_1, u_1} K
+                ↥(LinearMap.range.{u_1, u_1, u_1, u_1}
+                    ↑(fderiv.{u_1, u_1, u_1} K
+                        (fun W =>
+                          HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} W D) (Matrix.transpose.{u_1, 0, 0} W))
+                        Y)))
+              (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} c (HAdd.hAdd.{0, 0, 0} c 1)) 2)
+'CriticalEmbedding.ThirdBatch04.GramRegularity.isotropicFrame_rank_and_normalRank' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

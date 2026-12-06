@@ -1,0 +1,27 @@
+{
+  "commit": "4b104ddf41c74d879a4e4ae2419ff7d039dcfd2f",
+  "parent": "0c08d07afe618e7f0112f546e8eca9f77c6ccef5",
+  "tree": "95628a14cd6d9f83109fa1c5104056976db274e4",
+  "checks": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/PivotGramPlan.md",
+      "okay": true,
+      "sha": "5a828d705f34e05d8aab9acd52fa096d81b932db",
+      "bytes": 7241
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/pivot-gram-declarations.txt",
+      "okay": true,
+      "sha": "f52fd2ffb5db070e14df6451668ed6f3eb872aa9",
+      "bytes": 1578
+    }
+  ],
+  "commitOkay": true,
+  "okay": true,
+  "expected_sha": "0c08d07afe618e7f0112f546e8eca9f77c6ccef5",
+  "force": false,
+  "update": {
+    "success": true
+  },
+  "proof_bodies_in_packet": 0
+}

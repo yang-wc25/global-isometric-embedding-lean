@@ -7,7 +7,7 @@
     1047
   ],
   "publicIntegration": false,
-  "status": "C02.3 affine eight published; C01.4 H1/H2 verified; H3 registered plan; Theorem 1 open",
+  "status": "Ten public declarations published and post-verified; H3-H7 phase-one plans published, new proof acceptance pending; Theorem 1 open",
   "nodes": [
     {
       "id": "C02.3.G1",
@@ -68,8 +68,13 @@
         "C02.3.G7",
         "C02.3.G9",
         "C01.4.H1",
-        "C01.4.H2"
-      ]
+        "C01.4.H2",
+        "C01.4.H3",
+        "C01.4.H4",
+        "C01.4.H5",
+        "C01.4.H6"
+      ],
+      "status": "ten-declaration instance passed; expansion to H3-H6 pending"
     },
     {
       "id": "C02.3.G9",
@@ -96,6 +101,7 @@
       ],
       "consumers": [
         "C01.4.H2",
+        "C01.4.H3",
         "C02.1"
       ]
     },
@@ -116,7 +122,7 @@
     },
     {
       "id": "C01.4.H3",
-      "status": "phase-one; no proof body",
+      "status": "phase-one published; source validation pending",
       "publicDeclaration": "rectangularSchurGramFDeriv_range_finrank",
       "dependencies": [
         "C01.4.H1",
@@ -130,9 +136,88 @@
         958
       ],
       "consumers": [
+        "C01.4.H6",
         "C02.1"
       ],
       "claimComment": 7461192653
+    },
+    {
+      "id": "C01.4.H4",
+      "publicDeclaration": "gram_eq_zero_iff_pivotRows",
+      "dependencies": [
+        "CriticalEmbedding.Coefficients.Continuation.reconstructRectangularAtPivot",
+        "Mathlib.Matrix.submatrix_mul_equiv"
+      ],
+      "sourceLines": [
+        946,
+        955
+      ],
+      "consumers": [
+        "C01.4.H5"
+      ],
+      "claimComment": 7461521841,
+      "status": "phase-one published; source validation pending"
+    },
+    {
+      "id": "C01.4.H5",
+      "publicDeclaration": "rectangularRankAndGramZero_iff_jointZero",
+      "dependencies": [
+        "C01.4.H4",
+        "CriticalEmbedding.Coefficients.Continuation.rectangularNormalChartSpec",
+        "Mathlib.Matrix.rank_submatrix_le"
+      ],
+      "sourceLines": [
+        946,
+        958
+      ],
+      "consumers": [
+        "C01.4.H6"
+      ],
+      "claimComment": 7461521841,
+      "status": "phase-one published; source validation pending"
+    },
+    {
+      "id": "C01.4.H6",
+      "publicDeclaration": "gramHomogeneousRankBadProjectionNull",
+      "dependencies": [
+        "C01.4.H3",
+        "C01.4.H5",
+        "CriticalEmbedding.Coefficients.Continuation.ancillaryIncidenceProjectionNull",
+        "Mathlib.LinearMap.finrank_range_add_finrank_ker"
+      ],
+      "sourceLines": [
+        946,
+        966
+      ],
+      "incidenceSourceLines": [
+        1199,
+        1230
+      ],
+      "consumers": [
+        "C02.1"
+      ],
+      "claimComment": 7461756631,
+      "status": "phase-one published; source validation pending"
+    },
+    {
+      "id": "C01.4.H7",
+      "publicDeclaration": "symmetricGramQuotientFamilyAtPivot",
+      "dependencies": [
+        "CriticalEmbedding.ThirdBatch01.registerRestrictionAtPivot",
+        "CriticalEmbedding.Coefficients.Continuation.contDiffOn_rectangularNormal",
+        "CriticalEmbedding.Coefficients.Continuation.isOpen_rectangularPivot",
+        "Mathlib.Matrix.IsSymm.inv",
+        "Mathlib.Matrix.mulRightLinearMap"
+      ],
+      "sourceLines": [
+        946,
+        958
+      ],
+      "consumers": [
+        "C02.1"
+      ],
+      "claimComment": 7462067436,
+      "status": "phase-one published; source validation pending"
     }
   ],
   "phaseOneCommit": "24609a3d7ce70f92c946130ae7989a41a3e6feb6",
@@ -141,5 +226,9 @@
     "C02.3",
     "C01.4"
   ],
-  "homogeneousPhaseOneCommit": "dbfdf3531fce194793aaf7dc8081da27004fa187"
+  "homogeneousPhaseOneCommit": "dbfdf3531fce194793aaf7dc8081da27004fa187",
+  "schurGramPhaseOneCommit": "1cd68b060868be35f0c8db1619c878e752d39cab",
+  "pivotGramPhaseOneCommit": "4b104ddf41c74d879a4e4ae2419ff7d039dcfd2f",
+  "homogeneousIncidencePhaseOneCommit": "c281e23db6acb0985268a3250a8a39ba2f5d9d44",
+  "quotientFamilyPhaseOneCommit": "621e2f0496b338654b7cadf9d2e280243748096a"
 }

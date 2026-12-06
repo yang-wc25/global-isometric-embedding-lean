@@ -1,0 +1,28 @@
+ℹ [1890/1891] Built CriticalEmbedding.Coefficients.Continuation.RectangularPivot (1.5s)
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.reconstructRectangularAtPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularRankIffSchurZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2405/2405] Built CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal (2.8s)
+warning: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:122:8: This simp argument is unused:
+  Module.finrank_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:124:0: 'CriticalEmbedding.Coefficients.Continuation.isOpen_rectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:125:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_rectangularNormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.fderiv_rectangularNormal_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:127:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularNormalChartSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2405 jobs).

@@ -1,0 +1,129 @@
+import CriticalEmbedding.ThirdBatch04.GramRegularity.HomogeneousFrame
+import CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal
+import Mathlib.Data.Matrix.ColumnRowPartitioned
+import Mathlib.Logic.Equiv.Fin.Basic
+
+namespace CriticalEmbedding.ThirdBatch04.GramRegularity
+
+open CriticalEmbedding.Coefficients.Continuation
+open scoped ContDiff Matrix.Norms.Elementwise
+
+private abbrev PivotChart (c m n : ℕ) := RectPivotData c m n × RectBlock m n
+private abbrev Frame (c n : ℕ) := Matrix (Fin c) (Fin (c+n)) ℝ
+
+private noncomputable def rowMap (c m n : ℕ) : PivotChart c m n →L[ℝ] Frame c n :=
+  LinearMap.toContinuousLinearMap {
+    toFun := fun w => (Matrix.fromCols (Matrix.of w.1.1) (Matrix.of w.1.2.1)).submatrix
+      id (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c+n)).symm
+    map_add' := by
+      intro x y
+      ext i j
+      obtain ⟨k, rfl⟩ := (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c+n)).surjective j
+      cases k <;> simp [Matrix.submatrix_apply]
+    map_smul' := by
+      intro t x
+      ext i j
+      obtain ⟨k, rfl⟩ := (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c+n)).surjective j
+      cases k <;> simp [Matrix.submatrix_apply] }
+
+private def liftFrame {c m n : ℕ} (Z : Frame c n) : PivotChart c m n :=
+  let W := Z.submatrix id (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c+n))
+  ((W.toCols₁, W.toCols₂, 0), 0)
+
+private theorem rowMap_lift {c m n : ℕ} (Z : Frame c n) :
+    rowMap c m n (liftFrame Z) = Z := by
+  let e : Fin c ⊕ Fin n ≃ Fin (c+n) := finSumFinEquiv
+  change ((Z.submatrix id e).toCols₁.fromCols (Z.submatrix id e).toCols₂).submatrix id e.symm = Z
+  rw [Matrix.fromCols_toCols]
+  ext i j
+  change Z i (e (e.symm j)) = Z i j
+  rw [e.apply_symm_apply]
+
+private theorem rowMap_lower {c m n : ℕ} (V : RectBlock m n) :
+    rowMap c m n (0, V) = 0 := by
+  ext i j
+  obtain ⟨k, rfl⟩ := (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c+n)).surjective j
+  cases k <;> simp [rowMap, Matrix.submatrix_apply]
+
+private theorem frame_fullRank {c m n : ℕ} (z : PivotChart c m n)
+    (hz : z ∈ rectangularPivotOpen c m n) : (rowMap c m n z).rank = c := by
+  have hsub : (rowMap c m n z).submatrix id (Fin.castAdd n) = Matrix.of z.1.1 := by
+    ext i j
+    change Matrix.fromCols (Matrix.of z.1.1) (Matrix.of z.1.2.1) i
+      (finSumFinEquiv.symm (Fin.castAdd n j)) = _
+    rw [finSumFinEquiv_symm_apply_castAdd, Matrix.fromCols_apply_inl]
+  have h := (rowMap c m n z).rank_submatrix_le id (Fin.castAdd n)
+  rw [hsub, Matrix.rank_of_det_ne_zero hz, Fintype.card_fin] at h
+  exact le_antisymm (Matrix.rank_le_height _) h
+
+/-- The rectangular normal and the Gram normal of the same pivot rows vary independently. -/
+theorem rectangularSchurGramFDeriv_range_finrank {c m n : ℕ}
+    (Q : Matrix (Fin (c + n)) (Fin (c + n)) ℝ)
+    (hQ : Q.IsSymm) (hdet : Q.det ≠ 0)
+    (z : RectPivotData c m n × RectBlock m n)
+    (hz : z ∈ rectangularPivotOpen c m n) :
+    let topRows : RectPivotData c m n × RectBlock m n →
+        Matrix (Fin c) (Fin (c + n)) ℝ := fun w =>
+      (Matrix.fromCols (Matrix.of w.1.1) (Matrix.of w.1.2.1)).submatrix
+        id (finSumFinEquiv : Fin c ⊕ Fin n ≃ Fin (c + n)).symm
+    let joint := fun w : RectPivotData c m n × RectBlock m n =>
+      (rectangularNormal w, topRows w * Q * (topRows w).transpose)
+    let R := LinearMap.range (fderiv ℝ joint z).toLinearMap
+    R = (⊤ : Submodule ℝ (RectBlock m n)).prod
+        (selfAdjointMatricesSubmodule (1 : Matrix (Fin c) (Fin c) ℝ)) ∧
+      Module.finrank ℝ R = m * n + c * (c + 1) / 2 := by
+  let T := rowMap c m n
+  let g := fun W : Frame c n => W * Q * W.transpose
+  let S := rectangularNormal (r := c) (m := m) (n := n)
+  let F := fun w : PivotChart c m n => (S w, g (T w))
+  let ds := fderiv ℝ S z
+  let dg := fderiv ℝ g (T z)
+  let sym := selfAdjointMatricesSubmodule (1 : Matrix (Fin c) (Fin c) ℝ)
+  change LinearMap.range (fderiv ℝ F z).toLinearMap = (⊤ : Submodule ℝ (RectBlock m n)).prod sym ∧ _
+  have hs := ((contDiffOn_rectangularNormal c m n).contDiffAt
+    ((isOpen_rectangularPivot c m n).mem_nhds hz)).differentiableAt (by simp)
+  have hg : ContDiff ℝ ∞ g := by
+    apply contDiff_pi.2
+    intro i
+    apply contDiff_pi.2
+    intro j
+    simp only [g, Matrix.mul_apply, Matrix.transpose_apply]
+    fun_prop
+  have hchain : HasFDerivAt F (ds.prod (dg.comp T)) z :=
+    hs.hasFDerivAt.prodMk (((hg.differentiable (by simp) (T z)).hasFDerivAt).comp z T.hasFDerivAt)
+  have hrank : (T z * Q).rank = c :=
+    (Matrix.rank_mul_eq_left_of_det_ne_zero Q (T z) hdet).trans (frame_fullRank z hz)
+  have hgRange : LinearMap.range dg.toLinearMap = sym := gramFDeriv_range_of_fullRowRank (T z) Q hQ hrank
+  have hR : LinearMap.range (fderiv ℝ F z).toLinearMap = (⊤ : Submodule ℝ (RectBlock m n)).prod sym := by
+    rw [hchain.fderiv]
+    ext y
+    constructor
+    · rintro ⟨w, rfl⟩
+      apply Submodule.mem_prod.mpr
+      refine ⟨Submodule.mem_top, ?_⟩
+      rw [← hgRange]
+      exact ⟨T w, rfl⟩
+    · intro hy
+      have hH := (Submodule.mem_prod.mp hy).2
+      rw [← hgRange] at hH
+      obtain ⟨Z, hZ⟩ := hH
+      let u : PivotChart c m n := liftFrame Z
+      let V := y.1 - ds u
+      have hV : ds (0,V) = V := fderiv_rectangularNormal_vertical z hz V
+      have hT : T u = Z := rowMap_lift Z
+      have hT' : T (0,V) = 0 := rowMap_lower V
+      refine ⟨u + (0,V), Prod.ext ?_ ?_⟩
+      · change ds (u + (0,V)) = y.1
+        rw [map_add, hV]
+        exact (add_comm _ _).trans (sub_add_cancel _ _)
+      · change dg (T (u + (0,V))) = y.2
+        rw [map_add, hT, hT', add_zero]
+        exact hZ
+  refine ⟨hR, ?_⟩
+  change Module.finrank ℝ (LinearMap.range (fderiv ℝ F z).toLinearMap) = _
+  rw [hR, ((⊤ : Submodule ℝ (RectBlock m n)).prodEquiv sym).finrank_eq, Module.finrank_prod, finrank_top]
+  change Module.finrank ℝ (Fin m → Fin n → ℝ) + Module.finrank ℝ sym = _
+  rw [Module.finrank_pi_fintype (R := ℝ) (M := fun _ : Fin m => Fin n → ℝ), symmetricMatrix_finrank]
+  simp [Module.finrank_pi]
+
+end CriticalEmbedding.ThirdBatch04.GramRegularity

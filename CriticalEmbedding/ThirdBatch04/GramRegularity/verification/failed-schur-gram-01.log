@@ -1,0 +1,12 @@
+2026-12-06T18:16:09Z
+1d2031102d8fa08d43d5361c64047db41f0142f69028dbf32ebdba6f773163f5  CriticalEmbedding/ThirdBatch04/GramRegularity/SchurGram.lean
+lean -j1 -DwarningAsError=true CriticalEmbedding/ThirdBatch04/GramRegularity/SchurGram.lean
+CriticalEmbedding/ThirdBatch04/GramRegularity/SchurGram.lean:127:8: error: This simp argument is unused:
+  Module.finrank_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+exit 1
+2026-12-06T18:16:26Z

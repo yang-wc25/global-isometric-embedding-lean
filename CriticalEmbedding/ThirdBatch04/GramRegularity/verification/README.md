@@ -1,6 +1,6 @@
 # Validation records
 
-The accepted sources are `Algebra`, `Dimension`, `Differential`, `Incidence`, `HomogeneousFrame`, `All`, and `Checks`. The current aggregate contains ten proved theorems; the Schur/Gram joint-normal header is a plan only. The initial seven declarations were planned in commit `24609a3d7ce70f92c946130ae7989a41a3e6feb6`; G9 was planned in `49a027ffa94a282ffe89fb7d72fb12d05785ea1e`. Source hashes and complete commands are recorded with each run.
+The accepted sources are `Algebra`, `Dimension`, `Differential`, `Incidence`, `HomogeneousFrame`, `All`, and `Checks`. The current aggregate contains ten proved theorems; H3–H7 have published plans and local candidates, with no accepted native result yet. The initial seven declarations were planned in commit `24609a3d7ce70f92c946130ae7989a41a3e6feb6`; G9 was planned in `49a027ffa94a282ffe89fb7d72fb12d05785ea1e`. Source hashes and complete commands are recorded with each run.
 
 ## Commands on the unmodified project configuration
 
@@ -36,3 +36,13 @@ A log from a failed elaboration can mention `sorryAx`; that process failed and s
 The default root currently imports only the prescribed-metric target proposition. Its successful build is recorded with that precise meaning; it is not an end-to-end proof of Theorem 1.
 
 `AffinePacket.json` records the files at immutable affine publication `4de6e08e7730b58b10643f4c2e6af3dbc7e8c3ca`. Later aggregate and report changes do not alter that historical receipt. The H1/H2 publication packet records its own new source and entry hashes separately.
+
+## Ten-theorem publication and pending successors
+
+`ten-publication-01.json` records the actual `1cd68b060868be35f0c8db1619c878e752d39cab` publication, exact parent, non-forced ref update, full 27-file readback and preserved other leaves. The `lake-coefficients-10-post-01`, `lake-default-10-post-01`, and `author-checks-10-post-01` JSON/log pairs are the subsequent real zero-exit runs at 17:24 UTC. They use the unchanged ten-declaration inputs. The strict query prints all complete types and exactly the standard three axioms for each theorem.
+
+`pivot-gram-plan-publication.json`, `homogeneous-incidence-plan-publication.json`, and `quotient-family-plan-publication.json` record immutable phase-one document readbacks; they are not proof validation. The new H3–H7 sources remain pending. `cache-schur-01` records actual narrow cache retrieval; `lake-rectangular-schur-01` records the actual existing-ancestor build. Neither validates a new theorem. `h3-gate-01-cancelled.json` and its 28-byte log record cancellation of only a duplicate waiting request, before any native command started; the original H3 strict request was retained.
+
+`TenPacket.json`, like `AffinePacket.json`, is an immutable historical snapshot. The graph and documentation in this checkpoint describe later pending work, and are not substituted into earlier native receipts. The next intended aggregate has fourteen declarations (G1–G7, G9, H1–H6); H7 is a separate later successor. `All.lean` and `Checks.lean` remain at ten until the four new declarations have actually passed their gates.
+
+At the 18:17 UTC checkpoint, the original H3 strict request had actually run and exited 1 on one unused final `simp` argument. `failed-schur-gram-01-source.txt` and `failed-schur-gram-01.log` preserve that exact failed attempt; it is not an accepted proof or axiom gate. The sole correction removes the redundant argument, leaving the frozen theorem header unchanged. The second strict/query attempt is pending.

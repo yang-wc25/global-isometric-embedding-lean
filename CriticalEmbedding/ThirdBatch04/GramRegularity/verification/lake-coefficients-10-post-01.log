@@ -1,0 +1,244 @@
+⚠ [1244/1372] Replayed CriticalEmbedding.Coefficients.Checks.GramDifferential
+warning: CriticalEmbedding/Coefficients/Checks/GramDifferential.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Checks/GramDifferential.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Coefficients/Checks/GramDifferential.lean:25:0: 'CriticalEmbedding.Coefficients.Phase1Check.gramDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1890/2151] Replayed CriticalEmbedding.ThirdBatch04.GramRegularity.Algebra
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean: imports `Mathlib.LinearAlgebra.Matrix.NonsingularInverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean: imports `Mathlib.LinearAlgebra.Matrix.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1934/2151] Replayed CriticalEmbedding.ThirdBatch04.GramRegularity.Dimension
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean: imports `Mathlib.LinearAlgebra.Matrix.SesquilinearForm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean: imports `Mathlib.Data.Sym.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2521/2609] Replayed CriticalEmbedding.ThirdBatch04.GramRegularity.Differential
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean: imports `Mathlib.LinearAlgebra.Matrix.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean:70:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean:71:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean:72:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2522/2609] Replayed CriticalEmbedding.Coefficients.Continuation.VerticalFiberCodimension
+info: CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean:56:0: 'CriticalEmbedding.Coefficients.Continuation.verticalRank_of_tangentFiberCodimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean:57:0: 'CriticalEmbedding.Coefficients.Continuation.finrank_pullback_of_tangentFiberCodimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2588/2609] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2716/2723] Replayed GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2717/2723] Replayed GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2718/2723] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2719/2723] Replayed CriticalEmbedding.Coefficients.Continuation.AncillaryIncidenceNull
+info: CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean:66:0: 'CriticalEmbedding.Coefficients.Continuation.ancillaryIncidenceProjectionNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2721/2723] Replayed CriticalEmbedding.ThirdBatch04.GramRegularity.HomogeneousFrame
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean: imports `Mathlib.Analysis.RCLike.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean: imports `Mathlib.LinearAlgebra.Matrix.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean:81:0: @gramFDeriv_range_of_fullRowRank.{u_1} : ∀ {K : Type u_1} [inst : RCLike.{u_1} K] {c r : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin c) (Fin r) K) (D : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),
+  Matrix.IsSymm.{u_1, 0} D →
+    Eq.{1} (Matrix.rank.{0, 0, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D)) c →
+      Eq.{u_1 + 1}
+        (LinearMap.range.{u_1, u_1, u_1, u_1}
+          ↑(fderiv.{u_1, u_1, u_1} K
+              (fun W => HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} W D) (Matrix.transpose.{u_1, 0, 0} W)) Y))
+        (selfAdjointMatricesSubmodule.{u_1, 0} 1)
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean:83:0: @isotropicFrame_rank_and_normalRank.{u_1} : ∀ {K : Type u_1} [inst : RCLike.{u_1} K] {c r : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin c) (Fin r) K) (D : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),
+  Matrix.IsSymm.{u_1, 0} D →
+    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} D) 0 →
+      Eq.{1} (Matrix.rank.{0, 0, u_1} Y) c →
+        Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) 0 →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} 2 c) r ∧
+            Eq.{1}
+              (Module.finrank.{u_1, u_1} K
+                ↥(LinearMap.range.{u_1, u_1, u_1, u_1}
+                    ↑(fderiv.{u_1, u_1, u_1} K
+                        (fun W =>
+                          HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} W D) (Matrix.transpose.{u_1, 0, 0} W))
+                        Y)))
+              (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} c (HAdd.hAdd.{0, 0, 0} c 1)) 2)
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean:84:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range_of_fullRowRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean:85:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.isotropicFrame_rank_and_normalRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2723/2723] Replayed CriticalEmbedding.ThirdBatch04.GramRegularity.Checks
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:7:0: @gramRightInverse.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)
+  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),
+  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G →
+    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 →
+      Eq.{u_1 + 1}
+        (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D)
+          (HMul.hMul.{u_1, u_1, u_1} (Matrix.transpose.{u_1, 0, 0} Y) (Inv.inv.{u_1} G)))
+        1
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:8:0: @gramTangentLift.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)
+  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),
+  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G →
+    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 →
+      Matrix.IsSymm.{u_1, 0} D →
+        ∀ (H : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),
+          Matrix.IsSymm.{u_1, 0} H →
+            have Z :=
+              HSMul.hSMul.{u_1, u_1, u_1} (Inv.inv.{u_1} 2)
+                (HMul.hMul.{u_1, u_1, u_1} H
+                  (Matrix.transpose.{u_1, 0, 0}
+                    (HMul.hMul.{u_1, u_1, u_1} (Matrix.transpose.{u_1, 0, 0} Y) (Inv.inv.{u_1} G))));
+            Eq.{u_1 + 1}
+              (HAdd.hAdd.{u_1, u_1, u_1}
+                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Z D) (Matrix.transpose.{u_1, 0, 0} Y))
+                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Z)))
+              H
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:9:0: @gramRankObstruction.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)
+  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),
+  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G →
+    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 → LE.le.{0} a (Matrix.rank.{0, 0, u_1} D)
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:10:0: @symmetricMatrix_finrank.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] {a : ℕ},
+  Eq.{1} (Module.finrank.{u_1, u_1} K ↥(selfAdjointMatricesSubmodule.{u_1, 0} 1))
+    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2)
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:11:0: @gramFDeriv_apply : ∀ {a v : ℕ} (D : Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ) (Y Z : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ),
+  Eq.{1}
+    ((fderiv.{0, 0, 0} ℝ (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W)) Y) Z)
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Z D) (Matrix.transpose.{0, 0, 0} Y))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Z)))
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:12:0: @gramFDeriv_range : ∀ {a v : ℕ} (Y : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ) (D : Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ)
+  (G : Matrix.{0, 0, 0} (Fin a) (Fin a) ℝ),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Y)) G →
+    Ne.{1} (Matrix.det.{0, 0} G) 0 →
+      Matrix.IsSymm.{0, 0} D →
+        Eq.{1}
+          (LinearMap.range.{0, 0, 0, 0}
+            ↑(fderiv.{0, 0, 0} ℝ (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W))
+                Y))
+          (selfAdjointMatricesSubmodule.{0, 0} 1)
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:13:0: @gramFDeriv_finrank : ∀ {a v : ℕ} (Y : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ) (D : Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ)
+  (G : Matrix.{0, 0, 0} (Fin a) (Fin a) ℝ),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Y)) G →
+    Ne.{1} (Matrix.det.{0, 0} G) 0 →
+      Matrix.IsSymm.{0, 0} D →
+        Eq.{1}
+          (Module.finrank.{0, 0} ℝ
+            ↥(LinearMap.range.{0, 0, 0, 0}
+                ↑(fderiv.{0, 0, 0} ℝ
+                    (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W)) Y)))
+          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2)
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:14:0: @gramAffineBadProjectionNull.{u_1} : ∀ {p a v : ℕ} {X : Type u_1} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [FiniteDimensional.{0, u_1} ℝ X] (U : Set.{u_1} (Prod.{0, u_1} (Fin p → ℝ) X)),
+  IsOpen.{u_1} U →
+    ∀
+      (anc :
+        Prod.{0, u_1} (Fin p → ℝ) X →
+          Prod.{0, 0} (Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ) (Matrix.{0, 0, 0} (Fin a) (Fin a) ℝ))
+      (Y : Prod.{0, u_1} (Fin p → ℝ) X → Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ),
+      ContDiffOn.{0, u_1, 0} ℝ (↑Top.top.{0}) anc U →
+        ContDiffOn.{0, u_1, 0} ℝ (↑Top.top.{0}) Y U →
+          (∀ (z : Prod.{0, u_1} (Fin p → ℝ) X),
+              Membership.mem.{u_1, u_1} U z →
+                Matrix.IsSymm.{0, 0} (anc z).1 →
+                  Ne.{1} (Matrix.det.{0, 0} (anc z).2) 0 →
+                    Eq.{1}
+                        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Y z) (anc z).1) (Matrix.transpose.{0, 0, 0} (Y z)))
+                        (anc z).2 →
+                      ∀ (Z : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ),
+                        ∃ δ,
+                          Eq.{1} ((fderiv.{0, u_1, 0} ℝ anc z) (Prod.mk.{0, u_1} δ 0)) 0 ∧
+                            Eq.{1} ((fderiv.{0, u_1, 0} ℝ Y z) (Prod.mk.{0, u_1} δ 0)) Z) →
+            LT.lt.{0} (Module.finrank.{0, u_1} ℝ X)
+                (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2) →
+              Eq.{1}
+                (MeasureTheory.volume.{0}
+                  (Set.image.{u_1, 0} Prod.fst.{0, u_1}
+                    (Set.ofPred.{u_1} fun z =>
+                      Membership.mem.{u_1, u_1} U z ∧
+                        Matrix.IsSymm.{0, 0} (anc z).1 ∧
+                          Ne.{1} (Matrix.det.{0, 0} (anc z).2) 0 ∧
+                            Eq.{1}
+                              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Y z) (anc z).1)
+                                (Matrix.transpose.{0, 0, 0} (Y z)))
+                              (anc z).2)))
+                0
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:16:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramRightInverse' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:17:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramTangentLift' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:18:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramRankObstruction' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:19:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.symmetricMatrix_finrank' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:20:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:21:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:22:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_finrank' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:23:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramAffineBadProjectionNull' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:25:0: @gramFDeriv_range_of_fullRowRank.{u_1} : ∀ {K : Type u_1} [inst : RCLike.{u_1} K] {c r : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin c) (Fin r) K) (D : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),
+  Matrix.IsSymm.{u_1, 0} D →
+    Eq.{1} (Matrix.rank.{0, 0, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D)) c →
+      Eq.{u_1 + 1}
+        (LinearMap.range.{u_1, u_1, u_1, u_1}
+          ↑(fderiv.{u_1, u_1, u_1} K
+              (fun W => HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} W D) (Matrix.transpose.{u_1, 0, 0} W)) Y))
+        (selfAdjointMatricesSubmodule.{u_1, 0} 1)
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:26:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range_of_fullRowRank' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:27:0: @isotropicFrame_rank_and_normalRank.{u_1} : ∀ {K : Type u_1} [inst : RCLike.{u_1} K] {c r : ℕ}
+  (Y : Matrix.{0, 0, u_1} (Fin c) (Fin r) K) (D : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),
+  Matrix.IsSymm.{u_1, 0} D →
+    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} D) 0 →
+      Eq.{1} (Matrix.rank.{0, 0, u_1} Y) c →
+        Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) 0 →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} 2 c) r ∧
+            Eq.{1}
+              (Module.finrank.{u_1, u_1} K
+                ↥(LinearMap.range.{u_1, u_1, u_1, u_1}
+                    ↑(fderiv.{u_1, u_1, u_1} K
+                        (fun W =>
+                          HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} W D) (Matrix.transpose.{u_1, 0, 0} W))
+                        Y)))
+              (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} c (HAdd.hAdd.{0, 0, 0} c 1)) 2)
+info: CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean:28:0: 'CriticalEmbedding.ThirdBatch04.GramRegularity.isotropicFrame_rank_and_normalRank' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Build completed successfully (2723 jobs).

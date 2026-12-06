@@ -1,0 +1,11 @@
+{
+  "session_id": 42652,
+  "command": "bash reuse-notes/h3-gate.sh",
+  "log_sha256": "5ab6925b4fee6d48a96381ca98bb2d9039c6e4f1f5660f48090483c93544f194",
+  "observed_before_and_after_cancel": "Queued 2026-12-06T17:39:36Z\n",
+  "cancelled_utc": "2026-12-06T17:58:11.636411+00:00",
+  "cancelled": true,
+  "native_started": false,
+  "exit_code": 130,
+  "reason": "Duplicate waiting request cancelled while first strict run retained its queue position."
+}

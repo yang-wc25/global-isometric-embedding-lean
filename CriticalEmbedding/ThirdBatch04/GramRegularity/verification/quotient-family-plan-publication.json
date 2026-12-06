@@ -1,0 +1,33 @@
+{
+  "parent": "385791fc55cf25f3f3c37f89242e0d05d29ab9eb",
+  "tree": "79b3354f4fb8b6b6f8b7e7b2a652eff82fbd9590",
+  "commit": "621e2f0496b338654b7cadf9d2e280243748096a",
+  "delta": [
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/QuotientFamilyPlan.md",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/quotient-family-declaration.txt"
+  ],
+  "expected_sha": "385791fc55cf25f3f3c37f89242e0d05d29ab9eb",
+  "force": false,
+  "update": {
+    "success": true
+  },
+  "all_other_leaves_preserved": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/QuotientFamilyPlan.md",
+      "okay": true,
+      "git_blob": "75bf6bd23c89d499e0ddeca01ee025f5b4858473",
+      "bytes": 9365
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/quotient-family-declaration.txt",
+      "okay": true,
+      "git_blob": "3f57ba82d6b981cdcc95e0d00f092121ab30b6a1",
+      "bytes": 1248
+    }
+  ],
+  "all_files_okay": true,
+  "commit_okay": true,
+  "readback_time": "2026-12-06 17:59:44 UTC",
+  "proof_bodies_in_packet": 0
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "3ed65139fbd474a0bbea18df9b5b1f84639571b7",
+  "tree": "222595d6dbad9c73265b07cae204edfca00c08d0",
+  "commit": "c281e23db6acb0985268a3250a8a39ba2f5d9d44",
+  "delta": [
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousIncidencePlan.md",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/homogeneous-incidence-declaration.txt"
+  ],
+  "expected_sha": "3ed65139fbd474a0bbea18df9b5b1f84639571b7",
+  "force": false,
+  "update": {
+    "success": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousIncidencePlan.md",
+      "okay": true,
+      "sha": "6c0a71382217ed12543e456f8911d3d53e0f8f2d",
+      "bytes": 9023
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/homogeneous-incidence-declaration.txt",
+      "okay": true,
+      "sha": "0a4cbf320eefe5216ae3860eccf1ea4866333099",
+      "bytes": 1828
+    }
+  ],
+  "all_files_okay": true,
+  "commit_okay": true,
+  "all_other_leaves_preserved": true,
+  "readback_time": "2026-12-06 17:38:47 UTC",
+  "proof_bodies_in_packet": 0
+}
