@@ -347,6 +347,92 @@
       ],
       "consumer": "One full importing anonymous contract and actual public type/axiom audit",
       "status": "planned-not-run"
+    },
+    {
+      "id": "T306.UP-SCALE",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.CP1",
+        "Mathlib.Algebra.MvPolynomial.Monad"
+      ],
+      "target": "Actual CP evaluation scales by any witness scalar over every commutative K-algebra",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.UP-SUBST",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.CP1",
+        "Mathlib.Algebra.MvPolynomial.Monad",
+        "Mathlib.Logic.Equiv.Prod"
+      ],
+      "target": "Actual bind substitution equals evaluation at the tuple with pivot one",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.UP-FWD",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.UP-SCALE",
+        "T306.UP-SUBST",
+        "Mathlib.RingTheory.Localization.Away.Basic"
+      ],
+      "target": "An actual chart ring homomorphism yields its unit pivot and normalized actual equations",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.UP-BWD",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.UP-SCALE",
+        "T306.UP-SUBST",
+        "Mathlib.RingTheory.Ideal.Quotient.Basic",
+        "Mathlib.RingTheory.Localization.Away.Basic"
+      ],
+      "target": "Unit times normalized actual coordinates descends through the generator ideal and localization",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.UP-INVERSE",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.UP-FWD",
+        "T306.UP-BWD"
+      ],
+      "target": "The complete point maps are mutual inverses by three ring-hom extensionality steps and units extensionality",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.UP1",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [
+        "cubicWitness_unitPivotFiber"
+      ],
+      "dependencies": [
+        "T306.UP-INVERSE"
+      ],
+      "interfaceAlignment": "T306.CP1 actual generator ideal; T306.NI1 spectral support; T306.PJ1 field-valued specialization",
+      "consumer": "SignedPencils:P01.04.c represented fixed-data unit-pivot point fiber before projection and dimension estimates",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.UP-AUDIT",
+      "file": "CubicWitnessUnitPivotChecks.lean",
+      "dependencies": [
+        "T306.UP1"
+      ],
+      "consumer": "One full sole-import anonymous contract and actual public type/axiom audit",
+      "status": "planned-not-run"
     }
   ]
 }

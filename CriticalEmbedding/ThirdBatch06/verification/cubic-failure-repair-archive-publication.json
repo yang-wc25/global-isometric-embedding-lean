@@ -1,0 +1,210 @@
+{
+  "kind": "coordinator-full-failure-and-repair-archive-readback",
+  "verified_utc": "2026-12-06T21:22:20.706352+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "b9168e342030df8a1ed78ca6c948c9ea14aa172e",
+  "sole_parent_expected_sha": "0d15805485ff565dbad158b764bee1d405d503a8",
+  "force": false,
+  "update_success": true,
+  "observed_immediate_head": "b9168e342030df8a1ed78ca6c948c9ea14aa172e",
+  "root_tree": "452ca88ece134b0c99820dd131055ae64c1f8ca0",
+  "critical_embedding_tree": "543094ece0abbc1fea793cff4d409e35fa412722",
+  "owned_tree": "f9d0219ae2d7f1b3d2090161ada8c4e89599319c",
+  "tree_reconstruction": {
+    "parent_root": [
+      {
+        "path": "",
+        "sha": "1f217998cf1f6b7efdc8742afd5db64a1a923914"
+      }
+    ],
+    "parent_ce": [
+      {
+        "path": "",
+        "sha": "6ce3cdaa01be77688a221be6e28e9d82f59e5e23"
+      }
+    ],
+    "parent_own": [
+      {
+        "path": "",
+        "sha": "3dce5e6f2ceaa2cba6c9cbfa826575e1b848fcf4"
+      },
+      {
+        "path": "verification",
+        "sha": "18dcc2ef7320d57d7c61fae1b17201149b2c8e91"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      }
+    ],
+    "root": [
+      {
+        "path": "",
+        "sha": "452ca88ece134b0c99820dd131055ae64c1f8ca0"
+      }
+    ],
+    "ce": [
+      {
+        "path": "",
+        "sha": "543094ece0abbc1fea793cff4d409e35fa412722"
+      }
+    ],
+    "own": [
+      {
+        "path": "",
+        "sha": "f9d0219ae2d7f1b3d2090161ada8c4e89599319c"
+      },
+      {
+        "path": "verification",
+        "sha": "d1cb5aade681dcf84a668b1fa05ee8fcf70897b7"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      }
+    ]
+  },
+  "tree_positions_verified": 17,
+  "foreign_siblings_unchanged": {
+    "root": 12,
+    "CriticalEmbedding": 29
+  },
+  "foreign_changed_paths": [],
+  "owned_leaf_count_before": 129,
+  "owned_leaf_count_after": 134,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-package-failure-and-repair02-01/manifest.json",
+      "bytes": 4408,
+      "sha256": "380d4d421638856488cd820468b5c9a3614455d59fb8311a56fce0b39e2838b3",
+      "git_blob": "a350574a615a82a329f592833e857eb2637ecdfc",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-package-failure-and-repair02-01/records.json",
+      "bytes": 94537,
+      "sha256": "ada531ce9b20417098da4c1cf9d21fa5e79ea22b4e8c9065acfec6a3d7622ba2",
+      "git_blob": "1bc9c3f005e3b51a0b8d1ec06f0041c2d1d1333c",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-package-failure-and-repair02-01/sources.json",
+      "bytes": 65900,
+      "sha256": "f2495c9b253d60b7fdcfca73159a7c7416f773a2eb2b99be675ac5e581daf21d",
+      "git_blob": "6ca51abc6b6f28026a9d541d2961bcaa38081b09",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/nonzero-candidate-archive-independent-readback.json",
+      "bytes": 11017,
+      "sha256": "71719f3dd68d995b002568f6197bb83bc18059dcac1460b3b8b9ed941e2746d5",
+      "git_blob": "30181905daf042b80cfc2f7eae8cc096a305d0ed",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/nonzero-candidate-archive-publication.json",
+      "bytes": 6261,
+      "sha256": "742fccaced1cdbfdfd9c1b6bf99c835d141c9cca505af78a8b9829ccea167b21",
+      "git_blob": "cd90b8488c7565335df490a459606331fecb3a7e",
+      "full_remote_content_equals_local": true
+    }
+  ],
+  "changed_file_count": 5,
+  "changed_utf8_bytes": 182123,
+  "added": 5,
+  "modified": 0,
+  "deleted": 0,
+  "lean_source_changes": 0,
+  "dag_changes": 0,
+  "nested_snapshot": {
+    "captured_utc": "2026-12-06T21:20:01.904813+00:00",
+    "contents": [
+      {
+        "kind": "sources",
+        "count": 13,
+        "raw_utf8_bytes": 58678,
+        "full_embedded_metadata_verified": true
+      },
+      {
+        "kind": "records",
+        "count": 11,
+        "raw_utf8_bytes": 87796,
+        "full_embedded_metadata_verified": true
+      }
+    ]
+  },
+  "failed_attempt": {
+    "session": 21021,
+    "status": "failed",
+    "exit_code": 1,
+    "records": 1,
+    "remaining_stages_not_run": 6,
+    "created_utc": "2026-12-06T18:34:47.145645+00:00",
+    "lock_acquired_utc": "2026-12-06T21:11:20.229043+00:00",
+    "finished_utc": "2026-12-06T21:13:30.885167+00:00"
+  },
+  "successor_at_capture": {
+    "session": 74499,
+    "status": "waiting-for-existing-lock",
+    "record_count": 0,
+    "exit_code": null,
+    "created_utc": "2026-12-06T21:17:31.528713+00:00"
+  },
+  "anonymous_headers_preserved": {
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": 3,
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": 5,
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": 2
+  },
+  "public_declarations_accepted": 11,
+  "anonymous_examples_accepted": 6,
+  "new_native_acceptances": 0,
+  "preflight": {
+    "parent": "0d15805485ff565dbad158b764bee1d405d503a8",
+    "root": "1f217998cf1f6b7efdc8742afd5db64a1a923914",
+    "ce": "6ce3cdaa01be77688a221be6e28e9d82f59e5e23",
+    "own": "3dce5e6f2ceaa2cba6c9cbfa826575e1b848fcf4",
+    "old_leaves": 129,
+    "new_leaves": 134,
+    "changed_files": 5,
+    "changed_bytes": 182123,
+    "claims_read_count": 874,
+    "claims_read_through": 7465156052,
+    "control_files_unchanged": true,
+    "absent_agent_and_claim_paths": true
+  },
+  "verification_input": {
+    "bytes": 1022481,
+    "sha256": "bbe9a1908bc83da19d37ca744a03ff6b51242eee0ab317df2150099d8b6357d4"
+  },
+  "native_invocations_for_this_publication_readback": 0,
+  "global_theorem_status": "OPEN"
+}
