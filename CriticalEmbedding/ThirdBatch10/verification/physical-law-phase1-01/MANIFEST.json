@@ -1,0 +1,98 @@
+{
+  "schema": "tb10-n01-c4-phase-one-manifest-v2",
+  "claim": 7466616542,
+  "status": "registered body-free interface; implementation forbidden until dual full fixed-commit readbacks",
+  "file_count_excluding_manifest": 14,
+  "total_bytes_excluding_manifest": 287631,
+  "new_public_declarations": 0,
+  "new_anonymous_source_contracts": 1,
+  "new_native_results": 0,
+  "exact_global_theorem1": "OPEN",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/PHYSICAL_RATIO_LAW_PLAN.md",
+      "bytes": 8136,
+      "git_blob": "3566859b48a9da66d9eb141118640aff020496af",
+      "sha256": "9258390a543d8643eb57443619b32398b41813e4eabe6e29f8e53d2c81d08ed0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 22260,
+      "git_blob": "d3057d64bcd0ee4086b53e33142b8b174aaba53b",
+      "sha256": "de7a28ccf0646f80a46e3ee69dd10a3b3a8cb5c6f80cd64863764d02980b52b1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/interfaces/N01PhysicalLaw.lean.txt",
+      "bytes": 1271,
+      "git_blob": "10f3b129059bd1d619712927b8f4243f34ae67e5",
+      "sha256": "f0473bac1ae0380b02c8ccf7b9d322c1641cf3d6447639d3d24d36a74cf45188"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-law-import.md",
+      "bytes": 571,
+      "git_blob": "0dd2c5e5586bf6682bca6cc00389bd436360f95a",
+      "sha256": "8acea2734df48279d84ea8ed02a22ce78dd490d26bb127292e65ed706266078e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-law-independent.md",
+      "bytes": 3847,
+      "git_blob": "ea8d060c7a33e3714ae037fb8402f01ba25242fa",
+      "sha256": "1aea65204dda1f531eafd40499fac134e8cb7ad953682df203b3425a112538bb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-law-micro-plan.md",
+      "bytes": 1370,
+      "git_blob": "282c119f10f228b547b8d3c622330b065718d5b9",
+      "sha256": "bd7c474cc8bb804e82ea087c5a3575ead842654230aeeac0f2a9123f182d88b6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-law-reuse.md",
+      "bytes": 2149,
+      "git_blob": "760ee92ce0d12968fc70e792893128e8346da82d",
+      "sha256": "43d818d8a9b18deed596aba9a4591ddd861ed2da38649056c0eb99b72f4cd654"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-law-source.md",
+      "bytes": 5127,
+      "git_blob": "9b380417ac99c6d9c4f1041f809d69196ee8247b",
+      "sha256": "3e58b0f46982dffcbcb6b41745e71515326b7614ceb66a9e775fe3d4cadcca08"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "bytes": 26865,
+      "git_blob": "6fe58cbb3d64f78a5678a8e555b29bd594127777",
+      "sha256": "8d426fc1c000acf5caa1d61c3dc8200d0957f92f01b740ab8a64f594ac36cb66"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-phase1-01/claim-readback.json",
+      "bytes": 8733,
+      "git_blob": "ec3ee66f393e45548ef277f20c81edc972b4c520",
+      "sha256": "fddfc4d6d616413b3edf8cf60e39f3b9cd9d850d33c3b3d8a5e1c02961b2ae4a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-phase1-01/preclaim-record.json",
+      "bytes": 10275,
+      "git_blob": "d147b71783383ca41f2e3bd429b98ace2f7e8156",
+      "sha256": "5f84d87c3de6375124825ba31eea1b427140c04933e6d54286b58d534fe74238"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-phase1-01/previous-c3-publication-originals.json",
+      "bytes": 36472,
+      "git_blob": "ef0021e6ef35cd6f2295ffece3eb3191d2daf1be",
+      "sha256": "d06dd0cdbdb8a8d2ac1881c20b7113586108120a7accf15cce3c3f2ddec8424f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-phase1-01/restoration-observation.json",
+      "bytes": 93844,
+      "git_blob": "1c5494dae7c5ffe3fc7832ed7d0317c4662ceff7",
+      "sha256": "e4e3653102e9cd49500df85309a51bfb79c868cd2e2dbfdbd5a06c6b0db2a3be"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-phase1-01/source-originals.json",
+      "bytes": 66711,
+      "git_blob": "b2aa5f7e640968de115c5220efa066d910214fdd",
+      "sha256": "7dadfc63c1315a1f2db7da05023c0296569a02dfe680ebfb67f9631438041c0e"
+    }
+  ],
+  "native_results_scope": "C4 only; restoration file separately preserves predecessor02 infrastructure exit255"
+}

@@ -1,0 +1,229 @@
+{
+  "schema": "tb10-n01-c4-root-preclaim-record-v1",
+  "observed_commit": "45dbfae573a194353791b0b3eb0d51562c5ab8de",
+  "observed_root": "afef85c97f85247ac6388f7eb5c14ae20323ec81",
+  "observed_critical": "375762044d0d200c7e6b08f3770f03c7186dfc33",
+  "observed_own": "8dd8402c529ec74f0d6a3c3a8946b51e0653823e",
+  "owned_leaf_count": 186,
+  "issue_comments_read_before_claim": 926,
+  "last_other_read_issue_comment": 7466534092,
+  "claim": 7466616542,
+  "claim_complete_body_matches": true,
+  "claim_unique_Lean_fence_matches": true,
+  "new_canonical_path_absent": true,
+  "new_header_path_absent": true,
+  "new_plan_path_absent": true,
+  "canonical_body_written": false,
+  "project_and_mathlib_full_originals": 12,
+  "total_original_source_bytes": 60543,
+  "pinned_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "root_control_entries": [
+    {
+      "path": "BUILD_STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "915eb0d1c5fb79ddf3d53f8b89e41aaa2e7d22a6"
+    },
+    {
+      "path": "COORDINATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e"
+    },
+    {
+      "path": "COORDINATOR_REVIEW.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a353d08e47f144bcb2030b1695f248919b04e908"
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c5fde763d56c64c73da8037e3c01cedf086f70a"
+    },
+    {
+      "path": "DISPATCH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ef5be31861bc4bb27e7ba45528043cf3e648464"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "143f9f290553b203216322c48420694e68a979ae"
+    },
+    {
+      "path": "REUSE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea1cd3ce69f29574904f63e6096a63cddf98becc"
+    },
+    {
+      "path": "dag.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e91636437cb07cc7a0418b9979b5af2b3388e3d"
+    },
+    {
+      "path": "lake-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    {
+      "path": "lakefile.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    {
+      "path": "lean-toolchain",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  ],
+  "unchanged_B06_tree": "84afd542ca69b07b0ddc5aca1adc54e325345dc6",
+  "old_graph_identity": {
+    "bytes": 21830,
+    "git_blob": "a3c95b420d717ae9752b3be12584d11326fd6d6d",
+    "sha256": "d6d51ad775789866817c949c8cb4a818ea13173c99eccca2e12575abc217d60e"
+  },
+  "graph_change_scope": "Append one C4 node with six leaves; update only C3 status/history to its already published uncompiled candidate; preserve all C3 mathematical fields and leaves.",
+  "old_graph_exact_inverse_verified": true,
+  "original_C3_node": {
+    "id": "TB10.N01.C3",
+    "claim": 7465823737,
+    "parent": "Q02.03",
+    "new_public_declarations": 0,
+    "path": "CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean",
+    "header": "interfaces/N01ColumnJet.lean.txt",
+    "header_bytes": 1171,
+    "header_git_blob": "baef2f72ed9e0bf61c02b2f45846cf02fe38ccab",
+    "header_sha256": "2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc",
+    "status": "phase_one_registered_not_implemented",
+    "implementation_gate": "requires_root_and_independent_complete_fixed_commit_readback",
+    "plan": "COLUMN_JET_PLAN.md",
+    "plan_bytes": 5561,
+    "plan_sha256": "066d042d39522437c0709dd3069418e75a8a2d46850cb507bf8bde1768ab97ed",
+    "source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "source_lines": [
+      "1952-1957",
+      "2396-2414",
+      "2428-2441",
+      "2846-2851"
+    ],
+    "native_results": [],
+    "main_theorem_proved": false,
+    "nodes": [
+      {
+        "id": "C3.1",
+        "requires": [
+          "B06.phaseRowGram",
+          "Mathlib.Complex.conjCLE",
+          "Mathlib.HasFDerivAt.comp_hasDerivAt",
+          "Mathlib.HasDerivAt.fun_sum",
+          "actual_entrywise_X_and_F_derivatives"
+        ],
+        "goal": "actual four complex row-Gram entries have the explicit derivative D from the same two table jets"
+      },
+      {
+        "id": "C3.2",
+        "requires": [
+          "C3.1",
+          "Mathlib.Complex.imCLM",
+          "Mathlib.Complex.reCLM",
+          "Mathlib.Matrix.det_fin_two"
+        ],
+        "goal": "actual imaginary cross and real determinant have the displayed b-prime and four-term d-prime"
+      },
+      {
+        "id": "C3.3",
+        "requires": [
+          "C3.2",
+          "B06.spectralRatio_eq_square",
+          "B06.spectral_gap",
+          "Mathlib.HasDerivAt.sqrt",
+          "Mathlib.HasDerivAt.div",
+          "actual_positive_determinant"
+        ],
+        "goal": "the actual general scalar ratio has derivative R times (2 d b-prime minus b d-prime) divided by d sqrt(b squared plus d)"
+      },
+      {
+        "id": "C3.4",
+        "requires": [
+          "B06.sqrtWeightedColumns_gram_eq_phaseRowGram",
+          "actual_neighborhood_phase_graph_and_semidefinite_weight"
+        ],
+        "goal": "the same actual square-root-weighted columns give the same physical row Gram on one full parameter germ"
+      },
+      {
+        "id": "C3.5",
+        "requires": [
+          "C3.3",
+          "C3.4",
+          "Mathlib.HasDerivAt.congr_of_eventuallyEq"
+        ],
+        "goal": "transfer the computed first derivative to the exact weighted spectral-ratio function in the frozen anonymous head"
+      },
+      {
+        "id": "C3.6",
+        "requires": [
+          "C3.5"
+        ],
+        "goal": "actual target, strict whole source, identical private proof/full type and standard-axiom query, and default Lake"
+      }
+    ],
+    "remaining_owner_obligations": [
+      "actual selected physical angular slice and table-jet identity",
+      "uniform nonzero numerator throughout the buffered sampling box",
+      "same measurable sampling law and normalized density",
+      "actual N01 application and global iteration"
+    ],
+    "phase_one_evidence": "verification/column-jet-phase1-01/MANIFEST.json"
+  },
+  "readme_old_identity": {
+    "bytes": 20345,
+    "git_blob": "a161b3a462a1b0c3bd2cb740c854b27983218451",
+    "sha256": "384bc17a956a75c1a6bc3d5ea47c5ff8c206bffb7491d42d13b7696ed84f57ed"
+  },
+  "readme_change": "1915-byte append; all 20345 previous bytes retained",
+  "proposal_history": [
+    {
+      "status": "unregistered initial grouped-binder draft",
+      "content": "import CriticalEmbedding.NewBatch06.PhysicalGram\nimport CriticalEmbedding.ThirdBatch10.SubmersionSlicing\n\nopen MeasureTheory Set\nopen scoped ComplexOrder ENNReal\nopen CriticalEmbedding.NewBatch06\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample {Y ι : Type*} [MeasurableSpace Y] [Fintype ι] [DecidableEq ι]\n    (μ : Measure Y) {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)\n    (X F : Y × ℝ → Matrix ι (Fin 2) ℂ) (H : Y × ℝ → Matrix ι ι ℂ)\n    (hX : ∀ i j, Measurable (fun z => X z i j))\n    (hF : ∀ i j, Measurable (fun z => F z i j))\n    (hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi, c ≤ |deriv (fun s : ℝ =>\n      let T := phaseRowGram (X (y, s)) (F (y, s))\n      spectralRatio (T 0 1).im T.det.re) t|) :\n    let σ := (μ.prod volume).restrict (B ×ˢ Icc lo hi)\n    let Z := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (X z)\n    let r := fun z => spectralRatio (gramCross (Z z)) (gramDet (Z z))\n    (∀ᵐ z ∂σ, (H z).transpose = H z ∧ H z * X z = F z ∧\n      (phaseImaginaryWeight (H z)).PosSemidef) →\n      AEMeasurable r σ ∧ σ.map r ≤ (μ B * (ENNReal.ofReal c)⁻¹) • volume\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "bytes": 1199,
+      "git_blob": "9abe08249e2633022226d0a3c5047bf41dbc40ed",
+      "sha256": "d9fa5ac514ccbd64a7df683c75f04e7f20455d58736ef80ed3a0bfab83ab99bf"
+    },
+    {
+      "status": "unregistered two-import separate-binder draft",
+      "content": "import CriticalEmbedding.NewBatch06.PhysicalGram\nimport CriticalEmbedding.ThirdBatch10.SubmersionSlicing\n\nopen MeasureTheory Set\nopen scoped ComplexOrder ENNReal\nopen CriticalEmbedding.NewBatch06\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample {Y : Type*} {ι : Type*} [MeasurableSpace Y] [Fintype ι] [DecidableEq ι]\n    (μ : Measure Y) {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)\n    (X F : Y × ℝ → Matrix ι (Fin 2) ℂ) (H : Y × ℝ → Matrix ι ι ℂ)\n    (hX : ∀ i j, Measurable (fun z => X z i j))\n    (hF : ∀ i j, Measurable (fun z => F z i j))\n    (hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi, c ≤ |deriv (fun s : ℝ =>\n      let T := phaseRowGram (X (y, s)) (F (y, s))\n      spectralRatio (T 0 1).im T.det.re) t|) :\n    let σ := (μ.prod volume).restrict (B ×ˢ Icc lo hi)\n    let Z := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (X z)\n    let r := fun z => spectralRatio (gramCross (Z z)) (gramDet (Z z))\n    (∀ᵐ z ∂σ, (H z).transpose = H z ∧ H z * X z = F z ∧\n      (phaseImaginaryWeight (H z)).PosSemidef) →\n      AEMeasurable r σ ∧ σ.map r ≤ (μ B * (ENNReal.ofReal c)⁻¹) • volume\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "bytes": 1209,
+      "git_blob": "f5c42311b0e2fbead15942077979f2b2ce747351",
+      "sha256": "88546ca5ecc34e02f7fd629a66ac74ecf9eba6d185663e708d9887ed73c3091a"
+    }
+  ],
+  "final_header": {
+    "bytes": 1271,
+    "git_blob": "10f3b129059bd1d619712927b8f4243f34ae67e5",
+    "sha256": "f0473bac1ae0380b02c8ccf7b9d322c1641cf3d6447639d3d24d36a74cf45188"
+  },
+  "final_import_decision": "Add one pinned Complex Borel import after the two ordinary project imports; static typeclass visibility decision, no native error",
+  "standard_axiom_results_for_C4": [],
+  "new_native_runs": 0,
+  "original_35669_terminal": "UNKNOWN",
+  "C4_in_original_38_inputs": false,
+  "new_teams": 0,
+  "new_descendants": 0,
+  "new_timers": 0,
+  "main_theorem": "OPEN"
+}

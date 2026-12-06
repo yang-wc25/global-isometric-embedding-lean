@@ -1,0 +1,26 @@
+import CriticalEmbedding.NewBatch06.PhysicalGram
+import CriticalEmbedding.ThirdBatch10.SubmersionSlicing
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+
+open MeasureTheory Set
+open scoped ComplexOrder ENNReal
+open CriticalEmbedding.NewBatch06
+
+namespace CriticalEmbedding.ThirdBatch10
+
+example {Y : Type*} {ι : Type*} [MeasurableSpace Y] [Fintype ι] [DecidableEq ι]
+    (μ : Measure Y) {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)
+    (X F : Y × ℝ → Matrix ι (Fin 2) ℂ) (H : Y × ℝ → Matrix ι ι ℂ)
+    (hX : ∀ i j, Measurable (fun z => X z i j))
+    (hF : ∀ i j, Measurable (fun z => F z i j))
+    (hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi, c ≤ |deriv (fun s : ℝ =>
+      let T := phaseRowGram (X (y, s)) (F (y, s))
+      spectralRatio (T 0 1).im T.det.re) t|) :
+    let σ := (μ.prod volume).restrict (B ×ˢ Icc lo hi)
+    let Z := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (X z)
+    let r := fun z => spectralRatio (gramCross (Z z)) (gramDet (Z z))
+    (∀ᵐ z ∂σ, (H z).transpose = H z ∧ H z * X z = F z ∧
+      (phaseImaginaryWeight (H z)).PosSemidef) →
+      AEMeasurable r σ ∧ σ.map r ≤ (μ B * (ENNReal.ofReal c)⁻¹) • volume
+
+end CriticalEmbedding.ThirdBatch10

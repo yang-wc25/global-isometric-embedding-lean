@@ -198,3 +198,33 @@ The two actual 79c5c62f postpublication receipts are copied unchanged.
 The global-target review records the same-history and branch-separation
 obligations; it neither changes Target nor claims its proof. Theorem 1
 and the public unfrozen DAG remain open.
+
+## TB10.N01.C4 — actual weighted ratio under the same restricted source
+
+Claim 7466616542 freezes the complete 1271-byte anonymous interface in
+[interfaces/N01PhysicalLaw.lean.txt](interfaces/N01PhysicalLaw.lean.txt). Its
+[plan](PHYSICAL_RATIO_LAW_PLAN.md) adds six obligations to the existing graph.
+The raw X,F entries are jointly measurable. Their literal B06 spectral ratio has
+the stated ordinary derivative floor on every entire closed slice. The same
+restricted measure sees the actual H-graph and PSD relation almost everywhere;
+B06 then identifies the actual weighted-column reading with that measurable raw
+representative. The consumer derives both AEMeasurable and the N01 image bound.
+It does not assume either conclusion, a measurable H, an SFinite transverse
+measure, or positivity away from the sampling graph.
+
+The complete header, explicit complex Borel import, source and ownership
+reviews, and fixed source originals are stage-one material. No C4 body or native
+result exists in this publication. The original three roles may implement only
+after root and independent full fixed-commit readbacks. Physical directions,
+whole-box floors, signed spectral branches and the actual sampled law keep their
+existing owners.
+
+C3 candidate 02 and its exact private replay were published and fully read back
+at b77200d019787416599f8386c0d61de674a765c4. The canonical C3 path remains absent.
+Its graph status now records that uncompiled candidate without changing its
+1171-byte head or six original mathematical steps. The old 35669 request never
+contained C3 or C4; its final outcome is still UNKNOWN after transport loss.
+Its 38 inputs are recoverable from the published index, not evidence of a run.
+The previous C3 publication's four actual PRE/POST notes are preserved in this
+stage-one evidence. Accepted results remain 2 public theorems and 4 anonymous
+consumers; the exact Theorem 1 remains OPEN.

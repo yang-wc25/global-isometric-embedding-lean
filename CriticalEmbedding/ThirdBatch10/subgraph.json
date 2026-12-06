@@ -549,7 +549,7 @@
       "header_bytes": 1171,
       "header_git_blob": "baef2f72ed9e0bf61c02b2f45846cf02fe38ccab",
       "header_sha256": "2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc",
-      "status": "phase_one_registered_not_implemented",
+      "status": "implemented_candidate_archived_uncompiled; no_C3_native_run",
       "implementation_gate": "requires_root_and_independent_complete_fixed_commit_readback",
       "plan": "COLUMN_JET_PLAN.md",
       "plan_bytes": 5561,
@@ -628,7 +628,130 @@
         "same measurable sampling law and normalized density",
         "actual N01 application and global iteration"
       ],
-      "phase_one_evidence": "verification/column-jet-phase1-01/MANIFEST.json"
+      "phase_one_evidence": "verification/column-jet-phase1-01/MANIFEST.json",
+      "phase_one_completed": {
+        "commit": "b66bc94fb6163dfd76c8bbad4c30934658348013",
+        "root_and_independent_full_readback": true,
+        "root_received_independent_full_note_utc": "2026-12-06T22:23:34Z"
+      },
+      "candidate_snapshot": {
+        "commit": "b77200d019787416599f8386c0d61de674a765c4",
+        "source": "verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetCheck.lean.txt",
+        "source_bytes": 5374,
+        "source_git_blob": "3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e",
+        "query": "verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetNativeVerification.lean.txt",
+        "query_bytes": 6677,
+        "query_git_blob": "aa205ad2025b504d5a6d3b83b324a387c4320d0b",
+        "canonical_installed": false,
+        "query_run": false,
+        "native_results": []
+      },
+      "predecessor_execution": {
+        "request": "tb10-successors-01",
+        "session": 35669,
+        "terminal": "UNKNOWN",
+        "c3_is_not_among_original_38_inputs": true,
+        "recovery_index": "verification/column-jet-candidate-recovery-01/successor-input-index.json"
+      }
+    },
+    {
+      "id": "TB10.N01.C4",
+      "claim": 7466616542,
+      "parent": "Q02.03",
+      "new_public_declarations": 0,
+      "path": "CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean",
+      "header": "interfaces/N01PhysicalLaw.lean.txt",
+      "header_bytes": 1271,
+      "header_git_blob": "10f3b129059bd1d619712927b8f4243f34ae67e5",
+      "header_sha256": "f0473bac1ae0380b02c8ccf7b9d322c1641cf3d6447639d3d24d36a74cf45188",
+      "status": "phase_one_registered_not_implemented",
+      "implementation_gate": "requires_root_and_independent_complete_fixed_commit_readback",
+      "plan": "PHYSICAL_RATIO_LAW_PLAN.md",
+      "plan_bytes": 8136,
+      "plan_sha256": "9258390a543d8643eb57443619b32398b41813e4eabe6e29f8e53d2c81d08ed0",
+      "source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+      "source_lines": [
+        "1952-1957",
+        "2428-2441",
+        "2808-2829",
+        "2846-2851"
+      ],
+      "direct_imports": [
+        "CriticalEmbedding.NewBatch06.PhysicalGram",
+        "CriticalEmbedding.ThirdBatch10.SubmersionSlicing",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Complex"
+      ],
+      "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "native_results": [],
+      "main_theorem_proved": false,
+      "nodes": [
+        {
+          "id": "C4.1",
+          "requires": [
+            "actual_joint_entrywise_X_F_measurability",
+            "B06.phaseRowGram",
+            "Mathlib.Complex.continuous_conj",
+            "Mathlib.Finset.measurable_fun_sum"
+          ],
+          "goal": "all entries of the same raw complex Gram table are jointly measurable"
+        },
+        {
+          "id": "C4.2",
+          "requires": [
+            "C4.1",
+            "Mathlib.Matrix.det_fin_two",
+            "Mathlib.Complex.continuous_re",
+            "Mathlib.Complex.continuous_im",
+            "Mathlib.Real.continuous_sqrt",
+            "Mathlib.Measurable.div",
+            "B06.spectralRatio"
+          ],
+          "goal": "the actual total raw spectral ratio is globally measurable without a positive-determinant hypothesis"
+        },
+        {
+          "id": "C4.3",
+          "requires": [
+            "C4.2",
+            "actual_raw_derivative_floor_on_whole_closed_slices",
+            "TB10.N01.N6"
+          ],
+          "goal": "the same restricted product source has the N01 raw-ratio pushforward bound"
+        },
+        {
+          "id": "C4.4",
+          "requires": [
+            "actual_same_source_ae_phase_graph_and_psd",
+            "B06.sqrtWeightedColumns_gram_eq_phaseRowGram"
+          ],
+          "goal": "the actual weighted-column ratio equals the raw ratio almost everywhere for this same restricted source"
+        },
+        {
+          "id": "C4.5",
+          "requires": [
+            "C4.2",
+            "C4.3",
+            "C4.4",
+            "Mathlib.AEMeasurable.congr",
+            "Mathlib.Measure.map_congr"
+          ],
+          "goal": "derive both actual ratio AEMeasurable and its exact same-source pushforward domination"
+        },
+        {
+          "id": "C4.6",
+          "requires": [
+            "C4.5"
+          ],
+          "goal": "actual explicit target, strict exact source, identical private proof with full two-universe type and standard axioms, then default Lake"
+        }
+      ],
+      "remaining_owner_obligations": [
+        "the actual jointly measurable raw tables or buffered representatives",
+        "the chosen physical coordinate and whole-box raw derivative floor",
+        "positive determinant and actual signed branch identification when needed",
+        "the actual drawn law, source density and uniform constants"
+      ],
+      "phase_one_evidence": "verification/physical-law-phase1-01/MANIFEST.json",
+      "predecessor_recovery_evidence": "verification/physical-law-phase1-01/restoration-observation.json"
     }
   ]
 }
