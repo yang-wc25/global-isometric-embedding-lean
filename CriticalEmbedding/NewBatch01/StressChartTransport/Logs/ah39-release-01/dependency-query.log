@@ -1,0 +1,371 @@
+@CriticalEmbedding.NewBatch01.exists_smooth_central_kernel_mixedStress_family.{u_1, u_2, u_3,
+    u_4} : ∀ {D : Type u_1} {S : Type u_2} {V : Type u_3} {W : Type u_4} [inst : NormedAddCommGroup.{u_1} D]
+  [inst_1 : NormedSpace.{0, u_1} ℝ D] [inst_2 : NormedAddCommGroup.{u_2} S] [inst_3 : InnerProductSpace.{0, u_2} ℝ S]
+  [inst_4 : FiniteDimensional.{0, u_2} ℝ S] [inst_5 : NormedAddCommGroup.{u_3} V] [inst_6 : NormedSpace.{0, u_3} ℝ V]
+  [inst_7 : FiniteDimensional.{0, u_3} ℝ V] [inst_8 : NormedAddCommGroup.{u_4} W]
+  [inst_9 : InnerProductSpace.{0, u_4} ℝ W]
+  (j : LinearEquiv.{0, 0, u_2, u_3} (RingHom.id.{0} ℝ) S (GlobalEmbedding.Paper.SymmetricSquare.{u_3} V))
+  (B : D → ContinuousLinearMap.{0, 0, u_2, u_4} (RingHom.id.{0} ℝ) S W) (p₀ : D) {O : Set.{u_1} D},
+  IsOpen.{u_1} O →
+    Membership.mem.{u_1, u_1} O p₀ →
+      ContDiffOn.{0, u_1, max u_2 u_4} ℝ (↑Top.top.{0}) B O →
+        Function.Surjective.{u_2 + 1, u_4 + 1} ⇑(B p₀) →
+          ∃ c L,
+            CriticalEmbedding.Phase1.KernelAtlasChart.domain.{u_1, u_2, u_4, u_2} c ⊆ O ∧
+              Eq.{u_2 + 1} (CriticalEmbedding.Phase1.KernelAtlasChart.inclusion.{u_1, u_2, u_4, u_2} c p₀)
+                  (Submodule.subtypeL.{0, u_2} (LinearMap.ker.{0, 0, u_2, u_4} ↑(B p₀))) ∧
+                Eq.{u_2 + 1} (CriticalEmbedding.Phase1.KernelAtlasChart.coordinates.{u_1, u_2, u_4, u_2} c)
+                    (Submodule.orthogonalProjectionOnto.{0, u_2} (LinearMap.ker.{0, 0, u_2, u_4} ↑(B p₀))) ∧
+                  ContDiffOn.{0, u_1, max u_2 u_3} ℝ (↑Top.top.{0}) L
+                      (CriticalEmbedding.Phase1.KernelAtlasChart.domain.{u_1, u_2, u_4, u_2} c) ∧
+                    Eq.{max (u_2 + 1) (u_3 + 1)} (L p₀)
+                        (CriticalEmbedding.NewBatch01.mixedStressRieszPencil.{u_3, u_2, u_4} j (B p₀)) ∧
+                      ∀ (p : D),
+                        Membership.mem.{u_1, u_1}
+                            (CriticalEmbedding.Phase1.KernelAtlasChart.domain.{u_1, u_2, u_4, u_2} c) p →
+                          ∀ (ξ : StrongDual.{0, u_3} ℝ V),
+                            Eq.{max (u_2 + 1) (u_3 + 1)} ((L p) ξ)
+                                (ContinuousLinearMap.comp.{0, 0, 0, u_3, u_2, u_2}
+                                  (↑↑(LinearIsometryEquiv.symm.{0, 0, u_2, u_2}
+                                        (InnerProductSpace.toDual.{0, u_2} ℝ
+                                          ↥(LinearMap.ker.{0, 0, u_2, u_4} ↑(B p₀)))))
+                                  ((CriticalEmbedding.Phase1.coordinatePencilOperator.{u_2, u_3, u_2} j ξ)
+                                    (CriticalEmbedding.Phase1.KernelAtlasChart.inclusion.{u_1, u_2, u_4, u_2} c p))) ∧
+                              Eq.{u_3 + 1} (LinearMap.ker.{0, 0, u_3, u_2} ↑((L p) ξ))
+                                (LinearMap.ker.{0, 0, u_3, u_2}
+                                  ↑(CriticalEmbedding.Phase1.mixedStressPencil.{u_3, u_2, u_4} j (B p) ξ))
+'CriticalEmbedding.NewBatch01.exists_smooth_central_kernel_mixedStress_family' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CriticalEmbedding.NewBatch01.exists_central_kernel_mixedStress_joint_schur_data.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {D : Type u_1} {S : Type u_2} {V : Type u_3} {W : Type u_4} {P : Type u_5}
+  [inst : NormedAddCommGroup.{u_1} D] [inst_1 : NormedSpace.{0, u_1} ℝ D] [inst_2 : NormedAddCommGroup.{u_2} S]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ S] [inst_4 : FiniteDimensional.{0, u_2} ℝ S]
+  [inst_5 : NormedAddCommGroup.{u_3} V] [inst_6 : NormedSpace.{0, u_3} ℝ V] [inst_7 : FiniteDimensional.{0, u_3} ℝ V]
+  [inst_8 : NormedAddCommGroup.{u_4} W] [inst_9 : InnerProductSpace.{0, u_4} ℝ W] [inst_10 : NormedAddCommGroup.{u_5} P]
+  [inst_11 : NormedSpace.{0, u_5} ℝ P]
+  (j : LinearEquiv.{0, 0, u_2, u_3} (RingHom.id.{0} ℝ) S (GlobalEmbedding.Paper.SymmetricSquare.{u_3} V))
+  (B : D → ContinuousLinearMap.{0, 0, u_2, u_4} (RingHom.id.{0} ℝ) S W) (p₀ : D) {O : Set.{u_1} D},
+  IsOpen.{u_1} O →
+    Membership.mem.{u_1, u_1} O p₀ →
+      ContDiffOn.{0, u_1, max u_2 u_4} ℝ (↑Top.top.{0}) B O →
+        Function.Surjective.{u_2 + 1, u_4 + 1} ⇑(B p₀) →
+          ∃ c L,
+            CriticalEmbedding.Phase1.KernelAtlasChart.domain.{u_1, u_2, u_4, u_2} c ⊆ O ∧
+              Eq.{u_2 + 1} (CriticalEmbedding.Phase1.KernelAtlasChart.inclusion.{u_1, u_2, u_4, u_2} c p₀)
+                  (Submodule.subtypeL.{0, u_2} (LinearMap.ker.{0, 0, u_2, u_4} ↑(B p₀))) ∧
+                Eq.{u_2 + 1} (CriticalEmbedding.Phase1.KernelAtlasChart.coordinates.{u_1, u_2, u_4, u_2} c)
+                    (Submodule.orthogonalProjectionOnto.{0, u_2} (LinearMap.ker.{0, 0, u_2, u_4} ↑(B p₀))) ∧
+                  ContDiffOn.{0, u_1, max u_2 u_3} ℝ (↑Top.top.{0}) L
+                      (CriticalEmbedding.Phase1.KernelAtlasChart.domain.{u_1, u_2, u_4, u_2} c) ∧
+                    Eq.{max (u_2 + 1) (u_3 + 1)} (L p₀)
+                        (CriticalEmbedding.NewBatch01.mixedStressRieszPencil.{u_3, u_2, u_4} j (B p₀)) ∧
+                      (∀ (p : D),
+                          Membership.mem.{u_1, u_1}
+                              (CriticalEmbedding.Phase1.KernelAtlasChart.domain.{u_1, u_2, u_4, u_2} c) p →
+                            ∀ (ξ : StrongDual.{0, u_3} ℝ V),
+                              Eq.{max (u_2 + 1) (u_3 + 1)} ((L p) ξ)
+                                  (ContinuousLinearMap.comp.{0, 0, 0, u_3, u_2, u_2}
+                                    (↑↑(LinearIsometryEquiv.symm.{0, 0, u_2, u_2}
+                                          (InnerProductSpace.toDual.{0, u_2} ℝ
+                                            ↥(LinearMap.ker.{0, 0, u_2, u_4} ↑(B p₀)))))
+                                    ((CriticalEmbedding.Phase1.coordinatePencilOperator.{u_2, u_3, u_2} j ξ)
+                                      (CriticalEmbedding.Phase1.KernelAtlasChart.inclusion.{u_1, u_2, u_4, u_2} c p))) ∧
+                                Eq.{u_3 + 1} (LinearMap.ker.{0, 0, u_3, u_2} ↑((L p) ξ))
+                                  (LinearMap.ker.{0, 0, u_3, u_2}
+                                    ↑(CriticalEmbedding.Phase1.mixedStressPencil.{u_3, u_2, u_4} j (B p) ξ))) ∧
+                        ∀
+                          (e :
+                            ContinuousLinearEquiv.{0, 0, u_5, u_3} (RingHom.id.{0} ℝ) (Prod.{0, u_5} ℝ P)
+                              (StrongDual.{0, u_3} ℝ V))
+                          (θ₀ : P),
+                          have M := fun w => (L w.1) (e (Prod.mk.{0, u_5} 1 w.2));
+                          have M₀ := M (Prod.mk.{u_1, u_5} p₀ θ₀);
+                          have Ω :=
+                            Inter.inter.{max u_1 u_5}
+                              (SProd.sprod.{u_1, u_5, max u_1 u_5}
+                                (CriticalEmbedding.Phase1.KernelAtlasChart.domain.{u_1, u_2, u_4, u_2} c)
+                                Set.univ.{u_5})
+                              (Set.preimage.{max u_1 u_5, max u_2 u_3} M
+                                (Set.ofPred.{max u_2 u_3} fun C =>
+                                  ContinuousLinearMap.IsInvertible.{0, u_2, u_2}
+                                    (GlobalEmbedding.Upgrade.rankQBlockA.{u_3, u_2} M₀ C)));
+                          have R := fun w => GlobalEmbedding.Upgrade.rankQSchur.{u_3, u_2} M₀ (M w);
+                          IsOpen.{max u_1 u_5} Ω ∧
+                            Membership.mem.{max u_5 u_1, max u_1 u_5} Ω (Prod.mk.{u_1, u_5} p₀ θ₀) ∧
+                              ContDiffOn.{0, max u_1 u_5, max u_2 u_3} ℝ (↑Top.top.{0}) R Ω ∧
+                                ∀ (δp : D) (δθ : P),
+                                  Eq.{max (u_2 + 1) (u_3 + 1)}
+                                    ((fderiv.{0, max u_1 u_5, max u_2 u_3} ℝ R (Prod.mk.{u_1, u_5} p₀ θ₀))
+                                      (Prod.mk.{u_1, u_5} δp δθ))
+                                    ((GlobalEmbedding.Upgrade.rankQNormalBlock.{u_3, u_2} M₀)
+                                      (HAdd.hAdd.{max u_2 u_3, max u_2 u_3, max u_2 u_3}
+                                        (((fderiv.{0, u_1, max u_2 u_3} ℝ L p₀) δp) (e (Prod.mk.{0, u_5} 1 θ₀)))
+                                        ((L p₀) (e (Prod.mk.{0, u_5} 0 δθ)))))
+'CriticalEmbedding.NewBatch01.exists_central_kernel_mixedStress_joint_schur_data' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CriticalEmbedding.NewBatch01.exists_native_ordinary_family_at_elected_mixedStress_angle.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : ∀ {D : Type u_1} {E : Type u_2} {V : Type u_3} {S : Type u_4} {Y : Type u_5} {M : Type u_6}
+  [inst : NormedAddCommGroup.{u_1} D] [inst_1 : NormedSpace.{0, u_1} ℝ D] [CompleteSpace.{u_1} D]
+  [inst_3 : NormedAddCommGroup.{u_2} E] [inst_4 : NormedSpace.{0, u_2} ℝ E] [inst_5 : FiniteDimensional.{0, u_2} ℝ E]
+  [inst_6 : NormedAddCommGroup.{u_3} V] [inst_7 : NormedSpace.{0, u_3} ℝ V] [inst_8 : FiniteDimensional.{0, u_3} ℝ V]
+  [inst_9 : NormedAddCommGroup.{u_4} S] [inst_10 : InnerProductSpace.{0, u_4} ℝ S]
+  [inst_11 : FiniteDimensional.{0, u_4} ℝ S] [inst_12 : NormedAddCommGroup.{u_5} Y]
+  [inst_13 : InnerProductSpace.{0, u_5} ℝ Y] [inst_14 : TopologicalSpace.{u_6} M]
+  [inst_15 : ChartedSpace.{u_3, u_6} V M]
+  [inst_16 : IsManifold.{0, u_3, u_3, u_6} (modelWithCornersSelf.{0, u_3} ℝ V) (↑Top.top.{0}) M] {r : ℕ},
+  LE.le.{0} 4 r →
+    ∀ (j : LinearEquiv.{0, 0, u_4, u_3} (RingHom.id.{0} ℝ) S (GlobalEmbedding.Paper.SymmetricSquare.{u_3} V))
+      (B : D → ContinuousLinearMap.{0, 0, u_4, u_5} (RingHom.id.{0} ℝ) S Y) (p₀ : D) {O : Set.{u_1} D},
+      IsOpen.{u_1} O →
+        Membership.mem.{u_1, u_1} O p₀ →
+          ContDiffOn.{0, u_1, max u_4 u_5} ℝ (↑Top.top.{0}) B O →
+            Function.Surjective.{u_4 + 1, u_5 + 1} ⇑(B p₀) →
+              Eq.{1} (Module.finrank.{0, u_4} ℝ S)
+                  (HAdd.hAdd.{0, 0, 0} (Module.finrank.{0, u_5} ℝ Y) (Module.finrank.{0, u_3} ℝ V)) →
+                ∀
+                  (e :
+                    ContinuousLinearEquiv.{0, 0, u_2, u_3} (RingHom.id.{0} ℝ) (Prod.{0, u_2} ℝ E)
+                      (StrongDual.{0, u_3} ℝ V)),
+                  Eq.{1}
+                      (Module.finrank.{0, u_3} ℝ
+                        ↥(LinearMap.ker.{0, 0, u_3, u_4}
+                            ↑(CriticalEmbedding.Phase1.mixedStressPencil.{u_3, u_4, u_5} j (B p₀)
+                                (e (Prod.mk.{0, u_2} 1 0)))))
+                      r →
+                    Function.Surjective.{u_3 + 1, max (u_3 + 1) (u_4 + 1)}
+                        ⇑(ContinuousLinearMap.comp.{0, 0, 0, u_3, max u_3 u_4, max u_3 u_4}
+                            (GlobalEmbedding.Upgrade.rankQNormalBlock.{u_3, u_4}
+                              ((CriticalEmbedding.NewBatch01.mixedStressRieszPencil.{u_3, u_4, u_5} j (B p₀))
+                                (e (Prod.mk.{0, u_2} 1 0))))
+                            (CriticalEmbedding.NewBatch01.mixedStressRieszPencil.{u_3, u_4, u_5} j (B p₀))) →
+                      have κ := fun p θ =>
+                        Module.finrank.{0, u_3} ℝ
+                          ↥(LinearMap.ker.{0, 0, u_3, u_4}
+                              ↑(CriticalEmbedding.Phase1.mixedStressPencil.{u_3, u_4, u_5} j (B p)
+                                  (e (Prod.mk.{0, u_2} 1 θ))));
+                      ∃ d U₀,
+                        IsOpen.{u_2} U₀ ∧
+                          Membership.mem.{u_2, u_2} U₀ 0 ∧
+                            Membership.mem.{u_2, u_2}
+                                (closure.{u_2} (Inter.inter.{u_2} U₀ (Set.ofPred.{u_2} fun θ => Eq.{1} (κ p₀ θ) 2))) 0 ∧
+                              let Z :=
+                                Prod.{0, 0}
+                                  (CriticalEmbedding.Coefficients.Continuation.RectPivotData (HSub.hSub.{0, 0, 0} r 2) 2
+                                    2)
+                                  (Fin d → ℝ);
+                              Eq.{1} (HAdd.hAdd.{0, 0, 0} (Module.finrank.{0, 0} ℝ Z) 5) (Module.finrank.{0, u_3} ℝ V) ∧
+                                ∀ (θ : E),
+                                  Membership.mem.{u_2, u_2} U₀ θ →
+                                    Eq.{1} (κ p₀ θ) 2 →
+                                      ∃ H Ψ z₀,
+                                        Membership.mem.{0, 0}
+                                            (PartialEquiv.source.{0, u_2}
+                                              (PartialHomeomorph.toPartialEquiv.{0, u_2}
+                                                (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_2} H)))
+                                            z₀ ∧
+                                          Eq.{u_2 + 1} (↑(↑H z₀)) θ ∧
+                                            AnalyticAt.{0, u_2, 0} ℝ Ψ θ ∧
+                                              ∀
+                                                (g :
+                                                  Bundle.ContMDiffRiemannianMetric.{u_3, u_3, u_6, u_3, u_3}
+                                                    (modelWithCornersSelf.{0, u_3} ℝ V) (↑Top.top.{0}) V
+                                                    (TangentSpace.{u_3, 0, u_3, u_6}
+                                                      (modelWithCornersSelf.{0, u_3} ℝ V)))
+                                                (x : D → M) (P : Set.{u_1} D),
+                                                IsOpen.{u_1} P →
+                                                  Membership.mem.{u_1, u_1} P p₀ →
+                                                    ContMDiffOn.{0, u_1, u_1, u_1, u_3, u_3, u_6}
+                                                        (modelWithCornersSelf.{0, u_1} ℝ D)
+                                                        (modelWithCornersSelf.{0, u_3} ℝ V) (↑Top.top.{0}) x P →
+                                                      let Fₜ :=
+                                                        TangentSpace.{u_3, 0, u_3, u_6}
+                                                          (modelWithCornersSelf.{0, u_3} ℝ V);
+                                                      have i := x p₀;
+                                                      have P' :=
+                                                        Inter.inter.{u_1} P
+                                                          (Set.preimage.{u_1, u_6} x
+                                                            (Bundle.Trivialization.baseSet.{u_6, u_3, max u_3 u_6}
+                                                              (trivializationAt.{u_6, u_3, u_3} V Fₜ i)));
+                                                      have A := fun p =>
+                                                        ContinuousLinearMap.inCoordinates.{u_6, u_3, u_3, 0, 0, u_6,
+                                                            u_3, u_3}
+                                                          V Fₜ (StrongDual.{0, u_3} ℝ V)
+                                                          (fun y => StrongDual.{0, u_3} ℝ (Fₜ y)) i (x p) i (x p)
+                                                          (Bundle.ContMDiffRiemannianMetric.inner.{u_3, u_3, u_6, u_3,
+                                                              u_3}
+                                                            g (x p));
+                                                      have G := fun p =>
+                                                        LinearMap.BilinMap.toQuadraticMap.{0, u_3, 0}
+                                                          (ContinuousLinearMap.toLinearMap₁₂.{0, 0, 0, u_3, u_3, 0}
+                                                            (CriticalEmbedding.Phase1.dualMetricInCoordinates.{u_3}
+                                                              (A p)));
+                                                      ∃ U W X ψ δ,
+                                                        IsOpen.{u_1} U ∧
+                                                          Membership.mem.{u_1, u_1} U p₀ ∧
+                                                            U ⊆ Inter.inter.{u_1} O P' ∧
+                                                              IsOpen.{0} W ∧
+                                                                Membership.mem.{0, 0} W z₀ ∧
+                                                                  W ⊆
+                                                                      PartialEquiv.source.{0, u_2}
+                                                                        (PartialHomeomorph.toPartialEquiv.{0, u_2}
+                                                                          (OpenPartialHomeomorph.toPartialHomeomorph.{0,
+                                                                              u_2}
+                                                                            H)) ∧
+                                                                    IsOpen.{u_2} X ∧
+                                                                      Membership.mem.{u_2, u_2} X θ ∧
+                                                                        LT.lt.{0} 0 δ ∧
+                                                                          IsCompact.{0} (Metric.closedBall.{0} z₀ δ) ∧
+                                                                            Metric.closedBall.{0} z₀ δ ⊆ W ∧
+                                                                              ContDiffOn.{0, u_1, u_2} ℝ (↑Top.top.{0})
+                                                                                  ψ (SProd.sprod.{u_1, 0, u_1} U W) ∧
+                                                                                (∀ (z : Z),
+                                                                                    Membership.mem.{0, 0} W z →
+                                                                                      Eq.{u_2 + 1}
+                                                                                        (ψ (Prod.mk.{u_1, 0} p₀ z))
+                                                                                        ↑(↑H z)) ∧
+                                                                                  (∀ (p : D),
+                                                                                      Membership.mem.{u_1, u_1} U p →
+                                                                                        ∀ (z : Z),
+                                                                                          Membership.mem.{0, 0} W z →
+                                                                                            Membership.mem.{u_2, u_2} X
+                                                                                                (ψ
+                                                                                                  (Prod.mk.{u_1, 0} p
+                                                                                                    z)) ∧
+                                                                                              Eq.{1}
+                                                                                                  (Ψ
+                                                                                                    (ψ
+                                                                                                      (Prod.mk.{u_1, 0}
+                                                                                                        p z)))
+                                                                                                  z ∧
+                                                                                                ∀ (y : E),
+                                                                                                  Membership.mem.{u_2,
+                                                                                                        u_2}
+                                                                                                      X y →
+                                                                                                    (Eq.{1} (κ p y) 2 ∧
+                                                                                                        Eq.{1} (Ψ y) z ↔
+                                                                                                      Eq.{u_2 + 1}
+                                                                                                        (ψ
+                                                                                                          (Prod.mk.{u_1,
+                                                                                                              0}
+                                                                                                            p z))
+                                                                                                        y)) ∧
+                                                                                    have ξ := fun q =>
+                                                                                      e (Prod.mk.{0, u_2} 1 (ψ q));
+                                                                                    have ν := fun q =>
+                                                                                      HSMul.hSMul.{0, u_3, u_3}
+                                                                                        (Inv.inv.{0} √((G q.1) (ξ q)))
+                                                                                        (ξ q);
+                                                                                    ContDiffOn.{0, u_1, u_3} ℝ
+                                                                                        (↑Top.top.{0}) ν
+                                                                                        (SProd.sprod.{u_1, 0, u_1} U
+                                                                                          W) ∧
+                                                                                      (∀ (q : Prod.{u_1, 0} D Z),
+                                                                                          Membership.mem.{u_1, u_1}
+                                                                                              (SProd.sprod.{u_1, 0, u_1}
+                                                                                                U W)
+                                                                                              q →
+                                                                                            Eq.{1} ((G q.1) (ν q)) 1 ∧
+                                                                                              Eq.{u_3 + 1}
+                                                                                                  (LinearMap.ker.{0, 0,
+                                                                                                      u_3, u_4}
+                                                                                                    ↑(CriticalEmbedding.Phase1.mixedStressPencil.{u_3,
+                                                                                                          u_4, u_5}
+                                                                                                        j (B q.1)
+                                                                                                        (ν q)))
+                                                                                                  (LinearMap.ker.{0, 0,
+                                                                                                      u_3, u_4}
+                                                                                                    ↑(CriticalEmbedding.Phase1.mixedStressPencil.{u_3,
+                                                                                                          u_4, u_5}
+                                                                                                        j (B q.1)
+                                                                                                        (ξ q))) ∧
+                                                                                                Eq.{1}
+                                                                                                  (Module.finrank.{0,
+                                                                                                      u_3}
+                                                                                                    ℝ
+                                                                                                    ↥(LinearMap.ker.{0,
+                                                                                                          0, u_3, u_4}
+                                                                                                        ↑(CriticalEmbedding.Phase1.mixedStressPencil.{u_3,
+                                                                                                              u_4, u_5}
+                                                                                                            j (B q.1)
+                                                                                                            (ν q))))
+                                                                                                  2) ∧
+                                                                                        ∀ (T : Set.{u_1} D),
+                                                                                          IsCompact.{u_1} T →
+                                                                                            T ⊆ U →
+                                                                                              ∀
+                                                                                                (μ :
+                                                                                                  MeasureTheory.Measure.{0}
+                                                                                                    Z),
+                                                                                                MeasureTheory.Measure.IsAddHaarMeasure.{0}
+                                                                                                    μ →
+                                                                                                  ∃ C₀ ε N,
+                                                                                                    LT.lt.{0} 0 C₀ ∧
+                                                                                                      LT.lt.{0} 0 ε ∧
+                                                                                                        LT.lt.{0} 0 N ∧
+                                                                                                          ∀ (p : D),
+                                                                                                            Membership.mem.{u_1,
+                                                                                                                  u_1}
+                                                                                                                T p →
+                                                                                                              ∀
+                                                                                                                (Q :
+                                                                                                                  QuadraticForm.{0,
+                                                                                                                      u_3}
+                                                                                                                    ℝ
+                                                                                                                    (StrongDual.{0,
+                                                                                                                        u_3}
+                                                                                                                      ℝ
+                                                                                                                      V)),
+                                                                                                                Eq.{1}
+                                                                                                                    (CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm.{u_2}
+                                                                                                                      (QuadraticMap.comp.{0,
+                                                                                                                          u_2,
+                                                                                                                          u_3,
+                                                                                                                          0}
+                                                                                                                        Q
+                                                                                                                        ↑↑e))
+                                                                                                                    1 →
+                                                                                                                  ∀
+                                                                                                                    (t :
+                                                                                                                      ℝ),
+                                                                                                                    LT.lt.{0}
+                                                                                                                        0
+                                                                                                                        t →
+                                                                                                                      LT.lt.{0}
+                                                                                                                          t
+                                                                                                                          ε →
+                                                                                                                        LE.le.{0}
+                                                                                                                          (μ
+                                                                                                                            (Set.ofPred.{0}
+                                                                                                                              fun
+                                                                                                                                z =>
+                                                                                                                              Membership.mem.{0,
+                                                                                                                                    0}
+                                                                                                                                  (Metric.closedBall.{0}
+                                                                                                                                    z₀
+                                                                                                                                    δ)
+                                                                                                                                  z ∧
+                                                                                                                                LE.le.{0}
+                                                                                                                                  (abs.{0}
+                                                                                                                                    (Q
+                                                                                                                                      (ν
+                                                                                                                                        (Prod.mk.{u_1,
+                                                                                                                                            0}
+                                                                                                                                          p
+                                                                                                                                          z))))
+                                                                                                                                  t))
+                                                                                                                          (ENNReal.ofReal
+                                                                                                                            (HMul.hMul.{0,
+                                                                                                                                0,
+                                                                                                                                0}
+                                                                                                                              C₀
+                                                                                                                              (HPow.hPow.{0,
+                                                                                                                                  0,
+                                                                                                                                  0}
+                                                                                                                                t
+                                                                                                                                (Inv.inv.{0}
+                                                                                                                                  ↑N))))
+'CriticalEmbedding.NewBatch01.exists_native_ordinary_family_at_elected_mixedStress_angle' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

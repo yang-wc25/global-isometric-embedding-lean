@@ -1,0 +1,60 @@
+A2-stage: entered proof; remaining_user_hb=781042
+A2-stage: intro complete; remaining_user_hb=780657
+A2-stage: obtain complete; remaining_user_hb=777483
+A2-stage: central corank complete; remaining_user_hb=776261
+A2-stage: normal onto complete; remaining_user_hb=772006
+A2-stage: kernel equality complete; remaining_user_hb=770939
+A2-stage: NativeOut elaborated; remaining_user_hb=758996
+A2-stage: hfamily elaborated; remaining_user_hb=757844
+A2-stage: typed cast complete; remaining_user_hb=757503
+A2-stage: target change complete; remaining_user_hb=756979
+A2-stage: exact closed; remaining_user_hb=756130
+/workspace/scratch/bba1b095a077/recovery/AH39NativeConsumerRecovery03.lean:83:2: error: Unused tactic linter: `run_tac
+  Lean.logInfo m!"A2-stage: entered proof; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/recovery/AH39NativeConsumerRecovery03.lean:86:2: error: Unused tactic linter: `run_tac
+  Lean.logInfo m!"A2-stage: intro complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/recovery/AH39NativeConsumerRecovery03.lean:91:2: error: Unused tactic linter: `run_tac
+  Lean.logInfo
+      m!"A2-stage: obtain complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/recovery/AH39NativeConsumerRecovery03.lean:99:2: error: Unused tactic linter: `run_tac
+  Lean.logInfo
+      m!"A2-stage: central corank complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/recovery/AH39NativeConsumerRecovery03.lean:104:2: error: Unused tactic linter: `run_tac
+  Lean.logInfo
+      m!"A2-stage: normal onto complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/recovery/AH39NativeConsumerRecovery03.lean:114:2: error: Unused tactic linter: `run_tac
+  Lean.logInfo
+      m!"A2-stage: kernel equality complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) /
+          1000)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/recovery/AH39NativeConsumerRecovery03.lean:160:2: error: Unused tactic linter: `run_tac
+  Lean.logInfo
+      m!"A2-stage: NativeOut elaborated; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/recovery/AH39NativeConsumerRecovery03.lean:164:2: error: Unused tactic linter: `run_tac
+  Lean.logInfo
+      m!"A2-stage: hfamily elaborated; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/recovery/AH39NativeConsumerRecovery03.lean:166:2: error: Unused tactic linter: `run_tac
+  Lean.logInfo
+      m!"A2-stage: typed cast complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/bba1b095a077/recovery/AH39NativeConsumerRecovery03.lean:168:2: error: Unused tactic linter: `run_tac
+  Lean.logInfo
+      m!"A2-stage: target change complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}"` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

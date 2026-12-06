@@ -1,0 +1,65 @@
+{
+  "schema": "B01.offline-continuation-03.independent-postpublication.v1",
+  "verdict": "PASS_ACTUAL_POSTPUBLICATION",
+  "checked_utc": "2026-12-06 11:48:06 UTC",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "fresh_main": "49493bf32840d0c663167144b54f886ea71cbeb4",
+  "actual_commit": "49493bf32840d0c663167144b54f886ea71cbeb4",
+  "sole_parent": "5ed4c0fd9164f415d6bd44e8b0290201c511e0fa",
+  "full_parent_tree": "06965883cad149248df115b127246bdf51587747",
+  "full_published_tree": "8ea179cf66ebe82615c7f11523b543ccbed0d24c",
+  "method": "Post-CAS fresh GET of main, both commits, both complete recursive trees, compare, frozen packet, all 24 published blobs and six Issue 1 pages.",
+  "packet": {
+    "git_blob": "2cebfe2c0437da2510bf00bed5b9d31d8d6842b9",
+    "bytes": 143573,
+    "sha256": "036bd76e3a4226f11d19b03ac324d35139e50d4bdb57fa5028263d2c8b64c887"
+  },
+  "untruncated_tree_entries": [
+    11703,
+    11733
+  ],
+  "leaves": [
+    11065,
+    11089
+  ],
+  "old_path_type_mode_size_sha_preserved": 11065,
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 24,
+    "modified": 0,
+    "deleted": 0
+  },
+  "added_bytes": 123769,
+  "actual_blob_full_GETs": 24,
+  "all_24_literal_SHA256_Git_matches": true,
+  "ordered_file_metadata_sha256": "dc139dcff7f424d3f17ed165366c915185225ab75be9d64eb249d2739628bde0",
+  "published_manifest": {
+    "bytes": 8560,
+    "git_blob": "c2ababaf831dedc041f2621801ff258509f6a154",
+    "nonself_files": 23,
+    "nonself_bytes": 115209,
+    "all_fields_match": true
+  },
+  "Issue1": {
+    "comments": 585,
+    "ordered_id_body_sha256": "f7f30e42a7adf925cde57c915bee2bcd9a174cb928e45a53e780538c13c8c87f",
+    "latest": 7456564767
+  },
+  "previous_616_receipts": "Carried prior receipts only. This attestation was produced independently after current main moved.",
+  "new_canonical_Lean_names_claims_native_results": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "reviewer_shell_Python_Lean_remote_writes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "AH39": "OPEN",
+  "Theorem1": "OPEN",
+  "old_session_62332": "UNKNOWN"
+}

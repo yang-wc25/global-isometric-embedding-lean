@@ -1,0 +1,176 @@
+{
+  "schema": "AH39-release-manifest-v1",
+  "compiled_base": "49493bf32840d0c663167144b54f886ea71cbeb4",
+  "base_tree": "8ea179cf66ebe82615c7f11523b543ccbed0d24c",
+  "canonical_source_count": 6,
+  "public_theorems": 1,
+  "anonymous_examples": 3,
+  "final_native_gates": 17,
+  "Theorem1": "OPEN",
+  "raw_evidence_member_count": 108,
+  "raw_evidence_bytes": 10991409,
+  "metadata_snapshot_not_embedded": {
+    "path": "recovery/restoration-git-metadata.json",
+    "bytes": 4710410,
+    "sha256": "5ec83a339e8e07376f72255f3ce15176f87d08e35163ca989cf1fd817b84baaa",
+    "git_blob": "5db2d96b221a40c2fab0c6a27a555280979b8e83"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Fixed.lean",
+      "bytes": 4524,
+      "sha256": "24ede0b027917ee39812b8d3df88092805c8801c77b255800a45c4e36563dd1c",
+      "git_blob": "66ea16be539a0c428abe1c409a78fc61360ebdf2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Consumer.lean",
+      "bytes": 2659,
+      "sha256": "1f158061259dad6e5df13af2e12cfabaf3890200607e0fc7738c88852e065adc",
+      "git_blob": "445d2b362e411fde560079528c7465e7cdde841d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/NativeConsumer.lean",
+      "bytes": 9338,
+      "sha256": "5a83f87162d538be8776fb9b149a679952e2f4ed374fd94f78ec68ac4f33f155",
+      "git_blob": "839fca503a292b7ab92049f01835d40a6b06581c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/SchurConsumer.lean",
+      "bytes": 8019,
+      "sha256": "915a62ed9f991670d1ad2a5419a50db0ddb99c4300d9a652df4146a5c1d48e55",
+      "git_blob": "907289537bd032cf16384515a7b7b1d3bc314436"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/All.lean",
+      "bytes": 63,
+      "sha256": "6393e8934ac02ace85fd933644ba9a35b092d17b2ca3438b5cbfcfcb1a546b3e",
+      "git_blob": "d059519af3231173a496d1fb1f50e5ba70f1f3df"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Checks.lean",
+      "bytes": 457,
+      "sha256": "ea81cc20d44c2b9989d99c69f81b345e157d669b9cf98695abcf8b8c203f2ec9",
+      "git_blob": "d5a81acd2fc81ab3e04637c5b4c7be52989b8528"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/EVIDENCE_INDEX.json",
+      "bytes": 32320,
+      "sha256": "bad621cbf8cf31e42272d743c4abd76568e7cdaa8de042cb5a1f99a537807fe6",
+      "git_blob": "4832751356708ff860f9e724f890b6023bfb0306"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/README.md",
+      "bytes": 10799,
+      "sha256": "ea2f0803e3f5205f929d65e523bda68f4d039b996243584e6730910d794bcee0",
+      "git_blob": "3671ea7e7df4f64d9053c53996fbf865742502b9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/default-lake.log",
+      "bytes": 1859,
+      "sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d",
+      "git_blob": "edf47cd0eb65184b406252158a766c3a3bf512be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/dependency-query.log",
+      "bytes": 35823,
+      "sha256": "087af09eaba4416927b7a9654fe17894e7c529a631f0f90c61aadfcd261cef83",
+      "git_blob": "5abbec91ce739840876f62047c68258f5a7cc0d2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/independent-native-review.json",
+      "bytes": 7929,
+      "sha256": "59e7d9065c897883c0ffb550f55eac589b34bc74aebfce31c7d19c5a8b2b2bfd",
+      "git_blob": "9722244a5e4f3ba056caf761bf0d16967fafdaf4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/independent-observer-review.json",
+      "bytes": 2616,
+      "sha256": "68fc78663d4a83b6cce466d7ff3969a8e63c91d364b844491a9f617add1eebc5",
+      "git_blob": "70490e1986264f710fb89df18d38bda6591c8571"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/independent-renewal-review.json",
+      "bytes": 1409,
+      "sha256": "364db9aec6026af12f28bda188394a3023162147d738e416b4d9c4b54683582b",
+      "git_blob": "b5e0a73b8d363649ab7e15bd905cb6a807c526dd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/independent-restoration-renewal-review.json",
+      "bytes": 1390,
+      "sha256": "f7b748dd4873610aedc43c5187bd9a4c0586f5d712432f1f610ad92958182c1b",
+      "git_blob": "01c7675245370e68eb5ac660a14940be87e6a635"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/input-reuse-map.md",
+      "bytes": 4015,
+      "sha256": "308bd2dc1b89841b00caf77ba0f11b346b297eab657e14e11a1ef5607f67f659",
+      "git_blob": "b42544645cd7e74bc3cb8a24ce508d5d5e01af12"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/joint-lake.log",
+      "bytes": 65435,
+      "sha256": "2596c33e8c49029a4d18d007805d40b438dd2a3198332db7a6594ef869233ef4",
+      "git_blob": "194bbe6b1e915df7b02176fb67a23ddbb82754c8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/native-evidence.json",
+      "bytes": 155453,
+      "sha256": "545a4885589c8b681e667fef24c6da7b966d599ed8491fe2f3f08e381f1facbb",
+      "git_blob": "4fd994a4e6878a0ad9ae53b9e9a2ff810ee4c5bf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/native-renewal-comment.md",
+      "bytes": 3124,
+      "sha256": "05b20538417df00b6ed275c1c3d6ae72bd7e0555954d7cc713049ce12e6d6e7f",
+      "git_blob": "c543d45ebe1d6c9c7ab0cb1d5eaff0bb96c4125c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/output-identity-review.md",
+      "bytes": 2144,
+      "sha256": "ca8196137d193124f7a3d5ca5ef600d6a34a77cd26f62ce742ab890e62c2417f",
+      "git_blob": "469d08d6c2f3353e392677dbc981497e61be47ad"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/previous-publication-independent.json",
+      "bytes": 2066,
+      "sha256": "bc38eba9739730af6a8d0a353ceb5c5dc96d694e99ce77b6bea283fc1bb4214c",
+      "git_blob": "b3b71de19525e670a9868faccfc7a86e360bf2c4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/previous-publication-root.json",
+      "bytes": 10344,
+      "sha256": "41f89c5f0205ce157d78eea5d6d0c8473c1fa948541bade1ac37e0e65e957612",
+      "git_blob": "ddc0840dae93b5240e43d40df35ddcbd150a82f6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/public-query.log",
+      "bytes": 2428,
+      "sha256": "4fd38b6ee2717cc4f3dbb83b23c0191a7256ec43b37f3c827fa2c43c96d3a1a5",
+      "git_blob": "62371d554129c2c254ce762ce748e981fd34b065"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/recovery-evidence.json",
+      "bytes": 536693,
+      "sha256": "3bae8ada913c6c67e9fae2387b1f56fc571fade734770ed141aafe6533ee79f9",
+      "git_blob": "f6207658d97c0b6edd73c46bcfedd619fba2c4e9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/recovery03-diagnostic.log",
+      "bytes": 3929,
+      "sha256": "949e56660bf796b9c9c483ff1fe02bceef939816cab9cf6faee83e1fd969b6ee",
+      "git_blob": "3ad2e61b2b2604620ecc831347fa1bd03d4f9c96"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/root-object-readback.json",
+      "bytes": 13058,
+      "sha256": "22d17896974010c8b9dfed1767e90fef1f3fcc85808b6e86b73f3e2d01dc67ba",
+      "git_blob": "956c75bee4808498ba98b2530c11d854778aac00"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/ah39-release-01/verify_evidence.py",
+      "bytes": 1769,
+      "sha256": "632da39add1256cc32eec69e4df629070a00aa086239aa58af13311f1d51594d",
+      "git_blob": "f542020fc44955865feafd8caab81abbaddc3ed7"
+    }
+  ]
+}

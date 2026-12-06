@@ -1,0 +1,277 @@
+{
+  "dependency_axiom_blocks": [
+    "'CriticalEmbedding.NewBatch01.exists_smooth_central_kernel_mixedStress_family' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+    "'CriticalEmbedding.NewBatch01.exists_central_kernel_mixedStress_joint_schur_data' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+    "'CriticalEmbedding.NewBatch01.exists_native_ordinary_family_at_elected_mixedStress_angle' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]"
+  ],
+  "outputs": [
+    {
+      "module": "Fixed",
+      "lanes": {
+        "author": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Fixed.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Fixed.olean",
+          "identity": {
+            "bytes": 514480,
+            "sha256": "9665e810456f3c0c5c88ec6a8b0c55639f52dce6f4255ac1f7ece58c83bf0928",
+            "git_blob": "3df39b1b91f7be16c55a2311636ae082110ed399"
+          }
+        },
+        "review": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Fixed.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Fixed.olean",
+          "identity": {
+            "bytes": 514480,
+            "sha256": "9665e810456f3c0c5c88ec6a8b0c55639f52dce6f4255ac1f7ece58c83bf0928",
+            "git_blob": "3df39b1b91f7be16c55a2311636ae082110ed399"
+          }
+        },
+        "lake": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/Fixed.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/Fixed.olean",
+          "identity": {
+            "bytes": 514584,
+            "sha256": "8fea4640f74b511639702540e1a942b304b8672dc8e2012a20a9662fdf62f1ab",
+            "git_blob": "d6703c6b647fec522d01b38cfd759c0768d235b4"
+          }
+        }
+      },
+      "all_three_identical": false
+    },
+    {
+      "module": "Consumer",
+      "lanes": {
+        "author": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Consumer.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Consumer.olean",
+          "identity": {
+            "bytes": 4264,
+            "sha256": "f3dab5180f522dd8e0397401160c1b96fb37d9187c0fe166c70ca082217fe6ef",
+            "git_blob": "0b609037f56cf5886da7d081ba883d6c5244b4d5"
+          }
+        },
+        "review": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Consumer.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Consumer.olean",
+          "identity": {
+            "bytes": 4264,
+            "sha256": "f3dab5180f522dd8e0397401160c1b96fb37d9187c0fe166c70ca082217fe6ef",
+            "git_blob": "0b609037f56cf5886da7d081ba883d6c5244b4d5"
+          }
+        },
+        "lake": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/Consumer.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/Consumer.olean",
+          "identity": {
+            "bytes": 4368,
+            "sha256": "bc543a750ecaca3798fdb96bef5928be4b7f78b25aeba7d8787b0b7dd028d290",
+            "git_blob": "fa023c8d4406cbd13bc341d347c9c08d82f6a06e"
+          }
+        }
+      },
+      "all_three_identical": false
+    },
+    {
+      "module": "NativeConsumer",
+      "lanes": {
+        "author": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/NativeConsumer.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/NativeConsumer.olean",
+          "identity": {
+            "bytes": 6072,
+            "sha256": "69a0aa76911efc53a3f0dae5174b9953f0f1cd8e481f83616047a0e5da11bb19",
+            "git_blob": "a04e3c6574cf0fed3e7651c3ce578904777a1fa0"
+          }
+        },
+        "review": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/NativeConsumer.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/NativeConsumer.olean",
+          "identity": {
+            "bytes": 6072,
+            "sha256": "69a0aa76911efc53a3f0dae5174b9953f0f1cd8e481f83616047a0e5da11bb19",
+            "git_blob": "a04e3c6574cf0fed3e7651c3ce578904777a1fa0"
+          }
+        },
+        "lake": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/NativeConsumer.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/NativeConsumer.olean",
+          "identity": {
+            "bytes": 6176,
+            "sha256": "772d3c35b3fd08165208879b93a39e6bc66a2ba1008af527494ce849d20ac4a0",
+            "git_blob": "cb51b36f8486eb2dd7534392b9cea0d47eda45e0"
+          }
+        }
+      },
+      "all_three_identical": false
+    },
+    {
+      "module": "SchurConsumer",
+      "lanes": {
+        "author": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/SchurConsumer.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/SchurConsumer.olean",
+          "identity": {
+            "bytes": 5464,
+            "sha256": "00bdb4bafc99cf0916e132fc1fb1d781a8b024f836d31208f659756c071cea12",
+            "git_blob": "6cef72b755fa3515e0622311db3b58fc97717624"
+          }
+        },
+        "review": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/SchurConsumer.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/SchurConsumer.olean",
+          "identity": {
+            "bytes": 5464,
+            "sha256": "00bdb4bafc99cf0916e132fc1fb1d781a8b024f836d31208f659756c071cea12",
+            "git_blob": "6cef72b755fa3515e0622311db3b58fc97717624"
+          }
+        },
+        "lake": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/SchurConsumer.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/SchurConsumer.olean",
+          "identity": {
+            "bytes": 5568,
+            "sha256": "66914271b1b69a08c65c092148688b3102664c8523cb12872505ba07364564eb",
+            "git_blob": "a199362c39fed66e3c6d7c8bb8ca9d818965ef24"
+          }
+        }
+      },
+      "all_three_identical": false
+    },
+    {
+      "module": "All",
+      "lanes": {
+        "author": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/All.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/All.olean",
+          "identity": {
+            "bytes": 1392,
+            "sha256": "3ad94c7180e1a61d4ded1c47d42659a56e0165dfab6ade2c5f018679dee40372",
+            "git_blob": "d6f7b097d43619185e69dfc5f79a5698f335ce61"
+          }
+        },
+        "review": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/All.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/All.olean",
+          "identity": {
+            "bytes": 1392,
+            "sha256": "3ad94c7180e1a61d4ded1c47d42659a56e0165dfab6ade2c5f018679dee40372",
+            "git_blob": "d6f7b097d43619185e69dfc5f79a5698f335ce61"
+          }
+        },
+        "lake": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/All.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/All.olean",
+          "identity": {
+            "bytes": 1496,
+            "sha256": "dff2b4fca98c94d5e078e54d4187d670f20cca82fe74674610b49c41fb35c310",
+            "git_blob": "5a2f2980523b5e7da2ea40543ad2743aed1eb56e"
+          }
+        }
+      },
+      "all_three_identical": false
+    },
+    {
+      "module": "Checks",
+      "lanes": {
+        "author": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Checks.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-author-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Checks.olean",
+          "identity": {
+            "bytes": 1728,
+            "sha256": "fb219aa8ef5a09ae1cf1ec1bd76a5dff8bea3bf0fc538c76aabba6a4d23aa492",
+            "git_blob": "903ed150e7044a2bb551b722428588599bcd1194"
+          }
+        },
+        "review": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Checks.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.b01-ah39-review-final01/CriticalEmbedding/NewBatch01/StressChartTransport/Checks.olean",
+          "identity": {
+            "bytes": 1728,
+            "sha256": "fb219aa8ef5a09ae1cf1ec1bd76a5dff8bea3bf0fc538c76aabba6a4d23aa492",
+            "git_blob": "903ed150e7044a2bb551b722428588599bcd1194"
+          }
+        },
+        "lake": {
+          "logical": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/Checks.olean",
+          "real": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/StressChartTransport/Checks.olean",
+          "identity": {
+            "bytes": 1832,
+            "sha256": "5ec45623814b9569000443acd3a8d5f59fbc1cdae9379fe4cb1877eecb3e4ed9",
+            "git_blob": "7eed7fc322cb3d1335c0c3183bddaec44642293a"
+          }
+        }
+      },
+      "all_three_identical": false
+    }
+  ],
+  "source_audit": [
+    {
+      "module": "Fixed",
+      "identity": {
+        "bytes": 4524,
+        "sha256": "24ede0b027917ee39812b8d3df88092805c8801c77b255800a45c4e36563dd1c",
+        "git_blob": "66ea16be539a0c428abe1c409a78fc61360ebdf2"
+      },
+      "forbidden_tokens": [],
+      "named_theorems": [
+        "fixed_row_data_of_moving_stress_chart"
+      ],
+      "anonymous_examples": 0
+    },
+    {
+      "module": "Consumer",
+      "identity": {
+        "bytes": 2659,
+        "sha256": "1f158061259dad6e5df13af2e12cfabaf3890200607e0fc7738c88852e065adc",
+        "git_blob": "445d2b362e411fde560079528c7465e7cdde841d"
+      },
+      "forbidden_tokens": [],
+      "named_theorems": [],
+      "anonymous_examples": 1
+    },
+    {
+      "module": "NativeConsumer",
+      "identity": {
+        "bytes": 9338,
+        "sha256": "5a83f87162d538be8776fb9b149a679952e2f4ed374fd94f78ec68ac4f33f155",
+        "git_blob": "839fca503a292b7ab92049f01835d40a6b06581c"
+      },
+      "forbidden_tokens": [],
+      "named_theorems": [],
+      "anonymous_examples": 1
+    },
+    {
+      "module": "SchurConsumer",
+      "identity": {
+        "bytes": 8019,
+        "sha256": "915a62ed9f991670d1ad2a5419a50db0ddb99c4300d9a652df4146a5c1d48e55",
+        "git_blob": "907289537bd032cf16384515a7b7b1d3bc314436"
+      },
+      "forbidden_tokens": [],
+      "named_theorems": [],
+      "anonymous_examples": 1
+    },
+    {
+      "module": "All",
+      "identity": {
+        "bytes": 63,
+        "sha256": "6393e8934ac02ace85fd933644ba9a35b092d17b2ca3438b5cbfcfcb1a546b3e",
+        "git_blob": "d059519af3231173a496d1fb1f50e5ba70f1f3df"
+      },
+      "forbidden_tokens": [],
+      "named_theorems": [],
+      "anonymous_examples": 0
+    },
+    {
+      "module": "Checks",
+      "identity": {
+        "bytes": 457,
+        "sha256": "ea81cc20d44c2b9989d99c69f81b345e157d669b9cf98695abcf8b8c203f2ec9",
+        "git_blob": "d5a81acd2fc81ab3e04637c5b4c7be52989b8528"
+      },
+      "forbidden_tokens": [],
+      "named_theorems": [],
+      "anonymous_examples": 0
+    }
+  ]
+}

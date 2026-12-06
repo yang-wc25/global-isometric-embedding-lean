@@ -1,0 +1,37 @@
+{
+  "verdict": "PASS_RENEWAL",
+  "issue": 1,
+  "comment": 7457888802,
+  "created_updated_utc": "2026-12-06T13:06:15Z",
+  "body_bytes": 3124,
+  "body_sha256": "05b20538417df00b6ed275c1c3d6ae72bd7e0555954d7cc713049ce12e6d6e7f",
+  "ordered_ledger": {
+    "page_sizes": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      90
+    ],
+    "old_589_sha256": "20037307ddc4d033342e1ca3f6248a616c1603bca628c1ad3a5d573833720f0e",
+    "all_590_sha256": "c79cf25a20e2a2bc909fa60358ab17cc5c9ef0f8217eb4a3898520a3fb0ebb66",
+    "previous_last": 7457335061,
+    "new_only": 7457888802
+  },
+  "main": "49493bf32840d0c663167144b54f886ea71cbeb4",
+  "tree": "8ea179cf66ebe82615c7f11523b543ccbed0d24c",
+  "complete_tree_leaves": 11089,
+  "six_canonical_scope_paths_present_on_main": 0,
+  "original_claims": [
+    7448951142,
+    7449805655,
+    7450803116
+  ],
+  "ownership": "Fixed named theorem, anonymous Consumer, NativeConsumer and SchurConsumer in the registered B01 scope; no A4 or new claim.",
+  "evidence": "The comment's final 17 native/wrapper zeroes, 3234/2608 jobs, 2428-byte equal queries, three predecessor closures, 104-byte object differences and Recovery03 exit 1 match the prior independent 7929-byte receipt. Old 62332 UNKNOWN. Source/native gates passed locally. This renewal precedes source publication. Theorem1 OPEN.",
+  "commands_this_review": {
+    "lean_lake": 0,
+    "remote_writes": 0
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "verdict": "PASS",
+  "scope": "Independent immutable readback of the root-run Python observer admission fixture for candidate03",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "actual_fixture_stdout": {
+    "bytes": 14140,
+    "sha256": "992122ef94e85fc1159e2dd90677b61b704d7389dbdf2c310855e0cdd4872db9",
+    "git_blob": "126050fc96a46742b2d73037543d3c0f53a8fd03"
+  },
+  "actual_parent_receipt": {
+    "bytes": 421,
+    "sha256": "0e7ee46edfa7840bac20deee2769119becc3f4d5131f4f387496990b730d4895",
+    "git_blob": "4ced8558e48ad925c7b2631883a06359fb092196"
+  },
+  "fixture": {
+    "bytes": 12240,
+    "sha256": "3ef74b3b8da1e440622f525aa5b3d5f7d1f9a10a9e5e77cc9e49ce14cabfbaa0",
+    "git_blob": "40c8d48e73853a6a46f88e69526213079ee5c025"
+  },
+  "candidate": {
+    "bytes": 13335,
+    "sha256": "f2117c7636aea053dad8d717ae2782432340a49555a9739d6dfb899c1e3d61bf",
+    "git_blob": "3066b06308362b3a57c9755a3f6eb86ccc5732ea"
+  },
+  "root_execution": {
+    "python": "3.12.16",
+    "parent_exit": 0,
+    "stderr_bytes": 0,
+    "elapsed_seconds": 0.3177432380000482,
+    "finished_utc": "2026-12-06T12:19:43.608625+00:00",
+    "source_ast_parsed_by_parent_and_four_children": true
+  },
+  "checks": {
+    "ordered_cases": [
+      "writable_fifo",
+      "full_fifo",
+      "readonly_fifo",
+      "regular_file"
+    ],
+    "child_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "timeout_hit": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "three_second_timeout_each": true,
+    "unchanged_before_during_after_fstat_and_F_GETFL_F_GETFD_all_four": true,
+    "one_in_memory_timestamped_event_per_case": true,
+    "writable_fifo": "device 12 inode 42450; original flags 1/1; private fd 6 flags 34817/1, PIPE_BUF=4096; exact 90-byte compact UTF-8 event plus terminating LF in the 90 bytes, no drops",
+    "full_fifo": "device 12 inode 36802; same original/private flags and PIPE_BUF; confirmed one-byte EAGAIN; would_block once; 27311 ns; independent hash of 65536 x bytes equals all returned bytes",
+    "readonly_fifo": "device 12 inode 45203; flags 0/1; receipt_only; original_not_writable=1 and no_sink=1",
+    "regular_file": "device 39 inode 18; flags 4423682/1; receipt_only; no_sink=1; offsets 22/22; independent dual hash of the 22-byte sentinel matches"
+  },
+  "independent_python_runs": 0,
+  "lean_lake_invocations_in_this_test": 0,
+  "project_lock_acquired_by_fixture": false,
+  "scope_of_conclusion": "Four stdout observer fixtures and syntax on this environment. No full runner or Lean acceptance conclusion; receipt does not establish session 62332's outcome."
+}

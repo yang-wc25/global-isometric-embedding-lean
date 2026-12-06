@@ -1,0 +1,262 @@
+{
+  "verdict": "PASS_AH39_NATIVE_AND_SOURCE",
+  "read": "Local read-only of root's original receipts, logs, sources and objects. Independent Lean/Lake and remote operations: zero.",
+  "sha256": {
+    "sequence": "1c477d95c38b06d3253f3c7b90847ada1040d820e1d3515fc538750810a6460a",
+    "freeze": "12d4a633af709c421e0eb781916774574debbd56829086c326ba50caddde2ee4",
+    "manifest": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "public_input": "f22fde0e9d56e397258399151320e6fc197e318cc82ede0b49861d37c6ea347a",
+    "dependency_input": "1f7393a2adc7a5ec5c3cb64705fcb814cebbd49877d2e7807331565f1525d92a",
+    "runner": "f2117c7636aea053dad8d717ae2782432340a49555a9739d6dfb899c1e3d61bf",
+    "recovery03_receipt": "05abc5c46d55eea39b73f43ec9df6009c7adc509461413515089465dc9a2ba51",
+    "recovery03_log": "949e56660bf796b9c9c483ff1fe02bceef939816cab9cf6faee83e1fd969b6ee",
+    "sources": {
+      "Fixed.lean": "24ede0b027917ee39812b8d3df88092805c8801c77b255800a45c4e36563dd1c",
+      "Consumer.lean": "1f158061259dad6e5df13af2e12cfabaf3890200607e0fc7738c88852e065adc",
+      "NativeConsumer.lean": "5a83f87162d538be8776fb9b149a679952e2f4ed374fd94f78ec68ac4f33f155",
+      "SchurConsumer.lean": "915a62ed9f991670d1ad2a5419a50db0ddb99c4300d9a652df4146a5c1d48e55",
+      "All.lean": "6393e8934ac02ace85fd933644ba9a35b092d17b2ca3438b5cbfcfcb1a546b3e",
+      "Checks.lean": "ea81cc20d44c2b9989d99c69f81b345e157d669b9cf98695abcf8b8c203f2ec9"
+    },
+    "logs": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "370b188f71f01f112cc1729069152069cff252b3ee513f0e5f76b5238a2e4f28",
+      "087af09eaba4416927b7a9654fe17894e7c529a631f0f90c61aadfcd261cef83",
+      "2596c33e8c49029a4d18d007805d40b438dd2a3198332db7a6594ef869233ef4",
+      "4fd38b6ee2717cc4f3dbb83b23c0191a7256ec43b37f3c827fa2c43c96d3a1a5",
+      "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d"
+    ]
+  },
+  "gate_columns": [
+    "final-{label}-01",
+    "receipt_bytes",
+    "receipt_sha256",
+    "log_bytes",
+    "index_in_sha256.logs"
+  ],
+  "gates": [
+    [
+      "all-author",
+      442463,
+      "aa56ea27be6397a532570c50b1915729b5f3634337e22802f42030645a386e9b",
+      0,
+      0
+    ],
+    [
+      "all-review",
+      442463,
+      "8dfd4d88c5a4a73ab11b6ebe8b8a3c2fe0f09172e0759a2c1b8d4a5fa340f1a6",
+      0,
+      0
+    ],
+    [
+      "checks-author",
+      443194,
+      "e1a00f3a897b3ad8dd5927a808bd8417bf7f9a0d2ef854e432635c89879ad02c",
+      1562,
+      1
+    ],
+    [
+      "checks-review",
+      443192,
+      "e948ceae33da5365ae4fd5d32001ce234a80b361d23af7de832db25d25a15cf1",
+      1562,
+      1
+    ],
+    [
+      "consumer-author",
+      441537,
+      "31663394f4359cc7b5651d054ae207fb1350a58d128ff4c7cfe15207e973dd5b",
+      0,
+      0
+    ],
+    [
+      "consumer-review",
+      441416,
+      "4170fbe561d6a9baf6867fda67eb740d9cb1e0d53c4f9c2f68ba7ccd8cf01ee4",
+      0,
+      0
+    ],
+    [
+      "dependency-query-review",
+      443930,
+      "6f8046d7853ed9df87ffdefcd7c7d304e0f1c9fd8237fe6c3f6dfad4779d8de0",
+      35823,
+      2
+    ],
+    [
+      "fixed-author",
+      440163,
+      "ba811e46213e2d4363803e2c5e5bc81be4d45f9f5ef5852ff0d7fe89060884fb",
+      0,
+      0
+    ],
+    [
+      "fixed-review",
+      440052,
+      "0a1f2dd4db8c1d3e4a993a8af2595770e3413146eb3e11a6388feb8a027b3f16",
+      0,
+      0
+    ],
+    [
+      "joint-lake",
+      259189,
+      "af31cb1e947187c168c84c728e824dc13ac1a39173d01ad2393936040c36361e",
+      65435,
+      3
+    ],
+    [
+      "native-author",
+      440918,
+      "0afa02484b031ea6c58e6340d2debe006f81dd520cfa71fc3bbecde8dca9bae7",
+      0,
+      0
+    ],
+    [
+      "native-review",
+      440754,
+      "b179d606ec48ef5e2d2a6cf5c815f2148f5d0c3a8070512399be1d482b1766eb",
+      0,
+      0
+    ],
+    [
+      "public-query-lake",
+      262674,
+      "6e5ff76e294cf56033acc23ef602b4f9bd998b3b769c069483e698c2a7af8a82",
+      2428,
+      4
+    ],
+    [
+      "public-query-review",
+      443768,
+      "008e0a6d5bc57e8bd94949ace43fd83491f8e823bedebe0f1b96a822c399a6f0",
+      2428,
+      4
+    ],
+    [
+      "schur-author",
+      441963,
+      "cdb26be890599b18b7038c56647e30810a3ecd179218066e34ca25f6c457fea8",
+      0,
+      0
+    ],
+    [
+      "schur-review",
+      441963,
+      "dc998be84640a0ae8bf0d13074336ce6ed77abf2974d6d80b368da0d00ca25dd",
+      0,
+      0
+    ],
+    [
+      "whole-lake",
+      261647,
+      "e4dc5b91f1909ef33a255263d890486569dce53a7f48c17f1dbf9b41f44195d4",
+      1859,
+      5
+    ]
+  ],
+  "checks": {
+    "native_zero": 17,
+    "wrapper_zero": 17,
+    "no_control_errors": 17,
+    "total_final_receipt_and_log_bytes": 7082383,
+    "unique_materialized_source_or_control_paths_reread": 115,
+    "unique_guarded_artifact_paths_reread": 923,
+    "ten_resolved_HEADs_match_manifest": true,
+    "symbolic_HEADs_currently_observed": [
+      "globalEmbedding"
+    ],
+    "per_gate_hash_maps_unchanged": true,
+    "same_lane_first_namespace_and_recorded_Fixed_verified": true,
+    "initial_fresh_foreign_dependency_files_each": 704,
+    "initial_scope_objects_copied_each": 0,
+    "sequence_contains_14_remaining_after_first_three_author_gates": true
+  },
+  "objects_columns": [
+    "bare_bytes",
+    "author_and_review_sha256",
+    "Lake_bytes",
+    "Lake_sha256"
+  ],
+  "objects": {
+    "Fixed": [
+      514480,
+      "9665e810456f3c0c5c88ec6a8b0c55639f52dce6f4255ac1f7ece58c83bf0928",
+      514584,
+      "8fea4640f74b511639702540e1a942b304b8672dc8e2012a20a9662fdf62f1ab"
+    ],
+    "Consumer": [
+      4264,
+      "f3dab5180f522dd8e0397401160c1b96fb37d9187c0fe166c70ca082217fe6ef",
+      4368,
+      "bc543a750ecaca3798fdb96bef5928be4b7f78b25aeba7d8787b0b7dd028d290"
+    ],
+    "NativeConsumer": [
+      6072,
+      "69a0aa76911efc53a3f0dae5174b9953f0f1cd8e481f83616047a0e5da11bb19",
+      6176,
+      "772d3c35b3fd08165208879b93a39e6bc66a2ba1008af527494ce849d20ac4a0"
+    ],
+    "SchurConsumer": [
+      5464,
+      "00bdb4bafc99cf0916e132fc1fb1d781a8b024f836d31208f659756c071cea12",
+      5568,
+      "66914271b1b69a08c65c092148688b3102664c8523cb12872505ba07364564eb"
+    ],
+    "All": [
+      1392,
+      "3ad94c7180e1a61d4ded1c47d42659a56e0165dfab6ade2c5f018679dee40372",
+      1496,
+      "dff2b4fca98c94d5e078e54d4187d670f20cca82fe74674610b49c41fb35c310"
+    ],
+    "Checks": [
+      1728,
+      "fb219aa8ef5a09ae1cf1ec1bd76a5dff8bea3bf0fc538c76aabba6a4d23aa492",
+      1832,
+      "5ec45623814b9569000443acd3a8d5f59fbc1cdae9379fe4cb1877eecb3e4ed9"
+    ]
+  },
+  "public": {
+    "name": "CriticalEmbedding.NewBatch01.fixed_row_data_of_moving_stress_chart",
+    "head_bytes": 1159,
+    "universes": 4,
+    "typeclasses": 10,
+    "conclusions": 5,
+    "no_FDY_or_CompleteY": true,
+    "signed_derivative_term": "dB[v]q - B0(dJ[v]q)",
+    "axioms": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "both_full_queries_byte_identical": true,
+    "public_declarations": 1,
+    "anonymous_examples": 3,
+    "consumer_heads_bytes": [
+      1534,
+      4208,
+      2721
+    ],
+    "predecessor_query_names": [
+      "CriticalEmbedding.NewBatch01.exists_smooth_central_kernel_mixedStress_family",
+      "CriticalEmbedding.NewBatch01.exists_central_kernel_mixedStress_joint_schur_data",
+      "CriticalEmbedding.NewBatch01.exists_native_ordinary_family_at_elected_mixedStress_angle"
+    ],
+    "three_predecessor_closures_match_public_axioms": true
+  },
+  "lake": {
+    "joint_jobs": 3234,
+    "default_jobs": 2608,
+    "warnings_encountered_joint": 164,
+    "warnings_encountered_default": 7,
+    "whole_lake_scope": "default Lake target on materialized checkout, not an all-repository file scan"
+  },
+  "historical": {
+    "Recovery03_native_wrapper": 1,
+    "stages": 11,
+    "logging_tactic_errors": 10,
+    "remaining_heartbeats": 756130,
+    "session_62332": "UNKNOWN"
+  },
+  "scope": "AH39 native/source gates complete. Remote publication not established. Theorem1 OPEN."
+}

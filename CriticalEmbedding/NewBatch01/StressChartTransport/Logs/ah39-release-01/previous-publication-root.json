@@ -1,0 +1,241 @@
+{
+  "schema": "B01.offline-continuation-03.actual-root-postpublication.v1",
+  "checked_utc": "2026-12-06 11:47:32 UTC",
+  "actual_main": "49493bf32840d0c663167144b54f886ea71cbeb4",
+  "actual_commit": "49493bf32840d0c663167144b54f886ea71cbeb4",
+  "sole_parent": "5ed4c0fd9164f415d6bd44e8b0290201c511e0fa",
+  "parent_tree": "06965883cad149248df115b127246bdf51587747",
+  "published_tree": "8ea179cf66ebe82615c7f11523b543ccbed0d24c",
+  "expected_sha": "5ed4c0fd9164f415d6bd44e8b0290201c511e0fa",
+  "force": false,
+  "actual_ref_update_utc": "2026-12-06 11:46:44 UTC",
+  "packet": {
+    "bytes": 143573,
+    "sha256": "036bd76e3a4226f11d19b03ac324d35139e50d4bdb57fa5028263d2c8b64c887",
+    "git": "2cebfe2c0437da2510bf00bed5b9d31d8d6842b9"
+  },
+  "untruncated_entries": [
+    11703,
+    11733
+  ],
+  "old_leaf_path_type_mode_size_sha_preserved": 11065,
+  "new_total_leaves": 11089,
+  "added": 24,
+  "modified": 0,
+  "deleted": 0,
+  "full_actual_file_body_GETs": 24,
+  "all_actual_bodies_match_packet": true,
+  "body_bytes": 123769,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/original/run_native_command_v3.py.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 8631,
+      "git_blob": "359463c65e1c9d540716a658e0183278fa67bca4",
+      "sha256": "1e3ff4fa52f85ebb6482a20f2abdf29213ddab33315b65786cd1bb9a3c87d265"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/original/native-author-02.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 342,
+      "git_blob": "87ccd48b1e261faadd8780b2dc67ca8a29058550",
+      "sha256": "30d0e64bbe3784031a73d6db0dd2fae68c4b8ae00dcc5b106b84649e3c0a38ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/original/native-stages-02.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 568,
+      "git_blob": "d77899c05ce3f04c41346e9960c5e18df713b869",
+      "sha256": "ee6a5a71718dabe949cb1bd38902cf069726e415687ad3805d4b78d8b21cc8e4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/original/recovery-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1962,
+      "git_blob": "d54c139bfd95869480a76ddb638f11ab1cb57841",
+      "sha256": "ae044e814691528cf44df1262b16aa7635b7a8c2ed2106085f61b80b909d1aea"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/runners/run_native_command_v4-candidate01.py.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 11175,
+      "git_blob": "0bdcdc34665c14f7b59ca1cea68ccd743aa3af9e",
+      "sha256": "4fb6c2e73af51bcf9ee96314a2094ed2cd48191a92b62094db67e1e5c80f5ea9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/runners/candidate01-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 3073,
+      "git_blob": "329f2842539f6d920f76d223b18b46a3b48f7c60",
+      "sha256": "95ffea3acb333216068138a54b2312ab2d5fc1100573800b6878bcf5c33c6d44"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/runners/run_native_command_v4-candidate02.py.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 13133,
+      "git_blob": "b56dbfa47b9dd8cb1070228167117b4b996e7f11",
+      "sha256": "b6b5977b3ac84302e7f5a91941d8f83c19d7ecfd3f6aa545823a79cadc99ed22"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/runners/candidate02-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2567,
+      "git_blob": "9f503b245ead6fd325eb0e0c045bab8d4d30f4ec",
+      "sha256": "62a958715737099adcd4acf7094405ac0fc4d70c361216d9af050454fbe2774d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/runners/run_native_command_v4-candidate03.py.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 13335,
+      "git_blob": "3066b06308362b3a57c9755a3f6eb86ccc5732ea",
+      "sha256": "f2117c7636aea053dad8d717ae2782432340a49555a9739d6dfb899c1e3d61bf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/runners/candidate03-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1395,
+      "git_blob": "502d72fd29fe705f10ae2a8831ac415e09884cda",
+      "sha256": "0e1903bc688c2f81d3d357197de8b8b149dd3bc2f71d8a64d83842b9eecf2df8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/runners/v3-to-candidate03.patch",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 11184,
+      "git_blob": "6c015284bd6d3289d670759f8ebd1512b52193f0",
+      "sha256": "4b88e1c79b7c594451c451d63dffffa74c1208c5780ae6df54b6ecd094d11a24"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/formal/A2-transport-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 4021,
+      "git_blob": "c5e95d50fce85111bb9f98685628cffca7be816c",
+      "sha256": "c60d98f0157d1bdef72a0275ff82ded81eb7a9d43bb9501a9269a02549a350d4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/formal/Target-source-alignment.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 3741,
+      "git_blob": "6d8f55c8b6fbb8d36afa8aaabaf9d06de7368641",
+      "sha256": "cca539bda57bc26aea5b17b5b11c528fbe05e6da12f1e76e9db6242f5236f926"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/formal/T27-consumer-routing.md",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 6703,
+      "git_blob": "272e9ad98255c96d47cbda454a136425b26aa288",
+      "sha256": "8a146ead703efa9500d3d41bad0eef4055e0ee0274efe129eb901b7480f11b36"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/formal/T27-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1284,
+      "git_blob": "9e4e8078c71aca396a48e2800452b4146c145621",
+      "sha256": "72829e6f556a03267d701745aa757b25146ff4fbbad448532c840f3111cc93a0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/publication/616456ac-root-post.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2652,
+      "git_blob": "ac89f4157f263868586f31de5da6aa6ec49506c2",
+      "sha256": "674aed9eda1f5c68b5a2991e50d79395aed9d7aca5be7c55fe060f13ba6991d2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/publication/616456ac-independent-post.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2838,
+      "git_blob": "7a5193704e17780e88fa82bee3bd7b690edc7d4a",
+      "sha256": "1e1646d98189ddac8db9564372381934ad1f58e72c50727eb8e17067866cd7d8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/publication/b244-foreign-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1532,
+      "git_blob": "4127d71657b6981f492704993d08b231f8d72911",
+      "sha256": "79dbc471d8316b9961de2c40fdd5d1655d03b344bb7e745f83b7f17fa2e01d54"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/publication/bc85-foreign-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1367,
+      "git_blob": "a51ecf0fa39be919eb1de366e467070f64cfe86c",
+      "sha256": "23b8a5353c11d317d75d262c583fd6ea98d118a3d0366f9dddfc0befa49efbb3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/coordination/T27-claim-7456453136.md",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 4474,
+      "git_blob": "e5d7621d069710b8bc2f8a2ccb3460b461933d3a",
+      "sha256": "4897c87eb578dd7856e68fdd90d7b7803c1e32091273bf912a0e62ced8f0e0cf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/coordination/T27-phase1-7456564767.md",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2923,
+      "git_blob": "475c9d9d29d269d46acd9fd3f88af496137f9a2a",
+      "sha256": "ab40f61dac33eeb22f1a24f8a694b3d909d21399bb7e20d9344b0b2c12fd019c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/STATUS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 9245,
+      "git_blob": "480637a05412bb6c6808bff4cd953f29546bf01b",
+      "sha256": "406e3b3ec56cd15233ba5ef9db6ab2424cbd3dcd20ee1bcf7829b045916224e0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 7064,
+      "git_blob": "97b0c81b8ae1f861dc41116033bfde269c47db4d",
+      "sha256": "1f7900d01edcf8216616c5c86618fc33e6a0fdff96259180c9c85e5418c25782"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-continuation-03/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 8560,
+      "git_blob": "c2ababaf831dedc041f2621801ff258509f6a154",
+      "sha256": "f390911bc05f0ba2370b4e736f7c43c6b18572dac4fd59e0dc7c524e299fea6f"
+    }
+  ],
+  "pre_CAS_guard": {
+    "utc": "2026-12-06 11:46:43 UTC",
+    "head": "5ed4c0fd9164f415d6bd44e8b0290201c511e0fa",
+    "comments": 585,
+    "ordered_id_body_sha256": "f7f30e42a7adf925cde57c915bee2bcd9a174cb928e45a53e780538c13c8c87f",
+    "candidate": "49493bf32840d0c663167144b54f886ea71cbeb4",
+    "expected_sha": "5ed4c0fd9164f415d6bd44e8b0290201c511e0fa",
+    "force": false
+  },
+  "canonical_Lean_changes": 0,
+  "new_public_names": 0,
+  "new_claims": 0,
+  "new_native_results": 0,
+  "new_Python_execution": 0,
+  "old_probe_62332": "UNKNOWN",
+  "AH39": "OPEN",
+  "Theorem1": "OPEN",
+  "scope": "Actual post-CAS remote GETs of ref, parent and published commit, both complete trees and every new file body. Independent actual post receipt is separate."
+}

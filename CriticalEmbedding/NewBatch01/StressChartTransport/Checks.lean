@@ -1,0 +1,9 @@
+import CriticalEmbedding.NewBatch01.StressChartTransport.All
+import CriticalEmbedding.NewBatch01.StressChartTransport.Consumer
+import CriticalEmbedding.NewBatch01.StressChartTransport.NativeConsumer
+import CriticalEmbedding.NewBatch01.StressChartTransport.SchurConsumer
+
+set_option pp.deepTerms true
+
+#check @CriticalEmbedding.NewBatch01.fixed_row_data_of_moving_stress_chart
+#print axioms CriticalEmbedding.NewBatch01.fixed_row_data_of_moving_stress_chart

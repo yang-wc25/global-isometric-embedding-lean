@@ -1,0 +1,33 @@
+{
+  "verdict": "PASS",
+  "issue_comment": 7457335061,
+  "created_updated_utc": "2026-12-06T12:23:51Z",
+  "literal_bytes": 2986,
+  "sha256": "8cd4fcc4b31322df830a1eeaea1654dff7d6a4e2d448214551f5dfe1f0ad77c8",
+  "ledger": {
+    "pages": 6,
+    "total_read": 589,
+    "preceding": 588,
+    "preceding_ordered_id_body_sha256": "15de0cb8a1537070aed6b764a54d0c0939ce8b5c3d1bfb1fde4248961e7b484c"
+  },
+  "independent_remote_object_reconstruction": [
+    {
+      "commit": "49493bf32840d0c663167144b54f886ea71cbeb4",
+      "commit_bytes": 764,
+      "tree": "8ea179cf66ebe82615c7f11523b543ccbed0d24c",
+      "tree_objects": 645,
+      "leaves": 11089
+    },
+    {
+      "commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "commit_bytes": 1054,
+      "gpgsig_included": true,
+      "tree": "4af74e0c89804e909b502f78fc5934eafacaaeb1",
+      "tree_objects": 97,
+      "leaves": 3802
+    }
+  ],
+  "ten_package_manifest": true,
+  "limits": "Full remote Git object hashes and selected local materialization are separate. No independent local checkout or source scan here. Old 62332 is explicitly UNKNOWN. Root's four-case observer run independently read back; it establishes Python AST and stdout observer behavior only. The comment reports environment/cache native and wrapper zero, dependencies running at publication time. AH39 and Theorem 1 remain open.",
+  "independent_local_commands": 0
+}

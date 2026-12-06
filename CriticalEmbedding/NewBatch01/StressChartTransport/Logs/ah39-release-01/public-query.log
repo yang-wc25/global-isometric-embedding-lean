@@ -1,0 +1,32 @@
+@CriticalEmbedding.NewBatch01.fixed_row_data_of_moving_stress_chart.{u_1, u_2, u_3,
+    u_4} : ∀ {D : Type u_1} {S : Type u_2} {V : Type u_3} {Y : Type u_4} [inst : NormedAddCommGroup.{u_1} D]
+  [inst_1 : NormedSpace.{0, u_1} ℝ D] [inst_2 : NormedAddCommGroup.{u_2} S] [inst_3 : NormedSpace.{0, u_2} ℝ S]
+  [inst_4 : FiniteDimensional.{0, u_2} ℝ S] [inst_5 : NormedAddCommGroup.{u_3} V] [inst_6 : NormedSpace.{0, u_3} ℝ V]
+  [inst_7 : FiniteDimensional.{0, u_3} ℝ V] [inst_8 : NormedAddCommGroup.{u_4} Y] [inst_9 : NormedSpace.{0, u_4} ℝ Y]
+  (j : D → LinearEquiv.{0, 0, u_2, u_3} (RingHom.id.{0} ℝ) S (GlobalEmbedding.Paper.SymmetricSquare.{u_3} V))
+  (B : D → ContinuousLinearMap.{0, 0, u_2, u_4} (RingHom.id.{0} ℝ) S Y) (p₀ : D) {O : Set.{u_1} D},
+  IsOpen.{u_1} O →
+    Membership.mem.{u_1, u_1} O p₀ →
+      ContDiffOn.{0, u_1, max u_2 u_4} ℝ (↑Top.top.{0}) B O →
+        have E := fun p =>
+          LinearEquiv.toContinuousLinearEquiv.{0, u_2, u_2} (j p ≪≫ₗ LinearEquiv.symm.{0, 0, u_2, u_3} (j p₀));
+        have J := fun p => ↑(E p);
+        have R := fun p => ↑(ContinuousLinearEquiv.symm.{0, 0, u_2, u_2} (E p));
+        have Bfix := fun p => ContinuousLinearMap.comp.{0, 0, 0, u_2, u_2, u_4} (B p) (R p);
+        ContDiffOn.{0, u_1, u_2} ℝ (↑Top.top.{0}) J O →
+          Eq.{max (u_2 + 1) (u_4 + 1)} (Bfix p₀) (B p₀) ∧
+            ContDiffOn.{0, u_1, max u_2 u_4} ℝ (↑Top.top.{0}) Bfix O ∧
+              (∀ (p : D) (q : S), Eq.{u_4 + 1} ((Bfix p) ((J p) q)) ((B p) q)) ∧
+                (∀ (p : D) (ξ : StrongDual.{0, u_3} ℝ V),
+                    Eq.{u_3 + 1}
+                      (LinearMap.ker.{0, 0, u_3, u_2}
+                        ↑(CriticalEmbedding.Phase1.normedMixedStressPencil.{u_2, u_3, u_4} (j p₀) (Bfix p) ξ))
+                      (LinearMap.ker.{0, 0, u_3, u_2}
+                        ↑(CriticalEmbedding.Phase1.normedMixedStressPencil.{u_2, u_3, u_4} (j p) (B p) ξ))) ∧
+                  ∀ (v : D) (q : S),
+                    Eq.{u_4 + 1} (((fderiv.{0, u_1, max u_2 u_4} ℝ Bfix p₀) v) q)
+                      (HSub.hSub.{u_4, u_4, u_4} (((fderiv.{0, u_1, max u_2 u_4} ℝ B p₀) v) q)
+                        ((B p₀) (((fderiv.{0, u_1, u_2} ℝ J p₀) v) q)))
+'CriticalEmbedding.NewBatch01.fixed_row_data_of_moving_stress_chart' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
