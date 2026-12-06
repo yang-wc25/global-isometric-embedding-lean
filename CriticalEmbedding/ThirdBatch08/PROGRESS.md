@@ -91,3 +91,44 @@ The earlier T8-A phase-one commit is
 `7460520651`. All additions remain inside `CriticalEmbedding/ThirdBatch08/`;
 the original Correction, NewBatch08, root graph, public entry and dependency
 pins keep their existing ownership. The same three direct agents continue.
+
+## T8-D phase-one refinement and ongoing B/C validation
+
+The complementary pure real Gaussian leaf is registered as
+[Issue 1 comment 7462299636](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7462299636).
+Its single frozen type, five internal dependencies and Mathlib reuse are in
+`PHASE1_D.md`, `GAUSSIAN_REUSE.md` and `INDEPENDENT_D_PHASE1.md`.
+It belongs beneath existing Correction Q01.04–05 and constructs an actual
+`SchwartzMap E ℝ` equal to `Real.exp (-(‖x‖ ^ 2) / 2)` on any real inner-product
+space. No D Lean body or D native result is present in this phase-one packet.
+The physical matrix/carrier, normalization, Hermite completeness, parameter
+bounds and physical Schwartz inverse retain their original owner and remain
+separate obligations. This paragraph extends the same window progress record.
+
+B's required actual `ThirdBatch10.SubmersionSlicing` source is now published:
+commit `0c08d07afe618e7f0112f546e8eca9f77c6ccef5`, source Git blob
+`3cd89cfff3484a29c8370215d146bf67856eca7f`. Root and independent review matched
+all 4,485 bytes against the frozen published source. The first B native run
+compiled this actual prerequisite with strict warnings and exit 0, then the B
+module-format import failed before its proof body was elaborated. That failure
+and its original source are retained. B's second attempt changes only its own
+legacy import format; its frozen mathematical header and proof body are
+unchanged. Its existing queue has waited since 2026-12-06 17:25:16.728 UTC.
+The last prepublication receipt inspection still has no started Lean steps.
+
+C's exact guarded converse for the two original Correction predicates was
+registered as `7461599088`; its phase-one commit
+`a01a62f60a43ed02e7ffd19735c09ee1aa4693da` was fully read back by root and the
+independent reviewer. The single existing fresh native run has waited since
+2026-12-06 17:36:16.384 UTC and also has no started Lean steps at the same
+inspection. Both original Correction sources, the C producer and its checks
+are frozen. No successful C proof is asserted.
+
+The combined B/C Lake runner has passed an actual isolation probe only. Once
+both actual native gates pass, it will build the four explicit B/C modules
+and then the original default entry under one existing lock lease, recording
+separate actual commands, full outputs, source identities and exit statuses.
+Neither an isolation probe nor an unchanged target definition proves the main
+theorem. The same shared lock, existing queues and original three direct
+agents continue. Theorem 1, the true all-dimensional sampling construction
+and the complete physical inverse remain OPEN.
