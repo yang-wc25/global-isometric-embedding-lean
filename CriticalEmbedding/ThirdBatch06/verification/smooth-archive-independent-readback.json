@@ -1,0 +1,182 @@
+{
+  "kind": "Independent fixed-commit SM1 candidate recovery archive readback",
+  "verified_utc": "2026-12-06T20:44:14.165235+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+  "sole_parent": "48e68f8c94f4871fed7032a1d6c64a0974f67883",
+  "tree": "3299548d24582ca8b1c1acc024cde78d54507a86",
+  "method": "Four complete base64 GETs at the immutable commit, strict decode, UTF-8 round-trip, byte comparison and independent Git blob/SHA-256 calculation. Full commit and parent-to-commit compare read separately.",
+  "file_count": 4,
+  "total_utf8_bytes": 58774,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/smooth-phase1-publication.json",
+      "utf8_bytes": 7506,
+      "git_blob": "dd8c1f77f36864dc29efe9e4471bc96e4675db1a",
+      "sha256": "784a69496c69e7606d673bf364318db2d032745e8fdf72a05d5292ecad4c9782",
+      "matches_local_bytes": true,
+      "matches_github_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/smooth-phase1-independent-readback.json",
+      "utf8_bytes": 20750,
+      "git_blob": "5fc0df7c4e1de5a68c920a6f9d76d8287a91f0e5",
+      "sha256": "aa0903faaad42a64b77ab5780bf3e16b006f032937d3d8c46fb2aaa8a4f6b2f3",
+      "matches_local_bytes": true,
+      "matches_github_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/smooth-candidate-snapshot-01/snapshot.json",
+      "utf8_bytes": 26841,
+      "git_blob": "45e226a3081a14eb448e34dd4b9d18244addf18a",
+      "sha256": "75effdec25e0ba4864d3cd26d27791e9fc2043f9034296735adef900796fe8b7",
+      "matches_local_bytes": true,
+      "matches_github_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/smooth-candidate-snapshot-01/manifest.json",
+      "utf8_bytes": 3677,
+      "git_blob": "bc678dd3aa4292f4ac826bae4211abd535af11e1",
+      "sha256": "ffc368c54703a438549345d99709fb9f625b96dc8defd7f4e385b39340ae6833",
+      "matches_local_bytes": true,
+      "matches_github_blob": true
+    }
+  ],
+  "compare": {
+    "base": "48e68f8c94f4871fed7032a1d6c64a0974f67883",
+    "head": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "files": [
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/smooth-candidate-snapshot-01/manifest.json",
+        "status": "added",
+        "additions": 72,
+        "deletions": 0,
+        "changes": 72,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/smooth-candidate-snapshot-01/snapshot.json",
+        "status": "added",
+        "additions": 69,
+        "deletions": 0,
+        "changes": 69,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/smooth-phase1-independent-readback.json",
+        "status": "added",
+        "additions": 469,
+        "deletions": 0,
+        "changes": 469,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/smooth-phase1-publication.json",
+        "status": "added",
+        "additions": 220,
+        "deletions": 0,
+        "changes": 220,
+        "previous_filename": null
+      }
+    ]
+  },
+  "foreign_changed_paths": 0,
+  "lean_changed_paths": 0,
+  "dag_changed_paths": 0,
+  "nested_source_count": 2,
+  "nested_source_utf8_bytes": 4349,
+  "nested_evidence_count": 4,
+  "nested_evidence_utf8_bytes": 19087,
+  "nested_originals": [
+    {
+      "identifier": "CriticalEmbedding/ThirdBatch06/CubicJointSmoothnessChecks.lean",
+      "utf8_bytes": 2090,
+      "git_blob": "faa099aaa61921c1fb8e0faa17d542a460ea5505",
+      "sha256": "2ffa43e695ad5d55c03cea990f17ee72851ef5cea01b33898facd45e958ce421",
+      "source_at_capture": "intake/CubicJointSmoothnessChecks-candidate.lean",
+      "role": "not-installed-canonical-candidate",
+      "matches_local_bytes": true
+    },
+    {
+      "identifier": "SMAuditReplay/Source_2ffa43e695ad5d55c03c/CubicJointSmoothnessAxiomAudit.lean",
+      "utf8_bytes": 2259,
+      "git_blob": "1a8c17f882e408d2d375b86fbc029f6bab017578",
+      "sha256": "41efdfd33f4a588a56072f37bbe3a930f7e21369392ef7e132244211654c0674",
+      "source_at_capture": "intake/CubicJointSmoothnessAxiomAudit-candidate.lean",
+      "role": "not-installed-private-diagnostic-copy",
+      "matches_local_bytes": true
+    },
+    {
+      "identifier": "proof-notes",
+      "utf8_bytes": 1338,
+      "git_blob": "d3b3434dab39d05aea59ceb2fea4655e1f453185",
+      "sha256": "1b58d068ac8311d0661739d231b133f31cdae845a709930881e710beef87a0e2",
+      "source_at_capture": "intake/CubicJointSmoothness-ProofNotes.md",
+      "role": "static-proof-notes",
+      "matches_local_bytes": true
+    },
+    {
+      "identifier": "proof-review",
+      "utf8_bytes": 5148,
+      "git_blob": "e03b1f2f05e07d6c1dba24dab82068c8f864fe9a",
+      "sha256": "7d7b7856bd56791873bc84c81145d93106eca204b22eff4ff0418c59e6ea10fb",
+      "source_at_capture": "intake/CubicJointSmoothnessProofReview.md",
+      "role": "independent-static-proof-review",
+      "matches_local_bytes": true
+    },
+    {
+      "identifier": "candidate-and-gate-audit",
+      "utf8_bytes": 5743,
+      "git_blob": "78965538f34c0d732cd5442b0c35862d8c8882e5",
+      "sha256": "9d89dfa65a58e4ef67183f79885bed4bbf34f44806f70753b286362c84ec2847",
+      "source_at_capture": "intake/CubicJointSmoothnessCandidateAudit.md",
+      "role": "independent-static-candidate-and-gate-audit",
+      "matches_local_bytes": true
+    },
+    {
+      "identifier": "pending-sm1-adapter",
+      "utf8_bytes": 6858,
+      "git_blob": "4c3285d4b3691e206227496e2e1cf41bf8e1b55b",
+      "sha256": "3d5d0ce47f52872e9670f4e506f0b85795f4ff7c713ed1cce2cea04ada9ce891",
+      "source_at_capture": "intake/run_cubic_smooth_successor.py",
+      "role": "not-installed-not-run-adapter",
+      "matches_local_bytes": true
+    }
+  ],
+  "phase_one_commit": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+  "phase_one_header": {
+    "utf8_bytes": 762,
+    "sha256": "42a7048473ba4f65f78e1087f6e87cf38a5531de2424d1db45a18d825d1b4616"
+  },
+  "private_copy_reverse_matches": true,
+  "captured_utc": "2026-12-06T20:40:59.559036+00:00",
+  "capture_status": "NOT_A_NATIVE_ACCEPTANCE",
+  "canonical_sha256_at_capture": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": "405906037c13ddfee3efc3224ff1d04d55092ea42e99f6a793eb10c6574522bb",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": "5ac724f00975d3d6bb3ba8c37f1e074d1c7ef9e77ae28df8796e599cec42095f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/CubicTensor.lean": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": "bde718f8a7e01695f8b6b5ddec769fa9ab05a8d8afad8711e7458d2a18bcb767"
+  },
+  "joint_native_summary_at_capture": {
+    "session": 21021,
+    "created_utc": "2026-12-06T18:34:47.145645+00:00",
+    "status": "waiting-for-existing-lock",
+    "record_count": 0,
+    "exit_code": null
+  },
+  "historically_accepted_public": 11,
+  "historically_accepted_anonymous": 6,
+  "new_native_acceptances": 0,
+  "scope": "Post-publication readback. The embedded anonymous candidate and mechanical private copy are JSON recovery data. The lock observation describes the captured time.",
+  "native_invocations_in_this_readback": 0
+}

@@ -323,6 +323,30 @@
       ],
       "consumer": "SignedPencils:P01.04.b/c fixed-coefficient joint smoothness in the same row table and witness",
       "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.NI1",
+      "file": "CubicNonzeroIncidence.lean",
+      "names": [
+        "cubicWitness_nonzero_incidence"
+      ],
+      "dependencies": [
+        "T306.CP1",
+        "T306.CP2",
+        "Mathlib.RingTheory.Nullstellensatz",
+        "Mathlib.RingTheory.Spectrum.Prime.ConstructibleSet"
+      ],
+      "consumer": "SignedPencils:P01.04.c/P01.05 fixed-data nonzero-witness incidence before projections and dimension estimates",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.NI-AUDIT",
+      "file": "CubicNonzeroIncidenceChecks.lean",
+      "dependencies": [
+        "T306.NI1"
+      ],
+      "consumer": "One full importing anonymous contract and actual public type/axiom audit",
+      "status": "planned-not-run"
     }
   ]
 }
