@@ -1,0 +1,674 @@
+{
+  "schema": "B10-T24-phase-one-registration-v1",
+  "status": "CLAIM_ACTUALLY_POSTED_AND_READ_BACK; PHASE_ONE_PACKET_PREPARED_NOT_PUBLISHED; NO_BODY_AUTHORIZATION",
+  "prepared_at_utc": "2026-12-06 06:20:59 UTC",
+  "writer": "root sole ref/Issue writer; original three direct agents only",
+  "base_main": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+  "base_tree": "db419cd9813f443f6c12664aea8f96578a6043bf",
+  "full_base_tree_blobs": 10925,
+  "claim": {
+    "issue": 1,
+    "id": 7452806585,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7452806585",
+    "created_at": "2026-12-06T06:11:31Z",
+    "updated_at": "2026-12-06T06:11:31Z",
+    "bytes": 6981,
+    "git_blob_sha1": "a6032ae6f8c5674085fbd0645d91b8643f057b5a",
+    "sha256": "77381a6e7b33e4643e3c4e9120023ad6443c4ba61bb8879bc3b437c4162c5333",
+    "literal_body": "【新增 B10 T24 独立认领｜非线性源重参数化下同一族实际first-jet张成等价】\n\n在原三直属继续工作下，仅认领本窗一个互补的纯模型叶，不接管原Reference的实际源图/normal-family生产。原T18–T23各项待恢复原生门继续保留，不撤销原团队和其他认领。\n\n### 最新盘点与边界\n\n截至2026-12-06 06:10:37 UTC，root已核对main `d769577b2b53cfdacf1d600d1223a4de02b23c35`、完整非截断tree `db419cd9813f443f6c12664aea8f96578a6043bf`（10925 blobs）和全部565条评论；末7452770607，有序[id,body] JSON SHA256 `79a640e5ab671d825ca0e16d2e2273e7d07245b2514fd76006ff8a48e1699200`。先前正文逐字保留，本节点名/路径无已有认领。间入B01八件79977B文档已root与独审分别整文读回，旧文件均不变，无源码/公名/claim增量。\n\n14个邻近项目输入（13 Lean+1原owner义务文档）132874B已核全文身份，前期297文件的宽域审计按旧整文来源和当前未变树身份引用，不冒称本轮重读全部297。当前无AGENTS.md或claims/路径；COORDINATION、DEPENDENCY_GRAPH、Lake/manifest/toolchain与目标签名均保持。\n\n### 唯一范围与冻结签名\n\n拟规范文件：`CriticalEmbedding/NewBatch10/FirstJetReparametrization.lean`。\n唯一拟公开名：`CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff`。\n单public import `Mathlib.Analysis.Calculus.FDeriv.Add`；无Checks模块、匿名example、命名private helper或新jet/等价结构。仅写本窗NewBatch10范围。\n\n533B/10行/无末LF的精确头，Git `16cf4aab1d18c51db3382abb636b090d1eb16bab`、SHA256 `9582d96d70df62e3369b4bcfae099c0395ff4e892e41bbdf796b302c1dbc055e`：\n```lean\ntheorem span_firstJets_comp_eq_top_iff {X Y F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (φ : X → Y) (g : ι → Y → F) (x : X)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) (φ x))\n    (hφ : (fderiv ℝ φ x).IsInvertible) :\n    Submodule.span ℝ (Set.range fun i ↦\n      (g i (φ x), fderiv ℝ (g i ∘ φ) x)) = ⊤ ↔\n    Submodule.span ℝ (Set.range fun i ↦ (g i (φ x), fderiv ℝ (g i) (φ x))) = ⊤\n```\n\n恰六个caller实normed类、任意ι含空，X/Y可不同类型并允许零空间；不加FiniteDimensional、CompleteSpace、Nontrivial或索引非空。既有显式命题(fderiv ℝ φ x).IsInvertible不是unchecked class。现成Const:351–353从它推出φ在x可微。若上游给HasFDerivAt φ L x，必须同时给L.IsInvertible，才可用导数等式接入；只给导数值不够。\n\n### 直接复用与小DAG\n\n固定Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`。21份公开导入见证496544B，由20条精确public边连通；Add:8–10直接到Comp/Const/Linear。纯线性prodCongr已足，无需新产品连续等价API。\n\nSR0：源/claim/DAG/533B头冻结，登记并读回，阶段一发布与双实际post读回之后才授权正文。\nSR1：用differentiableAt_of_isInvertible_fderiv取得内层可微。\nSR2：从hφ取实际Dφ(x)的连续线性等价e:X≃L Y。\nSR3：P=e.symm.arrowCongr(refl ℝ F)，将D:Y→L F送到D∘e:X→L F。\nSR4：值分量恒等，与P.toLinearEquiv取现成LinearEquiv.prodCongr。\nSR5：fderiv_comp x (hg i) hφdiff逐列给真实D(gᵢ∘φ)，不把非线性φ替成e。\nSR6：同一i的range/image双向见证，复用span_image_linearEquiv和map_eq_top_iff。\nSR7：恢复原环境后的实际严格编译、完整类型、公理和Lake门。\n\n固定φ本身就是CLE时，优先直接使用更强的ContinuousLinearEquiv.comp_right_fderiv，连hg都不需要。现有surjective_fderiv_globalAtlasChartJets直接服务指定FiniteJetAtlas的标量参数满射，保留[I.Boundaryless]/源域条件；不重造此特例。B05 pullback Hom、NativeChartTransitions、TensorSectionCoordinates、Endpoint图中估计等保持原作用范围。\n\n选定完整输入40份1007833B：21 witness496544、3 Mathlib边界/特例84616、14项目132874、Foundations复用库存31323、固定论文262476。root本轮9新163036B与31旧完整844797B分开；独审另实际重取全部40。清单是选定输入，非整个import闭包或执行次数。Basic和Set/Operations的legacy“fresh/additional”来自T22记录，本轮计入31旧。\n\n既有local JanetCartan、parallelizable global export和sphere-eversion已通过Foundations库存统一对齐；各自本地域/平行化及s_n+1/immersion关系限制不变，不拿作目标端点。此叶只用已有Mathlib依赖，不复制新外库或修改Lake。\n\n### 数学审查、已修说明与记录\n\n最终plan17792B/Git `17d46552b3d0fb9622ef9f43334c4173faf914f8`/SHA256 `60c414ff6163b60f2102b69afce7273ba6fcc68247cd56da309d629573fc36c0`；inventory69803B/Git `d92c3970bd11e6d2b8242b04a12ebeccfb865337`/SHA256 `d3eb9a8ca2b696cf3dbd5a1a2b139d29db3bf91ace77dbe31e1693516f609bea`。三角色已实读并批准同一最终版。\n\n独审改正旧plan文字中遗漏的上游L.IsInvertible，并要求把两个旧来源的阶段写清。旧17448B版本从未发布；533B Lean头及库存始终不变。复用766B、作者1087B和独审2097B最终原票将在登记文件保存；旧1398B复用票明确仅对应旧版。\n\nS={2^-n:n≥1}的避点源映射在0导数id，却能使一个不可微外列的总fderiv与复合导数不同；删hg的两个方向均有精确反例。c00(ℓ¹)→c00(ℓ²)有界恒等双射不能拉回ℓ¹上的求和泛函，说明单纯代数双射不足。不同列各用不同φᵢ或把原标记φx误写x也有反例。这些是辅助合同边界数学复核，不是已编Lean或Theorem1反例。\n\n### 保留归属、原生门及继续工作\n\n原Reference R02.b/L15–L16认领7415607827继续负责实际图/germ、真实截面表示、固定有限共享系数、relative collar、uniform buffer及共同Sard参数。普通fderiv不能替代未核条件的within导数。T23是纤维坐标变化；本叶是源坐标变化，均不生产这些几何前件。\n\n此刻T24为0完整证明候选、0canonical、0Lean/Lake/type/axiom命令、0新增已证名；仍未授权正文。最新root06:08:26手动pwd在创建进程前HTTP502，没有Lean退出码。T18 postpublication R3 UNKNOWN；恢复先查原receipt/log/process/对象，再按共享锁和-j 1 -DwarningAsError=true执行实际门。未来44目标是当前快照，不等于fresh全98名字公理查询；B10已发布98、最近联合原生覆盖96、旧PublishedAll91严格分别记。\n\n下一步只发布计划、库存、登记及T23归档后的两份真实post回执。完成发布后双实际读回才授权同一原proof角色正文，原reuse/audit审同一完整文本。只有真实native接受才提升canonical或计数。Theorem1 OPEN，无经独立验证的致命反例；登记/发布/部分编译均不作为停止点。继续原三直属，零新团队、孙代理、分支、强推、定时与自动唤醒。",
+    "root_direct_equals_complete_ledger": true
+  },
+  "fresh_before_claim": {
+    "at_utc": "2026-12-06 06:10:37 UTC",
+    "main": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+    "tree": "db419cd9813f443f6c12664aea8f96578a6043bf",
+    "comments": 565,
+    "last_comment": 7452770607,
+    "comments_sha256": "79a640e5ab671d825ca0e16d2e2273e7d07245b2514fd76006ff8a48e1699200",
+    "old_comments_preserved": true,
+    "new_comment_ids": [
+      7452770607
+    ],
+    "exact_proposed_claim_matches": [],
+    "claim_posted": false
+  },
+  "root_full_postclaim_checkpoint": {
+    "at_utc": "2026-12-06 06:12:34 UTC",
+    "main": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+    "comments": 566,
+    "last_comment": 7452806585,
+    "comments_sha256": "b82b1d77914ba2b0c9884bb0ba6474c5f0ec2a0deb638151dd965fca6e9f6c0f",
+    "previous_565_unchanged": true,
+    "new_ids": [
+      7452806585
+    ],
+    "claim_id": 7452806585,
+    "claim_created_at": "2026-12-06T06:11:31Z",
+    "claim_bytes": 6981,
+    "claim_git_blob_sha1": "a6032ae6f8c5674085fbd0645d91b8643f057b5a",
+    "claim_sha256": "77381a6e7b33e4643e3c4e9120023ad6443c4ba61bb8879bc3b437c4162c5333",
+    "claim_literal_direct_and_ledger_match": true,
+    "proof_body_authorized": false,
+    "complete_candidates": 0,
+    "canonical": 0,
+    "native_commands": 0
+  },
+  "root_registration_checkpoint": {
+    "at_utc": "2026-12-06 06:20:59 UTC",
+    "main": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+    "tree": "db419cd9813f443f6c12664aea8f96578a6043bf",
+    "tree_truncated": false,
+    "blob_count": 10925,
+    "comments": 566,
+    "last_comment": 7452806585,
+    "comments_sha256": "b82b1d77914ba2b0c9884bb0ba6474c5f0ec2a0deb638151dd965fca6e9f6c0f",
+    "previous_566_comments_unchanged": true
+  },
+  "comment_digest_format": "SHA256 UTF8(JSON.stringify(comments.map(c => [c.id,c.body]))) in API order, all pages",
+  "independent_claim_readback": {
+    "serialization": "exact UTF-8 text; do not reserialize for its digest",
+    "bytes": 1074,
+    "git_blob_sha1": "9f7199a9b35b3892c4438c26972570cc62e0d040",
+    "sha256": "f9f82e1c3ffef83673cec4855eb67dafee3ee09087a328e89a9219bc2d3ad557",
+    "literal": "{\"at\":\"2026-12-06 06:18:31 UTC\",\"kind\":\"T24 independent actual registration readback\",\"main\":\"d769577b2b53cfdacf1d600d1223a4de02b23c35\",\"comment\":7452806585,\"created\":\"2026-12-06T06:11:31Z\",\"body_bytes\":6981,\"body_git\":\"a6032ae6f8c5674085fbd0645d91b8643f057b5a\",\"body_sha256\":\"77381a6e7b33e4643e3c4e9120023ad6443c4ba61bb8879bc3b437c4162c5333\",\"body_direct_GET_equals_ledger\":true,\"complete_comments\":566,\"ledger_sha256\":\"b82b1d77914ba2b0c9884bb0ba6474c5f0ec2a0deb638151dd965fca6e9f6c0f\",\"old564_literal\":true,\"foreign_comment\":7452770607,\"foreign_bytes\":5488,\"foreign_sha256\":\"a31a569dce67d3f382421b93a7322d0dcbd4e13cd77852b2f27e8cac3e0ec7ca\",\"foreign_scope\":\"B01 Gaussian handoff publication; no T24 claim\",\"header_533_exact\":true,\"plan_git\":\"17d46552b3d0fb9622ef9f43334c4173faf914f8\",\"inventory_git\":\"d92c3970bd11e6d2b8242b04a12ebeccfb865337\",\"registered\":1,\"phase1_published\":false,\"body_authorized\":false,\"body_gate\":\"five documents published and read back in full by root and independent reviewer\",\"complete_candidates\":0,\"canonical\":0,\"native_commands\":0,\"accepted\":0}"
+  },
+  "roles_claim_readback": {
+    "definitions_bridge": {
+      "serialization": "exact UTF-8 text; do not reserialize for its digest",
+      "bytes": 581,
+      "git_blob_sha1": "cfed2586545505074dca117907d0e15ce1d9819c",
+      "sha256": "1d0c361879256b67ad9c4664626c8528421ed6c111f53c9815f62bce524800be",
+      "literal": "{\"role\":\"definitions_bridge\",\"status\":\"T24_claim_full_readback\",\"id\":7452806585,\"created\":\"2026-12-06T06:11:31Z\",\"comment\":{\"bytes\":6981,\"git\":\"a6032ae6f8c5674085fbd0645d91b8643f057b5a\",\"sha256\":\"77381a6e7b33e4643e3c4e9120023ad6443c4ba61bb8879bc3b437c4162c5333\"},\"plan_git\":\"17d46552b3d0fb9622ef9f43334c4173faf914f8\",\"inventory_git\":\"d92c3970bd11e6d2b8242b04a12ebeccfb865337\",\"header_git\":\"16cf4aab1d18c51db3382abb636b090d1eb16bab\",\"header_literal_copies\":1,\"caller_instances\":6,\"original_reference_claim\":7415607827,\"proof_body_authorized\":false,\"native_commands\":0,\"findings\":[]}"
+    },
+    "theorem_proof": {
+      "provenance": "literal author agent message after its own full GET; no root-written surrogate approval",
+      "literal_message": "实际全文GET Issue #1 comment7452806585，创建/更新均2026-12-06T06:11:31Z。正文6981 UTF8B，Git a6032ae6f8c5674085fbd0645d91b8643f057b5a，SHA256 77381a6e7b33e4643e3c4e9120023ad6443c4ba61bb8879bc3b437c4162c5333。最终17792B计划17d46552、69803B库存d92c3970、533B/六类头16cf4aab（恰一次）全部匹配。关于上游的句子明确要求 `HasFDerivAt φ L x` 以及 `L.IsInvertible`，旧漏项已消除；SR0门仍为先发布+两份实际post读回，再单独授权。此轮只核登记，0正文/0native。",
+      "bytes": 534,
+      "git_blob_sha1": "1c0c50a900e3f00b61cd541b2b531d44535c24e8",
+      "sha256": "5ffb1a89b31068e21c108746aa6ff97736987e5c55c143cb3efdaddd42211632"
+    }
+  },
+  "scope": {
+    "allowed_prefix": "CriticalEmbedding/NewBatch10/",
+    "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetReparametrization.lean",
+    "canonical_path_present": false,
+    "public_name": "CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff",
+    "one_public_import": "Mathlib.Analysis.Calculus.FDeriv.Add",
+    "proposed_public_theorems": 1,
+    "proposed_Checks_modules": 0,
+    "proposed_named_private_helpers": 0,
+    "proposed_anonymous_examples": 0,
+    "imports_uncompiled_T19_through_T23": false
+  },
+  "header": {
+    "literal": "theorem span_firstJets_comp_eq_top_iff {X Y F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (φ : X → Y) (g : ι → Y → F) (x : X)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) (φ x))\n    (hφ : (fderiv ℝ φ x).IsInvertible) :\n    Submodule.span ℝ (Set.range fun i ↦\n      (g i (φ x), fderiv ℝ (g i ∘ φ) x)) = ⊤ ↔\n    Submodule.span ℝ (Set.range fun i ↦ (g i (φ x), fderiv ℝ (g i) (φ x))) = ⊤",
+    "bytes": 533,
+    "git_blob_sha1": "16cf4aab1d18c51db3382abb636b090d1eb16bab",
+    "sha256": "9582d96d70df62e3369b4bcfae099c0395ff4e892e41bbdf796b302c1dbc055e",
+    "lines": 10,
+    "terminal_LF": 0,
+    "caller_normed_classes": 6,
+    "index": "arbitrary, including empty",
+    "source_types": "distinct X/Y allowed; zero source, target or value spaces allowed",
+    "no_added_classes": [
+      "CompleteSpace",
+      "FiniteDimensional",
+      "Nontrivial",
+      "Finite or Fintype index",
+      "Nonempty index"
+    ],
+    "invertibility": "explicit existing (fderiv R phi x).IsInvertible proposition"
+  },
+  "plan": {
+    "path": "CriticalEmbedding/NewBatch10/FirstJetReparametrizationPlan.md",
+    "bytes": 17792,
+    "git_blob_sha1": "17d46552b3d0fb9622ef9f43334c4173faf914f8",
+    "sha256": "60c414ff6163b60f2102b69afce7273ba6fcc68247cd56da309d629573fc36c0"
+  },
+  "reuse_inventory": {
+    "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-reuse-inventory.json",
+    "bytes": 69803,
+    "git_blob_sha1": "d92c3970bd11e6d2b8242b04a12ebeccfb865337",
+    "sha256": "d3eb9a8ca2b696cf3dbd5a1a2b139d29db3bf91ace77dbe31e1693516f609bea"
+  },
+  "final_plan_inventory_role_approvals": {
+    "definitions_bridge": {
+      "serialization": "exact UTF-8 text; do not reserialize for its digest",
+      "bytes": 766,
+      "git_blob_sha1": "eb6d4d7ccb25cc94fc809b1078878da9b2a1a2e4",
+      "sha256": "8e19f9f6d98542f6098e6a83d3a74607aaedb93a2075edc1e194dc4d193b17f8",
+      "literal": "{\"role\":\"definitions_bridge\",\"status\":\"approved_T24_final_phase1_preclaim_only\",\"plan\":{\"bytes\":17792,\"git\":\"17d46552b3d0fb9622ef9f43334c4173faf914f8\",\"sha256\":\"60c414ff6163b60f2102b69afce7273ba6fcc68247cd56da309d629573fc36c0\"},\"inventory_git\":\"d92c3970bd11e6d2b8242b04a12ebeccfb865337\",\"header_git\":\"16cf4aab1d18c51db3382abb636b090d1eb16bab\",\"full_GETs\":3,\"changed_plan_lines\":[32,48],\"inventory_and_header_byte_identical\":true,\"clarifications\":[\"HasFDerivAt plus L.IsInvertible transports invertibility to the actual fderiv\",\"FDeriv/Basic and Data/Set/Operations are two of 31 prior complete sources\"],\"previous_receipt_for_superseded_plan_only\":\"413ee8a85c71848adc8af6fc23ee62156b232cb93d83d16e527fe4237b0a68a9\",\"proof_bodies\":0,\"native_commands\":0,\"findings\":[]}"
+    },
+    "theorem_proof": {
+      "serialization": "exact UTF-8 text; do not reserialize for its digest",
+      "bytes": 1087,
+      "git_blob_sha1": "9b624435a60d1fced6dd8be7d5605c65b028011b",
+      "sha256": "64fce3ead8232de9e0b8a238f4b15b077382f3b22d5d7b765cf242c2d053b0cc",
+      "literal": "{\"role\":\"theorem_proof\",\"scope\":\"T24 final phase-one mathematical review\",\"decision\":\"approve_for_registration\",\"plan_utf8_bytes\":17792,\"plan_git_blob\":\"17d46552b3d0fb9622ef9f43334c4173faf914f8\",\"plan_sha256\":\"60c414ff6163b60f2102b69afce7273ba6fcc68247cd56da309d629573fc36c0\",\"inventory_utf8_bytes\":69803,\"inventory_git_blob\":\"d92c3970bd11e6d2b8242b04a12ebeccfb865337\",\"inventory_sha256\":\"d3eb9a8ca2b696cf3dbd5a1a2b139d29db3bf91ace77dbe31e1693516f609bea\",\"header_utf8_bytes\":533,\"header_git_blob\":\"16cf4aab1d18c51db3382abb636b090d1eb16bab\",\"header_sha256\":\"9582d96d70df62e3369b4bcfae099c0395ff4e892e41bbdf796b302c1dbc055e\",\"header_occurrences\":1,\"full_plan_fetched\":true,\"changed_lines\":[32,48],\"upstream_conversion_requires\":[\"HasFDerivAt phi L x\",\"L.IsInvertible\"],\"historical_T24_inputs\":[\"FDeriv/Basic.lean\",\"Data/Set/Operations.lean\"],\"selected_files\":40,\"selected_utf8_bytes\":1007833,\"caller_classes\":6,\"proposed_public_imports\":1,\"proposed_public_theorems\":1,\"proof_bodies\":0,\"canonical_sources\":0,\"native_commands\":0,\"reviewed_nodes\":\"SR0-SR7\",\"registration_at_review\":\"pending\"}"
+    },
+    "independent_audit": {
+      "serialization": "exact UTF-8 text; do not reserialize for its digest",
+      "bytes": 2097,
+      "git_blob_sha1": "1d809fdb4870de7c887bec0db29811096f03b4ce",
+      "sha256": "9636ec813ac34808f2d5ce0424eb2ae3741ce4c4dee9994acb6c56f87cb7689a",
+      "literal": "{\"at\":\"2026-12-06 06:06:43 UTC\",\"review\":\"T24 preclaim plan and source inventory\",\"decision\":\"approve registration after fresh head and ledger\",\"head\":\"d769577b2b53cfdacf1d600d1223a4de02b23c35\",\"tree\":\"db419cd9813f443f6c12664aea8f96578a6043bf\",\"blobs\":10925,\"ledger_comments\":564,\"ledger_last\":7452480075,\"ledger_sha256\":\"ebba3dd51ffb769fc6a0d1df2b69c37a87a73784ece1a50c050b2a97feb20b2a\",\"canonical_path_absent\":true,\"overlap_found\":false,\"B01_intervening_docs_full_read\":\"8/79977B, no existing-file change\",\"plan\":[17792,\"17d46552b3d0fb9622ef9f43334c4173faf914f8\",\"60c414ff6163b60f2102b69afce7273ba6fcc68247cd56da309d629573fc36c0\"],\"inventory\":[69803,\"d92c3970bd11e6d2b8242b04a12ebeccfb865337\",\"d3eb9a8ca2b696cf3dbd5a1a2b139d29db3bf91ace77dbe31e1693516f609bea\"],\"header\":[533,\"16cf4aab1d18c51db3382abb636b090d1eb16bab\",\"9582d96d70df62e3369b4bcfae099c0395ff4e892e41bbdf796b302c1dbc055e\"],\"header_full_Git_GET\":true,\"header_exact_once\":true,\"final_plan_changes\":\"only explicit HasFDerivAt plus L.IsInvertible bridge and earlier T22 provenance for Basic/Set.Operations\",\"source_full_remote_refetch\":[40,1007833],\"previously_held_identical_before_this_pass\":[35,934261],\"root_provenance_fresh_prior\":[[9,163036],[31,844797]],\"source_counts_mathlib_witness_extra_project_foundations_paper\":[[21,496544],[3,84616],[14,132874],[1,31323],[1,262476]],\"public_import_edges_checked\":20,\"reachable_witnesses\":21,\"reconstructed_TSV_bytes\":[3349,2391,9575],\"complete_import_closure_claimed\":false,\"public_proposed\":1,\"caller_classes\":6,\"public_import\":\"Mathlib.Analysis.Calculus.FDeriv.Add\",\"helpers\":0,\"anonymous\":0,\"Checks\":0,\"math\":\"inner differentiability follows from invertible total derivative; same-i value at phi(x), derivative block D composed with e; both dropped-hg directions and c00 counterexample verified\",\"fixed_CLE_stronger_case\":\"use comp_right_fderiv directly; no outer regularity required there\",\"owner\":7415607827,\"future_targets\":44,\"claims\":0,\"proof_bodies\":0,\"canonical\":0,\"native_commands\":0,\"accepted\":0,\"B10_published\":98,\"last_joint_native\":96,\"T18_R3\":\"UNKNOWN\",\"Theorem1\":\"OPEN\"}"
+    }
+  },
+  "source_counts": {
+    "distinct_files": 40,
+    "total_bytes": 1007833,
+    "Mathlib_witness_files": 21,
+    "Mathlib_witness_bytes": 496544,
+    "Mathlib_extra_files": 3,
+    "Mathlib_extra_bytes": 84616,
+    "project_files": 14,
+    "project_bytes": 132874,
+    "project_Lean_files": 13,
+    "project_obligation_documents": 1,
+    "Foundations_files": 1,
+    "Foundations_bytes": 31323,
+    "paper_files": 1,
+    "paper_bytes": 262476,
+    "root_fresh_files": 9,
+    "root_fresh_bytes": 163036,
+    "root_preserved_prior_full_files": 31,
+    "root_preserved_prior_full_bytes": 844797
+  },
+  "source_manifest_identities": [
+    {
+      "name": "mathlibSourceManifest",
+      "bytes": 3349,
+      "git_blob_sha1": "5f76d7dccb0fe8ba7d7791a29701203b07309c72",
+      "sha256": "b5dee66541137501de5cc56465a6249e21cb156f592737ed980d7e15c9d4dea0"
+    },
+    {
+      "name": "projectSourceManifest",
+      "bytes": 2391,
+      "git_blob_sha1": "dc33d8a6052134560d7e05acef0bf33599658ec3",
+      "sha256": "49cc5c6474a014ce75b87ffbcbb0981cc7fc10d928f9c1e8179169cf3f46e345"
+    },
+    {
+      "name": "selectedSourceManifest",
+      "bytes": 9575,
+      "git_blob_sha1": "4f0ed97fa2161b7660123d5914df907fbd102ed2",
+      "sha256": "63fda6e5026a4704a959e7fc4fb34d365b73132dc530b16894556bf5b08aba24"
+    }
+  ],
+  "source_details_are_in_inventory": true,
+  "source_read_scope": {
+    "root": "9 new full bodies, 31 prior full bodies; all current exact source identities verified",
+    "independent": "actual full refetch of all 40 selected inputs, 1007833 bytes; 35 previously held inputs are not counted as new coverage",
+    "not_full_import_closure": true,
+    "legacy_basic_and_set_operations_provenance": "T22 historical wording retained; both are prior inputs in T24"
+  },
+  "original_asset_alignment": {
+    "evidence": {
+      "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "CriticalEmbedding/Foundations/Phase1/ReuseInventory.md",
+      "bytes": 31323,
+      "git_blob_sha1": "bdaf1c8224b8fdc00fb47b69edbd3b8e0970ab1e",
+      "sha256": "cb8f76c67b462575f157000ae54064d59f4e942693c2fef14b2c28d717f985b5",
+      "root_provenance": "preserved prior full root read; same blob/size verified in the current complete tree"
+    },
+    "historical_status_attribution": "the following is the previously checked F05 inventory; its historical native reports are not T24 commands",
+    "Mathlib": {
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "license": "Apache-2.0 in the existing dependency",
+      "new_T24_import": "Mathlib.Analysis.Calculus.FDeriv.Add"
+    },
+    "local_JanetCartan": {
+      "repository": "ivwumupy/JanetCartan",
+      "pin": "bfbed1e1b5b191c0932f05b597406dc6e9374db1",
+      "scope": "local shrinkable-domain prescribed-metric embeddings",
+      "license_status": "Lean source license not established in the checked F05 inventory; no code newly copied here",
+      "native_scope": "historically checked narrow adapters are distinct from the still-separate full endpoint audit",
+      "missing_for_global": "compatible single global map and global separation"
+    },
+    "parallelizable_export": {
+      "repository": "yang-wc25/global-embedding-lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "scope": "existing explicit parallelizability hypothesis and target s_n+1 remain",
+      "license_status": "first-party root license not established; specified third-party files have notices",
+      "compatibility": "existing dependency and already-audited adapters remain; no new external copy/import for this leaf"
+    },
+    "sphere_eversion": {
+      "repository": "leanprover-community/sphere-eversion",
+      "pin": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+      "license": "Apache-2.0",
+      "scope": "immersion-related open relation with its actual hypotheses, not independent prescribed metric",
+      "compatibility": "do not duplicate the already-adapted subset or Mathlib embedding API"
+    },
+    "Lake_changes": 0,
+    "dependency_pin_changes": 0,
+    "new_external_code_copies": 0,
+    "no_new_global_frame_assumption": true
+  },
+  "control_files": [
+    {
+      "path": "COORDINATION.md",
+      "bytes": 2276,
+      "git_blob_sha1": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+      "body_read_provenance": "root actual complete T24 body read; current full tree confirms exact Git and size"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "bytes": 3843,
+      "git_blob_sha1": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+      "body_read_provenance": "root actual complete T24 body read; current full tree confirms exact Git and size"
+    },
+    {
+      "path": "lakefile.lean",
+      "bytes": 360,
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "body_read_provenance": "prior complete pinned body reused; current T24 full tree confirms exact unchanged Git and size"
+    },
+    {
+      "path": "lake-manifest.json",
+      "bytes": 3531,
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "body_read_provenance": "prior complete pinned body reused; current T24 full tree confirms exact unchanged Git and size"
+    },
+    {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "body_read_provenance": "prior complete pinned body reused; current T24 full tree confirms exact unchanged Git and size"
+    }
+  ],
+  "exact_target_guards": [
+    {
+      "path": "CriticalEmbedding.lean",
+      "bytes": 44,
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "bytes": 1675,
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    }
+  ],
+  "AGENTS_or_claims_paths_present": [],
+  "local_checkout_status": "Original executor unavailable. Fresh remote main/tree/body reads are not local materialization. Last local materialized remote state f0c850cff2b84692d17d762f44a7e0209e06e466; no local sync or native success claimed.",
+  "graph": [
+    {
+      "node": "SR0",
+      "requires": [],
+      "goal": "freeze source/DAG/header, claim readback, five-document publication and two actual full post readbacks before any body"
+    },
+    {
+      "node": "SR1",
+      "requires": [
+        "SR0"
+      ],
+      "goal": "existing differentiableAt_of_isInvertible_fderiv derives inner differentiability"
+    },
+    {
+      "node": "SR2",
+      "requires": [
+        "SR0"
+      ],
+      "goal": "extract e:X ≃L[R] Y and he:(e:CLM)=fderiv R phi x"
+    },
+    {
+      "node": "SR3",
+      "requires": [
+        "SR2"
+      ],
+      "goal": "e.symm.arrowCongr(refl R F) sends D to D composed with e"
+    },
+    {
+      "node": "SR4",
+      "requires": [
+        "SR3"
+      ],
+      "goal": "ordinary LinearEquiv.prodCongr with identity value factor transports full first-jet space"
+    },
+    {
+      "node": "SR5",
+      "requires": [
+        "SR1",
+        "SR2",
+        "SR4"
+      ],
+      "goal": "fderiv_comp x (hg i) hphi_diff proves actual nonlinear composite jet; compare only actual derivative evaluations"
+    },
+    {
+      "node": "SR6",
+      "requires": [
+        "SR5"
+      ],
+      "goal": "same-i range/image witnesses, span_image_linearEquiv, map_eq_top_iff"
+    },
+    {
+      "node": "SR7",
+      "requires": [
+        "SR6"
+      ],
+      "goal": "actual original-executor strict producer, full type/axioms, single-import observer, explicit current target build, default lake build"
+    }
+  ],
+  "phase_one_preparation_corrections": {
+    "initial_notation": {
+      "old_plan_git": "506509270dffe7c4e40e54c0919f9d2c889f7d45",
+      "old_bytes": 17464,
+      "change": "replace invented prose equivL_alg notation by actual ordinary LinearEquiv type",
+      "published": false
+    },
+    "independent_final_corrections": {
+      "old_plan": {
+        "bytes": 17448,
+        "git_blob_sha1": "5f5c862a0641556c072947d91bb423f36de60bac",
+        "sha256": "6b7bd64d227f588d0e73bc1440f11a7cb1f85b5391616fa37022a05bbad6c604"
+      },
+      "new_plan": {
+        "bytes": 17792,
+        "git_blob_sha1": "17d46552b3d0fb9622ef9f43334c4173faf914f8",
+        "sha256": "60c414ff6163b60f2102b69afce7273ba6fcc68247cd56da309d629573fc36c0"
+      },
+      "corrections": [
+        {
+          "from": "An earlier design with a separately supplied derivative L and HasFDerivAt phi L x is unnecessary: if an upstream caller has those inputs, its derivative equality converts directly to this interface.",
+          "to": "An earlier design with a separately supplied derivative is unnecessary. Given `HasFDerivAt φ L x` and `L.IsInvertible`, the derivative equality transports the latter to `(fderiv ℝ φ x).IsInvertible`. A derivative value L and HasFDerivAt alone do not imply its invertibility.",
+          "reason": "HasFDerivAt and a derivative value alone do not imply invertibility; add the needed upstream L.IsInvertible explicitly"
+        },
+        {
+          "from": "The machine-readable inventory records each object and its provenance.",
+          "to": "The machine-readable inventory records each object and its provenance. The legacy provenance wording for FDeriv/Basic.lean and Data/Set/Operations.lean is preserved from earlier T22 records. Both are among the 31 prior full inputs in this T24 phase; historical words such as fresh and additional do not classify them as new T24 reads.",
+          "reason": "disambiguate historical source provenance from this phase's fresh/prior counts"
+        }
+      ],
+      "header_unchanged": true,
+      "inventory_unchanged": true,
+      "old_plan_was_never_published": true,
+      "claims": 0,
+      "proof_bodies": 0,
+      "native_commands": 0
+    },
+    "initial_inventory": {
+      "git_blob_sha1": "85bfceb25f0271220cdde0e194803f54262cf47d",
+      "bytes": 69520,
+      "change": "label zero-claim fields and root mathematical review as historical PRECLAIM snapshot; final inventory69803",
+      "published": false
+    },
+    "superseded_definitions_receipt": {
+      "scope": "old17448-byte plan only; cannot approve final17792-byte plan",
+      "serialization": "exact UTF-8 text; do not reserialize for its digest",
+      "bytes": 1398,
+      "git_blob_sha1": "569b002f72d32ed8ee2d3aa601b6cb35df8b4d11",
+      "sha256": "413ee8a85c71848adc8af6fc23ee62156b232cb93d83d16e527fe4237b0a68a9",
+      "literal": "{\"role\":\"definitions_bridge\",\"scope\":\"T24_phase1_preclaim_only\",\"approved\":true,\"plan\":{\"bytes\":17448,\"git\":\"5f5c862a0641556c072947d91bb423f36de60bac\",\"sha256\":\"6b7bd64d227f588d0e73bc1440f11a7cb1f85b5391616fa37022a05bbad6c604\"},\"inventory\":{\"bytes\":69803,\"git\":\"d92c3970bd11e6d2b8242b04a12ebeccfb865337\",\"sha256\":\"d3eb9a8ca2b696cf3dbd5a1a2b139d29db3bf91ace77dbe31e1693516f609bea\"},\"header\":{\"bytes\":533,\"git\":\"16cf4aab1d18c51db3382abb636b090d1eb16bab\",\"sha256\":\"9582d96d70df62e3369b4bcfae099c0395ff4e892e41bbdf796b302c1dbc055e\"},\"header_exact_once\":true,\"caller_classes\":6,\"public_import\":\"Mathlib.Analysis.Calculus.FDeriv.Add\",\"selected_source_identities_verified\":[40,1007833],\"root_fresh\":[9,163036],\"root_preserved\":[31,844797],\"manifest_bytes\":[3349,2391,9575],\"public_edges_checked\":20,\"current_checkpoint\":{\"main\":\"29a30878ba1051788a94edca2d887d8459144842\",\"blobs\":10917,\"comments\":564,\"last\":7452480075,\"ledger_sha256\":\"ebba3dd51ffb769fc6a0d1df2b69c37a87a73784ece1a50c050b2a97feb20b2a\",\"canonical_absent\":true},\"future_targets\":44,\"published_names\":98,\"joint_native_names\":96,\"legacy_aggregate_names\":91,\"reviewed\":[\"same indexed value and actual derivative under precomposition by Dphi\",\"existing scalar atlas and fixed-CLE special case reuse\",\"empty and infinite-dimensional cases, original owner and chart germs\"],\"new_claims\":0,\"complete_candidates\":0,\"native_commands\":0,\"findings\":[]}"
+    },
+    "early_header_GET": {
+      "independent_result": "404 at early attempt; initial independent review used exact transmitted533 bytes",
+      "root_later_object_create_and_GET": "2026-12-06 05:50:09 UTC",
+      "all_three_later_full_GET": true,
+      "no_claim_of_independent_object_creation_timing": true
+    },
+    "prewrite_comment_count_guard": {
+      "from": 564,
+      "to": 565,
+      "action": "root guard threw BEFORE calling add_comment_to_issue; read new B01 comment fully, recomputed final claim then posted once",
+      "unposted_draft": {
+        "bytes": 6978,
+        "git_blob_sha1": "cfa0b4fa265451d49ae2bc1368dc001d44ec7927",
+        "sha256": "0796562c0700fead4004f8788f8fdc3fd1e94189a95d6b24b930f47c28b94308"
+      },
+      "failed_remote_issue_writes": 0,
+      "duplicate_claims": 0
+    }
+  },
+  "ownership_limits": {
+    "original_reference_claim": 7415607827,
+    "original_owners_untouched": true,
+    "not_produced": [
+      "actual global normal family or supported global columns",
+      "actual source atlas/germ agreement or bundle coordinate functions",
+      "fixed finite shared coefficient family",
+      "relative collar and uniform coefficient buffer",
+      "common Sard/regular parameter",
+      "within derivative prerequisites for boundary charts",
+      "orientation or connectedness restrictions"
+    ],
+    "existing_fixed_CLE_special_case": "ContinuousLinearEquiv.comp_right_fderiv is stronger and needs no hg; use directly when phi is itself CLE",
+    "existing_scalar_parameter_special_case": "surjective_fderiv_globalAtlasChartJets remains the direct fixed FiniteJetAtlas scalar interface with its Boundaryless/source guards"
+  },
+  "foreign_main_advance": {
+    "commit": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+    "sole_parent": "29a30878ba1051788a94edca2d887d8459144842",
+    "added": 8,
+    "added_bytes": 79977,
+    "modified": 0,
+    "deleted": 0,
+    "all_old_10917_blobs_preserved": true,
+    "root_and_independent_actual_full_8_reads": true,
+    "comment": 7452770607,
+    "comment_body_bytes": 5488,
+    "comment_sha256": "a31a569dce67d3f382421b93a7322d0dcbd4e13cd77852b2f27e8cac3e0ec7ca",
+    "scope": "B01 Gaussian-Hermite-Schwartz handoff; no T24 overlap or new source/public declaration"
+  },
+  "executor_probe": {
+    "at_utc": "2026-12-06 06:18:23 UTC",
+    "command": "pwd",
+    "result": "HTTP 502 before process creation",
+    "native_exit_code": null,
+    "private_error_serialization_utf8_bytes": 387,
+    "private_error_serialization_sha256": "8602e2eea34b9095194b57f9348e7eef2218bedf0aa06745577b1bfffe4935c3",
+    "raw_diagnostic_not_published": true,
+    "no_new_environment_or_timer": true
+  },
+  "native_status": {
+    "T24_commands": 0,
+    "T24_exit_codes": [],
+    "T24_accepted_declarations": 0,
+    "T18_R2": "historical actual success retained",
+    "T18_postpublication_R3": "UNKNOWN, original session84598; recover original receipt/log/process/artifacts before retry",
+    "T19_to_T23": "complete reviewed text candidates only; no canonical source or actual native command",
+    "Theorem1": "OPEN; no independently verified fatal counterexample"
+  },
+  "future_native_gates": {
+    "compiler": "root only",
+    "shared_lock": "/workspace/shared/critical-lean-build.lock",
+    "strict_lean_options": [
+      "-j",
+      "1",
+      "-DwarningAsError=true"
+    ],
+    "one_import": "CriticalEmbedding.NewBatch10.FirstJetReparametrization",
+    "full_type": "#check @CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff",
+    "type_options": [
+      "pp.all",
+      "pp.deepTerms"
+    ],
+    "actual_axioms": "#print axioms CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff",
+    "additional_definition_audit": "existing ContinuousLinearMap.IsInvertible explicit proposition as needed",
+    "allowed_axioms": "standard Lean axioms only",
+    "preserve_failed_attempt_logs_and_inputs": true,
+    "future_multi_target_count": 44,
+    "future_multi_targets": [
+      "CriticalEmbedding.NewBatch10.FirstJetReparametrization",
+      "CriticalEmbedding.NewBatch10.All",
+      "CriticalEmbedding.NewBatch10.BundleProductProjections",
+      "CriticalEmbedding.NewBatch10.BundleProductProjectionsChecks",
+      "CriticalEmbedding.NewBatch10.CancellationChecks",
+      "CriticalEmbedding.NewBatch10.Checks",
+      "CriticalEmbedding.NewBatch10.ExtensionChecks",
+      "CriticalEmbedding.NewBatch10.HermiteWickChecks",
+      "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+      "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+      "CriticalEmbedding.NewBatch10.LocalImmersionCoercivity",
+      "CriticalEmbedding.NewBatch10.LocalImmersionCoercivityChecks",
+      "CriticalEmbedding.NewBatch10.NormalInclusionExportChecks",
+      "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+      "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+      "CriticalEmbedding.NewBatch10.OperatorEvaluationRange",
+      "CriticalEmbedding.NewBatch10.OperatorEvaluationRangeChecks",
+      "CriticalEmbedding.NewBatch10.PolynomialFactorialPairing",
+      "CriticalEmbedding.NewBatch10.PolynomialFactorialPairingChecks",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegreeChecks",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivativeChecks",
+      "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+      "CriticalEmbedding.NewBatch10.PublishedAll",
+      "CriticalEmbedding.NewBatch10.PublishedChecks",
+      "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+      "CriticalEmbedding.NewBatch10.SectionZeroDerivativeChecks",
+      "CriticalEmbedding.NewBatch10.SectionZeroNaturality",
+      "CriticalEmbedding.NewBatch10.SectionZeroNaturalityChecks",
+      "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+      "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+      "CriticalEmbedding.NewBatch10.StabilizedNormalChecks",
+      "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+      "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+      "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+      "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+      "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+      "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "CriticalEmbedding"
+    ],
+    "refresh_targets_if_source_state_changes": true,
+    "multi_target_build_not_fresh_joint_import": true,
+    "PublishedAll_documented_legacy_names": 91,
+    "default_lake_build_gate": true,
+    "Theorem1_exact_release_gate_still_pending": true,
+    "fresh_all_98_name_axiom_queries_executed": false
+  },
+  "carried_T23_actual_postpublication": {
+    "archive_commit": "29a30878ba1051788a94edca2d887d8459144842",
+    "actual_CAS_at_utc": "2026-12-06 05:40:30 UTC",
+    "root_actual_post_at_utc": "2026-12-06 05:40:55 UTC",
+    "independent_actual_post_at_utc": "2026-12-06 05:41:20 UTC",
+    "files": [
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-publication-root.json",
+        "bytes": 2755,
+        "git_blob_sha1": "294b9f0377b9a9302108a64c0ce193f4853bf2f8",
+        "sha256": "82f38422344fc0c55e8c0e39b5dae1a972bf6d640c7684d0846a15fed3e167ad"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-publication-independent.json",
+        "bytes": 1029,
+        "git_blob_sha1": "b75a43d52d3f3ac27f4bbe6c1d3a77c56135eec6",
+        "sha256": "ef8775f76c478e5dc21c2d3df9cffb2875aa3a36eaffd5334cb9e7517f2bc6b0"
+      }
+    ],
+    "classification": "actual past archive publication receipts; not present T24 pre/post receipts"
+  },
+  "counts": {
+    "T24_registered_claims": 1,
+    "T24_complete_candidates": 0,
+    "T24_canonical_sources": 0,
+    "T24_native_commands": 0,
+    "T24_new_accepted_names": 0,
+    "B10_published_accepted_names": 98,
+    "last_joint_native_coverage": 96,
+    "legacy_PublishedAll_names": 91,
+    "counts_not_interchangeable": true
+  },
+  "publication_requirements": {
+    "packet": "five new B10 documents, no Lean canonical source",
+    "root_full_preCAS": true,
+    "independent_full_preCAS": true,
+    "fresh_complete_main_tree_and_ledger": true,
+    "expected_sha_required": true,
+    "force": false,
+    "branches_created": 0,
+    "postpublication": "root and independent must each actual read ref, commit, complete tree and full five payloads; only then root authorizes one body by existing theorem_proof",
+    "actual_T24_CAS_at_preparation": false,
+    "actual_T24_post_readbacks_at_preparation": 0
+  },
+  "preclaim_static_math_design_review": {
+    "at_utc": "2026-12-06 05:52:46 UTC",
+    "scope": "phase-one model lemma only; no body",
+    "contract_identity": {
+      "bytes": 533,
+      "lines": 10,
+      "terminal_LF": 0,
+      "git_blob_sha1": "16cf4aab1d18c51db3382abb636b090d1eb16bab",
+      "sha256": "9582d96d70df62e3369b4bcfae099c0395ff4e892e41bbdf796b302c1dbc055e"
+    },
+    "proposed_declaration": "CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff",
+    "map_direction": "(v,D) in F × (Y →L[R] F) is sent to (v,D ∘ e) in F × (X →L[R] F)",
+    "e_forward": "e : X ≃L[R] Y represents fderiv R phi x",
+    "existing_P": "e.symm.arrowCongr (ContinuousLinearEquiv.refl R F)",
+    "existing_E": "(LinearEquiv.refl R F).prodCongr P.toLinearEquiv",
+    "inner_differentiability": "derived by existing differentiableAt_of_isInvertible_fderiv hphi; not an extra public premise",
+    "actual_derivative": "fderiv_comp x (hg i) hphi_diff; he evaluated only in a direction, never phi replaced by a linear function",
+    "family_identity": "same index and same marked value g_i(phi x), both range-image inclusions",
+    "boundary_checks": [
+      {
+        "name": "zero source derivative",
+        "example": "phi=0, g=(1,y), x=0 in R",
+        "original_jets": "(1,0),(0,1)",
+        "composite_jets": "(1,0),(0,0)",
+        "finding": "cannot universally drop invertibility"
+      },
+      {
+        "name": "drop hg, composite full but original not full",
+        "S": "{2^(-n): n>=1}",
+        "phi": "phi(t)=t+t^2 for t in S, phi(t)=t otherwise",
+        "b": "b(t)=2t for t in S, b(t)=t otherwise",
+        "proof": "0 not in S; s<s+s^2<2s for each s in S; phi(R) avoids S; |phi(t)-t|<=t^2 gives Dphi(0)=id; b has difference quotients 2 on S and 1 on the negative half-axis; total fderiv b 0=0; b∘phi=phi",
+        "family": "(1,b)",
+        "original_jets": "(1,0),(0,0)",
+        "composite_jets": "(1,0),(0,1)"
+      },
+      {
+        "name": "drop hg, original full but composite not full",
+        "same_phi_and_b": true,
+        "family": "(1+t,1+b(t))",
+        "original_jets": "(1,1),(1,0)",
+        "composite_jets": "(1,1),(1,1)"
+      },
+      {
+        "name": "column-dependent source maps",
+        "families": "g1(y)=1+y, g2(y)=1+2y; phi1(t)=t, phi2(t)=t/2; all marks at 0",
+        "original_jets": "(1,1),(1,2)",
+        "composite_jets": "(1,1),(1,1)",
+        "finding": "both derivatives individually invertible, but no common transport map; simultaneous iff can fail"
+      },
+      {
+        "name": "same marked point matters",
+        "example": "phi(t)=t+1, x=0, family (1,y^2)",
+        "at_phi_x": "(1,0),(1,2) spans",
+        "wrong_at_x": "(1,0),(0,0) does not span",
+        "finding": "the right-hand side must read the original jets at phi x"
+      },
+      {
+        "name": "bounded algebraic bijection",
+        "X": "c00 with l1 norm",
+        "Y": "c00 with l2 norm",
+        "F": "R",
+        "phi": "bounded identity linear bijection C",
+        "family": "all continuous affine functions y ↦ a+D(y), indexed by R × (Y →L[R] R)",
+        "original_jets": "all R × (Y →L[R] R)",
+        "composite_span": "image of (a,D) ↦ (a,D∘C)",
+        "missing_jet": "(0, coordinate sum on X)",
+        "proof": "coordinate sum is l1-bounded; on first-n-ones its value/norm_l2 is sqrt(n), so it cannot extend continuously to Y; finite sums of pullbacks remain a single pullback"
+      }
+    ],
+    "edge_cases": "empty index, zero X/Y/F, and distinct X/Y types require no extra public classes",
+    "exclusions": [
+      "no inverse function theorem",
+      "no local/global inverse field or source homeomorphism is produced",
+      "no neighborhood C1 regularity, completeness, finite dimension, orientation or connectedness is added",
+      "no uniform norm bound, chart atlas or global coefficient family is produced",
+      "boundary examples are mathematical checks, not native Lean results or theorem-1 counterexamples"
+    ],
+    "public_import": "Mathlib.Analysis.Calculus.FDeriv.Add",
+    "native_commands": 0,
+    "claim_posted": false,
+    "proof_body_authorized": false
+  },
+  "historical_snapshot_note": "Nested preparation reviews retain their actual earlier states and are not rewritten to pretend later claim/publication/body/native events."
+}

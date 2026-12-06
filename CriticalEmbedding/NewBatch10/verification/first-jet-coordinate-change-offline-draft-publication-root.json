@@ -1,0 +1,65 @@
+{
+  "at_utc": "2026-12-06 05:40:55 UTC",
+  "status": "ROOT_T23_ARCHIVE_ACTUAL_POSTPUBLICATION_READBACK",
+  "published_commit": "29a30878ba1051788a94edca2d887d8459144842",
+  "actual_ref_sha": "29a30878ba1051788a94edca2d887d8459144842",
+  "sole_parent": "6f06d59f61eda1506c36e9dda9ea482a30c4727d",
+  "tree": "3c6e69719c2440c1fa0ef8f48da61dbadb96ed84",
+  "tree_truncated": false,
+  "old_blob_count": 10912,
+  "new_blob_count": 10917,
+  "old_modes_shas_sizes_preserved": 10912,
+  "added": 5,
+  "modified": 0,
+  "deleted": 0,
+  "full_payloads_checked": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-01/FirstJetCoordinateChange.lean.txt",
+      "bytes": 2405,
+      "git_blob_sha1": "8d99c58f33fb6cdd1301237934378f9d1283ccce",
+      "sha256": "7979a71e5446e7e4f19e64777adf01f57b70ae4eeba72cea11639d3f364f337c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-01/STATUS.md",
+      "bytes": 11371,
+      "git_blob_sha1": "2614d704c07becc1d50e8cee1f81492b145a14e3",
+      "sha256": "b56493bfb3a083537997dea8237c50d679d9459e5e1b31f9c4edfa8aafee7f55"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-01/REVIEW.json",
+      "bytes": 47437,
+      "git_blob_sha1": "344ab50f69aacbfd1af6178e40abdc5c1be0f1c3",
+      "sha256": "e8993f38261bce7365f435cdcda5e30a8280d3df4f5bda7908afb5aaabc26524"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-phase1-publication-root.json",
+      "bytes": 2472,
+      "git_blob_sha1": "106c05a07b75b55784898519d1c27764170d8b6b",
+      "sha256": "c69a9dc4dae5fb227c0b89592b6d041fc478116e55a786578b6732fa0eb4de1e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-phase1-publication-independent.json",
+      "bytes": 975,
+      "git_blob_sha1": "da2490efc80868b5aee1f91761528d2a67a82ae6",
+      "sha256": "acb06a4ed4d77b02849816eb047ae7ac6532a4b9cf72f618ee33d95e1b2b3b8e"
+    }
+  ],
+  "payload_bytes": 64660,
+  "cas": {
+    "observed_at_utc": "2026-12-06 05:40:30 UTC",
+    "expected_sha": "6f06d59f61eda1506c36e9dda9ea482a30c4727d",
+    "force": false,
+    "actual_success": true
+  },
+  "T23_complete_candidates": 1,
+  "T23_canonical": 0,
+  "T23_native_commands": 0,
+  "T23_accepted_names": 0,
+  "B10_published": 98,
+  "last_joint_native": 96,
+  "T18_R3": "UNKNOWN",
+  "Theorem1": "OPEN",
+  "status_attribution_correction": "published plan Section 6 and REVIEW.json carry the counterexamples; inventory is not miscredited",
+  "previous_unpublished_commit": "97213b9d11beefb04a82730820a5e508ed18c0bf",
+  "previous_unpublished_commit_ever_on_main": false
+}
