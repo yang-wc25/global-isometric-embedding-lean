@@ -202,3 +202,128 @@ example
             b ^ (j - 1) * ‖iteratedFDeriv ℝ j
               (fderiv ℝ (nativePosition (Fbar ∘ ((d p).symm : X → M)) c s)) y‖ ≤ 1
 ~~~
+
+## LG1 frozen public contract
+
+Public context plus header: 3304 bytes; SHA-256 fd644225784e48890fa180e41776eb5e4a0a01a040a2aead03e56ea68d7ba1ad. This is proof-free phase-one text; no elaboration claim.
+
+~~~lean
+import CriticalEmbedding.Convergence.SmoothedCorrectionPair
+import CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows
+import CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions
+import CriticalEmbedding.Convergence.Smoothing.ChartBounds
+import CriticalEmbedding.Installation.FirstJetClass
+import CriticalEmbedding.Installation.PolarGap
+
+noncomputable section
+open Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper
+open scoped ContDiff Topology
+namespace CriticalEmbedding.ThirdBatch09
+open Convergence Convergence.Smoothing Installation Installation.FirstJetClass Installation.PolarGap
+open Correction.Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ, X)
+local notation "IY" => 𝓘(ℝ, Y)
+
+theorem exists_uniform_smoothed_comparison_first_jet_guard
+    (L : ℕ) (P T B₀ a₀ B₂ δ₀ : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) (ha₀ : 0 < a₀)
+    (hδ₀ : 0 < δ₀) (hδ : δ₀ ≤ a₀ / 12) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧
+      ∀ (M₀ : ℕ) (s : {r : ℝ // 0 < r}) (μ : ℝ), 0 < μ → μ ≤ 1 →
+      ∀ (b τ : ℝ), 0 < b → 0 < τ → 2*b ≤ τ →
+      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)
+        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →
+        part.IsSubordinate (fun i ↦ (e i).source) →
+      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →
+        (∀ i, tsupport (θ i) ⊆ (e i).target) →
+        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →
+      ∀ (F W : M → Y), ContMDiff IM IY ∞ F → ContMDiff IM IY ∞ W →
+        (∀ i, ∀ j ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,
+          ‖iteratedFDeriv ℝ j (W ∘ (e i).symm) z‖ ≤ ρ) →
+      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),
+        d ∈ maximalAtlas IM ∞ M → ∀ c y : X,
+      let q := nativeChart d c s
+      let active := part.fintsupport (q.symm y)
+      y ∈ q.target → active.card ≤ L →
+        (∀ i ∈ active, ∀ j ≤ 3, ‖iteratedFDeriv ℝ j ((part i) ∘ q.symm) y‖ ≤ P) →
+        (∀ i ∈ active, ∀ j, 1 ≤ j → j ≤ 3 → ‖iteratedFDeriv ℝ j ((e i) ∘ q.symm) y‖ ≤ T^j) →
+      let f := nativePosition (F ∘ (d.symm : X → M)) c s
+      let A := fderiv ℝ f y
+      A ∈ firstJets B₀ a₀ → ‖iteratedFDeriv ℝ 2 f y‖ ≤ B₂ →
+      let pair := smoothedCorrectionPair M₀ b part e θ W D
+      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x
+      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s
+      let Abar := fderiv ℝ fbar y
+      (∀ j : ℕ, 1 ≤ j → j ≤ 3 →
+        ‖iteratedFDeriv ℝ j fbar y - iteratedFDeriv ℝ j f y‖ ≤ μ * δ₀) ∧
+        ‖Abar - A‖ ≤ μ * δ₀ ∧
+        Abar ∈ firstJets (B₀ + δ₀) (a₀ - δ₀) ∧
+        ‖iteratedFDeriv ℝ 2 fbar y‖ ≤ B₂ + δ₀ ∧
+        ‖(firstJetNormal Abar).starProjection - (firstJetNormal A).starProjection‖ ≤ (μ * δ₀) * (3 / a₀)
+~~~
+
+## LG1 anonymous actual third-jet and polar consumer
+
+Context plus header: 3192 bytes; SHA-256 0cefa815d95dfd8a7ae6c0032dd72275e97771d8d6c09fb757e9c221914b2edb. The same single radius precedes all future data.
+
+~~~lean
+import CriticalEmbedding.Convergence.SmoothedCorrectionPair
+import CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows
+import CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions
+import CriticalEmbedding.Convergence.Smoothing.ChartBounds
+import CriticalEmbedding.Installation.FirstJetClass
+import CriticalEmbedding.Installation.PolarGap
+
+noncomputable section
+open Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper
+open scoped ContDiff Topology
+namespace CriticalEmbedding.ThirdBatch09
+open Convergence Convergence.Smoothing Installation Installation.FirstJetClass Installation.PolarGap
+open Correction.Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ, X)
+local notation "IY" => 𝓘(ℝ, Y)
+
+example
+    (L : ℕ) (P T B₀ a₀ B₂ δ₀ : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) (ha₀ : 0 < a₀)
+    (hδ₀ : 0 < δ₀) (hδ : δ₀ ≤ a₀ / 12) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧
+      ∀ (M₀ : ℕ) (s : {r : ℝ // 0 < r}) (μ : ℝ), 0 < μ → μ ≤ 1 →
+      ∀ (b τ : ℝ), 0 < b → 0 < τ → 2*b ≤ τ →
+      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)
+        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →
+        part.IsSubordinate (fun i ↦ (e i).source) →
+      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →
+        (∀ i, tsupport (θ i) ⊆ (e i).target) →
+        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →
+      ∀ (F W : M → Y), ContMDiff IM IY ∞ F → ContMDiff IM IY ∞ W →
+        (∀ i, ∀ j ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,
+          ‖iteratedFDeriv ℝ j (W ∘ (e i).symm) z‖ ≤ ρ) →
+      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),
+        d ∈ maximalAtlas IM ∞ M → ∀ c y : X,
+      let q := nativeChart d c s
+      let active := part.fintsupport (q.symm y)
+      y ∈ q.target → active.card ≤ L →
+        (∀ i ∈ active, ∀ j ≤ 3, ‖iteratedFDeriv ℝ j ((part i) ∘ q.symm) y‖ ≤ P) →
+        (∀ i ∈ active, ∀ j, 1 ≤ j → j ≤ 3 → ‖iteratedFDeriv ℝ j ((e i) ∘ q.symm) y‖ ≤ T^j) →
+      let f := nativePosition (F ∘ (d.symm : X → M)) c s
+      let A := fderiv ℝ f y
+      A ∈ firstJets B₀ a₀ → ‖iteratedFDeriv ℝ 2 f y‖ ≤ B₂ →
+      let pair := smoothedCorrectionPair M₀ b part e θ W D
+      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x
+      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s
+      let Abar := fderiv ℝ fbar y
+      ∀ B₃ : ℝ, ‖iteratedFDeriv ℝ 3 f y‖ ≤ B₃ →
+        ‖iteratedFDeriv ℝ 3 fbar y‖ ≤ B₃ + μ * δ₀ ∧
+        ‖GlobalEmbedding.NormalPolar.actualPolarOperator
+            (firstJetNormal Abar).starProjection (firstJetNormal A).starProjection -
+          (firstJetNormal A).starProjection‖ ≤ (μ * δ₀) * (7 / a₀)
+~~~

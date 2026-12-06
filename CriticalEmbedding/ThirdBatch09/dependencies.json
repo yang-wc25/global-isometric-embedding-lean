@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "V1-V2-implementation-uncompiled; SC1-phase1-uncompiled",
+  "proof_status": "V1-native-strict-pass-axioms-pending; V2-SC1-implementation-uncompiled; LG1-phase1-uncompiled",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -27,7 +27,8 @@
         "3361-3375",
         "3474-3495",
         "3571-3584"
-      ]
+      ],
+      "status": "native-strict-exit0; actual-type-and-axioms-pending"
     },
     {
       "id": "T3.09.V2",
@@ -44,7 +45,8 @@
       "source_lines": [
         "3308-3326",
         "3636-3675"
-      ]
+      ],
+      "status": "implementation-uncompiled"
     },
     {
       "id": "T3.09.C",
@@ -60,14 +62,15 @@
         "legal same-map update and block schedule",
         "FixedChartResidualBounds of the original g",
         "same increment derivative/value budgets and retained height margins"
-      ]
+      ],
+      "status": "implementation-uncompiled"
     },
     {
       "id": "T3.09.SC1",
       "parent": "L02",
       "file": "SmoothedComparisonFirstArray.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_later_threshold_for_smoothed_comparison_first_array",
-      "status": "phase1-uncompiled",
+      "status": "implementation-uncompiled",
       "dependencies": [
         "Installation.exists_native_chart_jet_bounds",
         "Installation.iteratedFDeriv_nativePosition_succ",
@@ -94,16 +97,58 @@
       "id": "T3.09.SC1.C",
       "file": "SmoothedComparisonFirstArrayChecks.lean",
       "kind": "anonymous-real-consumer",
-      "status": "phase1-uncompiled",
+      "status": "implementation-uncompiled",
       "dependencies": [
         "T3.09.SC1",
         "Convergence.exists_block_budget_threshold",
         "Convergence.movementQuota"
       ],
       "contract_sha256": "1579190918fc72924992ee342ab95f96c3d83b6d89122a4682421d0487caaabc"
+    },
+    {
+      "id": "T3.09.LG1",
+      "parent": "L01",
+      "file": "SmoothedComparisonLowGuard.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_first_jet_guard",
+      "status": "phase1-uncompiled",
+      "contract_sha256": "fd644225784e48890fa180e41776eb5e4a0a01a040a2aead03e56ea68d7ba1ad",
+      "dependencies": [
+        "Convergence.smoothedCorrectionPair",
+        "Convergence.Smoothing.atlasTaylorWindow_spec",
+        "Convergence.Smoothing.smoothingKernel_L1_le_two",
+        "Convergence.Smoothing.chartSmoothing_native_C3_le",
+        "Convergence.Smoothing.nativeChart_symm_apply",
+        "Installation.FirstJetClass.mem_firstJets_of_perturbation",
+        "Installation.PolarGap.normal_projection_gap",
+        "Mathlib actual positive iterated derivative sum/sub/scalar laws"
+      ],
+      "source_lines": [
+        "3333-3396",
+        "3404-3451",
+        "3499-3515"
+      ],
+      "remaining_inputs": [
+        "native-observer numerical overlap/partition/transition prices",
+        "actual plateau and atlasTaylorWindow C3 input",
+        "attained reference first-jet and Hessian reserves",
+        "full shape/window and same legal Q04 correction producers"
+      ]
+    },
+    {
+      "id": "T3.09.LG1.C",
+      "file": "SmoothedComparisonLowGuardChecks.lean",
+      "kind": "anonymous-real-consumer",
+      "status": "phase1-uncompiled",
+      "contract_sha256": "0cefa815d95dfd8a7ae6c0032dd72275e97771d8d6c09fb757e9c221914b2edb",
+      "dependencies": [
+        "T3.09.LG1",
+        "Installation.PolarGap.forward_polar_gap"
+      ],
+      "output": "same elected radius, same actual map/point, absolute third jet and actualPolarOperator minus old projection"
     }
   ],
   "additional_claims": [
-    7460941309
+    7460941309,
+    7461705018
   ]
 }
