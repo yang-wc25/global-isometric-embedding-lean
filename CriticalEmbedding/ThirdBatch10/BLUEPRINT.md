@@ -1,0 +1,51 @@
+# Third batch 10: actual scalar slicing
+
+## Scope and ownership
+
+This is the local refinement **TB10.N01** of the existing Q02.03 support graph. Claim: https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460598164 . It neither replaces the public DAG nor claims its freeze. Only `CriticalEmbedding/ThirdBatch10/` may be changed by this window. Original Correction, Endpoint, NewBatch10 and all earlier and third-batch ownership remain in force.
+
+The fixed manuscript is `global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex`, Git blob `c823daa54a9eac94ac2c2fc5926082c84ab415ab`. Relevant passages are 2428–2441, 2808–2829 and 2846–2851. The first proposed arithmetic bad-set lemma was withdrawn **before registration or proof writing**, because third-batch #8 registered it first in comment 7460520651. This window instead produces the real-line measure domination that their consumer requires.
+
+## Frozen local interface
+
+One public declaration in `SubmersionSlicing.lean`, namespace `CriticalEmbedding.ThirdBatch10`. This is a statement specification, with no proof body or asserted axiom:
+
+```lean
+theorem map_restrict_prod_Icc_le_of_abs_deriv_ge
+    {Y : Type*} [MeasurableSpace Y] (μ : MeasureTheory.Measure Y)
+    {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)
+    {f : Y × ℝ → ℝ} (hf : Measurable f)
+    (hfloor : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi,
+      c ≤ |deriv (fun u : ℝ => f (y, u)) t|) :
+    MeasureTheory.Measure.map f
+        ((μ.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi)) ≤
+      (μ B * (ENNReal.ofReal c)⁻¹) • MeasureTheory.volume
+```
+
+All three roles approved this exact header. The absolute lower bound is imposed on the whole closed interval for every actual base point in B. It derives genuine differentiability because the totalized derivative is zero at nondifferentiable points. There is no unproved invertibility field, inverse map, source-density conclusion, sign choice, or finite/SFinite assumption on μ. The second factor is Lebesgue measure, which is SFinite.
+
+## Fine dependency graph
+
+| Local node | Exact obligation | Inputs |
+|---|---|---|
+| N1 | Derivative nonzero gives real differentiability and continuity on Icc | hfloor, c>0; Mathlib differentiableAt_of_deriv_ne_zero |
+| N2 | Each same slice is injective on the full interval | N1; exists_deriv_eq_zero on any equal-value pair |
+| N3 | For measurable E, on S=Icc∩f_y⁻¹(E), prove (ofReal c)·volume S≤volume E | N2; Mathlib one-dimensional Jacobian formula with target integrand 1 |
+| N4 | Deduce volume S≤(ofReal c)⁻¹·volume E | c is positive and finite; no cancellation of μ(B) or volume E |
+| N5 | Bound the actual product preimage by μ(B) times that sectional bound | Existing B07 prod_measure_le_of_section_le |
+| N6 | Identify map/restrict on every measurable E and obtain the inequality of measures | N5; hf; measure order/map_apply |
+| N7 | Native source compile, explicit Lake target, type and transitive axiom check | Complete implementation; immutable inputs; independent review |
+
+N1–N4 may use private helpers inside the single source. No new public structure, duplicate Fubini theorem, inverse theorem, or derivative-floor construction is planned. B06 already supplies neighborhood/compact partial-derivative floors and is reused at consumers. A future actual normalized affine input may compose the same f with (y,t)↦(b+δy,s+δt), deriving its δc floor and the δ⁻¹ marginal price; that is not part of this initial claim until its exact interface is separately checked.
+
+## Mathematical boundaries
+
+The theorem covers B empty, an empty/reversed or singleton interval, μ(B)=∞, and arbitrary measurable target sets including null and unbounded sets. The proof must not divide by μ(B) or target volume. A derivative bound only on disconnected source pieces does not suffice: f(t)=t² on [-2,-1]∪[1,2] has |f′|≥2, but the full preimage of [1,4] has length 2>3/2. The uniform derivative floor also cannot be replaced by qualitative nonvanishing when the function depends on a contraction scale.
+
+The original owner still must produce the actual spectral ratio, a containing rectangle with one uniform derivative floor, and its actual normalized density. This lemma does not prove those facts or the complete event probability, and does not close Q04, the iteration producer or Theorem 1.
+
+## Validation and integration gate
+
+At this phase-one publication there are **zero new Lean proof sources, zero proof compilations, and zero axiom queries**. Version commands in an earlier execution environment succeeded, then that environment changed; those are not native proof receipts. The local interface is frozen for implementation only after this document is published and read back. The public graph remains unfrozen and the public entry point is unchanged.
+
+Implementation will reuse fixed Lean 4.35.0, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`, globalEmbedding `3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b`, and the existing manifest. A source-only target build is not Theorem 1. Record exact command, exit status, source hashes, full type and actual `#print axioms`; only standard Lean axioms are acceptable. No sorry/admit/custom axiom, shared-entry change, branch or forced update is permitted.

@@ -1,0 +1,66 @@
+{
+  "parent": "Q02.03",
+  "id": "TB10.N01",
+  "source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "source_lines": [
+    "2428-2441",
+    "2808-2829",
+    "2846-2851"
+  ],
+  "claim": 7460598164,
+  "local_interface_frozen": true,
+  "public_dag_frozen": false,
+  "status": "phase1; no proof body or native proof result",
+  "declaration": "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge",
+  "implementation": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
+  "nodes": [
+    {
+      "id": "N1",
+      "requires": [],
+      "goal": "actual slice differentiability and continuity"
+    },
+    {
+      "id": "N2",
+      "requires": [
+        "N1"
+      ],
+      "goal": "actual slice injectivity by Rolle"
+    },
+    {
+      "id": "N3",
+      "requires": [
+        "N2"
+      ],
+      "goal": "Jacobian integral bound for every measurable target"
+    },
+    {
+      "id": "N4",
+      "requires": [
+        "N3"
+      ],
+      "goal": "divide only by the positive finite derivative floor"
+    },
+    {
+      "id": "N5",
+      "requires": [
+        "N4",
+        "B07.prod_measure_le_of_section_le"
+      ],
+      "goal": "same product-preimage bound"
+    },
+    {
+      "id": "N6",
+      "requires": [
+        "N5"
+      ],
+      "goal": "same-map restricted pushforward domination"
+    },
+    {
+      "id": "N7",
+      "requires": [
+        "N6"
+      ],
+      "goal": "native type, axioms, Lake and independent review"
+    }
+  ]
+}
