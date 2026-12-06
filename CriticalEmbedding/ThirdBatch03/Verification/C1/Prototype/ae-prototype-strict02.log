@@ -1,0 +1,54 @@
+START 2026-12-06T16:37:19Z
+COMMAND LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true ../recon/AEPrototype.lean
+../recon/AEPrototype.lean:65:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (⇑renumber ∘ (fun z => restrict (P z)) ∘ fun q => (q, z.2)) z.1
+in the target expression
+  Function.Surjective ⇑(fderiv ℝ (⇑renumber ∘ fun q => restrict (P (q, z.2))) z.1)
+
+p n d : ℕ
+ι : Type u_1
+X : Type u_2
+inst✝³ : Fintype ι
+inst✝² : NormedAddCommGroup X
+inst✝¹ : NormedSpace ℝ X
+inst✝ : FiniteDimensional ℝ X
+hX : Module.finrank ℝ X = n
+hd : 4 * d < n + 4
+U : Set X
+hU : IsOpen U
+P : (Fin p → ℝ) × X → Fin n → ι → ℝ
+hP : ContDiffOn ℝ ∞ P (univ ×ˢ U)
+hsub :
+  ∀ (S : Finset ι),
+    2 ≤ S.card →
+      S.card ≤ 2 * d →
+        ∀ (z : (Fin p → ℝ) × X),
+          z.2 ∈ U →
+            ((Matrix.of (P z)).submatrix id fun k => ↑k).rank + 2 ≤ S.card →
+              Function.Surjective ⇑(fderiv ℝ (fun q i k => P (q, z.2) i ↑k) z.1)
+Tests : Type (max 0 u_1) := { S // 2 ≤ S.card ∧ S.card ≤ 2 * d }
+test : Tests
+S : Finset ι := ↑test
+e : Fin S.card ≃ ↥S := S.equivFin.symm
+restrict : (Fin n → ι → ℝ) →L[ℝ] Fin n → ↥S → ℝ := readColumns n fun k => ↑k
+renumber : (Fin n → ↥S → ℝ) →L[ℝ] Fin n → Fin S.card → ℝ := readColumns n ⇑e
+a : (Fin p → ℝ) × X → Fin n → Fin S.card → ℝ := fun z => renumber (restrict (P z))
+hrank : ∀ (z : (Fin p → ℝ) × X), (Matrix.of (a z)).rank = ((Matrix.of (P z)).submatrix id fun k => ↑k).rank
+hrestrict : ContDiffOn ℝ ∞ (fun z => restrict (P z)) (univ ×ˢ U)
+z : (Fin p → ℝ) × X
+hz : z.2 ∈ U
+hzrank : (Matrix.of (a z)).rank + 2 ≤ (↑test).card
+hs : Function.Surjective ⇑(fderiv ℝ (fun q i k => P (q, z.2) i ↑k) z.1)
+hmem : z ∈ univ ×ˢ U
+joint : DifferentiableAt ℝ (fun z => restrict (P z)) z
+hfix : HasFDerivAt (fun e => (e, z.2)) (ContinuousLinearMap.inl ℝ (Fin p → ℝ) X) z.1
+hslice : DifferentiableAt ℝ ((fun z => restrict (P z)) ∘ fun q => (q, z.2)) z.1
+chain :
+  fderiv ℝ (⇑renumber ∘ (fun z => restrict (P z)) ∘ fun q => (q, z.2)) z.1 =
+    renumber ∘SL fderiv ℝ ((fun z => restrict (P z)) ∘ fun q => (q, z.2)) z.1
+⊢ Function.Surjective ⇑(fderiv ℝ (⇑renumber ∘ fun q => restrict (P (q, z.2))) z.1)
+'CriticalEmbedding.ThirdBatch03.Candidate.ae_uniqueShortNull_on_chart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+END 2026-12-06T16:38:07Z EXIT 1

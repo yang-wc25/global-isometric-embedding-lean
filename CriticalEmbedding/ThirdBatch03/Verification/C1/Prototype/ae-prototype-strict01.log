@@ -1,0 +1,40 @@
+START 2026-12-06T16:36:48Z
+COMMAND LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true ../recon/AEPrototype.lean
+../recon/AEPrototype.lean:62:25: error: Application type mismatch: The argument
+  HasFDerivAt.differentiableAt hfix
+has type
+  DifferentiableAt.{0, 0, u_2} ℝ (fun e => (e, z.2)) z.1
+but is expected to have type
+  DifferentiableAt.{0, 0, u_1} ℝ (fun q => P (q, z.2)) z.1
+in the application
+  DifferentiableAt.comp z.1 ?m.472 (HasFDerivAt.differentiableAt hfix)
+../recon/AEPrototype.lean:62:10: error: Application type mismatch: The argument
+  joint
+has type
+  DifferentiableAt.{0, u_2, u_1} ℝ (fun z => restrict (P z)) z
+but is expected to have type
+  DifferentiableAt.{0, u_1, u_1} ℝ (⇑restrict) (P (z.1, z.2))
+in the application
+  DifferentiableAt.comp z.1 joint
+../recon/AEPrototype.lean:72:29: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 0
+  g ≥ 0
+  g - i ≥ 2
+  f ≥ 2
+  f - i ≤ 1
+  c ≥ 0
+  2*c - f ≥ 0
+  b ≥ 0
+  b - 4*c ≥ -3
+where
+ b := ↑n
+ c := ↑d
+ f := ↑(↑test).card
+ g := ↑S.card
+ i := ↑(Matrix.of (a (q, x))).rank
+'CriticalEmbedding.ThirdBatch03.Candidate.ae_uniqueShortNull_on_chart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+END 2026-12-06T16:37:07Z EXIT 1

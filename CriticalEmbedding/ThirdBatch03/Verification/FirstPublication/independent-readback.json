@@ -1,0 +1,64 @@
+{
+  "commit": "dd24510992004554d6ee579f8712a73d3d8a8e8e",
+  "independent_fixed_ref_gets": [
+    {
+      "path": "Checks.lean",
+      "git_blob": "fa4227d43396ae3c6a6ba521ba160f318e0bd3ee",
+      "bytes": 5187,
+      "sha256": "8e701f2c901c92dbc9209d033b52bbb621191dd003973d3ef15aea7294ae2eb0"
+    },
+    {
+      "path": "RectangularLossTwo.lean",
+      "git_blob": "ef9c6038307c5734a49997c9518f43359d863a0b",
+      "bytes": 6870,
+      "sha256": "8c503c1f04b7ec530534f3ff96ed314e1b71b8ccc3f20814f1444d4d89f88b32"
+    },
+    {
+      "path": "SparseKernelBridge.lean",
+      "git_blob": "4c9d29f925bbd7baf2d1058154c597d73d29ad07",
+      "bytes": 4240,
+      "sha256": "989427d21a7b0bfa81c2f3e582fdd47ba4d04f26f0ce88d8d71a1d7540add5a9"
+    },
+    {
+      "path": "CommonShortNullPlan.md",
+      "git_blob": "4dd2917ac19ba7d8d3d6dcfb677748c946dfe76c",
+      "bytes": 4272,
+      "sha256": "b677fd62811928a2b2f021ae487402189bf2fa57ee3d37acd83a28dfa4b543dc"
+    },
+    {
+      "path": "common-short-null-declaration.txt",
+      "git_blob": "4db55574ecfe65e01726cab3e47553ad9f4da7d0",
+      "bytes": 918,
+      "sha256": "c5d29186cb8f5d808e85fee80792905e004ae429e4158df9c5550313592d7c23"
+    },
+    {
+      "path": "MANIFEST.json",
+      "git_blob": "e239b4beff94a1e03ff7173f941306242b3ab659",
+      "bytes": 6477,
+      "sha256": "63f5ef49b3bf4a52851cc970326a392662d869e150bdb12f7b1baf07534d973b"
+    }
+  ],
+  "native_recompile": {
+    "lock": "/workspace/shared/critical-lean-build.lock",
+    "first_run": {
+      "exit": 1,
+      "cause": "isolated module prefix hid existing upstream modules",
+      "raw_sha256": "d9e15ab836a2e3350abb8c8ea448997663a4b1999575a22241da0eae2ada3387"
+    },
+    "second_run": {
+      "sources": [
+        "RectangularLossTwo",
+        "SparseKernelBridge",
+        "Checks"
+      ],
+      "fresh_signature_and_axioms": 5,
+      "exit": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_sha256": "159a70a8184b4105e9adf1cf55f4c544dd5f7ce39c8fecea964cd0191dfe4616"
+    }
+  }
+}

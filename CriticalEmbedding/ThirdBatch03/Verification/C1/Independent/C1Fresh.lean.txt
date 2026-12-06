@@ -1,0 +1,5 @@
+import CriticalEmbedding.ThirdBatch03.CommonShortNullChecks
+
+set_option pp.all true in
+#print sig CriticalEmbedding.ThirdBatch03.ae_uniqueShortNull_on_chart
+#print axioms CriticalEmbedding.ThirdBatch03.ae_uniqueShortNull_on_chart

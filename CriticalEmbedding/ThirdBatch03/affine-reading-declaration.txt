@@ -1,0 +1,25 @@
+import CriticalEmbedding.Coefficients.Continuation.IndependentFirstBlocks
+import CriticalEmbedding.Coefficients.Continuation.ActualJetIncidence
+
+namespace CriticalEmbedding.ThirdBatch03
+
+open Set MeasureTheory Manifold CriticalEmbedding.Incidence
+open CriticalEmbedding.Coefficients.Continuation
+open scoped BigOperators ContDiff AtlasParameterInstances
+
+theorem surjective_fderiv_affineReadout_of_rowRank
+    {p n : ℕ} {E H M N S : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
+    [Fintype N] [Fintype S]
+    (A : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
+    (f₀ : N → M → ℝ) (hf : ∀ k, ContMDiff I 𝓘(ℝ, ℝ) ∞ (f₀ k))
+    (b : Module.Basis (Fin n) ℝ E) (C : Matrix S N ℝ)
+    (hC : C.rank = Fintype.card S) (c : M) (y : E)
+    (hy : y ∈ (extChartAt I c).target) (q : Fin p → ℝ) :
+    Function.Surjective (fderiv ℝ
+      (fun q' (i : Fin n) (j : S) =>
+        ∑ k : N, C j k * (markedAffineAtlasJets A coords f₀ c id (q', y) k).2 (b i)) q)
+
+end CriticalEmbedding.ThirdBatch03

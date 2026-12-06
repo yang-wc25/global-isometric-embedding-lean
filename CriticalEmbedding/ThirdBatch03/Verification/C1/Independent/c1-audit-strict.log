@@ -1,0 +1,20 @@
+COMMAND ['lake', 'env', 'lean', '-j1', '-DwarningAsError=true', 'CriticalEmbedding/ThirdBatch03/CommonShortNullChecks.lean'] QUEUED 2026-12-06T16:51:06.012218+00:00
+START 2026-12-06T16:53:07.682161+00:00
+theorem CriticalEmbedding.ThirdBatch03.ae_uniqueShortNull_on_chart.{u_1, u_2} : ∀ {p n d : ℕ} {ι : Type u_1}
+  {X : Type u_2} [inst : Fintype ι] [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] [FiniteDimensional ℝ X],
+  Module.finrank ℝ X = n →
+    4 * d < n + 4 →
+      ∀ (U : Set X),
+        IsOpen U →
+          ∀ (P : (Fin p → ℝ) × X → Fin n → ι → ℝ),
+            ContDiffOn ℝ ∞ P (univ ×ˢ U) →
+              (∀ (S : Finset ι),
+                  2 ≤ S.card →
+                    S.card ≤ 2 * d →
+                      ∀ (z : (Fin p → ℝ) × X),
+                        z.2 ∈ U →
+                          ((Matrix.of (P z)).submatrix id fun k => ↑k).rank + 2 ≤ S.card →
+                            Function.Surjective ⇑(fderiv ℝ (fun q i k => P (q, z.2) i ↑k) z.1)) →
+                ∀ᵐ (q : Fin p → ℝ), ∀ x ∈ U, UniqueShortNull (Matrix.of (P (q, x))) d
+'CriticalEmbedding.ThirdBatch03.ae_uniqueShortNull_on_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+END 2026-12-06T16:53:19.456671+00:00 EXIT 0

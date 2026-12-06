@@ -1,0 +1,20 @@
+{
+  "scope": "Isolated anonymous example; no K3 public declaration",
+  "inputs": "UniqueShortNull P d, S.card ≤ d, the same D symmetric, rank ≤ 2, nonzero, PDPᵀ=0 and all external columns zero",
+  "original_proof_consumed": "CriticalEmbedding.Incidence.Funded.exists_short_factor_of_null",
+  "remaining_interface_discharged": "supportedFirstKernel P S has real finrank ≤ 1, proved inline by finrank_le_one_iff, support-cardinality inclusion, and projective uniqueness on S. No assertion on supports of size 2d.",
+  "conclusion": "D is the original symmetric product of two nonzero vectors u and v. The first lies in the supported first kernel on S and the second vanishes outside S.",
+  "new_public_declarations": 0,
+  "strict_run": [
+    "COMMAND [\"/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake\", \"env\", \"lean\", \"-j\", \"1\", \"-DwarningAsError=true\", \"../recon/ShortFactorConsumer.lean\"]",
+    "QUEUED 2026-12-06T16:52:20.820316+00:00",
+    "START 2026-12-06T16:54:36.949654+00:00",
+    "END 2026-12-06T16:54:51.059686+00:00",
+    "EXIT 0"
+  ],
+  "files_sha256": {
+    "recon/ShortFactorConsumer.lean": "a6a112c3a3ac57e78d47313b1f6b017f96794b9e3856e727055e4ec0d97e6082",
+    "build-logs/short-factor-consumer01.log": "0e212f780cde761695158bc70a152cc44a07bee4af67f20c154fd2823b92af56",
+    "repo/CriticalEmbedding/Incidence/ShortNullReduction.lean": "84cc53b5f5fa6cc7961f30df9a5a7f6de8072af08eb40463b99686844beb5997"
+  }
+}

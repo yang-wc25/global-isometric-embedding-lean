@@ -1,0 +1,110 @@
+import CriticalEmbedding.ThirdBatch03.CommonShortNull
+import CriticalEmbedding.Coefficients.Continuation.IndependentFirstBlocks
+import CriticalEmbedding.Coefficients.Continuation.ActualJetIncidence
+
+/-! End-to-end anonymous check for actual independent affine fields. -/
+
+namespace CriticalEmbedding.ThirdBatch03
+
+open Set MeasureTheory Manifold CriticalEmbedding.Incidence
+open CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.ThirdBatch03
+open scoped BigOperators ContDiff AtlasParameterInstances
+
+private theorem affine_short_null_on_chart {p n d : ℕ} {E H M N ι : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
+    [Fintype N] [Fintype ι]
+    (A : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
+    (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (f₀ i))
+    (b : Module.Basis (Fin n) ℝ E) (names : ι ↪ N) (c : M) (hd : 4*d < n+4) :
+    ∀ᵐ (q : Fin p → ℝ) ∂volume, ∀ y ∈ (extChartAt I c).target,
+      UniqueShortNull (Matrix.of (independentFirstReadout b names
+        (markedAffineAtlasJets A coords f₀ c id (q,y)))) d := by
+  classical
+  let e := extChartAt I c
+  let J := affineGlobalChartJets A f₀ e.symm
+  have ho := isOpen_extChartAt_target (I := I) c
+  have hJ : ContDiffOn ℝ ∞ J (univ ×ˢ e.target) :=
+    contDiffOn_affineGlobalChartJets A f₀ hf e.symm e.target ho (contMDiffOn_extChartAt_symm c)
+  have hcoord : ContDiff ℝ ∞ (fun z : (Fin p → ℝ) × E => (coords z.1, z.2)) :=
+    (coords.contDiff.comp contDiff_fst).prodMk contDiff_snd
+  have hP : ContDiffOn ℝ ∞
+      (fun z : (Fin p → ℝ) × E => independentFirstReadout b names (J (coords z.1, z.2)))
+      (univ ×ˢ e.target) :=
+    (independentFirstReadout b names).contDiff.comp_contDiffOn
+      (hJ.comp hcoord.contDiffOn (fun _ hz => ⟨mem_univ _, hz.2⟩))
+  apply ae_uniqueShortNull_on_chart (by simpa using Module.finrank_eq_card_basis b)
+    hd e.target ho (fun z => independentFirstReadout b names (J (coords z.1,z.2))) hP
+  intro S _ _ z hy _
+  let pick : S ↪ N := (Function.Embedding.subtype (fun k => k ∈ S)).trans names
+  let L := independentFirstReadout b pick
+  let slice (v : FiniteJetParameters A N) := L (J (v,z.2))
+  have hs := surjective_fderiv_independentAffineFirsts A f₀ hf b pick c (e.symm z.2)
+    (e.map_target hy) (coords z.1)
+  change Function.Surjective (fderiv ℝ (fun v => L (J (v,e (e.symm z.2)))) (coords z.1)) at hs
+  rw [e.right_inv hy] at hs
+  have hmem : (coords z.1, z.2) ∈ (univ ×ˢ e.target) := ⟨mem_univ _, hy⟩
+  have hdiff := ((L.contDiff.comp_contDiffOn hJ).contDiffAt
+    ((isOpen_univ.prod ho).mem_nhds hmem)).differentiableAt (by simp)
+  have hslice : DifferentiableAt ℝ slice (coords z.1) := by
+    change DifferentiableAt ℝ ((L ∘ J) ∘ fun v : FiniteJetParameters A N => (v, z.2)) (coords z.1)
+    exact hdiff.comp (coords z.1) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords z.1) z.2).differentiableAt
+  change Function.Surjective (fderiv ℝ (slice ∘ fun q => coords q) z.1)
+  rw [(hslice.hasFDerivAt.comp z.1 coords.toContinuousLinearMap.hasFDerivAt).fderiv]
+  exact hs.comp coords.surjective
+
+variable {E H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [Fintype ι]
+
+omit [FiniteDimensional ℝ E] in
+private theorem intrinsic_null_gives_chart_null {n : ℕ}
+    (f : ι → M → ℝ) (hf : ∀ k, ContMDiff I 𝓘(ℝ, ℝ) ∞ (f k))
+    (b : Module.Basis (Fin n) ℝ E) (c x : M) (hx : x ∈ (extChartAt I c).source)
+    (u : ι → ℝ) (hu : ∑ k, u k • mvfderiv I (f k) x = 0) :
+    (Matrix.of (fun i k => fderiv ℝ (f k ∘ (extChartAt I c).symm) (extChartAt I c x) (b i))).mulVec u = 0 := by
+  let e := extChartAt I c
+  obtain ⟨D, hD⟩ := isInvertible_mfderiv_extChartAt hx
+  let T := D.trans (NormedSpace.fromTangentSpace (𝕜 := ℝ) (e x))
+  have hT : (T : TangentSpace I x →L[ℝ] E) = mvfderiv I e x := by
+    unfold mvfderiv
+    rw [← hD]
+    rfl
+  funext i
+  have hsum := congrArg (fun L : TangentSpace I x →L[ℝ] ℝ => L (T.symm (b i))) hu
+  simp only [sum_apply, smul_apply,
+    smul_eq_mul, zero_apply] at hsum
+  change (∑ k, fderiv ℝ (f k ∘ e.symm) (e x) (b i) * u k) = 0
+  refine (Finset.sum_congr rfl (fun k _ => ?_)).trans hsum
+  rw [mvfderiv_eq_chart_first hx ((hf k).mdifferentiableAt (by simp)), ← hT]
+  change _ = u k * (fderiv ℝ (f k ∘ e.symm) (e x) (T (T.symm (b i))))
+  rw [T.apply_symm_apply, mul_comm]
+
+example {p n d : ℕ} {N : Type*} [Fintype N] [T2Space M]
+    (A : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
+    (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (f₀ i))
+    (b : Module.Basis (Fin n) ℝ E) (names : ι ↪ N)
+    (hd : 4 * d < n + 4) :
+    ∀ᵐ (q : Fin p → ℝ) ∂volume, ∀ (x : M) (u v : ι → ℝ),
+      u ≠ 0 → supportCard u ≤ d →
+      (∑ k, u k • mvfderiv I (affineGlobalField A f₀ (coords q) (names k)) x) = 0 →
+      v ≠ 0 → supportCard v ≤ d →
+      (∑ k, v k • mvfderiv I (affineGlobalField A f₀ (coords q) (names k)) x) = 0 →
+      ∃ t : ℝ, t ≠ 0 ∧ v = t • u := by
+  have hchart : ∀ c : A.centers, ∀ᵐ (q : Fin p → ℝ) ∂volume, ∀ y ∈ (extChartAt I (c : M)).target,
+      UniqueShortNull (Matrix.of (fun i k =>
+        (markedAffineAtlasJets A coords f₀ (c : M) id (q, y) (names k)).2 (b i))) d :=
+    fun c => affine_short_null_on_chart A coords f₀ hf b names (c : M) hd
+  filter_upwards [ae_all_iff.mpr hchart] with q hq
+  intro x u v hu hdu hsumu hv hdv hsumv
+  obtain ⟨c, hx, _⟩ := A.covers x
+  let e := extChartAt I (c : M)
+  let f := fun k : ι => affineGlobalField A f₀ (coords q) (names k)
+  have hsm k : ContMDiff I 𝓘(ℝ, ℝ) ∞ (f k) :=
+    (hf (names k)).add (finiteJetField_contMDiff A (coords q) (names k))
+  apply hq c (e x) (e.map_source hx) u v
+  · exact ⟨hu, hdu, intrinsic_null_gives_chart_null f hsm b (c : M) x hx u hsumu⟩
+  · exact ⟨hv, hdv, intrinsic_null_gives_chart_null f hsm b (c : M) x hx v hsumv⟩
+
+end CriticalEmbedding.ThirdBatch03

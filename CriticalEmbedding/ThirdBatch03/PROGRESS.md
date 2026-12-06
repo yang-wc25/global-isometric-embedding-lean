@@ -1,5 +1,7 @@
 # ThirdBatch03: verified matrix bridges
 
+The original five-theorem acceptance is recorded below. The sixth theorem and its actual field/factor consumers are documented in [C1_PROGRESS.md](C1_PROGRESS.md). The next fixed-reading derivative interface is in [AffineReadingSubmersionPlan.md](AffineReadingSubmersionPlan.md); that later producer has no proof body in this checkpoint.
+
 ## Result
 
 Five public theorems have passed native Lean 4.35.0 compilation and independent signature/axiom checks under the unchanged pinned dependencies.

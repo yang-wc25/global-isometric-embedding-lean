@@ -1,0 +1,30 @@
+{
+  "status": "One scratch-only anonymous consumer checked; no production declaration",
+  "inputs": "Same supplied A, raw coordinates, f₀, numerical gate, material basis, chart center, injection of independently parameterized scalar slots",
+  "public_declarations_added": 0,
+  "upstream_producers": [
+    "CriticalEmbedding.Coefficients.Continuation.contDiffOn_affineGlobalChartJets",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_independentAffineFirsts",
+    "CriticalEmbedding.Coefficients.Continuation.independentFirstReadout",
+    "CriticalEmbedding.Coefficients.Continuation.markedAffineAtlasJets",
+    "CriticalEmbedding.ThirdBatch03.Candidate.ae_uniqueShortNull_on_chart"
+  ],
+  "result": "For volume-almost every coordinate q, at every y in the same source chart target, the actual chart-first matrix of the perturbed scalar functions f₀+finiteJetField(A,coords(q)) has at most one projective short first null. No extra jet-surjectivity premise.",
+  "implementation": "Restrict via the genuine embedding S→ι→N, apply the existing affine-readout submersion at (extChartAt I c).symm y, then precompose its parameter derivative with the same coords; joint smoothness comes from the original affine chart jets.",
+  "commands": [
+    "QUEUED 2026-12-06T16:46:25.689278+00:00",
+    "START 2026-12-06T16:48:42.284633+00:00 COMMAND [\"/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean\", \"-j\", \"1\", \"-DwarningAsError=true\", \"/workspace/scratch/b1a940cedd9f/recon/ActualFirstsExample.lean\"]",
+    "END 2026-12-06T16:48:59.639988+00:00 EXIT 0"
+  ],
+  "upstream_check": "Original IndependentFirstBlocks.lean compiled to an isolated olean; its two named source #print axioms outputs each list propext, Classical.choice, Quot.sound. One original unused-section-variable warning. No #print axioms on an anonymous declaration is reported.",
+  "limits": "No result here for derived u+v as a third free slot, lists of integer characters sharing basic registers without proved numerical rank, or mixed cutoff rewrites without actual simultaneous derivative lifts. Full fixed-plane/raw election and Theorem 1 remain open.",
+  "digests_sha256": {
+    "recon/ActualFirstsExample.lean": "3ef0c555e1e76e14c751f76916f47f9af295ceb38287628dc50550ffbbf6da00",
+    "recon/AEPrototype.lean": "e49187b21f750dc4a274294ff37c541e41261a1ed35fd6058da7ce46ad093398",
+    "repo/CriticalEmbedding/Coefficients/Continuation/IndependentFirstBlocks.lean": "1a11ea667924261352ced5779036a15d35314497cfae7f54d5d9bd3b8b63da7b",
+    "repo/CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean": "2a18645c5e15e032146e86e06592277adf0ba333b6f1a75b70813b50a633c551",
+    "repo/CriticalEmbedding/Coefficients/Continuation/ActualJetIncidence.lean": "cb4b3619e340310f38ee27be024ebbaa9bdaf1a2a1b46ed4ee033389d38d7d71",
+    "build-logs/actual-fields-example02.log": "60fb25561b40977f6499e1d8b7f3f3e6879b3f04bdf96cc84099c693d5c80876",
+    "build-logs/actual-fields-example03.log": "cd82e51ae134e232e2931aa1ecd377256842f48fa9ff034872c2573349ad914b"
+  }
+}

@@ -1,0 +1,41 @@
+import CriticalEmbedding.Incidence.Interfaces
+import CriticalEmbedding.Incidence.ShortNullReduction
+
+/-! A supported rank-two null for the same matrix has a short factor.
+The dimension input to the original factorization is derived from pointwise
+projective uniqueness on this single finite set of names. -/
+
+open CriticalEmbedding.Incidence
+
+example {ι : Type*} [Fintype ι] {n d : ℕ}
+    (P : Matrix (Fin n) ι ℝ) (huniq : UniqueShortNull P d)
+    (S : Finset ι) (hS : S.card ≤ d) (D : Matrix ι ι ℝ)
+    (hsym : D.IsSymm) (hr : D.rank ≤ 2) (hne : D ≠ 0)
+    (hzero : P * D * P.transpose = 0)
+    (hcols : ∀ j ∉ S, ∀ i, D i j = 0) :
+    ∃ u v : ι → ℝ, D = Funded.symProduct u v ∧ u ≠ 0 ∧ v ≠ 0 ∧
+      u ∈ Funded.supportedFirstKernel P (S : Set ι) ∧ ∀ j ∉ S, v j = 0 := by
+  classical
+  apply Funded.exists_short_factor_of_null P D (S : Set ι) hsym hr hne hzero hcols
+  let V := Funded.supportedFirstKernel P (S : Set ι)
+  have short (w : V) (hw : w ≠ 0) : IsShortNull P d (w : ι → ℝ) := by
+    refine ⟨fun h => hw (Subtype.ext h), ?_, w.property.1⟩
+    apply le_trans _ hS
+    change (Finset.univ.filter (fun i => (w : ι → ℝ) i ≠ 0)).card ≤ S.card
+    apply Finset.card_le_card
+    intro i hi
+    by_contra his
+    exact (Finset.mem_filter.mp hi).2 (w.property.2 i his)
+  apply finrank_le_one_iff.mpr
+  by_cases hex : ∃ u : V, u ≠ 0
+  · obtain ⟨u, hu⟩ := hex
+    refine ⟨u, fun v => ?_⟩
+    by_cases hv : v = 0
+    · exact ⟨0, by simpa only [zero_smul] using hv.symm⟩
+    · obtain ⟨c, _, hc⟩ := huniq u v (short u hu) (short v hv)
+      exact ⟨c, Subtype.ext hc.symm⟩
+  · refine ⟨0, fun v => ⟨0, ?_⟩⟩
+    have hv : v = 0 := by
+      by_contra h
+      exact hex ⟨v, h⟩
+    simpa only [zero_smul] using hv.symm

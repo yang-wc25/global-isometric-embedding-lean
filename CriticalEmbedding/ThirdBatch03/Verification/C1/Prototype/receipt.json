@@ -1,0 +1,21 @@
+{
+  "declaration": "CriticalEmbedding.ThirdBatch03.Candidate.ae_uniqueShortNull_on_chart",
+  "status": "isolated internal candidate, not a production declaration",
+  "source_sha256": "e49187b21f750dc4a274294ff37c541e41261a1ed35fd6058da7ce46ad093398",
+  "frozen_type_text_exact": true,
+  "execution": {
+    "command": "LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true ../recon/AEPrototype.lean",
+    "exit": 0,
+    "log": "build-logs/ae-prototype-strict03.log",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "The same jointly smooth coordinate matrix P(q,x) for every material point x in one open chart; vertical surjectivity is required only on each defective, suitably small named column subtable. No global scalar election or prescribed-metric theorem is asserted.",
+  "prior_nonzero": [
+    "build-logs/ae-prototype-strict01.log",
+    "build-logs/ae-prototype-strict02.log"
+  ]
+}

@@ -1,0 +1,4 @@
+QUEUED 2026-12-06T16:41:48.170401+00:00
+START 2026-12-06T16:43:34.746662+00:00 COMMAND ["/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean", "-j", "1", "CriticalEmbedding/Coefficients/Continuation/IndependentFirstBlocks.lean", "-o", "/workspace/scratch/b1a940cedd9f/recon/actual-fields-local/CriticalEmbedding/Coefficients/Continuation/IndependentFirstBlocks.olean"]
+CriticalEmbedding/Coefficients/Continuation/IndependentFirstBlocks.lean:1:0: error: object file '/workspace/scratch/b1a940cedd9f/recon/actual-fields-local/CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.olean' of module CriticalEmbedding.Coefficients.Continuation.AffineGlobalJetFamily does not exist
+END 2026-12-06T16:43:34.904352+00:00 EXIT 1

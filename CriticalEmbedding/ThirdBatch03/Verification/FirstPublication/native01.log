@@ -1,0 +1,5 @@
+QUEUE 2026-12-06T16:46:49.553235+00:00
+START 2026-12-06T16:50:06.977872+00:00
+CMD ['lean', '-j1', '-DwarningAsError=true', '-R', '/workspace/scratch/b1a940cedd9f/audit-scratch/post-dd24510/source', '-o', '/workspace/scratch/b1a940cedd9f/audit-scratch/post-dd24510/olean/CriticalEmbedding/ThirdBatch03/RectangularLossTwo.olean', '/workspace/scratch/b1a940cedd9f/audit-scratch/post-dd24510/source/CriticalEmbedding/ThirdBatch03/RectangularLossTwo.lean'] INPUT_SHA256 8c503c1f04b7ec530534f3ff96ed314e1b71b8ccc3f20814f1444d4d89f88b32
+/workspace/scratch/b1a940cedd9f/audit-scratch/post-dd24510/source/CriticalEmbedding/ThirdBatch03/RectangularLossTwo.lean:1:0: error: object file '/workspace/scratch/b1a940cedd9f/audit-scratch/post-dd24510/olean/CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.olean' of module CriticalEmbedding.Coefficients.Continuation.RectangularMinorCover does not exist
+EXIT 1 END 2026-12-06T16:50:08.569826+00:00

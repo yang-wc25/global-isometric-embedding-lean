@@ -1,0 +1,3 @@
+START 2026-12-06T16:47:01Z
+COMMAND LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true ../recon/CommonParameterMaterial.lean
+END 2026-12-06T16:47:19Z EXIT 0

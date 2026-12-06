@@ -1,0 +1,4 @@
+START 2026-12-06T16:50:11Z
+COMMAND LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true CriticalEmbedding/ThirdBatch03/CommonShortNull.lean
+'CriticalEmbedding.ThirdBatch03.ae_uniqueShortNull_on_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+END 2026-12-06T16:50:26Z EXIT 0

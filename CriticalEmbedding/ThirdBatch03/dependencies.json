@@ -69,10 +69,27 @@
         "TB03.K2",
         "Mathlib.MeasureTheory.ae_all_iff"
       ],
-      "status": "interface frozen; canonical implementation pending",
+      "status": "native verified (local implementation)",
       "declaration": "CriticalEmbedding.ThirdBatch03.ae_uniqueShortNull_on_chart",
       "file": "CommonShortNull.lean",
       "claim_comment": 7460985613
+    },
+    {
+      "id": "TB03.C2",
+      "deps": [
+        "Coefficients.Continuation.surjective_fderiv_independentAffineFirsts",
+        "Coefficients.Continuation.contDiffOn_affineGlobalChartJets",
+        "Mathlib.Matrix.mulVec_surjective_iff_rank_eq_card",
+        "Mathlib.ContinuousLinearMap.piMap",
+        "Mathlib.Function.Surjective.piMap"
+      ],
+      "downstream": [
+        "TB03.C1 short-reading applications"
+      ],
+      "status": "interface frozen; canonical implementation pending",
+      "declaration": "CriticalEmbedding.ThirdBatch03.surjective_fderiv_affineReadout_of_rowRank",
+      "file": "AffineReadingSubmersion.lean",
+      "claim_comment": 7461181974
     }
   ],
   "native_acceptance": {
@@ -80,7 +97,8 @@
     "owned_aggregate": "PASS, Checks 3128 jobs",
     "axioms": "PASS, standard Lean axioms only",
     "root_build": "PASS, 2608 jobs; Target proposition only",
-    "main_theorem": "OPEN"
+    "main_theorem": "OPEN",
+    "C1": "author strict/Lake and independent strict/Lake/fresh signature+axioms PASS; source unpublished until this checkpoint"
   },
   "team": {
     "direct_agents": [

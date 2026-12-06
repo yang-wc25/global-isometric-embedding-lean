@@ -1,0 +1,35 @@
+QUEUED 2026-12-06T16:43:46.794297+00:00
+START 2026-12-06T16:45:48.709562+00:00 COMMAND ["/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean", "-j", "1", "CriticalEmbedding/Coefficients/Continuation/IndependentFirstBlocks.lean", "-o", "/workspace/scratch/b1a940cedd9f/recon/actual-fields-local/CriticalEmbedding/Coefficients/Continuation/IndependentFirstBlocks.olean"]
+CriticalEmbedding/Coefficients/Continuation/IndependentFirstBlocks.lean:23:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.Continuation.independentFirstReadout_surjective`:
+  [Fintype N]
+  [Fintype R]
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype N] [Fintype R] [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.Coefficients.Continuation.independentFirstReadout_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_independentAffineFirsts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+END 2026-12-06T16:46:07.039327+00:00 EXIT 0
+START 2026-12-06T16:46:07.039391+00:00 COMMAND ["/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean", "-j", "1", "-DwarningAsError=true", "/workspace/scratch/b1a940cedd9f/recon/ActualFirstsExample.lean"]
+/workspace/scratch/b1a940cedd9f/recon/ActualFirstsExample.lean:47:28: error: Application type mismatch: The argument
+  HasFDerivAt.differentiableAt (hasFDerivAt_prodMk_left (coords z.1) z.2)
+has type
+  DifferentiableAt.{0, max (max u_1 u_3) u_4, max (max u_1 u_3) u_4} ℝ (fun e => (e, z.2)) (coords z.1)
+but is expected to have type
+  DifferentiableAt.{0, max (max u_1 u_3) u_4, max u_1 u_4} ℝ (fun v => J (v, z.2)) (coords z.1)
+in the application
+  DifferentiableAt.comp (coords z.1) ?m.708 (HasFDerivAt.differentiableAt (hasFDerivAt_prodMk_left (coords z.1) z.2))
+/workspace/scratch/b1a940cedd9f/recon/ActualFirstsExample.lean:47:4: error: Application type mismatch: The argument
+  hdiff
+has type
+  DifferentiableAt.{0, max (max u_1 u_3) u_4, u_5} ℝ (⇑L ∘ J) (coords z.1, z.2)
+but is expected to have type
+  DifferentiableAt.{0, max u_1 u_4, u_5} ℝ (⇑L) (J (coords z.1, z.2))
+in the application
+  DifferentiableAt.comp (coords z.1) hdiff
+END 2026-12-06T16:46:12.559637+00:00 EXIT 1

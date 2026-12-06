@@ -1,0 +1,52 @@
+{
+  "phase1_source_commit": "dd24510992004554d6ee579f8712a73d3d8a8e8e",
+  "scope": "C1 formal sources before their publication",
+  "toolchain": "v4.35.0",
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "public_name": "CriticalEmbedding.ThirdBatch03.ae_uniqueShortNull_on_chart",
+  "native_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "consumer_checks": [
+    "full header",
+    "zero support budget",
+    "one shared parameter in arbitrary positive-volume set"
+  ],
+  "files": {
+    "build-logs/c1-audit-lake.log": {
+      "bytes": 22158,
+      "sha256": "b2d690d094bd4f098a8182c7339045d0094ee6d7febfaa4f79813a02a0216470"
+    },
+    "build-logs/c1-audit-strict.log": {
+      "bytes": 1327,
+      "sha256": "191a8a2becb703d448dadd3305961e0ce7afd48ca5654e0655c488ca05a4208d"
+    },
+    "build-logs/c1-audit-fresh.log": {
+      "bytes": 45681,
+      "sha256": "241d9149efc7537112082283f1c119cc40030cd49d7a483a0f5214097347af8e"
+    },
+    "audit-scratch/C1Fresh.lean": {
+      "bytes": 230,
+      "sha256": "6be67dfa9ff5fe6ab49425d8773804ceb58227d621b4513f014b13258c4c06ef"
+    },
+    "repo/CriticalEmbedding/ThirdBatch03/CommonShortNull.lean": {
+      "bytes": 4188,
+      "sha256": "457ea79560369c83efaa06fbaa3aed78dcde660cf52b7d1651d9a9d7cd21d38d"
+    },
+    "repo/CriticalEmbedding/ThirdBatch03/CommonShortNullChecks.lean": {
+      "bytes": 2490,
+      "sha256": "f2948759aca719d6e4a808e8334edb66d88d2fd91e5470938c254549636db2e0"
+    },
+    "repo/CriticalEmbedding/ThirdBatch03/common-short-null-declaration.txt": {
+      "bytes": 918,
+      "sha256": "c5d29186cb8f5d808e85fee80792905e004ae429e4158df9c5550313592d7c23"
+    }
+  },
+  "native_gates": {
+    "build-logs/c1-audit-lake.log": "END 2026-12-06T16:51:05.952565+00:00 EXIT 0",
+    "build-logs/c1-audit-strict.log": "END 2026-12-06T16:53:19.456671+00:00 EXIT 0",
+    "build-logs/c1-audit-fresh.log": "END 2026-12-06T16:54:57.083831+00:00 EXIT 0"
+  }
+}

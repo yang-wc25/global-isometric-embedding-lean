@@ -1,0 +1,303 @@
+{
+  "phase1": "32d12f687fa5d20aa58f3775a057953751a44e15",
+  "sha": "dd24510992004554d6ee579f8712a73d3d8a8e8e",
+  "parent": "e6e87b071cb1651905eda866a9db3f72d9ec536b",
+  "tree": "01a0885cb7a83809bd35ca668948cbb4c383648d",
+  "ref_update": {
+    "success": true
+  },
+  "force": false,
+  "expected_sha": "e6e87b071cb1651905eda866a9db3f72d9ec536b",
+  "preflight": {
+    "parent": "e6e87b071cb1651905eda866a9db3f72d9ec536b",
+    "parent_tree": "00b6dad0e0620c7f45df19cc2e58b35db24174d5",
+    "tree": "01a0885cb7a83809bd35ca668948cbb4c383648d",
+    "parent_leaves": 11555,
+    "foreign_unchanged": true,
+    "changed_leaves": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Checks.lean",
+        "sha": "fa4227d43396ae3c6a6ba521ba160f318e0bd3ee"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/CommonShortNullPlan.md",
+        "sha": "4dd2917ac19ba7d8d3d6dcfb677748c946dfe76c"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/INDEPENDENT_AUDIT.md",
+        "sha": "8d0a55456d68ce6cf32bea810bd6b40c117bf8a9"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Inputs.json",
+        "sha": "e75dcdb6046c59a1383a063f5c5ac78a25f02f7c"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Author/kernel-axioms.log",
+        "sha": "ad0dc6d60378526d383936b8f48165491a674952"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Author/kernel-build-01.log",
+        "sha": "5354d1bb42d25b790264169e45637d96fe99c988"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Author/kernel-build-02.log",
+        "sha": "cc1e5f5a18a52f12e5a5640cb7a2110997251c2a"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Author/kernel-build-03.log",
+        "sha": "b23fd718e600b1f9db49c27962f1dd9fbe59f3da"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Author/kernel-direct-strict.log",
+        "sha": "d02cc3886c7d5aabb6354c4166a4c9fd4365315b"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Author/proof-rectangular-attempt01.log",
+        "sha": "8417b66cedbd97e600113f7134bd676324902fa1"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Author/proof-rectangular-finalbuild.log",
+        "sha": "62f3d06d6124038e4bb7ee82909a0fc40ca79250"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Author/proof-rectangular-strict01.log",
+        "sha": "a4f1983c5b1f07f6992c18f5bec3f7c24ad25fbb"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Author/root-default-build.log",
+        "sha": "526b04f4c1163e84b7951aedd3615bdbb7fb9c36"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Author/upstream-build.log",
+        "sha": "11a558f12f1b1697327c5bbb8286295d44244745"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Independent/FreshAudit.lean.txt",
+        "sha": "613532abe3643cebc065dd371e6f9f1b73a5e8d2"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Independent/audit-checks-01.log",
+        "sha": "130f06c6a82411a8e01788f56df27b0cc582514e"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Independent/audit-checks-02.log",
+        "sha": "4e4c7c447910b705d0b12eafd29ce85be37c9720"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Independent/audit-checks-03.log",
+        "sha": "c6839c31061124905a5be3750312e0170a8ebe7b"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Independent/audit-fresh-sigs-axioms.log",
+        "sha": "109cda20ab4a6a46b54c02c56fbb7bf8ee0050dd"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Independent/audit-lake-checks.log",
+        "sha": "eeece4a2484f864e1135c5ccabf5f2d7d4f6a39f"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/Logs/Independent/receipt.json",
+        "sha": "8381ba11e00ba6df360ae345befa198e9197d35b"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/MANIFEST.json",
+        "sha": "e239b4beff94a1e03ff7173f941306242b3ab659"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/PROGRESS.md",
+        "sha": "00be34cb304585aa83e2b73763ab09aa6e3e2f38"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/RectangularLossTwo.lean",
+        "sha": "ef9c6038307c5734a49997c9518f43359d863a0b"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/SparseKernelBridge.lean",
+        "sha": "4c9d29f925bbd7baf2d1058154c597d73d29ad07"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/common-short-null-declaration.txt",
+        "sha": "4db55574ecfe65e01726cab3e47553ad9f4da7d0"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/dependencies.json",
+        "sha": "e5ef7fb91c4afc434cbfab133522b49cdaf144f4"
+      }
+    ],
+    "packet_manifest_hashes_match": true
+  },
+  "full_readback_count": 29,
+  "text_equal": true,
+  "manifest_blobs": [
+    {
+      "path": "BLUEPRINT.md",
+      "expected": "0f736ddd8595d7d9139edcb0b2b474467394aa22",
+      "readback": "0f736ddd8595d7d9139edcb0b2b474467394aa22",
+      "match": true
+    },
+    {
+      "path": "Checks.lean",
+      "expected": "fa4227d43396ae3c6a6ba521ba160f318e0bd3ee",
+      "readback": "fa4227d43396ae3c6a6ba521ba160f318e0bd3ee",
+      "match": true
+    },
+    {
+      "path": "CommonShortNullPlan.md",
+      "expected": "4dd2917ac19ba7d8d3d6dcfb677748c946dfe76c",
+      "readback": "4dd2917ac19ba7d8d3d6dcfb677748c946dfe76c",
+      "match": true
+    },
+    {
+      "path": "INDEPENDENT_AUDIT.md",
+      "expected": "8d0a55456d68ce6cf32bea810bd6b40c117bf8a9",
+      "readback": "8d0a55456d68ce6cf32bea810bd6b40c117bf8a9",
+      "match": true
+    },
+    {
+      "path": "INTERFACES.md",
+      "expected": "0fdab62fe2ad9343e86fb2b7017d70ce78522f01",
+      "readback": "0fdab62fe2ad9343e86fb2b7017d70ce78522f01",
+      "match": true
+    },
+    {
+      "path": "Inputs.json",
+      "expected": "e75dcdb6046c59a1383a063f5c5ac78a25f02f7c",
+      "readback": "e75dcdb6046c59a1383a063f5c5ac78a25f02f7c",
+      "match": true
+    },
+    {
+      "path": "Logs/Author/kernel-axioms.log",
+      "expected": "ad0dc6d60378526d383936b8f48165491a674952",
+      "readback": "ad0dc6d60378526d383936b8f48165491a674952",
+      "match": true
+    },
+    {
+      "path": "Logs/Author/kernel-build-01.log",
+      "expected": "5354d1bb42d25b790264169e45637d96fe99c988",
+      "readback": "5354d1bb42d25b790264169e45637d96fe99c988",
+      "match": true
+    },
+    {
+      "path": "Logs/Author/kernel-build-02.log",
+      "expected": "cc1e5f5a18a52f12e5a5640cb7a2110997251c2a",
+      "readback": "cc1e5f5a18a52f12e5a5640cb7a2110997251c2a",
+      "match": true
+    },
+    {
+      "path": "Logs/Author/kernel-build-03.log",
+      "expected": "b23fd718e600b1f9db49c27962f1dd9fbe59f3da",
+      "readback": "b23fd718e600b1f9db49c27962f1dd9fbe59f3da",
+      "match": true
+    },
+    {
+      "path": "Logs/Author/kernel-direct-strict.log",
+      "expected": "d02cc3886c7d5aabb6354c4166a4c9fd4365315b",
+      "readback": "d02cc3886c7d5aabb6354c4166a4c9fd4365315b",
+      "match": true
+    },
+    {
+      "path": "Logs/Author/proof-rectangular-attempt01.log",
+      "expected": "8417b66cedbd97e600113f7134bd676324902fa1",
+      "readback": "8417b66cedbd97e600113f7134bd676324902fa1",
+      "match": true
+    },
+    {
+      "path": "Logs/Author/proof-rectangular-finalbuild.log",
+      "expected": "62f3d06d6124038e4bb7ee82909a0fc40ca79250",
+      "readback": "62f3d06d6124038e4bb7ee82909a0fc40ca79250",
+      "match": true
+    },
+    {
+      "path": "Logs/Author/proof-rectangular-strict01.log",
+      "expected": "a4f1983c5b1f07f6992c18f5bec3f7c24ad25fbb",
+      "readback": "a4f1983c5b1f07f6992c18f5bec3f7c24ad25fbb",
+      "match": true
+    },
+    {
+      "path": "Logs/Author/root-default-build.log",
+      "expected": "526b04f4c1163e84b7951aedd3615bdbb7fb9c36",
+      "readback": "526b04f4c1163e84b7951aedd3615bdbb7fb9c36",
+      "match": true
+    },
+    {
+      "path": "Logs/Author/upstream-build.log",
+      "expected": "11a558f12f1b1697327c5bbb8286295d44244745",
+      "readback": "11a558f12f1b1697327c5bbb8286295d44244745",
+      "match": true
+    },
+    {
+      "path": "Logs/Independent/FreshAudit.lean.txt",
+      "expected": "613532abe3643cebc065dd371e6f9f1b73a5e8d2",
+      "readback": "613532abe3643cebc065dd371e6f9f1b73a5e8d2",
+      "match": true
+    },
+    {
+      "path": "Logs/Independent/audit-checks-01.log",
+      "expected": "130f06c6a82411a8e01788f56df27b0cc582514e",
+      "readback": "130f06c6a82411a8e01788f56df27b0cc582514e",
+      "match": true
+    },
+    {
+      "path": "Logs/Independent/audit-checks-02.log",
+      "expected": "4e4c7c447910b705d0b12eafd29ce85be37c9720",
+      "readback": "4e4c7c447910b705d0b12eafd29ce85be37c9720",
+      "match": true
+    },
+    {
+      "path": "Logs/Independent/audit-checks-03.log",
+      "expected": "c6839c31061124905a5be3750312e0170a8ebe7b",
+      "readback": "c6839c31061124905a5be3750312e0170a8ebe7b",
+      "match": true
+    },
+    {
+      "path": "Logs/Independent/audit-fresh-sigs-axioms.log",
+      "expected": "109cda20ab4a6a46b54c02c56fbb7bf8ee0050dd",
+      "readback": "109cda20ab4a6a46b54c02c56fbb7bf8ee0050dd",
+      "match": true
+    },
+    {
+      "path": "Logs/Independent/audit-lake-checks.log",
+      "expected": "eeece4a2484f864e1135c5ccabf5f2d7d4f6a39f",
+      "readback": "eeece4a2484f864e1135c5ccabf5f2d7d4f6a39f",
+      "match": true
+    },
+    {
+      "path": "Logs/Independent/receipt.json",
+      "expected": "8381ba11e00ba6df360ae345befa198e9197d35b",
+      "readback": "8381ba11e00ba6df360ae345befa198e9197d35b",
+      "match": true
+    },
+    {
+      "path": "PROGRESS.md",
+      "expected": "00be34cb304585aa83e2b73763ab09aa6e3e2f38",
+      "readback": "00be34cb304585aa83e2b73763ab09aa6e3e2f38",
+      "match": true
+    },
+    {
+      "path": "RectangularLossTwo.lean",
+      "expected": "ef9c6038307c5734a49997c9518f43359d863a0b",
+      "readback": "ef9c6038307c5734a49997c9518f43359d863a0b",
+      "match": true
+    },
+    {
+      "path": "SparseKernelBridge.lean",
+      "expected": "4c9d29f925bbd7baf2d1058154c597d73d29ad07",
+      "readback": "4c9d29f925bbd7baf2d1058154c597d73d29ad07",
+      "match": true
+    },
+    {
+      "path": "common-short-null-declaration.txt",
+      "expected": "4db55574ecfe65e01726cab3e47553ad9f4da7d0",
+      "readback": "4db55574ecfe65e01726cab3e47553ad9f4da7d0",
+      "match": true
+    },
+    {
+      "path": "dependencies.json",
+      "expected": "e5ef7fb91c4afc434cbfab133522b49cdaf144f4",
+      "readback": "e5ef7fb91c4afc434cbfab133522b49cdaf144f4",
+      "match": true
+    }
+  ],
+  "manifest_blob": "e239b4beff94a1e03ff7173f941306242b3ab659",
+  "main_theorem": "OPEN"
+}

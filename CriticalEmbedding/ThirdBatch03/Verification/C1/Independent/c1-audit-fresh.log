@@ -1,0 +1,690 @@
+COMMAND ['lake', 'env', 'lean', '-j1', '-DwarningAsError=true', '../audit-scratch/C1Fresh.lean'] QUEUED 2026-12-06T16:53:19.488707+00:00
+START 2026-12-06T16:54:51.064377+00:00
+theorem CriticalEmbedding.ThirdBatch03.ae_uniqueShortNull_on_chart.{u_1, u_2} : ∀ {p n d : Nat} {ι : Type u_1}
+  {X : Type u_2} [inst : Fintype.{u_1} ι] [inst_1 : NormedAddCommGroup.{u_2} X]
+  [inst_2 : @NormedSpace.{0, u_2} Real X Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1)]
+  [@FiniteDimensional.{0, u_2} Real X Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)
+      (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)]
+  (hX :
+    @Eq.{1} Nat
+      (@Module.finrank.{0, u_2} Real X Real.semiring
+        (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1))
+        (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2))
+      n)
+  (hd :
+    @LT.lt.{0} Nat instLTNat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) d)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+  (U : Set.{u_2} X)
+  (hU :
+    @IsOpen.{u_2} X
+      (@UniformSpace.toTopologicalSpace.{u_2} X
+        (@PseudoMetricSpace.toUniformSpace.{u_2} X
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+      U)
+  (P : Prod.{0, u_2} (Fin p → Real) X → Fin n → ι → Real)
+  (hP :
+    @ContDiffOn.{0, u_2, u_1} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+      (Prod.{0, u_2} (Fin p → Real) X)
+      (@Prod.normedAddCommGroup.{0, u_2} (Fin p → Real) X
+        (@Pi.normedAddCommGroup.{0, 0} (Fin p) (fun (a : Fin p) => Real) (Fin.fintype p) fun (i : Fin p) =>
+          Real.normedAddCommGroup)
+        inst_1)
+      (@Prod.normedSpace.{0, 0, u_2} Real (Fin p → Real) X
+        (@NontriviallyNormedField.toNormedField.{0} Real
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (Fin p → Real)
+          (@Pi.normedAddCommGroup.{0, 0} (Fin p) (fun (a : Fin p) => Real) (Fin.fintype p) fun (i : Fin p) =>
+            Real.normedAddCommGroup))
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1)
+        (@Pi.normedSpace.{0, 0, 0} Real
+          (@NontriviallyNormedField.toNormedField.{0} Real
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+          (Fin p) (fun (a : Fin p) => Real) (Fin.fintype p)
+          (fun (i : Fin p) =>
+            @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          fun (i : Fin p) =>
+          @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        inst_2)
+      (Fin n → ι → Real)
+      (@Pi.normedAddCommGroup.{0, u_1} (Fin n) (fun (a : Fin n) => ι → Real) (Fin.fintype n) fun (i : Fin n) =>
+        @Pi.normedAddCommGroup.{u_1, 0} ι (fun (a : ι) => Real) inst fun (i : ι) => Real.normedAddCommGroup)
+      (@Pi.normedSpace.{0, 0, u_1} Real
+        (@NontriviallyNormedField.toNormedField.{0} Real
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+        (Fin n) (fun (a : Fin n) => ι → Real) (Fin.fintype n)
+        (fun (i : Fin n) =>
+          @Pi.seminormedAddCommGroup.{u_1, 0} ι (fun (a : ι) => Real) inst fun (i : ι) =>
+            @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+        fun (i : Fin n) =>
+        @Pi.normedSpace.{0, u_1, 0} Real
+          (@NontriviallyNormedField.toNormedField.{0} Real
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+          ι (fun (a : ι) => Real) inst
+          (fun (i : ι) =>
+            @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          fun (i : ι) =>
+          @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat)) P
+      (@SProd.sprod.{0, u_2, u_2} (Set.{0} (Fin p → Real)) (Set.{u_2} X) (Set.{u_2} (Prod.{0, u_2} (Fin p → Real) X))
+        (@Set.instSProd.{0, u_2} (Fin p → Real) X) (@Set.univ.{0} (Fin p → Real)) U))
+  (hsub :
+    ∀ (S : Finset.{u_1} ι),
+      @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (@Finset.card.{u_1} ι S) →
+        @LE.le.{0} Nat instLENat (@Finset.card.{u_1} ι S)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) d) →
+          ∀ (z : Prod.{0, u_2} (Fin p → Real) X),
+            @Membership.mem.{u_2, u_2} X (Set.{u_2} X) (@Set.instMembership.{u_2} X) U
+                (@Prod.snd.{0, u_2} (Fin p → Real) X z) →
+              @LE.le.{0} Nat instLENat
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (@Matrix.rank.{0, u_1, 0} (Fin n)
+                      (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                        @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                      Real (@Finset.Subtype.fintype.{u_1} ι S) Real.instCommSemiring
+                      (@Matrix.submatrix.{0, 0, 0, u_1, u_1} (Fin n) (Fin n) ι
+                        (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                          @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                        Real
+                        (@DFunLike.coe.{max (u_1 + 1) 1, max (u_1 + 1) 1, max (u_1 + 1) 1}
+                          (Equiv.{max 1 (u_1 + 1), max 1 (u_1 + 1)} (Fin n → ι → Real)
+                            (Matrix.{0, u_1, 0} (Fin n) ι Real))
+                          (Fin n → ι → Real) (fun (x : Fin n → ι → Real) => Matrix.{0, u_1, 0} (Fin n) ι Real)
+                          (@EquivLike.toFunLike.{max (u_1 + 1) 1, max (u_1 + 1) 1, max (u_1 + 1) 1}
+                            (Equiv.{max 1 (u_1 + 1), max 1 (u_1 + 1)} (Fin n → ι → Real)
+                              (Matrix.{0, u_1, 0} (Fin n) ι Real))
+                            (Fin n → ι → Real) (Matrix.{0, u_1, 0} (Fin n) ι Real)
+                            (@Equiv.instEquivLike.{max (u_1 + 1) 1, max (u_1 + 1) 1} (Fin n → ι → Real)
+                              (Matrix.{0, u_1, 0} (Fin n) ι Real)))
+                          (@Matrix.of.{0, 0, u_1} (Fin n) ι Real) (P z))
+                        (@id.{1} (Fin n))
+                        fun
+                          (k :
+                            @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x) =>
+                        @Subtype.val.{u_1 + 1} ι
+                          (fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          k))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (@Finset.card.{u_1} ι S) →
+                @Function.Surjective.{1, u_1 + 1} (Fin p → Real)
+                  ((i : Fin n) →
+                    (k :
+                        @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                          @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x) →
+                      Real)
+                  (@DFunLike.coe.{u_1 + 1, 1, u_1 + 1}
+                    (@ContinuousLinearMap.{0, 0, 0, u_1} Real Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                      (@RingHom.id.{0} Real
+                        (@Semiring.toNonAssocSemiring.{0} Real
+                          (@CommSemiring.toSemiring.{0} Real
+                            (@Semifield.toCommSemiring.{0} Real
+                              (@Field.toSemifield.{0} Real
+                                (@NormedField.toField.{0} Real
+                                  (@NontriviallyNormedField.toNormedField.{0} Real
+                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                      Real.denselyNormedField))))))))
+                      (Fin p → Real)
+                      (@Pi.topologicalSpace.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) =>
+                        @UniformSpace.toTopologicalSpace.{0} Real
+                          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@AddCommGroup.toAddCommMonoid.{0} (Fin p → Real)
+                        (@Pi.addCommGroup.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) =>
+                          Real.instAddCommGroup))
+                      ((i : Fin n) →
+                        (k :
+                            @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x) →
+                          Real)
+                      (@Pi.topologicalSpace.{u_1, 0} (Fin n)
+                        (fun (i : Fin n) =>
+                          (k :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) →
+                            Real)
+                        fun (i : Fin n) =>
+                        @Pi.topologicalSpace.{0, u_1}
+                          (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          (fun
+                              (k :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) =>
+                            Real)
+                          fun
+                            (i :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) =>
+                          @UniformSpace.toTopologicalSpace.{0} Real
+                            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@AddCommGroup.toAddCommMonoid.{u_1}
+                        ((i : Fin n) →
+                          (k :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) →
+                            Real)
+                        (@Pi.addCommGroup.{0, u_1} (Fin n)
+                          (fun (i : Fin n) =>
+                            (k :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) →
+                              Real)
+                          fun (i : Fin n) =>
+                          @Pi.addCommGroup.{u_1, 0}
+                            (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x)
+                            (fun
+                                (k :
+                                  @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                    @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                        (@Finset.instSetLike.{u_1} ι))
+                                      S x) =>
+                              Real)
+                            fun
+                              (i :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) =>
+                            Real.instAddCommGroup))
+                      (@Pi.Function.module.{0, 0, 0} (Fin p) Real Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                        (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                        (@Semiring.toModule.{0} Real
+                          (@CommSemiring.toSemiring.{0} Real
+                            (@Semifield.toCommSemiring.{0} Real
+                              (@Field.toSemifield.{0} Real
+                                (@NormedField.toField.{0} Real
+                                  (@NontriviallyNormedField.toNormedField.{0} Real
+                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                      Real.denselyNormedField))))))))
+                      (@Pi.Function.module.{0, 0, u_1} (Fin n) Real
+                        ((k :
+                            @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x) →
+                          Real)
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                        (@Pi.addCommMonoid.{u_1, 0}
+                          (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          (fun
+                              (k :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) =>
+                            Real)
+                          fun
+                            (i :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) =>
+                          Real.instAddCommMonoid)
+                        (@Pi.Function.module.{u_1, 0, 0}
+                          (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          Real Real
+                          (@CommSemiring.toSemiring.{0} Real
+                            (@Semifield.toCommSemiring.{0} Real
+                              (@Field.toSemifield.{0} Real
+                                (@NormedField.toField.{0} Real
+                                  (@NontriviallyNormedField.toNormedField.{0} Real
+                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                      Real.denselyNormedField))))))
+                          Real.instAddCommMonoid
+                          (@Semiring.toModule.{0} Real
+                            (@CommSemiring.toSemiring.{0} Real
+                              (@Semifield.toCommSemiring.{0} Real
+                                (@Field.toSemifield.{0} Real
+                                  (@NormedField.toField.{0} Real
+                                    (@NontriviallyNormedField.toNormedField.{0} Real
+                                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                        Real.denselyNormedField))))))))))
+                    (Fin p → Real)
+                    (fun (x : Fin p → Real) =>
+                      (i : Fin n) →
+                        (k :
+                            @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x) →
+                          Real)
+                    (@ContinuousLinearMap.funLike.{0, 0, 0, u_1} Real Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                      (@RingHom.id.{0} Real
+                        (@Semiring.toNonAssocSemiring.{0} Real
+                          (@CommSemiring.toSemiring.{0} Real
+                            (@Semifield.toCommSemiring.{0} Real
+                              (@Field.toSemifield.{0} Real
+                                (@NormedField.toField.{0} Real
+                                  (@NontriviallyNormedField.toNormedField.{0} Real
+                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                      Real.denselyNormedField))))))))
+                      (Fin p → Real)
+                      (@Pi.topologicalSpace.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) =>
+                        @UniformSpace.toTopologicalSpace.{0} Real
+                          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@AddCommGroup.toAddCommMonoid.{0} (Fin p → Real)
+                        (@Pi.addCommGroup.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) =>
+                          Real.instAddCommGroup))
+                      ((i : Fin n) →
+                        (k :
+                            @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x) →
+                          Real)
+                      (@Pi.topologicalSpace.{u_1, 0} (Fin n)
+                        (fun (i : Fin n) =>
+                          (k :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) →
+                            Real)
+                        fun (i : Fin n) =>
+                        @Pi.topologicalSpace.{0, u_1}
+                          (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          (fun
+                              (k :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) =>
+                            Real)
+                          fun
+                            (i :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) =>
+                          @UniformSpace.toTopologicalSpace.{0} Real
+                            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@AddCommGroup.toAddCommMonoid.{u_1}
+                        ((i : Fin n) →
+                          (k :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) →
+                            Real)
+                        (@Pi.addCommGroup.{0, u_1} (Fin n)
+                          (fun (i : Fin n) =>
+                            (k :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) →
+                              Real)
+                          fun (i : Fin n) =>
+                          @Pi.addCommGroup.{u_1, 0}
+                            (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x)
+                            (fun
+                                (k :
+                                  @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                    @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                        (@Finset.instSetLike.{u_1} ι))
+                                      S x) =>
+                              Real)
+                            fun
+                              (i :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) =>
+                            Real.instAddCommGroup))
+                      (@Pi.Function.module.{0, 0, 0} (Fin p) Real Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                        (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                        (@Semiring.toModule.{0} Real
+                          (@CommSemiring.toSemiring.{0} Real
+                            (@Semifield.toCommSemiring.{0} Real
+                              (@Field.toSemifield.{0} Real
+                                (@NormedField.toField.{0} Real
+                                  (@NontriviallyNormedField.toNormedField.{0} Real
+                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                      Real.denselyNormedField))))))))
+                      (@Pi.Function.module.{0, 0, u_1} (Fin n) Real
+                        ((k :
+                            @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x) →
+                          Real)
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                        (@Pi.addCommMonoid.{u_1, 0}
+                          (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          (fun
+                              (k :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) =>
+                            Real)
+                          fun
+                            (i :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) =>
+                          Real.instAddCommMonoid)
+                        (@Pi.Function.module.{u_1, 0, 0}
+                          (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          Real Real
+                          (@CommSemiring.toSemiring.{0} Real
+                            (@Semifield.toCommSemiring.{0} Real
+                              (@Field.toSemifield.{0} Real
+                                (@NormedField.toField.{0} Real
+                                  (@NontriviallyNormedField.toNormedField.{0} Real
+                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                      Real.denselyNormedField))))))
+                          Real.instAddCommMonoid
+                          (@Semiring.toModule.{0} Real
+                            (@CommSemiring.toSemiring.{0} Real
+                              (@Semifield.toCommSemiring.{0} Real
+                                (@Field.toSemifield.{0} Real
+                                  (@NormedField.toField.{0} Real
+                                    (@NontriviallyNormedField.toNormedField.{0} Real
+                                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                        Real.denselyNormedField))))))))))
+                    (@fderiv.{0, 0, u_1} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) (Fin p → Real)
+                      (@Pi.addCommGroup.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) =>
+                        Real.instAddCommGroup)
+                      (@Pi.Function.module.{0, 0, 0} (Fin p) Real Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                        (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                        (@Semiring.toModule.{0} Real
+                          (@CommSemiring.toSemiring.{0} Real
+                            (@Semifield.toCommSemiring.{0} Real
+                              (@Field.toSemifield.{0} Real
+                                (@NormedField.toField.{0} Real
+                                  (@NontriviallyNormedField.toNormedField.{0} Real
+                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                      Real.denselyNormedField))))))))
+                      (@Pi.topologicalSpace.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) =>
+                        @UniformSpace.toTopologicalSpace.{0} Real
+                          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      ((i : Fin n) →
+                        (k :
+                            @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x) →
+                          Real)
+                      (@Pi.addCommGroup.{0, u_1} (Fin n)
+                        (fun (i : Fin n) =>
+                          (k :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) →
+                            Real)
+                        fun (i : Fin n) =>
+                        @Pi.addCommGroup.{u_1, 0}
+                          (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          (fun
+                              (k :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) =>
+                            Real)
+                          fun
+                            (i :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) =>
+                          Real.instAddCommGroup)
+                      (@Pi.Function.module.{0, 0, u_1} (Fin n) Real
+                        ((k :
+                            @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x) →
+                          Real)
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                        (@Pi.addCommMonoid.{u_1, 0}
+                          (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          (fun
+                              (k :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) =>
+                            Real)
+                          fun
+                            (i :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) =>
+                          Real.instAddCommMonoid)
+                        (@Pi.Function.module.{u_1, 0, 0}
+                          (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          Real Real
+                          (@CommSemiring.toSemiring.{0} Real
+                            (@Semifield.toCommSemiring.{0} Real
+                              (@Field.toSemifield.{0} Real
+                                (@NormedField.toField.{0} Real
+                                  (@NontriviallyNormedField.toNormedField.{0} Real
+                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                      Real.denselyNormedField))))))
+                          Real.instAddCommMonoid
+                          (@Semiring.toModule.{0} Real
+                            (@CommSemiring.toSemiring.{0} Real
+                              (@Semifield.toCommSemiring.{0} Real
+                                (@Field.toSemifield.{0} Real
+                                  (@NormedField.toField.{0} Real
+                                    (@NontriviallyNormedField.toNormedField.{0} Real
+                                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                        Real.denselyNormedField)))))))))
+                      (@Pi.topologicalSpace.{u_1, 0} (Fin n)
+                        (fun (i : Fin n) =>
+                          (k :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) →
+                            Real)
+                        fun (i : Fin n) =>
+                        @Pi.topologicalSpace.{0, u_1}
+                          (@Subtype.{u_1 + 1} ι fun (x : ι) =>
+                            @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S x)
+                          (fun
+                              (k :
+                                @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                  @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι
+                                      (@Finset.instSetLike.{u_1} ι))
+                                    S x) =>
+                            Real)
+                          fun
+                            (i :
+                              @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                                @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι))
+                                  S x) =>
+                          @UniformSpace.toTopologicalSpace.{0} Real
+                            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (fun (q : Fin p → Real) (i : Fin n)
+                          (k :
+                            @Subtype.{u_1 + 1} ι fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x) =>
+                        P (@Prod.mk.{0, u_2} (Fin p → Real) X q (@Prod.snd.{0, u_2} (Fin p → Real) X z)) i
+                          (@Subtype.val.{u_1 + 1} ι
+                            (fun (x : ι) =>
+                              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) S
+                                x)
+                            k))
+                      (@Prod.fst.{0, u_2} (Fin p → Real) X z)))),
+  @Filter.Eventually.{0} (Fin p → Real)
+    (fun (q : Fin p → Real) =>
+      ∀ (x : X),
+        @Membership.mem.{u_2, u_2} X (Set.{u_2} X) (@Set.instMembership.{u_2} X) U x →
+          @CriticalEmbedding.Incidence.UniqueShortNull.{u_1} ι inst n
+            (@DFunLike.coe.{max (u_1 + 1) 1, max (u_1 + 1) 1, max (u_1 + 1) 1}
+              (Equiv.{max 1 (u_1 + 1), max 1 (u_1 + 1)} (Fin n → ι → Real) (Matrix.{0, u_1, 0} (Fin n) ι Real))
+              (Fin n → ι → Real) (fun (x : Fin n → ι → Real) => Matrix.{0, u_1, 0} (Fin n) ι Real)
+              (@EquivLike.toFunLike.{max (u_1 + 1) 1, max (u_1 + 1) 1, max (u_1 + 1) 1}
+                (Equiv.{max 1 (u_1 + 1), max 1 (u_1 + 1)} (Fin n → ι → Real) (Matrix.{0, u_1, 0} (Fin n) ι Real))
+                (Fin n → ι → Real) (Matrix.{0, u_1, 0} (Fin n) ι Real)
+                (@Equiv.instEquivLike.{max (u_1 + 1) 1, max (u_1 + 1) 1} (Fin n → ι → Real)
+                  (Matrix.{0, u_1, 0} (Fin n) ι Real)))
+              (@Matrix.of.{0, 0, u_1} (Fin n) ι Real) (P (@Prod.mk.{0, u_2} (Fin p → Real) X q x)))
+            d)
+    (@MeasureTheory.ae.{0, 0} (Fin p → Real)
+      (@MeasureTheory.Measure.{0} (Fin p → Real)
+        (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Fin p → Real)
+          (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin p) (Fin.fintype p) (fun (a : Fin p) => Real) fun (i : Fin p) =>
+            Real.measureSpace)))
+      (@MeasureTheory.Measure.instFunLike.{0} (Fin p → Real)
+        (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Fin p → Real)
+          (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin p) (Fin.fintype p) (fun (a : Fin p) => Real) fun (i : Fin p) =>
+            Real.measureSpace)))
+      (@MeasureTheory.Measure.instOuterMeasureClass.{0} (Fin p → Real)
+        (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Fin p → Real)
+          (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin p) (Fin.fintype p) (fun (a : Fin p) => Real) fun (i : Fin p) =>
+            Real.measureSpace)))
+      (@MeasureTheory.MeasureSpace.volume.{0} (Fin p → Real)
+        (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin p) (Fin.fintype p) (fun (a : Fin p) => Real) fun (i : Fin p) =>
+          Real.measureSpace)))
+'CriticalEmbedding.ThirdBatch03.ae_uniqueShortNull_on_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+END 2026-12-06T16:54:57.083831+00:00 EXIT 0
