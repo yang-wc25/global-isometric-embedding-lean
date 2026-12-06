@@ -1,0 +1,73 @@
+{
+  "schema": "b10-t26-offline-proof-archive-v1",
+  "prepared_utc": "2026-12-06",
+  "phase1_commit": "c29a2e4576ae77a33ac5e26565be19cf7c23e4d1",
+  "publication_base_to_recheck": "14dfb70d7df289c68fc57680ca11e62f2fa0d91a",
+  "source_status": "complete uncompiled candidates, exact existing reviewed bytes",
+  "intended_public_name": "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq",
+  "intended_public_declarations": 1,
+  "canonical_sources_added": 0,
+  "native_commands": 0,
+  "accepted_public_names_added": 0,
+  "B10_published_cumulative": {
+    "total": 98,
+    "theorems": 81,
+    "definitions": 17,
+    "historical_named_checks_included": 4
+  },
+  "latest_completed_joint_native_axiom_scope": 96,
+  "R3_final": "UNKNOWN",
+  "R4_final": "UNKNOWN after transport loss; five gates actually observed exit0, joint43 last seen RUNNING, joint98 had not started at last receipt",
+  "Theorem1": "OPEN",
+  "file_provenance": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-offline-draft-01/EqualDimRegularZeros.lean.txt",
+      "bytes": 5678,
+      "git": "c17d600f420afafbdc4907b611ef102f8e8cf675",
+      "sha256": "087f7321fdc146f137680b8b68349ae7b7f2d39900c6fd7e22436bb2862d2596"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-offline-draft-01/EqualDimRegularZerosChecks.lean.txt",
+      "bytes": 3103,
+      "git": "b043d33af3357ece7c01078ecc7c2a6a0ce73439",
+      "sha256": "81133cb6fab0bc1af854e47012b03ed8ba7332fbb3eff5ae4c09729b34252de3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-offline-draft-01/root-static-review.json",
+      "bytes": 8793,
+      "git": "6a26a99d310f6341411b178edd80abc4faf51085",
+      "sha256": "13bfe53a26fa9fa6614596827be232c11593fec5d26283e3559d6db17a0a7af8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-offline-draft-01/author-static-review.json",
+      "bytes": 1138,
+      "git": "fab7d41bdbf259c6e6267937f162db996862c9ef",
+      "sha256": "a9b80ff1d944f061cdc184e1d7644e9418fa119def65ff0c0ca532288b1d31b4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-offline-draft-01/definitions-static-review.json",
+      "bytes": 1463,
+      "git": "01f10ad1b1edbc8d5bfa617d367b6249178400bd",
+      "sha256": "19f4cc4a1e9c469c305c57a47bdd27cf8ca7241260ea2c22ccb4eb298f5fa811"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-offline-draft-01/independent-static-review.json",
+      "bytes": 2036,
+      "git": "dc466163ab9f736efeeeb4575fcf524d326eb1e5",
+      "sha256": "f6d49a6493f6fd07e397b919a5f19ea7fc765119188ada645e34773ce7f51b78"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-phase1-publication-root.json",
+      "bytes": 4109,
+      "git": "2ff534bda4ab29d249f90e4e1e7153f6425afa90",
+      "sha256": "94675b48ad84a00f16225722c7ed09b3348a299b9e164d942549859143c55593"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-phase1-publication-independent.json",
+      "bytes": 1082,
+      "git": "a34af3eb747dd9bcd3f00dc40f15aa73034e9c25",
+      "sha256": "a0dbe9221251fb58506b53c5b4b830f7f0a0d0d46c68cbef5d54dd8de8e61b53"
+    }
+  ],
+  "scope": "Owned B10 archive only; no original-owner node reassignment, no shared configuration or dependency pin change"
+}

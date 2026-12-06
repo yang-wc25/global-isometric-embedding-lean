@@ -1,0 +1,235 @@
+{
+  "schema": "critical-lean-b10-t26-draft01-root-static-v1",
+  "at_utc": "2026-12-06 09:05:13 UTC",
+  "status": "COMPLETE SOURCE CANDIDATES / STATIC ONLY / NO NATIVE ACCEPTANCE",
+  "source_access": {
+    "fresh_full_immutable_GETs": 2,
+    "utf8_bytes": 8781,
+    "per_file": [
+      {
+        "bytes": 5678,
+        "lines": 122,
+        "terminal_LF": 1,
+        "git_blob_sha1": "c17d600f420afafbdc4907b611ef102f8e8cf675",
+        "sha256": "087f7321fdc146f137680b8b68349ae7b7f2d39900c6fd7e22436bb2862d2596"
+      },
+      {
+        "bytes": 3103,
+        "lines": 68,
+        "terminal_LF": 1,
+        "git_blob_sha1": "b043d33af3357ece7c01078ecc7c2a6a0ce73439",
+        "sha256": "81133cb6fab0bc1af854e47012b03ed8ba7332fbb3eff5ae4c09729b34252de3"
+      }
+    ],
+    "exact_author_transcription": true
+  },
+  "authorization": {
+    "at_utc": "2026-12-06 08:54:01 UTC",
+    "authorized_by": "root",
+    "scope": "Original three direct agents may now implement and statically review T26 ER0-ER7 and its two frozen anonymous consumers in owned paths only.",
+    "phase1_commit": "c29a2e4576ae77a33ac5e26565be19cf7c23e4d1",
+    "phase1_tree": "2d5c4da4f091cbad12716819cc02ca08a845e712",
+    "actual_root_post": {
+      "bytes": 4109,
+      "git_blob_sha1": "2ff534bda4ab29d249f90e4e1e7153f6425afa90",
+      "sha256": "94675b48ad84a00f16225722c7ed09b3348a299b9e164d942549859143c55593"
+    },
+    "actual_independent_post": {
+      "bytes": 1082,
+      "git_blob_sha1": "a34af3eb747dd9bcd3f00dc40f15aa73034e9c25",
+      "sha256": "a0dbe9221251fb58506b53c5b4b830f7f0a0d0d46c68cbef5d54dd8de8e61b53"
+    },
+    "producer_and_observer_state": "not yet written",
+    "native_authorized_to": "root only, original executor and shared lock when accessible",
+    "new_agents": 0,
+    "descendants": 0,
+    "schedules": 0,
+    "canonical_publication_requires_actual_native": true,
+    "Theorem1": "OPEN"
+  },
+  "header": {
+    "bytes": 756,
+    "lines": 13,
+    "terminal_LF": 0,
+    "git_blob_sha1": "a058c256558b53c14330b60e3bdc881a545ed6e0",
+    "sha256": "79636d50094df9a74e4b87ec7be8cc622e514ae43b045565be844f58817c724e",
+    "occurrences": 1,
+    "unchanged": true
+  },
+  "lexical_checks": {
+    "method": "Root removed nested block/line comments and quoted strings before token/declaration scan; source-level only.",
+    "forbidden": [
+      [],
+      []
+    ],
+    "declarations": [
+      [
+        {
+          "line": 11,
+          "text": "theorem ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq"
+        }
+      ],
+      []
+    ],
+    "ordinary_imports": [
+      [
+        "GlobalEmbedding.Paper.RegularLevelLocalGraph",
+        "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+        "Mathlib.MeasureTheory.Function.Jacobian"
+      ],
+      [
+        "CriticalEmbedding.NewBatch10.EqualDimRegularZeros"
+      ]
+    ],
+    "anonymous_examples": 2,
+    "actual_public_theorem_calls": 2,
+    "producer_axiom_query_written": true,
+    "observer_full_type_query_written": true,
+    "observer_axiom_query_written": true
+  },
+  "proof_review": [
+    {
+      "lines": [
+        26,
+        38
+      ],
+      "finding": "R is exactly the actual bad zero set. The graph uses center total surjectivity and the dimension identity uses the unchanged hdim premise."
+    },
+    {
+      "lines": [
+        39,
+        61
+      ],
+      "finding": "O is an open preimage, G and q are smooth on O; the image-cover proof chooses each point's actual graph preimage. Neither g(0)=center nor graph injectivity is used."
+    },
+    {
+      "lines": [
+        62,
+        81
+      ],
+      "finding": "At u in B, z is G u and belongs to R. Differentiability of f follows at z from open S, G at u from open O; f composed G is zero throughout O, giving the actual germ and chain-rule zero. Material derivative is the actual fixed-parameter slice, and Dq is the first projection of T."
+    },
+    {
+      "lines": [
+        82,
+        103
+      ],
+      "finding": "hsur is reapplied at this same current z. A lift by L and a lift of its first coordinate by Dq yield an actual vertical tangent by subtraction; map_sub proves the material preimage. No assumption on injectivity of T or range equality is inserted."
+    },
+    {
+      "lines": [
+        104,
+        114
+      ],
+      "finding": "The endomorphism is on P itself. Kernel/range and determinant relations apply at equal dimensions; the chosen ambient fderiv q is restricted to arbitrary B for the Jacobian theorem. Local image inclusion passes the same volume and projection to countable local nullity."
+    },
+    {
+      "lines": [
+        115,
+        118
+      ],
+      "finding": "The complement of fst''R is one common full-measure parameter set, from which every x at that a is handled."
+    }
+  ],
+  "consumers": [
+    {
+      "name": "C1",
+      "lines": [
+        9,
+        51
+      ],
+      "finding": "Actual polynomial f(a,x)=x^2-a0, total derivative evaluated in (-v,0), material derivative evaluated as (2*x)*u, then apply the public AE statement to force x nonzero. This is a valid non-T25-model test."
+    },
+    {
+      "name": "C2",
+      "lines": [
+        53,
+        65
+      ],
+      "finding": "Actual public theorem call at p=Xdim=Fdim=0. Subsingleton only discharges the bad-derivative premise; the final conclusion is the instantiated returned AE statement."
+    }
+  ],
+  "caller_instances": {
+    "number": 6,
+    "no_extra_MeasureSpace_for_X_or_F": true,
+    "no_extra_secondCountable_or_nontrivial": true
+  },
+  "new_native_outputs": [],
+  "strict_compilation": "PENDING",
+  "actual_printed_type": "PENDING",
+  "actual_axioms": "PENDING",
+  "joint_build": "PENDING",
+  "native_risks": [
+    "Let-bound K/P and ContDiffOn composition inference",
+    "Actual chain-rule coercions at G u",
+    "ContinuousLinearMap.det and same-P finite-dimensional instances",
+    "Haar/volume/chosen derivative family inference",
+    "Observer scalar/product coercions and strict lint"
+  ],
+  "runtime_assessment": {
+    "at_utc": "2026-12-06 09:03:18 UTC",
+    "scope": "Read-only follow-up of original-runtime recovery attempt; no Lean invoked",
+    "original_cwd": "/workspace/scratch/b4ae3891f810",
+    "original_toolchain_root": "/workspace/scratch/f5a7ae6d542e",
+    "original_R3_session": 84598,
+    "same_selected_exec_interface": true,
+    "physical_environment_identity_confirmed": false,
+    "root_directory_probe": {
+      "before_utc": "2026-12-06 08:58:39 UTC",
+      "after_utc": "2026-12-06 08:58:40 UTC",
+      "same_selected_exec_entry": true,
+      "new_environments_created": 0,
+      "new_executors_requested": 0,
+      "new_Lean_commands": 0,
+      "probes": [
+        {
+          "probe": "same original exec entry; cwd /; explicit /bin/bash; pwd only",
+          "fulfilled": true,
+          "raw_bytes": 106,
+          "raw_sha256": "a5c6c19e6be316d2768b5c9c86de1b31c8e0a8b5e5edcaa10becf2efe25a2f09",
+          "result": {
+            "chunk_id": "a1776a",
+            "wall_time_seconds": 0.00002639,
+            "exit_code": 0,
+            "original_token_count": 1,
+            "output": "/\n"
+          }
+        },
+        {
+          "probe": "same original T18 R3 session84598",
+          "fulfilled": false,
+          "error_kind": "Unknown process id",
+          "raw_bytes": 44,
+          "raw_sha256": "9a48b060c4e4d96bcf0fb96a4b5debbcac389e0f5083c205cbbf6f3c10df9e53"
+        }
+      ],
+      "R3_status": "UNKNOWN"
+    },
+    "observed": {
+      "root_pwd_exit": 0,
+      "original_cwd_exists": false,
+      "original_toolchain_root_exists": false,
+      "shared_lock_path_exists": true,
+      "matching_R3_log_or_artifact_in_targeted_workspace_search": 0
+    },
+    "available_Lean_path": "/workspace/scratch/bba1b095a077/toolchain/lean-4.35.0-linux/bin/lean",
+    "ownership_evidence": {
+      "issue_comment": 7441262309,
+      "existing_B01_work_directory": "/workspace/scratch/bba1b095a077/repo"
+    },
+    "interpretation": "The same tool interface accepts read-only commands at /, but the original B10 working directory, toolchain and R3 artifacts are not present in the observed workspace. Do not infer that the original runtime or R3 recovered. The available Lean installation is in the B01 working tree prefix; it was not invoked.",
+    "new_environments_created": 0,
+    "new_executors_requested": 0,
+    "foreign_paths_modified": 0,
+    "Lean_commands": 0,
+    "R3_status": "UNKNOWN",
+    "T19_T26_native_acceptances": 0
+  },
+  "canonical_source_publication": false,
+  "accepted_T26": 0,
+  "B10_cumulative": 98,
+  "latest_joint_native": 96,
+  "legacy_PublishedAll": 91,
+  "Theorem1": "OPEN",
+  "next": "Archive exact source candidates with this static evidence and actual phase-one post receipts; keep canonical files absent until actual original-runtime verification."
+}

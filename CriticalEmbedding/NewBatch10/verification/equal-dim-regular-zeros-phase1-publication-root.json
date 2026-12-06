@@ -1,0 +1,102 @@
+{
+  "schema": "critical-lean-b10-t26-phase1-publication-root-v1",
+  "at_utc": "2026-12-06 08:53:24 UTC",
+  "scope": "ACTUAL post-publication root complete readback",
+  "main_ref": "c29a2e4576ae77a33ac5e26565be19cf7c23e4d1",
+  "commit": "c29a2e4576ae77a33ac5e26565be19cf7c23e4d1",
+  "sole_parent": "6b5ad23da08488310346fe7353e5a155d4806949",
+  "tree": "2d5c4da4f091cbad12716819cc02ca08a845e712",
+  "untruncated_blob_counts": [
+    10978,
+    10987
+  ],
+  "delta": {
+    "added": 9,
+    "modified": 0,
+    "deleted": 0,
+    "old_path_type_mode_size_sha_equal": 10978
+  },
+  "actual_full_post_GETs": 9,
+  "total_utf8_bytes": 676189,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/equal-dim-regular-zeros-plan.md",
+      "bytes": 17641,
+      "git_blob_sha1": "9376cb71eb8e9fdc8f4cc49f3aeabd569f03e789",
+      "sha256": "ccfded8b705de9f40ca446cfddd2bc01fdfa460969d3fc55187a56ef2f22a6d0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/equal-dim-regular-zeros-reuse.json",
+      "bytes": 28802,
+      "git_blob_sha1": "cc7ba6aefcaf7811eef4b4039eb32de2bfd03f6b",
+      "sha256": "580c0bf349b2b9234a40cf1e9fa9ee689903964485c7ed908eb72a5708294236"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-registration.json",
+      "bytes": 42538,
+      "git_blob_sha1": "841d8112b1855ec6771f2a75a4a4e51931f3a4c5",
+      "sha256": "ff20bd119f9823a972766af2c93b87dafe0914bc88f155b632a4bce8fd8021f6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-source-index/project-lean.tsv",
+      "bytes": 164165,
+      "git_blob_sha1": "97e341aee4ba352ac8757ac32e484b2f5a2df96b",
+      "sha256": "38d477f3a0b7fffdd0db5965b454e2de433640f6b5bdaa06aaa12a697f3e1ea0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-source-index/global-embedding-lean.tsv",
+      "bytes": 408645,
+      "git_blob_sha1": "fdfb0a8f9e9343e9ad680e4c7a6a22e05efebcb7",
+      "sha256": "612e439f51a61b03ef0ae87aafede23e34b235e048b745d8d995f763960db778"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-source-index/broad-hits.json",
+      "bytes": 1033,
+      "git_blob_sha1": "66505e184fd3b1b57f0326e298c0a48447ce4701",
+      "sha256": "44ffce346c7f73e30fc84d2485e48d9bf614aaa483708e8c66dc96e48f0aea3d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-source-index/selected-sources.tsv",
+      "bytes": 8626,
+      "git_blob_sha1": "6f21795a81f549eab5c3bdf5ec22b8b924cc4345",
+      "sha256": "9b44a63caf7debd5ab91bb3c721dcb226d8220f2a84235140915c9427e0d3064"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-publication-root.json",
+      "bytes": 3610,
+      "git_blob_sha1": "55b8a358885d8b3e4cdbcfe41e6ee2685fe5a9e8",
+      "sha256": "517dae182c19e412c5eb7afdff76e93ebecdbfc1441c9194c420f2cfc16f4a4e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-publication-independent.json",
+      "bytes": 1129,
+      "git_blob_sha1": "8e28cca151c1b8bd2736b6cfac9b19236f0ca14a",
+      "sha256": "a4a2266c34945ca8efc9764b846f774c61fa1c200c61515968f02127309792fe"
+    }
+  ],
+  "preCAS_independent_receipt": {
+    "bytes": 1800,
+    "git_blob_sha1": "a7fda8531cc1be4cb78857797f6e3b8330e1d558",
+    "sha256": "3d1d77e8400739ad06bfe3b371b67ae6494a45bd37ae7bfba6144f091075320a"
+  },
+  "actual_CAS": {
+    "at_utc": "2026-12-06 08:53:05 UTC",
+    "expected_sha": "6b5ad23da08488310346fe7353e5a155d4806949",
+    "new_sha": "c29a2e4576ae77a33ac5e26565be19cf7c23e4d1",
+    "force": false,
+    "result": {
+      "success": true
+    }
+  },
+  "canonical_producer_observer_absent": true,
+  "proof_bodies_written": 0,
+  "proof_authorized": false,
+  "waiting_for": "Separate actual independent post-publication readback before root authorizes proof",
+  "T26_native": 0,
+  "T26_accepted": 0,
+  "B10_cumulative": 98,
+  "latest_joint_native": 96,
+  "legacy_PublishedAll": 91,
+  "T18_R3": "UNKNOWN",
+  "Theorem1": "OPEN"
+}
