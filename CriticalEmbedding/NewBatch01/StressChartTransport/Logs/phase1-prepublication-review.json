@@ -1,0 +1,61 @@
+{
+  "review": "AH39 phase-one prepublication",
+  "result": "pass",
+  "baseline": "dbf1eb249b6964fafdb6194036894d5431a42b02",
+  "baseline_tree": "2228b85110ace10aec14e569bd12cc2b81614975",
+  "baseline_blobs": 10790,
+  "packet": {
+    "bytes": 189281,
+    "git_blob": "98dd5407ed6b1c2744588f4ec6fa6af897d2dc03",
+    "sha256": "4792ff0123dce4a6791ad9251d9209f42a14ecc90d2df704022a527e6033b802"
+  },
+  "manifest": {
+    "bytes": 2918,
+    "git_blob": "61f56e86bbd74c64a2f1a105c0bf6fb275ace87f",
+    "sha256": "e66462c4a244b501e0c3da43e5a7581a6b3b91fd2f1e95ace3adb8e5efc13ca6"
+  },
+  "verified": {
+    "unique_literal_utf8_files": 10,
+    "content_bytes": 177572,
+    "all_git_blobs_sha256_and_manifest_rows_match": true,
+    "new": 9,
+    "modified": 1,
+    "baseline_claim_blob": "fa5cbacc6d4cc021267d1feee73077429b0dc803",
+    "baseline_claim_bytes_preserved": 38010,
+    "claim_bytes_appended": 1716,
+    "issue_comment_read": 7448951142,
+    "v1_v2_explanatory_edits": 3,
+    "public_header_bytes": 1159,
+    "consumer_header_bytes": 1530,
+    "both_headers_byte_unchanged": true,
+    "immutable_source_blobs_read_and_hashed": 28,
+    "control_blobs_read_and_hashed": 3,
+    "producer_combined_project_closure": [
+      10,
+      28
+    ],
+    "producer_combined_direct_mathlib_roots": [
+      13,
+      36
+    ],
+    "remote_delta_B05": {
+      "added": 101,
+      "modified_existing_docs": 4,
+      "removed": 0,
+      "existing_lean_changes": 0
+    },
+    "previous_root_receipt_sha256": "59e1aa041a104c0c7333b79f21a595a57ab4bd38b38bb22da22a3085dcbd5c82",
+    "previous_independent_receipt_reference_only": "f0c266b1861f1ea590c31eb6f94f98d3756988baf43f8c3374e16faa8b621030"
+  },
+  "scope": {
+    "lean_files": 0,
+    "elaborations": 0,
+    "compiler_commands": 0,
+    "axiom_queries": 0,
+    "new_exports": 0,
+    "local_sync_or_objects_verified": false,
+    "shared_controls_changed": false,
+    "theorem1_proved": false,
+    "main_tree_commit_ref_written_by_reviewer": false
+  }
+}

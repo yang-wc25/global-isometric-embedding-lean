@@ -512,3 +512,13 @@ inputs remain exactly the checked bytes. Issue515 comments have been
 read through7448402381, including B03's CP27 incidence registration and
 this window's measured shared-disk notice. No new overlapping claim was
 found. The low-space inspection changed or deleted zero cached objects.
+
+## AH39: moving stress coordinates — phase-one registration only
+
+Registered in [Issue 1, comment 7448951142](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7448951142). The exclusive proposed production and anonymous-consumer paths are `StressChartTransport/Fixed.lean` and `StressChartTransport/Consumer.lean`. The complete public head, consumer contract, dependency graph and reuse boundaries are fixed in that directory's documentation. There is one proposed public declaration, `fixed_row_data_of_moving_stress_chart`.
+
+The generic normed-space contract constructs the literal fixed row using the inverse relative stress chart, preserves the true right kernel for all covectors, and retains the center correction `dBfix = dB - B0 dJ`. Its anonymous consumer calls the existing AH30 once and keeps that same chart, pencil and center model. B08's relative-chart/cutoff work, original physical elections and frames, and the actual installed/sampling data stay with their current owners.
+
+Status at registration: **zero new production/consumer Lean files, zero elaborations, zero compiler commands**. The three existing direct agents and the lead completed static reviews only. The execution environment is offline; source/pin inspection was remote and is not local synchronization or object validation. Restore and inspect the same environment before implementation. Complete build, fresh type/axiom and independent gates remain mandatory.
+
+The latest completed B01 proof publication remains AH38 at `a69a96586741466ef1421610e27ea22ec6d5e19e`; both immutable readbacks are complete. This phase-one record does not increase the number of compiled theorems or close Theorem 1.

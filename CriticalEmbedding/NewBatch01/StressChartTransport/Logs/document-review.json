@@ -1,0 +1,52 @@
+{
+  "v1": {
+    "dag": {
+      "bytes": 14374,
+      "sha256": "4e16e5e7ba122668a22574fc770e48f97ea9acbf81c11b9b25d8b7fc2eb336f1"
+    },
+    "consumer_plan": {
+      "bytes": 4369,
+      "sha256": "5edc9f4e9691d87362f9f169e35456e9e17567c4e45a3d2f2b3239f31e8469d3"
+    },
+    "phase": "draft before claim",
+    "lean_created": 0,
+    "compiler_commands": 0
+  },
+  "v2": {
+    "dag": {
+      "bytes": 14491,
+      "sha256": "3266272d90d554cde91d1165f16416298767dc4dfeb9d891f29bdf79f377cba4"
+    },
+    "consumer_plan": {
+      "bytes": 4391,
+      "sha256": "caa48e3a6a8879ec64c7da0f2cee3771ca67caebab622a548e65c5ac99504dd3"
+    }
+  },
+  "changes": [
+    "Registration described as to be recorded before implementation.",
+    "Regularity of moving j is stated through J, separately from hB.",
+    "AH30 requires inner-product structures on S/Y; Y has no added finite-dimensionality or completeness premise."
+  ],
+  "public_header_unchanged": {
+    "bytes": 1159,
+    "sha256": "a946528db98bcaa6200bdafc82b9c6f3dfd682c6d19a49ff12e29a237e57c8d7",
+    "lines": 21,
+    "terminalNewlines": 1,
+    "known_vectors_and_two_previously_shell_verified_unicode_packets_match": true
+  },
+  "consumer_header_unchanged": {
+    "bytes": 1530,
+    "sha256": "59cbf0197d6d028fd75dbec39ea9d1c053d8c665af6a55d49447fa7e48f301d1",
+    "lines": 25,
+    "terminalNewlines": 1,
+    "explicit_forall": true,
+    "production_declarations": 0,
+    "actual_ah30_calls_planned": 1
+  },
+  "independent_reviewers": [
+    "/root/proof",
+    "/root/reuse_bridge",
+    "/root/audit"
+  ],
+  "review_status": "All three read the v1 immutable blobs in full, verified both heads, and approved precisely these three explanatory changes. No Lean compilation."
+}

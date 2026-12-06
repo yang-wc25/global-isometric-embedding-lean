@@ -1,0 +1,430 @@
+{
+  "project_ref": "dbf1eb249b6964fafdb6194036894d5431a42b02",
+  "tree": "2228b85110ace10aec14e569bd12cc2b81614975",
+  "producer_roots": [
+    "CriticalEmbedding/Foundations/Phase1/WeightedPhysicalReading.lean",
+    "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean"
+  ],
+  "consumer_added_root": "CriticalEmbedding/NewBatch01/MovingPencil/Family.lean",
+  "producer": {
+    "project": [
+      "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean",
+      "CriticalEmbedding/Foundations/Phase1/CovectorReading.lean",
+      "CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean",
+      "CriticalEmbedding/Foundations/Phase1/KernelBundle.lean",
+      "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean",
+      "CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean",
+      "CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean",
+      "CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean",
+      "CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.lean",
+      "CriticalEmbedding/Foundations/Phase1/WeightedPhysicalReading.lean"
+    ],
+    "external": [
+      "GlobalEmbedding.Paper.ContractionCovectorFamily",
+      "GlobalEmbedding.Paper.FreeGramRightInverse",
+      "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+      "GlobalEmbedding.Paper.SupportedKernelParametrization",
+      "GlobalEmbedding.Paper.SupportedKernelRadicalClosed",
+      "Mathlib.Analysis.Calculus.ContDiff.Comp",
+      "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+      "Mathlib.Analysis.Calculus.ContDiff.Operations",
+      "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+      "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+      "Mathlib.Geometry.Manifold.Algebra.LieGroup",
+      "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+      "Mathlib.Geometry.Manifold.VectorBundle.Basic",
+      "Mathlib.Geometry.Manifold.VectorBundle.Hom",
+      "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "Mathlib.Topology.Algebra.Module.Equiv.Submodule",
+      "Mathlib.Topology.Algebra.Module.FiniteDimension"
+    ]
+  },
+  "combined": {
+    "project": [
+      "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean",
+      "CriticalEmbedding/Foundations/Phase1/CoordinatePencil.lean",
+      "CriticalEmbedding/Foundations/Phase1/CovectorReading.lean",
+      "CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean",
+      "CriticalEmbedding/Foundations/Phase1/KernelBundle.lean",
+      "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean",
+      "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean",
+      "CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean",
+      "CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean",
+      "CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean",
+      "CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.lean",
+      "CriticalEmbedding/Foundations/Phase1/WeightedPhysicalReading.lean",
+      "CriticalEmbedding/NewBatch01/AnalyticRankCone.lean",
+      "CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean",
+      "CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean",
+      "CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.lean",
+      "CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean",
+      "CriticalEmbedding/NewBatch01/CoordinateDetection.lean",
+      "CriticalEmbedding/NewBatch01/CoordinateGerm.lean",
+      "CriticalEmbedding/NewBatch01/LowRankCone.lean",
+      "CriticalEmbedding/NewBatch01/MovingPencil/Family.lean",
+      "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean",
+      "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean",
+      "CriticalEmbedding/NewBatch01/QuadraticDetection.lean",
+      "CriticalEmbedding/NewBatch01/RankClosure.lean",
+      "CriticalEmbedding/NewBatch01/RankFactorization.lean",
+      "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean",
+      "CriticalEmbedding/NewBatch01/SubmersiveOrdinary.lean"
+    ],
+    "external": [
+      "GlobalEmbedding.Paper.ContractionCovectorFamily",
+      "GlobalEmbedding.Paper.FreeGramRightInverse",
+      "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+      "GlobalEmbedding.Paper.SupportedKernelParametrization",
+      "GlobalEmbedding.Paper.SupportedKernelRadicalClosed",
+      "Mathlib.Analysis.Analytic.Constructions",
+      "Mathlib.Analysis.Analytic.Uniqueness",
+      "Mathlib.Analysis.Calculus.ContDiff.Comp",
+      "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+      "Mathlib.Analysis.Calculus.ContDiff.Operations",
+      "Mathlib.Analysis.Calculus.Deriv.Comp",
+      "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "Mathlib.Analysis.Calculus.Deriv.Slope",
+      "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+      "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+      "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+      "Mathlib.Analysis.Convex.PathConnected",
+      "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+      "Mathlib.Analysis.Matrix.Normed",
+      "Mathlib.Analysis.Normed.Module.FiniteDimension",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Geometry.Manifold.Algebra.LieGroup",
+      "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+      "Mathlib.Geometry.Manifold.VectorBundle.Basic",
+      "Mathlib.Geometry.Manifold.VectorBundle.Hom",
+      "Mathlib.LinearAlgebra.Basis.Prod",
+      "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "Mathlib.LinearAlgebra.Matrix.Bilinear",
+      "Mathlib.LinearAlgebra.Matrix.Rank",
+      "Mathlib.LinearAlgebra.Matrix.StdBasis",
+      "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "Mathlib.LinearAlgebra.Prod",
+      "Mathlib.LinearAlgebra.Projection",
+      "Mathlib.LinearAlgebra.QuadraticForm.Basic",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.Algebra.Module.Equiv.Submodule",
+      "Mathlib.Topology.Algebra.Module.FiniteDimension",
+      "Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear",
+      "Mathlib.Topology.Algebra.Ring.Real",
+      "Mathlib.Topology.Instances.Matrix",
+      "Upgrade.RankQLegalSchurDerivative"
+    ]
+  },
+  "records": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean",
+      "sha": "8121bd6efc93bd4792d780f1e83d896056bf4631",
+      "bytes": 14440,
+      "sha256": "57704443bc5ad1b834e629472e100c527329633f23388dfd9c4e12b9fcf95710",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.KernelAtlas",
+        "Mathlib.Geometry.Manifold.VectorBundle.Hom",
+        "Mathlib.Topology.Algebra.Module.Equiv.Submodule"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/CoordinatePencil.lean",
+      "sha": "8ffd33470106d253cfb7f9b9bbbc8385c2cda119",
+      "bytes": 6710,
+      "sha256": "37f9c197ea4deb1164fd026d229dfbbe76939924d0bccef7b5d29903af212f4d",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading",
+        "CriticalEmbedding.Foundations.Phase1.KernelReadings"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/CovectorReading.lean",
+      "sha": "6f5d00a3c394b6027aa49473654f7ea372383875",
+      "bytes": 5048,
+      "sha256": "fbca7230d53559fe10ccd512bc514000c9eb0525c5f0281d72b8bd8074e6a284",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.MetricProjection"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean",
+      "sha": "3ffdf6ab22ee760bb98f2c0e4446fccd39aa2aa6",
+      "bytes": 7776,
+      "sha256": "f5e1224d1aa0e9a4e4d11bd87a1558e4d2f870c587511aadafd31031d45de6cd",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.KernelBundle",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+        "Mathlib.Geometry.Manifold.VectorBundle.Basic"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelBundle.lean",
+      "sha": "089fca0832145085e4617dcdebb9692f289c364a",
+      "bytes": 8078,
+      "sha256": "24c829a09a8061fc05a8b9b47c5ca20042e70171c6867e7b7365c5be02d30e3d",
+      "imports": [
+        "GlobalEmbedding.Paper.SupportedKernelParametrization"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean",
+      "sha": "4a1186cf6d4ff6563048ee3464b5d15554231006",
+      "bytes": 4927,
+      "sha256": "a3c5223790081d45a5ade4d289b98d7cb25b5a2a0a275002f009a1ad2dd95fd0",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.KernelAtlas"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean",
+      "sha": "46ca6a62fe194543458fbf838da46ed028f68409",
+      "bytes": 12573,
+      "sha256": "d283b118519f5033c9c30dcac09d0c9ed9841225cd302ff21d846e84ddafb5af",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.ProjectionDerivative",
+        "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Geometry.Manifold.Algebra.LieGroup",
+        "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.LinearAlgebra.Dual.Lemmas",
+        "Mathlib.Topology.Algebra.Module.FiniteDimension"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean",
+      "sha": "f753aa2070d9316f2ee05919d99865fa80a644df",
+      "bytes": 5393,
+      "sha256": "2757660284ca481c4c87e64745567d92bc4cfb7e82f14cb5211d1aa2a9007dd1",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.ProjectionGeometry"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean",
+      "sha": "6fe2daf97f5e5dcd6e0c4b00b23a9fbeff2a3a1f",
+      "bytes": 7949,
+      "sha256": "a2f79b96a4b522f824d1c2a80f18a3810b9ce09a8cce5677eb366ab1b1fa0856",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.ProjectionInterfaces",
+        "GlobalEmbedding.Paper.FreeGramRightInverse",
+        "Mathlib.Analysis.Calculus.FDeriv.CompCLM"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean",
+      "sha": "5f56cf24f8ada56eb8c2d46603af099b4c4d8a27",
+      "bytes": 8171,
+      "sha256": "2ebea402b2d9652cd2f3ebab1117e00cd2272850079102207b83649d2057b7f1",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.ProjectionDerivative",
+        "GlobalEmbedding.Paper.ContractionCovectorFamily",
+        "Mathlib.Analysis.Calculus.ContDiff.Comp",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.lean",
+      "sha": "322e090c61218628b4bc96b59eb63418ce9b12d0",
+      "bytes": 3329,
+      "sha256": "b02676b89d7c76456a69b4f2712efc35b5a2a374090b8309c2b461d645456956",
+      "imports": [
+        "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+        "GlobalEmbedding.Paper.SupportedKernelRadicalClosed"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/WeightedPhysicalReading.lean",
+      "sha": "4cc1b2894d95a495adfc2bb0dfd855fe1091189c",
+      "bytes": 5066,
+      "sha256": "735066979222a68c5f27e4df2b86a447a0e0e9e28952306aa3bfa8d980e967b1",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.PhysicalReading",
+        "CriticalEmbedding.Foundations.Phase1.CovectorReading"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/AnalyticRankCone.lean",
+      "sha": "100855a4daddee863ef2b70cffafe8c690565682",
+      "bytes": 6004,
+      "sha256": "ca72917b8612433207d7bf4add606256d3e185d46cf6ab33c38b852d0d541a2a",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.RankClosure",
+        "CriticalEmbedding.NewBatch01.RankFactorization",
+        "Mathlib.Analysis.Analytic.Constructions",
+        "Mathlib.Analysis.Analytic.Uniqueness",
+        "Mathlib.Analysis.Convex.PathConnected",
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.LinearAlgebra.Matrix.Bilinear",
+        "Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean",
+      "sha": "bcce802fe080239dc4efe64d65b2319b5a3ce80c",
+      "bytes": 3887,
+      "sha256": "de30340b5e54b38c9c3e642338200f99bfc60aeb61c2ac16fbf640804e69f2db",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Constructions",
+        "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.LinearAlgebra.Projection"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean",
+      "sha": "520fb3027630c6a309309be178dd6fb69904c5bb",
+      "bytes": 8700,
+      "sha256": "9c2f94530130df1352f5f3dcc4b669bb14b2c38e7070d614e162f6df7bb74f35",
+      "imports": [
+        "Upgrade.RankQLegalSchurDerivative",
+        "CriticalEmbedding.NewBatch01.SubmersiveOrdinary",
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.lean",
+      "sha": "2d9bb07c1d77c1c5a618f1af993ea20fecd93c24",
+      "bytes": 4918,
+      "sha256": "b0fed7d3565c5e6763606cde6a9617de4fc1bc632f3344fe144a3ee76b8b0186",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.Continuation.ProjectivePencil",
+        "CriticalEmbedding.Foundations.Phase1.PhysicalReading",
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean",
+      "sha": "87ee75fd60817d830ffd9b312eb66f101a94a7ae",
+      "bytes": 3557,
+      "sha256": "6c1eced454d30f4ab53637d067ddbfba649f328dabd7eab692281860408c373c",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.Continuation.PencilSchurBlock"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CoordinateDetection.lean",
+      "sha": "279695deed53a8ccc0ca339e772ad32f1034dec3",
+      "bytes": 1073,
+      "sha256": "e4bf4991e09501b616ddb554133a3c055a22deb6e9ecaed3af50396406a82144",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.QuadraticDetection"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CoordinateGerm.lean",
+      "sha": "c3a07a470c12aac44523a6f65a221f9d4914c6f2",
+      "bytes": 5296,
+      "sha256": "c7b117cf104a5f302318b0b8f4cff9c62849fcce3bc987a8f3525168680eb481",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.CoordinateDetection",
+        "Mathlib.Analysis.Calculus.Deriv.Slope",
+        "Mathlib.Analysis.Calculus.Deriv.Comp",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/LowRankCone.lean",
+      "sha": "e5df52ce214e6db1c37a875b48e5daef185f2b9e",
+      "bytes": 3854,
+      "sha256": "9c612cbb85e9326226fb10b9f809bfce1915ae446fe50715a390dbf811f9225d",
+      "imports": [
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.LinearAlgebra.Basis.Prod",
+        "Mathlib.LinearAlgebra.Matrix.Rank",
+        "Mathlib.LinearAlgebra.Matrix.StdBasis"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Family.lean",
+      "sha": "c2d91bb78703993d043bb0a6fa49e3595757a9ca",
+      "bytes": 4729,
+      "sha256": "c6fa73a711fdbe87490980fe07f9895a1d7cbe9f557a84d2454ef039e669dedc",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.CoordinatePencil",
+        "CriticalEmbedding.NewBatch01.Continuation.PhysicalPencil"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean",
+      "sha": "05dad170ffc503586fe8e01625077f0a1161db77",
+      "bytes": 3840,
+      "sha256": "7dc4173b52286896f270d22225b7f73c7d4ef3a60ed8e741e984224abd5af91d",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.AnalyticRankCone",
+        "CriticalEmbedding.NewBatch01.ProjectiveQuadratic"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean",
+      "sha": "85792952fffe8e111c926ad37e6bdc9ecb6c9c49",
+      "bytes": 3303,
+      "sha256": "d138e1a3631a0b3cd6271f6c2e872ab2c1b86aa6b8a896011d29cef60d441c78",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.SchurCoordinateGerm",
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.LinearAlgebra.Prod"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/QuadraticDetection.lean",
+      "sha": "741cef5a29683a5e864aca0c4e3f1a258cbd9cc1",
+      "bytes": 1289,
+      "sha256": "4dc81d32f9f33dfcb35b825734920aba9a84af6dbd16f2441ecc6749cfff1c1a",
+      "imports": [
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.LinearAlgebra.QuadraticForm.Basic"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RankClosure.lean",
+      "sha": "a743caecb1d2ac4016a1f7d5bddaf3c14a25beea",
+      "bytes": 4601,
+      "sha256": "0161764ef731d1c54ebbafa718fd0a8de5e7f0f36ccb7871402ad0652339e6a7",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.LowRankCone",
+        "Mathlib.Topology.Instances.Matrix",
+        "Mathlib.Topology.Algebra.Ring.Real"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RankFactorization.lean",
+      "sha": "630509a2be50a6090836c2ec68d4b919f46ba83d",
+      "bytes": 1370,
+      "sha256": "5e5cc5c8d3b59ab46989533549eb735eca77c229e991218c664c7846e90c0034",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Rank"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean",
+      "sha": "090277fe9218ae2bd085558895521b3a80df3233",
+      "bytes": 2217,
+      "sha256": "e91080f137ba9a399149565591005aacf85dd7243e0513d51d7c37d555c2d542",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.CoordinateGerm",
+        "Mathlib.Analysis.Matrix.Normed",
+        "CriticalEmbedding.NewBatch01.LowRankCone"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SubmersiveOrdinary.lean",
+      "sha": "adb75c2ac6dc347f13ea45d89a496a848e9561c2",
+      "bytes": 3213,
+      "sha256": "3054c81f07ab0135ff4de952922ede0fe62080ba2a4a3e361e271988cefce9bb",
+      "imports": [
+        "CriticalEmbedding.NewBatch01.AnalyticSubmersion",
+        "CriticalEmbedding.NewBatch01.OrdinaryQuadratic"
+      ]
+    }
+  ],
+  "local_object_inventory": false,
+  "lean_compilation": false,
+  "root_independent_remote_content_and_tree_verification": true
+}

@@ -1,0 +1,141 @@
+{
+  "node": "AH39",
+  "scope": "CriticalEmbedding/NewBatch01/StressChartTransport",
+  "status": "registered_phase_one_only",
+  "proposed_production_source": "CriticalEmbedding/NewBatch01/StressChartTransport/Fixed.lean",
+  "proposed_anonymous_consumer": "CriticalEmbedding/NewBatch01/StressChartTransport/Consumer.lean",
+  "public_declaration": "CriticalEmbedding.NewBatch01.fixed_row_data_of_moving_stress_chart",
+  "claim": {
+    "issue": 1,
+    "comment_id": 7448951142,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7448951142",
+    "literal_body_readback": true
+  },
+  "baseline": {
+    "commit": "dbf1eb249b6964fafdb6194036894d5431a42b02",
+    "tree": "2228b85110ace10aec14e569bd12cc2b81614975",
+    "full_blob_count": 10790,
+    "tree_truncated": false,
+    "scope_absent_in_full_tree": true,
+    "AGENTS_md_present": false,
+    "claims_directory_present": false,
+    "coordination_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+    "dependency_graph_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+    "comments_read_through": 7448847632,
+    "comments_count_before_claim": 524
+  },
+  "contracts": {
+    "public": {
+      "bytes": 1159,
+      "sha256": "a946528db98bcaa6200bdafc82b9c6f3dfd682c6d19a49ff12e29a237e57c8d7",
+      "lines": 21,
+      "terminalNewlines": 1,
+      "known_vectors_and_two_previously_shell_verified_unicode_packets_match": true
+    },
+    "consumer": {
+      "bytes": 1530,
+      "sha256": "59cbf0197d6d028fd75dbec39ea9d1c053d8c665af6a55d49447fa7e48f301d1",
+      "lines": 25,
+      "terminalNewlines": 1,
+      "explicit_forall": true,
+      "production_declarations": 0,
+      "actual_ah30_calls_planned": 1
+    }
+  },
+  "documents": [
+    {
+      "name": "DAG.md",
+      "bytes": 14491,
+      "sha256": "3266272d90d554cde91d1165f16416298767dc4dfeb9d891f29bdf79f377cba4",
+      "sha": "71e9a36bd97cb4f264f838db65cdd6d6b09241b6"
+    },
+    {
+      "name": "CONSUMER_PLAN.md",
+      "bytes": 4391,
+      "sha256": "caa48e3a6a8879ec64c7da0f2cee3771ca67caebab622a548e65c5ac99504dd3",
+      "sha": "3042af231e61980d474f79dae1f22481cb878074"
+    }
+  ],
+  "counts": {
+    "production_lean_files_created": 0,
+    "consumer_lean_files_created": 0,
+    "elaborations": 0,
+    "compiler_commands": 0,
+    "compiled_declarations": 0,
+    "axiom_queries": 0
+  },
+  "source_inventory": {
+    "producer_project_closure": 10,
+    "combined_project_closure": 28,
+    "producer_direct_mathlib_roots": 13,
+    "combined_direct_mathlib_roots": 36,
+    "pinned_package_roots": [
+      "GlobalEmbedding.Paper.ContractionCovectorFamily",
+      "GlobalEmbedding.Paper.FreeGramRightInverse",
+      "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+      "GlobalEmbedding.Paper.SupportedKernelParametrization",
+      "GlobalEmbedding.Paper.SupportedKernelRadicalClosed",
+      "Upgrade.RankQLegalSchurDerivative"
+    ],
+    "remote_full_text_reads": 28,
+    "root_recomputed_gitblobs": 28,
+    "local_objects_checked": false,
+    "local_synchronization_complete": false
+  },
+  "control_sources": [
+    {
+      "path": "lakefile.lean",
+      "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  ],
+  "runtime": {
+    "status": "offline",
+    "last_root_compiler_session": "AH38 canonical session 10178 fully collected with all three exits 0 before disconnection",
+    "new_read_only_requests": 4,
+    "new_processes_created": 0,
+    "error": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "status_is_not_a_lean_failure": true,
+    "post29_foreign_delta_is_remote_only": true
+  },
+  "independent_reviews": {
+    "roles": [
+      "proof",
+      "reuse_bridge",
+      "audit"
+    ],
+    "all_three_read_v1_documents": true,
+    "all_three_verified_full_heads": true,
+    "approved_explanatory_changes": [
+      "Registration described as to be recorded before implementation.",
+      "Regularity of moving j is stated through J, separately from hB.",
+      "AH30 requires inner-product structures on S/Y; Y has no added finite-dimensionality or completeness premise."
+    ],
+    "public_head_changed": false,
+    "consumer_head_changed": false,
+    "lean_check_claimed": false
+  },
+  "original_and_other_owners_untouched": true,
+  "new_agents": 0,
+  "descendants": 0,
+  "new_branches": 0,
+  "scheduled_tasks": 0,
+  "publication29": {
+    "commit": "a69a96586741466ef1421610e27ea22ec6d5e19e",
+    "root_readback_receipt_sha256": "59e1aa041a104c0c7333b79f21a595a57ab4bd38b38bb22da22a3085dcbd5c82",
+    "independent_readback_receipt_sha256": "f0c266b1861f1ea590c31eb6f94f98d3756988baf43f8c3374e16faa8b621030",
+    "independent_full_receipt_not_in_this_packet": "It was written to the existing offline workspace; this packet does not reconstruct its unavailable full text."
+  },
+  "theorem1_proved": false,
+  "next_execution": "After restoring the same environment, inspect its existing state, synchronize immutable foreign sources and this phase-one documentation, verify pins and heads, and only then create/compile the registered producer and consumer."
+}
