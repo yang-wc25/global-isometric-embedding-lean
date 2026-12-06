@@ -1,0 +1,281 @@
+{
+  "started_utc": "2026-12-06T16:30:07.866299+00:00",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "prefix_initially_empty": true,
+  "project_olean_excluded": true,
+  "lean_path": "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/lib/lean",
+  "commands": [
+    {
+      "file": "GlobalEmbedding/Paper/RegularLevelLocalGraph.lean",
+      "start_utc": "2026-12-06T16:30:51.029106+00:00",
+      "end_utc": "2026-12-06T16:30:55.581134+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/GlobalEmbedding/Paper/RegularLevelLocalGraph.olean",
+        "GlobalEmbedding/Paper/RegularLevelLocalGraph.lean"
+      ],
+      "git_blob": "47549bd8825463e0667aebfefadf76709de97932",
+      "source_sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732",
+      "output_sha256": "fc8d0bb9152f6bc3da5e1b5a5726640470dc0902f00c41c7dd64bb0b2f061e8a",
+      "exit_code": 0,
+      "combined_stdout_stderr": "'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean",
+      "start_utc": "2026-12-06T16:35:02.623893+00:00",
+      "end_utc": "2026-12-06T16:35:05.170072+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.olean",
+        "GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean"
+      ],
+      "git_blob": "2d7afeda0cfc1cbd3e2505bff4aaa41ca8bb18d0",
+      "source_sha256": "241e93129e21688f4688527436f881b094ef275d0e10056cf69f2ebf899726da",
+      "output_sha256": "66d9d34538511b71e2bf6b11a27d5a81e158b640f309b915a70345427711a6a9",
+      "exit_code": 0,
+      "combined_stdout_stderr": "'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean",
+      "start_utc": "2026-12-06T16:41:19.398203+00:00",
+      "end_utc": "2026-12-06T16:41:22.896499+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.olean",
+        "GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean"
+      ],
+      "git_blob": "f4018933922524a993ffc642f57fc8cbddc038b0",
+      "source_sha256": "a7d0b7ede0b3db491960934c84cfe588cb3d492d35d25f02cb2efe0cb59973b3",
+      "output_sha256": "b3f8fec822d425541fd9975e531566b618af5cc2c80ca68bedbe996a07afb871",
+      "exit_code": 0,
+      "combined_stdout_stderr": "'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "file": "GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean",
+      "start_utc": "2026-12-06T16:41:22.897415+00:00",
+      "end_utc": "2026-12-06T16:41:24.567255+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.olean",
+        "GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean"
+      ],
+      "git_blob": "291e193832e830dfc57b9943dcad15858c0ea080",
+      "source_sha256": "3e22e7e1a8cb54590071fefe3d6e78d43879aff2528d168e6ded9e11c78c46a1",
+      "output_sha256": "7341f0198c088577e4d396272e46c744b2b35af9e40b004af7815d2338d48a56",
+      "exit_code": 0,
+      "combined_stdout_stderr": "'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean",
+      "start_utc": "2026-12-06T16:41:24.568668+00:00",
+      "end_utc": "2026-12-06T16:41:26.541067+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.olean",
+        "CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean"
+      ],
+      "git_blob": "d221da6c8b960bb58312680cf2c2abf6a108e21b",
+      "source_sha256": "6c34df6604d89ddc21ef699d26b5c43902e51bc9595c59e711ff025879be32e4",
+      "output_sha256": "b248d89401de413ed3e779d8b0feac6dfa70b56dd58455f64bd81c72c31347c7",
+      "exit_code": 0,
+      "combined_stdout_stderr": "'CriticalEmbedding.Coefficients.Continuation.verticalRank_of_tangentFiberCodimension' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.Coefficients.Continuation.finrank_pullback_of_tangentFiberCodimension' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "file": "CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean",
+      "start_utc": "2026-12-06T16:41:26.547020+00:00",
+      "end_utc": "2026-12-06T16:41:29.634593+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.olean",
+        "CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean"
+      ],
+      "git_blob": "f14064543b49acddf286bbadcc618947b8d1e773",
+      "source_sha256": "eea9dce39e3c4a89bbbd05642298bcf450b4981fca58dcec9e3ddb14e5232d34",
+      "output_sha256": "80074c829d069343f59e116ba9efedf4665a87e453ca55a161d20c03fef794e8",
+      "exit_code": 0,
+      "combined_stdout_stderr": "'CriticalEmbedding.Coefficients.Continuation.ancillaryIncidenceProjectionNull' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "file": "CriticalEmbedding/Coefficients/Checks/GramDifferential.lean",
+      "start_utc": "2026-12-06T16:41:29.636386+00:00",
+      "end_utc": "2026-12-06T16:41:31.415204+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/CriticalEmbedding/Coefficients/Checks/GramDifferential.olean",
+        "CriticalEmbedding/Coefficients/Checks/GramDifferential.lean"
+      ],
+      "git_blob": "025e1ff76c5a666726436c4b98977c106b27a0f1",
+      "source_sha256": "8c12e91aae70204e1f9eb6e69210bafb65e369f2363d9dc962635302405082fe",
+      "output_sha256": "89fd25c4228f730b6f66f243ed898c56fc3e5d545d6f54646045a729d09d8e9b",
+      "exit_code": 0,
+      "combined_stdout_stderr": "'CriticalEmbedding.Coefficients.Phase1Check.gramDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean",
+      "start_utc": "2026-12-06T16:41:31.417296+00:00",
+      "end_utc": "2026-12-06T16:41:33.595930+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.olean",
+        "CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean"
+      ],
+      "git_blob": "a9ff6331f0ebf203d1a9d69c85ba49d47c93ac7b",
+      "source_sha256": "5c6d20948b333db57282a6dbbdf53710b3d7e065273c235859dbeb11b593e77c",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "combined_stdout_stderr": ""
+    },
+    {
+      "file": "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean",
+      "start_utc": "2026-12-06T16:41:33.598812+00:00",
+      "end_utc": "2026-12-06T16:41:35.827485+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.olean",
+        "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean"
+      ],
+      "git_blob": "d1a84e6596b530958cc61c1f2a21cfec1d733604",
+      "source_sha256": "fe5a1a8072da48a2e015a3e88a705b468fdde689b14926cfd16dccc59a083c7e",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "combined_stdout_stderr": ""
+    },
+    {
+      "file": "CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean",
+      "start_utc": "2026-12-06T16:41:35.829974+00:00",
+      "end_utc": "2026-12-06T16:41:38.804211+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.olean",
+        "CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean"
+      ],
+      "git_blob": "3024e7244ab16aaa2eb70573d61b2b7b2d883484",
+      "source_sha256": "285257bc6825fd4df745723fc4291610058c502a1b17e1490f7b2c2077c7e456",
+      "output_sha256": "43e91367c7b21d370f00796bd47037bc23512088b641cad7615b0e620867fdf4",
+      "exit_code": 0,
+      "combined_stdout_stderr": "'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_apply' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_finrank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "file": "CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean",
+      "start_utc": "2026-12-06T16:41:38.805360+00:00",
+      "end_utc": "2026-12-06T16:41:43.249294+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.olean",
+        "CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean"
+      ],
+      "git_blob": "1f24ac061a21b149d8b9ed8f4bd1a52665b19c65",
+      "source_sha256": "d8289fdd7a9531b20832a70db5ffbb16ef6d54e29aa77713fe099dd285f33b66",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "combined_stdout_stderr": ""
+    },
+    {
+      "file": "CriticalEmbedding/ThirdBatch04/GramRegularity/All.lean",
+      "start_utc": "2026-12-06T16:41:43.250661+00:00",
+      "end_utc": "2026-12-06T16:41:45.522461+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/CriticalEmbedding/ThirdBatch04/GramRegularity/All.olean",
+        "CriticalEmbedding/ThirdBatch04/GramRegularity/All.lean"
+      ],
+      "git_blob": "ced089c72e856f78fd901d97b7efb71f7a2baf54",
+      "source_sha256": "d08d4f6aea8499e544e53577ec103eb94e5373dd8e117eac063763153ebb3d24",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "combined_stdout_stderr": ""
+    },
+    {
+      "file": "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean",
+      "start_utc": "2026-12-06T16:41:45.523522+00:00",
+      "end_utc": "2026-12-06T16:41:48.059040+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.olean",
+        "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean"
+      ],
+      "git_blob": "6edc6c32d22e8904e14404124b04b145fd0cbaf4",
+      "source_sha256": "871f095468b7e7c2f8277a2bb8bfbfb17ca29c7108e54a4c19a984e5d22ad49e",
+      "output_sha256": "c36b7ff25969ff819a711aa796f46d33ff715ad422a4603a6ef93f57bde936ce",
+      "exit_code": 0,
+      "combined_stdout_stderr": "@gramRightInverse.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : ℕ}\n  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)\n  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),\n  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G →\n    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 →\n      Eq.{u_1 + 1}\n        (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D)\n          (HMul.hMul.{u_1, u_1, u_1} (Matrix.transpose.{u_1, 0, 0} Y) (Inv.inv.{u_1} G)))\n        1\n@gramTangentLift.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : ℕ}\n  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)\n  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),\n  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G →\n    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 →\n      Matrix.IsSymm.{u_1, 0} D →\n        ∀ (H : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),\n          Matrix.IsSymm.{u_1, 0} H →\n            have Z :=\n              HSMul.hSMul.{u_1, u_1, u_1} (Inv.inv.{u_1} 2)\n                (HMul.hMul.{u_1, u_1, u_1} H\n                  (Matrix.transpose.{u_1, 0, 0}\n                    (HMul.hMul.{u_1, u_1, u_1} (Matrix.transpose.{u_1, 0, 0} Y) (Inv.inv.{u_1} G))));\n            Eq.{u_1 + 1}\n              (HAdd.hAdd.{u_1, u_1, u_1}\n                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Z D) (Matrix.transpose.{u_1, 0, 0} Y))\n                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Z)))\n              H\n@gramRankObstruction.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : ℕ}\n  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)\n  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),\n  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G →\n    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 → LE.le.{0} a (Matrix.rank.{0, 0, u_1} D)\n@symmetricMatrix_finrank.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] {a : ℕ},\n  Eq.{1} (Module.finrank.{u_1, u_1} K ↥(selfAdjointMatricesSubmodule.{u_1, 0} 1))\n    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2)\n@gramFDeriv_apply : ∀ {a v : ℕ} (D : Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ) (Y Z : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ),\n  Eq.{1}\n    ((fderiv.{0, 0, 0} ℝ (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W)) Y) Z)\n    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Z D) (Matrix.transpose.{0, 0, 0} Y))\n      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Z)))\n@gramFDeriv_range : ∀ {a v : ℕ} (Y : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ) (D : Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ)\n  (G : Matrix.{0, 0, 0} (Fin a) (Fin a) ℝ),\n  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Y)) G →\n    Ne.{1} (Matrix.det.{0, 0} G) 0 →\n      Matrix.IsSymm.{0, 0} D →\n        Eq.{1}\n          (LinearMap.range.{0, 0, 0, 0}\n            ↑(fderiv.{0, 0, 0} ℝ (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W))\n                Y))\n          (selfAdjointMatricesSubmodule.{0, 0} 1)\n@gramFDeriv_finrank : ∀ {a v : ℕ} (Y : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ) (D : Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ)\n  (G : Matrix.{0, 0, 0} (Fin a) (Fin a) ℝ),\n  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Y)) G →\n    Ne.{1} (Matrix.det.{0, 0} G) 0 →\n      Matrix.IsSymm.{0, 0} D →\n        Eq.{1}\n          (Module.finrank.{0, 0} ℝ\n            ↥(LinearMap.range.{0, 0, 0, 0}\n                ↑(fderiv.{0, 0, 0} ℝ\n                    (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W)) Y)))\n          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2)\n@gramAffineBadProjectionNull.{u_1} : ∀ {p a v : ℕ} {X : Type u_1} [inst : NormedAddCommGroup.{u_1} X]\n  [inst_1 : NormedSpace.{0, u_1} ℝ X] [FiniteDimensional.{0, u_1} ℝ X] (U : Set.{u_1} (Prod.{0, u_1} (Fin p → ℝ) X)),\n  IsOpen.{u_1} U →\n    ∀\n      (anc :\n        Prod.{0, u_1} (Fin p → ℝ) X →\n          Prod.{0, 0} (Matrix.{0, 0, 0} (Fin v) (Fin v) ℝ) (Matrix.{0, 0, 0} (Fin a) (Fin a) ℝ))\n      (Y : Prod.{0, u_1} (Fin p → ℝ) X → Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ),\n      ContDiffOn.{0, u_1, 0} ℝ (↑Top.top.{0}) anc U →\n        ContDiffOn.{0, u_1, 0} ℝ (↑Top.top.{0}) Y U →\n          (∀ (z : Prod.{0, u_1} (Fin p → ℝ) X),\n              Membership.mem.{u_1, u_1} U z →\n                Matrix.IsSymm.{0, 0} (anc z).1 →\n                  Ne.{1} (Matrix.det.{0, 0} (anc z).2) 0 →\n                    Eq.{1}\n                        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Y z) (anc z).1) (Matrix.transpose.{0, 0, 0} (Y z)))\n                        (anc z).2 →\n                      ∀ (Z : Matrix.{0, 0, 0} (Fin a) (Fin v) ℝ),\n                        ∃ δ,\n                          Eq.{1} ((fderiv.{0, u_1, 0} ℝ anc z) (Prod.mk.{0, u_1} δ 0)) 0 ∧\n                            Eq.{1} ((fderiv.{0, u_1, 0} ℝ Y z) (Prod.mk.{0, u_1} δ 0)) Z) →\n            LT.lt.{0} (Module.finrank.{0, u_1} ℝ X)\n                (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2) →\n              Eq.{1}\n                (MeasureTheory.volume.{0}\n                  (Set.image.{u_1, 0} Prod.fst.{0, u_1}\n                    (Set.ofPred.{u_1} fun z =>\n                      Membership.mem.{u_1, u_1} U z ∧\n                        Matrix.IsSymm.{0, 0} (anc z).1 ∧\n                          Ne.{1} (Matrix.det.{0, 0} (anc z).2) 0 ∧\n                            Eq.{1}\n                              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Y z) (anc z).1)\n                                (Matrix.transpose.{0, 0, 0} (Y z)))\n                              (anc z).2)))\n                0\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramRightInverse' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramTangentLift' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramRankObstruction' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.symmetricMatrix_finrank' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_apply' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_finrank' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramAffineBadProjectionNull' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]\n"
+    },
+    {
+      "file": "Observer.lean",
+      "start_utc": "2026-12-06T16:41:48.061473+00:00",
+      "end_utc": "2026-12-06T16:41:50.597002+00:00",
+      "command": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/olean/Observer.olean",
+        "Observer.lean"
+      ],
+      "git_blob": "c0f05bcd258dbf0f0da4b31ae48d52795ee74f64",
+      "source_sha256": "7f7e1fbfd5e6ad02729e667800333402566e471294b5cf28b29d86af28de40af",
+      "output_sha256": "39be983307534c1e9dba9bf20f408faab2bc807041aa9c645194f20aaa9a9fc0",
+      "exit_code": 0,
+      "combined_stdout_stderr": "@gramAffineBadProjectionNull : ∀ {p a v : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]\n  [FiniteDimensional ℝ X] (U : Set ((Fin p → ℝ) × X)),\n  IsOpen U →\n    ∀ (anc : (Fin p → ℝ) × X → Matrix (Fin v) (Fin v) ℝ × Matrix (Fin a) (Fin a) ℝ)\n      (Y : (Fin p → ℝ) × X → Matrix (Fin a) (Fin v) ℝ),\n      ContDiffOn ℝ ∞ anc U →\n        ContDiffOn ℝ ∞ Y U →\n          (∀ z ∈ U,\n              (anc z).1.IsSymm →\n                (anc z).2.det ≠ 0 →\n                  Y z * (anc z).1 * (Y z).transpose = (anc z).2 →\n                    ∀ (Z : Matrix (Fin a) (Fin v) ℝ), ∃ δ, (fderiv ℝ anc z) (δ, 0) = 0 ∧ (fderiv ℝ Y z) (δ, 0) = Z) →\n            Module.finrank ℝ X < a * (a + 1) / 2 →\n              volume\n                  (Prod.fst ''\n                    {z |\n                      z ∈ U ∧ (anc z).1.IsSymm ∧ (anc z).2.det ≠ 0 ∧ Y z * (anc z).1 * (Y z).transpose = (anc z).2}) =\n                0\n'CriticalEmbedding.ThirdBatch04.GramRegularity.gramAffineBadProjectionNull' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  ],
+  "command_cwd": "/workspace/scratch/6c2fc578a50e/audit-notes/incidence-01/sources",
+  "compilation_lock": "/workspace/shared/critical-lean-build.lock",
+  "workflow_note": "The first driver completed the recorded dependency commands, then was explicitly stopped with status 130 while waiting for the next shared lock. The continuation preserved the fresh prefix, held the same lock once and compiled the remaining sources sequentially.",
+  "continuation_lock_acquired_utc": "2026-12-06T16:41:19.396937+00:00",
+  "canonical_snapshot_unchanged": true,
+  "finished_utc": "2026-12-06T16:41:50.599992+00:00",
+  "g9_public_header_byte_identical": true,
+  "observer_source": "import CriticalEmbedding.ThirdBatch04.GramRegularity.Incidence\n\nopen CriticalEmbedding.ThirdBatch04.GramRegularity Set MeasureTheory\nopen scoped ContDiff Matrix.Norms.Elementwise\n\n#check @gramAffineBadProjectionNull\n#print axioms gramAffineBadProjectionNull\n\nexample {p a v : ℕ} {X : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]\n    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)\n    (anc : (Fin p → ℝ) × X →\n      Matrix (Fin v) (Fin v) ℝ × Matrix (Fin a) (Fin a) ℝ)\n    (Y : (Fin p → ℝ) × X → Matrix (Fin a) (Fin v) ℝ)\n    (ha : ContDiffOn ℝ ∞ anc U) (hY : ContDiffOn ℝ ∞ Y U)\n    (hlift : ∀ z ∈ U, (anc z).1.IsSymm → (anc z).2.det ≠ 0 →\n      Y z * (anc z).1 * (Y z).transpose = (anc z).2 →\n      ∀ Z : Matrix (Fin a) (Fin v) ℝ, ∃ δ : Fin p → ℝ,\n        fderiv ℝ anc z (δ, 0) = 0 ∧ fderiv ℝ Y z (δ, 0) = Z)\n    (hfee : Module.finrank ℝ X < a * (a + 1) / 2) :\n    volume (Prod.fst '' {z : (Fin p → ℝ) × X | z ∈ U ∧\n      (anc z).1.IsSymm ∧ (anc z).2.det ≠ 0 ∧\n      Y z * (anc z).1 * (Y z).transpose = (anc z).2}) = 0 :=\n  gramAffineBadProjectionNull U hU anc Y ha hY hlift hfee\n",
+  "phase_one_g9_commit": "49a027ffa94a282ffe89fb7d72fb12d05785ea1e",
+  "aggregate_query_names": [
+    "gramRightInverse",
+    "gramTangentLift",
+    "gramRankObstruction",
+    "symmetricMatrix_finrank",
+    "gramFDeriv_apply",
+    "gramFDeriv_range",
+    "gramFDeriv_finrank",
+    "gramAffineBadProjectionNull"
+  ],
+  "observer_public_declarations_counted": 0
+}

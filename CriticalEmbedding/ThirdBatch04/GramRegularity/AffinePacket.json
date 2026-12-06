@@ -1,0 +1,349 @@
+{
+  "packet": "C02.3 real affine Gram regularity and incidence",
+  "public_theorems": [
+    "gramRightInverse",
+    "gramTangentLift",
+    "gramRankObstruction",
+    "symmetricMatrix_finrank",
+    "gramFDeriv_apply",
+    "gramFDeriv_range",
+    "gramFDeriv_finrank",
+    "gramAffineBadProjectionNull"
+  ],
+  "source_plan_commits": [
+    "24609a3d7ce70f92c946130ae7989a41a3e6feb6",
+    "49a027ffa94a282ffe89fb7d72fb12d05785ea1e"
+  ],
+  "source_frozen_at_utc": "2026-12-06T16:44:41.544949+00:00",
+  "scope": "CriticalEmbedding/ThirdBatch04/GramRegularity/",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean",
+      "size": 2399,
+      "sha": "a9ff6331f0ebf203d1a9d69c85ba49d47c93ac7b",
+      "sha256": "5c6d20948b333db57282a6dbbdf53710b3d7e065273c235859dbeb11b593e77c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/All.lean",
+      "size": 63,
+      "sha": "ced089c72e856f78fd901d97b7efb71f7a2baf54",
+      "sha256": "d08d4f6aea8499e544e53577ec103eb94e5373dd8e117eac063763153ebb3d24"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Audit.md",
+      "size": 7195,
+      "sha": "e1370f7231eadd2de6e6fda91e289c78719aae12",
+      "sha256": "632b6d6eb60aa141bfe50b66b852b9804fd61b41b08c1b92621fc836105f4f9b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/BLUEPRINT.md",
+      "size": 6742,
+      "sha": "c384ec692be4f1c257a9b4c1826fd7c84c8d77a0",
+      "sha256": "f62fa5e54e1747dc90cf101513ccf1fbad2a85d29b353352bee4608cda7fa732"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean",
+      "size": 689,
+      "sha": "6edc6c32d22e8904e14404124b04b145fd0cbaf4",
+      "sha256": "871f095468b7e7c2f8277a2bb8bfbfb17ca29c7108e54a4c19a984e5d22ad49e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean",
+      "size": 3417,
+      "sha": "3024e7244ab16aaa2eb70573d61b2b7b2d883484",
+      "sha256": "285257bc6825fd4df745723fc4291610058c502a1b17e1490f7b2c2077c7e456"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean",
+      "size": 2084,
+      "sha": "d1a84e6596b530958cc61c1f2a21cfec1d733604",
+      "sha256": "fe5a1a8072da48a2e015a3e88a705b468fdde689b14926cfd16dccc59a083c7e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/G9Audit.md",
+      "size": 3744,
+      "sha": "191fa0a89a49d0cf4db9b7dff0164198181bfa56",
+      "sha256": "b58b93a17df47ce75c2f93f67e06f9016086af2175634bfbbb6f40f37c178662"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean",
+      "size": 3605,
+      "sha": "1f24ac061a21b149d8b9ed8f4bd1a52665b19c65",
+      "sha256": "d8289fdd7a9531b20832a70db5ffbb16ef6d54e29aa77713fe099dd285f33b66"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/IncidencePlan.md",
+      "size": 5207,
+      "sha": "913699c526026cf4a7d991a1e509306c41d4d6b8",
+      "sha256": "19cd95da63598b22cba2d455b10e475901f995afc0fd166d77cc164da0ec1fbd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/RESULTS.md",
+      "size": 7892,
+      "sha": "bbbecf960db1838b5618f48d08734764605099cc",
+      "sha256": "0ac5c50d6fc5ce9f5373cc3f064958ab069561b2cf4e6d9aee7d91e663501605"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/declarations.txt",
+      "size": 2485,
+      "sha": "2632b1404402f29f3d182304df0a3b3cc58a2e24",
+      "sha256": "8e0dfdddf55db5df25a64228821d87a65dd7d7bfe2c54de8de8b9d7d23d2fc8c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/incidence-declaration.txt",
+      "size": 1344,
+      "sha": "4eb252e52aaade87eaa7ca52f9dbfbc332dd7e0b",
+      "sha256": "bef2d63c4b8e0f6aab897b69998d53ca0df2be880f44271bbf8cf64d6860e598"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/subgraph.json",
+      "size": 2983,
+      "sha": "6811c1f5eacc65630d1c51d849d4ab0f0887bd31",
+      "sha256": "3686a7c63f778268ba2109991f3c37d3cea7b362d8e18f6d4995f80a6fb0172b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/README.md",
+      "size": 3082,
+      "sha": "0876d49d243022d07bb3447cc9c9ff72dca26f8f",
+      "sha256": "288e03ec091829c6c2aa5361185a089befc1d6c0513247964375f4aa88ab5f29"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-algebra.log",
+      "size": 1272,
+      "sha": "306a2169109360b89fb1a84acce222b32a77e3a7",
+      "sha256": "32323920dac67660d37d7e97361fda3816c2bbf33e29aeb37ccf76a1bb6e8d3f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-algebra.sh",
+      "size": 1284,
+      "sha": "b7bac8d8bc3eebe5b535766273e56654f5292904",
+      "sha256": "2ef1d03fe8c6e6525527c6992335c7ea30845512a1ab158684c7f1f681efc258"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-all-01.json",
+      "size": 1936,
+      "sha": "d275286b6a9380f5b46c8e1b5ed5bfb7e4db3c51",
+      "sha256": "e998429c081e856e444898c6e39d89f8f5e3b2a526692dded0ed6ef396d734a1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-all-01.log",
+      "size": 0,
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-01.json",
+      "size": 1805,
+      "sha": "cf1c4c9c1dac181934c363ea6455978f7cf55fec",
+      "sha256": "7a715e3537e05adfd8a633f639d2f141c48ddcc62f1fe5722f3f03e917d38ede"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-01.log",
+      "size": 5015,
+      "sha": "37a516b56f1d1a74d04d5af92e27c9ae71ebe97b",
+      "sha256": "1f1fd91e2206fd1c62591b9208d0507f52e9424a73a495edd2f8ffcc20c90756"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-02.json",
+      "size": 15379,
+      "sha": "6b88befb240f6b2de5a4e96d1b2df7d2bdf46585",
+      "sha256": "56a8eb8dd145104bd331eb790d7b95b0e11bea8d51e3ed7d9f41480c42ed1865"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-checks-02.log",
+      "size": 7229,
+      "sha": "6344b6f8b7c9f1f4630771f0d2a9c6061a7e15a5",
+      "sha256": "c36b7ff25969ff819a711aa796f46d33ff715ad422a4603a6ef93f57bde936ce"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-g9-lake.log",
+      "size": 8938,
+      "sha": "b802e41519f7047220e43517674542678b410dad",
+      "sha256": "200f41272a64c36e8fcd873a4533bd7385b94b83c185d22a1f9f0021426b8901"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-g9-strict-02.log",
+      "size": 1783,
+      "sha": "4f39f71b0035c6a32785f5ebdd8133fa8f5175f5",
+      "sha256": "b5eba9cefa5a3fd356a4d42db564218e727ea10c740b90c7eac98c7aec92b2ea"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/author-g9-strict.sh",
+      "size": 1330,
+      "sha": "6672f77fef1a04cc957f03bbede0640fae98890c",
+      "sha256": "a90f2747d145b47151545596fcdc1da598af32857b0e72acfc5338a8a246f6dd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-default-01.json",
+      "size": 6075,
+      "sha": "aed51396c47ff3d317ca326f2245ed1cd3e01802",
+      "sha256": "5e7198ef300cdeafac7aa40fc833b95d8e45bedb1f9a9f981ca5c65bb73af73b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-default-01.log",
+      "size": 650,
+      "sha": "f5a5092a5fe46af44c73256512399deacc077c8c",
+      "sha256": "a16f18e2528f263b9e0c58108a253584716da17f00d119fdace7a98e72522919"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-gram-incidence-01.json",
+      "size": 6465,
+      "sha": "ac7e4520290f5649f51f0e09cccfc98d64815cc8",
+      "sha256": "2306a1111bfd6f22ff1c7414e35d387dbfb741c71bb5bf695476e33a037e7a27"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/cache-gram-incidence-01.log",
+      "size": 725,
+      "sha": "61f263bab6d90f02ba333ec2ba3b25af4a66273d",
+      "sha256": "f11326d619b11f381130dbd839fd12fa1d0936b6f1ae39ad9a2fd220d75371dd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/differential-dev-03.json",
+      "size": 1969,
+      "sha": "223767fa057b13e7a986b3917e06198024927740",
+      "sha256": "e62d3a0b5dfb982ecd3fe582a944bae243faede836446910ae09b855df8124b8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/differential-dev-03.log",
+      "size": 380,
+      "sha": "c9fa9178b8df84a876c9dc0d5082d47599802b0a",
+      "sha256": "43e91367c7b21d370f00796bd47037bc23512088b641cad7615b0e620867fdf4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/dimension-dev-01.json",
+      "size": 1957,
+      "sha": "31bd944fdc849c2874d366bb375986cc6f83254b",
+      "sha256": "4ec1addf6915b28bef2ed391516e7740156c6a360a9b6fdfaea32642e4a81df7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/dimension-dev-01.log",
+      "size": 0,
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-derivative-only-01.log",
+      "size": 1061,
+      "sha": "d2e23eabca6e09bb8f86bd01eaa0ae19ac3a5c9c",
+      "sha256": "ab9a15af9928542c38a90e16b1c771517fcf0c338416eb869abcb27b5c13e300"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-derivative-range-02.log",
+      "size": 1218,
+      "sha": "10224d3f6a5e5199c527c871755256666baeb1bb",
+      "sha256": "a0dbd25f7db220dfedca41fc6a4861c0dfc6343417a30b8fd9127dc42870f119"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/failed-g9-import-01.log",
+      "size": 649,
+      "sha": "460bedd10138e04553794c0ebcf5c00fe0ed894d",
+      "sha256": "abf3b66b6e152a8ca5b37d3ebd8357c3dfeba045d0f64bd1ae87a799e1542d67"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/independent-g9-native.json",
+      "size": 25683,
+      "sha": "1b7af0a764fb7eefc81f9f112ff7c894872a04a7",
+      "sha256": "bee5cf1793974a36d57a5af099f99ea69328379d9f9d1d2b61245ff8717d9e1a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/independent-native.json",
+      "size": 17674,
+      "sha": "bfce8cc6d7673177d7fa96b14ea86e8acb8df7a0",
+      "sha256": "c9822b8af99c1edd2c3ff069e9e3a8892b4394e20bd38d7227c0721e31b79ed1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-ancillary-01.json",
+      "size": 6215,
+      "sha": "3795b35956d79704848dd29fd2d43fd8a39babcf",
+      "sha256": "66de27f4c99ac57bacb6734c413fc2900e072c16cd90826f5ea67e14a35cd1ca"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-ancillary-01.log",
+      "size": 4814,
+      "sha": "bba7050960263c43ae7ea21df754c168b77be951",
+      "sha256": "0de7ecbe482a319dd75225a7aeab71553494df97180c68082f453c63db16aac9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-01.json",
+      "size": 5794,
+      "sha": "56a37e7d0533521a2ef18cbc87fdd77fbcb145c2",
+      "sha256": "a6dea7d92c0df4231b098550aaa0b321d4a201cd21453183740e6b51570f4e0a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-01.log",
+      "size": 10007,
+      "sha": "780b679f46e06c86644d8d7d29ee54012f7916df",
+      "sha256": "805f6e15a701a4755cfbfb54295ca5edcefb237276e3f109c4f1f2ab39d7b8c9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-02.json",
+      "size": 7346,
+      "sha": "587f2115f54cf872cba044257c396c054d4be0b5",
+      "sha256": "67dd333de6b6b9aadd917e572de3872f69d31bfbdd49cec93d4617b519113474"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-coefficients-02.log",
+      "size": 17093,
+      "sha": "f09cc51365c3060f08540c6fa092452d9efc6256",
+      "sha256": "a7c15644cc4f923f318fe157b57388bb5f413cfc851a33a85d7c2c2d1c509699"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-01.json",
+      "size": 5671,
+      "sha": "350e8081dfd6508542b91360de4bc6bd9a48e55f",
+      "sha256": "f2d10af4ba5cc94b6a3b3699903501fc344d57708cc5dcc58bdad6e833de2aa5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-01.log",
+      "size": 1914,
+      "sha": "6c101ae3d2848a525345e149bce3b382c33b4122",
+      "sha256": "9cdab4c363f294275c3eb2fa5edfb43b3113fca5906b342b97f4fba59b04efec"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-02.json",
+      "size": 7223,
+      "sha": "2a6fc33d0c9cecca62e21ef60cfb0b7e7de8c82f",
+      "sha256": "58b89369069c2424b826fbb2aac35672f793a0fbf07af2ac96f2c229b5beb880"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/lake-default-02.log",
+      "size": 1859,
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/run_lean.py",
+      "size": 2649,
+      "sha": "72d8532f683b9183cdd6bc3776fc224aa366909d",
+      "sha256": "e5fc116de1dc6d9b4264519ec32eda600accb55b32834c0d335a25474e6d5574"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/affine-rebase-01.json",
+      "sha": "e98c232a16e7ed012512dc20697adfbed658ec95",
+      "sha256": "33ca67e66d742b650dd2ee8d11c5d0cd9b6e245cb81ff49a3e33e243eaab0cf5",
+      "size": 7367
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/verification/affine-rebase-01.log",
+      "sha": "7c3ea02c162373bcdfe1284b7818246595c6f1e1",
+      "sha256": "48eadcef4625a09418f8111a8cb63f2a7f1cc937b0172df9dd7864dc5c14e5b7",
+      "size": 18827
+    }
+  ],
+  "validation": {
+    "author_checks": "verification/author-checks-02.json",
+    "explicit_lake": "verification/lake-coefficients-02.json",
+    "default_lake": "verification/lake-default-02.json",
+    "independent_seven": "verification/independent-native.json",
+    "independent_g9": "verification/independent-g9-native.json"
+  },
+  "next_registered_plan_commit": "dbfdf3531fce194793aaf7dc8081da27004fa187",
+  "excluded": "The pending HomogeneousFrame.lean and its running receipts are not part of this eight-theorem packet. The temporary local-packages.json probe is not published. No compiled objects are included.",
+  "publication_rebase": {
+    "first_candidate_commit": "2bdcad6b7563027266502a944ed030f43867decd",
+    "first_update": "returned error; observed main dd24510992004554d6ee579f8712a73d3d8a8e8e; candidate not published",
+    "changed_paths": "Only other windows' paths changed; all actual imported and control inputs were unchanged.",
+    "rerun": "verification/affine-rebase-01.json",
+    "rerun_result": "exit 0; 2784 jobs; inputs unchanged"
+  }
+}

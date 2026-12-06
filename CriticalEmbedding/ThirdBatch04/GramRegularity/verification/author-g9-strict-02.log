@@ -1,0 +1,29 @@
+2026-12-06T16:36:58Z
+d8289fdd7a9531b20832a70db5ffbb16ef6d54e29aa77713fe099dd285f33b66  CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean
+lean -j1 -DwarningAsError=true -o /workspace/scratch/6c2fc578a50e/reuse-notes/strict-g9-02/CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.olean CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean
+Strict exit 0
+Fresh frozen-header example and #print axioms via lean -j1 -DwarningAsError=true --stdin
+@gramAffineBadProjectionNull : ∀ {p a v : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [FiniteDimensional ℝ X] (U : Set ((Fin p → ℝ) × X)),
+  IsOpen U →
+    ∀ (anc : (Fin p → ℝ) × X → Matrix (Fin v) (Fin v) ℝ × Matrix (Fin a) (Fin a) ℝ)
+      (Y : (Fin p → ℝ) × X → Matrix (Fin a) (Fin v) ℝ),
+      ContDiffOn ℝ ∞ anc U →
+        ContDiffOn ℝ ∞ Y U →
+          (∀ z ∈ U,
+              (anc z).1.IsSymm →
+                (anc z).2.det ≠ 0 →
+                  Y z * (anc z).1 * (Y z).transpose = (anc z).2 →
+                    ∀ (Z : Matrix (Fin a) (Fin v) ℝ), ∃ δ, (fderiv ℝ anc z) (δ, 0) = 0 ∧ (fderiv ℝ Y z) (δ, 0) = Z) →
+            Module.finrank ℝ X < a * (a + 1) / 2 →
+              volume
+                  (Prod.fst ''
+                    {z |
+                      z ∈ U ∧ (anc z).1.IsSymm ∧ (anc z).2.det ≠ 0 ∧ Y z * (anc z).1 * (Y z).transpose = (anc z).2}) =
+                0
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramAffineBadProjectionNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Fresh query exit 0
+2026-12-06T16:37:07Z
+d8289fdd7a9531b20832a70db5ffbb16ef6d54e29aa77713fe099dd285f33b66  CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean

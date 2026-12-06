@@ -1,0 +1,21 @@
+{
+  "label": "author-checks-01",
+  "source": "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean",
+  "source_sha256": "0b76cdc6690cc9468f125afdb0262fc8c7ca1ca89b3e8f06919784d336665d29",
+  "source_git_blob": "963299f4819c4d16cbebb2020510ccb0b9b3d608",
+  "command": [
+    "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean"
+  ],
+  "cwd": "/workspace/scratch/6c2fc578a50e/critical-lean",
+  "lean_path": "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/lib/lean",
+  "start_utc": "2026-12-06T16:19:17.470609+00:00",
+  "status": "completed",
+  "native_start_utc": "2026-12-06T16:20:32.374978+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-06T16:20:34.511220+00:00",
+  "source_unchanged": true,
+  "log_sha256": "1f1fd91e2206fd1c62591b9208d0507f52e9424a73a495edd2f8ffcc20c90756"
+}

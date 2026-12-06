@@ -1,0 +1,235 @@
+{
+  "label": "author-checks-02",
+  "cwd": "/workspace/scratch/6c2fc578a50e/critical-lean",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean"
+  ],
+  "lean_num_threads": 1,
+  "phase_one_commit": "24609a3d7ce70f92c946130ae7989a41a3e6feb6",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "pins": {
+    "globalEmbedding": {
+      "locked": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "observed_head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+    },
+    "mathlib": {
+      "locked": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "observed_head": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    "plausible": {
+      "locked": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "observed_head": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    "LeanSearchClient": {
+      "locked": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "observed_head": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    "importGraph": {
+      "locked": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "observed_head": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    "proofwidgets": {
+      "locked": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "observed_head": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    "aesop": {
+      "locked": "4a174c490d8707121c4a9290800489f105d85e07",
+      "observed_head": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    "Qq": {
+      "locked": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "observed_head": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    "batteries": {
+      "locked": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "observed_head": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    "Cli": {
+      "locked": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "observed_head": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  },
+  "inputs": {
+    "lakefile.lean": {
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "lake-manifest.json": {
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "CriticalEmbedding.lean": {
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/Coefficients/Checks/GramDifferential.lean": {
+      "git_blob": "025e1ff76c5a666726436c4b98977c106b27a0f1",
+      "sha256": "8c12e91aae70204e1f9eb6e69210bafb65e369f2363d9dc962635302405082fe"
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean": {
+      "git_blob": "a9ff6331f0ebf203d1a9d69c85ba49d47c93ac7b",
+      "sha256": "5c6d20948b333db57282a6dbbdf53710b3d7e065273c235859dbeb11b593e77c"
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean": {
+      "git_blob": "d1a84e6596b530958cc61c1f2a21cfec1d733604",
+      "sha256": "fe5a1a8072da48a2e015a3e88a705b468fdde689b14926cfd16dccc59a083c7e"
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.lean": {
+      "git_blob": "3024e7244ab16aaa2eb70573d61b2b7b2d883484",
+      "sha256": "285257bc6825fd4df745723fc4291610058c502a1b17e1490f7b2c2077c7e456"
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/All.lean": {
+      "git_blob": "ced089c72e856f78fd901d97b7efb71f7a2baf54",
+      "sha256": "d08d4f6aea8499e544e53577ec103eb94e5373dd8e117eac063763153ebb3d24"
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean": {
+      "git_blob": "6edc6c32d22e8904e14404124b04b145fd0cbaf4",
+      "sha256": "871f095468b7e7c2f8277a2bb8bfbfb17ca29c7108e54a4c19a984e5d22ad49e"
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/declarations.txt": {
+      "git_blob": "2632b1404402f29f3d182304df0a3b3cc58a2e24",
+      "sha256": "8e0dfdddf55db5df25a64228821d87a65dd7d7bfe2c54de8de8b9d7d23d2fc8c"
+    },
+    ".lake/packages/globalEmbedding/lakefile.lean": {
+      "git_blob": "13f8d8089b864257387440640f91afa503cb941b",
+      "sha256": "646e6b8222b9dbb96df7783a78d4db5054e44552ed27314872605302d28455bd"
+    },
+    ".lake/packages/globalEmbedding/lean-toolchain": {
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    ".lake/packages/globalEmbedding/lake-manifest.json": {
+      "git_blob": "717d130f78c10143792744e19edeba7f2252b8e1",
+      "sha256": "8ba6194b6e04c53fa0a759c63f9fb76c085809c7f9d2262dcf0854026b9af059"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean": {
+      "git_blob": "e400be1d6a55ae45ca2fcb341842f470d1cb16c5",
+      "sha256": "a88ad6c5df846f54a27f8ce75e45d9c9e472cad61c4a541bf2bfe85f43479e90"
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean": {
+      "git_blob": "1f24ac061a21b149d8b9ed8f4bd1a52665b19c65",
+      "sha256": "d8289fdd7a9531b20832a70db5ffbb16ef6d54e29aa77713fe099dd285f33b66"
+    },
+    "CriticalEmbedding/ThirdBatch04/GramRegularity/incidence-declaration.txt": {
+      "git_blob": "4eb252e52aaade87eaa7ca52f9dbfbc332dd7e0b",
+      "sha256": "bef2d63c4b8e0f6aab897b69998d53ca0df2be880f44271bbf8cf64d6860e598"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean": {
+      "git_blob": "f4018933922524a993ffc642f57fc8cbddc038b0",
+      "sha256": "a7d0b7ede0b3db491960934c84cfe588cb3d492d35d25f02cb2efe0cb59973b3"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean": {
+      "git_blob": "291e193832e830dfc57b9943dcad15858c0ea080",
+      "sha256": "3e22e7e1a8cb54590071fefe3d6e78d43879aff2528d168e6ded9e11c78c46a1"
+    },
+    "CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean": {
+      "git_blob": "f14064543b49acddf286bbadcc618947b8d1e773",
+      "sha256": "eea9dce39e3c4a89bbbd05642298bcf450b4981fca58dcec9e3ddb14e5232d34"
+    },
+    "CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean": {
+      "git_blob": "d221da6c8b960bb58312680cf2c2abf6a108e21b",
+      "sha256": "6c34df6604d89ddc21ef699d26b5c43902e51bc9595c59e711ff025879be32e4"
+    }
+  },
+  "waiting_for_lock_utc": "2026-12-06T16:36:35.601716+00:00",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "frozen_source_commits": {
+    "seven_declarations": "24609a3d7ce70f92c946130ae7989a41a3e6feb6"
+  },
+  "start_utc": "2026-12-06T16:36:35.601993+00:00",
+  "end_utc": "2026-12-06T16:36:39.730307+00:00",
+  "exit_code": 0,
+  "inputs_unchanged": true,
+  "log_sha256": "c36b7ff25969ff819a711aa796f46d33ff715ad422a4603a6ef93f57bde936ce",
+  "log_bytes": 7229,
+  "checked_declarations": [
+    {
+      "name": "gramRightInverse",
+      "printed_signature": "@gramRightInverse.{u_1} : \u2200 {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : \u2115}\n  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)\n  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),\n  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G \u2192\n    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 \u2192\n      Eq.{u_1 + 1}\n        (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D)\n          (HMul.hMul.{u_1, u_1, u_1} (Matrix.transpose.{u_1, 0, 0} Y) (Inv.inv.{u_1} G)))\n        1",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "gramTangentLift",
+      "printed_signature": "@gramTangentLift.{u_1} : \u2200 {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : \u2115}\n  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)\n  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),\n  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G \u2192\n    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 \u2192\n      Matrix.IsSymm.{u_1, 0} D \u2192\n        \u2200 (H : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),\n          Matrix.IsSymm.{u_1, 0} H \u2192\n            have Z :=\n              HSMul.hSMul.{u_1, u_1, u_1} (Inv.inv.{u_1} 2)\n                (HMul.hMul.{u_1, u_1, u_1} H\n                  (Matrix.transpose.{u_1, 0, 0}\n                    (HMul.hMul.{u_1, u_1, u_1} (Matrix.transpose.{u_1, 0, 0} Y) (Inv.inv.{u_1} G))));\n            Eq.{u_1 + 1}\n              (HAdd.hAdd.{u_1, u_1, u_1}\n                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Z D) (Matrix.transpose.{u_1, 0, 0} Y))\n                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Z)))\n              H",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "gramRankObstruction",
+      "printed_signature": "@gramRankObstruction.{u_1} : \u2200 {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] {a v : \u2115}\n  (Y : Matrix.{0, 0, u_1} (Fin a) (Fin v) K) (D : Matrix.{0, 0, u_1} (Fin v) (Fin v) K)\n  (G : Matrix.{0, 0, u_1} (Fin a) (Fin a) K),\n  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} Y D) (Matrix.transpose.{u_1, 0, 0} Y)) G \u2192\n    Ne.{u_1 + 1} (Matrix.det.{u_1, 0} G) 0 \u2192 LE.le.{0} a (Matrix.rank.{0, 0, u_1} D)",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "symmetricMatrix_finrank",
+      "printed_signature": "@symmetricMatrix_finrank.{u_1} : \u2200 {K : Type u_1} [inst : Field.{u_1} K] {a : \u2115},\n  Eq.{1} (Module.finrank.{u_1, u_1} K \u21a5(selfAdjointMatricesSubmodule.{u_1, 0} 1))\n    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2)",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "gramFDeriv_apply",
+      "printed_signature": "@gramFDeriv_apply : \u2200 {a v : \u2115} (D : Matrix.{0, 0, 0} (Fin v) (Fin v) \u211d) (Y Z : Matrix.{0, 0, 0} (Fin a) (Fin v) \u211d),\n  Eq.{1}\n    ((fderiv.{0, 0, 0} \u211d (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W)) Y) Z)\n    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Z D) (Matrix.transpose.{0, 0, 0} Y))\n      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Z)))",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "gramFDeriv_range",
+      "printed_signature": "@gramFDeriv_range : \u2200 {a v : \u2115} (Y : Matrix.{0, 0, 0} (Fin a) (Fin v) \u211d) (D : Matrix.{0, 0, 0} (Fin v) (Fin v) \u211d)\n  (G : Matrix.{0, 0, 0} (Fin a) (Fin a) \u211d),\n  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Y)) G \u2192\n    Ne.{1} (Matrix.det.{0, 0} G) 0 \u2192\n      Matrix.IsSymm.{0, 0} D \u2192\n        Eq.{1}\n          (LinearMap.range.{0, 0, 0, 0}\n            \u2191(fderiv.{0, 0, 0} \u211d (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W))\n                Y))\n          (selfAdjointMatricesSubmodule.{0, 0} 1)",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "gramFDeriv_finrank",
+      "printed_signature": "@gramFDeriv_finrank : \u2200 {a v : \u2115} (Y : Matrix.{0, 0, 0} (Fin a) (Fin v) \u211d) (D : Matrix.{0, 0, 0} (Fin v) (Fin v) \u211d)\n  (G : Matrix.{0, 0, 0} (Fin a) (Fin a) \u211d),\n  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Y D) (Matrix.transpose.{0, 0, 0} Y)) G \u2192\n    Ne.{1} (Matrix.det.{0, 0} G) 0 \u2192\n      Matrix.IsSymm.{0, 0} D \u2192\n        Eq.{1}\n          (Module.finrank.{0, 0} \u211d\n            \u21a5(LinearMap.range.{0, 0, 0, 0}\n                \u2191(fderiv.{0, 0, 0} \u211d\n                    (fun W => HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} W D) (Matrix.transpose.{0, 0, 0} W)) Y)))\n          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2)",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "gramAffineBadProjectionNull",
+      "printed_signature": "@gramAffineBadProjectionNull.{u_1} : \u2200 {p a v : \u2115} {X : Type u_1} [inst : NormedAddCommGroup.{u_1} X]\n  [inst_1 : NormedSpace.{0, u_1} \u211d X] [FiniteDimensional.{0, u_1} \u211d X] (U : Set.{u_1} (Prod.{0, u_1} (Fin p \u2192 \u211d) X)),\n  IsOpen.{u_1} U \u2192\n    \u2200\n      (anc :\n        Prod.{0, u_1} (Fin p \u2192 \u211d) X \u2192\n          Prod.{0, 0} (Matrix.{0, 0, 0} (Fin v) (Fin v) \u211d) (Matrix.{0, 0, 0} (Fin a) (Fin a) \u211d))\n      (Y : Prod.{0, u_1} (Fin p \u2192 \u211d) X \u2192 Matrix.{0, 0, 0} (Fin a) (Fin v) \u211d),\n      ContDiffOn.{0, u_1, 0} \u211d (\u2191Top.top.{0}) anc U \u2192\n        ContDiffOn.{0, u_1, 0} \u211d (\u2191Top.top.{0}) Y U \u2192\n          (\u2200 (z : Prod.{0, u_1} (Fin p \u2192 \u211d) X),\n              Membership.mem.{u_1, u_1} U z \u2192\n                Matrix.IsSymm.{0, 0} (anc z).1 \u2192\n                  Ne.{1} (Matrix.det.{0, 0} (anc z).2) 0 \u2192\n                    Eq.{1}\n                        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Y z) (anc z).1) (Matrix.transpose.{0, 0, 0} (Y z)))\n                        (anc z).2 \u2192\n                      \u2200 (Z : Matrix.{0, 0, 0} (Fin a) (Fin v) \u211d),\n                        \u2203 \u03b4,\n                          Eq.{1} ((fderiv.{0, u_1, 0} \u211d anc z) (Prod.mk.{0, u_1} \u03b4 0)) 0 \u2227\n                            Eq.{1} ((fderiv.{0, u_1, 0} \u211d Y z) (Prod.mk.{0, u_1} \u03b4 0)) Z) \u2192\n            LT.lt.{0} (Module.finrank.{0, u_1} \u211d X)\n                (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} a 1)) 2) \u2192\n              Eq.{1}\n                (MeasureTheory.volume.{0}\n                  (Set.image.{u_1, 0} Prod.fst.{0, u_1}\n                    (Set.ofPred.{u_1} fun z =>\n                      Membership.mem.{u_1, u_1} U z \u2227\n                        Matrix.IsSymm.{0, 0} (anc z).1 \u2227\n                          Ne.{1} (Matrix.det.{0, 0} (anc z).2) 0 \u2227\n                            Eq.{1}\n                              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Y z) (anc z).1)\n                                (Matrix.transpose.{0, 0, 0} (Y z)))\n                              (anc z).2)))\n                0",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "query_count": 8,
+  "signatures_and_axioms_match_checks": true
+}

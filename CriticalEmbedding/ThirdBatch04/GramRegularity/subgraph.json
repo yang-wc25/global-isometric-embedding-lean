@@ -7,7 +7,7 @@
     1047
   ],
   "publicIntegration": false,
-  "status": "phase-one",
+  "status": "C02.3 affine leaf verified; C01.4 homogeneous interfaces published; global theorem open",
   "nodes": [
     {
       "id": "C02.3.G1",
@@ -65,8 +65,59 @@
         "C02.3.G4",
         "C02.3.G5",
         "C02.3.G6",
-        "C02.3.G7"
+        "C02.3.G7",
+        "C02.3.G9"
+      ]
+    },
+    {
+      "id": "C02.3.G9",
+      "dependencies": [
+        "C02.3.G7",
+        "Mathlib.LinearMap.finrank_range_add_finrank_ker",
+        "CriticalEmbedding.Coefficients.Continuation.ancillaryIncidenceProjectionNull"
+      ],
+      "sourceLines": [
+        1026,
+        1049
+      ],
+      "publicDeclaration": "gramAffineBadProjectionNull"
+    },
+    {
+      "id": "C01.4.H1",
+      "status": "phase-one; author proof in progress",
+      "publicDeclaration": "gramFDeriv_range_of_fullRowRank",
+      "dependencies": [
+        "CriticalEmbedding.Coefficients.Phase1Check.gramDifferential",
+        "Mathlib.Matrix.mulVec_surjective_iff_rank_eq_card",
+        "Mathlib.Matrix.mulVec_surjective_iff_exists_right_inverse",
+        "Mathlib.ContinuousLinearMap.hasFDerivAt_of_bilinear"
+      ],
+      "consumers": [
+        "C01.4.H2",
+        "C02.1"
+      ]
+    },
+    {
+      "id": "C01.4.H2",
+      "status": "phase-one; author proof in progress",
+      "publicDeclaration": "isotropicFrame_rank_and_normalRank",
+      "dependencies": [
+        "C01.4.H1",
+        "C02.3.G4",
+        "Mathlib.Matrix.rank_add_rank_le_card_of_mul_eq_zero",
+        "Mathlib.Matrix.rank_mul_eq_left_of_det_ne_zero",
+        "Mathlib.Matrix.rank_transpose"
+      ],
+      "consumers": [
+        "C02.1"
       ]
     }
-  ]
+  ],
+  "phaseOneCommit": "24609a3d7ce70f92c946130ae7989a41a3e6feb6",
+  "incidencePhaseOneCommit": "49a027ffa94a282ffe89fb7d72fb12d05785ea1e",
+  "parents": [
+    "C02.3",
+    "C01.4"
+  ],
+  "homogeneousPhaseOneCommit": "dbfdf3531fce194793aaf7dc8081da27004fa187"
 }

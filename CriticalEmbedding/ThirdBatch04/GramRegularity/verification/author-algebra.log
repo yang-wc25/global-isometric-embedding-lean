@@ -1,0 +1,20 @@
+2026-12-06T16:15:36Z
+8c12e91aae70204e1f9eb6e69210bafb65e369f2363d9dc962635302405082fe  CriticalEmbedding/Coefficients/Checks/GramDifferential.lean
+lean -j1 -DwarningAsError=true -o /workspace/scratch/6c2fc578a50e/reuse-notes/local-olean/CriticalEmbedding/Coefficients/Checks/GramDifferential.olean CriticalEmbedding/Coefficients/Checks/GramDifferential.lean
+'CriticalEmbedding.Coefficients.Phase1Check.gramDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0
+2026-12-06T16:15:38Z
+5c6d20948b333db57282a6dbbdf53710b3d7e065273c235859dbeb11b593e77c  CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean
+lean -j1 -DwarningAsError=true -o /workspace/scratch/6c2fc578a50e/reuse-notes/local-olean/CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.olean CriticalEmbedding/ThirdBatch04/GramRegularity/Algebra.lean
+Lean exit 0
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramRightInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramTangentLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramRankObstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audit exit 0
+2026-12-06T16:15:42Z

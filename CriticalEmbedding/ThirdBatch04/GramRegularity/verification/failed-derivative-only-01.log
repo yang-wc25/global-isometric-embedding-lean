@@ -1,0 +1,22 @@
+/workspace/scratch/6c2fc578a50e/proof-notes/DerivativeOnly.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun y => (B (id y)) (id y)) Y
+in the target expression
+  (fderiv ℝ (fun W => (B W) W) Y) Z = Z * D * Y.transpose + Y * D * Z.transpose
+
+a v : ℕ
+D : Matrix (Fin v) (Fin v) ℝ
+Y Z : Matrix (Fin a) (Fin v) ℝ
+B : Matrix (Fin a) (Fin v) ℝ →L[ℝ] Matrix (Fin a) (Fin v) ℝ →L[ℝ] Matrix (Fin a) (Fin a) ℝ := mixedGram D
+h :
+  HasFDerivAt (fun y => (B (id y)) (id y))
+    (((ContinuousLinearMap.precompR (Matrix (Fin a) (Fin v) ℝ) B) (id Y))
+        (ContinuousLinearMap.id ℝ (Matrix (Fin a) (Fin v) ℝ)) +
+      ((ContinuousLinearMap.precompL (Matrix (Fin a) (Fin v) ℝ) B)
+          (ContinuousLinearMap.id ℝ (Matrix (Fin a) (Fin v) ℝ)))
+        (id Y))
+    Y
+⊢ (fderiv ℝ (fun W => (B W) W) Y) Z = Z * D * Y.transpose + Y * D * Z.transpose
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

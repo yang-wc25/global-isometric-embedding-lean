@@ -1,0 +1,9 @@
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch04.GramRegularity.gramFDeriv_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

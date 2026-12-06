@@ -1,0 +1,4 @@
+2026-12-06T16:34:52Z
+d8289fdd7a9531b20832a70db5ffbb16ef6d54e29aa77713fe099dd285f33b66  CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean
+lean -j1 -DwarningAsError=true -o /workspace/scratch/6c2fc578a50e/reuse-notes/strict-g9/CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.olean CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean
+CriticalEmbedding/ThirdBatch04/GramRegularity/Incidence.lean:1:0: error: object file '/workspace/scratch/6c2fc578a50e/reuse-notes/strict-g9/CriticalEmbedding/ThirdBatch04/GramRegularity/Differential.olean' of module CriticalEmbedding.ThirdBatch04.GramRegularity.Differential does not exist
