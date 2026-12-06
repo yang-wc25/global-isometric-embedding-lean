@@ -57,6 +57,23 @@
       ],
       "plan": "ProjectedImmersion/PLAN.md",
       "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461159014"
+    },
+    {
+      "id": "C02-DK",
+      "parent": "Reference L44, TeX241-255 compact matrix cone input",
+      "status": "phase1_frozen_not_implemented",
+      "file": "MetricDictionary/Compact.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.exists_smooth_square_dictionary_of_isCompact",
+      "depends": [
+        "GlobalEmbedding.Offline.positive_continuous_rank_one_basis",
+        "coefficient_common_positive_neighborhood",
+        "dictionary_positive_square_root_amplitudes",
+        "IsCompact.elim_finite_subcover",
+        "SmoothPartitionOfUnity.exists_isSubordinate",
+        "SmoothPartitionOfUnity.contMDiff_smul",
+        "actual finite square normalization"
+      ],
+      "plan": "MetricDictionary/PLAN.md"
     }
   ],
   "native_status": {
