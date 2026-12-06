@@ -1,0 +1,22 @@
+{
+  "schema": "AH40-producer-static-reuse-review-01",
+  "reviewer": "reuse_bridge",
+  "decision": "ACCEPT_FOR_NATIVE_CHECK",
+  "candidate": {
+    "bytes": 5217,
+    "sha256": "a744341d6ef20779e381b0dbd2b1c9a0191e558c88b2670f8ad023b4a97f7c08",
+    "git_blob": "5a0e012596f66f564919c169462fb74759cc4fd2"
+  },
+  "frozen_header_equal": true,
+  "reuse_source_blobs_fully_read": 7,
+  "review": "L = χ ∘ e.symm. The Pi supremum norm bounds the coordinate outer product. The same Q is scaled by its fixed-frame coefficient norm; one unit-bound call uses the original ν, μ, K, and N at t/m.",
+  "new_hypotheses": 0,
+  "consumer_local_options": {
+    "maxHeartbeats": 800000,
+    "maxSynthPendingDepth": 4,
+    "executed": false
+  },
+  "lean_invocations": 0,
+  "repository_writes": 0,
+  "implementation_status": "UNCOMPILED"
+}

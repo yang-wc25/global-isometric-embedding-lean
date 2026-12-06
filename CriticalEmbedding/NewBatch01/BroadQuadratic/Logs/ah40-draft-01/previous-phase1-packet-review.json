@@ -1,0 +1,35 @@
+{
+  "kind": "independent_AH40_phase_one_packet_prepublication",
+  "verdict": "PASS_FOR_RECORDED_BASE",
+  "observed_utc": "2026-12-06 13:58:48 UTC",
+  "baseline": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "tree": "55d7baabf249b57957bc6fdd5c83ba18e0a8a427",
+  "packet": [
+    111607,
+    "197a5fec9198d0475107c7272383c8fd1c10ef28",
+    "cc05543ad5ce48824b91fc8d78b73770d3d3bdcfaf39151de7c279b289ff87f9"
+  ],
+  "scope": "CriticalEmbedding/NewBatch01/BroadQuadratic/",
+  "full_text_files": 21,
+  "utf8_bytes": 98672,
+  "new_paths": 21,
+  "existing_paths_modified": 0,
+  "all_files_verified": "Exact literal bytes, SHA-256, Git blob SHA-1, 100644 blob mode and path absence against the untruncated 11282-leaf base tree.",
+  "manifest": [
+    20,
+    91669,
+    7003,
+    "273fcdbc376d778e6cc3ec5d20e8cc719eb5ea68c407a1c8bac860ba35048fb8"
+  ],
+  "exact_reuse": "Proposal v2 and both 1259/4724-byte headers match. Re-fetched all seven source bodies and both AH39 actual post-CAS receipts (10768/2077 bytes); source hashes and previous report copies match. B10 inclusive tree audit and the limited text/gzip coverage are correctly distinguished.",
+  "claim": 7458518432,
+  "issue_tail_matches_registration_page": true,
+  "proof_status": "AH40.1-6 unimplemented. m>0 follows from b,M>0 even for empty T; m<=lambda is established only under the physical witness. Same AH38 nu, K, mu and N; full determinant, physical law and joint measurable-event obligations remain upstream/downstream.",
+  "canonical_lean": 0,
+  "proof_bodies": 0,
+  "ah40_native_commands": 0,
+  "ah40_axiom_queries": 0,
+  "Theorem1": "OPEN",
+  "remote_writes": 0,
+  "publication_not_yet_verified": true
+}

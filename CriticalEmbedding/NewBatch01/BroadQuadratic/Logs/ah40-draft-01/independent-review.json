@@ -1,0 +1,32 @@
+{
+  "kind": "AH40_candidate01_independent_static_readback",
+  "decision": "ACCEPT_FOR_UNCOMPILED_TEXT_ARCHIVE",
+  "sources": {
+    "SecondHost": [
+      5217,
+      113,
+      "5a0e012596f66f564919c169462fb74759cc4fd2",
+      "a744341d6ef20779e381b0dbd2b1c9a0191e558c88b2670f8ad023b4a97f7c08"
+    ],
+    "NativeConsumer": [
+      6491,
+      116,
+      "0c806b75c4f87ab9055cb183d47be7603fb8eaa7",
+      "6e3a462bdf082daacb075df383b3433d0c1b7a43aeb419ad62c38010cabfd9e6"
+    ]
+  },
+  "registered_header_bytes_once_each": [
+    1259,
+    4724
+  ],
+  "producer": "Lines 47-58 use the inverse fixed homogeneous coordinates in q and the forward L on v. Scale is definitionally the norm of the same F. Lines 59-84 use the finite pi supremum norm on the scalar outer product, two operator bounds, the supplied actual directional reading and positive denominator. No isometry or globally selected v is used. Lines 85-111 scale the original Q (not its input), apply t/scale <= t/m, t/m < epsilon, measure monotonicity and the real-power identities with the registered signs.",
+  "consumer": "Lines 90-114 use AH38 once and AH40 once; d,U0,H,Psi,z0 precede g, and U,W,X,psi,delta,nu,T,mu,C0,epsilon,N and the unit estimate are reused. No replacement witnesses or new premise. The 800000-heartbeat and synth-depth-4 opts enclose only this example; no linter disable.",
+  "strict_risk": "Actual kernel elaboration of binder-style example and dependent obtains is pending. Historical AH38 consumer DeclHeader.log 5945c0f84b30af32f63d729c7443b14c431448a1 exhibited a foreign free variable on a different header. Compare that diagnostic if a fresh attempt fails; this is not a failure observed for AH40 and does not justify altering the frozen header in advance. Coercion defeq/rw/linter behavior likewise awaits actual strict builds.",
+  "definite_mathematical_or_signature_error_found": false,
+  "placeholder_tokens_in_executable_text": 0,
+  "canonical_lean_created_by_review": 0,
+  "actual_lean_commands": 0,
+  "type_or_axiom_queries": 0,
+  "repository_writes": 0,
+  "Theorem1": "OPEN"
+}

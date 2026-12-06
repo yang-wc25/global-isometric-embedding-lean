@@ -1,0 +1,29 @@
+{
+  "review": "B01 independent foreign-main readback",
+  "main": "4399197c02501ab2f9bf7fa7001a93bbd31d182c",
+  "sole_parent": "c6953b1cf3c0248e4258628adcf4c069f5687f1d",
+  "tree": "19dc74608e6adb3f9d322d1eb7e9cfa7593ef205",
+  "compare": "ahead 1, behind 0, exactly 26 added B10 files",
+  "full_recursive_trees": {
+    "truncated": false,
+    "old_leaves": 11303,
+    "new_leaves": 11329,
+    "all_old_path_mode_type_size_blob_equal": true,
+    "deletions": 0,
+    "modifications": 0
+  },
+  "immutable_contents": {
+    "full_utf8_gets": 26,
+    "bytes": 193208,
+    "all_tree_mode_100644_size_git_blob_match": true,
+    "all_nonself_manifest_sha256_verified": true,
+    "nonself_count": 25,
+    "manifest_git": "74bc4d0cc6c0545bf622204a747eb77963c82c58",
+    "manifest_sha256": "cf9e984d52bc5f2dc7dd30a15f16d8ab4576a8547d4d718bd5e977797f87f7e8"
+  },
+  "scope": "FirstJetConsumerReuseReview.md, P02ReuseBoundaryReview.md and B10 evidence. Both source reviews retain prior owners. All B01/AH40 sources, seven reuse inputs and tracked controls preserved in the old tree.",
+  "added_lean_files": 0,
+  "new_claims_reported_by_commit": 0,
+  "new_native_commands": 0,
+  "theorem1": "OPEN"
+}

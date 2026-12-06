@@ -1,0 +1,72 @@
+{
+  "schema": "AH40-candidate01-status-v1",
+  "phase_one_commit": "c6953b1cf3c0248e4258628adcf4c069f5687f1d",
+  "claim": 7458518432,
+  "candidate": "01",
+  "canonical_lean_sources": 0,
+  "archival_proof_texts": 2,
+  "new_accepted_public_theorems": 0,
+  "native_commands": 0,
+  "type_queries": 0,
+  "axiom_queries": 0,
+  "nodes": [
+    {
+      "id": "AH40.1",
+      "state": "DRAFT_TEXT_WRITTEN_STATICALLY_REVIEWED_UNCOMPILED"
+    },
+    {
+      "id": "AH40.2",
+      "state": "DRAFT_TEXT_WRITTEN_STATICALLY_REVIEWED_UNCOMPILED"
+    },
+    {
+      "id": "AH40.3",
+      "state": "DRAFT_TEXT_WRITTEN_STATICALLY_REVIEWED_UNCOMPILED"
+    },
+    {
+      "id": "AH40.4",
+      "state": "DRAFT_TEXT_WRITTEN_STATICALLY_REVIEWED_UNCOMPILED"
+    },
+    {
+      "id": "AH40.5",
+      "state": "DRAFT_TEXT_WRITTEN_STATICALLY_REVIEWED_UNCOMPILED"
+    },
+    {
+      "id": "AH40.6",
+      "state": "NOT_RUN_ORIGINAL_EXECUTOR_UNAVAILABLE"
+    }
+  ],
+  "candidates": {
+    "SecondHost": {
+      "bytes": 5217,
+      "sha256": "a744341d6ef20779e381b0dbd2b1c9a0191e558c88b2670f8ad023b4a97f7c08",
+      "git_blob": "5a0e012596f66f564919c169462fb74759cc4fd2",
+      "LF": 113,
+      "status": "UNCOMPILED"
+    },
+    "NativeConsumer": {
+      "bytes": 6491,
+      "sha256": "6e3a462bdf082daacb075df383b3433d0c1b7a43aeb419ad62c38010cabfd9e6",
+      "git_blob": "0c806b75c4f87ab9055cb183d47be7603fb8eaa7",
+      "LF": 116,
+      "status": "UNCOMPILED"
+    }
+  },
+  "frozen_header_identities": {
+    "producer": {
+      "bytes": 1259,
+      "sha256": "38d1331fbf1a1554403a4531fca26e9e515b4a3b5125ef7e4a908b69ac55b9ab",
+      "git_blob": "92a6ca63923da103329e36b6c90a701fccea0505"
+    },
+    "consumer": {
+      "bytes": 4724,
+      "sha256": "b62fcff041da47ae52b4923bd3f9d70a8edbca505de385fd63088eeab6c1835f",
+      "git_blob": "b9517511f4c571eb2cc9caed133c56d8d0f8306c"
+    }
+  },
+  "public_names_in_uncompiled_text": 1,
+  "anonymous_consumers_in_uncompiled_text": 1,
+  "sorry_admit_axiom_tokens_in_candidate_text": 0,
+  "mathematical_or_signature_defect_observed": false,
+  "first_actual_native_attempt": "PENDING",
+  "Theorem1": "OPEN"
+}

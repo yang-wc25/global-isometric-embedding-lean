@@ -1,0 +1,23 @@
+{
+  "schema": "AH40-cross-review-v1",
+  "verdict": "GO_STATIC_CONSUMER_01",
+  "source": {
+    "bytes": 6491,
+    "sha256": "6e3a462bdf082daacb075df383b3433d0c1b7a43aeb419ad62c38010cabfd9e6",
+    "git_blob": "0c806b75c4f87ab9055cb183d47be7603fb8eaa7",
+    "full_read": true
+  },
+  "registered_header": {
+    "bytes": 4724,
+    "sha256": "b62fcff041da47ae52b4923bd3f9d70a8edbca505de385fd63088eeab6c1835f",
+    "exact_occurrences": 1
+  },
+  "AH38_calls": 1,
+  "AH40_calls": 1,
+  "checked": "The same d,U0,H,Psi,z0,U,W,X,psi,delta,nu,T,mu,C,epsilon,N and closed ball are reused. The exact AH38 unit bound is both retained and passed to AH40 before introducing a tested Q. L,m,s and all producer arguments agree definitionally with the registered second-host statement.",
+  "division_api": "Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Mathlib/Algebra/Order/GroupWithZero/Basic.lean:1269, blob 9ad1840e3c65f7adf518117df590ba15478889fb: div_le_div_of_nonneg_left ht.le hm hms gives t/scale <= t/m.",
+  "remaining": "Native elaboration of the existential/conjunction projections through local lets and the final expected type is untested. No specific mathematical or parameter-order defect found.",
+  "lean_lake_runs": 0,
+  "executor_processes": 0,
+  "writes": 0
+}

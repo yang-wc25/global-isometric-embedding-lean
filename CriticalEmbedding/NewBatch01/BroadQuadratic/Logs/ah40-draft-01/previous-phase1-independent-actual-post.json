@@ -1,0 +1,50 @@
+{
+  "kind": "independent_actual_postpublication_AH40_phase_one",
+  "verdict": "PASS_ACTUAL_MAIN_AND_21_FULL_BLOBS",
+  "started_utc": "2026-12-06 14:00:58 UTC",
+  "completed_utc": "2026-12-06 14:01:25 UTC",
+  "main_before_blob_reads": "c6953b1cf3c0248e4258628adcf4c069f5687f1d",
+  "main_after_blob_reads": "c6953b1cf3c0248e4258628adcf4c069f5687f1d",
+  "commit": "c6953b1cf3c0248e4258628adcf4c069f5687f1d",
+  "sole_parent": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "parent_tree": "55d7baabf249b57957bc6fdd5c83ba18e0a8a427",
+  "published_tree": "99e3bf49e60039fa5c6129c6499ba2c86052827c",
+  "full_recursive_tree_entries": [
+    11962,
+    11986
+  ],
+  "leaves": [
+    11282,
+    11303
+  ],
+  "matching_old_leaf_path_type_mode_size_git": 11282,
+  "compare": [
+    "ahead",
+    1,
+    0,
+    21
+  ],
+  "added": 21,
+  "modified": 0,
+  "deleted": 0,
+  "total_utf8_bytes": 98672,
+  "packet_git": "197a5fec9198d0475107c7272383c8fd1c10ef28",
+  "packet_sha256": "cc05543ad5ce48824b91fc8d78b73770d3d3bdcfaf39151de7c279b289ff87f9",
+  "read_method": "After actual CAS, fresh ref/child and parent commit/both complete trees/compare; GET every immutable child blob separately, compare full UTF-8 literal to frozen packet, recompute length, SHA-256 and Git blob SHA-1, check mode/type, then re-read main.",
+  "file_identity_digest_compact_json_ordered_packet_path_bytes_sha256_git": "e569942792819b72e5056c9bfd88361f1545369c57f8810660580cdc1ccf1aa7",
+  "manifest_nonself_files": 20,
+  "claim": 7458518432,
+  "producer_header_bytes": 1259,
+  "consumer_header_bytes": 4724,
+  "AH39_prior_actual_receipts_bytes": [
+    10768,
+    2077
+  ],
+  "scope": "Only the registered BroadQuadratic stage-one documents, original review records and declaration headers were added.",
+  "canonical_lean": 0,
+  "proof_bodies": 0,
+  "ah40_native_commands": 0,
+  "axiom_queries": 0,
+  "Theorem1": "OPEN",
+  "reviewer_remote_writes": 0
+}

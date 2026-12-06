@@ -1,0 +1,49 @@
+{
+  "schema": "AH40-original-entry-observations-v1",
+  "observations": [
+    {
+      "observed_utc": "2026-12-06 13:41:23 UTC",
+      "entry": "original exec_command",
+      "intended_action": "Read existing AH38 theorem header only",
+      "result": "CreateProcess capabilities-query HTTP 502 before process creation; no command exit code",
+      "environment_status": "offline",
+      "Lean_Lake_invocations": 0,
+      "alternate_environment": false,
+      "last_successful_native_action": "b304 local metadata/index synchronization at 2026-12-06T13:37:21.720677+00:00, exit 0",
+      "record_form": "Earlier structured observation, not a raw native receipt"
+    },
+    {
+      "observed_utc": "2026-12-06 13:58:12 UTC",
+      "entry": "original exec_command",
+      "command": "pwd",
+      "cwd": "/workspace/scratch/bba1b095a077",
+      "result": "CreateProcess capabilities-query HTTP 502 before process creation",
+      "created_process": false,
+      "exit_code": null,
+      "raw_tool_error_sha256": "6d146fcfebb64ce2d82641ff71526e48d12d7c5acb1e7d1b90620970afd2386b",
+      "raw_tool_error_bytes": 350,
+      "raw_error_endpoint": "Internal routing endpoint omitted from this public summary; exact original response retained in the session tool result.",
+      "Lean_Lake_invocations": 0,
+      "alternate_environment": false
+    },
+    {
+      "observed_utc": "2026-12-06 14:10:41 UTC",
+      "entry": "original exec_command",
+      "command": "pwd",
+      "cwd": "/workspace/scratch/bba1b095a077",
+      "result": "CreateProcess capabilities-query HTTP 502 before process creation",
+      "created_process": false,
+      "exit_code": null,
+      "raw_tool_error_sha256": "6d146fcfebb64ce2d82641ff71526e48d12d7c5acb1e7d1b90620970afd2386b",
+      "raw_tool_error_bytes": 350,
+      "raw_error_endpoint": "Internal routing endpoint omitted from this public summary; exact original response retained in the session tool result.",
+      "Lean_Lake_invocations": 0,
+      "alternate_environment": false
+    }
+  ],
+  "manual_checks_only": true,
+  "no_schedule_or_alternate_route": true,
+  "last_actual_native_success": "Original metadata/index sync to b304 at 2026-12-06T13:37:21.720677+00:00, exit 0. This was not Lean.",
+  "current_filesystem_not_reobserved": true,
+  "unknown_old_session_62332": "UNKNOWN; no result backfilled"
+}

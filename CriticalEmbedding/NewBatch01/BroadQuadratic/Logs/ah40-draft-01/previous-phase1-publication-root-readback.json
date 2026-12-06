@@ -1,0 +1,15 @@
+{
+  "schema": "AH40-phase-one-publication-comment-root-readback-v1",
+  "issue": 1,
+  "id": 7458677507,
+  "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7458677507",
+  "created_at": "2026-12-06T14:04:03Z",
+  "updated_at": "2026-12-06T14:04:03Z",
+  "body": {
+    "bytes": 3113,
+    "sha256": "d9e114b29b23bbf75f1052e6853b9df815e3b95784c250d5cd4c3a67d1abb9e8",
+    "git_blob": "b5027578083e0105bba0ac726521fc399192ce0b"
+  },
+  "actual_full_GET_body_equals_sent_body": true,
+  "scope": "Publication and continuation statement only; not a native result"
+}

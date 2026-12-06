@@ -1,0 +1,49 @@
+{
+  "schema": "AH40-extra-reuse-intake-v1",
+  "purpose": "Deduplicate a possible direction adapter; no new claim",
+  "sources": [
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "revision": "c6953b1cf3c0248e4258628adcf4c069f5687f1d",
+      "path": "CriticalEmbedding/Installation/NativeResidualNorm.lean",
+      "bytes": 7591,
+      "sha256": "8347fb8321ecb65f219d6554fd4782da5b212ee14c8d2a172d1be159c2d2cf43",
+      "git_blob": "2464c250cf9372a3b51fb829b91928cf21e4eff0"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Normed/Operator/NNNorm.lean",
+      "bytes": 12394,
+      "sha256": "8124ff872b9ab1fc155c76a1268f40be1b2d48eb94888ec8d7c31d38ddc38983",
+      "git_blob": "00757824d7161f1ff39fdb7016a772ce528f82b8"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/BilinearForm/Properties.lean",
+      "bytes": 19194,
+      "sha256": "eb00ca23ebd38ebfe68696c09421f416067fccc73cb7935ee0862c50e1d47821",
+      "git_blob": "138524f44254b4561fd289056cca708f2593974c"
+    }
+  ],
+  "existing_operator_source": {
+    "path": "Mathlib/Analysis/Normed/Operator/Basic.lean",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Operator/Basic.lean",
+    "bytes": 24631,
+    "sha256": "d5c7fc14d700c8d82ba29bce7db2f3a8108b34207e56e7c787700311679581db",
+    "git_blob": "ffedd6397bdf56958e879e88d3866be44fc7ea2e"
+  },
+  "b03_source": {
+    "path": "CriticalEmbedding/CompactParametrix/SCHUR_JET_REUSE_HANDOFF.md",
+    "git_blob": "d9dba84279119d30ccd55710e54aa996f2f1257e",
+    "bytes": 7199,
+    "sha256": "81f26ac3ace33427e761796a644149bc8a88a8c1929e80a15d7ec969c0c7a0e4",
+    "imports": [],
+    "context": []
+  },
+  "lean_invocations": 0,
+  "new_public_names": 0,
+  "new_claims": 0,
+  "decision": "Retain existing physical direction; reuse existing generic APIs only if an actual caller supplies their precise hypotheses."
+}

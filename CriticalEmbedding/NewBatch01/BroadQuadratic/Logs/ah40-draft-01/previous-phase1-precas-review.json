@@ -1,0 +1,30 @@
+{
+  "verdict": "PASS_CANDIDATE_ONLY",
+  "read_utc": "2026-12-06 13:59:47 UTC",
+  "observed_main": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "actual_commit": "c6953b1cf3c0248e4258628adcf4c069f5687f1d",
+  "sole_parent": [
+    "b304a112525dc2d1864477d9b21f3902f4d808f7"
+  ],
+  "candidate_tree": "99e3bf49e60039fa5c6129c6499ba2c86052827c",
+  "parent_tree": "55d7baabf249b57957bc6fdd5c83ba18e0a8a427",
+  "trees_complete": true,
+  "entries": [
+    11962,
+    11986
+  ],
+  "leaves": [
+    11282,
+    11303
+  ],
+  "prior_leaves_exact": 11282,
+  "exact_packet_additions": true,
+  "added": [
+    21,
+    98672
+  ],
+  "new_canonical_lean": 0,
+  "packet": "197a5fec9198d0475107c7272383c8fd1c10ef28",
+  "post_main_verification": false,
+  "reviewer_writes": 0
+}
