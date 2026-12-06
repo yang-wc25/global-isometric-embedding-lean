@@ -10,7 +10,7 @@
   "claim": 7460598164,
   "local_interface_frozen": true,
   "public_dag_frozen": false,
-  "status": "proved and independently natively checked; source publication follows the existing expected-SHA protocol",
+  "status": "N01 proved, natively checked, published and fully read back at 0c08d07afe618e7f0112f546e8eca9f77c6ccef5",
   "declaration": "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge",
   "implementation": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
   "nodes": [
@@ -84,8 +84,8 @@
     "current_base_validation": "verification/rebased-native-01.json",
     "independent_review": "verification/rebased-independent-review.md",
     "main_theorem_proved": false,
-    "latest_actual_build_base": "a5ff86a016203157b07e9ddd28cec088fa480428",
-    "latest_actual_build": "verification/rebased-native-02.json",
+    "latest_actual_build_base": "4b104ddf41c74d879a4e4ae2419ff7d039dcfd2f",
+    "latest_actual_build": "verification/publication-native-01.json",
     "publication_preflight": "verification/PUBLICATION_PREFLIGHT.json"
   },
   "anonymous_consumer": {
@@ -100,5 +100,111 @@
       "B07.map_withDensity_le_of_map_le_smul",
       "actual chain rule"
     ]
-  }
+  },
+  "published_source_commit": "0c08d07afe618e7f0112f546e8eca9f77c6ccef5",
+  "extensions": [
+    {
+      "id": "TB10.N02",
+      "parents": [
+        "Q03.01",
+        "Q02.04"
+      ],
+      "claim": 7461656685,
+      "source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+      "source_lines": [
+        "2801-2812",
+        "2832-2844",
+        "2853-2867",
+        "2896-2909",
+        "2929-2966",
+        "3132-3154"
+      ],
+      "status": "phase_one_specification_no_implementation",
+      "interface_reviewed": true,
+      "implementation_gate": "phase_one_published_and_fully_read_back",
+      "declaration": "CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound",
+      "implementation": "CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.lean",
+      "checks": "CriticalEmbedding/ThirdBatch10/IntegerCarrierChecks.lean",
+      "header": "interfaces/N02.lean.txt",
+      "header_bytes": 899,
+      "header_sha256": "5159417f201e27f03753554136441cb7ea7d0275f88501ec59d60ca22f6ba23e",
+      "anonymous_headers": "interfaces/N02Consumers.lean.txt",
+      "anonymous_header_bytes": 1225,
+      "anonymous_header_sha256": "8f85522ab58de64bb14161597baba0251797f7838994f6cecd65e8b4525b692f",
+      "new_public_theorems": 1,
+      "new_public_structures": 0,
+      "native_checks": [],
+      "nodes": [
+        {
+          "id": "J1",
+          "requires": [],
+          "goal": "positive surviving ratios and finite-order phase neighborhood"
+        },
+        {
+          "id": "J2",
+          "requires": [
+            "J1"
+          ],
+          "goal": "actual normalized complex derivative equals D(ofReal composed with S) on a neighborhood"
+        },
+        {
+          "id": "J3",
+          "requires": [
+            "J2"
+          ],
+          "goal": "actual real CLM coefficient identity at x"
+        },
+        {
+          "id": "J4",
+          "requires": [
+            "J2"
+          ],
+          "goal": "germ transfer and derivative/embedding isometries"
+        },
+        {
+          "id": "J5",
+          "requires": [
+            "J1",
+            "J4"
+          ],
+          "goal": "exact weighted sum bound for every fixed jet"
+        },
+        {
+          "id": "J6a",
+          "requires": [
+            "Mathlib.Complex.exp_int_mul",
+            "Mathlib.Complex.exp_sum"
+          ],
+          "goal": "literal signed integer product equals exponential as a full function"
+        },
+        {
+          "id": "J6b",
+          "requires": [
+            "J3",
+            "J5",
+            "J6a"
+          ],
+          "goal": "literal-product normalized field has k-jet at most 4H"
+        },
+        {
+          "id": "J7",
+          "requires": [
+            "J3",
+            "J5",
+            "J6a",
+            "J6b"
+          ],
+          "goal": "native source, consumers, complete type, axioms and independent review"
+        }
+      ],
+      "remaining_owner_obligations": [
+        "physical label and phase identity",
+        "actual samples and shared buffers",
+        "complete chart jet bounds",
+        "actual symbol and determinant guard",
+        "mixed inverse and original residual budgets"
+      ],
+      "main_theorem_proved": false
+    }
+  ]
 }

@@ -78,3 +78,9 @@ The exact proof is replayed under a temporary private name only for the
 independent axiom query. All queried axioms are standard; no actual
 spectral ratio or physical sampling law is inferred from this generic
 consumer. See `REMAINING_INPUTS.md` for those remaining obligations.
+
+## TB10.N02 extension: actual integer carrier derivatives
+
+The next complementary leaf is registered in Issue #1 comment 7461656685. It supports the existing Q03.01/Q02.04 owners without taking their physical constructions. `CARRIER_PHASE1.md` gives the exact 899-byte single public producer header, the 1225-byte two-anonymous-consumer specification, reuse exclusions, ownership, and J1–J7 dependency refinement. The same graph is extended in `subgraph.json`; no new common ledger is introduced. These specifications are reviewed but have no N02 proof bodies or native results at this phase-one checkpoint. Proof work begins after publication and complete readback.
+
+N01 was published at 0c08d07afe618e7f0112f546e8eca9f77c6ccef5. Its sources remain unchanged. Completed publication and post-publication validation evidence is now in `verification/first-source-publication-readback.json`, the corresponding independent review, and `verification/publication-native-01.json`. The old MANIFEST is explicitly historical to the immutable N01 first packet.

@@ -1,0 +1,25 @@
+import CriticalEmbedding.ThirdBatch10.IntegerCarrierJets
+
+open scoped BigOperators
+
+namespace CriticalEmbedding.ThirdBatch10
+
+example {ι E : Type*} (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ) :
+    (fun y : E => ∏ l ∈ m.support,
+      Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)) =
+    (fun y : E => Complex.exp (Complex.I *
+      ((∑ l ∈ m.support, (m l : ℝ) * φ l y / wavelength l : ℝ) : ℂ)))
+
+example {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ)
+    {w : ℝ} (hw : 0 < w) (hfast : ∀ l ∈ m.support, w ≤ wavelength l)
+    (k : ℕ) (x : E)
+    (hφ : ∀ l ∈ m.support, ContDiffAt ℝ (k + 1 : ℕ) (φ l) x)
+    {H : ℝ} (hH : 0 ≤ H) (hm : (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4)
+    (hjet : ∀ l ∈ m.support, ‖iteratedFDeriv ℝ (k + 1) (φ l) x‖ ≤ H) :
+    let a : E → ℂ := fun y => ∏ l ∈ m.support,
+      Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+    ‖iteratedFDeriv ℝ k
+      (fun y => (-Complex.I * (w : ℂ) * (a y)⁻¹) • fderiv ℝ a y) x‖ ≤ 4 * H
+
+end CriticalEmbedding.ThirdBatch10

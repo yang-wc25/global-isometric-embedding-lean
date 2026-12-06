@@ -131,3 +131,13 @@ This establishes input identity with the successful native run; it does not
 relabel the recorded run as having occurred at a later commit. A further
 already-queued validation remains a post-publication check, with no success
 claimed before its command actually starts and finishes.
+
+## Published N01 and next phase-one leaf
+
+The first source packet was actually published at commit `0c08d07afe618e7f0112f546e8eca9f77c6ccef5`, sole parent/expected SHA `3c5c8e161897fd0893fbfbdb8c1edfbf15902493`, force=false. Root fully read back all 38 files (178054 bytes); an independent reviewer fully read back six critical files (44925 bytes) and checked all manifest hashes locally. The evidence is in `verification/first-source-publication-readback.json` and `verification/first-source-publication-independent.md`.
+
+The queued post-publication validation subsequently ran on `4b104ddf41c74d879a4e4ae2419ff7d039dcfd2f` from 17:22:46 to 17:23:01 UTC. The explicit N01 target and default Lake build both exited 0. The 21 inputs were unchanged and all ten pinned dependency worktrees were tracked-clean. See the raw `publication-native-01` logs/receipt and the separate independent review. This is actual incremental validation on that recorded base, not an N02 compilation or a proof of the target proposition.
+
+`TB10.N02` now specifies one complementary actual-carrier derivative theorem plus two anonymous consumers. The exact scope, headers, fine DAG and reuse decisions are in `CARRIER_PHASE1.md`; the existing local graph is extended without changing the public DAG. At this phase-one publication N02 has no proof bodies, native compilation or axiom-query results. The original three roles proceed only after complete phase-one publication readback.
+
+`MANIFEST.json` is preserved as the historical first-source-packet manifest and is valid for the immutable 0c08d07a snapshot. It does not claim to hash later README/BLUEPRINT/subgraph revisions. `CARRIER_PHASE1_MANIFEST.json` separately lists the current phase-one additions/changes. The main theorem remains OPEN; original #8 keeps physical carrier instances, sampled guards and mixed inverses.

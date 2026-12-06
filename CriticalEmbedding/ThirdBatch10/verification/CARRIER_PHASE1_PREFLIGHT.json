@@ -1,0 +1,65 @@
+{
+  "initial_review_head": "a01a62f60a43ed02e7ffd19735c09ee1aa4693da",
+  "tree": "701d33e722caa4edd9cd12e3c80e9ab7f39437c3",
+  "tree_entries": 12835,
+  "inventory_method": "unchanged immutable Git subtree IDs plus full changed-subtree GETs",
+  "full_changed_subtrees": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch02",
+      "sha": "f0c028eede939028b3d9ea6dc7678afaa67f7317",
+      "entries": 181
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04",
+      "sha": "2cef70defc541749d5f396d8810b9a997027aa62",
+      "entries": 81
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05",
+      "sha": "627433536399f9a77f3d06adac94c39b0da6de77",
+      "entries": 138
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07",
+      "sha": "4a22945acd6c01bb15043ca6e8dddd95a4d29926",
+      "entries": 51
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08",
+      "sha": "d439ae869131e4dd104ebc20f32395cb997ea809",
+      "entries": 23
+    }
+  ],
+  "governance_paths": [],
+  "reviewed_claims": 681,
+  "reviewed_through": 7461620161,
+  "new_claim": 7461656685,
+  "old_source_packet_unchanged": true,
+  "public_graph_frozen": false,
+  "n02_lean_sources": 0,
+  "n02_builds": 0,
+  "n02_axiom_queries": 0,
+  "publication_preflight": {
+    "parent": "d0ec2707e700a314bcbb668288c7f52f08c3329d",
+    "tree": "0306edff95f758997355d14bec316ee16e3b204c",
+    "reviewed_base": "a01a62f60a43ed02e7ffd19735c09ee1aa4693da",
+    "tree_method": "full root and CriticalEmbedding nonrecursive trees; unchanged own subtree equals immutable first-source packet",
+    "root_entries": 13,
+    "critical_entries": 30,
+    "foreign_subtree_changes_since_review": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch06",
+        "sha": "f751b92662e0e74983d56a8b1acc5154399a6e38"
+      }
+    ],
+    "own_subtree_sha": "86ea2cdc251b88c3c08fb635f10c5c30103f9a8c",
+    "all_38_old_owned_blobs_unchanged": true,
+    "all_root_controls_unchanged": true,
+    "claim": 7461656685,
+    "claims_reviewed": 685,
+    "last_comment": 7461680243,
+    "n02_proof_sources": 0,
+    "n02_native_queries": 0,
+    "scope": "Checked preparation base; the eventual sole parent is recorded by the publication commit and subsequent readback receipt."
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "kind": "Root full-content readback of first source packet, recorded after its publication",
+  "commit": "0c08d07afe618e7f0112f546e8eca9f77c6ccef5",
+  "parent": "3c5c8e161897fd0893fbfbdb8c1edfbf15902493",
+  "tree": "2f652b211f363e35557fe0aed798535f88f98939",
+  "live_head": "0c08d07afe618e7f0112f546e8eca9f77c6ccef5",
+  "old_blobs": 11845,
+  "new_blobs": 11879,
+  "packet_files": 38,
+  "changes": 36,
+  "foreign_changes": 0,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/BLUEPRINT.md",
+      "bytes": 7033,
+      "git_blob": "1e03d81427f882ab05dd329bf83be361f2008ccc",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/Checks.lean",
+      "bytes": 2361,
+      "git_blob": "258a7db6fea7fdcf57ae3e631a0b03d9094bff96",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/INDEPENDENT_REVIEW.md",
+      "bytes": 4774,
+      "git_blob": "0a0123ed3f8778fe57dce0091271546fab0567fe",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/MANIFEST.json",
+      "bytes": 9860,
+      "git_blob": "c7ea46ede77f0d463a021d7562cff083812b0203",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/PHASE1_REVIEW.md",
+      "bytes": 2602,
+      "git_blob": "1f8d8bcead1951497e5f2090080a0ccb0569f871",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 11709,
+      "git_blob": "da24722aec328425f94927950abb58c8320a20ce",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/REMAINING_INPUTS.md",
+      "bytes": 6535,
+      "git_blob": "1323823b3111df4c001305b00d337180417a376c",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/REUSE.md",
+      "bytes": 5125,
+      "git_blob": "2ef9be7593d663c77a973150dcb2d7d909f2adac",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
+      "bytes": 4485,
+      "git_blob": "3cd89cfff3484a29c8370215d146bf67856eca7f",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/mixed-support-reuse.md",
+      "bytes": 6441,
+      "git_blob": "59ae435736a4740bf9227e64282a5624aeb7ddc3",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/mixed-zero-extension-independent.md",
+      "bytes": 3476,
+      "git_blob": "d75590aa01ae945ade59dfbda6b47383254c546a",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/mixed-zero-extension.md",
+      "bytes": 5245,
+      "git_blob": "6c672b838930c34ec818d68422e63093d7655df8",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/neutral-quartic-independent.md",
+      "bytes": 3874,
+      "git_blob": "db5e476bcef167ecfbef8415cc9ff25d33321e44",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/neutral-quartic.md",
+      "bytes": 4642,
+      "git_blob": "f72564b1c4bb221a5251b86cc4c59c31387bb0dc",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/weighted-inverse-existing.md",
+      "bytes": 3951,
+      "git_blob": "3891a929003afe88363a1523a712d915b1de753c",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "bytes": 3110,
+      "git_blob": "7c201e1ab8ccdf3dc7dc3107f3874ce720693f15",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/CANONICAL_CONTROLS.json",
+      "bytes": 770,
+      "git_blob": "08480d7ffdf6f0ace8180137311c9910c23a6db8",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/CURRENT_BASE.json",
+      "bytes": 6256,
+      "git_blob": "dcb6e039ba3fc4baab793fa4894b586bbd494d91",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/INITIAL_CONTROL_COPIES.json",
+      "bytes": 5714,
+      "git_blob": "8aceaf9d8292ce32dbf7b4c76b77267a5a831170",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/NativeVerification.lean.txt",
+      "bytes": 3048,
+      "git_blob": "9d21b64508d57fb30fa4f8af0e0f86a5efe74d0e",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/PUBLICATION_PREFLIGHT.json",
+      "bytes": 7784,
+      "git_blob": "7206f6c77553a576ab3985f48f336d5d1d49abef",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/SOURCE_MANIFEST.json",
+      "bytes": 3007,
+      "git_blob": "52025adf9b589a1f8ff435050ee47931fdedc998",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-default-01.json",
+      "bytes": 786,
+      "git_blob": "c260e436bcbe5a245199cbc8c760c5a9634dce1e",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-default-01.log",
+      "bytes": 1909,
+      "git_blob": "daec65f3dd3540bd0a2236dd297249be76571ba8",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-independent-01.json",
+      "bytes": 893,
+      "git_blob": "6eb5235a3fb2e585b0c26343ee52295e9b425f88",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-independent-01.log",
+      "bytes": 1821,
+      "git_blob": "dfc262a8482630f0240d8871e8f20bbaa2c5d713",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-target-01.json",
+      "bytes": 831,
+      "git_blob": "04d88a8d913ad9bda8756e188e596576a6d1c2bb",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-target-01.log",
+      "bytes": 6759,
+      "git_blob": "82a115d638f7e115da288cf58973951aa308c7cb",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/rebased-independent-review.md",
+      "bytes": 3434,
+      "git_blob": "545505fcf95ef0f2c3c66f51fb46aee5f7cae83c",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/rebased-native-01-01.log",
+      "bytes": 6719,
+      "git_blob": "a636862d92341383b9dd75453489d6d6cce5a9ea",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/rebased-native-01-02.log",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/rebased-native-01-03.log",
+      "bytes": 1821,
+      "git_blob": "dfc262a8482630f0240d8871e8f20bbaa2c5d713",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/rebased-native-01-04.log",
+      "bytes": 1859,
+      "git_blob": "082f80bce848598cf7d80c23a18de1e97730ec90",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/rebased-native-01.json",
+      "bytes": 13400,
+      "git_blob": "102138731c1ad4060e4bd8267a8fd69cfa7cd7bc",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/rebased-native-02-01.log",
+      "bytes": 6719,
+      "git_blob": "9662bc02d0698df3a058e14760dfd92a675b0c6c",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/rebased-native-02-02.log",
+      "bytes": 1859,
+      "git_blob": "315fbef3f4e3289a99b5fd3bbf8d44c03987e539",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/rebased-native-02.json",
+      "bytes": 12518,
+      "git_blob": "493370db97ec20f1c19d9295bb720fc544a6a5da",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/validate_current_base.py.txt",
+      "bytes": 4924,
+      "git_blob": "b08e904f547818d8f072f0a3c674b950384c3192",
+      "content_equal": true
+    }
+  ],
+  "first_packet_manifest": {
+    "git_blob": "c7ea46ede77f0d463a021d7562cff083812b0203",
+    "sha256": "62e6763ee5dc2d10b065f0b22d46097d636622df87821a5bb4223f769b15ec1e",
+    "bytes": 9860
+  },
+  "first_packet_bytes": 178054
+}
