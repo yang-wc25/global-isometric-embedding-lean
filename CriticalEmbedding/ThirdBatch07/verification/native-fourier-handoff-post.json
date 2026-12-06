@@ -1,0 +1,58 @@
+{
+  "label": "Exact native/Fourier source handoff; no new Lean acceptance",
+  "commit": "371cfae2605b6ccfd7ec3fc4440e00643e2501d4",
+  "parent": "f105579e60e3ba6fbbf1bb4aa51f4fe2195bad7f",
+  "expected_sha": "f105579e60e3ba6fbbf1bb4aa51f4fe2195bad7f",
+  "force": false,
+  "tree": "98e7ce3bd7aee128ac6059d7b11c099956511fb4",
+  "update": {
+    "success": true
+  },
+  "files": 2,
+  "utf8_bytes": 16454,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/NATIVE_FOURIER_HANDOFF.md",
+      "bytes": 7505,
+      "expected_git": "cf04aba982fa8f53b6ba9ef4cd36f931cd099f0e",
+      "remote_git": "cf04aba982fa8f53b6ba9ef4cd36f931cd099f0e",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/residual-packet-gram-phase1-post.json",
+      "bytes": 8949,
+      "expected_git": "493e2281c45969ff8b956ea3b13d48e16400130a",
+      "remote_git": "493e2281c45969ff8b956ea3b13d48e16400130a",
+      "full_content_equal": true,
+      "ok": true
+    }
+  ],
+  "independent": {
+    "agent": "/root/audit",
+    "full_readback_files": 2,
+    "all_equal": true,
+    "utf8_bytes": 16454
+  },
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/NATIVE_FOURIER_HANDOFF.md",
+        "sha": "cf04aba982fa8f53b6ba9ef4cd36f931cd099f0e",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/residual-packet-gram-phase1-post.json",
+        "sha": "493e2281c45969ff8b956ea3b13d48e16400130a",
+        "status": "added"
+      }
+    ]
+  },
+  "lean_files_changed": 0,
+  "accepted_theorems": 10,
+  "accepted_definitions": 5,
+  "global_theorem_1_closed": false
+}
