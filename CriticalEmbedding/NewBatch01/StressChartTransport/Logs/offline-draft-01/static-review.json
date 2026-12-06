@@ -1,0 +1,50 @@
+{
+  "node": "AH39",
+  "review": "independent_static_source_review_01",
+  "result": "ready_for_first_real_Lean_check",
+  "inputs": {
+    "producer": {
+      "bytes": 4608,
+      "lines": 102,
+      "sha256": "3ccef8108b9040fa1a7510899b7159a642cc61f5d1b3fb574ac1e7c0ad4fa324",
+      "git_blob": "5295966ce89bf35fefe20db70a5f74b89358af8f",
+      "header_bytes": 1159,
+      "header_sha256": "a946528db98bcaa6200bdafc82b9c6f3dfd682c6d19a49ff12e29a237e57c8d7"
+    },
+    "anonymous_consumer": {
+      "bytes": 2749,
+      "lines": 55,
+      "sha256": "ad23711b8f0ac819cd5858d52c4e337d2c0d74f0c68c06573764378ba07cd367",
+      "git_blob": "55e4be8fe793502ab7591d917651d0e4a3e65b15",
+      "header_bytes": 1530,
+      "header_sha256": "59cbf0197d6d028fd75dbec39ea9d1c053d8c665af6a55d49447fa7e48f301d1"
+    }
+  },
+  "checked": [
+    "Read both immutable blobs in full; independently recomputed literal UTF-8 byte counts, SHA-256 and Git blob IDs; both registered heads including final LF match exactly.",
+    "Inverse relative chart and row intertwining use the original j and B; both algebraic identities hold for all p, including outside O; smoothness is used only on O.",
+    "The kernel equivalence sends ker(B p) to ker(Bfix p). Both inclusions compare the same covectors; the reverse uses surjectivity of that equivalence.",
+    "The operator application product rule gives the center correction dBfix[v] q = dB[v] q - B0(dJ[v] q). The pinned inverse, CLM application and kernel coercion APIs have the required types.",
+    "The anonymous example calls AH30 once, retains the same c, L, center model, coordinates and operator formula, and transports only the last right-kernel equality. No finite-dimensional Y premise was added.",
+    "No sorry, admit or custom axiom token occurs in the two candidate texts."
+  ],
+  "static_advice_correction": {
+    "location": "producer line 49",
+    "earlier_suggestion": "letI : CompleteSpace S := FiniteDimensional.complete ℝ S",
+    "accepted_text": "let : CompleteSpace S := FiniteDimensional.complete ℝ S",
+    "basis": "Pinned Mathlib.Tactic.Linter.HaveILetI at 56a005855ea17e0b0958f73ec801ae140b0a1679 confirms that ordinary tactic let registers the local instance and that letI in a proposition is linted.",
+    "actual_Lean_failure": false
+  },
+  "execution": {
+    "actual_lean_commands": 0,
+    "axiom_queries": 0,
+    "no_production_lean_created": true,
+    "compiled_declarations": 0,
+    "exit_status": null,
+    "axiom_result": null,
+    "local_objects_verified": false,
+    "remote_writes_by_reviewer": 0
+  },
+  "pending": "Actual elaboration and strict producer/anonymous-consumer compilation, independent and canonical explicit/default builds, and the full type/native #print axioms query after executor restoration.",
+  "theorem1_proved": false
+}

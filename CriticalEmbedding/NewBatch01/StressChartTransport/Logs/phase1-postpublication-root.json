@@ -1,0 +1,154 @@
+{
+  "kind": "AH39 phase-one documentation publication",
+  "commit": "56cac98b25024e6971166a75148baad6f2f57331",
+  "parent": "65c851d461d8ae3329d489758d94cd5953f97e90",
+  "tree": "cf6035d6f62afdc68abd3fcaac5214d99f64b37a",
+  "force": false,
+  "actual_ref_calls": 1,
+  "ref_success": true,
+  "preflight_exit_before_tree_commit_ref": {
+    "expected": "dbf1eb249b6964fafdb6194036894d5431a42b02",
+    "observed": "65c851d461d8ae3329d489758d94cd5953f97e90"
+  },
+  "packet": {
+    "files": 11,
+    "content_bytes": 179558,
+    "new_files": 10,
+    "modified": 1,
+    "independently_reviewed_original_files": 10,
+    "only_extra_file": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/phase1-prepublication-review.json",
+    "extra_file_sha256": "68b929580061d4d632a99d0d907cb3c875a2f22f1c21dea597747ffd6f1735e8",
+    "source_files": 0,
+    "packet_sha256": "054fd872b1822472f3e94a9649b35b11cd2391e0e5320711b6db09243ff12c28",
+    "manifest_sha256": "b3341d28b4a23886631add95c4a4075dd0d942a2421a55065aa589d4695a4fcf"
+  },
+  "readback": {
+    "files": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/DAG.md",
+        "sha": "71e9a36bd97cb4f264f838db65cdd6d6b09241b6",
+        "sha256": "3266272d90d554cde91d1165f16416298767dc4dfeb9d891f29bdf79f377cba4",
+        "bytes": 14491,
+        "literal_utf8_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/CONSUMER_PLAN.md",
+        "sha": "3042af231e61980d474f79dae1f22481cb878074",
+        "sha256": "caa48e3a6a8879ec64c7da0f2cee3771ca67caebab622a548e65c5ac99504dd3",
+        "bytes": 4391,
+        "literal_utf8_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/phase1.json",
+        "sha": "4f1bf470ece5b52165de9159c2ce32139ac7d2ff",
+        "sha256": "28d8cf5562b064c2c50e2bdac810fbb92fecc8198a0d24c3fbfc382a9cf9afb2",
+        "bytes": 5545,
+        "literal_utf8_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/remote-source-inventory.json",
+        "sha": "fbcdaa80bb1b329c141d971efe0bc5f509a7f7fb",
+        "sha256": "41c86d6866dc5247b273b9a8a3737e4a3f215bd8ca68b06914c64e0f4609bbb8",
+        "bytes": 18434,
+        "literal_utf8_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/document-review.json",
+        "sha": "4a7e0f529fa35872e35ba6b905f07d928b9710f2",
+        "sha256": "126d69f70ad396130d1da2a60bdae03c61ed3f5e04687ef62495037432bf30a4",
+        "bytes": 1720,
+        "literal_utf8_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/phase1-v1/DAG.md",
+        "sha": "ab5b9d17742b70850af45769adf06f4dc234d4f2",
+        "sha256": "4e16e5e7ba122668a22574fc770e48f97ea9acbf81c11b9b25d8b7fc2eb336f1",
+        "bytes": 14374,
+        "literal_utf8_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/phase1-v1/CONSUMER_PLAN.md",
+        "sha": "5ec49f98f9a3c2305d3404f7961ab8b1192e51f7",
+        "sha256": "5edc9f4e9691d87362f9f169e35456e9e17567c4e45a3d2f2b3239f31e8469d3",
+        "bytes": 4369,
+        "literal_utf8_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/main-delta-a69a9658-dbf1eb24-remote.json",
+        "sha": "79aa58a17d5192a0bed4031d5b210c5e2a389955",
+        "sha256": "586012212305316e5206a4ede9c3bb80aeb6fce1f743b17c4ef9e718ec5fa0f6",
+        "bytes": 41652,
+        "literal_utf8_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/publication-a69a9658.json",
+        "sha": "63642d9fae0be3a8e5aef7eec9fe03f7bae83df4",
+        "sha256": "59e1aa041a104c0c7333b79f21a595a57ab4bd38b38bb22da22a3085dcbd5c82",
+        "bytes": 32870,
+        "literal_utf8_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+        "sha": "1d93a1e81cf7211785e524e4326a56ffc1850470",
+        "sha256": "38132c6765aef9010b292abbbb216f80fb086e003d8fe6c307207b3cd9dc2b65",
+        "bytes": 39726,
+        "literal_utf8_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/phase1-prepublication-review.json",
+        "sha": "011a32bee93d8d7d3bf2970d3a896d80ecc042d0",
+        "sha256": "68b929580061d4d632a99d0d907cb3c875a2f22f1c21dea597747ffd6f1735e8",
+        "bytes": 1986,
+        "literal_utf8_equal": true
+      }
+    ],
+    "all_equal": true,
+    "compare": {
+      "ahead": 1,
+      "behind": 0,
+      "commits": 1,
+      "exact_paths_statuses_blobs": true
+    },
+    "parent_blobs": 10793,
+    "child_blobs": 10803,
+    "added": 10,
+    "modified": 1,
+    "removed": 0,
+    "unchanged_parent_blobs": 10792,
+    "full_tree_conservation": true,
+    "single_parent_verified": true
+  },
+  "post_review_remote_only_foreign_delta": {
+    "from": "dbf1eb249b6964fafdb6194036894d5431a42b02",
+    "to": "65c851d461d8ae3329d489758d94cd5953f97e90",
+    "files": [
+      {
+        "path": "CriticalEmbedding/NewBatch10/FirstJetProductsGeometricHandoff.md",
+        "sha": "94c17fca3011fac3400a27e5d05966e3e551a938",
+        "sha256": "5efec3c7b3020b22053237aab3baeb42fb1075a37374347e045840ebbf08c4e4",
+        "bytes": 11935
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/IncidenceSardAssemblyReview.md",
+        "sha": "91757286558c14e8407925a78175c60b93e5983a",
+        "sha256": "53d7562f6572b85164ce00b09540aeeefdef84a5f9b514d86dd6acd848db0827",
+        "bytes": 8070
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-publication-offline-checkpoint.json",
+        "sha": "8c1bc9308f55a5baf36e75fba38d8285c54c5733",
+        "sha256": "2d3e22e69e73c13213a1284ff85af5e13e4fe5cbe723b2c27c017bdbd1de652c",
+        "bytes": 33881
+      }
+    ],
+    "all_three_new_docs": true,
+    "dependency_payload_control_overlap": 0,
+    "local_sync": false
+  },
+  "new_lean_sources": 0,
+  "new_compiler_commands": 0,
+  "new_axiom_queries": 0,
+  "new_theorems": 0,
+  "theorem1_proved": false,
+  "local_environment_status": "offline"
+}

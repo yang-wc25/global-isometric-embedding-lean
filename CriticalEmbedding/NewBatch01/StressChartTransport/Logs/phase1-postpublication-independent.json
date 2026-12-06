@@ -1,0 +1,55 @@
+{
+  "review": "AH39 phase-one immutable postpublication",
+  "result": "pass",
+  "commit": "56cac98b25024e6971166a75148baad6f2f57331",
+  "unique_parent": "65c851d461d8ae3329d489758d94cd5953f97e90",
+  "parent_tree": "fcd10626fdd6e425ff8ef6ff581b9f4501bd9320",
+  "tree": "cf6035d6f62afdc68abd3fcaac5214d99f64b37a",
+  "immutable_utf8_readback": {
+    "files": 11,
+    "content_bytes": 179558,
+    "preaudited_10_literal_and_gitblob_matches": 10,
+    "added_review_bytes": 1986,
+    "added_review_sha256": "68b929580061d4d632a99d0d907cb3c875a2f22f1c21dea597747ffd6f1735e8",
+    "added_review_git_blob": "011a32bee93d8d7d3bf2970d3a896d80ecc042d0",
+    "reconstructed_packet_sha256": "054fd872b1822472f3e94a9649b35b11cd2391e0e5320711b6db09243ff12c28",
+    "reconstructed_manifest_sha256": "b3341d28b4a23886631add95c4a4075dd0d942a2421a55065aa589d4695a4fcf"
+  },
+  "verified_compare": {
+    "ahead": 1,
+    "behind": 0,
+    "commits": 1,
+    "exact_paths_blob_status": 11
+  },
+  "full_tree": {
+    "untruncated": true,
+    "blob_counts": [
+      10793,
+      10803
+    ],
+    "added": 10,
+    "modified": 1,
+    "modified_path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+    "removed": 0,
+    "all_other_path_mode_blob_unchanged": true
+  },
+  "preflight_foreign_delta": {
+    "from": "dbf1eb249b6964fafdb6194036894d5431a42b02",
+    "to": "65c851d461d8ae3329d489758d94cd5953f97e90",
+    "new_B10_docs_read_and_hashed": 3,
+    "bytes": 53886,
+    "modified": 0,
+    "removed": 0,
+    "dependency_or_payload_overlap": 0,
+    "git_blobs": [
+      "94c17fca3011fac3400a27e5d05966e3e551a938",
+      "91757286558c14e8407925a78175c60b93e5983a",
+      "8c1bc9308f55a5baf36e75fba38d8285c54c5733"
+    ]
+  },
+  "review_method": "Read-only remote immutable data. An initial index-based comparison was invalidated by an in-place sort of names. The independent path-keyed literal, SHA-256, Git-blob, size, type and mode checks completed with zero mismatches.",
+  "lean_files_added": 0,
+  "lean_commands_run": 0,
+  "local_sync_or_objects_verified": false,
+  "reviewer_remote_writes": 0
+}

@@ -1,0 +1,32 @@
+{
+  "review": "AH39 offline-draft-01 archive prepublication",
+  "result": "pass",
+  "baseline": "56cac98b25024e6971166a75148baad6f2f57331",
+  "baseline_tree": "cf6035d6f62afdc68abd3fcaac5214d99f64b37a",
+  "packet_sha256": "b4ce0373e9fe1335f3f1825638db59ce6073d1537201ea30bb1b8f9681dca8b8",
+  "manifest_sha256": "58158dffeb3560d39b4035cafd8a092d4f911422dcf31fb14aa4c268495ece27",
+  "six_literal_utf8_sha256_gitblob_manifest_matches": true,
+  "content_bytes": 25820,
+  "all_six_paths_new_and_under_StressChartTransport_Logs": true,
+  "existing_paths_modified": 0,
+  "original_candidate_blobs_byte_unchanged": [
+    "5295966ce89bf35fefe20db70a5f74b89358af8f",
+    "55e4be8fe793502ab7591d917651d0e4a3e65b15"
+  ],
+  "prior_receipt_sha256": {
+    "root": "8de136bbb7ceda63bfed99f2fedbc030e27d3506c9070f31a54b148a4ab86ad7",
+    "audit": "0d63386ea6acc59114b55c6b61d71967d705deb28dcc4b3916f865e1d778d005"
+  },
+  "prior_11_readback_rows_verified_against_independent_content": true,
+  "original_static_review_and_correction_preserved": true,
+  "stage_one_issue_comment_checked": 7449251660,
+  "status_matches_full_AH30_and_planned_validation": true,
+  "production_lean_files": 0,
+  "lean_commands": 0,
+  "axiom_queries": 0,
+  "exit_status": null,
+  "new_exports": 0,
+  "CLAIM_or_build_configuration_changes": 0,
+  "local_object_validation": false,
+  "reviewer_remote_writes": 0
+}
