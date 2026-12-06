@@ -1,0 +1,64 @@
+{
+  "schema": "B10.T21.phase1-root-postpublication.v1",
+  "observed_at_utc": "2026-12-06 04:03:55 UTC",
+  "observed_main": "f27ba872c84eaa592c2cdac320db647f38322fc7",
+  "sole_parent": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+  "tree": "09f7b1dbd308ab635b694efc991383cd48aebe5c",
+  "full_tree_blobs": [
+    10867,
+    10872
+  ],
+  "nontruncated": true,
+  "all_old_modes_shas_sizes_preserved": true,
+  "added_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetSpacetimePlan.md",
+      "bytes": 19015,
+      "git_blob_sha1": "021973d1f972efc8c90c7932046937673cfaae83",
+      "sha256": "00bf7601455ff50d81a00d2c0ee4ea9a3829bcb54b35a8227db91c40bad30819"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-reuse-inventory.json",
+      "bytes": 42538,
+      "git_blob_sha1": "d702e749bd1aad840bf386b27dbfec52707a3434",
+      "sha256": "583872cdc9c3961ede5fe419004ac0153ab5fcda804871390ebe64b90ec13f93"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-registration.json",
+      "bytes": 24585,
+      "git_blob_sha1": "0863ca26e9f74cecdb9d118166bf6da632e435ae",
+      "sha256": "07cbc9ae6de01912f04f0ff4fbd246e3a077154475465d248afa7a1192991c10"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-geometry-handoff-publication-root.json",
+      "bytes": 2206,
+      "git_blob_sha1": "675469ebdce14b3f80d80ad8b616e7c4973cd59e",
+      "sha256": "783b0e0edfa7474498e3ca60a09e51835e1649a9e833c986ce0c7f34e8f8caa4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-geometry-handoff-publication-independent.json",
+      "bytes": 975,
+      "git_blob_sha1": "31610df07426d0512a6c3573216e1a5ec2943875",
+      "sha256": "4e4dc1fc47cfd7409819ba522de7876e0769eb2d7528484c66d832712a53256a"
+    }
+  ],
+  "added_total_bytes": 89319,
+  "modified_existing": 0,
+  "deleted": 0,
+  "actual_update": {
+    "expected_sha": "81f112550c8141bf488ce4e7302f4ea574e45aff",
+    "force": false,
+    "observed_success_at_utc": "2026-12-06 04:03:27 UTC"
+  },
+  "claim": 7451138221,
+  "new_public_names": 0,
+  "anonymous_target_count": 1,
+  "T21_complete_candidates": 0,
+  "T21_canonical_Lean_files": 0,
+  "T21_Lean_or_native_queries": 0,
+  "T19_T20_complete_uncompiled_texts_each": 2,
+  "T18_postpublication_round3_status": "UNKNOWN",
+  "completed_published_B10_names": 98,
+  "last_joint_native_scope": 96,
+  "Theorem1": "OPEN"
+}

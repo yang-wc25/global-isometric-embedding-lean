@@ -1,0 +1,456 @@
+{
+  "schema": "B10.T21.offline-draft-01.static-review.v1",
+  "prepared_at_utc": "2026-12-06 04:15:29 UTC",
+  "status": "STATIC APPROVAL FOR UNCOMPILED TEXT ARCHIVE ONLY",
+  "candidate": {
+    "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-offline-draft-01/FirstJetSpacetimeChecks.lean.txt",
+    "bytes": 5976,
+    "git_blob_sha1": "f456ee6a54537629aa283f8ac0d325583724552d",
+    "sha256": "f6077ebede7775ada87c1a5f9e66c29076712b5e2f9e7a08f7528a4cc5725844"
+  },
+  "status_document": {
+    "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-offline-draft-01/STATUS.md",
+    "bytes": 7260,
+    "git_blob_sha1": "5b571ff3ad1afcef68f6d4ca02e5f820b36dc4e2",
+    "sha256": "7607348cf187eb75a2ece2dfae193f8f1d3ecb3a07b191015b31a3fd53554f8e"
+  },
+  "stage_one": {
+    "claim": 7451138221,
+    "publication_notice": 7451214804,
+    "commit": "f27ba872c84eaa592c2cdac320db647f38322fc7",
+    "successful_update_at_utc": "2026-12-06 04:03:27 UTC",
+    "root_actual_postpublication_at_utc": "2026-12-06 04:03:55 UTC",
+    "independent_actual_postpublication_at_utc": "2026-12-06 04:04:09 UTC",
+    "body_authorized_only_after_both": true,
+    "plan": {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetSpacetimePlan.md",
+      "bytes": 19015,
+      "git_blob_sha1": "021973d1f972efc8c90c7932046937673cfaae83",
+      "sha256": "00bf7601455ff50d81a00d2c0ee4ea9a3829bcb54b35a8227db91c40bad30819"
+    },
+    "inventory": {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-reuse-inventory.json",
+      "bytes": 42538,
+      "git_blob_sha1": "d702e749bd1aad840bf386b27dbfec52707a3434",
+      "sha256": "583872cdc9c3961ede5fe419004ac0153ab5fcda804871390ebe64b90ec13f93"
+    },
+    "registration": {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-registration.json",
+      "bytes": 24585,
+      "git_blob_sha1": "0863ca26e9f74cecdb9d118166bf6da632e435ae",
+      "sha256": "07cbc9ae6de01912f04f0ff4fbd246e3a077154475465d248afa7a1192991c10"
+    }
+  },
+  "frozen_header": {
+    "bytes": 994,
+    "git_blob_sha1": "b82f39672d0860c5fb3e80937b83527660eaa60c",
+    "sha256": "983509ff54f6676afd95156f6dd82dd4c3d556242565d82d5f9ffcf31126b0a2",
+    "lines": 20,
+    "terminal_LF": false,
+    "text": "example {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι] [Fintype κ]\n    (s : ι → X → ℝ) (t : κ → X → F) (x : X) (τ : ℝ)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x)\n    (ht : ∀ k, DifferentiableAt ℝ (t k) x)\n    (hscalar : Submodule.span ℝ\n      (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun k ↦ t k x) = ⊤)\n    (u₀ : X × ℝ → F) (hu₀ : DifferentiableAt ℝ u₀ (x, τ))\n    (c₀ : Option ι × κ → ℝ) :\n    let r : Option ι → X × ℝ → ℝ := fun j z ↦\n      match j with\n      | none => z.2\n      | some i => s i z.1\n    let g : Option ι × κ → X × ℝ → F := fun p z ↦ r p.1 z • t p.2 z.1\n    Function.Surjective\n      (fderiv ℝ (fun c : Option ι × κ → ℝ ↦\n        let u : X × ℝ → F := fun z ↦ u₀ z + ∑ p, c p • g p z\n        (u (x, τ), fderiv ℝ u (x, τ))) c₀)"
+  },
+  "root_complete_blob_readback": {
+    "at_utc": "2026-12-06 04:11:02 UTC",
+    "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-offline-draft-01/FirstJetSpacetimeChecks.lean.txt",
+    "bytes": 5976,
+    "git_blob_sha1": "f456ee6a54537629aa283f8ac0d325583724552d",
+    "sha256": "f6077ebede7775ada87c1a5f9e66c29076712b5e2f9e7a08f7528a4cc5725844",
+    "full_text_matched": true
+  },
+  "root_textual_scan": {
+    "lines": 127,
+    "terminal_LF": true,
+    "header_exact": true,
+    "header_bytes": 994,
+    "header_occurrences": 1,
+    "examples": 1,
+    "named_declarations": 0,
+    "imports": [
+      "import CriticalEmbedding.NewBatch10.FirstJetProducts",
+      "import CriticalEmbedding.NewBatch10.FirstJetParameter"
+    ],
+    "check_directives": [
+      "#check @CriticalEmbedding.NewBatch10.span_firstJets_of_smul",
+      "#check @CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul"
+    ],
+    "axiom_query_directives": [
+      "#print axioms CriticalEmbedding.NewBatch10.span_firstJets_of_smul",
+      "#print axioms CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul"
+    ],
+    "producer_calls": 1,
+    "coefficient_calls": 1,
+    "static_scan_only": true,
+    "Lean_commands": 0
+  },
+  "root_mathematical_and_source_review": {
+    "frozen_header_bytes": 994,
+    "header_exact": true,
+    "no_extra_section_variables": true,
+    "actual_functions_preserved": "intro creates local let declarations for the frozen r and g; all hsome/hnone/hspan/hsplit expressions reduce to those values.",
+    "scalar_spacetime_span": "For each arbitrary (v,L), b=L(0,1), l=L.comp inl, B(v-b*tau,l)+b*(tau,snd)=(v,L). The reversed scalar multiplication order is handled explicitly by mul_comm.",
+    "moving_vector_family": "t∘fst is differentiated, not replaced with t(x). One T19 call therefore retains all vector product-rule terms.",
+    "actual_affine_coefficient_function": "At each fixed c, hdiff and hu0 split the material fderiv. hsplit then identifies the whole actual coefficient function with fixed background jet + J. One T20 call at the original c0 supplies J.fderiv, and the exact same span gives its range.",
+    "degenerate_cases": "No division, nontriviality, nonempty, tau=0, c0=0 or extra finite-dimensionality assumptions. Empty scalar dictionaries cannot meet hscalar; an empty vector dictionary forces trivial target.",
+    "reusable_proof_boundary": "Pointwise conditional spacetime jet check only. No global family, collar, common regular parameter or main theorem is produced.",
+    "definite_source_or_math_defects_found": [],
+    "native_status": "UNCOMPILED; source-level analysis does not certify elaboration or axiom closure"
+  },
+  "definition_reuse_role_review": {
+    "role": "definitions_bridge",
+    "decision": "approve original bytes for UNCOMPILED archival only",
+    "candidate": {
+      "at_utc": "2026-12-06 04:11:02 UTC",
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-offline-draft-01/FirstJetSpacetimeChecks.lean.txt",
+      "bytes": 5976,
+      "git_blob_sha1": "f456ee6a54537629aa283f8ac0d325583724552d",
+      "sha256": "f6077ebede7775ada87c1a5f9e66c29076712b5e2f9e7a08f7528a4cc5725844",
+      "full_text_matched": true
+    },
+    "frozen_header_exact_once": true,
+    "ordinary_imports": 2,
+    "anonymous": 1,
+    "new_names": 0,
+    "producer_calls_each": 1,
+    "textual_check_commands": 2,
+    "textual_axiom_queries": 2,
+    "observations": [
+      {
+        "source": "leanprover/lean4 src/Lean/Meta/Tactic/Intro.lean",
+        "lines": [
+          32,
+          46
+        ],
+        "finding": "mkLetDecl retains the actual r/g values; intro is not an added function assumption."
+      },
+      {
+        "source": "Mathlib/LinearAlgebra/Prod.lean",
+        "lines": [
+          286,
+          294
+        ],
+        "finding": "prodMap_apply is rfl; exposed public section permits unfolding the actual B."
+      },
+      {
+        "source": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+        "lines": [
+          211,
+          220
+        ],
+        "finding": "precomp applies by f.comp fstL with fixed codomain ℝ; no extra caller classes."
+      },
+      {
+        "source": "Mathlib/LinearAlgebra/Span/Basic.lean and Algebra/Module/Submodule/Map.lean",
+        "finding": "map_span_le and mem_map directions match the actual hmap/hspace witnesses."
+      },
+      {
+        "source": "Candidate haxis and Mathlib CLM PiProd",
+        "finding": "Prod.ext proves 0=z2•0 and z2=z2*1 using the two symmetries. map_smul, mul_comm and comp_inl_add_comp_inr restore the entire covector."
+      },
+      {
+        "source": "Candidate same g consumption and FDeriv/Add",
+        "finding": "Actual material sum derivative is computed before the outer coefficient constant is removed. Both producers use the same g."
+      },
+      {
+        "source": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+        "lines": [
+          323,
+          328
+        ],
+        "finding": "LinearMap.toContinuousLinearMap coercion is definitionally the same synthesis function; the final span criterion uses that same map."
+      }
+    ],
+    "definite_source_or_math_defects_found": [],
+    "Lean_commands": 0,
+    "native_queries": 0
+  },
+  "independent_review": {
+    "original_exact_text": "{\"at\":\"2026-12-06 04:11:51 UTC\",\"status\":\"APPROVE_UNCOMPILED_CANDIDATE_FOR_ARCHIVAL\",\"candidate\":[5976,127,\"terminal_LF\",\"f456ee6a54537629aa283f8ac0d325583724552d\",\"f6077ebede7775ada87c1a5f9e66c29076712b5e2f9e7a08f7528a4cc5725844\"],\"header\":[994,20,\"b82f39672d0860c5fb3e80937b83527660eaa60c\",\"983509ff54f6676afd95156f6dd82dd4c3d556242565d82d5f9ffcf31126b0a2\"],\"scope\":{\"ordinary_imports\":2,\"anonymous\":1,\"new_public\":0,\"named_private\":0,\"caller_classes\":6,\"placeholders_detected\":0},\"evidence\":[\"Lean Intro.lean:32-46 stores each let value with mkLetDecl, so intro r g retains the frozen definitions.\",\"Lines 36-65 pull actual fst/snd jets. precomp applies by composition, prodMap applies componentwise, map_span_le and mem_map agree with the direction of witnesses.\",\"Lines 66-88 put (v,L) in U using b=L(0,1), corrected v-b*tau, and the real-axis map_smul plus comp_inl_add_comp_inr. No nonzero or finite-dimensionality premise.\",\"Lines 90-97: one T19 call with r and the moving t pulled back along fst; g is their actual product including its vector derivative.\",\"Lines 99-122: finite-sum differentiability holds at each fixed c; actual material fderiv splits using hu0 before fderiv_const_add in coefficient space. One T20 call uses the same g and arbitrary c0; change unfolds the original let u; span criterion applies to the same linear synthesis.\"],\"extra_pins\":[[\"Lean.Meta.Tactic.Intro\",9053,\"108eec7e9cb1a4b81baefcff801e6b4d6ccb04f7\"],[\"FDeriv.Comp\",12998,\"c9148360ef7e4d811b131e05f6f34e299f4333da\"]],\"pending\":\"Elaborate both antecedents first; then verify intro/branch conversion (32-40), B/map/change/rw (50-65), CLM ext and real smul (75-87), fun_sum and final let/CLM-to-linear synthesis conversion (102-122).\",\"textual_check_commands\":2,\"textual_print_axioms_commands\":2,\"actual_T21_Lean_commands\":0,\"actual_T21_native_queries\":0,\"canonical_T21_files\":0,\"published_names\":98,\"last_joint_native\":96,\"T18_postpublication_round3\":\"UNKNOWN\",\"Theorem1\":\"OPEN\"}",
+    "bytes": 1971,
+    "git_blob_sha1": "19957b996c9160f0f78fe13beb89c37005f932b5",
+    "sha256": "803ef0bdebd4f01d4e3b59583b83dc540668dac609614996ddb422be84e9f1d5",
+    "parsed": {
+      "at": "2026-12-06 04:11:51 UTC",
+      "status": "APPROVE_UNCOMPILED_CANDIDATE_FOR_ARCHIVAL",
+      "candidate": [
+        5976,
+        127,
+        "terminal_LF",
+        "f456ee6a54537629aa283f8ac0d325583724552d",
+        "f6077ebede7775ada87c1a5f9e66c29076712b5e2f9e7a08f7528a4cc5725844"
+      ],
+      "header": [
+        994,
+        20,
+        "b82f39672d0860c5fb3e80937b83527660eaa60c",
+        "983509ff54f6676afd95156f6dd82dd4c3d556242565d82d5f9ffcf31126b0a2"
+      ],
+      "scope": {
+        "ordinary_imports": 2,
+        "anonymous": 1,
+        "new_public": 0,
+        "named_private": 0,
+        "caller_classes": 6,
+        "placeholders_detected": 0
+      },
+      "evidence": [
+        "Lean Intro.lean:32-46 stores each let value with mkLetDecl, so intro r g retains the frozen definitions.",
+        "Lines 36-65 pull actual fst/snd jets. precomp applies by composition, prodMap applies componentwise, map_span_le and mem_map agree with the direction of witnesses.",
+        "Lines 66-88 put (v,L) in U using b=L(0,1), corrected v-b*tau, and the real-axis map_smul plus comp_inl_add_comp_inr. No nonzero or finite-dimensionality premise.",
+        "Lines 90-97: one T19 call with r and the moving t pulled back along fst; g is their actual product including its vector derivative.",
+        "Lines 99-122: finite-sum differentiability holds at each fixed c; actual material fderiv splits using hu0 before fderiv_const_add in coefficient space. One T20 call uses the same g and arbitrary c0; change unfolds the original let u; span criterion applies to the same linear synthesis."
+      ],
+      "extra_pins": [
+        [
+          "Lean.Meta.Tactic.Intro",
+          9053,
+          "108eec7e9cb1a4b81baefcff801e6b4d6ccb04f7"
+        ],
+        [
+          "FDeriv.Comp",
+          12998,
+          "c9148360ef7e4d811b131e05f6f34e299f4333da"
+        ]
+      ],
+      "pending": "Elaborate both antecedents first; then verify intro/branch conversion (32-40), B/map/change/rw (50-65), CLM ext and real smul (75-87), fun_sum and final let/CLM-to-linear synthesis conversion (102-122).",
+      "textual_check_commands": 2,
+      "textual_print_axioms_commands": 2,
+      "actual_T21_Lean_commands": 0,
+      "actual_T21_native_queries": 0,
+      "canonical_T21_files": 0,
+      "published_names": 98,
+      "last_joint_native": 96,
+      "T18_postpublication_round3": "UNKNOWN",
+      "Theorem1": "OPEN"
+    }
+  },
+  "supplemental_primary_sources": [
+    {
+      "repository_full_name": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Comp.lean",
+      "bytes": 12998,
+      "git_blob_sha1": "c9148360ef7e4d811b131e05f6f34e299f4333da",
+      "sha256": "975a971fe97b6573405b1a30656b0a4cdd10bd1f88cc070168f74641388dc17b"
+    },
+    {
+      "repository_full_name": "leanprover/lean4",
+      "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "path": "src/Lean/Meta/Tactic/Intro.lean",
+      "bytes": 9053,
+      "git_blob_sha1": "108eec7e9cb1a4b81baefcff801e6b4d6ccb04f7",
+      "sha256": "bfaa570ed00789ce9fb256154eaed7869420e3086bd6bb34ada207b0b7a84487"
+    }
+  ],
+  "source_count_boundaries": {
+    "frozen_selected_inputs": 51,
+    "frozen_selected_bytes": 993267,
+    "supplemental_selected_inputs": 2,
+    "supplemental_selected_bytes": 22051,
+    "combined_selected_inputs": 53,
+    "combined_selected_bytes": 1015318,
+    "Mathlib_files": 41,
+    "project_files": 7,
+    "Lean_toolchain_files": 1,
+    "predecessor_draft_files": 4,
+    "not_transitive_closure": true,
+    "historical_inventory_documents_and_foreign_delta_files_excluded": true,
+    "candidate_itself_not_counted_as_prior_source": true
+  },
+  "targeted_API_review": {
+    "role": "definitions_bridge",
+    "kind": "source-level API check only",
+    "precomp": {
+      "path": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+      "lines": [
+        211,
+        220
+      ],
+      "expression": "ContinuousLinearMap.precomp ℝ (ContinuousLinearMap.fst ℝ X ℝ)",
+      "first_explicit_argument": "codomain G = ℝ",
+      "type": "(X →L[ℝ] ℝ) →L[ℝ] ((X × ℝ) →L[ℝ] ℝ)",
+      "no_new_caller_class": true
+    },
+    "B_expression": "(LinearMap.fst ℝ ℝ (X →L[ℝ] ℝ)).prod (P.toLinearMap.comp (LinearMap.snd ℝ ℝ (X →L[ℝ] ℝ)))",
+    "span_direction": "(Submodule.map_span_le B S U).2; Submodule.mem_map_of_mem transports the same pair from the full original span.",
+    "some_derivative": "(hs i).hasFDerivAt.comp (x, τ) (hasFDerivAt_fst (𝕜 := ℝ) (p := (x, τ)))",
+    "none_derivative": "fderiv_snd (𝕜 := ℝ) (p := (x, τ))",
+    "time_identity": "Λ.map_smul a ((0,1) : X × ℝ) gives Λ(0,a)=a*Λ(0,1).",
+    "product_identity": "Λ.comp_inl_add_comp_inr (h,a) has sum = Λ(h,a); b • snd evaluates b*a, so multiplication commutativity is required.",
+    "sent_to_proof_role": true,
+    "Lean_or_native_commands": 0
+  },
+  "predecessor_candidates_preserved": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProducts.lean.txt",
+      "bytes": 4320,
+      "git_blob_sha1": "8ad659478fee48bbcd0eefeaf09621420906044e",
+      "sha256": "7ceb28bb0e30fa099287168d5ba0b6a08f149de7feaffa2c57f4bb42b8308edc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProductsChecks.lean.txt",
+      "bytes": 2274,
+      "git_blob_sha1": "04f537aebacd8d001b1ae05b144bbf4793ef6d55",
+      "sha256": "08d42bbd19ed41087dbeb6061532fd125186475566fd004386b2b2acf5e42dde"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameter.lean.txt",
+      "bytes": 2046,
+      "git_blob_sha1": "4818833abfad6aec7f81196f8d8c56f83a492c82",
+      "sha256": "1d999c99b9fd0b43880deaed15f02abdfd98bce4aa4356db47b724eb8017a205"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameterChecks.lean.txt",
+      "bytes": 2114,
+      "git_blob_sha1": "243d6ae7c5a38936c08a8afe1c08076dd494bea5",
+      "sha256": "6b017ac49a09554005233b16c054a407172989d4c69d72fa9a02a9c1da14c9a9"
+    }
+  ],
+  "original_executor": {
+    "start_utc": "2026-12-06 04:06:37 UTC",
+    "end_utc": "2026-12-06 04:06:42 UTC",
+    "command": "pwd",
+    "workdir": "/workspace/scratch/b4ae3891f810",
+    "outcome": "exec_command failed before process creation while querying exec-server capabilities; HTTP 502",
+    "process_created": false,
+    "exit_code": null,
+    "raw_diagnostic_bytes": 348,
+    "raw_diagnostic_sha256": "8ad8daf1a14adbc483a754d4e18771b85a4051bf9b67a88bf4cf6290863c04b7",
+    "raw_diagnostic_not_published_reason": "Contains internal endpoint; public receipt retains only outcome and digest.",
+    "Lean_commands": 0
+  },
+  "old_unknown_gate": {
+    "T18_round3": "UNKNOWN",
+    "original_session": 84598,
+    "empty_poll_at_utc": "2026-12-06 03:27:57 UTC",
+    "poll_result": "Unknown process id; no Lean exit or log recovered",
+    "recovery_first": "inspect original receipt/logs/processes/objects before any retry"
+  },
+  "foreign_parent_delta": {
+    "at_utc": "2026-12-06 04:13:46 UTC",
+    "from": "f27ba872c84eaa592c2cdac320db647f38322fc7",
+    "to": "e33b4a589914d4fdfb608d9ed492cea70cb56619",
+    "files": 7,
+    "bytes": 38525,
+    "added": 7,
+    "modified": 0,
+    "deleted": 0,
+    "all_prefix": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/",
+    "all_previous_modes_shas_sizes_preserved": true,
+    "tree": "2543588ee6de71eeb3fbc698213d7e6074a05af8",
+    "blobs": [
+      10872,
+      10879
+    ],
+    "sources": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/INPUT_REUSE.md",
+        "bytes": 4866,
+        "git_blob_sha1": "f19a40546a0ecd8907c6b5f9e50ecd33fd23a5ec",
+        "sha256": "20dc533c91909fdf76ba8b2c338fa5d2470697cd14eae0d1c0879cd46e617d86"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/STATUS.md",
+        "bytes": 3387,
+        "git_blob_sha1": "9d2f1ed75d1deacea934895de51b66cd69d872c0",
+        "sha256": "ef39cf5e90f5a3b69d99d3795cc27d008a90ce7ea7d56edc714ce2d216c73b0a"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/SchurConsumer.lean.txt",
+        "bytes": 8073,
+        "git_blob_sha1": "3acb0153c434d8944fc66379840427b4436cf81b",
+        "sha256": "a0d4c908ed96b017a5b75775c2f21203466f16374984c24fa34200e5ec031441"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/prepublication-review.json",
+        "bytes": 1819,
+        "git_blob_sha1": "1ba8ddb74c1e2815583f54e46ff1eb5466c2dbbf",
+        "sha256": "8697e81f5bbf5559330bfc14994c06dc312a36e1fafa2f30e1a174e5b0974705"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-offline-draft-01/static-review.json",
+        "bytes": 13500,
+        "git_blob_sha1": "1f962225da282ef39009aa6b6551b0f4e80b45f5",
+        "sha256": "89cdc1ea71dc2a29e8c76ced2921206a8c7fba269bf22dc593c655241d5b0871"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-phase1-postpublication-independent.json",
+        "bytes": 1997,
+        "git_blob_sha1": "e41ef168fc54deb9e0abc562a4de5170036e2223",
+        "sha256": "c734832c8996042ef6f509387b412be60b98edca67233a6291c981d348ddcb5f"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/schur-consumer-phase1-postpublication-root.json",
+        "bytes": 4883,
+        "git_blob_sha1": "48d8c0ecd96f232f83330e97d3304a5458d9ce9a",
+        "sha256": "237d4b277f03773d88450931475074f8187f8328e4f0eaed88534730affe73a9"
+      }
+    ]
+  },
+  "preparation_ledger": {
+    "at_utc": "2026-12-06 04:12:51 UTC",
+    "head": "e33b4a589914d4fdfb608d9ed492cea70cb56619",
+    "comments": 548,
+    "last": 7451214804,
+    "comments_sha256": "c8af1066ea14c781145a4ae2df7069ae6b9ee12693283d31d1f2f6eb03daf3f9",
+    "tree_requested": "09f7b1dbd308ab635b694efc991383cd48aebe5c",
+    "tree_blobs": 10872
+  },
+  "planned_base": {
+    "commit": "e33b4a589914d4fdfb608d9ed492cea70cb56619",
+    "tree": "2543588ee6de71eeb3fbc698213d7e6074a05af8",
+    "full_tree_blobs": 10879,
+    "truncated": false
+  },
+  "native_execution": {
+    "Lean_commands": 0,
+    "type_queries": 0,
+    "axiom_queries": 0,
+    "canonical_T21_files": 0,
+    "candidate_printed_directives_only": {
+      "check": 2,
+      "print_axioms": 2
+    },
+    "expected_future_gates": "Execute both uncompiled predecessors first, then actual strict T21 consumer, complete predecessor types and native axioms, explicit joint targets and default Lake under original single-worker shared lock.",
+    "retain_all_failed_versions_and_raw_logs": true
+  },
+  "counts": {
+    "new_public_names": 0,
+    "anonymous_examples": 1,
+    "T19_complete_uncompiled_candidates": 2,
+    "T20_complete_uncompiled_candidates": 2,
+    "T21_complete_uncompiled_candidates": 1,
+    "T19_T20_T21_canonical_sources": 0,
+    "B10_completed_published_names": 98,
+    "last_joint_native_scope": 96,
+    "Theorem1": "OPEN"
+  },
+  "ownership": {
+    "prefix": "CriticalEmbedding/NewBatch10/",
+    "sole_canonical_target_claim": "CriticalEmbedding/NewBatch10/FirstJetSpacetimeChecks.lean",
+    "original_Reference_claim": 7415607827,
+    "geometric_assembly_claimed": false
+  },
+  "carried_actual_phase_one_postpublication_receipts": {
+    "root": {
+      "bytes": 2447,
+      "git_blob_sha1": "f76f66a48b952a6ac2be135f81024d6013e6fd43",
+      "sha256": "52a004ba32b014f38e89d73ad1f4f16d44ff19e4baf7fa965ab4fed8bc2e9e13"
+    },
+    "independent": {
+      "bytes": 1035,
+      "git_blob_sha1": "3388b8fe51dc770e4270d067a057f53e8cc5e7e3",
+      "sha256": "979c18304d4062f0efbbb1c175767b097165f3a24e98b1ff72a7a07a46724178"
+    }
+  },
+  "publication_rules": {
+    "root_only": true,
+    "fresh_full_ledger_and_head": true,
+    "expected_sha": true,
+    "force": false,
+    "branches": 0,
+    "new_agents": 0,
+    "descendants": 0,
+    "schedules": 0,
+    "automatic_wakeups": 0
+  }
+}
