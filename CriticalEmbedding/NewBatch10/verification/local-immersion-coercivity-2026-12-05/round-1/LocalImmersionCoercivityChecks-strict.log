@@ -1,0 +1,10 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.olean', 'CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean']
+@CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace ℝ F] {f : E → F} {a : E},
+  ContDiffAt ℝ 1 f a →
+    Function.Injective ⇑(fderiv ℝ f a) →
+      ∃ c, 0 < c ∧ ∃ U ∈ 𝓝 a, ∀ x ∈ U, ∀ y ∈ U, c * ‖x - y‖ ^ 2 ≤ inner ℝ (f x - f y) ((fderiv ℝ f y) (x - y))
+'CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

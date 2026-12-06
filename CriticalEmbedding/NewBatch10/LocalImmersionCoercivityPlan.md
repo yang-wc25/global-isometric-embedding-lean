@@ -1,0 +1,56 @@
+# A local lower bound for the chord paired with its endpoint derivative
+
+When a chord of a local parametrization is normal at its second endpoint, its inner product with every tangent vector there vanishes. A positive lower bound by the squared distance between its coordinates then forces the endpoints to coincide. This plan proposes one real-calculus estimate on a common neighborhood of a point. The intended application is the diagonal-neighborhood part of Reference L19. At this checkpoint both proposed Lean paths are absent, registration is pending, and this leaf has no compilation result. [Manuscript, lines 111–121](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex#L111-L121) · [L19–L21](../Reference/LEAF_OBLIGATIONS.md#L52-L54) · [Pointwise inverse and neighborhood argument](NormalZeroInverseReuse.md)
+
+## Public theorem
+
+The proposed source is `CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean`, namespace `CriticalEmbedding.NewBatch10`, with `open scoped Topology`. The proposed complete header is
+
+```lean
+theorem exists_local_chord_tangent_coercivity {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] {f : E → F} {a : E}
+    (hf : ContDiffAt ℝ 1 f a) (hinj : Function.Injective (fderiv ℝ f a)) :
+    ∃ c : ℝ, 0 < c ∧ ∃ U ∈ 𝓝 a, ∀ x ∈ U, ∀ y ∈ U,
+      c * ‖x - y‖ ^ 2 ≤ inner ℝ (f x - f y) ((fderiv ℝ f y) (x - y))
+```
+
+The radius and the positive constant are chosen before either endpoint. The derivative on the right is evaluated at the actual $y$. Only the **source** is finite dimensional. Its norm can be any real vector-space norm. The target can be an incomplete or infinite-dimensional real inner product space. For a zero-dimensional source every $x-y$ vanishes and $c=1$, $U=\mathrm{univ}$ satisfy the conclusion. The proof below covers this case through the finite-dimensional lower bound.
+
+The source dimension hypothesis converts injectivity alone into a uniform linear lower bound. For a counterexample after dropping that hypothesis, take the real space $E=F=\ell^2(\mathbb N)$ and the bounded injective linear map $A(e_j)=(j+1)^{-1}e_j$, with $f=A$ and $a=0$. Every neighborhood of zero contains a ball of radius $r>0$. Test $y=0$, $x=(r/2)e_j$ for every $j$. The displayed inequality would give $c\le(j+1)^{-2}$ for every $j$. This example is a mathematical boundary check for the statement.
+
+## Proof dependencies
+
+1. Set $A=Df(a)$. From `A.toLinearMap.injective_iff_antilipschitz` and `antilipschitzWith_iff_exists_mul_le_norm`, take $m>0$ with $m\|h\|\le\|Ah\|$ for every $h$. The first theorem handles a subsingleton source explicitly. The second theorem converts the anti-Lipschitz estimate to a positive real constant. [Finite-dimensional estimate](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Module/FiniteDimension.lean#L232-L249) · [Additive lower bound](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Group/Uniform.lean#L154-L163)
+2. Put $\delta=m/4$. Apply `(hf.hasStrictFDerivAt one_ne_zero).approximates_deriv_on_nhds` with positive `δ : ℝ≥0`. This produces $U_1\in\mathcal N(a)$ controlling $\|f(x)-f(y)-A(x-y)\|\le\delta\|x-y\|$ for **every pair** in $U_1$. Separately, `hf.continuousAt_fderiv one_ne_zero` gives $U_2\in\mathcal N(a)$, the preimage of the operator-norm ball of radius $\delta$ about $A$. Set $U=U_1\cap U_2$. These neighborhood APIs avoid a convex-ball construction. [Strict derivative](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/RCLike.lean#L58-L64) · [Two-point approximation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean#L74-L85) · [Operator continuity](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/Comp.lean#L816-L819)
+3. For $x,y\in U$ put $h=x-y$, $q=f(x)-f(y)$ and $t=Df(y)h$. `ContinuousLinearMap.le_opNorm` applied to $Df(y)-A$ gives $\|t-Ah\|\le\delta\|h\|$. With the preceding bounds and the triangle inequality, $\|t-q\|\le2\delta\|h\|$ and $\|t\|\ge(m-\delta)\|h\|=3\delta\|h\|$. [Operator norm bound](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Operator/Basic.lean#L231-L237)
+4. Apply `real_inner_le_norm (t - q) t`, rewrite using `inner_sub_left` and `real_inner_self_eq_norm_sq`. This gives $\langle q,t\rangle\ge\|t\|(\|t\|-2\delta\|h\|)\ge3\delta^2\|h\|^2$. The last inequality uses two nonnegative factor bounds, $\|t\|\ge3\delta\|h\|$ and $\|t\|-2\delta\|h\|\ge\delta\|h\|$. Take $c=3\delta^2$. There is no division by $\|x-y\|$. [Real inner square](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/Basic.lean#L394-L401) · [Cauchy–Schwarz](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/Basic.lean#L471-L476)
+
+## One anonymous normal-chord consumer
+
+`CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean` should import the producer and `Mathlib.Analysis.InnerProductSpace.Orthogonal`. The observer should print the complete type and native axiom closure of `CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity`, then check this single anonymous consumer with `open scoped Topology`.
+
+```lean
+example {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] {f : E → F} {a : E}
+    (hf : ContDiffAt ℝ 1 f a) (hinj : Function.Injective (fderiv ℝ f a)) :
+    ∃ U ∈ 𝓝 a, ∀ x ∈ U, ∀ y ∈ U,
+      f x - f y ∈ (LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ → x = y
+```
+
+Use the producer's same $U$. With $B=Df(y)$, `LinearMap.mem_range_self B.toLinearMap (x - y)` puts $B(x-y)$ in its actual range. `Submodule.inner_left_of_mem_orthogonal` gives $\langle f(x)-f(y),B(x-y)\rangle=0$ in the required order. If $x\ne y$, the lower bound is strictly positive. The normal fiber is the orthogonal complement inside the given ambient $F$. The argument works with the algebraic range and its orthogonal complement even if the ambient space is incomplete. [Range](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Module/Submodule/Range.lean#L72-L77) · [Orthogonality in the required order](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/Orthogonal.lean#L77-L84)
+
+## Reuse, attribution and validation
+
+Mathlib is pinned at `56a005855ea17e0b0958f73ec801ae140b0a1679`, GlobalEmbedding at `3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b`, and Lean at 4.35.0. The targeted producer entry modules are `Mathlib.Analysis.Calculus.ContDiff.RCLike`, `Mathlib.Analysis.Calculus.ContDiff.Comp`, `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv`, `Mathlib.Analysis.Normed.Module.FiniteDimension` and `Mathlib.Analysis.InnerProductSpace.Basic`. The additive lower-bound lemma is already in their import closure. All five entries and the observer's `Orthogonal` module had `.olean` artifacts when inspected. This is a cache inventory. The planned native checks still have to run. [Repository pins](../../lake-manifest.json)
+
+The original Reference theorem `exists_chart_antilipschitz_of_injective_fderiv` uses the same differentiability and rank hypotheses to bound chord **lengths** throughout a neighborhood. It does not evaluate $Df(y)$ in that bound. Its proof supplies the applicable pattern for strict two-point approximation. `ApproximatesLinearOn` compares chords against a fixed linear map. `IsCoercive` in Lax–Milgram concerns one bilinear form. In the project, `CriticalEmbedding.Installation.NormalStrain.normal_pairing_fderiv_zero` differentiates a tangent–normal orthogonality identity at one point. The signed two-endpoint estimate above adds the moving endpoint derivative. [Original Reference #2 publication](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7423922334) · [Height chord theorem](../Reference/HeightCharts.lean#L23-L44) · [Linear approximation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/InverseFunctionTheorem/ApproximatesLinearOn.lean#L65-L74) · [Bilinear coercivity](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean#L42-L61) · [Existing normal pairing](../Installation/NormalStrain.lean#L35-L43)
+
+The claim review covered Issue #1's 495 comments through `7447720544` and public main `70150979e151dd9d48a52cab7bc8f18721a5ced1`. It found no producer or prior specific claim for this normed-space estimate in the project or either pinned dependency. The B08 mapped-grid counting claim assumes an anti-Lipschitz estimate on a supplied set. T14–T16 address derivatives at a section zero and the actual normal-bundle inclusion. Original Reference retains the manifold charts, their assembly along the diagonal, normal sections, push-offs, uniform parameters and the intersection and parity results in L19–L21. [Grid separation registration](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7444738948) · [T16 registration](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7447543429) · [Reviewed main](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/70150979e151dd9d48a52cab7bc8f18721a5ced1)
+
+After separate registration and authorization, the proposed validation sequence is a targeted Lake build of the required entries, strict producer elaboration, strict observer elaboration, and a final Lake build of the observer and root `CriticalEmbedding`. Each strict invocation uses `-j 1 -DwarningAsError=true`. Inspect one full public type, one native axiom closure admitting only `propext`, `Classical.choice`, `Quot.sound`, and one anonymous application. Preserve source and run snapshots, raw exits and pre/post hashes in this leaf's own scope. Only a verified and published producer would add one public theorem. The main prescribed-metric theorem remains open.
+
+## Registration checkpoint
+
+Issue comment 7447871540 at 2026-12-05T23:49:50Z registered this unchanged 10,790-byte plan before either proposed Lean source existed. The source and claim inventory used main 72434fcd59c7bdb2bf80658d04a458e937236d13, tree a8ae49751c0cf1277c4160fb4383ff3c8c779dc1, 497 fully reviewed Issue comments and 2083 exact published external source/control files. The comment was read back in full. This checkpoint authorizes the stated leaf's implementation; it does not assert a T17 compilation result. The original Reference constructions and the prescribed-metric Theorem 1 remain open.

@@ -1,0 +1,370 @@
+{
+  "status": "verified_before_publication",
+  "registered_issue": 7447871540,
+  "registration_commit": "72434fcd59c7bdb2bf80658d04a458e937236d13",
+  "registration_tree": "a8ae49751c0cf1277c4160fb4383ff3c8c779dc1",
+  "registration_before_source": {
+    "plan_prefix": {
+      "bytes": 10790,
+      "git_blob_sha1": "18ad1ff9208d19c10e8a88e815778b97e8a4a5be",
+      "sha256": "51c9672c5c2b8677a1b63d8c949b9e9401d1c11f779dbef3fd43802d2033d91f"
+    },
+    "complete_registered_plan": {
+      "bytes": 11402,
+      "git_blob_sha1": "16c5a736cf8f8b9941f6271ee65e34d3b3e8231b",
+      "sha256": "6ccfe7e6015fa4302f256c50d85b79da15eca2d373dced0cc47a1c349e025f0e"
+    },
+    "producer_header_verbatim": true,
+    "anonymous_header_verbatim": true,
+    "both_paths_absent_in_fixed_registration_tree": true
+  },
+  "recomputed_input_counts": {
+    "input_hashes": 7,
+    "verification_implementation_hashes": 3,
+    "pinned_external_entries": 8
+  },
+  "recomputed_inputs": {
+    "input_hashes": {
+      "CriticalEmbedding/Foundations/Target.lean": {
+        "bytes": 1675,
+        "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+      },
+      "CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean": {
+        "bytes": 3842,
+        "git_blob_sha1": "65f72476ddbd37e08817ea56ee6c7a6e7000b873",
+        "sha256": "96159a1b4aea144d5891f7ffe3a77a0794c6fc8164201713998a62ddeb14b6a4"
+      },
+      "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean": {
+        "bytes": 1412,
+        "git_blob_sha1": "acec152c5ba4108f40d085863691974a83a88efb",
+        "sha256": "9f8d64c0862ad778d57f7b7c29acab19371e6cff9a92c0c09388b91bc88c6c21"
+      },
+      "CriticalEmbedding.lean": {
+        "bytes": 44,
+        "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+        "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+      },
+      "lake-manifest.json": {
+        "bytes": 3531,
+        "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+        "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+      },
+      "lakefile.lean": {
+        "bytes": 360,
+        "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+        "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      }
+    },
+    "verification_implementation_hashes": {
+      "CriticalEmbedding/NewBatch10/verify_local_immersion_coercivity.py": {
+        "bytes": 12516,
+        "git_blob_sha1": "26a40e39067852a04a9de2bc5fb79293653c4940",
+        "sha256": "1cc725ef2c0678ec800aa2d73cdf7b4d65cb258f8fc68c1428ef8258bf9afb7a"
+      },
+      "CriticalEmbedding/NewBatch10/verify_restriction.py": {
+        "bytes": 5404,
+        "git_blob_sha1": "3ea1664555144bf36db5472ea651e23d6d327284",
+        "sha256": "219413c23f69351bfdd2afb2e2f9cdc6bcf48e2c53548ca05ede3efee05eafa7"
+      },
+      "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityPlan.md": {
+        "bytes": 11402,
+        "git_blob_sha1": "16c5a736cf8f8b9941f6271ee65e34d3b3e8231b",
+        "sha256": "6ccfe7e6015fa4302f256c50d85b79da15eca2d373dced0cc47a1c349e025f0e"
+      }
+    },
+    "pinned_external_entries": {
+      ".lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/RCLike.lean": {
+        "bytes": 8467,
+        "git_blob_sha1": "3d28085d3bc1ee2b54d19cb0f956f67985aed896",
+        "sha256": "d6edae626a8205d182331f687c486cf0ad760047f8e2c4fc7cc448344d396f8a"
+      },
+      ".lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Comp.lean": {
+        "bytes": 44691,
+        "git_blob_sha1": "e6c0c59e63096669d9f85c48ec8e52c43624d987",
+        "sha256": "8872dfd6fab21e7e267d5bbe898dc70d2f695e405f5f34588518c9ace8deda92"
+      },
+      ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean": {
+        "bytes": 9804,
+        "git_blob_sha1": "71e98c3155fb5d88695caa53e59bf526432e74a8",
+        "sha256": "095c6add6eff9ef813a87d3f3e12d930d8880452cfe16b463609bb9743e8e516"
+      },
+      ".lake/packages/mathlib/Mathlib/Analysis/Normed/Module/FiniteDimension.lean": {
+        "bytes": 37378,
+        "git_blob_sha1": "2621b1116ba3fe77f7c9b9be75282a880e893b87",
+        "sha256": "29f678fceb142dc3500bef1cd6a0d6a18dbc4d20d2310c3c963a53cba5dfe4fe"
+      },
+      ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Basic.lean": {
+        "bytes": 47466,
+        "git_blob_sha1": "09d06e9147bd79a1edd6ee7cfc2b8a6ef9a68770",
+        "sha256": "82474b89f5565ab39507c3a9ac48044d6f266407c36dbc2d20be1e5a12ccf89d"
+      },
+      ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Orthogonal.lean": {
+        "bytes": 22154,
+        "git_blob_sha1": "9c0e1935f7d2c3b11bec0ecee72e3624a61841ea",
+        "sha256": "46f6a9a92e895d143095aa2b57e1d8825c3bf99441612b43995d393dd5e36a9d"
+      },
+      ".lake/packages/mathlib/Mathlib/Analysis/Normed/Group/Uniform.lean": {
+        "bytes": 21274,
+        "git_blob_sha1": "7cca05b8f90673823ed037a15a42de365ec3d124",
+        "sha256": "80a1a412b4d0465b276ea2803dc92993e9f5a93b5a7962ad075ae6dfa94ecb64"
+      },
+      ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/ApproximatesLinearOn.lean": {
+        "bytes": 21837,
+        "git_blob_sha1": "c0a9f8fbb7d3f42bf8e54bd9e80b72ec5a489ba2",
+        "sha256": "1bdbee423a344db6b034949d828d5090606388a1825a8c1eeadc45dfb7bc7b24"
+      }
+    }
+  },
+  "published_five_inputs_independently_fetched_byte_for_byte_at_registration": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "bytes": 1675,
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    }
+  },
+  "precondition": "same C1 map at a, injective fderiv at a, real normed finite-dimensional source, real inner product target",
+  "strict_observer_output": {
+    "name": "CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity",
+    "full_native_type": "@CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity : ∀ {E : Type u_1} {F : Type u_2}\n  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]\n  [inst_4 : InnerProductSpace ℝ F] {f : E → F} {a : E},\n  ContDiffAt ℝ 1 f a →\n    Function.Injective ⇑(fderiv ℝ f a) →\n      ∃ c, 0 < c ∧ ∃ U ∈ 𝓝 a, ∀ x ∈ U, ∀ y ∈ U, c * ‖x - y‖ ^ 2 ≤ inner ℝ (f x - f y) ((fderiv ℝ f y) (x - y))",
+    "lines_in_observer": [
+      2,
+      7
+    ],
+    "text_sha256": "a2b94a3c3f5e4c32216901ba61daed9147afbba03fdd9440f379150de32b8b93",
+    "instances": 5,
+    "only_source_is_required_finite_dimensional": true,
+    "requires_complete_target": false,
+    "query_count": 1,
+    "pretty_print_deepTerms": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "strict_producer_axioms": {
+    "CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "anonymous_application": {
+    "count": 1,
+    "uses_same_neighborhood_and_both_points": true,
+    "right_hand_derivative_at": "y",
+    "conclusion": "If the chord is perpendicular to the actual range of Df(y), then x=y.",
+    "extra_named_declarations": 0
+  },
+  "successful_attempts": 1,
+  "failed_compiler_attempts": 0,
+  "queued_at": "2026-12-05T23:54:14.745046+00:00",
+  "lock_acquired_at": "2026-12-05T23:57:42.326845+00:00",
+  "finished_at": "2026-12-05T23:58:17.024611+00:00",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+        "Mathlib.Analysis.Calculus.ContDiff.Comp",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Orthogonal"
+      ],
+      "started_at": "2026-12-05T23:57:42.337491+00:00",
+      "log": "published-dependencies.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T23:57:47.076747+00:00",
+      "bytes": 359,
+      "git_blob_sha1": "abfd372f232a43e2209f47a0f40e1ffe0cbcb3a0",
+      "sha256": "2ef7d3e349b0956aa6b62db235193a85d35fe9c6c0ea5464df0b601f5d06a4f5",
+      "elapsed_seconds": 4.739256,
+      "reported_Lake_jobs": 2496,
+      "warning_lines": 0,
+      "warnings": []
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.olean",
+        "CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean"
+      ],
+      "started_at": "2026-12-05T23:57:47.078456+00:00",
+      "log": "LocalImmersionCoercivity-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T23:57:55.443730+00:00",
+      "bytes": 351,
+      "git_blob_sha1": "731c7cd94786275347e48d88262e3a593d09e2d2",
+      "sha256": "518f4f3ab459b27cd8a762b407fd694f1d03ab50bb5f9784cfad591c981ad7bd",
+      "elapsed_seconds": 8.365274,
+      "reported_Lake_jobs": null,
+      "warning_lines": 0,
+      "warnings": []
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.olean",
+        "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean"
+      ],
+      "started_at": "2026-12-05T23:57:55.445277+00:00",
+      "log": "LocalImmersionCoercivityChecks-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T23:58:03.281998+00:00",
+      "bytes": 860,
+      "git_blob_sha1": "09562a01abe1b0264b459579d77272f3278480f5",
+      "sha256": "9f3d8ac698a36fbaa9c788a9222e8b1fd9c64f34e3922cf45905e41a6569c2f7",
+      "elapsed_seconds": 7.836721,
+      "reported_Lake_jobs": null,
+      "warning_lines": 0,
+      "warnings": []
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch10.LocalImmersionCoercivityChecks",
+        "CriticalEmbedding"
+      ],
+      "started_at": "2026-12-05T23:58:03.288732+00:00",
+      "log": "lake-build.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T23:58:17.020917+00:00",
+      "bytes": 3380,
+      "git_blob_sha1": "6a02ff80e958a574aaceea5056488a7f588d65ff",
+      "sha256": "2f66d61d7274eae00504051ef2f7b5fbfa4bfd3b99883c06851fd15b7083deb1",
+      "elapsed_seconds": 13.732185,
+      "reported_Lake_jobs": 2623,
+      "warning_lines": 8,
+      "warnings": [
+        {
+          "action": "Built",
+          "module": "CriticalEmbedding.NewBatch10.LocalImmersionCoercivityChecks",
+          "message": "warning: CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+        },
+        {
+          "action": "Replayed",
+          "module": "GlobalEmbedding.Paper.InducedMetric",
+          "message": "warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+        },
+        {
+          "action": "Replayed",
+          "module": "GlobalEmbedding.Paper.InducedMetric",
+          "message": "warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+        },
+        {
+          "action": "Replayed",
+          "module": "GlobalEmbedding.Paper.InducedMetric",
+          "message": "warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+        },
+        {
+          "action": "Replayed",
+          "module": "GlobalEmbedding.Paper.InducedMetric",
+          "message": "warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+        },
+        {
+          "action": "Replayed",
+          "module": "GlobalEmbedding.Paper.InducedMetric",
+          "message": "warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+        },
+        {
+          "action": "Replayed",
+          "module": "CriticalEmbedding.Foundations.Target",
+          "message": "warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+        },
+        {
+          "action": "Replayed",
+          "module": "CriticalEmbedding.Foundations.Target",
+          "message": "warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+        }
+      ]
+    }
+  ],
+  "receipt": {
+    "bytes": 7948,
+    "git_blob_sha1": "8e7b9eae294582fb816bcca7940842e0dedf0817",
+    "sha256": "020793afe8aa917a0da1661ad0821d04fc43d604922a568a9b54c8ced6e0b89f"
+  },
+  "source_and_runner_snapshots": {
+    "LocalImmersionCoercivity.lean.txt": {
+      "bytes": 3842,
+      "git_blob_sha1": "65f72476ddbd37e08817ea56ee6c7a6e7000b873",
+      "sha256": "96159a1b4aea144d5891f7ffe3a77a0794c6fc8164201713998a62ddeb14b6a4"
+    },
+    "LocalImmersionCoercivityChecks.lean.txt": {
+      "bytes": 1412,
+      "git_blob_sha1": "acec152c5ba4108f40d085863691974a83a88efb",
+      "sha256": "9f8d64c0862ad778d57f7b7c29acab19371e6cff9a92c0c09388b91bc88c6c21"
+    },
+    "runner.py.txt": {
+      "bytes": 12516,
+      "git_blob_sha1": "26a40e39067852a04a9de2bc5fb79293653c4940",
+      "sha256": "1cc725ef2c0678ec800aa2d73cdf7b4d65cb258f8fc68c1428ef8258bf9afb7a"
+    }
+  },
+  "raw_files": 8,
+  "gate_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "incremental_build_cache": true,
+  "proof_constant": "With a center lower bound m>0 take δ=m/4 and c=3δ². No division by the chord norm.",
+  "new_public_theorems": 1,
+  "new_definitions": 0,
+  "published_at_this_checkpoint": {
+    "all": 96,
+    "theorems_including_4_named_checks": 79,
+    "definitions": 17
+  },
+  "after_successful_publication": {
+    "all": 97,
+    "theorems_including_4_named_checks": 80,
+    "definitions": 17
+  },
+  "most_recent_actual_joint_coverage": 96,
+  "historical_I1_coverage": 91,
+  "theorem_one": "open",
+  "scope": "Euclidean coordinate estimate and one normal-chord exclusion on the same local set. Atlas changes and the global diagonal, push-off, uniform parameter and intersection construction remain with Reference L19–L21."
+}

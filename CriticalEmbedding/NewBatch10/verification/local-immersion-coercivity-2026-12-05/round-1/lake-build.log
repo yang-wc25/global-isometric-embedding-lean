@@ -1,0 +1,26 @@
+COMMAND: ['lake', 'build', 'CriticalEmbedding.NewBatch10.LocalImmersionCoercivityChecks', 'CriticalEmbedding']
+ℹ [2491/2499] Built CriticalEmbedding.NewBatch10.LocalImmersionCoercivity (3.3s)
+info: CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean:79:0: 'CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2499/2520] Built CriticalEmbedding.NewBatch10.LocalImmersionCoercivityChecks (5.0s)
+warning: CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean:10:0: @CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace ℝ F] {f : E → F} {a : E},
+  ContDiffAt ℝ 1 f a →
+    Function.Injective ⇑(fderiv ℝ f a) →
+      ∃ c, 0 < c ∧ ∃ U ∈ 𝓝 a, ∀ x ∈ U, ∀ y ∈ U, c * ‖x - y‖ ^ 2 ≤ inner ℝ (f x - f y) ((fderiv ℝ f y) (x - y))
+info: CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean:11:0: 'CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2581/2612] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2621/2623] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2623 jobs).

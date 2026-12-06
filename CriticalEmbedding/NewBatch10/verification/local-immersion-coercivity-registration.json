@@ -1,0 +1,16 @@
+{
+  "stage": "registered-before-source",
+  "id": 7447871540,
+  "created_at": "2026-12-05T23:49:50Z",
+  "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7447871540",
+  "head": "72434fcd59c7bdb2bf80658d04a458e937236d13",
+  "tree": "a8ae49751c0cf1277c4160fb4383ff3c8c779dc1",
+  "prior_comments_reviewed": 497,
+  "last_prior_comment_reviewed": 7447824177,
+  "verified_external_sources": 2083,
+  "plan_prefix_bytes": 10790,
+  "plan_prefix_git_blob_sha1": "18ad1ff9208d19c10e8a88e815778b97e8a4a5be",
+  "plan_prefix_sha256": "51c9672c5c2b8677a1b63d8c949b9e9401d1c11f779dbef3fd43802d2033d91f",
+  "full_issue_readback_equal": true,
+  "body": "【新增 B10 T17 先图单叶认领｜同一邻域双点弦与活动端点导数的正配对】\n\nfresh main72434fcd59c7bdb2bf80658d04a458e937236d13/treea8ae49751c0cf1277c4160fb4383ff3c8c779dc1；Issue497条全文按ID读至7447824177，最后main/claims再次未变。9ded→724完整未截断树82文件仅B05，2083外部源/控制逐published blob同步；无既有Lean/root/pin/own变化或删除。新5个B05实际production/consumer仍属环面Fourier/采样，不含此微分估计。两候选Lean在本地及固定完整tree均absent，无root AGENTS.md/claims/。T16已33/33真实发表及原独审重下载，已发96；本条不计入已证。\n\n仅领 CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean，唯一公名 exists_local_chord_tangent_coercivity；同前缀Checks只有一个anonymous真正normal-chord consumer。10790B LocalImmersionCoercivityPlan.md/Git18ad1ff9208d19c10e8a88e815778b97e8a4a5be/SHA51c9672c5c2b8677a1b63d8c949b9e9401d1c11f779dbef3fd43802d2033d91f，经root+原三直属同版全文核；phase1 22523B470d04f434d46be66b300a07d83e3319e31d76a2在0源/0编译时冻结。完整头：\n\n```lean\ntheorem exists_local_chord_tangent_coercivity {E F : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    [NormedAddCommGroup F] [InnerProductSpace ℝ F] {f : E → F} {a : E}\n    (hf : ContDiffAt ℝ 1 f a) (hinj : Function.Injective (fderiv ℝ f a)) :\n    ∃ c : ℝ, 0 < c ∧ ∃ U ∈ 𝓝 a, ∀ x ∈ U, ∀ y ∈ U,\n      c * ‖x - y‖ ^ 2 ≤ inner ℝ (f x - f y) ((fderiv ℝ f y) (x - y))\n```\n\n同(c,U)先于任意(x,y)，右侧是实际y处导数，不是固定中心A。DAG：A=Df(a)，已pin的injective_iff_antilipschitz与antilipschitzWith_iff_exists_mul_le_norm给m>0；δ=m/4，C¹→strict derivative的approximates_deriv_on_nhds给U1上所有双点误差，continuousAt_fderiv给算子δ邻域U2，取同U交集。h=x−y,q=f(x)−f(y),t=Df(y)h，得‖t−q‖≤2δ‖h‖且‖t‖≥3δ‖h‖。真实real_inner_le_norm和inner_sub_left给pairing≥‖t‖(‖t‖−2δ‖h‖)≥3δ²‖h‖²，取c=3δ²。不除‖h‖，E0和x=y同证明。F无需CompleteSpace/FiniteDimensional，E无需inner或Nontrivial。删除源有限维但仅留injective会被ℓ²上A e_j=e_j/(j+1)反驳；这是合同边界核查，不是原论文反例。\n\nChecks完整匿名结论是∃U∈𝓝a,∀x,y∈U, f(x)−f(y)∈(range Df(y))ᗮ→x=y。取同U，actual Df(y)(x−y)在其range，用inner_left_of_mem_orthogonal给恰好该signed pairing为0，再正下界闭合。无额外range closed/目标complete、M/s/ε/法管存在前提或新public wrapper。\n\n复用优先：原Reference.HeightCharts（7423922334）给同C¹+rank输入下弦长下界，未给moving endpoint signed pairing；Mathlib ApproximatesLinearOn只比较固定A，LaxMilgram是固定bilinear；Installation.NormalStrain是一点微分恒等；B08 G5假设已给antiLipschitz。均不重复本合同。生产direct public imports固定RCLike/ContDiff.Comp/IFT.FDeriv/Normed.Module.FiniteDimension/InnerProductSpace.Basic，observer另Orthogonal；6个cache entry已查仅为库存，实际门待跑。原Reference保留流形图册拼接、对角邻域D、原section/push-off、共同ε、off-diagonal交点/relative Sard/parity，不接管L19–21。\n\n登记后原proof实现producer，原defs实现唯一匿名Checks，原audit独立核查；root唯一共享锁四gate（实际deps、strict producer、strict Checks、末LakeChecks+root），7源/控制及验证/pinned API哈希逐门保持，完整头/native公理与失败工件如实保留。仅成功并发表后才增加1公定理到97，T16旧共同审计仍96/I1仍91。最新main expected_sha/force=false统一上传并全文读回；原三直属持续，无新队/孙代理/分支/强推/定时或自动唤醒。Theorem1开放。"
+}

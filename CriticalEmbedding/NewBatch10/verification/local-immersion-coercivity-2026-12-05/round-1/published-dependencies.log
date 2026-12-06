@@ -1,0 +1,2 @@
+COMMAND: ['lake', 'build', 'Mathlib.Analysis.Calculus.ContDiff.RCLike', 'Mathlib.Analysis.Calculus.ContDiff.Comp', 'Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv', 'Mathlib.Analysis.Normed.Module.FiniteDimension', 'Mathlib.Analysis.InnerProductSpace.Basic', 'Mathlib.Analysis.InnerProductSpace.Orthogonal']
+Build completed successfully (2496 jobs).

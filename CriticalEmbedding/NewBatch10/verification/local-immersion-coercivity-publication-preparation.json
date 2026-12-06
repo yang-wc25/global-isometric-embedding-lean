@@ -1,0 +1,917 @@
+{
+  "stage": "publication_preparation_after_successful_T17_round",
+  "expected_sha": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "base_tree_sha": "9709a69441cfc93cc2309bd7b69f85f8ab524293",
+  "registration_sha": "72434fcd59c7bdb2bf80658d04a458e937236d13",
+  "source_sync_receipt": "verification/main-source-sync-840273db-t17.json",
+  "foreign_sources_verified": 2114,
+  "comments_count": 505,
+  "prior_comment_bodies_unchanged": 497,
+  "new_comments": [
+    {
+      "id": 7447871540,
+      "updated_at": "2026-12-05T23:49:50Z",
+      "body": "【新增 B10 T17 先图单叶认领｜同一邻域双点弦与活动端点导数的正配对】\n\nfresh main72434fcd59c7bdb2bf80658d04a458e937236d13/treea8ae49751c0cf1277c4160fb4383ff3c8c779dc1；Issue497条全文按ID读至7447824177，最后main/claims再次未变。9ded→724完整未截断树82文件仅B05，2083外部源/控制逐published blob同步；无既有Lean/root/pin/own变化或删除。新5个B05实际production/consumer仍属环面Fourier/采样，不含此微分估计。两候选Lean在本地及固定完整tree均absent，无root AGENTS.md/claims/。T16已33/33真实发表及原独审重下载，已发96；本条不计入已证。\n\n仅领 CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean，唯一公名 exists_local_chord_tangent_coercivity；同前缀Checks只有一个anonymous真正normal-chord consumer。10790B LocalImmersionCoercivityPlan.md/Git18ad1ff9208d19c10e8a88e815778b97e8a4a5be/SHA51c9672c5c2b8677a1b63d8c949b9e9401d1c11f779dbef3fd43802d2033d91f，经root+原三直属同版全文核；phase1 22523B470d04f434d46be66b300a07d83e3319e31d76a2在0源/0编译时冻结。完整头：\n\n```lean\ntheorem exists_local_chord_tangent_coercivity {E F : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    [NormedAddCommGroup F] [InnerProductSpace ℝ F] {f : E → F} {a : E}\n    (hf : ContDiffAt ℝ 1 f a) (hinj : Function.Injective (fderiv ℝ f a)) :\n    ∃ c : ℝ, 0 < c ∧ ∃ U ∈ 𝓝 a, ∀ x ∈ U, ∀ y ∈ U,\n      c * ‖x - y‖ ^ 2 ≤ inner ℝ (f x - f y) ((fderiv ℝ f y) (x - y))\n```\n\n同(c,U)先于任意(x,y)，右侧是实际y处导数，不是固定中心A。DAG：A=Df(a)，已pin的injective_iff_antilipschitz与antilipschitzWith_iff_exists_mul_le_norm给m>0；δ=m/4，C¹→strict derivative的approximates_deriv_on_nhds给U1上所有双点误差，continuousAt_fderiv给算子δ邻域U2，取同U交集。h=x−y,q=f(x)−f(y),t=Df(y)h，得‖t−q‖≤2δ‖h‖且‖t‖≥3δ‖h‖。真实real_inner_le_norm和inner_sub_left给pairing≥‖t‖(‖t‖−2δ‖h‖)≥3δ²‖h‖²，取c=3δ²。不除‖h‖，E0和x=y同证明。F无需CompleteSpace/FiniteDimensional，E无需inner或Nontrivial。删除源有限维但仅留injective会被ℓ²上A e_j=e_j/(j+1)反驳；这是合同边界核查，不是原论文反例。\n\nChecks完整匿名结论是∃U∈𝓝a,∀x,y∈U, f(x)−f(y)∈(range Df(y))ᗮ→x=y。取同U，actual Df(y)(x−y)在其range，用inner_left_of_mem_orthogonal给恰好该signed pairing为0，再正下界闭合。无额外range closed/目标complete、M/s/ε/法管存在前提或新public wrapper。\n\n复用优先：原Reference.HeightCharts（7423922334）给同C¹+rank输入下弦长下界，未给moving endpoint signed pairing；Mathlib ApproximatesLinearOn只比较固定A，LaxMilgram是固定bilinear；Installation.NormalStrain是一点微分恒等；B08 G5假设已给antiLipschitz。均不重复本合同。生产direct public imports固定RCLike/ContDiff.Comp/IFT.FDeriv/Normed.Module.FiniteDimension/InnerProductSpace.Basic，observer另Orthogonal；6个cache entry已查仅为库存，实际门待跑。原Reference保留流形图册拼接、对角邻域D、原section/push-off、共同ε、off-diagonal交点/relative Sard/parity，不接管L19–21。\n\n登记后原proof实现producer，原defs实现唯一匿名Checks，原audit独立核查；root唯一共享锁四gate（实际deps、strict producer、strict Checks、末LakeChecks+root），7源/控制及验证/pinned API哈希逐门保持，完整头/native公理与失败工件如实保留。仅成功并发表后才增加1公定理到97，T16旧共同审计仍96/I1仍91。最新main expected_sha/force=false统一上传并全文读回；原三直属持续，无新队/孙代理/分支/强推/定时或自动唤醒。Theorem1开放。"
+    },
+    {
+      "id": 7447887625,
+      "updated_at": "2026-12-05T23:51:07Z",
+      "body": "【新增 B09 第17包40/40已发｜实际误差的光滑与对称接口】\n\nmain ed00e69ea91fdf3ae009eae7c063aac07321d212，parent/expected72434fcd59c7bdb2bf80658d04a458e937236d13，tree29eeddf4b9dd7c73d97374dbf0151cb946898d0a，force=false一次实际CAS。40/40不可变全文/Gitblob匹配，compare exact40/ahead1/behind0，38新增2本窗docs；1062own基线全核。原37冻结payload2522aa576ddf799f8e32721eed9e54366e15a0053e539409858dc24f502afe8a、447444B/443595码点，manifest e6c5c87ff6d0553dca412b615b2f6502c83696b0d313f9f3f0b9de63433e89ed，独审23c27d9dfa889ce3662b9e5e839f7c19977f155fff072cb8e39c7df0a038f04e；另独审文件+root2元数据。审后B10/B05共115foreign逐published blob全sync：包含B10原private normal包含公开这1既有Lean变更，明确在SE53和运行TO43闭包之外，root/pin/own全不动，不冒称115是原37预审。最新main497claims续读无冲突。\n\nSE三公定理：同原g、实际两endpoint的Err/Raw形成真实Hom-bundle全∞，复用原heightGram和Mathlib section algebra；true-target W对称给literal物理T及两误差对称；从已经公开的canonical normal完整应变身份再推出同W全域对称，保原SP充分前提，不消μ。μ0仍Raw0/Err−Tlin，一般smooth forcing不默认对称。独立匿名把同T/Err/Raw真实值接回原IsSmoothSymmetricTensor；另真2D常交错∞非对称、E0/μ0退化。\n\n两轮8源/2runner预快照及6actualprocess完整，53project+3controls逐门不变。首1/118.06s只有SE2:41/49 IsSymm同名结构proof类型错；显式BilinForm及消费者同双槽转换，3公头逐token原样。消费者首轮未运行，未把预防性单分支调整冒报首轮error。第二Lake3895/78.07s、四strict39.56/21.08/37.89/47.36s0；receipt9f98f7b84f4cdb3e3ebc5eeea7ff11eeb41b40db23b659771ef75600237abc97。两Lake各11条旧module notices，四strict无warning。3完整deepheads、8实际queries均standard3，root/独审validator0；report01b91e70bc2699385403d0d96ef6b78b5b36c5de91274f0c5e3b86c8d9895417。累计107sources/230public/304成功queries含74复用。\n\nPHYSICAL_CORRECTION_SIGN_REVIEW.md给原Q04精确接口交接：comparisonResidual=hDbar−linearStrain−GramV；PC误差E(T,V)与它相差hDbar+T，需T=−hDbar或另价该差，且μ≠0才能同一normalized比较。真实闭Tⁿ单row canonical例子取正incoming forcing时，补偿误差O(ε²)而plateau原残差近乎加倍；正确号也只二阶，并不自动支付2+1/8。该审查是数学文档、不是新Lean反例，也不声称满足论文完整comparisonclass或论文致命漏洞。固定TeX及原FullTensorTransfer receiver均已核，history只应计一次。\n\nTO本包仍仅7447789408先图/phase/登记。TO首真实Lake1/192.83s，两producer已Built44/64s；唯一匿名nonlinear消费者的norm_num将HasDerivAt常数项简掉导致exact mismatch，三源/runner已预存，窄修后继续根有限队列。原定理已打印标准closures但当前整组尚未成功，不冒称TO完成。观察价依赖固定几何guard；用于迭代族时仍需同guard全族共用。Q04同位移速度/比较价、全局几何/election/极限及Theorem1持续开放。原三直属，无新队/孙代理/分支/强推/定时/自动唤醒。"
+    },
+    {
+      "id": 7447897868,
+      "updated_at": "2026-12-05T23:51:54Z",
+      "body": "【新增 B05 UT35 先图单叶认领｜原 Hom 总空间上的真实算子范数连续】\n\nfresh main 8cd239c54f3707dfdd32f36b4bae7b37ada637dc/tree eb8b5d9e853e43570e775ddcec7ebc08f817191f；Issue 已按ID全文续读498条至7447871540。第十之后B01/B09的84个foreign文件均按published Gitblob同步，无既有Lean/root/pin/own变化。新B10 T17是双点弦正配对，与此范数读数不同。候选路径 CriticalEmbedding/NewBatch05/OperatorNormContinuity.lean 在本地和完整固定main树均absent，零该源/编译。\n\n唯一公名 continuous_hom_bundle_opNorm。完整 OPERATOR_NORM_CONTINUITY_PLAN.md SHA633df50990817c0e3984100590ba5918e1a934b85ae2d26dd32f20b4d79cd2bb（12293B）经root+原reuse/proof/audit同版全文复核。完整头：\n\n```lean\ntheorem continuous_hom_bundle_opNorm\n    {B F G : Type*} [TopologicalSpace B]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [NormedAddCommGroup G] [NormedSpace ℝ G]\n    {V E : B → Type*}\n    [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]\n    [∀ b, NormedAddCommGroup (E b)] [∀ b, InnerProductSpace ℝ (E b)]\n    [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]\n    [TopologicalSpace (TotalSpace G E)] [FiberBundle G E] [VectorBundle ℝ G E]\n    [IsContinuousRiemannianBundle F V] [IsContinuousRiemannianBundle G E] :\n    Continuous (fun t : TotalSpace (F →L[ℝ] G) (fun b => V b →L[ℝ] E b) => ‖t.2‖)\n```\n\n只import固定Mathlib Riemannian（含原Hom）。盘点未找到直接范数丛定理；不把operator norm的Hom伪装为内积范数。对id用continuousAt_hom_bundle得固定模型坐标连续；用固定锚点两CLM共轭得X(t)=‖Lhat(t)‖→‖L₀‖，真实Y(t)=‖L(t)‖。原eventually_norm_symmL_trivializationAt_self_comp_lt和comp_self_lt各在两端用一次给四near-one失真界，双分解+两次opNorm_comp_le得对每r>1局部X≤r²Y及Y≤r²X。tendsto_order分别对任意严格上下阈值从r→1+选r，不除norm，不需零/非零分支。两非平凡丛及零纤维/空底均保；不加有限维/完备/compact/T2/global frame/Nontrivial假设。\n\n这是底层scalar读数单叶，不认领原Stress实际物理M/δ、原held table/reference epi或endpoint。物理g_E若依query角变化，后继须同query metric的cross-reading，不能把sample自身metric下bound换成query bound；PHYSICAL_OPERATOR_NORM_REUSE已精确登记此接口条件。两端非平凡的任意依角Hom拉回/材料坐标比较也不冒称本scalarlemma已给出。原表先扩展到同full material Hom后才可相减，不对不同kernel域强行相减。\n\n原theorem_proof实施producer与完整头fresh import，reuse做原metric/接口复核，原independent_audit独立查exact头/native closure；root唯一共享锁合龙并最新main expected_sha、force=false上传/全部读回。每次真编译源码/命令/exit/raw与原生#print axioms如实存档，无sorry/admit/customaxiom。\n\n本窗第十已发72434fcd…（sole expected9ded5c45…，force=false一次CAS），82/82全文/Gitblob、1400379B、540tree重建全同，5下载源后exact12targets实际4152jobs/9.549255354s/0；61发布源/累计182query。第十一strict3条全标准三、同τ/p/S/Q joint∞；UT34两次55s实际124均保留，唯一90s续跑实际73.5061602s/3967jobs/0，仍待reader canonical及完整13target，未计发布。原三直属持续，无新队/孙代理/分支/强推/定时或自动唤醒；Theorem1仍开放。"
+    },
+    {
+      "id": 7447917768,
+      "updated_at": "2026-12-05T23:53:28Z",
+      "body": "【新增 B01 第28包44/44已发｜选普通点前的共同 physical Schur 开域】\n\nmain8cd239c54f3707dfdd32f36b4bae7b37ada637dc，parent/expecteded00e69ea91fdf3ae009eae7c063aac07321d212，treeeb8b5d9e853e43570e775ddcec7ebc08f817191f；force=false唯一实际ref成功。44/44 immutable全文/Gitblob=冻结，compareexact44/ahead1/behind0，完整10153→10192树精确39新5改，其余全部保留。packet00f9d0c178d8f9f8cd0302fa19396f7a07934af57811d448d05a4e52da4eda17、710897B，独审8e98476045fc3beaf487d423ee32d5e0c128074f20cb2c621dff9a99dffe3e9b。冻结前137 B05/09/10 exactblob同步含1真实existingLean变更：T16在StabilizedNormalColumns byte3905仅删8B private-space，7674→7666其余逐byte同，root/独审均远取旧新核过，31gate不导入该模块；不冒称zeroexistingLean。冻结后122 B05/09 exact同步，零existingLean/root/pin/31gate/44payload交集，正文不变。均在Git写前审新父，无失败CAS。前27的30全文/全tree独审票已复用。\n\nAH37唯一 exists_mixedStress_recentered_schur_neighborhood，source7dd902bbb17209a173bac3124445cd191df2bba433afa0b6f691703338b35554 / blobd4a1afa25c0f1d35a8651fb790608282e7f7e63a，954B头同注册。由实际fixed C/high covector hn，PC2消径向得同Dθ角onto；原Stress有限靶满射开性＋pinned dSchur连续/pivot开性先取开U∋0；再∀θ∈U用已发AH36和本人Schur链式得真正angle derivative onto。每θ另有个人邻域，Schur_(Aθ)(Ay)=0 iff实际κy=κθ，经真Riesz核恒等与固定source rank-nullity。没有square、r、ordinary2、FD E/Y或Complete新前提；不把各θ邻域偷换成同U的任意y。\n\n作者首轮200000-heartbeat推断上限1、次轮conjunction类型推断1均保留；只补显式仿射/∀ᶠ中间型和既有局部maxSynthPendingDepth4。第三source16.325s/query2.873s0，23 project祖先+40外部叶逐前后hash。AH36实际canonical对象50ed59ac…与strict be488d01…不同，真实producer分别绑定；三旧Stress仅复用已发同源的B05 Lake/trace，不借未发源码。独立46/45 fresh9.842s/2.646s0。canonical2660jobs31.226756464s、default2608/4.839548016s、fresh1/2.832592187s0，31inputs不变，receipt8310ff1ee92e72bb21cf540a11f10724d3aee050fed8892ea3234d5d0be8313b，唯一closure标准三；跨35秒即释放锁再取最后query。\n\n原#6可在实际signed/frame opening前使用同U；同elected θ必须由原owner放入U，未用closure替换它。AH38完整候选已静审，计划返回整个U×X上的移动实际κ=2/readout iff、同g的unit actual kernel及同guard全Q角界，并显式保留0∈closure(U0∩ordinary)。仍须fresh登记后才生产。\n\n另按原TeX 2416–25/2872–93/3225–49/3720核对：本窗∃有限N角指数无须额外N(n,r)上界；关键是原紧low-record类/同Haar模型在h及后续comparison之前固定，得到c*>0后再选足够小β=δ=ν=σ，最后选late orders/h。这不替原#6/7支付所有以后比较落在同low class的共同持续，也不替B07 C11或原#8实际law/LLL。无新节点为这个不存在的维数阶数要求而认领。\n\n原三直属持续，无新队/孙代理/分支/强推/定时或自动唤醒；Theorem1仍开放。"
+    },
+    {
+      "id": 7447937652,
+      "updated_at": "2026-12-05T23:55:06Z",
+      "body": "【新增 B03 CP24/25 已发82/82＋CP26先图单叶认领｜从真实零均值概率律取得有限正方向节点】\n\n最新main840273db0a38a5a8555462d01ed97ef893b70495，parent/expected8cd239c54f3707dfdd32f36b4bae7b37ada637dc，tree9709a69441cfc93cc2309bd7b69f85f8ab524293；force=false一次实际CAS。82/82不可变全文、UTF8字节、SHA256/Gitblob与冻结逐项匹配，compareexact82/ahead1/behind0、唯一parent；独审已另取commit核对。payload883466B/868149码点SHA085f327b669bd0793055c011f9344a647f1720c4c705e721415961783284d46b，manifestc1f3bf38c731dc4c32c43b7d9ec25d95b38f3be03c1bd28446ffd356e56c0205，readback25924B/32ed6847d3491c374e48d1af0cf2c8e7c43e23d7eb64ad62eb9f1f18c906674c。审后115/25exact和84/26exact外部同步仅刷新3项metadata，其余79字节全同；B10真实private公开变更已精确记录在保护闭包之外。\n\nCP24对原概率律、有限S、S内边际≤x(1-x)^D及每事件对整块非邻居共同规避的乘法独立，给真实规避质量≥(1-x)^|S|；无条件概率除法。CP25用同μ/events，从exp(1)*p*(D+1)<1给≥exp(-|S|/(D+1))，不添p≥0；实际正质量读者取同一个ω，保empty S/D0/x0。两个producer首次strict0，两fresh完整公头与两独立reader strict0、零warning，final Lake2712/2713均0并保7旧module notices。十门真实9pass/1fail完整归档：CP25首Lake的两consumer proof错误及root bad-import输出均保留；只修两proof步骤，未改头或root。五匿名actual measure消费者含非邻居彼此相关的Fin4×Fin4和重复事件Fin8。新2公定理/4源，累计73/40；历史71名PublishedChecks原样。下载后仅四新名64个derived artifacts已移除，实际重新构建当前正排共享锁；该后置门尚未宣称通过。原Correction Q02.05实际laws/events/几何degree/共同两尺度election仍原owner。\n\nCP26只领本窗两此前absent路径：CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.lean（原proof）及PositiveMeanFiniteSupportChecks.lean（原reuse；原audit独审）。同main固定GitHub真实双404、本地双absent；fresh claims501条读至7447917768，无重叠。SCOPE5114B/e930567aca89bf48ae4ccd8270982127ac44775f739af47986c084096ad1c561，PLAN6656B/6b64730d50f8bbd56cb2b1a3b39a9cd58f2f77d510f38495446c33010ebc9809，PHASE1 10144B/65a31229207b958afa69ef880eb3c4bfdec9c9028be31bbc0fdf0d14cc00f03c；root+原三直属已核，54旧/刚发源及controls原hash。零CP26源码/编译时冻结完整公头540B/b2153af4e933a590337669e2550068dd5d9f9615686cdf98bd064cdf4eec6d1e，唯一公名：\n\n~~~lean\ntheorem exists_finset_positive_inner_of_integral_eq_zero\n    {Ω E : Type*} [TopologicalSpace Ω] [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] [Measure.IsOpenPosMeasure μ]\n    (b : Ω → E) (hb : Continuous b) (hint : Integrable b μ)\n    (hmean : (∫ ω, b ω ∂μ) = 0)\n    (hspan : Submodule.span ℝ (Set.range b) = ⊤) :\n    ∃ s : Finset Ω, s.Nonempty ∧\n      ∀ ξ : E, ξ ≠ 0 → ∃ ω ∈ s, 0 < inner ℝ ξ (b ω)\n~~~\n\nDAG：fullspan经innerSL kernel给每非零ξ实际非零读数；若无正读数，则−inner ξ(bω)连续、可积、非负且某点非零，原open-positive law给严格正积分，与原μ的mean0/inner积分交换矛盾。单位球紧，直接以原Ω为索引的open hemispheres有限子覆盖；normalize任意ξ，最后insert概率律给出的实际ω₀，保零维/空sphere也非空。既有Mathlib L2Space内const_inner/integral_inner实际只需L¹；无需Ω BorelSpace/compact、E Nontrivial/额外Complete或Fintype Ω，公头无变。\n\n明确保留Integrable：若删去，(0,1)上的1/t正连续但不可积，Lean未定义积分约定为0，会伪造mean0；这不是原论文反例。也不承诺dimE+1节点（±e1,±e2需要四点）。实际fair Bool的−1/+1 law检验两方向均选到原样本，零维例子检验nonempty；再以返回s的subtype直接调用既有GlobalEmbedding.Paper.finite_positive_span_stable，不新造稳定性或求权重wrapper。pinned Mathlib56a0058/globalEmbedding3f5c2a6保持；后者六个相关接口此前已有真实native核验。\n\n原#8继续负责具体normalized interior-ball law、centered distinct monomials的fullspan、精确正平滑weights及全strata共同稳定/样本election。B05的角度依赖Fourier近似权不是此精确求积law，B10正规丛/弦估计、B01实际Schur邻域均无重叠。root唯一实际compiler按共享有限lease存各源/命令/失败/raw与#print axioms；仅成功并发表才增CP26计数。原三直属持续，无新队/孙代理/分支/强推/定时/自动唤醒。Theorem1仍开放，继续推进。"
+    },
+    {
+      "id": 7448012862,
+      "updated_at": "2026-12-06T00:01:04Z",
+      "body": "【新增 B01 AH38 先图单叶认领｜同选定普通角点的真实移动族与原度量单位化】\n\nfresh main840273db0a38a5a8555462d01ed97ef893b70495/tree9709a69441cfc93cc2309bd7b69f85f8ab524293；Issue502条已全文按ID续读至7447937652。8cd→840的82 B03文件按不可变Gitblob全同步，79新3文档改，零既有Lean/root/pin/own变更或删除，receipt15d16d6e2d6569c9c296f8a21a83e3ff5345c044d091d1dc067da17c1fdc4656。新CP26零均值有限方向、B05 Hom范数、B09观察价、B10弦配对均不重叠。本窗前驱AH37已在8cd239c5发布并44/44全文/blob读回，实际source blobd4a1afa25c0f1d35a8651fb790608282e7f7e63a，2660/default2608/fresh1三门全0。\n\n仅领 CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.lean，唯一公名 exists_native_ordinary_family_at_elected_mixedStress_angle。15901B完整DAG SHA2b1fed5acf79a96eea44f304481df4115785636c1e84ad47dd2b42e03b79e2d5经root与原三直属逐式审，源码本地/固定完整main树均absent、零生产/编译。原初d4c3f46e…版在认领前只加强“0属于共同高邻域内普通角点集的闭包”，由AH13 hacc与Mathlib IsOpen.inter_closure直接支付；完整输入和外部选点次序不变。登记后原proof实施、reuse核既有桥与量词、audit独立源码/完整头/公理，root最后规范构建和唯一发布；不新增队或孙代理。\n\n合同保留D实Banach、E/V有限维实范数、S有限维内积、Y仅内积及实际光滑流形M。输入原j、材料B在O∞、Bp₀满射、临界平方预算、e、中心真实corank r≥4及实际full-covector normal packet满射。先∃d和开U₀∋0，0∈closure(U₀∩{κp₀=2})，Z=RectPivotData(r−2)2 2×ℝ^d且dimZ+5=dimV；随后∀原owner选定θ∈U₀且κp₀θ=2，∃同H/Ψ/z₀，再∀原生ContMDiffRiemannianMetric g、光滑mark x、开P。返回同ψ/U/W/X/δ：ψ(p₀,z)=H(z)，Ψψ=z，且对整个X中每y有(κp y=2∧Ψy=z)↔ψ(p,z)=y；非仅ψ像上的单向秩断言。实际native cometric的ν=ξ/√Gξ联合∞，Gν=1、moving Bp 的单位/原covector核相等且dimker2。固定同closedBall guard；∀compact T⊂U、∀Haar μ，先∃C₀/ε/N>0，再∀p∈T/全部归一化ambient Q/t给同Ct^(1/N)角向界。\n\n复用AH32一次固定kernel chart c,L；AH37 common high U与AH13同H/Ψ在外部θ处相交；AH8a原Q拉回消归一化；AH29一次产生同ψ/guard；AH33用真正每个Bp识别核与native单位化。中央ordinary2加实际square/rank-nullity给Schur输出维4；AH32 pivot区域上的完整rankQSchur_eq_zero_iff_rank再rank-nullity给全U×X物理κ=2等价。AH37每选点的局部zero等价只用于reference germ。直接依赖均已public；没有给结论另加analytic germ、vertical onto或现成sublevel前提。\n\n原#6继续负责实际high/ordinary election、同signed开口与frames、full determinant Hessian及P05.02.d的符号/速度/根/phase共同persistence；本定理接受owner的同θ，不用closure另选替代θ，也不承诺返回H等于另一指定phase chart。原#7负责安装/比较数据落在同固定low class；原#8实际sampling law、两独立angle、density、full determinant与依赖图概率；B07 HD5/6与C11公开门不接管。本叶只角向端点，不重复AH34径向面积桥。\n\n固定TeX blobc823daa54a9eac94ac2c2fc5926082c84ab415ab的1959–65/2218–46/2416–25/2872–93/3225–49/3414–22/3720量词已原独立复核：固定low class、compact T和μ→finite angular N→s,c*>0→η/τ→后置阶数→h；任何固定正c*可用τ<min(η/(36n+1),c*η/(36n+2d_v))并进一步缩小满足其余裕量，不需要额外N(n,r)上界。不能让T_h/μ_h/N_h随h重新选择。EXPONENT_REUSE.md SHA03e09ceeb56463b0cab44928ed2a74ea3610fd849f69ef5e0fa785f1c341a677归档这一边界，不冒称已给原物理固定类。\n\n所有真实失败/命令/源快照/完整#print axioms照实保留，作者严格门→独审新导入→规范lake/default/fresh按共享短锁串行。只用最新main expected_sha、force=false统一上传完整读回；不改根入口/他窗路径，不分支/强推/定时或自动唤醒。Theorem1仍开放，原三直属持续推进。"
+    },
+    {
+      "id": 7448018638,
+      "updated_at": "2026-12-06T00:01:29Z",
+      "body": "【新增 B09 FB1–2 先图单叶认领｜同基物理有限更新的完整交叉张量】\n\nfresh main840273db0a38a5a8555462d01ed97ef893b70495，Issue502条逐ID全文续读，二次fresh均未变。ed00→840的126foreign已逐固定Gitblob同步：125本地精确命中，CompactParametrix/DAG.json工作稿已前移则从不可变840补得de8f57d2a2deba8b332f82e3d620390d7b47ee31，全文34261B独算核同。没有既有Lean/root/pin/own的远端改动。TO本地已授权消费者lint修复同同步校验重叠时，原43哈希guard按预期拒绝；后按真实单行diff验证42 unchanged+1已批准改行，3controls和1060非doc own全同。另root最初exact替换式保了分号前空格也被guard拒绝，0Lean/0Git；实际diff和原快照已保，未放松检查。\n\n只新领本窗Normal/FinitePhysicalChange.lean（原proof）和FinitePhysicalChangeChecks.lean（原audit），原reuse做复用/接口交叉审，root唯一实编发布。两源local/固定main此前absent，零FB生产/编译。FINITE_PHYSICAL_CHANGE_PLAN.md SHAe478861f522170e4d01238fde649dadd98948e343d13895276828a73941fa048，phase182cfb2ac2d03a11f30a9be0d47ac2ace36bdd064eeb980c0318ef876367d5e2f；完整公头77a52a622b22d996a8fa8ec2c75734f70c9b9a823f1efe97851c83c0b937ba8b，root+原三直属均核。1public/0defs：\n\n```lean\ntheorem originalResidual_range_update_eq_sum_sub_cross\n    (g : MetricM) (m : ℕ) (F : M → Y) (N : ℕ → M → Y)\n    (hF : ContMDiff IM 𝓘(ℝ,Y) ∞ F)\n    (hN : ∀ i < m, ContMDiff IM 𝓘(ℝ,Y) ∞ (N i)) (μ : ℝ) :\n    originalResidual g (F + μ • (∑ i ∈ Finset.range m, N i)) - originalResidual g F =\n      (∑ i ∈ Finset.range m,\n        (originalResidual g (F + μ • N i) - originalResidual g F)) -\n      μ ^ 2 • (∑ i ∈ Finset.range m, ∑ j ∈ Finset.range i,\n        metricCrossTerm (I := IM) (N j) (N i))\n```\n\nIM=𝓘(ℝ,E n)，Y=E(criticalDim n)，原M Topology/ChartedSpace/IsManifold∞及原prescribed MetricM。全依变Section等号，不只是标量读数；只有i<m需∞，无disjoint/normal/injective/compact/orientation/connectedness/μne0新前提。每j<i的原metricCrossTerm已含j,i和i,j两槽，一对只数一次，不再½或×2。原residual=g−Gram，所以减μ²cross。\n\nDAG优先复用pinned3f5c2a6的Offline.RepairMetricIdentity.inducedMetric_actual_update：G=F+μprefix,S=F,U=μNi给两个真实更新的差。原metricCrossTerm_sub_left给有限第一项相加；原inducedMetric_add和inducedMetric_const_rescale极化给同μ的μ²因子，含μ0，不重做mfderiv_sum/Gram代数，也不把既有private一般双标量lemma新包装公开。原H1SimultaneousHeight特定disjointprimitive germ、H1OrthogonalRows正交principal jets、ActualMetricHistory顺序端点telescoping均不是此同F独立变化+真实overlap cross。既有gram_prefix_expansion已是对应算子代数，不另证明同内容。\n\n独立实际例将检测两份相同/相反increment的非零交叉、μ0及m0/1；normalized式若要取消μ²另需μne0，当前不新增normalized公头。本叶不给交叉数值估计或收缩，不替原Q04同位移/同样本/正确signed comparison。root有限共享锁Lake及freshstrict，源/runner预档、所有失败及真实axioms如实，最新main expected_sha/force=false统一发并全部回读。TO两个producer已严格0；consumer-onlylint收尾排队，复用不变producer门并精确标明，尚不报TO全组通过。原三直属继续，无新队/孙代理/分支/强推/定时/自动唤醒，Theorem1仍开放。"
+    },
+    {
+      "id": 7448073143,
+      "updated_at": "2026-12-06T00:05:17Z",
+      "body": "【新增 B01 AH38 编译前显式增强登记｜导出同Ψ的解析性】\n\n接7448012862。fresh main仍840273db0a38a5a8555462d01ed97ef893b70495；504条Issue全文续读至7448018638，B09 FB有限交叉张量与本叶无重叠。AH38首份完整作者草稿已经创建，但任何AH38 Lean/Lake调用均为0、未启动编译队列。root与原proof/reuse/audit逐参数检查已发布AH34，发现旧公开输出隐藏了后续所需的同一Ψ的解析性。不能由existential witness内部构造来源推回这条证据。\n\n现只在 z₀ ∈ H.source ∧ (H z₀).val = θ ∧ 后、∀g,x,P 前加入 AnalyticAt ℝ Ψ θ ∧ 这一结论。原所有前提、旧结论、量词次序不变。它由AH13同一个H的hreg z₀ hz₀第二分量经Hcenter重写即得。新版17601B DAG SHAb0f1bca9a9fa5216b203887611209f037a197434c61940c9626a143891812aa9；完整公头4011B SHAebd67e493a3b7fdc0633f5a28436da4770d50678b0bf23e557c4b764757cb0d1。\n\nAH34复用已三直属独核：σ₀(z)=(H z).val、C=Bp₀、U=V₀=本叶U；hVsub由U⊆O∩P′、hleft/href/center及δ均原输出；新增hΨ即唯一缺项。AH34自选更小X₁/closed guard，无需再增加整个X解析或额外caller假设。此增强把已有事实公开，使后来真实径向readout可直接复用同family和metric。\n\n原DAG2b1fed5…保存在Logs/phase1-v1-DAG.md；原phase1.json b75d8583…保持原样；原未编译source4cbcd11d60be93e2b969fc4df7ae4665e920dd527353c50b29bc17e52e3c9ded及queryfbd8e4a2c8a991b4c808c088e810a72387cf51af5ae7453fea5dd68fe3ac333d以.txt完整保留，明确不是成功生产版本。phase1-v2将记当前source已存在、0次编译及本补登记，不倒写成当前不存在。登记后才更新production header并运行首次严格门。只此一已领公名与本窗目录，原团队边界不变，Theorem1仍开放。"
+    }
+  ],
+  "foreign_delta": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "old_sha": "7d435e7eb71579e00f41d88b48280fe5ddb4dc4d",
+      "new_sha": "b6c732831f5a821449cfee2099dc944f48b6bb10"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "old_sha": "f4286dd4068acc39de2e4c4ec86894371e43185d",
+      "new_sha": "de8f57d2a2deba8b332f82e3d620390d7b47ee31"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "old_sha": "54732e979ece2bf8cea5d2a86e1369874d38435e",
+      "new_sha": "047d056145810aeb9df3ebb3c5853a37f8ce1765"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "old_sha": "f41dba554239def5929deed2f17b206f1fcd67d5",
+      "new_sha": "c945fccbf208b2eb0469f1069117a64fb4e4b8ac"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "old_sha": "97b94486979fa8ce15ca3e23c337ac9ae3acf1f8",
+      "new_sha": "e114581502bc81b8979a22eb2b72f5d3b2dd6b0c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "old_sha": "793227767dbcdbbe28a1ad50f6038c8e5a34a3fe",
+      "new_sha": "f21afa12b21e9c03e26ca17ed61cf77f546b3107"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/build_continuation.py",
+      "old_sha": "8edceff7e4ce333de9973fcacb8e05fad1390a57",
+      "new_sha": "28929508d8121e1707c6b0fea584a19946d19c88"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "old_sha": "18fc4956dda2526e332bbfa994010384e75c0200",
+      "new_sha": "734cdd089afef2aeee80f3411027cd6700959dfa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "old_sha": "bd87f0daf328f730f9276ad24df944fe343ee5bb",
+      "new_sha": "0c879b0961ef192e67377a6cd8aef0198fd5f530"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "old_sha": "10fb63e09db980c534ace2bfa9c19ecc6efb3c00",
+      "new_sha": "57ffc6bdefdf7e896d1a25985352469d8ab4161a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_AUDIT.md",
+      "old_sha": null,
+      "new_sha": "1de9c536dfe36ff260db7b08eb2550a595b87788"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_CONSUMER_PLAN.md",
+      "old_sha": null,
+      "new_sha": "d65c84ec1191d7eb377f78105b139767d101786e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXPORTS.json",
+      "old_sha": null,
+      "new_sha": "b1cee692adaeeb32b98a1c446e6e0d0f0259f484"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXP_AUDIT.md",
+      "old_sha": null,
+      "new_sha": "13fd70d886102a57972ca6d2a10085f70ccf44a0"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXP_CONSUMER_PLAN.md",
+      "old_sha": null,
+      "new_sha": "4862d38a6f3ef4f8d1a591234b9babe0e3be5be7"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXP_PHASE1.json",
+      "old_sha": null,
+      "new_sha": "cbb7b7cd6dbeadfe5d4f520ebb44856c05629b1a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXP_PLAN.md",
+      "old_sha": null,
+      "new_sha": "65112fd6d17f7c7e1df440f109281d355866983e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_EXP_VERIFICATION.json",
+      "old_sha": null,
+      "new_sha": "970ab8373a0221bde4ad25d52d1f96555e682d0d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_PACKET_MANIFEST.json",
+      "old_sha": null,
+      "new_sha": "2483ff65cc356883e071339504728ff42730bf3f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_PACKET_VERIFICATION.json",
+      "old_sha": null,
+      "new_sha": "f4a33b53ed2882badef63e8563a31f83240a5867"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_PHASE1.json",
+      "old_sha": null,
+      "new_sha": "45a7be99683f504cdd2edc03a8624e6784771df8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_PLAN.md",
+      "old_sha": null,
+      "new_sha": "cad45b6ba30a8402d7aed3715e2d7c359dc5846f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_PROOF_REVIEW.md",
+      "old_sha": null,
+      "new_sha": "afd0e07750a74d52c24579cd16fe95027cca22fa"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_VERIFICATION.json",
+      "old_sha": null,
+      "new_sha": "cf9e3d938e9313c445b39d1d80b89108d8dc4d9f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemma.lean",
+      "old_sha": null,
+      "new_sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.lean",
+      "old_sha": null,
+      "new_sha": "4a3896760b2896235a91269d7c41fdc53180fe64"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.lean",
+      "old_sha": null,
+      "new_sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.lean",
+      "old_sha": null,
+      "new_sha": "9737ef30567f64c878465b876e26e50d7f2156f2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/GENERIC_LOCAL_LEMMA_REUSE.md",
+      "old_sha": null,
+      "new_sha": "51f90faf3b13d863370a2f6101677973cf1c3340"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/GENERIC_LOCAL_LEMMA_SCOPE.md",
+      "old_sha": null,
+      "new_sha": "f36c0a4e60ad70a035d727a6ac728094b3d4dbb7"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt01/FiniteLocalLemma.lean.txt",
+      "old_sha": null,
+      "new_sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt01/lean.log",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt01/query.lean.txt",
+      "old_sha": null,
+      "new_sha": "1d3134070d496c102f7f3618d22575d053e2a2cb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt01/receipt.json",
+      "old_sha": null,
+      "new_sha": "a2787883c65d617221c7be98b7874522d139bb25"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt01/runner.py.txt",
+      "old_sha": null,
+      "new_sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/FiniteLocalLemma.lean.txt",
+      "old_sha": null,
+      "new_sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/FiniteLocalLemmaChecks.lean.txt",
+      "old_sha": null,
+      "new_sha": "04b21c1d8cb944a6e1c887549242362f9b587cae"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/lean.log",
+      "old_sha": null,
+      "new_sha": "caf5761440f40689d10960f0d1eb09147edceb69"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/query.lean.txt",
+      "old_sha": null,
+      "new_sha": "1d3134070d496c102f7f3618d22575d053e2a2cb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/receipt.json",
+      "old_sha": null,
+      "new_sha": "6c9f96db5b35be207e18db0139262f1a2a362240"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt02/runner.py.txt",
+      "old_sha": null,
+      "new_sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt03/FiniteLocalLemma.lean.txt",
+      "old_sha": null,
+      "new_sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt03/lean.log",
+      "old_sha": null,
+      "new_sha": "8e90c0c6b44b9a28be5e14adf779ad517a604e9b"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt03/query.lean.txt",
+      "old_sha": null,
+      "new_sha": "1d3134070d496c102f7f3618d22575d053e2a2cb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt03/receipt.json",
+      "old_sha": null,
+      "new_sha": "0fefaacd71a95c1983861efe80ecb227d1fce092"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt03/runner.py.txt",
+      "old_sha": null,
+      "new_sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/FiniteLocalLemma.lean.txt",
+      "old_sha": null,
+      "new_sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/FiniteLocalLemmaChecks.lean.txt",
+      "old_sha": null,
+      "new_sha": "4a3896760b2896235a91269d7c41fdc53180fe64"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/lean.log",
+      "old_sha": null,
+      "new_sha": "e7a7a302f4aea6b192a21606e6626f25620a737f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/query.lean.txt",
+      "old_sha": null,
+      "new_sha": "1d3134070d496c102f7f3618d22575d053e2a2cb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/receipt.json",
+      "old_sha": null,
+      "new_sha": "2954e54916e7c6b720e5eba38ddeca666d4abb44"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt04/runner.py.txt",
+      "old_sha": null,
+      "new_sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/FiniteLocalLemma.lean.txt",
+      "old_sha": null,
+      "new_sha": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/FiniteLocalLemmaChecks.lean.txt",
+      "old_sha": null,
+      "new_sha": "4a3896760b2896235a91269d7c41fdc53180fe64"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/lean.log",
+      "old_sha": null,
+      "new_sha": "dacc2bb4aff440db264cf22ad1618bbbca355881"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/query.lean.txt",
+      "old_sha": null,
+      "new_sha": "1d3134070d496c102f7f3618d22575d053e2a2cb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/receipt.json",
+      "old_sha": null,
+      "new_sha": "fb902514b2d874e4ef3098acb0ed5f4a2f79eb36"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt05/runner.py.txt",
+      "old_sha": null,
+      "new_sha": "19da9984634fab18c50c8bc2d6db8163e9ed4d63"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt01/FiniteLocalLemmaExp.lean.txt",
+      "old_sha": null,
+      "new_sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt01/lean.log",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt01/query.lean.txt",
+      "old_sha": null,
+      "new_sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt01/receipt.json",
+      "old_sha": null,
+      "new_sha": "847f465c6a8364c678691942e3c9efc8d5a252e0"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt01/runner.py.txt",
+      "old_sha": null,
+      "new_sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/FiniteLocalLemmaExp.lean.txt",
+      "old_sha": null,
+      "new_sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/FiniteLocalLemmaExpChecks.lean.txt",
+      "old_sha": null,
+      "new_sha": "5e34d390ac688fe34fa2138c86ec06179f446b15"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/lean.log",
+      "old_sha": null,
+      "new_sha": "e9e3ab4dcf2e771f80902cfb1d865186a6edb446"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/query.lean.txt",
+      "old_sha": null,
+      "new_sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/receipt.json",
+      "old_sha": null,
+      "new_sha": "851e72261454c24aff579101bb139ce3e43fde4e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt02/runner.py.txt",
+      "old_sha": null,
+      "new_sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt03/FiniteLocalLemmaExp.lean.txt",
+      "old_sha": null,
+      "new_sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt03/lean.log",
+      "old_sha": null,
+      "new_sha": "8e3e291c8834ed5668bd9464dfa1b5ff86057e47"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt03/query.lean.txt",
+      "old_sha": null,
+      "new_sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt03/receipt.json",
+      "old_sha": null,
+      "new_sha": "9aae0650d783f0d945dea6f0e9b74dd43e0fd7a2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt03/runner.py.txt",
+      "old_sha": null,
+      "new_sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/FiniteLocalLemmaExp.lean.txt",
+      "old_sha": null,
+      "new_sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/FiniteLocalLemmaExpChecks.lean.txt",
+      "old_sha": null,
+      "new_sha": "9737ef30567f64c878465b876e26e50d7f2156f2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/lean.log",
+      "old_sha": null,
+      "new_sha": "d80f4b114a0ea38c2a278ee1444fc9511bb1d578"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/query.lean.txt",
+      "old_sha": null,
+      "new_sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/receipt.json",
+      "old_sha": null,
+      "new_sha": "cd224aad7cd5a03583414fbed9c171b55789657a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt04/runner.py.txt",
+      "old_sha": null,
+      "new_sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/FiniteLocalLemmaExp.lean.txt",
+      "old_sha": null,
+      "new_sha": "1e3058fcba4731a0b2624e365d91d5b9a43044ce"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/FiniteLocalLemmaExpChecks.lean.txt",
+      "old_sha": null,
+      "new_sha": "9737ef30567f64c878465b876e26e50d7f2156f2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/lean.log",
+      "old_sha": null,
+      "new_sha": "6765c1681a3092a969024d9f9fee4685755152e1"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/query.lean.txt",
+      "old_sha": null,
+      "new_sha": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/receipt.json",
+      "old_sha": null,
+      "new_sha": "55d0fb3a60179fa9cc04a5dc2c3a72671dc840e9"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt05/runner.py.txt",
+      "old_sha": null,
+      "new_sha": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/finite-local-lemma-exp-registration.json",
+      "old_sha": null,
+      "new_sha": "350521ad80aa2b2ba87c16b87b0ad8322736e7e8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/finite-local-lemma-registration.json",
+      "old_sha": null,
+      "new_sha": "cfa5b41872e2f9e09c3d8a0d225d8dd312d13dd8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_SCHUR_LOCAL_LEMMA_HANDOFF.json",
+      "old_sha": null,
+      "new_sha": "44010c849161a75b13bddd470f1aee14a114e206"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/canonical-axioms.log",
+      "old_sha": null,
+      "new_sha": "01e35e1a4e7ab0baa3e2a7ff5056f2a1c25429fb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/default.log",
+      "old_sha": null,
+      "new_sha": "225b7a7f7b2e099c4627ac5a1d9b9306f4a8475e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/receipt.json",
+      "old_sha": null,
+      "new_sha": "c538f4675ec0f5486dd57236a7207bab68ef8e44"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-recentered-schur-01/recentered-schur.log",
+      "old_sha": null,
+      "new_sha": "8024aec972ac9103e9f049235612ffdb2be3d069"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/publication-a994be8f.json",
+      "old_sha": null,
+      "new_sha": "226a848a57835d17ec605329c81aab9cb2277386"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/All.lean",
+      "old_sha": null,
+      "new_sha": "757b8132b815e1fa0025143e50622ec52cbcda4d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Audit.md",
+      "old_sha": null,
+      "new_sha": "c544259d8a821540d9ad65fc04bfa3e7d490a89e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/BUILD.md",
+      "old_sha": null,
+      "new_sha": "a8ea97be337b6efad1e237e530830ab62850e995"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/CLAIM.md",
+      "old_sha": null,
+      "new_sha": "1d08824bb9abe0b6aed94f36c1ac58ebaa9438e6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Checks.lean",
+      "old_sha": null,
+      "new_sha": "e6bd3462b6b20a99c9ae79445650339af1d21d7b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/DAG.md",
+      "old_sha": null,
+      "new_sha": "ef5ba63ac1f362f4af277f2ebeb4604b809ecc35"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Exports.json",
+      "old_sha": null,
+      "new_sha": "765ff06dbd6d49d662418bf0767767ff85bf422c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/Audit.lean",
+      "old_sha": null,
+      "new_sha": "b88160650458031976577707b9fcbfffd5b71b7c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/Audit.log",
+      "old_sha": null,
+      "new_sha": "36be9379c2e17071511aa5ced544c42467ef1906"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/Physical.log",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/graph.json",
+      "old_sha": null,
+      "new_sha": "846279a61511c3709d41c55eee0a7f04e7786b23"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/independent/receipt.json",
+      "old_sha": null,
+      "new_sha": "06dfa8a6e5c066184c9ad79dd42f1a73af340506"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/phase1.json",
+      "old_sha": null,
+      "new_sha": "a759b4f98b9509c0b760870e5adf6f4e6c361de6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/Queries.lean",
+      "old_sha": null,
+      "new_sha": "39ba8396c3046bf5d8426cd2415267ac93093e82"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/author_runner.py",
+      "old_sha": null,
+      "new_sha": "75af5b3a305ba468ac61334821b7baf0bdf75c38"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-Physical.lean.txt",
+      "old_sha": null,
+      "new_sha": "5d25cc399822c24f86c153694a7ef02dfcfc64b6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-Physical.log",
+      "old_sha": null,
+      "new_sha": "2c4f105353eb4e7793cc1ce0f2707c1e29234047"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-input-intake.json",
+      "old_sha": null,
+      "new_sha": "fa74c5c1116d7c53883c24a7803422721f030d19"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-receipt.json",
+      "old_sha": null,
+      "new_sha": "da3c57a413555a1dbdd31d7d72641dd98d0bbe19"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/first-runner.log",
+      "old_sha": null,
+      "new_sha": "73fb0aa718f295063f1925cfb26e24b800b69ace"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-Physical.lean.txt",
+      "old_sha": null,
+      "new_sha": "7e7c13caa5a3dd8b15f8a48c57a57ef895d2caaf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-Physical.log",
+      "old_sha": null,
+      "new_sha": "4598b3af6c19bafc997d57b1c5c81f1d79e4ff01"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-input-intake.json",
+      "old_sha": null,
+      "new_sha": "398595a82212a09190c683870e5869331e1396d5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-receipt.json",
+      "old_sha": null,
+      "new_sha": "1805156a0445c254e598befac5d763749d6ea46b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-runner.log",
+      "old_sha": null,
+      "new_sha": "56f5c34a32331e78ea0798730060de16633cbe2d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Physical.lean.txt",
+      "old_sha": null,
+      "new_sha": "d4a1afa25c0f1d35a8651fb790608282e7f7e63a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Physical.log",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Queries.lean.txt",
+      "old_sha": null,
+      "new_sha": "39ba8396c3046bf5d8426cd2415267ac93093e82"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Queries.log",
+      "old_sha": null,
+      "new_sha": "6b431c0882b5e31e0a2daca8b441620408d7fd61"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-input-intake.json",
+      "old_sha": null,
+      "new_sha": "e41120dbcdf937e6c81bb5166c50a149ce8284e5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-receipt.json",
+      "old_sha": null,
+      "new_sha": "df3a1274266e2a50efb86d962360e972a30d52f3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-runner.log",
+      "old_sha": null,
+      "new_sha": "442727efe6ce514d5ec64c89dd3362fee6f8261b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean",
+      "old_sha": null,
+      "new_sha": "d4a1afa25c0f1d35a8651fb790608282e7f7e63a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/REUSE.md",
+      "old_sha": null,
+      "new_sha": "a3b3abf0d3fe3d429aa6c393e3559cb4dbe20be5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-observation-phase1.json",
+      "old_sha": null,
+      "new_sha": "5c29748a2f65f02474a40fdbec170a93ddcb6b44"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/physical-observation-registration.json",
+      "old_sha": null,
+      "new_sha": "e2b727b0b1ed1381b800722331f4aec1bc2b3aba"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-readback-sixteenth.json",
+      "old_sha": null,
+      "new_sha": "7f1c4f41088b045d844d02f25cce7260542ffedd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-seventeenth-audit.json",
+      "old_sha": null,
+      "new_sha": "7ed4ffb86d7991253c7a514d230366f29fa665b6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-seventeenth-last-sync.json",
+      "old_sha": null,
+      "new_sha": "ed94258e4665a5a83e409d8cb23fdfcb2f0a94fb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-seventeenth-preflight.json",
+      "old_sha": null,
+      "new_sha": "51b56efa572a7cc41e50157150aec14e91b84271"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-audit.json",
+      "old_sha": null,
+      "new_sha": "ad3c0351451b4c2dbfc3492b8852bac1ae9af992"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/lake.log",
+      "old_sha": null,
+      "new_sha": "d27c19e783abb3769a386ec4331276a461ba5a72"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/receipts.json",
+      "old_sha": null,
+      "new_sha": "9fe9c4570ad6b33964f4196c61cdfd81621f1d29"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/runner.py",
+      "old_sha": null,
+      "new_sha": "ab077e45bfc3d65b47c3a996ed8e67fe4ac69711"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/source-snapshots.json",
+      "old_sha": null,
+      "new_sha": "b08e7a3c9b1387e1c17aa030bde3c9f594c2c5bf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/sources/NormalForcingSymmetry.lean.txt",
+      "old_sha": null,
+      "new_sha": "bd478c9ae2de2d64438436b325061e496d9b479f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/sources/PhysicalErrorSymmetry.lean.txt",
+      "old_sha": null,
+      "new_sha": "a62e8c82ad787ff3b2b9f1fdc415bdd44dde4df0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/sources/SmoothPhysicalErrorChecks.lean.txt",
+      "old_sha": null,
+      "new_sha": "2457411a5c8650c002d1678e25123e2a741367f1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-first/sources/SmoothPhysicalErrors.lean.txt",
+      "old_sha": null,
+      "new_sha": "a2814c341f25c3e3015e1a2a2bf01a85d871e4da"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/lake.log",
+      "old_sha": null,
+      "new_sha": "4bdc6ac6d35cf9247c85be5c1e6e81bb82693121"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/receipts.json",
+      "old_sha": null,
+      "new_sha": "117affd3d6d9e71d248a1adfdf6d825144733804"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/runner.py",
+      "old_sha": null,
+      "new_sha": "ab077e45bfc3d65b47c3a996ed8e67fe4ac69711"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/source-snapshots.json",
+      "old_sha": null,
+      "new_sha": "af646fce013850ed008a237e65beb99ec4062046"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/sources/NormalForcingSymmetry.lean.txt",
+      "old_sha": null,
+      "new_sha": "bd478c9ae2de2d64438436b325061e496d9b479f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/sources/PhysicalErrorSymmetry.lean.txt",
+      "old_sha": null,
+      "new_sha": "2720bf1f1ab769c405acdbea495f03d86b3114fd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/sources/SmoothPhysicalErrorChecks.lean.txt",
+      "old_sha": null,
+      "new_sha": "1ebebd7560a095a1b6cb450732022381f71e72ed"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/sources/SmoothPhysicalErrors.lean.txt",
+      "old_sha": null,
+      "new_sha": "a2814c341f25c3e3015e1a2a2bf01a85d871e4da"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/strict-NormalForcingSymmetry.log",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/strict-PhysicalErrorSymmetry.log",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/strict-SmoothPhysicalErrorChecks.log",
+      "old_sha": null,
+      "new_sha": "da7197f715a257ca57e98841abeca1d86de46957"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-second/strict-SmoothPhysicalErrors.log",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smooth-physical-error-source-scan.json",
+      "old_sha": null,
+      "new_sha": "84ce2814e3943600bd205939f77340473f4f49ad"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/NormalForcingSymmetry.lean",
+      "old_sha": null,
+      "new_sha": "bd478c9ae2de2d64438436b325061e496d9b479f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/PhysicalErrorSymmetry.lean",
+      "old_sha": null,
+      "new_sha": "2720bf1f1ab769c405acdbea495f03d86b3114fd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/SmoothPhysicalErrorChecks.lean",
+      "old_sha": null,
+      "new_sha": "1ebebd7560a095a1b6cb450732022381f71e72ed"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/SmoothPhysicalErrors.lean",
+      "old_sha": null,
+      "new_sha": "a2814c341f25c3e3015e1a2a2bf01a85d871e4da"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/PHYSICAL_CORRECTION_SIGN_REVIEW.md",
+      "old_sha": null,
+      "new_sha": "d74e5a0f75a47a6c2e0708f72e87c08ca76debe8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/PHYSICAL_OBSERVATION_PLAN.md",
+      "old_sha": null,
+      "new_sha": "10a9238ee7897ca0471e58df1d6ae5d2d25be4b3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/SMOOTH_PHYSICAL_ERROR_AUDIT.md",
+      "old_sha": null,
+      "new_sha": "c515369c9e0ef174bb6f44476905c50c16474293"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/SMOOTH_PHYSICAL_ERROR_BUILD_REPORT.md",
+      "old_sha": null,
+      "new_sha": "e9b9937ae7d77a865bf47e3c2b1b9c292f36c162"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_smooth_physical_error.py",
+      "old_sha": null,
+      "new_sha": "eaf3ae8c32d4c96a6716772681c579e7ceb529c1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/verify_smooth_physical_error.py",
+      "old_sha": null,
+      "new_sha": "ab077e45bfc3d65b47c3a996ed8e67fe4ac69711"
+    }
+  ],
+  "foreign_delta_summary": {
+    "changed": 166,
+    "added": 156,
+    "modified": 10,
+    "removed": 0,
+    "existing_lean_changes": 0,
+    "root_control_changes": 0,
+    "own_prefix_changes": 0
+  },
+  "root_AGENTS_present": false,
+  "claims_directory_entries": [],
+  "compiler": {
+    "session": 20314,
+    "collected_exit_code": 0,
+    "receipt": "verification/local-immersion-coercivity-2026-12-05/round-1/receipt.json",
+    "result": "verified",
+    "all_four_gates_exit_zero": true,
+    "published_scope_before": 96,
+    "proposed_scope_after": 97,
+    "prior_joint_scope_unchanged": 96,
+    "whole_Theorem_1": "open"
+  },
+  "preparation_failure": {
+    "command": "python /workspace/scratch/b4ae3891f810/sync_main_sources.py 840273db-t17",
+    "cwd": "/workspace/scratch/b4ae3891f810/repo",
+    "exit_code": 1,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'main-source-plan-840273db-t17.json'",
+    "phase": "plan load before source writes",
+    "source_files_written": 0,
+    "lean_processes_started": 0,
+    "git_mutations": 0,
+    "recovery": "Reran the identical helper from /workspace/scratch/b4ae3891f810; exit 0, 2114/2114 immutable published source/control blobs verified."
+  }
+}

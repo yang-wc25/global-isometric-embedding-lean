@@ -1,0 +1,560 @@
+{
+  "stage": "phase1-before-registration-and-source",
+  "at": "2026-12-05T23:48:47.038692+00:00",
+  "head": "72434fcd59c7bdb2bf80658d04a458e937236d13",
+  "tree": "a8ae49751c0cf1277c4160fb4383ff3c8c779dc1",
+  "comment_count_root": 497,
+  "last_comment_reviewed": 7447824177,
+  "plan": {
+    "bytes": 10790,
+    "git_blob_sha1": "18ad1ff9208d19c10e8a88e815778b97e8a4a5be",
+    "sha256": "51c9672c5c2b8677a1b63d8c949b9e9401d1c11f779dbef3fd43802d2033d91f"
+  },
+  "blueprint": {
+    "bytes": 20791,
+    "git_blob_sha1": "4ad8beba545db5a289f8ae6d71593cd01558fd41",
+    "sha256": "8e403ef8e2784330363c10c19049b5ab914863ee78a444b035ac90cc06a94813"
+  },
+  "absent_source_paths": [
+    "CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean",
+    "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean"
+  ],
+  "absent_in_remote_complete_tree": true,
+  "root_AGENTS_present": false,
+  "claims_paths": [],
+  "external_published_source_sync": {
+    "receipt": "verification/main-source-sync-7243.json",
+    "exact_count": 2083,
+    "delta_since_own_T16": [
+      {
+        "path": "CriticalEmbedding/NewBatch05/CLAIM.md",
+        "before": "69f06c043d83310295759d5474ae1729f8f04440",
+        "after": "6372c19ab12e2f12bbf49aa81394e238173c2e1e"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/DEPENDENCIES.md",
+        "before": "5b8b8f9a8a5f069c24d8298021fc2bc5adc1960a",
+        "after": "676f7e3a98db740a538cfe8e7c0527cb162071f6"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/README.md",
+        "before": "cb3ed7701abc75770e19f02d74fe7d7165dd2bc9",
+        "after": "245da9f5c97c7a8e0675bc2df824304c9e0f1c54"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/VERIFICATION.md",
+        "before": "c2fe517562ea7013547674891af46d2db800580e",
+        "after": "6805347903a15212c2e4d6aa53303199aa77c49d"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/AUDIT_TORUS_APPROXIMATION.md",
+        "before": null,
+        "after": "4c78377a155a5bdade050e4c2f6e0e0b0e80e46f"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/AllTorusApproximation.lean",
+        "before": null,
+        "after": "83ee44d23a1e1c2c672da96554ce1d631b8c5ed1"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean",
+        "before": null,
+        "after": "8309dc8bc3576ec7c6065edf5ac5cedf520af8c1"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/FourierAngleBridge.lean",
+        "before": null,
+        "after": "38706549d384fb083e9ba43d5693b61ec5d54414"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/SAMPLED_COEFFICIENT_SECTION_REUSE.md",
+        "before": null,
+        "after": "eea291f21adae211600b2e74d54a56f8f8430e91"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/TORUS_APPROXIMATION_PACKET_PLAN.md",
+        "before": null,
+        "after": "8183d634827f81f82c9de8f775b7833abf37b69a"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/TORUS_POLYNOMIAL_DENSITY_PLAN.md",
+        "before": null,
+        "after": "32f50d997df3bf4b8b0ca7a78336319045c2d03c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/TORUS_SAMPLING_PLAN.md",
+        "before": null,
+        "after": "670232ceab2cedbc0489e1868f147e53ca92c683"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/TORUS_SMOOTHNESS_PLAN.md",
+        "before": null,
+        "after": "19fe9194857336b0758ef53f45002f2369490163"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.lean",
+        "before": null,
+        "after": "724a10dcccb19faaa2e533579e9df4c13b1cef8a"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean",
+        "before": null,
+        "after": "ccd826a15830268dd4327e276be6e12dfeb644b0"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksTorusApproximation-01.lean",
+        "before": null,
+        "after": "8309dc8bc3576ec7c6065edf5ac5cedf520af8c1"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/FourierAngleBridge-01.lean",
+        "before": null,
+        "after": "da8cf77bd7e913d3e3c2f085540e912226fd568b"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/FourierAngleBridge-02.lean",
+        "before": null,
+        "after": "38706549d384fb083e9ba43d5693b61ec5d54414"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusPolynomialDensity-01.lean",
+        "before": null,
+        "after": "724a10dcccb19faaa2e533579e9df4c13b1cef8a"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusPolynomialDensityReader-01.lean",
+        "before": null,
+        "after": "066eaed7b0ccf5ddd519a1908d3325c10fa72786"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSamplingWeights-01.lean",
+        "before": null,
+        "after": "34d191ff307fd6a1ffdee7b67296498de5251a31"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSamplingWeights-02.lean",
+        "before": null,
+        "after": "ccd826a15830268dd4327e276be6e12dfeb644b0"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/checks-torus-approximation-independent-01.json",
+        "before": null,
+        "after": "198518347e5df132db49da458f0d4698467150dc"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/checks-torus-approximation-independent-01.log",
+        "before": null,
+        "after": "3871e77355d362c6ac439741478a90fc820912c2"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/checks-torus-approximation-root-review-01.json",
+        "before": null,
+        "after": "c9b0cb472de7ac416468486cf48754d0d8e358e0"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/consumer-sources/FourierAngleAudit-01.lean",
+        "before": null,
+        "after": "5a551bdbc006583907a781a9dd91f0421d2bda3e"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/consumer-sources/TorusSamplingAudit-01.lean",
+        "before": null,
+        "after": "a4881797c3c030382ca9675222d5973918afb92b"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-01.json",
+        "before": null,
+        "after": "820e648ec0f5c6528cc3a1ea047bd2dadd8c5b4b"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-01.log",
+        "before": null,
+        "after": "8939d29b283fb60c593d85603339c12c7268ba71"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-02.json",
+        "before": null,
+        "after": "2f4e7a417045d431b0b1e00703fa1430ccfe81f7"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-02.log",
+        "before": null,
+        "after": "7e2812efee9093ba25224f4db4008b1d83056a79"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-dependencies-001-01.json",
+        "before": null,
+        "after": "ce1425ccb89be08f591ceb9265f68f65878fb6a6"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-dependencies-001-01.log",
+        "before": null,
+        "after": "7f73e8408e0c42ef54192bcf2262008b44751ca8"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-dependencies-002-01.json",
+        "before": null,
+        "after": "01a0d4ad5a3f29c94402a2395148638beed5b358"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-dependencies-002-01.log",
+        "before": null,
+        "after": "c11583fca14bdd877d0ae0b2be2d92e4d04743de"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-dependencies-plan-01.json",
+        "before": null,
+        "after": "bf8900e4ab292d8eb397f2eed250534986f6ec0e"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-dependencies-runner-01.py",
+        "before": null,
+        "after": "59b9eefc23186a51b145444bd4cfda7817d93bfe"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-independent-01.json",
+        "before": null,
+        "after": "22741e4600c7255feb72b4cf157789e46d33c866"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/fourier-angle-independent-01.log",
+        "before": null,
+        "after": "9edc1ea6bea41cb98ea90a8682d1f488451b324b"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/main-sync-47.json",
+        "before": null,
+        "after": "80fbd0038f4c5c5effa38d150542bac1ebc91afb"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/main-sync-48-impact-01.json",
+        "before": null,
+        "after": "7f5982c1601e0d4556df9b23dd7c117c5c51a209"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/main-sync-48.json",
+        "before": null,
+        "after": "d7b14c09bbef40d081ec86efab3690aad72fd48f"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-final-selection-audit-01.json",
+        "before": null,
+        "after": "3b0fbabfe59afd6f86c60858a09998146a939457"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-initial-candidate-01.json",
+        "before": null,
+        "after": "24e1c6af93f0b26768f1972152905f6aa5ad94b0"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-initial-manifest-01.json",
+        "before": null,
+        "after": "b73fd40b2028190d072ca94bb4dd711074e824d7"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-lake-01-scope.json",
+        "before": null,
+        "after": "f165699989faf4f79bdfac450d94dba3931cb149"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-lake-01.json",
+        "before": null,
+        "after": "76f4fdb11183dd90cc47789db585459b1ad4bac8"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-lake-01.log",
+        "before": null,
+        "after": "780b3f609375d60189ba683fd4928317de976afe"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-manifest.json",
+        "before": null,
+        "after": "5db764a9b6c451b8a9362f49bc2b508e97e1c4e4"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-packing-script-review-01.json",
+        "before": null,
+        "after": "4bfed27efdd6fa466c36e8616c80bbaec825cf1e"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-packing-script-review-02.json",
+        "before": null,
+        "after": "ed13d123ae2024a0bb25ac4ccae71e96338f1fa8"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-pre-lake-scope.json",
+        "before": null,
+        "after": "ffef6a2730073266d84d7b8ae4acdccf2dd67386"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-prebuild-density-01.json",
+        "before": null,
+        "after": "f67547d053a1de829fe8651e7acc3d6f269aede0"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-prebuild-density-01.log",
+        "before": null,
+        "after": "ad3400fc8daffcbd40badf81c5bcda0a1680e070"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-prebuild-fourier-angle-01.json",
+        "before": null,
+        "after": "fec0062a3a1e429e07052f8c84a19a6d0297707e"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-prebuild-fourier-angle-01.log",
+        "before": null,
+        "after": "74e3f491f462ccf2b41044c0dd2a3d2c814a3b6a"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-prebuild-object-transition-01.json",
+        "before": null,
+        "after": "d82ca959b9fc73c5d61640311932ff8bd4230e2e"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-prebuild-reader-01.json",
+        "before": null,
+        "after": "3f88a0f903f79751f47572d3339578f8568b1d7c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-prebuild-reader-01.log",
+        "before": null,
+        "after": "5c9b4a9c19f2251c939089218ec3a1c8d84d3591"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-prebuild-sampling-01.json",
+        "before": null,
+        "after": "938b73c24773fb4aae10fba67fc2302fe29dec96"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet10-prebuild-sampling-01.log",
+        "before": null,
+        "after": "0fff63228ada10f3f56df1a31396a5670c6b62c8"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet9-post-readback-lake-scope.json",
+        "before": null,
+        "after": "b49ea1781c53801393e378f656371ba2c033c864"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet9-post-readback-lake.json",
+        "before": null,
+        "after": "8644549b27ad3e1e9b0a3644ca7e5ada27ffbc13"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet9-post-readback-lake.log",
+        "before": null,
+        "after": "42c2e95cadcd236cc22e7a2ae79c23ab2f37f489"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/packet9-readback-01.json",
+        "before": null,
+        "after": "2db8b81c61e462705117bd7f329cb1a01b1a6884"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-approximation-packet-preclaim-01.json",
+        "before": null,
+        "after": "2d87a616409fc80ca949139f77f227c8ac24e575"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-approximation-packet-registration-01.json",
+        "before": null,
+        "after": "29dac1cda9ecb6187662fc94c4c5a2758c73bfe9"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-density-sampling-preclaim-01.json",
+        "before": null,
+        "after": "7e10020566f9b187725df9e4b1d021bd6963c2b7"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-density-sampling-registration-01.json",
+        "before": null,
+        "after": "b131d43deac5ee1f4d55b957ce373750d25d9328"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-polynomial-density-reader-01.json",
+        "before": null,
+        "after": "57be1ac6cc42d8833201293415a86bc8cc7d8048"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-polynomial-density-reader-01.log",
+        "before": null,
+        "after": "5720c21bdd0e1077b025be8b6527aa4fd01d3e4b"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-polynomial-density-source-01.json",
+        "before": null,
+        "after": "bd90f800d5003f0cc89e919bff8c94df70aa5c62"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-polynomial-density-source-01.log",
+        "before": null,
+        "after": "5720c21bdd0e1077b025be8b6527aa4fd01d3e4b"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-sampling-01.json",
+        "before": null,
+        "after": "df38d592e3c5b6d9b667d8e44d11bca2508d5c2c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-sampling-01.log",
+        "before": null,
+        "after": "18d1533aa731204b195c120d45df49ce12872ba6"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-sampling-02.json",
+        "before": null,
+        "after": "a0246e42879d97e3e5bdf8af53f592083f4aa15f"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-sampling-02.log",
+        "before": null,
+        "after": "f2731e2164c26fcb3ef9ec9da5638eee0fb1a5d4"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-sampling-independent-01.json",
+        "before": null,
+        "after": "1a1a65e01e2dce434f370febb7e6383fcff1e945"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-sampling-independent-01.log",
+        "before": null,
+        "after": "211af9ee517def349ac86ea3b75c3be56eb3e86b"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-preclaim-01.json",
+        "before": null,
+        "after": "eddbe7770c8e36cdd597fba0c804102610353c58"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-registration-01.json",
+        "before": null,
+        "after": "7ca8d5374260f514c740a4792d843575bd816449"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch05/verification/torus_polynomial_density_check.py",
+        "before": null,
+        "after": "a6819ef49af9214c468da06014dc782e7b9c91ce"
+      }
+    ],
+    "existing_lean_own_root_pin_conflicts": []
+  },
+  "dependencies": {
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "COORDINATION.md": {
+      "bytes": 2276,
+      "git_blob_sha1": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2"
+    },
+    "DEPENDENCY_GRAPH.md": {
+      "bytes": 3843,
+      "git_blob_sha1": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20"
+    },
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "bytes": 1675,
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/Reference/HeightCharts.lean": {
+      "bytes": 22737,
+      "git_blob_sha1": "74383e6cbc319d8ccb5ccc81274b66acbae66451",
+      "sha256": "0fe7fd05b470f354f1d2a9226050f1283799f58bd3e8df64238fc740feb24e1a"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/RCLike.lean": {
+      "bytes": 8467,
+      "git_blob_sha1": "3d28085d3bc1ee2b54d19cb0f956f67985aed896",
+      "sha256": "d6edae626a8205d182331f687c486cf0ad760047f8e2c4fc7cc448344d396f8a"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Comp.lean": {
+      "bytes": 44691,
+      "git_blob_sha1": "e6c0c59e63096669d9f85c48ec8e52c43624d987",
+      "sha256": "8872dfd6fab21e7e267d5bbe898dc70d2f695e405f5f34588518c9ace8deda92"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean": {
+      "bytes": 9804,
+      "git_blob_sha1": "71e98c3155fb5d88695caa53e59bf526432e74a8",
+      "sha256": "095c6add6eff9ef813a87d3f3e12d930d8880452cfe16b463609bb9743e8e516"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Module/FiniteDimension.lean": {
+      "bytes": 37378,
+      "git_blob_sha1": "2621b1116ba3fe77f7c9b9be75282a880e893b87",
+      "sha256": "29f678fceb142dc3500bef1cd6a0d6a18dbc4d20d2310c3c963a53cba5dfe4fe"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Basic.lean": {
+      "bytes": 47466,
+      "git_blob_sha1": "09d06e9147bd79a1edd6ee7cfc2b8a6ef9a68770",
+      "sha256": "82474b89f5565ab39507c3a9ac48044d6f266407c36dbc2d20be1e5a12ccf89d"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Orthogonal.lean": {
+      "bytes": 22154,
+      "git_blob_sha1": "9c0e1935f7d2c3b11bec0ecee72e3624a61841ea",
+      "sha256": "46f6a9a92e895d143095aa2b57e1d8825c3bf99441612b43995d393dd5e36a9d"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Group/Uniform.lean": {
+      "bytes": 21274,
+      "git_blob_sha1": "7cca05b8f90673823ed037a15a42de365ec3d124",
+      "sha256": "80a1a412b4d0465b276ea2803dc92993e9f5a93b5a7962ad075ae6dfa94ecb64"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/ApproximatesLinearOn.lean": {
+      "bytes": 21837,
+      "git_blob_sha1": "c0a9f8fbb7d3f42bf8e54bd9e80b72ec5a489ba2",
+      "sha256": "1bdbee423a344db6b034949d828d5090606388a1825a8c1eeadc45dfb7bc7b24"
+    }
+  },
+  "direct_producer_imports": [
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.Analysis.Calculus.ContDiff.Comp",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.Analysis.InnerProductSpace.Basic"
+  ],
+  "observer_extra_imports": [
+    "Mathlib.Analysis.InnerProductSpace.Orthogonal"
+  ],
+  "cached_entry_artifacts": {
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike": true,
+    "Mathlib.Analysis.Calculus.ContDiff.Comp": true,
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv": true,
+    "Mathlib.Analysis.Normed.Module.FiniteDimension": true,
+    "Mathlib.Analysis.InnerProductSpace.Basic": true,
+    "Mathlib.Analysis.InnerProductSpace.Orthogonal": true
+  },
+  "cache_inventory_is_not_a_build": true,
+  "new_public_theorems": 1,
+  "new_definitions": 0,
+  "anonymous_consumers": 1,
+  "anticipated_project_source_control_paths": 7,
+  "reviewers": [
+    "root",
+    "definitions_bridge",
+    "theorem_proof",
+    "independent_audit"
+  ],
+  "boundary_checks": {
+    "finite_dimensional_source_needed_for_injectivity_alone": "On real l2, A(e_j)=e_j/(j+1) is bounded injective but has no uniform positive paired chord lower bound. This is a mathematical statement-boundary check, not a counterexample to the finite-dimensional manuscript.",
+    "zero_dimensional_source": "The positive lower-bound API includes the subsingleton source; no division by the chord norm is used.",
+    "target": "No CompleteSpace or FiniteDimensional target assumption."
+  },
+  "compiler_commands_run": 0,
+  "main_theorem_one": "open"
+}
