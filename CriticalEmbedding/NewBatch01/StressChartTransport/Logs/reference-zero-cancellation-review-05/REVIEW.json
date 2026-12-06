@@ -1,0 +1,519 @@
+{
+  "schema": "B01.reference-zero-cancellation.review.v1",
+  "prepared_at_utc": "2026-12-06 08:07:11 UTC",
+  "status": "accepted mathematical handoff and pinned interfaces; no new native proof",
+  "intended_parent": "8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63",
+  "intended_parent_tree": "679d2541d19a7b47bd2b42d181f27a9be59d7df4",
+  "final_handoff": {
+    "version": 4,
+    "utf8_bytes": 45359,
+    "lines": 374,
+    "sha256": "e53fd007e096bbb56345e560077e137f649bd900917b8dc622fe0c46fe41c634",
+    "git_blob": "f5702515b8beebae21fad43f90d48c7ca37168e6",
+    "root_full_readback": {
+      "literal_equal": true,
+      "utf8_bytes": 45359,
+      "sha256": "e53fd007e096bbb56345e560077e137f649bd900917b8dc622fe0c46fe41c634",
+      "git_blob": "f5702515b8beebae21fad43f90d48c7ca37168e6"
+    }
+  },
+  "unpublished_drafts": [
+    {
+      "version": 1,
+      "utf8_bytes": 43739,
+      "lines": 374,
+      "sha256": "58f98f4805a84dc91fce59b3c4f9919ecf3ffe14215141792d31db943c39fcad",
+      "git_blob": "40755d424ecec2a067228ebf3770b0286ea3ad90",
+      "ever_on_main": false,
+      "full_root_readback": {
+        "literal_equal": true,
+        "utf8_bytes": 43739,
+        "sha256": "58f98f4805a84dc91fce59b3c4f9919ecf3ffe14215141792d31db943c39fcad",
+        "git_blob": "40755d424ecec2a067228ebf3770b0286ea3ad90"
+      },
+      "role_status": "all roles requested changes"
+    },
+    {
+      "version": 2,
+      "utf8_bytes": 44767,
+      "lines": 374,
+      "sha256": "8463b032f0334d00fe23b058635d83f46cabce065f9da5d0bb38dce299fb719c",
+      "git_blob": "2df9a4d6fb2e64f56df3701bfd34188fc2d8c489",
+      "ever_on_main": false,
+      "full_root_readback": {
+        "literal_equal": true,
+        "utf8_bytes": 44767,
+        "sha256": "8463b032f0334d00fe23b058635d83f46cabce065f9da5d0bb38dce299fb719c",
+        "git_blob": "2df9a4d6fb2e64f56df3701bfd34188fc2d8c489"
+      },
+      "role_status": "intermediate correction; no final acceptance claimed"
+    },
+    {
+      "version": 3,
+      "utf8_bytes": 45100,
+      "lines": 374,
+      "sha256": "1a6b8dc9cdab6ec0f997ca293617e61fd9311250d37d7b7eed4b4117c00cf11a",
+      "git_blob": "f775d23e2021bf8f564ca3e7d93dc0332a60b7de",
+      "ever_on_main": false,
+      "full_root_readback": {
+        "literal_equal": true,
+        "utf8_bytes": 45100,
+        "sha256": "1a6b8dc9cdab6ec0f997ca293617e61fd9311250d37d7b7eed4b4117c00cf11a",
+        "git_blob": "f775d23e2021bf8f564ca3e7d93dc0332a60b7de"
+      },
+      "role_status": "intermediate correction; no final acceptance claimed"
+    }
+  ],
+  "literal_revisions": [
+    {
+      "from_version": 1,
+      "to_version": 2,
+      "changes": [
+        {
+          "line": 110,
+          "from": "换切基 t↦tC 只乘 (det C)²。对 N'=N 的旧零，这个方阵是 [Di_xt,D\\widetilde s_xt] 与1的分块对角和，所以指数逐点与旧指数相同。泡内令 γ=sgn det[Di_xt,F_xe₁,…,F_xe_n]；它在连通框球内恒定。将球面“外法向在先”改成稳定式中 N' 在最后，给同一个 χ=γ(−1)^n，于是",
+          "to": "换切基 t↦tC 只乘 (det C)²。对 N'=N 的旧零，这个方阵是 [Di_xt,D\\widetilde s_xt] 与1的分块对角和，所以指数逐点与旧指数相同。为计算泡的数值符号，以下固定 t_j=(Du_x)⁻¹e_j 为同一材料放泡坐标 u 诱导的连续有序切框；各小球坐标只再作平移和正尺度，不改变方向。令 γ=sgn det_(E_(2n+1))[Di⁺_xt,F_xe₁,…,F_xe_n,N]，等价于旧水平 E_(2n) 中材料框与前 n 法框列的方阵方向号。这个非零连续行列式在连通框球内符号恒定，δ也按同一个材料坐标方向计算。若改用任意另选切基，须同时乘相应的 sgn det(Du_xt)，不能只改γ而保持δ不变。将球面“外法向在先”改成稳定式中 N' 在最后，给同一个 χ=γ(−1)^n，于是"
+        },
+        {
+          "line": 271,
+          "from": "C 内 ‖f_sm‖>m₀/2，C 外 \\widetilde w=w_E=0，所以 f_sm=f=f_new，无零。把 C 经实际坐标图送回 M 得闭紧集；在其开补取原截面，框域内取 \\widehat R_x f_sm。两式在开重叠逐点相等，因为所有变化量在 C 外为零。实际局部框保证 \\widehat R_x f_sm∈E'_x，所以 N' 的正交与同一正常空间条件都保持。每个其他旧零有整个开邻域取原截面，其导数和指数也不变。没有把一般向量丛截面的光滑近似当作已装定理；固定 SmoothApprox 文件仍将那一推广列为 TODO。",
+          "to": "C 内 ‖f_sm‖>m₀/2，在 U\\C 上 \\widetilde w=w_E=0，所以 f_sm=f=f_new，无零。把 C 经实际坐标图送回 M 得闭紧集；在其开补取原截面，框域内取 \\widehat R_x f_sm。两式在开重叠逐点相等，因为所有变化量在 C 外为零。实际局部框保证 \\widehat R_x f_sm∈E'_x，所以 N' 的正交与同一正常空间条件都保持。每个其他旧零有整个开邻域取原截面，其导数和指数也不变。没有把一般向量丛截面的光滑近似当作已装定理；固定 SmoothApprox 文件仍将那一推广列为 TODO。"
+        },
+        {
+          "line": 281,
+          "from": "这完成的是“给定此实际有限简单零截面、各分支有零指数和 ⇒ 同一个真实 E' 中有实际光滑非零截面”的构造性数学推导。其归一化限制在原球边界，确实给那个实际边界值的无零延拓和收缩同伦。它不自动提供一般任意 sphere map 的 degree-zero 分类，也不以未编证明替代原公共定理。",
+          "to": "这完成的是“给定此实际有限简单零截面、各分支有零指数和 ⇒ 同一个真实 E' 中有实际光滑非零截面”的构造性数学推导。就每一次消去而言，归一化当步得到的无零盘截面，在该盘外领圈等于当步旧截面的归一化；收缩这个盘给该实际边界映射的零伦。不要求后续相交的消去盘保持早先所有盘的边界值。它不自动提供一般任意 sphere map 的 degree-zero 分类，也不以未编证明替代原公共定理。"
+        },
+        {
+          "line": 310,
+          "from": "若只消费两法场，exists_horizontal_immersion_of_two_normal_fields 直接完成以上步骤；若还要保留原 c/G，则先一次选择 c/G，再直接调用实际浸入入口。再给任意指定的光滑正定 g，exists_short_horizontal_immersion_of_two_normal_fields 得同一 u 及 t>0，使 g−(tu)*e≥g/2。这里的 g 与原 i 的诱导度量相互独立。",
+          "to": "若只消费两法场，exists_horizontal_immersion_of_two_normal_fields 直接完成以上步骤；若还要保留原 c/G，则先一次选择 c/G，再直接调用实际浸入入口。对任意指定的光滑正定 g，一次调用 exists_short_horizontal_immersion_of_two_normal_fields 会返回其自己选择的共同见证 (u,t)，t>0 且 g−(tu)*e≥g/2；该存在头不绑定先前已经选定的 u。若已经从固定 c/G 得到某个 u，应直接调用 Reference.exists_scaled_short_immersion g u hu hi，以保留这个 u 并选择 t。这里的 g 与原 i 的诱导度量相互独立。"
+        },
+        {
+          "line": 312,
+          "from": "来源：[真实形式导数字段与实际浸入](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/ImmersionAdapter.lean#L37)；[两法场直接适配及指定度量短化](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean#L22)。",
+          "to": "来源：[真实形式导数字段与实际浸入](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/ImmersionAdapter.lean#L37)；[两法场直接适配及指定度量短化](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean#L22)。；[保留已选u的实际短化入口](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/Reference/MetricReserve.lean#L327)。"
+        }
+      ]
+    },
+    {
+      "from_version": 2,
+      "to_version": 3,
+      "changes": [
+        {
+          "line": 7,
+          "from": "固定论文此段从 n≥3 开始。给定其已选光滑浸入 i:M→E_(2n)，记实际零延拓为 i⁺=graphLeft(2n,1)∘i:M→E_(2n+1)，以 N 表示最后常单位法向。论文另外选取的高度嵌入 b_h:M→E_(2n+1) 不参与本次法丛构造；不能因维数相同就识别两者的 normalSpace。M 允许不连通、不可定向及为空；每个局部几何步骤在指定非空分支内进行。模型为全 E_n，源流形 Hausdorff、紧、无边界。文中的 E_d 是欧氏内积模型，不将普通乘积最大值范数冒充欧氏内积；实际直和通过已发 graphCoordinates/graphConcat 的线性等距识别进入 E_(2n+1)。",
+          "to": "固定论文此段从 n≥3 开始。给定其已选光滑浸入 i:M→E_(2n)，记实际零延拓为 i⁺=graphLeft(2n,1)∘i:M→E_(2n+1)，以 N 表示最后常单位法向。论文另外选取的高度嵌入 b_h:M→E_(2n+1) 不参与本次法丛构造；不能因维数相同就识别两者的 normalSpace。M 允许不连通、不可定向及为空；每个局部几何步骤在指定非空分支内进行。模型为全 E_n，源流形 Hausdorff、紧、无边界。文中的 E_d 是欧氏内积模型，不将普通乘积最大值范数冒充欧氏内积；已发 graphCoordinates 是 WithLp 2 直和到 E_(2n+1) 的线性等距等价；普通乘积上的 graphConcat 则是连续线性等价，实际正交内积和平方范数展开由 graphConcat_inner、graphConcat_norm_sq 支付。"
+        },
+        {
+          "line": 11,
+          "from": "来源：[论文127–174行](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex#L127)；[原L22–L29合同](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md#L55)；[上一包L14–L21](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/HANDOFF.md)；[实际graph线性等距识别](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/Reference/GraphSeed.lean#L23)。",
+          "to": "来源：[论文127–174行](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex#L127)；[原L22–L29合同](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md#L55)；[上一包L14–L21](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/HANDOFF.md)；[实际graphCoordinates等距与graphConcat坐标公式](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/Reference/GraphSeed.lean#L23)。"
+        },
+        {
+          "line": 110,
+          "from": "换切基 t↦tC 只乘 (det C)²。对 N'=N 的旧零，这个方阵是 [Di_xt,D\\widetilde s_xt] 与1的分块对角和，所以指数逐点与旧指数相同。为计算泡的数值符号，以下固定 t_j=(Du_x)⁻¹e_j 为同一材料放泡坐标 u 诱导的连续有序切框；各小球坐标只再作平移和正尺度，不改变方向。令 γ=sgn det_(E_(2n+1))[Di⁺_xt,F_xe₁,…,F_xe_n,N]，等价于旧水平 E_(2n) 中材料框与前 n 法框列的方阵方向号。这个非零连续行列式在连通框球内符号恒定，δ也按同一个材料坐标方向计算。若改用任意另选切基，须同时乘相应的 sgn det(Du_xt)，不能只改γ而保持δ不变。将球面“外法向在先”改成稳定式中 N' 在最后，给同一个 χ=γ(−1)^n，于是",
+          "to": "换切基 t↦tC 只乘 (det C)²。对 N'=N 的旧零，这个方阵是 [Di_xt,D\\widetilde s_xt] 与1的分块对角和，所以指数逐点与旧指数相同。为计算泡的数值符号，以下固定 t_j=(Du_x)⁻¹e_j 为同一材料放泡坐标 u 诱导的连续有序切框；各小球坐标只再作平移和正尺度，不改变方向。令 γ=sgn det_(E_(2n+1))[Di⁺_xt,F_xe₁,…,F_xe_n,N]，等价于旧水平 E_(2n) 中材料框与前 n 法框列的方阵方向号。这个非零连续行列式在连通框球内符号恒定，δ也按同一个材料坐标方向计算。若在γ中改用任意另选切基 t，导数项的符号须写为 δ·sgn det(Du_xt)，不能只改γ而仍把导数符号写成原坐标中的δ。将球面“外法向在先”改成稳定式中 N' 在最后，给同一个 χ=γ(−1)^n，于是"
+        },
+        {
+          "line": 328,
+          "from": "若上游仍交付本征 (normalSpace i x)×ℝ 的实际截面，用 B10 stabilizedNormalFiberMap 和 contMDiff_stabilizedNormalSection 将同一截面送到 normalSpace i⁺；其光滑前提是原真实总空间光滑性，不能由点态纤维存在替代。若只交付两支独立场，才需 B10 SmoothTwoFrame 正交化。本文已经产生两支环境值正交单位场，所以二者可直接越过。若另要保留 L28 的整套 TM⊕E₀⊕triv² 平凡化，B10 的稳定丛相消链仍适用；这不是获得本次 G 的必要新增工作。",
+          "to": "若上游仍交付本征 (normalSpace i x)×ℝ 的实际截面，用 B10 stabilizedNormalFiberMap 和 contMDiff_stabilizedNormalSection 将同一截面送到 normalSpace i⁺；其光滑前提是原真实总空间光滑性，不能由点态纤维存在替代。若只交付两支独立场，才需 B10 SmoothTwoFrame 正交化。本文已经产生两支环境值正交单位场，所以二者可直接越过。若另要保留 L28 的整套 TM⊕E₀⊕triv² 平凡化，B10 的稳定丛相消链可消费实际给定的 E₀ 及其光滑稳定平凡化；它不凭两场存在就自动生成这些原输入。这不是获得本次 G 的必要新增工作。"
+        },
+        {
+          "line": 345,
+          "from": "| 3.1 | 开连通分支、有限禁点 | 同一个 Ω 连通开且含端点 | 穿孔模型、开球图、有限归纳 |",
+          "to": "| 3.1 | 开连通分支、有限禁点 | 同一个 Ω 连通开，含 p₋ 与 y，避 p₊ 和 F | 穿孔模型、开球图、有限归纳 |"
+        }
+      ]
+    },
+    {
+      "from_version": 3,
+      "to_version": 4,
+      "changes": [
+        {
+          "line": 218,
+          "from": "因而得到连续 S(s):I→S，令 D(s)=S(s)H_d(s)，再取 H(s)=[[1,sb],[0,D(s)]]。取连续夹断时间 θ(t)=min(1,max(0,(t+1)/2))，置 A(t)=C₀(t)H(θ(t))。A 连续可逆、首列 g(t)，并且 A(−1)=P₋、A(1)=P₊。本构造不要求 A 对 t 可微。",
+          "to": "因而得到连续路径 Ŝ:[0,1]→SL(n−1,ℝ)，Ŝ(0)=I、Ŝ(1)=S；令 D(s)=Ŝ(s)H_d(s)，再取 H(s)=[[1,sb],[0,D(s)]]。取连续夹断时间 θ(t)=min(1,max(0,(t+1)/2))，置 A(t)=C₀(t)H(θ(t))。A 连续可逆、首列 g(t)，并且 A(−1)=P₋、A(1)=P₊。本构造不要求 A 对 t 可微。"
+        },
+        {
+          "line": 250,
+          "from": "必须乘回同一个 A(t)：在 W 令 f_new=A(t)q_new，W 外沿同一框取原 f。因 λ=χ=0 的外领圈上 q_new=q，f_new=f。变化量 w=f_new−f 的闭支撑紧含 W。A 仅连续时 f_new 连续；在实际较大框域 U 中 f_new 无零，因为 U 原来恰有这两个零，W 外保留原 f。所有其他旧零都在 U 外。",
+          "to": "必须乘回同一个 A(t)：在 W 令 f_new=A(t)q_new，W 外沿同一框取原 f。因 λ=χ=0 的外领圈上 q_new=q，f_new=f。变化量 w=f_new−f 的闭支撑紧含 W。A 仅连续时 f_new 连续；在实际较大框域 U 中 f_new 无零，因为 U 原来恰有这两个零，W 外保留原 f。所有其他旧零都在 U 外。 此处 U 可在第3.4节的实际拉回框域中再与 M\\F 相交，F 为该步其余有限闭零集；D∩F=∅，故仍包含整个实际盘及所需外领圈。下文的 U 同时表示这个域的欧氏坐标像。"
+        }
+      ]
+    }
+  ],
+  "changed_lines_from_v1": [
+    7,
+    11,
+    110,
+    218,
+    250,
+    271,
+    281,
+    310,
+    312,
+    328,
+    345
+  ],
+  "correction_scope": "All corrections concern the unpublished handoff, not a counterexample in the paper; no old file overwritten.",
+  "specific_guards": [
+    "Original normal bundle belongs to i and its zero extension i-plus, not the independent height embedding.",
+    "WithLp 2 graphCoordinates is isometric; ordinary-product graphConcat is continuous linear with explicit inner/norm-square identities.",
+    "Bubble gamma uses the same coordinate tangent frame and square augmented determinant; arbitrary-frame Jacobians are retained.",
+    "The full ambient pseudoinverse includes the rightmost Q. Rc=Q is not asserted after omitting it.",
+    "The punctured orbit contains p-minus and y while excluding p-plus and other finite zeros.",
+    "The ambient lift is only asserted invertible on true fibers.",
+    "Boundary homotopies preserve one step's boundary; later disks may overlap.",
+    "Cutoff closed supports lie inside the common comparison tube; the positive smoothing error is on the local compact change support.",
+    "Retaining an already selected u uses Reference.exists_scaled_short_immersion.",
+    "General degree contracts remain open if retained; special cancellation does not claim general classification.",
+    "Only formal G retains the original induced Gram; later actual u is not asserted to have du=G.",
+    "B10 T25 is not imported as a proved result. AH39 has four frozen uncompiled candidates."
+  ],
+  "final_role_tickets": {
+    "proof": {
+      "literal_raw": "{\"reviewer\":\"proof\",\"decision\":\"ACCEPT\",\"scope\":\"完整 Reference L22–L29 HANDOFF v4，§0–8及表、历史验收边界\",\"repo\":\"yang-wc25/global-isometric-embedding-lean\",\"git_blob\":\"f5702515b8beebae21fad43f90d48c7ca37168e6\",\"sha256\":\"e53fd007e096bbb56345e560077e137f649bd900917b8dc622fe0c46fe41c634\",\"utf8_bytes\":45359,\"split_lines\":374,\"ends_in_lf\":true,\"readback\":\"从GitHub完整GET，按UTF-8独算Git对象名及SHA256，全文逐节复核；v1至v4仅行7,11,110,218,250,271,281,310,312,328,345改变\",\"source_check\":{\"pinned_links\":54,\"distinct_files_read\":49,\"in_range\":true,\"new_metric_reserve_blob\":\"81ee08351a824f6ddd8560ce6438ad4c61de2ab9\",\"new_metric_reserve_line\":327},\"math\":\"同一i⁺及真实E′，全环境Rc=Q和拉回框成立。固定材料切框下两根共用γ及χ，移动框导数项在真实截面零点消失。两零点法在同W内插值、U避其余零、当步边界相对平滑及有限归纳成立。已选G只保形式Gram，已选u的缩放直接用MetricReserve:327。\",\"remaining\":\"原横截、逐分支指数输入、新装配及原一般度数合同仍待原owner；Theorem1 OPEN\",\"new_lean_sources\":0,\"lean_lake_commands\":0,\"new_claims\":0,\"remote_writes\":0}",
+      "utf8_bytes": 1207,
+      "sha256": "445f58cd4caab2344cb7def679629a105b80bcb43e8513edb8c8ce12de6f6811",
+      "git_blob": "d988d96eb93416b4f710e87a87bbd1d3f64e05f2"
+    },
+    "audit": {
+      "literal_raw": "{\"review\":\"Reference L22–L29 HANDOFF v4 literal mathematical and source-interface audit\",\"verdict\":\"ACCEPT\",\"repository\":\"yang-wc25/global-isometric-embedding-lean\",\"git_blob\":\"f5702515b8beebae21fad43f90d48c7ca37168e6\",\"sha256\":\"e53fd007e096bbb56345e560077e137f649bd900917b8dc622fe0c46fe41c634\",\"utf8_bytes\":45359,\"split_lines\":374,\"terminal_lf\":true,\"all_text_reread\":true,\"source_links\":54,\"distinct_linked_files\":49,\"changed_lines_from_v1\":[7,11,110,218,250,271,281,310,312,328,345],\"resolved\":[\"WithLp 2 isometry versus ordinary-product continuous linear equivalence\",\"same oriented bubble coordinate tangent basis; augmented square determinant and alternate-basis Jacobian sign\",\"fixed endpoints of SL path; open U avoids other zeros; smoothing estimate on U minus C\",\"single-step normalized boundary homotopy only; possible later disk overlap\",\"preselected u passed to Reference.exists_scaled_short_immersion; independent two-field existential kept separate\",\"B10 stable-trivialization inputs; punctured orbit contains p-minus and y\"],\"additional_primary_source\":{\"path\":\"CriticalEmbedding/Reference/MetricReserve.lean\",\"git_blob\":\"81ee08351a824f6ddd8560ce6438ad4c61de2ab9\",\"utf8_bytes\":21755,\"sha256\":\"dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd\",\"checked_declaration\":\"Reference.exists_scaled_short_immersion, line 327\"},\"unresolved_blocking_document_issues\":[],\"actual_lean_commands\":0,\"axiom_queries\":0,\"remote_writes\":0,\"scope\":\"accepted immutable mathematical handoff only; new native assembly, general degree contracts and Theorem 1 remain open\"}",
+      "utf8_bytes": 1582,
+      "sha256": "dca96d1e94afa7b0ae5108e12851913208b781d1ea0408b84617e87f93d2bfac",
+      "git_blob": "d4b371e0f54cb931021d38f1f67ae536f5c7662b"
+    },
+    "reuse_bridge": {
+      "literal_raw": "{\"verdict\":\"ACCEPT\",\"git_blob\":\"f5702515b8beebae21fad43f90d48c7ca37168e6\",\"sha256\":\"e53fd007e096bbb56345e560077e137f649bd900917b8dc622fe0c46fe41c634\",\"utf8_bytes\":45359,\"split_lines\":374,\"changed_lines_from_reviewed_v1\":[7,11,110,218,250,271,281,310,312,328,345],\"github_citation_uses\":54,\"distinct_pinned_paths\":49,\"complete_referenced_body_bytes\":1056078,\"same_pinned_paths_from_v1\":48,\"additional_source\":{\"path\":\"CriticalEmbedding/Reference/MetricReserve.lean\",\"line\":327,\"bytes\":21755,\"git_blob\":\"81ee08351a824f6ddd8560ce6438ad4c61de2ab9\",\"sha256\":\"dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd\"},\"historical_source_files_checked\":[8,6],\"historical_logs_checked\":[3,8],\"historical_named_axiom_outputs_checked\":[35,12],\"historical_log_exit_zero\":11,\"fresh_native\":0,\"repo_writes\":0,\"owner_changes\":0,\"remaining_substantive_issues\":[]}",
+      "utf8_bytes": 857,
+      "sha256": "ca023338b7f9c3f0889bdd24d33dbe2457eec82ea1bd809a99ba1773098b5eac",
+      "git_blob": "1cfb15ed5022a3e4124cfab3e8acdb5cccfebb07"
+    }
+  },
+  "root_retrieval_evidence": {
+    "selected_files": 55,
+    "selected_utf8_bytes": 1083851,
+    "citation_uses": 54,
+    "cited_files": 49,
+    "cited_utf8_bytes": 1056078,
+    "historical_sources": [
+      8,
+      6
+    ],
+    "historical_logs": [
+      3,
+      8
+    ],
+    "historical_axioms": [
+      35,
+      12
+    ],
+    "new_native_commands": 0
+  },
+  "coordination_ledger": {
+    "count": 574,
+    "ordered_id_body_sha256": "06f0aa841d5ad2472a17b5e2965af1ce1ec04e1e1e4ec4a8c0be65bbfa36ffde"
+  },
+  "carried_receipts": {
+    "commit": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+    "root": {
+      "utf8_bytes": 6038,
+      "sha256": "5c28c2949def4e4b2a73ddd9cdd93afa0b789e8baa3b3faa08b9ce58fdb41842",
+      "git_blob": "077c9ccd0c32bbc916487aa167725caeda5d4aae"
+    },
+    "independent": {
+      "utf8_bytes": 2914,
+      "sha256": "28bfed79f028e4c3ff50785abc30ccbdbf423161c4794e90ee51d8b6224779ca",
+      "git_blob": "4f99a63fcbaf6a54955c3ff68e553987bdac7bb8"
+    },
+    "note": "Exact previous actual postpublication receipts; not this packet's postpublication receipts."
+  },
+  "preparation_orchestration": "One packet preparation cell failed JavaScript parsing on an extra closing bracket before any evaluation, tool invocation or Git mutation. This was not a Lean run; all actual stored inputs were retained.",
+  "native": {
+    "new_Lean_sources": 0,
+    "new_Lean_Lake_type_axiom_commands": 0,
+    "new_public_names": 0,
+    "latest_same_executor_probe": {
+      "started_utc": "2026-12-06 08:01:49 UTC",
+      "ended_utc": "2026-12-06 08:01:54 UTC",
+      "command": "pwd",
+      "workdir": "/workspace/scratch/bba1b095a077",
+      "processCreated": false,
+      "http502": true,
+      "status": "request_failed_before_process_creation",
+      "native_commands": 0
+    },
+    "alternate_executors": 0
+  },
+  "publication_requirements": {
+    "expected_sha": "8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63",
+    "force": false,
+    "branch": "main",
+    "owned_new_prefix": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/",
+    "independent_complete_packet_preCAS_review": true,
+    "fresh_root_and_independent_postCAS_full_readbacks": true,
+    "actual_post_receipts_carried_next_substantive_packet": true
+  },
+  "Theorem1": "OPEN",
+  "fatal_main_theorem_counterexamples_independently_verified": 0,
+  "rebased_at_utc": "2026-12-06 08:18:21 UTC",
+  "foreign_advances": [
+    {
+      "detected_before_any_packet_tree_commit_ref_creation": true,
+      "old_main": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "new_main": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+      "root_full_receipt": {
+        "review": "root complete foreign delta readback",
+        "observed_utc": "2026-12-06 08:04:18 UTC",
+        "commit": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+        "sole_parent": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "tree": "4bb81d0f29575b2cec5d228b23d991d38f1f6756",
+        "before_blobs": 10958,
+        "after_blobs": 10963,
+        "added": [
+          {
+            "path": "CriticalEmbedding/NewBatch10/first-jet-regular-zeros-plan.md",
+            "git_blob": "4cf4b66d05a137e701c4cf83bab165f2b85036b9",
+            "bytes": 14237
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/first-jet-regular-zeros-reuse.json",
+            "git_blob": "131926bb1f39479bbe243e81dd8242362e9ac22b",
+            "bytes": 44711
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-registration.json",
+            "git_blob": "f28b281ed0c984b5df89027c8bd3df01fe5a9ddf",
+            "bytes": 47130
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/projected-normal-jet-reuse-handoff-publication-independent.json",
+            "git_blob": "3d27fd1b24199e8eb424aa90b85a524de254cfea",
+            "bytes": 1022
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/projected-normal-jet-reuse-handoff-publication-root.json",
+            "git_blob": "2da2d9b843b4b8636e8995394096cb252598ac07",
+            "bytes": 2834
+          }
+        ],
+        "modified": [],
+        "deleted": [],
+        "all_old_preserved": true,
+        "file_identities": [
+          {
+            "path": "CriticalEmbedding/NewBatch10/first-jet-regular-zeros-plan.md",
+            "git_blob": "4cf4b66d05a137e701c4cf83bab165f2b85036b9",
+            "utf8_bytes": 14237,
+            "sha256": "0da7360abdf3aa2e56cd9ed9f2a5366ac9f48036b1868ed60886167dbaedb343",
+            "lines": 137
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/first-jet-regular-zeros-reuse.json",
+            "git_blob": "131926bb1f39479bbe243e81dd8242362e9ac22b",
+            "utf8_bytes": 44711,
+            "sha256": "ca4a2a1f97fd791a7728efb4bb1720c3c5aa57b55cfc0c95752da30b8b954257",
+            "lines": 969
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-registration.json",
+            "git_blob": "f28b281ed0c984b5df89027c8bd3df01fe5a9ddf",
+            "utf8_bytes": 47130,
+            "sha256": "46dc6b6a98bf3c213113ff66b32e81d24933bd8e615dea6426cdc4e0077c0576",
+            "lines": 745
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/projected-normal-jet-reuse-handoff-publication-independent.json",
+            "git_blob": "3d27fd1b24199e8eb424aa90b85a524de254cfea",
+            "utf8_bytes": 1022,
+            "sha256": "ecd281cbd03711e37533f7c2cf448d1bd72998146a934fcfab8133075ccc76e2",
+            "lines": 1
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/projected-normal-jet-reuse-handoff-publication-root.json",
+            "git_blob": "2da2d9b843b4b8636e8995394096cb252598ac07",
+            "utf8_bytes": 2834,
+            "sha256": "93b0ea1ed224fa28434182eff4caa330ac6f6c10dbc374d3e57a13c124fd1724",
+            "lines": 72
+          }
+        ],
+        "full_files": 5,
+        "full_bytes": 109934,
+        "all_source_and_control_blobs_preserved": true,
+        "issue_notice": {
+          "id": 7453904139,
+          "utf8_bytes": 3154,
+          "sha256": "87385d3b66cab8a0a5733e39b992789ea0aae945fefcefdce928512e37bf8309",
+          "git_blob": "7a0d907cd220d206ec994de6bca068f5fe241837"
+        },
+        "T25_claim": {
+          "id": 7453733453,
+          "utf8_bytes": 7350,
+          "sha256": "9e8aa03fb2f07d1ade121c6d80e504a9ea7d5f48d78d9a86d713ec5d22b74297",
+          "git_blob": "4463039d9a6f33cac43d01f7446426bf307cc7b0"
+        },
+        "ledger": {
+          "count": 573,
+          "ordered_id_body_sha256": "f605416e7b1becb7136a441e87f04782af1f94e0d49ed535f21713392749720b"
+        },
+        "native_commands": 0
+      },
+      "independent_literal_raw": "{\"review\":\"B10 T25 phase-one foreign publication, independent immutable readback\",\"verdict\":\"PASS\",\"observed_utc\":\"2026-12-06 08:01:56 UTC\",\"main\":\"91c38c33bc7ef66a81bb61b025b99b2526b7077d\",\"sole_parent\":\"619dcf6f9a936f32c7994b262266af2cfe5f66a8\",\"parent_tree\":\"94f5d2ecb64974ceb377d941cdd9e56a8f201040\",\"child_tree\":\"4bb81d0f29575b2cec5d228b23d991d38f1f6756\",\"complete_trees_untruncated\":true,\"blob_counts\":[10958,10963],\"all_10958_old_path_mode_type_size_sha_preserved\":true,\"all_1331_B01_paths_preserved\":true,\"compare\":{\"ahead\":1,\"behind\":0,\"added\":5,\"modified\":0,\"deleted\":0},\"additions_entirely_under\":\"CriticalEmbedding/NewBatch10/\",\"literal_UTF8_bytes\":109934,\"file_columns\":[\"relative_path\",\"bytes\",\"Git_blob_SHA1\",\"SHA256\"],\"files\":[[\"first-jet-regular-zeros-plan.md\",14237,\"4cf4b66d05a137e701c4cf83bab165f2b85036b9\",\"0da7360abdf3aa2e56cd9ed9f2a5366ac9f48036b1868ed60886167dbaedb343\"],[\"first-jet-regular-zeros-reuse.json\",44711,\"131926bb1f39479bbe243e81dd8242362e9ac22b\",\"ca4a2a1f97fd791a7728efb4bb1720c3c5aa57b55cfc0c95752da30b8b954257\"],[\"verification/first-jet-regular-zeros-registration.json\",47130,\"f28b281ed0c984b5df89027c8bd3df01fe5a9ddf\",\"46dc6b6a98bf3c213113ff66b32e81d24933bd8e615dea6426cdc4e0077c0576\"],[\"verification/projected-normal-jet-reuse-handoff-publication-independent.json\",1022,\"3d27fd1b24199e8eb424aa90b85a524de254cfea\",\"ecd281cbd03711e37533f7c2cf448d1bd72998146a934fcfab8133075ccc76e2\"],[\"verification/projected-normal-jet-reuse-handoff-publication-root.json\",2834,\"2da2d9b843b4b8636e8995394096cb252598ac07\",\"93b0ea1ed224fa28434182eff4caa330ac6f6c10dbc374d3e57a13c124fd1724\"]],\"all_five_match_tree_and_compare\":true,\"mode_all\":\"100644\",\"issue1_ordered_id_body_count\":573,\"issue1_sha256\":\"f605416e7b1becb7136a441e87f04782af1f94e0d49ed535f21713392749720b\",\"prior_572_preserved_digest\":\"7168b543829767a35868296e918e0c383a249ebcb83b7dad388441dbd6945666\",\"T25_claim\":{\"id\":7453733453,\"body_bytes\":7350,\"sha256\":\"9e8aa03fb2f07d1ade121c6d80e504a9ea7d5f48d78d9a86d713ec5d22b74297\"},\"new_publication_comment\":{\"id\":7453904139,\"body_bytes\":3154,\"git_blob\":\"7a0d907cd220d206ec994de6bca068f5fe241837\",\"sha256\":\"87385d3b66cab8a0a5733e39b992789ea0aae945fefcefdce928512e37bf8309\"},\"controls_aggregates_pins_unchanged\":true,\"T25_canonical_Lean_files_in_commit\":0,\"new_accepted_names\":0,\"claim_scope\":\"B10 Euclidean same-parameter regular-zero leaf; Reference actual normal family and B01 second-sheet quotient remain with their owners\",\"actual_Lean_commands\":0,\"remote_writes\":0}",
+      "independent_identity": {
+        "utf8_bytes": 2497,
+        "sha256": "24ed7c6878dfcae719b876d718700b62c3aad429334be9d6d2c6bcb777a4c96b",
+        "git_blob": "68ca66b76046dce4e830d80b6154771923ecbb02"
+      },
+      "all_five_foreign_files_preserved": true
+    },
+    {
+      "detected_before_any_packet_tree_commit_ref_creation": true,
+      "old_main": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+      "new_main": "8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63",
+      "guard_observed_utc": "2026-12-06 08:14:24 UTC",
+      "root_full_receipt": {
+        "review": "root complete foreign T25 offline candidate archive readback",
+        "observed_utc": "2026-12-06 08:17:13 UTC",
+        "commit": "8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63",
+        "sole_parent": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+        "tree": "679d2541d19a7b47bd2b42d181f27a9be59d7df4",
+        "before_blobs": 10963,
+        "after_blobs": 10970,
+        "added": [
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/FirstJetRegularZeros.lean.txt",
+            "git_blob": "4e5ac5241a11b2bc34c3840610d56ba0faecb7e7",
+            "utf8_bytes": 8301
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/FirstJetRegularZerosChecks.lean.txt",
+            "git_blob": "1196ededd57231cc4bb7110277b112fc67ce3567",
+            "utf8_bytes": 3938
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/REVIEW.json",
+            "git_blob": "5f3bba5a961c5eeb1ad15f80db43986a51a5b10c",
+            "utf8_bytes": 52015
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/STATUS.md",
+            "git_blob": "6d5522f23200371e98d38f7d4a35b449e84c1b67",
+            "utf8_bytes": 8810
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/initial-observer/FirstJetRegularZerosChecks.lean.txt",
+            "git_blob": "8176feb683533d3dcc3d65cfe306feaa815bc4b1",
+            "utf8_bytes": 3928
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-phase1-publication-independent.json",
+            "git_blob": "e5b8726a849d0a6e818e0f1b6fd19857c158da10",
+            "utf8_bytes": 1124
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-phase1-publication-root.json",
+            "git_blob": "6e240c782524cf02cf3b0d42bd55f4f76f959b70",
+            "utf8_bytes": 2733
+          }
+        ],
+        "modified": [],
+        "deleted": [],
+        "all_old_preserved": true,
+        "files": [
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/FirstJetRegularZeros.lean.txt",
+            "git_blob": "4e5ac5241a11b2bc34c3840610d56ba0faecb7e7",
+            "utf8_bytes": 8301,
+            "sha256": "27b7cc3cf47ea5cf92294161f771a3210e15ed8d14267848081d232f1dbae2ed",
+            "lines": 169
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/FirstJetRegularZerosChecks.lean.txt",
+            "git_blob": "1196ededd57231cc4bb7110277b112fc67ce3567",
+            "utf8_bytes": 3938,
+            "sha256": "ba4db9f49bb930d3d08d75390fb5ff94dddf23ad899c7a178e9851c54a13002d",
+            "lines": 90
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/REVIEW.json",
+            "git_blob": "5f3bba5a961c5eeb1ad15f80db43986a51a5b10c",
+            "utf8_bytes": 52015,
+            "sha256": "a5b8254bf32442fdbd4ac4408a340a310dc835ed09ab60a32d4eb35686b32acb",
+            "lines": 764
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/STATUS.md",
+            "git_blob": "6d5522f23200371e98d38f7d4a35b449e84c1b67",
+            "utf8_bytes": 8810,
+            "sha256": "080447944f555541f583aab159aec0967eb418e7bcfca0c71bd1851c1712fcca",
+            "lines": 73
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/initial-observer/FirstJetRegularZerosChecks.lean.txt",
+            "git_blob": "8176feb683533d3dcc3d65cfe306feaa815bc4b1",
+            "utf8_bytes": 3928,
+            "sha256": "e691e6efcced420e7d758babad583b9f045ba865bec317fbce733921aad79cdf",
+            "lines": 90
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-phase1-publication-independent.json",
+            "git_blob": "e5b8726a849d0a6e818e0f1b6fd19857c158da10",
+            "utf8_bytes": 1124,
+            "sha256": "b3554fb93df30fa08901a92729b252a511710fabfe7512b6a674abc41bd07ea8",
+            "lines": 1
+          },
+          {
+            "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-phase1-publication-root.json",
+            "git_blob": "6e240c782524cf02cf3b0d42bd55f4f76f959b70",
+            "utf8_bytes": 2733,
+            "sha256": "2f234c57c4542d4438b848c6bc7c16c075f6168592f7afd01cedfe28ddca1958",
+            "lines": 73
+          }
+        ],
+        "full_files": 7,
+        "full_utf8_bytes": 80849,
+        "all_control_and_source_blobs_unchanged": true,
+        "new_canonical_Lean": 0,
+        "T25_status": "uncompiled .lean.txt candidates, not usable as accepted producer",
+        "new_B01_Lean_commands": 0,
+        "old_packet_main_mutations_before_guard": 0,
+        "publication_notice": {
+          "id": 7454266503,
+          "created_at": "2026-12-06T08:17:04Z",
+          "utf8_bytes": 4118,
+          "sha256": "9a89dc2f1e5b54721186b5e7db5f3e2c7d0d2e36aaa46159f991dc48fb47bb1f",
+          "git_blob": "f2c4923aba26576af38fe9b3195ffe7922cc99c2"
+        },
+        "ledger": {
+          "count": 574,
+          "ordered_id_body_sha256": "06f0aa841d5ad2472a17b5e2965af1ce1ec04e1e1e4ec4a8c0be65bbfa36ffde"
+        }
+      },
+      "independent_literal_raw": "{\"review\":\"B10 T25 offline candidate archive, independent foreign preservation check\",\"verdict\":\"PASS\",\"checked_utc\":\"2026-12-06 08:16:40 UTC\",\"fresh_main\":\"8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63\",\"sole_parent\":\"91c38c33bc7ef66a81bb61b025b99b2526b7077d\",\"parent_tree\":\"4bb81d0f29575b2cec5d228b23d991d38f1f6756\",\"child_tree\":\"679d2541d19a7b47bd2b42d181f27a9be59d7df4\",\"complete_trees\":[10963,10970],\"truncated\":[false,false],\"all_10963_old_path_mode_type_size_sha_preserved\":true,\"compare\":{\"ahead\":1,\"behind\":0,\"added\":7,\"modified\":0,\"deleted\":0},\"full_immutable_path_reads\":7,\"added_utf8_bytes\":80849,\"all_7_mode_100644_size_git_sha256_match\":true,\"path_prefix\":\"CriticalEmbedding/NewBatch10/verification/\",\"files_relative_path_bytes_git_sha256\":[[\"first-jet-regular-zeros-offline-draft-01/FirstJetRegularZeros.lean.txt\",8301,\"4e5ac5241a11b2bc34c3840610d56ba0faecb7e7\",\"27b7cc3cf47ea5cf92294161f771a3210e15ed8d14267848081d232f1dbae2ed\"],[\"first-jet-regular-zeros-offline-draft-01/FirstJetRegularZerosChecks.lean.txt\",3938,\"1196ededd57231cc4bb7110277b112fc67ce3567\",\"ba4db9f49bb930d3d08d75390fb5ff94dddf23ad899c7a178e9851c54a13002d\"],[\"first-jet-regular-zeros-offline-draft-01/REVIEW.json\",52015,\"5f3bba5a961c5eeb1ad15f80db43986a51a5b10c\",\"a5b8254bf32442fdbd4ac4408a340a310dc835ed09ab60a32d4eb35686b32acb\"],[\"first-jet-regular-zeros-offline-draft-01/STATUS.md\",8810,\"6d5522f23200371e98d38f7d4a35b449e84c1b67\",\"080447944f555541f583aab159aec0967eb418e7bcfca0c71bd1851c1712fcca\"],[\"first-jet-regular-zeros-offline-draft-01/initial-observer/FirstJetRegularZerosChecks.lean.txt\",3928,\"8176feb683533d3dcc3d65cfe306feaa815bc4b1\",\"e691e6efcced420e7d758babad583b9f045ba865bec317fbce733921aad79cdf\"],[\"first-jet-regular-zeros-phase1-publication-independent.json\",1124,\"e5b8726a849d0a6e818e0f1b6fd19857c158da10\",\"b3554fb93df30fa08901a92729b252a511710fabfe7512b6a674abc41bd07ea8\"],[\"first-jet-regular-zeros-phase1-publication-root.json\",2733,\"6e240c782524cf02cf3b0d42bd55f4f76f959b70\",\"2f234c57c4542d4438b848c6bc7c16c075f6168592f7afd01cedfe28ddca1958\"]],\"B01_files_preserved\":1331,\"B01_all_eight_proposed_paths_still_absent\":true,\"all_27_project_source_guards_8_controls_and_47_distinct_target_inputs_unchanged\":true,\"T25_canonical_files_present\":0,\"T25_reported_new_native_acceptances\":0,\"new_reference_or_B01_claim\":false,\"issue1_count_at_check\":573,\"issue1_ordered_id_body_sha256\":\"f605416e7b1becb7136a441e87f04782af1f94e0d49ed535f21713392749720b\",\"last_observed_comment\":7453904139,\"new_8d_publication_comment_at_check\":false,\"reviewer_Lean_commands\":0,\"reviewer_remote_writes\":0,\"verdict_scope\":\"foreign delta only; rebased B01 packet pending separate review\"}",
+      "independent_identity": {
+        "utf8_bytes": 2655,
+        "sha256": "59d02915b0a418d46303636b8fdd208c78fc741b390ffa98bc218ca395ec36fb",
+        "git_blob": "cd58eb78c0f2072f51b5ea70ef37150d40a36ba4"
+      },
+      "all_seven_foreign_files_preserved": true
+    }
+  ],
+  "superseded_packet": {
+    "utf8_bytes": 189528,
+    "sha256": "7df730b8ac72f1da87fd88e1b7dca37f3ec16f008a2f121e10447c16c9a5ad43",
+    "git_blob": "e816aed56f34e24c7bf7276afe393c17fc29c485",
+    "expected_parent": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+    "file_bytes": 169915,
+    "ever_on_main": false,
+    "independent_preCAS_literal": "{\"review\":\"Reference L22–L29 eight-document archive, independent pre-CAS\",\"verdict\":\"PASS_FOR_EXPECTED_PARENT\",\"completed_utc\":\"2026-12-06 08:14:29 UTC\",\"repo\":\"yang-wc25/global-isometric-embedding-lean\",\"packet\":{\"bytes\":189528,\"git_blob\":\"e816aed56f34e24c7bf7276afe393c17fc29c485\",\"sha256\":\"7df730b8ac72f1da87fd88e1b7dca37f3ec16f008a2f121e10447c16c9a5ad43\"},\"main_and_expected_sha\":\"91c38c33bc7ef66a81bb61b025b99b2526b7077d\",\"parent_tree\":\"4bb81d0f29575b2cec5d228b23d991d38f1f6756\",\"parent_untruncated_blobs\":10963,\"all_eight_paths_absent\":true,\"new_only_scope\":\"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/\",\"all_eight_full_UTF8_Git_and_SHA256_match\":true,\"added_files\":8,\"content_bytes\":169915,\"old_path_changes\":0,\"all_modes\":\"100644\",\"manifest\":{\"files_excluding_self\":7,\"content_bytes\":167480,\"git_blob\":\"37aa55531d70ad64a7b6a4e24816cf1de12520a0\",\"sha256\":\"4ed445e70d2f598ba615f68bd6224e752f548bdea6e3bdb6a59697c08e730460\"},\"HANDOFF_v4_literal_equal\":true,\"all_three_role_tickets_hash_match\":true,\"audit_v4_ticket_bytes\":1582,\"foreign_preservation_ticket_bytes\":2497,\"previous_619_actual_post_immutable_literals_equal\":{\"root\":6038,\"independent\":2914},\"independently_refetched_by_pinned_path_and_dual_hashed\":{\"deduplicated_sources_logs_controls\":75,\"selected_files\":55,\"selected_bytes\":1083851,\"cited_distinct_files\":49,\"cited_bytes\":1056078,\"valid_pinned_links\":54,\"B02_historical_sources\":14,\"B02_raw_logs_ending_EXIT_0\":11,\"historical_axioms_in_manifest_order_and_standard_three\":[35,12],\"project_source_guards\":27,\"controls\":8,\"all_47_target_repo_inputs_match_publication_parent\":true,\"complete_import_closure_claimed\":false},\"issue1\":{\"comments\":573,\"ordered_id_body_sha256\":\"f605416e7b1becb7136a441e87f04782af1f94e0d49ed535f21713392749720b\",\"B10_T25_claim\":7453733453,\"registration_untouched\":true},\"scope_status\":\"v1–v3 unpublished; JS preparation error distinguished from Lean; 08:01:49–54 original pwd recorded pre-process HTTP502; AH39 four uncompiled candidates; general degree contracts and Theorem1 open\",\"new_canonical_Lean_files\":0,\"new_claims_or_public_names\":0,\"reviewer_native_commands\":0,\"reviewer_Git_writes\":0,\"postpublication_verification_pending_actual_CAS\":true}",
+    "independent_preCAS_identity": {
+      "utf8_bytes": 2249,
+      "sha256": "4cd94fa366028b5c6ec12f36497ebf6c02e91229ec0dc785e46054bf55cd634c",
+      "git_blob": "5324f993928a6a4b56b0304a75b10dcf71b2f7ca"
+    },
+    "guard_stopped_before_tree_commit_ref": true
+  },
+  "source_evidence_snapshot_note": "SOURCE_EVIDENCE is an unchanged 08:04-era pinned retrieval snapshot on 91c38c33; final root and independent 8d6d8e tree checks confirm all those source and control blobs unchanged. It does not claim that earlier parent is this packet's final CAS parent."
+}

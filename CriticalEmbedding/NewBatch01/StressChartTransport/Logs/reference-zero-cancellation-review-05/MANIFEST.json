@@ -1,0 +1,50 @@
+{
+  "schema": "B01.reference-zero-cancellation.manifest.v1",
+  "scope": "Covers all seven other files in this eight-file packet; excludes itself.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/HANDOFF.md",
+      "utf8_bytes": 45359,
+      "git_blob": "f5702515b8beebae21fad43f90d48c7ca37168e6",
+      "sha256": "e53fd007e096bbb56345e560077e137f649bd900917b8dc622fe0c46fe41c634"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/SOURCE_EVIDENCE.json",
+      "utf8_bytes": 70781,
+      "git_blob": "2d804c79f13faa442d9df37b450375ac6e624056",
+      "sha256": "c4a1e42e918f0a811aa613f8b7f2450d0398328ce982a7b0d539af5c82c3c0d7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/REVIEW.json",
+      "utf8_bytes": 45001,
+      "git_blob": "480df19c0c40407746c80a9bff43282b902ef1f7",
+      "sha256": "1ad69ab3a8412dd0cbd19a867f0d3ad929d17efa36db615d6141458118cd4220"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/STATUS.json",
+      "utf8_bytes": 7755,
+      "git_blob": "ed1249b8ea016b49de1980c0f29a5c05b1f515c1",
+      "sha256": "6c0806601f561919d464ebd1d088298b6c42a8600ae38608c7e646c91c26c0dd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/README.md",
+      "utf8_bytes": 3195,
+      "git_blob": "39b94b4a4da6a6e1dfd1daed6d1f747a0c932807",
+      "sha256": "4d79156b8c6db5c7a4d7105abd25112655f1da21215c82fc89a09b89b4e24efd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/previous-619-postpublication-root.json",
+      "utf8_bytes": 6038,
+      "git_blob": "077c9ccd0c32bbc916487aa167725caeda5d4aae",
+      "sha256": "5c28c2949def4e4b2a73ddd9cdd93afa0b789e8baa3b3faa08b9ce58fdb41842"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/previous-619-postpublication-independent.json",
+      "utf8_bytes": 2914,
+      "git_blob": "4f99a63fcbaf6a54955c3ff68e553987bdac7bb8",
+      "sha256": "28bfed79f028e4c3ff50785abc30ccbdbf423161c4794e90ee51d8b6224779ca"
+    }
+  ],
+  "file_count": 7,
+  "total_nonself_utf8_bytes": 181043
+}

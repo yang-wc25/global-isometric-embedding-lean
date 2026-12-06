@@ -1,0 +1,207 @@
+{
+  "schema": "B01.reference-zero-cancellation.status.v1",
+  "prepared_at_utc": "2026-12-06 08:07:11 UTC",
+  "publication_snapshot": "prepared before CAS on reviewed latest main; actual CAS and post-readbacks recorded after they happen",
+  "expected_sha": "8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63",
+  "parent_tree": "679d2541d19a7b47bd2b42d181f27a9be59d7df4",
+  "base_blob_count": 10970,
+  "branch": "main",
+  "force": false,
+  "owned_archive_prefix": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/",
+  "new_files": 8,
+  "new_canonical_Lean_files": 0,
+  "new_Lean_proof_bodies": 0,
+  "new_public_names": 0,
+  "new_claims": 0,
+  "existing_file_mutations": 0,
+  "mathematical_scope": "Original Reference L22-L29: same-bundle explicit bubbles, actual opposite-pair cancellation, existing B02/HB consumers.",
+  "accepted_document": {
+    "utf8_bytes": 45359,
+    "lines": 374,
+    "sha256": "e53fd007e096bbb56345e560077e137f649bd900917b8dc622fe0c46fe41c634",
+    "git_blob": "f5702515b8beebae21fad43f90d48c7ca37168e6"
+  },
+  "document_review": "all original three roles accepted v4 full literal text",
+  "general_degree_contracts": "not proved by this document; remain open if retained as dependencies",
+  "owners": {
+    "original_Reference": 7415607827,
+    "B10_T25": 7453733453,
+    "existing_claims_preserved": true
+  },
+  "native": {
+    "new_Lean_commands": 0,
+    "new_Lake_commands": 0,
+    "new_type_queries": 0,
+    "new_axiom_queries": 0,
+    "latest_same_executor_probe": {
+      "started_utc": "2026-12-06 08:01:49 UTC",
+      "ended_utc": "2026-12-06 08:01:54 UTC",
+      "command": "pwd",
+      "workdir": "/workspace/scratch/bba1b095a077",
+      "processCreated": false,
+      "http502": true,
+      "status": "request_failed_before_process_creation",
+      "native_commands": 0
+    },
+    "active_native_process": false,
+    "alternate_executors": 0,
+    "CI_execution": 0
+  },
+  "last_actual_B01_proof_release": {
+    "label": "AH38",
+    "commit": "a69a96586741466ef1421610e27ea22ec6d5e19e",
+    "public_declaration_for_that_release": "exists_native_ordinary_family_at_elected_mixedStress_angle",
+    "canonical_build_jobs": 3234,
+    "canonical_seconds": 156.3327,
+    "default_build_jobs": 2608,
+    "default_seconds": 7.202,
+    "fresh_type_axiom_seconds": 32.665,
+    "all_three_exit": 0,
+    "unchanged_input_files": 114,
+    "receipt_sha256": "0c06d4fd392f94c5b136de14794151d95fe616d5e0aa83afe4895e847693cbf7",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "B01_cumulative_accepted_public_names": "not recomputed; historical erroneous value 29 withdrawn by prior erratum; do not repeat",
+  "AH39": {
+    "candidates": 4,
+    "status": "frozen uncompiled; no A4 or new generic wrapper",
+    "accepted_new_names": 0
+  },
+  "historical_B02": {
+    "source_files": 14,
+    "raw_logs": 11,
+    "axiom_groups": [
+      35,
+      12
+    ],
+    "historical_exit_zero_logs": 11,
+    "new_execution_count": 0,
+    "formal_to_actual_immersion_gap_paid_by_later_HB3_HB4": true
+  },
+  "source_retrieval": {
+    "selected_files": 55,
+    "utf8_bytes": 1083851,
+    "cited_files": 49,
+    "cited_utf8_bytes": 1056078,
+    "complete_import_closure": false
+  },
+  "controls_unchanged": [
+    {
+      "path": "COORDINATION.md",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+      "utf8_bytes": 2276,
+      "lines": 19
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+      "utf8_bytes": 3843,
+      "lines": 52
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "d7263f57441fa022c41cf7ccc3f513bafa039a20",
+      "sha256": "f2d075e57e2aee64e78c5fd20b370fc702ccd4ad37daea34fcca0f605766d3ab",
+      "utf8_bytes": 42924,
+      "lines": 541
+    },
+    {
+      "path": "lakefile.lean",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "utf8_bytes": 360,
+      "lines": 11
+    },
+    {
+      "path": "lake-manifest.json",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "utf8_bytes": 3531,
+      "lines": 107
+    },
+    {
+      "path": "lean-toolchain",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "utf8_bytes": 25,
+      "lines": 2
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "utf8_bytes": 44,
+      "lines": 2
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "utf8_bytes": 1675,
+      "lines": 43
+    }
+  ],
+  "carried_actual_post_receipts": {
+    "previous_commit": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+    "root_bytes": 6038,
+    "independent_bytes": 2914
+  },
+  "coordination_ledger": {
+    "count": 574,
+    "ordered_id_body_sha256": "06f0aa841d5ad2472a17b5e2965af1ce1ec04e1e1e4ec4a8c0be65bbfa36ffde"
+  },
+  "Theorem1": "OPEN",
+  "fatal_irreparable_counterexample_verified": false,
+  "continuation": "Original three roles continue the next actual geometric or analytic input; publication, review and offline blockage are not stopping conditions.",
+  "new_teams": 0,
+  "descendants": 0,
+  "schedules": 0,
+  "automatic_wakeups": 0,
+  "rebased_at_utc": "2026-12-06 08:18:21 UTC",
+  "foreign_B10_publications": [
+    {
+      "commit": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+      "new_files": 5,
+      "new_bytes": 109934,
+      "all_prior_blobs_preserved": 10958,
+      "root_and_independent_full_readback": true
+    },
+    {
+      "commit": "8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63",
+      "new_files": 7,
+      "new_bytes": 80849,
+      "all_prior_blobs_preserved": 10963,
+      "root_and_independent_full_readback": true,
+      "T25": "uncompiled text only"
+    }
+  ],
+  "source_evidence_earlier_snapshot_parent": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+  "all_source_controls_reverified_at_final_parent": true,
+  "superseded_packet_not_published": {
+    "utf8_bytes": 189528,
+    "sha256": "7df730b8ac72f1da87fd88e1b7dca37f3ec16f008a2f121e10447c16c9a5ad43",
+    "git_blob": "e816aed56f34e24c7bf7276afe393c17fc29c485"
+  }
+}

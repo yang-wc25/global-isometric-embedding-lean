@@ -1,0 +1,144 @@
+{
+  "kind": "B01 Reference zero-set review actual root postpublication readback",
+  "observed_utc": "2026-12-06 07:22:57 UTC",
+  "commit": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+  "sole_parent": "48773311d9566c2abf31105b44a02c4772d69c98",
+  "tree": "94f5d2ecb64974ceb377d941cdd9e56a8f201040",
+  "observed_main": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+  "packet": {
+    "path": "publication packet",
+    "utf8_bytes": 118252,
+    "sha256": "bb0b8ee488fcea244f7a82f774e4260c8f804e9aa13170f107551ad9f23ed685",
+    "git_blob": "b1248ddf61110cf770e063ff1343fd84df45dc4b"
+  },
+  "actual_CAS": {
+    "success": true
+  },
+  "CAS_started_utc": "2026-12-06 07:22:21 UTC",
+  "all_files_literal_equal": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/HANDOFF.md",
+      "utf8_bytes": 40422,
+      "git_blob": "d9766884771c623f42144266b28248283f53eed1",
+      "sha256": "c72c28b98d5965045fe0eba24d0d8390d5ae8d06e561d3e1ba99190c337ee7d4",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/SOURCE_EVIDENCE.json",
+      "utf8_bytes": 27562,
+      "git_blob": "39fa81c6f8510d466ee5c8f3a604ebeb6c510766",
+      "sha256": "30ddd00c0d4fe4f58c482838ef895257a041100605ec4e8e95ac7292a81e153c",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/REVIEW.json",
+      "utf8_bytes": 23509,
+      "git_blob": "0c7b93254383396a2595e29c445e0cf45c4b105c",
+      "sha256": "440ac00ba5d5a807e030dc3e9751e90658d0945518fd96ac2d38922d284008a6",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/STATUS.json",
+      "utf8_bytes": 4509,
+      "git_blob": "a14b7a28e7bcaddf3a06198dd45a450dbacc5741",
+      "sha256": "88c20f79bec186ec01e28fffa1027c85437356cabc10439fc9f8db41703ef66e",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/README.md",
+      "utf8_bytes": 2718,
+      "git_blob": "fd7a2517e2b8a8a7e370b83b6aec2d2368719517",
+      "sha256": "ce6faab180554fd68efdc985d4fee29ac721b5b33aad63ef59ccf2c4bb5b7401",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/previous-e894-postpublication-root.json",
+      "utf8_bytes": 6636,
+      "git_blob": "3550238ace75b93d38138bbd691a2a3e4ab20d4a",
+      "sha256": "dba15ce97b54496a8bf041041b3f3506e44071252806e40de74f2627a0915a88",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/previous-e894-postpublication-independent.json",
+      "utf8_bytes": 3167,
+      "git_blob": "f75b565be3286cc12bffa522766a4544e3e14b88",
+      "sha256": "38d54bf9c8c712e9d0395b8f951ae24abc9f68e8a79b3d70474ea3633d6e625a",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/MANIFEST.json",
+      "utf8_bytes": 2334,
+      "git_blob": "f3afdb135863af79b5323b2a52a4c6e9a40d2fe2",
+      "sha256": "ab5695c7bfcacfd8f8386a24ac753ed2b1043d9cc09c315f75437e504407308a",
+      "literal_equal": true
+    }
+  ],
+  "old_tree_untruncated": true,
+  "new_tree_untruncated": true,
+  "old_blobs": 10950,
+  "new_blobs": 10958,
+  "all_old_path_mode_type_size_sha_preserved": true,
+  "added_files": 8,
+  "added_bytes": 110857,
+  "compare_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/HANDOFF.md",
+      "status": "added",
+      "sha": "d9766884771c623f42144266b28248283f53eed1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/MANIFEST.json",
+      "status": "added",
+      "sha": "f3afdb135863af79b5323b2a52a4c6e9a40d2fe2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/README.md",
+      "status": "added",
+      "sha": "fd7a2517e2b8a8a7e370b83b6aec2d2368719517"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/REVIEW.json",
+      "status": "added",
+      "sha": "0c7b93254383396a2595e29c445e0cf45c4b105c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/SOURCE_EVIDENCE.json",
+      "status": "added",
+      "sha": "39fa81c6f8510d466ee5c8f3a604ebeb6c510766"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/STATUS.json",
+      "status": "added",
+      "sha": "a14b7a28e7bcaddf3a06198dd45a450dbacc5741"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/previous-e894-postpublication-independent.json",
+      "status": "added",
+      "sha": "f75b565be3286cc12bffa522766a4544e3e14b88"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/previous-e894-postpublication-root.json",
+      "status": "added",
+      "sha": "3550238ace75b93d38138bbd691a2a3e4ab20d4a"
+    }
+  ],
+  "new_Lean_sources": 0,
+  "new_claims": 0,
+  "new_public_names": 0,
+  "current_Lean_lake_type_axiom_commands": 0,
+  "AH39_candidate_status": "4 frozen UNCOMPILED candidates; no canonical promotion",
+  "no_cumulative_B01_count_asserted": true,
+  "Theorem1": "OPEN",
+  "current_handoff": "mathematical/source review, not executed proof",
+  "latest_original_executor_probe": {
+    "started_utc": "2026-12-06 07:20:59 UTC",
+    "ended_utc": "2026-12-06 07:21:05 UTC",
+    "command": "pwd",
+    "workdir": "/workspace/scratch/bba1b095a077",
+    "processCreated": false,
+    "http502": true,
+    "status": "request_failed_before_process_creation",
+    "native_commands": 0
+  }
+}

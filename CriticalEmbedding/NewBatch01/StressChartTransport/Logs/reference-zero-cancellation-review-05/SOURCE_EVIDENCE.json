@@ -1,0 +1,1510 @@
+{
+  "schema": "B01.reference-zero-cancellation.sources.v1",
+  "prepared_at_utc": "2026-12-06 08:04:18 UTC",
+  "status": "pinned full-file retrieval and identity verification; mathematical interface audit, no new Lean execution",
+  "main_source_pin": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+  "publication_parent_after_foreign_review": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+  "all_project_source_blobs_unchanged_on_publication_parent": true,
+  "selected_full_sources": {
+    "count": 55,
+    "utf8_bytes": 1083851,
+    "groups": {
+      "leanprover-community/mathlib4": {
+        "count": 24,
+        "utf8_bytes": 609780
+      },
+      "yang-wc25/global-embedding-lean": {
+        "count": 3,
+        "utf8_bytes": 11284
+      },
+      "yang-wc25/global-isometric-embedding": {
+        "count": 1,
+        "utf8_bytes": 262476
+      },
+      "yang-wc25/global-isometric-embedding-lean": {
+        "count": 27,
+        "utf8_bytes": 200311
+      }
+    },
+    "complete_import_closure": false,
+    "identity_checks": "Every complete returned UTF-8 string was rehashed as SHA256 and Git blob SHA1; Git identity matched immutable file result and source inventory.",
+    "files": [
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/BumpFunction/Basic.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "f7cbe3ae5837d54be7d7539d3772ea74441a3b73",
+        "sha256": "fe42443a0c9cbffb75ec66c8c8b5cb42f43b0fdec8a5ced6a164132fb786551c",
+        "utf8_bytes": 9296,
+        "lines": 216
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "c36d516222b580b03d899cddcf972f6447575dc9",
+        "utf8_bytes": 48056,
+        "lines": 1060,
+        "sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/ContDiff/RCLike.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "3d28085d3bc1ee2b54d19cb0f956f67985aed896",
+        "sha256": "d6edae626a8205d182331f687c486cf0ad760047f8e2c4fc7cc448344d396f8a",
+        "utf8_bytes": 8467,
+        "lines": 164
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/DSlope.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "5647828fec971cbe5d3f719e795086353e33bb19",
+        "utf8_bytes": 6998,
+        "lines": 157,
+        "sha256": "7750b12f16af069c925a8ae0823943227c4342e2f8d3ed0467736bb354f56cc4"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/FDeriv/Basic.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "751d5886dd05b2b4fec8c64bf87f1bbd1859c7b5",
+        "sha256": "ec95a9dadc68ab0164909db152763d4581c73cb36282914bcc195acb85a7a690",
+        "utf8_bytes": 44688,
+        "lines": 979
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/InverseFunctionTheorem/ApproximatesLinearOn.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "c0a9f8fbb7d3f42bf8e54bd9e80b72ec5a489ba2",
+        "utf8_bytes": 21837,
+        "lines": 444,
+        "sha256": "1bdbee423a344db6b034949d828d5090606388a1825a8c1eeadc45dfb7bc7b24"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "1f9a1368d958f5ce489b4434bf195531bd516f36",
+        "utf8_bytes": 35280,
+        "lines": 720,
+        "sha256": "539db7494f1daa13aa3ac05cce66e273d754b65123f83da68d6ba83087b5976d"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "7c3af8f7d146c991417bc871e7a2abb2c4d27f59",
+        "utf8_bytes": 19333,
+        "lines": 416,
+        "sha256": "2c15803c58ce78c6bfeeaf93ef99f374f5976efc4022528416fb9a612e63a75b"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Normed/Module/Ball/Homeomorph.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "88fe0e9e44382743f83ed02f52c03c46efe44b7a",
+        "utf8_bytes": 6538,
+        "lines": 160,
+        "sha256": "dde56c5efee4fcbd100796b74d7526da05809c434b960d3405929a832c61c5cf"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Normed/Module/Connected.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "4f4d400502c293bebdabb184d5359122eaba4e35",
+        "utf8_bytes": 11832,
+        "lines": 273,
+        "sha256": "5a6b8cdfb0ec0a182f1b664343a144f1ec55f0f61adcd112913466c8b9f43638"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "c395ae01086c6082615ff210dc321f0bfa40cc86",
+        "sha256": "346ea5406bfca9843619b9f683b737a71da605f00204490fbfc2e29fd62ace6f",
+        "utf8_bytes": 25075,
+        "lines": 572
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "e4e83840422098d39f2666790b5c982f97f40f4e",
+        "utf8_bytes": 9708,
+        "lines": 237,
+        "sha256": "4fc724b4fc7b4f2747b439e04860ae393ad19fe0d6c1b1b9d75885dc4914c512"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Geometry/Manifold/ContMDiff/Defs.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "9bcb5a42381639f0cee183ca0ad9d411821ef04f",
+        "sha256": "bf3e4d841d5a03bf772b5b047597464c501c9c67da98a359975f16597feeea82",
+        "utf8_bytes": 47721,
+        "lines": 935
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Geometry/Manifold/Instances/Sphere.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "d63b9342af3cd2161c7b6c13e97133114571a806",
+        "utf8_bytes": 28169,
+        "lines": 598,
+        "sha256": "7a7a42bb2f66a0d0240d5ffdfc5205a200c9458e588c2fa953cd4c042361f32e"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Geometry/Manifold/PartitionOfUnity.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "1293d133eaf7c408064eee637e5d823261b26ea4",
+        "utf8_bytes": 41829,
+        "lines": 816,
+        "sha256": "ae85d47ab85ec151d65a1441a654fd3091f425fd336839e0b8943125fbccfda6"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Geometry/Manifold/SmoothApprox.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "04d86eb50d1eabe056732770d63fac007b5ca638",
+        "utf8_bytes": 7263,
+        "lines": 138,
+        "sha256": "ac40327b951531d5689774a600c4c5f69be2e0af8a389d48d141f807c7b8ab5e"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/LinearAlgebra/Matrix/SpecialLinearGroup.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "c86b632badcb526542ae4ac120d9c3bf1f569af1",
+        "utf8_bytes": 36056,
+        "lines": 879,
+        "sha256": "78283b28d25d6b7de23415ccbccc5253cafec6c138b473f0116322ef1b071412"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/LinearAlgebra/Transvection/Basic.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "67db9e88c38a8aa006f6cb79df93af66c1f4d866",
+        "utf8_bytes": 26671,
+        "lines": 692,
+        "sha256": "4a7a96a3ce464f502a611f7490b41f45943f489a263844fdaf81cec40bc2ebfc"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "14ed5b52791ce6824bdd67e73021ccabdb947644",
+        "sha256": "4c37eb90287932214ecf2a1efe28f1ddb8943147e071ceeb1490334b18bf367b",
+        "utf8_bytes": 40074,
+        "lines": 791
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Algebra/Support.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "625feb94ff61e386cc2fd2e8b68a72f448cc3051",
+        "utf8_bytes": 22295,
+        "lines": 567,
+        "sha256": "014467880e1c8451d41cc2a966f5de03dda7cfe25885566856388b90845a909e"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Connected/Basic.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "06e332292e04337e1f3eb5aa761ee2954a35b1bb",
+        "utf8_bytes": 43143,
+        "lines": 816,
+        "sha256": "a3f6ce641e7948c80da79b6148d6e45728d687d053d1c1947839831d601caa4c"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Connected/Clopen.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "6faa2805fbec83d4f764c807d0647209c7410545",
+        "utf8_bytes": 35477,
+        "lines": 716,
+        "sha256": "698a457bcb58f17a37a2ef9bab84d0ecfe9914e62ec29f4f01365f6df4c82650"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Connected/LocallyConnected.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "86df5788a7cf83ff83b75df73b92c4adead41d02",
+        "utf8_bytes": 13019,
+        "lines": 248,
+        "sha256": "c1959f052504f89fc47eb41e1eb25e6224c0b631223ff4a6ea37dda0e1f31f20"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Instances/Matrix.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "a0a3ed020a77d174483622f1276b69f7173b4c9a",
+        "sha256": "ac497268bcceab1bec286c4837554ebda1cead3cf6286f546b1decfb06771bc8",
+        "utf8_bytes": 20955,
+        "lines": 459
+      },
+      {
+        "repository": "yang-wc25/global-embedding-lean",
+        "path": "src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "git_blob": "8904a1742c0ae6a9f4879e7c5f3be7b8d9986494",
+        "sha256": "7231c0e57ae1e7657c500b102213ddbb8b102b35b79502bf136b774a293eddbc",
+        "utf8_bytes": 3413,
+        "lines": 80
+      },
+      {
+        "repository": "yang-wc25/global-embedding-lean",
+        "path": "src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "git_blob": "810ffaf26e495d5b8e9b61b5d02032272a409a42",
+        "sha256": "044d86937fc34bda2aa2cb832d2e2b2ba3ee32dbcedc27c1f59795fdb8a9c9ba",
+        "utf8_bytes": 1930,
+        "lines": 39
+      },
+      {
+        "repository": "yang-wc25/global-embedding-lean",
+        "path": "src/Foundations/GlobalEmbedding/Paper/SmoothPositiveMatrixRoot.lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "git_blob": "41c13b7677c446c0154e0c5d211a08f6c9b7919c",
+        "sha256": "c4f8f7ef65753f787f7365a23ec6b75a16406ba1ac67edebfbb38eb816d8ac31",
+        "utf8_bytes": 5941,
+        "lines": 118
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding",
+        "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+        "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+        "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+        "utf8_bytes": 262476,
+        "lines": 3729,
+        "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Foundations/Phase1/KernelLift.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "d35287772137295745ffe73082429163b1705761",
+        "utf8_bytes": 5202,
+        "lines": 104,
+        "sha256": "8f4a67042fd79264d090a6d72d151a13e3705fe2a929383d1cc1cd3579ce9294"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "3808fc3964eb0c7e934359a421fdba27e5101b73",
+        "utf8_bytes": 10040,
+        "lines": 183,
+        "sha256": "6037a0e72eb1747b2a78a7837ed672d2c519fd1f88c6890fc3bc199792dba4dd"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/Checks/Axioms.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "4f8e2bb67796f29682cf2e6239d2102b4d03d72f",
+        "sha256": "e1d3d444b057d16d27e1591ab69e06634d98da0ec1e1f33d217f130afb74c104",
+        "utf8_bytes": 1841,
+        "lines": 45
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/Checks/Boundary.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "493f922a6ed93e3a5f43073dfe9bb2441075842c",
+        "sha256": "c9b887449110bb9d401fefdb42219c9216448243a60f6312f824c9ee76abc8af",
+        "utf8_bytes": 3930,
+        "lines": 79
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/Checks/ImmersionAdapterAxioms.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "4fec54b88a1f13c02e9be628c1ab270cebe8ee9b",
+        "sha256": "4e65e65f5915ecd13d3f69d3904a9c7c60e643cb463519ea84d9d545fc6951cc",
+        "utf8_bytes": 922,
+        "lines": 23
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "2ee35dfd252e7b4e493875295e3a54ce7016cf25",
+        "sha256": "f5436d3de05580b355333257a8c2415fe637534766b8446c92f8dc708a6003f0",
+        "utf8_bytes": 2604,
+        "lines": 47
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/FullImmersionRelation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "846c6405e575e6429ad5b84d80899d5ee77b52fb",
+        "sha256": "af9a79160bdd7f980f30aeb4b9b0f7bcd00d8ce7109cb4fccc33481a8a8ae484",
+        "utf8_bytes": 3466,
+        "lines": 85
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/HyperplaneFrame.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+        "sha256": "9378e6bd42774eadf51e5ffd7a1722d958e9c7f8080cf4a067155553d3b99136",
+        "utf8_bytes": 7740,
+        "lines": 160
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/ImmersionAdapter.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "0c441d726403a93f74c3376bd774727088063148",
+        "sha256": "4c2773cf1bef51f2407187f59480a7936cc7d030f8da9a1a08f51cec748170ad",
+        "utf8_bytes": 3857,
+        "lines": 77
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "d653dba97e45bae6310ca1f675b1d18169a4ff8a",
+        "utf8_bytes": 7086,
+        "lines": 243,
+        "sha256": "cb50d7896ce1815305f360a8ace5d75647ee2f690c1696191156cb89ece04652"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "35ce305e612138d8e09218f89b9e3733990ba485",
+        "sha256": "a7617ee9cec23fd51df2e21b147eff57ab169ff44014c33b98fa9bcdb58be31d",
+        "utf8_bytes": 3244,
+        "lines": 60
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/NormalImmersionCancellation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "4dd57c6804c37d7f555b70bc5c58645b68a34c81",
+        "sha256": "73e0c4fb4f1bc6c37151f0e7c9ccbf21c374d2fc6470a89e2aedd64505960aa5",
+        "utf8_bytes": 2777,
+        "lines": 56
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/OmittedDirections.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+        "sha256": "0b0f5aef54d9d21bde21d6f6cdf36a1ce610388961365cb7bfe88bb46a2599f2",
+        "utf8_bytes": 3231,
+        "lines": 69
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/SmoothHyperplane.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "c2268275d1b85d1b8ee6b0c6b8e92ddef89d9749",
+        "sha256": "d2c95546bc640bb0499c682ff1dc254b796d6f3df7ea2c8ddb5006bfabe6d589",
+        "utf8_bytes": 3861,
+        "lines": 88
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/TangentCancellation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+        "sha256": "397d5297074b76c4e8848eda4e6d2e5241aa40105db85caa5d59e14be70f0712",
+        "utf8_bytes": 4596,
+        "lines": 91
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/TangentHomSection.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "25809bbbceff605ea4875bdc4be43e4d390ef70b",
+        "sha256": "f1f1c2bc42784e1e86eb187e31e8094d719b672d93de8dfef195f7208d035184",
+        "utf8_bytes": 1911,
+        "lines": 42
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+        "sha256": "260afb16e20eb5cd96ba1d78091e9281a6afb0d295d5faac000c697862096caf",
+        "utf8_bytes": 6961,
+        "lines": 136
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/validation.json",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "ec22633cdd9ddf1fa3183279c65f9515030a21a1",
+        "utf8_bytes": 27183,
+        "lines": 733,
+        "sha256": "550a0f54731c77adaf573ea82a427c56ff145c676e5f3be63f8d44b89f474618"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+        "utf8_bytes": 4521,
+        "lines": 98,
+        "sha256": "19fe5ef177faddc4018199bdb0f90bbe9896b56c4dadc5a6479ba1cbdc39a70b"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+        "utf8_bytes": 7666,
+        "lines": 160,
+        "sha256": "f303f456da824cd2da63dc2099c7d4c0bd49f216ba1deffe6b43fb81c4dc66c8"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+        "utf8_bytes": 5512,
+        "lines": 106,
+        "sha256": "b3ea4f2dadad7a297bf1d3e1975530b7b82e494ef62584ff94552d0144982206"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+        "utf8_bytes": 7456,
+        "lines": 163,
+        "sha256": "670bbdffea81bb9b6d827d663d1ed88e6c40c10e4e14906f94f4fbad7fd91bff"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Reference/CriticalSeed.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "084f8617de1b8f2c59991488bc188a5de1175c8a",
+        "utf8_bytes": 6910,
+        "lines": 128,
+        "sha256": "1726be1c974f559adafd5722ed2fb9347adea345e4150097471a7250044eed07"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Reference/GraphSeed.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec",
+        "utf8_bytes": 11365,
+        "lines": 222,
+        "sha256": "2e29ef11863c778179992da7b8783f84b0c950df8819a825d90d53af15ca7f64"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+        "utf8_bytes": 31827,
+        "lines": 126,
+        "sha256": "44ca4a096e3a4203cbc73503bd7cb60414a6151383b5e2162f7ccc3dfb1fe999"
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Reference/MetricReserve.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+        "sha256": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd",
+        "utf8_bytes": 21755,
+        "lines": 413
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Reference/NearbyPlanePolar.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "25ad840a1ca478945eac4520afcdf3013a4d8a87",
+        "utf8_bytes": 2847,
+        "lines": 59,
+        "sha256": "c6886b93460e7015d8fad383c3a5f080fe3e96138a6acd1e3c4d9cf61798c336"
+      }
+    ]
+  },
+  "cited_full_files": {
+    "uses": 54,
+    "count": 49,
+    "utf8_bytes": 1056078,
+    "line_anchors_within_files": true,
+    "files": [
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+        "repository": "yang-wc25/global-isometric-embedding",
+        "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+        "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+        "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+        "utf8_bytes": 262476,
+        "lines": 3729,
+        "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+        "utf8_bytes": 31827,
+        "lines": 126,
+        "sha256": "44ca4a096e3a4203cbc73503bd7cb60414a6151383b5e2162f7ccc3dfb1fe999"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/HANDOFF.md",
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/HANDOFF.md",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "d9766884771c623f42144266b28248283f53eed1",
+        "sha256": "c72c28b98d5965045fe0eba24d0d8390d5ae8d06e561d3e1ba99190c337ee7d4",
+        "utf8_bytes": 40422,
+        "lines": 336
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/Reference/GraphSeed.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Reference/GraphSeed.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec",
+        "utf8_bytes": 11365,
+        "lines": 222,
+        "sha256": "2e29ef11863c778179992da7b8783f84b0c950df8819a825d90d53af15ca7f64"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-embedding-lean/blob/3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b/src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+        "repository": "yang-wc25/global-embedding-lean",
+        "path": "src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "git_blob": "810ffaf26e495d5b8e9b61b5d02032272a409a42",
+        "sha256": "044d86937fc34bda2aa2cb832d2e2b2ba3ee32dbcedc27c1f59795fdb8a9c9ba",
+        "utf8_bytes": 1930,
+        "lines": 39
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+        "utf8_bytes": 7456,
+        "lines": 163,
+        "sha256": "670bbdffea81bb9b6d827d663d1ed88e6c40c10e4e14906f94f4fbad7fd91bff"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "1f9a1368d958f5ce489b4434bf195531bd516f36",
+        "utf8_bytes": 35280,
+        "lines": 720,
+        "sha256": "539db7494f1daa13aa3ac05cce66e273d754b65123f83da68d6ba83087b5976d"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "7c3af8f7d146c991417bc871e7a2abb2c4d27f59",
+        "utf8_bytes": 19333,
+        "lines": 416,
+        "sha256": "2c15803c58ce78c6bfeeaf93ef99f374f5976efc4022528416fb9a612e63a75b"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+        "utf8_bytes": 7666,
+        "lines": 160,
+        "sha256": "f303f456da824cd2da63dc2099c7d4c0bd49f216ba1deffe6b43fb81c4dc66c8"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "c395ae01086c6082615ff210dc321f0bfa40cc86",
+        "sha256": "346ea5406bfca9843619b9f683b737a71da605f00204490fbfc2e29fd62ace6f",
+        "utf8_bytes": 25075,
+        "lines": 572
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "c36d516222b580b03d899cddcf972f6447575dc9",
+        "utf8_bytes": 48056,
+        "lines": 1060,
+        "sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/Reference/NearbyPlanePolar.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Reference/NearbyPlanePolar.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "25ad840a1ca478945eac4520afcdf3013a4d8a87",
+        "utf8_bytes": 2847,
+        "lines": 59,
+        "sha256": "c6886b93460e7015d8fad383c3a5f080fe3e96138a6acd1e3c4d9cf61798c336"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-embedding-lean/blob/3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b/src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean",
+        "repository": "yang-wc25/global-embedding-lean",
+        "path": "src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "git_blob": "8904a1742c0ae6a9f4879e7c5f3be7b8d9986494",
+        "sha256": "7231c0e57ae1e7657c500b102213ddbb8b102b35b79502bf136b774a293eddbc",
+        "utf8_bytes": 3413,
+        "lines": 80
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-embedding-lean/blob/3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b/src/Foundations/GlobalEmbedding/Paper/SmoothPositiveMatrixRoot.lean",
+        "repository": "yang-wc25/global-embedding-lean",
+        "path": "src/Foundations/GlobalEmbedding/Paper/SmoothPositiveMatrixRoot.lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "git_blob": "41c13b7677c446c0154e0c5d211a08f6c9b7919c",
+        "sha256": "c4f8f7ef65753f787f7365a23ec6b75a16406ba1ac67edebfbb38eb816d8ac31",
+        "utf8_bytes": 5941,
+        "lines": 118
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "e4e83840422098d39f2666790b5c982f97f40f4e",
+        "utf8_bytes": 9708,
+        "lines": 237,
+        "sha256": "4fc724b4fc7b4f2747b439e04860ae393ad19fe0d6c1b1b9d75885dc4914c512"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Geometry/Manifold/Instances/Sphere.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Geometry/Manifold/Instances/Sphere.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "d63b9342af3cd2161c7b6c13e97133114571a806",
+        "utf8_bytes": 28169,
+        "lines": 598,
+        "sha256": "7a7a42bb2f66a0d0240d5ffdfc5205a200c9458e588c2fa953cd4c042361f32e"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Connected/LocallyConnected.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Connected/LocallyConnected.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "86df5788a7cf83ff83b75df73b92c4adead41d02",
+        "utf8_bytes": 13019,
+        "lines": 248,
+        "sha256": "c1959f052504f89fc47eb41e1eb25e6224c0b631223ff4a6ea37dda0e1f31f20"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Module/Connected.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Normed/Module/Connected.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "4f4d400502c293bebdabb184d5359122eaba4e35",
+        "utf8_bytes": 11832,
+        "lines": 273,
+        "sha256": "5a6b8cdfb0ec0a182f1b664343a144f1ec55f0f61adcd112913466c8b9f43638"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Module/Ball/Homeomorph.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Normed/Module/Ball/Homeomorph.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "88fe0e9e44382743f83ed02f52c03c46efe44b7a",
+        "utf8_bytes": 6538,
+        "lines": 160,
+        "sha256": "dde56c5efee4fcbd100796b74d7526da05809c434b960d3405929a832c61c5cf"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Connected/Clopen.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Connected/Clopen.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "6faa2805fbec83d4f764c807d0647209c7410545",
+        "utf8_bytes": 35477,
+        "lines": 716,
+        "sha256": "698a457bcb58f17a37a2ef9bab84d0ecfe9914e62ec29f4f01365f6df4c82650"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/BumpFunction/Basic.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/BumpFunction/Basic.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "f7cbe3ae5837d54be7d7539d3772ea74441a3b73",
+        "sha256": "fe42443a0c9cbffb75ec66c8c8b5cb42f43b0fdec8a5ced6a164132fb786551c",
+        "utf8_bytes": 9296,
+        "lines": 216
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/RCLike.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/ContDiff/RCLike.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "3d28085d3bc1ee2b54d19cb0f956f67985aed896",
+        "sha256": "d6edae626a8205d182331f687c486cf0ad760047f8e2c4fc7cc448344d396f8a",
+        "utf8_bytes": 8467,
+        "lines": 164
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/InverseFunctionTheorem/ApproximatesLinearOn.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/InverseFunctionTheorem/ApproximatesLinearOn.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "c0a9f8fbb7d3f42bf8e54bd9e80b72ec5a489ba2",
+        "utf8_bytes": 21837,
+        "lines": 444,
+        "sha256": "1bdbee423a344db6b034949d828d5090606388a1825a8c1eeadc45dfb7bc7b24"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/FDeriv/Basic.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/FDeriv/Basic.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "751d5886dd05b2b4fec8c64bf87f1bbd1859c7b5",
+        "sha256": "ec95a9dadc68ab0164909db152763d4581c73cb36282914bcc195acb85a7a690",
+        "utf8_bytes": 44688,
+        "lines": 979
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Transvection/Basic.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/LinearAlgebra/Transvection/Basic.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "67db9e88c38a8aa006f6cb79df93af66c1f4d866",
+        "utf8_bytes": 26671,
+        "lines": 692,
+        "sha256": "4a7a96a3ce464f502a611f7490b41f45943f489a263844fdaf81cec40bc2ebfc"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "14ed5b52791ce6824bdd67e73021ccabdb947644",
+        "sha256": "4c37eb90287932214ecf2a1efe28f1ddb8943147e071ceeb1490334b18bf367b",
+        "utf8_bytes": 40074,
+        "lines": 791
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/DSlope.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Analysis/Calculus/DSlope.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "5647828fec971cbe5d3f719e795086353e33bb19",
+        "utf8_bytes": 6998,
+        "lines": 157,
+        "sha256": "7750b12f16af069c925a8ae0823943227c4342e2f8d3ed0467736bb354f56cc4"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Matrix/SpecialLinearGroup.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/LinearAlgebra/Matrix/SpecialLinearGroup.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "c86b632badcb526542ae4ac120d9c3bf1f569af1",
+        "utf8_bytes": 36056,
+        "lines": 879,
+        "sha256": "78283b28d25d6b7de23415ccbccc5253cafec6c138b473f0116322ef1b071412"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Instances/Matrix.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Instances/Matrix.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "a0a3ed020a77d174483622f1276b69f7173b4c9a",
+        "sha256": "ac497268bcceab1bec286c4837554ebda1cead3cf6286f546b1decfb06771bc8",
+        "utf8_bytes": 20955,
+        "lines": 459
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Geometry/Manifold/PartitionOfUnity.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Geometry/Manifold/PartitionOfUnity.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "1293d133eaf7c408064eee637e5d823261b26ea4",
+        "utf8_bytes": 41829,
+        "lines": 816,
+        "sha256": "ae85d47ab85ec151d65a1441a654fd3091f425fd336839e0b8943125fbccfda6"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/Support.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/Algebra/Support.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "625feb94ff61e386cc2fd2e8b68a72f448cc3051",
+        "utf8_bytes": 22295,
+        "lines": 567,
+        "sha256": "014467880e1c8451d41cc2a966f5de03dda7cfe25885566856388b90845a909e"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Geometry/Manifold/SmoothApprox.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Geometry/Manifold/SmoothApprox.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "04d86eb50d1eabe056732770d63fac007b5ca638",
+        "utf8_bytes": 7263,
+        "lines": 138,
+        "sha256": "ac40327b951531d5689774a600c4c5f69be2e0af8a389d48d141f807c7b8ab5e"
+      },
+      {
+        "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Geometry/Manifold/ContMDiff/Defs.lean",
+        "repository": "leanprover-community/mathlib4",
+        "path": "Mathlib/Geometry/Manifold/ContMDiff/Defs.lean",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "git_blob": "9bcb5a42381639f0cee183ca0ad9d411821ef04f",
+        "sha256": "bf3e4d841d5a03bf772b5b047597464c501c9c67da98a359975f16597feeea82",
+        "utf8_bytes": 47721,
+        "lines": 935
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/NormalImmersionCancellation.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/NormalImmersionCancellation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "4dd57c6804c37d7f555b70bc5c58645b68a34c81",
+        "sha256": "73e0c4fb4f1bc6c37151f0e7c9ccbf21c374d2fc6470a89e2aedd64505960aa5",
+        "utf8_bytes": 2777,
+        "lines": 56
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/TangentCancellation.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/TangentCancellation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+        "sha256": "397d5297074b76c4e8848eda4e6d2e5241aa40105db85caa5d59e14be70f0712",
+        "utf8_bytes": 4596,
+        "lines": 91
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+        "sha256": "260afb16e20eb5cd96ba1d78091e9281a6afb0d295d5faac000c697862096caf",
+        "utf8_bytes": 6961,
+        "lines": 136
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/Reference/CriticalSeed.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Reference/CriticalSeed.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "084f8617de1b8f2c59991488bc188a5de1175c8a",
+        "utf8_bytes": 6910,
+        "lines": 128,
+        "sha256": "1726be1c974f559adafd5722ed2fb9347adea345e4150097471a7250044eed07"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/OmittedDirections.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/OmittedDirections.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+        "sha256": "0b0f5aef54d9d21bde21d6f6cdf36a1ce610388961365cb7bfe88bb46a2599f2",
+        "utf8_bytes": 3231,
+        "lines": 69
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/HyperplaneFrame.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/HyperplaneFrame.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+        "sha256": "9378e6bd42774eadf51e5ffd7a1722d958e9c7f8080cf4a067155553d3b99136",
+        "utf8_bytes": 7740,
+        "lines": 160
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/ImmersionAdapter.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/ImmersionAdapter.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "0c441d726403a93f74c3376bd774727088063148",
+        "sha256": "4c2773cf1bef51f2407187f59480a7936cc7d030f8da9a1a08f51cec748170ad",
+        "utf8_bytes": 3857,
+        "lines": 77
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "35ce305e612138d8e09218f89b9e3733990ba485",
+        "sha256": "a7617ee9cec23fd51df2e21b147eff57ab169ff44014c33b98fa9bcdb58be31d",
+        "utf8_bytes": 3244,
+        "lines": 60
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/Reference/MetricReserve.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/Reference/MetricReserve.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+        "sha256": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd",
+        "utf8_bytes": 21755,
+        "lines": 413
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "2ee35dfd252e7b4e493875295e3a54ce7016cf25",
+        "sha256": "f5436d3de05580b355333257a8c2415fe637534766b8446c92f8dc708a6003f0",
+        "utf8_bytes": 2604,
+        "lines": 47
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+        "utf8_bytes": 5512,
+        "lines": 106,
+        "sha256": "b3ea4f2dadad7a297bf1d3e1975530b7b82e494ef62584ff94552d0144982206"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+        "utf8_bytes": 4521,
+        "lines": 98,
+        "sha256": "19fe5ef177faddc4018199bdb0f90bbe9896b56c4dadc5a6479ba1cbdc39a70b"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/validation.json",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/validation.json",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "ec22633cdd9ddf1fa3183279c65f9515030a21a1",
+        "utf8_bytes": 27183,
+        "lines": 733,
+        "sha256": "550a0f54731c77adaf573ea82a427c56ff145c676e5f3be63f8d44b89f474618"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/Logs/lake-1796487737122603852-2.log",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/Logs/lake-1796487737122603852-2.log",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "1f957056e723c956de5f9a3b71239237776b46cb",
+        "sha256": "124d6dd09287990b681ad38fccd724a5646168ecb90276aa017593b5503e6108",
+        "utf8_bytes": 4409,
+        "lines": 68
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "d653dba97e45bae6310ca1f675b1d18169a4ff8a",
+        "utf8_bytes": 7086,
+        "lines": 243,
+        "sha256": "cb50d7896ce1815305f360a8ace5d75647ee2f690c1696191156cb89ece04652"
+      },
+      {
+        "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/619dcf6f9a936f32c7994b262266af2cfe5f66a8/CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/07.log",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/07.log",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "da3bcfb647eb1fd0d2a9c8a0e9a8e963f4b805be",
+        "sha256": "5d28f14aa65af36b3385762c530ec1b7c2c39c819b5ae1e6d6f3b8e8a8245bd5",
+        "utf8_bytes": 1712,
+        "lines": 32
+      }
+    ]
+  },
+  "historical_B02": {
+    "new_native_commands": 0,
+    "source_groups": [
+      8,
+      6
+    ],
+    "source_files": [
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/Checks/Axioms.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "4f8e2bb67796f29682cf2e6239d2102b4d03d72f",
+        "sha256": "e1d3d444b057d16d27e1591ab69e06634d98da0ec1e1f33d217f130afb74c104",
+        "utf8_bytes": 1841,
+        "lines": 45
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/Checks/Boundary.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "493f922a6ed93e3a5f43073dfe9bb2441075842c",
+        "sha256": "c9b887449110bb9d401fefdb42219c9216448243a60f6312f824c9ee76abc8af",
+        "utf8_bytes": 3930,
+        "lines": 79
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/HyperplaneFrame.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+        "sha256": "9378e6bd42774eadf51e5ffd7a1722d958e9c7f8080cf4a067155553d3b99136",
+        "utf8_bytes": 7740,
+        "lines": 160
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/NormalImmersionCancellation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "4dd57c6804c37d7f555b70bc5c58645b68a34c81",
+        "sha256": "73e0c4fb4f1bc6c37151f0e7c9ccbf21c374d2fc6470a89e2aedd64505960aa5",
+        "utf8_bytes": 2777,
+        "lines": 56
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/OmittedDirections.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+        "sha256": "0b0f5aef54d9d21bde21d6f6cdf36a1ce610388961365cb7bfe88bb46a2599f2",
+        "utf8_bytes": 3231,
+        "lines": 69
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/SmoothHyperplane.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "c2268275d1b85d1b8ee6b0c6b8e92ddef89d9749",
+        "sha256": "d2c95546bc640bb0499c682ff1dc254b796d6f3df7ea2c8ddb5006bfabe6d589",
+        "utf8_bytes": 3861,
+        "lines": 88
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/TangentCancellation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+        "sha256": "397d5297074b76c4e8848eda4e6d2e5241aa40105db85caa5d59e14be70f0712",
+        "utf8_bytes": 4596,
+        "lines": 91
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+        "sha256": "260afb16e20eb5cd96ba1d78091e9281a6afb0d295d5faac000c697862096caf",
+        "utf8_bytes": 6961,
+        "lines": 136
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/TangentHomSection.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "25809bbbceff605ea4875bdc4be43e4d390ef70b",
+        "sha256": "f1f1c2bc42784e1e86eb187e31e8094d719b672d93de8dfef195f7208d035184",
+        "utf8_bytes": 1911,
+        "lines": 42
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/FullImmersionRelation.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "846c6405e575e6429ad5b84d80899d5ee77b52fb",
+        "sha256": "af9a79160bdd7f980f30aeb4b9b0f7bcd00d8ce7109cb4fccc33481a8a8ae484",
+        "utf8_bytes": 3466,
+        "lines": 85
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/ImmersionAdapter.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "0c441d726403a93f74c3376bd774727088063148",
+        "sha256": "4c2773cf1bef51f2407187f59480a7936cc7d030f8da9a1a08f51cec748170ad",
+        "utf8_bytes": 3857,
+        "lines": 77
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "35ce305e612138d8e09218f89b9e3733990ba485",
+        "sha256": "a7617ee9cec23fd51df2e21b147eff57ab169ff44014c33b98fa9bcdb58be31d",
+        "utf8_bytes": 3244,
+        "lines": 60
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "2ee35dfd252e7b4e493875295e3a54ce7016cf25",
+        "sha256": "f5436d3de05580b355333257a8c2415fe637534766b8446c92f8dc708a6003f0",
+        "utf8_bytes": 2604,
+        "lines": 47
+      },
+      {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "path": "CriticalEmbedding/NewBatch02/Checks/ImmersionAdapterAxioms.lean",
+        "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+        "git_blob": "4fec54b88a1f13c02e9be628c1ab270cebe8ee9b",
+        "sha256": "4e65e65f5915ecd13d3f69d3904a9c7c60e643cb463519ea84d9d545fc6951cc",
+        "utf8_bytes": 922,
+        "lines": 23
+      }
+    ],
+    "raw_logs": [
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/lake-1796487737122603852-0.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "5bad2f84b8a64e2a90c1868123fb3a5bb333bf79",
+          "sha256": "c34db427879c5bab656c96b82ea170554ea97300d67deef176cfa35e5bd465c1",
+          "utf8_bytes": 39258,
+          "lines": 334
+        },
+        "kind": "receipt",
+        "package": "OD",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "build",
+          "CriticalEmbedding.NewBatch02.Checks.Axioms"
+        ]
+      },
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/lake-1796487737122603852-1.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "7d7c5c72f21cc66de84f1efd45defd46338e50c7",
+          "sha256": "f0c0dc13e8beb61e0a3ce8f370db94ac1f35afc153e40cb7cadc9d55a93df975",
+          "utf8_bytes": 1981,
+          "lines": 16
+        },
+        "kind": "receipt",
+        "package": "OD",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "build"
+        ]
+      },
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/lake-1796487737122603852-2.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "1f957056e723c956de5f9a3b71239237776b46cb",
+          "sha256": "124d6dd09287990b681ad38fccd724a5646168ecb90276aa017593b5503e6108",
+          "utf8_bytes": 4409,
+          "lines": 68
+        },
+        "kind": "receipt",
+        "package": "OD",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/NewBatch02/Checks/Axioms.lean"
+        ]
+      },
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/00.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "e450ecac07c8840e4d18ffb83f876ed803eb634b",
+          "sha256": "7380e25df1c3c2dc91124496c9e7b0b9605e5df7f8f401d419045fa1beef44be",
+          "utf8_bytes": 57055,
+          "lines": 486
+        },
+        "kind": "receipt",
+        "package": "HB",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "build",
+          "CriticalEmbedding.NewBatch02.Checks.ImmersionAdapterAxioms"
+        ]
+      },
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/01.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "26b73ae8dbfde2708cc3aa0f65da04b6d2a95c3d",
+          "sha256": "4daca9a78ddb5d2bac51524d079f300de87965587ca27dd7910bd863ccfe5079",
+          "utf8_bytes": 1893,
+          "lines": 14
+        },
+        "kind": "receipt",
+        "package": "HB",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "build"
+        ]
+      },
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/02.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "95e3740e6334bc0d7db42e92dcbccccdbe3759d5",
+          "sha256": "b463699d289143c23f03a5ea5f8d81ee36253123f9fc6749de9bc41fd6bdadb5",
+          "utf8_bytes": 369,
+          "lines": 8
+        },
+        "kind": "receipt",
+        "package": "HB",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/NewBatch02/TangentHomSection.lean"
+        ]
+      },
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/03.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "0f0797e2801ef9571d9e3202abecdc311dedef7e",
+          "sha256": "3119fa2803cc9bacbad055c5f1f6edd1dfd8ada776aee661511c0ab6bd976bf4",
+          "utf8_bytes": 487,
+          "lines": 7
+        },
+        "kind": "receipt",
+        "package": "HB",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/NewBatch02/FullImmersionRelation.lean"
+        ]
+      },
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/04.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "8615f983ee61f25505e87a1ec1da56dac0c69141",
+          "sha256": "19eef8c6b6507adde0094cad06f0886721f8b58a891b2c46fe3017b4e89536dc",
+          "utf8_bytes": 656,
+          "lines": 16
+        },
+        "kind": "receipt",
+        "package": "HB",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/NewBatch02/ImmersionAdapter.lean"
+        ]
+      },
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/05.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "d08007f3d258c13a02a9207b1a70da8019a4c002",
+          "sha256": "fe9a2093523b47c52fe72a6ff09eac0bb7e2c311809c50d7e6cb73dcb8cda65b",
+          "utf8_bytes": 132,
+          "lines": 4
+        },
+        "kind": "receipt",
+        "package": "HB",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean"
+        ]
+      },
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/06.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "9e6ac695c0e9266921bbc91ff431f2876a729de6",
+          "sha256": "d1802a6ae7a31a46a2279dd1ce1cfdc6b2bf01adabd55a58d56a47cb6276c0eb",
+          "utf8_bytes": 286,
+          "lines": 7
+        },
+        "kind": "receipt",
+        "package": "HB",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean"
+        ]
+      },
+      {
+        "identity": {
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/07.log",
+          "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+          "git_blob": "da3bcfb647eb1fd0d2a9c8a0e9a8e963f4b805be",
+          "sha256": "5d28f14aa65af36b3385762c530ec1b7c2c39c819b5ae1e6d6f3b8e8a8245bd5",
+          "utf8_bytes": 1712,
+          "lines": 32
+        },
+        "kind": "receipt",
+        "package": "HB",
+        "exitLine": "EXIT 0",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/NewBatch02/Checks/ImmersionAdapterAxioms.lean"
+        ]
+      }
+    ],
+    "raw_axiom_counts": [
+      35,
+      12
+    ],
+    "parsed_axioms_equal_manifest_in_order": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "all_raw_logs_end_EXIT_0": true,
+    "obsolete_unclosed_input": "The older validation's formal-to-immersion gap was paid by later HB3/HB4. Do not repeat it as currently open.",
+    "default_build_scope": "CriticalEmbedding imports Foundations.Target proposition definition only; these historical builds are not an end-to-end proof of Theorem1."
+  },
+  "guarded_controls": [
+    {
+      "path": "COORDINATION.md",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+      "utf8_bytes": 2276,
+      "lines": 19
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+      "utf8_bytes": 3843,
+      "lines": 52
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "d7263f57441fa022c41cf7ccc3f513bafa039a20",
+      "sha256": "f2d075e57e2aee64e78c5fd20b370fc702ccd4ad37daea34fcca0f605766d3ab",
+      "utf8_bytes": 42924,
+      "lines": 541
+    },
+    {
+      "path": "lakefile.lean",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "utf8_bytes": 360,
+      "lines": 11
+    },
+    {
+      "path": "lake-manifest.json",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "utf8_bytes": 3531,
+      "lines": 107
+    },
+    {
+      "path": "lean-toolchain",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "utf8_bytes": 25,
+      "lines": 2
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "utf8_bytes": 44,
+      "lines": 2
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "utf8_bytes": 1675,
+      "lines": 43
+    }
+  ],
+  "previous_context_handoff": {
+    "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/HANDOFF.md",
+    "repository": "yang-wc25/global-isometric-embedding-lean",
+    "ref": "619dcf6f9a936f32c7994b262266af2cfe5f66a8",
+    "git_blob": "d9766884771c623f42144266b28248283f53eed1",
+    "sha256": "c72c28b98d5965045fe0eba24d0d8390d5ae8d06e561d3e1ba99190c337ee7d4",
+    "utf8_bytes": 40422,
+    "lines": 336
+  },
+  "ownership": {
+    "original_Reference_issue": 7415607827,
+    "new_T25_issue": 7453733453,
+    "new_T25_scope_preserved": true,
+    "B01_new_claims": 0,
+    "B01_new_public_names": 0,
+    "B01_new_Lean_files": 0
+  },
+  "native_execution": {
+    "new_Lean_Lake_commands": 0,
+    "new_axiom_queries": 0,
+    "latest_original_executor_probe": {
+      "started_utc": "2026-12-06 08:01:49 UTC",
+      "ended_utc": "2026-12-06 08:01:54 UTC",
+      "command": "pwd",
+      "workdir": "/workspace/scratch/bba1b095a077",
+      "processCreated": false,
+      "http502": true,
+      "status": "request_failed_before_process_creation",
+      "native_commands": 0
+    }
+  }
+}
