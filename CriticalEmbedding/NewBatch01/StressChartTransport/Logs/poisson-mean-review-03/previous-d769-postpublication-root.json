@@ -1,0 +1,143 @@
+{
+  "kind": "Actual root postpublication readback; documentation only",
+  "observed_utc": "2026-12-06 06:05:50 UTC",
+  "commit": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+  "sole_parent": "29a30878ba1051788a94edca2d887d8459144842",
+  "tree": "db419cd9813f443f6c12664aea8f96578a6043bf",
+  "observed_main": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+  "packet": {
+    "bytes": 86035,
+    "sha256": "9ecfde5df6c9bb8d47a376c2c531e7a398b8c6a05685161b5d1b14716fe6fcee",
+    "git_blob": "9f36c3e98ec73fd5bd2a04bd1e524beeb0cc70a6",
+    "files": 8,
+    "total_file_bytes": 79977,
+    "paths": [
+      "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/HANDOFF.md",
+      "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/SOURCE_EVIDENCE.json",
+      "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/STATUS.json",
+      "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/README.md",
+      "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/REVIEW.json",
+      "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/previous-6f06-postpublication-root.json",
+      "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/previous-6f06-postpublication-independent.json",
+      "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/MANIFEST.json"
+    ]
+  },
+  "all_files_literal_equal": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/HANDOFF.md",
+      "bytes": 28337,
+      "git_blob": "733c000f2be9a2c05cfd141d7fb77fec60d18f05",
+      "sha256": "5b8be90b644161003b7a3b473ebbae41481b50462b621056c292d38610b1f4cb",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/SOURCE_EVIDENCE.json",
+      "bytes": 26681,
+      "git_blob": "edb919f98aa3dfcb801a57db403d6271e5d21e3c",
+      "sha256": "4cf378de53bfde19142bcdcfb223a3a59bea4657ffdc34eed4f14ec51c79a756",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/STATUS.json",
+      "bytes": 3723,
+      "git_blob": "ab243aa3fc68bfc70e285ec08bc411a3bdef2360",
+      "sha256": "fd45294d3cbbb2bdb5dc421b7bfb4167864c981e5369d422fef6c3339c5e9f7f",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/README.md",
+      "bytes": 2021,
+      "git_blob": "56c81cf5d6ce87f0e0ddd4f5daa7e959527122e7",
+      "sha256": "56a8419fc7f5862d36cc0ed6c390fce6105dd44599ce0b25f18c139aea465d52",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/REVIEW.json",
+      "bytes": 4326,
+      "git_blob": "fb2f2e77e6a6d951b628df407a275ca20ecea931",
+      "sha256": "8bfb227fb87e6c9cf8f2c3f757c0b852c84c254a6bf6ed7b4854d7689277a95d",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/previous-6f06-postpublication-root.json",
+      "bytes": 10019,
+      "git_blob": "2e4735915136526cdb29187769e1be115be60f19",
+      "sha256": "d44892231eb479e4056423acfd1a53163919e0bce15c52e99270227e75dad6f7",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/previous-6f06-postpublication-independent.json",
+      "bytes": 2407,
+      "git_blob": "8d1be63986ce759a1f32829fe3b3006087952474",
+      "sha256": "44976d490fb3b1d9e1510979efd88eddf12ac06a58d785a210f14a2261c3b956",
+      "literal_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/MANIFEST.json",
+      "bytes": 2463,
+      "git_blob": "079557f50512809c85d3d8f47900c4080ad2bbe3",
+      "sha256": "ae8727390c0083aff52009907c76c7ded3574ca55b53641f112c5958c9deab5b",
+      "literal_equal": true
+    }
+  ],
+  "old_tree_untruncated": true,
+  "new_tree_untruncated": true,
+  "old_blobs": 10917,
+  "new_blobs": 10925,
+  "all_old_path_mode_type_size_sha_preserved": true,
+  "compare_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/HANDOFF.md",
+      "status": "added",
+      "sha": "733c000f2be9a2c05cfd141d7fb77fec60d18f05"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/MANIFEST.json",
+      "status": "added",
+      "sha": "079557f50512809c85d3d8f47900c4080ad2bbe3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/README.md",
+      "status": "added",
+      "sha": "56c81cf5d6ce87f0e0ddd4f5daa7e959527122e7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/REVIEW.json",
+      "status": "added",
+      "sha": "fb2f2e77e6a6d951b628df407a275ca20ecea931"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/SOURCE_EVIDENCE.json",
+      "status": "added",
+      "sha": "edb919f98aa3dfcb801a57db403d6271e5d21e3c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/STATUS.json",
+      "status": "added",
+      "sha": "ab243aa3fc68bfc70e285ec08bc411a3bdef2360"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/previous-6f06-postpublication-independent.json",
+      "status": "added",
+      "sha": "8d1be63986ce759a1f32829fe3b3006087952474"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/previous-6f06-postpublication-root.json",
+      "status": "added",
+      "sha": "2e4735915136526cdb29187769e1be115be60f19"
+    }
+  ],
+  "new_Lean_commands": 0,
+  "new_Lake_commands": 0,
+  "new_type_queries": 0,
+  "new_axiom_queries": 0,
+  "latest_original_executor_probe": {
+    "started_utc": "2026-12-06 06:03:18 UTC",
+    "finished_utc": "2026-12-06 06:03:23 UTC",
+    "command": "pwd",
+    "workdir": "/workspace/scratch/bba1b095a077",
+    "processCreated": false,
+    "http502": true
+  }
+}

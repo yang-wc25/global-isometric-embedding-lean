@@ -1,0 +1,133 @@
+{
+  "schema": "newbatch01.poisson-mean-review.status.v1",
+  "prepared_utc": "2026-12-06 06:32:28 UTC",
+  "kind": "documentation-only mathematical/reuse handoff",
+  "owner": "NewBatch01 coordinator, documentation under existing StressChartTransport/Logs scope",
+  "write_parent": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+  "write_parent_tree": "5fb124be4c7e61a6beb5a0bd78c95547cb522ead",
+  "source_project_snapshot": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+  "ownership": {
+    "Q03_05": "Original window #8, unchanged",
+    "actual_primary_intensities_sites_sampling_geometry": "original owners unchanged",
+    "B08_native_grids_cutoffs_mapped_charts": "B08 unchanged",
+    "new_claims": 0,
+    "new_Lean_sources": 0,
+    "new_public_names": 0,
+    "new_agents": 0,
+    "descendants": 0,
+    "branches": 0,
+    "automations": 0
+  },
+  "roles": [
+    "/root/reuse_bridge",
+    "/root/proof",
+    "/root/audit"
+  ],
+  "native_status": {
+    "this_work_Lean_commands": 0,
+    "this_work_lake_commands": 0,
+    "this_work_type_axiom_commands": 0,
+    "original_executor_probe": {
+      "started_utc": "2026-12-06 06:22:22 UTC",
+      "finished_utc": "2026-12-06 06:22:28 UTC",
+      "command": "pwd",
+      "workdir": "/workspace/scratch/bba1b095a077",
+      "processCreated": false,
+      "http502": true
+    },
+    "new_native_proof_accepted": false,
+    "AH39_uncompiled_frozen_candidates": 4,
+    "latest_B01_accepted_proof": "AH38",
+    "latest_B01_accepted_commit": "a69a96586741466ef1421610e27ea22ec6d5e19e",
+    "Theorem1": "OPEN; exact end-to-end theorem has no accepted proof",
+    "irreparable_paper_counterexample": "NONE verified",
+    "source_hashing_is_not_Lean_execution": true
+  },
+  "controls": [
+    {
+      "path": "COORDINATION.md",
+      "git": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "git": "8c5fde763d56c64c73da8037e3c01cedf086f70a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "git": "d7263f57441fa022c41cf7ccc3f513bafa039a20"
+    }
+  ],
+  "coordination_checkpoint": {
+    "count": 567,
+    "unique": 567,
+    "old_bodies_unchanged": true,
+    "changed_ids": [],
+    "missing_ids": [],
+    "new_ids": [
+      7452770607,
+      7452806585,
+      7452984725
+    ],
+    "sha256": "6256abb434fe75c994e5ddf1d42b1cb2cc16696f5d3565215d65a229acf65f28"
+  },
+  "remaining_producers": [
+    "Actual complete Hermitian kernel mixed center/shape Gaussian derivative table.",
+    "Actual mean intensity recursion with a fixed family of smooth guards and the stated finite entry grades.",
+    "Preselected native finite site set covering the full outer intensity support, or justified actual tail domains.",
+    "Actual uniform atlas/window multiplicity and observation support containment.",
+    "Instantiation of the Poisson estimate for the same physical profiles and all admissible later chosen intensities.",
+    "Real native compilation, independent full-type/axiom checks and canonical build after executor recovery."
+  ],
+  "carried_actual_postpublication_receipts": {
+    "commit": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+    "root": {
+      "bytes": 6454,
+      "sha256": "50e3fccd00f81a553d503f59c59713cd8ae31f8b9b357b2d6933e9050c77f8f8",
+      "git_blob": "6e63c9c4e5ba4dd6d0c67b8c89df6641d7cd5ecd"
+    },
+    "independent": {
+      "bytes": 2397,
+      "sha256": "d982148f63e0571b2d93b2bd3a24b0ba15bce335338b56cb2a79fe2e3b22ae97",
+      "git_blob": "55ce59d73cf8aff8004b1e033d1f2ea935d144e8"
+    },
+    "note": "Previously observed postpublication receipts, not current pre-CAS receipts and not a fresh build."
+  },
+  "publication_gate": "Re-read latest main, full claims ledger, tree and exact payload; expected_sha and force=false; complete root and independent postpublication readback.",
+  "continuation": "This archive is not a stopping point. Continue the same three direct roles on actual unclosed dependencies; no new team or timer.",
+  "historical_metadata_correction": {
+    "kind": "withdraw erroneous cumulative-public-name field",
+    "historical_commit": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+    "historical_path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/STATUS.json",
+    "field": "B01_proof_state.last_actual_public_count",
+    "wrong_value": 29,
+    "correct_interpretation": "29 must not be used as the cumulative count of accepted B01 public declarations. This record supplies no replacement cumulative total.",
+    "evidence": "The second B01 packet lists 70 public declarations, and its historical canonical-axioms receipt records 70 own queries with exit_code=0. These are immutable past receipts, not fresh execution.",
+    "current_withdrawn_packet": "b0eadf3fd5a05aec6ad36654f40d4b75ae27e30b",
+    "current_withdrawn_field": "STATUS.json native_status.B01_accepted_public_names",
+    "previous_packet_ever_on_main": false,
+    "metadata_only": true,
+    "HANDOFF_math_unchanged": true,
+    "new_public_declarations": 0,
+    "carried_d769_receipts_unmodified": true,
+    "source_identities": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/Continuation/Exports.json",
+        "utf8_bytes": 7963,
+        "sha256": "ff4d89d0d5fcae7f5c28f89ff5f715ec7d7c1b68e439f96943daf2be8ee296c5",
+        "git_blob": "f669c3f5fc881b2aecdf720485a3ac54efc77c3d",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+        "content_kind": "historical published validation metadata, not current execution"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/lake-continuation-01/exact-axiom-review.json",
+        "utf8_bytes": 835,
+        "sha256": "dc14010f3ce640a3160661ecf58d81e2d72ea96d435e5f5e5c68f2692e5fa9a0",
+        "git_blob": "3bb53b60a0a3ca2c57c0c33c69f878cfebf3278e",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+        "content_kind": "historical published validation metadata, not current execution"
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "kind": "B01 Gaussian–Hermite–Schwartz archive independent immutable postpublication readback",
+  "result": "PASS",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+  "independently_observed_refs_heads_main": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+  "sole_parent": "29a30878ba1051788a94edca2d887d8459144842",
+  "parent_tree": "3c6e69719c2440c1fa0ef8f48da61dbadb96ed84",
+  "child_tree": "db419cd9813f443f6c12664aea8f96578a6043bf",
+  "frozen_packet_refetched": {
+    "bytes": 86035,
+    "git_blob": "9f36c3e98ec73fd5bd2a04bd1e524beeb0cc70a6",
+    "sha256": "9ecfde5df6c9bb8d47a376c2c531e7a398b8c6a05685161b5d1b14716fe6fcee"
+  },
+  "immutable_fulltext": {
+    "method": "Read each added path from the immutable child tree, fetched its full blob and matched literal UTF-8 to the refetched packet. Recomputed each byte count, Git SHA-1 and SHA-256; verified all seven nonself manifest rows.",
+    "total_files": 8,
+    "literal_matches": 8,
+    "tree_size_type_mode_blob_matches": 8,
+    "all_modes": "100644 blob",
+    "utf8_bytes": 79977,
+    "manifest_nonself_bytes": 77514,
+    "manifest_bytes": 2463,
+    "manifest_git_blob": "079557f50512809c85d3d8f47900c4080ad2bbe3",
+    "manifest_sha256": "ae8727390c0083aff52009907c76c7ded3574ca55b53641f112c5958c9deab5b",
+    "approved_handoff_v2": {
+      "bytes": 28337,
+      "git_blob": "733c000f2be9a2c05cfd141d7fb77fec60d18f05",
+      "sha256": "5b8be90b644161003b7a3b473ebbae41481b50462b621056c292d38610b1f4cb"
+    },
+    "previous_6f06_receipt_blobs_carried_verbatim": [
+      "2e4735915136526cdb29187769e1be115be60f19",
+      "8d1be63986ce759a1f32829fe3b3006087952474"
+    ]
+  },
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "commits": 1,
+    "merge_base_is_sole_parent": true,
+    "eight_exact_paths_status_added_and_tree_blobs": true
+  },
+  "full_trees": {
+    "both_untruncated": true,
+    "parent_blobs": 10917,
+    "child_blobs": 10925,
+    "old_path_mode_type_size_sha_preserved": 10917,
+    "added": 8,
+    "modified": 0,
+    "removed": 0,
+    "all_additions_under": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/"
+  },
+  "new_Lean_sources_claims_or_public_names": 0,
+  "current_Lean_Lake_type_axiom_commands": 0,
+  "AH39_uncompiled_texts": 4,
+  "Q01_owner": 8,
+  "Theorem1": "OPEN",
+  "reviewer_remote_writes": 0
+}

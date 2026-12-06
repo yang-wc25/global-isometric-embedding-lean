@@ -1,0 +1,11 @@
+# Q03.05 Poisson mean handoff
+
+This directory records one documentation-only audit for the original window #8. HANDOFF.md contains the complete mathematics, concrete reuse contracts and remaining actual producers. SOURCE_EVIDENCE.json records the 27 selected nonpaper sources, the pinned manuscript and the independently preserved B10 main advance. REVIEW.json preserves the received approvals from the same three existing direct roles and the corrections made before publication. STATUS.json distinguishes source inspection from native execution.
+
+No Lean file, claim, public declaration or theorem acceptance is added. The original executor still returned HTTP 502 before creating a process at the recorded probe. AH39 remains uncompiled; Theorem 1 remains open. The original owners retain the complete physical kernel, intensity recursion, native site coverage, same-sample choice and uniform-window obligations.
+
+The previous-d769 files are the actual root and independent readbacks observed after commit d769577b2b53cfdacf1d600d1223a4de02b23c35 was published. They are carried unchanged now; they do not attest to a new native build. MANIFEST.json covers every other payload file and intentionally excludes itself. New postpublication readbacks for this directory must be observed after its own successful CAS and carried with the next substantive archive.
+
+The substantive additions are an explicit one-dimensional telescoping proof at total derivative order N+n+1, a fixed finite native site set covering the entire intensity-guard shoulder, the exact observer/center chain rule and intensity entry budget, and the fixed per-atlas multiplicity factor H. Their actual Lean instances still belong to the named original producers. Publication is followed by continued work, not task completion.
+
+ERRATA.md withdraws a historical metadata field that incorrectly labeled 29 as the cumulative number of accepted B01 public names. The second historical package alone contains 70 public declarations and corresponding historical query receipts. This directory asserts no replacement cumulative total. The 27 mathematical sources and manuscript are separate from the two additional metadata sources used for this correction.

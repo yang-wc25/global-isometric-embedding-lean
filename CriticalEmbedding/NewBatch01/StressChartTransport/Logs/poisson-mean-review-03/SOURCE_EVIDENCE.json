@@ -1,0 +1,529 @@
+{
+  "schema": "newbatch01.poisson-mean-source-evidence.v1",
+  "source_snapshots": {
+    "project": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+    "current_parent_after_preserved_foreign_delta": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "paper": {
+    "repository": "yang-wc25/global-isometric-embedding",
+    "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "utf8_bytes": 262476,
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+    "complete_remote_source": true
+  },
+  "sources": [
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/SchwartzLatticeJetBounds.lean",
+      "git_blob": "c6f2a06267bb016ab48db1623b17a07ebb7042a4",
+      "utf8_bytes": 3292,
+      "sha256": "3fb6e47361dd9d510aeff369469bbf2fd6ceacd49ae509aa7f43c41a9812870f",
+      "lines": 70,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/SchwartzLatticePeriodization.lean",
+      "git_blob": "4b65410978b429c10351053c0922c7fd76b7e25c",
+      "utf8_bytes": 5312,
+      "sha256": "2d7c8af296bc5312c5989739884de452872a861f408c832438e5e192e3561e26",
+      "lines": 103,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "git_blob": "998ac5a1e1d946328169af0ef2f50d2103d0fe53",
+      "utf8_bytes": 15674,
+      "sha256": "f506e9bbaf8ee0519b0aa3380f04165af27aafc3014fa92b431fd9e12eb52a23",
+      "lines": 338,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Fourier/FourierTransformDeriv.lean",
+      "git_blob": "83fbc3905a675d9359958d821812ab88f6d59721",
+      "utf8_bytes": 49263,
+      "sha256": "07ccb71970442cd050c87eb29f5655cff9b020d08fa436142009ff5230ccd81f",
+      "lines": 865,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Fourier/PoissonSummation.lean",
+      "git_blob": "f810764bb78517d91743ab8a978f04f7d86a8da1",
+      "utf8_bytes": 11705,
+      "sha256": "45148e70394086ca9964902f98963d8ce665f749d83afa14ef4c30a4d9f50756",
+      "lines": 223,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+      "path": "CriticalEmbedding/NewBatch08/NativeGridCounting.lean",
+      "git_blob": "f03fb1c984d70f325b3460de29acb1ed537d3522",
+      "utf8_bytes": 7156,
+      "sha256": "4a8f49f34440ce07ffc49121c065c1b0935caf93f9dbefcbd0f50bbcb1f98314",
+      "lines": 156,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedGridDiagonal.lean",
+      "git_blob": "8592db8e4fe46b7269ee28a7876102be68be3711",
+      "utf8_bytes": 4171,
+      "sha256": "f1c1c3e4f9fe34dc15842919cfc6ff6c6048decfeb79a49f6524078b6ba8b8cc",
+      "lines": 73,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Algebra/Module/ZLattice/Basic.lean",
+      "git_blob": "071a10bd4a982819c0d6902657235d6319a2851f",
+      "utf8_bytes": 38921,
+      "sha256": "30482b6f423e9517bff6c5db182a6f4f511560eee77abf183d764e7a7f34c3cc",
+      "lines": 806,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Algebra/Module/ZLattice/Summable.lean",
+      "git_blob": "e16b116bec4e5e3c9693322e705d29d0ebc0b8a8",
+      "utf8_bytes": 13624,
+      "sha256": "70037e6eb7fa91b98d11058401b3f9fcee77d79e2c221bf119d4243e7b21c0b1",
+      "lines": 277,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Group/FundamentalDomain.lean",
+      "git_blob": "22b7ee68a287f218ede860bb2c443aa05db9bbb2",
+      "utf8_bytes": 47396,
+      "sha256": "1928d66ec97d485bc48ac844856a0b9887f4ee1452502b3ad374a0f80bf930c6",
+      "lines": 909,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean",
+      "git_blob": "0331c34da5ffdd884b2e3d1463669d74cf6cbe41",
+      "utf8_bytes": 11172,
+      "sha256": "9e5d0b656fd03922b8428c2ce758c6cc38835a2f697bd6abedca394fe91313de",
+      "lines": 233,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/Haar/NormedSpace.lean",
+      "git_blob": "7971de51e83790951e1a8fc271633e39633436d0",
+      "utf8_bytes": 11962,
+      "sha256": "638fd4e68f01c3cf80825930a27fd4577bad470d44f495597a9cbc4ff08c0be3",
+      "lines": 240,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/DistLEIntegral.lean",
+      "git_blob": "5618689ddde91bbc7c9eebe43ec4556e6d25b837",
+      "utf8_bytes": 10685,
+      "sha256": "4a40a1f1c8b053ac0ef6ff2fde562fe0ec036854dcf3a542d75fd92e1604dcc5",
+      "lines": 206,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
+      "git_blob": "1df01ebffdb16351f8f86a5d756df556e450da1d",
+      "utf8_bytes": 75337,
+      "sha256": "85ca810c4adc1236fa7d057ff48cf7ae69d2bacf1ac2413b02ba9ac530de1e0b",
+      "lines": 1277,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Integral/Prod.lean",
+      "git_blob": "c06d34e0518fbb2a7ee329521e44e264ccbc9e93",
+      "utf8_bytes": 32338,
+      "sha256": "8ccfbcad5fffde3f8d0dfa3167b80dacfb524bc10790f1744b8b8a9b3f4c3a05",
+      "lines": 649,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Fourier/FourierTransform.lean",
+      "git_blob": "a4fcdb63bca2f4f33931522aaa1675200c50411a",
+      "utf8_bytes": 28129,
+      "sha256": "c0ec17d6fe299ef298af1391769dd809268e894055fa2470abc932f11ddc775b",
+      "lines": 611,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+      "path": "CriticalEmbedding/NewBatch08/HermitianCenterIntegral.lean",
+      "git_blob": "af370b827b53968759503ccebc7ec39c291211bc",
+      "utf8_bytes": 5196,
+      "sha256": "d56478284c5164dd2316e9284e0b930467e33cebfc304ab29b1170573cc88cf8",
+      "lines": 109,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+      "path": "CriticalEmbedding/Correction/Phase1/PROOF_BLUEPRINT.md",
+      "git_blob": "0ad4c6d53de15cfb94b9ff029734b2c0d92e4f27",
+      "utf8_bytes": 39851,
+      "sha256": "f12d17b514a98b4a24340fb3b49370080ca9f5f16d4051ddb47742a506abbdb6",
+      "lines": 138,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+      "path": "CriticalEmbedding/NewBatch08/ContinuousCenterEnvelope.lean",
+      "git_blob": "a4150da93099341650681d7aaadb610fc253fc00",
+      "utf8_bytes": 4138,
+      "sha256": "fd103ec1b45c50425d3f351c080216c161724236d415418f9cc394f710b99b41",
+      "lines": 90,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+      "path": "CriticalEmbedding/NewBatch08/HermitianKernelCutoff.lean",
+      "git_blob": "d63ba3f3cfe6bf8459a14faf80ca214397f32e3d",
+      "utf8_bytes": 4279,
+      "sha256": "c67768e20819ace3df3cc14fb8d091e2f84299bc32c7e46d45ff0f2c6625373d",
+      "lines": 82,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrt.lean",
+      "git_blob": "35b4d6c570ed89861b71600b825c9805f4e080f1",
+      "utf8_bytes": 7390,
+      "sha256": "06fda1d13ec911567a4d59492a8437bb3cf439c6496d0c0f0e5de4b92ce81b0d",
+      "lines": 149,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean",
+      "git_blob": "108f997c5552566cd3d7ff4961b1db9928fedf11",
+      "utf8_bytes": 12652,
+      "sha256": "0e1a7d03ea8bc39b829a93af29bbd998eef729b7a52d919e312e1802e2dfe045",
+      "lines": 231,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+      "path": "CriticalEmbedding/Convergence/Smoothing/NativeGridOverlap.lean",
+      "git_blob": "1f2c03eb034a24653b1cc560b96ed7a60e96d698",
+      "utf8_bytes": 8168,
+      "sha256": "e232de32d1e47058913f356ca90ee09b56d66bc6e2eb91ac499b1d51a02dca9d",
+      "lines": 152,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Initialization/Initialization/Geometry/UniformSupportDegree.lean",
+      "git_blob": "32a610cb329eb79805c13c526d0d6d94f067392a",
+      "utf8_bytes": 6144,
+      "sha256": "bb16d7783937b3277d2c31661af1256953330e65dba39a456cb73c8cae5b10cd",
+      "lines": 118,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Initialization/Initialization/Geometry/RawCutoffGeometry.lean",
+      "git_blob": "daf5cd385cf6779c8c8104bf679e2bc30e952cf4",
+      "utf8_bytes": 5268,
+      "sha256": "3e6ddaf51b2bf1b571e8dbc8ae63f1a69bc11b6b93f88779f4803d769a5760cf",
+      "lines": 101,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Initialization/Initialization/Geometry/ScaledBufferedAtlas.lean",
+      "git_blob": "0a07105286703a8bc62ddf785bb5f6f732515c2b",
+      "utf8_bytes": 8747,
+      "sha256": "2cd1d7550ef1c1e9eef24528330e772d8eedc0fba7f7e889d4c7ee27ad1e9886",
+      "lines": 179,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Function/Jacobian.lean",
+      "git_blob": "31b6014f2af1bf819e84799e91261cccbc9ef01c",
+      "utf8_bytes": 70593,
+      "sha256": "4417c2ca44bbf248789bdd134be202305e9faea7fca16666478367c8d93adf4d",
+      "lines": 1262,
+      "current_execution": "NONE; immutable remote source inspection only",
+      "complete_utf8_refetched_and_git_hash_verified": true,
+      "relevant_contracts_inspected": true
+    }
+  ],
+  "counts": {
+    "nonpaper_sources": 27,
+    "by_repository": {
+      "yang-wc25/global-embedding-lean": 5,
+      "leanprover-community/mathlib4": 13,
+      "yang-wc25/global-isometric-embedding-lean": 9
+    },
+    "nonpaper_bytes": 538563,
+    "paper_and_nonpaper_bytes": 801039
+  },
+  "scope": "Selected concrete source contracts, not a transitive import closure or a fresh native build.",
+  "foreign_delta_root": {
+    "old_commit": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+    "new_commit": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+    "old_blobs": 10925,
+    "new_blobs": 10930,
+    "all_old_preserved": true,
+    "changed": [],
+    "added": [
+      {
+        "path": "CriticalEmbedding/NewBatch10/FirstJetReparametrizationPlan.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "17d46552b3d0fb9622ef9f43334c4173faf914f8",
+        "size": 17792,
+        "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/17d46552b3d0fb9622ef9f43334c4173faf914f8"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-publication-independent.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b75a43d52d3f3ac27f4bbe6c1d3a77c56135eec6",
+        "size": 1029,
+        "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b75a43d52d3f3ac27f4bbe6c1d3a77c56135eec6"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-publication-root.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "294b9f0377b9a9302108a64c0ce193f4853bf2f8",
+        "size": 2755,
+        "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/294b9f0377b9a9302108a64c0ce193f4853bf2f8"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-registration.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e26f21d099527e19cc4fc2d75c21457276cdfec7",
+        "size": 46184,
+        "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e26f21d099527e19cc4fc2d75c21457276cdfec7"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-reuse-inventory.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d92c3970bd11e6d2b8242b04a12ebeccfb865337",
+        "size": 69803,
+        "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d92c3970bd11e6d2b8242b04a12ebeccfb865337"
+      }
+    ],
+    "added_bytes": 137563,
+    "complete_immutable_readbacks": [
+      {
+        "path": "CriticalEmbedding/NewBatch10/FirstJetReparametrizationPlan.md",
+        "utf8_bytes": 17792,
+        "git_blob": "17d46552b3d0fb9622ef9f43334c4173faf914f8",
+        "sha256": "60c414ff6163b60f2102b69afce7273ba6fcc68247cd56da309d629573fc36c0",
+        "matches_tree": true,
+        "lines": 137
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-publication-independent.json",
+        "utf8_bytes": 1029,
+        "git_blob": "b75a43d52d3f3ac27f4bbe6c1d3a77c56135eec6",
+        "sha256": "ef8775f76c478e5dc21c2d3df9cffb2875aa3a36eaffd5334cb9e7517f2bc6b0",
+        "matches_tree": true,
+        "lines": 1
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-publication-root.json",
+        "utf8_bytes": 2755,
+        "git_blob": "294b9f0377b9a9302108a64c0ce193f4853bf2f8",
+        "sha256": "82f38422344fc0c55e8c0e39b5dae1a972bf6d640c7684d0846a15fed3e167ad",
+        "matches_tree": true,
+        "lines": 66
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-registration.json",
+        "utf8_bytes": 46184,
+        "git_blob": "e26f21d099527e19cc4fc2d75c21457276cdfec7",
+        "sha256": "7f5788f4213432467cd2471082f216dde59b09e75249150c021070fc7ffb35ee",
+        "matches_tree": true,
+        "lines": 675
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-reuse-inventory.json",
+        "utf8_bytes": 69803,
+        "git_blob": "d92c3970bd11e6d2b8242b04a12ebeccfb865337",
+        "sha256": "d3eb9a8ca2b696cf3dbd5a1a2b139d29db3bf91ace77dbe31e1693516f609bea",
+        "matches_tree": true,
+        "lines": 1165
+      }
+    ],
+    "all_new_file_readbacks_match_tree": true,
+    "current_compilation": "NONE; all five are documentation, no new canonical Lean",
+    "observed_utc": "2026-12-06 06:28:24 UTC"
+  },
+  "foreign_delta_independent": {
+    "agent": "/root/audit",
+    "received_message_verbatim": "foreign f19 独立PASS：提交f19a61260201345cc11fd2fd2a2abdd66ba22964唯一父d769577b2b53cfdacf1d600d1223a4de02b23c35，tree5fb124be4c7e61a6beb5a0bd78c95547cb522ead。fresh两完整非截断树10925→10930，10925旧path/type/mode/Git/size逐同；compare ahead1/behind0准确5added，均100644 B10 docs、共137563B，FirstJetReparametrization.lean仍不存在。5份原字各重算Git/SHA：Plan.md17792/17d46552…/60c414ff6163b60f2102b69afce7273ba6fcc68247cd56da309d629573fc36c0；independent1029/b75a43d5…/ef8775f76c478e5dc21c2d3df9cffb2875aa3a36eaffd5334cb9e7517f2bc6b0；root2755/294b9f03…/82f38422344fc0c55e8c0e39b5dae1a972bf6d640c7684d0846a15fed3e167ad；registration46184/e26f21d0…/7f5788f4213432467cd2471082f216dde59b09e75249150c021070fc7ffb35ee；reuse69803/d92c3970…/d3eb9a8ca2b696cf3dbd5a1a2b139d29db3bf91ace77dbe31e1693516f609bea。无B01/pins/源变化，此次未重复扫描ledger。",
+    "checked_commit": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+    "native_execution": 0
+  },
+  "ledger_checkpoint": {
+    "count": 567,
+    "unique": 567,
+    "old_bodies_unchanged": true,
+    "changed_ids": [],
+    "missing_ids": [],
+    "new_ids": [
+      7452770607,
+      7452806585,
+      7452984725
+    ],
+    "sha256": "6256abb434fe75c994e5ddf1d42b1cb2cc16696f5d3565215d65a229acf65f28"
+  },
+  "additional_metadata_count_check": {
+    "separate_from_the_27_mathematical_sources": true,
+    "sources": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/Continuation/Exports.json",
+        "utf8_bytes": 7963,
+        "sha256": "ff4d89d0d5fcae7f5c28f89ff5f715ec7d7c1b68e439f96943daf2be8ee296c5",
+        "git_blob": "f669c3f5fc881b2aecdf720485a3ac54efc77c3d",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+        "content_kind": "historical published validation metadata, not current execution"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/Logs/lake-continuation-01/exact-axiom-review.json",
+        "utf8_bytes": 835,
+        "sha256": "dc14010f3ce640a3160661ecf58d81e2d72ea96d435e5f5e5c68f2692e5fa9a0",
+        "git_blob": "3bb53b60a0a3ca2c57c0c33c69f878cfebf3278e",
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+        "content_kind": "historical published validation metadata, not current execution"
+      }
+    ],
+    "correction": {
+      "kind": "withdraw erroneous cumulative-public-name field",
+      "historical_commit": "d769577b2b53cfdacf1d600d1223a4de02b23c35",
+      "historical_path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/STATUS.json",
+      "field": "B01_proof_state.last_actual_public_count",
+      "wrong_value": 29,
+      "correct_interpretation": "29 must not be used as the cumulative count of accepted B01 public declarations. This record supplies no replacement cumulative total.",
+      "evidence": "The second B01 packet lists 70 public declarations, and its historical canonical-axioms receipt records 70 own queries with exit_code=0. These are immutable past receipts, not fresh execution.",
+      "current_withdrawn_packet": "b0eadf3fd5a05aec6ad36654f40d4b75ae27e30b",
+      "current_withdrawn_field": "STATUS.json native_status.B01_accepted_public_names",
+      "previous_packet_ever_on_main": false,
+      "metadata_only": true,
+      "HANDOFF_math_unchanged": true,
+      "new_public_declarations": 0,
+      "carried_d769_receipts_unmodified": true,
+      "source_identities": [
+        {
+          "path": "CriticalEmbedding/NewBatch01/Continuation/Exports.json",
+          "utf8_bytes": 7963,
+          "sha256": "ff4d89d0d5fcae7f5c28f89ff5f715ec7d7c1b68e439f96943daf2be8ee296c5",
+          "git_blob": "f669c3f5fc881b2aecdf720485a3ac54efc77c3d",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+          "content_kind": "historical published validation metadata, not current execution"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/Logs/lake-continuation-01/exact-axiom-review.json",
+          "utf8_bytes": 835,
+          "sha256": "dc14010f3ce640a3160661ecf58d81e2d72ea96d435e5f5e5c68f2692e5fa9a0",
+          "git_blob": "3bb53b60a0a3ca2c57c0c33c69f878cfebf3278e",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+          "content_kind": "historical published validation metadata, not current execution"
+        }
+      ]
+    }
+  }
+}
