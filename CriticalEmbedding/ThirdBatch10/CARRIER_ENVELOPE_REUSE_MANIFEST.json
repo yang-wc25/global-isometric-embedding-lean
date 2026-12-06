@@ -1,0 +1,46 @@
+{
+  "kind": "read-only reuse and quantitative mathematical handoff to original physical-response owner; no new claim or Lean source",
+  "already_published_failure_packet": "e6d37a1cb76196aac7d446af6a9934164f8f861e",
+  "canonical_lean_changes": 0,
+  "new_public_names": 0,
+  "new_native_acceptance": 0,
+  "theorem1": "OPEN",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/schwartz-center-separation.md",
+      "bytes": 3260,
+      "git_blob": "2e4d93d42981b07dfe94245ede8900e1e4ddab53",
+      "sha256": "599a89eab3d5b9e8046ff040539a3c73246f6122ea43b3e9c13c6b4b61501622"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-quadratic-schwartz.md",
+      "bytes": 3426,
+      "git_blob": "df28c81db3ca5eca3c9d9db523e625512ed35d1b",
+      "sha256": "ee14a99644f1eb0060e4186ea034ba8bc3b3ed4e0e3317c41ec0216e23be7839"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/complex-gaussian-seminorm.md",
+      "bytes": 3827,
+      "git_blob": "dc370ba2913c884c8eac5d4f36b78788d15362b0",
+      "sha256": "a924ef1e569740916dc733bbb920ab68ce25689695306075e82d01536d858e5e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/complex-gaussian-seminorm-independent.md",
+      "bytes": 4692,
+      "git_blob": "c44ec03faaad5402e7644b093974d66d264492b1",
+      "sha256": "58caff3b1d8c68e197c643ca90bb70aefbb7f2facc66793f43754c3524fbb19a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-failure-publication.json",
+      "bytes": 14144,
+      "git_blob": "082a2abef0b1f61c96243d0844cbb2ef2cb3892d",
+      "sha256": "167d2d8aa7366b922c379409be70c4ea7f16d25e3aab7f39e62f9a090fd395b9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-failure-publication-independent.md",
+      "bytes": 6303,
+      "git_blob": "6490b6482e7a1d50143e8ec3dc5bad2dfe6097d9",
+      "sha256": "20d99400aa8194575cb0f263f0b1066b435529a5c9d9765f1af497f5d9ccc0a8"
+    }
+  ]
+}
