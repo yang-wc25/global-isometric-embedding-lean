@@ -1,0 +1,11 @@
+{
+  "bytes": 1753,
+  "git_blob": "7bb7ce5c17c954e903f314551d397def15a1f152",
+  "sha256": "42cd32c107c63910f3e4283d59988553434d2f352fb7aa75fa75a671719c5af2",
+  "body": " := by\n  intro P T U b d B D J K hb hd hB hD\n  have hframe : ∀ᶠ s in 𝓝 t,\n      B s = (A s).det * b s ∧ D s = (A s).det ^ 2 * d s := by\n    filter_upwards [hreg] with s hs\n    have h := phaseRowGram_real_change_signed_ratio (X s) (F s) (A s) hs.1 hs.2\n    exact ⟨h.1, h.2.1⟩\n  have hK : K = (A t).det ^ 3 * J :=\n    column_jet_numerator_eq_det_cube_mul hb hd hB hD hδ hframe\n  have hdet : (A t).det ^ 3 ≠ 0 := pow_ne_zero 3 hreg.self_of_nhds.1\n  refine ⟨hK, ?_⟩\n  constructor\n  · intro hK0 hJ\n    exact hK0 (hK.trans (by rw [hJ, mul_zero]))\n  · intro hJ hzero\n    exact (mul_ne_zero hdet hJ) (hK.symm.trans hzero)",
+  "body_bytes": 635,
+  "body_sha256": "1942c76b4849442a9205a8c2d11bc51cc7cdcbb0e6b34c594a76500a86f366e2",
+  "insert_at_utf8": 1081,
+  "head_exact_restored": true,
+  "status": "IMPLEMENTED_UNCOMPILED"
+}

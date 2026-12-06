@@ -1,0 +1,29 @@
+import CriticalEmbedding.ThirdBatch08.ColumnJetNumerator
+
+open Filter
+open scoped Topology
+
+namespace CriticalEmbedding.ThirdBatch08
+
+example
+    {b d B D δ : ℝ → ℝ} {t b' d' B' D' : ℝ}
+    (hb : HasDerivAt b b' t) (hd : HasDerivAt d d' t)
+    (hB : HasDerivAt B B' t) (hD : HasDerivAt D D' t)
+    (hδ : ContinuousAt δ t)
+    (hframe : ∀ᶠ s in 𝓝 t, B s = δ s * b s ∧ D s = δ s ^ 2 * d s) :
+    2 * D t * B' - B t * D' = δ t ^ 3 * (2 * d t * b' - b t * d') :=
+  @column_jet_numerator_eq_det_cube_mul b d B D δ t b' d' B' D' hb hd hB hD hδ hframe
+
+set_option pp.maxSteps 1000000 in
+set_option pp.deepTerms true in
+set_option pp.proofs true in
+set_option pp.universes true in
+#print sig column_jet_numerator_eq_det_cube_mul
+
+set_option pp.maxSteps 1000000 in
+set_option pp.all true in
+#check @column_jet_numerator_eq_det_cube_mul
+
+#print axioms column_jet_numerator_eq_det_cube_mul
+
+end CriticalEmbedding.ThirdBatch08

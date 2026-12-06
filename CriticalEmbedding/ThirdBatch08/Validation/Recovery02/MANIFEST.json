@@ -1,0 +1,124 @@
+{
+  "kind": "Recovery evidence, source-only mathematical handoff and uncompiled E.J candidates",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/ColumnJetNumerator.lean.txt",
+      "bytes": 1952,
+      "git_blob": "3a62607f2da162466b615369bd3f0414a83ead1a",
+      "sha256": "8494042927584d3fea0ae0a12c851f5affdf2e2e2919da429104fe228edade8f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/ColumnJetNumeratorChecks.lean.txt",
+      "bytes": 1753,
+      "git_blob": "7bb7ce5c17c954e903f314551d397def15a1f152",
+      "sha256": "42cd32c107c63910f3e4283d59988553434d2f352fb7aa75fa75a671719c5af2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/ProducerQueryV1.lean.txt",
+      "bytes": 817,
+      "git_blob": "e3a82497af600976a048cd64f4f4c44f198fdbf5",
+      "sha256": "7ae1a7c744d04fdb684752c2cee9321bfa9580b447d388484819d881b2000273"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/ProducerQueryV2.lean.txt",
+      "bytes": 940,
+      "git_blob": "d75a1c8298dc7c608b556cafd3eadf3513d40553",
+      "sha256": "b432b47554ef3bb9c0dcc7890593b8c88a203f72ae492201bad485ef25899130"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/ConsumerQueryV1.lean.txt",
+      "bytes": 2917,
+      "git_blob": "739d419b20a57b8cffddf1284738850d24fe2475",
+      "sha256": "4a56ff55cc8faf76924ef017c2f185ec08d77b05a65d47d0c6a383327061b6d6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/ConsumerQueryV2.lean.txt",
+      "bytes": 3040,
+      "git_blob": "777403eff46e713a8fabc2bf33f630f6e4d31cbb",
+      "sha256": "7bf331b8b5bd986144a47c541526cdfcc751974afdd711f05acdf663fcb792e0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/INDEPENDENT_SOURCE_REVIEW.json",
+      "bytes": 4292,
+      "git_blob": "78f86b3aa69fb08074c22b992425b9394fa4ae86",
+      "sha256": "2611dff99aab0c95f31dfd2048b92a04e94a7c3c484b4d45b774bc61562a70f8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/PRODUCER_EDIT.json",
+      "bytes": 1787,
+      "git_blob": "22deb16cb0afd1bb690568b68ebacece37e793e8",
+      "sha256": "2403749a4324b0d0caf64d3f0fb95c7f4ee7a02469f97d70de5d005cac077ca9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/CONSUMER_EDIT.json",
+      "bytes": 1023,
+      "git_blob": "ac5d1ac654989d17be94e393391dc8a25210a7bf",
+      "sha256": "038ea8bc36f02d189d33fd37dec4a36377fe322d66ad731240d9feca3e931d87"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/QUERY_EDITS.json",
+      "bytes": 3150,
+      "git_blob": "d506cd632e70ba7b7e70739d790f1974536b0c32",
+      "sha256": "1b2b81a9fbd95ee2c995912bcaa4a73eba1345d8fad2906386b1bc260c453684"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/GAUSSIAN_MEASURE_REUSE.md",
+      "bytes": 7069,
+      "git_blob": "46ee7d4785fc40795faa74142e8ebf5c78a6256c",
+      "sha256": "6a3d7550c5cc8516ff647d7e0fd15757634fc5ac3e470ed083f1be003e1eced5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/GAUSSIAN_MEASURE_REVIEW.txt",
+      "bytes": 1117,
+      "git_blob": "e5d530ee94b3a5acafdb21ae3481be5f51a09066",
+      "sha256": "d5290d45a9dd311f81d8ef769582170e7cf484781ebbfdcf128eef0a0134a9ac"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/README.md",
+      "bytes": 3295,
+      "git_blob": "7b6b1bc1e568c77efc9fd9a42cfd10b1825e7c01",
+      "sha256": "38deff5baee83b5988dea1b22afebc7ef508a46a628b65d602bfc1830148cf07"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/EJ/Candidate01/PHASE1_POST.json",
+      "bytes": 11001,
+      "git_blob": "0c14de7240999cd62901140bf3a8e6ccf37ffc5d",
+      "sha256": "644083b1ee12defaa760c9653e7fee1c9acc7c109a512b530a8961d9eacb7f14"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/Recovery02/README.md",
+      "bytes": 4286,
+      "git_blob": "3598192dd8da3b5ac5e0623e4de897c27973582b",
+      "sha256": "b167ffaee92ccdf457727d2924d9be8c7be08c33ea364b742c0648c900d4d218"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/Validation/Recovery02/RECONNECT_RECORDS.json",
+      "bytes": 53641,
+      "git_blob": "818ce6b5c0dadd04cee38230199baa8caf64b34f",
+      "sha256": "52eb601c2d486e0955e5a4ca5ca3c5476e54e6eb0c5ed6a77f4675f9fd0295c5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch08/PROGRESS.md",
+      "bytes": 37530,
+      "git_blob": "79054ec7d201135ded5f993bd990d50059ef6b61",
+      "sha256": "2a665c53aec3114446647b8b50d97a91ddb67ef9770f04cbeb0f32aad3921b88"
+    }
+  ],
+  "preserved_progress_prefix": {
+    "bytes": 35352,
+    "git_blob": "54086edb9dc01be80f4a582bf93f359f9ce9ee55",
+    "sha256": "73205b4be0cf4726f6c1b39b5e64a68cd62141c35abd32c4684ea5f276512fea"
+  },
+  "progress_append": {
+    "label": "append",
+    "bytes": 2178,
+    "git_blob": "2c67670232495dfef0cbe0c88cc5178a7dad5e13",
+    "sha256": "6d46a236c762b40f97b1e51b785b65dc46dfcc716b399706bb86fe135483c83d",
+    "content": "\n## 2026-12-06 23:22 UTC — same-workspace recovery and uncompiled E.J bodies\n\nIssue #1 was fully read through comment 7466771498 (934 comments), then restoration/D03 facts were posted as 7466936794 and read back exactly. Main was re-read at 959b005a8d55336bdc26a352695e6eaaefb4c164; no new claim or public name was added.\n\nThe same executor returned at 23:09:31. Original D02 remains UNKNOWN after transport loss; its persisted 7194-byte waiting receipt, empty steps and null exits do not give its process outcome. The original lock inode was observed free once and immediately released. The explicit at-least-once recovery request d-native-03 then returned actual wrapper76 before Lean: selected cache paths were missing. Its six frozen source/control copies are exact to D02. The independent reviewer confirms 11455 missing donor facets and D01's intact ten Hermite facets; these are infrastructure observations, not new Lean acceptance.\n\nValidation/Recovery02 preserves the actual reconnection identity record, recovered original tickets, lock probe, pre-execution decision, D03 failure, independent admission review, six-copy readback and published Issue notice without rewriting historical status. Exact donor recovery or an explicitly new reconstructed dependency context is still required.\n\nAfter the 92a114fe phase-one double readback, E.J's 1952-byte producer and 1753-byte anonymous consumer were implemented and independently source-reviewed. Both full frozen heads are recoverable by deleting their sole recorded body insertion. Validation/EJ/Candidate01 saves those bodies, the original 4292-byte review, reversible V1/V2 typed/axiom query sources, and the complete phase-one POST records. All remain IMPLEMENTED_UNCOMPILED. No native/Lake/type/axiom acceptance is added.\n\nGAUSSIAN_MEASURE_REUSE.md records existing pinned integral/characteristic-function/covariance APIs and the precise Q01 handoff; its original 1117-byte independent review is preserved. No physical normalization, uniform reconstruction, global theorem or new owner obligation is discharged by this source-only note. Existing owners and all prior failure records are retained; work continues.\n"
+  },
+  "new_canonical_lean": 0,
+  "new_native_successes": 0,
+  "new_lake_successes": 0,
+  "new_axiom_reports": 0,
+  "Theorem1": "OPEN"
+}

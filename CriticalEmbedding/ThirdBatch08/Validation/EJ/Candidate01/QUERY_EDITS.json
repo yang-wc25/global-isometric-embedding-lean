@@ -1,0 +1,22 @@
+{
+  "v1": {
+    "rename_offset_utf8": 227,
+    "rename_old": "example",
+    "rename_new": "private theorem auditColumnJetNumeratorPhysical",
+    "insert_offset_named_utf8": 1756,
+    "insert_bytes": 1124,
+    "insert_sha256": "dd77049e8466ebc2ae437d12047fe1a603d899a0af32e4a20809798c2eceb040",
+    "insert": "\n\nexample\n    {ι : Type*} [Fintype ι]\n    (X F : ℝ → Matrix ι (Fin 2) ℂ) (A : ℝ → Matrix (Fin 2) (Fin 2) ℝ)\n    (t b' d' B' D' : ℝ)\n    (hδ : ContinuousAt (fun s => (A s).det) t)\n    (hreg : ∀ᶠ s in 𝓝 t, (A s).det ≠ 0 ∧\n      0 < (phaseRowGram (X s) (F s)).det.re) :\n    let P := fun s : ℝ => (A s).map Complex.ofReal\n    let T := fun s : ℝ => phaseRowGram (X s) (F s)\n    let U := fun s : ℝ => phaseRowGram (X s * P s) (F s * P s)\n    let b := fun s : ℝ => (T s 0 1).im\n    let d := fun s : ℝ => (T s).det.re\n    let B := fun s : ℝ => (U s 0 1).im\n    let D := fun s : ℝ => (U s).det.re\n    let J := 2 * d t * b' - b t * d'\n    let K := 2 * D t * B' - B t * D'\n    HasDerivAt b b' t → HasDerivAt d d' t →\n      HasDerivAt B B' t → HasDerivAt D D' t →\n      K = (A t).det ^ 3 * J ∧ (K ≠ 0 ↔ J ≠ 0) :=\n  @auditColumnJetNumeratorPhysical ι _ X F A t b' d' B' D' hδ hreg\n\nset_option pp.universes true in\n#print sig auditColumnJetNumeratorPhysical\n\nset_option pp.universes true in\n#check @auditColumnJetNumeratorPhysical\n\n#print axioms auditColumnJetNumeratorPhysical",
+    "exact_inverse_restores_source": true
+  },
+  "v2": {
+    "rename_offset_utf8": 227,
+    "rename_old": "example",
+    "rename_new": "private theorem auditColumnJetNumeratorPhysical",
+    "insert_offset_named_utf8": 1756,
+    "insert_bytes": 1247,
+    "insert_sha256": "5dc3d7b7333f6f90be8234fdab3faf6ca44448d0985db1bc057046def37f228c",
+    "insert": "\n\nexample\n    {ι : Type*} [Fintype ι]\n    (X F : ℝ → Matrix ι (Fin 2) ℂ) (A : ℝ → Matrix (Fin 2) (Fin 2) ℝ)\n    (t b' d' B' D' : ℝ)\n    (hδ : ContinuousAt (fun s => (A s).det) t)\n    (hreg : ∀ᶠ s in 𝓝 t, (A s).det ≠ 0 ∧\n      0 < (phaseRowGram (X s) (F s)).det.re) :\n    let P := fun s : ℝ => (A s).map Complex.ofReal\n    let T := fun s : ℝ => phaseRowGram (X s) (F s)\n    let U := fun s : ℝ => phaseRowGram (X s * P s) (F s * P s)\n    let b := fun s : ℝ => (T s 0 1).im\n    let d := fun s : ℝ => (T s).det.re\n    let B := fun s : ℝ => (U s 0 1).im\n    let D := fun s : ℝ => (U s).det.re\n    let J := 2 * d t * b' - b t * d'\n    let K := 2 * D t * B' - B t * D'\n    HasDerivAt b b' t → HasDerivAt d d' t →\n      HasDerivAt B B' t → HasDerivAt D D' t →\n      K = (A t).det ^ 3 * J ∧ (K ≠ 0 ↔ J ≠ 0) :=\n  @auditColumnJetNumeratorPhysical ι _ X F A t b' d' B' D' hδ hreg\n\nset_option pp.maxSteps 1000000 in\nset_option pp.deepTerms true in\nset_option pp.proofs true in\nset_option pp.universes true in\n#print sig auditColumnJetNumeratorPhysical\n\nset_option pp.maxSteps 1000000 in\nset_option pp.all true in\n#check @auditColumnJetNumeratorPhysical\n\n#print axioms auditColumnJetNumeratorPhysical",
+    "exact_inverse_restores_source": true
+  }
+}

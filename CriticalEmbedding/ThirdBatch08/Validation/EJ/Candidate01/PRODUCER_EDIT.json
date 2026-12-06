@@ -1,0 +1,11 @@
+{
+  "bytes": 1952,
+  "git_blob": "3a62607f2da162466b615369bd3f0414a83ead1a",
+  "sha256": "8494042927584d3fea0ae0a12c851f5affdf2e2e2919da429104fe228edade8f",
+  "body": " := by\n  have hcenter := hframe.self_of_nhds\n  have hslope :\n      (fun s => d t * (δ s + δ t) * slope B t s - b t * slope D t s) =ᶠ[𝓝 t]\n      (fun s => d t * δ s * (δ s + δ t) * slope b t s -\n        b t * (δ s * δ s) * slope d t s) := by\n    apply hframe.mono\n    intro s hs\n    simp only [slope_def_field, hs.1, hs.2, hcenter.1, hcenter.2, div_eq_mul_inv]\n    ring\n\n  have hδlim : Tendsto δ (𝓝[≠] t) (𝓝 (δ t)) :=\n    hδ.tendsto.mono_left nhdsWithin_le_nhds\n  have hc : Tendsto (fun _ : ℝ => δ t) (𝓝[≠] t) (𝓝 (δ t)) := tendsto_const_nhds\n  have hbc : Tendsto (fun _ : ℝ => b t) (𝓝[≠] t) (𝓝 (b t)) := tendsto_const_nhds\n  have hdc : Tendsto (fun _ : ℝ => d t) (𝓝[≠] t) (𝓝 (d t)) := tendsto_const_nhds\n  have hsum := hδlim.add hc\n  have hleft := ((hdc.mul hsum).mul hB.tendsto_slope).sub (hbc.mul hD.tendsto_slope)\n  have hright := (((hdc.mul hδlim).mul hsum).mul hb.tendsto_slope).sub\n    ((hbc.mul (hδlim.mul hδlim)).mul hd.tendsto_slope)\n  have heq := tendsto_nhds_unique_of_eventuallyEq hleft hright\n    (hslope.filter_mono nhdsWithin_le_nhds)\n\n  calc\n    2 * D t * B' - B t * D' = δ t * (d t * (δ t + δ t) * B' - b t * D') := by\n      rw [hcenter.1, hcenter.2]\n      ring\n    _ = δ t * (d t * δ t * (δ t + δ t) * b' - b t * (δ t * δ t) * d') :=\n      congrArg (fun z : ℝ => δ t * z) heq\n    _ = _ := by ring",
+  "body_bytes": 1385,
+  "body_sha256": "231ced81b04c0e2661e63200c6ff13cf81c4c14c3aea1bc39e777a105b69aa99",
+  "insert_at_utf8": 530,
+  "head_exact_restored": true,
+  "status": "IMPLEMENTED_UNCOMPILED"
+}

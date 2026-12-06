@@ -1,0 +1,46 @@
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Tactic.Ring
+
+open Filter
+open scoped Topology
+
+namespace CriticalEmbedding.ThirdBatch08
+
+theorem column_jet_numerator_eq_det_cube_mul
+    {b d B D δ : ℝ → ℝ} {t b' d' B' D' : ℝ}
+    (hb : HasDerivAt b b' t) (hd : HasDerivAt d d' t)
+    (hB : HasDerivAt B B' t) (hD : HasDerivAt D D' t)
+    (hδ : ContinuousAt δ t)
+    (hframe : ∀ᶠ s in 𝓝 t, B s = δ s * b s ∧ D s = δ s ^ 2 * d s) :
+    2 * D t * B' - B t * D' = δ t ^ 3 * (2 * d t * b' - b t * d') := by
+  have hcenter := hframe.self_of_nhds
+  have hslope :
+      (fun s => d t * (δ s + δ t) * slope B t s - b t * slope D t s) =ᶠ[𝓝 t]
+      (fun s => d t * δ s * (δ s + δ t) * slope b t s -
+        b t * (δ s * δ s) * slope d t s) := by
+    apply hframe.mono
+    intro s hs
+    simp only [slope_def_field, hs.1, hs.2, hcenter.1, hcenter.2, div_eq_mul_inv]
+    ring
+
+  have hδlim : Tendsto δ (𝓝[≠] t) (𝓝 (δ t)) :=
+    hδ.tendsto.mono_left nhdsWithin_le_nhds
+  have hc : Tendsto (fun _ : ℝ => δ t) (𝓝[≠] t) (𝓝 (δ t)) := tendsto_const_nhds
+  have hbc : Tendsto (fun _ : ℝ => b t) (𝓝[≠] t) (𝓝 (b t)) := tendsto_const_nhds
+  have hdc : Tendsto (fun _ : ℝ => d t) (𝓝[≠] t) (𝓝 (d t)) := tendsto_const_nhds
+  have hsum := hδlim.add hc
+  have hleft := ((hdc.mul hsum).mul hB.tendsto_slope).sub (hbc.mul hD.tendsto_slope)
+  have hright := (((hdc.mul hδlim).mul hsum).mul hb.tendsto_slope).sub
+    ((hbc.mul (hδlim.mul hδlim)).mul hd.tendsto_slope)
+  have heq := tendsto_nhds_unique_of_eventuallyEq hleft hright
+    (hslope.filter_mono nhdsWithin_le_nhds)
+
+  calc
+    2 * D t * B' - B t * D' = δ t * (d t * (δ t + δ t) * B' - b t * D') := by
+      rw [hcenter.1, hcenter.2]
+      ring
+    _ = δ t * (d t * δ t * (δ t + δ t) * b' - b t * (δ t * δ t) * d') :=
+      congrArg (fun z : ℝ => δ t * z) heq
+    _ = _ := by ring
+
+end CriticalEmbedding.ThirdBatch08

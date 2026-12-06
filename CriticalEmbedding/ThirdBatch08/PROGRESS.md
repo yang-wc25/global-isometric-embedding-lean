@@ -451,3 +451,15 @@ Four real ambient derivatives, continuity of delta, and one common scaling germ 
 Validation/EJ also preserves the exact root 4077B and independent 1467B postpublication records for the prior d5bd7f13 recovery packet, as well as its actual published notice. These are cloud readback observations, not native receipts. No E.J proof body or native/Lake attempt exists at this phase-one capture. Original D02 remains UNKNOWN_AFTER_TRANSPORT_LOSS; recovery must reconcile its actual process, lock, receipt and inputs before the existing serial D/BCD/J1/E sequence and any later E.J verification.
 
 The previous 33232 bytes of this progress file remain an exact prefix. Implementation is authorized only after actual phase-one publication and the root/original-audit fixed-commit full readbacks. The exact Theorem 1 and complete end-to-end validation remain open.
+
+## 2026-12-06 23:22 UTC — same-workspace recovery and uncompiled E.J bodies
+
+Issue #1 was fully read through comment 7466771498 (934 comments), then restoration/D03 facts were posted as 7466936794 and read back exactly. Main was re-read at 959b005a8d55336bdc26a352695e6eaaefb4c164; no new claim or public name was added.
+
+The same executor returned at 23:09:31. Original D02 remains UNKNOWN after transport loss; its persisted 7194-byte waiting receipt, empty steps and null exits do not give its process outcome. The original lock inode was observed free once and immediately released. The explicit at-least-once recovery request d-native-03 then returned actual wrapper76 before Lean: selected cache paths were missing. Its six frozen source/control copies are exact to D02. The independent reviewer confirms 11455 missing donor facets and D01's intact ten Hermite facets; these are infrastructure observations, not new Lean acceptance.
+
+Validation/Recovery02 preserves the actual reconnection identity record, recovered original tickets, lock probe, pre-execution decision, D03 failure, independent admission review, six-copy readback and published Issue notice without rewriting historical status. Exact donor recovery or an explicitly new reconstructed dependency context is still required.
+
+After the 92a114fe phase-one double readback, E.J's 1952-byte producer and 1753-byte anonymous consumer were implemented and independently source-reviewed. Both full frozen heads are recoverable by deleting their sole recorded body insertion. Validation/EJ/Candidate01 saves those bodies, the original 4292-byte review, reversible V1/V2 typed/axiom query sources, and the complete phase-one POST records. All remain IMPLEMENTED_UNCOMPILED. No native/Lake/type/axiom acceptance is added.
+
+GAUSSIAN_MEASURE_REUSE.md records existing pinned integral/characteristic-function/covariance APIs and the precise Q01 handoff; its original 1117-byte independent review is preserved. No physical normalization, uniform reconstruction, global theorem or new owner obligation is discharged by this source-only note. Existing owners and all prior failure records are retained; work continues.
