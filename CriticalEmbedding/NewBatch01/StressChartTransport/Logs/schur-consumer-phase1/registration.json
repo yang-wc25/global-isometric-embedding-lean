@@ -1,0 +1,40 @@
+{
+  "kind": "AH39-A3 phase-one supplemental anonymous check registration",
+  "issue_id": 7450803116,
+  "issue_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7450803116",
+  "issue_body": "【新增 B01 AH39-A3｜同一 Schur 核图材料导数的匿名接口检查：阶段一补充登记】\n\n仅补充独占检查路径 `CriticalEmbedding/NewBatch01/StressChartTransport/SchurConsumer.lean`，一个 anonymous example、零新增公开声明。AH39 原 Fixed / Consumer 和 A2 NativeConsumer 的冻结合同及未编译档案保持原样。此处不另认领原 P04 的物理选取、材料截面生产、normal-onto、B06 固定算子读数或 B08 cutoff/导数预算。\n\n临登记实际读回 main `a9c53cc219e56cebbb87f84850ff4e60dc6b23f0`，完整非截断 tree `6cc4f4a1cd61247951d3b88767d3cf955c2e4c64`、10854 blobs；本路径与前三个 AH39 canonical .lean 均不存在。六页 543 条认领评论已读至 7450704006，ID/body SHA256 `81705181cbf1036c4962961d7409eac252f4b04934fafa8e9451dc89c2c81d0f`，无本匿名路径的已有认领；根协调文件与 Lake/pins 无变化，完整树仍无 AGENTS.md 或 claims/。临发再次读取 main 和评论尾，时间 2026-12-06 03:34:05 UTC。\n\n【已由 root 与原三直属逐字批准的阶段一材料】\n\n- 完整计划/DAG：`StressChartTransport/SCHUR_CONSUMER_PLAN.md`，immutable blob `033d696fd75b8fbd62361f755e7cc48848d034d9`，13386 UTF-8B，SHA256 `58ecbc143330b765fb8b57bc4ec7c7386bc7a19133c52f6cfa4b3c7608d67819`。\n- 唯一完整匿名头：42 行、2721 UTF-8B、单末 LF，blob `2e3117ea8a9796e2b2f9427f88d65bd709ff8e06`，SHA256 `a050428923e68e4844eaba31f9cfae8606185f93502a28d6113c51770a3ea224`。三个角色与 root 均确认该头在计划内原样出现一次。\n- 生产/证明正文尚为 0，实际 Lean/type/#print axioms 运行均为 0。阶段一发布读回完成后才拟正文；执行器未恢复时仅允许明确 UNCOMPILED 的 .lean.txt 档案，不创建 canonical .lean 或计入已证。\n\n【精确合同】\n```lean\nexample :\n    ∀ {D S V Y P : Type*}\n      [NormedAddCommGroup D] [NormedSpace ℝ D]\n      [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n      [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n      [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]\n      [NormedAddCommGroup P] [NormedSpace ℝ P]\n      (j : D → S ≃ₗ[ℝ] SymmetricSquare V) (B : D → S →L[ℝ] Y)\n      (p₀ : D) {O : Set D} (_hO : IsOpen O) (_hp₀ : p₀ ∈ O)\n      (_hB : ContDiffOn ℝ ∞ B O) (honto : Function.Surjective (B p₀)),\n    letI : FiniteDimensional ℝ Y := FiniteDimensional.of_surjective (B p₀).toLinearMap honto\n    let E := fun p : D => ((j p).trans (j p₀).symm).toContinuousLinearEquiv\n    let J := fun p : D => (E p).toContinuousLinearMap\n    let Bfix := fun p : D => (B p).comp (E p).symm.toContinuousLinearMap\n    let K := (Bfix p₀).ker\n    ContDiffOn ℝ ∞ J O →\n      Bfix p₀ = B p₀ ∧\n      ∃ (c : KernelAtlasChart Bfix K p₀)\n        (L : D → StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] K),\n        c.domain ⊆ O ∧ c.inclusion p₀ = K.subtypeL ∧\n        c.coordinates = K.orthogonalProjectionOnto ∧ ContDiffOn ℝ ∞ L c.domain ∧\n        L p₀ = mixedStressRieszPencil (j p₀) (Bfix p₀) ∧\n        (∀ p ∈ c.domain, ∀ ξ : StrongDual ℝ V,\n          L p ξ = (InnerProductSpace.toDual ℝ K).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp\n            (coordinatePencilOperator (j p₀) ξ (c.inclusion p)) ∧\n          (L p ξ).ker = (normedMixedStressPencil (j p) (B p) ξ).ker) ∧\n        ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (θ₀ : P),\n          let ξ₀ := e (1, θ₀)\n          let M := fun w : D × P => L w.1 (e (1, w.2))\n          let M₀ := M (p₀, θ₀)\n          let Ω : Set (D × P) := (c.domain ×ˢ (Set.univ : Set P)) ∩\n            M ⁻¹' {C | (rankQBlockA M₀ C).IsInvertible}\n          let R := fun w : D × P => rankQSchur M₀ (M w)\n          IsOpen Ω ∧ (p₀, θ₀) ∈ Ω ∧ ContDiffOn ℝ ∞ R Ω ∧\n            (∀ (δp : D) (δθ : P), fderiv ℝ R (p₀, θ₀) (δp, δθ) =\n              rankQNormalBlock M₀ (((fderiv ℝ L p₀) δp) ξ₀ + L p₀ (e (0, δθ)))) ∧\n            ∀ (δp : D) (b : StrongDual ℝ V),\n              b ∈ (normedMixedStressPencil (j p₀) (B p₀) ξ₀).ker →\n              ∀ u : K, -(inner ℝ ((((fderiv ℝ L p₀) δp) ξ₀) b) u) =\n                metricRowCoefficient (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv\n                  (B p₀) (mixedStressCovector (j p₀) ξ₀ b)\n                  (((fderiv ℝ B p₀) δp) (u : S) - B p₀ (((fderiv ℝ J p₀) δp) (u : S)))\n```\n\nSC0 冻结去重 → SC1 AH39 一次给原 Bfix 与第五导数项 → SC2 AH32 一次选同 c,L 并保留全 Schur 输出 → SC3 运输原物理右核 → SC4 在 c.domain 上对同 L 的 K-Riesz 标量恒等取中心导数 → SC5 原 `KernelAtlasChart.coordinatePencil_derivative_reading` 用 S-Riesz 读取实际行导数 → SC6 代入同方向、同 u 的 dB−B₀dJ 与中心包含/行等式 → SC7 原执行器恢复后的真正严格、独立和 canonical 门。SC4 需要实际开放邻域相等，仅有 L(p₀) 点值相等不足；dL 与 dBfix 不同类型，不能直接替换。\n\n先选 c,L 后量化全部 e,θ₀；末式保持负号及 true right-null 条件，读取未投影材料项，故 u 可遍历同一 K。前一合取保留已投影的完整材料加角向 Schur 导数。Y 有限维由中心满射在头内导出，12 个调用方结构实例未增加；两个不同的 Riesz 映射分别在 S、K 上，未加入参数有限维/完备、目标完备或 normal-onto 前提。\n\n最小 imports 为 `CriticalEmbedding.NewBatch01.StressChartTransport.Fixed` 与 `CriticalEmbedding.NewBatch01.MovingSchur.Transport`。既有 AH32 blob `bff9fc7e556cd813e5d49913442c70f8398b6e60` → AH30 `c2d91bb78703993d043bb0a6fa49e3595757a9ca` → 原 CoordinatePencil `8ffd33470106d253cfb7f9b9bbbc8385c2cda119`；其真实 `coordinatePencil_derivative_reading` 直接复用。固定 Mathlib 的 of_surjective、toDual_symm_apply、EventuallyEq.fderiv_eq、clm_apply 均在现有导入闭包内，已核精确源码。B06 现有 fixed-operator left reading 无材料参数导数，本消费不再造该公名。前期局部临界维、平行化、globalEmbedding、Mathlib/Sphere Eversion 复用清单沿用已冻结版本，无新依赖或 pin 改动。\n\n原 proof 角色在阶段一真实发布读回后拟唯一正文，原 reuse 与 audit 按同一头及同一候选审查；root 唯一 Git 写者。原执行器仍离线，最近 03:18:54 UTC 检查在进程创建前 502。恢复先核同一环境的日志、磁盘、固定输入，先实编 AH39 原 producer/消费者，再检 A3，保留每次实际失败。共享锁单线程、warning-as-error、独立 prefix、显式 All/Checks 与 default lake build、完整 fresh type/#print axioms 都保持为必过门，零自定义公理或隐蔽弱化。\n\nroot/audit 已完整核 ba67→2d06 五文档 62278B 及 2d06→a9c53 六档案 32937B，两次所有旧 blob 的 path/mode/type/size/SHA 保留。最近完成的证明发布仍 AH38 `a69a96586741466ef1421610e27ea22ec6d5e19e`，文档/草稿不增加已编译公名计数。Theorem 1 OPEN，继续原团队；无新团队、孙代理、分支、强推、定时或自动唤醒。",
+  "issue_body_metadata": {
+    "bytes": 7259,
+    "sha256": "2eb98fa6e1ede398f6555b6cec3503be7bd7d495b6ab7a4f6f961e46b7413484",
+    "head": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0"
+  },
+  "full_issue_literal_readback": true,
+  "preflight": {
+    "head": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+    "tree": "6cc4f4a1cd61247951d3b88767d3cf955c2e4c64",
+    "issue_count": 543,
+    "last_comment": 7450704006,
+    "time": "2026-12-06 03:34:05 UTC"
+  },
+  "claims_snapshot": {
+    "count": 543,
+    "last": 7450704006,
+    "id_body_sha256": "81705181cbf1036c4962961d7409eac252f4b04934fafa8e9451dc89c2c81d0f"
+  },
+  "canonical_paths_absent": [
+    "Fixed.lean",
+    "Consumer.lean",
+    "NativeConsumer.lean",
+    "SchurConsumer.lean"
+  ],
+  "no_AGENTS_or_claims_directory": true,
+  "registered_public_names": 0,
+  "implementation_at_registration": {
+    "proof_body": 0,
+    "canonical_source": 0,
+    "lean_commands": 0,
+    "type_queries": 0,
+    "axiom_queries": 0
+  },
+  "work_after_publication": "Only complete uncompiled candidate text may be prepared while original executor is offline; canonical proof gates require actual original executor."
+}

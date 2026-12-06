@@ -1,0 +1,133 @@
+{
+  "kind": "AH39-A3 reviewed documentation parent refresh",
+  "previous_base": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+  "new_base": "d08aeb3b65645f8958f517dc7a2d6e3637fcb8d1",
+  "new_base_tree": "7d60e22c58c71668528e128d000150da769a28bf",
+  "previous_ten_file_packet": {
+    "bytes": 110969,
+    "sha256": "062094691ec510344af77f2aca46e27af133faaa36ce386e4d3ce2f1d043986a",
+    "git_sha": "694eb66d4db53007c57dd06ce1f33050d9ef3408"
+  },
+  "preflight_detected_moved_head_before_any_tree_commit_or_ref_call": true,
+  "previous_ten_file_contents_unchanged": true,
+  "root_immutable_readback": {
+    "base": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+    "head": "d08aeb3b65645f8958f517dc7a2d6e3637fcb8d1",
+    "tree": "7d60e22c58c71668528e128d000150da769a28bf",
+    "old_blobs": 10854,
+    "new_blobs": 10858,
+    "old_blobs_preserved": 10854,
+    "files": [
+      {
+        "path": "CriticalEmbedding/NewBatch10/FirstJetGeometryHandoff.md",
+        "sha": "daaa956517392086bcc383a3d379276364b87b3c",
+        "bytes": 20926,
+        "sha256": "567946113803d04f2c7bf11c7f08925f7f0cb947ad9ab29defc932bb6d243112"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-geometry-handoff-review.json",
+        "sha": "49322a4381cc824451f3305a00af992e536ae12a",
+        "bytes": 31358,
+        "sha256": "175523ffea1e6ee53023c3b0a3055f390e57c1e6a50bbf88453addaf3c327985"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-publication-independent.json",
+        "sha": "ac0c718624d39182b0736e0cd7327ab3212d8fe2",
+        "bytes": 1169,
+        "sha256": "8e39391d015865c46a5f63e4c118940670fdef874a9dc8fd877bd3b348cadec9"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-publication-root.json",
+        "sha": "3ae608f48e06c3cc6d4c08b9e90035201f5a8b60",
+        "bytes": 2747,
+        "sha256": "404cdfed8c8317e627822111f94467d5dabefeee639218da3e466843d35ddc54"
+      }
+    ],
+    "total_bytes": 56200,
+    "source_or_pin_or_B01_changes": false,
+    "lean_commands": 0
+  },
+  "independent_record_serialized_from_supplied_JSON": {
+    "review": "AH39-A3 independent prepublication parent update",
+    "result": "pass",
+    "sole_parent": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+    "commit": "d08aeb3b65645f8958f517dc7a2d6e3637fcb8d1",
+    "parent_tree": "6cc4f4a1cd61247951d3b88767d3cf955c2e4c64",
+    "tree": "7d60e22c58c71668528e128d000150da769a28bf",
+    "compare": {
+      "ahead": 1,
+      "behind": 0,
+      "commits": 1,
+      "added": 4,
+      "modified": 0,
+      "removed": 0
+    },
+    "full_trees": {
+      "untruncated": true,
+      "parent_blobs": 10854,
+      "child_blobs": 10858,
+      "unchanged_parent_path_mode_type_size_sha": 10854
+    },
+    "immutable_readback": {
+      "verified_files": 4,
+      "literal_utf8_bytes": 56200,
+      "all_sizes_modes_and_recomputed_git_blobs_match_tree_and_compare": true,
+      "files": [
+        {
+          "name": "FirstJetGeometryHandoff.md",
+          "bytes": 20926,
+          "git_blob": "daaa956517392086bcc383a3d379276364b87b3c",
+          "sha256": "567946113803d04f2c7bf11c7f08925f7f0cb947ad9ab29defc932bb6d243112"
+        },
+        {
+          "name": "first-jet-geometry-handoff-review.json",
+          "bytes": 31358,
+          "git_blob": "49322a4381cc824451f3305a00af992e536ae12a",
+          "sha256": "175523ffea1e6ee53023c3b0a3055f390e57c1e6a50bbf88453addaf3c327985"
+        },
+        {
+          "name": "first-jet-parameter-offline-draft-publication-independent.json",
+          "bytes": 1169,
+          "git_blob": "ac0c718624d39182b0736e0cd7327ab3212d8fe2",
+          "sha256": "8e39391d015865c46a5f63e4c118940670fdef874a9dc8fd877bd3b348cadec9"
+        },
+        {
+          "name": "first-jet-parameter-offline-draft-publication-root.json",
+          "bytes": 2747,
+          "git_blob": "3ae608f48e06c3cc6d4c08b9e90035201f5a8b60",
+          "sha256": "404cdfed8c8317e627822111f94467d5dabefeee639218da3e466843d35ddc54"
+        }
+      ]
+    },
+    "scope": {
+      "all_four_under": "CriticalEmbedding/NewBatch10/",
+      "prior_nine_payload_paths_and_planned_review_path_overlap": 0,
+      "B01_source_aggregate_or_pin_changes": 0,
+      "latest_issue_comment_checked": 7450894352,
+      "handoff_preserves_original_Reference_ownership": true,
+      "conflicting_claims": 0
+    },
+    "prior_nine_file_review_remains_applicable": true,
+    "actual_lean_commands": 0,
+    "axiom_queries": 0,
+    "reviewer_remote_writes": 0
+  },
+  "newest_foreign_claim_comment": {
+    "id": 7450894352,
+    "body_bytes": 3715,
+    "body_sha256": "dbfbe32b60c60797ed864ff398fb8b9f5a264f621fd4d33535bda3640c188dc9",
+    "fully_read": true,
+    "conflict": false
+  },
+  "same_original_executor_recovery": {
+    "checked_at_utc": "2026-12-06 03:41:29 UTC",
+    "http_status": 502,
+    "process_created": false,
+    "lean_commands": 0
+  },
+  "effect": "Only the packet parent/tree and this documentation record are added. The already approved header, plan, nine payload files and independent prepublication record retain identical bytes.",
+  "new_proof_bodies": 0,
+  "new_canonical_lean_sources": 0,
+  "new_public_declarations": 0,
+  "actual_lean_commands": 0
+}

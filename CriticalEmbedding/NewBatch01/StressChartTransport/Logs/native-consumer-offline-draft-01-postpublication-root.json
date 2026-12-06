@@ -1,0 +1,113 @@
+{
+  "review": "AH39 A2 offline archive root immutable postpublication readback",
+  "result": "pass",
+  "commit": "3b9f2fa0d28934f8c4b6eb552f31742acfd9910f",
+  "unique_parent": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+  "parent_tree": "b3f8dbb67bbb7717e86f087be3b532f18adea9aa",
+  "tree": "23f79436d02588e825814bfe39e5cab96a259eac",
+  "expected_sha": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+  "force": false,
+  "actual_ref_calls": 1,
+  "update_ref_success": true,
+  "files": 8,
+  "content_bytes": 35817,
+  "packet_sha256": "f6c54821cfbceafe9a68ccf413ee451b09512779e522ad8cc264044a8628baf2",
+  "manifest_sha256": "3c5276ee506ae8c57adaa0a192357eac6f54a4c709c3ea37128c72394664c903",
+  "immutable_literal_and_sha256_git_blob_matches": 8,
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "exact_new_files": 8,
+    "sole_parent": true
+  },
+  "full_tree": {
+    "before": 10829,
+    "after": 10837,
+    "untruncated": true,
+    "added": 8,
+    "modified": 0,
+    "removed": 0,
+    "all_parent_path_blob_mode_type_size_preserved": true
+  },
+  "files_metadata": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/NativeConsumer.lean.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f601931363e17a24051ad9ff8ac9392a61356c61",
+      "sha256": "067852138ad4fd16534fd9ac655f9b91c0e7f6d8fd152ae370b82a6f453d427c",
+      "bytes": 9332,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/static-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "087c9ae8ca4b6a343063de4505636c3a9f58a29e",
+      "sha256": "bdcefcbe7b48fa2699a66445c9b42e410e99282bfb5d68ad3a8682e426a9f21d",
+      "bytes": 7945,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "914d345376e1252377f0ff1bbe3ecf32b8569365",
+      "sha256": "fdd2c79eb3a4008d0e89dacc5cdac044380dec56eb073c574efcdd65ff8d17ab",
+      "bytes": 4514,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1-postpublication-root.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7e41ad79952a69631e3726fbe88fbc1fde73b0f",
+      "sha256": "d9d12ff9f18616bac880c6eb7797c6430b3af48cfa84d9efdde1a954b2c2241e",
+      "bytes": 5730,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1-postpublication-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c1c51f11e0b65b09d59264778d5dfe27d868b58",
+      "sha256": "83429d169e2a47d526e3cf38568c3278a11eb23d60fe5a1dcf29125e48a74a95",
+      "bytes": 1653,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01-postpublication-root.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84117c2dd30d37d205c47857a6d1aa871a9351e9",
+      "sha256": "2c5570fa7c8f287d684a4cabbd7713519b64a1894b34a8c8fea38731a72c24b1",
+      "bytes": 3745,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01-postpublication-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4cc65165cc0354dd4c7d2b7c7256ad2fbda4e10",
+      "sha256": "10f255e8fe49ebd0e4d6d48e135986ecf195244c04a6dadd5ff1cbd09adee75e",
+      "bytes": 1769,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/prepublication-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f7a0fb320a8c1bda98febd3952cbfd3d696138e",
+      "sha256": "d8032b380bb9cbbc85c6e40b88989070f6678a33160f3df9781d24f8d3850b89",
+      "bytes": 1129,
+      "status": "added"
+    }
+  ],
+  "source_candidate_status": "UNCOMPILED .lean.txt only",
+  "production_lean_files_added": 0,
+  "actual_lean_commands": 0,
+  "axiom_queries": 0,
+  "new_public_names": 0,
+  "local_sync_or_objects_verified": false,
+  "theorem1_proved": false
+}

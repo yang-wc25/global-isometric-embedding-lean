@@ -1,0 +1,52 @@
+{
+  "review": "AH39-A3 independent phase-one prepublication review",
+  "result": "approved",
+  "packet": {
+    "git_blob": "7136556778fa1ac66190ac4809ca7b6f2304c6c9",
+    "bytes": 108516,
+    "sha256": "a405ebc12baad7e928f390beaaddda50815a457cae38bba8a8dd9a37bc57d73c"
+  },
+  "base": {
+    "commit": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+    "tree": "6cc4f4a1cd61247951d3b88767d3cf955c2e4c64",
+    "blobs": 10854,
+    "untruncated": true
+  },
+  "payload": {
+    "distinct_files": 9,
+    "literal_utf8_bytes": 102289,
+    "size_sha256_git_blob_mode_matches": 9,
+    "all_paths_within_B01": true,
+    "new_paths_absent_from_base": 7,
+    "append_only": [
+      {"file": "CLAIM.md", "original_bytes_verified": 41185, "appended_bytes": 1739},
+      {"file": "StressChartTransport/DAG.md", "original_bytes_verified": 15412, "appended_bytes": 1440}
+    ]
+  },
+  "contract": {
+    "plan_git_blob": "033d696fd75b8fbd62361f755e7cc48848d034d9",
+    "header_git_blob": "2e3117ea8a9796e2b2f9427f88d65bd709ff8e06",
+    "header_bytes": 2721,
+    "issue_comment": 7450803116,
+    "issue_literal_bytes": 7259,
+    "issue_literal_sha256": "2eb98fa6e1ede398f6555b6cec3503be7bd7d495b6ab7a4f6f961e46b7413484",
+    "approved_header_identical_in_plan_registration_and_issue": true,
+    "same_chart_and_pencil_negative_right_null_reading_and_full_schur_derivative_preserved": true,
+    "additional_caller_premises": 0
+  },
+  "evidence": {
+    "dependency_source_fingerprints_matched": 11,
+    "foreign_blob_fingerprints_matched": 11,
+    "three_role_reviews_labeled_as_lead_summaries": true,
+    "prior_archive_commit": "3b9f2fa0d28934f8c4b6eb552f31742acfd9910f",
+    "prior_receipt_bytes_root_independent": [4256, 1465],
+    "prior_receipts_match_verified_eight_file_archive_packet_and_manifest": true
+  },
+  "a3_proof_bodies": 0,
+  "canonical_lean_files_added": 0,
+  "new_public_names": 0,
+  "actual_lean_commands": 0,
+  "axiom_queries": 0,
+  "reviewer_remote_writes": 0,
+  "conclusion": "Approved for documentation publication. A3 implementation and compiler verification remain pending."
+}

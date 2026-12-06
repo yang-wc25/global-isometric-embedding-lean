@@ -1,0 +1,128 @@
+{
+  "kind": "root immutable foreign delta receipts plus explicit audit-report summaries",
+  "delta_ba67_to_2d06": {
+    "root": {
+      "base": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+      "head": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "tree": "84600eaf0151d7bb7c6d7e6962e080f4645615a5",
+      "base_blobs": 10843,
+      "new_blobs": 10848,
+      "preserved_blobs": 10843,
+      "files": [
+        {
+          "path": "CriticalEmbedding/NewBatch10/FirstJetParameterPlan.md",
+          "sha": "ec09d439da3ac7404e99f20dba0e798167cfc68b",
+          "bytes": 18033,
+          "sha256": "0d436a00a7eaa74573d2613729d4a112834d5a7a148fcfe1a3b4d772de3960c5"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-phase1-registration.json",
+          "sha": "a747691629e915421da8daeca64cae7c981b94da",
+          "bytes": 17566,
+          "sha256": "b8d3f629767615552bfc1cf24bfdf4fbde7647940642a017e433ad6287192fb0"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-reuse-inventory.json",
+          "sha": "6c43e94710efbf4ed8e4506faf0ea26af517abad",
+          "bytes": 22955,
+          "sha256": "1ff37e6cfb63bea82ea06b306bf5525d4de5288dd6a4e884808e16ad80a34308"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-publication-independent.json",
+          "sha": "6152f09951c93cc23e22e8a6a58132e276710e64",
+          "bytes": 1008,
+          "sha256": "a65291471786af79d7bf1c13dbedfb5e4ee47b7ec4cfbbc05e71a3a514ffdebf"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-publication-root.json",
+          "sha": "00428d22a6005b9666a8d690751cb0810103cab6",
+          "bytes": 2716,
+          "sha256": "98a82471d0e545da206313b03e1d4df319be6e06af882791020c5ea4bc35ca5f"
+        }
+      ],
+      "total_bytes": 62278,
+      "lean_commands": 0
+    },
+    "independent": {
+      "status": "independently_verified",
+      "report_kind": "root transcription of audit agent message",
+      "parent": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+      "head": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "old_tree": "b72dc6739783f354be88f5ccea3951811b1980b6",
+      "new_tree": "84600eaf0151d7bb7c6d7e6962e080f4645615a5",
+      "old_blobs": 10843,
+      "new_blobs": 10848,
+      "preserved_blobs": 10843,
+      "readback_files": 5,
+      "total_bytes": 62278,
+      "changes": "5 new B10 documentation/record files, no source, pin, control or B01 changes",
+      "lean_commands": 0,
+      "write_commands": 0
+    }
+  },
+  "delta_2d06_to_a9": {
+    "root": {
+      "head": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+      "base": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "tree": "6cc4f4a1cd61247951d3b88767d3cf955c2e4c64",
+      "old_blobs": 10848,
+      "new_blobs": 10854,
+      "old_blobs_preserved": 10848,
+      "files": [
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameter.lean.txt",
+          "sha": "4818833abfad6aec7f81196f8d8c56f83a492c82",
+          "bytes": 2046,
+          "sha256": "1d999c99b9fd0b43880deaed15f02abdfd98bce4aa4356db47b724eb8017a205"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameterChecks.lean.txt",
+          "sha": "243d6ae7c5a38936c08a8afe1c08076dd494bea5",
+          "bytes": 2114,
+          "sha256": "6b017ac49a09554005233b16c054a407172989d4c69d72fa9a02a9c1da14c9a9"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/REVIEW.json",
+          "sha": "bb1ba4e22dd9ac212b480993e2668c8984188340",
+          "bytes": 16100,
+          "sha256": "0b3770e85568cc515a55b8f98c1b1bbddacd7554543c8b36e5543f64cbd95833"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/STATUS.md",
+          "sha": "ba9da3dfb1074f3e948a192acdc2ee8f57096587",
+          "bytes": 9215,
+          "sha256": "a4d7e3b9903fda96a71bb87ed5c455c118e5fa4e858379fc6ae0d12ab445be83"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-phase1-publication-independent.json",
+          "sha": "85e8e2afb8c893843fb1da5683426f77d996a33e",
+          "bytes": 1040,
+          "sha256": "2ea69305eaae618ecd0261d8bcb5f6680eac245f7d0ee942b686e978b6b0e5b1"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-phase1-publication-root.json",
+          "sha": "81926bbcd43af15eee94c109eac4fe19082075b5",
+          "bytes": 2422,
+          "sha256": "70f33b4c641c572ea958d8413cbc15c546e9a3a1dd3ccb102a68ec77a4c42822"
+        }
+      ],
+      "total_bytes": 32937,
+      "lean_commands": 0
+    },
+    "independent": {
+      "record_origin": "lead transcription of direct audit agent report",
+      "sole_parent": true,
+      "base": "2d06e071983c8bce106f1a2df065f7a408610197",
+      "head": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+      "tree": "6cc4f4a1cd61247951d3b88767d3cf955c2e4c64",
+      "old_blobs": 10848,
+      "new_blobs": 10854,
+      "all_old_blobs_preserved": true,
+      "verified_files": 6,
+      "bytes": 32937,
+      "lean_commands": 0,
+      "source_or_pin_changes": false,
+      "conflicting_claims": false
+    }
+  }
+}

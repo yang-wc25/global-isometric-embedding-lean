@@ -1,0 +1,42 @@
+example :
+    ∀ {D S V Y P : Type*}
+      [NormedAddCommGroup D] [NormedSpace ℝ D]
+      [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+      [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+      [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+      [NormedAddCommGroup P] [NormedSpace ℝ P]
+      (j : D → S ≃ₗ[ℝ] SymmetricSquare V) (B : D → S →L[ℝ] Y)
+      (p₀ : D) {O : Set D} (_hO : IsOpen O) (_hp₀ : p₀ ∈ O)
+      (_hB : ContDiffOn ℝ ∞ B O) (honto : Function.Surjective (B p₀)),
+    letI : FiniteDimensional ℝ Y := FiniteDimensional.of_surjective (B p₀).toLinearMap honto
+    let E := fun p : D => ((j p).trans (j p₀).symm).toContinuousLinearEquiv
+    let J := fun p : D => (E p).toContinuousLinearMap
+    let Bfix := fun p : D => (B p).comp (E p).symm.toContinuousLinearMap
+    let K := (Bfix p₀).ker
+    ContDiffOn ℝ ∞ J O →
+      Bfix p₀ = B p₀ ∧
+      ∃ (c : KernelAtlasChart Bfix K p₀)
+        (L : D → StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] K),
+        c.domain ⊆ O ∧ c.inclusion p₀ = K.subtypeL ∧
+        c.coordinates = K.orthogonalProjectionOnto ∧ ContDiffOn ℝ ∞ L c.domain ∧
+        L p₀ = mixedStressRieszPencil (j p₀) (Bfix p₀) ∧
+        (∀ p ∈ c.domain, ∀ ξ : StrongDual ℝ V,
+          L p ξ = (InnerProductSpace.toDual ℝ K).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+            (coordinatePencilOperator (j p₀) ξ (c.inclusion p)) ∧
+          (L p ξ).ker = (normedMixedStressPencil (j p) (B p) ξ).ker) ∧
+        ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (θ₀ : P),
+          let ξ₀ := e (1, θ₀)
+          let M := fun w : D × P => L w.1 (e (1, w.2))
+          let M₀ := M (p₀, θ₀)
+          let Ω : Set (D × P) := (c.domain ×ˢ (Set.univ : Set P)) ∩
+            M ⁻¹' {C | (rankQBlockA M₀ C).IsInvertible}
+          let R := fun w : D × P => rankQSchur M₀ (M w)
+          IsOpen Ω ∧ (p₀, θ₀) ∈ Ω ∧ ContDiffOn ℝ ∞ R Ω ∧
+            (∀ (δp : D) (δθ : P), fderiv ℝ R (p₀, θ₀) (δp, δθ) =
+              rankQNormalBlock M₀ (((fderiv ℝ L p₀) δp) ξ₀ + L p₀ (e (0, δθ)))) ∧
+            ∀ (δp : D) (b : StrongDual ℝ V),
+              b ∈ (normedMixedStressPencil (j p₀) (B p₀) ξ₀).ker →
+              ∀ u : K, -(inner ℝ ((((fderiv ℝ L p₀) δp) ξ₀) b) u) =
+                metricRowCoefficient (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+                  (B p₀) (mixedStressCovector (j p₀) ξ₀ b)
+                  (((fderiv ℝ B p₀) δp) (u : S) - B p₀ (((fderiv ℝ J p₀) δp) (u : S)))

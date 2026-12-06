@@ -1,0 +1,160 @@
+{
+  "kind": "AH39-A3 phase-one reuse and static review",
+  "head": {
+    "bytes": 2721,
+    "sha256": "a050428923e68e4844eaba31f9cfae8606185f93502a28d6113c51770a3ea224",
+    "git_sha": "2e3117ea8a9796e2b2f9427f88d65bd709ff8e06",
+    "lines": 42,
+    "has_body": false
+  },
+  "plan": {
+    "bytes": 13386,
+    "sha256": "58ecbc143330b765fb8b57bc4ec7c7386bc7a19133c52f6cfa4b3c7608d67819",
+    "git_sha": "033d696fd75b8fbd62361f755e7cc48848d034d9"
+  },
+  "imports": [
+    "CriticalEmbedding.NewBatch01.StressChartTransport.Fixed",
+    "CriticalEmbedding.NewBatch01.MovingSchur.Transport"
+  ],
+  "project_sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01/Fixed.lean.txt",
+      "bytes": 4608,
+      "sha256": "3ccef8108b9040fa1a7510899b7159a642cc61f5d1b3fb574ac1e7c0ad4fa324",
+      "git_sha": "5295966ce89bf35fefe20db70a5f74b89358af8f",
+      "source_ref": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+      "status": "UNCOMPILED_CANDIDATE"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingSchur/Transport.lean",
+      "bytes": 4622,
+      "sha256": "1e3f07bb09cc65ec41d0334a0919ffe4dff17f5a04d877cc776530c254965ec0",
+      "git_sha": "bff9fc7e556cd813e5d49913442c70f8398b6e60",
+      "source_ref": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+      "status": "published_source_read_no_new_build"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Family.lean",
+      "bytes": 4729,
+      "sha256": "c6fa73a711fdbe87490980fe07f9895a1d7cbe9f557a84d2454ef039e669dedc",
+      "git_sha": "c2d91bb78703993d043bb0a6fa49e3595757a9ca",
+      "source_ref": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+      "status": "published_source_read_no_new_build"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/CoordinatePencil.lean",
+      "bytes": 6710,
+      "sha256": "37f9c197ea4deb1164fd026d229dfbbe76939924d0bccef7b5d29903af212f4d",
+      "git_sha": "8ffd33470106d253cfb7f9b9bbbc8385c2cda119",
+      "source_ref": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+      "status": "published_source_read_no_new_build"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/CovectorReading.lean",
+      "bytes": 5048,
+      "sha256": "fbca7230d53559fe10ccd512bc514000c9eb0525c5f0281d72b8bd8074e6a284",
+      "git_sha": "6f5d00a3c394b6027aa49473654f7ea372383875",
+      "source_ref": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+      "status": "published_source_read_no_new_build"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/MixedStressLeftReading.lean",
+      "bytes": 2409,
+      "sha256": "d49179025584782a34049eaa767f41c23bd43629dc372227a55ac87feda15e9d",
+      "git_sha": "11e511468d21b8ce929d383ec3f74ab3cf31975d",
+      "source_ref": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+      "status": "published_source_read_no_new_build"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_MATERIAL_SYMBOL_REUSE.md",
+      "bytes": 10355,
+      "sha256": "fea275cb421a851922527b38ec06c27f2fa8dcda15891bdefb860f5660236e22",
+      "git_sha": "3b76bf6cab255cb571503e6e7f22d875d1a51bfa",
+      "source_ref": "a9c53cc219e56cebbb87f84850ff4e60dc6b23f0",
+      "status": "ownership_review"
+    }
+  ],
+  "mathlib_sources": [
+    {
+      "path": "Mathlib/LinearAlgebra/FiniteDimensional/Defs.lean",
+      "bytes": 9627,
+      "git_sha": "5a31310be11d1f1248eb1f8aa9f0959f1ba4e9de",
+      "sha256": "a3e88c4fe00ba476440d68a1568afecf6be685a488b5b8718f6b2ef969a15fa4",
+      "source_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "license": "Apache-2.0 (verified source header)"
+    },
+    {
+      "path": "Mathlib/Analysis/InnerProductSpace/Dual.lean",
+      "bytes": 8952,
+      "git_sha": "cd302fa7a3761508b300b74c960e386a852019cb",
+      "sha256": "268dc583a3c7969ab27a9a4ec3c4d0784b21bc0cfb1b54b03418371a4a46514e",
+      "source_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "license": "Apache-2.0 (verified source header)"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Congr.lean",
+      "bytes": 14891,
+      "git_sha": "c12096bdcf965e1e87796b566289cc6447cf8927",
+      "sha256": "7dfbf7697655649ad619e8a37a807bbd8bf23ee19669a8e29e640da99df05db6",
+      "source_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "license": "Apache-2.0 (verified source header)"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/FDeriv/CompCLM.lean",
+      "bytes": 14333,
+      "git_sha": "6c8da1e83ab3c16724395d878ad1cfb8d1c2d2f0",
+      "sha256": "b10c028ec8c0f4372cedb132de640d86e6db1f433247a3df4a509cf7ba27707e",
+      "source_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "license": "Apache-2.0 (verified source header)"
+    }
+  ],
+  "original_inventory": "Existing AH39 DAG and shared inventory remain authoritative for local-critical/parallelization/globalEmbedding/Sphere Eversion; no new package or copied implementation.",
+  "pins": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "reviews": {
+    "record_origin": "lead summaries of three direct-agent reviews; not verbatim agent output",
+    "proof": {
+      "header_and_plan": "approved unchanged",
+      "body_written_at_review": false,
+      "checks": [
+        "one AH39 and one AH32 call",
+        "same c,L before all angle charts",
+        "open-domain scalar equality before differentiating",
+        "same direction and vector in fifth-output substitution"
+      ]
+    },
+    "reuse_bridge": {
+      "header_and_plan": "approved unchanged",
+      "checks": [
+        "two existing import roots suffice",
+        "FD Y derived from central surjection",
+        "K-Riesz versus S-Riesz domains distinct",
+        "original and B06/B08 physical obligations preserved"
+      ],
+      "production_search_scope_reported_by_agent": 1059
+    },
+    "audit": {
+      "header_and_plan": "approved unchanged",
+      "header_bytes": 2721,
+      "plan_bytes": 13386,
+      "claim_comments_independently_read": 543,
+      "checks": [
+        "exact header extraction",
+        "negative sign and true-right-null premise",
+        "unprojected material reading versus full projected Schur conjunct",
+        "no added caller assumption",
+        "future actual native gates retained"
+      ]
+    },
+    "all_roles": {
+      "lean_commands": 0,
+      "axiom_queries": 0,
+      "new_proof_bodies": 0,
+      "new_canonical_files": 0
+    }
+  }
+}
