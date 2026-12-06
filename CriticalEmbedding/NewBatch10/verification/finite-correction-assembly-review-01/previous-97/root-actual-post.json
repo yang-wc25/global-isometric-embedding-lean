@@ -1,0 +1,209 @@
+{
+  "scope": "B10 mean correction review ROOT ACTUAL POSTPUBLICATION",
+  "started_utc": "2026-12-06 15:29:15 UTC",
+  "completed_utc": "2026-12-06 15:29:19 UTC",
+  "actual_main_before": "97cc6e4017229e9963d2ea0f18dfeee938b36e06",
+  "actual_main_after": "97cc6e4017229e9963d2ea0f18dfeee938b36e06",
+  "commit": "97cc6e4017229e9963d2ea0f18dfeee938b36e06",
+  "sole_parent": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+  "tree": "51b97bde8e12992809ebe78d4daf7f7c5e31e4d9",
+  "cas": {
+    "started_utc": "2026-12-06 15:28:24 UTC",
+    "completed_utc": "2026-12-06 15:28:26 UTC",
+    "expected_sha": "f9cbb57245578c8924a6bed61de2acfb2804b579",
+    "force": false,
+    "actual_tool_result": {
+      "success": true
+    }
+  },
+  "fresh_full_parent_and_child_trees": true,
+  "parent_blobs_unchanged_all_metadata": 11377,
+  "child_blob_count": 11398,
+  "new_file_count": 21,
+  "new_file_bytes": 114147,
+  "actual_post_full_file_reads": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/MeanCorrectionReuseReview.md",
+      "bytes": 30113,
+      "git_sha": "8504a530dff4670426e25452630d0aae83f91399",
+      "sha256": "8222052c647949cec0bd7480248b8bb69836623dcf31a4ec7d23e60d34bc6a3b",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/drafts/MeanCorrectionReuseReview-v1.md",
+      "bytes": 26787,
+      "git_sha": "4b079770071a832ac0195f4c2f5e820b9e7b1508",
+      "sha256": "e8229de5e46b2dda383fc3a6555b769accfdadce41fe692570d736af4699884b",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/source-inventory.json",
+      "bytes": 8600,
+      "git_sha": "f94e87a4bfb574791b88523b688eece94e5bef89",
+      "sha256": "a9853f53d6d2faf51bfa4a63bd563a4d38253717f794f0f576b920d9f39f3c27",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/original-entry-probe.redacted.json",
+      "bytes": 883,
+      "git_sha": "954e7986462ecedfc73f2d492f72263610350340",
+      "sha256": "7317671b15d7fe52c14121d12d7d0b2c2e6dfecaf4cfbac2add523b56f259074",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/previous-f9/root-pre.json",
+      "bytes": 9498,
+      "git_sha": "4587c5e361e031abf521f1154945843e0a6b4fbd",
+      "sha256": "5dbe6f48252de646e7ccd0cdc19bce22a09a9015022df239e943d444d123b0a2",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/previous-f9/independent-pre.json",
+      "bytes": 1541,
+      "git_sha": "1ab956a26bc600bc37ac4d17ef458ffd7c20a05d",
+      "sha256": "ef34bc1d7cfb07d17a8a64b92ba3016691c1ffffb31d54d9cbeced7e277fed96",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/previous-f9/root-actual-post.json",
+      "bytes": 10673,
+      "git_sha": "89c54090780b80eff392aad5e325e2260547bf33",
+      "sha256": "befd79f433389cf95f673685866dd528ab6ae74e8770aaa258738c20743ca8a5",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/previous-f9/independent-actual-post.json",
+      "bytes": 1152,
+      "git_sha": "0fe9910b756ec6b1748f35abd562cd636b47e936",
+      "sha256": "c1a40e9f62a4f8b75385f2d6c6156e14a7df2d509538db1a921cda91d2d50a49",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/previous-f9/issue-7459474977.md",
+      "bytes": 5019,
+      "git_sha": "e27013352a2cbbb3adcd1691997634adf56fed30",
+      "sha256": "c1d0f3d537ae5be7deea6997bef6c5e02c74ae31f48c444ee8bb6a33201c32ac",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/previous-f9/independent-notice.json",
+      "bytes": 1009,
+      "git_sha": "ce594ae26691e84518636be747b9e1f783c09ada",
+      "sha256": "5823b980b5e597a23e1875bbdb1ce09e40622b016ae214c49d90fc02a523c911",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/README.md",
+      "bytes": 4834,
+      "git_sha": "f05e8397dd319aeccc225c7fcf18f1bdfbb00d4a",
+      "sha256": "395dc108ae26f70b26e4fcf25857c2452fc44fe277200d4c7acee91cfc1b8e0c",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/reviews/independent-positive-kernel-source.json",
+      "bytes": 858,
+      "git_sha": "1613f9d03be44ffc0f3947b9ecec17bd8aa4d020",
+      "sha256": "4aa696031f7548a00c8a5a96b4b4bb5a706699cecfb2261976920f3d3b18a8ab",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/reviews/independent-frame-and-tag-source.json",
+      "bytes": 771,
+      "git_sha": "9fe3465d85246bcacd81913c408e5307fd8da342",
+      "sha256": "724c95dd956eec1478872a3a9833893a5ddc9388752e6e8198ac14410b210dcc",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/reviews/definitions-mean-v1.json",
+      "bytes": 810,
+      "git_sha": "ec7c937d9a7b2971bd51e3d28a4ad8db1d4c3bf6",
+      "sha256": "7e035cb63920cf27478ef127156c792a645dde41f26e20c4570b5e5e6dafd500",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/reviews/proof-mean-v1.json",
+      "bytes": 979,
+      "git_sha": "93697b4cacf370247c82841523792d9210715f63",
+      "sha256": "d4dd9d8a3c40f3f101f8162ef73be7c695a184f4e953cae5b1241f16faa9c218",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/reviews/independent-mean-v1.json",
+      "bytes": 1215,
+      "git_sha": "398022c22d2c96e692331d0284d2d8df75125e23",
+      "sha256": "b6a7f0baf95b5b1946117f21880d612dfc66d3e997bbbc81e8ec717e799a7d08",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/reviews/definitions-mean-v2.json",
+      "bytes": 678,
+      "git_sha": "5f0bcd057f7ce9cbc0b3cc9882f1d7e1c41cf91f",
+      "sha256": "bf32cef05453891294f0be9efdb838d19388b4a0a445903b5ec8b472c4fcc8ad",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/reviews/proof-mean-v2.json",
+      "bytes": 692,
+      "git_sha": "54581db31aeca22686c06b9c63fb0e57a981625b",
+      "sha256": "9a2e31dc4f52368ca8e9b674a64e1a6c7b9668de831e3adcd1c5427a6d7f3615",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/reviews/independent-mean-v2.json",
+      "bytes": 860,
+      "git_sha": "f188c07a46c36daa51b556d2c70157b2360948d9",
+      "sha256": "e2c86e98ce527284a803cd5386a97990d29a48a80ec28235ec6d9ac1e4a7287a",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/reviews/independent-q04-loss-order.json",
+      "bytes": 953,
+      "git_sha": "e3fd128100b55c4fd3ace3f3b275bf33981462ca",
+      "sha256": "ae83218b22ec8d86c89e2a74c910ca4dfc029d1a60abfb7bf266624c39d64793",
+      "actual_post_full_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mean-correction-review-01/manifest.json",
+      "bytes": 6222,
+      "git_sha": "425dada168afaf3cc467947df1973b45f0131c37",
+      "sha256": "33b9ccc5b874acd77abd0561da8371792cf2d5a44af4c1ddcfc0833d403c8162",
+      "actual_post_full_get": true
+    }
+  ],
+  "ledger": {
+    "count": 598,
+    "last_id": 7459474977,
+    "ordered_id_body_sha256": "eed5bdce2c10da6c69cd536d99182cab24ad4b4fa798829221a99aabad044b4c"
+  },
+  "manifest_identity": {
+    "bytes": 6222,
+    "git_sha": "425dada168afaf3cc467947df1973b45f0131c37",
+    "sha256": "33b9ccc5b874acd77abd0561da8371792cf2d5a44af4c1ddcfc0833d403c8162"
+  },
+  "pre_reviews_do_not_substitute_for_this_post": true,
+  "source_only": true,
+  "new_lean_files": 0,
+  "new_public_names": 0,
+  "new_native_commands": 0,
+  "new_claims": 0,
+  "B10_accepted_names": 106,
+  "last_original_entry_probe": {
+    "started_utc": "2026-12-06 15:22:15 UTC",
+    "completed_utc": "2026-12-06 15:22:15 UTC",
+    "entry": "/workspace/scratch/b4ae3891f810",
+    "command": "pwd",
+    "raw_error_identity": {
+      "bytes": 350,
+      "git_sha": "f477a5aa41d158e2ea9b00b50495b26d77977cdf",
+      "sha256": "6d146fcfebb64ce2d82641ff71526e48d12d7c5acb1e7d1b90620970afd2386b"
+    },
+    "failure_before_process": true,
+    "new_native_runs": 0,
+    "error_display": "exec_command failed: CreateProcess { message: \"Io(Custom { kind: Other, error: \\\"failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket `wss://<redacted-internal-route>/`: HTTP error: 502 Bad Gateway\\\" })\" }",
+    "redaction_note": "Only the internal websocket route is redacted from this displayed copy. The recorded identity is for the exact original error string, not this copy."
+  },
+  "historical_R3_R4": "UNKNOWN",
+  "original_full_main_R5": "UNEXECUTED",
+  "Theorem1": "OPEN",
+  "receipt_saved_after_commit_and_not_in_its_tree": true
+}

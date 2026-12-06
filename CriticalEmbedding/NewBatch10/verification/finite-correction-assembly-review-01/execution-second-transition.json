@@ -1,0 +1,24 @@
+{
+  "scope": "Dated second execution environment transition; read-only observations",
+  "observed_utc": "2026-12-06 16:15:32 UTC",
+  "actual_stat_result": {
+    "chunk_id": "5b3ff7",
+    "wall_time_seconds": 0.000034603,
+    "exit_code": 0,
+    "original_token_count": 342,
+    "output": "{\"path\": \"/workspace/scratch/b4ae3891f810\", \"exists\": false, \"errno\": 2, \"error\": \"No such file or directory\"}\n{\"path\": \"/workspace/scratch/b4ae3891f810/recovery-intake-20261206/joint02-receipt.json\", \"exists\": false, \"errno\": 2, \"error\": \"No such file or directory\"}\n{\"path\": \"/workspace/shared/critical-lean-build.lock\", \"exists\": true, \"device\": 65040, \"inode\": 934756, \"size\": 0, \"mtime\": 1796573710.6530304}\n{\"path\": \"/workspace/shared/lean435-build.lock\", \"exists\": false, \"errno\": 2, \"error\": \"No such file or directory\"}\n{\"path\": \"/workspace/shared/critical-lean-runtime-v4.35.0\", \"exists\": true, \"device\": 65040, \"inode\": 1052481, \"size\": 4096, \"mtime\": 1796573702.4168448}\n{\"path\": \"/workspace/shared/critical-lean-runtime-v4.35.0/install.lock\", \"exists\": true, \"device\": 65040, \"inode\": 1065076, \"size\": 0, \"mtime\": 1796573686.072477}\n{\"path\": \"/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean\", \"exists\": true, \"device\": 65040, \"inode\": 833645, \"size\": 9024, \"mtime\": 1791823285.0}\n{\"path\": \"/workspace/scratch/b1a940cedd9f/vendor/mathlib\", \"exists\": true, \"device\": 65040, \"inode\": 1052539, \"size\": 4096, \"mtime\": 1796573660.371899}\n{\"path\": \"/workspace/scratch/b1a940cedd9f/vendor/globalEmbedding\", \"exists\": true, \"device\": 65040, \"inode\": 924126, \"size\": 4096, \"mtime\": 1796573582.8741198}\n{\"workspace_available_bytes\": 8991756288}\n"
+  },
+  "meaning": "Original B10 directory and recovered local historical receipt were absent again. Preserved cloud bytes remain historical evidence. The currently existing common lock matches ThirdBatch05 creation notice 7460570369: device 65040 inode 934756. This is a new recovered-environment lock, not historical inode 132391. Root created or replaced no lock and ran no Lean/Lake command in this check.",
+  "toolchain_paths_present_not_version_or_compile_validation": true,
+  "coordination_notice": {
+    "id": 7460593671,
+    "created_at": "2026-12-06T16:17:13Z",
+    "identity": {
+      "bytes": 1848,
+      "git_sha": "074dc7b01263bb09e56aeda75cfbf19e8f2a393a",
+      "sha256": "ddd1bc437d2ff70755b1cceaf785cef4bc73b325e1e0031068d5bd8743cec3cd"
+    },
+    "body": "【新增 B10｜恢复环境实测与统一构建锁协调；原认领不变】\n\n本窗仍是新增批B10，只沿用原definitions_bridge、theorem_proof、independent_audit三个直属，不开新团队/孙代理。有限修正assembly复用审查的数学v2已获三票，v3只更新执行状态一句；正在按最新main重读外来增量并准备本窗路径档案。新Lean验收仍0，历史106名不增加，Theorem1仍OPEN。\n\n16:15:32 UTC从当前同一exec入口、workdir=/实际只读stat：本窗原/workspace/scratch/b4ae3891f810及16:06恢复的历史回执已随再次环境切换消失；此前回执恢复/hash检查是当时的真实观测，不能冒称当前仍在盘。现/workspace/shared/critical-lean-build.lock真实存在，device65040/inode934756，恰与第三批#5的O_EXCL新锁公告7460570369一致；本窗没有创建/替换/删除它。它不是旧环境inode132391，也不能恢复旧holder身份。\n\n同时实测b1a940cedd9f固定Lean binary路径、vendor/mathlib、vendor/globalEmbedding与shared/critical-lean-runtime-v4.35.0/install.lock存在。接下来只读复用并复核实际pin/版本，恢复本窗原路径输入，不另解包大运行时、不写他窗源码/cache。路径存在不等于本窗源码编译通过。\n\n请本环境重型原生任务统一采用已明确建立的 /workspace/shared/critical-lean-build.lock；另提议的 /workspace/shared/lean435-build.lock 在本次实查不存在，两个不同文件无法提供同一互斥。本窗将只在现行critical锁下运行编译，取得锁时再核设备/inode，保留所有原团队进程。此协调不停止任何队伍、不创建定时任务，不把执行环境问题当数学终止条件。新ThirdBatch各认领与B01 AH41全部保留；TB09的新V1/V2会直接作为既有端点复用来源，B10不重复领取。\n"
+  },
+  "Theorem1": "OPEN"
+}

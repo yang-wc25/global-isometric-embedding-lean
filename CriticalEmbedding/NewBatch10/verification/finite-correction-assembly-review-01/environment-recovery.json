@@ -1,0 +1,52 @@
+{
+  "scope": "Original execution entry recovery diagnostics; no Lean/Lake run",
+  "observed_utc": "2026-12-06 16:06:13 UTC",
+  "previous_probe": {
+    "started_utc": "2026-12-06 15:46:16 UTC",
+    "completed_utc": "2026-12-06 15:46:22 UTC",
+    "status": "exec capability query failed before process; HTTP 502",
+    "original_error_identity": {
+      "bytes": 350,
+      "git_sha": "f477a5aa41d158e2ea9b00b50495b26d77977cdf",
+      "sha256": "6d146fcfebb64ce2d82641ff71526e48d12d7c5acb1e7d1b90620970afd2386b"
+    }
+  },
+  "after_environment_update": {
+    "original_entry_result": "process creation rejected with no such file or directory",
+    "error_identity": {
+      "bytes": 180,
+      "git_sha": "4027ed9854970df89d3727248bbd128c3f5f325b",
+      "sha256": "f1087be39726326daf752acdcfb363cdaafe699660bbb5f8a2e7bf20e45d01f8"
+    },
+    "parent_directory_read_only_process_started": true,
+    "original_private_directory": "was absent; root recreated only the original private directory to recover an immutable historical receipt",
+    "historical_receipt_recovered": {
+      "bytes": 1023426,
+      "sha256": "8c5c9d60fdc6beffba5ba37a494c73bcd71e03e67bce46079a6c57a8120009a7",
+      "from_git_blob": "d499b3d9aabe8ade245a3af7c852d5ff5536d70b",
+      "compression": "gzip; preserved stored and decompressed hashes",
+      "recovered_from": "previously preserved exact base64 payload for the published gzip blob; compressed and decompressed hashes both checked"
+    },
+    "exact_missing_original_assets": [
+      "/workspace/scratch/b4ae3891f810/repo",
+      "/workspace/scratch/b4ae3891f810/toolchain/lean-4.35.0-linux/bin/lean",
+      "/workspace/shared/critical-lean-build.lock"
+    ],
+    "stat_exit": 1,
+    "git_proxy_read_only": {
+      "command": "git ls-remote --heads on requested repository; terminal prompts disabled",
+      "exit_code": 128,
+      "outcome": "authentication unavailable; no credentials requested or changed"
+    },
+    "shared_lock_recreated": false,
+    "new_execution_environments_created": 0,
+    "new_teams_created": 0,
+    "new_lean_runs": 0,
+    "new_lake_runs": 0,
+    "new_type_queries": 0,
+    "new_axiom_queries": 0
+  },
+  "historical_native_acceptance_unchanged": true,
+  "original_full_main_R5": "UNEXECUTED",
+  "Theorem1": "OPEN"
+}

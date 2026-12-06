@@ -1,0 +1,21 @@
+{
+  "scope": "v2 to v3 execution-status clarification only",
+  "v2": {
+    "bytes": 35250,
+    "git_sha": "4583e7cab999d8d0e8d9ec59defc2a3087b855f6",
+    "sha256": "ce66f4fcd384f027e77fbb67002349e0942cc275ca66b4910300ad2d721b75d2"
+  },
+  "v3": {
+    "bytes": 35436,
+    "git_sha": "ec41a185d78792c322d8bfc998394a3c4a44e08d",
+    "sha256": "330531a97ef7cac4175be772597d7df958b43724b3748fd90432da22f6f19b0b"
+  },
+  "replacement_count": 1,
+  "old_text": "The original execution entry remains unavailable as recorded in the latest publication.",
+  "new_text": "The original Lean working copy, toolchain and shared compilation lock have not been restored; this packet's dated recovery record distinguishes the reachable execution service from those missing native assets. Read-only recovery diagnostics do not count as Lean validation.",
+  "all_other_bytes_unchanged": true,
+  "mathematical_content_unchanged": true,
+  "three_source_mathematics_reviews_bind_v2": true,
+  "new_lean_declarations": 0,
+  "new_lean_runs": 0
+}

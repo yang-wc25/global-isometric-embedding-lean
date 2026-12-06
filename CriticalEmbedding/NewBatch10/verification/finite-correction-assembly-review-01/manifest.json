@@ -1,0 +1,208 @@
+{
+  "scope": "finite-correction-assembly-review-01",
+  "canonical_version": 3,
+  "mathematics_reviewed_version": 2,
+  "status_only_revision_after_v2": true,
+  "source_only": true,
+  "new_lean_files": 0,
+  "new_public_names": 0,
+  "new_claims": 0,
+  "new_lean_runs": 0,
+  "new_lake_runs": 0,
+  "new_type_queries": 0,
+  "new_axiom_queries": 0,
+  "B10_accepted_names": 106,
+  "Theorem1": "OPEN",
+  "excludes_self": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FiniteCorrectionAssemblyReuseReview.md",
+      "bytes": 35436,
+      "git_sha": "ec41a185d78792c322d8bfc998394a3c4a44e08d",
+      "sha256": "330531a97ef7cac4175be772597d7df958b43724b3748fd90432da22f6f19b0b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/drafts/FiniteCorrectionAssemblyReuseReview-v1.md",
+      "bytes": 32069,
+      "git_sha": "d6df7fe477d7eed9aec442be94f852fe286438e2",
+      "sha256": "fcd631787119d79b6c51b5a73c453abd5c511814019f6120ba925e404ffb927e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/drafts/FiniteCorrectionAssemblyReuseReview-v2.md",
+      "bytes": 35250,
+      "git_sha": "4583e7cab999d8d0e8d9ec59defc2a3087b855f6",
+      "sha256": "ce66f4fcd384f027e77fbb67002349e0942cc275ca66b4910300ad2d721b75d2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/v3-status-revision.json",
+      "bytes": 1017,
+      "git_sha": "d5046f2ae01e9b8584945ba10a54c2bc3c9c9492",
+      "sha256": "f857a79955ad5152cee7d3fb7ad40ed10930d7e8736ab8e58a830fef2fe0e46f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/source-inventory-v1.json",
+      "bytes": 9131,
+      "git_sha": "2ca37f0541a53f653c842b5f4091270a3d94563e",
+      "sha256": "baa62ad2f65e12d28fbf0ad14e60acf06a739c4b0e36ac87d472ae6292e5e05c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/source-inventory-v2-v3.json",
+      "bytes": 9533,
+      "git_sha": "1faa6bcc8b11cd4a5fb666032bfd4d0b44b6d946",
+      "sha256": "9824299dfd5b1132bffc8f5f4407bcc13650f25b90d7dc68366f1111c3ddeea1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/original-entry-probe.redacted.json",
+      "bytes": 861,
+      "git_sha": "e09be150d4ae0f69f6426618316db5d284357a5e",
+      "sha256": "ab2994fcea96eb7ccd0bf9f108658e4670ab62d5013f1c7663852c40652eb5b4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/environment-recovery.json",
+      "bytes": 2278,
+      "git_sha": "9a8615510644208d7823833ed31825895d9c29f0",
+      "sha256": "ea9ba137f9e75573fbee4fb0da430f333764416f3bd04f56478d98a3c454e361"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/foreign-22f/root-intake.json",
+      "bytes": 8094,
+      "git_sha": "1ac58b39b5e00e0effb82f1a9b7e5de84bf11128",
+      "sha256": "6edfd5536df7bf6fc682db7228c05acf6d1bbfba08f18a8b1a020966a89102fa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/foreign-22f/independent-intake.json",
+      "bytes": 1011,
+      "git_sha": "e3401ed602367be928f0c61d64acc537d86c48b2",
+      "sha256": "b1fbcaef879fdc3a2bce585ca631f69baa1c827f8624994870bbe3e628867d87"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/foreign-22f/issue-7460056458.md",
+      "bytes": 4698,
+      "git_sha": "62d2d439ba7b288101f9fe8dd66bd755bd7333f6",
+      "sha256": "b29f569554a1dee85e607f9109f544c7811c2c8f62bb0c3c20fa6dcf9a0f33eb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/previous-97/root-pre.json",
+      "bytes": 8517,
+      "git_sha": "965e7f2ff3d119916d1935b775d593982c9445da",
+      "sha256": "3a6d6d62eda4a7a175daa2391dc0ee597a6e53d11a18dc19b89c2c1ae510ebc6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/previous-97/independent-pre.json",
+      "bytes": 1155,
+      "git_sha": "c5bdb1b759b8880cc36a8b6c72055edcf06b8f1d",
+      "sha256": "5a1bf9abfddd29b4d65ccf7b824d6bf61e742f4c86b45c9e83a00c24c60e384c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/previous-97/root-actual-post.json",
+      "bytes": 9485,
+      "git_sha": "743450a65fd9e38ec4dba50e368650978446d38a",
+      "sha256": "96f08899c201fb1a9ebe4657efd14d31a1908982969a743d8aa83ceb77c8435d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/previous-97/independent-actual-post.json",
+      "bytes": 1064,
+      "git_sha": "b6ef44c7527e2c92c82ec22251f04b00045fa6dd",
+      "sha256": "0eff9b5e6e1da58529dfd7cec50cda8f1df2762ae67b6bc4ffcdfc4ef8d82010"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/previous-97/issue-7459929462.md",
+      "bytes": 5172,
+      "git_sha": "962ddcbf430cbd80e8925812595895dbcca11ca4",
+      "sha256": "621e0ac7ec3478d3b32767ef7249ff20bd03312723f37468ad1c766af31f4f37"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/previous-97/independent-notice.json",
+      "bytes": 1053,
+      "git_sha": "396d391435c77e8cdcdd1f36ee36b9ff73e367c1",
+      "sha256": "4afd4bbf3bf8a3194aea35650214ed48434a8752457d0b5b88f8d54d83a2076b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/README.md",
+      "bytes": 7053,
+      "git_sha": "eb313fe0d5b23670b367965babaf991c70fd6547",
+      "sha256": "88b9b596fa00f7fa4fb7a0cf1416b53c2fc57b4f4b75ea5445fe180cdbc83d19"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/reviews/independent-same-position-source.json",
+      "bytes": 877,
+      "git_sha": "c30e35c360bd9b5768b08e3cf1fb598b41c410f8",
+      "sha256": "d08e2b312cc9f8f8d961ec384cb53729941e76a9db391a73970a95673f54b0be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/reviews/definitions-placement-interfaces.json",
+      "bytes": 768,
+      "git_sha": "afb8a7a79dbcc0a0111160043be1369ba43bdfc4",
+      "sha256": "40086651891a27e16dae292b4a9d0691402079ce33db0ef23cbc3d914fb4f0de"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/reviews/proof-finite-budget-tensor.json",
+      "bytes": 970,
+      "git_sha": "eca4e238b3a619ed8d3726bffc524606ae9ee636",
+      "sha256": "510456dc283ae070f1dacb665f4ad1bb434208ef7b1630475307f215fdaebeee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/reviews/independent-profile-grid-prices.json",
+      "bytes": 1054,
+      "git_sha": "cc06ccbc581b6ef4bbbfa0d7d31b0a2aa08debfe",
+      "sha256": "d7b8e116e2d3713670526d986a8dda8996eb3a18f777815297bf2075d1061272"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/reviews/definitions-assembly-v1.json",
+      "bytes": 919,
+      "git_sha": "2849c0e456f7044fa1893fc04b124fb3c9e1e534",
+      "sha256": "6438cb9ece35eaef4bfeb20619a5ce5af88656d783a085feafbfadec0233ea21"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/reviews/proof-assembly-v1.json",
+      "bytes": 1160,
+      "git_sha": "6bb9d78e2720b6de5ff678a4aaa91c880a7c99f2",
+      "sha256": "573ab86577d456582bfd58c511277e60209b9fbc738c3ea9153a9469daf321c5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/reviews/independent-assembly-v1.json",
+      "bytes": 1282,
+      "git_sha": "2f2ce360da0405a6b935d41c90fbc491e3bc526c",
+      "sha256": "d8b9be4035c6c9f2358351ab5f351660f79a7085c7aa0defc2776b14db17f1af"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/reviews/definitions-assembly-v2.json",
+      "bytes": 776,
+      "git_sha": "1be087eea29163041ac9b64fe2ea01c1b0eaa08e",
+      "sha256": "13b221316374b308e3ea2f1334e4ad97abb502cfb98fa993852803179f95d51b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/reviews/proof-assembly-v2.json",
+      "bytes": 865,
+      "git_sha": "0464d12eca04e20f14db515448472bc429e9e5f5",
+      "sha256": "72be6d99d08b6f70e4b554962486885b8e1589538e1f94ce67f58427f5b06c9a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/reviews/independent-assembly-v2.json",
+      "bytes": 1226,
+      "git_sha": "42a7381b56d050fe67416908adb3ad05400f3a02",
+      "sha256": "88cbd988304a6617d2ce1d70ea13d59335909e6718b1b9cd48739724f4c15239"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/later-main/root-d168-246-intake.json",
+      "bytes": 8774,
+      "git_sha": "75cfb9f7ce16a160e9f7d0bb3dbbc22fc73ea39a",
+      "sha256": "83c20be2131e70223ff336db01bff6c6c4bb857acf6a042449245a18e9197fa4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/later-main/independent-d168-246-intake.json",
+      "bytes": 1423,
+      "git_sha": "39e09f46b65ef8d2773369c55d63fc6f9a5aac31",
+      "sha256": "0057246e0055873576275aae7ec0662513f21a089f0f1917f6b175790151673a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-correction-assembly-review-01/execution-second-transition.json",
+      "bytes": 4452,
+      "git_sha": "6cc29d65dba38db2385bd89eff6ce46306adca2e",
+      "sha256": "061de26a0ca93500d380c655f6ef9943494834083092b974954dc6e869944ee9"
+    }
+  ],
+  "source_main": "22fcd03a065211a384c9747eb23875d787b5e384",
+  "preparation_reviewed_through": "24609a3d7ce70f92c946130ae7989a41a3e6feb6",
+  "publication_parent": "As recorded by actual CAS and publication receipts; requires fresh review of every later main advance"
+}
