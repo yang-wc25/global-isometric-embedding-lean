@@ -457,3 +457,71 @@ example
           (NewBatch09.halfCoefficientJetBudget J (α / 2)
             (Real.sqrt (n : ℝ) * ∑ i, Ri i) (Real.sqrt (n : ℝ) * Tf))
 ~~~
+
+
+## SF1.C2 — frozen anonymous consumer from actual smooth old columns
+
+Issue 7462428583. Complete no-body context and head: 3804 UTF-8 bytes; SHA256 `06761e92ea799ecafb7f7955569460c6e546202763fbd1741b1c9bf4e586b88b`; Git blob `c59f2f64eea1b98b69901ae0cbf5b56e62bc0010`. The previous nine source headers are unchanged. The only upstream change from SF1.C is actual old-column C∞ regularity on the common open set, supplied after the columns are chosen; the same new-row regularity premise is derived internally. The literal high-order row/forcing prices and coefficient conclusion remain explicit. The header below is a specification and is intentionally not a compilable proof body.
+
+```lean
+import CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor
+import CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients
+
+noncomputable section
+open Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper
+open scoped ContDiff Topology BigOperators
+namespace CriticalEmbedding.ThirdBatch09
+open Convergence Convergence.Smoothing Installation Installation.FirstJetClass Installation.PolarGap
+open Correction.Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ, X)
+local notation "IY" => 𝓘(ℝ, Y)
+
+example
+    (q L : ℕ) (P T B a R α : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) (ha : 0 < a) (hα : 0 < α) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧
+      ∀ (M₀ : ℕ) (s : {r : ℝ // 0 < r}) (μ : ℝ), 0 < μ → μ ≤ 1 →
+      ∀ (b τ : ℝ), 0 < b → 0 < τ → 2*b ≤ τ →
+      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)
+        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →
+        part.IsSubordinate (fun i ↦ (e i).source) →
+      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →
+        (∀ i, tsupport (θ i) ⊆ (e i).target) →
+        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →
+      ∀ (F W : M → Y), ContMDiff IM IY ∞ F → ContMDiff IM IY ∞ W →
+        (∀ i, ∀ j ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,
+          ‖iteratedFDeriv ℝ j (W ∘ (e i).symm) z‖ ≤ ρ) →
+      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),
+        d ∈ maximalAtlas IM ∞ M → ∀ (c : X) (O : Set X), IsOpen O →
+      let ob := nativeChart d c s
+      O ⊆ ob.target → (∀ y ∈ O, (part.fintsupport (ob.symm y)).card ≤ L) →
+        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ j ≤ 3,
+          ‖iteratedFDeriv ℝ j ((part i) ∘ ob.symm) y‖ ≤ P) →
+        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ j, 1 ≤ j → j ≤ 3 →
+          ‖iteratedFDeriv ℝ j ((e i) ∘ ob.symm) y‖ ≤ T^j) →
+      let f := nativePosition (F ∘ (d.symm : X → M)) c s
+      (∀ y ∈ O, fderiv ℝ f y ∈ firstJets B a ∧
+        ‖iteratedFDeriv ℝ 2 f y‖ ≤ R ∧ ‖iteratedFDeriv ℝ 3 f y‖ ≤ R) →
+      ∀ ν : Fin q → X → Y, (∀ i, ContDiffOn ℝ ∞ (ν i) O) →
+        (∀ i, ∀ y ∈ O, ν i y ∈ firstJetNormal (fderiv ℝ f y) ∧
+          ‖ν i y‖ ≤ R ∧ ‖fderiv ℝ (ν i) y‖ ≤ R) →
+        (∀ y ∈ O, ∀ v : E q, α * ‖v‖ ≤ ‖NewBatch09.normalRowSynthesis μ f ν y v‖) →
+      let pair := smoothedCorrectionPair M₀ b part e θ W D
+      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x
+      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s
+      let u : X → Y := μ⁻¹ • (fbar - f)
+      let νnew : Fin q → X → Y := fun i ↦ ShapeResponse.transportedColumn f u μ (ν i)
+      ∀ (forcing : X → X →L[ℝ] X →L[ℝ] ℝ) (J : ℕ) (σ : {r : ℝ // 0 < r})
+        (Tf : ℝ) (Ri : Fin q → ℝ),
+        ContDiffOn ℝ ∞ forcing O →
+        (∀ i, WeightedJetBound J σ O (NewBatch09.normalizedNormalShapeRow μ fbar (νnew i)) (Ri i)) →
+        WeightedJetBound J σ O forcing Tf →
+        ContDiffOn ℝ ∞ (NewBatch09.inImageNormalCoefficient μ fbar νnew forcing) O ∧
+        WeightedJetBound J σ O (NewBatch09.inImageNormalCoefficient μ fbar νnew forcing)
+          (NewBatch09.halfCoefficientJetBudget J (α / 2)
+            (Real.sqrt (n : ℝ) * ∑ i, Ri i) (Real.sqrt (n : ℝ) * Tf))
+```
