@@ -1,0 +1,20 @@
+# Third batch 09 finite velocity to physical series
+
+Phase 1 signature proposals at d168aac74c00c613596481203a011b8d9bff09c8. Text headers have no proof bodies. Paper revision 60a95780c6dbbfca98a43b67b6837965cf17ff1d.
+
+| Node | Input | Output and dependency | Pinned paper lines |
+|---|---|---|---|
+| V1 | Position value and weighted differential jets of the same native increment on an open window | Ordinary iterated derivative of that increment bounded by the same block constant times h to power 1/3, at all orders up to observedGrade. Reuse NativeVelocityTable, observedGrade_le_nextOutput and operation_decay_powers. | 3361–3375, 3474–3495, 3571–3584 |
+| V2 | Raw finite velocity and value tables for one scheduled U, together with its material representatives and their exact placement at fixed s, μ | Use V1 to populate all orders of chartJets_of_material_atlas.hbound with multiplier 1. This produces the exact per-point hgraded for scheduled_embedding_of_chart_residuals_and_budgets. The compact chart window is chosen once for the sequence and the physical multiplier may depend on observation order. | 3308–3326, 3636–3675 |
+| Existing independent edge | Actual next original-g residual in the finite material charts, with block entrance price, or a bounded already normalized full tensor | fixedChartResidualBounds_of_material_block_estimates or fixedChartResidualBounds_of_finite_material_normalized_bounds supplies hres | 3520–3529, 3563–3570, 3672–3676 |
+| Proposed integration check | V2 for the endpoint move, existing hres, existing height budgets and margins | Anonymous consumer of the unchanged scheduled_embedding_of_chart_residuals_and_budgets. The physical limit is the same initial position plus the pointwise series of this move. | 3662–3715 |
+
+Q04 must still produce a single smooth physical correction meeting the value and velocity bounds together with its comparison bound. In particular an arbitrary additive constant in the increment preserves all velocity derivatives. The separate value estimate is essential for summability, even at order zero. Remaining inputs include the material window with its actual representation equality, legal finite steps, quota, physical chart residual and height margins. Existing TR3/4 covers the residual side. There is no separate election of maps for orders, no uniform upper bound on the block-dependent C, and no obligation on k above the active observedGrade. The factor for a native position jet of order k in the physical coordinate system is (s μ)(s⁻¹)^k. The finite coordinate change may mix lower derivatives. chartJets_of_material_atlas supplies that fixed order-dependent multiplier.
+
+Stage membership uses stageIndex_eq_iff at every left-closed, right-open block. Both the first operation and a switch use the outgoing exponent of the block performing the operation. The h recurrence is global. Its explicit formula and positivity recover 0 < h j ≤ 1. The third-batch module need not duplicate an exponent lemma. The provided open-window identity between iteratedFDerivWithin of fderivWithin and the next-order position norm requires the point to be in the open window; proof-side checks should include k=0 and k=1.
+
+Proposed production paths: CriticalEmbedding/ThirdBatch09/NativeVelocityJets.lean and CriticalEmbedding/ThirdBatch09/ScheduledChartJets.lean. Import lines are in the signature text files. An anonymous consumer and explicit axiom checks, if frozen, belong in CriticalEmbedding/ThirdBatch09/Checks.lean.
+
+## Registration and stage gate
+
+Issue #1 claim: https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460574147 . This is the new third-batch window 9; no existing Convergence, Endpoint or NewBatch09 owner is reassigned. The common DAG remains unfrozen. This isolated V1/V2 contract was statically reviewed before any proof body. Phase-one publication contains no Lean production module and no claim of native verification. After exact readback the author may implement this local subgraph. Root is the only remote publisher, always against the actual main parent with expected_sha and force=false.

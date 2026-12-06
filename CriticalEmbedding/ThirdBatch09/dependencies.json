@@ -1,0 +1,66 @@
+{
+  "schema": "local-refinement-of-existing-DAG",
+  "window": "third-batch-09",
+  "claim": 7460574147,
+  "source": {
+    "repository": "yang-wc25/global-isometric-embedding",
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
+  },
+  "common_dag_frozen": false,
+  "proof_status": "phase1-uncompiled",
+  "nodes": [
+    {
+      "id": "T3.09.V1",
+      "parent": "L04",
+      "file": "NativeVelocityJets.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.nativePlacementJet_le_of_velocityTable",
+      "dependencies": [
+        "Correction.Phase1.NativeVelocityTable",
+        "Convergence.observedGrade_le_nextOutput",
+        "Convergence.operation_decay_powers",
+        "Mathlib norm_iteratedFDerivWithin_fderivWithin",
+        "Mathlib iteratedFDerivWithin_of_isOpen"
+      ],
+      "source_lines": [
+        "3361-3375",
+        "3474-3495",
+        "3571-3584"
+      ]
+    },
+    {
+      "id": "T3.09.V2",
+      "parent": "L04",
+      "file": "ScheduledChartJets.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.scheduled_chartJets_of_nativeVelocityTables",
+      "dependencies": [
+        "T3.09.V1",
+        "Endpoint.chartJets_of_material_atlas",
+        "GlobalEmbedding.Offline.stageIndex_eq_iff",
+        "Convergence.amplitude_closed_form"
+      ],
+      "consumed_by": "Endpoint.scheduled_embedding_of_chart_residuals_and_budgets.hgraded",
+      "source_lines": [
+        "3308-3326",
+        "3636-3675"
+      ]
+    },
+    {
+      "id": "T3.09.C",
+      "file": "Checks.lean",
+      "kind": "anonymous-real-consumer",
+      "dependencies": [
+        "T3.09.V2",
+        "Endpoint.scheduled_embedding_of_chart_residuals_and_budgets"
+      ],
+      "remaining_inputs": [
+        "same physical correction realizes joint Q04 value/velocity/comparison bounds",
+        "actual fixed material representatives and their EqOn placement",
+        "legal same-map update and block schedule",
+        "FixedChartResidualBounds of the original g",
+        "same increment derivative/value budgets and retained height margins"
+      ]
+    }
+  ]
+}
