@@ -1,0 +1,22 @@
+{
+  "format": "ordered UTF-8 base64 chunks; concatenate without whitespace then base64-decode and xz-decompress",
+  "ordered_parts": [
+    "artifact-report-xz-01.txt",
+    "artifact-report-xz-02.txt",
+    "artifact-report-xz-03.txt",
+    "artifact-report-xz-04.txt",
+    "artifact-report-xz-05.txt",
+    "artifact-report-xz-06.txt",
+    "artifact-report-xz-07.txt",
+    "artifact-report-xz-08.txt",
+    "artifact-report-xz-09.txt"
+  ],
+  "compression": "XZ preset 6",
+  "compressed_bytes": 1670376,
+  "compressed_sha256": "c3da67f78450a71ce7f56c5bb9436d7753a77432909f498c250327712e5f41f6",
+  "original_bytes": 21466879,
+  "original_sha256": "ee4231238e1c0b39cfa71327ffec6d9ebba0027c56dc87c6cdb5edf4bf661f6f",
+  "original_git_blob": "6aab3d0dacf76d89c414a6f53263a26fddbf84b8",
+  "round_trip_verified_at_preparation": true,
+  "meaning": "Exact restored-artifact-check.json actual root observation; root full physical hash plus separate audit row alignment and 23-file physical sample. No native compilation result."
+}

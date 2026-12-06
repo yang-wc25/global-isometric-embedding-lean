@@ -578,5 +578,48 @@
     "new_canonical_Lean": 0,
     "new_mathematical_claims": 0,
     "Theorem1": "OPEN"
+  },
+  "restoration_verifier_checkpoint": {
+    "archive": "Logs/restoration-verifier-01/README.md",
+    "historical_original_session_43228": "UNKNOWN; no inferred exit or lock release",
+    "actual_distinct_original_resume": {
+      "wrapper_exit": 72,
+      "status": "PRIMARY_BUSY_NO_WORKLOAD",
+      "native_children": 0,
+      "original_stage_paths_created": false,
+      "one_shot_decision_consumed": true
+    },
+    "restored_artifacts": {
+      "root_physical_modules": 5882,
+      "root_physical_files": 28718,
+      "root_historical_success_outputs": 254,
+      "all_original_bytes_and_sha256_match": true,
+      "independent_all_manifest_rows_aligned": true,
+      "independent_physical_sample_files": 23,
+      "full_original_report_bytes": 21466879,
+      "full_original_report_sha256": "ee4231238e1c0b39cfa71327ffec6d9ebba0027c56dc87c6cdb5edf4bf661f6f"
+    },
+    "co_package_verifier": {
+      "v3": "REVISE: non-strict project receipt could bypass original predecessor provenance; no actual execution",
+      "v4": "231-byte classification repair; root and independent static PASS; not executed",
+      "v4_runner_sha256": "90fcb2afc1461c83fc1d25e983c88561b370efac1aaad7827ef64f8657cf32a8",
+      "external_nonstrict_boundary": "ordered receipt seal and limited metadata/object checks; not a complete independent raw/source/argv/DAG replay"
+    },
+    "standalone_helper_verifier": {
+      "v2": "Original observed-nonzero-43228 prerequisite remains unsatisfied and unchanged",
+      "v3": "Separately reviewed one-shot nonblocking independent-helper scheduling design; no root execution ticket or invocation at this checkpoint",
+      "runner_sha256": "37d6be029667e9c1470d2ae8958928bce31e1bac8fe94e97cad7ccc13e7752c9",
+      "source_bytes": 3906,
+      "query_bytes": 410,
+      "planned_commands": 4,
+      "actual_commands": 0,
+      "mathematical_project_predecessors": [],
+      "credit": "helper only, if actual full type/axiom checks pass; no old eight/RC/CO/Lake credit"
+    },
+    "preserved_prior_graph_nodes": 26,
+    "canonical_Lean_changes": 0,
+    "new_claims": 0,
+    "new_native_acceptances": 0,
+    "Theorem1": "OPEN"
   }
 }

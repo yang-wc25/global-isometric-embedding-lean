@@ -143,3 +143,13 @@ The recovery archive in [Logs/executor-disconnection-01/README.md](Logs/executor
 The original core v6d and old-RC Lake v3 preparations retain static-only status. The single-helper query/plan and both exact static reviews are preserved without a scheduling decision. CO Lake v3 remains prepared and unrun, with its full independent review unfinished; memory drafts, reconstruction recipes and metadata-only identities are explicitly distinguished. Complete local bodies that have not been recovered are listed as such.
 
 The fixed Lean/Mathlib elaborator sources confirm the existing helper statement's independent universe parameters. No mathematical header or canonical Lean source changes here. All prior DAG nodes, dependency edges and historical checkpoints remain intact. Original strict native, explicit/default package and full type/axiom obligations are still open, and the default root continues to define only the target proposition. **Theorem 1 remains OPEN.** Work continues within the original owned scope and original three-agent team.
+
+## Restored inputs and verifier review
+
+The [restoration/verifier archive](Logs/restoration-verifier-01/README.md) retains the actual separate nonblocking restoration result: wrapper exit 72, primary busy, zero Lean children. Session 43228 remains UNKNOWN. Root rehashed 28,718 historical input artifacts and 254 historical successful-command output artifacts; all matched. The independent reviewer aligned every manifest row and rehashed a distinct 23-file physical sample. The complete 21,466,879-byte observation report is preserved losslessly in the archive.
+
+CO Lake v3's restored static review found an admission defect in its non-strict project-receipt classification. The unexecuted v4 adds only 231 bytes, excludes project modules from that branch and requires exact Boolean false / integer zero. Both static reviews pass that repair. External non-strict evidence still has its documented limited audit scope; no package gate is credited.
+
+The unchanged 3,906-byte helper and 410-byte query now also have a separately reviewed v3 scheduling design for four independent leaf commands. It preserves 43228 as UNKNOWN and the old v2 prerequisite, consumes one new label, tries both original locks without waiting, and carries their same descriptors through the four synchronous Lean children. It was not scheduled at this checkpoint; the latest coordination record reports another window using the shared lock. A future actual result must be read in full and cannot pay any original-eight, old-RC, combined-CO or Lake gate.
+
+The prior 26-node graph, mathematical signatures, source bodies, claims and historical observations remain intact. The exact global Theorem 1 is OPEN.
