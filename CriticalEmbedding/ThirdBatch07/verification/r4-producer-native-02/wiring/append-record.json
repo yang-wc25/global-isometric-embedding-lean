@@ -1,0 +1,25 @@
+{
+  "prepared_utc": "2026-12-06T21:25:57.031877+00:00",
+  "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+  "old": {
+    "bytes": 17805,
+    "git": "4e1ad880b7ce2dd343cf220957dec870879f6ad3",
+    "sha256": "271aad993b93ac765a93defb27f8f9a6e23441948cf8cbdedeccf0730374ec60"
+  },
+  "old_fixed_commit": "d6947e211407ab4b1a39ad8478d4589446c80876",
+  "source_note": {
+    "bytes": 15904,
+    "git": "8dc406f54441e146a1b1c5a40f08f002bc58030e",
+    "sha256": "3f184e964050c66f8a7b1771c9c33a90fd9cc7a41bb2551aebfaefc986cd1f4b"
+  },
+  "candidate": {
+    "bytes": 34112,
+    "git": "207341ad9f59b534a77ca3d56d12d9e7f7eacd1a",
+    "sha256": "d0816b4eb7bf30dfde025129ec3f6e791895f9fb51ae2f6310ef21f18bd0971a"
+  },
+  "old_prefix_unchanged": true,
+  "transformation": "Keep the entire old byte prefix. Append a status paragraph and the note body, omit only its first title line and demote its level-2 headings to level 3. Original note is preserved separately.",
+  "new_public_declarations": 0,
+  "new_claims": 0,
+  "native_acceptance_change": 0
+}

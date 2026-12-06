@@ -1,0 +1,120 @@
+{
+  "kind": "fixed-source-api-readback",
+  "fixed_commit": "d6947e211407ab4b1a39ad8478d4589446c80876",
+  "recorded_utc": "2026-12-06T21:29:03.892Z",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidual.lean",
+      "expected_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "returned_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/InitialShapeRadius.lean",
+      "expected_blob": "cf0ceb413ae3766f8d357873b901fb4c843efab4",
+      "returned_blob": "cf0ceb413ae3766f8d357873b901fb4c843efab4",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+      "expected_blob": "451a84118134958ab7d790fb54b216c3888a8750",
+      "returned_blob": "451a84118134958ab7d790fb54b216c3888a8750",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalStrain.lean",
+      "expected_blob": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "returned_blob": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean",
+      "expected_blob": "c62c1a162f53cfa2207a78343de50d0b2cea523e",
+      "returned_blob": "c62c1a162f53cfa2207a78343de50d0b2cea523e",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+      "expected_blob": "965db55c6b1d37acd26812c3250e58b44fdaa566",
+      "returned_blob": "965db55c6b1d37acd26812c3250e58b44fdaa566",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+      "expected_blob": "d3dbeb0ca4059845c0bba5f468bc47bb8c6b3f22",
+      "returned_blob": "d3dbeb0ca4059845c0bba5f468bc47bb8c6b3f22",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/WeightedFrameStrain.lean",
+      "expected_blob": "c0dab67270ddc7f361f298c92a2a0ca477bcc320",
+      "returned_blob": "c0dab67270ddc7f361f298c92a2a0ca477bcc320",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorJets.lean",
+      "expected_blob": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "returned_blob": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhaseJets.lean",
+      "expected_blob": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "returned_blob": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FourPartMean.lean",
+      "expected_blob": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+      "returned_blob": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/AlgebraTargets.lean",
+      "expected_blob": "2873a8814fdb9c6c52fa5073432041064833ca4d",
+      "returned_blob": "2873a8814fdb9c6c52fa5073432041064833ca4d",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/AlgebraLemmas.lean",
+      "expected_blob": "de8cc700a629df9a34b372b3ce499b5fcd534f64",
+      "returned_blob": "de8cc700a629df9a34b372b3ce499b5fcd534f64",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/PairPayment.lean",
+      "expected_blob": "80dac0d85cc6458a598d9a74146e6c366d126ac4",
+      "returned_blob": "80dac0d85cc6458a598d9a74146e6c366d126ac4",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/AlgebraAudit.lean",
+      "expected_blob": "bbe35d95b72e4d79680c352cdcfecfa4a007548e",
+      "returned_blob": "bbe35d95b72e4d79680c352cdcfecfa4a007548e",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TangentPrimitive.lean",
+      "expected_blob": "feb7ca3ae510fea9316c65e2463a248034b3bc3d",
+      "returned_blob": "feb7ca3ae510fea9316c65e2463a248034b3bc3d",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ParameterizedTangent.lean",
+      "expected_blob": "730d0c0af75d3cfe9edf91e891741baa7d70b88d",
+      "returned_blob": "730d0c0af75d3cfe9edf91e891741baa7d70b88d",
+      "complete_get": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "expected_blob": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "returned_blob": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "complete_get": true
+    }
+  ],
+  "source_note": {
+    "bytes": 15904,
+    "git": "8dc406f54441e146a1b1c5a40f08f002bc58030e"
+  },
+  "qualification": "Root retrieved every full source from the fixed commit and matched the published blob identities. B and C independently recomputed local full-file blobs and checked the 43 declaration-line pointers. This is source/interface evidence, not new native verification."
+}

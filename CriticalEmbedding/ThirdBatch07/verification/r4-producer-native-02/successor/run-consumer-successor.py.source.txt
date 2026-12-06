@@ -1,0 +1,218 @@
+"""Check the fixed R4 consumer, then build and independently check R5 under one shared lock."""
+
+from datetime import datetime
+import fcntl
+import json
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+
+
+PAIRED_PATH = Path(__file__).resolve().with_name('run-producer-consumer.py')
+paired = runpy.run_path(str(PAIRED_PATH))
+common = paired['common']
+ROOT, REPO, LAKE, LOCK = (paired[key] for key in ('ROOT', 'REPO', 'LAKE', 'LOCK'))
+now, digest, source_path = (common[key] for key in ('now', 'digest', 'source_path'))
+PREFIX = 'CriticalEmbedding.ThirdBatch07.'
+R4, R4_CHECK = PREFIX + 'FourModeSlowVelocity', PREFIX + 'FourModeSlowIndependentChecks'
+R5, R5_CHECK = PREFIX + 'MaskedFourModeSlowVelocity', PREFIX + 'MaskedFourModeSlowIndependentChecks'
+R4_THM = R4 + '.exists_fourModePrimitive_slow_velocity_budget'
+R5_THM = R5 + '.exists_masked_fourModePrimitive_slow_velocity_budget'
+FROZEN = {R4: '70245e10e29deeaf70015074646790ab7c0f971e',
+          R4_CHECK: 'c7a28dc9204af05e2dd1ca296ecf440fa8a4878a',
+          R5: '290ed4a61ae08468727ae8c1a85a2ee583e0019c',
+          R5_CHECK: 'dceeec86a119319bd0175e2e4f96e0058b2beb2e'}
+LOGS = ROOT / 'build-logs' / 'r4-consumer-r5-attempt01'
+PRIOR = ROOT / 'build-logs' / 'r4-attempt02'
+ANCHOR = (REPO / 'CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01'
+          / 'queued/r4-attempt02/receipt.json')
+ANCHOR_GIT = 'c69779729e6eacba0257b2ed9a5d0b69bbc79c00'
+STRICT = [str(LAKE), 'env', 'lean', '-j1', '-DwarningAsError=true']
+
+
+def demand(test, message):
+    if not test:
+        raise ValueError(message)
+
+
+def strict(module):
+    return [*STRICT, str(source_path(module))]
+
+
+def build(module):
+    return [str(LAKE), 'build', '+' + module, '--fail-fast']
+
+
+PLAN = [('r4-consumer-strict.log', strict(R4_CHECK), R4_THM),
+        ('r5-native.log', build(R5), None),
+        ('r5-producer-strict.log', strict(R5), None),
+        ('r5-consumer-strict.log', strict(R5_CHECK), R5_THM)]
+
+
+def stamp(value):
+    result = datetime.fromisoformat(value)
+    demand(result.utcoffset() is not None, 'Prior receipt contains an unzoned timestamp.')
+    return result
+
+
+def union_inputs():
+    a, b = (paired['snapshot'](name) for name in (R4_CHECK, R5_CHECK))
+    demand(a['configs'] == b['configs'], 'Configuration changed between the two closure reads.')
+    demand(R4 in a['sources'] and R5 in b['sources'] and R4 in b['sources'],
+           'Expected R4/R5 producers are absent from the consumers’ import paths.')
+    for key in a['sources'].keys() & b['sources'].keys():
+        demand(a['sources'][key] == b['sources'][key], f'Inconsistent imported source: {key}')
+    sources = {**a['sources'], **b['sources']}
+    return {'sources': sources, 'configs': a['configs'],
+            'closures': {R4_CHECK: sorted(a['sources']), R5_CHECK: sorted(b['sources'])}}
+
+
+def verified_prior(inputs):
+    """Verify the final prior receipt against its published queue and the actual raw files."""
+    anchor_bytes = ANCHOR.read_bytes()
+    demand(digest(anchor_bytes)['git'] == ANCHOR_GIT, 'Published R4 queue anchor changed.')
+    anchor = json.loads(anchor_bytes)
+    demand(anchor['state'] == 'WAITING_FOR_LOCK' and not anchor['commands'] and
+           anchor['module'] == R4, 'Unexpected published R4 queue anchor.')
+    raw = {'receipt.json': (PRIOR / 'receipt.json').read_bytes(), 'queue-anchor.json': anchor_bytes}
+    rec = json.loads(raw['receipt.json'])
+    demand(rec['state'] == 'PASSED', 'R4 must have a terminal, successful author receipt.')
+    demand(all(rec[k] == anchor[k] for k in ('module', 'queued', 'source_inputs', 'config_inputs')),
+           'Terminal R4 receipt differs from its published queue.')
+    demand(rec['lock_identity'] == dict(zip(('dev', 'inode'), paired['LOCK_ID'])),
+           'R4 author receipt records a different lock.')
+    demand(rec['source_unchanged'] is True and rec['source_after'] == rec['source_inputs'][R4],
+           'The prior R4 producer changed.')
+    source = (PRIOR / 'producer.lean.txt').read_bytes()
+    demand(digest(source) == rec['source_inputs'][R4], 'The original R4 producer copy changed.')
+    raw['producer.lean.txt'] = source
+    prior_inputs = {'sources': rec['source_inputs'], 'configs': rec['config_inputs']}
+    demand(prior_inputs == paired['snapshot'](R4), 'The R4 import closure or configuration changed.')
+    demand(rec['config_inputs'] == inputs['configs'] and all(
+        inputs['sources'].get(name) == identity for name, identity in rec['source_inputs'].items()),
+        'New consumer union disagrees with the original R4 closure.')
+    steps = rec['commands']
+    demand(len(steps) == 2, 'R4 did not finish both author commands.')
+    previous = stamp(rec['started'])
+    demand(stamp(rec['queued']) <= previous, 'R4 execution predates its queue.')
+    for step, (name, argv) in zip(steps, [('native.log', build(R4)),
+                                          ('producer-strict.log', strict(R4))]):
+        demand(step['log'] == name and step['argv'] == argv and type(step['exit_code']) is int
+               and step['exit_code'] == 0, 'R4 author commands must exactly match [Lake 0, strict 0].')
+        start, end = stamp(step['started']), stamp(step['ended'])
+        demand(previous <= start <= end, 'Inconsistent R4 command timestamps.')
+        previous = end
+        raw[name] = (PRIOR / name).read_bytes()
+    demand(previous <= stamp(rec['ended']), 'Terminal R4 receipt predates its final command.')
+    demand((PRIOR / 'receipt.json').read_bytes() == raw['receipt.json'],
+           'R4 terminal receipt changed during preflight.')
+    return raw
+
+
+def main():
+    if len(sys.argv) != 1:
+        raise ValueError('This fixed R4→R5 gate takes no arguments.')
+    before = union_inputs()
+    for name, identity in FROZEN.items():
+        demand(before['sources'][name]['git'] == identity, f'Frozen source changed: {name}')
+    prior_raw = verified_prior(before)
+    LOGS.mkdir(exist_ok=False)
+    receipt = {'state': 'PREPARING', 'created': now(), 'cwd': str(REPO), 'before': before,
+               'prior': {name: digest(data) for name, data in prior_raw.items()},
+               'prior_dir': str(PRIOR), 'lock': {'path': str(LOCK), 'dev': paired['LOCK_ID'][0],
+                                                 'inode': paired['LOCK_ID'][1]},
+               'runners': {p.name: digest(p.read_bytes()) for p in (
+                   Path(__file__), PAIRED_PATH, paired['COMMON_PATH'])},
+               'plan': [{'log': name, 'argv': argv, 'axiom_query': thm} for name, argv, thm in PLAN],
+               'commands': [], 'input_checks': [], 'axioms': {}}
+
+    def save():
+        temp = LOGS / 'receipt.tmp'
+        temp.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')
+        temp.replace(LOGS / 'receipt.json')
+
+    def check(stage, lock):
+        paired['verify_lock'](lock)
+        fresh = union_inputs()
+        prior_current = {k: digest((ANCHOR if k == 'queue-anchor.json' else PRIOR / k).read_bytes())
+                         for k in prior_raw}
+        same, prior_same = fresh == before, prior_current == receipt['prior']
+        record = {'stage': stage, 'at': now(), 'inputs_unchanged': same,
+                  'manifest': digest(json.dumps(fresh, sort_keys=True).encode()),
+                  'prior_unchanged': prior_same, 'prior_receipt': prior_current['receipt.json']}
+        if not same:
+            record['observed_inputs'] = fresh
+        if not prior_same:
+            record['observed_prior'] = prior_current
+        receipt['input_checks'].append(record)
+        save()
+        demand(same and prior_same, f'Current inputs or original R4 evidence changed at {stage}.')
+
+    def execute(name, argv):
+        log = LOGS / name
+        step = {'log': name, 'argv': argv, 'started': None, 'ended': None, 'exit_code': None}
+        receipt['commands'].append(step)
+        save()
+        try:
+            with log.open('xb') as out:
+                start = now()
+                with subprocess.Popen(argv, cwd=REPO, env=env, stdout=out,
+                                      stderr=subprocess.STDOUT) as proc:
+                    step.update(started=start, pid=proc.pid)
+                    save()
+                    step['exit_code'] = proc.wait()
+        finally:
+            step['ended'] = now()
+            if log.exists():
+                step['log_digest'] = digest(log.read_bytes())
+            save()
+        return step['exit_code']
+
+    try:
+        (LOGS / 'prior-r4').mkdir()
+        for name, data in prior_raw.items():
+            (LOGS / 'prior-r4' / name).write_bytes(data)
+        for module in FROZEN:
+            data = (REPO / source_path(module)).read_bytes()
+            demand(digest(data) == before['sources'][module], f'Source changed while copying {module}.')
+            (LOGS / (module.rsplit('.', 1)[-1] + '.lean.txt')).write_bytes(data)
+        env = dict(os.environ, PATH=f'{LAKE.parent}:/usr/local/bin:/usr/bin:/bin',
+                   LEAN_NUM_THREADS='1')
+        with LOCK.open('r') as lock:
+            check('queued', lock)
+            receipt.update(state='WAITING_FOR_LOCK', queued=now())
+            save()
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            receipt.update(state='RUNNING', lock_acquired=now())
+            save()
+            check('lock_acquired', lock)
+            for name, argv, thm in PLAN:
+                check('before ' + name, lock)
+                try:
+                    code = execute(name, argv)
+                finally:
+                    check('after ' + name, lock)
+                demand(code == 0, f'{name} exited {code}.')
+                if thm:
+                    axioms = common['parse_axioms']((LOGS / name).read_text(), thm)
+                    receipt['axioms'][thm] = axioms
+                    save()
+                    demand(set(axioms) <= common['STANDARD'], f'Nonstandard axioms for {thm}: {axioms}')
+            receipt.update(state='PASSED', ended=now())
+            save()
+    except (OSError, RuntimeError, ValueError) as exc:
+        receipt.update(state='FAILED', ended=now(), diagnostic=str(exc))
+        save()
+    print(json.dumps({k: receipt.get(k) for k in ('state', 'ended', 'axioms', 'diagnostic')}))
+    if receipt['state'] == 'PASSED':
+        return 0
+    return next((s['exit_code'] for s in receipt['commands'] if s['exit_code']), 1)
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+        sys.exit(f'R4→R5 preflight refused: {error}')

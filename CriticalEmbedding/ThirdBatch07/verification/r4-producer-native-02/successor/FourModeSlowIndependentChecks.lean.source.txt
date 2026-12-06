@@ -1,0 +1,45 @@
+import CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity
+
+/-! An independent check of both the material derivative identity and its common jet bound. -/
+
+noncomputable section
+
+open scoped ContDiff
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
+open CriticalEmbedding.Installation.DonorGramJets
+
+namespace CriticalEmbedding.ThirdBatch07.FourModeSlowIndependentChecks
+
+variable {n d : ℕ}
+local notation "D" => EuclideanSpace ℝ (Fin n)
+local notation "F" => EuclideanSpace ℝ (Fin d)
+
+#check @CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity.exists_fourModePrimitive_slow_velocity_budget
+#print axioms CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity.exists_fourModePrimitive_slow_velocity_budget
+
+example
+    (J : ℕ) (φ : D → ℝ) (K Ω : Set D) (hK : IsCompact K)
+    (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hφ : ContDiffOn ℝ ∞ φ Ω) :
+    ∃ H > (0 : ℝ), ∀ (R : ℝ) (c : D) (s r : {w : ℝ // 0 < w}),
+      (s : ℝ) ≤ 1 → (s : ℝ) ≤ (r : ℝ) →
+      ∀ (O S : Set D) (u : D → (Fin 2 → F) × (Fin 2 → F)),
+      IsOpen O → S ⊆ O →
+      Set.MapsTo (fun y : D => c + (s : ℝ) • y) O Ω →
+      Set.MapsTo (fun y : D => c + (s : ℝ) • y) S K →
+      ContDiffOn ℝ (J + 1 : ℕ) u Ω →
+      WeightedJetBound (J + 1) r ((fun y : D => c + (s : ℝ) • y) '' S) u R →
+      ∀ (angle : ℝ) (v : D), ‖v‖ ≤ 1 →
+      let k := fun i : Fin 2 => (i.val : ℤ) + 1
+      let L : Finset (Fin 2) := Finset.univ
+      let point := fun y : D => c + (s : ℝ) • y
+      let θ := fun y : D => angle + nativePhase φ c s y
+      let pos := fun y : D => harmonicPrimitive L k (u (point y)).1 (u (point y)).2 (θ y)
+      let fast := fun y : D => (fderiv ℝ φ (point y) v) •
+        harmonicPrimitiveVelocity L k (u (point y)).1 (u (point y)).2 (θ y)
+      let excess := fun y : D => fderiv ℝ pos y v - fast y
+      (∀ y ∈ O, excess y = (s : ℝ) • harmonicPrimitive L k
+        (fderiv ℝ u (point y) v).1 (fderiv ℝ u (point y) v).2 (θ y)) ∧
+        JetBudget J nativeScale O S excess (H * ((s : ℝ) / (r : ℝ)) * R) :=
+  CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity.exists_fourModePrimitive_slow_velocity_budget J φ K Ω hK hΩ hKΩ hφ
+
+end CriticalEmbedding.ThirdBatch07.FourModeSlowIndependentChecks

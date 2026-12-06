@@ -1,0 +1,319 @@
+{
+  "kind": "root-publication-readback",
+  "commit": "d6947e211407ab4b1a39ad8478d4589446c80876",
+  "parent": "844703e0a3920be3a4ec03133ed5d5ab0f7ba75f",
+  "recorded_utc": "2026-12-06T21:19:29.766Z",
+  "publication": {
+    "expected_sha": "844703e0a3920be3a4ec03133ed5d5ab0f7ba75f",
+    "force": false,
+    "result": "success"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/completion.json",
+      "bytes": 32374,
+      "git": "c97c7f870ef15530ee20e23d68ea94ffc2ae7f3a",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean.source.txt",
+      "bytes": 13609,
+      "git": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean.source.txt",
+      "bytes": 4591,
+      "git": "94b401601107dfb182d90dab4d37c1236b3ee608",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Foundations/Target.lean.source.txt",
+      "bytes": 1675,
+      "git": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/Bridges.lean.source.txt",
+      "bytes": 2012,
+      "git": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/DonorGramJets.lean.source.txt",
+      "bytes": 13044,
+      "git": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/DonorJets.lean.source.txt",
+      "bytes": 13795,
+      "git": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativeAccelerationJets.lean.source.txt",
+      "bytes": 9101,
+      "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativeCircleAcceleration.lean.source.txt",
+      "bytes": 10181,
+      "git": "41869d679da87dfe183982f17dfcdff414c671da",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean.source.txt",
+      "bytes": 5543,
+      "git": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativeCircleJets.lean.source.txt",
+      "bytes": 17129,
+      "git": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativeCircleLeakage.lean.source.txt",
+      "bytes": 4072,
+      "git": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativeCircleRowJets.lean.source.txt",
+      "bytes": 7631,
+      "git": "bc861bcc98984581db94a247cec1ea49aa149402",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativeCircleShapeStep.lean.source.txt",
+      "bytes": 13858,
+      "git": "92683201e83458e096dbd1f784c6096a1f3b2172",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativeCircleStage.lean.source.txt",
+      "bytes": 16392,
+      "git": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativeCircleTensor.lean.source.txt",
+      "bytes": 7828,
+      "git": "03ca5344b957f4e5020dc15469576db74f39078f",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativePhaseJets.lean.source.txt",
+      "bytes": 12638,
+      "git": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean.source.txt",
+      "bytes": 7405,
+      "git": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean.source.txt",
+      "bytes": 6941,
+      "git": "511b8e7175b39f3002195d8512b25294618d6453",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/NormalStrain.lean.source.txt",
+      "bytes": 13779,
+      "git": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/PolarGap.lean.source.txt",
+      "bytes": 6728,
+      "git": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Installation/TangentGramJets.lean.source.txt",
+      "bytes": 10851,
+      "git": "0b53b4d01287aa2f1bde45799a3d97511addf4a3",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean.source.txt",
+      "bytes": 31432,
+      "git": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/ThirdBatch07/MixedGramJets.lean.source.txt",
+      "bytes": 8895,
+      "git": "85b32e0a9a040af9128de9704b616c77552513f4",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/ThirdBatch07/TerminalMixedGram.lean.source.txt",
+      "bytes": 6610,
+      "git": "d3762b8d79462ba078f445da2bad18f0a33307f3",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/CriticalEmbedding/ThirdBatch07/TerminalQuadraticGram.lean.source.txt",
+      "bytes": 10451,
+      "git": "2327eae364c11842a840e2b8f9671545a998c971",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/lake-manifest.json",
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/lakefile.lean.source.txt",
+      "bytes": 360,
+      "git": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/inputs/lean-toolchain",
+      "bytes": 25,
+      "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/native.log",
+      "bytes": 52813,
+      "git": "5a52607bdb64003026ac69bfc22fe78085ca43ea",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/producer-strict.log",
+      "bytes": 1428,
+      "git": "197b64274ec2703d97a8c3d489a9c339356f96f8",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/producer.lean.txt",
+      "bytes": 10451,
+      "git": "2327eae364c11842a840e2b8f9671545a998c971",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/queued-anchor.json",
+      "bytes": 6473,
+      "git": "8302fb69ff5230da4a270643dd8ab6ac5cdac15f",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/packet/receipt.json",
+      "bytes": 7634,
+      "git": "b4d3023bd2f3126b6959d11adfcc78bc8381a2a0",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/review/independent-completion.md",
+      "bytes": 1931,
+      "git": "5e43793b319a764e418f8e046a0902e58b8f56cd",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/review/independent-completion-first.md",
+      "bytes": 1904,
+      "git": "845abdcbf587010f7ef11ed6561d3883527ee1a9",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/repair/attempt03-candidate.lean.source.txt",
+      "bytes": 10440,
+      "git": "33eaf074a13defb53ba6b0dc749a034cc70ad748",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/repair/source-repair.json",
+      "bytes": 951,
+      "git": "5fe44937220f9961c3cc9f26d19b87fd55448465",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/previous-archive/root-post.json",
+      "bytes": 9338,
+      "git": "12ca006a66e8233dec5157da8b3f10afb76c62df",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/previous-archive/independent-post.json",
+      "bytes": 7136,
+      "git": "79ec5a0c9e8ef5b4e052a0cb13d2816bf159a648",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/reuse/h7-scale-selection-original.md",
+      "bytes": 15408,
+      "git": "0a66bb1ee704c252b2fd42087b8a1d601e1c7228",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/successor/queued-receipt.json",
+      "bytes": 9052,
+      "git": "af10345716ebfc065344a4119373e02a8dd1f3b4",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/successor/run-producer-consumer.py.source.txt",
+      "bytes": 8134,
+      "git": "98630a74c346410fbc10bd4f3835b6cca4f5e362",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/successor/run-independent-consumer.py.source.txt",
+      "bytes": 6213,
+      "git": "3a6d6064db38cfe0b7a0c1623f887ecccbc1e1a4",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/successor/independent-runner-review.md",
+      "bytes": 2302,
+      "git": "dbc36491ef9f86264bccd716b6661f26bc217e67",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/successor/consumer.lean.source.txt",
+      "bytes": 3137,
+      "git": "b9d9c770b00fa7e8d77e9e0baa4ef6635797857f",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/MANIFEST.json",
+      "bytes": 28053,
+      "git": "67f97c9bbb65c7f2e02b08d1b2140fddc877fddd",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q1-attempt02-completion-01/README.md",
+      "bytes": 4253,
+      "git": "2ba957a6acdb26930630eb1aaa4e916077ec2f94",
+      "equal": true
+    }
+  ],
+  "total_bytes": 479532,
+  "main_at_post_readback": "d6947e211407ab4b1a39ad8478d4589446c80876",
+  "comparison": {
+    "status": "ahead",
+    "ahead": 1,
+    "behind": 0,
+    "base": "844703e0a3920be3a4ec03133ed5d5ab0f7ba75f",
+    "files": 48,
+    "exact": true
+  },
+  "independent_post": {
+    "path": "intake/c07-q1-attempt02-archive-independent-readback.json",
+    "bytes": 19087,
+    "git": "ecffaae8ded44251dbf3e9e83b951a1de8dd8d28",
+    "sha256": "a0a528a900281a609d6b986d2e84626afbdc4811622847b7b02a73b1b52d5916"
+  },
+  "acceptance_change": 0,
+  "qualification": "Preserves completed failed Q1 attempt02 [0,1] and exact successor waiting snapshot; no successor result or public acceptance established."
+}
