@@ -199,3 +199,50 @@ ThirdBatch07 subtrees changed. There was no competing consumer claim or
 new applicable AGENTS/claims file. The original three direct agents remain
 in place. Theorem 1, the actual sampling construction, the physical inverse
 and end-to-end convergence remain OPEN; work continues.
+
+## Reuse handoff: the missing first derivative in the actual draw
+
+`ACTUAL_SAMPLING_REUSE.md` and `INDEPENDENT_SAMPLING_INTERFACE.md` locate a
+specific geometric obligation needed by Q02.03. They are source-level
+mathematical reviews, with no new ownership claim or formal theorem.
+`FIXED_MATERIAL_SOURCE_SKETCH.md` preserves the earlier conditional
+one-dimensional sketch and its explicit application boundary. The current
+B/C/D sources and the anonymous BC.J1 source remain unchanged by this packet.
+
+The AH38 ordinary chart and AH34 radial readout are actual existing APIs.
+For an opened covector, ordinary corank, the same projective chart/readout,
+a positive first homogeneous coordinate and membership in the smaller
+guards identify it with the chart reconstruction. A positive opening
+parameter alone does not prove these facts. To transfer H31's derivative,
+the geometry owner must additionally identify the actual wave's ordered
+physical readings with H31 on a neighborhood of the selected curve point.
+An equality of values at that point or of unordered kernel planes is
+insufficient. The notes allow an equivalent first-derivative certificate;
+they do not assume such a certificate has been constructed.
+
+Once that identification is proved, existing direction coordinates,
+physical spectral smoothness, derivative-neighborhood and Haar-factor
+lemmas apply. The half-derivative lemma gives the whole-box floor mu/4
+from H31's center bound above mu/2. The complete closed box must lie
+strictly inside the larger smooth guard. The earlier scalar sketch already
+uses an outer IccExtend and a strictly interior closed interval, including
+its endpoints. A fixed-radius physical curve gives an angular direction;
+a general joint tangent only establishes a joint angle/radius direction.
+
+The law is the original bounded normalized stratum density, including any
+correlation between angle and radius. In normalized adapted coordinates
+the contraction a_h = r_S h^sigma enters once, in the derivative. The same
+bound in physical coordinates uses a_h^(-d_v) in the density and
+a_h^(d_v-1) in the transverse measure. In the AH38 model d_v = n-4 and
+the transverse dimension is n-5. Uniform choices of openings, directions,
+Haar factors, guards, support and spectral ranges remain necessary before
+claiming a constant uniform in h. The notes retain these obligations and
+the original owners of physical sampling, frames and the joint selection.
+
+This publication introduces no Lean source and reports no new compiler
+result. At the 2026-12-06 19:11:49 UTC inspection, the original b-checks-03
+and d-native-01 sessions were still waiting; the validated C native results
+and earlier B producer result are unchanged. The BC.J1 body has been written
+only after its f105579e phase-one double readback and has passed static
+review, with no native or Lake result yet. Theorem 1 and all remaining
+geometric, inverse and convergence obligations stay OPEN.
