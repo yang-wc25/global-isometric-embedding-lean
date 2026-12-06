@@ -34,3 +34,10 @@ Both complete no-body headers and the five-leaf graph precede implementation. At
 The existing graph now freezes the actual smoothed-comparison Hessian budget and an actual WPR response consumer. The chosen kernel grade and numerical observer prices precede KH, and every actual C³ price B is paid linearly by KH B. The receiver derives the high derivative table of the same u rather than taking it as input.
 
 The six-document phase-one publication contains complete no-body heads and the five-step graph. At the 19:18:23 UTC snapshot, V1 and V2 had actual successful canonical module builds, while the containing Checks command and independent package gates remained pending. WSR1's two candidates were implemented with static cross-review but no native pass. The same three direct agents continue through the existing queue.
+
+
+## Current continuation: AC1 (claim 7463565451)
+
+This addition freezes one anonymous consumer for the actual smoothed coefficient, using LG1/SF1/HG1/WPR1/WSR1 and the existing B09 coefficient theorem. The low radius precedes all future high grades and prices. The old raw Hessian, columns and normalized rows retain genuine weighted prices; the same actual new Hu/du table/column responses/row budgets and floor are produced internally. The actual forcing keeps its smoothness and price. A coefficient bound alone does not settle its image membership or Q04.
+
+The complete no-body header and six-leaf graph precede implementation. HG1's two bodies now exist after its actual dual publication readback and have only static cross-review. At 19:37:50 UTC the actual V1/V2 canonical module passes were followed by continuing endpoint predecessor builds; the containing Checks and independent package gates were still pending. The 16-source/8-public/9-anonymous/46-axiom-query counts are coverage only. The same three direct agents and original serial queue continue. No production Lean file is added by this documentation-only publication, and Theorem1 remains open.

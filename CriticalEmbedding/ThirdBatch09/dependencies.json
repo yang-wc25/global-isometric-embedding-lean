@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "as-of-2026-12-06T19:18:23Z: V1-strict-query-and-canonical-module-pass; V2-canonical-module-pass; containing-Checks-and-independent-package-pending; SC1-LG1-SF1-C2-WPR1-WSR1-implementation-uncompiled; HG1-phase1-no-body",
+  "proof_status": "as-of-2026-12-06T19:37:50Z: V1-strict-query-and-canonical-module-pass; V2-canonical-module-pass; containing-Checks-and-independent-package-pending; SC1-LG1-SF1-C2-WPR1-WSR1-HG1-implementation-uncompiled; AC1-phase1-no-body",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -440,7 +440,7 @@
       "file": "SmoothedComparisonHessianJets.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
       "claim": 7463250213,
-      "status": "phase1-no-body",
+      "status": "implementation-uncompiled",
       "contract_sha256": "48b38d418f17b098c83cb5f7b5b7d745203dbd595f60a45c6e1562ef4e657dbc",
       "contract_git_blob": "cf9e9d5e4b8350d34e69f653c78fe1bd05b566fc",
       "quantifier_order": "fixed n,M and instances,M0,J,L,P,T -> K>0 -> B>=0 -> actual scales and global data",
@@ -473,7 +473,8 @@
         "actual old first-array/Hessian/normalized-row data",
         "old columns and genuine synthesis floor",
         "actual forcing and legal Q04"
-      ]
+      ],
+      "source_sha256": "acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8"
     },
     {
       "id": "T3.09.HG1.C",
@@ -481,7 +482,7 @@
       "file": "SmoothedComparisonHessianJetsChecks.lean",
       "kind": "anonymous-actual-normal-response-consumer",
       "public_constants_added": 0,
-      "status": "phase1-no-body",
+      "status": "implementation-uncompiled",
       "contract_sha256": "a1a0c7b077960bed70e1dcb102ef24531c470c51e3fe4d6dadb2ff14a98edcc7",
       "contract_git_blob": "4135db8eef9e78ba336046b2206e1a447c28ac1f",
       "dependencies": [
@@ -498,7 +499,63 @@
         "same actual low du bound a/12",
         "0<mu<=1"
       ],
-      "output": "same actual rawHessian u JetBudget KH*B and same actualNormalResponse f u mu JetBudget KP"
+      "output": "same actual rawHessian u JetBudget KH*B and same actualNormalResponse f u mu JetBudget KP",
+      "source_sha256": "97c9a43fbf2319d39cc2c9525d616e0adbf9e898ef7d8a96b46eaa93fcb1367e"
+    },
+    {
+      "id": "T3.09.AC1",
+      "parent": "L01/L02 actual same-map coefficient assembly",
+      "file": "SmoothedComparisonCoefficientChecks.lean",
+      "claim": 7463565451,
+      "kind": "anonymous-actual-coefficient-consumer",
+      "public_constants_added": 0,
+      "status": "phase1-no-body",
+      "contract_sha256": "bab997b3efb3a20b8cdbe459fc769d01b11b9f91e287d07c820ddfa54cfbf763",
+      "contract_git_blob": "328a5a4f1c9bbe98dd39bcb2466fb2943de697ed",
+      "review_sha256": "4bb21338f02db46d037c69220583a1f24c30771f8e8828ec254cac9c49dae2bf",
+      "dependencies": [
+        "T3.09.LG1",
+        "T3.09.SF1",
+        "T3.09.HG1",
+        "T3.09.WPR1",
+        "T3.09.WSR1",
+        "Installation.UniformPolar.contDiffAt_transportRemainder",
+        "Installation.NormalResponse.actualNormalResponse_eventuallyEq",
+        "Installation.NormalColumns.actualColumnResponse_eventuallyEq",
+        "GlobalEmbedding.NormalPolar.actualPolarOperator_eq_compression_formula",
+        "NewBatch09.contDiffOn_normalizedNormalShapeRow",
+        "NewBatch09.inImageNormalCoefficient_weightedJetBound_of_shape_floor"
+      ],
+      "quantifier_order": "fixed low observer/old low geometry -> rho -> future M0,J,high observer prices,Hf -> KH,KP -> V,Rold,Tf and all actual physical data",
+      "micrograph": [
+        "min of true SF1 radius and independent LG1 radius at a/12",
+        "HG1 KH*rho and WPR KP paid before future fields; split low/high observer grades",
+        "true same pair gives f+mu*u=fbar; LG1 and both actual Hessian tables derive df/du grade J+1",
+        "finite WPR table and original true response C-infinity are distinct productions",
+        "actual column germs/evaluation and compression give Q_i and new column/row regularity",
+        "WSR1 pays Ri and original B09 coefficient theorem consumes same new floor and actual forcing"
+      ],
+      "retained_inputs": [
+        "old low df/Hessian/column geometry and old true synthesis floor",
+        "old columns smooth and normal to the same df",
+        "old weighted raw Hessian Hf, columns V_i and normalized rows Rold_i",
+        "actual forcing smoothness and weighted price Tf"
+      ],
+      "derived_inputs": [
+        "same actual new Hessian Hu=KH*rho",
+        "both df and du weighted grade J+1 tables",
+        "actual divided column responses Q_i=2^J*KP*V_i",
+        "actual transported-column/new-row infinity regularity",
+        "same new synthesis floor alpha/2",
+        "actual new row prices Ri"
+      ],
+      "output": "actual inImageNormalCoefficient mu fbar nunew forcing: C-infinity and original halfCoefficientJetBudget with both sqrt(n) prices",
+      "remaining_obligations": [
+        "actual old material and numerical tables",
+        "forcing in actual row image for exact strain",
+        "legal Q04 and finite correction",
+        "exact Theorem 1"
+      ]
     }
   ],
   "additional_claims": [
@@ -508,6 +565,7 @@
     7462428583,
     7462721854,
     7462944129,
-    7463250213
+    7463250213,
+    7463565451
   ]
 }

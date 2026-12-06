@@ -796,3 +796,82 @@ example
 ```
 
 HG1 does not assume F smooth, D smooth, μ≤1, s≤1, 0 in the observation target, an external Hessian price or a high derivative table of u. The consumer explicitly adds the original smooth F and μ≤1 needed for its actual WPR use. It retains the genuine old df budget/lower reserve and the low du bound. Its actual normal response uses the same f+μu=fbar. J=0, B=0, empty O and zero dimensions remain included. No proof or native result is part of these frozen heads.
+
+
+## AC1 — anonymous actual coefficient consumer (claim 7463565451)
+
+Path: `CriticalEmbedding/ThirdBatch09/SmoothedComparisonCoefficientChecks.lean`. Public names added: zero. Complete no-body file 4446 UTF-8 bytes including its final LF; SHA256 `bab997b3efb3a20b8cdbe459fc769d01b11b9f91e287d07c820ddfa54cfbf763`, Git blob `328a5a4f1c9bbe98dd39bcb2466fb2943de697ed`.
+
+```lean
+import CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor
+import CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJets
+import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse
+import CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets
+import CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients
+
+noncomputable section
+open Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper
+open scoped ContDiff Topology BigOperators
+namespace CriticalEmbedding.ThirdBatch09
+open Convergence Convergence.Smoothing Installation Installation.NativeAccelerationJets
+open Installation.FirstJetClass Installation.PolarGap Correction.Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ, X)
+local notation "IY" => 𝓘(ℝ, Y)
+
+example (q L : ℕ) (P T B₀ a R α : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T)
+    (ha : 0 < a) (hα : 0 < α) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧
+      ∀ (M₀ J : ℕ) (P' T' Hf : ℝ), 0 ≤ P' → 0 ≤ T' →
+      ∃ KH : ℝ, 0 < KH ∧ ∃ KP : ℝ, 0 < KP ∧
+      ∀ (V Rold : Fin q → ℝ) (Tf : ℝ) (s σ : {r : ℝ // 0 < r}) (μ b τ : ℝ),
+        0 < μ → μ ≤ 1 → 0 < b → b ≤ 1 → (σ : ℝ) ≤ b → 0 < τ → 2*b ≤ τ →
+      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)
+        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →
+        part.IsSubordinate (fun i ↦ (e i).source) →
+      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →
+        (∀ i, tsupport (θ i) ⊆ (e i).target) →
+        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →
+      ∀ F W : M → Y, ContMDiff IM IY ∞ F → ContMDiff IM IY ∞ W →
+        (∀ i, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,
+          ‖iteratedFDeriv ℝ k (W ∘ (e i).symm) z‖ ≤ ρ) →
+      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),
+        d ∈ maximalAtlas IM ∞ M → ∀ (c : X) (O : Set X), IsOpen O →
+      let ob := nativeChart d c s
+      O ⊆ ob.target → (∀ y ∈ O, (part.fintsupport (ob.symm y)).card ≤ L) →
+        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k ≤ max 3 (J+2),
+          ‖iteratedFDeriv ℝ k ((part i) ∘ ob.symm) y‖ ≤ if k ≤ 3 then P else P') →
+        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k, 1 ≤ k → k ≤ max 3 (J+2) →
+          ‖iteratedFDeriv ℝ k ((e i) ∘ ob.symm) y‖ ≤ (if k ≤ 3 then T else T')^k) →
+      let f := nativePosition (F ∘ (d.symm : X → M)) c s
+      (∀ y ∈ O, fderiv ℝ f y ∈ firstJets B₀ a ∧
+        ‖iteratedFDeriv ℝ 2 f y‖ ≤ R ∧ ‖iteratedFDeriv ℝ 3 f y‖ ≤ R) →
+      WeightedJetBound J σ O (ShapeResponse.rawHessian f) Hf →
+      ∀ ν : Fin q → X → Y, (∀ i, ContDiffOn ℝ ∞ (ν i) O) →
+        (∀ i, ∀ y ∈ O, ν i y ∈ firstJetNormal (fderiv ℝ f y) ∧
+          ‖ν i y‖ ≤ R ∧ ‖fderiv ℝ (ν i) y‖ ≤ R) →
+        (∀ i, WeightedJetBound J σ O (ν i) (V i)) →
+        (∀ i, WeightedJetBound J σ O (NewBatch09.normalizedNormalShapeRow μ f (ν i)) (Rold i)) →
+        (∀ y ∈ O, ∀ v : E q, α * ‖v‖ ≤ ‖NewBatch09.normalRowSynthesis μ f ν y v‖) →
+      let pair := smoothedCorrectionPair M₀ b part e θ W D
+      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x
+      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s
+      let u : X → Y := μ⁻¹ • (fbar - f)
+      let νnew := fun i : Fin q => ShapeResponse.transportedColumn f u μ (ν i)
+      let Q := fun i : Fin q => 2 ^ J * KP * V i
+      let Ri := fun i : Fin q => Rold i + 2 ^ J * Q i * Hf + 2 ^ J * (V i + Q i) * (KH * ρ)
+      ∀ forcing : X → X →L[ℝ] X →L[ℝ] ℝ, ContDiffOn ℝ ∞ forcing O →
+        WeightedJetBound J σ O forcing Tf →
+        ContDiffOn ℝ ∞ (NewBatch09.inImageNormalCoefficient μ fbar νnew forcing) O ∧
+          WeightedJetBound J σ O (NewBatch09.inImageNormalCoefficient μ fbar νnew forcing)
+            (NewBatch09.halfCoefficientJetBudget J (α / 2)
+              (Real.sqrt (n : ℝ) * ∑ i, Ri i) (Real.sqrt (n : ℝ) * Tf))
+```
+
+### Frozen semantic boundaries
+
+The radius precedes every future kernel/jet grade, high observer price and high old Hessian price. The single actual observer table uses the low prices through degree three and future high prices above that degree. It extends through max(3,J+2), including J=0. KH and KP follow the future numerical prices and precede all physical scales and actual fields. The exact three remaining old weighted tables are Hf, V and Rold; forcing retains its genuine infinity regularity and Tf price. No new Hu, du(J+1), Ri, new-row infinity regularity or new floor is an input. The conclusion concerns the same actual coefficient with both sqrt(n) conversions and does not infer an in-image equation or Q04.
