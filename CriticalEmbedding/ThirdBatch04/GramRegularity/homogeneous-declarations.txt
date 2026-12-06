@@ -1,0 +1,27 @@
+import CriticalEmbedding.ThirdBatch04.GramRegularity.Algebra
+import CriticalEmbedding.ThirdBatch04.GramRegularity.Dimension
+import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+
+namespace CriticalEmbedding.ThirdBatch04.GramRegularity
+open scoped Matrix.Norms.Elementwise
+
+theorem gramFDeriv_range_of_fullRowRank {K : Type*} [RCLike K] {c r : ℕ}
+    (Y : Matrix (Fin c) (Fin r) K) (D : Matrix (Fin r) (Fin r) K)
+    (hD : D.IsSymm) (hfull : (Y * D).rank = c) :
+    LinearMap.range (fderiv K (fun W : Matrix (Fin c) (Fin r) K =>
+      W * D * W.transpose) Y).toLinearMap =
+      selfAdjointMatricesSubmodule (1 : Matrix (Fin c) (Fin c) K)
+
+theorem isotropicFrame_rank_and_normalRank {K : Type*} [RCLike K] {c r : ℕ}
+    (Y : Matrix (Fin c) (Fin r) K) (D : Matrix (Fin r) (Fin r) K)
+    (hD : D.IsSymm) (hdet : D.det ≠ 0) (hframe : Y.rank = c)
+    (hzero : Y * D * Y.transpose = 0) :
+    2 * c ≤ r ∧
+      Module.finrank K (LinearMap.range (fderiv K
+        (fun W : Matrix (Fin c) (Fin r) K => W * D * W.transpose)
+        Y).toLinearMap) = c * (c + 1) / 2
+
+end CriticalEmbedding.ThirdBatch04.GramRegularity
