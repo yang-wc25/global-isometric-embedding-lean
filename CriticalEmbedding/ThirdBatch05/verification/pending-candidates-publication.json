@@ -1,0 +1,85 @@
+{
+  "kind": "pending-candidate-data-publication-with-dual-full-readback",
+  "recorded_utc": "2026-12-06 20:52:31 UTC",
+  "commit": "370099103b6161810073936d43088248d60fd0d3",
+  "sole_parent": "56b4108e2507a22597f4597a726402ee6812ca30",
+  "expected_sha": "56b4108e2507a22597f4597a726402ee6812ca30",
+  "force": false,
+  "update_ref_success": true,
+  "root_tree": "aac8fece9793e80ee6dfaf11c63a6d54ca79390f",
+  "critical_embedding_tree": "84f246537621069048d9c5b278608d50e62a776c",
+  "owned_tree": "db519e2adf0e98081efb4214971357efed98892a",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/pending-candidates-01/sources.json",
+      "bytes": 60850,
+      "git_blob": "1c6fa0e98489294f5b7a0ab0212d541745ce1501",
+      "sha256": "c8790501623cf85824fb453a1cc51ceeccfdf6f4821d861dee03bcb81f67f6cd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/pending-candidates-01/programs.json",
+      "bytes": 18926,
+      "git_blob": "a9a8f3d26658a8c2951f0f9d5a0967fe57c71d02",
+      "sha256": "15e3d884e3db893b8f2c8e5f6bea394ad83297ad6b6ca4e8554eb7bc1d113f31"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/pending-candidates-01/state.json",
+      "bytes": 7891,
+      "git_blob": "c40d4b31319d49f8e3b281955b812704c79c9a46",
+      "sha256": "31af9b0a4b058989a7a02e0abaae479e5ddde26142a67336b05be785d8bdcc10"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/pending-candidates-01/README.md",
+      "bytes": 2042,
+      "git_blob": "66b86ab1ffc04c2a5fb2b16c82924bc35dd3ae14",
+      "sha256": "00fba3d229ebe0f4199df57a7e1f76f3794ad1bf1e497d073b3c5379c0ee464f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 21015,
+      "git_blob": "70407856b26f59ef7a1c73e641962539403a1188",
+      "sha256": "3a2a69794f159be5371e15ec6299f32792c86dc8db32c16f8b632c222daaa52e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/i2-plan-publication.json",
+      "bytes": 3090,
+      "git_blob": "04622ff2271bdec0ca84be71e69f4e492c920fbb",
+      "sha256": "c326c2e1a36212ffefd790c01c2b4dc03345e6c5b2125df1b94e95405b99cc0c"
+    }
+  ],
+  "total_bytes": 113814,
+  "root_fixed_commit_full_readback": true,
+  "independent_fixed_commit_full_readback": true,
+  "root_and_independent_nested_fulltext_checks": 17,
+  "source_fulltext_bytes": 55413,
+  "program_fulltext_bytes": 17585,
+  "tree_positions_recomputed_each_reviewer": 43,
+  "distinct_git_tree_sha_each_reviewer": 22,
+  "preservation": {
+    "oldLeaves": 166,
+    "newLeaves": 171,
+    "preservedOld": 165,
+    "changed": [
+      "dag.json"
+    ],
+    "added": [
+      "verification/i2-plan-publication.json",
+      "verification/pending-candidates-01/README.md",
+      "verification/pending-candidates-01/programs.json",
+      "verification/pending-candidates-01/sources.json",
+      "verification/pending-candidates-01/state.json"
+    ],
+    "deleted": 0,
+    "rootSiblings": 12,
+    "criticalSiblings": 29
+  },
+  "canonical_lean_files_published": 0,
+  "runner_installed_or_modified": false,
+  "new_native_requests": 0,
+  "new_native_acceptances": 0,
+  "accepted_public_declarations": 18,
+  "original_native_session": 34458,
+  "snapshot_state_time_utc": "2026-12-06T20:49:12.601638+00:00",
+  "snapshot_state_is_historical": true,
+  "theorem1": "OPEN"
+}

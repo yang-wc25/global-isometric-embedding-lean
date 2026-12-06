@@ -1,0 +1,8 @@
+theorem tangentConeAt_fiber_eq_ker
+    {𝕜 : Type u𝕜} [NontriviallyNormedField 𝕜]
+    {E : Type uE} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
+    {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
+    {f : E → F} {x : E} {A : E →L[𝕜] F}
+    (hf : HasStrictFDerivAt f A x) (hA : A.range = ⊤)
+    (hK : A.ker.ClosedComplemented) :
+    tangentConeAt 𝕜 (f ⁻¹' {f x}) x = (A.ker : Set E)

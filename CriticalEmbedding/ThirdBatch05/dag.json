@@ -348,6 +348,39 @@
       "candidate_check_git_blob": "309325cf9990d9e72009fe7fabeb488b9f05750a",
       "candidate_check_sha256": "71d2f445085d0f2d29584c4e099a14a65a6f633c5a2381960ecdc81d0dc7588b",
       "candidate_check_bytes": 2588
+    },
+    {
+      "id": "T05-T1",
+      "parent": "IncidenceNormal",
+      "file": "RegularFiberTangentCone.lean",
+      "checks": "T1Checks.lean",
+      "plan": "T1_BLUEPRINT.md",
+      "frozen_head": "t1-declaration.txt",
+      "frozen_head_sha256": "150a32f736cbe2ec7a6fad61da69b7f1b59f14037c60da359cf935c3eaa0e4ff",
+      "dependencies": [
+        "Mathlib.HasFDerivWithinAt.unique_on",
+        "Mathlib.HasStrictFDerivAt.to_implicitFunctionOfComplemented",
+        "Mathlib.HasStrictFDerivAt.implicitFunctionOfComplemented_apply_image",
+        "Mathlib.HasStrictFDerivAt.map_implicitFunctionOfComplemented_eq",
+        "Mathlib.tangentConeAt_of_mem_nhds",
+        "Mathlib.HasFDerivWithinAt.mapsTo_tangent_cone",
+        "Mathlib.tangentConeAt_mono"
+      ],
+      "private_obligations": [
+        "T1.1 compare actual-fiber differential with zero differential",
+        "T1.2 actual implicit kernel slice with exact center and inclusion derivative",
+        "T1.3 same-fiber neighborhood pulled back from the actual inverse event",
+        "T1.4 whole kernel maps to the actual full-scalar tangent cone",
+        "T1.5 finite-target and same-equation projection consumers with actual native gates"
+      ],
+      "output": "full-scalar ambient tangent cone of the same regular fiber equals the actual strict derivative kernel",
+      "owner": "proof",
+      "status": "phase-one-interface-frozen-body-not-written-native-not-started",
+      "public_name": "CriticalEmbedding.ThirdBatch05.tangentConeAt_fiber_eq_ker",
+      "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464765042",
+      "ownership_boundary": "generic actual fiber only; original Stress moving incidence/manifold tangent map/smooth normal quotient/orientation/Thom ownership retained",
+      "semantic_boundary": "Mathlib all-scalar tangentConeAt, not posTangentConeAt or an asserted manifold tangent bundle",
+      "publication_gate": "root and independent fixed-commit full phase-one readback before producer/reader bodies; actual strict/fresh/type/axiom/explicit-Lake gates before proved canonical release"
     }
   ],
   "unpaid": [
