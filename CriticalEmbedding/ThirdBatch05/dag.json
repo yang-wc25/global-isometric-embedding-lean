@@ -1,0 +1,84 @@
+{
+  "schema": "third-batch05-existing-dag-extension-v1",
+  "source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "parent_graph": "CriticalEmbedding/Stress/Phase1/Nodes.json",
+  "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460505316",
+  "namespace": "CriticalEmbedding.ThirdBatch05",
+  "phase": "interfaces-reviewed-not-yet-elaborated",
+  "nodes": [
+    {
+      "id": "T05-U1",
+      "parent": "BadCover",
+      "tex_lines": [
+        1513,
+        1513
+      ],
+      "file": "UniformMarkSeparation.lean",
+      "dependencies": [
+        "Mathlib.HasStrictFDerivAt.approximates_deriv_on_nhds",
+        "Mathlib.mem_nhds_prod_iff",
+        "positive_mark_operator_lower_bound"
+      ],
+      "output": "shared parameter/mark neighborhoods and mu/2 chord lower bound",
+      "owner": "proof",
+      "status": "planned"
+    },
+    {
+      "id": "T05-K1",
+      "parent": "BadCover",
+      "tex_lines": [
+        1513,
+        1513
+      ],
+      "file": "CompactRootExceptions.lean",
+      "dependencies": [
+        "closed_root_relation",
+        "closed_singular_relation",
+        "common_parameter_mark_local_uniqueness",
+        "compact_mark_projection"
+      ],
+      "output": "closed projection of singular roots union parameters with distinct double roots",
+      "owner": "root",
+      "status": "planned"
+    },
+    {
+      "id": "T05-E1",
+      "parent": "Equator",
+      "tex_lines": [
+        1525,
+        1529
+      ],
+      "file": "EquatorialRetraction.lean",
+      "dependencies": [
+        "inner_product_orthogonal_decomposition",
+        "positive_sqrt_identities",
+        "continuity_of_division_off_zero"
+      ],
+      "output": "actual-radius nonpolar single-sphere equatorial deformation, axis-sign invariant",
+      "owner": "reuse_bridge",
+      "status": "planned"
+    }
+  ],
+  "unpaid": [
+    "actual marked bundle charts",
+    "closedness and image covers of geometric T",
+    "moving nonpolar incidence and coefficient projections",
+    "gluing of equatorial deformation over projective marks",
+    "orientation local systems",
+    "relative Thom/deletion/Hurewicz",
+    "actual prescribed-metric endpoint"
+  ],
+  "coordination_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460570369",
+  "handed_off": [
+    {
+      "former_ids": [
+        "T05-U2",
+        "T05-U3"
+      ],
+      "recipient": "ThirdBatch01/TB01.C",
+      "reason": "avoid duplicate implementation after simultaneous claims",
+      "upstream_input": "T05-U1",
+      "completion": "not claimed"
+    }
+  ]
+}
