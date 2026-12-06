@@ -1,0 +1,404 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "2ac0adfa5cacf5ddb7afa59cb4e3079c0febbac6",
+  "parent": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+  "tree": "69fb35d71da1a49065ab2d9610d6d294d857b7b4",
+  "expected_sha": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+  "branch": "main",
+  "force": false,
+  "cas_success": true,
+  "cas_attempts": 1,
+  "actual_committed_at": "2026-12-06T00:44:23Z",
+  "root_readback_at": "2026-12-06 00:44:39 UTC",
+  "head_at_readback": "2ac0adfa5cacf5ddb7afa59cb4e3079c0febbac6",
+  "packet_sha256": "affd8ee13544b45d4af08045bbdfbc21193dda107bbd848bbacbf47033828dcd",
+  "original_packet_sha256": "155e5a9892c88cfc82ff1f88158057b5a81f3f2cfd0f556a5f9d55c522bc2a90",
+  "tree_comparison": {
+    "parentBlobs": 10570,
+    "childBlobs": 10605,
+    "changed": 37,
+    "added": 35,
+    "modified": [
+      "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "CriticalEmbedding/NewBatch10/BUILD_STATUS.md"
+    ]
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "bytes": 22352,
+      "git_blob_sha1": "312766e026d0198884c06f5efb6310ee414740a9",
+      "sha256": "ab4070a0452b035ae300733c4b9afb5d8e316d7b2ed703c7bd3cfc285aedee0d",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "bytes": 34544,
+      "git_blob_sha1": "e0f3c3c4aaa9b0f8c0aded2496156f60740ab8b2",
+      "sha256": "a04c23a778dec2e52817a24adc32fe55e32b1d5781b39731ecd79180c3b94ba4",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/NormalEulerComponentReview.md",
+      "bytes": 6594,
+      "git_blob_sha1": "4e7078b98a0f7b3deea30d86bc4f9874683042df",
+      "sha256": "6e89cdf075f6aedf01d3ab814e53f7a86c2f8f3bd69f93f65e4a0691ab6f6581",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/OperatorEvaluationRange.lean",
+      "bytes": 3371,
+      "git_blob_sha1": "76a1495af799a79d8f241896d48eaa35924681be",
+      "sha256": "816c68eb76fbcf2d6665b40a869abb3f6ae38cecf9eafe5b0a771de69f906384",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/OperatorEvaluationRangeAudit.md",
+      "bytes": 5333,
+      "git_blob_sha1": "39d2f7eecc68e3428983e222c052409a1afb324f",
+      "sha256": "0cd58bda9404f5deea6ca9300d4c7d2fd0a898518902ff900d909fe2c88bc627",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/OperatorEvaluationRangeChecks.lean",
+      "bytes": 1634,
+      "git_blob_sha1": "3bd858b2b958eeb99d97ff2f070f643ac480c26a",
+      "sha256": "c134d3ec9b2b4d9cc6356e3cbc8cc42c462a92abb3290c42362bb8ee9883c2f5",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/OperatorEvaluationRangePlan.md",
+      "bytes": 14200,
+      "git_blob_sha1": "b2547a47a12fbc0b2dd86ac59673d058b3f84aec",
+      "sha256": "bfec0d2be7b80ee5b5cf514f7cc3cad81626776c664e9e31b30a6e54807062a5",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/OperatorEvaluationRangeRelease.md",
+      "bytes": 7899,
+      "git_blob_sha1": "c9b1f8b463d075e36ecb92bd558b08a2af426fd0",
+      "sha256": "d19a1b60af5342883f0d9fa876b8cb5bf1d35093c6c5eeadcd8a8790d8555dba",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/OperatorEvaluationRangeReuse.md",
+      "bytes": 7639,
+      "git_blob_sha1": "460604ccff08993ab30dbf592695410643d7580f",
+      "sha256": "bf097416b852f00332199c7a3e239e8cf73fb759cca83077dd08f96d63468e6b",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/closed-intermediate-relocation-2026-12-06.json",
+      "bytes": 128769,
+      "git_blob_sha1": "5904e684b200fbee172750d0f1ef3b15dd6e2b03",
+      "sha256": "fe41a059856ddd78cf4d94656bd62fe25bfda9c43042fd00d605dedef2001650",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-packet-audit.json",
+      "bytes": 12479,
+      "git_blob_sha1": "b9c219bc7d478cf98a9bfabf7ebb419a064c6850",
+      "sha256": "e276a424024d3427346f81e3a9bbc2687e2b7036ff477a17bfb25e66dc1b0be6",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-publication-readback.json",
+      "bytes": 19263,
+      "git_blob_sha1": "2327043ee1a24c1960647c0adf10a9a8d70fc7ce",
+      "sha256": "cfaa6f1aeecd91425312ee48b035b7d91e6acc9ddedf400a88e3b33a8708a268",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-9751ff93-t18.json",
+      "bytes": 306433,
+      "git_blob_sha1": "ebda448b35f85a0f584cb773d758db15cf4571b2",
+      "sha256": "52c11fd40f75208ca25468e1d8776c1d9113c540018e2969eeee0b1583a7b81b",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-ab9f2c8d-t18.json",
+      "bytes": 313248,
+      "git_blob_sha1": "884387768b91dcf43ce7edf2d55169a68d80048b",
+      "sha256": "32d9975d26c1c2b43ad988187dd906ded891e7195d29493b7802e1d324ca4fd3",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-d52b9da6-t18.json",
+      "bytes": 308454,
+      "git_blob_sha1": "4ab8df662d1b8b15c3d985c1893bd8ee5a739afe",
+      "sha256": "2726c83c10417b83d40bb04dc03fade30252d647461777b06b96d78e1b220b53",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-1/OperatorEvaluationRange-strict.log",
+      "bytes": 724,
+      "git_blob_sha1": "eeccf0e8237c453c8b8c6f17f2ddd6c74c92af90",
+      "sha256": "21ed40549968aab386ea44d08cdc664173bdc4d813c97a6025ad71c8dc88b19d",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-1/OperatorEvaluationRange.lean.txt",
+      "bytes": 3153,
+      "git_blob_sha1": "d4ce07436535b5931c023749f4dae28742453620",
+      "sha256": "488bc0336678ce22056e1e9daf067a236125cbe2636f52c2696350d8d26b2ced",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-1/OperatorEvaluationRangeChecks.lean.txt",
+      "bytes": 1634,
+      "git_blob_sha1": "3bd858b2b958eeb99d97ff2f070f643ac480c26a",
+      "sha256": "c134d3ec9b2b4d9cc6356e3cbc8cc42c462a92abb3290c42362bb8ee9883c2f5",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-1/published-dependencies.log",
+      "bytes": 15846,
+      "git_blob_sha1": "edd8f9f70b7f68b2cda82be4f2ed5c1516dce3cd",
+      "sha256": "470d3eafa1a3f7db4a1d64e8d523d4a5e19a44868a1527af9a2946519187e2f6",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-1/receipt.json",
+      "bytes": 16984,
+      "git_blob_sha1": "c296e3a6d7a5ebe13381dc7c3b9bdc4e5bba5f84",
+      "sha256": "07448cd24671429e2930474d54b8c34d7c50cf2c00e4412baf90eef3194c0491",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-1/runner.py.txt",
+      "bytes": 18303,
+      "git_blob_sha1": "57e0d609c68180b5f87d62b28bc5ad701d94f695",
+      "sha256": "c52ed1adfd44a807afc962b5f159322621c475dff4ca2c57f88b46d040435451",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-2/OperatorEvaluationRange-strict.log",
+      "bytes": 343,
+      "git_blob_sha1": "1b90f003ffc97ce3545f7f7c5edaab7e0b09d85b",
+      "sha256": "fc67d2f8739ee596b6915394338d0c2105e8409417bfbe61ce7dc5b7f359d025",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-2/OperatorEvaluationRange.lean.txt",
+      "bytes": 3371,
+      "git_blob_sha1": "76a1495af799a79d8f241896d48eaa35924681be",
+      "sha256": "816c68eb76fbcf2d6665b40a869abb3f6ae38cecf9eafe5b0a771de69f906384",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-2/OperatorEvaluationRangeChecks-strict.log",
+      "bytes": 1126,
+      "git_blob_sha1": "0f97da569fb99ceb32a21d092566d0391627c497",
+      "sha256": "a05607f5977927df4db23e8306cf374dd5c5bc487463fdb9ea57a5b4589ffeca",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-2/OperatorEvaluationRangeChecks.lean.txt",
+      "bytes": 1634,
+      "git_blob_sha1": "3bd858b2b958eeb99d97ff2f070f643ac480c26a",
+      "sha256": "c134d3ec9b2b4d9cc6356e3cbc8cc42c462a92abb3290c42362bb8ee9883c2f5",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-2/lake-build.log",
+      "bytes": 19744,
+      "git_blob_sha1": "88732793942ea9bafe15cfc6dc686f2a36a300e2",
+      "sha256": "0670d723c50a90b1298389d4fc3ade25dddd81ef6497fca52404739cb49270cf",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-2/published-dependencies.log",
+      "bytes": 15658,
+      "git_blob_sha1": "0f25e7df5358c659afb8c7a25c208e97adc7c196",
+      "sha256": "3bb1883c8b5bc83f1da5797c25c66e5599b26fee4c27c12eb27f36b6468ac0d3",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-2/receipt.json",
+      "bytes": 18355,
+      "git_blob_sha1": "7632c7c0d5cd327c305fa05f62eda86dc828bcf6",
+      "sha256": "6716a57b1f3289b23d7377f256146226812f6e4f9076e409baaaf514b529824d",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-2026-12-06/round-2/runner.py.txt",
+      "bytes": 18303,
+      "git_blob_sha1": "57e0d609c68180b5f87d62b28bc5ad701d94f695",
+      "sha256": "c52ed1adfd44a807afc962b5f159322621c475dff4ca2c57f88b46d040435451",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-audit.json",
+      "bytes": 47481,
+      "git_blob_sha1": "32d5603cbfba1a9b97f227aac3c40f06e475007e",
+      "sha256": "ed4c1b87bb1de1cee535ea1f83d54d67c9f837b0eb4e4cfdc124fae1706bfcdb",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-phase1-before-registration.json",
+      "bytes": 33256,
+      "git_blob_sha1": "ab59924977dabd614cddee5f59da9fc8cd88bf36",
+      "sha256": "cdc697eea5a3abce8d6ac3ed309169f93403504547a0cc0616cfc332d884bd7c",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-phase1.json",
+      "bytes": 33767,
+      "git_blob_sha1": "df8bbc43d014cbed0decf5b0e1b5f8a8f57f3927",
+      "sha256": "f080884549d7836dd75ac3056e977faf6d7babd2441e3f2b414509a872622f0b",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-publication-preparation.json",
+      "bytes": 50589,
+      "git_blob_sha1": "892b237f6c59129cfe8f3f209ab33153652ff3fd",
+      "sha256": "5c36ccc30e9b8d60a99660473283be7ac3b27821ecc7ce3ee511b6d92c53bd54",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-registration.json",
+      "bytes": 17321,
+      "git_blob_sha1": "d815345c102baa360e239c7ccff011f1d6aa2b01",
+      "sha256": "3296aa09d3fd966cc67aceeb55f906a0c2531a7c718dd3b792c6dc71c36a944b",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-remote-source-inventory.json",
+      "bytes": 30203,
+      "git_blob_sha1": "331d3559afac61fa5558a2f8ac1c6a0fed68a4be",
+      "sha256": "03f841b51b1cd23eeb713fa2b2a65123818bdcdc2a6181cb2dab688931ac1095",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/operator-evaluation-range-reuse-inventory.json",
+      "bytes": 25473,
+      "git_blob_sha1": "503550173d009d99c6bf22bd70dd74801690b4f6",
+      "sha256": "ac30e061771f8410cf1d719ec2c600bebfd00e987bb24d89d388a91c502c44c2",
+      "full_utf8_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_operator_evaluation_range.py",
+      "bytes": 18303,
+      "git_blob_sha1": "57e0d609c68180b5f87d62b28bc5ad701d94f695",
+      "sha256": "c52ed1adfd44a807afc962b5f159322621c475dff4ca2c57f88b46d040435451",
+      "full_utf8_equal": true
+    }
+  ],
+  "full_content_bytes": 1583783,
+  "full_file_count": 37,
+  "distinct_blobs": 32,
+  "metadata_only_rebase": {
+    "original_packet_sha256": "155e5a9892c88cfc82ff1f88158057b5a81f3f2cfd0f556a5f9d55c522bc2a90",
+    "original_expected_sha": "ab9f2c8d71a7a96fe1df94b4fa97efae5cd76db8",
+    "new_expected_sha": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+    "new_tree": "3b13fffa98017a2a6411af72c5f2950238442749",
+    "review_time": "2026-12-06T00:43:10.765066+00:00",
+    "full_tree_delta": {
+      "old_blobs": 10506,
+      "new_blobs": 10570,
+      "changed": 67,
+      "new": 64,
+      "modified": 3,
+      "removed": 0,
+      "scope": "CriticalEmbedding/CompactParametrix/",
+      "existing_lean_or_root_control_or_own_changed": 0
+    },
+    "source_sync": {
+      "files": 2151,
+      "verified": 2151,
+      "receipt": "CriticalEmbedding/NewBatch10/verification/main-source-sync-f0c850cf-t18.json"
+    },
+    "latest_comment_count": 517,
+    "additional_comments_read": [
+      7448477935,
+      7448530873
+    ],
+    "frozen_payload_count": 37,
+    "actual_60_input_hashes_unchanged": true,
+    "independent_full_delta_and_input_review": true,
+    "fixed_37_content_objects_unchanged": true
+  },
+  "additional_comments": [
+    {
+      "id": 7448477935,
+      "body": "【新增 B09 第十九包已发37/37｜实际有限更新保留全部交叉张量】\n\ncommit ab9f2c8d71a7a96fe1df94b4fa97efae5cd76db8，parent/expected2de2f3e8d384b3edb841d19e9eaebbd993950c5c，tree b644bb4688fe111add72c858e76fc5fbbb2ab7b8，force=false一次CAS。root与原audit分别37/37不可变全文/UTF8/Gitblob一致，exact37=35新2own docs改，ahead1behind0、唯一parent全同。原35 payload321780B/318229码点 SHAd1af01ffdb0cdcd287ac71a643e3e6b77306debf61535a720f0b1895f54df63b，manifest6bc20e83fb655dd0dd543becfc00653d93a35d9d9375c1e21544d420fc33b621先独审，后仅附audit985199b3…和rootpreflight9e874cfe…。7b318→2de的64foreign在原35审前已逐published blob同步且单独独核，无既有Lean/root/pin/own或FB闭包交集。1146own现逐blob一致，baseline9bc60734…；前P18的51读回/后审证据同包归档。\n\nFB1唯一公名 originalResidual_range_update_eq_sum_sub_cross 保7448018638原完整头。对实际同g/F/μ及i<m的真实smooth Ni，ΔF(ΣNi)=ΣΔF(Ni)−μ²Σ_{j<i}metricCrossTerm(Nj,Ni)，全依变tensor等号。原cross已含两ordered slots，每pair一次，无μ≠0、disjoint、normal、injection或额外compact假设。\n\n三轮5实际进程、6预源3runner：firstLake1/15.09s在4producer proof处5诊断；secondLake1/26.63s，producerBuilt但2private unused实例提示，真实identity consumer的model/tangent rewrite失败；thirdLake2668/20.18s，两freshstrict9.88s/7.94s全0/0warning。首轮未运行consumer，其零section证明是有据的预防修，不虚记成实际失败。公开头始终未变，仅逐槽实数消项、两private omit和真实mfderiv_id槽类型转换。每个边界5project+3controls不变。完整头、4native queries恰standard3、3匿名全部通过，root/独审validator均0。\n\n真实一维P=id，旧3P、μ2：单独P/−P的residual变化−16/8，同向两份总−40且cross修正−8，反向总0且cross修正+8。μ0/empty prefix实际section为0。恒等式不自带交叉数值界或Q04增益。\n\n累计112 Lean源码/233 distinct公名/314成功consumer-query（81复用）；root入口仍仅Target proposition，Theorem1未闭。FL1–2在本包仅plan/phase1/registration，生产及runtime排除。FL首轮实际Lake1/111.77s，唯一报错为最后双有限和的负号分配，消费者未到；当前仅窄修Finset.sum_neg_distrib，随后保存新候选再跑。其实际同更新速度预算和正确signed Q04输入继续保持开放边界。\n\n继续原三直属和既有owner边界，root唯一有限共享锁实编/统一main写入，全保真实失败，不加axiom或弱化主定理。不新队/孙代理/分支/强推/定时/自动唤醒，持续推进。",
+      "updated_at": "2026-12-06T00:34:28Z"
+    },
+    {
+      "id": 7448530873,
+      "body": "【新增 B05 材料多项式消费者先图单叶认领｜同一 Q 的原 Hom 光滑性与真实严格 C⁰ 误差】\n\nfresh main ab9f2c8d71a7a96fe1df94b4fa97efae5cd76db8 / tree b644bb4688fe111add72c858e76fc5fbbb2ab7b8，二次fresh不变；Issue按ID全文续读至7448477935，共516条。2de→ab9的37个B09文件全部逐已发布Gitblob同步，missing0，无既有Lean/root控制/pin/own变更；main-sync-54 SHA2cc456c660a24aaa1217f41bd00ef40d1783d56fdff8f939188dcd88047ec1c6。B09 FL与B03 CP27等新叶均不相交。\n\n只认领本窗 CriticalEmbedding/NewBatch05/ChecksMaterialPolynomial.lean，唯一公名 CriticalEmbedding.NewBatch05.ChecksMaterialPolynomial.exists_smooth_material_polynomial_approximation。local及完整最新main tree均无该路径，零该叶源码/编译。完整MATERIAL_POLYNOMIAL_PLAN.md 14273B / SHAcf0e4ef4325afc98a3d560c3d77a050a66dcf92b2254d5490a56d842272dce9a，此前应用审查92df78da25bb8770560ac0f2ba39da976303e70a967e41179a0a11e5768ed1ea原封。root与既有三直属逐字审完全上下文及六步DAG；rootreview 0ca427e6e07d65d1d6467e31f6c5746670e7f3e46e11f5185439d0071da8ba64，preclaim 6faa830991d4240e7539e0a2c66647344f74502c207ae092fe01beef68b74b8b，公开头SHA905ab8a674142b7d5bc66ab76a2f8846b4d939e1c28d2b62416d913e79ee087e。下列为完整冻结上下文与头，尚无证明：\n\n```lean\nimport CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm\nimport CriticalEmbedding.NewBatch05.ChecksTorusSmoothness\nimport Mathlib.Topology.ContinuousMap.Compact\n\nnoncomputable section\n\nopen Bundle Manifold\nopen CriticalEmbedding.Coefficients.Continuation\nopen CriticalEmbedding.Installation.TerminalHaar\nopen GlobalEmbedding.Paper\nopen scoped BigOperators ContDiff Topology\n\nnamespace CriticalEmbedding.NewBatch05.ChecksMaterialPolynomial\n\nprivate abbrev AngleModel := EuclideanSpace ℝ (Fin 1)\n\nprivate local instance materialAngleChart : ChartedSpace AngleModel Real.Angle :=\n  realAngleChartedSpace\n\nprivate local instance materialTorusChart (P : Type*) [Fintype P] :\n    ChartedSpace (P → AngleModel) (AngularTorus P) :=\n  freeFiniteProductChartedSpace (fun _ : P => AngleModel) (fun _ : P => Real.Angle)\n\nprivate local instance materialAngleCompact : CompactSpace Real.Angle :=\n  CriticalEmbedding.Installation.TerminalHaar.compactAngle\n\nvariable (P : Type*) [Fintype P]\n  {M K EM HM EK HK : Type*}\n  [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]\n  [TopologicalSpace M] [ChartedSpace HM M] {IM : ModelWithCorners ℝ EM HM}\n  [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]\n  [TopologicalSpace K] [ChartedSpace HK K] {IK : ModelWithCorners ℝ EK HK}\n  {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]\n  [NormedAddCommGroup G] [NormedSpace ℝ G]\n  {V E : M → Type*}\n  [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]\n  [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousConstSMul ℝ (V x)]\n  [∀ x, TopologicalSpace (E x)] [∀ x, AddCommGroup (E x)] [∀ x, Module ℝ (E x)]\n  [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℝ (E x)]\n  [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]\n  [TopologicalSpace (TotalSpace G E)] [FiberBundle G E] [VectorBundle ℝ G E]\n\nlocal notation \"Θ\" => AngularTorus P\nlocal notation \"IT\" => 𝓘(ℝ, P → AngleModel)\nlocal notation \"FG\" => F →L[ℝ] G\n\nprivate abbrev materialProjection (b : ContMDiffMap IK IM K M ∞) :\n    ContMDiffMap (IK.prod IT) IM (K × Θ) M ∞ :=\n  ⟨fun z => b z.1, b.contMDiff.comp contMDiff_fst⟩\n\nprivate local instance materialPullGroup {X : Type*} {D : M → Type*}\n    [∀ x, AddCommGroup (D x)] (u : X → M) (s : X) : AddCommGroup ((u *ᵖ D) s) :=\n  inferInstanceAs (AddCommGroup (D (u s)))\n\nprivate local instance materialPullTargetAdd {X : Type*} (u : X → M) (s : X) :\n    IsTopologicalAddGroup ((u *ᵖ E) s) :=\n  inferInstanceAs (IsTopologicalAddGroup (E (u s)))\n\nprivate local instance materialPullTargetSMul {X : Type*} (u : X → M) (s : X) :\n    ContinuousSMul ℝ ((u *ᵖ E) s) :=\n  inferInstanceAs (ContinuousSMul ℝ (E (u s)))\n\nvariable (b : ContMDiffMap IK IM K M ∞)\n\nlocal notation \"πM\" => materialProjection P b\nlocal notation \"VZ\" => (πM : K × Θ → M) *ᵖ V\nlocal notation \"EZ\" => (πM : K × Θ → M) *ᵖ E\nlocal notation \"Uslow\" => (b : K → M) *ᵖ (fun x => V x →L[ℝ] E x)\n\nprivate local instance materialSrcFiber : FiberBundle F VZ :=\n  FiberBundle.pullback (B' := K × Θ) (F := F) (E := V) πM\nprivate local instance materialSrcVector : VectorBundle ℝ F VZ :=\n  VectorBundle.pullback (B' := K × Θ) (𝕜 := ℝ) (F := F) (E := V) πM\nprivate local instance materialTgtFiber : FiberBundle G EZ :=\n  FiberBundle.pullback (B' := K × Θ) (F := G) (E := E) πM\nprivate local instance materialTgtVector : VectorBundle ℝ G EZ :=\n  VectorBundle.pullback (B' := K × Θ) (𝕜 := ℝ) (F := G) (E := E) πM\nprivate local instance materialSlowFiber : FiberBundle FG Uslow :=\n  FiberBundle.pullback (B' := K) (F := FG) (E := fun x => V x →L[ℝ] E x) b\n\ntheorem exists_smooth_material_polynomial_approximation [CompactSpace K]\n    (gV : ContinuousRiemannianMetric F V) (gE : ContinuousRiemannianMetric G E)\n    (ε δ B : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (hB : 0 ≤ B) :\n    ∃ (m : ℕ) (τ : Fin m → Θ)\n      (p : Fin m → ((P → ℤ) →₀ ℝ) × ((P → ℤ) →₀ ℝ))\n      (S : Finset (P → ℤ)),\n      (∀ j, (p j).1.support ⊆ S ∧ (p j).2.support ⊆ S) ∧\n      (∀ j, ContMDiff IT 𝓘(ℝ, ℝ) ω (torusPolynomial (p j))) ∧\n      ∀ (A : (z : K × Θ) → V (b z.1) →L[ℝ] E (b z.1)),\n        ContMDiff (IK.prod IT) ((IK.prod IT).prod 𝓘(ℝ, FG)) ∞\n          (fun z => TotalSpace.mk' FG (E := fun s => VZ s →L[ℝ] EZ s) z (A z)) →\n        let a : (P → ℤ) → (k : K) → V (b k) →L[ℝ] E (b k) := fun n k =>\n          ∑ j, (p j).1 n • A (k, τ j)\n        let d : (P → ℤ) → (k : K) → V (b k) →L[ℝ] E (b k) := fun n k =>\n          ∑ j, (p j).2 n • A (k, τ j)\n        let Q : (k : K) → Θ → V (b k) →L[ℝ] E (b k) := fun k θ =>\n          ∑ n ∈ S, ((integerRowCharacter n θ).cos • a n k +\n            (integerRowCharacter n θ).sin • d n k)\n        (∀ n : P → ℤ,\n          ContMDiff IK (IK.prod 𝓘(ℝ, FG)) ∞\n              (fun k => TotalSpace.mk' FG (E := Uslow) k (a n k)) ∧\n            ContMDiff IK (IK.prod 𝓘(ℝ, FG)) ∞\n              (fun k => TotalSpace.mk' FG (E := Uslow) k (d n k))) ∧\n        ContMDiff (IK.prod IT) ((IK.prod IT).prod 𝓘(ℝ, FG)) ∞\n          (fun z : K × Θ => TotalSpace.mk' FG\n            (E := fun s => VZ s →L[ℝ] EZ s) z (Q z.1 z.2)) ∧\n        (∀ (k : K) (θ : Θ), Q k θ =\n          ∑ j, torusPolynomial (p j) θ • A (k, τ j)) ∧\n        (letI : RiemannianBundle V := ⟨gV.toRiemannianMetric⟩\n         letI : ∀ x, NormedAddCommGroup (V x) := fun x =>\n           Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal\n             (E := V) x\n         letI : ∀ x, InnerProductSpace ℝ (V x) := fun x =>\n           Bundle.instInnerProductSpaceReal (E := V) x\n         letI : RiemannianBundle E := ⟨gE.toRiemannianMetric⟩\n         letI : ∀ x, NormedAddCommGroup (E x) := fun x =>\n           Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal\n             (E := E) x\n         letI : ∀ x, InnerProductSpace ℝ (E x) := fun x =>\n           Bundle.instInnerProductSpaceReal (E := E) x\n         ∃ r : C(K × Θ, ℝ),\n           (∀ z : K × Θ, r z = ‖Q z.1 z.2 - A z‖) ∧\n           ((∀ (k : K) (θ : Θ), ‖A (k, θ)‖ ≤ B) →\n            (∀ (k : K) (θ θ' : Θ), dist θ' θ < δ →\n              ‖A (k, θ') - A (k, θ)‖ ≤ ε / 2) →\n            (∀ (k : K) (θ : Θ), ‖Q k θ - A (k, θ)‖ < ε) ∧ ‖r‖ < ε))\n\nend CriticalEmbedding.NewBatch05.ChecksMaterialPolynomial\n```\n\nDAG直接复用同一UT33选样表（ε,δ,B→m,τ,p,S，随后才∀A/hA），同p由UT34给ω解析；UT36先将原Hom(VZ,EZ)的A提升至材料Hom，固定τ后UT11给真实b*Hom慢截面。第十一系数定理输出同a,d,Q；对πK及b依次正向UT11（第二次参数模型仍IK.prod IT），再反向UT36回复与A相同的原native Hom。所有光滑结论在六个给定metric实例之外。R=Q−A由同原Hom的sub_section光滑，C2对R给真实‖R‖连续，先选择精确r，再接受B与δ/ε/2两物理预算；pin Mathlib ContinuousMap.norm_lt_iff的正ε版本给严格‖r‖<ε，允许空K/P、B=0和零纤维，无Nonempty/global frame/额外有限维或可定向性。\n\n这是给定实际A及两物理预算的条件消费者，不认领原Stress的参考R、held table、统一物理B/δ或endpoint，不将条件结论冒称Theorem1。角依赖query metric的cross-reading边界仍照原审查保留。\n\n第十二组68源仍完全冻结：其UT35 canonical实际2100jobs/9.876091668s/0；UT36 canonical实际2911jobs/44.195743412s/0；组合reader正式预建正在原共享锁队列，精确十四目标尚待实际门。新单叶的文件、plan和验证记录不会混入第十二payload。登记完整读回后原proof才创建新文件；原reuse桥接、原audit独审，root唯一main写入。所有真失败/原生#print axioms/完整头fresh import及独立正式Lake分别保留；只有expected_sha、force=false，完整不可变逐字节读回。仍原3直属，无新队/孙代理/分支/定时或自动唤醒。Theorem1保持开放，持续推进。\n",
+      "updated_at": "2026-12-06T00:38:33Z"
+    }
+  ],
+  "independent_remote_readback": {
+    "status": "verified",
+    "file": "verification/operator-evaluation-range-independent-publication-readback.json",
+    "bytes": 18038,
+    "git_blob_sha1": "81526dfb11eae08449f87390b303024d4538eea8",
+    "sha256": "eed2cc9619b03af50d490eee5b3de75f6e8a1019182a305447a9671eec36d4a0",
+    "files": 37,
+    "distinct_blobs": 32,
+    "full_utf8_bytes": 1583783
+  },
+  "full_theorem_one": "open",
+  "announcement": {
+    "id": 7448733036,
+    "created_at": "2026-12-06T00:53:19Z",
+    "body": "【新增 B10 T18 已发37/37｜实际算子求值导数的完整像空间；T19仍仅阶段一】\n\nT18 commit 2ac0adfa5cacf5ddb7afa59cb4e3079c0febbac6，唯一parent/expected f0c850cff2b84692d17d762f44a7e0209e06e466，tree69fb35d71da1a49065ab2d9610d6d294d857b7b4，force=false一次CAS。root及原audit分别完整核对37个路径/32个不可变blob、1583783 UTF8字节，全文和Git/SHA一致；完整父子树10570→10605，exact37=35新2本窗docs修改，0删除/foreign。固定packet1706440B/1694889码点，SHAaffd8ee13544b45d4af08045bbdfbc21193dda107bbd848bbacbf47033828dcd。独立远端readback18038B/Git81526dfb11eae08449f87390b303024d4538eea8/SHAeed2cc9619b03af50d490eee5b3de75f6e8a1019182a305447a9671eec36d4a0，留待下一包归档。\n\n唯一新增公名 CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap 保7448254876完整登记头：实际G(y,u)=A(y)u，S(y)=L(y)(A(x)w)固定同一A(x)w；在两family于x可微、局部L∘A=0及ker(Lx)≤range(Ax)下，range(DG_(x,w))=(range(DS_x)).comap(Lx)。八个caller范数空间实例，无有限维/inner/complete/额外onto前提，结论是代数range而非闭包。直接复用pin3f5c2a6b的fderiv_normal_tangent_constraint，不重造product约束微分。单匿名观察只加Lx onto，证明同两个实际导数的surjective iff。\n\n保留两轮全部六次真实命令和14原始工件。r1前置2838jobs exit0，producer strict exit1：HasFDerivAt.comp的Prod.fst推断错误，错误恢复的sorryAx明确拒绝，未运行observer/final。唯一修复显式指定Prod.fst/中间HasFDerivAt，公开头未变。r2四门全部0：前置2838jobs/6.316641s，fresh strict producer25.983020s、observer19.914953s均0warning，final Lake2893jobs/41.670461s。原生完整头10行/8实例，producer和observer各#print axioms恰propext、Classical.choice、Quot.sound。final51warnings=4个必要legacy兼容ordinary import提示+47旧重放，不隐藏为0。固定globalEmbedding 28项目源及22 distinct Mathlib源按两完整pin树核对，60编译/验证输入逐门保持不变。\n\nab9独审后main合入B03 f0的67路径；完整diff64新3docs、0既存Lean/root/pin/own，与60输入无交集，2151/2151已发source/control逐blob同步。仅metadata换parent/tree，37个内容对象完全不动，原包/独审及补充批准均保留。一次只读preflight helper因记录无bytes键报KeyError，未Lean/未Git/未源码修改；修正后实际60/60 hash全同并记原输出。\n\n同包交接：OperatorEvaluationRangeReuse明确L10–L12采用原local kernel chart和相同E_p参数目标，L15用固定ν_x读出移动正规投影；chart构造、可数覆盖、Sard/regular parameter仍归原Reference。NormalEulerComponentReview按每个非空连通分支逐一核e_C偶数/奇维零、Δe_C=σk_C(1+(-1)^n)、允许改变辅助单位section同伦类而非原immersion；相对homotopy维数n+1不能只套equal-dimensional Sard。均为数学/API交接，不虚报这些几何已Lean合龙。\n\n发布后另从该不可变commit重新下载两Lean源码并逐字写回，00:46:34.919961 UTC启动原共享锁队列的round-3-post-publication。最后实际记录仍lock_acquired_at=null、commands=[]。随后执行环境断线，00:51:12取回进程结果报exec-server transport disconnected / recovery timed out after45s；目前没有可核验退出码，不能计为编译通过或Lean失败。已发r1/r2证据完整有效；恢复后先读原记录，不覆盖，再补该后置门。未重开编译团队或中止他组。\n\nT19 FirstJetProducts仅先图方案：给定标量联合value/derivative全span与有限移动向量场的value全span，欲推真实乘积的联合first-jet全span；同c匿名合成actual u(x)/fderiv u。三方已核两个完整头、有限κ提供连续右逆、扣除移动项；12 Mathlib/22 API及原scalar/section接口库存已核，两处摘录截断已修并保留旧版。两Lean路径最后实际检查仍absent，尚未登记/创建/编译；待环境恢复并同步最新main后完成独立认领。Reference L15/L16、Coefficients/Incidence标量family与Stress全局section职责原样保留，未声称他组另行同意。\n\n本窗实际已发表98名字=81定理（含4历史namedchecks）+17定义；最近联合native审计scope96，不将新增名字说成已联合重审。公共入口仍Target proposition，Theorem1保持开放。原三直属继续远端依赖和数学核查，无新队/孙代理/分支/force/定时/自动唤醒，持续推进。",
+    "readback_exact": true
+  },
+  "post_publication_build": {
+    "session": 84598,
+    "queued_at": "2026-12-06T00:46:34.919961+00:00",
+    "last_observed_lock_acquired_at": null,
+    "last_observed_commands": [],
+    "status": "runtime_disconnected_result_unknown",
+    "actual_immutable_sources_written": 2,
+    "error": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s"
+  },
+  "archive_kind": "Remote publication checkpoint prepared while the existing execution environment is offline",
+  "runtime_recovery_check": {
+    "status": "failed_to_connect_existing_executor",
+    "error_summary": "Failed to query exec-server capabilities; connection attempt returned HTTP 502 Bad Gateway.",
+    "recorded_at": {
+      "current_time": "2026-12-06 00:57:44 UTC"
+    },
+    "server_address_omitted": true,
+    "process_exit_status_obtained": false
+  },
+  "integrity_validation": {
+    "known_vectors": 4,
+    "published_reference_files": 37,
+    "total_bytes": 1583783,
+    "all_matched": true,
+    "at": {
+      "current_time": "2026-12-06 01:00:13 UTC"
+    }
+  },
+  "local_synchronization_status": {
+    "last_complete_foreign_sync": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+    "files": 2151,
+    "T18_immutable_readback_complete": true,
+    "latest_remote_tree_review": "dbf1eb249b6964fafdb6194036894d5431a42b02",
+    "later_remote_changes_not_locally_synchronized": true
+  },
+  "T19_status": {
+    "phase": "one",
+    "registered": false,
+    "lean_sources_created": false,
+    "plan_bytes": 14825,
+    "plan_git_blob_sha1": "0cf3758d19c43ddeacc748b58033a9fd10ce5393",
+    "reuse_inventory_bytes": 41685,
+    "reuse_inventory_git_blob_sha1": "a485b1a08176a3f917714ec44ed0186a1c166f8c",
+    "three_original_agent_reviews_completed": true
+  },
+  "archive_prepared_at": {
+    "current_time": "2026-12-06 01:04:54 UTC"
+  },
+  "published_counts": {
+    "names": 98,
+    "theorems_including_four_named_checks": 81,
+    "definitions": 17,
+    "most_recent_joint_native_audit_scope": 96
+  }
+}
