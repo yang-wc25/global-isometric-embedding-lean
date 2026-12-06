@@ -1,0 +1,347 @@
+{
+  "kind": "coordinator-full-unit-pivot-phase-one-readback",
+  "verified_utc": "2026-12-06T21:34:33.488841+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+  "sole_parent_expected_sha": "af1ffdddd046c60f47a354c4df2da7b631ce3024",
+  "force": false,
+  "update_success": true,
+  "observed_immediate_head": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+  "root_tree": "c1d045af94e0fe51ebb332b4674a1d02ee005189",
+  "critical_embedding_tree": "619ee8d2c38540333192ff9e65c1be6285dd9625",
+  "owned_tree": "c1a1000d21d81b2fa8211e612537e27dbe3d59d4",
+  "tree_reconstruction": {
+    "parent_root": [
+      {
+        "path": "",
+        "sha": "6404c4e152edd02f38a880d752511133040c204a"
+      }
+    ],
+    "parent_ce": [
+      {
+        "path": "",
+        "sha": "cf5c08e9cf8daccd5d26bae735275112d62a1d10"
+      }
+    ],
+    "parent_own": [
+      {
+        "path": "",
+        "sha": "f9d0219ae2d7f1b3d2090161ada8c4e89599319c"
+      },
+      {
+        "path": "verification",
+        "sha": "d1cb5aade681dcf84a668b1fa05ee8fcf70897b7"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      }
+    ],
+    "root": [
+      {
+        "path": "",
+        "sha": "c1d045af94e0fe51ebb332b4674a1d02ee005189"
+      }
+    ],
+    "ce": [
+      {
+        "path": "",
+        "sha": "619ee8d2c38540333192ff9e65c1be6285dd9625"
+      }
+    ],
+    "own": [
+      {
+        "path": "",
+        "sha": "c1a1000d21d81b2fa8211e612537e27dbe3d59d4"
+      },
+      {
+        "path": "verification",
+        "sha": "609e76047fffb79c394828f8344f2210fc4d9e0f"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/cubic-package-failure-and-repair02-01",
+        "sha": "85e9579f10624e5420d0c2b07d56fb2cb328e49f"
+      },
+      {
+        "path": "verification/nonzero-candidate-snapshot-01",
+        "sha": "b6029ef6c83d1b6130d667ad4db9c77c63d304d0"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      }
+    ]
+  },
+  "tree_positions_verified": 18,
+  "foreign_siblings_unchanged": {
+    "root": 12,
+    "CriticalEmbedding": 29
+  },
+  "foreign_changed_paths": [],
+  "owned_leaf_count_before": 134,
+  "owned_leaf_count_after": 144,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotBlueprint.md",
+      "bytes": 13995,
+      "sha256": "c8c781df8427f7cc4bd5786fdd5d6196920b0fffca89f4a2c913f1f04ffa4245",
+      "git_blob": "f856492aaf4919751d0bd9d3aeeb7fc77f6c3f60",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotConsumerPlan.md",
+      "bytes": 5324,
+      "sha256": "049cab268a7e96cce9546a29fead196a1c39dc3f3d05f1fe00a90e2a5f380e1a",
+      "git_blob": "34aa0cc43fa67db021756bf0385eaa1a157491b5",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotReaderReview.md",
+      "bytes": 1784,
+      "sha256": "d8761738d0bbf5bcc868ba425670661fedf20823d3d7cc0be0b4a9b2ddc002f6",
+      "git_blob": "9f6a8ba92daf13c9a7f250a03d575eade5a34aef",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotReview.md",
+      "bytes": 6136,
+      "sha256": "f80a5668675c5eec0421597c5e5b50fd52936d0e1212153f7ff3e2a7be03a3ee",
+      "git_blob": "094bcd7153906229a16764c504d06c12d4c1c886",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/PhysicalStressToCubicOwnerHandoff.md",
+      "bytes": 7123,
+      "sha256": "f84afbfda0fe0b3f2b2fbef58b45d20545bc0ff9bba5c2a4ae8819b1fb2caf73",
+      "git_blob": "ff0a21ced88ddd534951b4028557545b745786ce",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/PhysicalStressToCubicOwnerHandoffReview.md",
+      "bytes": 3692,
+      "sha256": "3e8c14bc0edd20c5d11aff81d480746a3b80af5adfcee26e3f5c6186dce8077d",
+      "git_blob": "a654fcae7015bd674df49ef7437e55b90b6e27cc",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "bytes": 13407,
+      "sha256": "0b5afa65b4a67b19cb213ba1091cde9eb6bc58d8ac74f411358175c90cf29695",
+      "git_blob": "ec49bdf93479626710a750c62a0bbb25c33ab0d8",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/unit-pivot-declarations.txt",
+      "bytes": 59,
+      "sha256": "c2f629cd400621777dab8592d7197850f4ca78ef47df0229bf3e00627555e859",
+      "git_blob": "87cd1bbe8099b69648aca74ae4960f66c465964d",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-failure-repair-archive-independent-readback.json",
+      "bytes": 21660,
+      "sha256": "3472de63d8e21de70f762925c2f91cf4a442f4bfa71ba3c2d0626e54594f70da",
+      "git_blob": "d1c514625e6e3a41ee2b17e3f1b2c9188e640e16",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-failure-repair-archive-publication.json",
+      "bytes": 6844,
+      "sha256": "9ddc3a9f7a1ed8aeed59b335f0333f2e901a3c0771e54fb2a6c1ed0bd12a36fe",
+      "git_blob": "49d454163fd62e835779af09710dc96e2384c998",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-phase1-proposals.json",
+      "bytes": 33959,
+      "sha256": "649c86e8a59910fe82dad11718d9b55c51e7fa9926316786bed5edb88df5db78",
+      "git_blob": "31f1ddd76e2f9ec35032584b19dc2d22cc02d481",
+      "full_remote_content_equals_local": true
+    }
+  ],
+  "changed_file_count": 11,
+  "changed_utf8_bytes": 113983,
+  "added": 10,
+  "modified": 1,
+  "deleted": 0,
+  "lean_source_changes": 0,
+  "dag_existing_nodes_preserved": 25,
+  "dag_new_nodes": [
+    {
+      "id": "T306.UP-SCALE",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.CP1",
+        "Mathlib.Algebra.MvPolynomial.Monad"
+      ],
+      "target": "Actual CP evaluation scales by any witness scalar over every commutative K-algebra",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.UP-SUBST",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.CP1",
+        "Mathlib.Algebra.MvPolynomial.Monad",
+        "Mathlib.Logic.Equiv.Prod"
+      ],
+      "target": "Actual bind substitution equals evaluation at the tuple with pivot one",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.UP-FWD",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.UP-SCALE",
+        "T306.UP-SUBST",
+        "Mathlib.RingTheory.Localization.Away.Basic"
+      ],
+      "target": "An actual chart ring homomorphism yields its unit pivot and normalized actual equations",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.UP-BWD",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.UP-SCALE",
+        "T306.UP-SUBST",
+        "Mathlib.RingTheory.Ideal.Quotient.Basic",
+        "Mathlib.RingTheory.Localization.Away.Basic"
+      ],
+      "target": "Unit times normalized actual coordinates descends through the generator ideal and localization",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.UP-INVERSE",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [],
+      "kind": "internal-proof-obligation",
+      "dependencies": [
+        "T306.UP-FWD",
+        "T306.UP-BWD"
+      ],
+      "target": "The complete point maps are mutual inverses by three ring-hom extensionality steps and units extensionality",
+      "status": "planned-uncompiled"
+    },
+    {
+      "id": "T306.UP1",
+      "file": "CubicWitnessUnitPivot.lean",
+      "names": [
+        "cubicWitness_unitPivotFiber"
+      ],
+      "dependencies": [
+        "T306.UP-INVERSE"
+      ],
+      "interfaceAlignment": "T306.CP1 actual generator ideal; T306.NI1 spectral support; T306.PJ1 field-valued specialization",
+      "consumer": "SignedPencils:P01.04.c represented fixed-data unit-pivot point fiber before projection and dimension estimates",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.UP-AUDIT",
+      "file": "CubicWitnessUnitPivotChecks.lean",
+      "dependencies": [
+        "T306.UP1"
+      ],
+      "consumer": "One full sole-import anonymous contract and actual public type/axiom audit",
+      "status": "planned-not-run"
+    }
+  ],
+  "headers": [
+    {
+      "file": "CubicWitnessUnitPivotBlueprint.md",
+      "utf8_bytes": 1956,
+      "sha256": "de5c3279f1cf8ed8b92a745fe0c2d4eb483ef789e4ac90f5ada7ca8c11f9fd87"
+    },
+    {
+      "file": "CubicWitnessUnitPivotConsumerPlan.md",
+      "utf8_bytes": 1763,
+      "sha256": "452abfa5e24e298bfaf2d13c4c7d119abd375e66634d9df17123fd788fed92d3"
+    }
+  ],
+  "common_binder_conclusion_utf8_bytes": 1652,
+  "common_binder_conclusion_sha256": "4d587b4eaa2fec4f30ecf5eda2c9f083468ecf1eeb0e239f473460d14db27999",
+  "canonical_body_absence": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivot.lean",
+      "isError": true,
+      "error_code": "NOT_FOUND",
+      "status": "404"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotChecks.lean",
+      "isError": true,
+      "error_code": "NOT_FOUND",
+      "status": "404"
+    }
+  ],
+  "historical_proposals": {
+    "count": 4,
+    "raw_utf8_bytes": 31986,
+    "full_metadata_and_local_content_match": true
+  },
+  "public_declarations_accepted": 11,
+  "anonymous_examples_accepted": 6,
+  "new_native_acceptances": 0,
+  "native_attempt_observed": {
+    "session": 74499,
+    "status": "waiting-for-existing-lock",
+    "record_count": 0,
+    "exit_code": null,
+    "all_ten_hashes_unchanged": true
+  },
+  "preflight": {
+    "parent": "af1ffdddd046c60f47a354c4df2da7b631ce3024",
+    "root": "6404c4e152edd02f38a880d752511133040c204a",
+    "ce": "cf5c08e9cf8daccd5d26bae735275112d62a1d10",
+    "own": "f9d0219ae2d7f1b3d2090161ada8c4e89599319c",
+    "old_leaves": 134,
+    "new_leaves": 144,
+    "changed_files": 11,
+    "changed_bytes": 113983,
+    "old_dag_nodes": 25,
+    "new_dag_nodes": 32,
+    "claims_read_count": 880,
+    "claims_read_through": 7465333878,
+    "controls_unchanged": true,
+    "canonical_bodies_absent": true
+  },
+  "verification_input": {
+    "bytes": 901062,
+    "sha256": "1ba66c3a0bead874b76ac98ed0c6f3d143c777b5813d3bd6b70e8eb676b4b09e"
+  },
+  "native_invocations_for_this_publication_readback": 0,
+  "global_theorem_status": "OPEN"
+}

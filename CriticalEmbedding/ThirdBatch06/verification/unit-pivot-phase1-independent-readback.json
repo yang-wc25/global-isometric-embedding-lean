@@ -1,0 +1,433 @@
+{
+  "kind": "Independent fixed-commit UP1 phase-one readback",
+  "verified_utc": "2026-12-06T21:35:25.027420+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+  "sole_parent": "af1ffdddd046c60f47a354c4df2da7b631ce3024",
+  "tree": "c1d045af94e0fe51ebb332b4674a1d02ee005189",
+  "method": "Eleven complete immutable GETs, validated base64 decode, UTF-8 roundtrip, full local comparison, independent Git blob and SHA-256 computation. Direct parent DAG, both commits, parent comparison, complete parent and child root/CE/recursive owned trees, and two prospective Lean paths retrieved independently.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotBlueprint.md",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 13995,
+      "sha256": "c8c781df8427f7cc4bd5786fdd5d6196920b0fffca89f4a2c913f1f04ffa4245",
+      "git_blob": "f856492aaf4919751d0bd9d3aeeb7fc77f6c3f60",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotConsumerPlan.md",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 5324,
+      "sha256": "049cab268a7e96cce9546a29fead196a1c39dc3f3d05f1fe00a90e2a5f380e1a",
+      "git_blob": "34aa0cc43fa67db021756bf0385eaa1a157491b5",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotReview.md",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 6136,
+      "sha256": "f80a5668675c5eec0421597c5e5b50fd52936d0e1212153f7ff3e2a7be03a3ee",
+      "git_blob": "094bcd7153906229a16764c504d06c12d4c1c886",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotReaderReview.md",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 1784,
+      "sha256": "d8761738d0bbf5bcc868ba425670661fedf20823d3d7cc0be0b4a9b2ddc002f6",
+      "git_blob": "9f6a8ba92daf13c9a7f250a03d575eade5a34aef",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/unit-pivot-declarations.txt",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 59,
+      "sha256": "c2f629cd400621777dab8592d7197850f4ca78ef47df0229bf3e00627555e859",
+      "git_blob": "87cd1bbe8099b69648aca74ae4960f66c465964d",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 13407,
+      "sha256": "0b5afa65b4a67b19cb213ba1091cde9eb6bc58d8ac74f411358175c90cf29695",
+      "git_blob": "ec49bdf93479626710a750c62a0bbb25c33ab0d8",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/PhysicalStressToCubicOwnerHandoff.md",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 7123,
+      "sha256": "f84afbfda0fe0b3f2b2fbef58b45d20545bc0ff9bba5c2a4ae8819b1fb2caf73",
+      "git_blob": "ff0a21ced88ddd534951b4028557545b745786ce",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/PhysicalStressToCubicOwnerHandoffReview.md",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 3692,
+      "sha256": "3e8c14bc0edd20c5d11aff81d480746a3b80af5adfcee26e3f5c6186dce8077d",
+      "git_blob": "a654fcae7015bd674df49ef7437e55b90b6e27cc",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-phase1-proposals.json",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 33959,
+      "sha256": "649c86e8a59910fe82dad11718d9b55c51e7fa9926316786bed5edb88df5db78",
+      "git_blob": "31f1ddd76e2f9ec35032584b19dc2d22cc02d481",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-failure-repair-archive-publication.json",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 6844,
+      "sha256": "9ddc3a9f7a1ed8aeed59b335f0333f2e901a3c0771e54fb2a6c1ed0bd12a36fe",
+      "git_blob": "49d454163fd62e835779af09710dc96e2384c998",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cubic-failure-repair-archive-independent-readback.json",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "utf8_bytes": 21660,
+      "sha256": "3472de63d8e21de70f762925c2f91cf4a442f4bfa71ba3c2d0626e54594f70da",
+      "git_blob": "d1c514625e6e3a41ee2b17e3f1b2c9188e640e16",
+      "matches_full_local_bytes": true,
+      "matches_reported_git_blob": true
+    }
+  ],
+  "verified_files": 11,
+  "verified_utf8_bytes": 113983,
+  "fixed_compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "files": [
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotBlueprint.md",
+        "status": "added",
+        "additions": 84,
+        "deletions": 0,
+        "changes": 84,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotConsumerPlan.md",
+        "status": "added",
+        "additions": 46,
+        "deletions": 0,
+        "changes": 46,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotReaderReview.md",
+        "status": "added",
+        "additions": 7,
+        "deletions": 0,
+        "changes": 7,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotReview.md",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0,
+        "changes": 17,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/PhysicalStressToCubicOwnerHandoff.md",
+        "status": "added",
+        "additions": 29,
+        "deletions": 0,
+        "changes": 29,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/PhysicalStressToCubicOwnerHandoffReview.md",
+        "status": "added",
+        "additions": 12,
+        "deletions": 0,
+        "changes": 12,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/dag.json",
+        "status": "modified",
+        "additions": 86,
+        "deletions": 0,
+        "changes": 86,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/unit-pivot-declarations.txt",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/cubic-failure-repair-archive-independent-readback.json",
+        "status": "added",
+        "additions": 447,
+        "deletions": 0,
+        "changes": 447,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/cubic-failure-repair-archive-publication.json",
+        "status": "added",
+        "additions": 210,
+        "deletions": 0,
+        "changes": 210,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/unit-pivot-phase1-proposals.json",
+        "status": "added",
+        "additions": 41,
+        "deletions": 0,
+        "changes": 41,
+        "previous_filename": null
+      }
+    ]
+  },
+  "added": 10,
+  "modified": 1,
+  "changes_outside_owned_scope": 0,
+  "lean_changed_paths": 0,
+  "tree_verification": {
+    "oldroot": {
+      "sha": "6404c4e152edd02f38a880d752511133040c204a",
+      "git_trees_reconstructed": 1
+    },
+    "newroot": {
+      "sha": "c1d045af94e0fe51ebb332b4674a1d02ee005189",
+      "git_trees_reconstructed": 1
+    },
+    "oldce": {
+      "sha": "cf5c08e9cf8daccd5d26bae735275112d62a1d10",
+      "git_trees_reconstructed": 1
+    },
+    "newce": {
+      "sha": "619ee8d2c38540333192ff9e65c1be6285dd9625",
+      "git_trees_reconstructed": 1
+    },
+    "oldown": {
+      "sha": "f9d0219ae2d7f1b3d2090161ada8c4e89599319c",
+      "git_trees_reconstructed": 7
+    },
+    "newown": {
+      "sha": "c1a1000d21d81b2fa8211e612537e27dbe3d59d4",
+      "git_trees_reconstructed": 7
+    },
+    "root_unchanged_siblings": 12,
+    "ce_unchanged_siblings": 29,
+    "owned_blob_counts": [
+      134,
+      144
+    ],
+    "modified_existing_leaves": [
+      "dag.json"
+    ],
+    "old_leaves_removed": 0,
+    "total_reconstructed_trees": 18
+  },
+  "parent_dag": {
+    "ref": "af1ffdddd046c60f47a354c4df2da7b631ce3024",
+    "utf8_bytes": 10534,
+    "sha256": "c0edf50ed7b3e83d9f46e4c63be4a5ecdc709e098029b6881b614c429e7ea8af",
+    "git_blob": "f1bca1f84344c50fd68f79fe881a38d2c8b3d3b4"
+  },
+  "dag": {
+    "prior_nodes_preserved_in_order": 25,
+    "other_top_level_fields_preserved": true,
+    "resulting_nodes": 32,
+    "new_nodes": [
+      {
+        "id": "T306.UP-SCALE",
+        "file": "CubicWitnessUnitPivot.lean",
+        "names": [],
+        "kind": "internal-proof-obligation",
+        "dependencies": [
+          "T306.CP1",
+          "Mathlib.Algebra.MvPolynomial.Monad"
+        ],
+        "target": "Actual CP evaluation scales by any witness scalar over every commutative K-algebra",
+        "status": "planned-uncompiled"
+      },
+      {
+        "id": "T306.UP-SUBST",
+        "file": "CubicWitnessUnitPivot.lean",
+        "names": [],
+        "kind": "internal-proof-obligation",
+        "dependencies": [
+          "T306.CP1",
+          "Mathlib.Algebra.MvPolynomial.Monad",
+          "Mathlib.Logic.Equiv.Prod"
+        ],
+        "target": "Actual bind substitution equals evaluation at the tuple with pivot one",
+        "status": "planned-uncompiled"
+      },
+      {
+        "id": "T306.UP-FWD",
+        "file": "CubicWitnessUnitPivot.lean",
+        "names": [],
+        "kind": "internal-proof-obligation",
+        "dependencies": [
+          "T306.UP-SCALE",
+          "T306.UP-SUBST",
+          "Mathlib.RingTheory.Localization.Away.Basic"
+        ],
+        "target": "An actual chart ring homomorphism yields its unit pivot and normalized actual equations",
+        "status": "planned-uncompiled"
+      },
+      {
+        "id": "T306.UP-BWD",
+        "file": "CubicWitnessUnitPivot.lean",
+        "names": [],
+        "kind": "internal-proof-obligation",
+        "dependencies": [
+          "T306.UP-SCALE",
+          "T306.UP-SUBST",
+          "Mathlib.RingTheory.Ideal.Quotient.Basic",
+          "Mathlib.RingTheory.Localization.Away.Basic"
+        ],
+        "target": "Unit times normalized actual coordinates descends through the generator ideal and localization",
+        "status": "planned-uncompiled"
+      },
+      {
+        "id": "T306.UP-INVERSE",
+        "file": "CubicWitnessUnitPivot.lean",
+        "names": [],
+        "kind": "internal-proof-obligation",
+        "dependencies": [
+          "T306.UP-FWD",
+          "T306.UP-BWD"
+        ],
+        "target": "The complete point maps are mutual inverses by three ring-hom extensionality steps and units extensionality",
+        "status": "planned-uncompiled"
+      },
+      {
+        "id": "T306.UP1",
+        "file": "CubicWitnessUnitPivot.lean",
+        "names": [
+          "cubicWitness_unitPivotFiber"
+        ],
+        "dependencies": [
+          "T306.UP-INVERSE"
+        ],
+        "interfaceAlignment": "T306.CP1 actual generator ideal; T306.NI1 spectral support; T306.PJ1 field-valued specialization",
+        "consumer": "SignedPencils:P01.04.c represented fixed-data unit-pivot point fiber before projection and dimension estimates",
+        "status": "specified-uncompiled"
+      },
+      {
+        "id": "T306.UP-AUDIT",
+        "file": "CubicWitnessUnitPivotChecks.lean",
+        "dependencies": [
+          "T306.UP1"
+        ],
+        "consumer": "One full sole-import anonymous contract and actual public type/axiom audit",
+        "status": "planned-not-run"
+      }
+    ]
+  },
+  "absent_implementation_paths": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivot.lean",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "http_status": 404,
+      "response": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotChecks.lean",
+      "ref": "6e41a05930428d487f8969c5db6b0aa2177ec8a0",
+      "http_status": 404,
+      "response": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    }
+  ],
+  "phase_one_claim": 7465302071,
+  "producer_header": {
+    "utf8_bytes": 1956,
+    "sha256": "de5c3279f1cf8ed8b92a745fe0c2d4eb483ef789e4ac90f5ada7ca8c11f9fd87",
+    "git_blob": "04af11c4e7dd0623ff29505ac7353750aff200a3"
+  },
+  "reader_header": {
+    "utf8_bytes": 1763,
+    "sha256": "452abfa5e24e298bfaf2d13c4c7d119abd375e66634d9df17123fd788fed92d3",
+    "git_blob": "c6b0a13180974aa8edc1463cfa3fb14fc6864eb4"
+  },
+  "common_binders_and_result": {
+    "utf8_bytes": 1652,
+    "sha256": "4d587b4eaa2fec4f30ecf5eda2c9f083468ecf1eeb0e239f473460d14db27999",
+    "git_blob": "fb5d7d1f9099e871d7e44375a592859f67d98cb1"
+  },
+  "declared_public_name": "CriticalEmbedding.ThirdBatch06.cubicWitness_unitPivotFiber",
+  "restored_proposals": [
+    {
+      "id": "CubicWitnessUnitPivot-Proposal.md",
+      "source_at_capture": "intake/CubicWitnessUnitPivot-Proposal.md",
+      "role": "original-unclaimed-proposal-before-scheme-wording-clarification",
+      "utf8_bytes": 10032,
+      "sha256": "9f2d9ca0a9ea65f015ce4d14eb64f4011ec38c9300783ca69d2a10a22e80ac94",
+      "git_blob": "3a2dd70c279e2bb0ad4e9305131cad8df08b0f84",
+      "matches_full_local_bytes": true
+    },
+    {
+      "id": "CubicWitnessUnitPivot-Proposal-clarified.md",
+      "source_at_capture": "intake/CubicWitnessUnitPivot-Proposal-clarified.md",
+      "role": "single-paragraph-clarification-with-identical-public-header",
+      "utf8_bytes": 10063,
+      "sha256": "57acab6ce8cb0b0b57794cebe635e9c592d4704bd9aa09ea1d3251a8eb370247",
+      "git_blob": "8b8a63352591d16b7049590b19111bcbd3e12528",
+      "matches_full_local_bytes": true
+    },
+    {
+      "id": "CubicWitnessUnitPivotConsumerPlan.md",
+      "source_at_capture": "intake/CubicWitnessUnitPivotConsumerPlan.md",
+      "role": "original-reader-plan-before-claim-status-update",
+      "utf8_bytes": 5225,
+      "sha256": "5dbb6a0e04e99d4eee3bbd518503f55825721b81baf94d0f3a0a469aa77c47d7",
+      "git_blob": "b1b97dda68c8f3d3e542e6fc9367016f0b26bd4f",
+      "matches_full_local_bytes": true
+    },
+    {
+      "id": "PhysicalStressToCubicOwnerHandoff.md",
+      "source_at_capture": "intake/PhysicalStressToCubicOwnerHandoff.md",
+      "role": "original-handoff-superseded-by-reviewed-three-point-correction",
+      "utf8_bytes": 6666,
+      "sha256": "2393ebc932cea3f1c0668fc4767806a08bfaf55749e6caf931ad5c28e88b5254",
+      "git_blob": "c48dd3aada6e2c7ad836e2f291201c328c39e007",
+      "matches_full_local_bytes": true
+    }
+  ],
+  "restored_raw_utf8_bytes": 31986,
+  "physical_handoff_corrected_lines": [
+    11,
+    13,
+    25
+  ],
+  "prior_failure_repair_post_receipts": {
+    "commit": "b9168e342030df8a1ed78ca6c948c9ea14aa172e",
+    "paths": [
+      "verification/cubic-failure-repair-archive-publication.json",
+      "verification/cubic-failure-repair-archive-independent-readback.json"
+    ]
+  },
+  "new_native_acceptances": 0,
+  "native_invocations_in_this_readback": 0,
+  "scope": "Readback of the registered phase-one plan, internal proof graph, reader contract, reviews and recovery material. The two canonical implementation paths returned HTTP 404 at this commit. The receipt is a post-publication record."
+}

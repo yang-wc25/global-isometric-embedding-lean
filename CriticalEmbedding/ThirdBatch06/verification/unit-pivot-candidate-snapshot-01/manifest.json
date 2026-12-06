@@ -1,0 +1,91 @@
+{
+  "schema": "up1-candidate-snapshot-manifest",
+  "captured_utc": "2026-12-06T21:44:20.268880+00:00",
+  "snapshot_file": "snapshot.json",
+  "snapshot_utf8_bytes": 28072,
+  "snapshot_sha256": "866f044c671faf04bcc4861b61911f6551f42c00109f1aec9d9e0d2b35a5a174",
+  "snapshot_git_blob": "48d5274bb125e6a4bc21ed4be23a30be2836c5b0",
+  "source_count": 2,
+  "source_raw_utf8_bytes": 11013,
+  "evidence_count": 4,
+  "evidence_raw_utf8_bytes": 13325,
+  "canonical_lean_count_at_capture": 10,
+  "canonical_sha256_at_capture": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": "b546ee1620c2aa782eb6ad40485f40fb9d5923d07e221733067475681a7ddf1a",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": "e0cc14023e6b6e3caab1a3ebaa67dc08c516557ffcb6a88426b85a92c82c0680",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/CubicTensor.lean": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": "0a98f1e979eaa19690046aac79e4dc72a2770b0f2ba8b75aa8b5ba700b212ad3"
+  },
+  "source_identifiers": {
+    "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivot.lean": {
+      "utf8_bytes": 8950,
+      "sha256": "6b0d0251497f13bd089670eafe9f6e028e3114aa50d328e4cb96d682db2c8e84",
+      "git_blob": "582cfc7f011a2ac3424d4a92bc4aa5dfa619016d"
+    },
+    "CriticalEmbedding/ThirdBatch06/CubicWitnessUnitPivotChecks.lean": {
+      "utf8_bytes": 2063,
+      "sha256": "ccf571ce61a58d738703b68731ffcee6a4e3d37e3bb6ed82a4116764a0c1ca10",
+      "git_blob": "4c424ea33b705c45818e1e4bc3eb360f5378d44a"
+    }
+  },
+  "evidence_identifiers": {
+    "candidate-audit": {
+      "utf8_bytes": 3969,
+      "sha256": "af03c09de7e3d3fc4f598082fb6daa9b4193cd0878e2320d9dcfdf59de8af07a",
+      "git_blob": "97926c40bed1f29a587c5741f1d7f5f53af5d836"
+    },
+    "dependency-inventory": {
+      "utf8_bytes": 2316,
+      "sha256": "f5413662f92b779345a74f97e3029d2b5d4708689fbbf1cb87704fed07ec7e90",
+      "git_blob": "43e34ee50dbfff6b5165cdd44d764cd443164d13"
+    },
+    "pending-up1-adapter": {
+      "utf8_bytes": 4871,
+      "sha256": "df660b0a22dfc52cca4aae652cc85bbfca18da7183e75f12f36215e79a950f0d",
+      "git_blob": "4cfdf45dbbbf3a95295712e6a8ad066ca4f2496d"
+    },
+    "adapter-static-review": {
+      "utf8_bytes": 2169,
+      "sha256": "3000a3168c6fdb80c6067a58a716070c0d4f535c3b0fbb69e0452fa1d7a88571",
+      "git_blob": "f6f72cf4d1eb13fc089ed07f78dd1a3929b5353c"
+    }
+  },
+  "joint_native_summary_at_capture": {
+    "session": 74499,
+    "created_utc": "2026-12-06T21:17:31.528713+00:00",
+    "status": "waiting-for-existing-lock",
+    "record_count": 0,
+    "exit_code": null
+  },
+  "predecessor_archives": [
+    {
+      "commit": "b9168e342030df8a1ed78ca6c948c9ea14aa172e",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/cubic-package-failure-and-repair02-01"
+    },
+    {
+      "commit": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01"
+    },
+    {
+      "commit": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/smooth-candidate-snapshot-01"
+    },
+    {
+      "commit": "b373d2079fa5c0419b1a57d98b2cc202709572e5",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/nonzero-candidate-snapshot-01"
+    }
+  ],
+  "intended_later_canonical_count": 18,
+  "private_replay_inputs_for_up1": 0,
+  "actual_native_acceptances_added": 0,
+  "canonical_lean_paths_added": 0,
+  "public_names_added_to_canonical_source": 0,
+  "historically_accepted_public": 11,
+  "historically_accepted_anonymous": 6
+}
