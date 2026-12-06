@@ -1,0 +1,79 @@
+{
+  "scope": "T24 offline archive: root actual postpublication recovery readback",
+  "at_utc": "2026-12-06 07:09:27 UTC",
+  "status": "verified actual immutable publication; no new Lean run",
+  "replaces_unrecoverable_unpublished_root_receipt": {
+    "bytes": 2808,
+    "git_blob_sha1": "ba9ed771550a5e7f8b8e0d7602f79fe54e1c2911",
+    "sha256": "d06dc8796db4f4e0d7ba8117c75ac8aa845d4599804ec3ebd17bf4488cec5037",
+    "original_at_utc": "2026-12-06 06:46:17 UTC",
+    "status": "historical exact body lost with code-mode store; unpublished blob GET 404; identity preserved as historical metadata only"
+  },
+  "method": "new full GitHub GETs of current main ref, published and parent commits, both complete recursive trees, all five immutable payloads; independent earlier exact 999-byte actual-post receipt recovered from conversation",
+  "main": "b02fa7c2046136c67374f41b11af461aefca437b",
+  "commit": "b02fa7c2046136c67374f41b11af461aefca437b",
+  "sole_parent": "e89483d3f9ed66cbd529be82be0c7b6b3adda5b0",
+  "tree": "2db11f633982f53aba76a8b885c26ed0c69764e7",
+  "parent_tree": "21e25bd50281cba27a7d5bfa0366b8cfdd70db8e",
+  "complete_tree_blobs": [
+    10939,
+    10944
+  ],
+  "delta": {
+    "added": 5,
+    "modified": 0,
+    "deleted": 0,
+    "all_old_path_type_mode_blob_size_equal": true
+  },
+  "full_read_files": [
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-01/FirstJetReparametrization.lean.txt",
+      "bytes": 2271,
+      "git_blob_sha1": "0a4cb7bcde745ae0606707d7f26818b589f990f2",
+      "sha256": "80f2fef0f554738fa0b12fd8b61b6d7a8bf569d30d1e52c2cacd764ba69c946a"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-01/REVIEW.json",
+      "bytes": 62882,
+      "git_blob_sha1": "558c67fba8858f352e6c45d1fea29211757d4e37",
+      "sha256": "7987ae7875608a740a51558758c106404842945aceae7f465e7d06ab6b6ca795"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-01/STATUS.md",
+      "bytes": 10985,
+      "git_blob_sha1": "3a3d1a2a21c6eea7a462a8dca844f6f60a784b97",
+      "sha256": "3eff98fd95868ca7785e73039e071c5e02fb8ccdd9924e664df6a9febcc1ec5a"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-phase1-publication-independent.json",
+      "bytes": 983,
+      "git_blob_sha1": "7cb2a2b9e25109b10379139a5520c0e9808bc413",
+      "sha256": "11d54007263ce9184a2af10fbbe516f4fe650c5b3041efc8118ad59e441be87c"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-phase1-publication-root.json",
+      "bytes": 2630,
+      "git_blob_sha1": "ebba307defff7deb8299b7e5f5ee4de881134462",
+      "sha256": "7f32a0bb536c760ecafde3d93f88f5182e08b1eced40cf582ff4c91250dc2ff9"
+    }
+  ],
+  "total_full_file_bytes": 79751,
+  "candidate_git": "0a4cb7bcde745ae0606707d7f26818b589f990f2",
+  "canonical_T24_Lean": false,
+  "T24_native_commands": 0,
+  "T24_native_acceptances": 0,
+  "B10_cumulative_native_names": 98,
+  "last_joint_native_names": 96,
+  "T18_postpublication_R3": "UNKNOWN",
+  "Theorem1": "OPEN"
+}

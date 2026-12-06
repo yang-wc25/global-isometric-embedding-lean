@@ -1,0 +1,591 @@
+{
+  "format_version": 1,
+  "scope": "Reference L15-L16 projected normal jet reuse handoff; documentation and evidence only",
+  "prepared_at_utc": "2026-12-06 07:10:26 UTC",
+  "main_basis": "b02fa7c2046136c67374f41b11af461aefca437b",
+  "main_tree": "2db11f633982f53aba76a8b885c26ed0c69764e7",
+  "document": {
+    "path": "CriticalEmbedding/NewBatch10/ProjectedNormalJetReuseHandoff.md",
+    "bytes": 8851,
+    "git_blob_sha1": "1e4a524b916e0d4a7c026b17a914255525f8759c",
+    "sha256": "eeed3c4ab3762606a2b8dfe39e5402c33d7b856685e8040493596812c06d5fe3"
+  },
+  "claims": {
+    "new_claims": 0,
+    "owner_comment": 7415607827,
+    "T24_previous_claim": 7452806585,
+    "full_Issue_1_comments": 569,
+    "last_comment": 7453294178,
+    "ledger_sha256": "4718a80760d8de3b8617923c1888e52e2a034b12d45376b5bd010072e59bdc90",
+    "foreign_B01_second_map_quotient_rank_comment": 7453173125,
+    "ownership_unchanged": true
+  },
+  "root_checks": {
+    "new_Lean_commands": 0,
+    "new_canonical_Lean_files": 0,
+    "new_Lean_declarations": 0,
+    "whole_project_build_executed": false,
+    "main_theorem_proof": false,
+    "Theorem1": "OPEN",
+    "selection": "Reuse the existing actual normal prebundle and finite supported global section family. No new projector-jet wrapper."
+  },
+  "source_groups": {
+    "selected_13": {
+      "count": 13,
+      "total_utf8_bytes": 81283,
+      "complete_import_closure": false,
+      "files": [
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean",
+          "bytes": 7949,
+          "git_blob_sha1": "6fe2daf97f5e5dcd6e0c4b00b23a9fbeff2a3a1f",
+          "sha256": "a2f79b96a4b522f824d1c2a80f18a3810b9ce09a8cce5677eb366ab1b1fa0856"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/Stress/BundleSupportedVariations.lean",
+          "bytes": 4993,
+          "git_blob_sha1": "567e1c4a603ed944e47a091c55a3c175354405c1",
+          "sha256": "0b3b67a32264f09ae560cdd4f555f3383e2f2aed4364770292bb5050006fa3fd"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/Reference/NearbyPlanePolar.lean",
+          "bytes": 2847,
+          "git_blob_sha1": "25ad840a1ca478945eac4520afcdf3013a4d8a87",
+          "sha256": "c6886b93460e7015d8fad383c3a5f080fe3e96138a6acd1e3c4d9cf61798c336"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/Stress/ReferenceNormalVariations.lean",
+          "bytes": 5409,
+          "git_blob_sha1": "35585f171e70c9bcfae88cf4fe19db901a9e2ac4",
+          "sha256": "5fd47e6b58c03f9802bc61ced4dd20edb9b45de32fb26a2e60bb27179c5e0eec"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean",
+          "bytes": 10040,
+          "git_blob_sha1": "3808fc3964eb0c7e934359a421fdba27e5101b73",
+          "sha256": "6037a0e72eb1747b2a78a7837ed672d2c519fd1f88c6890fc3bc199792dba4dd"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/Stress/Verification/BundleSupportedVariations.strict06.json",
+          "bytes": 807,
+          "git_blob_sha1": "8ab2074ece5e6307eaadaf91bd8a2ce8023868a2",
+          "sha256": "ecedbe2c350ffb3a2d3758d1fbe0627bb462895a298c9519fca75dab2ced6a64"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/Stress/Verification/BundleSupportedVariations.strict06.log",
+          "bytes": 468,
+          "git_blob_sha1": "56f4a983f90689004ac8aa8d5d1283f2689bb840",
+          "sha256": "d2881b00d952d13ec8d435360620ca5c95065b5a5c54e20e50d0e038136e566f"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/Stress/Verification/ReferenceNormalVariations.strict06.json",
+          "bytes": 807,
+          "git_blob_sha1": "f2d83c394ed710b1d1bc1dfe9e71af072453c20e",
+          "sha256": "2151b4203bf338940a6d4eb187c2a8c2999965df979aa4f957af2238dc9e100b"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/Stress/Verification/ReferenceNormalVariations.strict06.log",
+          "bytes": 851,
+          "git_blob_sha1": "4066c1c5aca0730b0751309de7043242e752de0e",
+          "sha256": "bbd6fed1da07dfc527fc8766e428420475d037bbb29f08d7ae880e38414860bb"
+        },
+        {
+          "repo": "leanprover-community/mathlib4",
+          "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "path": "Mathlib/LinearAlgebra/Projection.lean",
+          "bytes": 36389,
+          "git_blob_sha1": "ee8e2da094ad7b150881c52490138a35da4226f2",
+          "sha256": "675d812122f84821e9d2300527f912a737c855969ff7bea037c6b69837741b8c"
+        },
+        {
+          "repo": "yang-wc25/global-embedding-lean",
+          "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+          "path": "src/Upgrade/Round2/GaugeProduct.lean",
+          "bytes": 6224,
+          "git_blob_sha1": "567216f4e30beb6db13329e18d0c7a59ab14e106",
+          "sha256": "4066d17b2bed5f46b0abd267ca66125258b441d776ab33f011d09ea4e4d02182"
+        },
+        {
+          "repo": "yang-wc25/global-embedding-lean",
+          "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+          "path": "src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean",
+          "bytes": 2569,
+          "git_blob_sha1": "fa024241bf9f87b1e977b222ed8ab9f7d25e7b34",
+          "sha256": "486cabd8310b79210fff5354f1ac6747dc6956f04541b67b17bb4ba9d705f4b3"
+        },
+        {
+          "repo": "yang-wc25/global-embedding-lean",
+          "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+          "path": "src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+          "bytes": 1930,
+          "git_blob_sha1": "810ffaf26e495d5b8e9b61b5d02032272a409a42",
+          "sha256": "044d86937fc34bda2aa2cb832d2e2b2ba3ee32dbcedc27c1f59795fdb8a9c9ba"
+        }
+      ]
+    },
+    "additional_11": {
+      "count": 11,
+      "total_utf8_bytes": 330434,
+      "groups": "The full fixed paper, scalar chart rank theorem, Mathlib Span.Basic and all eight existing uncompiled T19-T24 texts. Kept separate from the 13 selected inputs.",
+      "files": [
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProducts.lean.txt",
+          "bytes": 4320,
+          "git_blob_sha1": "8ad659478fee48bbcd0eefeaf09621420906044e",
+          "sha256": "7ceb28bb0e30fa099287168d5ba0b6a08f149de7feaffa2c57f4bb42b8308edc"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProductsChecks.lean.txt",
+          "bytes": 2274,
+          "git_blob_sha1": "04f537aebacd8d001b1ae05b144bbf4793ef6d55",
+          "sha256": "08d42bbd19ed41087dbeb6061532fd125186475566fd004386b2b2acf5e42dde"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameter.lean.txt",
+          "bytes": 2046,
+          "git_blob_sha1": "4818833abfad6aec7f81196f8d8c56f83a492c82",
+          "sha256": "1d999c99b9fd0b43880deaed15f02abdfd98bce4aa4356db47b724eb8017a205"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameterChecks.lean.txt",
+          "bytes": 2114,
+          "git_blob_sha1": "243d6ae7c5a38936c08a8afe1c08076dd494bea5",
+          "sha256": "6b017ac49a09554005233b16c054a407172989d4c69d72fa9a02a9c1da14c9a9"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-offline-draft-01/FirstJetSpacetimeChecks.lean.txt",
+          "bytes": 5976,
+          "git_blob_sha1": "f456ee6a54537629aa283f8ac0d325583724552d",
+          "sha256": "f6077ebede7775ada87c1a5f9e66c29076712b5e2f9e7a08f7528a4cc5725844"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-offline-draft-01/FirstJetScalarWeight.lean.txt",
+          "bytes": 2051,
+          "git_blob_sha1": "1b1995ca674fb74d3805e048dd700faea710ead7",
+          "sha256": "6aae9735430a101d7a36c6c74c4dfb9a336dd8f292427c69ec325e9cb5aab54c"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-01/FirstJetCoordinateChange.lean.txt",
+          "bytes": 2405,
+          "git_blob_sha1": "8d99c58f33fb6cdd1301237934378f9d1283ccce",
+          "sha256": "7979a71e5446e7e4f19e64777adf01f57b70ae4eeba72cea11639d3f364f337c"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean",
+          "bytes": 3422,
+          "git_blob_sha1": "d8adac9c930d4b454de7bf6cfa04674153351ff9",
+          "sha256": "f472787ba13cd7f936de0ba65d6a7af965d79d90ba99281a8226f313e525703d"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding",
+          "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+          "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+          "bytes": 262476,
+          "git_blob_sha1": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+          "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b"
+        },
+        {
+          "repo": "leanprover-community/mathlib4",
+          "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "path": "Mathlib/LinearAlgebra/Span/Basic.lean",
+          "bytes": 41079,
+          "git_blob_sha1": "41164b1b77c2207f7d074a7cb3894c142869adb7",
+          "sha256": "fa19daee6f4397fff5f4cd846dd494c1a313064da5323e8e0a24f271095e2478"
+        },
+        {
+          "repo": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-01/FirstJetReparametrization.lean.txt",
+          "bytes": 2271,
+          "git_blob_sha1": "0a4cb7bcde745ae0606707d7f26818b589f990f2",
+          "sha256": "80f2fef0f554738fa0b12fd8b61b6d7a8bf569d30d1e52c2cacd764ba69c946a"
+        }
+      ]
+    },
+    "existing_T18": {
+      "from": "separate accepted-name reconstruction inputs",
+      "path": "CriticalEmbedding/NewBatch10/OperatorEvaluationRange.lean",
+      "bytes": 3371,
+      "git_blob_sha1": "76a1495af799a79d8f241896d48eaa35924681be",
+      "sha256": "816c68eb76fbcf2d6665b40a869abb3f6ae38cecf9eafe5b0a771de69f906384"
+    },
+    "count_groups_may_overlap": "These input groups describe different read scopes. Do not add them and call the result distinct files or a whole dependency closure."
+  },
+  "historical_Stress_native_source_log_bindings": [
+    {
+      "receipt": {
+        "path": "CriticalEmbedding/Stress/Verification/BundleSupportedVariations.strict06.json",
+        "bytes": 807,
+        "git": "8ab2074ece5e6307eaadaf91bd8a2ce8023868a2",
+        "sha256": "ecedbe2c350ffb3a2d3758d1fbe0627bb462895a298c9519fca75dab2ced6a64"
+      },
+      "source": {
+        "path": "CriticalEmbedding/Stress/BundleSupportedVariations.lean",
+        "bytes": 4993,
+        "git": "567e1c4a603ed944e47a091c55a3c175354405c1",
+        "sha256": "0b3b67a32264f09ae560cdd4f555f3383e2f2aed4364770292bb5050006fa3fd"
+      },
+      "log": {
+        "path": "CriticalEmbedding/Stress/Verification/BundleSupportedVariations.strict06.log",
+        "bytes": 468,
+        "git": "56f4a983f90689004ac8aa8d5d1283f2689bb840",
+        "sha256": "d2881b00d952d13ec8d435360620ca5c95065b5a5c54e20e50d0e038136e566f"
+      },
+      "historical_command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Stress/BundleSupportedVariations.lean"
+      ],
+      "checked_at_utc": "2026-12-04T21:23:23.482187+00:00",
+      "exit_status": 0,
+      "elapsed_seconds": 4.684,
+      "axiom_queries": [
+        {
+          "name": "CriticalEmbedding.Stress.cutoffAtlasFrame_support",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CriticalEmbedding.Stress.cutoffAtlasFrame_contMDiff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CriticalEmbedding.Stress.cutoffAtlasFrame_eq_basisAt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CriticalEmbedding.Stress.exists_finite_supported_spanning_sections",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "source_and_log_exact": true,
+      "new_Lean_commands": 0
+    },
+    {
+      "receipt": {
+        "path": "CriticalEmbedding/Stress/Verification/ReferenceNormalVariations.strict06.json",
+        "bytes": 807,
+        "git": "f2d83c394ed710b1d1bc1dfe9e71af072453c20e",
+        "sha256": "2151b4203bf338940a6d4eb187c2a8c2999965df979aa4f957af2238dc9e100b"
+      },
+      "source": {
+        "path": "CriticalEmbedding/Stress/ReferenceNormalVariations.lean",
+        "bytes": 5409,
+        "git": "35585f171e70c9bcfae88cf4fe19db901a9e2ac4",
+        "sha256": "5fd47e6b58c03f9802bc61ced4dd20edb9b45de32fb26a2e60bb27179c5e0eec"
+      },
+      "log": {
+        "path": "CriticalEmbedding/Stress/Verification/ReferenceNormalVariations.strict06.log",
+        "bytes": 851,
+        "git": "4066c1c5aca0730b0751309de7043242e752de0e",
+        "sha256": "bbd6fed1da07dfc527fc8766e428420475d037bbb29f08d7ae880e38414860bb"
+      },
+      "historical_command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Stress/ReferenceNormalVariations.lean"
+      ],
+      "checked_at_utc": "2026-12-04T21:24:12.667682+00:00",
+      "exit_status": 0,
+      "elapsed_seconds": 6.536,
+      "axiom_queries": [
+        {
+          "name": "CriticalEmbedding.Stress.referenceNormalFourColumns_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CriticalEmbedding.Stress.referenceNormalFourColumns_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CriticalEmbedding.Stress.referenceNormalFourColumns_fixes",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CriticalEmbedding.Stress.referenceNormalFourColumns_finite_span",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CriticalEmbedding.Stress.referenceNormalFourColumns_contMDiff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CriticalEmbedding.Stress.referenceNormalFourColumns_pullback",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CriticalEmbedding.Stress.referenceHorizontalNormal_finrank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "source_and_log_exact": true,
+      "new_Lean_commands": 0
+    }
+  ],
+  "final_content_tickets": {
+    "definitions": {
+      "bytes": 515,
+      "git_blob_sha1": "b3813a7176811933334461f2c336cfd57c941bf4",
+      "sha256": "88dc47b4fa53cc8c231c9731fd40fc91f0f0af685264e41ebc63e983d36509f7",
+      "exact_utf8_text": "{\"role\":\"definitions_bridge\",\"status\":\"approved_final_handoff_documentation\",\"full_GET\":true,\"bytes\":8851,\"lines\":36,\"terminal_LF\":1,\"git\":\"1e4a524b916e0d4a7c026b17a914255525f8759c\",\"sha256\":\"eeed3c4ab3762606a2b8dfe39e5402c33d7b856685e8040493596812c06d5fe3\",\"previous_git\":\"711914277e75ddd97f205a8ccbd88452b712fc43\",\"only_change\":{\"line\":20,\"delta_bytes\":21,\"premise\":\"the original section reading is differentiable at z0\"},\"reverse_reproduces_previous_source\":true,\"new_claims\":0,\"native_commands\":0,\"findings\":[]}",
+      "parsed": {
+        "role": "definitions_bridge",
+        "status": "approved_final_handoff_documentation",
+        "full_GET": true,
+        "bytes": 8851,
+        "lines": 36,
+        "terminal_LF": 1,
+        "git": "1e4a524b916e0d4a7c026b17a914255525f8759c",
+        "sha256": "eeed3c4ab3762606a2b8dfe39e5402c33d7b856685e8040493596812c06d5fe3",
+        "previous_git": "711914277e75ddd97f205a8ccbd88452b712fc43",
+        "only_change": {
+          "line": 20,
+          "delta_bytes": 21,
+          "premise": "the original section reading is differentiable at z0"
+        },
+        "reverse_reproduces_previous_source": true,
+        "new_claims": 0,
+        "native_commands": 0,
+        "findings": []
+      }
+    },
+    "author": {
+      "bytes": 1124,
+      "git_blob_sha1": "4a1eb071d81360521ef5645ad7a49021e394e638",
+      "sha256": "89f06a9051d762b87b0a7cae28d4ed5147e4fe26b66845ea6d48faf56dd0b57a",
+      "exact_utf8_text": "{\"role\":\"theorem_proof\",\"scope\":\"Reference L15-L16 mathematical reuse handoff\",\"decision\":\"approve final\",\"document\":[8851,\"1e4a524b916e0d4a7c026b17a914255525f8759c\",\"eeed3c4ab3762606a2b8dfe39e5402c33d7b856685e8040493596812c06d5fe3\"],\"full_GET\":true,\"lines\":36,\"trailing_LF\":1,\"changed_lines_from_82c1d488\":[9,16,20],\"scalar_dictionary\":\"Fin 1, slot 0, one global parameter basis\",\"fixed_K\":\"pi_K(P_y u_j), norm gap <1 on a smaller chart\",\"support\":\"global value span unconditional for the ambient basis; extra cutoffs for local or relative support\",\"material_product_rule\":\"Pfield and section reading differentiable at z0; retain DP(h)v\",\"gauge_identity\":\"same-chart projector germ gives DP(h)P=(Id-P)DP(h)\",\"splitting_formula\":\"P,B differentiable; BP=0 and PP=P as germs; Id-P=RB at z0, BQ=0; DP(h)Q=-R(DB(h)Q)\",\"remaining_owner\":\"global family germ, joint smoothness, common small parameter, relative collar, Sard\",\"Stress_source_matched_historical_strict\":[{\"exit\":0,\"standard3_names\":4},{\"exit\":0,\"standard3_names\":7}],\"uncompiled\":[\"T19\",\"T20\",\"T23\",\"T24\"],\"new_native_runs\":0,\"new_claims\":0,\"new_Lean_declarations\":0}",
+      "parsed": {
+        "role": "theorem_proof",
+        "scope": "Reference L15-L16 mathematical reuse handoff",
+        "decision": "approve final",
+        "document": [
+          8851,
+          "1e4a524b916e0d4a7c026b17a914255525f8759c",
+          "eeed3c4ab3762606a2b8dfe39e5402c33d7b856685e8040493596812c06d5fe3"
+        ],
+        "full_GET": true,
+        "lines": 36,
+        "trailing_LF": 1,
+        "changed_lines_from_82c1d488": [
+          9,
+          16,
+          20
+        ],
+        "scalar_dictionary": "Fin 1, slot 0, one global parameter basis",
+        "fixed_K": "pi_K(P_y u_j), norm gap <1 on a smaller chart",
+        "support": "global value span unconditional for the ambient basis; extra cutoffs for local or relative support",
+        "material_product_rule": "Pfield and section reading differentiable at z0; retain DP(h)v",
+        "gauge_identity": "same-chart projector germ gives DP(h)P=(Id-P)DP(h)",
+        "splitting_formula": "P,B differentiable; BP=0 and PP=P as germs; Id-P=RB at z0, BQ=0; DP(h)Q=-R(DB(h)Q)",
+        "remaining_owner": "global family germ, joint smoothness, common small parameter, relative collar, Sard",
+        "Stress_source_matched_historical_strict": [
+          {
+            "exit": 0,
+            "standard3_names": 4
+          },
+          {
+            "exit": 0,
+            "standard3_names": 7
+          }
+        ],
+        "uncompiled": [
+          "T19",
+          "T20",
+          "T23",
+          "T24"
+        ],
+        "new_native_runs": 0,
+        "new_claims": 0,
+        "new_Lean_declarations": 0
+      }
+    },
+    "independent": {
+      "bytes": 1361,
+      "git_blob_sha1": "1d07d1f99323cdb39bab33630790a781d11c9167",
+      "sha256": "fdeec05589d8ab7552e45ac45ad5eaa6a17584874fbf2934e0199aabc92a3b14",
+      "exact_utf8_text": "{\"scope\":\"T24 projected-normal-jet geometry handoff, independent final content review\",\"at_utc\":\"2026-12-06 06:56:33 UTC\",\"decision\":\"approved as mathematical handoff\",\"file\":\"CriticalEmbedding/NewBatch10/ProjectedNormalJetReuseHandoff.md\",\"bytes\":8851,\"git\":\"1e4a524b916e0d4a7c026b17a914255525f8759c\",\"sha256\":\"eeed3c4ab3762606a2b8dfe39e5402c33d7b856685e8040493596812c06d5fe3\",\"lines\":36,\"terminal_LF\":1,\"changed_lines_from_7988\":[9,16,20],\"checked_fixed_source_and_evidence_blobs\":13,\"checked_bytes\":81283,\"extra_scalar_rank_bytes\":3422,\"extra_paper_and_Reference_L15_L16_checked\":true,\"findings\":[\"same immersion, literal normal prebundle and one supported global finite family\",\"Fin 1 slot 0 and one fixed parameter basis; all c use the same window\",\"local projection gap below 1 gives zero detection; global value span needs no cutoff\",\"open chart and hP give both differentiabilities; real DP term retained and germ identity implies idempotence\",\"kernel formula needs hB, hP, both germ identities, pointwise splitting and Q in ker B\",\"boundaryless-model and boundaryless-manifold requirements distinguished; collar, common Sard and multiple marks remain open\"],\"original_owner_comment\":7415607827,\"historical_Stress_strict_exit\":[0,0],\"historical_standard3_queries\":[4,7],\"new_native_commands\":0,\"new_claims\":0,\"new_Lean_declarations\":0,\"Theorem1\":\"OPEN\"}",
+      "parsed": {
+        "scope": "T24 projected-normal-jet geometry handoff, independent final content review",
+        "at_utc": "2026-12-06 06:56:33 UTC",
+        "decision": "approved as mathematical handoff",
+        "file": "CriticalEmbedding/NewBatch10/ProjectedNormalJetReuseHandoff.md",
+        "bytes": 8851,
+        "git": "1e4a524b916e0d4a7c026b17a914255525f8759c",
+        "sha256": "eeed3c4ab3762606a2b8dfe39e5402c33d7b856685e8040493596812c06d5fe3",
+        "lines": 36,
+        "terminal_LF": 1,
+        "changed_lines_from_7988": [
+          9,
+          16,
+          20
+        ],
+        "checked_fixed_source_and_evidence_blobs": 13,
+        "checked_bytes": 81283,
+        "extra_scalar_rank_bytes": 3422,
+        "extra_paper_and_Reference_L15_L16_checked": true,
+        "findings": [
+          "same immersion, literal normal prebundle and one supported global finite family",
+          "Fin 1 slot 0 and one fixed parameter basis; all c use the same window",
+          "local projection gap below 1 gives zero detection; global value span needs no cutoff",
+          "open chart and hP give both differentiabilities; real DP term retained and germ identity implies idempotence",
+          "kernel formula needs hB, hP, both germ identities, pointwise splitting and Q in ker B",
+          "boundaryless-model and boundaryless-manifold requirements distinguished; collar, common Sard and multiple marks remain open"
+        ],
+        "original_owner_comment": 7415607827,
+        "historical_Stress_strict_exit": [
+          0,
+          0
+        ],
+        "historical_standard3_queries": [
+          4,
+          7
+        ],
+        "new_native_commands": 0,
+        "new_claims": 0,
+        "new_Lean_declarations": 0,
+        "Theorem1": "OPEN"
+      }
+    }
+  },
+  "prior_unpublished_document_identities": [
+    {
+      "bytes": 7988,
+      "git_blob_sha1": "82c1d4882287c04daaf20bab39646bfe941e7be6",
+      "sha256": "6db8e34fd7ac26fd09cbfbedc3200e9e917eecfef7c199b029800d5d4782860d"
+    },
+    {
+      "bytes": 8830,
+      "git_blob_sha1": "711914277e75ddd97f205a8ccbd88452b712fc43",
+      "sha256": "4285ea8143d7b3c2ee50412a928847b486172393b67cfa08784e126203f70609"
+    }
+  ],
+  "final_revision_checks": {
+    "changed_lines_from_7988": [
+      9,
+      16,
+      20
+    ],
+    "final_21_byte_addition": "Explicit differentiability of the original section reading at z0.",
+    "role_reviews": "All three final tickets bind exactly the 8851-byte final document; source review is not Lean acceptance."
+  },
+  "mathematical_guards": [
+    "One actual immersion, its literal normal fibers and its own prebundle-derived instances.",
+    "One global finite supported family, one common material chart window and one fixed coefficient dictionary.",
+    "Use Fin 1 and slot 0 for scalar first jets; an empty output array cannot supply a scalar jet rank condition.",
+    "Projection to the fixed normal plane detects zero only after injectivity on nearby varying fibers is supplied by a genuine projection-norm gap below one.",
+    "Global projected ambient basis sections already span values. Additional local/relative support requires actual cutoffs and plateau/collar data.",
+    "Both the projector field and section reading are differentiable in the same open chart; retain the DP(h)v product-rule term.",
+    "Differentiate actual projector germ identities, not pointwise idempotence alone.",
+    "Kernel splitting formula requires differentiable P and B, both local identities, the pointwise splitting and the kernel-vector guard.",
+    "Do not replace BoundarylessManifold by I.Boundaryless without proving the applicable hypotheses.",
+    "Common parameter transversality, relative collar, whole-difference-map conditions and multiple marks remain with the original Reference owner."
+  ],
+  "recovery": {
+    "code_mode_store_replaced_before_utc": "2026-12-06 07:02:53 UTC",
+    "repository_writes_in_interrupted_call": 0,
+    "published_Git_objects_intact": true,
+    "final_document_exactly_refetched": true,
+    "role_tickets_exactly_reconstructed_from_conversation": true,
+    "root_accepted_name_audit_recomputed_from_native_logs": true,
+    "old_cross_module_ticket": "The old 1855-byte body was lost; the adjacent cross-module record is a new 2097-byte full-source recovery review.",
+    "old_T24_root_post_ticket": "The old 2808-byte body was lost and its unpublished blob GET returned 404. The adjacent root publication record is a new actual recovery readback; its historical hash metadata are not presented as recovered contents.",
+    "latest_original_environment_probe": {
+      "at_utc": "2026-12-06 07:04:32 UTC",
+      "pwd": "HTTP 502 before process creation",
+      "prior_session_84598": "Unknown process id; no exit code or log recovered",
+      "new_Lean_commands": 0,
+      "new_executors": 0
+    }
+  },
+  "publication_boundary": {
+    "only_owned_prefix": "CriticalEmbedding/NewBatch10/",
+    "expected_sha": "required at actual publication",
+    "force": false,
+    "postpublication_receipts": "This file is prepublication evidence. Actual new publication readbacks occur after CAS and must not be fabricated into this packet."
+  }
+}
