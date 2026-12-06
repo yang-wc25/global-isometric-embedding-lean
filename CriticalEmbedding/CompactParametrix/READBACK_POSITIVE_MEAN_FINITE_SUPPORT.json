@@ -1,0 +1,512 @@
+{
+  "commit": "d52b9da6b0cb18e1cc7b33037e49c04adf385997",
+  "parent": "9751ff9398a77ec7823f7a10d1e911391458afae",
+  "tree": "cb8ee7723f1fa0f72da4b056b24d83184451ed83",
+  "expected_sha": "9751ff9398a77ec7823f7a10d1e911391458afae",
+  "force": false,
+  "update_succeeded": true,
+  "one_parent_verified": true,
+  "full_readback_files": 70,
+  "compare_exact_paths_and_blobs": true,
+  "ahead": 1,
+  "behind": 0,
+  "payload_sha256": "ccb663a95a0d3630ad24f4da203f94b2e0ae3c5b6f6a52e850d1f20e4da12846",
+  "verified_at": "2026-12-06T00:15:50.968581+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.lean",
+      "bytes": 3382,
+      "sha256": "d3e754c27160428788f18a5018a9cfafbe07f96bb8f7646a4e3441343b9a38b3",
+      "git_blob": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean",
+      "bytes": 4396,
+      "sha256": "0193edf9c59264029b5cddd094d36ddef4f7e82050a53b199889318277e6e37a",
+      "git_blob": "a7e5ecd2e7a3e5fdc5d9f2f384a96f328f44a383",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_SCOPE.md",
+      "bytes": 5114,
+      "sha256": "e930567aca89bf48ae4ccd8270982127ac44775f739af47986c084096ad1c561",
+      "git_blob": "84d073c2d4e71ff2adab5bc632affcade150d9f0",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PLAN.md",
+      "bytes": 6656,
+      "sha256": "6b64730d50f8bbd56cb2b1a3b39a9cd58f2f77d510f38495446c33010ebc9809",
+      "git_blob": "7c8b776a379e1738582208e5e2a0fcda2c6847e5",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PHASE1.json",
+      "bytes": 10144,
+      "sha256": "65a31229207b958afa69ef880eb3c4bfdec9c9028be31bbc0fdf0d14cc00f03c",
+      "git_blob": "fba198ff74f258d97f8ae383ab4c4057689aa281",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_CONSUMER_PLAN.md",
+      "bytes": 2840,
+      "sha256": "134852efdf196aeafd71aa5f59d623180ade258ea86eaa3193700653ffcd996c",
+      "git_blob": "c81b2009ee4af27a15a2fedfc1fb29d4e30a94d6",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_AUDIT.md",
+      "bytes": 7350,
+      "sha256": "14859db34633833de545584b2399b33b3b5c493d7ba11e9e9ff39709441f1a8c",
+      "git_blob": "274abe24d6fecb8bac8ffe63ca6387b1533c2ac4",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_VERIFICATION.json",
+      "bytes": 24191,
+      "sha256": "684fe8ea8814bacfbdf265f107ddbd0aa5b1ea7dbd4a2865b84302c0d0e19131",
+      "git_blob": "e5b4a431bf6dec021fb96c5ab694e8fa2fd4ad55",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_BALL_LAW_REUSE.md",
+      "bytes": 6102,
+      "sha256": "98c84b57a3d01c5a76dde83e3b5404961a0cd435aa3f0d09a206a50ac10e2ea4",
+      "git_blob": "c6e3c8b2b2f89ac2ffc55e12e8f6748d260bfa35",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_POLYNOMIAL_REUSE.md",
+      "bytes": 7301,
+      "sha256": "3d491c8ae90c99107526f5dd6951d10b4ceb519a07cf4ccdfd5c512c2d8496fa",
+      "git_blob": "843a2b6a864f29ea13f8e6bba92ae5bd604b3806",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FINITE_LOCAL_LEMMA_POST_PUBLICATION_VERIFICATION.json",
+      "bytes": 17540,
+      "sha256": "eb3784a95fb5b1644dbfde2c777e61d10c1409ea4d3844cac53f392b58466cb0",
+      "git_blob": "a39cb674af70932f836b08f72a9bc7eccd810f9e",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_FINITE_LOCAL_LEMMA.json",
+      "bytes": 25924,
+      "sha256": "32ed6847d3491c374e48d1af0cf2c8e7c43e23d7eb64ad62eb9f1f18c906674c",
+      "git_blob": "41311c9b50c7ff39f2495dcf1dad0b5c5352abbe",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/positive-mean-finite-support-registration.json",
+      "bytes": 5129,
+      "sha256": "15087edac6b391f3df002ecfba6ec9f698cd76cbf24d8621a778d27aeb854921",
+      "git_blob": "c5104be798d82220f82c353e8643df67441bf056",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/PositiveMeanFiniteSupport.lean.txt",
+      "bytes": 3382,
+      "sha256": "d3e754c27160428788f18a5018a9cfafbe07f96bb8f7646a4e3441343b9a38b3",
+      "git_blob": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/lean.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/query.lean.txt",
+      "bytes": 361,
+      "sha256": "7a94a5882f4e827e60faa5160cc019733419a216c4c2ca8fb4fd1876adfeb957",
+      "git_blob": "8ba37f6f97a215100ca4a7abd19c7fa0ca5a140f",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/receipt.json",
+      "bytes": 34278,
+      "sha256": "506a255b2845e755bbbe5a34ade3e95a21c8e4259616115f0dc83dba849abb38",
+      "git_blob": "d07888df82f8ec68368a629ac38d9f76c98f884f",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt01/runner.py.txt",
+      "bytes": 8457,
+      "sha256": "f1448611cb92e712a9ddda3fb4d22392e04262d447c04e861a2f4983bf3d174f",
+      "git_blob": "d34d87f35112283475d64dfc2b30040e44bda174",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/PositiveMeanFiniteSupport.lean.txt",
+      "bytes": 3382,
+      "sha256": "d3e754c27160428788f18a5018a9cfafbe07f96bb8f7646a4e3441343b9a38b3",
+      "git_blob": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/PositiveMeanFiniteSupportChecks.lean.txt",
+      "bytes": 4390,
+      "sha256": "e11081d9ced5a6ebfb60e06766910e09b0b01b5b4795850610725d10513106d6",
+      "git_blob": "3cc764b1c5389f48e10b39fb16cb7035fa352e23",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/lean.log",
+      "bytes": 7498,
+      "sha256": "598ac6875afcb2d90b303cb100ad7cdfb6e61b3ae6e477b799faeeb3003394f4",
+      "git_blob": "24f2e117c8c5858fef483757d37d6dab8127a1c5",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/query.lean.txt",
+      "bytes": 361,
+      "sha256": "7a94a5882f4e827e60faa5160cc019733419a216c4c2ca8fb4fd1876adfeb957",
+      "git_blob": "8ba37f6f97a215100ca4a7abd19c7fa0ca5a140f",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/receipt.json",
+      "bytes": 46154,
+      "sha256": "db706c39994a840a5f20171acc8630817b955690c4716fb1be88f7e41332872f",
+      "git_blob": "9cc774300616a02f493ef9d166bf2ed05b9d87c8",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt02/runner.py.txt",
+      "bytes": 8457,
+      "sha256": "f1448611cb92e712a9ddda3fb4d22392e04262d447c04e861a2f4983bf3d174f",
+      "git_blob": "d34d87f35112283475d64dfc2b30040e44bda174",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/PositiveMeanFiniteSupport.lean.txt",
+      "bytes": 3382,
+      "sha256": "d3e754c27160428788f18a5018a9cfafbe07f96bb8f7646a4e3441343b9a38b3",
+      "git_blob": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/lean.log",
+      "bytes": 1053,
+      "sha256": "6af5a75aa2f428854d786ada1e2e2199c6763d66194714ea19dc0b7ec9d6f5a5",
+      "git_blob": "48d6c1a6607d6970e1798ec75c1e9ff542886283",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/query.lean.txt",
+      "bytes": 361,
+      "sha256": "7a94a5882f4e827e60faa5160cc019733419a216c4c2ca8fb4fd1876adfeb957",
+      "git_blob": "8ba37f6f97a215100ca4a7abd19c7fa0ca5a140f",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/receipt.json",
+      "bytes": 34823,
+      "sha256": "f8b5485f5d412764312ed9f71d79ccbacce3721264267f98527a54b59ab6fa00",
+      "git_blob": "6798798b2fc5bafadf91c1f84a44f2f02310a501",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt03/runner.py.txt",
+      "bytes": 8457,
+      "sha256": "f1448611cb92e712a9ddda3fb4d22392e04262d447c04e861a2f4983bf3d174f",
+      "git_blob": "d34d87f35112283475d64dfc2b30040e44bda174",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/PositiveMeanFiniteSupport.lean.txt",
+      "bytes": 3382,
+      "sha256": "d3e754c27160428788f18a5018a9cfafbe07f96bb8f7646a4e3441343b9a38b3",
+      "git_blob": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/PositiveMeanFiniteSupportChecks.lean.txt",
+      "bytes": 4396,
+      "sha256": "0193edf9c59264029b5cddd094d36ddef4f7e82050a53b199889318277e6e37a",
+      "git_blob": "a7e5ecd2e7a3e5fdc5d9f2f384a96f328f44a383",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/lean.log",
+      "bytes": 694,
+      "sha256": "a914451336af43ad6e39976f1da59a09391649a7682a006d1424974597f6f99a",
+      "git_blob": "68ca0c4cc91e29d368b297faa421f117bc2a1873",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/query.lean.txt",
+      "bytes": 361,
+      "sha256": "7a94a5882f4e827e60faa5160cc019733419a216c4c2ca8fb4fd1876adfeb957",
+      "git_blob": "8ba37f6f97a215100ca4a7abd19c7fa0ca5a140f",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/receipt.json",
+      "bytes": 46298,
+      "sha256": "32bec5a161c8580039e4e5e69b0d13da00dfda4f6ed20d671673c55031599be2",
+      "git_blob": "60af827256a4a2492fd1c5cf181887bb679944fa",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt04/runner.py.txt",
+      "bytes": 8457,
+      "sha256": "f1448611cb92e712a9ddda3fb4d22392e04262d447c04e861a2f4983bf3d174f",
+      "git_blob": "d34d87f35112283475d64dfc2b30040e44bda174",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/PositiveMeanFiniteSupport.lean.txt",
+      "bytes": 3382,
+      "sha256": "d3e754c27160428788f18a5018a9cfafbe07f96bb8f7646a4e3441343b9a38b3",
+      "git_blob": "b088b5d034ba4bf61bcde067de9408c005e49a3d",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/PositiveMeanFiniteSupportChecks.lean.txt",
+      "bytes": 4396,
+      "sha256": "0193edf9c59264029b5cddd094d36ddef4f7e82050a53b199889318277e6e37a",
+      "git_blob": "a7e5ecd2e7a3e5fdc5d9f2f384a96f328f44a383",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/lean.log",
+      "bytes": 4927,
+      "sha256": "e06600dc99ab5d616c8bfe32ddc156d340828c36df12c167af0518e11bff9f4a",
+      "git_blob": "8fdf7c0269cc2242b8ad91a9aabc704d09eabc6d",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/query.lean.txt",
+      "bytes": 361,
+      "sha256": "7a94a5882f4e827e60faa5160cc019733419a216c4c2ca8fb4fd1876adfeb957",
+      "git_blob": "8ba37f6f97a215100ca4a7abd19c7fa0ca5a140f",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/receipt.json",
+      "bytes": 46563,
+      "sha256": "0a250c8d02e7a0a8038aaca14dd54015c570b20ffb4538f926eec2de965c92fa",
+      "git_blob": "183abf0e083b292663c639eb30cf7553212e331c",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/PositiveMeanFiniteSupport/attempt05/runner.py.txt",
+      "bytes": 8457,
+      "sha256": "f1448611cb92e712a9ddda3fb4d22392e04262d447c04e861a2f4983bf3d174f",
+      "git_blob": "d34d87f35112283475d64dfc2b30040e44bda174",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/FiniteLocalLemma.lean.txt",
+      "bytes": 4862,
+      "sha256": "2c7de669fa62655fd1646cd25916c3643e1bf3413a5a8a287c20daa1ea450c85",
+      "git_blob": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/FiniteLocalLemmaChecks.lean.txt",
+      "bytes": 3456,
+      "sha256": "4bcafd476a34fee19c29dc660fbe216c79308685cee91c5ac582e41fd59f972d",
+      "git_blob": "4a3896760b2896235a91269d7c41fdc53180fe64",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/lean.log",
+      "bytes": 3008,
+      "sha256": "5d269799a174581a978d7bd15a0fdd1984623e6238fd7b0ccfa626d0d5f01652",
+      "git_blob": "bd73acf24bb0a6f7e877d31797e54855f377b719",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/query.lean.txt",
+      "bytes": 283,
+      "sha256": "d76062ff5c6e645b91f28e1420a51dbf67e11d3378ac35bc775389777bc63e56",
+      "git_blob": "1d3134070d496c102f7f3618d22575d053e2a2cb",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/receipt.json",
+      "bytes": 37870,
+      "sha256": "0a839a881ccf41ca1e4178c2c1dc318e48442f0ceb87bbe4c347834645a897c5",
+      "git_blob": "7e8e8563e457e73dfc5054f3b274873c6fc63fa6",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/attempt06/runner.py.txt",
+      "bytes": 7084,
+      "sha256": "4f1f7cd9efef72b743d4cad10b5d1e11d850e7302ec7da2999fd8f4c17e4d289",
+      "git_blob": "19da9984634fab18c50c8bc2d6db8163e9ed4d63",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/FiniteLocalLemmaExp.lean.txt",
+      "bytes": 2757,
+      "sha256": "d4bdbb51d780db7a2c926130c9aea15bcaf3a18dfc10e7ab436b2baf0140f0f2",
+      "git_blob": "1e3058fcba4731a0b2624e365d91d5b9a43044ce",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/FiniteLocalLemmaExpChecks.lean.txt",
+      "bytes": 3678,
+      "sha256": "162ffa59640b2d2894ac31c5ecd3bb0bdceda6d0730b241c7260adf56424e2dd",
+      "git_blob": "9737ef30567f64c878465b876e26e50d7f2156f2",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/lean.log",
+      "bytes": 3036,
+      "sha256": "2b8f522a534e32b39c10baa75fa421b6f041633bc977f934f3855351cac3327e",
+      "git_blob": "8eeee24bb3629472e7d2be5299dc4d760cb9f9f9",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/query.lean.txt",
+      "bytes": 322,
+      "sha256": "0db8783abf7d65aecab3311f02f10e0c7ca88065ed3c046976d7c16e9f0c3ad6",
+      "git_blob": "59ef4ace37f98d078cd63acfbf36c4d40a30d5bd",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/receipt.json",
+      "bytes": 40737,
+      "sha256": "21845917192af49c4eb7579259f4e29cad96c7c83525235e04b9c14a97bdcc30",
+      "git_blob": "556c9794687d756499fa9cc1477db4d41b99a64b",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaExp/attempt06/runner.py.txt",
+      "bytes": 7415,
+      "sha256": "140dd071a1619973123e0e334fa7b10ae3b4d78cce81ec1b631d00db65ad9cec",
+      "git_blob": "5993dd13115cf08bf40f0fa38ffe319dd1e63b26",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemma.lean.txt",
+      "bytes": 4862,
+      "sha256": "2c7de669fa62655fd1646cd25916c3643e1bf3413a5a8a287c20daa1ea450c85",
+      "git_blob": "23b4ddb88b7e141d283fcf736d149f2e4e547fe8",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemmaChecks.lean.txt",
+      "bytes": 3456,
+      "sha256": "4bcafd476a34fee19c29dc660fbe216c79308685cee91c5ac582e41fd59f972d",
+      "git_blob": "4a3896760b2896235a91269d7c41fdc53180fe64",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemmaExp.lean.txt",
+      "bytes": 2757,
+      "sha256": "d4bdbb51d780db7a2c926130c9aea15bcaf3a18dfc10e7ab436b2baf0140f0f2",
+      "git_blob": "1e3058fcba4731a0b2624e365d91d5b9a43044ce",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/FiniteLocalLemmaExpChecks.lean.txt",
+      "bytes": 3678,
+      "sha256": "162ffa59640b2d2894ac31c5ecd3bb0bdceda6d0730b241c7260adf56424e2dd",
+      "git_blob": "9737ef30567f64c878465b876e26e50d7f2156f2",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/lean.log",
+      "bytes": 3653,
+      "sha256": "0605a325056393f45d54935dc2e062bd7c55f879e72478131f6e598a7fda06e3",
+      "git_blob": "3e0db46c840ced63915c269d0678d31db498417a",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/query.lean.txt",
+      "bytes": 532,
+      "sha256": "5b95f866672a8633e4e09091cc8b1b359b6b1c5d387560ad39ba11fa99c33c8d",
+      "git_blob": "4e544f31f85811be358969748635fee8e837d7a2",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/receipt.json",
+      "bytes": 33957,
+      "sha256": "5ad978ac5db31e577bbba9b6a734e8603043a9896754c943d248b9f3127cf392",
+      "git_blob": "29ef429e8da44935b3be7c879d81b06946f3a2db",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/attempt01/runner.py.txt",
+      "bytes": 4852,
+      "sha256": "a926f760268f21d56c313a831c2a86eeee2eb4f02141c1704ce24daf889112e0",
+      "git_blob": "00466db8fe78857eceeede6ff1d6df715c37c179",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemma/postreadback-reset.json",
+      "bytes": 14781,
+      "sha256": "a7f011573f9da299738a3c326a092a56171383fd8b64d1e4a4633b237623d34b",
+      "git_blob": "2fc8e3df8dce85d9d0bbfeee68db1cb377a4edc4",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/revalidation.json",
+      "bytes": 1816,
+      "sha256": "df230da458c2cf8f00b5e6e09ceba077598b9ad5e806b36093a610ca956a9d5e",
+      "git_blob": "99887616d13b6ea3227d9ffeea4bdfafe02d244d",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/LocalLemmaPostReadback/revalidation.py.txt",
+      "bytes": 3020,
+      "sha256": "42f1a8403e7e78f1bbd94e33b9978fc3024fc5129c2956b8d3bcdeb5b8e7ba59",
+      "git_blob": "d69d88d0552865847c3d7cf5464ac9fbe2a4f9a6",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_EXPORTS.json",
+      "bytes": 1891,
+      "sha256": "98c463e01827964cbb0531c9d0356dec226f4b06e4c53dbcde420f0f81bcc4d6",
+      "git_blob": "04eaff3e04fc64bc3d744a5a7733d43c4147ce5c",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PACKET_VERIFICATION.json",
+      "bytes": 14143,
+      "sha256": "c7aaad49c43f830cf42e86e18efb68a65d4ac326e49d8b48688107044782317c",
+      "git_blob": "223e08d9e9c3d47f2b6d34100e86b1555bbfb2e4",
+      "compare_status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "bytes": 50440,
+      "sha256": "cc0c16706aa31c0445c0cedef403bc6ea5bce0109c15d7aee33516d7ccf7f60c",
+      "git_blob": "83cd8b5e0cc718adbaed44d20505529ea66f65cf",
+      "compare_status": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "bytes": 36218,
+      "sha256": "fc9c022f279dfd4bdcf85e750bc1535dc18f3edbc04f2e725ddc3240d4fa0fe2",
+      "git_blob": "6a50097a49d17eb2b7773b3a87e8409be04b33ad",
+      "compare_status": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "bytes": 66467,
+      "sha256": "6fa8a87c7795b6ed536060262f960f26b5ee211ab3c7b49ba88185bd9b5a366d",
+      "git_blob": "ab3ab8b499f17416d0c2ffcd13f538126abd90b2",
+      "compare_status": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/POSITIVE_MEAN_FINITE_SUPPORT_PACKET_MANIFEST.json",
+      "bytes": 19949,
+      "sha256": "b8256a26429ed0c4510fdb94ba458f084c86bac2854023db66e43675b5d3b7b6",
+      "git_blob": "41d033478dd839c505c8ed428b0c9130bb9122a2",
+      "compare_status": "added"
+    }
+  ],
+  "new_lean_sources": 2,
+  "new_public_theorems": 1,
+  "cumulative_public_declarations": 74,
+  "cumulative_public_source_check_observer_files": 42,
+  "post_readback_build": "Pending: both downloaded sources must actually rebuild after removing only their own derived artifacts."
+}

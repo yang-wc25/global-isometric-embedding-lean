@@ -1,0 +1,132 @@
+{
+  "commit": "d52b9da6b0cb18e1cc7b33037e49c04adf385997",
+  "readback_sha256": "f3f25e13533b2b601b0b4fd89e93689a5f8a1ccd595a2822296994bb035a394d",
+  "source_paths": [
+    "CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.lean",
+    "CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean"
+  ],
+  "cache_scope": "Only the two downloaded CP26 source names in this checkout. No old, foreign or dependency cache files.",
+  "files": [
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.c",
+      "bytes": 3190,
+      "sha256": "ee1d4d1e1c88235307cbeb6408fb62b830d6c6580ffc502b8ba3a05375840f44"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.c.hash",
+      "bytes": 16,
+      "sha256": "6050bb42e532e1807955c788e7e8e80244076363a5c22e1e57c659617642fa39"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.setup.json",
+      "bytes": 1479949,
+      "sha256": "d7093434921f590fe17cec5a7cc439648c8f81c630395934cd73670f8fc7a2e7"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.c",
+      "bytes": 3053,
+      "sha256": "7fbaf47a2554bbfa30ecfabf67fa3593875d34a8316425cb19620fe1138fe564"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.c.hash",
+      "bytes": 16,
+      "sha256": "69f6655046b4d9298e8c611ed425ce479f01bef46be49e4d94069561a0f3530e"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.setup.json",
+      "bytes": 2065732,
+      "sha256": "90db2b8b792d8ec7e2de5d461b08473898fe5cc629d80bbbb81757f351f525aa"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.ilean",
+      "bytes": 18007,
+      "sha256": "1fd05a1fe7cc1430eeec7f610b05043065a2b2fdc988a0a85c9feb35791da592"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.ilean.hash",
+      "bytes": 16,
+      "sha256": "51fb4bcd191250fc65e075e5c33908320e57fd6796c781f0ea05d9be55538d01"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.ir",
+      "bytes": 1592,
+      "sha256": "ed2ca1513d4be5ec21db44aa10ecc08e2e55632bd38243350ced026e90f63e40"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.ir.hash",
+      "bytes": 16,
+      "sha256": "a1a8f279125604481f650d68ad09d331333300c246e67a6a0225badc3502d292"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.ir.sig",
+      "bytes": 176,
+      "sha256": "b1aa40e3a465b899afddedfad0026816c54b4b2d2fa2aee8dc0fcff56b3d25b5"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "94bb5349c2162acb2c7e576cd7e7f27675e4ddbba82fb5351ba0896a01c1e4ac"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.olean",
+      "bytes": 21304,
+      "sha256": "37b448693ce020ff6fe2a9e53085be24de7b182b0f27739dd268ae2d2fb0a34c"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.olean.hash",
+      "bytes": 16,
+      "sha256": "189a2813e4249dbc4d029b5777f249dfb1db5d7ee2b372b21f3d07c07ac14cc2"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.olean.private",
+      "bytes": 136440,
+      "sha256": "0812a8289fe54016582f768c70a03587872708c1f2b37fa8e0bffacf4689b039"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.olean.private.hash",
+      "bytes": 16,
+      "sha256": "4c38273a7877e92e969705961ef3241340dbab30dfa4dea990cab90f8c56881c"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.olean.server",
+      "bytes": 1560,
+      "sha256": "4bfe613503401a64e9476bf8e733ad3cb906c0e85793b1a58acfe335aa000101"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.olean.server.hash",
+      "bytes": 16,
+      "sha256": "53f309731a731fc9b41a532ba5cf773b0a9a850a3d3e09cc2f52abb7b9f06870"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.trace",
+      "bytes": 3059,
+      "sha256": "7fabd49c0cd449c847a868bb13d80842afa9d4128a41a64e1ffdee64b8e63b77"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.ilean",
+      "bytes": 20084,
+      "sha256": "9fb7f2ee21461be8f1c813a62521e16d07767c52fb317d4c5d5128ab651a6b4d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.ilean.hash",
+      "bytes": 16,
+      "sha256": "2f9a9f4fa4fc4e1654fc4668a117412413aa500d24f34564329c3372876c681f"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.olean",
+      "bytes": 42600,
+      "sha256": "e1488ac6643e62515cb477497be101d986c791fd99e852fdfbe3fb29f0ea19fb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.olean.hash",
+      "bytes": 16,
+      "sha256": "d83fa98f752a021a19381506107fc49ebd9197b5b4dccbf347b2fcaaf648a7bb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.trace",
+      "bytes": 4932,
+      "sha256": "2d7fffa36ead23e733cca4f101a7ecf7b5edcaa48543195b84d87f8f85479b27"
+    }
+  ],
+  "all_listed_derived_files_removed": true
+}

@@ -1,0 +1,15 @@
+@CriticalEmbedding.CompactParametrix.exists_finset_positive_inner_of_integral_eq_zero.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {E : Type u_2} [inst : TopologicalSpace.{u_1} Ω] [inst_1 : MeasurableSpace.{u_1} Ω]
+  [inst_2 : NormedAddCommGroup.{u_2} E] [inst_3 : InnerProductSpace.{0, u_2} ℝ E] [FiniteDimensional.{0, u_2} ℝ E]
+  (μ : MeasureTheory.Measure.{u_1} Ω) [MeasureTheory.IsProbabilityMeasure.{u_1} μ]
+  [MeasureTheory.Measure.IsOpenPosMeasure.{u_1} μ] (b : Ω → E),
+  Continuous.{u_1, u_2} b →
+    MeasureTheory.Integrable.{u_2, u_1} b μ →
+      Eq.{u_2 + 1} (∫ (ω : Ω), b ω ∂μ) 0 →
+        Eq.{u_2 + 1} (Submodule.span.{0, u_2} ℝ (Set.range.{u_2, u_1 + 1} b)) Top.top.{u_2} →
+          ∃ s,
+            Finset.Nonempty.{u_1} s ∧
+              ∀ (ξ : E), Ne.{u_2 + 1} ξ 0 → ∃ ω, Membership.mem.{u_1, u_1} s ω ∧ LT.lt.{0} 0 (inner.{0, u_2} ℝ ξ (b ω))
+'CriticalEmbedding.CompactParametrix.exists_finset_positive_inner_of_integral_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

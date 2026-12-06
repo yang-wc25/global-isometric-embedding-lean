@@ -865,7 +865,7 @@
   },
   "cp26": {
     "id": "NB03.CP26",
-    "status": "verified-awaiting-publication",
+    "status": "published-and-postreadback-verified",
     "claim": 7447937652,
     "plan": "POSITIVE_MEAN_FINITE_SUPPORT_PLAN.md",
     "phase1": "POSITIVE_MEAN_FINITE_SUPPORT_PHASE1.json",
@@ -882,7 +882,9 @@
     "verification": "POSITIVE_MEAN_FINITE_SUPPORT_VERIFICATION.json",
     "producer_sha256": "d3e754c27160428788f18a5018a9cfafbe07f96bb8f7646a4e3441343b9a38b3",
     "reader_sha256": "0193edf9c59264029b5cddd094d36ddef4f7e82050a53b199889318277e6e37a",
-    "standard_axioms_only": true
+    "standard_axioms_only": true,
+    "commit": "d52b9da6b0cb18e1cc7b33037e49c04adf385997",
+    "postpublication_verification": "POSITIVE_MEAN_FINITE_SUPPORT_POST_PUBLICATION_VERIFICATION.json"
   },
   "positive_mean_finite_support_packet": {
     "verification": "POSITIVE_MEAN_FINITE_SUPPORT_PACKET_VERIFICATION.json",
@@ -891,6 +893,46 @@
     "new_public_definitions": 0,
     "new_source_check_files": 2,
     "original_application_owner": "Correction Q02.02",
+    "postpublication_rebuild": "both downloaded sources actually rebuilt, then one fresh strict native full-type/axiom query",
+    "commit": "d52b9da6b0cb18e1cc7b33037e49c04adf385997",
+    "postpublication_verification": "POSITIVE_MEAN_FINITE_SUPPORT_POST_PUBLICATION_VERIFICATION.json"
+  },
+  "cp27": {
+    "id": "NB03.CP27",
+    "status": "verified-awaiting-publication",
+    "claim": 7448371338,
+    "plan": "FINITE_LOCAL_LEMMA_INCIDENCE_PLAN.md",
+    "phase1": "FINITE_LOCAL_LEMMA_INCIDENCE_PHASE1.json",
+    "source": "FiniteLocalLemmaIncidence.lean",
+    "checks": "FiniteLocalLemmaIncidenceChecks.lean",
+    "new_public_theorems": 1,
+    "new_public_definitions": 0,
+    "depends_on": [
+      "NB03.CP25",
+      "Mathlib ProbabilityTheory.indep_iSup_of_disjoint",
+      "Mathlib finite biUnion cardinal bound"
+    ],
+    "subgoals": [
+      "construct same-coordinate incidence graph with erased self",
+      "derive degree at most k*c",
+      "derive disjoint supports for every full nonneighbor block",
+      "derive measurability in block joins and actual measure factorization",
+      "apply published CP25 to same measure and events"
+    ],
+    "original_owner_boundary": "Original Correction Q02.05 retains raw coordinates, actual laws/events/supports/counts/probability and simultaneous two-width election",
+    "verification": "FINITE_LOCAL_LEMMA_INCIDENCE_VERIFICATION.json",
+    "producer_sha256": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c",
+    "reader_sha256": "49473647f7569f681ae90e6d60e4671e1f952c03c58b87711ce9e8094aa014f1",
+    "standard_axioms_only": true,
+    "application_note": "FINITE_LOCAL_LEMMA_INCIDENCE_APPLICATION.md"
+  },
+  "finite_local_lemma_incidence_packet": {
+    "verification": "FINITE_LOCAL_LEMMA_INCIDENCE_PACKET_VERIFICATION.json",
+    "exports": "FINITE_LOCAL_LEMMA_INCIDENCE_EXPORTS.json",
+    "new_public_theorems": 1,
+    "new_public_definitions": 0,
+    "new_source_check_files": 2,
+    "original_application_owner": "Correction Q02.05",
     "postpublication_rebuild": "required and pending"
   }
 }

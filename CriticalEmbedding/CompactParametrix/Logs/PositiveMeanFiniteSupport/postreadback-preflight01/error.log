@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/279a81981324/bootstrap/verify_positive_mean_finite_support_readback.py", line 29, in <module>
+    assert len(caches)==32 and {f.name.split('.')[0] for f in caches}==cache_names
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

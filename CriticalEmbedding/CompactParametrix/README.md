@@ -772,3 +772,76 @@ All four query input objects equal the actual rebuild outputs.
 The historical71-name observer remains unchanged; these records
 are not presented as a new joint74-name observation. Theorem1
 still needs its geometric, probabilistic and iterative assembly.
+
+## Joint avoidance from independent coordinates and finite incidence
+
+FiniteLocalLemmaIncidence.lean proves CP27. Every active event is
+measurable for the join of its finite raw-coordinate sigma-algebras.
+The coordinates are jointly independent under the incoming probability
+law. An active event uses at most k coordinates; each used coordinate
+has a menu containing that event and at most c other labels. Erasing
+the event and taking the union of its menus gives a graph of degree
+at most k*c. The whole coordinate union of any nonneighbor subfamily
+is disjoint from the event's own support. Existing Mathlib independence
+of joined sigma-algebras therefore supplies the joint avoidance
+identity for the same graph and law. CP25 then gives the actual
+probability lower bound exp(-|S|/(k*c+1)) when exp(1)*p*(k*c+1)<1.
+Menus may include inactive labels, and the event/coordinate types
+need not be finite. Empty event families and zero incidence parameters
+use the same statement. No successful sample is a premise.
+
+The three anonymous consumers use the actual uniform law on two
+eight-sided coordinates. The main example has three events, of which
+the last two coincide. It proves avoidance49/64, the CP27 lower bound
+exp(-3/2), and the failure of independence between the repeated pair.
+The remaining examples keep an inactive label in a menu and use an
+empty active family with k=c=0 and p=-1. All three statements and
+their proof tails remain unchanged from the first attempted reader.
+
+The producer passed its first strict gate in2.435 seconds. The first
+Lake gate failed at the private reader's class reducibility, ambient
+measurable-space inference, joined-sigma-algebra inference and a
+finite-product API. Four precise private edits repair those issues;
+no linter is disabled. The initial source, three error-recovery
+warnings and root bad-import diagnostics remain archived. A fresh
+producer query and the corrected strict reader pass with zero
+warnings. The final Lake gate actually builds the reader and completes
+2745 jobs in7.456 seconds, retaining only7 existing module-format
+notices. Five actual stages comprise four passes and one preserved
+failure. Four native public-name axiom reports occur, three in accepted
+gates; every report lists only propext, Classical.choice and Quot.sound.
+The fresh query displays the outer type and all universes. The exact
+registered source header checks the local MeasurableSet instance,
+which normal pretty-printing hides; the mandatory postdownload query
+will print implicit arguments explicitly. No further build result is
+claimed here. After publication this adds1 theorem and2 source files,
+bringing the auxiliary inventory to75 declarations and44 source,
+check or observer files. The historical71-name observer is unchanged.
+
+The application note records why the actual graph degree D can be
+better than k*c at a fixed scale. Four independent modulo-eight
+coordinates and two copies of their zero-sum event give D=1,k*c=4,
+p=1/8: exp(1)/4<1 but5*exp(1)/8>1. If the manuscript supplies the
+actual graph and its joint independence, CP25 can use D directly.
+If p(h)*(B(h)+1) tends to zero, k<=4 and c=ceil(B(h)), then
+k*c+1<=5*(B(h)+1), so a sufficiently small scale pays this constant.
+The concrete laws, events, geometric counts, marginal estimates and
+one tuple for both widths remain the original Correction owner's work.
+
+## Actual postdownload verification of the centered-law finite nodes
+
+The preceding CP26 release d52b9da6b0cb18e1cc7b33037e49c04adf385997
+has70 immutable files read back and independently verified. Its first
+cache-reset helper mistakenly expected32 artifacts; the ordinary
+reader has8 and the module producer16, totaling24. That helper
+returned1 before deleting anything. The caller then mistakenly ran
+attempt06, a successful cached replay. Both errors and the complete
+output are preserved; attempt06 is excluded from source-rebuild and
+fresh-query evidence. A corrected exact24-path whitelist removed
+only those two names' derived artifacts. Attempt07 then actually
+rebuilt both downloaded files,3030 jobs in19.645 seconds, exit0.
+Attempt08 freshly queried the complete public type and standard
+axioms in2.733 seconds, exit0 and zero warnings. Both queried objects
+match the actual rebuild outputs. These22 postpublication artifacts,
+their verification record and the70-file readback are included here.
+The full prescribed-metric embedding theorem remains open.

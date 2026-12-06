@@ -1,0 +1,53 @@
+✔ [1981/1984] Built CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidence (2.2s)
+✖ [1982/1988] Building CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidenceChecks (1.5s)
+trace: .> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/279a81981324/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.olean -i /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.ilean -c /workspace/scratch/279a81981324/repo/.lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.c --setup /workspace/scratch/279a81981324/repo/.lake/build/ir/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.setup.json --json
+warning: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:32:0: Definition `_private.CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidenceChecks.0.CriticalEmbedding.CompactParametrix.atom` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+error: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:35:47: type class instance expected
+  ?m.3
+error: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:48:4: Type mismatch
+  le_iSup₂ (coord i) (Finset.mem_singleton_self (coord i))
+has type
+  ?m.55 (coord i) ⋯ ≤ ⨆ i_1, ⨆ (j : i_1 ∈ {coord i}), ?m.55 i_1 j
+but is expected to have type
+  atom (coord i) ≤ ⨆ a ∈ ↑(support i), atom a
+error: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:74:44: Unknown constant `Fin.prod_univ_two`
+error: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:60:74: unsolved goals
+hset : good Finset.univ = Set.univ.pi fun x => {0}ᶜ
+hnonzero : dieLaw.real {0}ᶜ = 7 / 8
+⊢ (∏ i, dieLaw {0}ᶜ).toReal = 49 / 64
+warning: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:87:0: declaration uses `sorry`
+warning: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:101:0: declaration uses `sorry`
+warning: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:109:0: declaration uses `sorry`
+info: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:115:0: @finite_local_lemma_avoidance_of_coordinate_incidence : ∀ {Ω : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (m : κ → MeasurableSpace Ω),
+  (∀ (a : κ), m a ≤ mΩ) →
+    iIndep m μ →
+      ∀ (S : Finset ι) (A : ι → Set Ω) (L : ι → Finset κ) (H : κ → Finset ι) (k c : ℕ) (p : ℝ),
+        (∀ i ∈ S, MeasurableSet (A i)) →
+          (∀ i ∈ S, (L i).card ≤ k) →
+            (∀ i ∈ S, ∀ a ∈ L i, i ∈ H a ∧ (H a).card ≤ c + 1) →
+              (∀ i ∈ S, μ.real (A i) ≤ p) →
+                Real.exp 1 * p * (↑(k * c) + 1) < 1 → Real.exp (-↑S.card / (↑(k * c) + 1)) ≤ μ.real (⋂ i ∈ S, (A i)ᶜ)
+info: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:116:0: 'CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2702/2745] Ran GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2743/2745] Running CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'GlobalEmbedding.Paper.InducedMetric'
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'Mathlib.Geometry.Manifold.VectorBundle.Riemannian'
+error: CriticalEmbedding/Foundations/Target.lean: bad import 'Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary'
+✖ [2744/2745] Running CriticalEmbedding
+error: CriticalEmbedding.lean: bad import 'CriticalEmbedding.Foundations.Target'
+Some required targets logged failures:
+- CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidenceChecks
+- CriticalEmbedding.Foundations.Target
+- CriticalEmbedding
+error: build failed

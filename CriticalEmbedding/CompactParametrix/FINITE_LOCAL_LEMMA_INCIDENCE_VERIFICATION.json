@@ -1,0 +1,444 @@
+{
+  "scope": "CP27 derives quantitative joint avoidance from the same independent coordinate family, finite event supports and finite incidence menus.",
+  "status": "All required prepublication gates passed; publication and rebuilding the downloaded pair remain pending.",
+  "claim": 7448371338,
+  "plan": "FINITE_LOCAL_LEMMA_INCIDENCE_PLAN.md",
+  "plan_sha256": "fdf5d6d80743d7e95bfdcd121f25926b041bc5072482d7c5fb196a36308365fe",
+  "phase1": "FINITE_LOCAL_LEMMA_INCIDENCE_PHASE1.json",
+  "phase1_sha256": "ddd12e426f9d4c8b79e7be46f20ba49510ec7438b446203ab762ecaecd698342",
+  "consumer_plan": "FINITE_LOCAL_LEMMA_INCIDENCE_CONSUMER_PLAN.md",
+  "consumer_plan_sha256": "3dc8813328aa87f7ef798d941e072e671979de82dec32a0d8b8e67a05b9185ed",
+  "public_name": "CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence",
+  "public_header": "theorem finite_local_lemma_avoidance_of_coordinate_incidence\n    {Ω ι κ : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : κ → MeasurableSpace Ω) (hm : ∀ a, m a ≤ mΩ)\n    (hind : ProbabilityTheory.iIndep m μ)\n    (S : Finset ι) (A : ι → Set Ω) (L : ι → Finset κ) (H : κ → Finset ι)\n    (k c : ℕ) (p : ℝ)\n    (hA : ∀ i ∈ S, MeasurableSet[⨆ a ∈ (L i : Set κ), m a] (A i))\n    (hL : ∀ i ∈ S, (L i).card ≤ k)\n    (hH : ∀ i ∈ S, ∀ a ∈ L i, i ∈ H a ∧ (H a).card ≤ c + 1)\n    (hsmall : ∀ i ∈ S, μ.real (A i) ≤ p)\n    (hp : Real.exp 1 * p * (((k * c : ℕ) : ℝ) + 1) < 1) :\n    Real.exp (-(S.card : ℝ) / (((k * c : ℕ) : ℝ) + 1)) ≤\n      μ.real (⋂ i ∈ S, (A i)ᶜ)",
+  "public_header_sha256_no_final_newline": "b9ba679bdabb84d700d5be5111e59fcc7b2bc47e59d2c6cbf61d4a0b0844b8b7",
+  "header_matches_registered_before_source": true,
+  "new_public_theorems": 1,
+  "new_public_definitions": 0,
+  "producer_private_named_declarations": 0,
+  "reader_anonymous_examples": 3,
+  "reader_private_declarations": {
+    "abbreviations": 4,
+    "definitions": 5,
+    "theorems": 7
+  },
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidence.lean",
+      "bytes": 3132,
+      "sha256": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c",
+      "git_blob": "f0b9dfcf5bbca76d23e75b53962ba4807b21b446"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean",
+      "bytes": 5442,
+      "sha256": "49473647f7569f681ae90e6d60e4671e1f952c03c58b87711ce9e8094aa014f1",
+      "git_blob": "ec1a8cbe33f3b388fe04f0f6e08029ffa7cc85ac"
+    }
+  ],
+  "stages": [
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt01",
+      "mode": "producer",
+      "actual_start": "2026-12-06T00:32:22.279073+00:00",
+      "exit_code": 0,
+      "seconds": 2.435374486987712,
+      "warnings": 0,
+      "tracked_inputs": 71,
+      "source_frozen_hashes": {
+        "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidence.lean": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c"
+      },
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "3a8b37b3d272499e597add55fa38d6b990dadc8bffb5cdf4c14d0ce19a4f138e",
+      "inputs_unchanged": true,
+      "native_queries": {},
+      "accepted_gate": true
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt02",
+      "mode": "lake",
+      "actual_start": "2026-12-06T00:32:39.602476+00:00",
+      "exit_code": 1,
+      "seconds": 10.032897760989727,
+      "warnings": 11,
+      "tracked_inputs": 82,
+      "source_frozen_hashes": {
+        "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidence.lean": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c",
+        "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean": "290c4d07284ce22455d62e21c14058f056931833922e71fc4115e9e0a4eb45f9"
+      },
+      "raw_sha256": "7b6dadaf274bbcf0f204538362a8d34ba0a6b98b921d753e87a0951a7ff88f88",
+      "receipt_sha256": "7c2e745bcf16a2653fa36438bddde28e863bf2f93a5322e5fbe44d651658c3f1",
+      "inputs_unchanged": true,
+      "native_queries": {
+        "CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "accepted_gate": false
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt03",
+      "mode": "query",
+      "actual_start": "2026-12-06T00:33:11.787641+00:00",
+      "exit_code": 0,
+      "seconds": 1.469076870009303,
+      "warnings": 0,
+      "tracked_inputs": 71,
+      "source_frozen_hashes": {
+        "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidence.lean": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c"
+      },
+      "raw_sha256": "2a512e5fb5829dac727ae310081619236494524b8374d70943e542de9e72d928",
+      "receipt_sha256": "ad26d8616b759d8e47084f09ef76c7e0d1c36a8489cf97b456b825d13c9830da",
+      "inputs_unchanged": true,
+      "native_queries": {
+        "CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "accepted_gate": true
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt04",
+      "mode": "checks",
+      "actual_start": "2026-12-06T00:34:19.309554+00:00",
+      "exit_code": 0,
+      "seconds": 1.9745444870059146,
+      "warnings": 0,
+      "tracked_inputs": 82,
+      "source_frozen_hashes": {
+        "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidence.lean": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c",
+        "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean": "49473647f7569f681ae90e6d60e4671e1f952c03c58b87711ce9e8094aa014f1"
+      },
+      "raw_sha256": "521089d64f8f3a75a7dc17169e0338c5b77ec633282997ca9636a4e9c11bdc11",
+      "receipt_sha256": "d01fc6cb68418bfed4d1a98308e009ab55b86a2d1fa1790fdb2de7d11c19e9ad",
+      "inputs_unchanged": true,
+      "native_queries": {
+        "CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "accepted_gate": true
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt05",
+      "mode": "lake",
+      "actual_start": "2026-12-06T00:34:31.935094+00:00",
+      "exit_code": 0,
+      "seconds": 7.455670373004978,
+      "warnings": 7,
+      "tracked_inputs": 82,
+      "source_frozen_hashes": {
+        "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidence.lean": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c",
+        "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean": "49473647f7569f681ae90e6d60e4671e1f952c03c58b87711ce9e8094aa014f1"
+      },
+      "raw_sha256": "cb2298932118be1b294a9c1f8d312b6d6188034e0bd0c708302c33dde4967762",
+      "receipt_sha256": "384b60a8acdae50eb6953b0fe12af40f5c5a485eae83c5e48b66ffd269704b14",
+      "inputs_unchanged": true,
+      "native_queries": {
+        "CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "accepted_gate": true,
+      "jobs": 2745
+    }
+  ],
+  "actual_compiler_stages": 5,
+  "successful_stages": 4,
+  "failed_stages_preserved": 1,
+  "first_lake_failed": true,
+  "final_required_gates_passed": true,
+  "three_strict_stages_have_zero_warnings": true,
+  "native_query_occurrences": 4,
+  "accepted_native_query_occurrences": 3,
+  "primitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "reader_repair": {
+    "original_sha256": "290c4d07284ce22455d62e21c14058f056931833922e71fc4115e9e0a4eb45f9",
+    "corrected_sha256": "49473647f7569f681ae90e6d60e4671e1f952c03c58b87711ce9e8094aa014f1",
+    "exact_changes": [
+      {
+        "before": "private def atom (a : Fin 2) : MeasurableSpace Board :=",
+        "after": "private abbrev atom (a : Fin 2) : MeasurableSpace Board :="
+      },
+      {
+        "before": "private theorem atom_le (a : Fin 2) : atom a ≤ inferInstance :=\n  (measurable_pi_apply a).comap_le",
+        "after": "private theorem atom_le (a : Fin 2) : atom a ≤ (inferInstance : MeasurableSpace Board) :=\n  (measurable_pi_apply (X := fun _ : Fin 2 => Fin 8) a).comap_le"
+      },
+      {
+        "before": "    le_iSup₂ (coord i) (Finset.mem_singleton_self _)",
+        "after": "    le_iSup₂ (f := fun (a : Fin 2) (_ : a ∈ (support i : Set (Fin 2))) => atom a)\n      (coord i) (show coord i ∈ (support i : Set (Fin 2)) from Finset.mem_singleton_self _)"
+      },
+      {
+        "before": "  rw [hset, measureReal_def, Measure.pi_pi, Fin.prod_univ_two, ENNReal.toReal_mul]\n  change dieLaw.real ({0} : Set (Fin 8))ᶜ * dieLaw.real ({0} : Set (Fin 8))ᶜ = 49 / 64",
+        "after": "  rw [hset, measureReal_def, Measure.pi_pi, Finset.prod_const, Finset.card_univ,\n    Fintype.card_fin, ENNReal.toReal_pow]\n  change (dieLaw.real ({0} : Set (Fin 8))ᶜ) ^ 2 = 49 / 64"
+      }
+    ],
+    "all_three_anonymous_statements_and_proofs_unchanged": true,
+    "every_other_byte_unchanged": true
+  },
+  "failed_lake_diagnostics": "Four primary consumer errors: explicit ambient measurable-space type, joined-sigma-algebra inference, unknown finite-two product API and its remaining product goal. Four root/Target bad-import messages and all other diagnostics remain in the failed raw log. Three recovery-generated sorry warnings came from these errors; neither source contains sorry or admit.",
+  "lake_warning_classification": {
+    "first_failed_lake_total": 11,
+    "new_class_definition_reducibility": 1,
+    "new_error_recovery_sorry_warnings": 3,
+    "existing_module_format": 7,
+    "final_lake_total": 7,
+    "final_lake_new_warnings": 0
+  },
+  "native_type_pretty_printing": "Attempt03 prints all explicit outer quantifiers, hypotheses and three universes. The local MeasurableSet sigma-algebra instance is hidden by the normal pretty-printer; the exact774-byte source header and strict producer gate verify it. The mandatory postpublication fresh query will explicitly print implicit arguments as well.",
+  "actual_producer_object_from_first_lake": {
+    "path": "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidence.olean",
+    "sha256": "60ceac0fe8a5e25f1e61422116dbe283670ad78e8e8fc2c15bdb2d46b86048d4",
+    "same_source_as_first_strict": true,
+    "matches_fresh_query_reader_and_final_lake_objects": true
+  },
+  "protected_existing_inputs": {
+    "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+    "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+    "CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean": "613ee30e4adb9f15c055403a6551e24d0bde7591c91edf295c4a7be6f1c04c1d",
+    "CriticalEmbedding/NewBatch04/Commutator.lean": "a9417d72e5df0de96a1ef2ad0c16b49f506f20d115da319569930712932c6a8a",
+    "CriticalEmbedding/NewBatch04/CompactDegree.lean": "3c4b4fc7d565a0a167b292a8d0be0fe898a8547c15b1af0da75bfaca9b5ea460",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38",
+    "CriticalEmbedding/NewBatch04/CompactDiagonal.lean": "b80c2fa3981962d95502e44180d3f8b820cf03461c0a176ba56ca267c73f54e3",
+    "CriticalEmbedding/NewBatch04/WeightBounds.lean": "300af070c687d020302a15d12b0b63b8566f091c8e3ffd01f1af9e1746d5f87f",
+    "CriticalEmbedding/CompactParametrix/TensorCompact.lean": "5af72a49bcb0471eb09287f4a64342a199c65682f25aa22d1ff163a0d0ab8e70",
+    "CriticalEmbedding/NewBatch04/MatrixBlocks.lean": "c4cbe4f122322a33801bb876f345171ad86028a8f37bf631767fdf99dee574e0",
+    "CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean": "cb1de62cd9cb3290e98f9ecae9eb65c6c5762d97b388550937dfa64b9bc6e175",
+    "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean": "10789bf9973b5215acc9c469ac8675814e7afe3b26d7e62600c5bd5509814a74",
+    "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean": "eb0dd910934f9234d41bbcd7ffd21d74a094f95c74f2fa9dd1322c0159a1d33c",
+    "CriticalEmbedding/CompactParametrix/ProjectedCokernel.lean": "d18fa4e0ea151c944964e870ae18759003f795667a73609315f02ee8e9418ea7",
+    "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean": "cdd6c98b39573b54997606aa14e526cf3fc44d9c981b0039b8c89869bda37989",
+    "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean": "6d9f5c4cace5ca24a4d040d4f35e4ed995922f4d71c60d17236fe25adc9acef9",
+    "CriticalEmbedding/CompactParametrix/LpPullback.lean": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf",
+    "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+    "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+    "CriticalEmbedding/CompactParametrix/Kernel.lean": "38ed4d193f08a8d789bd0ffb6b2b68a1978e0456186dd3d3d730caa53053cbfb",
+    "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean": "2b889612754c504c2ac5669e97c958335ceffad65a114fc2adb6ffe5e54ff925",
+    "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityTransport.lean": "b8b388c0b96d381e15b4b08c30bf361901f21d46c310b1f70067ea41f548b7b6",
+    "CriticalEmbedding/CompactParametrix/ExteriorParity.lean": "96eba78eb5bf4341b88a46effd2902cf36e49fc2fc8613d3d661247fdb46d483",
+    "CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean": "284abb58520db0f913bf55b62a73c743269c411e2556ff617cb79e0394a7ceec",
+    "CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean": "68cdaf17cbdf0fb61ee7d673b72ef15b5c50f1882487932f1d0217a7f3484762",
+    "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean": "d6f0c2caeb87cb9c9d7816effd983984b08c50e1b336a55471923f5082c36ccd",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean": "d70c6bf095d07244c6fcc41949455019223c51daf6a29c3cd9626f04f5f455a0",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityProjection.lean": "7477853900692ff9f535b9f23a2b42f55916d95815c17868f906ddd2424657ce",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean": "bac4d4d9358452e85c2639b3aaecd4fbe4f389a6832594ae5fd6fde2cac89af1",
+    "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean": "4b98cf5441f8eaa03e4222ea9d680224292677e6267e6af57b8c39fc8e896dc3",
+    "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean": "dff546507fa6fe598603b33755a03ba0580a12d0fe769b0e871319967ac17a4f",
+    "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+    "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean": "18b1b500ba187d741fe6218aac9abdfc99275d3c0bd8b764fefe76e3be3c3a76",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean": "46f824d1585495f77c5b884b01e7f4556f2f188919bb56331cbdccde0b970f22",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean": "d90e8733ac277928dbe3672e106e2ea005814eeb818ba314e91d0ec6d730fa22",
+    "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean": "128a09d91b9cc5e5a578af186022d71465a2679299933e1f2106d9612ea9f564",
+    "CriticalEmbedding/CompactParametrix/CoreChecks.lean": "a59094cd2175c29c7f247a95d42714b99033740329ecd204461d6f6808565d32",
+    "CriticalEmbedding/CompactParametrix/Adjoint.lean": "7b721b51c920b83353b4fa3a0013b718c241db0f624a542a2d3f448bcdf7ab14",
+    "CriticalEmbedding/CompactParametrix/ClosedRange.lean": "a1a274ec0888e390fe4835db955709aa43c73a59b818bac5d2ec341846554e18",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/CompactParametrix/PublishedChecks.lean": "ae0728e8ae28e1a3accb0aa1ec09d4bb6b6b963e8f86936fc0437e46e5a88e15",
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "CriticalEmbedding/CompactParametrix/FiniteLocalLemma.lean": "2c7de669fa62655fd1646cd25916c3643e1bf3413a5a8a287c20daa1ea450c85",
+    "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaChecks.lean": "4bcafd476a34fee19c29dc660fbe216c79308685cee91c5ac582e41fd59f972d",
+    "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExp.lean": "d4bdbb51d780db7a2c926130c9aea15bcaf3a18dfc10e7ab436b2baf0140f0f2",
+    "CriticalEmbedding/CompactParametrix/FiniteLocalLemmaExpChecks.lean": "162ffa59640b2d2894ac31c5ecd3bb0bdceda6d0730b241c7260adf56424e2dd",
+    "CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupport.lean": "d3e754c27160428788f18a5018a9cfafbe07f96bb8f7646a4e3441343b9a38b3",
+    "CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean": "0193edf9c59264029b5cddd094d36ddef4f7e82050a53b199889318277e6e37a"
+  },
+  "artifacts": [
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt01/FiniteLocalLemmaIncidence.lean.txt",
+      "bytes": 3132,
+      "sha256": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c",
+      "git_blob": "f0b9dfcf5bbca76d23e75b53962ba4807b21b446"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt01/lean.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt01/query.lean.txt",
+      "bytes": 369,
+      "sha256": "73111f209e9df58ad07cbb42b547ce364ba02c4f97b1036235759cc8a78b9f1d",
+      "git_blob": "7cb6c4bcd61db7929c6b2ac05cc7117009356752"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt01/receipt.json",
+      "bytes": 38489,
+      "sha256": "3a8b37b3d272499e597add55fa38d6b990dadc8bffb5cdf4c14d0ce19a4f138e",
+      "git_blob": "65fab31da6ebc7877485c65f0789b06e91e36109"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt01/runner.py.txt",
+      "bytes": 9196,
+      "sha256": "e512a62cca0d1d3ec8342a408f03f71c829260511be32d0061df5c36ee7f3430",
+      "git_blob": "7dd9e240f8d70c818b98fdb675cfa374d2b6543b"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt02/FiniteLocalLemmaIncidence.lean.txt",
+      "bytes": 3132,
+      "sha256": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c",
+      "git_blob": "f0b9dfcf5bbca76d23e75b53962ba4807b21b446"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt02/FiniteLocalLemmaIncidenceChecks.lean.txt",
+      "bytes": 5249,
+      "sha256": "290c4d07284ce22455d62e21c14058f056931833922e71fc4115e9e0a4eb45f9",
+      "git_blob": "8758050369339d588fe08f60c59c6a0ff2f6de02"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt02/lean.log",
+      "bytes": 6986,
+      "sha256": "7b6dadaf274bbcf0f204538362a8d34ba0a6b98b921d753e87a0951a7ff88f88",
+      "git_blob": "c3430d8a8fe9a38fb0e7d1cee37a22410b01fb5b"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt02/query.lean.txt",
+      "bytes": 369,
+      "sha256": "73111f209e9df58ad07cbb42b547ce364ba02c4f97b1036235759cc8a78b9f1d",
+      "git_blob": "7cb6c4bcd61db7929c6b2ac05cc7117009356752"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt02/receipt.json",
+      "bytes": 45408,
+      "sha256": "7c2e745bcf16a2653fa36438bddde28e863bf2f93a5322e5fbe44d651658c3f1",
+      "git_blob": "6847da421c0543a71f69dfc9e735ab50f548f796"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt02/runner.py.txt",
+      "bytes": 9196,
+      "sha256": "e512a62cca0d1d3ec8342a408f03f71c829260511be32d0061df5c36ee7f3430",
+      "git_blob": "7dd9e240f8d70c818b98fdb675cfa374d2b6543b"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt03/FiniteLocalLemmaIncidence.lean.txt",
+      "bytes": 3132,
+      "sha256": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c",
+      "git_blob": "f0b9dfcf5bbca76d23e75b53962ba4807b21b446"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt03/lean.log",
+      "bytes": 1893,
+      "sha256": "2a512e5fb5829dac727ae310081619236494524b8374d70943e542de9e72d928",
+      "git_blob": "99d5b21fe54bf70d195dc9984e47a32cf71ba72b"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt03/query.lean.txt",
+      "bytes": 369,
+      "sha256": "73111f209e9df58ad07cbb42b547ce364ba02c4f97b1036235759cc8a78b9f1d",
+      "git_blob": "7cb6c4bcd61db7929c6b2ac05cc7117009356752"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt03/receipt.json",
+      "bytes": 39038,
+      "sha256": "ad26d8616b759d8e47084f09ef76c7e0d1c36a8489cf97b456b825d13c9830da",
+      "git_blob": "9a4a503260205f52f3c1d9fbc6566dedde255b45"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt03/runner.py.txt",
+      "bytes": 9196,
+      "sha256": "e512a62cca0d1d3ec8342a408f03f71c829260511be32d0061df5c36ee7f3430",
+      "git_blob": "7dd9e240f8d70c818b98fdb675cfa374d2b6543b"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt04/FiniteLocalLemmaIncidence.lean.txt",
+      "bytes": 3132,
+      "sha256": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c",
+      "git_blob": "f0b9dfcf5bbca76d23e75b53962ba4807b21b446"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt04/FiniteLocalLemmaIncidenceChecks.lean.txt",
+      "bytes": 5442,
+      "sha256": "49473647f7569f681ae90e6d60e4671e1f952c03c58b87711ce9e8094aa014f1",
+      "git_blob": "ec1a8cbe33f3b388fe04f0f6e08029ffa7cc85ac"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt04/lean.log",
+      "bytes": 897,
+      "sha256": "521089d64f8f3a75a7dc17169e0338c5b77ec633282997ca9636a4e9c11bdc11",
+      "git_blob": "6a53792d8069e26b1029ea10340b78d27cfe02ce"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt04/query.lean.txt",
+      "bytes": 369,
+      "sha256": "73111f209e9df58ad07cbb42b547ce364ba02c4f97b1036235759cc8a78b9f1d",
+      "git_blob": "7cb6c4bcd61db7929c6b2ac05cc7117009356752"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt04/receipt.json",
+      "bytes": 45553,
+      "sha256": "d01fc6cb68418bfed4d1a98308e009ab55b86a2d1fa1790fdb2de7d11c19e9ad",
+      "git_blob": "704c0259ef545b1e8f524a45e31c80287d9ae96f"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt04/runner.py.txt",
+      "bytes": 9196,
+      "sha256": "e512a62cca0d1d3ec8342a408f03f71c829260511be32d0061df5c36ee7f3430",
+      "git_blob": "7dd9e240f8d70c818b98fdb675cfa374d2b6543b"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt05/FiniteLocalLemmaIncidence.lean.txt",
+      "bytes": 3132,
+      "sha256": "a00e1af32d6db64537a6f88b60d7e8f2a90a212f44c89b656350a0870ce9d00c",
+      "git_blob": "f0b9dfcf5bbca76d23e75b53962ba4807b21b446"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt05/FiniteLocalLemmaIncidenceChecks.lean.txt",
+      "bytes": 5442,
+      "sha256": "49473647f7569f681ae90e6d60e4671e1f952c03c58b87711ce9e8094aa014f1",
+      "git_blob": "ec1a8cbe33f3b388fe04f0f6e08029ffa7cc85ac"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt05/lean.log",
+      "bytes": 3025,
+      "sha256": "cb2298932118be1b294a9c1f8d312b6d6188034e0bd0c708302c33dde4967762",
+      "git_blob": "402dfdedb8b9266737b23aef76b7c6c126544e46"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt05/query.lean.txt",
+      "bytes": 369,
+      "sha256": "73111f209e9df58ad07cbb42b547ce364ba02c4f97b1036235759cc8a78b9f1d",
+      "git_blob": "7cb6c4bcd61db7929c6b2ac05cc7117009356752"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt05/receipt.json",
+      "bytes": 45816,
+      "sha256": "384b60a8acdae50eb6953b0fe12af40f5c5a485eae83c5e48b66ffd269704b14",
+      "git_blob": "01acfda56790def3e6817eacbaca5ace090d22cb"
+    },
+    {
+      "path": "Logs/FiniteLocalLemmaIncidence/attempt05/runner.py.txt",
+      "bytes": 9196,
+      "sha256": "e512a62cca0d1d3ec8342a408f03f71c829260511be32d0061df5c36ee7f3430",
+      "git_blob": "7dd9e240f8d70c818b98fdb675cfa374d2b6543b"
+    }
+  ],
+  "previous_public_declarations": 74,
+  "previous_public_source_check_observer_files": 42,
+  "cumulative_public_declarations_after_publication": 75,
+  "cumulative_public_source_check_observer_files_after_publication": 44,
+  "historical_71_name_observer_unchanged": true,
+  "original_owner_boundary": "Original Correction Q02.05 retains concrete raw labels/laws/events, support measurability, actual finite incidence menus, geometric counts, marginal probabilities and one successful tuple for both widths. CP27 constructs only the generic graph/degree/joint-avoidance bridge from those incoming data.",
+  "static_application_note": "FINITE_LOCAL_LEMMA_INCIDENCE_APPLICATION.md",
+  "static_application_note_sha256": "41591bd23bf95f8ea31ce0eaddf4fe13aaa74819e226b8fff3c04769b59d182a",
+  "main_theorem": "Still open; CP27 does not supply the original concrete raw labels/laws/events, geometric incidence and marginal estimates or two-width selected tuple.",
+  "recorded_at": "2026-12-06T00:35:26.445459+00:00"
+}

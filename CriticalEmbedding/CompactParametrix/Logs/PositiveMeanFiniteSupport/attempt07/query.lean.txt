@@ -1,0 +1,12 @@
+module
+
+import CriticalEmbedding.CompactParametrix.PositiveMeanFiniteSupport
+
+set_option pp.deepTerms true
+set_option pp.universes true
+
+#check @CriticalEmbedding.CompactParametrix.exists_finset_positive_inner_of_integral_eq_zero
+
+set_option pp.universes false
+
+#print axioms CriticalEmbedding.CompactParametrix.exists_finset_positive_inner_of_integral_eq_zero

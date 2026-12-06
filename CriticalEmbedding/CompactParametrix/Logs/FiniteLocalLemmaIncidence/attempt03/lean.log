@@ -1,0 +1,27 @@
+@CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence.{u_1, u_2,
+    u_3} : ∀ {Ω : Type u_1} {ι : Type u_2} {κ : Type u_3} [mΩ : MeasurableSpace.{u_1} Ω]
+  (μ : MeasureTheory.Measure.{u_1} Ω) [MeasureTheory.IsProbabilityMeasure.{u_1} μ] (m : κ → MeasurableSpace.{u_1} Ω),
+  (∀ (a : κ), LE.le.{u_1} (m a) mΩ) →
+    ProbabilityTheory.iIndep.{u_1, u_3} m μ →
+      ∀ (S : Finset.{u_2} ι) (A : ι → Set.{u_1} Ω) (L : ι → Finset.{u_3} κ) (H : κ → Finset.{u_2} ι) (k c : ℕ) (p : ℝ),
+        (∀ (i : ι), Membership.mem.{u_2, u_2} S i → MeasurableSet.{u_1} (A i)) →
+          (∀ (i : ι), Membership.mem.{u_2, u_2} S i → LE.le.{0} (Finset.card.{u_3} (L i)) k) →
+            (∀ (i : ι),
+                Membership.mem.{u_2, u_2} S i →
+                  ∀ (a : κ),
+                    Membership.mem.{u_3, u_3} (L i) a →
+                      Membership.mem.{u_2, u_2} (H a) i ∧
+                        LE.le.{0} (Finset.card.{u_2} (H a)) (HAdd.hAdd.{0, 0, 0} c 1)) →
+              (∀ (i : ι), Membership.mem.{u_2, u_2} S i → LE.le.{0} (MeasureTheory.Measure.real.{u_1} μ (A i)) p) →
+                LT.lt.{0}
+                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Real.exp 1) p)
+                      (HAdd.hAdd.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} k c)) 1))
+                    1 →
+                  LE.le.{0}
+                    (Real.exp
+                      (HDiv.hDiv.{0, 0, 0} (Neg.neg.{0} ↑(Finset.card.{u_2} S))
+                        (HAdd.hAdd.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} k c)) 1)))
+                    (MeasureTheory.Measure.real.{u_1} μ (⋂ i, ⋂ (_ : Membership.mem.{u_2, u_2} S i), compl.{u_1} (A i)))
+'CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

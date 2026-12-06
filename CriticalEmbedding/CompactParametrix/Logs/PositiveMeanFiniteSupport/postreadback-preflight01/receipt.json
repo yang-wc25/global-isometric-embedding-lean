@@ -1,0 +1,22 @@
+{
+  "scope": "Root postdownload reset preflight failure; not a Lean failure.",
+  "exec_command_exit_code": 1,
+  "exec_chunk_id": "666153",
+  "raw_output_source": "Exact error output observed from the root exec_command result.",
+  "runner_sha256": "c4a83d0336a384184ed71f5c171d966f5c4ce9c197ede990a34928bf9d18673e",
+  "error_sha256": "97d7cb260cc91b1731a8a89e528a236b72b312e04b082ff96f5afc817c09a91a",
+  "wrong_expected_cache_count": 32,
+  "observed_cache_count": 24,
+  "observed_by_source": {
+    "PositiveMeanFiniteSupport": 16,
+    "PositiveMeanFiniteSupportChecks": 8
+  },
+  "source_of_count_difference": "The producer uses the Lean module system; the legacy-compatible ordinary reader has no private/server/IR module partitions.",
+  "full70_readback_completed_before_failure": true,
+  "readback_receipt_written_before_failure": true,
+  "cache_files_deleted_before_failure": 0,
+  "root_continuation_error": "The caller started the next Lake command despite the nonzero reset-helper result. Its successful attempt06 only replays the cached reader and does not count as the required actual rebuild.",
+  "unintended_cached_gate": "attempt06/receipt.json",
+  "unintended_cached_gate_exit": 0,
+  "required_recovery": "Preserve this failure and attempt06, validate the exact observed cache path set, delete only that set, actually rebuild both sources, then query the rebuilt producer."
+}

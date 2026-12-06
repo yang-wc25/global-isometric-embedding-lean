@@ -1,0 +1,12 @@
+module
+
+import CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidence
+
+set_option pp.deepTerms true
+set_option pp.universes true
+
+#check @CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence
+
+set_option pp.universes false
+
+#print axioms CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence

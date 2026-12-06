@@ -1,0 +1,40 @@
+from pathlib import Path
+import datetime,fcntl,hashlib,json
+root=Path('/workspace/scratch/279a81981324');repo=root/'repo';p=repo/'CriticalEmbedding/CompactParametrix'
+sha=lambda b:hashlib.sha256(b).hexdigest()
+blob=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+data=json.loads((root/'bootstrap/positive-mean-finite-support-readback-data.json').read_text());payload=json.loads((root/'bootstrap/positive-mean-finite-support-payload.json').read_text())
+assert data['commit']=='d52b9da6b0cb18e1cc7b33037e49c04adf385997' and data['git_commit']['sha']==data['commit']
+assert [x['sha'] for x in data['git_commit']['parents']]==[payload['parent']]
+assert data['git_commit']['tree']['sha']==data['expected_tree']=='cb8ee7723f1fa0f72da4b056b24d83184451ed83'
+c=data['compare'];assert c['ahead_by']==1 and c['behind_by']==0 and c['total_commits']==1
+files={x['path']:x for x in data['files']};wanted={x['path']:x for x in payload['files']};changed={x['filename']:x for x in c['files']}
+assert len(files)==len(wanted)==len(changed)==70 and files.keys()==wanted.keys()==changed.keys()
+r={'commit':data['commit'],'parent':payload['parent'],'tree':data['expected_tree'],'expected_sha':payload['parent'],'force':False,'update_succeeded':data['update']['success'],'one_parent_verified':True,'full_readback_files':70,'compare_exact_paths_and_blobs':True,'ahead':1,'behind':0,'payload_sha256':sha((root/'bootstrap/positive-mean-finite-support-payload.json').read_bytes()),'verified_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'files':[]}
+for rel,x in files.items():
+ assert rel.startswith('CriticalEmbedding/CompactParametrix/') and '..' not in Path(rel).parts
+ b=x['content'].encode();assert x['content']==wanted[rel]['content']
+ assert blob(b)==x['sha']==changed[rel]['sha'],rel
+ dest=root/'publication/readback_positive_mean_finite_support'/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+ assert (repo/rel).read_bytes()==b,rel
+ (repo/rel).write_bytes(b)
+ r['files'].append({'path':rel,'bytes':len(b),'sha256':sha(b),'git_blob':blob(b),'compare_status':changed[rel]['status']})
+lean=[x for x in r['files'] if x['path'].endswith('.lean')];assert len(lean)==2 and all(x['compare_status']=='added' for x in lean)
+r.update(new_lean_sources=2,new_public_theorems=1,cumulative_public_declarations=74,cumulative_public_source_check_observer_files=42,post_readback_build='Pending: both downloaded sources must actually rebuild after removing only their own derived artifacts.')
+out=p/'READBACK_POSITIVE_MEAN_FINITE_SUPPORT.json';assert not out.exists();out.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+cache_names={'PositiveMeanFiniteSupport','PositiveMeanFiniteSupportChecks'};caches=[];base=repo/'.lake/build'
+for sub in ['lib/lean/CriticalEmbedding/CompactParametrix','ir/CriticalEmbedding/CompactParametrix']:
+ for f in (base/sub).iterdir():
+  if f.is_file() and any(f.name.startswith(n+'.') for n in cache_names):caches.append(f)
+assert len(caches)==32 and {f.name.split('.')[0] for f in caches}==cache_names
+reset={'commit':data['commit'],'readback_sha256':sha(out.read_bytes()),'source_paths':[x['path'] for x in lean],'cache_scope':'Only the two downloaded CP26 source names in this checkout. No old, foreign or dependency cache files.','files':[]}
+with (p/'Logs/compile.lock').open('a') as lock:
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ for f in sorted(caches):
+  b=f.read_bytes();reset['files'].append({'path':str(f.relative_to(repo)),'bytes':len(b),'sha256':sha(b)});f.unlink()
+assert all(not f.exists() for f in caches)
+reset['all_listed_derived_files_removed']=True
+rr=p/'Logs/PositiveMeanFiniteSupport/postreadback-reset.json';assert not rr.exists();rr.write_text(json.dumps(reset,ensure_ascii=False,indent=2)+'\n')
+cp=root/'bootstrap/checkpoint-after-hilbert-source.json';s=json.loads(cp.read_text());s['latest_own_main']=data['commit'];s['current_synced_main']=data['commit'];s['positive_mean_finite_support_packet'].update(status='published-full-readback-passed-postbuild-pending',commit=data['commit'],parent=payload['parent'],full_readback_files=70,readback_sha256=sha(out.read_bytes()),new_cumulative_public_declarations=74,new_cumulative_public_source_check_observer_files=42)
+s['finite_local_lemma_packet']['postpublication_evidence_commit']=data['commit'];s['cp26'].update(status='published-readback-verified-postbuild-pending',commit=data['commit']);cp.write_text(json.dumps(s,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({'readback_files':70,'readback_bytes':out.stat().st_size,'readback_sha256':sha(out.read_bytes()),'downloaded_two_sources_written':True,'cache_artifacts_removed':len(caches),'reset_sha256':sha(rr.read_bytes()),'commit':data['commit']}))
