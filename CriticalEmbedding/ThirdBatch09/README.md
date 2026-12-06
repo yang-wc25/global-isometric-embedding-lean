@@ -28,3 +28,9 @@ V1's original strict source pass now also has an actual independent complete-typ
 The existing graph now freezes the exact actual transported normalized-row budget and a direct B09 coefficient consumer. The producer retains C² physical maps and all actual old-row, column, response and Hessian J-jet budgets. The consumer derives the new-row prices and feeds the original coefficient theorem, keeping the same positive synthesis floor, infinity regularity and forcing price.
 
 Both complete no-body headers and the five-leaf graph precede implementation. At the 18:58:51 UTC snapshot, canonical Lake had actually built V1 and the old missing AbsolutelyContinuous module; the containing Checks/V2 result was still pending. WPR1's two implementations had passed cross-review but no native gate. This phase-one commit adds only the six existing documents, and the same three direct agents continue through the one native queue.
+
+## Current continuation: HG1 (claim 7463250213)
+
+The existing graph now freezes the actual smoothed-comparison Hessian budget and an actual WPR response consumer. The chosen kernel grade and numerical observer prices precede KH, and every actual C³ price B is paid linearly by KH B. The receiver derives the high derivative table of the same u rather than taking it as input.
+
+The six-document phase-one publication contains complete no-body heads and the five-step graph. At the 19:18:23 UTC snapshot, V1 and V2 had actual successful canonical module builds, while the containing Checks command and independent package gates remained pending. WSR1's two candidates were implemented with static cross-review but no native pass. The same three direct agents continue through the existing queue.

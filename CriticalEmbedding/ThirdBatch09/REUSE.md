@@ -295,3 +295,26 @@ The exact full plan is 6795 bytes, SHA256 `8c2f85c3db07c30e983e9049a172f51508932
 The public producer supplies a budget for the literal normalized row of f+μu with the literal transported old column. Its anonymous consumer uses only the public WPR1 frame theorem and the existing true quotient germs to produce each Q_i; the WPR1 anonymous example is not callable and is not treated as a public lemma. Existing SF1/C2 or the original finite construction must still supply the same-data floor and qualitative row/forcing regularity. The source high-order Hessian prices, physical forcing, actual legal updates and original metric remain separate genuine dependencies.
 
 No dependency pin, lakefile, public root or foreign module is modified. The preceding local WPR1 bodies have hashes `ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174` (8659 bytes) and `890e60d6233bedd28d5da2d7ea2500a42658f79953fe3b5f63b31d81c50a40ce` (3363 bytes); they are statically cross-reviewed candidates, not yet native-accepted library declarations.
+
+## 2026-12-06 HG1 phase-one refinement (claim 7463250213)
+
+The old pair gain has one extra b in its outgoing derivative weight. It cannot be converted to the required same-width Hessian bound by dropping that factor at small b. The existing high-gain theorem supplies the stronger derivative statement before this weakening, so no smoothing theory is recreated. Low Hessian order zero uses exactly the order-two observer bound; the all-order C3 wrapper would unnecessarily demand an additional observer grade when J=0.
+
+| Pinned existing source | Distinction or exact use | Git blob |
+|---|---|---|
+| `Convergence/PairGainBudgets.lean` 64–125 | Same pair, but b^k D^(k+1) displacement for k≥2. At k=j+1 it gives b^(j+1) D^(j+2), one extra b in the weight, which cannot imply the desired b^j Hessian price at σ=b. Also takes tensor smoothness/zeroth price and global cutoff price. | 064abf38437d7174434497a0817255e189928dc2 |
+| `Convergence/Smoothing/ChartDisplacementGain.lean` 46–66 | Genuine high-order gain, only k kernel derivatives for displacement order 3+k, no D price. | 01f6391f426e2a2c4fed452bba8e67600131df8d |
+| `Convergence/Smoothing/ChartBounds.lean` 177–207 | The order-2 low estimate calls for exactly the first two observer grades. | 6e67e817e0fa67d193a320e996e69aeeac49a233 |
+| `Convergence/Smoothing/AtlasTaylorWindows.lean` 23–38 | Cutoff, open sets, containment, all sample points and moving centers. | a6ac92c280b0270fbf1dfe6ff488f1e89dfb4115 |
+| `Convergence/SmoothedCorrectionPair.lean` 43–54 | Original W and D, same partition, moment and width. | c6046fe4a4f0b64e70541ba6ffda770836745764 |
+| `NewBatch09/Normal/SmoothingHistoryBudget.lean` 19 and `CutoffSmoothingHistory.lean` 15 | The history derivative is d(W−S_b W) under moment/error data, not the Hessian of the actual normalized comparison displacement. | 0333b1b8c0654f2d0ed05aedc91ced7480a186c0, bc9df1cc069407fbba07349e569f8f83b7201163 |
+| `NewBatch09/Normal/PlacedPhysicalCorrection.lean` 31 | The finite physical metric residual and correction have other target fields; its input does not price this Hu. | 188050cf7d82f988d2a5b6a6e4b4378e57b5a2a9 |
+
+The existing SC1 threshold prices high orders of the new first array itself on a contracted range of future h. Recovering Hu from that generic estimate would require dividing by μ and tracking the high-order old reference separately. Here the direct value identity removes that division and the finite estimate holds at every b,σ in the stipulated range. The known low guard supplies positive jets only through order three. No claim or production implementation is part of this research note.
+
+
+Reviewed note: 7180 UTF-8 bytes, SHA256 `aeab2f6d2a9f74c965a268a9cb1c81e53d71e06b0b00f589a5b3e67a9fd8119d`, Git `12c8bac5d57fe402877f062927d36f46bb0cf7f0`. Its closing no-claim sentence records its preclaim research status; claim 7463250213 subsequently freezes this route.
+
+The global value identity is checked using the literal `nativePosition` definition and `nativeChart_symm_apply`, which is valid for every model point. Thus the center subtraction is preserved before differentiation, and no membership or derivative at the center is invented. The two raw-Hessian derivative shifts reuse Mathlib's existing norm identity. The full outer Taylor window and its all-sampled-point buffer remain genuine premises. The tensor is the same actual D in the pair, though the first projection does not consume a D derivative estimate.
+
+Existing WPR1/WSR1 source candidates remain pending native acceptance. This leaf only produces the actual incoming Hu budget and a consumer that removes the high du premise using that budget. It does not construct the old Hessian/normalized rows, old columns, synthesis floor, forcing, physical height or legal Q04 actuator. No dependency pin, lakefile, public root or foreign path changes.

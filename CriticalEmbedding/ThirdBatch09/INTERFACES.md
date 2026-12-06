@@ -683,3 +683,116 @@ example (J : ℕ) (a M : ℝ) (ha : 0 < a) (hM : 0 ≤ M) :
 The producer retains only C² of f/u in addition to the actual displayed J-jet budgets. It does not require a new normality conclusion as input; the original polar compression formula supplies it. It does not require a width upper bound or exclude grade zero/empty O/zero dimensions.
 
 The recipient fixes n,N,J,a,M before choosing K, then quantifies every physical scale/field and q. Its `Fnext`, `Nnext`, `Q` and `Ri` are literal local definitions for the same data. It accepts no new-row price premise. It retains the actual infinity regularity, positive α floor and forcing price needed by the existing B09 theorem and returns that same coefficient's smoothness and original halfCoefficientJetBudget, including both sqrt(n) factors. The previous 1697-byte hR-only working draft was not claimed or published and is superseded by this 2518-byte actual coefficient receiver.
+
+## 2026-12-06 HG1 phase-one refinement (claim 7463250213)
+
+Producer `CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean`: 2865 UTF-8 bytes, SHA256 `48b38d418f17b098c83cb5f7b5b7d745203dbd595f60a45c6e1562ef4e657dbc`, Git `cf9e9d5e4b8350d34e69f653c78fe1bd05b566fc`. Complete head, no body:
+
+```lean
+import CriticalEmbedding.Convergence.SmoothedCorrectionPair
+import CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows
+import CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions
+import CriticalEmbedding.Convergence.Smoothing.ChartDisplacementGain
+import CriticalEmbedding.Installation.NativeAccelerationJets
+import CriticalEmbedding.Installation.ShapeResponse
+
+noncomputable section
+open Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper
+open scoped ContDiff Topology
+namespace CriticalEmbedding.ThirdBatch09
+open Convergence Convergence.Smoothing Installation Installation.NativeAccelerationJets
+open Correction.Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ, X)
+local notation "IY" => 𝓘(ℝ, Y)
+
+theorem exists_smoothed_comparison_hessian_jetBudget
+    (M₀ J L : ℕ) (P T : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) :
+    ∃ K : ℝ, 0 < K ∧ ∀ B : ℝ, 0 ≤ B →
+      ∀ (s σ : {r : ℝ // 0 < r}) (μ b τ : ℝ), 0 < μ → 0 < b → b ≤ 1 →
+        (σ : ℝ) ≤ b → 0 < τ → 2*b ≤ τ →
+      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)
+        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →
+        part.IsSubordinate (fun i ↦ (e i).source) →
+      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →
+        (∀ i, tsupport (θ i) ⊆ (e i).target) →
+        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →
+      ∀ F W : M → Y, ContMDiff IM IY ∞ W →
+        (∀ i, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,
+          ‖iteratedFDeriv ℝ k (W ∘ (e i).symm) z‖ ≤ B) →
+      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),
+        d ∈ maximalAtlas IM ∞ M → ∀ (c : X) (O : Set X), IsOpen O →
+      let ob := nativeChart d c s
+      O ⊆ ob.target → (∀ y ∈ O, (part.fintsupport (ob.symm y)).card ≤ L) →
+        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k ≤ J+2,
+          ‖iteratedFDeriv ℝ k ((part i) ∘ ob.symm) y‖ ≤ P) →
+        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k, 1 ≤ k → k ≤ J+2 →
+          ‖iteratedFDeriv ℝ k ((e i) ∘ ob.symm) y‖ ≤ T^k) →
+      let pair := smoothedCorrectionPair M₀ b part e θ W D
+      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x
+      let f := nativePosition (F ∘ (d.symm : X → M)) c s
+      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s
+      let u : X → Y := μ⁻¹ • (fbar - f)
+      JetBudget J σ O O (ShapeResponse.rawHessian u) (K * B)
+```
+
+Actual WPR receiver `CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJetsChecks.lean`: 2953 UTF-8 bytes, SHA256 `a1a0c7b077960bed70e1dcb102ef24531c470c51e3fe4d6dadb2ff14a98edcc7`, Git `4135db8eef9e78ba336046b2206e1a447c28ac1f`. One anonymous example, no public name:
+
+```lean
+import CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJets
+import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse
+
+noncomputable section
+open Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper
+open scoped ContDiff Topology
+namespace CriticalEmbedding.ThirdBatch09
+open Convergence Convergence.Smoothing Installation Installation.NativeAccelerationJets
+open Correction.Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ, X)
+local notation "IY" => 𝓘(ℝ, Y)
+
+example
+    (M₀ J L : ℕ) (P T : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) :
+    ∃ KH : ℝ, 0 < KH ∧ ∀ (B Mdf a : ℝ), 0 ≤ B → 0 ≤ Mdf → 0 < a →
+      ∃ KP : ℝ, 0 < KP ∧
+      ∀ (s σ : {r : ℝ // 0 < r}) (μ b τ : ℝ), 0 < μ → μ ≤ 1 → 0 < b → b ≤ 1 →
+        (σ : ℝ) ≤ b → 0 < τ → 2*b ≤ τ →
+      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)
+        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →
+        part.IsSubordinate (fun i ↦ (e i).source) →
+      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →
+        (∀ i, tsupport (θ i) ⊆ (e i).target) →
+        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →
+      ∀ F W : M → Y, ContMDiff IM IY ∞ F → ContMDiff IM IY ∞ W →
+        (∀ i, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,
+          ‖iteratedFDeriv ℝ k (W ∘ (e i).symm) z‖ ≤ B) →
+      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),
+        d ∈ maximalAtlas IM ∞ M → ∀ (c : X) (O : Set X), IsOpen O →
+      let ob := nativeChart d c s
+      O ⊆ ob.target → (∀ y ∈ O, (part.fintsupport (ob.symm y)).card ≤ L) →
+        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k ≤ J+2,
+          ‖iteratedFDeriv ℝ k ((part i) ∘ ob.symm) y‖ ≤ P) →
+        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k, 1 ≤ k → k ≤ J+2 →
+          ‖iteratedFDeriv ℝ k ((e i) ∘ ob.symm) y‖ ≤ T^k) →
+      let pair := smoothedCorrectionPair M₀ b part e θ W D
+      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x
+      let f := nativePosition (F ∘ (d.symm : X → M)) c s
+      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s
+      let u : X → Y := μ⁻¹ • (fbar - f)
+      (∀ x ∈ O, ∀ v : X, a * ‖v‖ ≤ ‖fderiv ℝ f x v‖) →
+        WeightedJetBound (J + 1) σ O (fderiv ℝ f) Mdf →
+        (∀ x ∈ O, ‖fderiv ℝ u x‖ ≤ a / 12) →
+        JetBudget J σ O O (ShapeResponse.rawHessian u) (KH * B) ∧
+          JetBudget J σ O O (NormalResponse.actualNormalResponse f u μ) KP
+```
+
+HG1 does not assume F smooth, D smooth, μ≤1, s≤1, 0 in the observation target, an external Hessian price or a high derivative table of u. The consumer explicitly adds the original smooth F and μ≤1 needed for its actual WPR use. It retains the genuine old df budget/lower reserve and the low du bound. Its actual normal response uses the same f+μu=fbar. J=0, B=0, empty O and zero dimensions remain included. No proof or native result is part of these frozen heads.

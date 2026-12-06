@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "as-of-2026-12-06T18:58:51Z: V1-native-strict-independent-type-axioms-and-canonical-module-pass; containing-Checks-pending; V2-SC1-LG1-SF1-C2-WPR1-implementation-uncompiled; WSR1-phase1-no-body",
+  "proof_status": "as-of-2026-12-06T19:18:23Z: V1-strict-query-and-canonical-module-pass; V2-canonical-module-pass; containing-Checks-and-independent-package-pending; SC1-LG1-SF1-C2-WPR1-WSR1-implementation-uncompiled; HG1-phase1-no-body",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -46,7 +46,7 @@
         "3308-3326",
         "3636-3675"
       ],
-      "status": "implementation-uncompiled"
+      "status": "canonical-Lake-module-Built; full-type-axioms-independent-and-containing-Checks-pending"
     },
     {
       "id": "T3.09.C",
@@ -334,7 +334,7 @@
       "parent": "I04/L01 actual normalized row price",
       "file": "TransportedShapeRowJets.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_jetBudget",
-      "status": "phase1-no-body",
+      "status": "implementation-uncompiled",
       "claim": 7462944129,
       "contract_sha256": "d437ea99134c280e695e2240a5b530bf5ee434f3dec4c61371be86c1b86f82bf",
       "contract_git_blob": "af849ff5f140a2cd5f973cbb6f854a30b9c179c8",
@@ -414,7 +414,7 @@
       "file": "TransportedShapeRowJetsChecks.lean",
       "kind": "anonymous-real-coefficient-consumer",
       "public_constants_added": 0,
-      "status": "phase1-no-body",
+      "status": "implementation-uncompiled",
       "contract_sha256": "f71834488cd9a06664f0c6f2bb0e2bd339f5adc3b84c96eb6666af2cff1adab8",
       "contract_git_blob": "3cb73374c24356c848fb7b8780bed8d84c8635ea",
       "dependencies": [
@@ -433,6 +433,72 @@
         "same actual forcing infinity regularity and same-width Tf budget"
       ],
       "output": "same actual inImageNormalCoefficient C-infinity and weighted halfCoefficientJetBudget at alpha, sqrt(n)*sum Ri, sqrt(n)*Tf"
+    },
+    {
+      "id": "T3.09.HG1",
+      "parent": "L01/L02 actual comparison Hessian price",
+      "file": "SmoothedComparisonHessianJets.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+      "claim": 7463250213,
+      "status": "phase1-no-body",
+      "contract_sha256": "48b38d418f17b098c83cb5f7b5b7d745203dbd595f60a45c6e1562ef4e657dbc",
+      "contract_git_blob": "cf9e9d5e4b8350d34e69f653c78fe1bd05b566fc",
+      "quantifier_order": "fixed n,M and instances,M0,J,L,P,T -> K>0 -> B>=0 -> actual scales and global data",
+      "dependencies": [
+        "Convergence.smoothedCorrectionPair",
+        "Convergence.Smoothing.nativeChart_symm_apply",
+        "Convergence.Smoothing.nativeChart_mem_maximalAtlas",
+        "Convergence.Smoothing.atlasTaylorWindow_spec",
+        "Convergence.Smoothing.chartSmoothing_contMDiff",
+        "Convergence.Smoothing.chartSmoothing_native_jet_le",
+        "Convergence.Smoothing.chartSmoothing_displacement_high_gain",
+        "Convergence.Smoothing.smoothingKernel_spec",
+        "Convergence.Smoothing.smoothingKernel_L1_le_two",
+        "Mathlib norm_iteratedFDeriv_fderiv"
+      ],
+      "micrograph": [
+        "whole-function u=w-w(0) for the same actual global pair; cancel s and mu before differentiating",
+        "same Taylor windows and complete kernel sampling buffer",
+        "two exact Hessian derivative shifts; true order-two low bound",
+        "high gain k=j-1, sigma<=b<=1 and a fixed finite kernel-price sum"
+      ],
+      "retained_inputs": [
+        "same actual source C3 table on the outer windows",
+        "same actual finite partition/cutoff/atlas and positive plateau",
+        "real observer P/T prices through J+2",
+        "fixed kernel moment grade and actual sigma<=b<=1"
+      ],
+      "output": "JetBudget J sigma O O of rawHessian(mu^-1*(fbar-f)), price K*B",
+      "remaining_inputs": [
+        "actual old first-array/Hessian/normalized-row data",
+        "old columns and genuine synthesis floor",
+        "actual forcing and legal Q04"
+      ]
+    },
+    {
+      "id": "T3.09.HG1.C",
+      "parent": "T3.09.HG1",
+      "file": "SmoothedComparisonHessianJetsChecks.lean",
+      "kind": "anonymous-actual-normal-response-consumer",
+      "public_constants_added": 0,
+      "status": "phase1-no-body",
+      "contract_sha256": "a1a0c7b077960bed70e1dcb102ef24531c470c51e3fe4d6dadb2ff14a98edcc7",
+      "contract_git_blob": "4135db8eef9e78ba336046b2206e1a447c28ac1f",
+      "dependencies": [
+        "T3.09.HG1",
+        "T3.09.WPR1",
+        "Installation.NormalResponse.actualNormalResponse_eventuallyEq",
+        "Mathlib norm_iteratedFDeriv_fderiv"
+      ],
+      "quantifier_order": "KH before B/Mdf/a; KP after those numbers and before all future scales/charts/fields",
+      "derived_input": "actual du weighted grade J+1 table from low du and the same actual Hessian budget",
+      "retained_inputs": [
+        "smooth actual old F",
+        "same actual old df weighted grade J+1 price Mdf and lower a",
+        "same actual low du bound a/12",
+        "0<mu<=1"
+      ],
+      "output": "same actual rawHessian u JetBudget KH*B and same actualNormalResponse f u mu JetBudget KP"
     }
   ],
   "additional_claims": [
@@ -441,6 +507,7 @@
     7461982781,
     7462428583,
     7462721854,
-    7462944129
+    7462944129,
+    7463250213
   ]
 }
