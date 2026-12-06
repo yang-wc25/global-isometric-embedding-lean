@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "V1-native-strict-pass-type-axioms-pending; V2-SC1-LG1-SF1-implementation-uncompiled; SF1.C2-phase1-uncompiled",
+  "proof_status": "V1-native-strict-and-independent-full-type-axioms-exit0; canonical-package-pending; V2-SC1-LG1-SF1-C2-implementation-uncompiled; WPR1-phase1-no-body",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -28,7 +28,7 @@
         "3474-3495",
         "3571-3584"
       ],
-      "status": "native-strict-exit0; actual-type-and-axioms-pending"
+      "status": "source-native-strict-exit0; independent-full-type-and-three-standard-axioms-exit0; canonical-package-pending"
     },
     {
       "id": "T3.09.V2",
@@ -200,7 +200,7 @@
       "file": "SmoothedComparisonSmoothColumnsChecks.lean",
       "kind": "anonymous-real-consumer",
       "public_constants_added": 0,
-      "status": "phase1-uncompiled",
+      "status": "implementation-uncompiled",
       "contract_sha256": "06761e92ea799ecafb7f7955569460c6e546202763fbd1741b1c9bf4e586b88b",
       "contract_git_blob": "c59f2f64eea1b98b69901ae0cbf5b56e62bc0010",
       "dependencies": [
@@ -228,12 +228,113 @@
         "same transportRemainder and actual old normal columns",
         "finite row regularity to infinity then existing coefficient estimate"
       ]
+    },
+    {
+      "id": "T3.09.WPR1",
+      "parent": "I04/L01 high-order actual normal response",
+      "file": "WeightedPolarResponse.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
+      "status": "phase1-no-body",
+      "contract_sha256": "9c11e84eb5ede5c290b64c69b534b5cebedb1f7029b440d53c3e069cb424c5ed",
+      "contract_git_blob": "1e6161192b860ef1bf4e8a02d5d6757566b15c22",
+      "claim": 7462721854,
+      "dependencies": [
+        "Installation.UniformPolar.exists_uniform_transport_jet_bounds",
+        "Installation.UniformPolar.contDiffAt_transportRemainder",
+        "Installation.UniformPolar.transportRemainder_zero",
+        "Installation.NativeJointFrameJets.joint_frame_jets",
+        "Installation.NativeJointFrameJets.local_comp_bound",
+        "Installation.NativeSlopeJetDifference.norm_spatial_slice_sub",
+        "GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling",
+        "Installation.NormalResponse.frameResponse",
+        "Installation.NativeAccelerationJets.JetBudget"
+      ],
+      "source_lines": [
+        "3505",
+        "3591-3645"
+      ],
+      "quantifier_order": "fixed n,N,J,a,M -> K>0 -> arbitrary sigma>0 and 0<mu<=1 -> open O and actual A,H with grade J+1 weighted tables",
+      "micrograph": [
+        {
+          "id": "T3.09.WPR1.1",
+          "goal": "compact numerical matrix class prices and positive K before every future scale/field",
+          "dependencies": [
+            "UniformPolar.exists_uniform_transport_jet_bounds"
+          ]
+        },
+        {
+          "id": "T3.09.WPR1.2",
+          "goal": "exact sigma dilation transfers the actual J+1 weighted tables to unit tables, including grade zero",
+          "dependencies": [
+            "Initialization.iteratedFDeriv_centered_rescaling"
+          ]
+        },
+        {
+          "id": "T3.09.WPR1.3",
+          "goal": "actual joint remainder through J+1 on (-1,1) times the pulled-back open domain",
+          "dependencies": [
+            "T3.09.WPR1.1",
+            "T3.09.WPR1.2",
+            "NativeJointFrameJets.joint_frame_jets",
+            "NativeJointFrameJets.local_comp_bound",
+            "UniformPolar.contDiffAt_transportRemainder"
+          ]
+        },
+        {
+          "id": "T3.09.WPR1.4",
+          "goal": "t=mu/2 slice with zero diagonal, division by positive mu and exact inverse dilation gives same frameResponse budget",
+          "dependencies": [
+            "T3.09.WPR1.3",
+            "NativeSlopeJetDifference.norm_spatial_slice_sub",
+            "UniformPolar.transportRemainder_zero",
+            "Initialization.iteratedFDeriv_centered_rescaling"
+          ]
+        }
+      ],
+      "remaining_inputs": [
+        "actual grade J+1 weighted old frame and perturbation tables",
+        "old first-jet lower reserve and perturbation value bound",
+        "actual old columns and their finite-grade prices",
+        "complete normalized row and forcing prices",
+        "original legal Q04 actuator"
+      ]
+    },
+    {
+      "id": "T3.09.WPR1.C",
+      "parent": "T3.09.WPR1",
+      "file": "WeightedPolarResponseChecks.lean",
+      "kind": "anonymous-real-consumer",
+      "public_constants_added": 0,
+      "status": "phase1-no-body",
+      "contract_sha256": "be5dc05cdba1f8e04c33b7a938ac1a9e560073843ee0b61ba8122b8679a9fce2",
+      "contract_git_blob": "9f85257a49d4f2c190c431f6233601875d4a587a",
+      "dependencies": [
+        "T3.09.WPR1",
+        "Installation.NormalResponse.actualNormalResponse_eventuallyEq",
+        "Installation.NormalColumns.actualColumnResponse_eventuallyEq",
+        "Installation.NativeAccelerationJets.JetBudget.bilinear"
+      ],
+      "retained_inputs": [
+        "same actual smooth f and u",
+        "same J+1 weighted tables of df and du",
+        "actual old normality on the same open O",
+        "same old column's grade J JetBudget"
+      ],
+      "output": "same actualColumnResponse of f+mu*u and old nu, budget exactly 2^J*K*Vprice; K before scales and fields",
+      "micrograph": [
+        "actual df and du are smooth on open O",
+        "same frameResponse budget",
+        "actual normal and column quotient germs",
+        "bilinear CLM evaluation at norm at most one",
+        "germ transfer of the same ambient derivatives and finite-grade regularity"
+      ]
     }
   ],
   "additional_claims": [
     7460941309,
     7461705018,
     7461982781,
-    7462428583
+    7462428583,
+    7462721854
   ]
 }

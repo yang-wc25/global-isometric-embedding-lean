@@ -66,3 +66,112 @@ This phase-one packet contains zero new Lean proof bodies and zero new native re
 The two old waiting executor sessions were deliberately ended at 18:06:57 UTC, actual executor exits130/130. All original logs and inputs were archived unchanged. Their prospective V2 Lean and Checks Lake targets have no terminal numerical exit; this is not a Lean rejection or acceptance. The earlier V1 strict0 and the two completed old project Lake prerequisites remain valid separate records. The replacement canonical Checks parent-FD queue entered the original critical lock at 18:07:02 only as a waiter, and at the last root observation (18:16:19) still had no target start or receipt. Each future worker must verify the same actual inherited descriptor, the independently opened lock's EAGAIN and the original compiler. The original V1 type/axiom query is retained. No foreign process, lock, source or artifact was modified.
 
 The C0 note uses the full global POU/window inputs to obtain the same native change bound and does not infer it from the positive-jet output alone. The row-budget note distinguishes smoothness, numerical price, future versus already attained amplitude, and true spatial rescaling. These are checked reuse routes. The numerical high-order row/forcing tables, forcing image, original old geometry and joint legal Q04 production remain open at their original owners. Full theorem, full native build and final theorem axiom/signature acceptance remain open.
+
+## 2026-12-06 WPR1 phase-one refinement (claim 7462721854)
+
+### Actual V1 full-type and axiom query
+
+The original source strict native pass is preserved. The one independent original query (session 69873, terminal chunk 74947d) has now genuinely exited 0. Its raw output is 1416 UTF-8 bytes, SHA256 `e16600ec36aee1ecb270e95a4cb6deb6f5a9f8d7023bee80e9b9f6fb8da10246`. The receipt SHA256 is `ca37b145911ca4b4d735ba5d61cd99b2c7131eba07c90bfd540be8c8e5aefd9a`. It loads the same compiled V1 source, prints the complete declaration and reports only the three standard Lean axioms. It is not a substitute for the still-running canonical Lake/whole-package gates.
+
+```text
+@CriticalEmbedding.ThirdBatch09.nativePlacementJet_le_of_velocityTable : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup Y]
+  [inst_3 : InnerProductSpace ℝ Y] (r k : ℕ),
+  k ≤ CriticalEmbedding.Convergence.Checks.observedGrade (CriticalEmbedding.Convergence.blockExponent r) →
+    ∀ {h β C : ℝ},
+      0 < h →
+        h ≤ 1 →
+          0 ≤ β →
+            2 * β ≤ CriticalEmbedding.Convergence.blockExponent r / 4096 →
+              0 ≤ C →
+                ∀ {O : Set X},
+                  IsOpen O →
+                    ∀ {z : X},
+                      z ∈ O →
+                        ∀ (V : X → Y),
+                          ‖V z‖ ≤ C * h ^ (2 / 5) →
+                            CriticalEmbedding.Correction.Phase1.NativeVelocityTable
+                                (CriticalEmbedding.Convergence.Checks.outputGrade
+                                    (CriticalEmbedding.Convergence.blockExponent (r + 1)) +
+                                  2)
+                                O z (h ^ (CriticalEmbedding.Convergence.blockExponent r + 2 * β)) V (C * h ^ (2 / 5)) →
+                              ‖iteratedFDeriv ℝ k V z‖ ≤ C * h ^ (1 / 3)
+'CriticalEmbedding.ThirdBatch09.nativePlacementJet_le_of_velocityTable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+Exact observed receipt (the filesystem output-write time is distinguished from a process-exit timestamp, which the terminal API did not supply):
+
+```json
+{
+  "scope": "independent isolated native full @type plus #print axioms on the compiled V1 producer",
+  "command": [
+    "flock",
+    "/workspace/shared/critical-lean-build.lock",
+    "bash",
+    "runtime/lean-readonly",
+    "-DwarningAsError=true",
+    "-j1",
+    "audit-notes/V1-interface-query.lean"
+  ],
+  "session": 69873,
+  "terminal_chunk": "74947d",
+  "exit_code": 0,
+  "status": "PASS",
+  "input_source_sha256": "2b45b1a2702968db6de1fac09eda148e567e813005cd3257cfaf486b8c514a96",
+  "import_olean_sha256": "5c8626ef0934d546d756307e0d34b6e5c5cd5ac41585840a5de61cee8d425f85",
+  "runtime_first_path_artifact_exists": false,
+  "probe_sha256": "02803bf5dfcf5461708fa0017741cf7091ee6ae6ace0c77a457ba5c5b2d90ce2",
+  "raw_log_path": "audit-notes/V1-interface-query.log",
+  "raw_log_bytes": 1416,
+  "raw_log_sha256": "e16600ec36aee1ecb270e95a4cb6deb6f5a9f8d7023bee80e9b9f6fb8da10246",
+  "log_mtime_utc": "2026-12-06T18:33:28.040497+00:00",
+  "observed_full_type": "@CriticalEmbedding.ThirdBatch09.nativePlacementJet_le_of_velocityTable : ∀ {X : Type u_1} {Y : Type u_2}\n  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : InnerProductSpace ℝ Y] (r k : ℕ),\n  k ≤ CriticalEmbedding.Convergence.Checks.observedGrade (CriticalEmbedding.Convergence.blockExponent r) →\n    ∀ {h β C : ℝ},\n      0 < h →\n        h ≤ 1 →\n          0 ≤ β →\n            2 * β ≤ CriticalEmbedding.Convergence.blockExponent r / 4096 →\n              0 ≤ C →\n                ∀ {O : Set X},\n                  IsOpen O →\n                    ∀ {z : X},\n                      z ∈ O →\n                        ∀ (V : X → Y),\n                          ‖V z‖ ≤ C * h ^ (2 / 5) →\n                            CriticalEmbedding.Correction.Phase1.NativeVelocityTable\n                                (CriticalEmbedding.Convergence.Checks.outputGrade\n                                    (CriticalEmbedding.Convergence.blockExponent (r + 1)) +\n                                  2)\n                                O z (h ^ (CriticalEmbedding.Convergence.blockExponent r + 2 * β)) V (C * h ^ (2 / 5)) →\n                              ‖iteratedFDeriv ℝ k V z‖ ≤ C * h ^ (1 / 3)",
+  "observed_axiom_sets": {
+    "CriticalEmbedding.ThirdBatch09.nativePlacementJet_le_of_velocityTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "package_acceptance": "not asserted",
+  "cwd": "/workspace/scratch/5766e829245c",
+  "native_argv": [
+    "/workspace/scratch/5766e829245c/runtime/toolchain/bin/lean",
+    "--root=/workspace/scratch/5766e829245c/repo",
+    "-DwarningAsError=true",
+    "-j1",
+    "audit-notes/V1-interface-query.lean"
+  ],
+  "launcher_source_path": "runtime/lean-readonly",
+  "launcher_source_sha256": "233cd2d4c21295a2ae23aee481b47f3741c12359d85ec2e37d8531609ff2f5f9",
+  "query_input_path": "audit-notes/V1-interface-query.lean",
+  "query_input_full_text": "import CriticalEmbedding.ThirdBatch09.NativeVelocityJets\n\n#check @CriticalEmbedding.ThirdBatch09.nativePlacementJet_le_of_velocityTable\n#print axioms CriticalEmbedding.ThirdBatch09.nativePlacementJet_le_of_velocityTable\n",
+  "producer_source_path": "repo/CriticalEmbedding/ThirdBatch09/NativeVelocityJets.lean",
+  "import_olean_path": "repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch09/NativeVelocityJets.olean",
+  "import_olean_bytes": 179208,
+  "producer_strict_exit0_log_path": "runtime/module-logs/CriticalEmbedding.ThirdBatch09.NativeVelocityJets.1796576439088739636.log",
+  "producer_strict_exit0_log_sha256": "dabc4fd5cf9d8ceec5fc2fba964f7d527d236219f404f6c2e41aa36aa5e46dd8",
+  "tool_terminal_observation": {
+    "tool": "write_stdin",
+    "session_id": 69873,
+    "chunk_id": "74947d",
+    "exit_code": 0
+  },
+  "output_completed_utc": "2026-12-06T18:33:28.040497+00:00",
+  "output_completed_time_basis": "Last filesystem write of redirected genuine Lean output, UTC. The terminal API reported exit 0 and supplied no independent process-exit timestamp."
+}
+```
+
+### Canonical scheduling and current scope
+
+The sole canonical Checks attempt 02/session 47895 waited from 18:07:02.283053 UTC, actually acquired the original device65040/inode934756 lock at 18:39:57.596540, and began `lake --no-cache --fail-fast build CriticalEmbedding.ThirdBatch09.Checks` at 18:39:57.693988. The actual fixed Lean version/commit was checked. Its first real worker validated that a separate open cannot take the lock and the inherited original open-file-description owns it, and runs the genuine fixed Lean binary with -j1. At this phase-one snapshot no final canonical exit is asserted. Replayed prior traces and the newly built prerequisite are not counted as the target pass. Old administrative exit130 attempts retain their null target Lean/Lake outcomes.
+
+The independent C2 phase-one six-file immutable readback was completed at commit `237f1f11f7e1189964ea244661f61ef8aa9c8d71`; receipt SHA256 `4ffc2abbbc0b16cbb6f602a4c6217efae1755f91ac036a9fbe45eff0225bb752`. C2's sole anonymous body is now 8949 bytes/SHA256 `f50795cde06aecfae774306d3c9d76b7a6274556b9410a101b3df5bee4e01cf9`; root and independent reviewer statically checked the frozen head, actual transported columns and all old weighted-price premises. Its native status remains uncompiled. The local manifest has ten sources, five consumers, five full public @types and 24 scheduled axiom queries. Those counts are not passes.
+
+### WPR1 mathematical audit and remaining gates
+
+Root and the same independent reviewer checked both complete no-body declarations and every route leaf. σ pullback preserves the actual weighted jets; t=μ/2 keeps μ=1 inside the open joint interval; the J+1 joint table pays the one derivative used by the slice estimate. Grade zero, empty O and zero dimensions have no new exclusions. The consumer needs only the old column's J-jet regularity; the actual quotient germs hold on the same open O and the bilinear evaluation has norm at most one. Only one new public theorem is planned. Source-only search of the 1556 fixed project sources and the updated 750-comment ledger found no competing exact leaf.
+
+WPR1 body/native status at this publication is zero. After both immutable readbacks, implement the frozen producer and independent anonymous receiver; then use the existing sole native queue for source strict, explicit consumer Lake, complete type/axioms, independent strict and default Lake gates. Preserve each failed source/log before compiler-driven repairs; keep the exact heads and all source pins. The original theorem remains OPEN: no global correction actuator or end-to-end isometric embedding is certified by these local results.

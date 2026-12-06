@@ -525,3 +525,71 @@ example
           (NewBatch09.halfCoefficientJetBudget J (α / 2)
             (Real.sqrt (n : ℝ) * ∑ i, Ri i) (Real.sqrt (n : ℝ) * Tf))
 ```
+
+## 2026-12-06 WPR1 phase-one refinement (claim 7462721854)
+
+Producer path: `CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean`.
+
+Frozen full head: 1052 UTF-8 bytes; SHA256 `9c11e84eb5ede5c290b64c69b534b5cebedb1f7029b440d53c3e069cb424c5ed`; Git blob `1e6161192b860ef1bf4e8a02d5d6757566b15c22`. The file below deliberately ends at the proposition and has no proof body.
+
+```lean
+import CriticalEmbedding.Installation.NativeJointFrameJets
+import CriticalEmbedding.Installation.NormalResponse
+import Initialization.Geometry.CenteredRescaling
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+open Installation Installation.NativeAccelerationJets
+
+variable {n N : ℕ}
+local notation "X" => EuclideanSpace ℝ (Fin n)
+local notation "Y" => EuclideanSpace ℝ (Fin N)
+local notation "Frame" => X →L[ℝ] Y
+
+theorem exists_weighted_frameResponse_jets (J : ℕ) (a M : ℝ) (ha : 0 < a) (hM : 0 ≤ M) :
+    ∃ K : ℝ, 0 < K ∧
+      ∀ (σ : {r : ℝ // 0 < r}) (μ : ℝ), 0 < μ → μ ≤ 1 →
+      ∀ (O : Set X), IsOpen O → ∀ (A H : X → Frame),
+        ContDiffOn ℝ ∞ A O → ContDiffOn ℝ ∞ H O →
+        (∀ x ∈ O, ∀ v : X, a * ‖v‖ ≤ ‖A x v‖) →
+        (∀ x ∈ O, ‖H x‖ ≤ a / 12) →
+        WeightedJetBound (J + 1) σ O A M → WeightedJetBound (J + 1) σ O H M →
+        JetBudget J σ O O (NormalResponse.frameResponse A H μ) K
+```
+
+Anonymous actual-column recipient path: `CriticalEmbedding/ThirdBatch09/WeightedPolarResponseChecks.lean`.
+
+Frozen full head: 1188 UTF-8 bytes; SHA256 `be5dc05cdba1f8e04c33b7a938ac1a9e560073843ee0b61ba8122b8679a9fce2`; Git blob `9f85257a49d4f2c190c431f6233601875d4a587a`. There is one anonymous example, no new public constant.
+
+```lean
+import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse
+import CriticalEmbedding.Installation.NormalColumns
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+open Installation Installation.NativeAccelerationJets Installation.PolarGap
+
+variable {n N : ℕ}
+local notation "X" => EuclideanSpace ℝ (Fin n)
+local notation "Y" => EuclideanSpace ℝ (Fin N)
+
+example (J : ℕ) (a M : ℝ) (ha : 0 < a) (hM : 0 ≤ M) :
+    ∃ K : ℝ, 0 < K ∧
+      ∀ (σ : {r : ℝ // 0 < r}) (μ : ℝ), 0 < μ → μ ≤ 1 →
+      ∀ (O : Set X), IsOpen O → ∀ (f u : X → Y),
+        ContDiffOn ℝ ∞ f O → ContDiffOn ℝ ∞ u O →
+        (∀ x ∈ O, ∀ v : X, a * ‖v‖ ≤ ‖fderiv ℝ f x v‖) →
+        (∀ x ∈ O, ‖fderiv ℝ u x‖ ≤ a / 12) →
+        WeightedJetBound (J + 1) σ O (fderiv ℝ f) M →
+        WeightedJetBound (J + 1) σ O (fderiv ℝ u) M →
+        ∀ (ν : X → Y) (Vprice : ℝ),
+          (∀ x ∈ O, ν x ∈ firstJetNormal (fderiv ℝ f x)) →
+          JetBudget J σ O O ν Vprice →
+          JetBudget J σ O O (NormalColumns.actualColumnResponse f u μ ν) (2 ^ J * K * Vprice)
+```
+
+Both dimensions, J, a and M precede K. Neither σ≤1 nor nonemptiness of O nor positivity of J/n/N is silently added. The derivative table includes grade zero. The actual receiver uses the original f+μu polar transport and the same old normal column; its final budget is exactly `2 ^ J * K * Vprice`. The full weighted row/forcing budgets of SF1 and C2 remain external. Canonical/source gates must eventually print the complete public @type and actual axioms; no gate for WPR1 has yet run.

@@ -246,3 +246,27 @@ The direct finite-return packets in pinned `NormalPolar/ParameterDisplacementFir
 
 The additional SF1.C2 example uses the existing `UniformPolar.contDiffAt_transportRemainder` directly. For the same `A=df` and `Δ=dfbar−df`, LG1 with debit `a/12` supplies the required `‖Δ‖≤a/6`. Actual old normality gives `νnew=ν+transportRemainder(A,Δ)ν` on the open set. This uses the existing smoothness proof for the two projections and their polar internally. The example needs only its two existing project imports, adds no public regularity wrapper, and preserves the same `Ri`/`Tf` obligations.
 
+## 2026-12-06 WPR1 phase-one refinement (claim 7462721854)
+
+The exact no-body contract adds arbitrary positive material width and the whole physical amplitude interval to the genuine divided response. Existing `NativePolarDifferenceJets` public estimates use unit material width and a chosen small-amplitude cutoff; existing `NormalResponse` exposes only value and first spatial derivative prices. The initialized circular shape theorem concerns a purchased circle and another restricted slope/map. None is relabelled as the new theorem.
+
+All formulas directly reuse `NormalResponse.frameResponse`, `UniformPolar.transportRemainder`, `NormalColumns.actualColumnResponse` and the existing JetBudget. No alternative polar operator or divided column is defined. The existing already-connected `Initialization.Geometry.CenteredRescaling` exact identity pays the real σ scaling, including order zero, rather than applying a unit bound at a vanishing material scale.
+
+| Previous declaration | Pinned Git blob |
+|---|---|
+| `Installation/Bridges.lean` 24, weighted table | b167aff72aa62aafe6e96b0430229a7e6eaa5da5 |
+| `Installation/NormalResponse.lean` 26, 62, actual frame definition and equality with physical quotient | 1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c |
+| `Installation/UniformPolar.lean` 33, 73, 106, diagonal, smoothness and numerical prices | 4d3ba3fd12e532ac33cec943a949a066abe09da0 |
+| `Installation/NativeJointFrameJets.lean` 16, 51, actual joint composition and input | 624e7470a99607ce5a20ce0524f19e1a598f7d7b |
+| `Installation/NativeSlopeJetDifference.lean` 31, change of spatial jets | 0541fb5999271a5e359391ac167220ce2d552e0c |
+| `Initialization/Geometry/CenteredRescaling.lean` 21, exact dilation all orders | 6f2ee96b8c6a3aa290261c6144e87381f7d87e6f |
+| `Installation/NativeAccelerationJets.lean` 27, 36, 86, JetBudget, bilinear evaluation and constant scalar multiplication | ee71b7160c7c263dea1551c6d3897382b15b3701 |
+| `Installation/NormalColumns.lean` 47, 69, actual divided column and true germ | acc9f89cddecd803f02e2881559a0f64262abcb5 |
+| `Installation/NativePolarDifferenceJets.lean` 107, 127, old solutions at unit material width and small amplitude | 81987403b969a1403fb6dc2cfb5e491810d83a78 |
+
+The existing exact `frameResponse` estimates are zeroth and first order. The earlier all-grade public polar discrepancy requires unit material scale and a grade-dependent upper cutoff for μ. The initialized circular physical shape theorem uses a real purchased circle, another map and a restricted slope. The present candidate derives all orders at the supplied positive material width and full physical amplitude interval from the low H reserve and weighted input tables.
+
+
+The complete route and quantifier separation are recorded above in BLUEPRINT. Plan source is 5755 bytes, SHA256 `1c4672bc50bd850d516bf1b45b76df8e27e4f6a11f485af473b9b276bbfc798e`, Git `b37c2c2ff8985a3e419cc442dfd7d173bc1660e0`. The fixed original source, Lean, Lake and all ten dependency pins remain unchanged. Source provenance is a reuse audit, not a native pass.
+
+The subsequent complete normalized-row price can use this response budget with old normalized-row and old/new Hessian budgets; that further receiver is not claimed or implemented in this phase. The existing phase-one SF1.C2 consumer now has a statically reviewed local body at SHA256 `f50795cde06aecfae774306d3c9d76b7a6274556b9410a101b3df5bee4e01cf9`, still with no native pass.
