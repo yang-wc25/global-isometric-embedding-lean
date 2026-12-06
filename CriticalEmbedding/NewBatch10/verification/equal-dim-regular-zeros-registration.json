@@ -1,0 +1,493 @@
+{
+  "schema": "critical-lean-b10-t26-registration-v1",
+  "prepared_at_utc": "2026-12-06 08:48:30 UTC",
+  "phase": 1,
+  "status": "FROZEN / PROOF BODY NOT AUTHORIZED / NATIVE PENDING",
+  "repo": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "base_commit": "6b5ad23da08488310346fe7353e5a155d4806949",
+  "base_tree": "02274dbc275460d15f213777dffe6d23044a402e",
+  "base_blobs": 10978,
+  "preparation_guard": {
+    "at_utc": "2026-12-06 08:46:04 UTC",
+    "main": "6b5ad23da08488310346fe7353e5a155d4806949",
+    "tree": "02274dbc275460d15f213777dffe6d23044a402e",
+    "blobs": 10978,
+    "truncated": false,
+    "comments": 576,
+    "ledger_sha256": "0c407d433dd8ce11968b34d7ad89f0d0671d360326e89dbfebba12cb2f42f06e",
+    "previous_576_unchanged": true
+  },
+  "owned_prefix": "CriticalEmbedding/NewBatch10/",
+  "canonical_paths": {
+    "producer": "CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean",
+    "observer": "CriticalEmbedding/NewBatch10/EqualDimRegularZerosChecks.lean"
+  },
+  "only_public_name": "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq",
+  "exact_header": {
+    "bytes": 756,
+    "lines": 13,
+    "terminal_LF": 0,
+    "git_blob_sha1": "a058c256558b53c14330b60e3bdc881a545ed6e0",
+    "sha256": "79636d50094df9a74e4b87ec7be8cc622e514ae43b045565be844f58817c724e",
+    "text": "theorem ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq\n    {p : ℕ} {X F : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    (hdim : Module.finrank ℝ X = Module.finrank ℝ F)\n    (S : Set ((Fin p → ℝ) × X)) (hS : IsOpen S)\n    (f : (Fin p → ℝ) × X → F) (hf : ContDiffOn ℝ ∞ f S)\n    (hsur : ∀ z ∈ S, f z = 0 →\n      ¬ Function.Surjective (fderiv ℝ (fun y : X ↦ f (z.1, y)) z.2) →\n      Function.Surjective (fderiv ℝ f z)) :\n    ∀ᵐ a : (Fin p → ℝ) ∂MeasureTheory.volume,\n      ∀ x : X, (a, x) ∈ S → f (a, x) = 0 →\n        Function.Surjective (fderiv ℝ (fun y : X ↦ f (a, y)) x)",
+    "root_full_readback": {
+      "at_utc": "2026-12-06 08:28:34 UTC",
+      "bytes": 756,
+      "lines": 13,
+      "terminal_LF": 0,
+      "git_blob_sha1": "a058c256558b53c14330b60e3bdc881a545ed6e0",
+      "sha256": "79636d50094df9a74e4b87ec7be8cc622e514ae43b045565be844f58817c724e",
+      "full_GET": true,
+      "claimed": false,
+      "proof_bodies_written": false
+    }
+  },
+  "claim": {
+    "id": 7454517185,
+    "bytes": 7532,
+    "git_blob_sha1": "0ad8125b395f3ab7b1d3f0639f697918d1b253c4",
+    "sha256": "e5141586627b0468174844a85da6d3c1e20e368e365c1c06c05b126a884162c5",
+    "exact_body": "【新增 B10｜T26 独立认领／续租：等维材料的真实总导数满射到统一正则零点】\n\n阶段一先图后实现。本条仅领取未检出的纯欧氏模型 ER0–ER7；原十窗、新批既有节点与成果保留。原 Reference 7415607827 的 L12 实际割线族、浸入及选参，L15 实际法丛族、相对端区与零流形，以及 B01 的具体几何均仍由原 owner 负责。T25 完整参数 first-jet 满射叶也保持原合同；T26 不导入任何未编候选。\n\n当前基线 main 6b5ad23da08488310346fe7353e5a155d4806949。登记前已完整核对 B01 新增8文档183478B，原10970→10978文件全部保持，0修改/删除；其L22–L29零点消去交接及公告7454449945无新claim，与本叶无冲突。该公告08:33:16的编辑已单独重读；全部旧574条记录保持。即将提交本评论前仍重新检查完整575条记录与最新main。\n\n只在 CriticalEmbedding/NewBatch10/ 写入：\n- 未来规范生产者 EqualDimRegularZeros.lean、观察器 EqualDimRegularZerosChecks.lean。\n- 阶段一 equal-dim-regular-zeros-plan.md、equal-dim-regular-zeros-reuse.json、verification/equal-dim-regular-zeros-registration.json。\n- 源码复用索引、实际回执、未来严格日志或未编文本也只在本窗 verification 下。阶段一包将携带前次8d6d8ed2的实际发布后两票。\n- 仅一个拟公开名 CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq；0新结构、0具名private helper，观察器只有2个匿名实际消费者。\n\n精确声明头756B、13行、无末LF，Git a058c256558b53c14330b60e3bdc881a545ed6e0，SHA256 79636d50094df9a74e4b87ec7be8cc622e514ae43b045565be844f58817c724e。原三直属均已实际full GET并逐字批准：\n\n```lean\ntheorem ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq\n    {p : ℕ} {X F : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    (hdim : Module.finrank ℝ X = Module.finrank ℝ F)\n    (S : Set ((Fin p → ℝ) × X)) (hS : IsOpen S)\n    (f : (Fin p → ℝ) × X → F) (hf : ContDiffOn ℝ ∞ f S)\n    (hsur : ∀ z ∈ S, f z = 0 →\n      ¬ Function.Surjective (fderiv ℝ (fun y : X ↦ f (z.1, y)) z.2) →\n      Function.Surjective (fderiv ℝ f z)) :\n    ∀ᵐ a : (Fin p → ℝ) ∂MeasureTheory.volume,\n      ∀ x : X, (a, x) ∈ S → f (a, x) = 0 →\n        Function.Surjective (fderiv ℝ (fun y : X ↦ f (a, y)) x)\n```\n\n只保留 X/F 各自实赋范空间和有限维性六个caller实例，显式材料维数=值维数。S 是任意联合开集；hf 是同一个实际 f 的联合光滑性。hsur 仅在实际坏零要求其总 fderiv 满射。结论是固定 Fin p 参数体积测度下，AE 同一个 a 对全部材料 x。允许 p/X/F 为零维或 S 为空，无紧性、内积、定向、连通、坏集可测或图导数单射前提。现有图接口为∞，不冒称C¹版本。L16的维数差1不属于此叶，也不把这一方法边界称为数学Sard反例。\n\n与既有成果的实际差异：f(a,x)=x²−a 在(0,0)总导数满射，但参数对(value,material fderiv)的导数只有秩1，不能满足T25的二维一阶目标满射。现有严格余维Avoidance也不能把等维临界图的整个像判为零测。本叶只处理其真实坏点原像子集。\n\n冻结 DAG：\n- ER0：定义同一个实际坏集 R⊂S，保留值为0与材料slice fderiv不满射。\n- ER1：每个坏中心由 regular_level_local_graph 取得真实核图；rank-nullity及hdim给 dim ker Df=p，选一次该图的P≃Lker。不得从上游合同臆推g(0)=中心。\n- ER2：O=e⁻¹W、G=g∘e、q=fst∘G、B=O∩G⁻¹R；真实像等式给fst''(R∩V)⊆q''B。在开O上f∘G=0。\n- ER3：在每个u∈B、z=Gu重新求真实导数，得到Df(z)∘DG=0、Dq=fst∘DG、材料slice导数=Df(z)∘inr。\n- ER4：在当前坏点重新使用hsur。若Dq onto，先用总Df取L(a,ξ)=v，再用DG h=(a,η)抵消参数方向，得到材料方向ξ−η，矛盾。无需DG单射或rangeDG=kerL。\n- ER5：同一P上的Dq不满射给det=0。Jacobian等维零测定理使用真实完整fderiv作为选定导数，再限制HasFDerivAt到任意B；不偷换成任意坏集的默认fderivWithin，不要求B可测或UniqueDiffOn。\n- ER6：measure_mono_null给局部坏像零测；既有avoidance_image_null_of_locally_null在第二可数的P×X合成整个坏集。\n- ER7：零测集外取AE a，再∀x；严格验证两个实际匿名消费者、完整类型、实际公理与联合Lake。\n\n直接 ordinary imports 固定为 GlobalEmbedding.Paper.RegularLevelLocalGraph、GlobalEmbedding.Paper.AvoidanceCountableLocalNull、Mathlib.MeasureTheory.Function.Jacobian。观察器仅普通import本生产者，并执行#print FQN及#print axioms FQN；本轮不新增package或Lake配置。固定Lean4.35.0/Mathlib56a005855ea17e0b0958f73ec801ae140b0a1679/globalEmbedding3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b沿用。原Foundations复用库存的Janet–Cartan局部、parallelizable各导出、SphereEversion及相关库比较继续保留，不给主定理增加平行化前提。\n\n复用与查重证据：\n1. 定义/复用角色对固定项目1538条.lean路径的1498异blob、上游3784异blob共5282对象35462051B逐一full GET和Git核验，并另查归档.lean.txt；嵌套注释/行注释去除后按公开锚点与宽条件筛查，逐个复核近邻。项目新增6b5仅文档，不改变该源码索引。root独立从两完整树重构全部路径/sha/bytes TSV，哈希与角色一致；这不冒称root也逐读了全部源码，亦不把关键词筛查称为全库语义穷举。\n2. root已全文核对14份直接关键来源313989B，四列清单2251B/SHA2567f3830487e62ab2b8f5442e1a6834d9f4e46821ba2b62d40c512c862a98ff981；另全文核对5份Haar/体积实例导入链161788B。原Reference/ReuseChecks只有等维Sard查询，Stress/NonpolarIncidenceGraph及现有NullChartProjection是别的具体或严格余维合同；旧IncidenceSardAssemblyReview是特定线性割线图交接，没有此通用Lean定理。\n3. 已有scalar finite atlas、实际参数一阶满射、紧材料窗口统一小参数和有限阶jet稳定性均直接复用，不另造包装节点。三角色头审批票已固化；本条登记后的完整阶段一文件仍须独立审查、expected_sha/force=false发布及实际双重读回。\n\nC1：p=1,X=F=ℝ,S=univ,f(a,x)=x²−a₀，真实总导数用同一参数方向实现任意值，材料导数真实计算后调用新定理，得AE a的所有实根x≠0。C2：p=0,X=F=Fin0→ℝ,S=univ,f=0，次单性只排除坏前提，再实际调用新定理并专化AE结果。无第3个具名检查。\n\n当前只有声明头和阶段一设计，T26证明体/规范源码/Lean与Lake命令/原生类型与公理输出/新增验收均为0。原执行器08:18:40–08:18:46人工检查仍进程前HTTP502，旧T18 session84598 UNKNOWN，未创建其它执行器。恢复后先核原R3日志，再守原共享锁、单进程、-j 1 -DwarningAsError=true、真实类型/公理及联合Lake；最终仍须全仓Theorem1精确签名端到端闭合。\n\n本窗已验证累计98=81 theorem+17 def（含4历史具名检查），最近联合96、旧PublishedAll91不变；T19–T25候选仍未编。Theorem1 OPEN，无经独立核实的致命反例。原三直属继续，零新团队/孙代理/分支/强推/定时或自动唤醒；本次认领及后续阶段审查均不是停止点。",
+    "preflight": {
+      "at_utc": "2026-12-06 08:37:48 UTC",
+      "main": "6b5ad23da08488310346fe7353e5a155d4806949",
+      "tree": "02274dbc275460d15f213777dffe6d23044a402e",
+      "blobs": 10978,
+      "truncated": false,
+      "comments": 575,
+      "issue_comments": 575,
+      "ledger_sha256": "a5a2873621f10306eb4e19628ee69ad247806020f89ace0f3fb61cee1ce3a3fc",
+      "canonical_paths_absent": true,
+      "old_main_preserved": true
+    },
+    "root_actual_readback": {
+      "at_utc": "2026-12-06 08:40:09 UTC",
+      "id": 7454517185,
+      "created_at": "2026-12-06T08:37:49Z",
+      "full_direct_and_complete_ledger": true,
+      "comments": 576,
+      "last": 7454517185,
+      "ledger_sha256": "0c407d433dd8ce11968b34d7ad89f0d0671d360326e89dbfebba12cb2f42f06e",
+      "hash": {
+        "bytes": 7532,
+        "git_blob_sha1": "0ad8125b395f3ab7b1d3f0639f697918d1b253c4",
+        "sha256": "e5141586627b0468174844a85da6d3c1e20e368e365c1c06c05b126a884162c5"
+      },
+      "header_exact_count": 1
+    }
+  },
+  "header_role_reviews": {
+    "definitions": {
+      "bytes": 977,
+      "git_blob_sha1": "10da9a8cffa83285942ef486d9509759c3e07b71",
+      "sha256": "92ab31ee1e4a58311afd360426fbbfaa7ebb1ddd3193f21365d7f1267b8402a7",
+      "exact_text": "{\"reviewer\":\"definitions_bridge\",\"leaf\":\"T26\",\"scope\":\"phase1_header_only\",\"full_get\":true,\"header_git\":\"a058c256558b53c14330b60e3bdc881a545ed6e0\",\"header_sha256\":\"79636d50094df9a74e4b87ec7be8cc622e514ae43b045565be844f58817c724e\",\"bytes\":756,\"lines\":13,\"terminal_LFs\":0,\"caller_instances\":6,\"direct_imports\":[\"GlobalEmbedding.Paper.RegularLevelLocalGraph\",\"GlobalEmbedding.Paper.AvoidanceCountableLocalNull\",\"Mathlib.MeasureTheory.Function.Jacobian\"],\"source_index_git\":\"66505e184fd3b1b57f0326e298c0a48447ce4701\",\"ledger_comments\":574,\"assessment\":\"Approve joint open smooth family, equal material and value dimensions, total surjectivity only at bad zeros, AE single parameter for all material zeros. Distinct from T25. Graph, equal-dimension Sard and local-to-global imports suffice; zero dimensions included. L12/L15 geometric ownership retained.\",\"new_public_names_planned\":1,\"private_helpers_planned\":0,\"anonymous_consumers_planned\":2,\"proof_bodies\":0,\"native_commands\":0}"
+    },
+    "author": {
+      "bytes": 1249,
+      "git_blob_sha1": "42b992c469cf67cfbadd46a7ae1b43dac7c8d589",
+      "sha256": "32ee452249bd2fdddee472bfba6dea82a06d78c06b78c5c99d9972f6ef816192",
+      "exact_text": "{\"role\":\"theorem_proof\",\"status\":\"approved-stage1-header-only\",\"utc\":\"2026-12-06T08:29:21Z\",\"readback\":\"GitHub full blob GET\",\"header\":{\"bytes\":756,\"lines\":13,\"final_lf\":false,\"git\":\"a058c256558b53c14330b60e3bdc881a545ed6e0\",\"sha256\":\"79636d50094df9a74e4b87ec7be8cc622e514ae43b045565be844f58817c724e\",\"matches_proposal\":true},\"namespace\":\"CriticalEmbedding.NewBatch10\",\"producer\":\"EqualDimRegularZeros.lean\",\"observer\":\"EqualDimRegularZerosChecks.lean\",\"paths_absent_in_main_tree\":\"6b5ad23da08488310346fe7353e5a155d4806949\",\"public\":1,\"named_private\":0,\"anonymous\":2,\"producer_imports\":[\"GlobalEmbedding.Paper.RegularLevelLocalGraph\",\"GlobalEmbedding.Paper.AvoidanceCountableLocalNull\",\"Mathlib.MeasureTheory.Function.Jacobian\"],\"observer_imports\":[\"CriticalEmbedding.NewBatch10.EqualDimRegularZeros\"],\"queries\":[\"#print FQN\",\"#print axioms FQN\"],\"C1\":\"p=1, X=F=R, S=univ, f(a,x)=x^2-a(0); AE a, all its real zeros x are nonzero\",\"C2\":\"p=0, X=F=(Fin 0 -> R), S=univ, f=0; specialize the theorem\",\"scope\":\"joint open S, dim X=dim F, total derivative onto only at bad zeros, AE parameter then every material zero; includes trivial dimensions and empty S; excludes the dimension-excess-one L16 case\",\"proof_bodies\":0,\"native_commands\":0,\"git_writes\":0}"
+    },
+    "independent": {
+      "bytes": 1606,
+      "git_blob_sha1": "42c51876c8df6e6b4f786a4fa7e453252bec2481",
+      "sha256": "aa98809b3ba9f758578799a89eccc2ced11bfba54729a955b2815e3cd46dea8d",
+      "exact_text": "{\"scope\":\"T26 exact preclaim header, independent static approval\",\"at_utc\":\"2026-12-06 08:29:23 UTC\",\"status\":\"approve frozen header and stated observer scope\",\"method\":\"full immutable target-repository blob GET, UTF-8 and both hashes recomputed\",\"header\":{\"bytes\":756,\"git_blob_sha1\":\"a058c256558b53c14330b60e3bdc881a545ed6e0\",\"sha256\":\"79636d50094df9a74e4b87ec7be8cc622e514ae43b045565be844f58817c724e\",\"lines\":13,\"terminal_LF\":0},\"proposed_public\":\"CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq\",\"registration_scope\":{\"named_public\":1,\"named_private\":0,\"anonymous_checks\":2,\"ordinary_imports\":[3,1],\"required_observer_queries\":[\"#print FQN\",\"#print axioms FQN\"]},\"math\":\"Six caller instances; finrank X=finrank F. Smooth actual f on a joint open S; total Df onto only at actual bad zeros. Conclusion AE in fixed Fin p real volume, then all material points. Kernel chart, equal-dimensional Jacobian on the bad preimage and countable local projection suffice; no measurable bad set, full parameter jet, positive dimension or rank condition on the chart derivative.\",\"C1\":\"p=1, X=F=R, f(a,x)=x^2-a(0). Total derivative onto via parameter direction -v; material derivative at x=0 is zero. Actual theorem application gives AE a, every zero has x nonzero.\",\"C2\":\"p=0 and X=F=Fin 0 -> R; same theorem applied, impossible bad premise by subsingleton target.\",\"owner\":\"Reference L12/L15 and B01 geometric applications retained\",\"phase\":\"header only; registration, complete proof bodies, canonical files, Lean commands, native queries and accepted T26 names all zero\"}"
+    }
+  },
+  "claim_role_readbacks": {
+    "definitions": {
+      "bytes": 887,
+      "git_blob_sha1": "cdaeb4083a7c4fe3abd940277d270113ab39b45c",
+      "sha256": "9d984dbf21a165e2ad9cf69e4027b5b37ac1f367a5b26941420f59af2fd9d82e",
+      "exact_text": "{\"reviewer\":\"definitions_bridge\",\"task\":\"T26_claim_readback\",\"route\":\"direct GitHub issue-comment GET\",\"comment\":7454517185,\"created_utc\":\"2026-12-06T08:37:49Z\",\"bytes\":7532,\"git\":\"0ad8125b395f3ab7b1d3f0639f697918d1b253c4\",\"sha256\":\"e5141586627b0468174844a85da6d3c1e20e368e365c1c06c05b126a884162c5\",\"header\":{\"git\":\"a058c256558b53c14330b60e3bdc881a545ed6e0\",\"bytes\":756,\"lines\":13,\"exact_occurrences\":1,\"caller_instances\":6},\"review\":\"ER0-ER7, three legacy imports, one planned public theorem and two anonymous consumers match the approved model; L12/L15 geometry, L16 and T25 boundaries preserved.\",\"source_scan\":{\"project_paths\":1538,\"project_objects\":1498,\"global_objects\":3784,\"total_objects\":5282,\"bytes\":35462051,\"full_texts\":\"fresh or hash-matching previously fetched bytes\"},\"full_ledger_refetched_this_readback\":false,\"proof_bodies\":0,\"native_commands\":0,\"accepted_new_names\":0}"
+    },
+    "author": {
+      "bytes": 1163,
+      "git_blob_sha1": "42813e3c0752aef09342ee2fb69d6fe42578bf86",
+      "sha256": "45503f1674477ae1bfb8067755ddcee19d40bd344dec59070c4945ea0ae792c2",
+      "exact_text": "{\"role\":\"theorem_proof\",\"utc\":\"2026-12-06T08:38:46Z\",\"review\":\"T26 stage-one registration\",\"read_method\":\"direct full GET of Issue #1 comment; independent GET of header and Git commit; no full-ledger claim\",\"comment_id\":7454517185,\"comment_created_utc\":\"2026-12-06T08:37:49Z\",\"comment\":{\"bytes\":7532,\"git\":\"0ad8125b395f3ab7b1d3f0639f697918d1b253c4\",\"sha256\":\"e5141586627b0468174844a85da6d3c1e20e368e365c1c06c05b126a884162c5\"},\"basis_commit\":\"6b5ad23da08488310346fe7353e5a155d4806949\",\"basis_tree\":\"02274dbc275460d15f213777dffe6d23044a402e\",\"header\":{\"bytes\":756,\"git\":\"a058c256558b53c14330b60e3bdc881a545ed6e0\",\"sha256\":\"79636d50094df9a74e4b87ec7be8cc622e514ae43b045565be844f58817c724e\",\"exact_once\":true},\"dag\":\"ER0-ER7\",\"dag_rows\":8,\"public\":1,\"named_private\":0,\"anonymous\":2,\"consumers\":[\"x^2-a0, all roots nonzero AE\",\"p=Xdim=Fdim=0, actual theorem specialization\"],\"imports\":[3,1],\"queries\":[\"#print FQN\",\"#print axioms FQN\"],\"owner_boundaries\":\"Reference L12/L15 geometry and B01 retained; no L16 excess-one claim; no T25 dependency\",\"verdict\":\"registration text matches frozen scope and stage gates\",\"new_proof_bodies\":0,\"native_commands\":0,\"git_writes\":0}"
+    },
+    "independent": {
+      "bytes": 1527,
+      "git_blob_sha1": "176ab90bc1be47bce55656b673577a3d06e47fc5",
+      "sha256": "c91e02f9e386314d953cea171c3e8310a1e68299e9ad862667eb68986781714e",
+      "exact_text": "{\"scope\":\"T26 independent actual claim readback\",\"at_utc\":\"2026-12-06 08:39:00 UTC\",\"main\":\"6b5ad23da08488310346fe7353e5a155d4806949\",\"issue\":1,\"comment\":7454517185,\"created_utc\":\"2026-12-06T08:37:49Z\",\"full_body\":{\"bytes\":7532,\"git_blob_sha1\":\"0ad8125b395f3ab7b1d3f0639f697918d1b253c4\",\"sha256\":\"e5141586627b0468174844a85da6d3c1e20e368e365c1c06c05b126a884162c5\"},\"full_direct_equals_ledger\":true,\"complete_ledger\":{\"comments\":576,\"sha256\":\"0c407d433dd8ce11968b34d7ad89f0d0671d360326e89dbfebba12cb2f42f06e\",\"prior_575_byte_unchanged\":true,\"new_ids\":[7454517185]},\"header\":{\"bytes\":756,\"git_blob_sha1\":\"a058c256558b53c14330b60e3bdc881a545ed6e0\",\"sha256\":\"79636d50094df9a74e4b87ec7be8cc622e514ae43b045565be844f58817c724e\",\"exact_occurrences\":1},\"contract\":\"Eight ER0-ER7 nodes. ER3 recomputes the actual derivatives at each moving z=Gu. ER4 reapplies hsur there and subtracts a lift of the same parameter tangent. ER5 restricts chosen ambient Dq via HasFDerivWithinAt to arbitrary B for equal-dimensional Sard. No image measurability or Dg injectivity requirement.\",\"ownership\":\"Generic equidimensional Euclidean result only; Reference L12/L15, dimension-gap-one L16, B01 geometry and T25 remain separate.\",\"observer\":\"Three producer imports, one observer import, one proposed public name, two actual anonymous consumers, both #print directives required.\",\"registered\":true,\"phase1_packet_published\":false,\"proof_body_authorized\":false,\"proof_bodies\":0,\"canonical\":0,\"native_commands\":0,\"native_queries\":0,\"new_accepted_names\":0}"
+    }
+  },
+  "claim_read_method_summary": "Root and independent: complete direct comment plus complete 576-comment ledger; definitions and author: complete direct comment only. Author additionally read pinned header and baseline commit.",
+  "plan_file": {
+    "path": "CriticalEmbedding/NewBatch10/equal-dim-regular-zeros-plan.md",
+    "bytes": 17641,
+    "git_blob_sha1": "9376cb71eb8e9fdc8f4cc49f3aeabd569f03e789",
+    "sha256": "ccfded8b705de9f40ca446cfddd2bc01fdfa460969d3fc55187a56ef2f22a6d0"
+  },
+  "reuse_file": {
+    "path": "CriticalEmbedding/NewBatch10/equal-dim-regular-zeros-reuse.json",
+    "bytes": 28802,
+    "git_blob_sha1": "cc7ba6aefcaf7811eef4b4039eb32de2bfd03f6b",
+    "sha256": "580c0bf349b2b9234a40cf1e9fa9ee689903964485c7ed908eb72a5708294236"
+  },
+  "source_index_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-source-index/project-lean.tsv",
+      "bytes": 164165,
+      "git_blob_sha1": "97e341aee4ba352ac8757ac32e484b2f5a2df96b",
+      "sha256": "38d477f3a0b7fffdd0db5965b454e2de433640f6b5bdaa06aaa12a697f3e1ea0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-source-index/global-embedding-lean.tsv",
+      "bytes": 408645,
+      "git_blob_sha1": "fdfb0a8f9e9343e9ad680e4c7a6a22e05efebcb7",
+      "sha256": "612e439f51a61b03ef0ae87aafede23e34b235e048b745d8d995f763960db778"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-source-index/broad-hits.json",
+      "bytes": 1033,
+      "git_blob_sha1": "66505e184fd3b1b57f0326e298c0a48447ce4701",
+      "sha256": "44ffce346c7f73e30fc84d2485e48d9bf614aaa483708e8c66dc96e48f0aea3d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-source-index/selected-sources.tsv",
+      "bytes": 8626,
+      "git_blob_sha1": "6f21795a81f549eab5c3bdf5ec22b8b924cc4345",
+      "sha256": "9b44a63caf7debd5ab91bb3c721dcb226d8220f2a84235140915c9427e0d3064"
+    }
+  ],
+  "DAG": [
+    {
+      "id": "ER0",
+      "depends": [],
+      "goal": "Fix P=Fin p->R and R={z in S | f z=0 and the actual material slice fderiv is not surjective}. Preserve the same f,S,P and parameter projection.",
+      "reuse": "Frozen header, actual fderiv definitions; no new structure."
+    },
+    {
+      "id": "ER1",
+      "depends": [
+        "ER0"
+      ],
+      "goal": "At any z0 in R use actual total submersion and the existing local regular-level graph. With K=ker Df(z0), its exact rank-nullity plus hdim gives finrank K=p; choose e:P≃L K.",
+      "reuse": "regular_level_local_graph; ContinuousLinearEquiv.ofFinrankEq; finrank_prod/finrank_fin_fun. Do not infer g(0)=z0 from the exported statement."
+    },
+    {
+      "id": "ER2",
+      "depends": [
+        "ER1"
+      ],
+      "goal": "Set O=e^{-1}W, G=g∘e, q=fst∘G, B=O∩G^{-1}R. G is smooth on open O and f∘G=0 on O. The exact graph image yields fst''(R∩V)⊆q''B.",
+      "reuse": "Existing CL equivalence smoothness, ContDiffOn.comp, actual graph image. One inclusion is sufficient; no measurable B or inverse-chart construction."
+    },
+    {
+      "id": "ER3",
+      "depends": [
+        "ER2"
+      ],
+      "goal": "For each u in B, at z=G u, derive L.comp DG=0 from the zero germ, Dq=fst.comp DG, and actual material slice derivative=L.comp inr.",
+      "reuse": "Actual chain rule, HasFDerivAt congruence on a neighborhood, HasFDerivAt product projections and fixed-parameter product slice."
+    },
+    {
+      "id": "ER4",
+      "depends": [
+        "ER3"
+      ],
+      "goal": "Reapply hsur at the current bad z. If Dq were onto, lift arbitrary target w by L(a,xi)=w and cancel a using DG h=(a,eta), obtaining material preimage xi-eta. This contradicts the bad-point premise.",
+      "reuse": "Linearity and the two real derivative identities. No claim that DG is injective or spans ker L; no transport of central surjectivity to every z."
+    },
+    {
+      "id": "ER5",
+      "depends": [
+        "ER4"
+      ],
+      "goal": "Dq not surjective gives det Dq=0 as an endomorphism of the same P. Apply equal-dimensional Sard with chosen derivative family u↦fderiv R q u and HasFDerivWithinAt obtained by restriction from open O.",
+      "reuse": "ContinuousLinearMap.det; LinearMap.det_eq_zero_iff_ker_ne_bot and finite-dimensional injective/surjective equivalence; addHaar_image_eq_zero_of_det_fderivWithin_eq_zero. No replacement by default fderivWithin on arbitrary B."
+    },
+    {
+      "id": "ER6",
+      "depends": [
+        "ER2",
+        "ER5"
+      ],
+      "goal": "By outer-measure monotonicity obtain a local null projected image of R∩V. Use avoidance_image_null_of_locally_null on the original bad set R in P×X to get volume(fst''R)=0.",
+      "reuse": "Second countability from finite-dimensional real normed spaces; same witness/parameter projection, existing Lindelof result."
+    },
+    {
+      "id": "ER7",
+      "depends": [
+        "ER6"
+      ],
+      "goal": "Convert the zero outer measure to AE a then every x, and verify the two actual anonymous consumers, full type, actual axioms, strict compilation and bounded joint build.",
+      "reuse": "measure_eq_zero_iff_ae_notMem; no parameter changes between marks. All native gates remain pending until executed."
+    }
+  ],
+  "future_native_plan": {
+    "status": "not executed",
+    "root_only": true,
+    "original_cwd": "/workspace/scratch/b4ae3891f810/repo",
+    "original_toolchain": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "Lean": "4.35.0",
+    "lock": "/workspace/shared/critical-lean-build.lock",
+    "first": "Inspect original T18 round-3 process, receipt/log/artifacts before retry; then materialize actual latest main preserving all work. Remote API readback is not local synchronization. No alternate executor.",
+    "prior_backlog": "T19-T25 remain uncompiled; preserve and address the existing recovery queue. T26 imports none of those candidates.",
+    "commands": [
+      [
+        "lake",
+        "build",
+        "GlobalEmbedding.Paper.RegularLevelLocalGraph",
+        "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+        "Mathlib.MeasureTheory.Function.Jacobian"
+      ],
+      [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/EqualDimRegularZeros.olean",
+        "CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean"
+      ],
+      [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/EqualDimRegularZerosChecks.olean",
+        "CriticalEmbedding/NewBatch10/EqualDimRegularZerosChecks.lean"
+      ],
+      [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch10.All",
+        "CriticalEmbedding.NewBatch10.BundleProductProjections",
+        "CriticalEmbedding.NewBatch10.BundleProductProjectionsChecks",
+        "CriticalEmbedding.NewBatch10.CancellationChecks",
+        "CriticalEmbedding.NewBatch10.Checks",
+        "CriticalEmbedding.NewBatch10.ExtensionChecks",
+        "CriticalEmbedding.NewBatch10.HermiteWickChecks",
+        "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+        "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+        "CriticalEmbedding.NewBatch10.LocalImmersionCoercivity",
+        "CriticalEmbedding.NewBatch10.LocalImmersionCoercivityChecks",
+        "CriticalEmbedding.NewBatch10.NormalInclusionExportChecks",
+        "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+        "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+        "CriticalEmbedding.NewBatch10.OperatorEvaluationRange",
+        "CriticalEmbedding.NewBatch10.OperatorEvaluationRangeChecks",
+        "CriticalEmbedding.NewBatch10.PolynomialFactorialPairing",
+        "CriticalEmbedding.NewBatch10.PolynomialFactorialPairingChecks",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegreeChecks",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivativeChecks",
+        "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+        "CriticalEmbedding.NewBatch10.PublishedAll",
+        "CriticalEmbedding.NewBatch10.PublishedChecks",
+        "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+        "CriticalEmbedding.NewBatch10.SectionZeroDerivativeChecks",
+        "CriticalEmbedding.NewBatch10.SectionZeroNaturality",
+        "CriticalEmbedding.NewBatch10.SectionZeroNaturalityChecks",
+        "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+        "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalChecks",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+        "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+        "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+        "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+        "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+        "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+        "CriticalEmbedding.NewBatch10.TransverseComplement",
+        "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+        "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+        "CriticalEmbedding.NewBatch10.EqualDimRegularZeros",
+        "CriticalEmbedding.NewBatch10.EqualDimRegularZerosChecks",
+        "CriticalEmbedding"
+      ]
+    ],
+    "current_bounded_target_count": 45,
+    "expected_named_exports": [
+      "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq"
+    ],
+    "expected_public_theorems": 1,
+    "expected_named_private_helpers": 0,
+    "anonymous_consumers": [
+      {
+        "label": "C1",
+        "header": "example :\n    ∀ᵐ a : (Fin 1 → ℝ) ∂MeasureTheory.volume,\n      ∀ x : ℝ, x ^ 2 - a 0 = 0 → x ≠ 0",
+        "obligation": "Apply the proposed theorem to the genuine joint f(a,x)=x^2-a0 on univ, prove its actual total derivative surjective using direction ((fun _ => -v),0), compute the actual material derivative 2*x, and derive x!=0 from the returned material surjectivity.",
+        "must_call_public_theorem": true,
+        "distinguishes_T25": "At a=0,x=0, the actual fixed-x parameter first-jet derivative has only its value slot nonzero; it cannot be onto R x (R->L R). No extra third named example is needed."
+      },
+      {
+        "label": "C2",
+        "header": "example :\n    ∀ᵐ a : (Fin 0 → ℝ) ∂MeasureTheory.volume,\n      ∀ x : (Fin 0 → ℝ),\n        Function.Surjective (fderiv ℝ (fun _ : Fin 0 → ℝ ↦ (0 : Fin 0 → ℝ)) x)",
+        "obligation": "Apply the proposed theorem with p=0, X=F=Fin 0->R, S=univ, f=0 and equal finranks. Use the subsingleton target only to refute the bad-derivative premise, then specialize the actual returned AE statement.",
+        "must_call_public_theorem": true
+      }
+    ],
+    "required_queries": [
+      "#print CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq",
+      "#print axioms CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_subset": true,
+    "forbidden": [
+      "sorry",
+      "admit",
+      "sorryAx",
+      "custom axioms",
+      "hidden replacement class assumptions",
+      "signature weakening"
+    ],
+    "actual_outputs_now": [],
+    "materialize_canonical_only_for_local_check_then_publish_after_actual_acceptance": true,
+    "whole_Theorem1_release_gate_met": false
+  },
+  "foreign_advance_before_claim": {
+    "commit": "6b5ad23da08488310346fe7353e5a155d4806949",
+    "parent": "8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63",
+    "added_documents": 8,
+    "bytes": 183478,
+    "old_files_unchanged": 10970,
+    "modified": 0,
+    "deleted": 0,
+    "root_and_independent_full_reads": 8,
+    "definitions_relevant_documents_full_reads": 3,
+    "original_independent_receipt": {
+      "bytes": 1351,
+      "git_blob_sha1": "0f4bd8e6da85ddd37964ffc6cc5cebe83e097a00",
+      "sha256": "617275a7858aa4f08067d46c7dfbf194619a0056257ef5d03a76b3f4060e2f68",
+      "exact_text": "{\"scope\":\"T26 preclaim, independent B01 foreign advance check\",\"at_utc\":\"2026-12-06 08:32:36 UTC\",\"main\":\"6b5ad23da08488310346fe7353e5a155d4806949\",\"sole_parent\":\"8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63\",\"parent_tree\":\"679d2541d19a7b47bd2b42d181f27a9be59d7df4\",\"tree\":\"02274dbc275460d15f213777dffe6d23044a402e\",\"untruncated_blob_counts\":[10970,10978],\"delta\":{\"added\":8,\"modified\":0,\"deleted\":0,\"unchanged_old\":10970,\"prefix\":\"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-cancellation-review-05/\",\"full_immutable_GETs\":8,\"utf8_bytes\":183478,\"git_blob_and_sha256_recomputed\":8,\"bytes_tree_order\":[45359,2435,3195,45001,70781,7755,2914,6038]},\"handoff\":{\"bytes\":45359,\"git_blob_sha1\":\"f5702515b8beebae21fad43f90d48c7ca37168e6\",\"sha256\":\"e53fd007e096bbb56345e560077e137f649bd900917b8dc622fe0c46fe41c634\"},\"scope_finding\":\"Original Reference L22-L29 local normal-zero modification, signs, cancellation and downstream consumers; explicit zero new claims, canonical Lean or public names. No T26 total-submersion/finrank-equality producer or target path. Both proposed canonical paths absent.\",\"ledger\":{\"comments\":575,\"last\":7454449945,\"id_body_sha256\":\"1c68841c307a2176414c232dbbf7359b3f9b3a5dc2c2ed05ddcd531ab0f8cbc9\",\"prior_574_unchanged\":true,\"B01_publication_followup_seen\":true},\"T26\":{\"claim\":0,\"proof_bodies\":0,\"native\":0}}"
+    },
+    "edited_notice_supplement": {
+      "bytes": 1065,
+      "git_blob_sha1": "20e7d3c104bb60298abf4742a2de2bddc9752f75",
+      "sha256": "e001c7af074271fbf13001a1a86a8c77e50fd56648445ae254c82adc83ad2c01",
+      "exact_text": "{\"scope\":\"T26 preclaim B01 notice edit supplement\",\"at_utc\":\"2026-12-06 08:36:28 UTC\",\"main\":\"6b5ad23da08488310346fe7353e5a155d4806949\",\"comment\":7454449945,\"edited_utc\":\"2026-12-06T08:33:16Z\",\"latest_full_direct_equals_full_ledger\":true,\"comments\":575,\"first_574_byte_unchanged\":true,\"only_change\":{\"line\":11,\"old\":\"同一真实磁盘\",\"new\":\"同一真实圆盘\",\"reverse_replacement_reproduces_prior_complete_ledger_digest\":true},\"body_old\":{\"bytes\":6816,\"git_blob_sha1\":\"973358f82e2fe5944379f906ec42100cf6363a2e\",\"sha256\":\"404680356d6e142ce6f67cc0a0d51ea3e719a4630a57754ff731e52c176b75d3\"},\"body_new\":{\"bytes\":6816,\"git_blob_sha1\":\"3d7a4827d64cb2a0dc1549a708b411814357a564\",\"sha256\":\"1261bf6b997975ab4d42095a899c772cd68100d9f3febbdf567e13e75622c0a5\"},\"ledger_old\":\"1c68841c307a2176414c232dbbf7359b3f9b3a5dc2c2ed05ddcd531ab0f8cbc9\",\"ledger_new\":\"a5a2873621f10306eb4e19628ee69ad247806020f89ace0f3fb61cee1ce3a3fc\",\"ownership\":\"Spelling correction only; no new T26 claim, source, public name, owner or mathematical change.\",\"previous_foreign_receipt_preserved\":true}"
+    }
+  },
+  "carried_previous_actual_postpublication_receipts": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-publication-root.json",
+      "bytes": 3610,
+      "git_blob_sha1": "55b8a358885d8b3e4cdbcfe41e6ee2685fe5a9e8",
+      "sha256": "517dae182c19e412c5eb7afdff76e93ebecdbfc1441c9194c420f2cfc16f4a4e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-publication-independent.json",
+      "bytes": 1129,
+      "git_blob_sha1": "8e28cca151c1b8bd2736b6cfac9b19236f0ca14a",
+      "sha256": "a4a2266c34945ca8efc9764b846f774c61fa1c200c61515968f02127309792fe"
+    }
+  ],
+  "authorization_gate": {
+    "proof_bodies_written": 0,
+    "proof_authorized": false,
+    "requires": "Actual phase-one publication plus both complete root and independent post-publication readbacks. A pre-CAS review is not a post-publication receipt.",
+    "future_authorization_will_be_separate": true
+  },
+  "preparation_corrections": [
+    "Author header receipt's paths_absent_in_main_tree field contains a commit locator 6b5ad…; the actual tree is 02274… as explicitly checked in subsequent author claim receipt. Preserve original raw receipt.",
+    "The original broad hit JSON is retained exactly; separate anchors are included. Do not report a full corpus semantic review or 5282 new network fetches.",
+    "Use the latest original-runtime process-creation failure; do not relabel this new probe as the earlier HTTP502.",
+    "A chat-only invalid citation marker was immediately corrected to the fixed Mathlib Jacobian source; no fabricated reference is used in these repository files.",
+    "Pre-CAS initial proposal 16295ef4937e5f82d0d6319908f2689d18c1d446 was not published. Definitions review required limiting volume/Haar to P and replacing a fiber-basis description by a pointwise spanning family; root corrected both.",
+    "Independent review required distinguishing preserved B01 notice hashes/delta from full notice texts. Root corrected that provenance sentence without changing the frozen theorem/claim.",
+    "The separate range_eq_top API record now cites its actual definition in Submodule/Range:90-92; finite-dimensional equivalences remain attributed to FiniteDimensional/Basic."
+  ],
+  "original_three_roles": [
+    "definitions_bridge",
+    "theorem_proof",
+    "independent_audit"
+  ],
+  "new_agents": 0,
+  "descendants": 0,
+  "schedules": 0,
+  "additional_environments": 0,
+  "publication": {
+    "status": "PENDING",
+    "writer": "root",
+    "expected_sha": "6b5ad23da08488310346fe7353e5a155d4806949",
+    "force": false,
+    "new_branch": false,
+    "post_readbacks_not_yet_available": true
+  },
+  "acceptance_counts": {
+    "B10_cumulative": 98,
+    "theorems": 81,
+    "definitions": 17,
+    "historical_named_checks_included": 4,
+    "latest_joint_native": 96,
+    "legacy_PublishedAll": 91,
+    "T19_through_T26_newly_accepted": 0
+  },
+  "original_runtime_probe": {
+    "before_utc": "2026-12-06 08:45:38 UTC",
+    "after_utc": "2026-12-06 08:45:38 UTC",
+    "original_environment_only": true,
+    "new_executors": 0,
+    "new_Lean_commands": 0,
+    "probes": [
+      {
+        "probe": "original pwd",
+        "fulfilled": false,
+        "error_kind": "Original exec process rejected before creation: No such file or directory (os error 2)",
+        "raw_bytes": 180,
+        "raw_sha256": "f1087be39726326daf752acdcfb363cdaafe699660bbb5f8a2e7bf20e45d01f8"
+      },
+      {
+        "probe": "original T18 R3 session84598",
+        "fulfilled": false,
+        "error_kind": "Unknown process id",
+        "raw_bytes": 44,
+        "raw_sha256": "9a48b060c4e4d96bcf0fb96a4b5debbcac389e0f5083c205cbbf6f3c10df9e53"
+      }
+    ],
+    "R3_status": "UNKNOWN"
+  },
+  "previous_runtime_probe": {
+    "before_utc": "2026-12-06 08:18:40 UTC",
+    "after_utc": "2026-12-06 08:18:46 UTC",
+    "original_environment_only": true,
+    "new_executors": 0,
+    "new_Lean_commands": 0,
+    "probes": [
+      {
+        "probe": "original pwd",
+        "fulfilled": false,
+        "error_kind": "HTTP502 before process creation",
+        "raw_bytes": 348,
+        "raw_sha256": "8ad8daf1a14adbc483a754d4e18771b85a4051bf9b67a88bf4cf6290863c04b7"
+      },
+      {
+        "probe": "original T18 R3 session84598",
+        "fulfilled": false,
+        "error_kind": "Unknown process id",
+        "raw_bytes": 44,
+        "raw_sha256": "9a48b060c4e4d96bcf0fb96a4b5debbcac389e0f5083c205cbbf6f3c10df9e53"
+      }
+    ],
+    "R3_status": "UNKNOWN"
+  },
+  "Theorem1": "OPEN",
+  "fatal_main_theorem_counterexamples_verified": 0,
+  "continuation": "Proceed through the existing three agents after the phase-one gate. Native outage and intermediate milestones are not stopping conditions.",
+  "initial_definitions_packet_review": {
+    "bytes": 1364,
+    "git_blob_sha1": "6865cdb6594b766e2f08a639b88a45aa82b57039",
+    "sha256": "c2507c024ae1da72158edc2570f013e51709a1515e7999a6060bd658055317bf",
+    "exact_text": "{\"reviewer\":\"definitions_bridge\",\"task\":\"T26_phase1_precas\",\"full_get_utc\":\"2026-12-06 08:49:30 UTC\",\"reviewed_utc\":\"2026-12-06 08:50:14 UTC\",\"proposal\":\"16295ef4937e5f82d0d6319908f2689d18c1d446\",\"plan\":{\"bytes\":17486,\"git\":\"d77f967b4484bbe07c41bfe99b1667a4a93b209d\",\"sha256\":\"8970ec5c902729470020c1f9563b7595b92f65985532ac33377072912e8bc399\",\"header_matches\":1},\"reuse\":{\"bytes\":28344,\"git\":\"e88a1a25de41e619842c82eb60ab70b5ab6f5d3e\",\"sha256\":\"c97fee150b26bd7830d33e1b4bab3917535bc875270498850a8b2fb4970cf654\"},\"sources_this_review\":\"2 full packet texts; prior direct sources and source-index results reused; 37 selected records reconciled, not refetched or a complete import closure\",\"independent_tsv_hashes_match\":true,\"index_check\":\"Separate sorted unique SHAs; 44+83 broad, four anchor objects including two outside broad, union 129; decode to SHA before rebasing; lexical retrieval evidence.\",\"core_and_observer\":\"Three legacy imports suffice at source level; V=Fin 0 -> Real is subsingleton, hdim rfl, const joint smooth, bad premise impossible, use the actual theorem's AE result; parameter volume is Dirac.\",\"requested_edits\":[\"plan section 2: volume/Haar only on P, none assumed on arbitrary X/F\",\"reuse nonclaims[0]: fixed spanning scalar family at each point, not necessarily a fiber basis\"],\"proof_bodies\":0,\"native_commands\":0,\"accepted_new_names\":0}",
+    "approval": "Changes requested on the initial proposal; not an approval of the superseded text."
+  },
+  "revised_at_utc": "2026-12-06 08:51:15 UTC"
+}

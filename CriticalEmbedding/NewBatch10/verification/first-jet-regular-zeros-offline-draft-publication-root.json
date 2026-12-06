@@ -1,0 +1,80 @@
+{
+  "schema": "B10.T25.offline-draft-publication.actual-root-post.v1",
+  "actual_at_utc": "2026-12-06 08:14:21 UTC",
+  "repo": "yang-wc25/global-isometric-embedding-lean",
+  "main_actual": "8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63",
+  "commit": "8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63",
+  "sole_parent": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+  "tree": "679d2541d19a7b47bd2b42d181f27a9be59d7df4",
+  "parent_tree": "4bb81d0f29575b2cec5d228b23d991d38f1f6756",
+  "CAS": {
+    "success": true,
+    "at_utc": "2026-12-06 08:13:45 UTC",
+    "from": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+    "to": "8d6d8ed23bb2b015b8d3fe2a50b1f9fe16746c63",
+    "expected_sha": "91c38c33bc7ef66a81bb61b025b99b2526b7077d",
+    "force": false
+  },
+  "read_method": "fresh actual main, both complete commits, both nontruncated recursive trees, and all seven complete files by published immutable commit path",
+  "parent_blobs": 10963,
+  "published_blobs": 10970,
+  "added_files": 7,
+  "modified_old": 0,
+  "deleted_old": 0,
+  "all_old_path_type_mode_size_sha_preserved": true,
+  "full_files_verified": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/FirstJetRegularZeros.lean.txt",
+      "bytes": 8301,
+      "git_blob_sha1": "4e5ac5241a11b2bc34c3840610d56ba0faecb7e7",
+      "sha256": "27b7cc3cf47ea5cf92294161f771a3210e15ed8d14267848081d232f1dbae2ed"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/FirstJetRegularZerosChecks.lean.txt",
+      "bytes": 3938,
+      "git_blob_sha1": "1196ededd57231cc4bb7110277b112fc67ce3567",
+      "sha256": "ba4db9f49bb930d3d08d75390fb5ff94dddf23ad899c7a178e9851c54a13002d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/initial-observer/FirstJetRegularZerosChecks.lean.txt",
+      "bytes": 3928,
+      "git_blob_sha1": "8176feb683533d3dcc3d65cfe306feaa815bc4b1",
+      "sha256": "e691e6efcced420e7d758babad583b9f045ba865bec317fbce733921aad79cdf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/STATUS.md",
+      "bytes": 8810,
+      "git_blob_sha1": "6d5522f23200371e98d38f7d4a35b449e84c1b67",
+      "sha256": "080447944f555541f583aab159aec0967eb418e7bcfca0c71bd1851c1712fcca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/REVIEW.json",
+      "bytes": 52015,
+      "git_blob_sha1": "5f3bba5a961c5eeb1ad15f80db43986a51a5b10c",
+      "sha256": "a5b8254bf32442fdbd4ac4408a340a310dc835ed09ab60a32d4eb35686b32acb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-phase1-publication-root.json",
+      "bytes": 2733,
+      "git_blob_sha1": "6e240c782524cf02cf3b0d42bd55f4f76f959b70",
+      "sha256": "2f234c57c4542d4438b848c6bc7c16c075f6168592f7afd01cedfe28ddca1958"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-phase1-publication-independent.json",
+      "bytes": 1124,
+      "git_blob_sha1": "e5b8726a849d0a6e818e0f1b6fd19857c158da10",
+      "sha256": "b3554fb93df30fa08901a92729b252a511710fabfe7512b6a674abc41bd07ea8"
+    }
+  ],
+  "full_payload_bytes": 80849,
+  "native_commands": 0,
+  "native_queries": 0,
+  "T25_accepted": 0,
+  "canonical_Lean_added": 0,
+  "accepted_count_scope": "CriticalEmbedding.NewBatch10",
+  "accepted_names": 98,
+  "last_joint": 96,
+  "T18_R3": "UNKNOWN",
+  "Theorem1": "OPEN",
+  "status": "actual publication verified; source archive remains UNCOMPILED"
+}
