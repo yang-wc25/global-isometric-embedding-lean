@@ -1,0 +1,75 @@
+{
+  "schema": "b10-first-jet-postcomposition-phase1-registration-v1",
+  "prepared_at_utc": "2026-12-06 11:17:34 UTC",
+  "claim": 7456453136,
+  "claim_created_utc": "2026-12-06 11:14:44 UTC",
+  "full_claim_body": {
+    "content": "【新增 B10｜T27 独立认领／续租：非线性一阶数据映射的实际导数满射】\n\n阶段一先图后实现。只领取互补的纯模型 JP0–JP6，未来路径限 CriticalEmbedding/NewBatch10/FirstJetPostcomposition.lean、FirstJetPostcompositionChecks.lean，阶段一 FirstJetPostcompositionPlan.md、first-jet-postcomposition-reuse.json、verification/first-jet-postcomposition-*。前次恢复归档b24411a2的实际post两票随本窗阶段一包保存。原十窗与新批已有路径、B01柱体路线、原Reference几何及Coefficients矩形读数所有权均保留；不新增团队、孙代理或定时任务。\n\n基线 main b24411a2d7df25a59651e8101e9d8d1e01daed11。现有库/认领查重未定位相同合同：T23是可逆线性纤维变换；T25消费实际参数first-jet满射；SphereEversion的oneJet_comp证光滑性。固定JanetCartan bfbed1e1中实际 incidenceFirstJet 是同式的incidenceCoefficient特化，但只证连续性/紧集统一误差半径，未给此derivative onto；这一定义已准确登记为复用近邻，不重复造jet结构。使用既有固定Mathlib，无新增package、许可判断或vendoring。\n\n唯一拟公开名：\nCriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse\n\n精确声明头534B、9行、无末LF，Git bcb7d3ff91eda9e232fdd75d084e03d4d6de25b5，SHA256 bc11e941cd7460813857db29a5cafb67811b89d3152a8ce36d663e50ed415475。根已上传不可变blob并完整读回，原三直属分别核对精确头和消费者；定义/独审实际full GET，证明角色独立复算头。三个Type*分开，六个实范数实例：\n\n```lean\ntheorem surjective_fderiv_firstJet_postcomp_of_rightInverse {X : Type*} {Y : Type*} {Z : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    (ρ : Y → Z) (y : Y) (D : X →L[ℝ] Y) (hρ : ContDiffAt ℝ 2 ρ y)\n    (R : Z →L[ℝ] Y) (hR : (fderiv ℝ ρ y).comp R = ContinuousLinearMap.id ℝ Z) :\n    Function.Surjective\n      (fderiv ℝ (fun j : Y × (X →L[ℝ] Y) ↦\n        (ρ j.1, (fderiv ℝ ρ j.1).comp j.2)) (y, D))\n```\n\n冻结 DAG：JP0设A=dρ_y、B=d(dρ)_y；JP1从点态C²取得ρ与dρ的实际导数；JP2用fst/snd、clm_comp与prodMk得到真实DΦ(u,L)=(Au,A.comp L+(B u).comp D)；JP3对(v,K)取u=Rv、L=R.comp(K−(B u).comp D)；JP4以A.comp R=id消去两分量；JP5完整头与4匿名消费者；JP6实际strict/类型/公理/联合build后才计验收。无新结构/jet bundle、无具名helper，无有限维/完备/非零/统一界/ρ(y)=0前提。R必须连续线性，不能偷换为裸满射；Hessian项不可冻结或遗漏。\n\nproducer只有 public import Mathlib.Analysis.Calculus.ContDiff.Comp。observer普通import本producer及既有 CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal，不改foreign源；四匿名：(1)完整一般头；(2)任意实际pivot点，以已有open+C∞、dρ_z(0,v)=v取得R=inr，允许ρ(z)非零；(3)X=Y=Z=Fin0→ℝ的实际应用；(4)ρ(t)=t+t²,y=0,D=R=id，同一个example同时验onto和实际(1,0)方向第二分量在1处等于2。\n\n复用证据：根全文读固定Mathlib三文件、现有RectangularSchurNormal与local incidenceFirstJet，共5关键源96371B。定义角色另核41个JanetCartan源码310107B及已存项目/global/SphereEversion相关源码，明确是定向审查，不声称全库语义穷举。Lean4.35.0/Mathlib56a005855ea17e0b0958f73ec801ae140b0a1679/global3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b不变。\n\n应用边界：此结论针对独立(value,material derivative)数据的模型Φ。真正H(a,x)仍要提供同一参数芽上的链式恒等式、ambient first-jet参数导数满射、T25的联合光滑与域条件。点态联合可微不能替代该芽；审查中的C¹/未分裂/芽反例仅说明本模型的边界，不是原论文漏洞。B01既有实际两槽/法向柱路线可照常复用。\n\n当前只有阶段一头、DAG与静态审查，T27证明体/规范Lean/原生命令/新验收均0。完成登记后仍须阶段一完整文件独立preCAS、最新main expected_sha/force=false发布及实际双post，随后才授权正文。原执行入口最新只读检查10:53:08–13进程前HTTP502；T18 R3/R4终态UNKNOWN，T19–T26未编，98已发布名/最近联合96/legacy91不变。Theorem1 OPEN，阶段一或执行阻塞均不是停止条件，继续原三直属推进。\n",
+    "bytes": 4474,
+    "git_blob_sha1": "e5d7621d069710b8bc2f8a2ccb3460b461933d3a",
+    "sha256": "4897c87eb578dd7856e68fdd90d7b7803c1e32091273bf912a0e62ced8f0e0cf"
+  },
+  "root_pre_registration": {
+    "at_utc": "2026-12-06 11:14:23 UTC",
+    "main": "b24411a2d7df25a59651e8101e9d8d1e01daed11",
+    "tree": "6efdc848d28b5c3694106567a6b995daa1a52f23",
+    "files": 11047,
+    "comments": 583,
+    "old_bodies_unchanged": 583,
+    "ordered_ledger_sha256": "4eeb56583f697a85f5555a610fe8010b226a19b799b1b5fa0580450cfbcf4588",
+    "exact_name_or_path_claim_hits": 0,
+    "new_canonical_Lean": 0,
+    "proof_bodies": 0,
+    "new_native": 0
+  },
+  "root_actual_readback": {
+    "at_utc": "2026-12-06 11:15:39 UTC",
+    "comment": 7456453136,
+    "full_direct_and_ledger_equal": true,
+    "comments": 584,
+    "old_bodies_unchanged": 583,
+    "body": {
+      "bytes": 4474,
+      "git": "e5d7621d069710b8bc2f8a2ccb3460b461933d3a",
+      "sha256": "4897c87eb578dd7856e68fdd90d7b7803c1e32091273bf912a0e62ced8f0e0cf"
+    },
+    "ordered_ledger_sha256": "b0c40f963706899da3baa4d7c7dd4341a15c72bcfe73b31d9b8e130d29dd17e7"
+  },
+  "independent_actual_readback_original": {
+    "content": "{\"scope\":\"T27 phase-one independent claim readback\",\"at_utc\":\"2026-12-06 11:15:51 UTC\",\"claim\":7456453136,\"created\":\"2026-12-06T11:14:44Z\",\"full_direct_equals_ledger\":true,\"body\":{\"bytes\":4474,\"git_blob_sha1\":\"e5d7621d069710b8bc2f8a2ccb3460b461933d3a\",\"sha256\":\"4897c87eb578dd7856e68fdd90d7b7803c1e32091273bf912a0e62ced8f0e0cf\"},\"main\":\"b24411a2d7df25a59651e8101e9d8d1e01daed11\",\"tree\":\"6efdc848d28b5c3694106567a6b995daa1a52f23\",\"complete_tree_blobs\":11047,\"all_comments\":584,\"ordered_id_body_sha256\":\"b0c40f963706899da3baa4d7c7dd4341a15c72bcfe73b31d9b8e130d29dd17e7\",\"previous_582_bodies_unchanged\":true,\"preceding_renewal\":7456318654,\"exact_header_bytes\":534,\"exact_header_once\":true,\"scope_DAG\":\"JP0-JP6\",\"planned_public\":1,\"planned_anonymous\":4,\"overlap_found\":0,\"JanetCartan_specialization\":\"7b189d8bc873f1fadc1bfa146102de31ddc96f88, full 4248B; same value/derivative map, continuity and compact modulus only\",\"authority\":\"phase one only; body requires publication and both actual post readbacks. Reference, B01 and Coefficients retain geometry.\",\"phase1_packet_published\":false,\"body_authorized\":false,\"canonical\":0,\"native\":0,\"accepted_T27\":0,\"Theorem1\":\"OPEN\"}",
+    "bytes": 1168,
+    "git_blob_sha1": "9fa1d3625da883fc3a9a16728653d87da5c6cb0c",
+    "sha256": "c3b91216c96ab3ce8218b245a3b416497345eb57bafd84f7873407ab7e382311"
+  },
+  "owned_prefix": "CriticalEmbedding/NewBatch10/",
+  "new_graph_nodes": [
+    "JP0",
+    "JP1",
+    "JP2",
+    "JP3",
+    "JP4",
+    "JP5",
+    "JP6"
+  ],
+  "planned_canonical_paths": [
+    "CriticalEmbedding/NewBatch10/FirstJetPostcomposition.lean",
+    "CriticalEmbedding/NewBatch10/FirstJetPostcompositionChecks.lean"
+  ],
+  "phase1_contract_file": "CriticalEmbedding/NewBatch10/FirstJetPostcompositionPlan.md",
+  "header": {
+    "content": "theorem surjective_fderiv_firstJet_postcomp_of_rightInverse {X : Type*} {Y : Type*} {Z : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    (ρ : Y → Z) (y : Y) (D : X →L[ℝ] Y) (hρ : ContDiffAt ℝ 2 ρ y)\n    (R : Z →L[ℝ] Y) (hR : (fderiv ℝ ρ y).comp R = ContinuousLinearMap.id ℝ Z) :\n    Function.Surjective\n      (fderiv ℝ (fun j : Y × (X →L[ℝ] Y) ↦\n        (ρ j.1, (fderiv ℝ ρ j.1).comp j.2)) (y, D))",
+    "bytes": 534,
+    "git_blob_sha1": "bcb7d3ff91eda9e232fdd75d084e03d4d6de25b5",
+    "sha256": "bc11e941cd7460813857db29a5cafb67811b89d3152a8ce36d663e50ed415475"
+  },
+  "stage_at_preparation": "Registered; phase-one package not yet published; proof bodies not yet authorized",
+  "gate": "Only after expected-parent force=false main publication and both actual post readbacks may the existing proof role implement the frozen body. Native acceptance remains separate.",
+  "reviewer_and_team_changes": 0,
+  "new_automations": 0,
+  "new_branch": 0,
+  "new_canonical_files": 0,
+  "new_proof_bodies": 0,
+  "new_native_commands": 0,
+  "new_accepted_names": 0,
+  "Theorem1": "OPEN"
+}

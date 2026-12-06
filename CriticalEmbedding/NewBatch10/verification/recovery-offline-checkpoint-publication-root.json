@@ -1,0 +1,57 @@
+{
+  "scope": "B10 recovery evidence actual root postpublication readback",
+  "at_utc": "2026-12-06 11:00:18 UTC",
+  "expected_sha": "616456acacd102ee205804654a7b143b06b92285",
+  "force": false,
+  "CAS_actual_success": true,
+  "CAS_at_utc": "2026-12-06 10:59:40 UTC",
+  "main": "b24411a2d7df25a59651e8101e9d8d1e01daed11",
+  "sole_parent": "616456acacd102ee205804654a7b143b06b92285",
+  "tree": "6efdc848d28b5c3694106567a6b995daa1a52f23",
+  "parent_tree": "64bfea02cdd85d8421cecd076eb2b69f74a34d3e",
+  "complete_trees": true,
+  "old_path_mode_type_size_sha_unchanged": 11011,
+  "new_file_count": 36,
+  "new_bytes": 236269,
+  "new_total_blobs": 11047,
+  "modified": 0,
+  "deleted": 0,
+  "all_new_files_full_path_GET_equal_to_frozen_packet": true,
+  "all_new_files_git_and_sha256_verified": true,
+  "packet": {
+    "bytes": 263873,
+    "git": "a263f0e447c0dc3457295d7a5f5e2a6bbe1acca8",
+    "sha256": "eff3e2a69ed4ff83dca396b1f3c4d9c1d6a28ed1447a192b50cdfcc9c38e10bc"
+  },
+  "independent_preCAS": {
+    "bytes": 1726,
+    "git": "90fb006bd7eb4e121ef0c0d4c5a69a93e80de93b",
+    "sha256": "31d7f7beaf5fbff90a0c15d38e5137302a720347df466582ec1ea82ebf728fe8"
+  },
+  "fresh_preCAS_ledger": {
+    "at_utc": "2026-12-06 10:59:25 UTC",
+    "head": "616456acacd102ee205804654a7b143b06b92285",
+    "comments": 582,
+    "ordered_ledger_sha256": "11fd479a7f6ccd713e279fae6a7fdbac62ff4712bcd7a5d9d4a534ee8a2a7c74",
+    "old_bodies_unchanged": 582,
+    "new_comments": []
+  },
+  "R4_partial_raw": {
+    "bytes": 23995,
+    "git": "b1a167566a8c34c4e612d153c69b7214e8866152",
+    "sha256": "fafc7457663d13d9f680f9c037c900652c4e967d2c77cc07e13adf4b6e721c7f",
+    "status": "RUNNING",
+    "exit0_steps": 5,
+    "joint43": "RUNNING at last actual observation",
+    "joint98": "no start recorded"
+  },
+  "R3_final": "UNKNOWN",
+  "R4_final": "UNKNOWN",
+  "T19": "not launched at last actual observation",
+  "new_cache_commands": 0,
+  "new_canonical_Lean_files": 0,
+  "new_native_accepted_names": 0,
+  "accepted_names": 98,
+  "last_completed_joint_names": 96,
+  "Theorem1": "OPEN"
+}

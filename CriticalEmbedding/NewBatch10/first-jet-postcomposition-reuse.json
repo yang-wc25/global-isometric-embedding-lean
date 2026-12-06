@@ -1,0 +1,145 @@
+{
+  "schema": "b10-first-jet-postcomposition-phase1-reuse-v1",
+  "prepared_at_utc": "2026-12-06 11:17:34 UTC",
+  "preparation_main": "b24411a2d7df25a59651e8101e9d8d1e01daed11",
+  "claim": 7456453136,
+  "stage": "phase one; proof bodies not authorized at preparation",
+  "header": {
+    "content": "theorem surjective_fderiv_firstJet_postcomp_of_rightInverse {X : Type*} {Y : Type*} {Z : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    (ρ : Y → Z) (y : Y) (D : X →L[ℝ] Y) (hρ : ContDiffAt ℝ 2 ρ y)\n    (R : Z →L[ℝ] Y) (hR : (fderiv ℝ ρ y).comp R = ContinuousLinearMap.id ℝ Z) :\n    Function.Surjective\n      (fderiv ℝ (fun j : Y × (X →L[ℝ] Y) ↦\n        (ρ j.1, (fderiv ℝ ρ j.1).comp j.2)) (y, D))",
+    "bytes": 534,
+    "git_blob_sha1": "bcb7d3ff91eda9e232fdd75d084e03d4d6de25b5",
+    "sha256": "bc11e941cd7460813857db29a5cafb67811b89d3152a8ce36d663e50ed415475"
+  },
+  "public_namespace": "CriticalEmbedding.NewBatch10",
+  "planned_public_names": [
+    "CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse"
+  ],
+  "planned_anonymous_consumers": 4,
+  "producer_imports": [
+    {
+      "style": "public",
+      "module": "Mathlib.Analysis.Calculus.ContDiff.Comp"
+    }
+  ],
+  "observer_imports": [
+    {
+      "style": "ordinary",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetPostcomposition"
+    },
+    {
+      "style": "ordinary",
+      "module": "CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal"
+    }
+  ],
+  "module_form": "Modern module syntax with explicit public producer section; no new jet definition or named helper",
+  "root_full_source_reads": [
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b24411a2d7df25a59651e8101e9d8d1e01daed11",
+      "path": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean",
+      "bytes": 6379,
+      "git": "a96c618885316203c51db6f362157b9627b314db",
+      "sha256": "f038d5964d17695ed6915a1675882310bed005835c37404c4ead373abf4827d2"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Comp.lean",
+      "bytes": 44691,
+      "git": "e6c0c59e63096669d9f85c48ec8e52c43624d987",
+      "sha256": "8872dfd6fab21e7e267d5bbe898dc70d2f695e405f5f34588518c9ace8deda92"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/CompCLM.lean",
+      "bytes": 14333,
+      "git": "6c8da1e83ab3c16724395d878ad1cfb8d1c2d2f0",
+      "sha256": "b10c028ec8c0f4372cedb132de640d86e6db1f433247a3df4a509cf7ba27707e"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Prod.lean",
+      "bytes": 26720,
+      "git": "ca6c9ca11a73874b92fc7b30708b6af1fafb3c61",
+      "sha256": "e7ecc434dce627691c5d2d757d9719cef9b784407e0559382c56d1ccf3d24375"
+    },
+    {
+      "repo": "ivwumupy/JanetCartan",
+      "ref": "bfbed1e1b5b191c0932f05b597406dc6e9374db1",
+      "path": "JanetCartan/Geometry/IsometricEmbedding/Reference/ActualCarriers/ConstructedIncidence/FirstJet.lean",
+      "bytes": 4248,
+      "git": "7b189d8bc873f1fadc1bfa146102de31ddc96f88",
+      "sha256": "f7d4f923eb61b9f20d6b262674e00c35c6dbdc61129180ac450747fe6d1307fb"
+    }
+  ],
+  "root_full_source_total_bytes": 96371,
+  "reuse_scope_original": {
+    "content": "{\"review\":\"T27 Phase 1 reuse and ownership only\",\"main\":\"b24411a2d7df25a59651e8101e9d8d1e01daed11\",\"ledger\":{\"count\":583,\"through\":7456318654,\"method\":\"all six pages at 582; page six and new comment reread; prior 82 page-six IDs and bodies unchanged; latest renewal claims no node\"},\"scope\":{\"mathlib\":\"56a005855ea17e0b0958f73ec801ae140b0a1679\",\"project_tree_blobs\":11047,\"related_project_offline_paths\":27,\"related_distinct_offline_objects\":22,\"related_distinct_offline_bytes\":82981,\"global\":\"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\",\"sphere\":\"33ab3d626854a0f0f04ed5772e3102d652e96475\",\"sphere_lean_sources\":65,\"sphere_lean_bytes\":676234},\"finding\":\"No direct same result located. Sphere ContMDiffAt.oneJet_comp / ContMDiff.oneJet_comp concerns smoothness; T23 concerns invertible linear gauge and span; T25 consumes actual parameter-jet surjectivity. The pointwise nonlinear readout includes the derivative of d(rho), and a split surjection can lower dimension.\",\"producer_import\":\"Mathlib.Analysis.Calculus.ContDiff.Comp\",\"api\":\"ContDiff.Comp:10 publicly imports FDeriv.CompCLM; :724,728 gives differentiability of the derivative field; FDeriv.CompCLM:61,93 differentiates variable operator composition; FDeriv.Prod:69 splits the pair.\",\"right_inverse\":\"For L=d(rho)_y and B=d(d(rho))_y, solve (z,K) by a=R z, A=R.comp(K-(B a).comp D). No inner product, completeness or finite-dimensionality.\",\"consumer\":\"RectangularSchurNormal a96c618885316203c51db6f362157b9627b314db:50,57,95 supplies local C2 and d(rho) after inr equals id. Anonymous only; external declarations already published. Ambient full-jet rank, chain-rule germ and joint smoothness are distinct inputs for T25. The original B01 fixed-cylinder / Reference geometry remains owned.\",\"recommended\":\"One public producer with six real normed classes and three anonymous checks: rectangular pivot, zero-dimensional case, and a nonlinear example that evaluates a nonzero mixed Hessian contribution.\",\"new_claims\":0,\"proof_bodies\":0,\"native_runs\":0}",
+    "bytes": 2008,
+    "git_blob_sha1": "433c767401c4fda6a8e846cbb97516abacc511b2",
+    "sha256": "0fa0587f77d9fb4427a3bc8b48560625e210125e4bb08e28f1fff2d4c8bd1b11"
+  },
+  "local_bounded_review_original": {
+    "content": "{\"status\":\"targeted_source_review_only\",\"repo\":\"ivwumupy/JanetCartan\",\"ref\":\"bfbed1e1b5b191c0932f05b597406dc6e9374db1\",\"tree_blobs\":6920,\"lean_paths\":6917,\"full_source_reads\":41,\"distinct_blob_bytes\":310107,\"manifest_bytes\":5337,\"manifest_sha256\":\"873f29a4993935ba7c0f8292c570d98a1d137a5de16f6bfeb22a8fe771f023f7\",\"closest_blob\":\"7b189d8bc873f1fadc1bfa146102de31ddc96f88\",\"closest\":\"incidenceFirstJet is the same formula for incidenceCoefficient; lines 35 and 46 provide continuity and compact uniform radius. No differential surjectivity for arbitrary nonlinear readout with split derivative was found in the 41 selected sources.\",\"attribution\":\"definitions_bridge read all 41; root independently reread the 4248-byte closest source. No whole-repository semantic claim.\",\"dependency_changes\":0,\"license_changes\":0,\"claims\":0,\"bodies\":0,\"native\":0}",
+    "bytes": 848,
+    "git_blob_sha1": "ac85cf16822494406695475d6f0a199493eb579d",
+    "sha256": "8c47e34f29250ad654116745bbe4626ef1e2a690dcef0798da1f8634ff6fe7f3"
+  },
+  "local_source_manifest": {
+    "path": "verification/first-jet-postcomposition-local-reuse.tsv",
+    "format": "path TAB git_blob_sha1 TAB utf8_bytes LF",
+    "repository": "ivwumupy/JanetCartan",
+    "ref": "bfbed1e1b5b191c0932f05b597406dc6e9374db1",
+    "rows": 41,
+    "distinct_source_bytes": 310107,
+    "manifest_bytes": 5337,
+    "manifest_sha256": "873f29a4993935ba7c0f8292c570d98a1d137a5de16f6bfeb22a8fe771f023f7",
+    "attribution": "Definitions role full-read 41 selected sources; root independently read the closest 4248B source and verified the transferred identity list. No all-library semantic absence claim."
+  },
+  "header_reviews": {
+    "definitions": {
+      "content": "{\"decision\":\"approve_phase1_header\",\"read\":\"full immutable Git blob GET\",\"header_git\":\"bcb7d3ff91eda9e232fdd75d084e03d4d6de25b5\",\"bytes\":534,\"lines\":9,\"final_lf\":false,\"sha256\":\"bc11e941cd7460813857db29a5cafb67811b89d3152a8ce36d663e50ed415475\",\"contract\":\"X,Y,Z are three independent Type* binders; six real normed-space classes, pointwise C2, d(rho)_y.comp R = id_Z. No finite-dimensionality or completeness.\",\"producer_import\":\"Mathlib.Analysis.Calculus.ContDiff.Comp\",\"observer\":\"Four anonymous examples: exact general head; rectangularNormal at any pivot point with no zero premise; all dimensions zero; for rho(t)=t+t^2 at 0, D=R=id, one example checks onto and second component evaluated at 1 in direction (1,0) equals 2. No foreign name counted.\",\"claims\":0,\"bodies\":0,\"native\":0}",
+      "bytes": 787,
+      "git_blob_sha1": "709af7aaeffb0b169d48b122a609932d3e7c8514",
+      "sha256": "490183579d145d2055e5c4afd74c5a9e0fea47a33e3a1cc43d03e06f4f31babd"
+    },
+    "proof": {
+      "content": "{\"role\":\"theorem_proof\",\"decision\":\"approve_phase1_header_and_consumers\",\"header_utf8_bytes\":534,\"header_git_blob\":\"bcb7d3ff91eda9e232fdd75d084e03d4d6de25b5\",\"header_sha256\":\"bc11e941cd7460813857db29a5cafb67811b89d3152a8ce36d663e50ed415475\",\"header_lines\":9,\"final_lf\":false,\"independent_type_binders\":[\"X\",\"Y\",\"Z\"],\"caller_classes\":6,\"public_theorems\":1,\"anonymous_checks\":[\"exact_header\",\"rectangularNormal_open_pivot\",\"zero_dimensional\",\"nonlinear_surjective_and_hessian_value_2\"],\"proof_bodies\":0,\"native_commands\":0}",
+      "bytes": 521,
+      "git_blob_sha1": "2118141c286f541140879c9a426e828c3880cb70",
+      "sha256": "0afc1ad051165a52d13e3530f77f3b074cfef4bf3394f41300f30f29635908b9"
+    },
+    "independent": {
+      "content": "{\"scope\":\"unclaimed first-jet postcomposition model, independent header review\",\"at_utc\":\"2026-12-06 11:10:01 UTC\",\"header_full_immutable_GET\":{\"bytes\":534,\"git_blob_sha1\":\"bcb7d3ff91eda9e232fdd75d084e03d4d6de25b5\",\"sha256\":\"bc11e941cd7460813857db29a5cafb67811b89d3152a8ce36d663e50ed415475\"},\"lines\":9,\"final_LF\":false,\"intended_public\":\"surjective_fderiv_firstJet_postcomp_of_rightInverse\",\"caller_instances\":6,\"decision\":\"approve exact header for phase-one planning\",\"derivative\":\"(u,L) -> (A u,(D A(y) u).comp D + A.comp L); use u=Rv and L=R.comp(K-(D A(y) u).comp D).\",\"pin\":\"ContDiff/Comp:724-729; FDeriv/CompCLM:61,93; no completeness, finite dimensionality, nonzero or uniform hypothesis.\",\"four_proposed_anonymous_consumers\":[\"exact model header\",\"all pivot-open points via rectangularNormal vertical inr right inverse, including nonzero normal\",\"zero-dimensional specialization\",\"rho(t)=t+t^2, y=0, D=R=id, direction (1,0) gives second component evaluated at 1 equal to 2\"],\"rectangular_source\":\"a96c618885316203c51db6f362157b9627b314db\",\"boundary\":\"Actual material-family jet germ, parameter rank and T25 joint smoothness remain separate; C1-only, plain surjectivity and germ examples limit this model, not the paper.\",\"claim\":0,\"proof_bodies\":0,\"native_commands\":0,\"accepted\":0}",
+      "bytes": 1289,
+      "git_blob_sha1": "89381c0e0a09a3d3a84700d95fd07d4b70c478f4",
+      "sha256": "fda3843424c59e0d434af03943b732187b4306b1c292815f9ba9417440885b81"
+    }
+  },
+  "pins": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "Mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "paper": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "JanetCartan_comparison": "bfbed1e1b5b191c0932f05b597406dc6e9374db1",
+    "sphere_eversion_comparison": "33ab3d626854a0f0f04ed5772e3102d652e96475"
+  },
+  "dependency_changes": 0,
+  "license_decision_changes": 0,
+  "vendored_external_source_files": 0,
+  "foreign_path_changes": 0,
+  "new_canonical_Lean_files": 0,
+  "new_proof_bodies": 0,
+  "new_native_commands": 0,
+  "new_accepted_names": 0,
+  "current_B10_published_names": 98,
+  "last_completed_joint_axiom_names": 96,
+  "legacy_PublishedAll_names": 91,
+  "T18_R3": "UNKNOWN",
+  "T18_R4": "UNKNOWN",
+  "T19_through_T26": "uncompiled candidates",
+  "Theorem1": "OPEN"
+}
