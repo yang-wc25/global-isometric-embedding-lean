@@ -18,3 +18,20 @@ Proposed production paths: CriticalEmbedding/ThirdBatch09/NativeVelocityJets.lea
 ## Registration and stage gate
 
 Issue #1 claim: https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460574147 . This is the new third-batch window 9; no existing Convergence, Endpoint or NewBatch09 owner is reassigned. The common DAG remains unfrozen. This isolated V1/V2 contract was statically reviewed before any proof body. Phase-one publication contains no Lean production module and no claim of native verification. After exact readback the author may implement this local subgraph. Root is the only remote publisher, always against the actual main parent with expected_sha and force=false.
+
+
+## SC1: later-block first array of the actual smoothed comparison
+
+Claim: Issue #1 comment 7460941309. Registration follows a fresh complete tree and all 635 earlier comments at main 49a027ffa94a282ffe89fb7d72fb12d05785ea1e. This is a complementary refinement of L02, restricted to ThirdBatch09. It does not replace the Convergence owner's partition/buffer adapters, initial reference, or Q04 finite operation.
+
+One new public theorem is planned in SmoothedComparisonFirstArray.lean: `exists_later_threshold_for_smoothed_comparison_first_array`. Its proof-free complete header and anonymous same-h quota consumer are in INTERFACES.md. The selected statement fixes the attained reference, physical observation charts, compact blocks, physical scales, kernel grade, finite observation grade, actual partition/cutoffs, a buffer valid at every width below b₀, and all atlas and C³ prices before choosing the threshold. It then quantifies over every later h,u,W,D. The conclusion concerns the literal first projection of `smoothedCorrectionPair` and Fbar_ph = F + (s μ) pair.1, in the exact critical-dimensional target.
+
+The internal dependency graph is:
+
+1. `Installation.exists_native_chart_jet_bounds` gives finite nonnegative prices for the fixed attained F on the finite compact observation family. No separate reference-threshold theorem is added.
+2. `iteratedFDeriv_nativePosition_succ` and Mathlib's actual differential/position norm identity convert the same Fbar_ph first array. At order j≥2 the smoothing summand has the physical multiplier μ s^(j+1). Constants from physical observation chart changes are charged in the stated physical P/T inputs.
+3. `chartSmoothing_displacement_high_gain` with k=j−2 bounds the actual (j+1)-st smoothed position derivative using only the original W's C³ price, retaining b^(−(j−2)). After multiplication by b^(j−1), exactly one b remains. The reference summand also costs at most b times its fixed price because 0<b≤1 and j−1≥1.
+4. One finite A≥1 simultaneously dominates the sum of these two prices. Reuse `atlasTaylorWidth_threshold` at radius 2 min(b₀,1/A), then restrict the returned threshold by 1/2. This supplies all width, buffer, and price conditions before any later h,u,W,D.
+5. SmoothedComparisonFirstArrayChecks.lean will instantiate the selected theorem and `exists_block_budget_threshold` at the minimum of their two thresholds. The same h satisfies both the actual movement quota and the exact same pair's first-array table. The consumer is anonymous; no wrapper theorem is added.
+
+Only high first-array orders 2≤j≤J are supplied. Empty observing families and J<2 remain admissible. No high derivative of a future W or D enters the elected price. The original initial h₀ ordering, uniform prepared atlas construction, low rank/normal/strength/divided-shape margins, complete legal correction, residual convergence, and same-map endpoint remain explicit upstream work. SC1 is a phase-one contract, not yet an elaborated or proved declaration.

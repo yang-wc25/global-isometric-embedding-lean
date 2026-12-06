@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "phase1-uncompiled",
+  "proof_status": "V1-V2-implementation-uncompiled; SC1-phase1-uncompiled",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -61,6 +61,49 @@
         "FixedChartResidualBounds of the original g",
         "same increment derivative/value budgets and retained height margins"
       ]
+    },
+    {
+      "id": "T3.09.SC1",
+      "parent": "L02",
+      "file": "SmoothedComparisonFirstArray.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.exists_later_threshold_for_smoothed_comparison_first_array",
+      "status": "phase1-uncompiled",
+      "dependencies": [
+        "Installation.exists_native_chart_jet_bounds",
+        "Installation.iteratedFDeriv_nativePosition_succ",
+        "Convergence.smoothedCorrectionPair",
+        "Convergence.Smoothing.chartSmoothing_displacement_high_gain",
+        "Convergence.Smoothing.chartSmoothing_contMDiff",
+        "Convergence.Smoothing.atlasTaylorWidth_threshold",
+        "Mathlib norm_iteratedFDeriv_fderiv"
+      ],
+      "source_lines": [
+        "3444-3455",
+        "3508-3516"
+      ],
+      "contract_sha256": "07be8ccbb013a285345711cec3720e8e20cf4c8fc19aca6acef1b4f72ab14df4",
+      "remaining_inputs": [
+        "attained reference and fixed physical scales",
+        "finite physical observation charts and compact blocks",
+        "actual shared partition/cutoffs and all-small-width buffer",
+        "physical-observation atlas costs and original W C3 low class",
+        "low rank/normal/strength/divided-shape and actual legal Q04 producer"
+      ]
+    },
+    {
+      "id": "T3.09.SC1.C",
+      "file": "SmoothedComparisonFirstArrayChecks.lean",
+      "kind": "anonymous-real-consumer",
+      "status": "phase1-uncompiled",
+      "dependencies": [
+        "T3.09.SC1",
+        "Convergence.exists_block_budget_threshold",
+        "Convergence.movementQuota"
+      ],
+      "contract_sha256": "1579190918fc72924992ee342ab95f96c3d83b6d89122a4682421d0487caaabc"
     }
+  ],
+  "additional_claims": [
+    7460941309
   ]
 }
