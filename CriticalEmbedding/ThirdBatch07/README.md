@@ -1,6 +1,8 @@
-# Third batch, window 7: the actual terminal mixed Gram
+# Third batch, window 7: terminal mixed Gram and residual primitive
 
-The first packet contains **nine proved theorems and five definitions**. Its five producer files passed Lean 4.35.0 with warnings treated as errors. Explicit All and Checks targets passed lake build (3770 jobs); the unchanged default target also passed (2608 jobs). Fourteen actual type and kernel-axiom queries report only propext, Classical.choice and Quot.sound. Independent consumers accepted all nine complete frozen signatures. See [VALIDATION.md](VALIDATION.md), [C_NATIVE_REVIEW.md](C_NATIVE_REVIEW.md) and the raw [verification records](verification).
+The accepted collection contains **ten proved theorems and five definitions** in six producer modules. The first five producers and the new four-mode residual producer passed strict Lean 4.35.0. The expanded explicit All and Checks targets passed lake build (3776 jobs), followed by strict Checks. Fifteen actual type and kernel-axiom queries report only propext, Classical.choice and Quot.sound. Independent consumers accepted all ten complete frozen signatures. See [FOUR_MODE_VALIDATION.md](FOUR_MODE_VALIDATION.md) and [FOUR_MODE_NATIVE_REVIEW.md](FOUR_MODE_NATIVE_REVIEW.md) for the new theorem; [VALIDATION.md](VALIDATION.md) and [C_NATIVE_REVIEW.md](C_NATIVE_REVIEW.md) retain the first packet's actual results. Raw evidence is in [verification](verification).
+
+The first nine-theorem packet, including FIRST_PACKET_MANIFEST.json, is the historical 38-file snapshot at commit 5879de3d8708276d4784e2b01da7ad072e67594d. Its producer files are unchanged. The current All and Checks additionally include R3 and belong to the new FOUR_MODE_PACKET_MANIFEST.json. The default root target was actually checked in the first packet (2608 jobs) and remains a proposition entry point.
 
 **Full H7 and Theorem 1 remain open.** These are chart-level inputs to the existing I02c/H7 construction. The default root imports the target proposition; its successful build is not a proof of the target. The global manifold, metric and dimension hypotheses have not been changed.
 
@@ -32,8 +34,9 @@ All names have prefix CriticalEmbedding.ThirdBatch07.
 | [MixedGramTensor](MixedGramTensor.lean) | packet_gram_cross_divided_tensor_jets | Full continuous bilinear tensor and iterated-derivative norm. |
 | [PhysicalMixedGram](PhysicalMixedGram.lean) | packet_gram_cross_divided_jets_of_physical_frames | Genuine old physical widths and inverse-pulled supports. |
 | [TransportedResidualGram](TransportedResidualGram.lean) | masked_transport_packet_eq; masked_transport_cross_divided_tensor_jets | Exact local vector expansion and its tensor estimate. |
+| [FourModeResidualJets](FourModeResidualJets.lean) | exists_fourModePrimitive_native_jetBudget | Uniform native jets of the literal four-vector second primitive, from original physical coefficient budgets. |
 
-The five definitions are rowPosition, leadingVelocity, slowVelocity, mixedRowRemainder and packetPosition in TerminalMixedGram. [All](All.lean) imports the producers. [Checks](Checks.lean) queries all fourteen public names. [IndependentChecks](IndependentChecks.lean) and [TransportIndependentChecks](TransportIndependentChecks.lean) consume the seven and two full frozen theorem statements.
+The five definitions are rowPosition, leadingVelocity, slowVelocity, mixedRowRemainder and packetPosition in TerminalMixedGram. [All](All.lean) imports the producers. [Checks](Checks.lean) queries all fifteen public names. [IndependentChecks](IndependentChecks.lean), [TransportIndependentChecks](TransportIndependentChecks.lean) and [FourModeIndependentChecks](FourModeIndependentChecks.lean) consume the seven, two and one full frozen theorem statements.
 
 ## Source, ownership and continuation
 
@@ -41,4 +44,8 @@ The fixed paper is global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf
 
 The original exact interfaces were published in 6df9f21a; tensor, physical and transported-vector continuations in 65a491cb. See [BLUEPRINT](BLUEPRINT.md), [CONTINUATION_BLUEPRINT](CONTINUATION_BLUEPRINT.md) and [TRANSPORT_BLUEPRINT](TRANSPORT_BLUEPRINT.md).
 
-[FOUR_MODE_BLUEPRINT](FOUR_MODE_BLUEPRINT.md), published in 29a7fcdf, freezes the next actual four-vector primitive input. Its proof is outside this nine-theorem acceptance packet. Existing PeriodicNativeJets and FourierMeanDebit provide the general estimates. Elected fields, physical budgets, true normal transport, overlap compatibility, main self-Gram comparison and the background linear terms remain geometric obligations. The same three direct agents continue; local acceptance and publication are not stopping conditions.
+[FOUR_MODE_BLUEPRINT](FOUR_MODE_BLUEPRINT.md), published in 29a7fcdf, is now realized by the accepted R3 producer. It uses the existing PeriodicNativeJets and FourierMeanDebit estimates for the same actual four-vector primitive. The physical field is smooth to all orders as explicitly stated in that frozen head; no later finite-grade improvement is silently counted here.
+
+Further refinements have published complete interfaces in [QUADRATIC_BLUEPRINT](QUADRATIC_BLUEPRINT.md), [FOUR_MODE_SLOW_BLUEPRINT](FOUR_MODE_SLOW_BLUEPRINT.md), [STRONG_DONOR_BLUEPRINT](STRONG_DONOR_BLUEPRINT.md), [MASKED_FOUR_MODE_BLUEPRINT](MASKED_FOUR_MODE_BLUEPRINT.md) and [QUADRATIC_TENSOR_BLUEPRINT](QUADRATIC_TENSOR_BLUEPRINT.md). They are outside this ten-theorem acceptance count and code release. The exact order of the donor C^-2 constant is recorded in [H7_DONOR_PRICE_NOTE](H7_DONOR_PRICE_NOTE.md).
+
+Elected fields, physical budgets, true normal transport, overlap compatibility, main self-Gram comparison, background linear terms, normalized terminal shape and complete H7 remain geometric obligations. Global installation, correction, convergence and the exact Theorem 1 remain open. The same three direct agents continue; local acceptance and publication are not stopping conditions.

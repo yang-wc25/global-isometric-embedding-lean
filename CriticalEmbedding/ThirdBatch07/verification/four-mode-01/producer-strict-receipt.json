@@ -1,0 +1,19 @@
+{
+  "state": "PASSED",
+  "exit_code": 0,
+  "result_collected_utc": "2026-12-06T17:21:58Z",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/ThirdBatch07/FourModeResidualJets.lean"
+  ],
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "source_git": "1f52e3685375bfbcdce1cddf498dbeed95188546",
+  "source_sha256": "7883d14c6d9c87aa15df2c2517495ab57c407dd8873b65c83934c1fc7735174e",
+  "log_bytes": 1012,
+  "log_sha256": "6fcae1f7d2a4b8fb0dae080764b3874d1267b758a81bde1975e87ffd89e6cffe",
+  "note": "Start/end timestamps were not separately instrumented. Actual session8065 exit0 was collected; the log contains only pre-existing Lake package worktree warnings, not Lean diagnostics."
+}

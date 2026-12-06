@@ -1,0 +1,42 @@
+warning: mathlib: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/Cli
+@FourModeResidualJets.exists_fourModePrimitive_native_jetBudget : ∀ {n d : ℕ} (J : ℕ) (R : ℝ) (φ : D → ℝ) (K Ω : Set D),
+  IsCompact K →
+    IsOpen Ω →
+      K ⊆ Ω →
+        ContDiffOn ℝ ∞ φ Ω →
+          ∃ H > 0,
+            ∀ (c : D) (s r : { w // 0 < w }),
+              ↑s ≤ 1 →
+                ↑s ≤ ↑r →
+                  ∀ (O S : Set D) (u : D → (Fin 2 → F) × (Fin 2 → F)),
+                    Set.MapsTo (fun y => c + ↑s • y) O Ω →
+                      Set.MapsTo (fun y => c + ↑s • y) S K →
+                        ContDiffOn ℝ ∞ u Ω →
+                          WeightedJetBound (J + 1) r ((fun y => c + ↑s • y) '' S) u R →
+                            ∀ (angle : ℝ),
+                              JetBudget (J + 1) nativeScale O S
+                                (fun y =>
+                                  have v := u (c + ↑s • y);
+                                  harmonicPrimitive Finset.univ (fun i => ↑↑i + 1) v.1 v.2
+                                    (angle + nativePhase φ c s y))
+                                H
+'CriticalEmbedding.ThirdBatch07.FourModeResidualJets.exists_fourModePrimitive_native_jetBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

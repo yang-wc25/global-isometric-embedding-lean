@@ -43,3 +43,6 @@ import CriticalEmbedding.ThirdBatch07.All
 
 #check @CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_cross_divided_tensor_jets
 #print axioms CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_cross_divided_tensor_jets
+
+#check @CriticalEmbedding.ThirdBatch07.FourModeResidualJets.exists_fourModePrimitive_native_jetBudget
+#print axioms CriticalEmbedding.ThirdBatch07.FourModeResidualJets.exists_fourModePrimitive_native_jetBudget

@@ -1,0 +1,77 @@
+{
+  "CriticalEmbedding.ThirdBatch07.TerminalMixedGram.rowPosition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.TerminalMixedGram.leadingVelocity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.TerminalMixedGram.slowVelocity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.TerminalMixedGram.mixedRowRemainder": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_derivative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_ordered_cross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packet_gram_cross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.MixedGramJets.mixedRowRemainder_jets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.MixedGramJets.packet_gram_cross_divided_jets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.MixedGramTensor.packet_gram_cross_divided_tensor_jets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.PhysicalMixedGram.packet_gram_cross_divided_jets_of_physical_frames": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_packet_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_cross_divided_tensor_jets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.ThirdBatch07.FourModeResidualJets.exists_fourModePrimitive_native_jetBudget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

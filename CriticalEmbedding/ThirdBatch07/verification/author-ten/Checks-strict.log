@@ -1,0 +1,384 @@
+warning: mathlib: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /workspace/scratch/d347d43f4c1d/repo/.lake/packages/Cli
+@CriticalEmbedding.ThirdBatch07.TerminalMixedGram.rowPosition : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → ℝ) →
+    (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.rowPosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.TerminalMixedGram.leadingVelocity : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → ℝ) →
+    (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+      EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.leadingVelocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.TerminalMixedGram.slowVelocity : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → ℝ) →
+    (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+      EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.slowVelocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.TerminalMixedGram.mixedRowRemainder : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → ℝ) →
+    (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+      (EuclideanSpace ℝ (Fin n) → ℝ) →
+        (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+          EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.mixedRowRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition : {n N : ℕ} →
+  {ι : Type u_1} →
+    Finset ι →
+      (ι → EuclideanSpace ℝ (Fin n) → ℝ) →
+        (ι → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_derivative : ∀ {n N : ℕ} (a : EuclideanSpace ℝ (Fin n) → ℝ)
+  (U : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (v x : EuclideanSpace ℝ (Fin n)),
+  DifferentiableAt ℝ a x →
+    DifferentiableAt ℝ U x →
+      (fderiv ℝ (CriticalEmbedding.ThirdBatch07.TerminalMixedGram.rowPosition a U) x) v =
+        CriticalEmbedding.ThirdBatch07.TerminalMixedGram.leadingVelocity a U v x +
+          CriticalEmbedding.ThirdBatch07.TerminalMixedGram.slowVelocity a U v x
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_ordered_cross : ∀ {n N : ℕ} (a : EuclideanSpace ℝ (Fin n) → ℝ)
+  (U : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (b : EuclideanSpace ℝ (Fin n) → ℝ)
+  (W : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (v w x : EuclideanSpace ℝ (Fin n)),
+  DifferentiableAt ℝ a x →
+    DifferentiableAt ℝ U x →
+      DifferentiableAt ℝ b x →
+        DifferentiableAt ℝ W x →
+          (x ∈ tsupport a → x ∈ tsupport b → inner ℝ (U x) (W x) = 0) →
+            inner ℝ ((fderiv ℝ (CriticalEmbedding.ThirdBatch07.TerminalMixedGram.rowPosition a U) x) v)
+                ((fderiv ℝ (CriticalEmbedding.ThirdBatch07.TerminalMixedGram.rowPosition b W) x) w) =
+              CriticalEmbedding.ThirdBatch07.TerminalMixedGram.mixedRowRemainder a U b W v w x
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.row_ordered_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packet_gram_cross : ∀ {n N : ℕ} {ι : Type u_1} {κ : Type u_2}
+  (s : Finset ι) (z : Finset κ) (a : ι → EuclideanSpace ℝ (Fin n) → ℝ)
+  (U : ι → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (b : κ → EuclideanSpace ℝ (Fin n) → ℝ)
+  (W : κ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (μ C : ℝ) (v w x : EuclideanSpace ℝ (Fin n)),
+  (∀ i ∈ s, DifferentiableAt ℝ (a i) x) →
+    (∀ i ∈ s, DifferentiableAt ℝ (U i) x) →
+      (∀ j ∈ z, DifferentiableAt ℝ (b j) x) →
+        (∀ j ∈ z, DifferentiableAt ℝ (W j) x) →
+          (∀ i ∈ s, ∀ j ∈ z, x ∈ tsupport (a i) → x ∈ tsupport (b j) → inner ℝ (U i x) (W j x) = 0) →
+            have P := μ • CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition s a U;
+            have Q := (μ / (2 * C)) • CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition z b W;
+            CriticalEmbedding.Installation.NormalStrain.coordinateGram (P + Q) x v w -
+                  CriticalEmbedding.Installation.NormalStrain.coordinateGram P x v w -
+                CriticalEmbedding.Installation.NormalStrain.coordinateGram Q x v w =
+              μ ^ 2 / (2 * C) *
+                ∑ i ∈ s,
+                  ∑ j ∈ z,
+                    (CriticalEmbedding.ThirdBatch07.TerminalMixedGram.mixedRowRemainder (a i) (U i) (b j) (W j) v w x +
+                      CriticalEmbedding.ThirdBatch07.TerminalMixedGram.mixedRowRemainder (a i) (U i) (b j) (W j) w v x)
+'CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packet_gram_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.MixedGramJets.mixedRowRemainder_jets : ∀ {n N : ℕ} (J : ℕ)
+  (O S : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (a : EuclideanSpace ℝ (Fin n) → ℝ) (U : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N))
+        (b : EuclideanSpace ℝ (Fin n) → ℝ) (W : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N))
+        (v w : EuclideanSpace ℝ (Fin n)),
+        ‖v‖ ≤ 1 →
+          ‖w‖ ≤ 1 →
+            ∀ (A P B Q t : ℝ),
+              0 ≤ t →
+                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                    CriticalEmbedding.Installation.DonorGramJets.nativeScale O S a A →
+                  ContDiffOn ℝ (↑(J + 1)) U O →
+                    CriticalEmbedding.Installation.WeightedJetBound J
+                        CriticalEmbedding.Installation.DonorGramJets.nativeScale S U P →
+                      CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S U (t * P) →
+                        CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                            CriticalEmbedding.Installation.DonorGramJets.nativeScale O S b B →
+                          ContDiffOn ℝ (↑(J + 1)) W O →
+                            CriticalEmbedding.Installation.WeightedJetBound J
+                                CriticalEmbedding.Installation.DonorGramJets.nativeScale S W Q →
+                              CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S W (t * Q) →
+                                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O S
+                                  (CriticalEmbedding.ThirdBatch07.TerminalMixedGram.mixedRowRemainder a U b W v w)
+                                  ((2 ^ J) ^ 3 * (A * P) * (B * Q) * (2 * t + t ^ 2))
+'CriticalEmbedding.ThirdBatch07.MixedGramJets.mixedRowRemainder_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.MixedGramJets.packet_gram_cross_divided_jets : ∀ {n N : ℕ} {ι : Type u_1} {κ : Type u_2}
+  (J : ℕ) (O S : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (s : Finset ι) (z : Finset κ) (a : ι → EuclideanSpace ℝ (Fin n) → ℝ)
+        (U : ι → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (b : κ → EuclideanSpace ℝ (Fin n) → ℝ)
+        (W : κ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (A P : ι → ℝ) (B Q : κ → ℝ) (μ C t : ℝ),
+        μ ≠ 0 →
+          0 < C →
+            0 ≤ t →
+              ∀ (v w : EuclideanSpace ℝ (Fin n)),
+                ‖v‖ ≤ 1 →
+                  ‖w‖ ≤ 1 →
+                    (∀ i ∈ s,
+                        CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                          CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (a i) (A i)) →
+                      (∀ i ∈ s, ContDiffOn ℝ (↑(J + 1)) (U i) O) →
+                        (∀ i ∈ s,
+                            CriticalEmbedding.Installation.WeightedJetBound J
+                              CriticalEmbedding.Installation.DonorGramJets.nativeScale S (U i) (P i)) →
+                          (∀ i ∈ s, CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S (U i) (t * P i)) →
+                            (∀ j ∈ z,
+                                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (b j) (B j)) →
+                              (∀ j ∈ z, ContDiffOn ℝ (↑(J + 1)) (W j) O) →
+                                (∀ j ∈ z,
+                                    CriticalEmbedding.Installation.WeightedJetBound J
+                                      CriticalEmbedding.Installation.DonorGramJets.nativeScale S (W j) (Q j)) →
+                                  (∀ j ∈ z,
+                                      CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S (W j)
+                                        (t * Q j)) →
+                                    (∀ x ∈ O,
+                                        ∀ i ∈ s,
+                                          ∀ j ∈ z,
+                                            x ∈ tsupport (a i) → x ∈ tsupport (b j) → inner ℝ (U i x) (W j x) = 0) →
+                                      have main :=
+                                        μ • CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition s a U;
+                                      have donor :=
+                                        (μ / (2 * C)) •
+                                          CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition z b W;
+                                      CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                        CriticalEmbedding.Installation.DonorGramJets.nativeScale O S
+                                        (fun x =>
+                                          (CriticalEmbedding.Installation.NormalStrain.coordinateGram (main + donor) x v
+                                                  w -
+                                                CriticalEmbedding.Installation.NormalStrain.coordinateGram main x v w -
+                                              CriticalEmbedding.Installation.NormalStrain.coordinateGram donor x v w) /
+                                            μ ^ 2)
+                                        ((((2 ^ J) ^ 3 * ∑ i ∈ s, A i * P i) * ∑ j ∈ z, B j * Q j) * (2 * t + t ^ 2) /
+                                          C)
+'CriticalEmbedding.ThirdBatch07.MixedGramJets.packet_gram_cross_divided_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.MixedGramTensor.packet_gram_cross_divided_tensor_jets : ∀ {n N : ℕ} {ι : Type u_1}
+  {κ : Type u_2} (J : ℕ) (O S : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (s : Finset ι) (z : Finset κ) (a : ι → EuclideanSpace ℝ (Fin n) → ℝ)
+        (U : ι → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (b : κ → EuclideanSpace ℝ (Fin n) → ℝ)
+        (W : κ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (A P : ι → ℝ) (B Q : κ → ℝ) (μ C t : ℝ),
+        μ ≠ 0 →
+          0 < C →
+            0 ≤ t →
+              (∀ i ∈ s,
+                  CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                    CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (a i) (A i)) →
+                (∀ i ∈ s, ContDiffOn ℝ (↑(J + 1)) (U i) O) →
+                  (∀ i ∈ s,
+                      CriticalEmbedding.Installation.WeightedJetBound J
+                        CriticalEmbedding.Installation.DonorGramJets.nativeScale S (U i) (P i)) →
+                    (∀ i ∈ s, CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S (U i) (t * P i)) →
+                      (∀ j ∈ z,
+                          CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                            CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (b j) (B j)) →
+                        (∀ j ∈ z, ContDiffOn ℝ (↑(J + 1)) (W j) O) →
+                          (∀ j ∈ z,
+                              CriticalEmbedding.Installation.WeightedJetBound J
+                                CriticalEmbedding.Installation.DonorGramJets.nativeScale S (W j) (Q j)) →
+                            (∀ j ∈ z,
+                                CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S (W j) (t * Q j)) →
+                              (∀ x ∈ O,
+                                  ∀ i ∈ s,
+                                    ∀ j ∈ z, x ∈ tsupport (a i) → x ∈ tsupport (b j) → inner ℝ (U i x) (W j x) = 0) →
+                                have main := μ • CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition s a U;
+                                have donor :=
+                                  (μ / (2 * C)) • CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition z b W;
+                                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O S
+                                  (fun x =>
+                                    (μ ^ 2)⁻¹ •
+                                      (CriticalEmbedding.Installation.nativeChartGramForm (fderiv ℝ (main + donor) x) -
+                                          CriticalEmbedding.Installation.nativeChartGramForm (fderiv ℝ main x) -
+                                        CriticalEmbedding.Installation.nativeChartGramForm (fderiv ℝ donor x)))
+                                  ((((2 ^ J) ^ 3 * ∑ i ∈ s, A i * P i) * ∑ j ∈ z, B j * Q j) * (2 * t + t ^ 2) / C)
+'CriticalEmbedding.ThirdBatch07.MixedGramTensor.packet_gram_cross_divided_tensor_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.PhysicalMixedGram.packet_gram_cross_divided_jets_of_physical_frames : ∀ {n N : ℕ}
+  {ι : Type u_1} {κ : Type u_2} (J : ℕ) (O S Ω : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (c : EuclideanSpace ℝ (Fin n)) (s : { r // 0 < r }),
+        Set.MapsTo (fun y => c + ↑s • y) O Ω →
+          ∀ (I : Finset ι) (L : Finset κ) (a : ι → EuclideanSpace ℝ (Fin n) → ℝ)
+            (U : ι → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (b : κ → EuclideanSpace ℝ (Fin n) → ℝ)
+            (W : κ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (r : ι → { u // 0 < u })
+            (r' : κ → { u // 0 < u }) (A P : ι → ℝ) (B Q : κ → ℝ) (μ C t : ℝ),
+            μ ≠ 0 →
+              0 < C →
+                0 ≤ t →
+                  ∀ (v w : EuclideanSpace ℝ (Fin n)),
+                    ‖v‖ ≤ 1 →
+                      ‖w‖ ≤ 1 →
+                        (∀ i ∈ I,
+                            CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                              CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (a i) (A i)) →
+                          (∀ j ∈ L,
+                              CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                                CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (b j) (B j)) →
+                            (∀ i ∈ I,
+                                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1) (r i) Ω
+                                  ((fun y => c + ↑s • y) '' S) (U i) (P i)) →
+                              (∀ j ∈ L,
+                                  CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1) (r' j) Ω
+                                    ((fun y => c + ↑s • y) '' S) (W j) (Q j)) →
+                                (∀ i ∈ I, ↑s ≤ ↑(r i)) →
+                                  (∀ j ∈ L, ↑s ≤ ↑(r' j)) →
+                                    (∀ i ∈ I, ↑s / ↑(r i) ≤ t) →
+                                      (∀ j ∈ L, ↑s / ↑(r' j) ≤ t) →
+                                        (∀ p ∈ (fun y => c + ↑s • y) '' O,
+                                            ∀ i ∈ I,
+                                              ∀ j ∈ L,
+                                                (p ∈ tsupport fun q => a i ((↑s)⁻¹ • (q - c))) →
+                                                  (p ∈ tsupport fun q => b j ((↑s)⁻¹ • (q - c))) →
+                                                    inner ℝ (U i p) (W j p) = 0) →
+                                          have main :=
+                                            μ •
+                                              CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition I a
+                                                fun i y => U i (c + ↑s • y);
+                                          have donor :=
+                                            (μ / (2 * C)) •
+                                              CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition L b
+                                                fun j y => W j (c + ↑s • y);
+                                          CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                            CriticalEmbedding.Installation.DonorGramJets.nativeScale O S
+                                            (fun x =>
+                                              (CriticalEmbedding.Installation.NormalStrain.coordinateGram (main + donor)
+                                                      x v w -
+                                                    CriticalEmbedding.Installation.NormalStrain.coordinateGram main x v
+                                                      w -
+                                                  CriticalEmbedding.Installation.NormalStrain.coordinateGram donor x v
+                                                    w) /
+                                                μ ^ 2)
+                                            ((((2 ^ J) ^ 3 * ∑ i ∈ I, A i * P i) * ∑ j ∈ L, B j * Q j) *
+                                                (2 * t + t ^ 2) /
+                                              C)
+'CriticalEmbedding.ThirdBatch07.PhysicalMixedGram.packet_gram_cross_divided_jets_of_physical_frames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_packet_eq : ∀ {n N d : ℕ} {ι : Type u_1}
+  (s : Finset ι) (e : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d)))
+  (T : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin N))
+  (m : ι → EuclideanSpace ℝ (Fin n) → ℝ) (R : ι → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin d)),
+  (fun x => ∑ i ∈ s, m i x • (T x) (R i x)) =
+    CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition (s ×ˢ Finset.univ)
+      (fun ik x => m ik.1 x * inner ℝ (e ik.2) (R ik.1 x)) fun ik x => (T x) (e ik.2)
+'CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_packet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_cross_divided_tensor_jets : ∀ {n N d : ℕ}
+  {ι : Type u_1} {κ : Type u_2} (J : ℕ) (O S : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (s : Finset ι) (z : Finset κ) (e : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d)))
+        (T : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin N))
+        (m : ι → EuclideanSpace ℝ (Fin n) → ℝ) (R : ι → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin d))
+        (b : κ → EuclideanSpace ℝ (Fin n) → ℝ) (W : κ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N))
+        (M H : ι → ℝ) (B Q : κ → ℝ) (P μ C t : ℝ),
+        μ ≠ 0 →
+          0 < C →
+            0 ≤ t →
+              (∀ i ∈ s,
+                  CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                    CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (m i) (M i)) →
+                (∀ i ∈ s,
+                    CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                      CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (R i) (H i)) →
+                  ContDiffOn ℝ (↑(J + 1)) T O →
+                    CriticalEmbedding.Installation.WeightedJetBound J
+                        CriticalEmbedding.Installation.DonorGramJets.nativeScale S T P →
+                      CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S T (t * P) →
+                        (∀ j ∈ z,
+                            CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                              CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (b j) (B j)) →
+                          (∀ j ∈ z, ContDiffOn ℝ (↑(J + 1)) (W j) O) →
+                            (∀ j ∈ z,
+                                CriticalEmbedding.Installation.WeightedJetBound J
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale S (W j) (Q j)) →
+                              (∀ j ∈ z,
+                                  CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S (W j) (t * Q j)) →
+                                (∀ x ∈ O,
+                                    ∀ i ∈ s,
+                                      ∀ j ∈ z,
+                                        x ∈ tsupport (m i) →
+                                          x ∈ tsupport (b j) →
+                                            ∀ (u : EuclideanSpace ℝ (Fin d)), inner ℝ ((T x) u) (W j x) = 0) →
+                                  have main := μ • fun x => ∑ i ∈ s, m i x • (T x) (R i x);
+                                  have donor :=
+                                    (μ / (2 * C)) •
+                                      CriticalEmbedding.ThirdBatch07.TerminalMixedGram.packetPosition z b W;
+                                  CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                    CriticalEmbedding.Installation.DonorGramJets.nativeScale O S
+                                    (fun x =>
+                                      (μ ^ 2)⁻¹ •
+                                        (CriticalEmbedding.Installation.nativeChartGramForm
+                                              (fderiv ℝ (main + donor) x) -
+                                            CriticalEmbedding.Installation.nativeChartGramForm (fderiv ℝ main x) -
+                                          CriticalEmbedding.Installation.nativeChartGramForm (fderiv ℝ donor x)))
+                                    ((((2 ^ J) ^ 3 * ↑d * ∑ i ∈ s, 2 ^ (J + 1) * M i * H i * P) * ∑ j ∈ z, B j * Q j) *
+                                        (2 * t + t ^ 2) /
+                                      C)
+'CriticalEmbedding.ThirdBatch07.TransportedResidualGram.masked_transport_cross_divided_tensor_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch07.FourModeResidualJets.exists_fourModePrimitive_native_jetBudget : ∀ {n d : ℕ} (J : ℕ)
+  (R : ℝ) (φ : EuclideanSpace ℝ (Fin n) → ℝ) (K Ω : Set (EuclideanSpace ℝ (Fin n))),
+  IsCompact K →
+    IsOpen Ω →
+      K ⊆ Ω →
+        ContDiffOn ℝ (↑⊤) φ Ω →
+          ∃ H > 0,
+            ∀ (c : EuclideanSpace ℝ (Fin n)) (s r : { w // 0 < w }),
+              ↑s ≤ 1 →
+                ↑s ≤ ↑r →
+                  ∀ (O S : Set (EuclideanSpace ℝ (Fin n)))
+                    (u :
+                      EuclideanSpace ℝ (Fin n) →
+                        (Fin 2 → EuclideanSpace ℝ (Fin d)) × (Fin 2 → EuclideanSpace ℝ (Fin d))),
+                    Set.MapsTo (fun y => c + ↑s • y) O Ω →
+                      Set.MapsTo (fun y => c + ↑s • y) S K →
+                        ContDiffOn ℝ (↑⊤) u Ω →
+                          CriticalEmbedding.Installation.WeightedJetBound (J + 1) r ((fun y => c + ↑s • y) '' S) u R →
+                            ∀ (angle : ℝ),
+                              CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget (J + 1)
+                                CriticalEmbedding.Installation.DonorGramJets.nativeScale O S
+                                (fun y =>
+                                  have v := u (c + ↑s • y);
+                                  CriticalEmbedding.Installation.harmonicPrimitive Finset.univ (fun i => ↑↑i + 1) v.1
+                                    v.2 (angle + CriticalEmbedding.Installation.nativePhase φ c s y))
+                                H
+'CriticalEmbedding.ThirdBatch07.FourModeResidualJets.exists_fourModePrimitive_native_jetBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

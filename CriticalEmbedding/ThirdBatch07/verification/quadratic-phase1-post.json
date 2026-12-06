@@ -1,0 +1,235 @@
+{
+  "node": "C07.H7Cross.Q1",
+  "claim_id": 7461555101,
+  "claim_full_body_equal": true,
+  "frozen_file": {
+    "path": "CriticalEmbedding/ThirdBatch07/QUADRATIC_BLUEPRINT.md",
+    "bytes": 14889,
+    "git_blob": "5f74e91a8aece26ead8cac3d27a62effbe417907",
+    "head_bytes": 1930,
+    "head_git_blob": "461e3b3eaee6ac28684b7b265a1d204bbc8e8d24"
+  },
+  "first_attempt": {
+    "parent": "0c08d07afe618e7f0112f546e8eca9f77c6ccef5",
+    "commit": "82f4dfb5bb184c51419b669b796cd23f3ba2d1cd",
+    "tree": "2a939e0f6ab8e5deaa7f989a7644c594fa8ac5f1",
+    "update": {
+      "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T17:23:11Z. Please include `0DBD:2B293C:5DE4D75:108CF929:6B1599FE` when reporting this issue.'}]",
+      "error_code": "UNKNOWN"
+    },
+    "observed_after": "9a401080144268bef39c51af9607bc1f8dd964ee",
+    "compare": {
+      "base": "82f4dfb5bb184c51419b669b796cd23f3ba2d1cd",
+      "status": "diverged",
+      "ahead_by": 2,
+      "behind_by": 1,
+      "total_commits": 2,
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/MetricDictionary/BufferedPlan.md",
+          "status": "added",
+          "git_blob": "a651b122922dcdd597d7c72c56a9b35fbe2d6668"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean",
+          "status": "added",
+          "git_blob": "cf78ec4fdb5c1da13202130fdc6bcbd7d068b045"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean",
+          "status": "added",
+          "git_blob": "b8e5c5f6412d856a7b5121810b945d8e81b09d7e"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/ProjectedImmersion/RELEASE.md",
+          "status": "added",
+          "git_blob": "754fbdd882886cd9c8625fcea82d3b2b41a6ffec"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/README.md",
+          "status": "modified",
+          "git_blob": "dd86fd4bef78a8546c9e6f332680d59b999725ae"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/run_velocity.py",
+          "status": "added",
+          "git_blob": "3e4fa01d88cd1eaaaffbbcb1e2c7698c6b8f8032"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt01/inputs/CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean",
+          "status": "added",
+          "git_blob": "332fd9c63ab975698d2d7d51e5ce4acf5c773a8c"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt01/inputs/CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean",
+          "status": "added",
+          "git_blob": "cf78ec4fdb5c1da13202130fdc6bcbd7d068b045"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt01/inputs/CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean",
+          "status": "added",
+          "git_blob": "b8e5c5f6412d856a7b5121810b945d8e81b09d7e"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt01/inputs/lake-manifest.json",
+          "status": "added",
+          "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt01/inputs/lakefile.lean",
+          "status": "added",
+          "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt01/inputs/lean-toolchain",
+          "status": "added",
+          "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt01/native.log",
+          "status": "added",
+          "git_blob": "788752c81a0191b6cf1356c1e4eac09d432f47d5"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt01/receipt.json",
+          "status": "added",
+          "git_blob": "3ecf3614d63d8f672c9e21da139239531bcc708e"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt02/inputs/CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean",
+          "status": "added",
+          "git_blob": "332fd9c63ab975698d2d7d51e5ce4acf5c773a8c"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt02/inputs/CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean",
+          "status": "added",
+          "git_blob": "cf78ec4fdb5c1da13202130fdc6bcbd7d068b045"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt02/inputs/CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean",
+          "status": "added",
+          "git_blob": "b8e5c5f6412d856a7b5121810b945d8e81b09d7e"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt02/inputs/lake-manifest.json",
+          "status": "added",
+          "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt02/inputs/lakefile.lean",
+          "status": "added",
+          "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt02/inputs/lean-toolchain",
+          "status": "added",
+          "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt02/native.log",
+          "status": "added",
+          "git_blob": "a169c0df4664bce0b9d006878ccd754dc2c22eb4"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt02/receipt.json",
+          "status": "added",
+          "git_blob": "cec832b7f361ce9beed60690fd140bc985e43348"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt03/inputs/CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean",
+          "status": "added",
+          "git_blob": "332fd9c63ab975698d2d7d51e5ce4acf5c773a8c"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt03/inputs/CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean",
+          "status": "added",
+          "git_blob": "cf78ec4fdb5c1da13202130fdc6bcbd7d068b045"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt03/inputs/CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean",
+          "status": "added",
+          "git_blob": "b8e5c5f6412d856a7b5121810b945d8e81b09d7e"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt03/inputs/lake-manifest.json",
+          "status": "added",
+          "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt03/inputs/lakefile.lean",
+          "status": "added",
+          "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt03/inputs/lean-toolchain",
+          "status": "added",
+          "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt03/native.log",
+          "status": "added",
+          "git_blob": "21d29e120adeed294d99abba51d29520702a83f5"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/attempt03/receipt.json",
+          "status": "added",
+          "git_blob": "1f1064edabaa74c1b82c6562a01ac1c2c5187203"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/Verification/velocity/independent.md",
+          "status": "added",
+          "git_blob": "c248b6bb9c279606540dade6b6000e6503bd3ada"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch02/dag.json",
+          "status": "modified",
+          "git_blob": "32c0aade9f5c2ee42ef42531e57b912b7483921c"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/PivotGramPlan.md",
+          "status": "added",
+          "git_blob": "5a828d705f34e05d8aab9acd52fa096d81b932db"
+        },
+        {
+          "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/pivot-gram-declarations.txt",
+          "status": "added",
+          "git_blob": "f52fd2ffb5db070e14df6451668ed6f3eb872aa9"
+        }
+      ]
+    },
+    "counted_as_published": false
+  },
+  "published": {
+    "parent": "9a401080144268bef39c51af9607bc1f8dd964ee",
+    "commit": "9d5a55c5e917aadd5a58b73e2bd4b43a7b47fa99",
+    "tree": "f04de00744bd76563cbc20a0d6b1b6eed3bf89a6",
+    "update": {
+      "success": true
+    },
+    "root_full_file_readback": {
+      "bytes": 14889,
+      "expected_git": "5f74e91a8aece26ead8cac3d27a62effbe417907",
+      "actual_git": "5f74e91a8aece26ead8cac3d27a62effbe417907",
+      "full_bytes_equal": true
+    },
+    "compare": {
+      "base": "9a401080144268bef39c51af9607bc1f8dd964ee",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/QUADRATIC_BLUEPRINT.md",
+          "status": "added",
+          "git_blob": "5f74e91a8aece26ead8cac3d27a62effbe417907"
+        }
+      ]
+    },
+    "observed_main": "9d5a55c5e917aadd5a58b73e2bd4b43a7b47fa99"
+  },
+  "independent_review": {
+    "agent": "/root/audit",
+    "reported_result": "PASS: fixed commit full file 14889 bytes, Git5f74e91a and 1930-byte head461e3b3e match byte-for-byte; compare ahead1/behind0 exactly one added blueprint."
+  }
+}

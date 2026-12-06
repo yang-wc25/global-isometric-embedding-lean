@@ -1,0 +1,50 @@
+{
+  "label": "C07.H7Cross.Q3 phase one",
+  "claim_id": 7462338504,
+  "claim_full_readback_equal": true,
+  "commit": "c40922afa842d9b3760a59d141765554a91b6766",
+  "parent": "e122074562acd22770a58c5cf5e35e64a338866a",
+  "expected_sha": "e122074562acd22770a58c5cf5e35e64a338866a",
+  "force": false,
+  "tree": "edb438556d75e13c1261b5b13200f79f7d0bb891",
+  "update": {
+    "success": true
+  },
+  "root_full_readback": {
+    "path": "CriticalEmbedding/ThirdBatch07/QUADRATIC_TENSOR_BLUEPRINT.md",
+    "bytes": 18811,
+    "expected_git": "907d4e015fe7c4c625632ba40442a0f6b02acc0d",
+    "remote_git": "907d4e015fe7c4c625632ba40442a0f6b02acc0d",
+    "full_content_equal": true,
+    "ok": true
+  },
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/QUADRATIC_TENSOR_BLUEPRINT.md",
+        "status": "added",
+        "sha": "907d4e015fe7c4c625632ba40442a0f6b02acc0d"
+      }
+    ]
+  },
+  "independent_full_readback": {
+    "agent": "/root/audit",
+    "commit": "c40922afa842d9b3760a59d141765554a91b6766",
+    "bytes": 18811,
+    "git": "907d4e015fe7c4c625632ba40442a0f6b02acc0d",
+    "full_content_equal": true,
+    "head_bytes": 2008,
+    "head_git": "077e9e409921e4815cef3c194dd31ce2ad8cf41c",
+    "independent_compare": "ahead1 behind0; exactly one added blueprint"
+  },
+  "status_at_publication": "Phase one only. No Q3 Lean body, native exit, or axiom output. Q2 native acceptance and actual main provenance remain dependencies. Q1 is not a source import.",
+  "ownership_precheck": {
+    "comments_through": 7462317172,
+    "main_at_claim": "e122074562acd22770a58c5cf5e35e64a338866a",
+    "delta_from_4cf05a90": "Two commits: ThirdBatch02 ChartPlan/dag and ThirdBatch08 Gaussian phase-one docs only."
+  }
+}

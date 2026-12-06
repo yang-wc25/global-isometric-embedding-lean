@@ -1,0 +1,176 @@
+{
+  "node": "C07.H7Cross.R4",
+  "claim_id": 7461690997,
+  "claim_full_body_equal": true,
+  "blueprint": {
+    "path": "CriticalEmbedding/ThirdBatch07/FOUR_MODE_SLOW_BLUEPRINT.md",
+    "bytes": 15702,
+    "git_blob": "1bd13d12db3457d08437bd61efdb96b26b151f8a",
+    "header_bytes": 1437,
+    "header_git_blob": "842b6266055141b4efdc6a7577037779d70abf4c"
+  },
+  "attempts": [
+    {
+      "parent": "d0ec2707e700a314bcbb668288c7f52f08c3329d",
+      "candidate": "f467051e0a14e798a04219b569322277b495b846",
+      "update": {
+        "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T17:32:34Z. Please include `4EAF:6F29:1AE2B1:4BAF89:6B159C31` when reporting this issue.'}]",
+        "error_code": "UNKNOWN"
+      },
+      "observed_main": "3228ff877023a81e4a83f22b55725fae5d70a810",
+      "candidate_compare": {
+        "base": "f467051e0a14e798a04219b569322277b495b846",
+        "status": "diverged",
+        "ahead_by": 1,
+        "behind_by": 1,
+        "total_commits": 1,
+        "files": [
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/All.lean",
+            "status": "added",
+            "git_blob": "464ce1687d13a33a6d600394a93f351760777b7e"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/Checks.lean",
+            "status": "added",
+            "git_blob": "5ebea4026908af48d632ccf484c628ed29d418c1"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/MatrixChecks.lean",
+            "status": "added",
+            "git_blob": "d78b952795401adc526b4cb60d4f11a71d8953d2"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean",
+            "status": "added",
+            "git_blob": "573a8312ae4ce00840679d101b34030ea4ed12a8"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean",
+            "status": "added",
+            "git_blob": "3947d5d401d1d04e8c8f9e4a543e4fadcf697b52"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/README.md",
+            "status": "modified",
+            "git_blob": "86c9f3243baa0ba549e22331bfd264f3bf21fa0e"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/verification/first-packet-manifest.json",
+            "status": "added",
+            "git_blob": "a527d39d12d705f6a275057b2e493b86b91b7630"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/verification/first-packet-native-records.json",
+            "status": "added",
+            "git_blob": "699295da07c54d55e924041f6b024e263b9a731b"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/verification/first-release-independent-guard.json",
+            "status": "added",
+            "git_blob": "137ad91fa0f259fc43b071609ea6fe259a05c92b"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/verification/phase1-publication.json",
+            "status": "added",
+            "git_blob": "4e357787773ed60ed9c12e776f8ab01d45b0521e"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/verification/published-chord-native-records.json",
+            "status": "added",
+            "git_blob": "746f7f6d188c5c887c14267e01ee1fb3d9ceb6cf"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch01/verification/upstream-u1-publication.json",
+            "status": "added",
+            "git_blob": "f40f40c59b24ba5d99f493866f349027ff1de7ac"
+          }
+        ]
+      },
+      "published": false
+    },
+    {
+      "parent": "3228ff877023a81e4a83f22b55725fae5d70a810",
+      "candidate": "f1c51aa4f5d5058fb32c152d57c2039a7d478b05",
+      "update": {
+        "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T17:33:01Z. Please include `EACC:2ACA8D:1AFA41:4C3090:6B159C4C` when reporting this issue.'}]",
+        "error_code": "UNKNOWN"
+      },
+      "observed_main": "b3bac41089c463c89203b89e805d67d391adc85d",
+      "candidate_compare": {
+        "base": "f1c51aa4f5d5058fb32c152d57c2039a7d478b05",
+        "status": "diverged",
+        "ahead_by": 1,
+        "behind_by": 1,
+        "total_commits": 1,
+        "files": [
+          {
+            "path": "CriticalEmbedding/ThirdBatch06/CubicPolynomialBlueprint.md",
+            "status": "added",
+            "git_blob": "74c3a3e7654713c9e96708019779d8ae253ad211"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch06/CubicPolynomialReview.md",
+            "status": "added",
+            "git_blob": "f9ad8ffe83a3326ba5e35286ad17667a2d5c70a6"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch06/cubic-polynomial-declarations.txt",
+            "status": "added",
+            "git_blob": "b9699c2a8874a69ac08e25e125615a71792716f8"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+            "status": "modified",
+            "git_blob": "a076de93be3e3f4d4d404499f2885477072fd606"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-release-independent-readback.json",
+            "status": "added",
+            "git_blob": "d4b5b29fa58a72c730f2985bf22cd70e6fe341bb"
+          },
+          {
+            "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-release-publication.json",
+            "status": "added",
+            "git_blob": "58d77825b1a307abd7fbdb1c69eeb01dea28cce1"
+          }
+        ]
+      },
+      "published": false
+    },
+    {
+      "parent": "b3bac41089c463c89203b89e805d67d391adc85d",
+      "commit": "f14d0776b310e34f9efbed1e3a87f78ceb7eaecb",
+      "tree": "42bf82c332288747be22c1434d0f82cb2a9d25f5",
+      "update": {
+        "success": true
+      },
+      "published": true
+    }
+  ],
+  "root_full_readback": {
+    "full_bytes_equal": true,
+    "expected_git": "1bd13d12db3457d08437bd61efdb96b26b151f8a",
+    "actual_git": "1bd13d12db3457d08437bd61efdb96b26b151f8a",
+    "compare": {
+      "base": "b3bac41089c463c89203b89e805d67d391adc85d",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch07/FOUR_MODE_SLOW_BLUEPRINT.md",
+          "status": "added",
+          "git_blob": "1bd13d12db3457d08437bd61efdb96b26b151f8a"
+        }
+      ]
+    },
+    "observed_main": "f14d0776b310e34f9efbed1e3a87f78ceb7eaecb"
+  },
+  "independent_review": {
+    "agent": "/root/audit",
+    "reported_result": "PASS: fixed f14d0776 full remote 15702 bytes and Git1bd13d12 exactly equal local; complete 1437-byte head842b6266 equals reviewed candidate; compare ahead1/behind0 exactly one added blueprint."
+  },
+  "scope": "Stage-one publication only; no R4 native result or proof-body publication is claimed by this receipt."
+}

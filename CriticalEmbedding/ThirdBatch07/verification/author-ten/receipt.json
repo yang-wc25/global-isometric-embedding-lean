@@ -1,0 +1,70 @@
+{
+  "state": "PASSED",
+  "queued": "2026-12-06T17:25:05.281018+00:00",
+  "before": {
+    "FourModeResidualJets.lean": {
+      "git": "1f52e3685375bfbcdce1cddf498dbeed95188546",
+      "sha256": "7883d14c6d9c87aa15df2c2517495ab57c407dd8873b65c83934c1fc7735174e"
+    },
+    "FourModeIndependentChecks.lean": {
+      "git": "a4d12f656b32b3a80d78992e94743aea982464bf",
+      "sha256": "9fa627c9acd1bfea723d6f02289b5041dd50b22ada7f1acab40041d8aa13779a"
+    },
+    "All.lean": {
+      "git": "5c4c5df1650ea53c7f1657f9ac80ba6631cf605d",
+      "sha256": "078588bf26177acc1d232fa630107fd97729983d4bfd3db8ac5395bb343768b4"
+    },
+    "Checks.lean": {
+      "git": "c063866d87e0a2900923dcff9f65479f54bd5ff7",
+      "sha256": "050f7509d1c43dd4c1d84163e498021a8fac5cc92000531eb7abdfd44dc75121"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "+CriticalEmbedding.ThirdBatch07.All",
+        "+CriticalEmbedding.ThirdBatch07.Checks"
+      ],
+      "started": "2026-12-06T18:16:30.475857+00:00",
+      "log": "lake-build.log",
+      "exit_code": 0,
+      "ended": "2026-12-06T18:20:56.118892+00:00"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/ThirdBatch07/Checks.lean"
+      ],
+      "started": "2026-12-06T18:20:56.119925+00:00",
+      "log": "Checks-strict.log",
+      "exit_code": 0,
+      "ended": "2026-12-06T18:23:06.906846+00:00"
+    }
+  ],
+  "started": "2026-12-06T18:16:30.474971+00:00",
+  "after": {
+    "FourModeResidualJets.lean": {
+      "git": "1f52e3685375bfbcdce1cddf498dbeed95188546",
+      "sha256": "7883d14c6d9c87aa15df2c2517495ab57c407dd8873b65c83934c1fc7735174e"
+    },
+    "FourModeIndependentChecks.lean": {
+      "git": "a4d12f656b32b3a80d78992e94743aea982464bf",
+      "sha256": "9fa627c9acd1bfea723d6f02289b5041dd50b22ada7f1acab40041d8aa13779a"
+    },
+    "All.lean": {
+      "git": "5c4c5df1650ea53c7f1657f9ac80ba6631cf605d",
+      "sha256": "078588bf26177acc1d232fa630107fd97729983d4bfd3db8ac5395bb343768b4"
+    },
+    "Checks.lean": {
+      "git": "c063866d87e0a2900923dcff9f65479f54bd5ff7",
+      "sha256": "050f7509d1c43dd4c1d84163e498021a8fac5cc92000531eb7abdfd44dc75121"
+    }
+  },
+  "ended": "2026-12-06T18:23:06.911784+00:00"
+}

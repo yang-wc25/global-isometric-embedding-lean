@@ -1,0 +1,10 @@
+{
+  "requested_utc": "2026-12-06T17:13:22.251663+00:00",
+  "source": "/workspace/scratch/d347d43f4c1d/repo/.lake/build",
+  "destination": "/tmp/c07-d347d43f4c1d-native-objects",
+  "state": "RELOCATED_BYTES_VERIFIED",
+  "acquired_utc": "2026-12-06T17:25:01.845037+00:00",
+  "files": 304,
+  "bytes": 118533631,
+  "finished_utc": "2026-12-06T17:25:02.642595+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "node": "C07.H7Cross.Q2",
+  "claim_id": 7461882529,
+  "claim_full_body_equal": true,
+  "blueprint": {
+    "path": "CriticalEmbedding/ThirdBatch07/STRONG_DONOR_BLUEPRINT.md",
+    "bytes": 10078,
+    "git_blob": "84ec72347345a4e6ada124a36d03459618b08fc7",
+    "header_bytes": 854,
+    "header_git_blob": "012abf6d410cba5c659d03afb5171dc0a8db821f"
+  },
+  "published": {
+    "parent": "c281e23db6acb0985268a3250a8a39ba2f5d9d44",
+    "commit": "114505e4dac5c4e472e221b1eb34c5d91adc1647",
+    "tree": "ee74e1247cb73cb3b89b2197cf71e48fb9a2b1fe",
+    "expected_sha": "c281e23db6acb0985268a3250a8a39ba2f5d9d44",
+    "force": false,
+    "update": {
+      "success": true
+    }
+  },
+  "root_full_readback": {
+    "bytes_equal": true,
+    "git_blob_equal": true,
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/STRONG_DONOR_BLUEPRINT.md",
+        "status": "added",
+        "git_blob": "84ec72347345a4e6ada124a36d03459618b08fc7"
+      }
+    ]
+  },
+  "independent_review": {
+    "agent": "/root/audit",
+    "reported_result": "PASS: immutable114505e4 full10078 bytes/Git84ec7234 and complete854-byte head012abf6d exactly equal local frozen text; independent compare shows only this blueprint added."
+  },
+  "scope": "Stage-one blueprint publication and actual readback, not native acceptance."
+}

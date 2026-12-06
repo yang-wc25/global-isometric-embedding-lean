@@ -1,0 +1,74 @@
+{
+  "label": "C07.H7Cross.R5 phase one",
+  "claim_id": 7462244318,
+  "claim_full_readback_equal": true,
+  "commit": "4cf05a90b5303225678aab59af1731264893980e",
+  "parent": "6f35c247ea166a6eac10aa9b839dc17486d273d1",
+  "expected_sha": "6f35c247ea166a6eac10aa9b839dc17486d273d1",
+  "force": false,
+  "tree": "8c32c93c73498619136a4e4f8743cacc3858f36d",
+  "update": {
+    "success": true
+  },
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MASKED_FOUR_MODE_BLUEPRINT.md",
+      "expected_git": "a0883902689a92fd7eaa69f614a40f3075b1846b",
+      "remote_git": "a0883902689a92fd7eaa69f614a40f3075b1846b",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "expected_git": "ded0f0fc0e8c842c56b2ef964b73dbddc0e38d6d",
+      "remote_git": "ded0f0fc0e8c842c56b2ef964b73dbddc0e38d6d",
+      "full_content_equal": true,
+      "ok": true
+    }
+  ],
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+        "status": "added",
+        "sha": "ded0f0fc0e8c842c56b2ef964b73dbddc0e38d6d"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/MASKED_FOUR_MODE_BLUEPRINT.md",
+        "status": "added",
+        "sha": "a0883902689a92fd7eaa69f614a40f3075b1846b"
+      }
+    ]
+  },
+  "independent_full_readback": {
+    "agent": "/root/audit",
+    "commit": "4cf05a90b5303225678aab59af1731264893980e",
+    "files": 2,
+    "total_utf8_bytes": 17822,
+    "all_equal": true,
+    "full_head_bytes": 2032,
+    "full_head_git": "c4a350c2ff74bdc348f6a60dd7a07dba263e6c4e",
+    "independent_compare": "ahead1 behind0; exactly the two added documents"
+  },
+  "exact_source_statement_status": "Phase one only; no R5 Lean body or native result at publication. R4 acceptance and main provenance remain gates for R5 source acceptance/publication.",
+  "ownership_precheck": {
+    "main_at_claim": "8fca0be84c61f46747b0cbcd608d5a6e7052e0a4",
+    "comments_through": 7462230710,
+    "delta_from_621e": {
+      "commits": 3,
+      "changes": "ThirdBatch01/05/10 documents only"
+    },
+    "latest_parent_delta": {
+      "commits": 1,
+      "changes": "NewBatch01 own verification archive only"
+    }
+  },
+  "donor_price_note": {
+    "previous_issue_comment": 7462145251,
+    "new_theorem": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "state": "passed",
+  "argv": [
+    "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/ThirdBatch07/FourModeIndependentChecks.lean"
+  ],
+  "cwd": "/workspace/scratch/d347d43f4c1d/repo",
+  "before": {
+    "FourModeResidualJets.lean": "1f52e3685375bfbcdce1cddf498dbeed95188546",
+    "FourModeIndependentChecks.lean": "a4d12f656b32b3a80d78992e94743aea982464bf"
+  },
+  "queued": "2026-12-06T17:06:14.914089+00:00",
+  "start": "2026-12-06T17:23:01.441865+00:00",
+  "exit_code": 0,
+  "end": "2026-12-06T17:23:59.962513+00:00",
+  "after": {
+    "FourModeResidualJets.lean": "1f52e3685375bfbcdce1cddf498dbeed95188546",
+    "FourModeIndependentChecks.lean": "a4d12f656b32b3a80d78992e94743aea982464bf"
+  },
+  "axioms": {
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualJets.exists_fourModePrimitive_native_jetBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "log_sha256": "ef448ead94a759d6ce05ff61d38bea0df41938ea81516b44ee0a4edae4e7f5ec"
+}

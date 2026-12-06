@@ -1,0 +1,30 @@
+{
+  "first": {
+    "session": 26470,
+    "exit_code": 1,
+    "source_git": "2a51c4c0bb9d1a1a55f6a68251313ebf98dd2e78",
+    "source_bytes": 3655,
+    "log": "first-failed.log",
+    "reason": "Local let type alias Coeff obstructed recognizing the coefficient pair projections. The public frozen header was unchanged."
+  },
+  "second": {
+    "session": 69853,
+    "exit_code": 0,
+    "source_git": "1f52e3685375bfbcdce1cddf498dbeed95188546",
+    "source_bytes": 3666,
+    "log": "second-build.log",
+    "jobs": 3766,
+    "change": "Only replaced the proof-local Coeff let alias with a local notation at module context."
+  },
+  "author_strict": {
+    "session": 8065,
+    "exit_code": 0,
+    "receipt": "producer-strict-receipt.json"
+  },
+  "independent": {
+    "session": 81542,
+    "exit_code": 0,
+    "receipt": "independent-receipt.json"
+  },
+  "note": "First and second process exit codes were actually collected. Their start/end times were not separately instrumented; do not infer those times from copied file metadata."
+}
