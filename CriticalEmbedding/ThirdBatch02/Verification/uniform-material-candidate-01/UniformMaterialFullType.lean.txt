@@ -1,0 +1,48 @@
+import CriticalEmbedding.ThirdBatch02.NormalFrame.UniformMaterial
+
+open Bundle GlobalEmbedding.Paper Manifold Set
+open scoped Bundle ContDiff InnerProductSpace Topology
+
+namespace CriticalEmbedding.ThirdBatch02
+
+open CriticalEmbedding.Reference
+
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+
+#check (@CriticalEmbedding.ThirdBatch02.exists_common_material_primitive_frequency :
+  ∀ {p n m : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (g : Draft.Metric n M) (K : Set (E p)) (hK : IsCompact K)
+    (U V : Set (E p × M)) (hU : IsOpen U) (hV : IsOpen V)
+    (hKU : K ×ˢ (univ : Set M) ⊆ U)
+    (G : E p × M → E m) (a φ : E p × M → ℝ) (e : Fin 2 → E p × M → E m)
+    (hG : ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, E m) ∞ G U)
+    (ha : ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, ℝ) ∞ a U)
+    (hφ : ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, ℝ) ∞ φ U)
+    (he : ∀ i, ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, E m) ∞ (e i) V)
+    (hKV : (K ×ˢ (univ : Set M)) ∩ tsupport a ⊆ V)
+    (hframe : ∀ q ∈ K, ∀ x ∈ tsupport (fun y : M ↦ a (q, y)),
+      (∀ i, e i (q, x) ∈ normalSpace (I := 𝓘(ℝ, E n)) (fun y ↦ G (q, y)) x) ∧
+        Orthonormal ℝ (fun i ↦ e i (q, x)))
+    {ε τ : ℝ} (hε : 0 < ε) (hτ : 0 < τ),
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let Z := fun (freq : ℝ) (q : E p) ↦ primitiveCorrection freq (fun y : M ↦ a (q, y))
+      (fun y ↦ φ (q, y)) (fun y ↦ e 0 (q, y)) (fun y ↦ e 1 (q, y))
+    (∀ freq : ℝ, ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, E m) ∞
+      (fun z : E p × M ↦ G z + Z freq z.1 z.2) (U ∩ (V ∪ (tsupport a)ᶜ))) ∧
+    ∃ L ≥ (1 : ℝ), ∀ freq ≥ L, ∀ q ∈ K, ∀ x : M,
+      ‖Z freq q x‖ < τ ∧
+      (∀ v : TangentSpace 𝓘(ℝ, E n) x, ‖v‖ ≤ 1 →
+        ‖mvfderiv 𝓘(ℝ, E n) (Z freq q) x v‖ ≤
+          |a (q, x) * mvfderiv 𝓘(ℝ, E n) (fun y ↦ φ (q, y)) x v| + τ) ∧
+      ∀ v w : TangentSpace 𝓘(ℝ, E n) x, ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+        |inducedMetric (I := 𝓘(ℝ, E n)) ((fun y ↦ G (q, y)) + Z freq q) x v w -
+          inducedMetric (I := 𝓘(ℝ, E n)) (fun y ↦ G (q, y)) x v w -
+          a (q, x)^2 * mvfderiv 𝓘(ℝ, E n) (fun y ↦ φ (q, y)) x v *
+            mvfderiv 𝓘(ℝ, E n) (fun y ↦ φ (q, y)) x w| < ε)
+#print axioms CriticalEmbedding.ThirdBatch02.exists_common_material_primitive_frequency
+
+end CriticalEmbedding.ThirdBatch02

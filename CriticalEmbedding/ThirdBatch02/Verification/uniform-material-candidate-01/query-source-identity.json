@@ -1,0 +1,20 @@
+{
+  "full_type_query": {
+    "bytes": 2772,
+    "git_blob": "7a08c9d9ef88a891272b58eeaf61aa73c54bd556",
+    "sha256": "c35d9c84959eb0770cc08a60460e790835b995a9555867914b6a2029406e56d1"
+  },
+  "private_consumer_query": {
+    "bytes": 4305,
+    "git_blob": "f26eb045286ec217d9e1ce7fb8dc67d52edfdf00",
+    "sha256": "f5e4d04831246970edf8968b72c4025f85aefa99bb4d4e57a3e4e953baf04738"
+  },
+  "body": {
+    "bytes": 1659,
+    "git_blob": "0f3f149f201a79f78fa28e03e5943b22a26066a3",
+    "sha256": "cf66ad975e2c1908dcb51f3eb27204d4cc7f78f7173452a0374d659c0c553c8e"
+  },
+  "same_body": true,
+  "exact_reversible_private_rename": true,
+  "executed": false
+}

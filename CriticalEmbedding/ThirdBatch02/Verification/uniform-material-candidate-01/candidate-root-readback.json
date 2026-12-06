@@ -1,0 +1,56 @@
+{
+  "status": "CANDIDATE_TEXT_ONLY_NO_NATIVE_ACCEPTANCE",
+  "commit": "be34784b83a75c6c2d271c52473595b7eb79a79b",
+  "parent": "473bc7d2d83d13832cdae4681fe223e5c818856c",
+  "tree": "0c427bfe199b6e61252d758702340fcdd3b54b76",
+  "expected_sha": "473bc7d2d83d13832cdae4681fe223e5c818856c",
+  "force": false,
+  "ref_result": {
+    "success": true
+  },
+  "immediate_head": "be34784b83a75c6c2d271c52473595b7eb79a79b",
+  "readbacks": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/uniform-material-candidate-01/UniformMaterial.lean.txt",
+      "bytes": 19088,
+      "git_blob": "f8e439b113b8c8c04570e3a33fbf83b8e1041a5b",
+      "sha256": "976b26a53139ca5e6e2a56cafadd70075d7fabd99ab051ff511336cd57abf7c2",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/uniform-material-candidate-01/UniformMaterialChecks.lean.txt",
+      "bytes": 4187,
+      "git_blob": "7ec13ccbea3d8a2ec7e66b3415940f8252a69670",
+      "sha256": "15f22dd6623a441953f2638e581cd488be0b0b6aac7b7fc14076f3b1138f7f42",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/uniform-material-candidate-01/manifest.json",
+      "bytes": 4126,
+      "git_blob": "7dc89e8df35756436fd7a9d7c3e2c3008fe3bf1c",
+      "sha256": "b6f8fd9268ada1d9e863b9d970a1dd7058fd54ba1df57e8e34dbf5487583f74c",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/uniform-material-candidate-01/recovery-root-readback.json",
+      "bytes": 4291,
+      "git_blob": "554b1573b7d861f68a2e68a98bf19ebc29520565",
+      "sha256": "dc1a84e9e5a05523e66e55462d219ae593209fcc2e25cca34eedf50dab5f02ed",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/uniform-material-candidate-01/recovery-independent-readback.json",
+      "bytes": 2792,
+      "git_blob": "83690b5c3b9b904c18e63fedf4fb41c5d0e13dc5",
+      "sha256": "e181759a3c25355a8a6de8db99727f2a93cebfaeec9c44cb90564fc605d6fc37",
+      "full_content_equal": true
+    }
+  ],
+  "root_siblings_preserved": 12,
+  "critical_siblings_preserved": 29,
+  "old_own_blobs_preserved": 141,
+  "new_own_blobs": 146,
+  "canonical_bodies_absent": true,
+  "theorem1": "OPEN",
+  "attempt02_terminal": "UNKNOWN"
+}

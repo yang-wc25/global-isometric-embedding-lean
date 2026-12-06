@@ -58,7 +58,6 @@
     "consumer": "Same G(q,x)=P(x)+ℓ(q)c0. The actual material derivative is DP, while inner(c0,DqG(u))=1. One UM invocation supplies joint smoothness and all prices."
   },
   "pending": [
-    "First independent source review of the complete new producer; fixed API checks do not replace execution.",
     "Recover the original attempt02 receipt/process/lock/input state before queueing any later native request.",
     "Actual pinned Lean/Lake compile of the exact producer and consumer, strict independent consumption, and actual #check/#print axioms output including the anonymous consumer through a reversible private name.",
     "Accept only standard Lean axioms; no sorry/admit/custom axiom or weakened theorem."
@@ -76,5 +75,59 @@
     "original_terminal": "UNKNOWN",
     "new_native_request_started": false
   },
-  "theorem1": "OPEN"
+  "theorem1": "OPEN",
+  "first_independent_static_review": {
+    "commit": "be34784b83a75c6c2d271c52473595b7eb79a79b",
+    "result": "No identified mathematical or fixed-API obstruction; this is not native acceptance.",
+    "receipt": "candidate-independent-readback.json",
+    "receipt_meta": {
+      "bytes": 1327,
+      "git_blob": "34c306e1c0a47b04e51dbbcd8129bb1f9e4b446f",
+      "sha256": "0f3ac262343d68e8284feeab5b8e69e17e207025b77a8d82731e59ab5c2ff3bd"
+    }
+  },
+  "query_sources": {
+    "producer": "UniformMaterialFullType.lean.txt",
+    "consumer": "UniformMaterialPrivateConsumerQuery.lean.txt",
+    "identity": "query-source-identity.json",
+    "full_type_query": {
+      "bytes": 2772,
+      "git_blob": "7a08c9d9ef88a891272b58eeaf61aa73c54bd556",
+      "sha256": "c35d9c84959eb0770cc08a60460e790835b995a9555867914b6a2029406e56d1"
+    },
+    "private_consumer_query": {
+      "bytes": 4305,
+      "git_blob": "f26eb045286ec217d9e1ce7fb8dc67d52edfdf00",
+      "sha256": "f5e4d04831246970edf8968b72c4025f85aefa99bb4d4e57a3e4e953baf04738"
+    },
+    "body": {
+      "bytes": 1659,
+      "git_blob": "0f3f149f201a79f78fa28e03e5943b22a26066a3",
+      "sha256": "cf66ad975e2c1908dcb51f3eb27204d4cc7f78f7173452a0374d659c0c553c8e"
+    },
+    "same_body": true,
+    "exact_reversible_private_rename": true,
+    "executed": false
+  },
+  "native_commands_planned_after_original_request_terminal": [
+    [
+      "lake",
+      "--no-cache",
+      "build",
+      "CriticalEmbedding.ThirdBatch02.NormalFrame.UniformMaterialChecks"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "UniformMaterialFullType.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "UniformMaterialPrivateConsumerQuery.lean"
+    ]
+  ],
+  "planned_commands_executed": false
 }
