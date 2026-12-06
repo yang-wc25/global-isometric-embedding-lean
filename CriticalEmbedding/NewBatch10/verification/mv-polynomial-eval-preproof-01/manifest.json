@@ -1,0 +1,22 @@
+{
+  "schema": "B10.T28.preproof-archive-manifest.v1",
+  "scope": "Two payloads, excluding this self-manifest; documentation/evidence only, no new Lean acceptance.",
+  "prepared_base": "8fca0be84c61f46747b0cbcd608d5a6e7052e0a4",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/MvPolynomialEvalReview.md",
+      "bytes": 9653,
+      "git_sha": "8c93745529561fa4a50831e6c4361eb7e0af154d",
+      "sha256": "1b4cdd99c9ffbcdce04db59721e91094a7059c210ef9bd7b5c526d189448a229"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-preproof-01/original-records.json",
+      "bytes": 130352,
+      "git_sha": "a4444e08a8b6d753e23a246fcd8a0e5bfce12af1",
+      "sha256": "6a00f306bae55734e31ee7d801b45e794ce3b52f3e01ecd5832aba7cfd1f8e6f"
+    }
+  ],
+  "accepted_new_names": 0,
+  "B10_accepted_names": 106,
+  "Theorem1": "OPEN"
+}

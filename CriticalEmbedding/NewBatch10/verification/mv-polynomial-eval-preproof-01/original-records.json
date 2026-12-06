@@ -1,0 +1,742 @@
+{
+  "schema": "B10.T28.preproof-archive.v1",
+  "prepared_utc": "2026-12-06 18:11:51 UTC",
+  "scope": "Archive of completed header-only native check, frozen proof preparation, static source/dependency reviews, and actual earlier publication readbacks. This packet adds no canonical Lean file, no accepted T28 theorem, and no successful proof/Lake result.",
+  "accepted_B10_public_names": 106,
+  "accepted_new_names": 0,
+  "Theorem1": "OPEN",
+  "local_original_collection": {
+    "label": "t28-preproof-local-originals.json",
+    "bytes": 61299,
+    "git_sha": "af8f0eef8689dfe44d0cf906c685690114a28ab4",
+    "sha256": "bf9ef51b338b0d717fb7023f1280616e7dbdb572cb6de552f519c6fdf109b048",
+    "raw": "{\n  \"schema\": \"CriticalEmbedding.NewBatch10.T28.preproof-local-originals.v1\",\n  \"collection_start_utc\": \"2026-12-06T18:09:50.601881+00:00\",\n  \"collection_utc\": \"2026-12-06T18:09:50.614771+00:00\",\n  \"scope\": \"Verbatim UTF-8 originals of completed header attempts and frozen T28 pre-proof inputs, runner texts, and completed private copy receipts. Static source collection only. No new Lean, Lake, lock, network, or proof verification was executed for this file.\",\n  \"status_at_collection\": {\n    \"header_05\": {\n      \"result\": \"LOCK_BUSY_NO_NATIVE\",\n      \"runner_exit\": 75,\n      \"launched_commands\": 0,\n      \"stdout_stderr_files\": 0,\n      \"reason_no_raw_stream_entries\": \"The attempt did not launch a native command. There are no stdout or stderr files to archive.\"\n    },\n    \"header_06\": {\n      \"runner_exit\": 0,\n      \"tags_with_exit\": [\n        [\n          \"lean-version\",\n          0\n        ],\n        [\n          \"lake-version\",\n          0\n        ],\n        [\n          \"header-only\",\n          0\n        ]\n      ],\n      \"stream_files\": 6,\n      \"strict_proposition_only\": true,\n      \"proof_body_or_axiom_query_executed\": false,\n      \"new_names_accepted\": 0\n    },\n    \"frozen_candidates_and_query\": \"These three source snapshots are preparation inputs. This collection does not read live native-t28-01 receipts/logs, assume its termination, or record proof acceptance.\",\n    \"formal_lake\": \"Runner text, immutable inputs and restored dependencies only. A formal Lake build acceptance is not supplied by this collection.\",\n    \"claimed_new_T28_names_accepted_here\": 0,\n    \"original_copy_attempts\": [\n      \"private package input restoration completed\",\n      \"default inputs attempt 1 STOP, 22 staged and zero final writes\",\n      \"default inputs attempt 2 completed, 6457 new files\"\n    ],\n    \"excluded\": \"Mutable live run logs, dependency checkouts, .git configuration, credentials, environment dumps, binary artifacts, and phase-one remote publication/review records are not part of this local collection.\"\n  },\n  \"files_included\": 19,\n  \"total_raw_utf8_bytes\": 47391,\n  \"records\": [\n    {\n      \"relative_label\": \"header-05/receipt.json\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-05/receipt.json\",\n      \"kind\": \"historical_header_receipt\",\n      \"utf8_bytes\": 1994,\n      \"git_blob\": \"1e2d11ae347788ef9a99eae96ce78a919e9355a8\",\n      \"sha256\": \"4c6b45765aedc35aada3c910abb96a093d2e8936b774dd8a0ef18a349581adb4\",\n      \"raw\": \"{\\n  \\\"scope\\\": \\\"Frozen statement-only expression check; no theorem or proof body\\\",\\n  \\\"runner_version\\\": 2,\\n  \\\"start_utc\\\": \\\"2026-12-06T17:00:11.524480+00:00\\\",\\n  \\\"result\\\": \\\"LOCK_BUSY_NO_NATIVE\\\",\\n  \\\"native_started\\\": false,\\n  \\\"commands\\\": [],\\n  \\\"locks\\\": [\\n    {\\n      \\\"path\\\": \\\"/workspace/shared/critical-lean-build.lock\\\",\\n      \\\"device\\\": 65040,\\n      \\\"inode\\\": 934756,\\n      \\\"state\\\": \\\"WAITING\\\"\\n    }\\n  ],\\n  \\\"total_lock_wait_bound_seconds\\\": 50,\\n  \\\"input\\\": {\\n    \\\"original\\\": \\\"/workspace/scratch/b4ae3891f810/type-checks/MvPolynomialEvalHeader.lean\\\",\\n    \\\"snapshot\\\": \\\"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-05/FrozenHeader.lean\\\",\\n    \\\"bytes\\\": 566,\\n    \\\"git_sha\\\": \\\"a6c0739d72b18e2b887aaa812b1316f1f140b5d7\\\",\\n    \\\"sha256\\\": \\\"181f38f3697e4b41e1ab54293fc433e2a476ede003b7f9874bd5afb1a1c2212b\\\"\\n  },\\n  \\\"lean_path_input\\\": {\\n    \\\"path\\\": \\\"/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-inputs/lean-path.json\\\",\\n    \\\"bytes\\\": 673,\\n    \\\"git_sha\\\": \\\"a6ee53414e8a8dd97c9bf11cb10098d9a56befcd\\\",\\n    \\\"sha256\\\": \\\"3e8eefff988126b7ef7efa6255b3c2f657405162c1f83a876e606ee3e7a4646b\\\"\\n  },\\n  \\\"LEAN_PATH\\\": [\\n    \\\"/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-inputs/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/batteries/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean\\\"\\n  ],\\n  \\\"exception\\\": {\\n    \\\"type\\\": \\\"TimeoutError\\\",\\n    \\\"message\\\": \\\"Bounded existing-lock acquisition expired\\\"\\n  },\\n  \\\"end_utc\\\": \\\"2026-12-06T17:01:01.526883+00:00\\\",\\n  \\\"runner_exit\\\": 75\\n}\\n\"\n    },\n    {\n      \"relative_label\": \"header-06/receipt.json\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-06/receipt.json\",\n      \"kind\": \"historical_header_receipt\",\n      \"utf8_bytes\": 4616,\n      \"git_blob\": \"eaa770a8abcab062283ecf3be5e23f375787d5d0\",\n      \"sha256\": \"43db952c8a8062e2c2804df48611a8742761134de445375d9ef4f818155a0dfc\",\n      \"raw\": \"{\\n  \\\"scope\\\": \\\"Frozen statement-only expression check; no theorem or proof body\\\",\\n  \\\"runner_version\\\": 3,\\n  \\\"start_utc\\\": \\\"2026-12-06T17:04:42.095864+00:00\\\",\\n  \\\"result\\\": \\\"HEADER_EXIT_ZERO_AWAITING_FULL_OUTPUT_REVIEW\\\",\\n  \\\"native_started\\\": true,\\n  \\\"commands\\\": [\\n    {\\n      \\\"tag\\\": \\\"lean-version\\\",\\n      \\\"command\\\": [\\n        \\\"/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean\\\",\\n        \\\"--version\\\"\\n      ],\\n      \\\"cwd\\\": \\\"/workspace/scratch/b4ae3891f810\\\",\\n      \\\"attempted_utc\\\": \\\"2026-12-06T17:17:33.692605+00:00\\\",\\n      \\\"launched\\\": true,\\n      \\\"exit\\\": 0,\\n      \\\"timeout\\\": false,\\n      \\\"pid\\\": 5,\\n      \\\"started_utc\\\": \\\"2026-12-06T17:17:33.694385+00:00\\\",\\n      \\\"end_utc\\\": \\\"2026-12-06T17:17:33.758221+00:00\\\",\\n      \\\"stdout\\\": \\\"Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\\\\n\\\",\\n      \\\"stderr\\\": \\\"\\\"\\n    },\\n    {\\n      \\\"tag\\\": \\\"lake-version\\\",\\n      \\\"command\\\": [\\n        \\\"/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake\\\",\\n        \\\"--version\\\"\\n      ],\\n      \\\"cwd\\\": \\\"/workspace/scratch/b4ae3891f810\\\",\\n      \\\"attempted_utc\\\": \\\"2026-12-06T17:17:33.758733+00:00\\\",\\n      \\\"launched\\\": true,\\n      \\\"exit\\\": 0,\\n      \\\"timeout\\\": false,\\n      \\\"pid\\\": 7,\\n      \\\"started_utc\\\": \\\"2026-12-06T17:17:33.759772+00:00\\\",\\n      \\\"end_utc\\\": \\\"2026-12-06T17:17:33.823573+00:00\\\",\\n      \\\"stdout\\\": \\\"Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)\\\\n\\\",\\n      \\\"stderr\\\": \\\"\\\"\\n    },\\n    {\\n      \\\"tag\\\": \\\"header-only\\\",\\n      \\\"command\\\": [\\n        \\\"/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean\\\",\\n        \\\"-j\\\",\\n        \\\"1\\\",\\n        \\\"-DwarningAsError=true\\\",\\n        \\\"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-06/FrozenHeader.lean\\\"\\n      ],\\n      \\\"cwd\\\": \\\"/workspace/scratch/b4ae3891f810\\\",\\n      \\\"attempted_utc\\\": \\\"2026-12-06T17:17:33.824281+00:00\\\",\\n      \\\"launched\\\": true,\\n      \\\"exit\\\": 0,\\n      \\\"timeout\\\": false,\\n      \\\"pid\\\": 10,\\n      \\\"started_utc\\\": \\\"2026-12-06T17:17:33.825732+00:00\\\",\\n      \\\"end_utc\\\": \\\"2026-12-06T17:17:45.326032+00:00\\\",\\n      \\\"stdout\\\": \\\"∀ {ι : Type u_1} {X : Type u_2} [inst : Fintype.{u_1} ι] [inst_1 : NormedAddCommGroup.{u_2} X]\\\\n  [inst_2 : NormedSpace.{0, u_2} ℝ X] (P : MvPolynomial.{u_1, 0} ι ℂ) (z : ι → X → ℂ)\\\\n  (z' : ι → ContinuousLinearMap.{0, 0, u_2, 0} (RingHom.id.{0} ℝ) X ℂ) (x : X),\\\\n  (∀ (i : ι), HasFDerivAt.{0, u_2, 0} (z i) (z' i) x) →\\\\n    HasFDerivAt.{0, u_2, 0} (fun y => (MvPolynomial.eval.{0, u_1} fun i => z i y) P)\\\\n      (∑ i,\\\\n        HSMul.hSMul.{0, u_2, u_2} ((MvPolynomial.eval.{0, u_1} fun j => z j x) ((MvPolynomial.pderiv.{0, u_1} i) P))\\\\n          (z' i))\\\\n      x : Prop\\\\n\\\",\\n      \\\"stderr\\\": \\\"\\\"\\n    }\\n  ],\\n  \\\"locks\\\": [\\n    {\\n      \\\"path\\\": \\\"/workspace/shared/critical-lean-build.lock\\\",\\n      \\\"device\\\": 65040,\\n      \\\"inode\\\": 934756,\\n      \\\"state\\\": \\\"ACQUIRED\\\",\\n      \\\"acquired_utc\\\": \\\"2026-12-06T17:17:33.689864+00:00\\\"\\n    },\\n    {\\n      \\\"path\\\": \\\"/workspace/shared/lean435-build.lock\\\",\\n      \\\"device\\\": 65040,\\n      \\\"inode\\\": 934757,\\n      \\\"state\\\": \\\"ACQUIRED\\\",\\n      \\\"acquired_utc\\\": \\\"2026-12-06T17:17:33.691596+00:00\\\"\\n    }\\n  ],\\n  \\\"active_session_queue\\\": true,\\n  \\\"total_lock_wait_bound_seconds\\\": null,\\n  \\\"input\\\": {\\n    \\\"original\\\": \\\"/workspace/scratch/b4ae3891f810/type-checks/MvPolynomialEvalHeader.lean\\\",\\n    \\\"snapshot\\\": \\\"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-06/FrozenHeader.lean\\\",\\n    \\\"bytes\\\": 566,\\n    \\\"git_sha\\\": \\\"a6c0739d72b18e2b887aaa812b1316f1f140b5d7\\\",\\n    \\\"sha256\\\": \\\"181f38f3697e4b41e1ab54293fc433e2a476ede003b7f9874bd5afb1a1c2212b\\\"\\n  },\\n  \\\"lean_path_input\\\": {\\n    \\\"path\\\": \\\"/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-inputs/lean-path.json\\\",\\n    \\\"bytes\\\": 673,\\n    \\\"git_sha\\\": \\\"a6ee53414e8a8dd97c9bf11cb10098d9a56befcd\\\",\\n    \\\"sha256\\\": \\\"3e8eefff988126b7ef7efa6255b3c2f657405162c1f83a876e606ee3e7a4646b\\\"\\n  },\\n  \\\"LEAN_PATH\\\": [\\n    \\\"/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-inputs/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/batteries/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible/.lake/build/lib/lean\\\",\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean\\\"\\n  ],\\n  \\\"end_utc\\\": \\\"2026-12-06T17:17:45.327572+00:00\\\",\\n  \\\"runner_exit\\\": 0\\n}\\n\"\n    },\n    {\n      \"relative_label\": \"header-06/lean-version.stdout\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-06/lean-version.stdout\",\n      \"kind\": \"historical_header_command_stdout\",\n      \"utf8_bytes\": 106,\n      \"git_blob\": \"6081cfbd1bdb79493f0c1f89530d0306670dede0\",\n      \"sha256\": \"eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a\",\n      \"raw\": \"Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\\n\"\n    },\n    {\n      \"relative_label\": \"header-06/lean-version.stderr\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-06/lean-version.stderr\",\n      \"kind\": \"historical_header_command_stderr\",\n      \"utf8_bytes\": 0,\n      \"git_blob\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\",\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"raw\": \"\"\n    },\n    {\n      \"relative_label\": \"header-06/lake-version.stdout\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-06/lake-version.stdout\",\n      \"kind\": \"historical_header_command_stdout\",\n      \"utf8_bytes\": 53,\n      \"git_blob\": \"f1eb7e69401edd5f9d72650e44c3993ab29395bf\",\n      \"sha256\": \"165f92ed239a8c7db772bf5ee9d58c59357b489951582a12c86dc9d8e06b23a2\",\n      \"raw\": \"Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)\\n\"\n    },\n    {\n      \"relative_label\": \"header-06/lake-version.stderr\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-06/lake-version.stderr\",\n      \"kind\": \"historical_header_command_stderr\",\n      \"utf8_bytes\": 0,\n      \"git_blob\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\",\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"raw\": \"\"\n    },\n    {\n      \"relative_label\": \"header-06/header-only.stdout\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-06/header-only.stdout\",\n      \"kind\": \"historical_header_command_stdout\",\n      \"utf8_bytes\": 594,\n      \"git_blob\": \"0fa90f91cac906ee7b4d8d0886df4d2db312f745\",\n      \"sha256\": \"21cdb611b54d265dc55cb39a52e82568e119db9aee2ba666d5d1fb7e6b1bbbac\",\n      \"raw\": \"∀ {ι : Type u_1} {X : Type u_2} [inst : Fintype.{u_1} ι] [inst_1 : NormedAddCommGroup.{u_2} X]\\n  [inst_2 : NormedSpace.{0, u_2} ℝ X] (P : MvPolynomial.{u_1, 0} ι ℂ) (z : ι → X → ℂ)\\n  (z' : ι → ContinuousLinearMap.{0, 0, u_2, 0} (RingHom.id.{0} ℝ) X ℂ) (x : X),\\n  (∀ (i : ι), HasFDerivAt.{0, u_2, 0} (z i) (z' i) x) →\\n    HasFDerivAt.{0, u_2, 0} (fun y => (MvPolynomial.eval.{0, u_1} fun i => z i y) P)\\n      (∑ i,\\n        HSMul.hSMul.{0, u_2, u_2} ((MvPolynomial.eval.{0, u_1} fun j => z j x) ((MvPolynomial.pderiv.{0, u_1} i) P))\\n          (z' i))\\n      x : Prop\\n\"\n    },\n    {\n      \"relative_label\": \"header-06/header-only.stderr\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-06/header-only.stderr\",\n      \"kind\": \"historical_header_command_stderr\",\n      \"utf8_bytes\": 0,\n      \"git_blob\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\",\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"raw\": \"\"\n    },\n    {\n      \"relative_label\": \"header-06/FrozenHeader.lean\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/header-06/FrozenHeader.lean\",\n      \"kind\": \"historical_header_input\",\n      \"utf8_bytes\": 566,\n      \"git_blob\": \"a6c0739d72b18e2b887aaa812b1316f1f140b5d7\",\n      \"sha256\": \"181f38f3697e4b41e1ab54293fc433e2a476ede003b7f9874bd5afb1a1c2212b\",\n      \"raw\": \"import Mathlib.Algebra.MvPolynomial.PDeriv\\nimport Mathlib.Analysis.Calculus.FDeriv.Mul\\nimport Mathlib.Analysis.Complex.Basic\\n\\nopen scoped BigOperators\\n\\nset_option pp.universes true in\\n#check (∀ {ι X : Type*}\\n    [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X]\\n    (P : MvPolynomial ι ℂ) (z : ι → X → ℂ)\\n    (z' : ι → X →L[ℝ] ℂ) (x : X),\\n    (∀ i, HasFDerivAt (z i) (z' i) x) →\\n    HasFDerivAt (fun y ↦ MvPolynomial.eval (fun i ↦ z i y) P)\\n      (∑ i, MvPolynomial.eval (fun j ↦ z j x) (MvPolynomial.pderiv i P) • z' i) x)\\n\"\n    },\n    {\n      \"relative_label\": \"native-t28-01/source/CriticalEmbedding/NewBatch10/MvPolynomialEval.lean\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/native-t28-01/source/CriticalEmbedding/NewBatch10/MvPolynomialEval.lean\",\n      \"kind\": \"frozen_candidate_or_query_input\",\n      \"utf8_bytes\": 2098,\n      \"git_blob\": \"5690427d84133e86ccac69f168375f9afe9d3e9c\",\n      \"sha256\": \"6502d2ce6674c029f3363349b67568c9f97d94f85f28da1597d1fd5361a3a23b\",\n      \"raw\": \"module\\n\\npublic import Mathlib.Algebra.MvPolynomial.PDeriv\\npublic import Mathlib.Analysis.Calculus.FDeriv.Mul\\npublic import Mathlib.Analysis.Complex.Basic\\n\\n@[expose] public section\\n\\nnamespace CriticalEmbedding.NewBatch10\\n\\nopen scoped BigOperators\\n\\n/-- Real Fréchet differentiation of a fixed polynomial along complex-valued coordinates. -/\\ntheorem hasFDerivAt_mvPolynomial_eval {ι X : Type*}\\n    [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X]\\n    (P : MvPolynomial ι ℂ) (z : ι → X → ℂ)\\n    (z' : ι → X →L[ℝ] ℂ) (x : X)\\n    (hz : ∀ i, HasFDerivAt (z i) (z' i) x) :\\n    HasFDerivAt (fun y ↦ MvPolynomial.eval (fun i ↦ z i y) P)\\n      (∑ i, MvPolynomial.eval (fun j ↦ z j x) (MvPolynomial.pderiv i P) • z' i) x\\n    := by\\n  classical\\n  induction P using MvPolynomial.induction_on with\\n  | C a =>\\n    simp only [MvPolynomial.eval_C, MvPolynomial.pderiv_C, map_zero, zero_smul,\\n      Finset.sum_const_zero]\\n    exact hasFDerivAt_const a x\\n  | add P Q hP hQ =>\\n    simp only [map_add, add_smul, Finset.sum_add_distrib]\\n    exact hP.add hQ\\n  | mul_X P j hP =>\\n    let e : MvPolynomial ι ℂ →+* ℂ := MvPolynomial.eval (fun i ↦ z i x)\\n    have hvariable :\\n        (∑ i, (e P * e (MvPolynomial.pderiv i (MvPolynomial.X j))) • z' i) =\\n          e P • z' j := by\\n      rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]\\n      · rw [MvPolynomial.pderiv_X_self, map_one, mul_one]\\n      · intro i _ hij\\n        rw [MvPolynomial.pderiv_X_of_ne hij.symm, map_zero, mul_zero, zero_smul]\\n    have hpolynomial :\\n        (∑ i, (e (MvPolynomial.pderiv i P) * z j x) • z' i) =\\n          z j x • (∑ i, e (MvPolynomial.pderiv i P) • z' i) := by\\n      rw [Finset.smul_sum]\\n      apply Finset.sum_congr rfl\\n      intro i _\\n      rw [mul_comm (e (MvPolynomial.pderiv i P)) (z j x), mul_smul]\\n    simp only [map_mul, MvPolynomial.eval_X, MvPolynomial.pderiv_mul, map_add, add_smul,\\n      Finset.sum_add_distrib]\\n    rw [hpolynomial, hvariable, add_comm]\\n    exact hP.mul (hz j)\\n\\n#print axioms hasFDerivAt_mvPolynomial_eval\\n\\nend CriticalEmbedding.NewBatch10\\n\"\n    },\n    {\n      \"relative_label\": \"native-t28-01/source/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/native-t28-01/source/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean\",\n      \"kind\": \"frozen_candidate_or_query_input\",\n      \"utf8_bytes\": 834,\n      \"git_blob\": \"cebc5d7dec2658c752420baffa4d41ed47f88243\",\n      \"sha256\": \"7ebe313a7972cb5cc90753c7116445012a9d6b791812f99052b89cde66dbd28d\",\n      \"raw\": \"module\\n\\nimport CriticalEmbedding.NewBatch10.MvPolynomialEval\\n\\nexample (x : ℂ) :\\n    HasFDerivAt (fun y : ℂ ↦ y * star y)\\n      (star x • ContinuousLinearMap.id ℝ ℂ +\\n        x • Complex.conjCLE.toContinuousLinearMap) x\\n    := by\\n  let coord : Fin 2 → ℂ →L[ℝ] ℂ := fun i ↦\\n    if i = 0 then ContinuousLinearMap.id ℝ ℂ else Complex.conjCLE.toContinuousLinearMap\\n  have h := CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval\\n    (MvPolynomial.X (0 : Fin 2) * MvPolynomial.X 1)\\n    (fun i y ↦ coord i y) coord x (fun i ↦ (coord i).hasFDerivAt)\\n  rw [Fin.sum_univ_two] at h\\n  simpa [coord, MvPolynomial.pderiv_mul] using h\\n\\nset_option pp.deepTerms true in\\n#check @CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval\\n#print axioms CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval\\n\"\n    },\n    {\n      \"relative_label\": \"native-t28-01/source/Independent.lean\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/native-t28-01/source/Independent.lean\",\n      \"kind\": \"frozen_candidate_or_query_input\",\n      \"utf8_bytes\": 692,\n      \"git_blob\": \"1e2bb5ba113c6a7300d58d0aa92517d9455636be\",\n      \"sha256\": \"fc24565394c26fa3fb74bc498c07ef7e0ee1e8e6890338290ba0832ae6e6eee1\",\n      \"raw\": \"import CriticalEmbedding.NewBatch10.MvPolynomialEval\\n\\nopen scoped BigOperators\\n\\nset_option pp.deepTerms true\\n\\n#check (@CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval :\\n  ∀ {ι X : Type*} [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X]\\n    (P : MvPolynomial ι ℂ) (z : ι → X → ℂ) (z' : ι → X →L[ℝ] ℂ) (x : X),\\n    (∀ i, HasFDerivAt (z i) (z' i) x) →\\n      HasFDerivAt (fun y ↦ MvPolynomial.eval (fun i ↦ z i y) P)\\n        (∑ i, MvPolynomial.eval (fun j ↦ z j x) (MvPolynomial.pderiv i P) • z' i) x)\\n\\n#print CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval\\n#print axioms CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval\\n\"\n    },\n    {\n      \"relative_label\": \"run_t28_native.py\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/run_t28_native.py\",\n      \"kind\": \"prepared_runner\",\n      \"utf8_bytes\": 8061,\n      \"git_blob\": \"36b95b61add6996d50ec3dacae3f0a5690ec66ce\",\n      \"sha256\": \"b2a2d4cedc3d52d2c7969e47380c75b24c6975146c2bbb63f1e4b5a1a3bd58b5\",\n      \"raw\": \"from pathlib import Path\\nimport os,sys,json,hashlib,datetime,subprocess,fcntl,time,traceback,signal\\nroot=Path('/workspace/scratch/b4ae3891f810')\\nrepo=root/'repo'\\nout=root/'recovery-20261206-03'/sys.argv[1]\\nout.mkdir(parents=True,exist_ok=False)\\nutc=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()\\ndef identity(b):\\n return {'bytes':len(b),'git_sha':hashlib.sha1(b'blob '+str(len(b)).encode()+b'\\\\0'+b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest()}\\nreceipt={'schema':'B10.T28.direct-native.v1','started_utc':utc(),'state':'PREPARING','commands':[],'locks':[],'native_started':False,'accepted_new_names':0,'Theorem1':'OPEN'}\\ndef save():\\n p=out/'receipt.pending';p.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\\\\n');os.replace(p,out/'receipt.json')\\nsave()\\nfds=[];result_exit=1\\nclass SecondLockBusy(RuntimeError):\\n pass\\ntry:\\n if not __debug__:raise RuntimeError('Optimized Python is not allowed')\\n sources={\\n  'CriticalEmbedding/NewBatch10/MvPolynomialEval.lean':repo/'CriticalEmbedding/NewBatch10/MvPolynomialEval.lean',\\n  'CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean':repo/'CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean',\\n  'Independent.lean':root/'type-checks/MvPolynomialEvalIndependent.lean'\\n }\\n snapshot_root=out/'source';snapshot_root.mkdir()\\n expected={\\n  'CriticalEmbedding/NewBatch10/MvPolynomialEval.lean':{'bytes':2098,'git_sha':'5690427d84133e86ccac69f168375f9afe9d3e9c','sha256':'6502d2ce6674c029f3363349b67568c9f97d94f85f28da1597d1fd5361a3a23b'},\\n  'CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean':{'bytes':834,'git_sha':'cebc5d7dec2658c752420baffa4d41ed47f88243','sha256':'7ebe313a7972cb5cc90753c7116445012a9d6b791812f99052b89cde66dbd28d'},\\n  'Independent.lean':{'bytes':692,'git_sha':'1e2bb5ba113c6a7300d58d0aa92517d9455636be','sha256':'fc24565394c26fa3fb74bc498c07ef7e0ee1e8e6890338290ba0832ae6e6eee1'}\\n }\\n original={}\\n receipt['inputs']={}\\n for rel,p in sources.items():\\n  b=p.read_bytes()\\n  if identity(b)!=expected[rel]:raise RuntimeError('Frozen source changed before snapshot: '+rel)\\n  original[rel]=b;q=snapshot_root/rel;q.parent.mkdir(parents=True,exist_ok=True)\\n  with q.open('xb') as f:f.write(b)\\n  receipt['inputs'][rel]={'original_path':str(p),'snapshot_path':str(q),**identity(b)}\\n inputs_file=root/'recovery-20261206-03/lean-path-private.json'\\n inputs_bytes=inputs_file.read_bytes()\\n if identity(inputs_bytes)!={'bytes':578,'git_sha':'edb683cddab64c7756251c433be91394d849ef82','sha256':'b4bfb932602334fc5c92ef34782db5d712e7fa74ffd0b668361dcc41f7fdfe4a'}:raise RuntimeError('Input path manifest changed')\\n paths=json.loads(inputs_bytes)\\n if not all(Path(p).is_dir() for p in paths):raise RuntimeError('Missing readonly dependency input')\\n receipt['readonly_input_paths']=paths\\n receipt['input_path_manifest']=identity(inputs_bytes)\\n lockpaths=['/workspace/shared/critical-lean-build.lock']\\n alt='/workspace/shared/lean435-build.lock'\\n if os.path.exists(alt):lockpaths.append(alt)\\n receipt['state']='WAITING_FOR_EXISTING_LOCKS';save()\\n seen=set()\\n for lp in lockpaths:\\n  fd=os.open(lp,os.O_RDONLY);fds.append(fd);st=os.fstat(fd);key=(st.st_dev,st.st_ino)\\n  if lp.endswith('critical-lean-build.lock') and key!=(65040,934756):raise RuntimeError('Critical lock identity changed')\\n  entry={'path':lp,'device':key[0],'inode':key[1],'state':'WAITING'};receipt['locks'].append(entry);save()\\n  if key not in seen:\\n   try:fcntl.flock(fd,fcntl.LOCK_EX if not seen else fcntl.LOCK_EX|fcntl.LOCK_NB)\\n   except BlockingIOError as e:raise SecondLockBusy(str(e)) from e\\n   seen.add(key)\\n  entry['state']='ACQUIRED';entry['acquired_utc']=utc();save()\\n for e in receipt['locks']:\\n  st=os.stat(e['path'])\\n  if (st.st_dev,st.st_ino)!=(e['device'],e['inode']):raise RuntimeError('Lock path changed during acquisition')\\n if os.path.exists(alt) and alt not in lockpaths:raise RuntimeError('Alternate lock appeared')\\n for rel,p in sources.items():\\n  if p.read_bytes()!=original[rel] or (snapshot_root/rel).read_bytes()!=original[rel]:raise RuntimeError('Source changed while queued')\\n lean=Path('/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean')\\n author=out/'author-lib';independent=out/'independent-lib'\\n for p in [author,independent]:(p/'CriticalEmbedding/NewBatch10').mkdir(parents=True)\\n prod='CriticalEmbedding/NewBatch10/MvPolynomialEval.lean'\\n checks='CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean'\\n cmds=[\\n  ('lean-version',[str(lean),'--version'],[]),\\n  ('lake-version',[str(lean.with_name('lake')),'--version'],[]),\\n  ('author-producer',[str(lean),'-j','1','-DwarningAsError=true','-o',str(author/'CriticalEmbedding/NewBatch10/MvPolynomialEval.olean'),prod],[str(author)]),\\n  ('author-consumer',[str(lean),'-j','1','-DwarningAsError=true','-o',str(author/'CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean'),checks],[str(author)]),\\n  ('independent-producer',[str(lean),'-j','1','-DwarningAsError=true','-o',str(independent/'CriticalEmbedding/NewBatch10/MvPolynomialEval.olean'),prod],[str(independent)]),\\n  ('independent-consumer',[str(lean),'-j','1','-DwarningAsError=true',checks],[str(independent)]),\\n  ('independent-type-axioms',[str(lean),'-j','1','-DwarningAsError=true','Independent.lean'],[str(independent)])\\n ]\\n for label,cmd,prefix in cmds:\\n  env=dict(os.environ);env['LEAN_PATH']=':'.join(prefix+paths);env['LEAN_NUM_THREADS']='1'\\n  item={'label':label,'argv':cmd,'cwd':str(snapshot_root),'LEAN_PATH':prefix+paths,'attempted_utc':utc(),'launched':False,'returncode':None,'timed_out':False}\\n  receipt['commands'].append(item);receipt['state']='COMMAND_ATTEMPTED';save()\\n  op=out/(label+'.stdout');ep=out/(label+'.stderr')\\n  with op.open('wb') as stdout,ep.open('wb') as stderr:\\n   p=subprocess.Popen(cmd,cwd=str(snapshot_root),env=env,stdout=stdout,stderr=stderr)\\n   item['launched']=True;item['pid']=p.pid;item['started_utc']=utc();receipt['native_started']=True;receipt['state']='RUNNING';save()\\n   try:item['returncode']=p.wait(timeout=120)\\n   except subprocess.TimeoutExpired:\\n    item['timed_out']=True;p.kill();item['returncode']=p.wait()\\n   except BaseException:\\n    p.kill();item['returncode']=p.wait();raise\\n   finally:item['finished_utc']=utc()\\n  item['stdout']={'path':str(op),**identity(op.read_bytes())};item['stderr']={'path':str(ep),**identity(ep.read_bytes())};save()\\n  if item['timed_out'] or item['returncode']!=0:\\n   receipt['state']='NATIVE_TIMEOUT' if item['timed_out'] else 'NATIVE_FAILED';result_exit=124 if item['timed_out'] else 1;break\\n  output=op.read_text(errors='replace')\\n  if label=='lean-version' and not ('4.35.0' in output and 'eb6cafb' in output):raise RuntimeError('Lean version mismatch')\\n  if label=='lake-version' and not ('5.0.0' in output and 'eb6cafb' in output):raise RuntimeError('Lake version mismatch')\\n  if label.endswith('producer') and 'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' not in output:raise RuntimeError('Missing producer axiom output')\\n else:\\n  receipt['state']='ALL_DIRECT_COMMANDS_EXIT_ZERO_AWAITING_CONTENT_AUDIT_AND_LAKE';result_exit=0\\n receipt['source_after']={rel:identity(p.read_bytes()) for rel,p in sources.items()}\\n receipt['snapshot_after']={rel:identity((snapshot_root/rel).read_bytes()) for rel in sources}\\n if any(p.read_bytes()!=original[rel] or (snapshot_root/rel).read_bytes()!=original[rel] for rel,p in sources.items()):raise RuntimeError('Input drift during native run')\\n receipt['output_files']=[{'path':str(p),**identity(p.read_bytes())} for base in [author,independent] for p in sorted(base.rglob('*')) if p.is_file()]\\nexcept SecondLockBusy as e:\\n receipt['state']='SECOND_LOCK_BUSY_NO_NATIVE';receipt['exception']={'type':type(e).__name__,'message':str(e)};result_exit=75\\nexcept BaseException as e:\\n receipt['state']='EXCEPTION';receipt['exception']={'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()};result_exit=1\\nfinally:\\n for fd in reversed(fds):os.close(fd)\\n receipt['finished_utc']=utc();receipt['runner_exit']=result_exit;save()\\n print(json.dumps(receipt,ensure_ascii=False))\\nsys.exit(result_exit)\\n\"\n    },\n    {\n      \"relative_label\": \"run_t28_lake.py\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/run_t28_lake.py\",\n      \"kind\": \"prepared_runner\",\n      \"utf8_bytes\": 6822,\n      \"git_blob\": \"d4d7e70ff808cbb304fc386423edc1ea051fac80\",\n      \"sha256\": \"8769d9a046f0c4958a6e64c1b4c9fee2afc5dd16765b521a61fb1d76348c4fb3\",\n      \"raw\": \"from pathlib import Path\\nimport os,sys,json,hashlib,datetime,subprocess,fcntl,signal,traceback\\nroot=Path('/workspace/scratch/b4ae3891f810');repo=root/'repo'\\nout=root/'recovery-20261206-03'/sys.argv[1];out.mkdir(parents=True,exist_ok=False)\\nutc=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()\\ndef ident(b):\\n return {'bytes':len(b),'git_sha':hashlib.sha1(b'blob '+str(len(b)).encode()+b'\\\\0'+b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest()}\\nr={'schema':'B10.T28.official-Lake.v1','started_utc':utc(),'state':'PREPARING','commands':[],'locks':[],'native_started':False,'Theorem1':'OPEN','accepted_new_names':0}\\ndef save():\\n p=out/'receipt.pending';p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\\\\n');os.replace(p,out/'receipt.json')\\nclass SecondLockBusy(RuntimeError):pass\\nfds=[];exit_code=1;save()\\ndef stop(proc):\\n try:os.killpg(proc.pid,signal.SIGKILL)\\n except ProcessLookupError:pass\\n return proc.wait()\\ntry:\\n if not __debug__:raise RuntimeError('Optimized Python is not allowed')\\n freeze_path=Path(sys.argv[2]);freeze_raw=freeze_path.read_bytes()\\n if hashlib.sha256(freeze_raw).hexdigest()!=sys.argv[3]:raise RuntimeError('Freeze manifest identity mismatch')\\n freeze=json.loads(freeze_raw);r['freeze_manifest']={'path':str(freeze_path),**ident(freeze_raw)}\\n (out/'freeze.json').write_bytes(freeze_raw)\\n r['input_before']={}\\n for path,want in freeze['files'].items():\\n  b=Path(path).read_bytes();got=ident(b)\\n  if got!=want:raise RuntimeError('Frozen input changed: '+path)\\n  r['input_before'][path]=got\\n owned=Path('/tmp/b10-t28-lake-nrf7106s')\\n if (repo/'.lake').resolve()!=owned or (owned.stat().st_mode&0o777)!=0o700:raise RuntimeError('Private writable Lake root changed')\\n for name in freeze['pins']:\\n  p=(repo/'.lake/packages'/name).resolve()\\n  if not p.is_relative_to(owned):raise RuntimeError('Dependency escapes owned output: '+name)\\n lockpaths=['/workspace/shared/critical-lean-build.lock'];alt='/workspace/shared/lean435-build.lock'\\n if os.path.exists(alt):lockpaths.append(alt)\\n r['state']='WAITING_FOR_EXISTING_LOCKS';save();seen=set()\\n for lp in lockpaths:\\n  fd=os.open(lp,os.O_RDONLY);fds.append(fd);st=os.fstat(fd);key=(st.st_dev,st.st_ino)\\n  if lp.endswith('critical-lean-build.lock') and key!=(65040,934756):raise RuntimeError('Critical lock identity changed')\\n  item={'path':lp,'device':key[0],'inode':key[1],'state':'WAITING'};r['locks'].append(item);save()\\n  if key not in seen:\\n   try:fcntl.flock(fd,fcntl.LOCK_EX if not seen else fcntl.LOCK_EX|fcntl.LOCK_NB)\\n   except BlockingIOError as e:raise SecondLockBusy(str(e)) from e\\n   seen.add(key)\\n  item['state']='ACQUIRED';item['acquired_utc']=utc();save()\\n for item in r['locks']:\\n  st=os.stat(item['path'])\\n  if (st.st_dev,st.st_ino)!=(item['device'],item['inode']):raise RuntimeError('Lock changed while acquiring set')\\n if os.path.exists(alt) and alt not in lockpaths:raise RuntimeError('Alternate lock appeared')\\n if (repo/'.lake').resolve()!=owned or (owned.stat().st_mode&0o777)!=0o700:raise RuntimeError('Private Lake root changed while queued')\\n outputs=[repo/'.lake/build',owned/'lake-artifact-cache',owned/'xdg-cache']\\n outputs += [repo/'.lake/packages'/name/'.lake/build' for name in freeze['pins']]\\n for path in outputs:\\n  if not path.resolve().is_relative_to(owned):raise RuntimeError('Writable build/cache path escapes owned tree: '+str(path))\\n r['writable_output_realpaths']={str(path):str(path.resolve()) for path in outputs}\\n for path,want in freeze['files'].items():\\n  if ident(Path(path).read_bytes())!=want:raise RuntimeError('Input changed while queued: '+path)\\n toolbin=Path('/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin')\\n env=dict(os.environ);env['PATH']=str(toolbin)+os.pathsep+env.get('PATH','');env['LEAN_NUM_THREADS']='1'\\n env.pop('LEAN_PATH',None);env['LAKE_CACHE_DIR']=str(owned/'lake-artifact-cache');env['XDG_CACHE_HOME']=str(owned/'xdg-cache')\\n r['environment']={k:env[k] for k in ['PATH','LEAN_NUM_THREADS','LAKE_CACHE_DIR','XDG_CACHE_HOME']}\\n r['package_heads']={}\\n for name,want in freeze['pins'].items():\\n  p=subprocess.run(['git','-C',str(repo/'.lake/packages'/name),'rev-parse','HEAD'],capture_output=True,text=True,timeout=10)\\n  if p.returncode or p.stdout.strip()!=want:raise RuntimeError('Package pin changed: '+name)\\n  r['package_heads'][name]=p.stdout.strip()\\n cmds=[\\n  ('explicit-new-module',[str(toolbin/'lake'),'--no-cache','build','CriticalEmbedding.NewBatch10.MvPolynomialEvalChecks']),\\n  ('default-root',[str(toolbin/'lake'),'--no-cache','build']),\\n  ('fresh-types-axioms',[str(toolbin/'lake'),'env','lean','-j','1','-DwarningAsError=true',str(root/'type-checks/MvPolynomialEvalIndependent.lean')])\\n ]\\n for label,argv in cmds:\\n  cmd={'label':label,'argv':argv,'cwd':str(repo),'attempted_utc':utc(),'launched':False,'returncode':None,'timed_out':False}\\n  r['commands'].append(cmd);r['state']='COMMAND_ATTEMPTED';save()\\n  stdout=out/(label+'.stdout');stderr=out/(label+'.stderr')\\n  with stdout.open('wb') as so,stderr.open('wb') as se:\\n   p=subprocess.Popen(argv,cwd=str(repo),env=env,stdout=so,stderr=se,start_new_session=True)\\n   try:\\n    cmd.update(launched=True,pid=p.pid,started_utc=utc());r['native_started']=True;r['state']='RUNNING';save()\\n    try:cmd['returncode']=p.wait(timeout=600)\\n    except subprocess.TimeoutExpired:\\n     cmd['timed_out']=True;cmd['returncode']=stop(p)\\n   finally:\\n    if p.poll() is None:cmd['returncode']=stop(p)\\n    cmd['finished_utc']=utc()\\n  cmd['stdout']={'path':str(stdout),**ident(stdout.read_bytes())};cmd['stderr']={'path':str(stderr),**ident(stderr.read_bytes())};save()\\n  if cmd['timed_out'] or cmd['returncode']!=0:\\n   r['state']='NATIVE_TIMEOUT' if cmd['timed_out'] else 'NATIVE_FAILED';exit_code=124 if cmd['timed_out'] else 1;break\\n else:r['state']='LAKE_COMMANDS_EXIT_ZERO_AWAITING_OUTPUT_AUDIT';exit_code=0\\n r['input_after']={path:ident(Path(path).read_bytes()) for path in freeze['files']}\\n if r['input_before']!=r['input_after']:raise RuntimeError('Frozen inputs changed during build')\\n r['package_heads_after']={}\\n for name,want in freeze['pins'].items():\\n  p=subprocess.run(['git','-C',str(repo/'.lake/packages'/name),'rev-parse','HEAD'],capture_output=True,text=True,timeout=10)\\n  if p.returncode or p.stdout.strip()!=want:raise RuntimeError('Package pin changed during build: '+name)\\n  r['package_heads_after'][name]=p.stdout.strip()\\nexcept SecondLockBusy as e:\\n r['state']='SECOND_LOCK_BUSY_NO_NATIVE';r['exception']={'type':type(e).__name__,'message':str(e)};exit_code=75\\nexcept BaseException as e:\\n r['state']='EXCEPTION';r['exception']={'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()};exit_code=1\\nfinally:\\n for fd in reversed(fds):os.close(fd)\\n r['finished_utc']=utc();r['runner_exit']=exit_code;save()\\n print(json.dumps(r,ensure_ascii=False))\\nsys.exit(exit_code)\\n\"\n    },\n    {\n      \"relative_label\": \"t28-lake-freeze-01.json\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-lake-freeze-01.json\",\n      \"kind\": \"frozen_source_and_configuration_inputs\",\n      \"utf8_bytes\": 10546,\n      \"git_blob\": \"535be82c6690c079d2c3ceab80e79b2d4107c07c\",\n      \"sha256\": \"3257ced5f3cbc797b0737725c7da21d19800cf7483ff25d82f8a981e8fd5ed85\",\n      \"raw\": \"{\\n  \\\"scope\\\": \\\"Actual candidate v1 and unchanged canonical root / package configuration; not a build result\\\",\\n  \\\"phase1_commit\\\": \\\"f87f0ed4cefe43c759d22dc42111c356c5734036\\\",\\n  \\\"files\\\": {\\n    \\\"/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding.lean\\\": {\\n      \\\"bytes\\\": 44,\\n      \\\"git_sha\\\": \\\"d7b2493ce2fe760d1fb1ff320162a4323aa50853\\\",\\n      \\\"sha256\\\": \\\"578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/Foundations/Target.lean\\\": {\\n      \\\"bytes\\\": 1675,\\n      \\\"git_sha\\\": \\\"ed0881b479ad7be23df395174b1b3fe962363e71\\\",\\n      \\\"sha256\\\": \\\"1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/lakefile.lean\\\": {\\n      \\\"bytes\\\": 360,\\n      \\\"git_sha\\\": \\\"2828c4903efb104bdf07630ebc7ebe733de92d07\\\",\\n      \\\"sha256\\\": \\\"8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 3531,\\n      \\\"git_sha\\\": \\\"a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0\\\",\\n      \\\"sha256\\\": \\\"dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEval.lean\\\": {\\n      \\\"bytes\\\": 2098,\\n      \\\"git_sha\\\": \\\"5690427d84133e86ccac69f168375f9afe9d3e9c\\\",\\n      \\\"sha256\\\": \\\"6502d2ce6674c029f3363349b67568c9f97d94f85f28da1597d1fd5361a3a23b\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean\\\": {\\n      \\\"bytes\\\": 834,\\n      \\\"git_sha\\\": \\\"cebc5d7dec2658c752420baffa4d41ed47f88243\\\",\\n      \\\"sha256\\\": \\\"7ebe313a7972cb5cc90753c7116445012a9d6b791812f99052b89cde66dbd28d\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/type-checks/MvPolynomialEvalIndependent.lean\\\": {\\n      \\\"bytes\\\": 692,\\n      \\\"git_sha\\\": \\\"1e2bb5ba113c6a7300d58d0aa92517d9455636be\\\",\\n      \\\"sha256\\\": \\\"fc24565394c26fa3fb74bc498c07ef7e0ee1e8e6890338290ba0832ae6e6eee1\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lakefile.lean\\\": {\\n      \\\"bytes\\\": 2910,\\n      \\\"git_sha\\\": \\\"13f8d8089b864257387440640f91afa503cb941b\\\",\\n      \\\"sha256\\\": \\\"646e6b8222b9dbb96df7783a78d4db5054e44552ed27314872605302d28455bd\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 3544,\\n      \\\"git_sha\\\": \\\"717d130f78c10143792744e19edeba7f2252b8e1\\\",\\n      \\\"sha256\\\": \\\"8ba6194b6e04c53fa0a759c63f9fb76c085809c7f9d2262dcf0854026b9af059\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lakefile.lean\\\": {\\n      \\\"bytes\\\": 8589,\\n      \\\"git_sha\\\": \\\"cacb203e8896829b8fe31702e2e23db0cd6e0a28\\\",\\n      \\\"sha256\\\": \\\"6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 2811,\\n      \\\"git_sha\\\": \\\"2ab1e1ec496feeb59ff237306fd57620d6d971c0\\\",\\n      \\\"sha256\\\": \\\"6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lakefile.toml\\\": {\\n      \\\"bytes\\\": 167,\\n      \\\"git_sha\\\": \\\"cd53ec7948ae135e2fc0a3180e3b8c09bfc63b70\\\",\\n      \\\"sha256\\\": \\\"4147957012320a3afe8f041662202b7a3453c8a0df4311c1698da029a3b4834f\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 115,\\n      \\\"git_sha\\\": \\\"7cbf64a0846c63a0bb6fc001a4bd0f4ac04c2251\\\",\\n      \\\"sha256\\\": \\\"99a17603b60cd9af445e5689b572b8441aaeaed149f3760dc52595a0c4b128db\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lakefile.toml\\\": {\\n      \\\"bytes\\\": 184,\\n      \\\"git_sha\\\": \\\"ad1d0ac11df8f2f383366c2cc8dfc7581520be7c\\\",\\n      \\\"sha256\\\": \\\"cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 122,\\n      \\\"git_sha\\\": \\\"d35842e496c7454fa8d74bef7aec17e8677d56dc\\\",\\n      \\\"sha256\\\": \\\"a9b5fc5e76254f415e49b04b7049f58c6cb42e76a0e31b0aed2ddf4af6882033\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lakefile.toml\\\": {\\n      \\\"bytes\\\": 1380,\\n      \\\"git_sha\\\": \\\"663573dc62fe37b9461a553295a0229da4aa7699\\\",\\n      \\\"sha256\\\": \\\"022463f7dbaaba8273aa66a4e86a8004ed678b162cb14bf08f74011cb7c812ff\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 453,\\n      \\\"git_sha\\\": \\\"e4c7448167c983a1aad6ac0d8c704b8948c7e07f\\\",\\n      \\\"sha256\\\": \\\"f571382e971fb4c63889189e7e560a9a7942b16041df16c70ee6c58ca65197bc\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lakefile.lean\\\": {\\n      \\\"bytes\\\": 3486,\\n      \\\"git_sha\\\": \\\"bf4cc987afca64eeb8957597421b4d133dc4d809\\\",\\n      \\\"sha256\\\": \\\"0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 118,\\n      \\\"git_sha\\\": \\\"f3d250716b1ffb8430acbd64b642e0307671061d\\\",\\n      \\\"sha256\\\": \\\"cfa8a1535cd79fbd868bcc67eb22efdab57568248a437fa5dda567234f1f03e2\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lakefile.toml\\\": {\\n      \\\"bytes\\\": 398,\\n      \\\"git_sha\\\": \\\"9f545946081085defdc588a585ca2f5f42cea940\\\",\\n      \\\"sha256\\\": \\\"17a39597618a5b30440ce9d1fb62267a23b7134327a6df0ce46f243f25a03f00\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 473,\\n      \\\"git_sha\\\": \\\"c3367ea14cfac2de893094e6423d256d533648aa\\\",\\n      \\\"sha256\\\": \\\"c138ac5b8a9610a9ded30fbb5417a57b393b922e863c2fbb3c7b69be4e60f0b9\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lakefile.toml\\\": {\\n      \\\"bytes\\\": 135,\\n      \\\"git_sha\\\": \\\"1814352b329fd3ccaed8bf4b9e1bb778771edb63\\\",\\n      \\\"sha256\\\": \\\"42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 108,\\n      \\\"git_sha\\\": \\\"4b43f7ccc9dab593f2f4a9a50d02ac2303f3b03a\\\",\\n      \\\"sha256\\\": \\\"460e7ce76c58edfd8ba59428f23e908c5860e8bbca8883ff6c1262980e364d30\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lakefile.toml\\\": {\\n      \\\"bytes\\\": 424,\\n      \\\"git_sha\\\": \\\"18abb8a007ca335e88775a0ea996f324ef8f9940\\\",\\n      \\\"sha256\\\": \\\"acadcd8beb13a53a4ac9399e6706c829309d2380f338d13b037886666f978015\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 141,\\n      \\\"git_sha\\\": \\\"60712393038aab858602073f47facfda8829537b\\\",\\n      \\\"sha256\\\": \\\"67a8bbfcd0c742e05e198714b2d0f3602a3103d838e7427d773a5587555f88a2\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lakefile.toml\\\": {\\n      \\\"bytes\\\": 182,\\n      \\\"git_sha\\\": \\\"0fe8cbfe7a383355b12a3b5d5b5d4ec60a08a473\\\",\\n      \\\"sha256\\\": \\\"188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lake-manifest.json\\\": {\\n      \\\"bytes\\\": 109,\\n      \\\"git_sha\\\": \\\"72ac2ef9796f9a1b55a00ea6dd0edcb1dcac8198\\\",\\n      \\\"sha256\\\": \\\"f608bac5ccb22b59292584eb7fb4497c327e780a17e7afb8d584ce5d79ad0b70\\\"\\n    },\\n    \\\"/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lean-toolchain\\\": {\\n      \\\"bytes\\\": 25,\\n      \\\"git_sha\\\": \\\"a6aff065db2882c535684f8c5bcd4f16e9a23915\\\",\\n      \\\"sha256\\\": \\\"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\\\"\\n    }\\n  },\\n  \\\"pins\\\": {\\n    \\\"globalEmbedding\\\": \\\"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\\\",\\n    \\\"mathlib\\\": \\\"56a005855ea17e0b0958f73ec801ae140b0a1679\\\",\\n    \\\"plausible\\\": \\\"dfa4f38190d07c37e315953e08b90fe2d95b3c24\\\",\\n    \\\"LeanSearchClient\\\": \\\"d6b4c7be5be75ec4917c873ac50c756dc1436372\\\",\\n    \\\"importGraph\\\": \\\"a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\\\",\\n    \\\"proofwidgets\\\": \\\"df72b022e558978a1c50264cfc4d7fec86fa8e04\\\",\\n    \\\"aesop\\\": \\\"4a174c490d8707121c4a9290800489f105d85e07\\\",\\n    \\\"Qq\\\": \\\"dce0ad79c486cb1fb504af04f953c3466b0c6db8\\\",\\n    \\\"batteries\\\": \\\"66e469188fe07963e5cf666c7d4433f45b8131c5\\\",\\n    \\\"Cli\\\": \\\"c24fe6078c630e89b489bffe59b3e20ac30d12c8\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"relative_label\": \"lean-path-private.json\",\n      \"source_path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/lean-path-private.json\",\n      \"kind\": \"direct_lean_input_paths\",\n      \"utf8_bytes\": 578,\n      \"git_blob\": \"edb683cddab64c7756251c433be91394d849ef82\",\n      \"sha256\": \"b4bfb932602334fc5c92ef34782db5d712e7fa74ffd0b668361dcc41f7fdfe4a\",\n      \"raw\": \"[\\n  \\\"/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean\\\",\\n  \\\"/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean\\\",\\n  \\\"/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean\\\",\\n  \\\"/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean\\\",\\n  \\\"/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean\\\",\\n  \\\"/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean\\\",\\n  \\\"/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean\\\",\\n  \\\"/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean\\\"\\n]\\n\"\n    },\n    {\n      \"relative_label\": \"private-lake-restore/receipt.json\",\n      \"source_path\": \"/tmp/b10-t28-lake-nrf7106s/t28-restore-evidence/receipt.json\",\n      \"kind\": \"private_copy_receipt\",\n      \"utf8_bytes\": 3923,\n      \"git_blob\": \"49042a9887eed954da4694ff82f564e8d914902a\",\n      \"sha256\": \"5d328f84b16bee29cd93e431c9793dca43c84d0f1fcffe14a562a9e31e5128f0\",\n      \"raw\": \"{\\n  \\\"all_modern\\\": true,\\n  \\\"bytes_by_kind\\\": {\\n    \\\"artifact:c\\\": 230124111,\\n    \\\"artifact:ilean\\\": 70127889,\\n    \\\"artifact:ir\\\": 142871440,\\n    \\\"artifact:ir.sig\\\": 381744,\\n    \\\"artifact:olean\\\": 513779112,\\n    \\\"artifact:olean.private\\\": 919047224,\\n    \\\"artifact:olean.server\\\": 34718192,\\n    \\\"artifact:trace\\\": 622503,\\n    \\\"hash:c\\\": 34704,\\n    \\\"hash:ilean\\\": 34704,\\n    \\\"hash:ir\\\": 34704,\\n    \\\"hash:ir.sig\\\": 34704,\\n    \\\"hash:olean\\\": 34704,\\n    \\\"hash:olean.private\\\": 34704,\\n    \\\"hash:olean.server\\\": 34704,\\n    \\\"package-files\\\": 186786869,\\n    \\\"package-linked-source\\\": 12\\n  },\\n  \\\"copied_jsonl_identity\\\": [\\n    16843798,\\n    \\\"85290a5240854dcbe8795bbfc93c3fff89829429\\\",\\n    \\\"94cecb293bc0740705e7b51bf0367575feac8dc08dd19159dbeb61093f252d71\\\"\\n  ],\\n  \\\"counts\\\": {\\n    \\\"artifact:c\\\": 2169,\\n    \\\"artifact:ilean\\\": 2169,\\n    \\\"artifact:ir\\\": 2169,\\n    \\\"artifact:ir.sig\\\": 2169,\\n    \\\"artifact:olean\\\": 2169,\\n    \\\"artifact:olean.private\\\": 2169,\\n    \\\"artifact:olean.server\\\": 2169,\\n    \\\"artifact:trace\\\": 2169,\\n    \\\"hash:c\\\": 2169,\\n    \\\"hash:ilean\\\": 2169,\\n    \\\"hash:ir\\\": 2169,\\n    \\\"hash:ir.sig\\\": 2169,\\n    \\\"hash:olean\\\": 2169,\\n    \\\"hash:olean.private\\\": 2169,\\n    \\\"hash:olean.server\\\": 2169,\\n    \\\"package-files\\\": 14432,\\n    \\\"package-linked-source\\\": 1\\n  },\\n  \\\"exceptional_source_symlinks\\\": [\\n    \\\"packages/batteries/docs/README.md\\\"\\n  ],\\n  \\\"file_record_schema\\\": [\\n    \\\"kind\\\",\\n    \\\"absolute_source\\\",\\n    \\\"destination_relative_to_private_root\\\",\\n    \\\"bytes\\\",\\n    \\\"git_blob\\\",\\n    \\\"sha256\\\",\\n    \\\"source_and_destination_mtime_ns\\\",\\n    \\\"mode\\\"\\n  ],\\n  \\\"files\\\": 46968,\\n  \\\"free_tmp_after_copy\\\": 2463899648,\\n  \\\"frozen_inputs\\\": {\\n    \\\"files.jsonl\\\": [\\n      4113264,\\n      \\\"448c3ec1f776d90249d4823d888a2e12ea358290\\\",\\n      \\\"4873f08de22583febf18b0ef87ecd3a6e4809cbae03a2cef483d0c0a659d9ca0\\\"\\n    ],\\n    \\\"lean-path.json\\\": [\\n      673,\\n      \\\"a6ee53414e8a8dd97c9bf11cb10098d9a56befcd\\\",\\n      \\\"3e8eefff988126b7ef7efa6255b3c2f657405162c1f83a876e606ee3e7a4646b\\\"\\n    ],\\n    \\\"manifest.json\\\": [\\n      6123,\\n      \\\"eb2b8993cf019037ccdc8fd0e40e07db6259d195\\\",\\n      \\\"4142399c7638a3b76f68113993866df332ced6f3ad8a67da085075b8d70c8797\\\"\\n    ],\\n    \\\"modules.jsonl\\\": [\\n      995978,\\n      \\\"ddcba059ddd0bd00461d2fd10f306f1c8fb7dbd7\\\",\\n      \\\"b170072aaeae84cce2827feeaf8569665dd8d9d315a1615d050dc81636810895\\\"\\n    ]\\n  },\\n  \\\"logical_bytes\\\": 2098702024,\\n  \\\"manifest_input\\\": \\\"/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-inputs\\\",\\n  \\\"mem_available_after_copy\\\": 2841141248,\\n  \\\"missing_hash_total\\\": 2169,\\n  \\\"missing_source_hash_kind_counts\\\": {\\n    \\\"trace\\\": 2169\\n  },\\n  \\\"modules\\\": 2169,\\n  \\\"native_executions\\\": 0,\\n  \\\"pins\\\": {\\n    \\\"Cli\\\": \\\"c24fe6078c630e89b489bffe59b3e20ac30d12c8\\\",\\n    \\\"LeanSearchClient\\\": \\\"d6b4c7be5be75ec4917c873ac50c756dc1436372\\\",\\n    \\\"Qq\\\": \\\"dce0ad79c486cb1fb504af04f953c3466b0c6db8\\\",\\n    \\\"aesop\\\": \\\"4a174c490d8707121c4a9290800489f105d85e07\\\",\\n    \\\"batteries\\\": \\\"66e469188fe07963e5cf666c7d4433f45b8131c5\\\",\\n    \\\"globalEmbedding\\\": \\\"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\\\",\\n    \\\"importGraph\\\": \\\"a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\\\",\\n    \\\"mathlib\\\": \\\"56a005855ea17e0b0958f73ec801ae140b0a1679\\\",\\n    \\\"plausible\\\": \\\"dfa4f38190d07c37e315953e08b90fe2d95b3c24\\\",\\n    \\\"proofwidgets\\\": \\\"df72b022e558978a1c50264cfc4d7fec86fa8e04\\\"\\n  },\\n  \\\"preflight\\\": {\\n    \\\"estimated_file_blocks_bytes\\\": 2235334656,\\n    \\\"file_count\\\": 46968,\\n    \\\"free_tmp\\\": 4716081152,\\n    \\\"logical_bytes\\\": 2098702024,\\n    \\\"mem_available\\\": 5146714112,\\n    \\\"missing_hash_count\\\": 2169,\\n    \\\"started\\\": \\\"2026-12-06T17:12:45.487320+00:00\\\"\\n  },\\n  \\\"private_root\\\": \\\"/tmp/b10-t28-lake-nrf7106s\\\",\\n  \\\"repo_lake\\\": \\\"/workspace/scratch/b4ae3891f810/repo/.lake\\\",\\n  \\\"status\\\": \\\"physical input restoration verified; no native build\\\",\\n  \\\"timestamp_utc\\\": \\\"2026-12-06T17:13:20.520003+00:00\\\",\\n  \\\"tools_invoked\\\": [\\n    \\\"Python file read/copy2/stat/hash\\\"\\n  ],\\n  \\\"verified_source_and_destination_byte_and_primary_hashes\\\": \\\"every copied source/destination independently hashed as Git blob SHA1 and raw SHA256; equality passed; no artifact hardlinks\\\"\\n}\\n\"\n    },\n    {\n      \"relative_label\": \"private-lake-restore/default-inputs-hsv_h_ko/receipt.json\",\n      \"source_path\": \"/tmp/b10-t28-lake-nrf7106s/t28-restore-evidence/default-inputs-hsv_h_ko/receipt.json\",\n      \"kind\": \"private_copy_stopped_attempt_receipt\",\n      \"utf8_bytes\": 2030,\n      \"git_blob\": \"68952e9ad72a20eb1d8998a2ddda8f2abbaa94ff\",\n      \"sha256\": \"8e398fff8467c8b81386e2cd680919b78960b77a69d81f509f0061f373b55c4a\",\n      \"raw\": \"{\\n  \\\"error\\\": \\\"AssertionError(PosixPath('/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Algebra/Subalgebra/Operations.c'))\\\",\\n  \\\"files_planned\\\": 6457,\\n  \\\"finished\\\": \\\"2026-12-06T17:23:29.342378+00:00\\\",\\n  \\\"materialized\\\": 0,\\n  \\\"native_executions\\\": 0,\\n  \\\"new_paths_disjoint_from_all_46968_original_records\\\": true,\\n  \\\"old_physical_artifact_and_hash_paths\\\": 32535,\\n  \\\"original_2169_receipt\\\": [\\n    3923,\\n    \\\"49042a9887eed954da4694ff82f564e8d914902a\\\",\\n    \\\"5d328f84b16bee29cd93e431c9793dca43c84d0f1fcffe14a562a9e31e5128f0\\\"\\n  ],\\n  \\\"original_46968_file_inventory\\\": [\\n    16843798,\\n    \\\"85290a5240854dcbe8795bbfc93c3fff89829429\\\",\\n    \\\"94cecb293bc0740705e7b51bf0367575feac8dc08dd19159dbeb61093f252d71\\\"\\n  ],\\n  \\\"physical_sources\\\": {\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/batteries\\\": 1,\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding\\\": 1,\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib\\\": 429\\n  },\\n  \\\"preseed_modules\\\": {\\n    \\\"batteries\\\": 1,\\n    \\\"globalEmbedding\\\": 1,\\n    \\\"mathlib\\\": 429\\n  },\\n  \\\"prior_default_artifact_modules\\\": {\\n    \\\"LeanSearchClient\\\": 4,\\n    \\\"Qq\\\": 14,\\n    \\\"aesop\\\": 132,\\n    \\\"batteries\\\": 71,\\n    \\\"importGraph\\\": 35,\\n    \\\"mathlib\\\": 1879,\\n    \\\"plausible\\\": 13,\\n    \\\"proofwidgets\\\": 10\\n  },\\n  \\\"private_lake_root\\\": \\\"/tmp/b10-t28-lake-nrf7106s\\\",\\n  \\\"project_source_roots_excluded_from_writes\\\": [\\n    \\\"CriticalEmbedding\\\",\\n    \\\"CriticalEmbedding.Foundations.Target\\\"\\n  ],\\n  \\\"resource_before\\\": {\\n    \\\"mem_avail\\\": 2879016960,\\n    \\\"tmp_free\\\": 2453467136\\n  },\\n  \\\"root_narrow_source_counts\\\": {\\n    \\\"LeanSearchClient\\\": 4,\\n    \\\"Qq\\\": 14,\\n    \\\"aesop\\\": 132,\\n    \\\"batteries\\\": 72,\\n    \\\"globalEmbedding\\\": 1,\\n    \\\"importGraph\\\": 35,\\n    \\\"mathlib\\\": 2308,\\n    \\\"plausible\\\": 13,\\n    \\\"project\\\": 2,\\n    \\\"proofwidgets\\\": 10\\n  },\\n  \\\"scope\\\": \\\"only newly absent fixed-root dependency artifacts; neither project module seeded\\\",\\n  \\\"staged\\\": 22,\\n  \\\"started\\\": \\\"2026-12-06T17:23:29.300864+00:00\\\",\\n  \\\"state\\\": \\\"STOP\\\",\\n  \\\"toolchain_boundary_count_not_expanded\\\": 204\\n}\\n\"\n    },\n    {\n      \"relative_label\": \"private-lake-restore/default-inputs-02-0u85mb3p/receipt.json\",\n      \"source_path\": \"/tmp/b10-t28-lake-nrf7106s/t28-restore-evidence/default-inputs-02-0u85mb3p/receipt.json\",\n      \"kind\": \"private_copy_receipt\",\n      \"utf8_bytes\": 3878,\n      \"git_blob\": \"fd788b6d6a7f9d2bc403c2f7c4fc888ebdc07669\",\n      \"sha256\": \"d8c12e78a36860398851d7638123ecaca245ff2a585c62bb50a8a1e4adb157ab\",\n      \"raw\": \"{\\n  \\\"actual_6457_content_table_sha256\\\": \\\"1d04b7dac34de9065a6840b4e883aa7df22e8dc607dc71e5121f2a386cb015a6\\\",\\n  \\\"actual_bytes\\\": 383669944,\\n  \\\"all_noncore_source_counts\\\": {\\n    \\\"LeanSearchClient\\\": 4,\\n    \\\"Qq\\\": 14,\\n    \\\"aesop\\\": 132,\\n    \\\"batteries\\\": 72,\\n    \\\"globalEmbedding\\\": 1,\\n    \\\"importGraph\\\": 35,\\n    \\\"mathlib\\\": 2308,\\n    \\\"plausible\\\": 13,\\n    \\\"project\\\": 2,\\n    \\\"proofwidgets\\\": 10\\n  },\\n  \\\"complete_project_sources_never_written\\\": [\\n    \\\"CriticalEmbedding\\\",\\n    \\\"CriticalEmbedding.Foundations.Target\\\"\\n  ],\\n  \\\"default_dependency_formal_sets_present_after\\\": 2589,\\n  \\\"destination_policy\\\": \\\"B10 owned; renameat2 RENAME_NOREPLACE, physically distinct regular file for each source, no hardlinks\\\",\\n  \\\"file_schema\\\": [\\n    \\\"package\\\",\\n    \\\"package_relative\\\",\\n    \\\"source_logical\\\",\\n    \\\"source_physical\\\",\\n    \\\"destination\\\",\\n    \\\"bytes\\\",\\n    \\\"git_blob\\\",\\n    \\\"sha256\\\",\\n    \\\"mtime_ns\\\",\\n    \\\"mode\\\"\\n  ],\\n  \\\"frozen_source_tables\\\": {\\n    \\\"all-noncore-source-blobs.tsv\\\": [\\n      213274,\\n      \\\"d2589f139addaee239fd7b384d8ff1768984f5f8\\\",\\n      \\\"58be801225a9a0b7fc269bfe60de6eaeb7fb3ea817eefcbab91de058994abfc3\\\"\\n    ],\\n    \\\"new-file-sources.tsv\\\": [\\n      1349587,\\n      \\\"7c3a8a5fb387fc4db086af1042ab4d3504949c3d\\\",\\n      \\\"27773a561c4a43b6e457509ad3a0448d664372b52bd9f12dbf5317f4c7ec9262\\\"\\n    ],\\n    \\\"new-module-names.txt\\\": [\\n      16636,\\n      \\\"575d47314e1fde00110abdc116b16a207c92df34\\\",\\n      \\\"c6ef78a8c0cbb7632f012e4584b26115835aec247c7d53f169646e178cfc3870\\\"\\n    ],\\n    \\\"project-global-mathlib-source-blobs.tsv\\\": [\\n      192817,\\n      \\\"0f1e58e9e9746579c3e7f64d142aa6f0e2c86b77\\\",\\n      \\\"6ada20c1e40676399efaab4f8069500624a4da4375b784c6716c425b4561dd46\\\"\\n    ]\\n  },\\n  \\\"full_identity_newfiles_jsonl\\\": [\\n    3733519,\\n    \\\"c2561d2daa981d2846b6b42a9ff515cbd541dc28\\\",\\n    \\\"b7aae14d2a057b2bb4510a8fffb44ae864fa3f418fe3e02c66db3706802cf197\\\"\\n  ],\\n  \\\"initial_t28_46968files_index\\\": [\\n    16843798,\\n    \\\"85290a5240854dcbe8795bbfc93c3fff89829429\\\",\\n    \\\"94cecb293bc0740705e7b51bf0367575feac8dc08dd19159dbeb61093f252d71\\\"\\n  ],\\n  \\\"initial_t28_original_archive\\\": [\\n    3923,\\n    \\\"49042a9887eed954da4694ff82f564e8d914902a\\\",\\n    \\\"5d328f84b16bee29cd93e431c9793dca43c84d0f1fcffe14a562a9e31e5128f0\\\"\\n  ],\\n  \\\"materialized\\\": 6457,\\n  \\\"materialized_by_package_bytes\\\": {\\n    \\\"batteries\\\": 234996,\\n    \\\"globalEmbedding\\\": 149265,\\n    \\\"mathlib\\\": 383285683\\n  },\\n  \\\"module_source_git_verified\\\": 431,\\n  \\\"names_existing\\\": {\\n    \\\"LeanSearchClient\\\": 4,\\n    \\\"Qq\\\": 14,\\n    \\\"aesop\\\": 132,\\n    \\\"batteries\\\": 71,\\n    \\\"importGraph\\\": 35,\\n    \\\"mathlib\\\": 1879,\\n    \\\"plausible\\\": 13,\\n    \\\"proofwidgets\\\": 10\\n  },\\n  \\\"names_seeded_by_source_owner\\\": {\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/batteries\\\": 1,\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding\\\": 1,\\n    \\\"/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib\\\": 429\\n  },\\n  \\\"native\\\": 0,\\n  \\\"new_destination_paths_disjoint_from_original_full_inventory\\\": 46968,\\n  \\\"planned_files\\\": 6457,\\n  \\\"previous_check_exit1_zero_destination_writes\\\": \\\"/tmp/b10-t28-lake-nrf7106s/t28-restore-evidence/default-inputs-hsv_h_ko/receipt.json\\\",\\n  \\\"prior_artifact_files_preserved_same_inode_size_mtime_full_sha256\\\": 32535,\\n  \\\"private_root\\\": \\\"/tmp/b10-t28-lake-nrf7106s\\\",\\n  \\\"project_global_mathlib_source_table_includes\\\": {\\n    \\\"globalEmbedding\\\": 1,\\n    \\\"mathlib\\\": 2308,\\n    \\\"project\\\": 2\\n  },\\n  \\\"resource_after\\\": [\\n    2042777600,\\n    2439913472\\n  ],\\n  \\\"resource_before\\\": [\\n    2451083264,\\n    3284705280\\n  ],\\n  \\\"source_logical_to_physical_redirects\\\": {\\n    \\\"//dev/shm/critical04-6c2fc578a50e-mathlib-build\\\": 5550\\n  },\\n  \\\"source_pins\\\": {\\n    \\\"batteries\\\": \\\"66e469188fe07963e5cf666c7d4433f45b8131c5\\\",\\n    \\\"globalEmbedding\\\": \\\"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\\\",\\n    \\\"mathlib\\\": \\\"56a005855ea17e0b0958f73ec801ae140b0a1679\\\"\\n  },\\n  \\\"state\\\": \\\"READY inputs only\\\",\\n  \\\"timestamp_begin\\\": \\\"2026-12-06T17:24:48.844530+00:00\\\",\\n  \\\"timestamp_end\\\": \\\"2026-12-06T17:24:58.552843+00:00\\\"\\n}\\n\"\n    }\n  ],\n  \"large_index_identity_references_only\": [\n    {\n      \"relative_label\": \"private-lake-restore/copied.jsonl\",\n      \"source_path\": \"/tmp/b10-t28-lake-nrf7106s/t28-restore-evidence/copied.jsonl\",\n      \"raw_included\": false,\n      \"bytes\": 16843798,\n      \"git_blob\": \"85290a5240854dcbe8795bbfc93c3fff89829429\",\n      \"sha256\": \"94cecb293bc0740705e7b51bf0367575feac8dc08dd19159dbeb61093f252d71\",\n      \"identity_source_receipt\": \"private-lake-restore/receipt.json\",\n      \"identity_verified_during_this_collection\": false\n    },\n    {\n      \"relative_label\": \"private-lake-restore/default-inputs-02-0u85mb3p/new-files.jsonl\",\n      \"source_path\": \"/tmp/b10-t28-lake-nrf7106s/t28-restore-evidence/default-inputs-02-0u85mb3p/new-files.jsonl\",\n      \"raw_included\": false,\n      \"bytes\": 3733519,\n      \"git_blob\": \"c2561d2daa981d2846b6b42a9ff515cbd541dc28\",\n      \"sha256\": \"b7aae14d2a057b2bb4510a8fffb44ae864fa3f418fe3e02c66db3706802cf197\",\n      \"identity_source_receipt\": \"private-lake-restore/default-inputs-02-0u85mb3p/receipt.json\",\n      \"identity_verified_during_this_collection\": false\n    }\n  ],\n  \"verification\": \"For every included raw string, encoding it as UTF-8 reproduces the complete original file bytes, including any final linefeed; Git blob SHA-1 and SHA-256 are computed from those bytes. All six saved header-06 streams also match the recorded command stream strings, including three empty stderr files.\"\n}\n"
+  },
+  "verbatim_followup_records": [
+    {
+      "label": "phase1-independent-local-pre.json",
+      "bytes": 1422,
+      "git_sha": "b1fdb02ff85dc3eaff871c97d1d57725f09d2ce3",
+      "sha256": "aac5f1b85f8c9074226f7c617d82cc28e100dbec9c4534e3e5f3a93827b2c251",
+      "raw": "{\"review\":\"T28 registered phase-one packet; local full-byte audit\",\"at\":\"2026-12-06 16:59:16 UTC\",\"decision\":\"APPROVE\",\"files\":[[\"plan\",14042,\"8eb9fafc75b4330bcd2cd136d1bd35bca7673b72\"],[\"original-records\",439308,\"1597f28ce637b64275c1a5fd78931840dd1ac02a\"],[\"manifest\",689,\"dd229bfeddeb58b3ef34a2fe43c7e409a2375eda\"]],\"manifest_sha256\":\"7c7ca20aaab09b9cbb2a67422faf61bbc566ca9435d1f99dfe16599597065093\",\"manifest_payloads_excluding_self\":2,\"embedded_utf8_git_sha256\":{\"records\":34,\"bytes\":334075,\"mismatches\":0,\"role_review_receipts\":11,\"historical_assembly_receipts\":6},\"plan_diff\":\"v2->v3 only status paragraph at line 5; 409B/171B headers, 8 nodes and three public imports exact\",\"scope\":\"All 19 cited import source lines verified, 16 selected; 4 local LOCK_BUSY_NO_NATIVE receipts match, commands empty; 3 static reports and old runner match disk. The three old independent assembly receipts preserve the transmitted no-LF form.\",\"timeline\":\"403 draft at 16:24:30; stored posted notice 7461089407 at 16:51:21Z; registered 7461121340 at 16:53:30Z contains both headers. No fresh remote GET by this auditor.\",\"foreign_index\":\"10-parent chain; 209 unique paths, 195 added, 14 modified, 1016368B. Local identities reviewed; foreign contents/ledger readback attested by root, not independently refetched.\",\"actual\":{\"canonical_producer\":0,\"canonical_observer\":0,\"new_native\":0,\"new_accepted\":0,\"B10\":106,\"Theorem1\":\"OPEN\"}}"
+    },
+    {
+      "label": "phase1-root-actual-post.json",
+      "bytes": 1456,
+      "git_sha": "c2aabee83d2d824c20b21b2cb77099ac4511186e",
+      "sha256": "5897be313fc2bf5f054e6681b641dd5960d12f4aa6ef6d92813690294e51c617",
+      "raw": "{\n  \"scope\": \"Root actual fresh post-CAS readback, not candidate precheck\",\n  \"start_utc\": \"2026-12-06 17:00:53 UTC\",\n  \"end_utc\": \"2026-12-06 17:00:56 UTC\",\n  \"commit\": \"f87f0ed4cefe43c759d22dc42111c356c5734036\",\n  \"parent\": \"568e179f7f6ed3d230f098d23613f4f489bec07c\",\n  \"tree\": \"d525f249e83c344693b801e97d0063015eeae838\",\n  \"main_before\": \"f87f0ed4cefe43c759d22dc42111c356c5734036\",\n  \"main_after\": \"f87f0ed4cefe43c759d22dc42111c356c5734036\",\n  \"before_blobs\": 11714,\n  \"after_blobs\": 11717,\n  \"old_paths_mode_type_size_sha_unchanged\": true,\n  \"added\": [\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/MvPolynomialEvalPlan.md\",\n      \"bytes\": 14042,\n      \"git_sha\": \"8eb9fafc75b4330bcd2cd136d1bd35bca7673b72\",\n      \"sha256\": \"f4172fb110edc7105e84e80c0f3ad6089e0fe2dc666352ca48863abbba0f8147\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-phase1-01/original-records.json\",\n      \"bytes\": 439308,\n      \"git_sha\": \"1597f28ce637b64275c1a5fd78931840dd1ac02a\",\n      \"sha256\": \"000b63e1f3e221d7e25b1721274cac64b2da49ad9b8a8dff2f9cc5c5d209a479\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-phase1-01/manifest.json\",\n      \"bytes\": 689,\n      \"git_sha\": \"dd229bfeddeb58b3ef34a2fe43c7e409a2375eda\",\n      \"sha256\": \"7c7ca20aaab09b9cbb2a67422faf61bbc566ca9435d1f99dfe16599597065093\"\n    }\n  ],\n  \"canonical_new_Lean\": 0,\n  \"new_accepted_names\": 0,\n  \"Theorem1\": \"OPEN\"\n}\n"
+    },
+    {
+      "label": "phase1-independent-actual-post.json",
+      "bytes": 1081,
+      "git_sha": "c5fbc8463ab7c7657fc7d97c17f27784862ff836",
+      "sha256": "4b7894bc34d58c325a4555ebc47db10c6cf6a68b3ea240802621c198790b6a9d",
+      "raw": "{\"event\":\"T28 phase-one actual postpublication independent fresh GET\",\"utc\":[\"2026-12-06 17:00:43 UTC\",\"2026-12-06 17:01:35 UTC\"],\"ref_before\":\"f87f0ed4cefe43c759d22dc42111c356c5734036\",\"ref_after\":\"f87f0ed4cefe43c759d22dc42111c356c5734036\",\"sole_parent\":\"568e179f7f6ed3d230f098d23613f4f489bec07c\",\"trees\":[\"411562efc8d99ceca677d80b90e6db53c221dfb1\",\"d525f249e83c344693b801e97d0063015eeae838\"],\"both_complete\":true,\"prior_blobs_all_path_mode_type_sha_size_preserved\":11714,\"child_blobs\":11717,\"delta\":\"3 new B10 documents, 0 modifications, 0 deletions\",\"fresh_immutable_fullfiles\":[[14042,\"8eb9fafc75b4330bcd2cd136d1bd35bca7673b72\",\"f4172fb110edc7105e84e80c0f3ad6089e0fe2dc666352ca48863abbba0f8147\"],[689,\"dd229bfeddeb58b3ef34a2fe43c7e409a2375eda\",\"7c7ca20aaab09b9cbb2a67422faf61bbc566ca9435d1f99dfe16599597065093\"],[439308,\"1597f28ce637b64275c1a5fd78931840dd1ac02a\",\"000b63e1f3e221d7e25b1721274cac64b2da49ad9b8a8dff2f9cc5c5d209a479\"]],\"bytes\":454039,\"manifest_payloads\":2,\"nested_raw_hashes_verified\":34,\"new_lean_files\":0,\"new_native\":0,\"new_names\":0,\"B10\":106,\"Theorem1\":\"OPEN\"}"
+    },
+    {
+      "label": "phase1-actual-notice-body.txt",
+      "bytes": 2876,
+      "git_sha": "ef9ecb728f7b316eec3ec09b112c15fd7021dbdf",
+      "sha256": "244d646b292f6cfe5ac7103e2544120d4af366884f4b816bae5b29ca75af03c4",
+      "raw": "【新增 B10｜T28阶段一已实际发布并双读回，现开始唯一证明体】\n\n认领7461121340的精确图/接口包已实际进入main：f87f0ed4cefe43c759d22dc42111c356c5734036，sole parent/expected_sha=568e179f7f6ed3d230f098d23613f4f489bec07c，tree d525f249e83c344693b801e97d0063015eeae838。17:00:32–33 UTC update_ref(force=false)实际success:true。此前主干前移的第三批#1/#7/#2八文档52854B完整吸收，原11714 leaf逐项type/mode/size/Git全部保持。只新增3个本窗文档454039B，无旧文件修改/删除、无Lean源码或新验收名。\n\n[实际提交](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/f87f0ed4cefe43c759d22dc42111c356c5734036)\n[精确计划](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/f87f0ed4cefe43c759d22dc42111c356c5734036/CriticalEmbedding/NewBatch10/MvPolynomialEvalPlan.md)\n[原始记录](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/f87f0ed4cefe43c759d22dc42111c356c5734036/CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-phase1-01/original-records.json)\n\nroot actualPOST 17:00:53–56；独审actualPOST17:00:43–17:01:35；各自fresh GET主ref/commit/完整父子树/3不可变正文，全部hash一致，始末main均f87f0ed4。两原票Git c2aabee83d2d824c20b21b2cb77099ac4511186e（1456B）与c5fbc8463ab7c7657fc7d97c17f27784862ff836（1081B），将随后续实际证明包携带；不冒称包含在自身发表包。\n\nv3只把v2首段更新为已登记状态；数学两头409B/171B、8节点完全不动。34份原字文本/334075B逐双hash一致，含11份角色审票、旧b0fb六pre/post、403失败稿与实际补发、四次锁忙、静态恢复清单；manifest排除自身列另2件。b0fb→4de十提交209最终变更的完整字节身份亦保存，全部为他组路径。静态106名字/导入闭包核验不计重新native。\n\n现才由原theorem_proof唯一写MvPolynomialEval.lean，原definitions_bridge唯一写MvPolynomialEvalChecks.lean，原independent_audit独立审与准备精确类型查询；root仍唯一编译/远端写者。固定P、实线性CLM、非全纯消费者及原#8物理构造边界保持，不新增别的公名。\n\n原生恢复：固定版本1890 Mathlib模块已在本窗只读单根视图汇集，其他7包完整根复用，0新toolchain/硬链；不能向该视图或他窗cache输出。第五次header-only轮17:00:11.524–17:01:01.526在现存critical-lean-build.lock device65040/inode934756等待50s后exit75，commands[]、native_started=false。未把等待或文件存在写成编译通过。仍同一锁、绝不删改/绕开；下一实际活跃会话按此锁串行验收。\n\n仍仅原3直属、无孙代理/新团队/分支/定时/自动唤醒。B10仍106名，Theorem1 OPEN，历史R3/R4 UNKNOWN、原full-main R5 UNEXECUTED；阶段一发表不是停止点。\n"
+    },
+    {
+      "label": "header06-independent.json",
+      "bytes": 1025,
+      "git_sha": "12b63b29fcf881eff38fb96f69074365c68e8c71",
+      "sha256": "8e7e9290ae5c5caf71bda52c3281eac0e0d6c21486ddedf447194aa1d6bc49c6",
+      "raw": "{\"kind\":\"T28 header06 actual output and private direct-runner delta\",\"at\":\"2026-12-06 17:20:18 UTC\",\"receipt\":[4616,\"eaa770a8abcab062283ecf3be5e23f375787d5d0\",\"43db952c8a8062e2c2804df48611a8742761134de445375d9ef4f818155a0dfc\"],\"strict_stdout\":[594,\"0fa90f91cac906ee7b4d8d0886df4d2db312f745\",\"21cdb611b54d265dc55cb39a52e82568e119db9aee2ba666d5d1fb7e6b1bbbac\"],\"exits\":[0,0,0],\"all_stderr_bytes\":0,\"formal\":\"Frozen 566B proposition elaborated. Distinct universes, finite index and real normed source, real-linear CLM into complex, eval at x of each formal pderiv scales same z'_i. No theorem proof.\",\"runner\":[8061,\"36b95b61add6996d50ec3dacae3f0a5690ec66ce\",\"b2a2d4cedc3d52d2c7969e47380c75b24c6975146c2bbb63f1e4b5a1a3bd58b5\"],\"delta\":\"Exactly one manifest path and 3 identity fields changed; reversing four replacements recovered prior 8064B blob 250bf6cb4fe0c0a295619b2d2b9e09026b714eab. Eight listed directories resolve inside private Lake tree.\",\"round01_last_read\":\"WAITING_FOR_EXISTING_LOCKS; 0 commands\",\"accepted_new\":0}"
+    },
+    {
+      "label": "candidate-source-static-review.json",
+      "bytes": 1140,
+      "git_sha": "e1a0f50a5f4910e1ef2370f0855c97e8a0bc968a",
+      "sha256": "ba5e741d8455535a8927f98779a529da94ab9da1c2f4d5b2e6f295b24db52041",
+      "raw": "{\"event\":\"T28 registered sources and independent query; static review\",\"at\":\"2026-12-06 17:05:42 UTC\",\"decision\":\"ready for root strict runs\",\"producer\":[2098,\"5690427d84133e86ccac69f168375f9afe9d3e9c\",\"6502d2ce6674c029f3363349b67568c9f97d94f85f28da1597d1fd5361a3a23b\"],\"consumer\":[834,\"cebc5d7dec2658c752420baffa4d41ed47f88243\",\"7ebe313a7972cb5cc90753c7116445012a9d6b791812f99052b89cde66dbd28d\"],\"headers\":\"409+171B each once; 3 public production imports and one consumer import; 1 theorem, 1 anonymous application; zero placeholder tokens\",\"math\":\"C/add/mul_X induction. Off-diagonal uses j != i, diagonal contributes eval P smul z' j, old derivative contributes z j x smul D_P. Fixed Fin 2 id/conj factors use the named producer, both real derivatives at x. Local rw/simp and strict warnings await Lean.\",\"independent_query\":[692,\"1e2bb5ba113c6a7300d58d0aa92517d9455636be\",\"fc24565394c26fa3fb74bc498c07ef7e0ee1e8e6890338290ba0832ae6e6eee1\"],\"query\":\"Ascribed #check forall exactly matches frozen probe modulo whitespace; #print declaration and #print axioms, zero examples or named declarations.\",\"native_by_reviewer\":0,\"accepted_new\":0}"
+    },
+    {
+      "label": "private-copy-independent.json",
+      "bytes": 1628,
+      "git_sha": "87fcbe0eed55ae2bc975fd36f6643458b9cc6ef4",
+      "sha256": "d775d57b25d828dff37f248cc87e0091dad20c0fe14f75952368a7967314a5f2",
+      "raw": "{\"review\":\"T28 private Lake restoration and revised direct runner; independent local read-only\",\"at\":\"2026-12-06 17:17:01 UTC\",\"receipt_sha256\":\"5d328f84b16bee29cd93e431c9793dca43c84d0f1fcffe14a562a9e31e5128f0\",\"copied_jsonl_sha256\":\"94cecb293bc0740705e7b51bf0367575feac8dc08dd19159dbeb61093f252d71\",\"private_tree\":\"repo/.lake -> /tmp/b10-t28-lake-nrf7106s; owner,0700; 46970 regular files nlink=1, 2742 subdirs; only link packages/batteries/docs/README.md -> ../README.md\",\"manifest_rows\":46968,\"logical_bytes\":2098702024,\"destination\":\"46967 regular rows: exact size,mode,recorded mtime; no source/destination shared inode; one internal tracked symlink\",\"source_recheck\":\"Sizes match; 28170 current followed-source mtimes differ from the recorded time (1878 redirected module paths x 15). All destination mtimes match. No conclusion on when source path was redirected.\",\"byte_recheck\":\"17495 selected rows hashed on both source and destination; 15733676B per side. Includes all 2169 real traces, all 15183 present sidecar hashes and deterministic additional samples; zero byte mismatches. Remaining 2GB not independently rehashed.\",\"pins\":\"10 package HEADs and commit objects + manifest verified; 4 input manifests and 5 project controls matched.\",\"runner\":[8064,\"250bf6cb4fe0c0a295619b2d2b9e09026b714eab\",\"30e3215b77cfcb88650bdcbf6b8004ce4d173981ff3e6a0a1dec34f28aae152c\"],\"runner_scope\":\"Freezes three source identities at entry; only lock syscall may produce SecondLockBusy, releases critical after nonblocking alternate refusal. Actual output and official Lake remain separate gates.\",\"reviewer_native\":0,\"accepted_new\":0}"
+    },
+    {
+      "label": "default-supplement-independent.json",
+      "bytes": 1629,
+      "git_sha": "7de0f9c85aafafafda22fadb463a893296f97a6b",
+      "sha256": "6cf982520144e0c0a2873cc630a6537bc09c80df8dbeffc2ab1fbd9db62820da",
+      "raw": "{\"scope\":\"T28 default cache supplement 02 and official Lake helper; independent local read only\",\"observed_utc\":\"2026-12-06T17:29:55Z\",\"receipt\":[3878,\"fd788b6d6a7f9d2bc403c2f7c4fc888ebdc07669\",\"d8c12e78a36860398851d7638123ecaca245ff2a585c62bb50a8a1e4adb157ab\"],\"new_index\":[3733519,\"c2561d2daa981d2846b6b42a9ff515cbd541dc28\",\"b7aae14d2a057b2bb4510a8fffb44ae864fa3f418fe3e02c66db3706802cf197\"],\"new_full_source_and_destination\":[6457,383669944],\"same_Git_and_SHA256_all\":true,\"owned_regular_singlelink_distinct_inodes\":true,\"overlap_old_46968_paths\":0,\"source_modules_verified\":{\"mathlib\":429,\"batteries\":1,\"globalEmbedding\":1},\"new_trace_files\":431,\"old2169\":{\"size_mtime_nlink_all\":32535,\"digest_recomputed_for_trace_and_hash_files\":17352,\"old_large_artifacts_rehashed\":false},\"default_dependencies\":2589,\"default_project_modules_for_Lake\":2,\"runner\":[5939,\"63817e69f83ff8e53da0de826cc10dd9eb8e296a\",\"bc1d503a99fadd407c0b476ed3815b70da236d7dddb5f1be90044e3f3a10eb85\"],\"result\":\"cache input verification passed; runner changes requested before execution\",\"fix\":[\"Protect post-Popen receipt save inside kill/reap scope before unlocking\",\"Recheck private root and output/cache paths under acquired locks\",\"Package HEADs before only; add after check for a before/after claim\"],\"commands_reviewed\":[\"lake --no-cache build CriticalEmbedding.NewBatch10.MvPolynomialEvalChecks\",\"lake --no-cache build\",\"lake env lean -j 1 -DwarningAsError=true independent typed query\"],\"runner_zero_exit_label\":\"LAKE_COMMANDS_EXIT_ZERO_AWAITING_OUTPUT_AUDIT\",\"reviewer_Lean_Lake_commands\":0,\"cache_restore_Lean_Lake_commands\":0,\"new_native_results\":0}"
+    },
+    {
+      "label": "lake-runner-delta-independent.json",
+      "bytes": 736,
+      "git_sha": "351307698ebe0dcd323c9a3c21b03883ee389d62",
+      "sha256": "8b829a8c298ef833e6bcded1cf71157b5f06564b3c57477aa952292d1baec2b8",
+      "raw": "{\"scope\":\"T28 Lake helper static delta only\",\"observed_utc\":\"2026-12-06 17:31:35 UTC\",\"runner\":[6822,\"d4d7e70ff808cbb304fc386423edc1ea051fac80\",\"8769d9a046f0c4958a6e64c1b4c9fee2afc5dd16765b521a61fb1d76348c4fb3\"],\"reversing_three_hunks_reproduces_prior_5939B_SHA\":true,\"protected_launch_save\":\"lines 76-84; finally stops/reaps a live child before unlocking\",\"locked_path_guards\":\"lines 49-54; pinned .lake target/mode 0700 and 13 resolved destinations for 10 pins\",\"HEAD_guards\":\"lines 61-65,91-95; all 10 compared with frozen pins on normal completion\",\"unchanged_three_commands\":true,\"decision\":\"approved for execution; actual stdout/type/axioms require review\",\"reviewer_native_commands\":0,\"reviewer_locks\":0,\"issued_build_results\":0}"
+    },
+    {
+      "label": "lake-freeze-independent.json",
+      "bytes": 1037,
+      "git_sha": "429a5f0e26d195efd45ca102ed783d26ad090f40",
+      "sha256": "0ed7b53793838daa0ee2a935a0bcd4ed374357810174494c14de166fe39d1c00",
+      "raw": "{\"scope\":\"T28 static manifest and Lake-runner audit\",\"snapshot_utc\":\"2026-12-06T17:39:59Z\",\"freeze\":[10546,\"535be82c6690c079d2c3ceab80e79b2d4107c07c\",\"3257ced5f3cbc797b0737725c7da21d19800cf7483ff25d82f8a981e8fd5ed85\"],\"runner\":[6822,\"d4d7e70ff808cbb304fc386423edc1ea051fac80\",\"8769d9a046f0c4958a6e64c1b4c9fee2afc5dd16765b521a61fb1d76348c4fb3\"],\"full_file_identities_matched\":38,\"files\":\"2 canonical v1 + 1 independent ascribed query + 2 default roots + 3 project config + 30 dependency config\",\"ten_HEADs_and_project_manifest_revisions_match\":true,\"under_lock\":[13,38,10],\"after_completion\":[38,10],\"acceptance\":\"separate strict producer+consumer gates; explicit Checks/default Lake exit0, then fresh strict query exit0; verify each log hash, same FQN full type, declared theorem and only [propext, Classical.choice, Quot.sound]; classify Lake warnings/replays separately\",\"scope_guards\":\"after any source fix archive v1 and freeze new hashes; no 106-name joint query or main theorem acceptance here\",\"reviewer_native\":0,\"new_results\":0}"
+    },
+    {
+      "label": "prepared-review-v1.md",
+      "bytes": 9324,
+      "git_sha": "fb66d7ace468ebf815b7cd9b339183d2d11912d4",
+      "sha256": "d9df0f24a27b8f50da4078077e255200dc6b196628c7b7abc5c8b72c4d947508",
+      "raw": "# T28: actual real derivative of multivariate polynomial evaluation\n\nPrepared review; proof acceptance is pending. The phase-one contract was registered in Issue #1 comment 7461121340 and published at `f87f0ed4cefe43c759d22dc42111c356c5734036`. This document adds no public declaration and changes no contract.\n\n## Frozen contract and same-function requirement\n\n```lean\ntheorem hasFDerivAt_mvPolynomial_eval {ι X : Type*}\n    [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X]\n    (P : MvPolynomial ι ℂ) (z : ι → X → ℂ)\n    (z' : ι → X →L[ℝ] ℂ) (x : X)\n    (hz : ∀ i, HasFDerivAt (z i) (z' i) x) :\n    HasFDerivAt (fun y ↦ MvPolynomial.eval (fun i ↦ z i y) P)\n      (∑ i, MvPolynomial.eval (fun j ↦ z j x) (MvPolynomial.pderiv i P) • z' i) x\n```\n\nThe derivative is real Fréchet differentiation into `ℂ`. Every coordinate derivative is a real continuous linear map. Multiplying such a map by a complex coefficient is valid; the input space need not carry a complex vector-space structure. The index set may be empty, and the source need not be finite dimensional or complete. The polynomial `P` is fixed throughout this statement.\n\nThe actual scalar-valued function in the conclusion is polynomial evaluation at the same coordinates `z i y`. Its derivative is the finite sum of evaluations of the formal partial derivatives of that same `P`. The conclusion does not introduce an unspecified derivative, a surrogate polynomial, an auxiliary function, or an extra differentiability premise.\n\n## Proof and source review\n\nThe candidate uses `MvPolynomial.induction_on`. Constants reduce to `hasFDerivAt_const`; the addition branch combines the two derivative statements using `HasFDerivAt.add` and distributes the finite sum. For `P * X j`, the formal product rule splits the derivative into two sums. The `pderiv i (X j)` sum has exactly one nonzero term. The other sum factors out the common value `z j x`. Their sum is precisely the derivative delivered by `HasFDerivAt.mul` for the same evaluated product.\n\nAt the frozen Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`, the relevant source APIs are in `Mathlib/Algebra/MvPolynomial/{Basic,Eval,PDeriv}.lean` and `Mathlib/Analysis/Calculus/FDeriv/{Const,Add,Mul}.lean`. The candidate imports only `Mathlib.Algebra.MvPolynomial.PDeriv`, `Mathlib.Analysis.Calculus.FDeriv.Mul`, and `Mathlib.Analysis.Complex.Basic`. Existing analytic-composition and univariate polynomial APIs were checked before registration; no replacement polynomial datatype or derivative operator is added.\n\nThe independent anonymous consumer uses the actual polynomial `X 0 * X 1` and the coordinate maps `id` and complex conjugation. It obtains the real derivative of `y ↦ y * star y` by applying T28. Complex differentiability of conjugation is never assumed. The separate query imports the producer, ascribes the entire frozen theorem type, prints the declaration, and prints its transitive axioms.\n\nFrozen source identities before the first native proof run:\n\n| Input | Bytes | Git blob |\n|---|---:|---|\n| `MvPolynomialEval.lean` | 2098 | `5690427d84133e86ccac69f168375f9afe9d3e9c` |\n| `MvPolynomialEvalChecks.lean` | 834 | `cebc5d7dec2658c752420baffa4d41ed47f88243` |\n| Independent ascribed type/declaration/axiom query | 692 | `1e2bb5ba113c6a7300d58d0aa92517d9455636be` |\n\n## Direct consumers without new public wrappers\n\n### The actual cubic witness\n\nThirdBatch06's registered CP contract fixes a field, source basis, row map, label readouts, masks, and one label. Its polynomial variables are `(ρ × β) ⊕ (ρ × (ρ × ν))`. The existing finite instances for `ρ`, `β`, and `ν` give T28's index instance; neither a finite label set `J` nor nonempty indices are needed.\n\nFor complex coefficients, set `P` to that same cubic witness polynomial and let the coordinates be the actual basis coordinates of `A y` and the entries of `Λ y`. The pointwise `eval_cubicWitnessPolynomial` identity then transfers the derivative of the evaluated polynomial to the same actual witness. The caller must provide the real derivatives of those coordinate functions. An algebraic source space with a basis does not by itself supply a norm or a differentiable parameter map.\n\nFor real coefficients, keep the original real data and map coefficients with `MvPolynomial.map Complex.ofRealHom`. `MvPolynomial.eval_map`, `MvPolynomial.eval₂_comp`, and `MvPolynomial.pderiv_map` identify evaluation and partial derivatives after the coefficient map. Compose the real coordinate derivatives with `Complex.ofRealCLM`; if a real-valued derivative is required, compose the result with `Complex.reCLM`. An arbitrary field is not silently assumed to admit a homomorphism into `ℂ`. Total degree at most three alone does not imply coordinate differentiability or a nonzero derivative.\n\nThe CP producer remains owned by ThirdBatch06. At the read snapshot `c281e23db6acb0985268a3250a8a39ba2f5d9d44`, its full plan was published but its production source was not present; this application is a checked contract-level handoff, not an executed CP consumer.\n\n### Fixed Gaussian polynomial rows\n\nFor fixed `m > 0`, write κ = √(2m) and E(P)(Y) = P(κY), with real coordinates Y and complex polynomial values. Take the i-th coordinate derivative to be κ times `Complex.ofRealCLM.comp (ContinuousLinearMap.proj i)`. T28 supplies the actual derivative of E(P). A complex row X acts as the complex linear combination of these real coordinate partial derivatives. It is not passed as a nonreal tangent vector to a real Fréchet derivative.\n\nThe existing `gaussianPolynomialDerivative m X` evaluates to the same directional differential operator. The existing `gaussianPolynomialAdjoint m X` evaluates to the displayed differential expression `-D_(conj X) + 2m (conj X · Y)`. The name of the formal adjoint does not replace the analytic integration-by-parts and domain proof required to identify a Hilbert-space adjoint.\n\nUse the same U returned by `finiteDiagonalCurlInverse_corrected_rows`, with its actual `hm`, diagonal-matrix identity, finite nonresonance hypothesis, and degree bound. Evaluating its polynomial identity at κY and applying T28 to the two corrected polynomials gives compatibility of those same two actual functions. No second inverse, independently chosen correction, or changed cutoff is permitted.\n\nThe normalization and equations refer to the pinned manuscript `60a95780c6dbbfca98a43b67b6837965cf17ff1d`, `papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex`, lines 2643–2709. The original Correction owner retains the whitening and unitary-coordinate realization, Gaussian/chirp factors, full Schwartz forcing, completeness, weighted norms, parameter estimates, and actual physical operator.\n\n### Parameter dependence remains explicit\n\nT28 fixes P. If the coefficients, center, chirp, covariance, or finite inverse vary with an external parameter, the corresponding product and chain rules must include those derivatives. For example P_b = C(b) has a nonzero parameter derivative even when all evaluation coordinates are constant. That is a check on an invalid use of a fixed-polynomial theorem, not a counterexample to the paper.\n\nFor a finite common monomial support, derivatives of varying coefficients can be handled with the existing finite-sum and product rules. If the real whitening matrix varies, differentiating its product with Y includes both matrix and coordinate derivatives. Negative m uses the manuscript's conjugation argument; substituting negative m into a real square root is not that argument.\n\n## Actual verification boundary\n\nThe 566-byte header-only check ran under Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, from 17:17:33.825732 to 17:17:45.326032 UTC on 2026-12-06. The strict command exited 0, with no warnings or errors, and printed the full proposition. It contained no proof body or axiom query. It therefore accepted zero new names.\n\nThe first native proof run has immutable snapshots of the three inputs above and separate author and independent output prefixes. Before this review was prepared, that run was still waiting for the existing shared critical lock and had launched no Lean command. The intended gates are two strict producer builds, two strict actual-consumer builds, and the independent full-type/declaration/axiom query. A planned or queued command is not a successful gate.\n\nThe prepared official Lake run separately builds the actual Checks target and the unchanged default project target, then launches a fresh strict independent query. Its frozen manifest covers 38 source/configuration files and 10 pinned dependency HEADs, checked before and after. Replayed Lake output is distinguished from freshly launched strict queries. Dependency artifacts were copied with their actual source/hash/trace identities into a private writable tree; no fake trace or cache result is used.\n\nB10's accepted inventory remains the previously verified 106 public names. T28 can be added only after its actual strict, type, standard-axiom, and Lake results have been reviewed and published. The default root imports the target proposition; a successful default build is not a proof of Theorem 1. No end-to-end theorem or fatal mathematical counterexample is asserted here.\n"
+    },
+    {
+      "label": "prepared-review-v2-independent.json",
+      "bytes": 835,
+      "git_sha": "6c838281dc51ec4093ff84969a9f1474aa4ccb3c",
+      "sha256": "1cd3e11027df35f1739795237f53b4cf581f6b19c4c9385e0cf2aaa71852157b",
+      "raw": "{\"scope\":\"T28 prepared review v2, static source and observed header only\",\"observed_utc\":\"2026-12-06 17:57:40 UTC\",\"review\":[9653,\"8c93745529561fa4a50831e6c4361eb7e0af154d\",\"1b4cdd99c9ffbcdce04db59721e91094a7059c210ef9bd7b5c526d189448a229\"],\"reversed_four_paragraphs_match_v1\":true,\"phase1_and_producer_header\":[409,\"4df6764d43e737f99dbffa6b584fd3632fa552bb\"],\"frozen_source_B\":[2098,834,692],\"findings\":\"Only index j can contribute and it may vanish. Fin2 id/conj is pending. Same inverse U and degree of forcing curl match original source. The 38 files and 10 pins are future guards.\",\"header06\":{\"input_B\":566,\"strict_exit\":0,\"new_names\":0},\"native01_observation\":\"17:56:45Z receipt WAITING_FOR_EXISTING_LOCKS, native_started=false, commands=[]\",\"decision\":\"approve prepared v2 text\",\"B10_accepted\":106,\"reviewer_native_commands\":0}"
+    },
+    {
+      "label": "import-grammar-independent.json",
+      "bytes": 1038,
+      "git_sha": "d031bf3856f97e74a2512c2d8d44c9908300cbc7",
+      "sha256": "c1356bda911c66e2522f27f29c72d6c890d2c1b550d09703869e4bbf3ef2202d",
+      "raw": "{\"scope\":\"T28 header/default pinned import-closure static crosscheck\",\"utc\":\"2026-12-06 18:02:57 UTC\",\"method\":\"independent token-prefix traversal with line comments, nested blocks, document-command boundary, optional module/prelude/public/meta/all; fixed Lean 4.35 grammar\",\"header\":{\"noncore\":2169,\"missing\":0,\"extra\":0,\"ordered_direct_edges_and_source_modes_match_all\":true,\"distinct_core_boundary_with_Init\":204,\"sorted_names_LF_sha256\":\"f74f4bd35bbeb310d5a6a7c1772a8276dacb1a6e47202a8c1d239e1e39f9b57e\"},\"default\":{\"noncore\":2591,\"packages\":2589,\"project\":2,\"missing\":0,\"extra\":0,\"sorted_names_LF_sha256\":\"93c43f26ecc00fdbd68e27de0cad962c212725a856ac77c9faf48ab137e3713b\"},\"intersecting_modules\":2158,\"source_git_mismatches\":0,\"inline_module_comment_files_each\":8,\"counterfactual_early_stop_missing_each\":187,\"private_artifact_stat\":\"all 2169 header modules have olean/private/server/ir/trace; all 2589 default dependencies have olean/trace; InducedMetric is a legacy module\",\"native_commands\":0,\"locks\":0,\"prior_receipts_changed\":0}"
+    },
+    {
+      "label": "upstream-gram-static-independent.json",
+      "bytes": 1082,
+      "git_sha": "ab83f8fd79a2ed3eabadcbe31d81994519678b48",
+      "sha256": "61c634a8c9de94bb587f549918673b37e3cb6fd147e039a6235468a07c572c42",
+      "raw": "{\"scope\":\"TB04 GramRegularity and TB07 mixed Gram independent static review\",\"observed_utc\":\"2026-12-06 17:46:12 UTC\",\"commit\":\"c281e23db6acb0985268a3250a8a39ba2f5d9d44\",\"intake_sha256\":\"166f9866550f4ba2e5e56aa3c4d9fd089b464dc5aeb2e83ae89786656ffac076\",\"current_intake\":[12,55125],\"earlier_TB04_bodies_crosschecked_by_published_blob\":[4,11505],\"distinct_bodies\":[16,66630],\"TB04\":\"actual ordinary-transpose Gram derivative; full rank of YD; isotropic dimension bound conditional on nondegeneracy and independent rows; strict codimension and ancillary-preserving lift for nullity\",\"TB07\":\"actual two-map normalized cross Gram, both slot orders; common open buffer, support orthogonality, row-specific previous widths; transport expansion retains d and mask derivative costs\",\"boundaries\":\"empty Finsets, Fin 0 and zero tangent dimension supported; instantaneous zero amplitudes do not imply zero fast-fast product; self Gram and concrete packet data remain caller obligations\",\"source_placeholder_tokens\":0,\"mathematical_blockers\":0,\"reviewer_Lean_Lake_commands\":0,\"new_B10_names\":0}"
+    },
+    {
+      "label": "queue-renewal-actual-body.txt",
+      "bytes": 1883,
+      "git_sha": "49ecaef783a3ca22d70003b8eb64f45e9e5f4c48",
+      "sha256": "8eece050a98f4bfdda2602f802e5c56c514169b22c5b69935dff3a3eefbd4b4f",
+      "raw": "【新增批 #10 B10｜T28 原认领续租、实际签名门结果与共享编译队列】\n\n继续认领7461121340，阶段一仍固定f87f0ed4；只用原三个直属，不派生。最新实读main c281e23db6acb0985268a3250a8a39ba2f5d9d44及Issue至7461772151，根12个control/entry/pin和NewBatch10子树均与f87原SHA；新增第三批各图已核边界，特别TB06 CP构造实际坐标多项式、TB10 N02物理载子导数保持原属，不另造包装或重复claim。\n\n签名门header-06于17:17:33.825732–17:17:45.326032 UTC实际执行固定Lean4.35.0 `lean -j 1 -DwarningAsError=true`，exit0且零警错；仅检查566B完整命题、没有证明体/#print axioms，因此不计新增声明。原五个锁忙回执原样保留。T28 producer2098B/5690427d、真实id/conj匿名consumer834B/cebc5d7d及独立692B完整type/#print query冻结。唯一direct-native会话29411自17:18:56.481228排队，至此次实读receipt仍WAITING_FOR_EXISTING_LOCKS/native_started=false/commands=[]，不得误报实际证明通过。\n\n我们仍以现有critical dev65040/inode934756等待，取得后对另一个原inode934757非阻塞申请；不会双锁死等、重建锁或停止他组。17:25收到TB02 DK正在真实补编依赖的状态后继续等待。请当前正常持锁root在方便的边界给出当前阶段/是否仍活跃，以排除遗留锁等待；无需中断任务或让出未完成的同锁门。此为当前交互中的一次队列核对，没有定时或自动唤醒。\n\n现有10固定依赖和所需真实缓存已物化到本窗私有可写目录，源码、对象、真实hash/trace均对齐；没有伪造缓存或共享路径写入。后续官方显式Checks/default Lake及fresh strict query的38文件/10pin冻结清单已独审，尚未启动第二个native。当前仍106名已验，T28待实际证明及Lake门，Theorem1 OPEN，继续推进。\n"
+    },
+    {
+      "label": "shared-live-progress-actual-body.txt",
+      "bytes": 946,
+      "git_sha": "481b8a2a0292d873b89ecf3d74f5f3b67c4222d9",
+      "sha256": "0c75581d2b6be411938250ce0801b8b443f5779f5467422d335c6d9b4a63ef85",
+      "raw": "【B10→共享编译队列｜只读确认当前原生仍在推进】\n\n为回应本窗7461818397及第三批#6的状态核对，root只读了已登记DK实际日志 `/workspace/scratch/777bb40701e5/repo/CriticalEmbedding/ThirdBatch02/Verification/dictionary/dk-attempt01/native.log`：观测时44680B，mtime=2026-12-06T17:50:06.497667Z，末段实际Built从[3172/3178]推进至[3201/3205]，最后为Mathlib.CategoryTheory.Limits.Shapes.Kernels (5.8s)。对应1493B receipt尚无最终exit，不能据此报DK通过；这是活跃补编证据，也没有推定还剩几个模块。\n\n本窗没有进入该目录写入、获取/修改他组锁或运行第二个编译。T28唯一会话29411继续原critical队列；原3直属在等待间已读完c281新增35份canonical源124089B，核对T26真实投影消费、同样本Diophantine/切片/有限逆和真实Gram边界，无重复claim。无需中断DK。Theorem1与T28待验状态均保持。\n"
+    }
+  ],
+  "phase1_publication_events": {
+    "commit": "f87f0ed4cefe43c759d22dc42111c356c5734036",
+    "root_pre": {
+      "candidate": "f87f0ed4cefe43c759d22dc42111c356c5734036",
+      "parent": "568e179f7f6ed3d230f098d23613f4f489bec07c",
+      "tree": "d525f249e83c344693b801e97d0063015eeae838",
+      "before": 11714,
+      "after": 11717,
+      "allOldUnchanged": true,
+      "added": [
+        {
+          "path": "CriticalEmbedding/NewBatch10/MvPolynomialEvalPlan.md",
+          "bytes": 14042,
+          "git_sha": "8eb9fafc75b4330bcd2cd136d1bd35bca7673b72",
+          "sha256": "f4172fb110edc7105e84e80c0f3ad6089e0fe2dc666352ca48863abbba0f8147"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-phase1-01/original-records.json",
+          "bytes": 439308,
+          "git_sha": "1597f28ce637b64275c1a5fd78931840dd1ac02a",
+          "sha256": "000b63e1f3e221d7e25b1721274cac64b2da49ad9b8a8dff2f9cc5c5d209a479"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-phase1-01/manifest.json",
+          "bytes": 689,
+          "git_sha": "dd229bfeddeb58b3ef34a2fe43c7e409a2375eda",
+          "sha256": "7c7ca20aaab09b9cbb2a67422faf61bbc566ca9435d1f99dfe16599597065093"
+        }
+      ],
+      "actualRef": "568e179f7f6ed3d230f098d23613f4f489bec07c",
+      "nativeAcceptance": 0
+    },
+    "cas_request": {
+      "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+      "branch_name": "main",
+      "sha": "f87f0ed4cefe43c759d22dc42111c356c5734036",
+      "expected_sha": "568e179f7f6ed3d230f098d23613f4f489bec07c",
+      "force": false
+    },
+    "cas_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "success": true
+      },
+      "isError": false
+    },
+    "cas_started": {
+      "current_time": "2026-12-06 17:00:32 UTC"
+    },
+    "cas_ended": {
+      "current_time": "2026-12-06 17:00:33 UTC"
+    },
+    "notice_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "id": 7461272086
+      },
+      "isError": false
+    },
+    "actual_notice_readback": {
+      "id": 7461272086,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461272086",
+      "created_at": "2026-12-06T17:03:45Z",
+      "updated_at": "2026-12-06T17:03:45Z",
+      "body": "【新增 B10｜T28阶段一已实际发布并双读回，现开始唯一证明体】\n\n认领7461121340的精确图/接口包已实际进入main：f87f0ed4cefe43c759d22dc42111c356c5734036，sole parent/expected_sha=568e179f7f6ed3d230f098d23613f4f489bec07c，tree d525f249e83c344693b801e97d0063015eeae838。17:00:32–33 UTC update_ref(force=false)实际success:true。此前主干前移的第三批#1/#7/#2八文档52854B完整吸收，原11714 leaf逐项type/mode/size/Git全部保持。只新增3个本窗文档454039B，无旧文件修改/删除、无Lean源码或新验收名。\n\n[实际提交](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/f87f0ed4cefe43c759d22dc42111c356c5734036)\n[精确计划](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/f87f0ed4cefe43c759d22dc42111c356c5734036/CriticalEmbedding/NewBatch10/MvPolynomialEvalPlan.md)\n[原始记录](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/f87f0ed4cefe43c759d22dc42111c356c5734036/CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-phase1-01/original-records.json)\n\nroot actualPOST 17:00:53–56；独审actualPOST17:00:43–17:01:35；各自fresh GET主ref/commit/完整父子树/3不可变正文，全部hash一致，始末main均f87f0ed4。两原票Git c2aabee83d2d824c20b21b2cb77099ac4511186e（1456B）与c5fbc8463ab7c7657fc7d97c17f27784862ff836（1081B），将随后续实际证明包携带；不冒称包含在自身发表包。\n\nv3只把v2首段更新为已登记状态；数学两头409B/171B、8节点完全不动。34份原字文本/334075B逐双hash一致，含11份角色审票、旧b0fb六pre/post、403失败稿与实际补发、四次锁忙、静态恢复清单；manifest排除自身列另2件。b0fb→4de十提交209最终变更的完整字节身份亦保存，全部为他组路径。静态106名字/导入闭包核验不计重新native。\n\n现才由原theorem_proof唯一写MvPolynomialEval.lean，原definitions_bridge唯一写MvPolynomialEvalChecks.lean，原independent_audit独立审与准备精确类型查询；root仍唯一编译/远端写者。固定P、实线性CLM、非全纯消费者及原#8物理构造边界保持，不新增别的公名。\n\n原生恢复：固定版本1890 Mathlib模块已在本窗只读单根视图汇集，其他7包完整根复用，0新toolchain/硬链；不能向该视图或他窗cache输出。第五次header-only轮17:00:11.524–17:01:01.526在现存critical-lean-build.lock device65040/inode934756等待50s后exit75，commands[]、native_started=false。未把等待或文件存在写成编译通过。仍同一锁、绝不删改/绕开；下一实际活跃会话按此锁串行验收。\n\n仍仅原3直属、无孙代理/新团队/分支/定时/自动唤醒。B10仍106名，Theorem1 OPEN，历史R3/R4 UNKNOWN、原full-main R5 UNEXECUTED；阶段一发表不是停止点。\n"
+    },
+    "serialization_note": "Event objects retain their stored fields; only records labelled raw claim original text bytes. Original root/independent post receipts and notice body are separately preserved verbatim above."
+  },
+  "current_source_review": {
+    "from": "f87f0ed4cefe43c759d22dc42111c356c5734036",
+    "at": "c281e23db6acb0985268a3250a8a39ba2f5d9d44",
+    "tree": "222595d6dbad9c73265b07cae204edfca00c08d0",
+    "canonical_sources_full_read": 35,
+    "canonical_source_bytes": 124089,
+    "source_identity_table": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/All.lean",
+        "bytes": 149,
+        "git_sha": "464ce1687d13a33a6d600394a93f351760777b7e",
+        "sha256": "d2a4eec9065b18185a68393139f0066ed9611e69269852d3a0de02e2178ceed3"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/Checks.lean",
+        "bytes": 1329,
+        "git_sha": "5ebea4026908af48d632ccf484c628ed29d418c1",
+        "sha256": "b8083acca67a69c5447823cdf9f420091075f731358204efd6819ce62a5c0bcc"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/MatrixChecks.lean",
+        "bytes": 1296,
+        "git_sha": "d78b952795401adc526b4cb60d4f11a71d8953d2",
+        "sha256": "57106979fd8979e389eabc791ead077e7d8dcacdcb1a1200a0852b1f4ec28695"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean",
+        "bytes": 5538,
+        "git_sha": "573a8312ae4ce00840679d101b34030ea4ed12a8",
+        "sha256": "15250823ea7835dc3d21c9e5eb7190470ebfeaa8ecaf0ddc7469d1485f7e9872"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean",
+        "bytes": 3239,
+        "git_sha": "3947d5d401d1d04e8c8f9e4a543e4fadcf697b52",
+        "sha256": "cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean",
+        "bytes": 2041,
+        "git_sha": "cf78ec4fdb5c1da13202130fdc6bcbd7d068b045",
+        "sha256": "c4245e30cd50709fd6e9fa60acca5ae7484b401e5315f3c3bb3eed4c27a12599"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean",
+        "bytes": 4660,
+        "git_sha": "b8e5c5f6412d856a7b5121810b945d8e81b09d7e",
+        "sha256": "37675628d12ab9b8901fb3042d1e7db65089a3354ed41900f9cb9358382e081e"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/CommonShortNull.lean",
+        "bytes": 4188,
+        "git_sha": "1eaf889dd5e58aa8d0e18663f71bbc85e4a65375",
+        "sha256": "457ea79560369c83efaa06fbaa3aed78dcde660cf52b7d1651d9a9d7cd21d38d"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch03/CommonShortNullChecks.lean",
+        "bytes": 2490,
+        "git_sha": "71173abb4e727ad442d9cac02920ea78719ab801",
+        "sha256": "f2948759aca719d6e4a808e8334edb66d88d2fd91e5470938c254549636db2e0"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/All.lean",
+        "bytes": 133,
+        "git_sha": "ee285815c54ead7895a4567a74c2cfece24a5a92",
+        "sha256": "30b26c70a91ea723c825a019ab7e7dfbfd59de78db86499a0ad7be9037453014"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Checks.lean",
+        "bytes": 868,
+        "git_sha": "63c9851ad10aa2e1c473665eda37001f29c4244b",
+        "sha256": "1dae171dd7eaaf73d960b552d7c85d3b0e0b316990f006fdfea62fa4fe531fbd"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/HomogeneousFrame.lean",
+        "bytes": 4409,
+        "git_sha": "4d008e159d8d62c6d36d33a61efbe97fb890c7a1",
+        "sha256": "b8c394c8fed9b17cf30632b62ebbf8a463e99ef9b83989794e0e4fdb126b2678"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/All.lean",
+        "bytes": 338,
+        "git_sha": "7c57b4c8d7e7982e0e7dba70549a721100a5f37d",
+        "sha256": "1630a9abca0e8d136a7b242a36932673ac6f75e1ccfd908f0db39d6700b659b1"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/Checks.lean",
+        "bytes": 2229,
+        "git_sha": "7f69f25e226b3d0c634a3a31b59be833c9cc5870",
+        "sha256": "b26ff117d196a51d117cc413296bf68a80c417f9a9eb9d2ae2522e41a5914634"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/CompactRootExceptions.lean",
+        "bytes": 3593,
+        "git_sha": "d273031f1f2ed9a1b6d560881bffe3b53a63096a",
+        "sha256": "8e42b81a32445c6b76cb75a9157e5b70d5585e986106fe1eaa12b213e48ab46b"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean",
+        "bytes": 3609,
+        "git_sha": "140a552889437316262e97a608501faa4e743506",
+        "sha256": "e2f4781565c4827a52bd56c3c80c5de31d427cb686a708637956a51a8a025e86"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/EquatorialNaturality.lean",
+        "bytes": 1088,
+        "git_sha": "3241146c0ffb6d4470c7e1963cd3a301885296f8",
+        "sha256": "b6b9a7a13ed97708c0d03c28f86f106ed9abb0b7a89e1b3e6c706d8c8b2d0d27"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean",
+        "bytes": 5055,
+        "git_sha": "475c7841a52000cfa31f9b96dcf33d66cfe295b8",
+        "sha256": "7a4009c0210f9e8b28d6ef32126490500eb4b7427f21ac7f1a7366cdaa59ae63"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/U1OnlyChecks.lean",
+        "bytes": 275,
+        "git_sha": "96c395922e1b95ce8fb45b476e40a586c2cc0d15",
+        "sha256": "14c157c2e4b21feab21003931d07b6644b03673c03d3a8e25a0dd776105d823d"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean",
+        "bytes": 2213,
+        "git_sha": "cce69086805b2272fc2b5551a08025aea4907535",
+        "sha256": "35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean",
+        "bytes": 4337,
+        "git_sha": "584cf10bbbecedc220d54a8660b3722966cda0c7",
+        "sha256": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean",
+        "bytes": 5168,
+        "git_sha": "4a87afc6d95f6c41efa2b39d370870a3b72f7266",
+        "sha256": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/All.lean",
+        "bytes": 204,
+        "git_sha": "fa4ebf2aaf04469bd5e8aacb55c9c1b9e038c5e6",
+        "sha256": "b4ca56a4f0f5ed3e3a2f8366afb72d83018db2f901c4fd838e739ab47661513a"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/Checks.lean",
+        "bytes": 2495,
+        "git_sha": "93ebe8ec3ebba0cfc8867977de854204ab9f5d1d",
+        "sha256": "600ff1c2d97d39b563623cc9dbb64d56175ae4668bffdc127061ef518e2056c4"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/IndependentChecks.lean",
+        "bytes": 10257,
+        "git_sha": "96bbd387af0d5cf23b9d6ef26a8106533a054207",
+        "sha256": "30d90473039ff734836f0a46b987b205dd10efda979869ee8da33c0492e3794d"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/MixedGramJets.lean",
+        "bytes": 8895,
+        "git_sha": "85b32e0a9a040af9128de9704b616c77552513f4",
+        "sha256": "79f0f67467de86ed44b8af8da778fdba12faa59add1736e64250409dc47e400c"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/MixedGramTensor.lean",
+        "bytes": 5282,
+        "git_sha": "97a5f8f96c7d1540747499afc57002b7049fa6fd",
+        "sha256": "b59c1f03463b8d379cd9f606f70f3c78cbee1ab1281991a23b2210b499bc9454"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/PhysicalMixedGram.lean",
+        "bytes": 5762,
+        "git_sha": "9d18ae4a716c7a4e73c0c5f39a5eba59a36ce3ed",
+        "sha256": "350a4aa05ccabae1fe6ddb16984d959011553069589403c78a734f8254a52c7f"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/TerminalMixedGram.lean",
+        "bytes": 6610,
+        "git_sha": "d3762b8d79462ba078f445da2bad18f0a33307f3",
+        "sha256": "1cac0364e7520137aa190c02064e59b87b5b0cea9b25540580ebde0355322c98"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/TransportedResidualGram.lean",
+        "bytes": 6709,
+        "git_sha": "0be96edcf206c9f756c7c27d76aae0f8705c8fea",
+        "sha256": "b538c32107fb25093102a221b073fc444c11f1bd6ecf312a1341d646cedf09bb"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/TransportIndependentChecks.lean",
+        "bytes": 3501,
+        "git_sha": "5c77d02692970c79b57aaf272fcbfbc7e0cc9d16",
+        "sha256": "bd7072f1cac485e68015a111698b2cf06cf7ddaa0a5007625ae2c87c8d60281b"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch08/DiophantineBadSet.lean",
+        "bytes": 6555,
+        "git_sha": "d18e6f406edc659c292ec810feb1ddac8947b7ad",
+        "sha256": "684b4fb53158dbf5905d49965c00b6c27cc98f6b541e29a7dc0347949fb28bf5"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch08/IndependentChecks.lean",
+        "bytes": 2728,
+        "git_sha": "d6f5ad955f2dae9f3501070f83b6e1c0bf679ce5",
+        "sha256": "f4f4a43ffb9c5c9dcbac4a7a41bbd08c9a3be3e28c1148894cb2a3a9cf136932"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/Checks.lean",
+        "bytes": 2361,
+        "git_sha": "258a7db6fea7fdcf57ae3e631a0b03d9094bff96",
+        "sha256": "b8d3ba36925b704f73a48996f9fe7bdcc46de938da8160df979cd85d4912a1d0"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
+        "bytes": 4485,
+        "git_sha": "3cd89cfff3484a29c8370215d146bf67856eca7f",
+        "sha256": "77d562a7eb85df3f87c0a78f037f654c47943ac18ff32b31d294434dfa45e7ef"
+      }
+    ],
+    "source_texts_embedded_here": false,
+    "native_acceptance": false,
+    "scope_notes": [
+      "The actual TB02 projected-immersion source directly calls B10 T26 at the same linear parameter.",
+      "The same-law slice and Diophantine estimates can feed existing original-Correction arithmetic and finite inverse APIs; actual geometric law and common selection remain caller obligations.",
+      "TB04 and TB07 static audit is preserved above; no B10 theorem count is increased."
+    ]
+  },
+  "preparation_main_guard": {
+    "base": "8fca0be84c61f46747b0cbcd608d5a6e7052e0a4",
+    "tree": "f19bade6e6b461317ca10e5cec6aec5dce8f67e6",
+    "method": "Complete root/CE and every changed subtree, retaining identical full sibling trees from prior actual reads",
+    "entries": 12933,
+    "blobs": 12110,
+    "since_c281_commits": 9,
+    "since_c281_full_body_reads": 45,
+    "since_c281_full_body_bytes": 327317,
+    "since_c281_source_changes": 0,
+    "since_c281_added": 31,
+    "since_c281_modified": 14,
+    "removed": 0,
+    "changes_outside_original_foreign_scopes": 0,
+    "our_subtree": "857dff3f31efabc5e6342ce6fbb3a71d83836e89",
+    "public_controls_and_pins_unchanged": true,
+    "new_AGENTS_or_claims_paths": false,
+    "changed_file_identity_table": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterHandoff.md",
+        "bytes": 7464,
+        "git_sha": "d3f8f295e378df7f22be76264bd7228eab01a3bc",
+        "sha256": "da1f35397d2059f806970b3bec97e38259c767b372a52ff7c643f12273666ebb"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch02/dag.json",
+        "bytes": 4438,
+        "git_sha": "21b46989aae1a70c8bc22ff6b2483df9afa6223a",
+        "sha256": "e5e05cc3ed5054dbded3263d65b1962f74060140b6503e62a257ed4bc3feb477"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch02/NormalFrame/PLAN.md",
+        "bytes": 5772,
+        "git_sha": "839b6703c2682aaae468c41160c5b20218ba84a1",
+        "sha256": "624721698ade511877f7fa458b94256cead82378b6edd87a25a383e7b0ab8bec"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/quotient-family-declaration.txt",
+        "bytes": 1248,
+        "git_sha": "3f57ba82d6b981cdcc95e0d00f092121ab30b6a1",
+        "sha256": "389ea7eea5af28eee044dba135c4da7f3d61575f1ca41924e88a350734a3220f"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/QuotientFamilyPlan.md",
+        "bytes": 9365,
+        "git_sha": "75bf6bd23c89d499e0ddeca01ee025f5b4858473",
+        "sha256": "fc081a2bc091b955dec9a74768b6331b7891fb0625cdfad8dedcc9f4dc59ef07"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/CANCELLATION_REUSE_REVIEW.md",
+        "bytes": 30618,
+        "git_sha": "b8944f66d22efee18678dc02d99dd87fad7ded29",
+        "sha256": "17d4af6447414264b51642d7910dc5fbc8bede14cc84971f965c0827efd1f9e1"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+        "bytes": 8961,
+        "git_sha": "aec6ea33b7d72e3cf9b772676eff42aa79547336",
+        "sha256": "d25258fb5b64533cdcd034f72ff3539bdbc8bfc5dc9a4192f8e0916ee6e95ac5"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/EMBEDDING_REUSE_REVIEW.md",
+        "bytes": 10985,
+        "git_sha": "a6197167aafa6b7535ce46cad8eefb15c10e8603",
+        "sha256": "9dc40c00a3e39e7f4d8e030c2a55f22b3e3b52643b942628f73772591f20ba1f"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/REUSE.md",
+        "bytes": 13588,
+        "git_sha": "e7118f6a7e921c9773a6b7c9d3fc6c4832cca7c2",
+        "sha256": "d0c8dc942ab36c04035e605c6649e73c026e8dfd9e528ba4a3944dc70249be8d"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/TARGET_CONTRACT_REVIEW.md",
+        "bytes": 6565,
+        "git_sha": "99d91bb8832c6562b256732f46e375bf0ed19936",
+        "sha256": "1c322c2cecbb8d3261fb0979b2703979c9152d77018e185ad43c871a63aab766"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/k2-c1-main-provenance.json",
+        "bytes": 1123,
+        "git_sha": "519edb1c80e0e41fb4474fb44cda8d339ffcd4ed",
+        "sha256": "d8ee260f2a7e5dea3b466f84e4d02e2c4645a9380cfc50459fed6625723a33e3"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/k2-candidate-dependency.json",
+        "bytes": 890,
+        "git_sha": "505bc127b395ea992d7d5a381224c4194052ed4b",
+        "sha256": "acb6bed2c84993ca657d2bdbcc31aa9794c8baf769d2c77d62c15a3e59c4130e"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch05/verification/k3-plan-publication.json",
+        "bytes": 2147,
+        "git_sha": "d80c1372fe3fd7573fd42d6031cb1055ef153521",
+        "sha256": "8814d1bfbb833f341145846c7c9a0ce76324dcb862c0bb4601a2c0e60b5b1f31"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+        "bytes": 7276,
+        "git_sha": "ce37625f49ac9d70573bd492d03398c69563853d",
+        "sha256": "60f64a5209678f9be42a87162b9e1779e6b36ea46663d62ea6613182ae459af9"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/PhysicalCubicConsumerPlan.md",
+        "bytes": 5007,
+        "git_sha": "11e16f86472aa4bcb079093ba7655c1466048894",
+        "sha256": "0bba3ddf38d62c6b5101326440f788ccb8e7b407e8521804826ea775e3e9e7e5"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/PhysicalCubicConsumerReview.md",
+        "bytes": 4035,
+        "git_sha": "c3fc22935f343c8882465bd51851c85949ffc64e",
+        "sha256": "aa21f55a63cdf002a4a6a64344b2fba94d8a64830fc1f508db284476ce89a137"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/cp-phase1-independent-readback.json",
+        "bytes": 1583,
+        "git_sha": "cea812aa98801a9080e838c591ab0c4ffceaba6a",
+        "sha256": "ecf48aa96812315399678ea9b25e508d78c0019de81ff407228d6e85eade0db9"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/cp-phase1-publication.json",
+        "bytes": 2403,
+        "git_sha": "13d9b6079315ec5f20b820025eae2a9275839554",
+        "sha256": "e37f925a30a83d8dcbb4a6bbb4f79e153629f9455d30d5fff9a870fd849e2797"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-release-publication.json",
+        "bytes": 14772,
+        "git_sha": "95353dbac2fa18644f963f2aa4908ed3d7072f8e",
+        "sha256": "fc6b8b437d7f63393ca1dd9ebd96dae35ded720b3fd9c20f39b749dfd083d76c"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/STRONG_DONOR_BLUEPRINT.md",
+        "bytes": 10078,
+        "git_sha": "84ec72347345a4e6ada124a36d03459618b08fc7",
+        "sha256": "fcf85a1f8fa6b5f2f527b2aac6116071037e287b494f872437997588565781ec"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/AUDIT.md",
+        "bytes": 13305,
+        "git_sha": "35314341f6b066132dc2a10bd221e85362def21c",
+        "sha256": "1e80380ec9731b15502e7da9e0745320cf3b1ce53aed0f1d88fac9e42c1d4539"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/BLUEPRINT.md",
+        "bytes": 15617,
+        "git_sha": "277f20efcda8c7110a83da54e4b3c84f291d3f7e",
+        "sha256": "cffcb874d0022492647259cb9de8db01fe69425a4c250002087018f94ce2b12a"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/dependencies.json",
+        "bytes": 8049,
+        "git_sha": "65d152788572222e12845f235815419dfa24bf06",
+        "sha256": "cd4142e44e4eaef06f949a0defb30f61e7b4ad1e1098a57306f35239388b8266"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/INTERFACES.md",
+        "bytes": 26174,
+        "git_sha": "5e8334d9a03d806e2bbb352c07c2168b8053f1b2",
+        "sha256": "49616974a568708d5d3eaa673d9518ae2332511406184abfaa33b5a360b16470"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/README.md",
+        "bytes": 3246,
+        "git_sha": "42fe2099de9a7255c91ec0ba7cd6103957ab6d7b",
+        "sha256": "6797eeb7ba25f6d5560de4f031d9f2ce4d7b31d780b32e6e321f73fc47c32f35"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/REUSE.md",
+        "bytes": 28753,
+        "git_sha": "f8fc983e1ff5fb56daeb65bb7031b4a5d158537d",
+        "sha256": "ab9ebcfc29b4e8d9fdf9168105b24b62fce58726fbcececb083e58a97c42c396"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/BLUEPRINT.md",
+        "bytes": 8792,
+        "git_sha": "7034785eab06715eca2ec9f8c390b9ea80c743db",
+        "sha256": "7e57ad5ff161f807d387333feeb161f4aee77f3cd91d2deba5daad76c7c18b13"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/CARRIER_REUSE_PACKET.json",
+        "bytes": 1980,
+        "git_sha": "ac8b5c6bfa8f704f39b408f92a434fac4d1e92f5",
+        "sha256": "2a35a2b19b5a787f22ac7f528595ec84f4324d73a7658e84c2ef6f77163bdb7a"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/CARRIER_TREE_PHASE1_MANIFEST.json",
+        "bytes": 3113,
+        "git_sha": "01e9122a22e04b05c57068cf54d1d11269518dec",
+        "sha256": "a63dd07748b4715db64e0e01c8f2cdb94c5ae7e2778d5909591f385d5760d811"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/CARRIER_TREE_PHASE1.md",
+        "bytes": 8001,
+        "git_sha": "24fa9e891830f0e56349012c93c14dd9bb7460ed",
+        "sha256": "07ca20f1c8cf8c8ae8d2bce9c278d5e6b0b70384ed28812d33e06b96e44cdeec"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/interfaces/N02Tree.lean.txt",
+        "bytes": 992,
+        "git_sha": "0335237ba0641a6d9164b1c9d8e3bb618598a8a4",
+        "sha256": "647f1cc25db2d0f53fccba8b021ad090d531e4d102f57387a2ef26329c69ac5a"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/README.md",
+        "bytes": 14186,
+        "git_sha": "9f8d78253730c1eae51d921bf5f7f8aca039a02f",
+        "sha256": "28e3bef50f5a1297c87cd285cad7e1e739537eada180d8c84b74c8794db2df2c"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-api-errata.md",
+        "bytes": 1854,
+        "git_sha": "ae87659a62abe6eae2c22f377b8669880765f9e4",
+        "sha256": "ca2aa00e3501730a5e964075f21f68ca685fc6b64c2ead832748b9d0f9db6426"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-transport-reuse.md",
+        "bytes": 3511,
+        "git_sha": "1e0c11da5ce6719aa98b04b79701b95294050895",
+        "sha256": "c47432d459b38373c6101360f40942ad007f59a42b50c1e7750eaedf6f244bef"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-tree-independent.md",
+        "bytes": 2932,
+        "git_sha": "be1cc2be2da9122f8f65845fad5a1e152774ba62",
+        "sha256": "75385c6c8b48bad60a0e3a1a835a4021903b7ee9ac586badab692f02d34a5b55"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-tree-plan.md",
+        "bytes": 3641,
+        "git_sha": "eb79b7e5f5c592ef3cc35b79bec8d6d9f6a71483",
+        "sha256": "d51a60eae8427e4c7bd7082eaccd23a9a08a5f10bfc73ca9de2ff28f460ac9f2"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-tree-proof-review.md",
+        "bytes": 3854,
+        "git_sha": "ac8122dd83559c62f68b99cd7f4bb78ef5683dcc",
+        "sha256": "bf08049dd063904a6eb370ce2471b081ea2ec94b75a2df1153f4be5886186761"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/reviews/net-carrier-product-reuse.md",
+        "bytes": 5114,
+        "git_sha": "050ac6eae7ec495ba687b1342f259a09a01fb84f",
+        "sha256": "c2c01cb4aea5b3c62cebded46e281ac91955612cb1e4125b9215eaf0e7216b78"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+        "bytes": 8397,
+        "git_sha": "7f1d3651fda1ffa636c688c40b6302a3dc90c691",
+        "sha256": "10632fa5e2400be71f701a951b030ee37e1dfa339d78103ee15b012ee03149bd"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/CARRIER_TREE_PHASE1_PREFLIGHT.json",
+        "bytes": 475,
+        "git_sha": "c8bc9e856c80f0a243126903dba9e6b8414b433f",
+        "sha256": "d52c4e500498d28ef54ef538ad39d41da6578e84596b37dad5540db64c6c9cbd"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/CarrierNativeVerificationPlan.md",
+        "bytes": 3000,
+        "git_sha": "e1c5c99cbce9bdaef7809cce6e88693c4dce1ea6",
+        "sha256": "525fea6c981838314d5b3012868baa97b6ed848630ed813620010131dca06033"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/n02-phase1-independent.md",
+        "bytes": 2047,
+        "git_sha": "56fc25967886c60211d87229c386d27291344874",
+        "sha256": "c4c871e1dfff636d2bab48963d284243a66e076aba8efe23f94be7762d7dca66"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/n02-phase1-publication.json",
+        "bytes": 7366,
+        "git_sha": "326d98e5dfd83e552a15af05ff2d098943d6c278",
+        "sha256": "2a9ac9869b4981bff4856bb0a8c5917304cba46b1c7671a1435531b34ec665f9"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/n02-reuse-independent.md",
+        "bytes": 2063,
+        "git_sha": "e3661fe9c99c05be2196a31ce76c526183704d82",
+        "sha256": "7af5b5134bc416e7d114bb037ac6cd6bdbe0ca24de48b60a506ebb779706196d"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/n02-reuse-publication.json",
+        "bytes": 2537,
+        "git_sha": "ae42dfa4a1717e516e13d067314e83e5059764a1",
+        "sha256": "5a94c60f9e802bf31df7e4e3de293a97a4be8144548b9220e025c2bf657c9d88"
+      }
+    ],
+    "exact_publication_parent": "Will be identified by actual later CAS and post-publication readbacks; this is only the prepared base."
+  },
+  "claim_guard": {
+    "complete_read_at_1749_count": 701,
+    "complete_read_at_1749_last": 7461903699,
+    "complete_read_at_1749_ordered_body_sha256": "41b315fdf4f51be748a009fd34c47bef3a0b5196e8a792f85c9508e844c22f4f",
+    "latest_page8_read_count": 21,
+    "latest_page8_last": 7462230710,
+    "page9_empty": true,
+    "existing_claim": 7461121340,
+    "renewal": 7461818397,
+    "scope": "No new claim or public name. Original windows and ThirdBatch CP/carrier/Gram/normal-frame scopes retained."
+  },
+  "retained_gates": {
+    "header": "header-06 actual strict proposition-only exit0; zero new names",
+    "proof": "First direct-native proof session was still waiting in the last receipt read while this packet was prepared. Its live logs are deliberately not snapshotted as final results.",
+    "lake": "Prepared only; require actual explicit/default build and fresh strict declaration/type/axiom query.",
+    "published_source": "Canonical T28 production source remains excluded from this documentation-only archive.",
+    "historical_inventory": "Prior 106-name native acceptance remains the distinct b304a112 record; no historical UNKNOWN was reclassified."
+  }
+}
