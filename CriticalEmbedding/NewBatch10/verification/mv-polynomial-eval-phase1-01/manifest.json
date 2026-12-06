@@ -1,0 +1,18 @@
+{
+  "schema": "B10.T28.phase1.manifest.v1",
+  "scope": "Two payloads only. This manifest excludes itself. No new Lean proof body.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/MvPolynomialEvalPlan.md",
+      "bytes": 14042,
+      "git_sha": "8eb9fafc75b4330bcd2cd136d1bd35bca7673b72",
+      "sha256": "f4172fb110edc7105e84e80c0f3ad6089e0fe2dc666352ca48863abbba0f8147"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-phase1-01/original-records.json",
+      "bytes": 439308,
+      "git_sha": "1597f28ce637b64275c1a5fd78931840dd1ac02a",
+      "sha256": "000b63e1f3e221d7e25b1721274cac64b2da49ad9b8a8dff2f9cc5c5d209a479"
+    }
+  ]
+}
