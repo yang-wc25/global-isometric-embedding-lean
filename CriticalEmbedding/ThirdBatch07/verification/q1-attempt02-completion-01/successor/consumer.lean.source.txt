@@ -1,0 +1,61 @@
+import CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram
+
+/-! An independent consumer of the complete frozen quadratic-remainder interface. -/
+
+noncomputable section
+
+open scoped ContDiff
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
+open CriticalEmbedding.Installation.NativeCircleJets CriticalEmbedding.Installation.DonorGramJets
+open CriticalEmbedding.Installation.NormalStrain CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+
+namespace CriticalEmbedding.ThirdBatch07.TerminalQuadraticIndependentChecks
+
+variable {n N : ℕ} {ι κ : Type*}
+local notation "D" => EuclideanSpace ℝ (Fin n)
+local notation "V" => EuclideanSpace ℝ (Fin N)
+
+#check @CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram.terminal_quadratic_remainder_jets
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram.terminal_quadratic_remainder_jets
+
+set_option synthInstance.maxHeartbeats 100000 in
+example
+    (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S ⊆ O)
+    (I : Finset ι) (L : Finset κ)
+    (a : ι → D → ℝ) (U : ι → D → V) (b : κ → D → ℝ) (Vd : κ → D → V)
+    (A P : ι → ℝ) (B Q : κ → ℝ) (old tangent : D → V)
+    (μ C t Lt : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (hC : 0 < C)
+    (ht : 0 ≤ t) (ht₁ : t ≤ 1) (v w : D) (hv : ‖v‖ ≤ 1) (hw : ‖w‖ ≤ 1)
+    (hold : DifferentiableOn ℝ old O)
+    (htangent : JetBudget (J+1) nativeScale O S tangent Lt)
+    (ha : ∀ i ∈ I, JetBudget (J+1) nativeScale O S (a i) (A i))
+    (hU : ∀ i ∈ I, ContDiffOn ℝ (J+1 : ℕ) (U i) O)
+    (bU : ∀ i ∈ I, WeightedJetBound J nativeScale S (U i) (P i))
+    (dU : ∀ i ∈ I, positiveJets J S (U i) (t * P i))
+    (hb : ∀ j ∈ L, JetBudget (J+1) nativeScale O S (b j) (B j))
+    (hV : ∀ j ∈ L, ContDiffOn ℝ (J+1 : ℕ) (Vd j) O)
+    (bV : ∀ j ∈ L, WeightedJetBound J nativeScale S (Vd j) (Q j))
+    (dV : ∀ j ∈ L, positiveJets J S (Vd j) (t * Q j))
+    (horth : ∀ x ∈ O, ∀ i ∈ I, ∀ j ∈ L,
+      x ∈ tsupport (a i) → x ∈ tsupport (b j) → inner ℝ (U i x) (Vd j x) = 0) :
+    let main := μ • packetPosition I a U
+    let strong := (μ / (2*C)) • packetPosition L b Vd
+    let Z := main + strong + μ^2 • tangent
+    let oldMixed := fun x =>
+      inner ℝ (fderiv ℝ old x v) (fderiv ℝ Z x w) +
+      inner ℝ (fderiv ℝ Z x v) (fderiv ℝ old x w)
+    let H := (2:ℝ)^J
+    let H₁ := (2:ℝ)^(J+1)
+    let Am := ∑ i ∈ I, A i * P i
+    let Ad := ∑ j ∈ L, B j * Q j
+    let Ax := H₁ * (Am + Ad / (2*C))
+    JetBudget J nativeScale O S
+      (fun x => (coordinateGram (old+Z) x v w - coordinateGram old x v w -
+        oldMixed x - coordinateGram main x v w) / μ^2)
+      (H^3 * Am * Ad * (2*t+t^2) / C + (H/4) * (H₁*Ad)^2 / C^2 +
+        μ * (H * (2*Ax*Lt + Lt^2))) :=
+  CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram.terminal_quadratic_remainder_jets
+    J O S hO hSO I L a U b Vd A P B Q old tangent μ C t Lt hμ hμ₁ hC ht ht₁ v w hv hw hold
+    htangent ha hU bU dU hb hV bV dV horth
+
+end CriticalEmbedding.ThirdBatch07.TerminalQuadraticIndependentChecks

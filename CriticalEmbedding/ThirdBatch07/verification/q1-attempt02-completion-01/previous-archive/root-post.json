@@ -1,0 +1,223 @@
+{
+  "kind": "root-publication-readback",
+  "commit": "193210cf92d1bf4258d334ff00a7c1384c63b086",
+  "parent": "1386d056809d1f390d24b2d00ac59dae75a11b69",
+  "recorded_utc": "2026-12-06T21:10:46.077Z",
+  "publication": {
+    "expected_sha": "1386d056809d1f390d24b2d00ac59dae75a11b69",
+    "force": false,
+    "result": "success"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/sources/StrongDonorUniformGramChecks.lean.source.txt",
+      "bytes": 5326,
+      "git": "b46d1fc9b0a4b33b3d52537d16fb14df14bd501c",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/assembly/private-first.lean.source.txt",
+      "bytes": 4217,
+      "git": "5fa14bbd682bca7d36e4ed92f93d0869db13532a",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/assembly/independent-example.lean.source.txt",
+      "bytes": 1108,
+      "git": "f6dabf9fb1f73e7376973394b400df8f27e3d496",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/assembly/assembly.json",
+      "bytes": 1596,
+      "git": "631f83e35309bd665a42992831548dd26c34bbe5",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/imports.json",
+      "bytes": 9351,
+      "git": "660d79767ffe6f5ebd04c890750e048dc1e64c4c",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/phase1/root-post.json",
+      "bytes": 5167,
+      "git": "bb95bd4bfec7ff2abb80c267e28a85caf16710fd",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/phase1/independent-post.json",
+      "bytes": 2723,
+      "git": "56c99fa33673afe49582a06ce7ea69af6ae72fea",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/future-all-minimal-imports.md",
+      "bytes": 4463,
+      "git": "a434fb0c63e99564c64d5f97b7ff521bc91ba3cd",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/native-verification-order.md",
+      "bytes": 11761,
+      "git": "fc84943c69404ff1860b24013eb5ee9169f4d8a9",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/native-verification-order-first.md",
+      "bytes": 9828,
+      "git": "2ad6ee94cfba4e562f24b5907cd8332a3c07cedb",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/complete-type-and-anonymous-evidence.md",
+      "bytes": 6877,
+      "git": "945155748f47b20a3ac61ba34f9779ea83c3a794",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/current.py.source.txt",
+      "bytes": 11494,
+      "git": "b8e463cc0d15f0ecd3f8dedb67ab627779216951",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/first.py.source.txt",
+      "bytes": 7534,
+      "git": "831b13b19f777a781b4aa2d388ab58e26a7f85b6",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/second.py.source.txt",
+      "bytes": 11643,
+      "git": "c8c075204e70a216e6f87a90ba750ef80203d04a",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/independent-review.md",
+      "bytes": 2253,
+      "git": "cd7d1534892ab0510920d208b25e6561f580454a",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/atomic-filesystem-check.json",
+      "bytes": 504,
+      "git": "42ab8522f3386a6cd72fe1e3ac4d8ccaba3ca612",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/MANIFEST.json",
+      "bytes": 8568,
+      "git": "7046e53bb6d6959441efebb04f213b9975cf2ef0",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/README.md",
+      "bytes": 3678,
+      "git": "049a0f3814b3aa374216f21f8c99fce8db477aa5",
+      "equal": true
+    }
+  ],
+  "total_bytes": 108091,
+  "main_at_post_readback": "419e6d105abbeedf0b7235913dd8c653e714e05a",
+  "comparison": {
+    "compare": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "merge_base": "1386d056809d1f390d24b2d00ac59dae75a11b69",
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/MANIFEST.json",
+        "status": "added",
+        "sha": "7046e53bb6d6959441efebb04f213b9975cf2ef0"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/README.md",
+        "status": "added",
+        "sha": "049a0f3814b3aa374216f21f8c99fce8db477aa5"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/assembly/assembly.json",
+        "status": "added",
+        "sha": "631f83e35309bd665a42992831548dd26c34bbe5"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/assembly/independent-example.lean.source.txt",
+        "status": "added",
+        "sha": "f6dabf9fb1f73e7376973394b400df8f27e3d496"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/assembly/private-first.lean.source.txt",
+        "status": "added",
+        "sha": "5fa14bbd682bca7d36e4ed92f93d0869db13532a"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/atomic-filesystem-check.json",
+        "status": "added",
+        "sha": "42ab8522f3386a6cd72fe1e3ac4d8ccaba3ca612"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/current.py.source.txt",
+        "status": "added",
+        "sha": "b8e463cc0d15f0ecd3f8dedb67ab627779216951"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/first.py.source.txt",
+        "status": "added",
+        "sha": "831b13b19f777a781b4aa2d388ab58e26a7f85b6"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/independent-review.md",
+        "status": "added",
+        "sha": "cd7d1534892ab0510920d208b25e6561f580454a"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/second.py.source.txt",
+        "status": "added",
+        "sha": "c8c075204e70a216e6f87a90ba750ef80203d04a"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/imports.json",
+        "status": "added",
+        "sha": "660d79767ffe6f5ebd04c890750e048dc1e64c4c"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/phase1/independent-post.json",
+        "status": "added",
+        "sha": "56c99fa33673afe49582a06ce7ea69af6ae72fea"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/phase1/root-post.json",
+        "status": "added",
+        "sha": "bb95bd4bfec7ff2abb80c267e28a85caf16710fd"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/complete-type-and-anonymous-evidence.md",
+        "status": "added",
+        "sha": "945155748f47b20a3ac61ba34f9779ea83c3a794"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/future-all-minimal-imports.md",
+        "status": "added",
+        "sha": "a434fb0c63e99564c64d5f97b7ff521bc91ba3cd"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/native-verification-order-first.md",
+        "status": "added",
+        "sha": "2ad6ee94cfba4e562f24b5907cd8332a3c07cedb"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/native-verification-order.md",
+        "status": "added",
+        "sha": "fc84943c69404ff1860b24013eb5ee9169f4d8a9"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/sources/StrongDonorUniformGramChecks.lean.source.txt",
+        "status": "added",
+        "sha": "b46d1fc9b0a4b33b3d52537d16fb14df14bd501c"
+      }
+    ]
+  },
+  "independent_readback": "intake/c07-r12-validation-archive-independent-readback.json",
+  "qualification": "Only candidate/data/verification preparation archive. Canonical Lean files and accepted inventory unchanged; historical queue snapshot at 2026-12-06T21:03:28.301041+00:00 retained. Native completion and independent proof gates remain separate."
+}

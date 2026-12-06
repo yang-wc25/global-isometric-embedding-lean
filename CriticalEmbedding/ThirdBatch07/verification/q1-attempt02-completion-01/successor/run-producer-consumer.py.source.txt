@@ -1,0 +1,195 @@
+"""Run a C07 producer build, strict source check and existing consumer in one locked session."""
+
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import subprocess
+import sys
+
+
+# Share the independent runner's paths, digest format and exact kernel-answer parser.
+COMMON_PATH = Path(__file__).resolve().with_name('run-independent-consumer.py')
+common = runpy.run_path(str(COMMON_PATH))
+ROOT, REPO, LAKE, LOCK = (common[key] for key in ('ROOT', 'REPO', 'LAKE', 'LOCK'))
+digest, now, source_path = (common[key] for key in ('digest', 'now', 'source_path'))
+LOCK_ID = (65040, 934756)
+HEADER_TOKEN = re.compile(r"\s+|--[^\n]*|/-|[\w'.]+|.", re.DOTALL)
+BLOCK_EDGE = re.compile(r'/-|-/')
+MODIFIERS = {'public', 'private', 'meta', 'all'}
+
+
+def import_tokens(text):
+    """Read only tokens consumed by the import header, skipping nested Lean comments."""
+    pos = 0
+    while pos < len(text):
+        token = HEADER_TOKEN.match(text, pos)
+        word = token.group()
+        pos = token.end()
+        if word == '/-':
+            depth = 1
+            while depth:
+                edge = BLOCK_EDGE.search(text, pos)
+                if edge is None:
+                    raise ValueError('Unterminated Lean block comment in the import header.')
+                depth += 1 if edge.group() == '/-' else -1
+                pos = edge.end()
+        elif not (word.isspace() or word.startswith('--')):
+            yield word
+
+
+def project_imports(data):
+    tokens = iter(import_tokens(data.decode('utf-8')))
+    word = next(tokens, None)
+    while word is not None:
+        if word in {'module', 'prelude'} or word in MODIFIERS:
+            word = next(tokens, None)
+            continue
+        if word != 'import':
+            return
+        name = next(tokens, None)
+        while name in MODIFIERS:
+            name = next(tokens, None)
+        if not name or not re.fullmatch(r"[\w']+(?:\.[\w']+)*", name):
+            raise ValueError(f'Unrecognized Lean module name in import header: {name!r}')
+        if name == 'CriticalEmbedding' or name.startswith('CriticalEmbedding.'):
+            yield name
+        word = next(tokens, None)
+
+
+def snapshot(consumer):
+    waiting = [consumer]
+    sources = {}
+    while waiting:
+        name = waiting.pop()
+        if name not in sources:
+            data = (REPO / source_path(name)).read_bytes()
+            sources[name] = digest(data)
+            waiting.extend(project_imports(data))
+    return {'sources': sources, 'configs': {
+        name: digest((REPO / name).read_bytes()) for name in common['CONFIGS']}}
+
+
+def verify_lock(lock):
+    held = os.fstat(lock.fileno())
+    named = LOCK.stat()
+    if (held.st_dev, held.st_ino) != LOCK_ID or (named.st_dev, named.st_ino) != LOCK_ID:
+        raise RuntimeError('Shared lock descriptor or path has changed identity.')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ('label', 'producer', 'consumer', 'theorem'):
+        parser.add_argument(key)
+    args = parser.parse_args()
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', args.label):
+        parser.error('The run label must be a directory basename.')
+    if not all(re.fullmatch(common['OWN_NAME'], name)
+               for name in (args.producer, args.consumer, args.theorem)):
+        parser.error('Producer, consumer and public theorem must belong to C07.')
+    if args.producer == args.consumer:
+        parser.error('Use separate producer and independent consumer modules.')
+
+    logs = ROOT / 'build-logs' / args.label
+    logs.mkdir(exist_ok=False)
+    strict = [str(LAKE), 'env', 'lean', '-j1', '-DwarningAsError=true']
+    plan = [
+        ('native.log', [str(LAKE), 'build', '+' + args.producer, '--fail-fast']),
+        ('producer-strict.log', [*strict, str(source_path(args.producer))]),
+        ('consumer-strict.log', [*strict, str(source_path(args.consumer))]),
+    ]
+    receipt = {'state': 'PREPARING', 'created': now(), 'producer': args.producer,
+               'consumer': args.consumer, 'theorem': args.theorem, 'cwd': str(REPO),
+               'lock': {'path': str(LOCK), 'dev': LOCK_ID[0], 'inode': LOCK_ID[1]},
+               'runners': {p.name: digest(p.read_bytes()) for p in (Path(__file__), COMMON_PATH)},
+               'plan': [{'log': name, 'argv': argv} for name, argv in plan],
+               'commands': [], 'input_checks': []}
+
+    def save():
+        temporary = logs / 'receipt.tmp'
+        temporary.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + '\n')
+        temporary.replace(logs / 'receipt.json')
+
+    def check(stage, lock):
+        verify_lock(lock)
+        current = snapshot(args.consumer)
+        matches = current == receipt['before']
+        entry = {'stage': stage, 'at': now(), 'unchanged': matches,
+                 'manifest': digest(json.dumps(current, sort_keys=True).encode())}
+        if not matches:
+            entry['observed'] = current
+        receipt['input_checks'].append(entry)
+        save()
+        if not matches:
+            raise RuntimeError(f'Project sources or pinned configurations changed at {stage}.')
+
+    def run_gate(name, argv):
+        step = {'log': name, 'argv': argv, 'started': None, 'ended': None, 'exit_code': None}
+        receipt['commands'].append(step)
+        save()
+        log = logs / name
+        try:
+            with log.open('xb') as out:
+                requested = now()
+                with subprocess.Popen(argv, cwd=REPO, env=env, stdout=out,
+                                      stderr=subprocess.STDOUT) as process:
+                    step['started'] = requested
+                    step['pid'] = process.pid
+                    save()
+                    step['exit_code'] = process.wait()
+        finally:
+            step['ended'] = now()
+            if log.exists():
+                step['log_digest'] = digest(log.read_bytes())
+            save()
+        return step['exit_code']
+
+    try:
+        receipt['before'] = snapshot(args.consumer)
+        if args.producer not in receipt['before']['sources']:
+            raise ValueError('The producer is absent from the frozen consumer import closure.')
+        for kind in ('producer', 'consumer'):
+            name = getattr(args, kind)
+            data = (REPO / source_path(name)).read_bytes()
+            if digest(data) != receipt['before']['sources'][name]:
+                raise RuntimeError(f'{kind} changed during snapshot.')
+            (logs / (kind + '.lean.txt')).write_bytes(data)
+        env = dict(os.environ, PATH=f'{LAKE.parent}:/usr/local/bin:/usr/bin:/bin',
+                   LEAN_NUM_THREADS='1')
+        with LOCK.open('r') as lock:
+            check('queued', lock)
+            receipt.update(state='WAITING_FOR_LOCK', queued=now())
+            save()
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            receipt.update(state='RUNNING', lock_acquired=now())
+            save()
+            check('lock_acquired', lock)
+            for name, argv in plan:
+                check('before ' + name, lock)
+                try:
+                    code = run_gate(name, argv)
+                finally:
+                    check('after ' + name, lock)
+                if code != 0:
+                    raise RuntimeError(f'{name} exited {code}.')
+            axioms = common['parse_axioms']((logs / 'consumer-strict.log').read_text(), args.theorem)
+            receipt['axioms'] = {args.theorem: axioms}
+            if not set(axioms) <= common['STANDARD']:
+                raise RuntimeError(f'Nonstandard public theorem axioms: {axioms!r}.')
+            receipt.update(state='PASSED', ended=now())
+            save()
+    except (OSError, RuntimeError, ValueError) as err:
+        receipt.update(state='FAILED', ended=now(), diagnostic=str(err))
+        save()
+    print(json.dumps({key: receipt.get(key) for key in
+                      ('state', 'producer', 'consumer', 'theorem', 'axioms', 'diagnostic')}))
+    if receipt['state'] == 'PASSED':
+        return 0
+    return next((s['exit_code'] for s in receipt['commands'] if s['exit_code']), 1)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-12-06T21:14:00.041450+00:00",
+  "module": "CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram",
+  "old_attempt": "q1-attempt02",
+  "old_source": {
+    "bytes": 10451,
+    "git": "2327eae364c11842a840e2b8f9671545a998c971",
+    "sha256": "392b546853733e347f1ee37d2197809eebb4a312d3be5bb5745a59968d3658bc"
+  },
+  "candidate_source": {
+    "bytes": 10440,
+    "git": "33eaf074a13defb53ba6b0dc749a034cc70ad748",
+    "sha256": "42dd49bb0220d854bbf4a812b8c051665a144c5a6df625d89470c2a2e97e4070"
+  },
+  "exact_removed_bytes_utf8": "  <;> ring\n",
+  "removed_bytes": 11,
+  "all_other_source_bytes_identical": true,
+  "public_header_change": false,
+  "frozen_public_header": {
+    "bytes": 1930,
+    "git": "461e3b3eaee6ac28684b7b265a1d204bbc8e8d24"
+  },
+  "trigger": {
+    "producer_lake_exit": 0,
+    "producer_strict_exit": 1,
+    "diagnostic": "line101 unused <;> and ring; no semantic change"
+  },
+  "new_native_result": null
+}
