@@ -1,0 +1,78 @@
+{
+  "schema": "third-batch05-reuse-review-publication-v1",
+  "commit": "439e00ad1e349a08615342b7863a628fd5871bd1",
+  "parent": "8960d9f04f12a33aa5e9ffc72ac9252e6afcfc24",
+  "tree": "8a709100a873a5479b0be3ed504f7302686d6de8",
+  "expected_sha": "8960d9f04f12a33aa5e9ffc72ac9252e6afcfc24",
+  "force": false,
+  "update_ref_success": true,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/REUSE.md",
+      "bytes": 13588,
+      "git_blob": "e7118f6a7e921c9773a6b7c9d3fc6c4832cca7c2",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 8961,
+      "git_blob": "aec6ea33b7d72e3cf9b772676eff42aa79547336",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/TARGET_CONTRACT_REVIEW.md",
+      "bytes": 6565,
+      "git_blob": "99d91bb8832c6562b256732f46e375bf0ed19936",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/EMBEDDING_REUSE_REVIEW.md",
+      "bytes": 10985,
+      "git_blob": "a6197167aafa6b7535ce46cad8eefb15c10e8603",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/CANCELLATION_REUSE_REVIEW.md",
+      "bytes": 30618,
+      "git_blob": "b8944f66d22efee18678dc02d99dd87fad7ded29",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/k3-plan-publication.json",
+      "bytes": 2147,
+      "git_blob": "d80c1372fe3fd7573fd42d6031cb1055ef153521",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/k2-candidate-dependency.json",
+      "bytes": 890,
+      "git_blob": "505bc127b395ea992d7d5a381224c4194052ed4b",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/k2-c1-main-provenance.json",
+      "bytes": 1123,
+      "git_blob": "519edb1c80e0e41fb4474fb44cda8d339ffcd4ed",
+      "equal": true
+    }
+  ],
+  "independent_full_readback": {
+    "reviewer": "original direct audit agent",
+    "files": 8,
+    "bytes": 74877,
+    "full_content_and_git_equal": true
+  },
+  "tree_preservation": {
+    "root_siblings": 12,
+    "critical_siblings": 29,
+    "old_owned_leaves": 124,
+    "new_owned_leaves": 130,
+    "added": 6,
+    "modified": 2,
+    "foreign_changes": 0,
+    "AGENTS": [],
+    "method": "complete root/CriticalEmbedding sibling Merkle preservation and complete owned subtree"
+  },
+  "new_Lean_declarations": 0,
+  "new_native_executions": 0
+}

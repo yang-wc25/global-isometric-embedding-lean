@@ -244,3 +244,25 @@ certify Theorem 1. No proof of the prescribed-metric endpoint is claimed here.
 The first cache attempt failed with no disk space and the executor then lost
 the local working directory. Version queries had succeeded; no new proof build
 had run. This failure is retained and will not be relabelled by later successes.
+
+
+### K4: actual bundle sections over compact manifold marks
+
+[Claim 7462519288](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7462519288)
+adds one complementary BadCover leaf under the existing K1 subgraph.
+`K4_BLUEPRINT.md` freezes its complete imports, 1267-byte public head and five
+private proof obligations; `k4-declaration.txt` contains the same head verbatim.
+`SectionRootExceptions.lean` will be the sole producer and `K4Checks.lean` its
+independent consumer. This phase-one update contains no K4 proof body or native
+result. Both full readbacks precede implementation.
+
+K4 starts from joint ambient C¹ germs of the same section of a possibly
+nontrivial bundle over the actual compact mark manifold. It proves the closed
+relations and local root rectangles required by K1. B10 already pays zero-point
+frame independence, and C1 already pays Euclidean root separation; neither is
+reimplemented. The conclusion tests the actual mark tangent space, not a radial
+ambient extension of a sphere or a pair of projective representatives.
+The original Stress geometric inputs and full BadCover remain with their owner.
+
+K2/K3 remain separate frozen candidates pending their actual native gates;
+the accepted published declaration count stays eighteen.

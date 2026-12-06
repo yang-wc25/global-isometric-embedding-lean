@@ -133,3 +133,27 @@ contracts and their fixed-source dependencies.
   sources, exact target dimension, the same map and prescribed metric, and
   the universe-parametric threshold witness. The target remains a Prop
   definition, not a proved endpoint theorem.
+
+
+## K4 compact manifold marks: existing zero-derivative machinery
+
+The additional abstract section consumer is registered at
+[7462519288](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7462519288).
+Its full reuse and five-step proof map are in `K4_BLUEPRINT.md`. The fixed
+B10 `SectionZeroDerivative.lean` blob `7fb2a520115f6e639464caeda1707d614b0155ca`
+proves equality of the actual-fiber derivatives in two atlas frames at a zero.
+It does not define a separate public vertical-derivative operator. K4 expands
+that same expression with `trivializationAt` in a local `let`. The sibling
+`SectionZeroNaturality.lean` blob `dc00dfb06226074bd800fb5e0809fce5a28ac2fe`
+provides zero-derivative naturality for a varying fiberwise map; it is useful
+for geometric identification but is not a required duplicate proof.
+
+At the fixed B10 release `b6e73956045684e95eb39f74583c9d17338d6565`, the root and
+independent reviewer each read the original round-2 receipt and both strict
+logs in full: four real zero exits, the complete public type, and only the
+standard three Lean axioms. K4 itself has no native result in this packet.
+The canonical frame is not assumed continuous: a single fixed chart and frame
+are used around each mark, then B10 identifies the result at all nearby zeros.
+K1 handles the actual compact mark space globally, including cross-chart pairs.
+No new projective atlas, global bundle frame or geometric Stress section is
+claimed by this window.

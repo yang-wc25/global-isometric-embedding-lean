@@ -157,6 +157,39 @@
       "candidate_check_git_blob": "eaeed4e884b8cee0331e962f81d1f55768006bf2",
       "published_plan_commit": "cf896296a9687a6ccdf0c8a1c79b2e484d5986cf",
       "plan_readback": "verification/k3-plan-publication.json"
+    },
+    {
+      "id": "T05-K4",
+      "parent": "BadCover",
+      "file": "SectionRootExceptions.lean",
+      "checks": "K4Checks.lean",
+      "plan": "K4_BLUEPRINT.md",
+      "frozen_head": "k4-declaration.txt",
+      "frozen_head_sha256": "1ebe4b9bb61a1f05166971074649d30520c7719e9d4c24d9c8bc618168d7b96c",
+      "dependencies": [
+        "T05-K1",
+        "ThirdBatch01/TB01.C1",
+        "NewBatch10.sectionVerticalDerivativeAtZero_eq",
+        "Mathlib.Bundle.Trivialization.contMDiffAt_iff",
+        "Mathlib.isInvertible_mfderiv_extChartAt",
+        "Mathlib.ContinuousLinearMap.isOpen_injective"
+      ],
+      "private_obligations": [
+        "joint ambient coordinate germs in one fixed mark chart and frame",
+        "zero-set and intrinsic vertical derivative identification at every point in that chart",
+        "root and singular-root relations closed from local coordinates",
+        "common parameter/mark rectangle of root uniqueness via C1",
+        "K1 projection along the actual compact mark space"
+      ],
+      "output": "closed singular-or-two-zero parameter set of the same actual bundle section over compact manifold marks",
+      "owner": "proof",
+      "status": "phase-one-registered-body-not-written-native-not-started",
+      "public_name": "CriticalEmbedding.ThirdBatch05.isClosed_two_or_singular_section_zero_preimage",
+      "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7462519288",
+      "upstream_B10_source_git_blob": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "upstream_B10_release": "b6e73956045684e95eb39f74583c9d17338d6565",
+      "publication_gate": "exact-head plan full readback before body; actual strict/fresh/type/axiom/explicit-Lake gates before source release",
+      "ownership_boundary": "no geometric projective atlas, actual Stress section or incidence, low-rank cover, normal bundle or Thom ownership"
     }
   ],
   "unpaid": [
@@ -181,9 +214,9 @@
       "completion": "not claimed"
     }
   ],
-  "local_status_time_utc": "2026-12-06T17:19:34Z",
+  "local_status_time_utc": "2026-12-06T18:29:22.952216+00:00",
   "published_phase_one_commit": "9ada607fcffe86521c6c8625c0f011717e5c8e41",
-  "latest_intake_main": "d0ec2707e700a314bcbb668288c7f52f08c3329d",
+  "latest_intake_main": "74a82624c2c166d37011e7518f60aab671e68fda",
   "continuation_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461022390",
   "release_note": "RELEASE.md",
   "published_U1_commit": "7793831c64ea1a9e96f47eb5c00ccff357395841",

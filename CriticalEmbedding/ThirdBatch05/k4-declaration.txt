@@ -1,0 +1,23 @@
+theorem isClosed_two_or_singular_section_zero_preimage
+    {Q P EB B F : Type*} [TopologicalSpace Q]
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
+    [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) 1 B]
+    [CompactSpace B]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {D : B → Type*} [∀ z, AddCommMonoid (D z)] [∀ z, Module ℝ (D z)]
+    [∀ z, TopologicalSpace (D z)] [TopologicalSpace (TotalSpace F D)]
+    [FiberBundle F D] [VectorBundle ℝ F D]
+    [ContMDiffVectorBundle 1 F D 𝓘(ℝ, EB)]
+    (s : (p : P) → (z : B) → D z) (g : Q → P) (hg : Continuous g)
+    (hs : ∀ (q : Q) (z : B),
+      ContMDiffAt ((𝓘(ℝ, P)).prod 𝓘(ℝ, EB))
+        ((𝓘(ℝ, EB)).prod 𝓘(ℝ, F)) 1
+        (fun x : P × B => TotalSpace.mk' F x.2 (s x.1 x.2)) (g q, z)) :
+    let V (p : P) (z : B) : TangentSpace 𝓘(ℝ, EB) z →L[ℝ] D z :=
+      let e := trivializationAt F D z
+      (e.symmL ℝ z).comp
+        (mvfderiv 𝓘(ℝ, EB) (fun w => (e (TotalSpace.mk' F w (s p w))).2) z)
+    IsClosed {q : Q |
+      (∃ z : B, s (g q) z = 0 ∧ ¬ Function.Injective (V (g q) z)) ∨
+      ∃ a b : B, a ≠ b ∧ s (g q) a = 0 ∧ s (g q) b = 0}
