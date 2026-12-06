@@ -190,6 +190,37 @@
       "upstream_B10_release": "b6e73956045684e95eb39f74583c9d17338d6565",
       "publication_gate": "exact-head plan full readback before body; actual strict/fresh/type/axiom/explicit-Lake gates before source release",
       "ownership_boundary": "no geometric projective atlas, actual Stress section or incidence, low-rank cover, normal bundle or Thom ownership"
+    },
+    {
+      "id": "T05-Q1",
+      "parent": "BadCover",
+      "file": "SmoothQuotientCovering.lean",
+      "checks": "Q1Checks.lean",
+      "plan": "Q1_BLUEPRINT.md",
+      "frozen_head": "q1-declaration.txt",
+      "frozen_head_sha256": "f791f2ea3b4614efa513258a7c0199e9f6280c2b2a43c319fc2746e48564f5ac",
+      "dependencies": [
+        "Mathlib.IsQuotientCoveringMap.apply_eq_iff_mem_orbit",
+        "Mathlib.IsLocalHomeomorph.chartedSpace",
+        "Mathlib.symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn",
+        "Mathlib.contMDiffAt_iff_target",
+        "Mathlib.PartialDiffeomorph"
+      ],
+      "private_obligations": [
+        "covering lift after projection locally equals one fixed smooth deck map",
+        "smooth transitions in both directions between two actual covering sheets upstairs",
+        "compatibility of exactly the covering-induced chart atlas",
+        "projection smoothness in the actual target chart",
+        "smoothness of every actual covering local inverse"
+      ],
+      "output": "IsManifold and IsLocalDiffeomorph for the literal quotient covering and its induced ChartedSpace",
+      "owner": "proof",
+      "status": "registered-before-proof-no-native-result",
+      "public_name": "CriticalEmbedding.ThirdBatch05.isManifold_and_isLocalDiffeomorph_of_quotientCovering",
+      "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7463117653",
+      "publication_gate": "exact-head plan root and independent full readback before body; strict/fresh/full-type/axiom/explicit-Lake gates before source release",
+      "ownership_boundary": "generic covering quotient only; no concrete projective sign-action covering witness, actual Stress mark atlas, bundle, section or incidence ownership",
+      "reuse_basis": "Mathlib 56a00585 TODO plus existing abstract atlas-composition lemma; Yang 3f5c2a6b planar and torus special cases retained"
     }
   ],
   "unpaid": [
@@ -214,9 +245,9 @@
       "completion": "not claimed"
     }
   ],
-  "local_status_time_utc": "2026-12-06T18:29:22.952216+00:00",
+  "local_status_time_utc": "2026-12-06T19:10:34Z",
   "published_phase_one_commit": "9ada607fcffe86521c6c8625c0f011717e5c8e41",
-  "latest_intake_main": "74a82624c2c166d37011e7518f60aab671e68fda",
+  "latest_intake_main": "7c85327330576c8e638509d8cee4cec5bcf3f434",
   "continuation_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461022390",
   "release_note": "RELEASE.md",
   "published_U1_commit": "7793831c64ea1a9e96f47eb5c00ccff357395841",

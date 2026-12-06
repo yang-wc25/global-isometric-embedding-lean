@@ -157,3 +157,27 @@ are used around each mark, then B10 identifies the result at all nearby zeros.
 K1 handles the actual compact mark space globally, including cross-chart pairs.
 No new projective atlas, global bundle frame or geometric Stress section is
 claimed by this window.
+
+
+## Q1 generic smooth covering quotient
+
+The complementary library leaf registered at
+[7463117653](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7463117653)
+is specified in `Q1_BLUEPRINT.md`. Fixed Mathlib `56a00585` constructs the
+covering-induced ChartedSpace but still lists its IsManifold and smooth
+projection as TODOs in `Instances/Quotient.lean`, blob
+`ad47eba40579275e63276759b4fc2ff9b1ec00c0`. Its existing
+`symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn`, in Atlas blob
+`a53e487ac5a111d4b27e8f5dd42d0cb21becb383`, pays the general model-with-corners
+chart calculation once the actual upstairs sheet transitions are smooth.
+
+The same original reuse agent inspected all 3,784 tracked Lean sources of
+globalEmbedding `3f5c2a6b` and 1,660 matching current target Lean sources.
+Yang's existing `PlanarAntipodalSmoothAtlas` blob
+`4de5719f485679bef11b80590d758feddfcbfac7` and PeriodOneTorus chains are complete
+special cases, not arbitrary-covering producers. Q1 retains their scope,
+uses the same elementary fixed-deck germ argument, and calls Mathlib's
+abstract groupoid lemma without reproducing their coordinate calculations.
+The complete fixed source map, licenses, ownership boundary and independent
+review are in the blueprint. No dependency/pin change or geometric projective
+atlas claim is made; this packet adds no proof body or native result.

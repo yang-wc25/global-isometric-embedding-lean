@@ -1,0 +1,70 @@
+{
+  "schema": "third-batch05-k4-plan-publication-v1",
+  "commit": "8af627fbbff082f9bf6f72f49736efc8788897ed",
+  "parent": "74a82624c2c166d37011e7518f60aab671e68fda",
+  "tree": "661dfbb965eefd003857917ecef3d67be06ce7ea",
+  "expected_sha": "74a82624c2c166d37011e7518f60aab671e68fda",
+  "force": false,
+  "update_ref_success": true,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/K4_BLUEPRINT.md",
+      "bytes": 17550,
+      "git_blob": "b181e0d3bb798545488887ce43cc9fbbd5a7e970",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/k4-declaration.txt",
+      "bytes": 1267,
+      "git_blob": "3677cc2ceafc5d088519a86499d8e85176bcf7a8",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 10896,
+      "git_blob": "a0100ce5da8ee9c1c05e67f00315820a008d4fef",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/BLUEPRINT.md",
+      "bytes": 14126,
+      "git_blob": "264ce3e7b220306d13efdf2d13f65832cb000cb8",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/REUSE.md",
+      "bytes": 15080,
+      "git_blob": "0feb198a3a3a93c35ea0685e51a5e1885c29b8ed",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/reuse-review-publication.json",
+      "bytes": 2443,
+      "git_blob": "c33b231223db8b56b7bbeeef23202a1c010e3664",
+      "equal": true
+    }
+  ],
+  "independent_full_readback": {
+    "reviewer": "original direct audit agent",
+    "files": 6,
+    "bytes": 61362,
+    "full_content_and_git_equal": true
+  },
+  "tree_preservation": {
+    "parent": "74a82624c2c166d37011e7518f60aab671e68fda",
+    "commit": "8af627fbbff082f9bf6f72f49736efc8788897ed",
+    "root_siblings": 12,
+    "critical_siblings": 29,
+    "old_owned_leaves": 130,
+    "new_owned_leaves": 133,
+    "added": 3,
+    "modified": 3,
+    "foreign_changes": 0,
+    "preserved": true,
+    "AGENTS": [],
+    "method": "complete sibling Merkle preservation and complete owned subtree"
+  },
+  "new_Lean_declarations": 0,
+  "new_native_executions": 0,
+  "claim_comment": 7462519288
+}

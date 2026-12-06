@@ -1,0 +1,13 @@
+theorem isManifold_and_isLocalDiffeomorph_of_quotientCovering
+    {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    {H : Type*} [TopologicalSpace H]
+    (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
+    {M X : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I n M] [TopologicalSpace X]
+    {G : Type*} [Group G] [MulAction G M]
+    (π : M → X) (hq : IsQuotientCoveringMap π G)
+    (hdeck : ∀ u : G, ContMDiff I I n (fun z : M => u • z)) :
+    letI : ChartedSpace H X :=
+      hq.isLocalHomeomorph.chartedSpace (H := H) hq.surjective
+    IsManifold I n X ∧ IsLocalDiffeomorph I I n π

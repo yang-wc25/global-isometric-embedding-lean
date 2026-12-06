@@ -266,3 +266,23 @@ The original Stress geometric inputs and full BadCover remain with their owner.
 
 K2/K3 remain separate frozen candidates pending their actual native gates;
 the accepted published declaration count stays eighteen.
+
+
+### Q1: smooth structure on a quotient covering
+
+[Claim 7463117653](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7463117653)
+adds one generic input to the existing BadCover subgraph. `Q1_BLUEPRINT.md`
+freezes its five private proof obligations and complete public head; the same
+670-byte head is in `q1-declaration.txt`. The only producer is
+`SmoothQuotientCovering.lean`, with `Q1Checks.lean` as independent consumer.
+The given quotient covering and smooth fixed deck actions determine the exact
+covering-induced ChartedSpace. Q1 will prove its IsManifold property and a
+local diffeomorphism for that same projection, using the existing Mathlib
+atlas composition theorem. No smooth quotient or local inverse is assumed.
+
+The original concrete projective mark, sign covering witness, target bundle
+and actual section remain with Stress/P02. Yang's completed planar antipodal
+and periodic torus special cases are retained. This phase-one update contains
+no Q1 proof body or native result. The current 15 frozen native inputs and the
+accepted count of eighteen are unchanged. The K4 publication post-receipt is
+included in `verification/k4-plan-publication.json`.
