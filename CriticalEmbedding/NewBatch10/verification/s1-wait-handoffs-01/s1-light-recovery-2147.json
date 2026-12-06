@@ -1,0 +1,595 @@
+{
+  "schema": "B10.S1.light-recovery-observation.v1",
+  "read_utc": "2026-12-06T21:47:01.212576+00:00",
+  "session_id": 86928,
+  "receipt": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-s1-01/receipt.json",
+    "bytes": 38129,
+    "git_sha": "3688fbcf80f32d5ab086de8b2acaf00be111e7a5",
+    "sha256": "af773a92b0ab9187562a9d4c62044b1af998573cdb17529535a983aec822ba1d"
+  },
+  "state": "WAITING_FOR_EXISTING_LOCKS",
+  "native_started": false,
+  "commands_count": 0,
+  "locks_stat_only": [
+    {
+      "path": "/workspace/shared/critical-lean-build.lock",
+      "device": 65040,
+      "inode": 934756
+    },
+    {
+      "path": "/workspace/shared/lean435-build.lock",
+      "device": 65040,
+      "inode": 934757
+    }
+  ],
+  "frozen_paths_rehashed": 93,
+  "all_frozen_paths_unchanged": true,
+  "source_tree_or_package_head_rescan": false,
+  "published_archive": "ad925355140465b3f258efca84231fbf17e86b27",
+  "both_post_file_tables_identical": true,
+  "post_files": 17,
+  "public_names": 107,
+  "S1_or_T29_accepted": false,
+  "Theorem1": "OPEN",
+  "frozen_paths": [
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/Cli/lake-manifest.json",
+      "bytes": 109,
+      "git_sha": "72ac2ef9796f9a1b55a00ea6dd0edcb1dcac8198",
+      "sha256": "f608bac5ccb22b59292584eb7fb4497c327e780a17e7afb8d584ce5d79ad0b70"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/Cli/lakefile.toml",
+      "bytes": 182,
+      "git_sha": "0fe8cbfe7a383355b12a3b5d5b5d4ec60a08a473",
+      "sha256": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/Cli/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/lake-manifest.json",
+      "bytes": 122,
+      "git_sha": "d35842e496c7454fa8d74bef7aec17e8677d56dc",
+      "sha256": "a9b5fc5e76254f415e49b04b7049f58c6cb42e76a0e31b0aed2ddf4af6882033"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/lakefile.toml",
+      "bytes": 184,
+      "git_sha": "ad1d0ac11df8f2f383366c2cc8dfc7581520be7c",
+      "sha256": "cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/Qq/lake-manifest.json",
+      "bytes": 108,
+      "git_sha": "4b43f7ccc9dab593f2f4a9a50d02ac2303f3b03a",
+      "sha256": "460e7ce76c58edfd8ba59428f23e908c5860e8bbca8883ff6c1262980e364d30"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/Qq/lakefile.toml",
+      "bytes": 135,
+      "git_sha": "1814352b329fd3ccaed8bf4b9e1bb778771edb63",
+      "sha256": "42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/Qq/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/aesop/lake-manifest.json",
+      "bytes": 473,
+      "git_sha": "c3367ea14cfac2de893094e6423d256d533648aa",
+      "sha256": "c138ac5b8a9610a9ded30fbb5417a57b393b922e863c2fbb3c7b69be4e60f0b9"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/aesop/lakefile.toml",
+      "bytes": 398,
+      "git_sha": "9f545946081085defdc588a585ca2f5f42cea940",
+      "sha256": "17a39597618a5b30440ce9d1fb62267a23b7134327a6df0ce46f243f25a03f00"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/aesop/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/batteries/lake-manifest.json",
+      "bytes": 141,
+      "git_sha": "60712393038aab858602073f47facfda8829537b",
+      "sha256": "67a8bbfcd0c742e05e198714b2d0f3602a3103d838e7427d773a5587555f88a2"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/batteries/lakefile.toml",
+      "bytes": 424,
+      "git_sha": "18abb8a007ca335e88775a0ea996f324ef8f9940",
+      "sha256": "acadcd8beb13a53a4ac9399e6706c829309d2380f338d13b037886666f978015"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/batteries/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/globalEmbedding/lake-manifest.json",
+      "bytes": 3544,
+      "git_sha": "717d130f78c10143792744e19edeba7f2252b8e1",
+      "sha256": "8ba6194b6e04c53fa0a759c63f9fb76c085809c7f9d2262dcf0854026b9af059"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/globalEmbedding/lakefile.lean",
+      "bytes": 2910,
+      "git_sha": "13f8d8089b864257387440640f91afa503cb941b",
+      "sha256": "646e6b8222b9dbb96df7783a78d4db5054e44552ed27314872605302d28455bd"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/globalEmbedding/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/importGraph/lake-manifest.json",
+      "bytes": 453,
+      "git_sha": "e4c7448167c983a1aad6ac0d8c704b8948c7e07f",
+      "sha256": "f571382e971fb4c63889189e7e560a9a7942b16041df16c70ee6c58ca65197bc"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/importGraph/lakefile.toml",
+      "bytes": 1380,
+      "git_sha": "663573dc62fe37b9461a553295a0229da4aa7699",
+      "sha256": "022463f7dbaaba8273aa66a4e86a8004ed678b162cb14bf08f74011cb7c812ff"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/importGraph/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/mathlib/lake-manifest.json",
+      "bytes": 2811,
+      "git_sha": "2ab1e1ec496feeb59ff237306fd57620d6d971c0",
+      "sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/mathlib/lakefile.lean",
+      "bytes": 8589,
+      "git_sha": "cacb203e8896829b8fe31702e2e23db0cd6e0a28",
+      "sha256": "6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/mathlib/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/plausible/lake-manifest.json",
+      "bytes": 115,
+      "git_sha": "7cbf64a0846c63a0bb6fc001a4bd0f4ac04c2251",
+      "sha256": "99a17603b60cd9af445e5689b572b8441aaeaed149f3760dc52595a0c4b128db"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/plausible/lakefile.toml",
+      "bytes": 167,
+      "git_sha": "cd53ec7948ae135e2fc0a3180e3b8c09bfc63b70",
+      "sha256": "4147957012320a3afe8f041662202b7a3453c8a0df4311c1698da029a3b4834f"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/plausible/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/lake-manifest.json",
+      "bytes": 118,
+      "git_sha": "f3d250716b1ffb8430acbd64b642e0307671061d",
+      "sha256": "cfa8a1535cd79fbd868bcc67eb22efdab57568248a437fa5dda567234f1f03e2"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/lakefile.lean",
+      "bytes": 3486,
+      "git_sha": "bf4cc987afca64eeb8957597421b4d133dc4d809",
+      "sha256": "0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca"
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake",
+      "bytes": 13416,
+      "git_sha": "949dd7614aa9ad4a91c86819b02d88ef32b95de9",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    {
+      "path": "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean",
+      "bytes": 9024,
+      "git_sha": "e5c0a08275c58622ce07c9481a022b205363ae78",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/cache-supply-s1-b4gc9n1_/receipt.json",
+      "bytes": 3442,
+      "git_sha": "410fb3e5d47ac997d76b3d22c8df000f3e0c909f",
+      "sha256": "6b160ab82ea8f0f8155e81312379be196978fed255c2994191f6d441ffa64159"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/accepted-dependency.json",
+      "bytes": 10010,
+      "git_sha": "241cda76806bc84958b410d699ca3e00ef962c8f",
+      "sha256": "fe6c830b4c086122f82e2f29699756405925ab102c08ad8428c42f6b4b794a09"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/actual-content-independent-review.json",
+      "bytes": 9119,
+      "git_sha": "6efdd91340467e785a8c1649d747bf0c5610e681",
+      "sha256": "ab224b8a648db241aaebca11a80ba46da77d0d0bfc5c2577a3d722bf9a5e980c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/actual-content-root-review.json",
+      "bytes": 11947,
+      "git_sha": "4daa0ca7bbb4a2d8f950a0c699ada7dbfd71b248",
+      "sha256": "e6a7677dd8182ec2938fa94c1199aa506f08ace62dbb6d55be31f929aaea4fa7"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/official-artifacts-independent-inventory.json",
+      "bytes": 11476,
+      "git_sha": "b4e4b8a8a5ec4516abd14f595cf815e531d304d1",
+      "sha256": "0068f2c510a9684c6f81ed8d16625f6393c6884e688b21b703895ce37fb4e56e"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/receipt.json",
+      "bytes": 84248,
+      "git_sha": "06ab6f5d249fa671ab6ff9875c426b7cbdd295ab",
+      "sha256": "4407bf689ee226a283c05d1dd3aa8a6596a0e28c9bd4cfff16e130806f8c80e2"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/lean-path-private.json",
+      "bytes": 578,
+      "git_sha": "edb683cddab64c7756251c433be91394d849ef82",
+      "sha256": "b4bfb932602334fc5c92ef34782db5d712e7fa74ffd0b668361dcc41f7fdfe4a"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/post-t28-v3-helpers-independent-review.json",
+      "bytes": 2580,
+      "git_sha": "4df223163dcad7d5b0a01edee9ce0cc2982f1671",
+      "sha256": "3c46cffe10386c8e7886fb55440f426044e03063e6bb67a66f5ee07d2159c51c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/post-t28-v3-helpers-root-review.json",
+      "bytes": 2288,
+      "git_sha": "1d5e762d5c937a4f8c903a0bbe7faa3cc4d89109",
+      "sha256": "07a64cc170319ea83ab8ef0a2886984ef51595ed006f1e23c2cf209832695640"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/prepare_post_t28_cache_candidate_v3.py",
+      "bytes": 32011,
+      "git_sha": "c02296938794b18fcf9e5570dded2a53aa62cac4",
+      "sha256": "a35808d437c6e8130b1abe69a9769bb1b524471dc38cdc6e83b635242d0492de"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/run_post_t28_candidate_v3.py",
+      "bytes": 37943,
+      "git_sha": "93c3b1a6fcc5e05dcca8b54b5b50658483e9cd74",
+      "sha256": "f2b888c7cf7d9b33df15c469566ec351c199c848565d235f5050097c47007c8a"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/run_t28_combined.py",
+      "bytes": 16464,
+      "git_sha": "02004c874c39f9fac7aeb6b1dec7fad4e4d6300f",
+      "sha256": "4f4cfd320647e1c637293d6f3412eda58bf16f75f7825932fb897779e6df58ef"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/s1-cache-apply-01-terminal.json",
+      "bytes": 125,
+      "git_sha": "d9ba6e1e4fd5920fb480aab289c2ad4c6d2800eb",
+      "sha256": "ba70e69df7308b20bd43cf2f6760cf1f2e68e55844a207b6418bc9477a4f2ed9"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/s1-cache-supply-independent-review.json",
+      "bytes": 5011,
+      "git_sha": "93cf602c2af098a396f3bd4d16472bc3971bed24",
+      "sha256": "3c0fd004b56f0dc5cb61a48f1318879d339cf0bb8b7b4c0d268d6e1fb54bcf37"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/s1-canonical-install-01.json",
+      "bytes": 1343,
+      "git_sha": "7b21764f2ced8614a39180fed94abfdd57669be7",
+      "sha256": "78d7e9c389961938ce0a1d6d487982787528603b87dcc0779ade402d4dc6e2c2"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-native-release-01/independent-actual-post.json",
+      "bytes": 5671,
+      "git_sha": "ac051e8287f4a8e4fe1e129e383f4a22bf462961",
+      "sha256": "2c2824f64dff9d24336b8768c33e91f77450eb6d9ed3f86a05e428dd5241694a"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-native-release-01/root-post-summary.json",
+      "bytes": 5621,
+      "git_sha": "e004eff6f67fb330e0d868a2cfe20e6a5140316c",
+      "sha256": "6342a30b05e70d4106971e8faa471cb4aa4a6d00bd9f15730d33d22b4c661f2b"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-schwartz-plan/MvPolynomialSchwartzChecks-candidate-01.lean",
+      "bytes": 1708,
+      "git_sha": "b7af3add4a41f1d1e28567cb73b11012be582efc",
+      "sha256": "857444393e74382ec22baf2bb6bab45a3c89b699015b22ba8dcb33f20b7b5260"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-schwartz-plan/MvPolynomialSchwartzIndependent-02.lean",
+      "bytes": 1915,
+      "git_sha": "58336bde3efd4b0342b8728b8e53b1494d09886b",
+      "sha256": "c44fbad2eded77efee7a53cb8d092468c95fc216c033c9dc703d275d2e727fb1"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-schwartz-plan/format-review.md",
+      "bytes": 2459,
+      "git_sha": "2b2ad0338ae77a764c164cf2dc460c9725541bc5",
+      "sha256": "73cd257cac323190507f437bad5ecc9bc4b3858f4b7e88f6bd8869411becd6da"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-schwartz-plan/package-post-review.json",
+      "bytes": 1729,
+      "git_sha": "6f717be34a4c7099a4caa201333f7f421b6ec330",
+      "sha256": "959daf4126e1723fe381362adbd010d87a48f42ebc8efa736d9885e7611e8f8a"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-schwartz-plan/schwartz-check-declaration.txt",
+      "bytes": 648,
+      "git_sha": "50a43e0b569efae59f1736f55b26808f9bca95f1",
+      "sha256": "c217ef1db180f5eb51883c40b83961c443422ebe18fe11c38524991cd162448b"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lake-manifest.json",
+      "bytes": 109,
+      "git_sha": "72ac2ef9796f9a1b55a00ea6dd0edcb1dcac8198",
+      "sha256": "f608bac5ccb22b59292584eb7fb4497c327e780a17e7afb8d584ce5d79ad0b70"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lakefile.toml",
+      "bytes": 182,
+      "git_sha": "0fe8cbfe7a383355b12a3b5d5b5d4ec60a08a473",
+      "sha256": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lake-manifest.json",
+      "bytes": 122,
+      "git_sha": "d35842e496c7454fa8d74bef7aec17e8677d56dc",
+      "sha256": "a9b5fc5e76254f415e49b04b7049f58c6cb42e76a0e31b0aed2ddf4af6882033"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lakefile.toml",
+      "bytes": 184,
+      "git_sha": "ad1d0ac11df8f2f383366c2cc8dfc7581520be7c",
+      "sha256": "cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lake-manifest.json",
+      "bytes": 108,
+      "git_sha": "4b43f7ccc9dab593f2f4a9a50d02ac2303f3b03a",
+      "sha256": "460e7ce76c58edfd8ba59428f23e908c5860e8bbca8883ff6c1262980e364d30"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lakefile.toml",
+      "bytes": 135,
+      "git_sha": "1814352b329fd3ccaed8bf4b9e1bb778771edb63",
+      "sha256": "42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lake-manifest.json",
+      "bytes": 473,
+      "git_sha": "c3367ea14cfac2de893094e6423d256d533648aa",
+      "sha256": "c138ac5b8a9610a9ded30fbb5417a57b393b922e863c2fbb3c7b69be4e60f0b9"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lakefile.toml",
+      "bytes": 398,
+      "git_sha": "9f545946081085defdc588a585ca2f5f42cea940",
+      "sha256": "17a39597618a5b30440ce9d1fb62267a23b7134327a6df0ce46f243f25a03f00"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lake-manifest.json",
+      "bytes": 141,
+      "git_sha": "60712393038aab858602073f47facfda8829537b",
+      "sha256": "67a8bbfcd0c742e05e198714b2d0f3602a3103d838e7427d773a5587555f88a2"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lakefile.toml",
+      "bytes": 424,
+      "git_sha": "18abb8a007ca335e88775a0ea996f324ef8f9940",
+      "sha256": "acadcd8beb13a53a4ac9399e6706c829309d2380f338d13b037886666f978015"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lake-manifest.json",
+      "bytes": 3544,
+      "git_sha": "717d130f78c10143792744e19edeba7f2252b8e1",
+      "sha256": "8ba6194b6e04c53fa0a759c63f9fb76c085809c7f9d2262dcf0854026b9af059"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lakefile.lean",
+      "bytes": 2910,
+      "git_sha": "13f8d8089b864257387440640f91afa503cb941b",
+      "sha256": "646e6b8222b9dbb96df7783a78d4db5054e44552ed27314872605302d28455bd"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lake-manifest.json",
+      "bytes": 453,
+      "git_sha": "e4c7448167c983a1aad6ac0d8c704b8948c7e07f",
+      "sha256": "f571382e971fb4c63889189e7e560a9a7942b16041df16c70ee6c58ca65197bc"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lakefile.toml",
+      "bytes": 1380,
+      "git_sha": "663573dc62fe37b9461a553295a0229da4aa7699",
+      "sha256": "022463f7dbaaba8273aa66a4e86a8004ed678b162cb14bf08f74011cb7c812ff"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lake-manifest.json",
+      "bytes": 2811,
+      "git_sha": "2ab1e1ec496feeb59ff237306fd57620d6d971c0",
+      "sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lakefile.lean",
+      "bytes": 8589,
+      "git_sha": "cacb203e8896829b8fe31702e2e23db0cd6e0a28",
+      "sha256": "6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lake-manifest.json",
+      "bytes": 115,
+      "git_sha": "7cbf64a0846c63a0bb6fc001a4bd0f4ac04c2251",
+      "sha256": "99a17603b60cd9af445e5689b572b8441aaeaed149f3760dc52595a0c4b128db"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lakefile.toml",
+      "bytes": 167,
+      "git_sha": "cd53ec7948ae135e2fc0a3180e3b8c09bfc63b70",
+      "sha256": "4147957012320a3afe8f041662202b7a3453c8a0df4311c1698da029a3b4834f"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lake-manifest.json",
+      "bytes": 118,
+      "git_sha": "f3d250716b1ffb8430acbd64b642e0307671061d",
+      "sha256": "cfa8a1535cd79fbd868bcc67eb22efdab57568248a437fa5dda567234f1f03e2"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lakefile.lean",
+      "bytes": 3486,
+      "git_sha": "bf4cc987afca64eeb8957597421b4d133dc4d809",
+      "sha256": "0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding.lean",
+      "bytes": 44,
+      "git_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/Foundations/Target.lean",
+      "bytes": 1675,
+      "git_sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEval.lean",
+      "bytes": 2460,
+      "git_sha": "cd22d9cb28598088b24835e257e39c8370fd3d45",
+      "sha256": "43a4c24ca1b3814f47c1645d72a0860c3a41a5809b07ba364c797b3b67e798ca"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean",
+      "bytes": 834,
+      "git_sha": "cebc5d7dec2658c752420baffa4d41ed47f88243",
+      "sha256": "7ebe313a7972cb5cc90753c7116445012a9d6b791812f99052b89cde66dbd28d"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialSchwartzChecks.lean",
+      "bytes": 1708,
+      "git_sha": "b7af3add4a41f1d1e28567cb73b11012be582efc",
+      "sha256": "857444393e74382ec22baf2bb6bab45a3c89b699015b22ba8dcb33f20b7b5260"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/lake-manifest.json",
+      "bytes": 3531,
+      "git_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/lakefile.lean",
+      "bytes": 360,
+      "git_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/repo/lean-toolchain",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/type-checks/MvPolynomialEvalIndependent.lean",
+      "bytes": 692,
+      "git_sha": "1e2bb5ba113c6a7300d58d0aa92517d9455636be",
+      "sha256": "fc24565394c26fa3fb74bc498c07ef7e0ee1e8e6890338290ba0832ae6e6eee1"
+    }
+  ]
+}

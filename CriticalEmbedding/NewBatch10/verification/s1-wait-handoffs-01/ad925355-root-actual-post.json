@@ -1,0 +1,257 @@
+{
+  "schema": "B10.preparation-archive.root-actual-post.v1",
+  "decision": "PASS_ACTUAL_POST",
+  "finished_utc": "2026-12-06T21:44:34.460117+00:00",
+  "commit": "ad925355140465b3f258efca84231fbf17e86b27",
+  "sole_parent": "e8f83e3956d7709bea0cfee3e867b6fe4d941f94",
+  "tree": "19dd3429e6cd801017be0b61e2e7c94490f00665",
+  "ce": "e11bcd87714fbada0a4e0842f22eb834fd572c25",
+  "owned": "aa4392b4b04261dcee4132be0b71e1e08e1f0b00",
+  "fixed_commit_full_GET_files": 17,
+  "utf8_bytes": 1194600,
+  "all_byte_equal_to_prepared_files": true,
+  "raw_fields": 40,
+  "raw_bytes": 402521,
+  "reconstructed_readiness": [
+    {
+      "label": "t28-schwartz-plan/cache-readiness.json",
+      "bytes": 150232,
+      "git_sha": "5f307484031b3dede18be28486a095583492be25",
+      "sha256": "fa6828a8bcfdb20fdf2194f2c6db9fe7cf2dd8fdb5f1d1857c80637ec3884865"
+    },
+    {
+      "label": "excess-one-sard-audit/t29-cache-readiness.json",
+      "bytes": 1298015,
+      "git_sha": "5d178e187f45c3a926fb0466235946e09d648655",
+      "sha256": "76ca681c54faf32bddb66c664e82c59f195901cf17ee2257dfb78b1a346ac2d7"
+    }
+  ],
+  "all_source_items": 42,
+  "all_source_bytes": 1850768,
+  "original_inner_15_preserved": true,
+  "additional_review_bytes": 4140,
+  "scope": {
+    "old_blobs": 940,
+    "new_blobs": 957,
+    "added": 17,
+    "modified": 0,
+    "deleted": 0,
+    "old_own_tree_positions": 123,
+    "new_own_tree_positions": 124,
+    "root_siblings_preserved": 12,
+    "ce_siblings_preserved": 29,
+    "all_940_original_blobs_preserved": true
+  },
+  "raw_response_files": [
+    {
+      "file": "README.md.response.json",
+      "bytes": 2317,
+      "git_sha": "ea4befbae4cf1441a18505c90f0c199b0ff746e5",
+      "sha256": "45941023b5dd7ec6b39e96d763c39388fa1bcdb8dd1108e5972ab482fb4db14e"
+    },
+    {
+      "file": "handoffs.json.response.json",
+      "bytes": 73372,
+      "git_sha": "0e70216add5dc0dc9e396b5b4c364e5457ce7b67",
+      "sha256": "d445ece1a3a845d5865e02b70503195cb6625c59892c5ee612acea0046c05a9a"
+    },
+    {
+      "file": "helper-guides-and-reviews.json.response.json",
+      "bytes": 59848,
+      "git_sha": "8a727b4150d184820e147b5259f72fa4c0b3484a",
+      "sha256": "6ee8fc3588ca78a41814800b6376dcda6eefa3aba64f9772dc67557314bb65ee"
+    },
+    {
+      "file": "helpers-v1.json.response.json",
+      "bytes": 68231,
+      "git_sha": "11de54e034241d80fd5fe49fb0d5383072c5b25e",
+      "sha256": "ebae50bb293f6224fc4c17332f274d402311be375241c13a26e199aea6963813"
+    },
+    {
+      "file": "helpers-v2.json.response.json",
+      "bytes": 68950,
+      "git_sha": "d75011c100208fe34c8bdb16ac6d412eca2ef17e",
+      "sha256": "0b18570127579352db4588adfe4196b269ab778d79e736a0fa9e1b770146c07f"
+    },
+    {
+      "file": "helpers-v3.json.response.json",
+      "bytes": 81315,
+      "git_sha": "00d55c723a02fbbba5301f686d9ad88a8c9cc064",
+      "sha256": "7b564665aac5d7d842d6ba7a27202a52caebf43cb5abe0c8d825c27ac696a3e8"
+    },
+    {
+      "file": "manifest.json.response.json",
+      "bytes": 24349,
+      "git_sha": "8cb41810c64c8cb91e6b68fe86d55e04b182f505",
+      "sha256": "2730ba6f2ab6ced64fad119e871b5731fd1d494865a6c705f201cef0eccb035e"
+    },
+    {
+      "file": "readiness-index.json.response.json",
+      "bytes": 5944,
+      "git_sha": "4cead85342aaf15e1a3b49948df08f76c3a221c4",
+      "sha256": "aa8f2be0fd77c2e549155159c540a5ae17075ec00e91d7be272c48da52d413a2"
+    },
+    {
+      "file": "records.json.response.json",
+      "bytes": 140050,
+      "git_sha": "94522b38bcfcae7966f30d4dcbc84b6ddb3b3ddd",
+      "sha256": "56dcde5e540edf351bd2c1fb55a9e3b47f2577097c88fed699ee95e4b91f74b7"
+    },
+    {
+      "file": "release-manifest.json.response.json",
+      "bytes": 9104,
+      "git_sha": "e9e9143c2faa7d7ca3b9c6cc1252f76c49b66452",
+      "sha256": "06597dda4c62f35e75aa9124991a5d0bac35a1171b460e5e25e30a8968fde9b5"
+    },
+    {
+      "file": "reuse-next-consumer-proof-review.md.response.json",
+      "bytes": 4904,
+      "git_sha": "7e0710c93e73f7b2e61d97ef11f2f4a383f050a9",
+      "sha256": "8ec63ef7afdcd462c738edb488ea7643af2c228e9981d43f3c5877ae7f332c03"
+    },
+    {
+      "file": "s1-readiness-part-001.json.response.json",
+      "bytes": 93856,
+      "git_sha": "54697c143c23dd2b088283871acf05d6ec856360",
+      "sha256": "3cbbeda31229dc4e5559a43a69e9033ee9d4591d426f45aeb520770d96ffedb6"
+    },
+    {
+      "file": "t29-readiness-part-001.json.response.json",
+      "bytes": 144981,
+      "git_sha": "80d8803595cab371e67ab0c4e96dc28ed14d92eb",
+      "sha256": "8adb33cd814adbe3a569542f69fe25cbce0551713bee86723c8ac20c00e7e033"
+    },
+    {
+      "file": "t29-readiness-part-002.json.response.json",
+      "bytes": 144986,
+      "git_sha": "d62a37238a71f01ecc40a4b0e7dcca2c29cf7138",
+      "sha256": "77376423bc26dc57d049ce9e55992c62ca364158007aff20a5424197fe00e29b"
+    },
+    {
+      "file": "t29-readiness-part-003.json.response.json",
+      "bytes": 144986,
+      "git_sha": "de26ee6b79c10da1b96247cc29f6f8a908f0e7a3",
+      "sha256": "d03444fc16ffc64c14e65e8975ff61feacc090392c80c307322b0547de379dba"
+    },
+    {
+      "file": "t29-readiness-part-004.json.response.json",
+      "bytes": 144986,
+      "git_sha": "e4a9e77bab687de84e3fa1adfd7bd55d20634564",
+      "sha256": "d0f90bff5cd4c076d4a5b8e0f7a52365ae24180300c9670524c6c7d2444e8309"
+    },
+    {
+      "file": "t29-readiness-part-005.json.response.json",
+      "bytes": 33145,
+      "git_sha": "ba1259d0ebe933aefae44ae1e05937563f8e8fbd",
+      "sha256": "f79cdefb7d14aad256be7be68e74ddeff9d9ee6282bfd4575166ca9549ad54a6"
+    }
+  ],
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/README.md",
+      "bytes": 1669,
+      "git_sha": "eb33729e70e184d60b7611aaaac5d6f29bf4b1f9",
+      "sha256": "598a5979940b395b4f3da4eb85aa556992abc15e70f63b69350483b41a8db70f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/handoffs.json",
+      "bytes": 68117,
+      "git_sha": "053cf28a84d56127249be0bd1ed9ea1814ca619a",
+      "sha256": "37ff18fbc94c20aa7971086e1f8bb124b96815a2a21f2be199cda495dbb1ca31"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/helper-guides-and-reviews.json",
+      "bytes": 57660,
+      "git_sha": "84e537891eb731f8eabca589309819c2fd46afb4",
+      "sha256": "2bb6b0b46449b32154da79166fa530b4ba1755a6330912fb8011d5e6a17eff10"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/helpers-v1.json",
+      "bytes": 62587,
+      "git_sha": "dd450d84a078bb6042c5ece56176363c59157127",
+      "sha256": "8d45844cfe60adf7588e0007c8ce55d2f24f1b173bdc8c1a620f538198b4f881"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/helpers-v2.json",
+      "bytes": 63254,
+      "git_sha": "2f83ca8f7378d329189cccf6b4bae37fa00fa6da",
+      "sha256": "0df87714ea9d1ecd1661e6f854000e24303b2b00c1a7d68b8694305cefb1ba0c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/helpers-v3.json",
+      "bytes": 74573,
+      "git_sha": "6ebc41e43422af0955a5b99476493856fae30615",
+      "sha256": "224067dda64bb058f344dfcef7cbf8a5bb4f14484ab8c6a63db209be766ae04b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/manifest.json",
+      "bytes": 21998,
+      "git_sha": "eeedf5071ea1fd54a58b86aeacfd066366d60c99",
+      "sha256": "5be98f2d630f0bf73edaca99f77ccc491237cba5a85cea6f6c9b5bf5413b7084"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/readiness-index.json",
+      "bytes": 4879,
+      "git_sha": "c6ccb39c0fc44a07d2634c09fc70abf03b51ca5d",
+      "sha256": "ccc61594bfd4c86dcc28075c3ee9b899046e710f64c89789cf04d19fe1731ab7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/records.json",
+      "bytes": 125260,
+      "git_sha": "1af1eb1559c8fd39a5ced05fe29896aae23f8c14",
+      "sha256": "85856926a8b137ba80467d779a956c385e76036a5aa62481ba1b0adeb387799f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/release-manifest.json",
+      "bytes": 7870,
+      "git_sha": "b9d75f034612d5fdd9cab87c62bcedcdc1a82959",
+      "sha256": "d3a643f61f9786c3f571eac832a7cf6f6a3c5aeb9afb4d79ce463f54396b5ce0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/reuse-next-consumer-proof-review.md",
+      "bytes": 4140,
+      "git_sha": "411cf5a4c66b79164f7775200d841d8c0d9b8a2c",
+      "sha256": "f098cb4f36e38ac59715310ec4828fc412d750e16d80cdb4666ee1d26a721d1e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/s1-readiness-part-001.json",
+      "bytes": 93134,
+      "git_sha": "6217ce0aabce883580ea75f8fb4730c5968fab89",
+      "sha256": "841b4fd467ab904816278a19b94099814000849edd7861c57fb6ef80910016cc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/t29-readiness-part-001.json",
+      "bytes": 144256,
+      "git_sha": "eb0628ca430b361a28f01209cf84d922d43c8cae",
+      "sha256": "6915fe3fc5094fd55a3a8a5c5f3f0bfdc1f08810bd8466ad1e8a5d01d77c2af9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/t29-readiness-part-002.json",
+      "bytes": 144261,
+      "git_sha": "0c810087e8319436cd181ce553c6dca9400bbb38",
+      "sha256": "56bacc4218638a8763830670e5d65a26160c5c43da5cca4bf4884b3683752d94"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/t29-readiness-part-003.json",
+      "bytes": 144261,
+      "git_sha": "1a9d9446e367f62f3af442864d1f6956c93f109c",
+      "sha256": "37f6fef49e9f81340d1e900da632f0748f0e3e7faae6e60b6514a595fea7bfca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/t29-readiness-part-004.json",
+      "bytes": 144261,
+      "git_sha": "4883d9346cc76f87a6bf76a9cab47713fd37145d",
+      "sha256": "1530d43df4ebf04336254a991ef9271323c3a704b66ab27c9961752b65d06008"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-validation-preparation-01/t29-readiness-part-005.json",
+      "bytes": 32420,
+      "git_sha": "454ea202e2c84dbb5803f4890e5d3c84b51653de",
+      "sha256": "075a51a01490d7d6f4eab4a4b6ae1f0c1843066f421963651d9ba1626c9d72dc"
+    }
+  ],
+  "accepted_public_names": 107,
+  "new_native_or_acceptance": 0,
+  "S1_T29": "pending; package records a historical waiting observation",
+  "Theorem1": "OPEN"
+}

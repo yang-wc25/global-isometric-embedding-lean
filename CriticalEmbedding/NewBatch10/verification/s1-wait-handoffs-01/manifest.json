@@ -1,0 +1,183 @@
+{
+  "schema": "critical-embedding.newbatch10.s1-wait-handoffs.1",
+  "release_directory": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/",
+  "status": "source handoff and historical receipts",
+  "accepted_scope": {
+    "accepted_public_names": 107,
+    "T28": "accepted",
+    "S1": "not accepted in this package",
+    "T29": "not accepted in this package",
+    "Theorem1": "OPEN",
+    "new_lean_declarations": 0,
+    "new_claims": 0,
+    "new_native_commands": 0
+  },
+  "original_files": 17,
+  "original_utf8_bytes": 162402,
+  "previous_package_commit": "ad925355140465b3f258efca84231fbf17e86b27",
+  "previous_package_actual_readback": {
+    "files": 17,
+    "bytes": 1194600,
+    "decisions": [
+      "PASS_ACTUAL_POST",
+      "PASS_ACTUAL_POST"
+    ]
+  },
+  "historical_observation_utc": "2026-12-06T21:47:01.212576+00:00",
+  "historical_observation_session": 86928,
+  "historical_observation_only": true,
+  "identity_definition": "UTF-8 file bytes without normalization. Git SHA-1 hashes the blob header and bytes. The identity table is sorted by full published path and records path TAB bytes TAB git_sha TAB sha256 LF.",
+  "scope": "17 original files + new README; this manifest is the nineteenth file; it is excluded from its own identity table.",
+  "listed_files": 18,
+  "listed_bytes": 165570,
+  "sorted_listed_identity_table": {
+    "bytes": 3727,
+    "git_sha": "97d0dfd4150001d8aa73fa6cacd0a6e366d5cead",
+    "sha256": "6083f46341a25bdbd9a583208e4fdfafc66d86571ddd61cff31217f54e00006b"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/README.md",
+      "kind": "new_readme",
+      "bytes": 3168,
+      "git_sha": "0703ed219562aec3953093e350c9a4248859e505",
+      "sha256": "7f7af7734ceef7e48d2096f0826e68ed3e5f51ff4a23eb6f13bad44b48a1fbfa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/ad925355-independent-actual-post.json",
+      "kind": "prior_actual_post",
+      "original_relative_to_recovery": "post-t28-validation-preparation-publish-01/independent-actual-post.json",
+      "bytes": 6973,
+      "git_sha": "0042940e700bb053d989fe97befef31ccbec6a49",
+      "sha256": "31babb9e4bdae246165b3cde3fa77f22995f64fba20c38ac2f1f1a129e63d9c5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/ad925355-root-actual-post.json",
+      "kind": "prior_actual_post",
+      "original_relative_to_recovery": "post-t28-validation-preparation-publish-01/root-actual-post.json",
+      "bytes": 10697,
+      "git_sha": "96f6fedeadc037c6dfcc18ceb85cd8540f1fc8fc",
+      "sha256": "d5bb1b410ae729402f21142b4e146bba8bf622061081894c4e0a67cee28a57ee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-independent-audit-01.md",
+      "kind": "convergence",
+      "original_relative_to_recovery": "convergence-independent-audit-01.md",
+      "bytes": 7127,
+      "git_sha": "f6f1c4581463f0ef656b5d5b62fd4035c2251700",
+      "sha256": "039aaefd72597c53ad99805760c9f485d344541639680150057bcb54dded72e4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-independent-format-delta-01.json",
+      "kind": "convergence",
+      "original_relative_to_recovery": "convergence-independent-format-delta-01.json",
+      "bytes": 972,
+      "git_sha": "33794a7969e565d91286f0269b69f4f4683e9eba",
+      "sha256": "d408fca4ef3478080f66546dad5eb83fbc05bcd7b8d170fa23529956e7d14cf1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-quantifier-audit-01.md",
+      "kind": "convergence",
+      "original_relative_to_recovery": "convergence-quantifier-audit-01.md",
+      "bytes": 8446,
+      "git_sha": "a695be453ea544e822b92801770fbac671f739f5",
+      "sha256": "d5dd7dd54b7df8d1e0a7f04e867bedfa2da99a92a6b4dfb01d7243e93e4793a6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-reuse-audit-01-before-format.md",
+      "kind": "convergence",
+      "original_relative_to_recovery": "convergence-reuse-audit-01-before-format.md",
+      "bytes": 15543,
+      "git_sha": "c384dd74ae6766562a9cd7d473ced37a9fea58ac",
+      "sha256": "f793574d4b19cdb0d0b1951646751ff9ee2db765d3893e3fe03f9674ec4837e0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-reuse-audit-01.md",
+      "kind": "convergence",
+      "original_relative_to_recovery": "convergence-reuse-audit-01.md",
+      "bytes": 15543,
+      "git_sha": "967383e9baf13bff860032c7bec775288d85f9e7",
+      "sha256": "19557cb679115786652a7c6f56377ce964345e89b684352f59095d5e2cb9c5a1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-uniform-residual-note-01.md",
+      "kind": "convergence",
+      "original_relative_to_recovery": "convergence-uniform-residual-note-01.md",
+      "bytes": 2037,
+      "git_sha": "291c512d33703ff87d4287185d024ac0228ae6c0",
+      "sha256": "0340e90aff3e1cd597a5803e0a9c177ce43087085a3600a2a8bc0b073d70ffc8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/lean-bridge-next-goals-reuse-review.md",
+      "kind": "sard",
+      "original_relative_to_recovery": "lean-bridge-next-goals-reuse-review.md",
+      "bytes": 7035,
+      "git_sha": "e8efbb51e9418c42c8250f0934c037f47cf3c9c3",
+      "sha256": "d17c27c917759208b49199137fbdbca1740ba8f29b74c8364633df935e117e67"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/lean-bridge-next-goals.md",
+      "kind": "sard",
+      "original_relative_to_recovery": "lean-bridge-next-goals.md",
+      "bytes": 9811,
+      "git_sha": "96b79c4ede826d87857de52af0b5c99de479b984",
+      "sha256": "f003f3da80a09ecc41a5be1ea0ef4a7a679316f6248318fb7c6ea6bc6d1ee85b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/real-pencil-independent-audit-01.md",
+      "kind": "pencil",
+      "original_relative_to_recovery": "real-pencil-independent-audit-01.md",
+      "bytes": 7143,
+      "git_sha": "c47751c81a11ab413750b87cb18e02bde8309e5c",
+      "sha256": "f5ba11085be099652a9eda74fc62b7a424566b477e01797101794de23d61e8d1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/real-pencil-independent-audit-02.md",
+      "kind": "pencil",
+      "original_relative_to_recovery": "real-pencil-independent-audit-02.md",
+      "bytes": 2931,
+      "git_sha": "ac8352c70a7ffaed7b3b38914061e4d3cb4ba7d0",
+      "sha256": "a55230e705133ae9d9509ef88de00dc7b89ea14cd7ceceaf89fa1be79b1e209e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/real-pencil-mathematical-audit-01.md",
+      "kind": "pencil",
+      "original_relative_to_recovery": "real-pencil-mathematical-audit-01.md",
+      "bytes": 9307,
+      "git_sha": "7bd106304d0a3ad788850afdb3f1d95e3182761b",
+      "sha256": "230248649d10edd63849b6d4d27573289a22a21cab39d00642a796b988f6a8a0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/real-pencil-mathematical-audit-02.md",
+      "kind": "pencil",
+      "original_relative_to_recovery": "real-pencil-mathematical-audit-02.md",
+      "bytes": 9535,
+      "git_sha": "508dc0b20db66bde4c2748c565610011aaf20816",
+      "sha256": "218fc4419e504bc0185246df9d8fb173f69f28a6e679b6c4229ace916f25d2c4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/real-pencil-reuse-audit-01.md",
+      "kind": "pencil",
+      "original_relative_to_recovery": "real-pencil-reuse-audit-01.md",
+      "bytes": 16482,
+      "git_sha": "6fc11f24a577fa3bd18765d0d1d9064f28778849",
+      "sha256": "ef724c36cb84ead12a0755b8127257deea4d6090ad039015d8560f9777e8735d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/s1-light-recovery-2147.json",
+      "kind": "historical_wait",
+      "original_relative_to_recovery": "s1-light-recovery-2147.json",
+      "bytes": 26226,
+      "git_sha": "ad81da265515a87153718f4fa460981f133334ae",
+      "sha256": "64eed9aafd20e12a9a97c430258b86dc202bb7840f8c193ab0b487b1e89f6498"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/theorem1-signature-audit-01.md",
+      "kind": "theorem1",
+      "original_relative_to_recovery": "theorem1-signature-audit-01.md",
+      "bytes": 6594,
+      "git_sha": "5b4406f20fb37ef6274735c1b7c502aecf7fbdab",
+      "sha256": "ca35da9abed8f6197c815dc49d68fc5bec89be6ba7fb53999db6cc72fc828ce9"
+    }
+  ]
+}
