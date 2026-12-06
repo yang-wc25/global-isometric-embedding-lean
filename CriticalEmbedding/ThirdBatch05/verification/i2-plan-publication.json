@@ -1,0 +1,85 @@
+{
+  "kind": "phase-one-fixed-commit-dual-full-readback",
+  "recorded_utc": "2026-12-06 20:38:36 UTC",
+  "commit": "2c2993bf15ec85ebd665717c88641f42cec2521b",
+  "sole_parent": "5dbe31fd39682adbf37ac63462b4b302421a42c8",
+  "expected_sha": "5dbe31fd39682adbf37ac63462b4b302421a42c8",
+  "force": false,
+  "update_ref_success": true,
+  "root_tree": "ed55b73f798dd1c222d73733485511360554c77a",
+  "critical_embedding_tree": "69d17c7c2e0a5a294bb2637ebd37b6ee85517564",
+  "owned_tree": "4613d96614b8ce975920b79b7a298306b1ad1496",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/I2_BLUEPRINT.md",
+      "bytes": 19492,
+      "git_blob": "63fdb8ca25faade66dcc4d62a1d80871df0579c7",
+      "sha256": "d98405cc47947dc704f52b7d71c3d1a3e1ebd9864c85ee194e7e3b1213f645b2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/i2-declaration.txt",
+      "bytes": 739,
+      "git_blob": "362217377069202a64d064ca98e31db7336ca3b5",
+      "sha256": "b18e5b010643f4aa650d0b2753273fec9ac012dcaec8f35688d5a24e6ea090f4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 18592,
+      "git_blob": "29771dcd8a1ef61f03c55e153b72b170f6a732d7",
+      "sha256": "653f8cd28daafc6198485bfb9b3e7336845f96579a04af8b8fa136f16fff2e3c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/i1-plan-publication.json",
+      "bytes": 2788,
+      "git_blob": "4a207d7c90a9bf025441e5b6c7b7b708c10c165b",
+      "sha256": "3d9e56797561ef4700ee8a42796b63a2bb48cab0d8c520e0796ad8ce14edb363"
+    }
+  ],
+  "total_bytes": 41611,
+  "root_full_fixed_commit_reads": 4,
+  "root_utf8_git_sha256_size_match": true,
+  "independent_full_fixed_commit_reads": 4,
+  "independent_utf8_git_sha256_size_match": true,
+  "tree_positions_recomputed_each_reviewer": 42,
+  "distinct_git_tree_sha_each_reviewer": 21,
+  "preservation": {
+    "rootSiblings": 12,
+    "ceSiblings": 29,
+    "oldLeaves": 163,
+    "newLeaves": 166,
+    "preservedOldLeaves": 162,
+    "added": [
+      "I2_BLUEPRINT.md",
+      "i2-declaration.txt",
+      "verification/i1-plan-publication.json"
+    ],
+    "modified": [
+      "dag.json"
+    ],
+    "deleted": 0,
+    "ownedTree": "4613d96614b8ce975920b79b7a298306b1ad1496"
+  },
+  "previous_dag_node_count": 10,
+  "previous_dag_nodes_and_other_fields_preserved": true,
+  "stage_one_canonical_proof_files_absent": true,
+  "body_authorized_only_after_both_post_reviews": true,
+  "body_paths": [
+    "CriticalEmbedding/ThirdBatch05/ManifoldImmersion.lean",
+    "CriticalEmbedding/ThirdBatch05/I2Checks.lean"
+  ],
+  "public_head_git_blob": "362217377069202a64d064ca98e31db7336ca3b5",
+  "public_head_sha256": "b18e5b010643f4aa650d0b2753273fec9ac012dcaec8f35688d5a24e6ea090f4",
+  "existing_upstream_source_check": {
+    "ref": "af64a514008c3550ab6013c63aaee3fb0fe3e05b",
+    "C1": "3947d5d401d1d04e8c8f9e4a543e4fadcf697b52",
+    "B10": "7fb2a520115f6e639464caeda1707d614b0155ca",
+    "unchanged": true
+  },
+  "new_native_commands": 0,
+  "new_accepted_public_declarations": 0,
+  "accepted_count": 18,
+  "existing_native_queue": [
+    34458
+  ],
+  "theorem1": "OPEN"
+}
