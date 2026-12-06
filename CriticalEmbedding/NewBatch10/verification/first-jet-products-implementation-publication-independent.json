@@ -1,0 +1,26 @@
+{
+  "status": "verified_postpublication",
+  "observed_at": "2026-12-06 02:16:25 UTC",
+  "ref": "refs/heads/main",
+  "observed_head": "6df50dd7155ca8194d7033299ebcd125454f94de",
+  "sole_parent": "8e2be77798fdfa54dec6b2b6e5eee3d30fcf7cff",
+  "parent_tree": "ab60750df93041b2a6c7790edeb0aeea7463a863",
+  "tree": "3a1f07ff84a8ccc4f6992356bd973ef8f21ed309",
+  "full_tree_blobs": [
+    10815,
+    10819
+  ],
+  "added": 4,
+  "modified": 0,
+  "deleted": 0,
+  "files_fulltext_git_sha1_sha256_verified": 4,
+  "total_utf8_bytes": 113844,
+  "blobs": [
+    "f59662fafed0baa9a76c2cee9db391d4eaef64bf",
+    "ebacbcbb2e6544e3ab56d994aff4acead8b7912a",
+    "f40f308d5f95a1d00522c5626f47e15a10756800",
+    "d892776779fdcf3812fb5a176f7e5f7a73042760"
+  ],
+  "T19_lean_commands": 0,
+  "T18_postpublication_round3_exit": null
+}

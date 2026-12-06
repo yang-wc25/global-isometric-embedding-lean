@@ -1,0 +1,667 @@
+{
+  "schema": "B10-T19-uncompiled-offline-draft-review-v1",
+  "prepared_at_utc": "2026-12-06 02:36:13 UTC",
+  "scope": {
+    "stage_one_registration": 7449289335,
+    "explicit_offline_preparation_decision": 7449867907,
+    "decision_body_bytes": 4058,
+    "decision_body_sha256": "cc195a2251281a76b0850c15f75e2b291e869bbb44cd3ba8dd66df0fc691f8e2",
+    "nodes": [
+      "FJP0",
+      "FJP1",
+      "FJP2",
+      "FJP3",
+      "FJP4"
+    ],
+    "owner_prefix": "CriticalEmbedding/NewBatch10/",
+    "public_theorem_candidate": "CriticalEmbedding.NewBatch10.span_firstJets_of_smul",
+    "canonical_lean_paths": [
+      "CriticalEmbedding/NewBatch10/FirstJetProducts.lean",
+      "CriticalEmbedding/NewBatch10/FirstJetProductsChecks.lean"
+    ],
+    "canonical_paths_absent_in_observed_main": true,
+    "canonical_source_or_build_integration_authorized_by_this_archive": false
+  },
+  "status": "UNCOMPILED OFFLINE DRAFT; complete proof texts reviewed statically, no Lean validation",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProducts.lean.txt",
+      "bytes": 4320,
+      "git_blob_sha1": "8ad659478fee48bbcd0eefeaf09621420906044e",
+      "sha256": "7ceb28bb0e30fa099287168d5ba0b6a08f149de7feaffa2c57f4bb42b8308edc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProductsChecks.lean.txt",
+      "bytes": 2274,
+      "git_blob_sha1": "04f537aebacd8d001b1ae05b144bbf4793ef6d55",
+      "sha256": "08d42bbd19ed41087dbeb6061532fd125186475566fd004386b2b2acf5e42dde"
+    }
+  ],
+  "frozen_headers": [
+    {
+      "role": "producer",
+      "utf8_bytes": 596,
+      "sha256": "3528928818e045af4fd32dff5eb32a0719d1f155bdffb0a7bd0a9dd7630d2441",
+      "text": "theorem span_firstJets_of_smul {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [Finite κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x) (ht : ∀ j, DifferentiableAt ℝ (t j) x)\n    (hscalar : Submodule.span ℝ (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun j ↦ t j x) = ⊤) :\n    Submodule.span ℝ (Set.range fun p : ι × κ ↦\n      (s p.1 x • t p.2 x, fderiv ℝ (fun y ↦ s p.1 y • t p.2 y) x)) = ⊤",
+      "literal_equal_to_immutable_plan": "9e219b56db22916dff298986a1bcc506a8e1730f"
+    },
+    {
+      "role": "anonymous_observer",
+      "utf8_bytes": 634,
+      "sha256": "edbc7d9804fd429bc2cf0550c60d249f718401975fb463a99fbfee4487f116a1",
+      "text": "example {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [Fintype ι] [Fintype κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x) (ht : ∀ j, DifferentiableAt ℝ (t j) x)\n    (hscalar : Submodule.span ℝ (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun j ↦ t j x) = ⊤) :\n    ∀ (v : F) (D : X →L[ℝ] F), ∃ c : ι × κ → ℝ,\n      let u : X → F := fun y ↦ ∑ p : ι × κ, c p • (s p.1 y • t p.2 y)\n      u x = v ∧ fderiv ℝ u x = D",
+      "literal_equal_to_immutable_plan": "9e219b56db22916dff298986a1bcc506a8e1730f"
+    }
+  ],
+  "root_static_review": {
+    "complete_candidate_blob_readback": {
+      "files": 2,
+      "literal_equal": true,
+      "hashes": [
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProducts.lean.txt",
+          "bytes": 4320,
+          "git_blob_sha1": "8ad659478fee48bbcd0eefeaf09621420906044e",
+          "sha256": "7ceb28bb0e30fa099287168d5ba0b6a08f149de7feaffa2c57f4bb42b8308edc"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProductsChecks.lean.txt",
+          "bytes": 2274,
+          "git_blob_sha1": "04f537aebacd8d001b1ae05b144bbf4793ef6d55",
+          "sha256": "08d42bbd19ed41087dbeb6061532fd125186475566fd004386b2b2acf5e42dde"
+        }
+      ]
+    },
+    "lexical_checks": [
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProducts.lean.txt",
+        "first_line": "-- UNCOMPILED OFFLINE DRAFT",
+        "header_bytes": 596,
+        "header_sha256": "3528928818e045af4fd32dff5eb32a0719d1f155bdffb0a7bd0a9dd7630d2441",
+        "expected_header": {
+          "role": "producer",
+          "bytes": 596,
+          "sha256": "3528928818e045af4fd32dff5eb32a0719d1f155bdffb0a7bd0a9dd7630d2441"
+        },
+        "imports": [
+          "public import Mathlib.Analysis.Calculus.FDeriv.Mul",
+          "public import Mathlib.Topology.Algebra.Module.FiniteDimension"
+        ],
+        "declarations": [
+          "theorem span_firstJets_of_smul {X F ι κ : Type*}"
+        ],
+        "placeholder_tokens": [],
+        "global_variable_lines": [],
+        "native_status": "UNCOMPILED; lexical checks only"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProductsChecks.lean.txt",
+        "first_line": "-- UNCOMPILED OFFLINE DRAFT",
+        "header_bytes": 634,
+        "header_sha256": "edbc7d9804fd429bc2cf0550c60d249f718401975fb463a99fbfee4487f116a1",
+        "expected_header": {
+          "role": "anonymous_application",
+          "bytes": 634,
+          "sha256": "edbc7d9804fd429bc2cf0550c60d249f718401975fb463a99fbfee4487f116a1"
+        },
+        "imports": [
+          "import CriticalEmbedding.NewBatch10.FirstJetProducts"
+        ],
+        "declarations": [
+          "example {X F ι κ : Type*}"
+        ],
+        "placeholder_tokens": [],
+        "global_variable_lines": [],
+        "native_status": "UNCOMPILED; lexical checks only"
+      }
+    ],
+    "no_global_section_premises": true,
+    "planned_public_declarations": 1,
+    "anonymous_examples": 1,
+    "not_a_Lean_parser_or_typechecker_result": true,
+    "mathematical_findings": [
+      "Phi_j is linear in the scalar first jet and includes both the scalar-value times Dt_j and derivative times t_j terms.",
+      "The finite vector synthesis T is surjective. FiniteDimensional R F is derived inside the proof, and one continuous right inverse R is used for both coordinates.",
+      "The value coefficients are a=R(v); the derivative coefficients lift D-B with B=sum a_j Dt_j. Their finite sum is exactly the requested value and derivative.",
+      "The observer chooses one coefficient array c from joint-jet synthesis and proves the actual value and Frechet derivative of the same finite function sum.",
+      "X and the producer scalar index remain arbitrary. Empty vector index forces the target vector space to be trivial through the original span assumption. No global geometric frame is assumed."
+    ]
+  },
+  "independent_review": {
+    "receipt_bytes": 4598,
+    "receipt_sha256": "a4b56d5610fc4d86692d16220494c96409d456ee5a916e63f482935d9db01845",
+    "receipt_git_blob_sha1": "ae4e6354b7ddc8863f5ee4448e4dd0ae09df07d8",
+    "receipt_exact_utf8_no_final_lf": "{\"status\":\"approved_for_uncompiled_offline_draft_archive\",\"observed_at_utc\":\"2026-12-06 02:32:10 UTC\",\"registration\":7449867907,\"source_provenance\":\"Two immutable draft blobs reread at receipt time. Prior truncated observer transport was superseded and excluded.\",\"drafts\":[{\"role\":\"producer\",\"bytes\":4320,\"git_blob_sha1\":\"8ad659478fee48bbcd0eefeaf09621420906044e\",\"sha256\":\"7ceb28bb0e30fa099287168d5ba0b6a08f149de7feaffa2c57f4bb42b8308edc\",\"header_bytes\":596,\"header_sha256\":\"3528928818e045af4fd32dff5eb32a0719d1f155bdffb0a7bd0a9dd7630d2441\",\"header_literal_occurrences\":1},{\"role\":\"anonymous_observer\",\"bytes\":2274,\"git_blob_sha1\":\"04f537aebacd8d001b1ae05b144bbf4793ef6d55\",\"sha256\":\"08d42bbd19ed41087dbeb6061532fd125186475566fd004386b2b2acf5e42dde\",\"header_bytes\":634,\"header_sha256\":\"edbc7d9804fd429bc2cf0550c60d249f718401975fb463a99fbfee4487f116a1\",\"header_literal_occurrences\":1}],\"public_declarations\":1,\"anonymous_examples\":1,\"producer_public_imports\":[\"Mathlib.Analysis.Calculus.FDeriv.Mul\",\"Mathlib.Topology.Algebra.Module.FiniteDimension\"],\"observer_import\":\"CriticalEmbedding.NewBatch10.FirstJetProducts\",\"static_review\":\"The same continuous right inverse R lifts v and each (D-B)h. One finite coefficient array c gives the value and actual Frechet derivative of the same synthesized function. No placeholder proof or added caller premise; observer refine subgoal is explicitly discharged in the text.\",\"mathlib\":{\"repository\":\"leanprover-community/mathlib4\",\"commit\":\"56a005855ea17e0b0958f73ec801ae140b0a1679\",\"readback\":\"All 25 distinct complete immutable source texts were fetched in this draft review, 597614 UTF-8 bytes. Recomputed Git SHA-1 and SHA-256 matched the existing pinned inventories. Listed blobs identify those actual reads.\",\"file_columns\":[\"path\",\"git_blob_sha1\",\"utf8_bytes\"],\"files\":[[\"Mathlib/Analysis/Calculus/FDeriv/Mul.lean\",\"08c4f1637f4bdd20fbbdc2a2ad066b96a4f41152\",36453],[\"Mathlib/Analysis/Normed/Operator/Bilinear.lean\",\"756ecf959ff2430a658240b409efae3654e464fe\",24642],[\"Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean\",\"3aa8a4b1764c8a47541336e448ad0af111121f0d\",46308],[\"Mathlib/LinearAlgebra/Span/Basic.lean\",\"41164b1b77c2207f7d074a7cb3894c142869adb7\",41079],[\"Mathlib/Data/Fintype/EquivFin.lean\",\"80c4fd3f66ca34b754a300f1ac79312e7fcd920f\",23529],[\"Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean\",\"b2f10b42abe6248a281a8479a270c323730b38d6\",23295],[\"Mathlib/LinearAlgebra/FiniteDimensional/Defs.lean\",\"5a31310be11d1f1248eb1f8aa9f0959f1ba4e9de\",9627],[\"Mathlib/Topology/Algebra/Module/FiniteDimension.lean\",\"14ed5b52791ce6824bdd67e73021ccabdb947644\",40074],[\"Mathlib/Algebra/Module/Submodule/Range.lean\",\"68da160ea35f390e4fed6b75165cc7cb048f752a\",20356],[\"Mathlib/Topology/Algebra/Module/ContinuousLinearMap/PiProd.lean\",\"fed3e38eeaca910d742a7f9c8c5a77532dfacc89\",16742],[\"Mathlib/Analysis/Calculus/FDeriv/Add.lean\",\"6c618f99932a6194b79259d87105439623a040b6\",36524],[\"Mathlib/LinearAlgebra/Basis/Basic.lean\",\"5ea0c368565af8c06fea66d9c5503989d147d8b1\",12313],[\"Mathlib/Topology/Algebra/Module/Simple.lean\",\"666cd3855f5ba7564b7db0d262842a6e8fea6fa3\",1371],[\"Mathlib/Topology/Algebra/Module/Basic.lean\",\"7d9b92ef9df98d31b60372c7af25b5b94a9d7787\",15411],[\"Mathlib/LinearAlgebra/Pi.lean\",\"6a972a7d5173b038866dbc073a26cfcad051c9af\",31551],[\"Mathlib/LinearAlgebra/Prod.lean\",\"f8c185f261b25d8acec08802fbda20b3c4974188\",36612],[\"Mathlib/RingTheory/Finiteness/Cofinite.lean\",\"449e7d2f7f1ed654af4ba72c44c1fdc1b14a5942\",4367],[\"Mathlib/RingTheory/Noetherian/Basic.lean\",\"6a3acd18ccbce7f4e33087d45077647c64c353af\",18544],[\"Mathlib/LinearAlgebra/Finsupp/Pi.lean\",\"9afe94d79c2995a92384ca083c8905007d53e147\",11632],[\"Mathlib/LinearAlgebra/Finsupp/LSum.lean\",\"7202a99b4cb0898079bf868a6a2e12d80b62abb9\",13337],[\"Mathlib/Algebra/Module/Equiv/Basic.lean\",\"045875d4a53208c57df0de85cff82138b6d4fb9a\",37034],[\"Mathlib/Algebra/Module/LinearMap/End.lean\",\"92cb2b2ce191a91ff9e899cf47aa0d383b2da51e\",14665],[\"Mathlib/Algebra/BigOperators/GroupWithZero/Action.lean\",\"661980852fd367b4dd12391dfee1c081ce8d2c5c\",4610],[\"Mathlib/Algebra/BigOperators/Finprod.lean\",\"de9ed033d3a4c8038d852e35082c686d18275b2a\",68204],[\"Mathlib/Algebra/BigOperators/Pi.lean\",\"c0b60e4692b9431caa7ad7e6b15aad0800bd3ebf\",9334]]},\"verification\":\"Static only. No Lean process or native axiom output. Producer lines 36-41 hPhi first require actual elaboration of StrongDual, flip and smulRight reductions.\",\"canonical_T19_Lean_files\":0,\"T19_Lean_commands\":0,\"T19_native_axiom_queries\":0,\"T19_compiler_exit\":null,\"T19_axioms\":null,\"published_names\":98,\"joint_native_scope\":96,\"Theorem1\":\"OPEN\"}"
+  },
+  "role_followup_checks": {
+    "proof_role": "Confirmed fixed Mathlib toContinuousLinearMap coercions, range_eq_top, rightInverse returning comp=id, and exact fderiv_fun_smul addition order; no edit requested.",
+    "definitions_role": "Confirmed prod_mk_sum explicit arguments and direction, componentwise product smul, fderiv_fun_sum and fderiv_fun_const_smul arguments. Reused T18 pp.deepTerms/#check pattern; raw future native type must still be read.",
+    "root_current_full_source_reads": {
+      "repository_full_name": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "files": [
+        {
+          "path": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+          "bytes": 40074,
+          "git_blob_sha1": "14ed5b52791ce6824bdd67e73021ccabdb947644",
+          "sha256": "4c37eb90287932214ecf2a1efe28f1ddb8943147e071ceeb1490334b18bf367b"
+        },
+        {
+          "path": "Mathlib/Algebra/Module/Submodule/Range.lean",
+          "bytes": 20356,
+          "git_blob_sha1": "68da160ea35f390e4fed6b75165cc7cb048f752a",
+          "sha256": "d102207e038856c8ec73e3c9df02a9bcfdee2d1499fbaa169fac3916036260a7"
+        },
+        {
+          "path": "Mathlib/Basic/FunLike/Basic.lean",
+          "bytes": 8742,
+          "git_blob_sha1": "6afdcd9fc65d4ff6f0d26b9ed95313238a1ebb74",
+          "sha256": "36b1903033f551820b3358c34103bbfca9a852780a24c59b24b76cf9ee8a70a4"
+        },
+        {
+          "path": "Mathlib/Analysis/Calculus/FDeriv/Mul.lean",
+          "bytes": 36453,
+          "git_blob_sha1": "08c4f1637f4bdd20fbbdc2a2ad066b96a4f41152",
+          "sha256": "c9220bbf9211197f0ffc6602c04173d46ae4537e88d66db36f83599821ae05b0"
+        },
+        {
+          "path": "Mathlib/Analysis/Calculus/FDeriv/Add.lean",
+          "bytes": 36524,
+          "git_blob_sha1": "6c618f99932a6194b79259d87105439623a040b6",
+          "sha256": "90822d16e3df96240fbfae33eda542b3d8864fd911a8f24f2306c5d57fe5b1e0"
+        },
+        {
+          "path": "Mathlib/Algebra/BigOperators/Pi.lean",
+          "bytes": 9334,
+          "git_blob_sha1": "c0b60e4692b9431caa7ad7e6b15aad0800bd3ebf",
+          "sha256": "42f603e7f2b4ad2a6144eeb10efdda02317527b9ad234556f2dd2afe48f4049a"
+        }
+      ],
+      "count": 6,
+      "utf8_bytes": 151483
+    },
+    "first_unvalidated_native_locations": [
+      {
+        "file": "FirstJetProducts.lean.txt",
+        "lines": "36-41",
+        "reason": "Elaboration and definitional reduction of Phi, StrongDual, flip and smulRight."
+      },
+      {
+        "file": "FirstJetProducts.lean.txt",
+        "lines": "48,58,64",
+        "reason": "Actual rewrite elaboration and continuous/linear range and composition coercions."
+      },
+      {
+        "file": "FirstJetProductsChecks.lean.txt",
+        "lines": "28-36",
+        "reason": "Definitional unfolding of componentwise smul and the frozen let u when applying the pair equality."
+      }
+    ],
+    "all_locations_uncompiled": true
+  },
+  "transmission_correction": {
+    "kind": "retracted incomplete message, not a compiler attempt",
+    "first_observer_fragment_was_not_ingested_as_candidate": true,
+    "first_fragment_text": "-- UNCOMPILED OFFLINE DRAFT\nmodule\n\nimport CriticalEmbedding.NewBatch10.FirstJetProducts\n\nopen scoped BigOperators\n\nset_option pp.deepTerms true\n\nexample {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [Fintype ι] [Fintype κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x) (ht : ∀ j, DifferentiableAt ℝ (t j) x)\n    (hscalar : Submodule.span ℝ (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun j ↦ t j x) = ⊤) :\n    ∀ (v : F) (D : X →L[ℝ] F), ∃ c : ι × κ → ℝ,\n      let u : X → F := fun y ↦ ∑ p : ι × κ, c p • (s p.1 y • t p.2 y)\n      u x = v ∧ fderiv ℝ u x = D := by\n  classical\n  intro v D\n  let g : ι × κ → X → F := fun p y ↦ s p.1 y • t p.2 y\n  let j : ι × κ → F × (X →L[ℝ] F) := fun p ↦ (g p x, fderiv ℝ (g p) x)\n  have hspan : Submodule.span ℝ (Set.range j) = ⊤ :=\n    CriticalEmbedding.NewBatch10.span_firstJets_of_smul s t x hs ht hscalar hvector\n  obtain ⟨c, hc⟩ :=\n    ((span_range_eq_top_iff_surjective_fintypeLinearCombination ℝ j).mp hspan) (v, D)\n  rw [Fintype.linearCombination_apply] at hc\n  have hp :\n      (∑ p : ι × κ, c p • g p x, ∑ p : ι × κ, c p • fderiv ℝ (g p) x) = (v, D) := by\n    calc\n      _ = ∑ p : ι × κ, (c p • g p x, c p • fderiv ℝ (g p) x) :=\n        prod_mk_sum Finset.univ (fun p ↦ c p • g p x) (fun p ↦ c p • fderiv ℝ (g p) x)\n      _ = (v, D) := hc\n  have hg (p : ι × κ) : DifferentiableAt ℝ (g p) x :=\n    (hs p.1).smul (ht p.2)\n  refine ⟨c, congrArg Prod.fst hp, ?_⟩\n  change fderiv ℝ (fun y ↦ ∑ p : ι × κ, c p • g p y) x = D\n  calc\n    _ = ∑ p : ι × κ, fderiv ℝ (fun y ↦ c p • fderiv ℝ (g p) x) x := by\n      skip\n",
+    "first_fragment_actual_bytes": 1878,
+    "first_fragment_sha256": "bdbe93e722b6a6399b115159f01397a9418d28001a772a787d8a0f2f1fe3bf6d",
+    "first_fragment_status": "The author's first transport message had a wrong derivative tail and skip. The author immediately withdrew it and supplied the complete 04f537... text. No file/blob/tree/compiler input was created from this fragment.",
+    "accepted_observer_blob": "04f537aebacd8d001b1ae05b144bbf4793ef6d55"
+  },
+  "execution": {
+    "latest_original_executor_probe": {
+      "observed_at_utc": "2026-12-06 02:29:33 UTC",
+      "command": "pwd",
+      "workdir": "/workspace/scratch/b4ae3891f810",
+      "result": "HTTP 502 Bad Gateway before process creation",
+      "detail": "exec_command failed before process creation: exec-server capability query could not connect; HTTP 502 Bad Gateway. Internal endpoint redacted.",
+      "original_diagnostic_digest": {
+        "utf8_bytes": 348,
+        "sha256": "8ad8daf1a14adbc483a754d4e18771b85a4051bf9b67a88bf4cf6290863c04b7"
+      },
+      "redaction": "Internal executor endpoint omitted from the public archive. The original diagnostic remains in the session's tool response; its byte count and SHA-256 above bind the unredacted evidence."
+    },
+    "replacement_Lean_environment_created": false,
+    "actual_T19_Lean_commands": 0,
+    "actual_T19_native_type_queries": 0,
+    "actual_T19_native_axiom_queries": 0,
+    "actual_T19_compiler_exit": null,
+    "actual_T19_axioms": null,
+    "draft_texts": 2,
+    "canonical_T19_Lean_files": 0,
+    "public_completed_names": 98,
+    "last_joint_native_scope": 96,
+    "T18_postpublication_round3_exit": null,
+    "T18_postpublication_round3_status": "UNKNOWN; first inspect original session 84598 receipt/raw logs/processes/objects after original executor recovery",
+    "last_actual_complete_local_foreign_sync": {
+      "commit": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+      "files": 2151
+    },
+    "current_remote_main_materialized_locally": false,
+    "Theorem1": "OPEN"
+  },
+  "remote_baseline": {
+    "head": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+    "tree": {
+      "sha": "b3f8dbb67bbb7717e86f087be3b532f18adea9aa",
+      "truncated": false,
+      "blobs": 10829
+    },
+    "commit_parents": [
+      "6df50dd7155ca8194d7033299ebcd125454f94de"
+    ],
+    "issue_ledger": {
+      "comments": 536,
+      "sha256": "aa7df0f45ada41b514494d5c72b2c52a5b6c6740da41d67c699197e224bbd43a",
+      "hash_method": "SHA256 UTF8(JSON.stringify(comments.map(c=>[c.id,c.body]))) in API order",
+      "all_old_535_comment_bodies_unchanged": true,
+      "latest_comment": 7449867907
+    },
+    "coordination_files_read": [
+      "COORDINATION.md",
+      "DEPENDENCY_GRAPH.md",
+      "lakefile.lean"
+    ],
+    "AGENTS_md_paths": [],
+    "claims_directory_paths": [],
+    "root_controls": [
+      {
+        "path": "CriticalEmbedding.lean",
+        "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+        "mode": "100644",
+        "size": 44
+      },
+      {
+        "path": "CriticalEmbedding/Foundations/Target.lean",
+        "sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "mode": "100644",
+        "size": 1675
+      },
+      {
+        "path": "lakefile.lean",
+        "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+        "mode": "100644",
+        "size": 360
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+        "mode": "100644",
+        "size": 3531
+      },
+      {
+        "path": "lean-toolchain",
+        "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "mode": "100644",
+        "size": 25
+      }
+    ],
+    "intervening_delta": {
+      "parent": "6df50dd7155ca8194d7033299ebcd125454f94de",
+      "head": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+      "previous_blobs": 10819,
+      "current_blobs": 10829,
+      "added": [
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1.json",
+          "sha": "fabbaef6641441774f0637a4f7160c4c92c446fd",
+          "mode": "100644",
+          "size": 1564
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/header-v1.txt",
+          "sha": "09c41db9b47606c431c9d9e28fafd542492b4c3e",
+          "mode": "100644",
+          "size": 4313
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/header-v2.txt",
+          "sha": "bded5bbfa6440d5e94a4939d855fef3aac009566",
+          "mode": "100644",
+          "size": 4208
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/independent-review.json",
+          "sha": "7683f9c0ab184a477c51db7e712db1a1100496ea",
+          "mode": "100644",
+          "size": 1975
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/plan-v1.md",
+          "sha": "f51e326b59a138896572cc795c6f6603b0a3458d",
+          "mode": "100644",
+          "size": 5026
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/plan-v2.md",
+          "sha": "a31a8074d37847e5d67599701fc753d5853b8a3f",
+          "mode": "100644",
+          "size": 5597
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/prepublication-review.json",
+          "sha": "42a5ab6d68b3d155c92366e1dcab3486a81c3e46",
+          "mode": "100644",
+          "size": 1227
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/remote-parent-delta.json",
+          "sha": "5cc4a43278add9e37f3850f8e0da7f1223caf184",
+          "mode": "100644",
+          "size": 4326
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/source-inventory.json",
+          "sha": "7f376971a6d38b02c1db6aab9b3af7b261d55927",
+          "mode": "100644",
+          "size": 1478
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/NATIVE_CONSUMER_PLAN.md",
+          "sha": "bac968b444bcfa701a6515a8048bd08c70ddcc10",
+          "mode": "100644",
+          "size": 10412
+        }
+      ],
+      "modified": [
+        {
+          "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+          "sha": "d70c8868b4801fd9be77037f8558ddbe939b1b4b",
+          "mode": "100644",
+          "size": 41185
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/DAG.md",
+          "sha": "57aaad52960df1c7bd442802f7fe50f0503df4fa",
+          "mode": "100644",
+          "size": 15412
+        }
+      ],
+      "deleted": []
+    },
+    "intervening_foreign_files_full_readback": {
+      "count": 12,
+      "bytes": 96723,
+      "files": [
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1.json",
+          "bytes": 1564,
+          "git_blob_sha1": "fabbaef6641441774f0637a4f7160c4c92c446fd",
+          "sha256": "e15e73729e21504fb1e79d1c4cea25666cae0dfa07611ef30d4649b471857ce3"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/header-v1.txt",
+          "bytes": 4313,
+          "git_blob_sha1": "09c41db9b47606c431c9d9e28fafd542492b4c3e",
+          "sha256": "021bc077259052e9b4a5eb671d152a1b0b6dbeb63702ef8b04136a27e69d36ec"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/header-v2.txt",
+          "bytes": 4208,
+          "git_blob_sha1": "bded5bbfa6440d5e94a4939d855fef3aac009566",
+          "sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/independent-review.json",
+          "bytes": 1975,
+          "git_blob_sha1": "7683f9c0ab184a477c51db7e712db1a1100496ea",
+          "sha256": "65d3a9578a09e8f351f189603de8438af86fa8106f2ea72ee69874cb32da71f9"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/plan-v1.md",
+          "bytes": 5026,
+          "git_blob_sha1": "f51e326b59a138896572cc795c6f6603b0a3458d",
+          "sha256": "96ccde9f37db55033cbe8efa50d5c966beff0096828cfa426e4c5a3721238eb3"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/plan-v2.md",
+          "bytes": 5597,
+          "git_blob_sha1": "a31a8074d37847e5d67599701fc753d5853b8a3f",
+          "sha256": "e9de58d4cc52aa3e73ef42c4415b6f87a4b5d183fe166a38333ab9f0d805cb86"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/prepublication-review.json",
+          "bytes": 1227,
+          "git_blob_sha1": "42a5ab6d68b3d155c92366e1dcab3486a81c3e46",
+          "sha256": "c45a2e9511cac74675b2c0f2884ab4180f76136e05abab40b8679c34a5283a3e"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/remote-parent-delta.json",
+          "bytes": 4326,
+          "git_blob_sha1": "5cc4a43278add9e37f3850f8e0da7f1223caf184",
+          "sha256": "2d737c34ced769227b57e44375ff75b894a73c65ad5b9a0863b321bab6d3d4cc"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/source-inventory.json",
+          "bytes": 1478,
+          "git_blob_sha1": "7f376971a6d38b02c1db6aab9b3af7b261d55927",
+          "sha256": "6ecf9ae550f1f571e246b5e3b99d58500b978d646bf7544987ed6d4fd711009b"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/NATIVE_CONSUMER_PLAN.md",
+          "bytes": 10412,
+          "git_blob_sha1": "bac968b444bcfa701a6515a8048bd08c70ddcc10",
+          "sha256": "08895e46f7c8d311903682c5a251e34b079f9331c5a72dd497e580b96565308a"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+          "bytes": 41185,
+          "git_blob_sha1": "d70c8868b4801fd9be77037f8558ddbe939b1b4b",
+          "sha256": "48c1f1c192ff5f9ca3a287462deb0d12264fcdc5d60ec1573a5f1e2079d3c36a"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/DAG.md",
+          "bytes": 15412,
+          "git_blob_sha1": "57aaad52960df1c7bd442802f7fe50f0503df4fa",
+          "sha256": "84c53bc979b561e6ffc0e120508b5cf8837cfbc17ac5f1719e81f8b9f2540697"
+        }
+      ],
+      "scope": "B01 AH39 native consumer phase-one documents and its own coordination only; no T19 overlap, no source/pin/root changes",
+      "no_local_synchronization_claim": true
+    }
+  },
+  "reuse": {
+    "phase_one_commit": "5ebd18f357e07942814540c1f33176b36b0c1d87",
+    "implementation_guide_commit": "6df50dd7155ca8194d7033299ebcd125454f94de",
+    "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "new_packages": 0,
+    "new_external_implementation_copies": 0,
+    "license_scope": "Pinned Mathlib Apache-2.0 and previously recorded dependency/license inventory. No additional dependency or upstream code copy is introduced."
+  },
+  "pending_actual_gates": {
+    "prerequisite": "Recover original executor; inspect unknown T18 round 3 before any retry; synchronize exact current immutable source/control files, preserve all old attempts, confirm claim and contracts, then prepare canonical files in the already registered paths.",
+    "sole_compiler": "root",
+    "shared_lock": "/workspace/shared/critical-lean-build.lock",
+    "Lean_threads": 1,
+    "commands": [
+      "lake build Mathlib.Analysis.Calculus.FDeriv.Mul Mathlib.Topology.Algebra.Module.FiniteDimension",
+      "lake env lean -j 1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch10/FirstJetProducts.olean CriticalEmbedding/NewBatch10/FirstJetProducts.lean",
+      "lake env lean -j 1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch10/FirstJetProductsChecks.olean CriticalEmbedding/NewBatch10/FirstJetProductsChecks.lean",
+      "lake build CriticalEmbedding.NewBatch10.FirstJetProductsChecks CriticalEmbedding"
+    ],
+    "additional_required_observation": "Read full native type output, including all five producer class binders and every actual differentiability/span premise and product-jet conclusion. Read actual #print axioms output and reject sorryAx/custom axioms. Lexical headers and #check name counts do not replace this.",
+    "executed": []
+  },
+  "publication_intent": {
+    "branch": "main",
+    "expected_sha": "3b9f2fa0d28934f8c4b6eb552f31742acfd9910f",
+    "force": false,
+    "changed_existing_files": 0,
+    "new_canonical_Lean_files": 0,
+    "scope": "Six new owned archival texts only, with full pre-CAS and postpublication independent readback required. This object records intent, not a successful CAS."
+  },
+  "prepublication_corrections": {
+    "observed_at_utc": "2026-12-06 02:39:19 UTC",
+    "independent_reviewer_requested": [
+      "Replace the phrase both joint-span assumptions with the exact scalar joint-jet span and vector-value span assumptions.",
+      "Minimize the public error diagnostic by omitting the internal executor endpoint; preserve the original diagnostic byte count and SHA-256."
+    ],
+    "candidate_Lean_text_changes": 0,
+    "header_changes": 0
+  },
+  "prepublication_refresh": {
+    "observed_at_utc": "2026-12-06 02:38:05 UTC",
+    "head": "3b9f2fa0d28934f8c4b6eb552f31742acfd9910f",
+    "tree": {
+      "sha": "23f79436d02588e825814bfe39e5cab96a259eac",
+      "truncated": false,
+      "blobs": 10837
+    },
+    "sole_parent": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+    "delta": {
+      "from": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+      "to": "3b9f2fa0d28934f8c4b6eb552f31742acfd9910f",
+      "old_blob_count": 10829,
+      "new_blob_count": 10837,
+      "added": [
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/NativeConsumer.lean.txt",
+          "sha": "f601931363e17a24051ad9ff8ac9392a61356c61",
+          "mode": "100644",
+          "size": 9332
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/STATUS.md",
+          "sha": "914d345376e1252377f0ff1bbe3ecf32b8569365",
+          "mode": "100644",
+          "size": 4514
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/prepublication-review.json",
+          "sha": "8f7a0fb320a8c1bda98febd3952cbfd3d696138e",
+          "mode": "100644",
+          "size": 1129
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/static-review.json",
+          "sha": "087c9ae8ca4b6a343063de4505636c3a9f58a29e",
+          "mode": "100644",
+          "size": 7945
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1-postpublication-independent.json",
+          "sha": "7c1c51f11e0b65b09d59264778d5dfe27d868b58",
+          "mode": "100644",
+          "size": 1653
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1-postpublication-root.json",
+          "sha": "d7e41ad79952a69631e3726fbe88fbc1fde73b0f",
+          "mode": "100644",
+          "size": 5730
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01-postpublication-independent.json",
+          "sha": "e4cc65165cc0354dd4c7d2b7c7256ad2fbda4e10",
+          "mode": "100644",
+          "size": 1769
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01-postpublication-root.json",
+          "sha": "84117c2dd30d37d205c47857a6d1aa871a9351e9",
+          "mode": "100644",
+          "size": 3745
+        }
+      ],
+      "modified": [],
+      "deleted": []
+    },
+    "full_foreign_reads": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/NativeConsumer.lean.txt",
+        "sha": "f601931363e17a24051ad9ff8ac9392a61356c61",
+        "mode": "100644",
+        "size": 9332,
+        "bytes": 9332,
+        "sha256": "067852138ad4fd16534fd9ac655f9b91c0e7f6d8fd152ae370b82a6f453d427c"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/STATUS.md",
+        "sha": "914d345376e1252377f0ff1bbe3ecf32b8569365",
+        "mode": "100644",
+        "size": 4514,
+        "bytes": 4514,
+        "sha256": "fdd2c79eb3a4008d0e89dacc5cdac044380dec56eb073c574efcdd65ff8d17ab"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/prepublication-review.json",
+        "sha": "8f7a0fb320a8c1bda98febd3952cbfd3d696138e",
+        "mode": "100644",
+        "size": 1129,
+        "bytes": 1129,
+        "sha256": "d8032b380bb9cbbc85c6e40b88989070f6678a33160f3df9781d24f8d3850b89"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-offline-draft-01/static-review.json",
+        "sha": "087c9ae8ca4b6a343063de4505636c3a9f58a29e",
+        "mode": "100644",
+        "size": 7945,
+        "bytes": 7945,
+        "sha256": "bdcefcbe7b48fa2699a66445c9b42e410e99282bfb5d68ad3a8682e426a9f21d"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1-postpublication-independent.json",
+        "sha": "7c1c51f11e0b65b09d59264778d5dfe27d868b58",
+        "mode": "100644",
+        "size": 1653,
+        "bytes": 1653,
+        "sha256": "83429d169e2a47d526e3cf38568c3278a11eb23d60fe5a1dcf29125e48a74a95"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1-postpublication-root.json",
+        "sha": "d7e41ad79952a69631e3726fbe88fbc1fde73b0f",
+        "mode": "100644",
+        "size": 5730,
+        "bytes": 5730,
+        "sha256": "d9d12ff9f18616bac880c6eb7797c6430b3af48cfa84d9efdde1a954b2c2241e"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01-postpublication-independent.json",
+        "sha": "e4cc65165cc0354dd4c7d2b7c7256ad2fbda4e10",
+        "mode": "100644",
+        "size": 1769,
+        "bytes": 1769,
+        "sha256": "10f255e8fe49ebd0e4d6d48e135986ecf195244c04a6dadd5ff1cbd09adee75e"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/offline-draft-01-postpublication-root.json",
+        "sha": "84117c2dd30d37d205c47857a6d1aa871a9351e9",
+        "mode": "100644",
+        "size": 3745,
+        "bytes": 3745,
+        "sha256": "2c5570fa7c8f287d684a4cabbd7713519b64a1894b34a8c8fea38731a72c24b1"
+      }
+    ],
+    "full_foreign_utf8_bytes": 35817,
+    "issue_ledger": {
+      "comments": 537,
+      "changed_old": [],
+      "added": [
+        {
+          "id": 7450001627,
+          "created_at": "2026-12-06T02:31:26Z",
+          "body": "【新增批 #1 / AH39 A2 阶段一12件已发，完整移动应力消费草稿继续实核准备】\n\n阶段一提交 4422eefa1bb3904b7253f0e0b2dfbf4a517075ea，唯一父/expected_sha 6df50dd7155ca8194d7033299ebcd125454f94de，tree b3f8dbb67bbb7717e86f087be3b532f18adea9aa；force=false，一次实际ref成功。\n\n冻结12文件96723 UTF-8B；10新2改。原10件预审内容未改，只增加独审原记录和新父B10四文档核验。CLAIM.md仅追加1459B、StressChartTransport/DAG.md仅追加921B。root及指定独审分别从不可变提交完成12/12全文、SHA256/Gitblob/mode/type/size比对，compare exact12、ahead1/behind0、唯一父一致。完整树10819→10829，其余10817个既有blob及模式全保留，无删除。发布前新父6df50dd7的四份B10文档113844B均实读、复算，旧10815项全保留；本窗无交集。它们仍是远端核验，尚非当前本地同步。\n\npacket SHA256 b1f7de9d5816b03433eba78c984a6412813c10e0fc1a8f6c265c41584eb329d2，manifest ae07ebdd7ab5d4fbe73a300ff0bc9d3ef04f968d388669b8731ec7f8f6f41c19。\nroot实际读回回执5730B/SHA d9d12ff9f18616bac880c6eb7797c6430b3af48cfa84d9efdde1a954b2c2241e、Git d7e41ad79952a69631e3726fbe88fbc1fde73b0f；独立回执1653B/SHA 83429d169e2a47d526e3cf38568c3278a11eb23d60fe5a1dcf29125e48a74a95、Git 7c1c51f11e0b65b09d59264778d5dfe27d868b58；两份回执root也已全文读回。\n\n本包不含候选源码，新增生产Lean文件/实际A2 Lean命令/公理查询/公开名称均0，不增加已编译节点数。AH38最近实际全门结果仍以a69a9658原记录为准，绝不借文档发布冒充重跑。\n\n登记7449805655之后，原proof直属已交完整 NativeConsumer candidate01：9332B、157行、SHA256 067852138ad4fd16534fd9ac655f9b91c0e7f6d8fd152ae370b82a6f453d427c，根创建并逐字读回审查blob f601931363e17a24051ad9ff8ac9392a61356c61。首行明确UNCOMPILED；4208B冻结头逐字不变。原三角色分别审查，尚未发现数学或合同缺陷，仍不等于Lean接受。\n\n证明只调AH39一次和已发AH38一次。中心完整NormalOnto(T)沿Bfix p₀=B p₀用Eq.mpr从raw传到fixed；随后对全p/ξ的右核族Kf=Km，用完整NativeOut K命题上的Eq.mp同步运输H目标子类型、∀g之前的H/Ψ/z₀、原ψ/δ/ν/guard及全部Haar量词。没有从右核相等推出hn，没有重新选择图。旧/新mixed pencil采用定义约简；具名rfl lemma另带FDY，故当前草稿不调用它、不增加Y有限维。原Fixed01和第一Consumer01不改。\n\n真正待核仍是实际Fixed对象及完整公头/#print axioms、原匿名Consumer、A2的定义约简和大依赖类型、独立前缀及canonical显式门。原环境最近一次pwd仍在创建进程前HTTP502，无Lean进程或退出码；没有另建执行环境、复制构建会话或删除共享缓存。\n\n继续同一已登记叶的草稿归档和真实下游接入审查。A2→AH28的完整G正定/系数光滑须从同g,x的已发AH23获得，不能由单个ν单位条件冒推；保同ψ/δ/μ，一次径向测度结论只给模型与像测度上界，不替采样密度/物理安装。该接线目前仅静审，不新增认领。\n\n原三个直属持续；无新队、孙代理、分支、强推、定时或自动唤醒。主定理仍OPEN，原#6/#7/#8及其他窗口路径与责任保持。"
+        }
+      ],
+      "sha256": "45c476ba3fbee12f6683564b24a36cfb77ebc1baf2282a27717d25054a9edb1a"
+    },
+    "no_owned_or_root_or_existing_Lean_changes": true,
+    "no_local_sync_claim": true
+  },
+  "prior_implementation_publication_receipt_provenance": {
+    "root": {
+      "bytes": 1904,
+      "sha256": "1102b8cc7a1bd708137e06566a466729d7c076f0f7485b16d9c185e6f6c3fd8b",
+      "serialization": "The root's existing exact archival UTF-8 receipt."
+    },
+    "independent": {
+      "archival_bytes": 806,
+      "archival_sha256": "685a8ec72c1fd6154896801c233101fca15514c49f884ffe5c8d297f375a180d",
+      "reviewer_transmitted_compact_object_bytes": 704,
+      "serialization": "The same independent JSON object serialized with two-space indentation and a final LF for archival. The root previously announced the 806-byte archival copy and its hash. This is not a claim that the reviewer's compact transmission itself was 806 bytes.",
+      "semantic_object_unchanged": true
+    }
+  }
+}
