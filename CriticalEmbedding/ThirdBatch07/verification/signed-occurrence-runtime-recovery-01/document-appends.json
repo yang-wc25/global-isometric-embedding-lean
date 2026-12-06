@@ -1,0 +1,40 @@
+[
+  {
+    "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+    "original": {
+      "bytes": 65555,
+      "git": "a75884a13650b725da2863e1acadddd5d84d5ecf",
+      "sha256": "b1a9b1748d3fd1d5df0cc4b3a5429e3bd2bfab1bba4307257bd9b5993ac6b90b"
+    },
+    "append": {
+      "bytes": 6637,
+      "git": "264d57c8e52f5c7484d44e3a87ffddb344564232",
+      "sha256": "c2352a00eca224e757e210957acaf015fc3b616cce61a5ab06a8626aad4cac6b"
+    },
+    "combined": {
+      "bytes": 72192,
+      "git": "7b648c4e5465297a38dc8a9b72da2158effe074f",
+      "sha256": "7dad1e3bd555464b71972c85aac18517a6a320d6dd6fd611461c2eb2a8386f51"
+    },
+    "complete_original_prefix_preserved": true
+  },
+  {
+    "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+    "original": {
+      "bytes": 38308,
+      "git": "5c9cc3f65315e9ef1dc8e3bc0b32cc193e95c75e",
+      "sha256": "3d7d5f90d8e58e62b7f6c301004fab04cff777f092f86586f56db9639a515bef"
+    },
+    "append": {
+      "bytes": 3035,
+      "git": "e5daa2223a900c6af7a1fda9715bcdf6cf15b03d",
+      "sha256": "456b4b78f97f2c9273f945465adf370706906744a4bd0baf79fc802b0f538b78"
+    },
+    "combined": {
+      "bytes": 41343,
+      "git": "617da3e041ccbe284dbbf81dcf4b456747d3ce26",
+      "sha256": "8c5c34ccafeb5b3184b1f1e2c6881037c1569ace8392c56128f3cad8082666d7"
+    },
+    "complete_original_prefix_preserved": true
+  }
+]

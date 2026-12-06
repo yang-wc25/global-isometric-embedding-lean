@@ -1,0 +1,237 @@
+{
+  "kind": "Root actual immutable GitHub publication and full-content readback",
+  "commit": "45dbfae573a194353791b0b3eb0d51562c5ab8de",
+  "parent": "92a114fe13bce8a33c1e6b391682ba8615ec89b2",
+  "tree": "afef85c97f85247ac6388f7eb5c14ae20323ec81",
+  "publication": {
+    "branch": "main",
+    "expected_sha": "92a114fe13bce8a33c1e6b391682ba8615ec89b2",
+    "force": false,
+    "successful_ref_updates": 1,
+    "update_result": {
+      "success": true
+    }
+  },
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 20,
+    "modified": 2,
+    "deletions": 0
+  },
+  "readback_kind": "All 22 immutable full file text responses compared with complete intended text and independently recomputed Git blob and SHA-256; no shell was available",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/reuse/master-carriers.md",
+      "bytes": 7279,
+      "git": "32462d2c5a29bdec6e6f1614f37994e9d4c08155",
+      "sha256": "b6d0a36a3fdaecf49c1e60b37eb28ff77754f7190bbb120b45fb098f9108eeb8",
+      "returned_git": "32462d2c5a29bdec6e6f1614f37994e9d4c08155",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/reuse/master-chart-and-constant-clarifications.md",
+      "bytes": 2790,
+      "git": "bf21e90f44628f069e54790bea642f1de6ec8ffb",
+      "sha256": "b8e23b8d0788180f9d01296ae541feda1b14bbea0ca1e7b6e796e4c71ed57642",
+      "returned_git": "bf21e90f44628f069e54790bea642f1de6ec8ffb",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/reuse/coefficient-fibre-api.md",
+      "bytes": 4072,
+      "git": "50df695586418c0b1717e1a798cca684890912e0",
+      "sha256": "967f96fec55412927692e17ec9584ba1db7ac92181e68aa929315bd4f84901e9",
+      "returned_git": "50df695586418c0b1717e1a798cca684890912e0",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/reuse/coefficient-fibre-source-audit.json",
+      "bytes": 4472,
+      "git": "7bea41b0a9d00b932ce4b445fe3e7d074abff773",
+      "sha256": "ca6f6138d44953557483d47ea64d7673764150bded952dafba8e1177ecd83030",
+      "returned_git": "7bea41b0a9d00b932ce4b445fe3e7d074abff773",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/reviews/master-independent-source-audit.md",
+      "bytes": 5666,
+      "git": "21efc8cee7e559c8672e3f58afb3d7e6cb4f3ae0",
+      "sha256": "8909cf85e4e3e9036803c820407b870b7c1c9ae21b904352f56b46ee67a3713c",
+      "returned_git": "21efc8cee7e559c8672e3f58afb3d7e6cb4f3ae0",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/reuse/donor-support-and-pre-c-price.md",
+      "bytes": 9113,
+      "git": "20597125d5d22ae7e20c85ff36be614da58d333f",
+      "sha256": "696636d87a93a86558a0ff8f4c2ed642b472dc7a0bc0a52b392c98f3c69ddb3f",
+      "returned_git": "20597125d5d22ae7e20c85ff36be614da58d333f",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/reuse/donor-common-support-clarifications.md",
+      "bytes": 2893,
+      "git": "b4e1f78658dbe8c31c574307027b7c4d2256072b",
+      "sha256": "094af9a4acbd183440d5d541feda4f4ecfb6a980bda5ef537e7abd9bd2fbc899",
+      "returned_git": "b4e1f78658dbe8c31c574307027b7c4d2256072b",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/reviews/donor-pre-c-independent-audit.md",
+      "bytes": 4071,
+      "git": "a7de993577b7a94070db6b368f25d10b70504161",
+      "sha256": "2e4d0c499f6fb28f1f78f6ec94916fd3bbb838a97af81a04eec8c0407a2400ac",
+      "returned_git": "a7de993577b7a94070db6b368f25d10b70504161",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/sources/root-fixed-source-readback.json",
+      "bytes": 21960,
+      "git": "cf860328024df192d2de89a7f9e6be3899a39487",
+      "sha256": "1188a0a77d0c45f76f2c357dabd13fe4bc2764f6f41c9493fcab43f4102b3e58",
+      "returned_git": "cf860328024df192d2de89a7f9e6be3899a39487",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/validation/PendingPublicQueries.lean.source.txt",
+      "bytes": 3676,
+      "git": "139dafb80733158b4533a19be7d5a451d26d208d",
+      "sha256": "84fe5a4b18e870a7f073c0d59bd0bd2e213fce79168ca9eafd119ab64f316413",
+      "returned_git": "139dafb80733158b4533a19be7d5a451d26d208d",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/validation/public-query-name-map.json",
+      "bytes": 1963,
+      "git": "30d706dbf8132a49db3432824079910608d40541",
+      "sha256": "c0bd7a96991b71d4b3f72aadb950518e7a4f63117b8780739848309f8bf69a7f",
+      "returned_git": "30d706dbf8132a49db3432824079910608d40541",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/validation/current-frozen-producer-sources.json",
+      "bytes": 6764,
+      "git": "8f9290a36c90941b31ea00466088a7a2b28a83fa",
+      "sha256": "11b8e284d1f2c10a0713f53e975c85a91382059ab7e7a0ce50537589bda873d0",
+      "returned_git": "8f9290a36c90941b31ea00466088a7a2b28a83fa",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/validation/QUERY_PLAN.md",
+      "bytes": 3829,
+      "git": "5abfaba41ae8f32be4d8457c76d1604dc62d0fa8",
+      "sha256": "ea7239779a4741f24a0cb775fb61f0e9c7504bbf4880c083b7eff5c07cfcf605",
+      "returned_git": "5abfaba41ae8f32be4d8457c76d1604dc62d0fa8",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/previous-publication/executor-offline-root-post.json",
+      "bytes": 7179,
+      "git": "6e02aa34608f8b28ec60f1282753a3d6cc35495f",
+      "sha256": "0cdbb82414035e452d65a336106b582d03048b655d03c193494418fd9d8cc327",
+      "returned_git": "6e02aa34608f8b28ec60f1282753a3d6cc35495f",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/previous-publication/executor-offline-independent-post.json",
+      "bytes": 970,
+      "git": "a19127ba2a3e485c3a2ff23eb80144aa416d7bac",
+      "sha256": "6088c61adea6954b99628041cd965a7c9aba2da69171066bcba4dc2193f7bc6f",
+      "returned_git": "a19127ba2a3e485c3a2ff23eb80144aa416d7bac",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+      "bytes": 65555,
+      "git": "a75884a13650b725da2863e1acadddd5d84d5ecf",
+      "sha256": "b1a9b1748d3fd1d5df0cc4b3a5429e3bd2bfab1bba4307257bd9b5993ac6b90b",
+      "returned_git": "a75884a13650b725da2863e1acadddd5d84d5ecf",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "bytes": 38308,
+      "git": "5c9cc3f65315e9ef1dc8e3bc0b32cc193e95c75e",
+      "sha256": "3d7d5f90d8e58e62b7f6c301004fab04cff777f092f86586f56db9639a515bef",
+      "returned_git": "5c9cc3f65315e9ef1dc8e3bc0b32cc193e95c75e",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/document-appends.json",
+      "bytes": 1534,
+      "git": "2a8cc9a255c721975256552c9ede503cac999e3c",
+      "sha256": "40e467966372fb55acb0619a1a983bf223b7f02cea757d9937c2072a7ec58ecf",
+      "returned_git": "2a8cc9a255c721975256552c9ede503cac999e3c",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/CURRENT_GATES.json",
+      "bytes": 3229,
+      "git": "4ccea794a8611724055858202d33b4a56e92ec0b",
+      "sha256": "b598a1bb47fd28c8cd41ee752ea21adaa005f802305e9e8578afda507f6013e5",
+      "returned_git": "4ccea794a8611724055858202d33b4a56e92ec0b",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/review-status.json",
+      "bytes": 2490,
+      "git": "75e8543cf26064809a7bcff8e22898ad061a33a3",
+      "sha256": "a501b4ba180dd879e4b433477275f0a972e0896ac6cf994e2cdb9b2aa91c3c31",
+      "returned_git": "75e8543cf26064809a7bcff8e22898ad061a33a3",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/README.md",
+      "bytes": 5125,
+      "git": "ab2b53a67914420ef1728cd1c594e6473d31c6ec",
+      "sha256": "d18310da8e880529191e81a20373ccb4e47ff13e535cad05e0085affc551bcdd",
+      "returned_git": "ab2b53a67914420ef1728cd1c594e6473d31c6ec",
+      "full_text_equal": true,
+      "all_digests_match": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/MANIFEST.json",
+      "bytes": 6897,
+      "git": "cf3940670107d210348b33a9b50bf613c271bb07",
+      "sha256": "12cfb941ee3e6fc245305d177e4df7db52f280a08043e527acf3fd84cbf248b5",
+      "returned_git": "cf3940670107d210348b33a9b50bf613c271bb07",
+      "full_text_equal": true,
+      "all_digests_match": true
+    }
+  ],
+  "utf8_bytes": 209835,
+  "independent_post": {
+    "bytes": 1856,
+    "git": "033405917b0df3754825dfde9bd8b05d1d741e36",
+    "sha256": "d54afa09391c479d8d0ff88ee2437482755a9eff61c147979e4525dbea2fdc92"
+  },
+  "canonical_lean_changes": 0,
+  "new_native_executions": 0,
+  "new_acceptances": 0,
+  "accepted_public_theorems": 10,
+  "accepted_definitions": 5,
+  "original_successor_final_states": "UNKNOWN_AFTER_TRANSPORT_LOSS (4)",
+  "original_H7": "OPEN",
+  "exact_global_theorem": "OPEN"
+}

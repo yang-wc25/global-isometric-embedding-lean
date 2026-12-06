@@ -1,0 +1,3 @@
+# Incomplete first inspection
+
+The first actual inspection invocation returned exit 1 while resolving the old R4 queue anchor as a file below the producer log directory. The actual anchor is a separate published repository file, as the frozen successor runner records. Existing files here are partial exact copies of original evidence. No inspection.json, completed lock report, Lean execution or successful inspection is claimed by this directory. The original files were not modified. A subsequent inspection uses the frozen runner's actual anchor and verified_prior API, writes a distinct directory, and retains this failed inspection.

@@ -1,0 +1,578 @@
+{
+  "recorded_utc": "2026-12-06T23:13:20.881217+00:00",
+  "scope": "read-only audit of on-disk inputs, source copies and prior producer evidence after the executor reconnect",
+  "hash_fields": [
+    "bytes",
+    "git",
+    "sha256"
+  ],
+  "runs": {
+    "q1-attempt03": {
+      "receipt": {
+        "bytes": 9052,
+        "git": "af10345716ebfc065344a4119373e02a8dd1f3b4",
+        "sha256": "b66fe3054bc7ea65cad37882f5cfeb7e1ec20a1096e5711f92412a0db8135810"
+      },
+      "recorded_state": "WAITING_FOR_LOCK",
+      "queued": "2026-12-06T21:15:49.301828+00:00",
+      "actual_command_entries": [],
+      "number_of_planned_commands": 3,
+      "recorded_input_check_stages": [
+        "queued"
+      ],
+      "declared_lock": {
+        "path": "/workspace/shared/critical-lean-build.lock",
+        "dev": 65040,
+        "inode": 934756
+      },
+      "root_reported_previous_session": 71955,
+      "three_hash_checks": {
+        "project_sources": {
+          "matched": [
+            "CriticalEmbedding.ThirdBatch07.TerminalQuadraticIndependentChecks",
+            "CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram",
+            "CriticalEmbedding.Installation.TangentGramJets",
+            "CriticalEmbedding.Installation.DonorGramJets",
+            "CriticalEmbedding.Installation.DonorJets",
+            "CriticalEmbedding.Installation.NormalStrain",
+            "CriticalEmbedding.Installation.Bridges",
+            "CriticalEmbedding.Foundations.Target",
+            "CriticalEmbedding.ThirdBatch07.MixedGramJets",
+            "CriticalEmbedding.Installation.NativeAccelerationJets",
+            "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+            "CriticalEmbedding.Installation.NativeCircleShapeStep",
+            "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+            "CriticalEmbedding.Installation.NativeCircleAcceleration",
+            "CriticalEmbedding.Installation.PolarGap",
+            "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleTensor",
+            "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+            "CriticalEmbedding.Installation.NativeCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleRowJets",
+            "CriticalEmbedding.Installation.NativeCircleStage",
+            "CriticalEmbedding.Installation.NativePhaseJets",
+            "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+            "CriticalEmbedding.Installation.NativeCircleLeakage",
+            "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+            "CriticalEmbedding.ThirdBatch07.TerminalMixedGram"
+          ],
+          "missing_or_changed": {}
+        },
+        "configs": {
+          "matched": [
+            "lakefile.lean",
+            "lake-manifest.json",
+            "lean-toolchain"
+          ],
+          "missing_or_changed": {}
+        },
+        "runners": {
+          "matched": [
+            "run-producer-consumer.py",
+            "run-independent-consumer.py"
+          ],
+          "missing_or_changed": {}
+        }
+      },
+      "import_graph": {
+        "roots": [
+          "CriticalEmbedding.ThirdBatch07.TerminalQuadraticIndependentChecks"
+        ],
+        "individual_closure_counts": {
+          "CriticalEmbedding.ThirdBatch07.TerminalQuadraticIndependentChecks": 26
+        },
+        "each_node_set_equal": true,
+        "source_union_equal": true
+      },
+      "frozen_root_source_copies": {
+        "matched": [
+          "CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram",
+          "CriticalEmbedding.ThirdBatch07.TerminalQuadraticIndependentChecks"
+        ],
+        "missing_or_changed": {}
+      },
+      "current_plan_log_presence": {
+        "native.log": false,
+        "producer-strict.log": false,
+        "consumer-strict.log": false
+      },
+      "lake_executable_at_recorded_path_present": true,
+      "receipt_stable_through_audit": true
+    },
+    "r4-consumer-r5-attempt01": {
+      "receipt": {
+        "bytes": 14193,
+        "git": "04abad902bf43a09fb5f3891a1e75bcf9cb138e4",
+        "sha256": "62ab95c22589a1f664e5a7dc67d4a2e298927a35e0ff07d2474d0c5a4bfb275e"
+      },
+      "recorded_state": "WAITING_FOR_LOCK",
+      "queued": "2026-12-06T21:26:43.264482+00:00",
+      "actual_command_entries": [],
+      "number_of_planned_commands": 4,
+      "recorded_input_check_stages": [
+        "queued"
+      ],
+      "declared_lock": {
+        "path": "/workspace/shared/critical-lean-build.lock",
+        "dev": 65040,
+        "inode": 934756
+      },
+      "root_reported_previous_session": 54457,
+      "three_hash_checks": {
+        "project_sources": {
+          "matched": [
+            "CriticalEmbedding.ThirdBatch07.FourModeSlowIndependentChecks",
+            "CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity",
+            "CriticalEmbedding.Installation.NativeAccelerationJets",
+            "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+            "CriticalEmbedding.Installation.NativeCircleShapeStep",
+            "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+            "CriticalEmbedding.Installation.NativeCircleAcceleration",
+            "CriticalEmbedding.Installation.PolarGap",
+            "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleTensor",
+            "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+            "CriticalEmbedding.Installation.NativeCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleRowJets",
+            "CriticalEmbedding.Installation.NativeCircleStage",
+            "CriticalEmbedding.Installation.NativePhaseJets",
+            "CriticalEmbedding.Installation.Bridges",
+            "CriticalEmbedding.Foundations.Target",
+            "CriticalEmbedding.Installation.DonorGramJets",
+            "CriticalEmbedding.Installation.DonorJets",
+            "CriticalEmbedding.Installation.NormalStrain",
+            "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+            "CriticalEmbedding.Installation.NativeCircleLeakage",
+            "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+            "CriticalEmbedding.Installation.FourierMeanDebit",
+            "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowIndependentChecks",
+            "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowVelocity"
+          ],
+          "missing_or_changed": {}
+        },
+        "configs": {
+          "matched": [
+            "lakefile.lean",
+            "lake-manifest.json",
+            "lean-toolchain"
+          ],
+          "missing_or_changed": {}
+        },
+        "runners": {
+          "matched": [
+            "run-consumer-successor.py",
+            "run-producer-consumer.py",
+            "run-independent-consumer.py"
+          ],
+          "missing_or_changed": {}
+        }
+      },
+      "import_graph": {
+        "roots": [
+          "CriticalEmbedding.ThirdBatch07.FourModeSlowIndependentChecks",
+          "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowIndependentChecks"
+        ],
+        "individual_closure_counts": {
+          "CriticalEmbedding.ThirdBatch07.FourModeSlowIndependentChecks": 24,
+          "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowIndependentChecks": 25
+        },
+        "each_node_set_equal": true,
+        "source_union_equal": true
+      },
+      "prior_originals": {
+        "matched": [
+          "receipt.json",
+          "queue-anchor.json",
+          "producer.lean.txt",
+          "native.log",
+          "producer-strict.log"
+        ],
+        "missing_or_changed": {}
+      },
+      "prior_archived_copies": {
+        "matched": [
+          "receipt.json",
+          "queue-anchor.json",
+          "producer.lean.txt",
+          "native.log",
+          "producer-strict.log"
+        ],
+        "missing_or_changed": {}
+      },
+      "prior_producer_terminal_evidence": {
+        "state": "PASSED",
+        "command_exits": [
+          0,
+          0
+        ],
+        "module": "CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity",
+        "input_sources_rechecked": {
+          "matched": [
+            "CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity",
+            "CriticalEmbedding.Installation.NativeAccelerationJets",
+            "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+            "CriticalEmbedding.Installation.NativeCircleShapeStep",
+            "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+            "CriticalEmbedding.Installation.NativeCircleAcceleration",
+            "CriticalEmbedding.Installation.PolarGap",
+            "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleTensor",
+            "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+            "CriticalEmbedding.Installation.NativeCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleRowJets",
+            "CriticalEmbedding.Installation.NativeCircleStage",
+            "CriticalEmbedding.Installation.NativePhaseJets",
+            "CriticalEmbedding.Installation.Bridges",
+            "CriticalEmbedding.Foundations.Target",
+            "CriticalEmbedding.Installation.DonorGramJets",
+            "CriticalEmbedding.Installation.DonorJets",
+            "CriticalEmbedding.Installation.NormalStrain",
+            "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+            "CriticalEmbedding.Installation.NativeCircleLeakage",
+            "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+            "CriticalEmbedding.Installation.FourierMeanDebit"
+          ],
+          "missing_or_changed": {}
+        },
+        "prior_configs_equal_successor": true
+      },
+      "frozen_root_source_copies": {
+        "matched": [
+          "CriticalEmbedding.ThirdBatch07.FourModeSlowIndependentChecks",
+          "CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity",
+          "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowIndependentChecks",
+          "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowVelocity"
+        ],
+        "missing_or_changed": {}
+      },
+      "current_plan_log_presence": {
+        "r4-consumer-strict.log": false,
+        "r5-native.log": false,
+        "r5-producer-strict.log": false,
+        "r5-consumer-strict.log": false
+      },
+      "lake_executable_at_recorded_path_present": true,
+      "receipt_stable_through_audit": true
+    },
+    "q2-consumer-q3-attempt01": {
+      "receipt": {
+        "bytes": 15883,
+        "git": "9bc14896d5e2c546b809e57948486d9ea0f19367",
+        "sha256": "b4eaf4b6716f385298e22e0394a4e218d2d446e95378fe9f02c4fd7175750d24"
+      },
+      "recorded_state": "WAITING_FOR_LOCK",
+      "queued": "2026-12-06T21:37:47.089937+00:00",
+      "actual_command_entries": [],
+      "number_of_planned_commands": 4,
+      "recorded_input_check_stages": [
+        "queued"
+      ],
+      "declared_lock": {
+        "path": "/workspace/shared/critical-lean-build.lock",
+        "dev": 65040,
+        "inode": 934756
+      },
+      "root_reported_previous_session": 99364,
+      "three_hash_checks": {
+        "project_sources": {
+          "matched": [
+            "CriticalEmbedding.ThirdBatch07.StrongDonorIndependentChecks",
+            "CriticalEmbedding.ThirdBatch07.StrongDonorGram",
+            "CriticalEmbedding.Installation.NativeAccelerationJets",
+            "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+            "CriticalEmbedding.Installation.NativeCircleShapeStep",
+            "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+            "CriticalEmbedding.Installation.NativeCircleAcceleration",
+            "CriticalEmbedding.Installation.PolarGap",
+            "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleTensor",
+            "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+            "CriticalEmbedding.Installation.NativeCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleRowJets",
+            "CriticalEmbedding.Installation.NativeCircleStage",
+            "CriticalEmbedding.Installation.NativePhaseJets",
+            "CriticalEmbedding.Installation.Bridges",
+            "CriticalEmbedding.Foundations.Target",
+            "CriticalEmbedding.Installation.DonorGramJets",
+            "CriticalEmbedding.Installation.DonorJets",
+            "CriticalEmbedding.Installation.NormalStrain",
+            "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+            "CriticalEmbedding.Installation.NativeCircleLeakage",
+            "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+            "CriticalEmbedding.ThirdBatch07.TerminalMixedGram",
+            "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensorIndependentChecks",
+            "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensor",
+            "CriticalEmbedding.Installation.TangentGramJets",
+            "CriticalEmbedding.ThirdBatch07.MixedGramTensor",
+            "CriticalEmbedding.Installation.SlowRadius",
+            "CriticalEmbedding.Installation.NativeJets",
+            "CriticalEmbedding.Installation.NativeResidual",
+            "CriticalEmbedding.ThirdBatch07.MixedGramJets"
+          ],
+          "missing_or_changed": {}
+        },
+        "configs": {
+          "matched": [
+            "lakefile.lean",
+            "lake-manifest.json",
+            "lean-toolchain"
+          ],
+          "missing_or_changed": {}
+        },
+        "runners": {
+          "matched": [
+            "run-q2-q3-successor.py",
+            "run-producer-consumer.py",
+            "run-independent-consumer.py"
+          ],
+          "missing_or_changed": {}
+        }
+      },
+      "import_graph": {
+        "roots": [
+          "CriticalEmbedding.ThirdBatch07.StrongDonorIndependentChecks",
+          "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensorIndependentChecks"
+        ],
+        "individual_closure_counts": {
+          "CriticalEmbedding.ThirdBatch07.StrongDonorIndependentChecks": 24,
+          "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensorIndependentChecks": 31
+        },
+        "each_node_set_equal": true,
+        "source_union_equal": true
+      },
+      "prior_originals": {
+        "matched": [
+          "receipt.json",
+          "queue-anchor.json",
+          "producer.lean.txt",
+          "native.log",
+          "producer-strict.log"
+        ],
+        "missing_or_changed": {}
+      },
+      "prior_archived_copies": {
+        "matched": [
+          "receipt.json",
+          "queue-anchor.json",
+          "producer.lean.txt",
+          "native.log",
+          "producer-strict.log"
+        ],
+        "missing_or_changed": {}
+      },
+      "prior_producer_terminal_evidence": {
+        "state": "PASSED",
+        "command_exits": [
+          0,
+          0
+        ],
+        "module": "CriticalEmbedding.ThirdBatch07.StrongDonorGram",
+        "input_sources_rechecked": {
+          "matched": [
+            "CriticalEmbedding.ThirdBatch07.StrongDonorGram",
+            "CriticalEmbedding.Installation.NativeAccelerationJets",
+            "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+            "CriticalEmbedding.Installation.NativeCircleShapeStep",
+            "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+            "CriticalEmbedding.Installation.NativeCircleAcceleration",
+            "CriticalEmbedding.Installation.PolarGap",
+            "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleTensor",
+            "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+            "CriticalEmbedding.Installation.NativeCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleRowJets",
+            "CriticalEmbedding.Installation.NativeCircleStage",
+            "CriticalEmbedding.Installation.NativePhaseJets",
+            "CriticalEmbedding.Installation.Bridges",
+            "CriticalEmbedding.Foundations.Target",
+            "CriticalEmbedding.Installation.DonorGramJets",
+            "CriticalEmbedding.Installation.DonorJets",
+            "CriticalEmbedding.Installation.NormalStrain",
+            "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+            "CriticalEmbedding.Installation.NativeCircleLeakage",
+            "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+            "CriticalEmbedding.ThirdBatch07.TerminalMixedGram"
+          ],
+          "missing_or_changed": {}
+        },
+        "prior_configs_equal_successor": true
+      },
+      "frozen_root_source_copies": {
+        "matched": [
+          "CriticalEmbedding.ThirdBatch07.StrongDonorGram",
+          "CriticalEmbedding.ThirdBatch07.StrongDonorIndependentChecks",
+          "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensor",
+          "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensorIndependentChecks"
+        ],
+        "missing_or_changed": {}
+      },
+      "current_plan_log_presence": {
+        "q2-consumer-strict.log": false,
+        "q3-native.log": false,
+        "q3-producer-strict.log": false,
+        "q3-consumer-strict.log": false
+      },
+      "lake_executable_at_recorded_path_present": true,
+      "receipt_stable_through_audit": true
+    },
+    "r6-consumer-r11-attempt01": {
+      "receipt": {
+        "bytes": 13908,
+        "git": "0594d034b7b3915a6729db2363e1ca0785e5294f",
+        "sha256": "08762f55b75daa6da900e4b84c1fa76df2b34f35baf15ec70ba6f90fc376c492"
+      },
+      "recorded_state": "WAITING_FOR_LOCK",
+      "queued": "2026-12-06T21:55:36.795147+00:00",
+      "actual_command_entries": [],
+      "number_of_planned_commands": 3,
+      "recorded_input_check_stages": [
+        "queued"
+      ],
+      "declared_lock": {
+        "path": "/workspace/shared/critical-lean-build.lock",
+        "dev": 65040,
+        "inode": 934756
+      },
+      "root_reported_previous_session": 29720,
+      "three_hash_checks": {
+        "project_sources": {
+          "matched": [
+            "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastIndependentChecks",
+            "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity",
+            "CriticalEmbedding.Installation.NativeAccelerationJets",
+            "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+            "CriticalEmbedding.Installation.NativeCircleShapeStep",
+            "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+            "CriticalEmbedding.Installation.NativeCircleAcceleration",
+            "CriticalEmbedding.Installation.PolarGap",
+            "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleTensor",
+            "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+            "CriticalEmbedding.Installation.NativeCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleRowJets",
+            "CriticalEmbedding.Installation.NativeCircleStage",
+            "CriticalEmbedding.Installation.NativePhaseJets",
+            "CriticalEmbedding.Installation.Bridges",
+            "CriticalEmbedding.Foundations.Target",
+            "CriticalEmbedding.Installation.DonorGramJets",
+            "CriticalEmbedding.Installation.DonorJets",
+            "CriticalEmbedding.Installation.NormalStrain",
+            "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+            "CriticalEmbedding.Installation.NativeCircleLeakage",
+            "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+            "CriticalEmbedding.Installation.FourierMeanDebit",
+            "CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks"
+          ],
+          "missing_or_changed": {}
+        },
+        "configs": {
+          "matched": [
+            "lakefile.lean",
+            "lake-manifest.json",
+            "lean-toolchain"
+          ],
+          "missing_or_changed": {}
+        },
+        "runners": {
+          "matched": [
+            "run-r6-r11-successor.py",
+            "run-producer-consumer.py",
+            "run-independent-consumer.py"
+          ],
+          "missing_or_changed": {}
+        }
+      },
+      "import_graph": {
+        "roots": [
+          "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastIndependentChecks",
+          "CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks"
+        ],
+        "individual_closure_counts": {
+          "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastIndependentChecks": 24,
+          "CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks": 22
+        },
+        "each_node_set_equal": true,
+        "source_union_equal": true
+      },
+      "prior_originals": {
+        "matched": [
+          "receipt.json",
+          "queue-anchor.json",
+          "producer.lean.txt",
+          "native.log",
+          "producer-strict.log"
+        ],
+        "missing_or_changed": {}
+      },
+      "prior_archived_copies": {
+        "matched": [
+          "receipt.json",
+          "queue-anchor.json",
+          "producer.lean.txt",
+          "native.log",
+          "producer-strict.log"
+        ],
+        "missing_or_changed": {}
+      },
+      "prior_producer_terminal_evidence": {
+        "state": "PASSED",
+        "command_exits": [
+          0,
+          0
+        ],
+        "module": "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity",
+        "input_sources_rechecked": {
+          "matched": [
+            "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity",
+            "CriticalEmbedding.Installation.NativeAccelerationJets",
+            "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+            "CriticalEmbedding.Installation.NativeCircleShapeStep",
+            "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+            "CriticalEmbedding.Installation.NativeCircleAcceleration",
+            "CriticalEmbedding.Installation.PolarGap",
+            "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleTensor",
+            "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+            "CriticalEmbedding.Installation.NativeCircleJets",
+            "CriticalEmbedding.Installation.NativeCircleRowJets",
+            "CriticalEmbedding.Installation.NativeCircleStage",
+            "CriticalEmbedding.Installation.NativePhaseJets",
+            "CriticalEmbedding.Installation.Bridges",
+            "CriticalEmbedding.Foundations.Target",
+            "CriticalEmbedding.Installation.DonorGramJets",
+            "CriticalEmbedding.Installation.DonorJets",
+            "CriticalEmbedding.Installation.NormalStrain",
+            "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+            "CriticalEmbedding.Installation.NativeCircleLeakage",
+            "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+            "CriticalEmbedding.Installation.FourierMeanDebit"
+          ],
+          "missing_or_changed": {}
+        },
+        "prior_configs_equal_successor": true
+      },
+      "frozen_root_source_copies": {
+        "matched": [
+          "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastIndependentChecks",
+          "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity",
+          "CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks"
+        ],
+        "missing_or_changed": {}
+      },
+      "current_plan_log_presence": {
+        "r6-consumer-strict.log": false,
+        "r11-native.log": false,
+        "r11-source-strict.log": false
+      },
+      "lake_executable_at_recorded_path_present": true,
+      "receipt_stable_through_audit": true
+    }
+  },
+  "boundaries": [
+    "Each durable receipt still records WAITING_FOR_LOCK, its one queued-stage input check and zero executed commands. Planned arguments give no native, exit, stdout or axiom evidence.",
+    "The parent reported Unknown process id for all four prior session handles. This check never queried, resumed or launched a process. That transport result leaves the old execution exit status unknown.",
+    "Included previous producer results in three successor directories apply solely to the previously completed R4, Q2 and R6 author gates. They do not certify any successor command.",
+    "Graph traversal covers recursive CriticalEmbedding imports. Three configuration files pin dependencies. This pass does not inspect external checkout contents, compiled oleans, runtime soundness or package-cache provenance.",
+    "The receipt lock path/device/inode is quoted as historical data. The parent owns current lock identity/holder checks. No lock was opened or acquired here."
+  ]
+}

@@ -170,3 +170,18 @@ Frequency aggregation uses the same fixed formal integer row and real sine/cosin
 At a terminal chart the old physical row has modeled size L_* rho v^2. Native rescaling multiplies its second form by s, giving mu rho v^2 since mu=L_*s. This is the same modeled row used in the signed payment formula. The actual row-minus-model discrepancy is still the original H6/H7 error; no modeled equality is promoted to an exact physical shape assertion.
 
 This is a source/interface clarification. It creates no Lean declaration or ownership change.
+
+
+## Signed pair occurrence ceilings and the same old-plane witness (2026-12-06)
+
+The new [occurrence handoff](verification/signed-occurrence-runtime-recovery-01/reuse/occurrence-routing.md) and [independent review](verification/signed-occurrence-runtime-recovery-01/reviews/independent-occurrence-routing.md) retain the actual donor allocation before scalar Fourier aggregation. For the true weak velocity letters C_i=-m_i B_ih/h and S_i=m_i A_ih/h, combining both ordered slots on beta_i odot beta_j yields CC+SS, CC-SS, SC-CS, SC+CS. The original four-coefficient energy gives the slot-independent ceiling 2 |m_i m_j| sqrt(e_i e_j) for each one. Retain the actual mask bounds and occurrence multiplicities in the pre-C sum.
+
+For signed harmonic orders p,q and fixed restored shifts c,d, use the same elected nonzero scalar denominator D=pc+qd. The existing PaidOldPair identity gives square weights cd, -pd/D and -qc/D and tangent remainder
+`(p beta_i+q beta_j) odot (d beta_i+c beta_j-2cd e)/D`.
+Multiply by the already-signed occurrence scalar and its real character. A positive unwanted Gram term requires the same-sign donor scalar because the modeled donor response is its negative square. The tangent primitive must cancel the remaining tensor; its old mixed strain contains twice the half-symmetric product, so the desired signed covector is divided by two with the cancellation sign. Cosine and sine can use sin(theta) and -cos(theta), respectively.
+
+The donor coefficients remain signed through aggregation by actual donor, formal integer row and quadrature. Their absolute ceilings use the fixed wall margins, the genuine coefficient and mask value bounds, finite multiplicities and any common-support partition bounds previously established. Receiving linear terms still use the actual five H4 rows and their earlier signed payment, not an unidentified three-row pair. The old optional pair uses the retained common point, its two true flags, the actual old-line mask and the full-strength buffers. Private master triples still require their physical protected-copy construction. Distinct labels in an external enumeration must be identified with distinct actual old lines before calling the old-pair theorem.
+
+Changing row r to -r leaves donor cosine coefficients unchanged and negates donor sine coefficients. For an already factored tangent symbol dtheta_r odot eta, the covector instead negates in the cosine case and stays unchanged in the sine case, because dtheta also reverses. A spatially variable phase offset must be absorbed into the true coefficient field and its old-width derivative budget. Equality used to transfer jets must hold on the actual open domain or observation germs.
+
+These are source-level reuse and pricing identifications. The original physical potential differentials, old normal fields, protected supports and same-history model errors remain required. The concurrent executor recovery and refused Q1 lock attempt in the linked archive add no mathematical acceptance and do not close H7.

@@ -1,0 +1,184 @@
+{
+  "started": "2026-12-06T23:29:01.729080+00:00",
+  "state": "MATERIALIZED",
+  "lock_device_inode": [
+    65040,
+    934756
+  ],
+  "native_commands": 0,
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "private_checkout": "/tmp/c07-recovery-mathlib-56a00585",
+  "original_links": {
+    "Cli": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/Cli",
+      "device": 65040,
+      "inode": 1071268
+    },
+    "LeanSearchClient": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/LeanSearchClient",
+      "device": 65040,
+      "inode": 1071262
+    },
+    "Qq": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/Qq",
+      "device": 65040,
+      "inode": 1071266
+    },
+    "aesop": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/aesop",
+      "device": 65040,
+      "inode": 1071265
+    },
+    "batteries": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/batteries",
+      "device": 65040,
+      "inode": 1071267
+    },
+    "importGraph": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/importGraph",
+      "device": 65040,
+      "inode": 1071263
+    },
+    "mathlib": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib",
+      "device": 65040,
+      "inode": 1071260
+    },
+    "plausible": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/plausible",
+      "device": 65040,
+      "inode": 1071261
+    },
+    "proofwidgets": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/proofwidgets",
+      "device": 65040,
+      "inode": 1071264
+    },
+    "globalEmbedding": {
+      "raw": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding",
+      "device": 65040,
+      "inode": 1071259
+    }
+  },
+  "old_receipts": {
+    "q1-attempt03": {
+      "bytes": 9052,
+      "git": "af10345716ebfc065344a4119373e02a8dd1f3b4",
+      "sha256": "b66fe3054bc7ea65cad37882f5cfeb7e1ec20a1096e5711f92412a0db8135810"
+    },
+    "r4-consumer-r5-attempt01": {
+      "bytes": 14193,
+      "git": "04abad902bf43a09fb5f3891a1e75bcf9cb138e4",
+      "sha256": "62ab95c22589a1f664e5a7dc67d4a2e298927a35e0ff07d2474d0c5a4bfb275e"
+    },
+    "q2-consumer-q3-attempt01": {
+      "bytes": 15883,
+      "git": "9bc14896d5e2c546b809e57948486d9ea0f19367",
+      "sha256": "b4eaf4b6716f385298e22e0394a4e218d2d446e95378fe9f02c4fd7175750d24"
+    },
+    "r6-consumer-r11-attempt01": {
+      "bytes": 13908,
+      "git": "0594d034b7b3915a6729db2363e1ca0785e5294f",
+      "sha256": "08762f55b75daa6da900e4b84c1fa76df2b34f35baf15ec70ba6f90fc376c492"
+    }
+  },
+  "frozen_runners": {
+    "run-producer-consumer.py": {
+      "bytes": 8134,
+      "git": "98630a74c346410fbc10bd4f3835b6cca4f5e362",
+      "sha256": "d27a6b54242aa6acb596586672b8d241493819d1d9a54b70eb5e850fa023fb81"
+    },
+    "run-independent-consumer.py": {
+      "bytes": 6213,
+      "git": "3a6d6064db38cfe0b7a0c1623f887ecccbc1e1a4",
+      "sha256": "7df8581a05ee81563cb84abcc221bc314b05683b80da2b991950169a72e1bbcf"
+    },
+    "run-consumer-successor.py": {
+      "bytes": 10554,
+      "git": "ea7407066b1ab0c626865e97c3260215374c8167",
+      "sha256": "671bfccd72845e66beeb66595695dcec13e4aa41cc77976ace4da5e89fb7a64b"
+    },
+    "run-q2-q3-successor.py": {
+      "bytes": 10535,
+      "git": "69305a67a233b84bf7cdac0fda57651f9aa81196",
+      "sha256": "298cad2583a3815c1513358910431ae75a9e7b1ac67bf0ddfd93527efe68ee41"
+    },
+    "run-r6-r11-successor.py": {
+      "bytes": 10872,
+      "git": "215252a7dbed3f3f55c0029efff4159176ac4e96",
+      "sha256": "af9d9267ab8f28deb00ee1faa83d5a595245d907a05e72be5b6514cf8f9b11d8"
+    }
+  },
+  "space_before": {
+    "free_bytes": 5225701376,
+    "artifact_bytes": 3003468665,
+    "fixed_tracked_checkout_bytes": 103826487,
+    "excludes": "filesystem metadata, rounding and future project objects"
+  },
+  "materialization": {
+    "modules": 3371,
+    "files": 50565,
+    "bytes": 3003468665,
+    "source_config_entries": 3374,
+    "artifacts_ordered_jsonl_sha256": "5ad4967addd7b3e9a38f04e999b65fef592db6daf6acd17da9b13c93340a9621",
+    "sources_ordered_jsonl_sha256": "98a82d2f61103465b5f5af51d91643fac5948c4d2110c5ff592e0b6d517f0b5d",
+    "trace_stream_sha256": "28216bd13a88e58a1631e2e597a4d14d98df40c9a9a966995d3a6d1df1181be5"
+  },
+  "project_target_initial_state": "created empty directory",
+  "interruption_check": "If interrupted, inspect the actual package link under the original lock.",
+  "ended": "2026-12-06T23:29:25.465391+00:00",
+  "final_links": {
+    "Cli": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/Cli",
+      "device": 65040,
+      "inode": 1071268
+    },
+    "LeanSearchClient": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/LeanSearchClient",
+      "device": 65040,
+      "inode": 1071262
+    },
+    "Qq": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/Qq",
+      "device": 65040,
+      "inode": 1071266
+    },
+    "aesop": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/aesop",
+      "device": 65040,
+      "inode": 1071265
+    },
+    "batteries": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/batteries",
+      "device": 65040,
+      "inode": 1071267
+    },
+    "importGraph": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/importGraph",
+      "device": 65040,
+      "inode": 1071263
+    },
+    "mathlib": {
+      "raw": "/tmp/c07-recovery-mathlib-56a00585",
+      "device": 65040,
+      "inode": 1149327
+    },
+    "plausible": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/plausible",
+      "device": 65040,
+      "inode": 1071261
+    },
+    "proofwidgets": {
+      "raw": "/workspace/shared/critical-mathlib-56a00585/packages/proofwidgets",
+      "device": 65040,
+      "inode": 1071264
+    },
+    "globalEmbedding": {
+      "raw": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding",
+      "device": 65040,
+      "inode": 1071259
+    }
+  },
+  "project_build_target": "/tmp/c07-d347d43f4c1d-native-objects",
+  "free_bytes_after": 1934467072
+}

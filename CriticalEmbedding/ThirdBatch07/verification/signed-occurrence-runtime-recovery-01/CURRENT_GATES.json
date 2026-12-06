@@ -1,0 +1,93 @@
+{
+  "kind": "Historical status snapshot for signed-occurrence and executor-recovery evidence",
+  "accepted_public_theorems": 10,
+  "accepted_definitions": 5,
+  "canonical_lean_changes": 0,
+  "new_mathematical_claims": 0,
+  "new_lean_lake_proof_commands": 0,
+  "original_successors": [
+    {
+      "label": "q1-attempt03",
+      "last_recovered_receipt": "WAITING_FOR_LOCK",
+      "commands": [],
+      "final_outcome": "UNKNOWN"
+    },
+    {
+      "label": "r4-consumer-r5-attempt01",
+      "last_recovered_receipt": "WAITING_FOR_LOCK",
+      "commands": [],
+      "final_outcome": "UNKNOWN"
+    },
+    {
+      "label": "q2-consumer-q3-attempt01",
+      "last_recovered_receipt": "WAITING_FOR_LOCK",
+      "commands": [],
+      "final_outcome": "UNKNOWN"
+    },
+    {
+      "label": "r6-consumer-r11-attempt01",
+      "last_recovered_receipt": "WAITING_FOR_LOCK",
+      "commands": [],
+      "final_outcome": "UNKNOWN"
+    }
+  ],
+  "completed_original_producer_gates": {
+    "Q2": [
+      0,
+      0
+    ],
+    "R4": [
+      0,
+      0
+    ],
+    "R6": [
+      0,
+      0
+    ]
+  },
+  "q1_history": {
+    "old_attempt02": {
+      "lake": 0,
+      "strict": 1,
+      "diagnostic": "Unused trailing tactic line"
+    },
+    "current_source": {
+      "bytes": 10440,
+      "git": "33eaf074a13defb53ba6b0dc749a034cc70ad748"
+    },
+    "new_attempt": "recovery-q1-attempt01",
+    "new_attempt_state": "LOCK_UNAVAILABLE_NO_NATIVE",
+    "actual_wrapper_exit": 75,
+    "actual_commands": [],
+    "full_type_query": "PREPARED_UNRUN"
+  },
+  "runtime_recovery": {
+    "state": "MATERIALIZED",
+    "actual_installer_exit": 0,
+    "modules": 3371,
+    "artifact_files": 50565,
+    "artifact_bytes": 3003468665,
+    "private_detached_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "historical_missing_binary_bytes_recovered": false,
+    "independent_rehash": "50565 destination and 50565 currently selected provider files"
+  },
+  "pending_acceptance": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12"
+  ],
+  "public_type_axiom_queries": "UNRUN",
+  "private_mirror_queries": "UNRUN",
+  "original_H7": "OPEN",
+  "exact_global_theorem": "OPEN",
+  "continuation": "Use the existing three direct agents and the existing original lock; preserve all former requests and freeze a distinct label for any further serial retry."
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "source-only-occurrence-routing-v1",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "revision": "45dbfae573a194353791b0b3eb0d51562c5ab8de",
+  "scope": "Read-only Git blob, byte and digest audit. Declaration positions and applicability were inspected at this revision. No build status is inferred.",
+  "paper": {
+    "repository": "yang-wc25/global-isometric-embedding",
+    "revision": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "bytes": 262476,
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+    "lines": "339,349,695-717,787-839,1971-2022,2044-2141,2188-2209"
+  },
+  "sources": [
+    {
+      "path": "CriticalEmbedding/Installation/FourierMeanDebit.lean",
+      "git_blob": "9fd1edcd504823fe47f61255fdf2e71530e31ff2",
+      "bytes": 15140,
+      "sha256": "af034a6fc80a138b1eef8111da3ba0f69aa03d718cf0aa2a5649d95f01d22484",
+      "lines": "30,41,57,67,84",
+      "scope": "real vector coefficients, ordered Gram, aggregation and additive realization"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FourPartMean.lean",
+      "git_blob": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+      "bytes": 21672,
+      "sha256": "a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b",
+      "lines": "38,41,43,50,142,151,162,243,248,251,260,283,295,332",
+      "scope": "true integer rows, measured master and residual velocities, sector Grams and slow means"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TangentPrimitive.lean",
+      "git_blob": "feb7ca3ae510fea9316c65e2463a248034b3bc3d",
+      "bytes": 8154,
+      "sha256": "4cd8f8917dd173dc9013a082233f9b1f1d8a407908e33b44f35adc1c0b8d777f",
+      "lines": "24,28,86,105",
+      "scope": "old-map tangent sine primitive, true ordered cross terms and slow part"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCharacterJets.lean",
+      "git_blob": "2237e6f3386ad5fef26cfabfcb8cf46b57fe66c7",
+      "bytes": 8362,
+      "sha256": "c8eb5d06f90f40f2337869c10a470ed598240c463b7246f09a10e51aa8fea417",
+      "lines": "23,34,50",
+      "scope": "same real and quotient native integer phases and shifted physical profile"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TerminalHaar.lean",
+      "git_blob": "e5f8c8674834888656696da5876c71860205e9c5",
+      "bytes": 7698,
+      "sha256": "6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674",
+      "lines": "74,79,101",
+      "scope": "actual torus polynomial and physical reading"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ElectedHarmonics.lean",
+      "git_blob": "3e5d06f1a23907ce38bc565e22a6b7b8c1d6b0fd",
+      "bytes": 11549,
+      "sha256": "a6453de6c7b87974685bd27fd8d6297ac76c43a68bbff896866fd3bc38b1414c",
+      "lines": "76,117,181",
+      "scope": "deterministic harmonic separation, installed rows and existential election"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/OldPlanePayments.lean",
+      "git_blob": "8495cfb33245b06c020100cd114ebe9022f8617d",
+      "bytes": 5141,
+      "sha256": "e295e8c6682550bfef4d8a230e3218ebaca4421856d921e449c740ff7974e5ae",
+      "lines": "34,44,52,71-77",
+      "scope": "shared old shift and integer data, same point and pair payments"
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/PairPayment.lean",
+      "git_blob": "80dac0d85cc6458a598d9a74146e6c366d126ac4",
+      "bytes": 1389,
+      "sha256": "635df5f4b378e3539c39d8b7b603d14d2e5919270e70b914db51c0d8dbd4b9eb",
+      "lines": "19",
+      "scope": "funded distinct pair and tangent remainder"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean",
+      "git_blob": "3afeb88250a1530d97c1443b812674e28dddb345",
+      "bytes": 9715,
+      "sha256": "7384c93f010cff425e21d080f145d1c07e061764c750deaacd7eb169a9e34aa3",
+      "lines": "42,49,59,66",
+      "scope": "common-scale master sum, zero-coupling firsts and shifted triples"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean",
+      "git_blob": "af674c7c1467a606be63329631c36e67cf167aee",
+      "bytes": 3344,
+      "sha256": "5ac4bca5704644b4897478b7c9cd40fcd15ac2dc78e798abf968ddbcb248f23b",
+      "lines": "51",
+      "scope": "simultaneous genuine directed shift wall avoidance"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean",
+      "git_blob": "bb84a49fc8b443196f4195a079092a885fcb3e4b",
+      "bytes": 2756,
+      "sha256": "3752493af4f992f90e148ba5aa617af0dde669b12480f670bbfca385bd98dc39",
+      "lines": "14,32,44",
+      "scope": "true site regrouping, including signed color profile"
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/MeasuringCoupling.lean",
+      "git_blob": "8382227db39bdf0127ab2d19081d44e80e2acf3b",
+      "bytes": 12733,
+      "sha256": "4d824473c83f0b951151082103a438472c36e2eabc3207cb6883818ed1e424a6",
+      "lines": "180",
+      "scope": "five physical H4 rows, requires baseline firsts and buffered selectors"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/AlgebraAudit.lean",
+      "git_blob": "bbe35d95b72e4d79680c352cdcfecfa4a007548e",
+      "bytes": 2435,
+      "sha256": "ccd5f9ae14e1c13882a10223df767187ebf732f8a99a7ef507d564f8766f4fb2",
+      "lines": "22,30",
+      "scope": "H4 fourth difference with both slots and on diagonal"
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/GoodCopyPartition.lean",
+      "git_blob": "30b8fbe62bbabf82ae21893aebd72e3010fbca51",
+      "bytes": 4534,
+      "sha256": "7e5f626fb2b467927b16c739a21d122a0441333481ee32335675bb5ffa73bc97",
+      "lines": "53,70,80",
+      "scope": "smooth copy partition and paying strength, with real plateau input"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorJets.lean",
+      "git_blob": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "bytes": 13795,
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+      "lines": "152,161",
+      "scope": "old-map physical donor charge and model error"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean",
+      "git_blob": "8bd29347be6065900e47fee5bcbb536f96e8a262",
+      "bytes": 7658,
+      "sha256": "f15a4aa131c686fe3921f98465046f307cf8aa8e3d857bb8ffeb10d94a4852aa",
+      "lines": "26,64",
+      "scope": "explicit normalized-mask bound versus selected common-support menu contract"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/OldIncidenceShifts.lean",
+      "git_blob": "6eaf333494f0c733e7f4a89e9ffde68e805b5edd",
+      "bytes": 5503,
+      "sha256": "f81827641f207532b3bf39ce34d812261fe547b6dc83810bdc7bdda84d7b7bad",
+      "lines": "19,21,34-55",
+      "scope": "available signed small harmonics and actual common retained point and old edges"
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/AlgebraTargets.lean",
+      "git_blob": "2873a8814fdb9c6c52fa5073432041064833ca4d",
+      "bytes": 2683,
+      "sha256": "75e3cfc03a022897b78fd7b8bdf4f651a42ec744ed548c66d5b836e9383bc51a",
+      "lines": "21,25",
+      "scope": "half-symmetric covector product and square"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "Actual root tool results retained separately from file receipts and proof gates",
+  "same_environment_pwd": {
+    "chunk_id": "44c7a3",
+    "wall_time_seconds": 0.000045438,
+    "exit_code": 0,
+    "original_token_count": 8,
+    "output": "/workspace/scratch/d347d43f4c1d\n"
+  },
+  "successful_read_only_inspection": {
+    "chunk_id": "531a08",
+    "wall_time_seconds": 0.000036585,
+    "exit_code": 0,
+    "original_token_count": 418,
+    "output": "{\n  \"path\": \"/workspace/scratch/d347d43f4c1d/build-logs/same-environment-recovery-02/inspection.json\",\n  \"bytes\": 61537,\n  \"git\": \"c78658295f8c9f69165584780efae02f2659ad11\",\n  \"sha256\": \"fc81fe169383f0f905346c9647efc80e16a8fbba90c3ae5cef543841f79233c9\",\n  \"state\": \"INSPECTED_NO_NATIVE\",\n  \"diagnostic\": null,\n  \"lock\": {\n    \"path\": \"/workspace/shared/critical-lean-build.lock\",\n    \"descriptor\": [\n      65040,\n      934756\n    ],\n    \"named\": [\n      65040,\n      934756\n    ],\n    \"operation\": \"LOCK_EX | LOCK_NB; read-only descriptor\",\n    \"acquired\": true,\n    \"acquired_at\": \"2026-12-06T23:16:48.093396+00:00\",\n    \"released_at\": \"2026-12-06T23:16:48.122434+00:00\"\n  },\n  \"attempts\": [\n    {\n      \"label\": \"q1-attempt03\",\n      \"state\": \"WAITING_FOR_LOCK\",\n      \"commands\": [],\n      \"inputs_equal\": true,\n      \"current_runners_equal\": true,\n      \"prior_equal\": null,\n      \"receipt_stayed_equal\": true\n    },\n    {\n      \"label\": \"r4-consumer-r5-attempt01\",\n      \"state\": \"WAITING_FOR_LOCK\",\n      \"commands\": [],\n      \"inputs_equal\": true,\n      \"current_runners_equal\": true,\n      \"prior_equal\": true,\n      \"receipt_stayed_equal\": true\n    },\n    {\n      \"label\": \"q2-consumer-q3-attempt01\",\n      \"state\": \"WAITING_FOR_LOCK\",\n      \"commands\": [],\n      \"inputs_equal\": true,\n      \"current_runners_equal\": true,\n      \"prior_equal\": true,\n      \"receipt_stayed_equal\": true\n    },\n    {\n      \"label\": \"r6-consumer-r11-attempt01\",\n      \"state\": \"WAITING_FOR_LOCK\",\n      \"commands\": [],\n      \"inputs_equal\": true,\n      \"current_runners_equal\": true,\n      \"prior_equal\": true,\n      \"receipt_stayed_equal\": true\n    }\n  ],\n  \"native_commands\": []\n}\n"
+  },
+  "materialization_start": {
+    "chunk_id": "c00114",
+    "wall_time_seconds": 1.001306718,
+    "session_id": 50659,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "materialization_collected": {
+    "chunk_id": "d5f5bd",
+    "wall_time_seconds": 0.00002674,
+    "exit_code": 0,
+    "original_token_count": 95,
+    "output": "{\"modules\": 3371, \"files\": 50565, \"bytes\": 3003468665, \"source_config_entries\": 3374, \"artifacts_ordered_jsonl_sha256\": \"5ad4967addd7b3e9a38f04e999b65fef592db6daf6acd17da9b13c93340a9621\", \"sources_ordered_jsonl_sha256\": \"98a82d2f61103465b5f5af51d91643fac5948c4d2110c5ff592e0b6d517f0b5d\", \"trace_stream_sha256\": \"28216bd13a88e58a1631e2e597a4d14d98df40c9a9a966995d3a6d1df1181be5\"}\n"
+  },
+  "q1_retry_no_lock": {
+    "chunk_id": "0832aa",
+    "wall_time_seconds": 0.000029515,
+    "exit_code": 75,
+    "original_token_count": 14,
+    "output": "{\"state\": \"LOCK_UNAVAILABLE_NO_NATIVE\", \"commands\": []}\n"
+  },
+  "q1_and_originals_followup": {
+    "chunk_id": "b6f5e0",
+    "wall_time_seconds": 0.000029515,
+    "exit_code": 0,
+    "original_token_count": 352,
+    "output": "{\"label\": \"q1-attempt03\", \"state\": \"WAITING_FOR_LOCK\", \"commands\": [], \"created\": \"2026-12-06T21:15:49.286814+00:00\", \"ended\": null, \"diagnostic\": null, \"receipt_bytes\": 9052, \"sha256\": \"b66fe3054bc7ea65cad37882f5cfeb7e1ec20a1096e5711f92412a0db8135810\"}\n{\"label\": \"r4-consumer-r5-attempt01\", \"state\": \"WAITING_FOR_LOCK\", \"commands\": [], \"created\": \"2026-12-06T21:26:43.260442+00:00\", \"ended\": null, \"diagnostic\": null, \"receipt_bytes\": 14193, \"sha256\": \"62ab95c22589a1f664e5a7dc67d4a2e298927a35e0ff07d2474d0c5a4bfb275e\"}\n{\"label\": \"q2-consumer-q3-attempt01\", \"state\": \"WAITING_FOR_LOCK\", \"commands\": [], \"created\": \"2026-12-06T21:37:47.085804+00:00\", \"ended\": null, \"diagnostic\": null, \"receipt_bytes\": 15883, \"sha256\": \"b4eaf4b6716f385298e22e0394a4e218d2d446e95378fe9f02c4fd7175750d24\"}\n{\"label\": \"r6-consumer-r11-attempt01\", \"state\": \"WAITING_FOR_LOCK\", \"commands\": [], \"created\": \"2026-12-06T21:55:36.790260+00:00\", \"ended\": null, \"diagnostic\": null, \"receipt_bytes\": 13908, \"sha256\": \"08762f55b75daa6da900e4b84c1fa76df2b34f35baf15ec70ba6f90fc376c492\"}\n{\"label\": \"recovery-q1-attempt01\", \"state\": \"LOCK_UNAVAILABLE_NO_NATIVE\", \"commands\": [], \"created\": \"2026-12-06T23:32:20.344869+00:00\", \"ended\": \"2026-12-06T23:32:20.346244+00:00\", \"diagnostic\": null, \"receipt_bytes\": 9329, \"sha256\": \"430c93496a8bbdef374368911c13c9331553ad616bf923863ea384a176076ea3\"}\n{\"observed\": \"2026-12-06T23:32:43.822159+00:00\"}\n"
+  },
+  "native_proof_commands_started": 0
+}

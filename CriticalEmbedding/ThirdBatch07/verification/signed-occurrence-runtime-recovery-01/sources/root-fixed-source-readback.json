@@ -1,0 +1,154 @@
+{
+  "kind": "Root actual full fixed-revision GitHub source retrieval with recomputed digests",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "revision": "45dbfae573a194353791b0b3eb0d51562c5ab8de",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Installation/FourierMeanDebit.lean",
+      "bytes": 15140,
+      "git": "9fd1edcd504823fe47f61255fdf2e71530e31ff2",
+      "sha256": "af034a6fc80a138b1eef8111da3ba0f69aa03d718cf0aa2a5649d95f01d22484",
+      "returned_git": "9fd1edcd504823fe47f61255fdf2e71530e31ff2",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FourPartMean.lean",
+      "bytes": 21672,
+      "git": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+      "sha256": "a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b",
+      "returned_git": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TangentPrimitive.lean",
+      "bytes": 8154,
+      "git": "feb7ca3ae510fea9316c65e2463a248034b3bc3d",
+      "sha256": "4cd8f8917dd173dc9013a082233f9b1f1d8a407908e33b44f35adc1c0b8d777f",
+      "returned_git": "feb7ca3ae510fea9316c65e2463a248034b3bc3d",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCharacterJets.lean",
+      "bytes": 8362,
+      "git": "2237e6f3386ad5fef26cfabfcb8cf46b57fe66c7",
+      "sha256": "c8eb5d06f90f40f2337869c10a470ed598240c463b7246f09a10e51aa8fea417",
+      "returned_git": "2237e6f3386ad5fef26cfabfcb8cf46b57fe66c7",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TerminalHaar.lean",
+      "bytes": 7698,
+      "git": "e5f8c8674834888656696da5876c71860205e9c5",
+      "sha256": "6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674",
+      "returned_git": "e5f8c8674834888656696da5876c71860205e9c5",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ElectedHarmonics.lean",
+      "bytes": 11549,
+      "git": "3e5d06f1a23907ce38bc565e22a6b7b8c1d6b0fd",
+      "sha256": "a6453de6c7b87974685bd27fd8d6297ac76c43a68bbff896866fd3bc38b1414c",
+      "returned_git": "3e5d06f1a23907ce38bc565e22a6b7b8c1d6b0fd",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/OldPlanePayments.lean",
+      "bytes": 5141,
+      "git": "8495cfb33245b06c020100cd114ebe9022f8617d",
+      "sha256": "e295e8c6682550bfef4d8a230e3218ebaca4421856d921e449c740ff7974e5ae",
+      "returned_git": "8495cfb33245b06c020100cd114ebe9022f8617d",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/PairPayment.lean",
+      "bytes": 1389,
+      "git": "80dac0d85cc6458a598d9a74146e6c366d126ac4",
+      "sha256": "635df5f4b378e3539c39d8b7b603d14d2e5919270e70b914db51c0d8dbd4b9eb",
+      "returned_git": "80dac0d85cc6458a598d9a74146e6c366d126ac4",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean",
+      "bytes": 9715,
+      "git": "3afeb88250a1530d97c1443b812674e28dddb345",
+      "sha256": "7384c93f010cff425e21d080f145d1c07e061764c750deaacd7eb169a9e34aa3",
+      "returned_git": "3afeb88250a1530d97c1443b812674e28dddb345",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean",
+      "bytes": 3344,
+      "git": "af674c7c1467a606be63329631c36e67cf167aee",
+      "sha256": "5ac4bca5704644b4897478b7c9cd40fcd15ac2dc78e798abf968ddbcb248f23b",
+      "returned_git": "af674c7c1467a606be63329631c36e67cf167aee",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean",
+      "bytes": 2756,
+      "git": "bb84a49fc8b443196f4195a079092a885fcb3e4b",
+      "sha256": "3752493af4f992f90e148ba5aa617af0dde669b12480f670bbfca385bd98dc39",
+      "returned_git": "bb84a49fc8b443196f4195a079092a885fcb3e4b",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/MeasuringCoupling.lean",
+      "bytes": 12733,
+      "git": "8382227db39bdf0127ab2d19081d44e80e2acf3b",
+      "sha256": "4d824473c83f0b951151082103a438472c36e2eabc3207cb6883818ed1e424a6",
+      "returned_git": "8382227db39bdf0127ab2d19081d44e80e2acf3b",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/AlgebraAudit.lean",
+      "bytes": 2435,
+      "git": "bbe35d95b72e4d79680c352cdcfecfa4a007548e",
+      "sha256": "ccd5f9ae14e1c13882a10223df767187ebf732f8a99a7ef507d564f8766f4fb2",
+      "returned_git": "bbe35d95b72e4d79680c352cdcfecfa4a007548e",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/GoodCopyPartition.lean",
+      "bytes": 4534,
+      "git": "30b8fbe62bbabf82ae21893aebd72e3010fbca51",
+      "sha256": "7e5f626fb2b467927b16c739a21d122a0441333481ee32335675bb5ffa73bc97",
+      "returned_git": "30b8fbe62bbabf82ae21893aebd72e3010fbca51",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorJets.lean",
+      "bytes": 13795,
+      "git": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+      "returned_git": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean",
+      "bytes": 7658,
+      "git": "8bd29347be6065900e47fee5bcbb536f96e8a262",
+      "sha256": "f15a4aa131c686fe3921f98465046f307cf8aa8e3d857bb8ffeb10d94a4852aa",
+      "returned_git": "8bd29347be6065900e47fee5bcbb536f96e8a262",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/OldIncidenceShifts.lean",
+      "bytes": 5503,
+      "git": "6eaf333494f0c733e7f4a89e9ffde68e805b5edd",
+      "sha256": "f81827641f207532b3bf39ce34d812261fe547b6dc83810bdc7bdda84d7b7bad",
+      "returned_git": "6eaf333494f0c733e7f4a89e9ffde68e805b5edd",
+      "complete_content_retrieved": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/AlgebraTargets.lean",
+      "bytes": 2683,
+      "git": "2873a8814fdb9c6c52fa5073432041064833ca4d",
+      "sha256": "75e3cfc03a022897b78fd7b8bdf4f651a42ec744ed548c66d5b836e9383bc51a",
+      "returned_git": "2873a8814fdb9c6c52fa5073432041064833ca4d",
+      "complete_content_retrieved": true
+    }
+  ],
+  "full_file_count": 18,
+  "utf8_bytes": 144261,
+  "native_commands": 0
+}

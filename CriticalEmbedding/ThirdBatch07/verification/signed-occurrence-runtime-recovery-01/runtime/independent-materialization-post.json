@@ -1,0 +1,104 @@
+{
+  "kind": "Independent read-only post-materialization audit of the private mathlib package and provider bytes",
+  "began_utc": "2026-12-06T23:30:47.871186+00:00",
+  "completed_utc": "2026-12-06T23:31:04.231718+00:00",
+  "installer_receipt": {
+    "bytes": 6128,
+    "git": "1b2238e66b7b2f96dfc434953c9d5658988de760",
+    "sha256": "539250184abc001b58e42fb20810dca9f19b94cb5ee8953a6889ea8e65874d05"
+  },
+  "installer_recorded_state": "MATERIALIZED",
+  "reported_installer_process_exit": {
+    "value": 0,
+    "source": "Root collected session 50659; this audit independently read its terminal file receipt."
+  },
+  "mask": "No separate lock acquired and no Lean process started by this audit.",
+  "private_checkout": "/tmp/c07-recovery-mathlib-56a00585",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "detached_no_branch": true,
+  "old_mathlib_link": {
+    "raw": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib",
+    "device": 65040,
+    "inode": 1071260
+  },
+  "new_mathlib_link": {
+    "raw": "/tmp/c07-recovery-mathlib-56a00585",
+    "device": 65040,
+    "inode": 1149327
+  },
+  "unchanged_other_package_links_including_inode": 9,
+  "project_build_link": "/tmp/c07-d347d43f4c1d-native-objects",
+  "project_build_entries_at_start": 0,
+  "source_records_checked_against_private_files_and_pinned_tree": 3374,
+  "mathlib_module_source_bytes": 46439244,
+  "modules": 3371,
+  "module_provider_counts": {
+    "persistent": 2267,
+    "current": 1104
+  },
+  "artifact_provider_record_counts": {
+    "persistent": 34005,
+    "current": 16560
+  },
+  "source_manifest_sha256": "98a82d2f61103465b5f5af51d91643fac5948c4d2110c5ff592e0b6d517f0b5d",
+  "artifact_manifest_sha256": "5ad4967addd7b3e9a38f04e999b65fef592db6daf6acd17da9b13c93340a9621",
+  "installed_trace_stream_sha256": "28216bd13a88e58a1631e2e597a4d14d98df40c9a9a966995d3a6d1df1181be5",
+  "destination_regular_files_and_independently_rehashed_provider_files_each": 50565,
+  "payload_bytes_per_side": 3003468665,
+  "directory_coverage": "Every ordinary file below the private .lake/build directory was present exactly once in the artifact manifest; all selected destination files had one link. Each current provider and destination SHA-256 matched its recorded pair.",
+  "original_receipts_start": {
+    "q1-attempt03": [
+      "WAITING_FOR_LOCK",
+      0,
+      "af10345716ebfc065344a4119373e02a8dd1f3b4",
+      true
+    ],
+    "r4-consumer-r5-attempt01": [
+      "WAITING_FOR_LOCK",
+      0,
+      "04abad902bf43a09fb5f3891a1e75bcf9cb138e4",
+      true
+    ],
+    "q2-consumer-q3-attempt01": [
+      "WAITING_FOR_LOCK",
+      0,
+      "9bc14896d5e2c546b809e57948486d9ea0f19367",
+      true
+    ],
+    "r6-consumer-r11-attempt01": [
+      "WAITING_FOR_LOCK",
+      0,
+      "0594d034b7b3915a6729db2363e1ca0785e5294f",
+      true
+    ]
+  },
+  "original_receipts_end": {
+    "q1-attempt03": [
+      "WAITING_FOR_LOCK",
+      0,
+      "af10345716ebfc065344a4119373e02a8dd1f3b4",
+      true
+    ],
+    "r4-consumer-r5-attempt01": [
+      "WAITING_FOR_LOCK",
+      0,
+      "04abad902bf43a09fb5f3891a1e75bcf9cb138e4",
+      true
+    ],
+    "q2-consumer-q3-attempt01": [
+      "WAITING_FOR_LOCK",
+      0,
+      "9bc14896d5e2c546b809e57948486d9ea0f19367",
+      true
+    ],
+    "r6-consumer-r11-attempt01": [
+      "WAITING_FOR_LOCK",
+      0,
+      "0594d034b7b3915a6729db2363e1ca0785e5294f",
+      true
+    ]
+  },
+  "new_native_executions": 0,
+  "new_proof_acceptances": 0,
+  "bounds": "No historical byte identity is asserted for the lost 2267 /dev/shm copies. This verifies currently selected provider bytes, exact source revision and data materialization, not a fresh source compilation or a terminal outcome for any former waiter."
+}

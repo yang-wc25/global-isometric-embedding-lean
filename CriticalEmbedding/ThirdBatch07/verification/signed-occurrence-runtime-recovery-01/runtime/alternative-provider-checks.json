@@ -1,0 +1,155 @@
+{
+  "observed_utc": "2026-12-06T23:18:41.692541+00:00",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "alternate_head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "alternate_package": "/workspace/shared/critical-lean-runtime-v4.35.0/packages/mathlib",
+  "alternate_lib": "/workspace/shared/critical-lean-runtime-v4.35.0/packages/mathlib/.lake/build/lib/lean",
+  "lean_release": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "needed_mathlib_modules": 3371,
+  "module_list_sha256": "0b9b7d69a8d2c8dea2834288f76041156283f143350715e27ed95c495303c48e",
+  "current_producer_olean_missing": 2267,
+  "broken_current_links_ultimately_resolve_under": {
+    "/dev/shm/critical04-6c2fc578a50e-mathlib-build": 2267
+  },
+  "current_absent_trace_count": 2267,
+  "alternate_file_missing_counts": {
+    ".olean": 832,
+    ".olean.private": 832,
+    ".olean.server": 832,
+    ".ir": 832,
+    ".ilean": 832,
+    ".trace": 832,
+    ".olean.hash": 832,
+    ".ir.hash": 832
+  },
+  "missing_examples": {
+    ".olean": [
+      "Mathlib.Algebra.Algebra.Subalgebra.Pointwise",
+      "Mathlib.Algebra.Algebra.ZMod",
+      "Mathlib.Algebra.Category.Grp.Basic",
+      "Mathlib.Algebra.Category.Grp.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.Grp.Limits",
+      "Mathlib.Algebra.Category.Grp.Preadditive",
+      "Mathlib.Algebra.Category.MonCat.Basic",
+      "Mathlib.Algebra.Category.MonCat.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.MonCat.Limits",
+      "Mathlib.Algebra.Category.Ring.Adjunctions",
+      "Mathlib.Algebra.Category.Ring.Basic",
+      "Mathlib.Algebra.Category.Ring.Colimits"
+    ],
+    ".olean.private": [
+      "Mathlib.Algebra.Algebra.Subalgebra.Pointwise",
+      "Mathlib.Algebra.Algebra.ZMod",
+      "Mathlib.Algebra.Category.Grp.Basic",
+      "Mathlib.Algebra.Category.Grp.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.Grp.Limits",
+      "Mathlib.Algebra.Category.Grp.Preadditive",
+      "Mathlib.Algebra.Category.MonCat.Basic",
+      "Mathlib.Algebra.Category.MonCat.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.MonCat.Limits",
+      "Mathlib.Algebra.Category.Ring.Adjunctions",
+      "Mathlib.Algebra.Category.Ring.Basic",
+      "Mathlib.Algebra.Category.Ring.Colimits"
+    ],
+    ".olean.server": [
+      "Mathlib.Algebra.Algebra.Subalgebra.Pointwise",
+      "Mathlib.Algebra.Algebra.ZMod",
+      "Mathlib.Algebra.Category.Grp.Basic",
+      "Mathlib.Algebra.Category.Grp.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.Grp.Limits",
+      "Mathlib.Algebra.Category.Grp.Preadditive",
+      "Mathlib.Algebra.Category.MonCat.Basic",
+      "Mathlib.Algebra.Category.MonCat.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.MonCat.Limits",
+      "Mathlib.Algebra.Category.Ring.Adjunctions",
+      "Mathlib.Algebra.Category.Ring.Basic",
+      "Mathlib.Algebra.Category.Ring.Colimits"
+    ],
+    ".ir": [
+      "Mathlib.Algebra.Algebra.Subalgebra.Pointwise",
+      "Mathlib.Algebra.Algebra.ZMod",
+      "Mathlib.Algebra.Category.Grp.Basic",
+      "Mathlib.Algebra.Category.Grp.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.Grp.Limits",
+      "Mathlib.Algebra.Category.Grp.Preadditive",
+      "Mathlib.Algebra.Category.MonCat.Basic",
+      "Mathlib.Algebra.Category.MonCat.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.MonCat.Limits",
+      "Mathlib.Algebra.Category.Ring.Adjunctions",
+      "Mathlib.Algebra.Category.Ring.Basic",
+      "Mathlib.Algebra.Category.Ring.Colimits"
+    ],
+    ".ilean": [
+      "Mathlib.Algebra.Algebra.Subalgebra.Pointwise",
+      "Mathlib.Algebra.Algebra.ZMod",
+      "Mathlib.Algebra.Category.Grp.Basic",
+      "Mathlib.Algebra.Category.Grp.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.Grp.Limits",
+      "Mathlib.Algebra.Category.Grp.Preadditive",
+      "Mathlib.Algebra.Category.MonCat.Basic",
+      "Mathlib.Algebra.Category.MonCat.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.MonCat.Limits",
+      "Mathlib.Algebra.Category.Ring.Adjunctions",
+      "Mathlib.Algebra.Category.Ring.Basic",
+      "Mathlib.Algebra.Category.Ring.Colimits"
+    ],
+    ".trace": [
+      "Mathlib.Algebra.Algebra.Subalgebra.Pointwise",
+      "Mathlib.Algebra.Algebra.ZMod",
+      "Mathlib.Algebra.Category.Grp.Basic",
+      "Mathlib.Algebra.Category.Grp.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.Grp.Limits",
+      "Mathlib.Algebra.Category.Grp.Preadditive",
+      "Mathlib.Algebra.Category.MonCat.Basic",
+      "Mathlib.Algebra.Category.MonCat.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.MonCat.Limits",
+      "Mathlib.Algebra.Category.Ring.Adjunctions",
+      "Mathlib.Algebra.Category.Ring.Basic",
+      "Mathlib.Algebra.Category.Ring.Colimits"
+    ],
+    ".olean.hash": [
+      "Mathlib.Algebra.Algebra.Subalgebra.Pointwise",
+      "Mathlib.Algebra.Algebra.ZMod",
+      "Mathlib.Algebra.Category.Grp.Basic",
+      "Mathlib.Algebra.Category.Grp.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.Grp.Limits",
+      "Mathlib.Algebra.Category.Grp.Preadditive",
+      "Mathlib.Algebra.Category.MonCat.Basic",
+      "Mathlib.Algebra.Category.MonCat.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.MonCat.Limits",
+      "Mathlib.Algebra.Category.Ring.Adjunctions",
+      "Mathlib.Algebra.Category.Ring.Basic",
+      "Mathlib.Algebra.Category.Ring.Colimits"
+    ],
+    ".ir.hash": [
+      "Mathlib.Algebra.Algebra.Subalgebra.Pointwise",
+      "Mathlib.Algebra.Algebra.ZMod",
+      "Mathlib.Algebra.Category.Grp.Basic",
+      "Mathlib.Algebra.Category.Grp.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.Grp.Limits",
+      "Mathlib.Algebra.Category.Grp.Preadditive",
+      "Mathlib.Algebra.Category.MonCat.Basic",
+      "Mathlib.Algebra.Category.MonCat.ForgetCorepresentable",
+      "Mathlib.Algebra.Category.MonCat.Limits",
+      "Mathlib.Algebra.Category.Ring.Adjunctions",
+      "Mathlib.Algebra.Category.Ring.Basic",
+      "Mathlib.Algebra.Category.Ring.Colimits"
+    ]
+  },
+  "readable_source_bytes_compared": 46439244,
+  "source_differences": [],
+  "matching_available_old_and_alt_hash_sidecars": {
+    ".olean.hash": 272,
+    ".ir.hash": 272
+  },
+  "unequal_available_old_and_alt_hash_sidecars": {
+    ".olean.hash": 0,
+    ".ir.hash": 0
+  },
+  "alternative_olean_private_server_ir_bytes_across_present_files": 1909615344,
+  "boundaries": [
+    "Read-only file existence and source equality, hash sidecars compared by exact bytes where both exist. No Lean loader or native process was invoked.",
+    "Selection requires one consistent exact-pin source/build view. Use original local repo, source, configs, owner lock and raw evidence; preserve old receipts untouched."
+  ]
+}
