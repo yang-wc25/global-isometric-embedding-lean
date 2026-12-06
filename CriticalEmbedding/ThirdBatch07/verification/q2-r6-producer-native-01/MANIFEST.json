@@ -1,0 +1,1365 @@
+{
+  "prepared_utc": "2026-12-06T21:58:37.008236+00:00",
+  "status": "PRODUCER_GATES_PASSED_INDEPENDENT_CONSUMERS_PENDING",
+  "accepted_public_theorems": 10,
+  "accepted_definitions": 5,
+  "target_status": "OPEN",
+  "successor_snapshots": [
+    {
+      "run": "q2-consumer-q3-attempt01",
+      "session": 99364,
+      "queued": "2026-12-06T21:37:47.089937+00:00",
+      "state_at_capture": "WAITING_FOR_LOCK",
+      "actual_commands_at_capture": 0,
+      "receipt": {
+        "bytes": 15883,
+        "git": "9bc14896d5e2c546b809e57948486d9ea0f19367",
+        "sha256": "b4eaf4b6716f385298e22e0394a4e218d2d446e95378fe9f02c4fd7175750d24"
+      }
+    },
+    {
+      "run": "r6-consumer-r11-attempt01",
+      "session": 29720,
+      "queued": "2026-12-06T21:55:36.795147+00:00",
+      "state_at_capture": "WAITING_FOR_LOCK",
+      "actual_commands_at_capture": 0,
+      "receipt": {
+        "bytes": 13908,
+        "git": "0594d034b7b3915a6729db2363e1ca0785e5294f",
+        "sha256": "08762f55b75daa6da900e4b84c1fa76df2b34f35baf15ec70ba6f90fc376c492"
+      }
+    }
+  ],
+  "completion_packages": {
+    "q2-attempt02": {
+      "files": 32,
+      "bytes": 337285
+    },
+    "r6-attempt01": {
+      "files": 32,
+      "bytes": 358774
+    }
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/completion.json",
+      "bytes": 30272,
+      "git": "5a4f2dd1b13c72db12cae8fa6a79e15819f317d9",
+      "sha256": "67f690d3c6ee0174ccd15612a700f3ffa2fb3bb365cc671ff882e5506d3477e3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean.source.txt",
+      "bytes": 13609,
+      "git": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e",
+      "sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean.source.txt",
+      "bytes": 4591,
+      "git": "94b401601107dfb182d90dab4d37c1236b3ee608",
+      "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Foundations/Target.lean.source.txt",
+      "bytes": 1675,
+      "git": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/Bridges.lean.source.txt",
+      "bytes": 2012,
+      "git": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/DonorGramJets.lean.source.txt",
+      "bytes": 13044,
+      "git": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/DonorJets.lean.source.txt",
+      "bytes": 13795,
+      "git": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeAccelerationJets.lean.source.txt",
+      "bytes": 9101,
+      "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleAcceleration.lean.source.txt",
+      "bytes": 10181,
+      "git": "41869d679da87dfe183982f17dfcdff414c671da",
+      "sha256": "f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean.source.txt",
+      "bytes": 5543,
+      "git": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+      "sha256": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleJets.lean.source.txt",
+      "bytes": 17129,
+      "git": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleLeakage.lean.source.txt",
+      "bytes": 4072,
+      "git": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+      "sha256": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleRowJets.lean.source.txt",
+      "bytes": 7631,
+      "git": "bc861bcc98984581db94a247cec1ea49aa149402",
+      "sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleShapeStep.lean.source.txt",
+      "bytes": 13858,
+      "git": "92683201e83458e096dbd1f784c6096a1f3b2172",
+      "sha256": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleStage.lean.source.txt",
+      "bytes": 16392,
+      "git": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7",
+      "sha256": "678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleTensor.lean.source.txt",
+      "bytes": 7828,
+      "git": "03ca5344b957f4e5020dc15469576db74f39078f",
+      "sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativePhaseJets.lean.source.txt",
+      "bytes": 12638,
+      "git": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean.source.txt",
+      "bytes": 7405,
+      "git": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean.source.txt",
+      "bytes": 6941,
+      "git": "511b8e7175b39f3002195d8512b25294618d6453",
+      "sha256": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NormalStrain.lean.source.txt",
+      "bytes": 13779,
+      "git": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/PolarGap.lean.source.txt",
+      "bytes": 6728,
+      "git": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean.source.txt",
+      "bytes": 31432,
+      "git": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+      "sha256": "280fb51dba4e4e0007f8d27ec4f7df068ee96ac8189036abc3eef80f2c639065"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/ThirdBatch07/StrongDonorGram.lean.source.txt",
+      "bytes": 5359,
+      "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+      "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/ThirdBatch07/TerminalMixedGram.lean.source.txt",
+      "bytes": 6610,
+      "git": "d3762b8d79462ba078f445da2bad18f0a33307f3",
+      "sha256": "1cac0364e7520137aa190c02064e59b87b5b0cea9b25540580ebde0355322c98"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/lake-manifest.json",
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/lakefile.lean.source.txt",
+      "bytes": 360,
+      "git": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/lean-toolchain",
+      "bytes": 25,
+      "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/native.log",
+      "bytes": 52199,
+      "git": "9cebe1a5a84cad66d9eb9fd4bbda3fd32b07578d",
+      "sha256": "82a597dcf7f98d3447c67650196367d7caea1bb83fc4e656f174582a200ed05e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/producer-strict.log",
+      "bytes": 1012,
+      "git": "4009a383364041691e7db09ffee9af5ff0278da7",
+      "sha256": "6fcae1f7d2a4b8fb0dae080764b3874d1267b758a81bde1975e87ffd89e6cffe"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/producer.lean.txt",
+      "bytes": 5359,
+      "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+      "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/queued-anchor.json",
+      "bytes": 6013,
+      "git": "30b327e81cb48a09a5ab1bb79453e89294f71d5d",
+      "sha256": "cfa9578b32184665f719c1754ff756158fa8de9aee1157fd055707a4c8bc6e1a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/receipt.json",
+      "bytes": 7161,
+      "git": "b08d877385b48c379be0c7eacf5f255a092a6520",
+      "sha256": "fe8bf04e9c6729db8c0731468f343a6082271ea8c8d3eef87fcad9eb6b6b2648"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/completion.json",
+      "bytes": 30329,
+      "git": "9257894b7da505ca446e3a7f5e4f49fa00749052",
+      "sha256": "81de5ada7df893e50a3bc013c2e01724f6ec606b4ab088f6d4f717b1f419e760"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean.source.txt",
+      "bytes": 13609,
+      "git": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e",
+      "sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean.source.txt",
+      "bytes": 4591,
+      "git": "94b401601107dfb182d90dab4d37c1236b3ee608",
+      "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Foundations/Target.lean.source.txt",
+      "bytes": 1675,
+      "git": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/Bridges.lean.source.txt",
+      "bytes": 2012,
+      "git": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/DonorGramJets.lean.source.txt",
+      "bytes": 13044,
+      "git": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/DonorJets.lean.source.txt",
+      "bytes": 13795,
+      "git": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/FourierMeanDebit.lean.source.txt",
+      "bytes": 15140,
+      "git": "9fd1edcd504823fe47f61255fdf2e71530e31ff2",
+      "sha256": "af034a6fc80a138b1eef8111da3ba0f69aa03d718cf0aa2a5649d95f01d22484"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeAccelerationJets.lean.source.txt",
+      "bytes": 9101,
+      "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleAcceleration.lean.source.txt",
+      "bytes": 10181,
+      "git": "41869d679da87dfe183982f17dfcdff414c671da",
+      "sha256": "f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean.source.txt",
+      "bytes": 5543,
+      "git": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+      "sha256": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleJets.lean.source.txt",
+      "bytes": 17129,
+      "git": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleLeakage.lean.source.txt",
+      "bytes": 4072,
+      "git": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+      "sha256": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleRowJets.lean.source.txt",
+      "bytes": 7631,
+      "git": "bc861bcc98984581db94a247cec1ea49aa149402",
+      "sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleShapeStep.lean.source.txt",
+      "bytes": 13858,
+      "git": "92683201e83458e096dbd1f784c6096a1f3b2172",
+      "sha256": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleStage.lean.source.txt",
+      "bytes": 16392,
+      "git": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7",
+      "sha256": "678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleTensor.lean.source.txt",
+      "bytes": 7828,
+      "git": "03ca5344b957f4e5020dc15469576db74f39078f",
+      "sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativePhaseJets.lean.source.txt",
+      "bytes": 12638,
+      "git": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean.source.txt",
+      "bytes": 7405,
+      "git": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean.source.txt",
+      "bytes": 6941,
+      "git": "511b8e7175b39f3002195d8512b25294618d6453",
+      "sha256": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NormalStrain.lean.source.txt",
+      "bytes": 13779,
+      "git": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/PolarGap.lean.source.txt",
+      "bytes": 6728,
+      "git": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean.source.txt",
+      "bytes": 31432,
+      "git": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+      "sha256": "280fb51dba4e4e0007f8d27ec4f7df068ee96ac8189036abc3eef80f2c639065"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/ThirdBatch07/MaskedFourModeFastVelocity.lean.source.txt",
+      "bytes": 9498,
+      "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+      "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/lake-manifest.json",
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/lakefile.lean.source.txt",
+      "bytes": 360,
+      "git": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/lean-toolchain",
+      "bytes": 25,
+      "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/native.log",
+      "bytes": 56757,
+      "git": "7a6c529db61521ad8a8aaa91833f0ca3da7ec8d4",
+      "sha256": "4c01e1079dff9110c46cf24efdaf8791c91f51bbd7b1296f5f4f8d6e39cc96fa"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/producer-strict.log",
+      "bytes": 1012,
+      "git": "4009a383364041691e7db09ffee9af5ff0278da7",
+      "sha256": "6fcae1f7d2a4b8fb0dae080764b3874d1267b758a81bde1975e87ffd89e6cffe"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/producer.lean.txt",
+      "bytes": 9498,
+      "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+      "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/queued-anchor.json",
+      "bytes": 6035,
+      "git": "c04f595147f4aaae3b11d1dd0356fafa05d7f70e",
+      "sha256": "f848deec5dc3746b135d9360eb4667f273d1fb0c1f8813e2b3e5711ca7658be9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/receipt.json",
+      "bytes": 7205,
+      "git": "42cbd1f5994dc2d8dc280d00a1c0a032e883b48a",
+      "sha256": "9b58efd7c68ef4379f06812c354d49ed933656dbfe1aae750d10cf56cb1d3724"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/StrongDonorGram.lean.txt",
+      "bytes": 5359,
+      "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+      "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/StrongDonorIndependentChecks.lean.txt",
+      "bytes": 1930,
+      "git": "30b88cc22f4cb2de9d9faeee099a78d55d2ce0b3",
+      "sha256": "dd86148dfc241f90f7bb22a5ca0daa888b0d1764baef1b0dbdcb2f5694135356"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/TerminalQuadraticTensor.lean.txt",
+      "bytes": 12428,
+      "git": "421f64ca1cb5030ae6908a6c0c7d0aa8e0b8da6f",
+      "sha256": "9f748d2fdc09f2b79715d92b1519917d3a1cf7cbda21852f951e684b080bcca0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/TerminalQuadraticTensorIndependentChecks.lean.txt",
+      "bytes": 3624,
+      "git": "09e0a0216ff61ecab003c40cdee75c8688618e3f",
+      "sha256": "d4f30256e38973110f6419d7d490b3d274e13d81a292c5717dae6c8aedfe491a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/prior-q2/native.log",
+      "bytes": 52199,
+      "git": "9cebe1a5a84cad66d9eb9fd4bbda3fd32b07578d",
+      "sha256": "82a597dcf7f98d3447c67650196367d7caea1bb83fc4e656f174582a200ed05e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/prior-q2/producer-strict.log",
+      "bytes": 1012,
+      "git": "4009a383364041691e7db09ffee9af5ff0278da7",
+      "sha256": "6fcae1f7d2a4b8fb0dae080764b3874d1267b758a81bde1975e87ffd89e6cffe"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/prior-q2/producer.lean.txt",
+      "bytes": 5359,
+      "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+      "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/prior-q2/queue-anchor.json",
+      "bytes": 6013,
+      "git": "30b327e81cb48a09a5ab1bb79453e89294f71d5d",
+      "sha256": "cfa9578b32184665f719c1754ff756158fa8de9aee1157fd055707a4c8bc6e1a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/prior-q2/receipt.json",
+      "bytes": 7161,
+      "git": "b08d877385b48c379be0c7eacf5f255a092a6520",
+      "sha256": "fe8bf04e9c6729db8c0731468f343a6082271ea8c8d3eef87fcad9eb6b6b2648"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/receipt.json",
+      "bytes": 15883,
+      "git": "9bc14896d5e2c546b809e57948486d9ea0f19367",
+      "sha256": "b4eaf4b6716f385298e22e0394a4e218d2d446e95378fe9f02c4fd7175750d24"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/MaskedFourModeFastIndependentChecks.lean.txt",
+      "bytes": 2452,
+      "git": "f8dce899c720cda1f363130ba932c1ac3d40e53d",
+      "sha256": "3fdb22cabd87a2d087a3505a69e515c42aa20860456d1f0fed4d2c3f1a336f6d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/MaskedFourModeFastVelocity.lean.txt",
+      "bytes": 9498,
+      "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+      "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/StrongCoefficientBudgetChecks.lean.txt",
+      "bytes": 7165,
+      "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+      "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/prior-r6/native.log",
+      "bytes": 56757,
+      "git": "7a6c529db61521ad8a8aaa91833f0ca3da7ec8d4",
+      "sha256": "4c01e1079dff9110c46cf24efdaf8791c91f51bbd7b1296f5f4f8d6e39cc96fa"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/prior-r6/producer-strict.log",
+      "bytes": 1012,
+      "git": "4009a383364041691e7db09ffee9af5ff0278da7",
+      "sha256": "6fcae1f7d2a4b8fb0dae080764b3874d1267b758a81bde1975e87ffd89e6cffe"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/prior-r6/producer.lean.txt",
+      "bytes": 9498,
+      "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+      "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/prior-r6/queue-anchor.json",
+      "bytes": 6035,
+      "git": "c04f595147f4aaae3b11d1dd0356fafa05d7f70e",
+      "sha256": "f848deec5dc3746b135d9360eb4667f273d1fb0c1f8813e2b3e5711ca7658be9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/prior-r6/receipt.json",
+      "bytes": 7205,
+      "git": "42cbd1f5994dc2d8dc280d00a1c0a032e883b48a",
+      "sha256": "9b58efd7c68ef4379f06812c354d49ed933656dbfe1aae750d10cf56cb1d3724"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/receipt.json",
+      "bytes": 13908,
+      "git": "0594d034b7b3915a6729db2363e1ca0785e5294f",
+      "sha256": "08762f55b75daa6da900e4b84c1fa76df2b34f35baf15ec70ba6f90fc376c492"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/run-module-build-strict.py.txt",
+      "bytes": 2453,
+      "git": "7f3eba459af86835ae8b27c5e9ee24b1905864c2",
+      "sha256": "92452508256fb0fd01d408e03fbc5310a473023f6698e309b459cdc64b6fe2c4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/collect-producer-completion.py.txt",
+      "bytes": 11494,
+      "git": "b8e463cc0d15f0ecd3f8dedb67ab627779216951",
+      "sha256": "9e7a1f72085d9bdf4d0de07030e95aa23391b6d32a045389f611de298bd416dc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/run-independent-consumer.py.txt",
+      "bytes": 6213,
+      "git": "3a6d6064db38cfe0b7a0c1623f887ecccbc1e1a4",
+      "sha256": "7df8581a05ee81563cb84abcc221bc314b05683b80da2b991950169a72e1bbcf"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/run-producer-consumer.py.txt",
+      "bytes": 8134,
+      "git": "98630a74c346410fbc10bd4f3835b6cca4f5e362",
+      "sha256": "d27a6b54242aa6acb596586672b8d241493819d1d9a54b70eb5e850fa023fb81"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/run-q2-q3-successor.py.txt",
+      "bytes": 10535,
+      "git": "69305a67a233b84bf7cdac0fda57651f9aa81196",
+      "sha256": "298cad2583a3815c1513358910431ae75a9e7b1ac67bf0ddfd93527efe68ee41"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/run-r6-r11-successor.py.txt",
+      "bytes": 10872,
+      "git": "215252a7dbed3f3f55c0029efff4159176ac4e96",
+      "sha256": "af9d9267ab8f28deb00ee1faa83d5a595245d907a05e72be5b6514cf8f9b11d8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-q2-q3-successor-runner.diff",
+      "bytes": 9674,
+      "git": "b1952a706be94700076f16ef9023f9f03b0dfb4f",
+      "sha256": "9536c0ce6b955f0c5e43bb77ba562f0eb15d0fbc379c7300430edd0f84749f14"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-q2-q3-successor-closure.json",
+      "bytes": 15884,
+      "git": "e335a06fcb832f507242e5ed46787c1b5805a08e",
+      "sha256": "5616b05b29b70405d2b7341be07c019c74198ee4fbeecb088f2f2d861b4797d7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-r6-r11-successor-runner.diff",
+      "bytes": 10366,
+      "git": "fc3b3daa967a9002150c1c781ed7215e755e9309",
+      "sha256": "57e49d9c0754c94827e896309a4d8f008d7f358abc6a21e23f2475f4cfddf2f0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-r6-r11-successor-closure.json",
+      "bytes": 12260,
+      "git": "055b5e55574fb2910cf934712c8748ff3487766c",
+      "sha256": "3508df48ba90ccee0cc7595e45ec7f2942b4182855eb5e5b836a4c71b0d42a3b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-q2-attempt02-independent-completion.md",
+      "bytes": 3133,
+      "git": "9c80821bf79a97d1c2a068af61878dab86e3fb5b",
+      "sha256": "02e2ec7ca7c808882910f5f17b93d515ef09ba6d52000b1f26e1a4aacd7e6cf4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-r6-attempt01-independent-completion.md",
+      "bytes": 3303,
+      "git": "00858ff55f7a8cd4ad1364889b6f448f90c5cf20",
+      "sha256": "aa07ad834322daa59d532ae163fbde7ced57013fb04fade1c9ce05d45d4a8fe1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reuse/c07-h6-late-price-uniformity.md",
+      "bytes": 12812,
+      "git": "a99fa376b0e093069103ffc025a34f0c707dda9c",
+      "sha256": "e89783f579e8d7e47776257e24bbba9aff4f09f04d1824679abdeb2651de2c36"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reuse/c07-h6-late-price-source-audit.json",
+      "bytes": 10186,
+      "git": "cd4a982e0482d21416d1c27219a10b3b59d51843",
+      "sha256": "7e2c1d421bb29e09a515666b609f71f1d8551c5aaaff82d3ba6fd4a989f6495e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reuse/c07-h6-fixed-source-readback.json",
+      "bytes": 6284,
+      "git": "151d7b5b57658a5ade79eb012b192da521702369",
+      "sha256": "5aa8be9794230ffe90c21b94b77b7d89c8bbb0095dc87518854fcf46ef501a90"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/previous-publication/r4-producer-native-02-root-post.json",
+      "bytes": 12930,
+      "git": "f1bf41202fe424582fceaebb353d1791af699747",
+      "sha256": "769ca1946a772f5285d3843bd3d420df4b4f165dfc8fbb0d406f1abb0994e351"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/previous-publication/r4-producer-native-02-independent-post.json",
+      "bytes": 18629,
+      "git": "9329b8b2fb0e23b6ec8c042e2dbf99e0d354df0b",
+      "sha256": "8cb6fc83f690b9a602aa2c8260437d10b9e6a5d5c80ebb6294bd3993eae62976"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reuse/main-packet-wiring-append.json",
+      "bytes": 923,
+      "git": "955a23d9c24e03c8d864e43cd5f8c837f4a2359b",
+      "sha256": "ba5eea18cb24b7a77c7ddbad86b239cb1e27aba77f864cd54e0411501807569c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+      "bytes": 47153,
+      "git": "60aab0c2cfbeded6ca247edf2fb2416080b70235",
+      "sha256": "2cc31ae684d36c454ec6d9d7c6b6375f8dcbdd8ea8e0b444b5acb85e99f4b82e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/README.md",
+      "bytes": 5619,
+      "git": "0553e34f1102eea8866acc91fbab52de72818044",
+      "sha256": "285a8db01e96a5d4e82161bd282c65f5b333f007d7e1d6f18c51793bafa77f92"
+    }
+  ],
+  "original_to_archived": [
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/completion.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/completion.json",
+      "bytes": 30272,
+      "git": "5a4f2dd1b13c72db12cae8fa6a79e15819f317d9",
+      "sha256": "67f690d3c6ee0174ccd15612a700f3ffa2fb3bb365cc671ff882e5506d3477e3"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean.source.txt",
+      "bytes": 13609,
+      "git": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e",
+      "sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean.source.txt",
+      "bytes": 4591,
+      "git": "94b401601107dfb182d90dab4d37c1236b3ee608",
+      "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Foundations/Target.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Foundations/Target.lean.source.txt",
+      "bytes": 1675,
+      "git": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/Bridges.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/Bridges.lean.source.txt",
+      "bytes": 2012,
+      "git": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/DonorGramJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/DonorGramJets.lean.source.txt",
+      "bytes": 13044,
+      "git": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/DonorJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/DonorJets.lean.source.txt",
+      "bytes": 13795,
+      "git": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeAccelerationJets.lean.source.txt",
+      "bytes": 9101,
+      "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleAcceleration.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleAcceleration.lean.source.txt",
+      "bytes": 10181,
+      "git": "41869d679da87dfe183982f17dfcdff414c671da",
+      "sha256": "f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean.source.txt",
+      "bytes": 5543,
+      "git": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+      "sha256": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleJets.lean.source.txt",
+      "bytes": 17129,
+      "git": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleLeakage.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleLeakage.lean.source.txt",
+      "bytes": 4072,
+      "git": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+      "sha256": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleRowJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleRowJets.lean.source.txt",
+      "bytes": 7631,
+      "git": "bc861bcc98984581db94a247cec1ea49aa149402",
+      "sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleShapeStep.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleShapeStep.lean.source.txt",
+      "bytes": 13858,
+      "git": "92683201e83458e096dbd1f784c6096a1f3b2172",
+      "sha256": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleStage.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleStage.lean.source.txt",
+      "bytes": 16392,
+      "git": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7",
+      "sha256": "678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleTensor.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativeCircleTensor.lean.source.txt",
+      "bytes": 7828,
+      "git": "03ca5344b957f4e5020dc15469576db74f39078f",
+      "sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativePhaseJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativePhaseJets.lean.source.txt",
+      "bytes": 12638,
+      "git": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean.source.txt",
+      "bytes": 7405,
+      "git": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean.source.txt",
+      "bytes": 6941,
+      "git": "511b8e7175b39f3002195d8512b25294618d6453",
+      "sha256": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/NormalStrain.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/NormalStrain.lean.source.txt",
+      "bytes": 13779,
+      "git": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Installation/PolarGap.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Installation/PolarGap.lean.source.txt",
+      "bytes": 6728,
+      "git": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean.source.txt",
+      "bytes": 31432,
+      "git": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+      "sha256": "280fb51dba4e4e0007f8d27ec4f7df068ee96ac8189036abc3eef80f2c639065"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/ThirdBatch07/StrongDonorGram.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/ThirdBatch07/StrongDonorGram.lean.source.txt",
+      "bytes": 5359,
+      "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+      "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/CriticalEmbedding/ThirdBatch07/TerminalMixedGram.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/CriticalEmbedding/ThirdBatch07/TerminalMixedGram.lean.source.txt",
+      "bytes": 6610,
+      "git": "d3762b8d79462ba078f445da2bad18f0a33307f3",
+      "sha256": "1cac0364e7520137aa190c02064e59b87b5b0cea9b25540580ebde0355322c98"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/lake-manifest.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/lake-manifest.json",
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/lakefile.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/lakefile.lean.source.txt",
+      "bytes": 360,
+      "git": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/inputs/lean-toolchain",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/inputs/lean-toolchain",
+      "bytes": 25,
+      "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/native.log",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/native.log",
+      "bytes": 52199,
+      "git": "9cebe1a5a84cad66d9eb9fd4bbda3fd32b07578d",
+      "sha256": "82a597dcf7f98d3447c67650196367d7caea1bb83fc4e656f174582a200ed05e"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/producer-strict.log",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/producer-strict.log",
+      "bytes": 1012,
+      "git": "4009a383364041691e7db09ffee9af5ff0278da7",
+      "sha256": "6fcae1f7d2a4b8fb0dae080764b3874d1267b758a81bde1975e87ffd89e6cffe"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/producer.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/producer.lean.txt",
+      "bytes": 5359,
+      "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+      "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/queued-anchor.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/queued-anchor.json",
+      "bytes": 6013,
+      "git": "30b327e81cb48a09a5ab1bb79453e89294f71d5d",
+      "sha256": "cfa9578b32184665f719c1754ff756158fa8de9aee1157fd055707a4c8bc6e1a"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-attempt02/completion-audit/receipt.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/receipt.json",
+      "bytes": 7161,
+      "git": "b08d877385b48c379be0c7eacf5f255a092a6520",
+      "sha256": "fe8bf04e9c6729db8c0731468f343a6082271ea8c8d3eef87fcad9eb6b6b2648"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/completion.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/completion.json",
+      "bytes": 30329,
+      "git": "9257894b7da505ca446e3a7f5e4f49fa00749052",
+      "sha256": "81de5ada7df893e50a3bc013c2e01724f6ec606b4ab088f6d4f717b1f419e760"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean.source.txt",
+      "bytes": 13609,
+      "git": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e",
+      "sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean.source.txt",
+      "bytes": 4591,
+      "git": "94b401601107dfb182d90dab4d37c1236b3ee608",
+      "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Foundations/Target.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Foundations/Target.lean.source.txt",
+      "bytes": 1675,
+      "git": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/Bridges.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/Bridges.lean.source.txt",
+      "bytes": 2012,
+      "git": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/DonorGramJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/DonorGramJets.lean.source.txt",
+      "bytes": 13044,
+      "git": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/DonorJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/DonorJets.lean.source.txt",
+      "bytes": 13795,
+      "git": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/FourierMeanDebit.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/FourierMeanDebit.lean.source.txt",
+      "bytes": 15140,
+      "git": "9fd1edcd504823fe47f61255fdf2e71530e31ff2",
+      "sha256": "af034a6fc80a138b1eef8111da3ba0f69aa03d718cf0aa2a5649d95f01d22484"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeAccelerationJets.lean.source.txt",
+      "bytes": 9101,
+      "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleAcceleration.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleAcceleration.lean.source.txt",
+      "bytes": 10181,
+      "git": "41869d679da87dfe183982f17dfcdff414c671da",
+      "sha256": "f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean.source.txt",
+      "bytes": 5543,
+      "git": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+      "sha256": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleJets.lean.source.txt",
+      "bytes": 17129,
+      "git": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleLeakage.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleLeakage.lean.source.txt",
+      "bytes": 4072,
+      "git": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+      "sha256": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleRowJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleRowJets.lean.source.txt",
+      "bytes": 7631,
+      "git": "bc861bcc98984581db94a247cec1ea49aa149402",
+      "sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleShapeStep.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleShapeStep.lean.source.txt",
+      "bytes": 13858,
+      "git": "92683201e83458e096dbd1f784c6096a1f3b2172",
+      "sha256": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleStage.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleStage.lean.source.txt",
+      "bytes": 16392,
+      "git": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7",
+      "sha256": "678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativeCircleTensor.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativeCircleTensor.lean.source.txt",
+      "bytes": 7828,
+      "git": "03ca5344b957f4e5020dc15469576db74f39078f",
+      "sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativePhaseJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativePhaseJets.lean.source.txt",
+      "bytes": 12638,
+      "git": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean.source.txt",
+      "bytes": 7405,
+      "git": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean.source.txt",
+      "bytes": 6941,
+      "git": "511b8e7175b39f3002195d8512b25294618d6453",
+      "sha256": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/NormalStrain.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/NormalStrain.lean.source.txt",
+      "bytes": 13779,
+      "git": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Installation/PolarGap.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Installation/PolarGap.lean.source.txt",
+      "bytes": 6728,
+      "git": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean.source.txt",
+      "bytes": 31432,
+      "git": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+      "sha256": "280fb51dba4e4e0007f8d27ec4f7df068ee96ac8189036abc3eef80f2c639065"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/CriticalEmbedding/ThirdBatch07/MaskedFourModeFastVelocity.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/CriticalEmbedding/ThirdBatch07/MaskedFourModeFastVelocity.lean.source.txt",
+      "bytes": 9498,
+      "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+      "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/lake-manifest.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/lake-manifest.json",
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/lakefile.lean",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/lakefile.lean.source.txt",
+      "bytes": 360,
+      "git": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/inputs/lean-toolchain",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/inputs/lean-toolchain",
+      "bytes": 25,
+      "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/native.log",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/native.log",
+      "bytes": 56757,
+      "git": "7a6c529db61521ad8a8aaa91833f0ca3da7ec8d4",
+      "sha256": "4c01e1079dff9110c46cf24efdaf8791c91f51bbd7b1296f5f4f8d6e39cc96fa"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/producer-strict.log",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/producer-strict.log",
+      "bytes": 1012,
+      "git": "4009a383364041691e7db09ffee9af5ff0278da7",
+      "sha256": "6fcae1f7d2a4b8fb0dae080764b3874d1267b758a81bde1975e87ffd89e6cffe"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/producer.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/producer.lean.txt",
+      "bytes": 9498,
+      "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+      "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/queued-anchor.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/queued-anchor.json",
+      "bytes": 6035,
+      "git": "c04f595147f4aaae3b11d1dd0356fafa05d7f70e",
+      "sha256": "f848deec5dc3746b135d9360eb4667f273d1fb0c1f8813e2b3e5711ca7658be9"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-attempt01/completion-audit/receipt.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/r6-attempt01/receipt.json",
+      "bytes": 7205,
+      "git": "42cbd1f5994dc2d8dc280d00a1c0a032e883b48a",
+      "sha256": "9b58efd7c68ef4379f06812c354d49ed933656dbfe1aae750d10cf56cb1d3724"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-consumer-q3-attempt01/StrongDonorGram.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/StrongDonorGram.lean.txt",
+      "bytes": 5359,
+      "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+      "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-consumer-q3-attempt01/StrongDonorIndependentChecks.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/StrongDonorIndependentChecks.lean.txt",
+      "bytes": 1930,
+      "git": "30b88cc22f4cb2de9d9faeee099a78d55d2ce0b3",
+      "sha256": "dd86148dfc241f90f7bb22a5ca0daa888b0d1764baef1b0dbdcb2f5694135356"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-consumer-q3-attempt01/TerminalQuadraticTensor.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/TerminalQuadraticTensor.lean.txt",
+      "bytes": 12428,
+      "git": "421f64ca1cb5030ae6908a6c0c7d0aa8e0b8da6f",
+      "sha256": "9f748d2fdc09f2b79715d92b1519917d3a1cf7cbda21852f951e684b080bcca0"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-consumer-q3-attempt01/TerminalQuadraticTensorIndependentChecks.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/TerminalQuadraticTensorIndependentChecks.lean.txt",
+      "bytes": 3624,
+      "git": "09e0a0216ff61ecab003c40cdee75c8688618e3f",
+      "sha256": "d4f30256e38973110f6419d7d490b3d274e13d81a292c5717dae6c8aedfe491a"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-consumer-q3-attempt01/prior-q2/native.log",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/prior-q2/native.log",
+      "bytes": 52199,
+      "git": "9cebe1a5a84cad66d9eb9fd4bbda3fd32b07578d",
+      "sha256": "82a597dcf7f98d3447c67650196367d7caea1bb83fc4e656f174582a200ed05e"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-consumer-q3-attempt01/prior-q2/producer-strict.log",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/prior-q2/producer-strict.log",
+      "bytes": 1012,
+      "git": "4009a383364041691e7db09ffee9af5ff0278da7",
+      "sha256": "6fcae1f7d2a4b8fb0dae080764b3874d1267b758a81bde1975e87ffd89e6cffe"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-consumer-q3-attempt01/prior-q2/producer.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/prior-q2/producer.lean.txt",
+      "bytes": 5359,
+      "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+      "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-consumer-q3-attempt01/prior-q2/queue-anchor.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/prior-q2/queue-anchor.json",
+      "bytes": 6013,
+      "git": "30b327e81cb48a09a5ab1bb79453e89294f71d5d",
+      "sha256": "cfa9578b32184665f719c1754ff756158fa8de9aee1157fd055707a4c8bc6e1a"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-consumer-q3-attempt01/prior-q2/receipt.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/prior-q2/receipt.json",
+      "bytes": 7161,
+      "git": "b08d877385b48c379be0c7eacf5f255a092a6520",
+      "sha256": "fe8bf04e9c6729db8c0731468f343a6082271ea8c8d3eef87fcad9eb6b6b2648"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/q2-consumer-q3-attempt01/receipt.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/q2-consumer-q3-attempt01/receipt.json",
+      "bytes": 15883,
+      "git": "9bc14896d5e2c546b809e57948486d9ea0f19367",
+      "sha256": "b4eaf4b6716f385298e22e0394a4e218d2d446e95378fe9f02c4fd7175750d24"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-consumer-r11-attempt01/MaskedFourModeFastIndependentChecks.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/MaskedFourModeFastIndependentChecks.lean.txt",
+      "bytes": 2452,
+      "git": "f8dce899c720cda1f363130ba932c1ac3d40e53d",
+      "sha256": "3fdb22cabd87a2d087a3505a69e515c42aa20860456d1f0fed4d2c3f1a336f6d"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-consumer-r11-attempt01/MaskedFourModeFastVelocity.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/MaskedFourModeFastVelocity.lean.txt",
+      "bytes": 9498,
+      "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+      "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-consumer-r11-attempt01/StrongCoefficientBudgetChecks.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/StrongCoefficientBudgetChecks.lean.txt",
+      "bytes": 7165,
+      "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+      "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-consumer-r11-attempt01/prior-r6/native.log",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/prior-r6/native.log",
+      "bytes": 56757,
+      "git": "7a6c529db61521ad8a8aaa91833f0ca3da7ec8d4",
+      "sha256": "4c01e1079dff9110c46cf24efdaf8791c91f51bbd7b1296f5f4f8d6e39cc96fa"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-consumer-r11-attempt01/prior-r6/producer-strict.log",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/prior-r6/producer-strict.log",
+      "bytes": 1012,
+      "git": "4009a383364041691e7db09ffee9af5ff0278da7",
+      "sha256": "6fcae1f7d2a4b8fb0dae080764b3874d1267b758a81bde1975e87ffd89e6cffe"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-consumer-r11-attempt01/prior-r6/producer.lean.txt",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/prior-r6/producer.lean.txt",
+      "bytes": 9498,
+      "git": "0ad4f75df8818508de4a7963def5953c8fef69fd",
+      "sha256": "73d622eadf2c53c4111662227dc50a769ecb4b059c9e5aa81f95a8ed2f7cadb7"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-consumer-r11-attempt01/prior-r6/queue-anchor.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/prior-r6/queue-anchor.json",
+      "bytes": 6035,
+      "git": "c04f595147f4aaae3b11d1dd0356fafa05d7f70e",
+      "sha256": "f848deec5dc3746b135d9360eb4667f273d1fb0c1f8813e2b3e5711ca7658be9"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-consumer-r11-attempt01/prior-r6/receipt.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/prior-r6/receipt.json",
+      "bytes": 7205,
+      "git": "42cbd1f5994dc2d8dc280d00a1c0a032e883b48a",
+      "sha256": "9b58efd7c68ef4379f06812c354d49ed933656dbfe1aae750d10cf56cb1d3724"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/r6-consumer-r11-attempt01/receipt.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/successor/r6-consumer-r11-attempt01/receipt.json",
+      "bytes": 13908,
+      "git": "0594d034b7b3915a6729db2363e1ca0785e5294f",
+      "sha256": "08762f55b75daa6da900e4b84c1fa76df2b34f35baf15ec70ba6f90fc376c492"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/run-module-build-strict.py",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/run-module-build-strict.py.txt",
+      "bytes": 2453,
+      "git": "7f3eba459af86835ae8b27c5e9ee24b1905864c2",
+      "sha256": "92452508256fb0fd01d408e03fbc5310a473023f6698e309b459cdc64b6fe2c4"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/collect-producer-completion.py",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/collect-producer-completion.py.txt",
+      "bytes": 11494,
+      "git": "b8e463cc0d15f0ecd3f8dedb67ab627779216951",
+      "sha256": "9e7a1f72085d9bdf4d0de07030e95aa23391b6d32a045389f611de298bd416dc"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/run-independent-consumer.py",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/run-independent-consumer.py.txt",
+      "bytes": 6213,
+      "git": "3a6d6064db38cfe0b7a0c1623f887ecccbc1e1a4",
+      "sha256": "7df8581a05ee81563cb84abcc221bc314b05683b80da2b991950169a72e1bbcf"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/run-producer-consumer.py",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/run-producer-consumer.py.txt",
+      "bytes": 8134,
+      "git": "98630a74c346410fbc10bd4f3835b6cca4f5e362",
+      "sha256": "d27a6b54242aa6acb596586672b8d241493819d1d9a54b70eb5e850fa023fb81"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/run-q2-q3-successor.py",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/run-q2-q3-successor.py.txt",
+      "bytes": 10535,
+      "git": "69305a67a233b84bf7cdac0fda57651f9aa81196",
+      "sha256": "298cad2583a3815c1513358910431ae75a9e7b1ac67bf0ddfd93527efe68ee41"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/build-logs/run-r6-r11-successor.py",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/runners/run-r6-r11-successor.py.txt",
+      "bytes": 10872,
+      "git": "215252a7dbed3f3f55c0029efff4159176ac4e96",
+      "sha256": "af9d9267ab8f28deb00ee1faa83d5a595245d907a05e72be5b6514cf8f9b11d8"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/intake/c07-q2-q3-successor-runner.diff",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-q2-q3-successor-runner.diff",
+      "bytes": 9674,
+      "git": "b1952a706be94700076f16ef9023f9f03b0dfb4f",
+      "sha256": "9536c0ce6b955f0c5e43bb77ba562f0eb15d0fbc379c7300430edd0f84749f14"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/intake/c07-q2-q3-successor-closure.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-q2-q3-successor-closure.json",
+      "bytes": 15884,
+      "git": "e335a06fcb832f507242e5ed46787c1b5805a08e",
+      "sha256": "5616b05b29b70405d2b7341be07c019c74198ee4fbeecb088f2f2d861b4797d7"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/intake/c07-r6-r11-successor-runner.diff",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-r6-r11-successor-runner.diff",
+      "bytes": 10366,
+      "git": "fc3b3daa967a9002150c1c781ed7215e755e9309",
+      "sha256": "57e49d9c0754c94827e896309a4d8f008d7f358abc6a21e23f2475f4cfddf2f0"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/intake/c07-r6-r11-successor-closure.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-r6-r11-successor-closure.json",
+      "bytes": 12260,
+      "git": "055b5e55574fb2910cf934712c8748ff3487766c",
+      "sha256": "3508df48ba90ccee0cc7595e45ec7f2942b4182855eb5e5b836a4c71b0d42a3b"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/intake/c07-q2-attempt02-independent-completion.md",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-q2-attempt02-independent-completion.md",
+      "bytes": 3133,
+      "git": "9c80821bf79a97d1c2a068af61878dab86e3fb5b",
+      "sha256": "02e2ec7ca7c808882910f5f17b93d515ef09ba6d52000b1f26e1a4aacd7e6cf4"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/intake/c07-r6-attempt01-independent-completion.md",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reviews/c07-r6-attempt01-independent-completion.md",
+      "bytes": 3303,
+      "git": "00858ff55f7a8cd4ad1364889b6f448f90c5cf20",
+      "sha256": "aa07ad834322daa59d532ae163fbde7ced57013fb04fade1c9ce05d45d4a8fe1"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/intake/c07-h6-late-price-uniformity.md",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reuse/c07-h6-late-price-uniformity.md",
+      "bytes": 12812,
+      "git": "a99fa376b0e093069103ffc025a34f0c707dda9c",
+      "sha256": "e89783f579e8d7e47776257e24bbba9aff4f09f04d1824679abdeb2651de2c36"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/intake/c07-h6-late-price-source-audit.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reuse/c07-h6-late-price-source-audit.json",
+      "bytes": 10186,
+      "git": "cd4a982e0482d21416d1c27219a10b3b59d51843",
+      "sha256": "7e2c1d421bb29e09a515666b609f71f1d8551c5aaaff82d3ba6fd4a989f6495e"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/intake/c07-h6-fixed-source-readback.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/reuse/c07-h6-fixed-source-readback.json",
+      "bytes": 6284,
+      "git": "151d7b5b57658a5ade79eb012b192da521702369",
+      "sha256": "5aa8be9794230ffe90c21b94b77b7d89c8bbb0095dc87518854fcf46ef501a90"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/repo/CriticalEmbedding/ThirdBatch07/verification/r4-producer-native-02-post.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/previous-publication/r4-producer-native-02-root-post.json",
+      "bytes": 12930,
+      "git": "f1bf41202fe424582fceaebb353d1791af699747",
+      "sha256": "769ca1946a772f5285d3843bd3d420df4b4f165dfc8fbb0d406f1abb0994e351"
+    },
+    {
+      "original": "/workspace/scratch/d347d43f4c1d/intake/c07-r4-producer-native02-archive-independent-readback.json",
+      "archived_path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/previous-publication/r4-producer-native-02-independent-post.json",
+      "bytes": 18629,
+      "git": "9329b8b2fb0e23b6ec8c042e2dbf99e0d354df0b",
+      "sha256": "8cb6fc83f690b9a602aa2c8260437d10b9e6a5d5c80ebb6294bd3993eae62976"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+--- build-logs/run-consumer-successor.py
++++ build-logs/run-q2-q3-successor.py
+@@ -1,4 +1,4 @@
+-"""Check the fixed R4 consumer, then build and independently check R5 under one shared lock."""
++"""Check the fixed Q2 consumer, then build and independently check Q3 under one shared lock."""
+ 
+ from datetime import datetime
+ import fcntl
+@@ -16,19 +16,19 @@
+ ROOT, REPO, LAKE, LOCK = (paired[key] for key in ('ROOT', 'REPO', 'LAKE', 'LOCK'))
+ now, digest, source_path = (common[key] for key in ('now', 'digest', 'source_path'))
+ PREFIX = 'CriticalEmbedding.ThirdBatch07.'
+-R4, R4_CHECK = PREFIX + 'FourModeSlowVelocity', PREFIX + 'FourModeSlowIndependentChecks'
+-R5, R5_CHECK = PREFIX + 'MaskedFourModeSlowVelocity', PREFIX + 'MaskedFourModeSlowIndependentChecks'
+-R4_THM = R4 + '.exists_fourModePrimitive_slow_velocity_budget'
+-R5_THM = R5 + '.exists_masked_fourModePrimitive_slow_velocity_budget'
+-FROZEN = {R4: '70245e10e29deeaf70015074646790ab7c0f971e',
+-          R4_CHECK: 'c7a28dc9204af05e2dd1ca296ecf440fa8a4878a',
+-          R5: '290ed4a61ae08468727ae8c1a85a2ee583e0019c',
+-          R5_CHECK: 'dceeec86a119319bd0175e2e4f96e0058b2beb2e'}
+-LOGS = ROOT / 'build-logs' / 'r4-consumer-r5-attempt01'
+-PRIOR = ROOT / 'build-logs' / 'r4-attempt02'
++Q2, Q2_CHECK = PREFIX + 'StrongDonorGram', PREFIX + 'StrongDonorIndependentChecks'
++Q3, Q3_CHECK = PREFIX + 'TerminalQuadraticTensor', PREFIX + 'TerminalQuadraticTensorIndependentChecks'
++Q2_THM = Q2 + '.strong_gramOperator_divided_slow_column_jets'
++Q3_THM = Q3 + '.terminal_quadratic_divided_tensor_jets'
++FROZEN = {Q2: '284c2afdef30604e1b60a8dde0d9fda19c5e5bd5',
++          Q2_CHECK: '30b88cc22f4cb2de9d9faeee099a78d55d2ce0b3',
++          Q3: '421f64ca1cb5030ae6908a6c0c7d0aa8e0b8da6f',
++          Q3_CHECK: '09e0a0216ff61ecab003c40cdee75c8688618e3f'}
++LOGS = ROOT / 'build-logs' / 'q2-consumer-q3-attempt01'
++PRIOR = ROOT / 'build-logs' / 'q2-attempt02'
+ ANCHOR = (REPO / 'CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01'
+-          / 'queued/r4-attempt02/receipt.json')
+-ANCHOR_GIT = 'c69779729e6eacba0257b2ed9a5d0b69bbc79c00'
++          / 'queued/q2-attempt02/receipt.json')
++ANCHOR_GIT = '30b327e81cb48a09a5ab1bb79453e89294f71d5d'
+ STRICT = [str(LAKE), 'env', 'lean', '-j1', '-DwarningAsError=true']
+ 
+ 
+@@ -45,10 +45,10 @@
+     return [str(LAKE), 'build', '+' + module, '--fail-fast']
+ 
+ 
+-PLAN = [('r4-consumer-strict.log', strict(R4_CHECK), R4_THM),
+-        ('r5-native.log', build(R5), None),
+-        ('r5-producer-strict.log', strict(R5), None),
+-        ('r5-consumer-strict.log', strict(R5_CHECK), R5_THM)]
++PLAN = [('q2-consumer-strict.log', strict(Q2_CHECK), Q2_THM),
++        ('q3-native.log', build(Q3), None),
++        ('q3-producer-strict.log', strict(Q3), None),
++        ('q3-consumer-strict.log', strict(Q3_CHECK), Q3_THM)]
+ 
+ 
+ def stamp(value):
+@@ -58,62 +58,62 @@
+ 
+ 
+ def union_inputs():
+-    a, b = (paired['snapshot'](name) for name in (R4_CHECK, R5_CHECK))
++    a, b = (paired['snapshot'](name) for name in (Q2_CHECK, Q3_CHECK))
+     demand(a['configs'] == b['configs'], 'Configuration changed between the two closure reads.')
+-    demand(R4 in a['sources'] and R5 in b['sources'] and R4 in b['sources'],
+-           'Expected R4/R5 producers are absent from the consumers’ import paths.')
++    demand(Q2 in a['sources'] and Q3 in b['sources'] and Q2 in b['sources'],
++           'Expected Q2/Q3 producers are absent from the consumers’ import paths.')
+     for key in a['sources'].keys() & b['sources'].keys():
+         demand(a['sources'][key] == b['sources'][key], f'Inconsistent imported source: {key}')
+     sources = {**a['sources'], **b['sources']}
+     return {'sources': sources, 'configs': a['configs'],
+-            'closures': {R4_CHECK: sorted(a['sources']), R5_CHECK: sorted(b['sources'])}}
++            'closures': {Q2_CHECK: sorted(a['sources']), Q3_CHECK: sorted(b['sources'])}}
+ 
+ 
+ def verified_prior(inputs):
+     """Verify the final prior receipt against its published queue and the actual raw files."""
+     anchor_bytes = ANCHOR.read_bytes()
+-    demand(digest(anchor_bytes)['git'] == ANCHOR_GIT, 'Published R4 queue anchor changed.')
++    demand(digest(anchor_bytes)['git'] == ANCHOR_GIT, 'Published Q2 queue anchor changed.')
+     anchor = json.loads(anchor_bytes)
+     demand(anchor['state'] == 'WAITING_FOR_LOCK' and not anchor['commands'] and
+-           anchor['module'] == R4, 'Unexpected published R4 queue anchor.')
++           anchor['module'] == Q2, 'Unexpected published Q2 queue anchor.')
+     raw = {'receipt.json': (PRIOR / 'receipt.json').read_bytes(), 'queue-anchor.json': anchor_bytes}
+     rec = json.loads(raw['receipt.json'])
+-    demand(rec['state'] == 'PASSED', 'R4 must have a terminal, successful author receipt.')
++    demand(rec['state'] == 'PASSED', 'Q2 must have a terminal, successful author receipt.')
+     demand(all(rec[k] == anchor[k] for k in ('module', 'queued', 'source_inputs', 'config_inputs')),
+-           'Terminal R4 receipt differs from its published queue.')
++           'Terminal Q2 receipt differs from its published queue.')
+     demand(rec['lock_identity'] == dict(zip(('dev', 'inode'), paired['LOCK_ID'])),
+-           'R4 author receipt records a different lock.')
+-    demand(rec['source_unchanged'] is True and rec['source_after'] == rec['source_inputs'][R4],
+-           'The prior R4 producer changed.')
++           'Q2 author receipt records a different lock.')
++    demand(rec['source_unchanged'] is True and rec['source_after'] == rec['source_inputs'][Q2],
++           'The prior Q2 producer changed.')
+     source = (PRIOR / 'producer.lean.txt').read_bytes()
+-    demand(digest(source) == rec['source_inputs'][R4], 'The original R4 producer copy changed.')
++    demand(digest(source) == rec['source_inputs'][Q2], 'The original Q2 producer copy changed.')
+     raw['producer.lean.txt'] = source
+     prior_inputs = {'sources': rec['source_inputs'], 'configs': rec['config_inputs']}
+-    demand(prior_inputs == paired['snapshot'](R4), 'The R4 import closure or configuration changed.')
++    demand(prior_inputs == paired['snapshot'](Q2), 'The Q2 import closure or configuration changed.')
+     demand(rec['config_inputs'] == inputs['configs'] and all(
+         inputs['sources'].get(name) == identity for name, identity in rec['source_inputs'].items()),
+-        'New consumer union disagrees with the original R4 closure.')
++        'New consumer union disagrees with the original Q2 closure.')
+     steps = rec['commands']
+-    demand(len(steps) == 2, 'R4 did not finish both author commands.')
++    demand(len(steps) == 2, 'Q2 did not finish both author commands.')
+     previous = stamp(rec['started'])
+-    demand(stamp(rec['queued']) <= previous, 'R4 execution predates its queue.')
+-    for step, (name, argv) in zip(steps, [('native.log', build(R4)),
+-                                          ('producer-strict.log', strict(R4))]):
++    demand(stamp(rec['queued']) <= previous, 'Q2 execution predates its queue.')
++    for step, (name, argv) in zip(steps, [('native.log', build(Q2)),
++                                          ('producer-strict.log', strict(Q2))]):
+         demand(step['log'] == name and step['argv'] == argv and type(step['exit_code']) is int
+-               and step['exit_code'] == 0, 'R4 author commands must exactly match [Lake 0, strict 0].')
++               and step['exit_code'] == 0, 'Q2 author commands must exactly match [Lake 0, strict 0].')
+         start, end = stamp(step['started']), stamp(step['ended'])
+-        demand(previous <= start <= end, 'Inconsistent R4 command timestamps.')
++        demand(previous <= start <= end, 'Inconsistent Q2 command timestamps.')
+         previous = end
+         raw[name] = (PRIOR / name).read_bytes()
+-    demand(previous <= stamp(rec['ended']), 'Terminal R4 receipt predates its final command.')
++    demand(previous <= stamp(rec['ended']), 'Terminal Q2 receipt predates its final command.')
+     demand((PRIOR / 'receipt.json').read_bytes() == raw['receipt.json'],
+-           'R4 terminal receipt changed during preflight.')
++           'Q2 terminal receipt changed during preflight.')
+     return raw
+ 
+ 
+ def main():
+     if len(sys.argv) != 1:
+-        raise ValueError('This fixed R4→R5 gate takes no arguments.')
++        raise ValueError('This fixed Q2→Q3 gate takes no arguments.')
+     before = union_inputs()
+     for name, identity in FROZEN.items():
+         demand(before['sources'][name]['git'] == identity, f'Frozen source changed: {name}')
+@@ -148,7 +148,7 @@
+             record['observed_prior'] = prior_current
+         receipt['input_checks'].append(record)
+         save()
+-        demand(same and prior_same, f'Current inputs or original R4 evidence changed at {stage}.')
++        demand(same and prior_same, f'Current inputs or original Q2 evidence changed at {stage}.')
+ 
+     def execute(name, argv):
+         log = LOGS / name
+@@ -171,9 +171,9 @@
+         return step['exit_code']
+ 
+     try:
+-        (LOGS / 'prior-r4').mkdir()
++        (LOGS / 'prior-q2').mkdir()
+         for name, data in prior_raw.items():
+-            (LOGS / 'prior-r4' / name).write_bytes(data)
++            (LOGS / 'prior-q2' / name).write_bytes(data)
+         for module in FROZEN:
+             data = (REPO / source_path(module)).read_bytes()
+             demand(digest(data) == before['sources'][module], f'Source changed while copying {module}.')
+@@ -215,4 +215,4 @@
+     try:
+         sys.exit(main())
+     except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+-        sys.exit(f'R4→R5 preflight refused: {error}')
++        sys.exit(f'Q2→Q3 preflight refused: {error}')

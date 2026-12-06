@@ -1,0 +1,150 @@
+{
+  "utc": "2026-12-06T21:57:29.686469+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "fixed_commit": "d7e43854f46adb41acd43ab09fa7796da2901e01",
+  "method": "Root full fetch_file GET of every source, server blob checked, complete UTF-8 bytes independently compared with the original team source snapshot and recomputed Git/SHA-256. This is a source/interface audit, not native compilation.",
+  "local_source_snapshot": "/workspace/scratch/b1a940cedd9f/repo",
+  "note": {
+    "bytes": 12812,
+    "git": "a99fa376b0e093069103ffc025a34f0c707dda9c",
+    "sha256": "e89783f579e8d7e47776257e24bbba9aff4f09f04d1824679abdeb2651de2c36"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/Installation/ActualMetricHistory.lean",
+      "bytes": 8192,
+      "git": "5574632c331f76a01febb447eae7cb8ef551b2dc",
+      "sha256": "b1abe6a0fd19fe93afb4f39f87c09381b65630c8bb8fcf849852a800aed6ebc2",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Bridges.lean",
+      "bytes": 2012,
+      "git": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/InitialPositionScale.lean",
+      "bytes": 4251,
+      "git": "ee46166ed3d42d736b680da4b8d1ccd3bdd13de5",
+      "sha256": "cfc88aa983db58b8413868e10d568fdcb29bf2cd9ecf7c9960723007ecea1b47",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/InitialShapeRadius.lean",
+      "bytes": 11714,
+      "git": "cf0ceb413ae3766f8d357873b901fb4c843efab4",
+      "sha256": "693b9250aa8aa95e2b9f4b091673f8454d51065f16912be3fda3a15366407ba7",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/InitialShapeScale.lean",
+      "bytes": 4663,
+      "git": "893c7eaf82152981a154dbb63793e9bba96dc542",
+      "sha256": "38b60d01223bcd84853a4f8d5e47fb146ab57245ddcaa4691e51a6fed740de4a",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleJets.lean",
+      "bytes": 17129,
+      "git": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeJets.lean",
+      "bytes": 8767,
+      "git": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+      "sha256": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhaseJets.lean",
+      "bytes": 12638,
+      "git": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhysicalCircleJets.lean",
+      "bytes": 7405,
+      "git": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhysicalRadialJets.lean",
+      "bytes": 7268,
+      "git": "a0e1b56803988317365495980dbe896d8c12ee70",
+      "sha256": "7b5c82418687849bde1f01ed44575d11beaec35c479c38d6a6fbdf7036208dad",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhysicalShapeJets.lean",
+      "bytes": 6764,
+      "git": "5b07cd8175eb6a9c8c66f32dfa2e8e5f28e1daa6",
+      "sha256": "4d426b9998ed2e53e449320ce432a1f75e248131e5706e62c7f765f0e4786ec9",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PeriodicNativeJets.lean",
+      "bytes": 5124,
+      "git": "c1eb93cee850d498274d42594f765a752d8206fa",
+      "sha256": "ea73f71c2a173ef9e8fcf5c5d06f702d4638d85305d39c6fda2db09c708d8038",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseNativeProfileJets.lean",
+      "bytes": 4275,
+      "git": "e190acf1ff106863e41ebd3b97389cdf9db4f7cb",
+      "sha256": "09c76d50a84055c48acf65bafd27b4384d45db53a7ecdcc296ff4244c2b46029",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulsePhysicalStage.lean",
+      "bytes": 7705,
+      "git": "33e672f641c5edd243ab2d70ef792cbf9371125c",
+      "sha256": "37a774614f21261377ce0255fa5b894115db2f0246330edc0aac3fe415666da6",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseRotationBudget.lean",
+      "bytes": 11697,
+      "git": "a57459d455ceb11464e922c4ac88ad7a04d6c7b7",
+      "sha256": "034383ba4f8345dbc5c0484d1ba25edff0240aff95cfe190b800a5205254574c",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialShape.lean",
+      "bytes": 7654,
+      "git": "dce9ef00c7079e7fe7c5714504fb27e07d73b263",
+      "sha256": "f31ef70c2a08cf36e905e4feeb8166a5923774a217212015e03631571c346256",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformPolar.lean",
+      "bytes": 7195,
+      "git": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+      "full_remote_original_snapshot_equal": true,
+      "server_blob_equal": true
+    }
+  ]
+}

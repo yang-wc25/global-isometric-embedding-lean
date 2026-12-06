@@ -1,0 +1,231 @@
+"""Collect a completed C07 producer attempt; this script runs no Lean command."""
+
+from datetime import datetime, timezone
+import ctypes
+import errno
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+import tempfile
+
+ROOT = Path("/workspace/scratch/d347d43f4c1d")
+REPO = ROOT / "repo"
+LAKE = "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake"
+ANCHOR_ROOT = REPO / "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/queued"
+ANCHORS = {
+    "q1-attempt02": ("CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram",
+                     "8302fb69ff5230da4a270643dd8ab6ac5cdac15f"),
+    "q2-attempt02": ("CriticalEmbedding.ThirdBatch07.StrongDonorGram",
+                     "30b327e81cb48a09a5ab1bb79453e89294f71d5d"),
+    "r4-attempt02": ("CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity",
+                     "c69779729e6eacba0257b2ed9a5d0b69bbc79c00"),
+    "r6-attempt01": ("CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity",
+                     "c04f595147f4aaae3b11d1dd0356fafa05d7f70e"),
+}
+ANCHOR_COMMIT = "5dbe31fd39682adbf37ac63462b4b302421a42c8"
+LOCK_IDENTITY = {"dev": 65040, "inode": 934756}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(data):
+    return {
+        "bytes": len(data),
+        "git": hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest(),
+        "sha256": hashlib.sha256(data).hexdigest(),
+    }
+
+
+def stamp(value):
+    parsed = datetime.fromisoformat(value)
+    require(parsed.tzinfo is not None, "Timestamp has no timezone")
+    return parsed
+
+
+def read_input(relative):
+    try:
+        data = (REPO / relative).read_bytes()
+        return data, digest(data), None
+    except OSError as error:
+        return None, None, f"{type(error).__name__}: {error}"
+
+
+def verify_existing(destination, report, payload):
+    old_bytes = (destination / "completion.json").read_bytes()
+    previous = json.loads(old_bytes)
+    stamp(previous["collected_utc"])
+    require({key: value for key, value in previous.items() if key != "collected_utc"} ==
+            {key: value for key, value in report.items() if key != "collected_utc"},
+            "Existing completion package represents different evidence")
+    for relative, data in payload.items():
+        require((destination / relative).read_bytes() == data,
+                "Existing completion payload is incomplete or differs")
+    return old_bytes
+
+
+def rename_without_replace(source, destination):
+    libc = ctypes.CDLL(None, use_errno=True)
+    function = getattr(libc, "renameat2", None)
+    require(function is not None, "Atomic no-replace rename is unavailable")
+    function.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+    function.restype = ctypes.c_int
+    if function(-100, os.fsencode(source), -100, os.fsencode(destination), 1) != 0:
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code), str(destination))
+
+
+def publish_snapshot(folder, report, payload):
+    destination = folder / "completion-audit"
+    if destination.exists():
+        return destination, verify_existing(destination, report, payload), True
+    temporary = Path(tempfile.mkdtemp(prefix=".completion-audit-", dir=folder))
+    try:
+        for relative, data in payload.items():
+            path = temporary / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as out:
+                out.write(data)
+            require(path.read_bytes() == data, "Temporary snapshot readback differs")
+        report_data = (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode()
+        with (temporary / "completion.json").open("xb") as out:
+            out.write(report_data)
+        require((temporary / "completion.json").read_bytes() == report_data, "Report readback differs")
+        try:
+            rename_without_replace(temporary, destination)
+            return destination, report_data, False
+        except OSError as error:
+            if error.errno != errno.EEXIST:
+                raise
+            return destination, verify_existing(destination, report, payload), True
+    finally:
+        if temporary.exists():
+            # Only the unique temporary directory created by this invocation.
+            shutil.rmtree(temporary)
+
+
+def collect(label):
+    require(label in ANCHORS, "Not one of the four preserved producer attempts")
+    expected_module, expected_anchor_git = ANCHORS[label]
+    anchor_bytes = (ANCHOR_ROOT / label / "receipt.json").read_bytes()
+    require(digest(anchor_bytes)["git"] == expected_anchor_git, "Published queue anchor changed")
+    anchor = json.loads(anchor_bytes)
+    require(anchor["state"] == "WAITING_FOR_LOCK" and anchor["commands"] == [],
+            "Published anchor is not the original waiting receipt")
+    require(anchor["module"] == expected_module, "Wrong label-to-module mapping")
+    folder = ROOT / "build-logs" / label
+    receipt_path = folder / "receipt.json"
+    receipt_bytes = receipt_path.read_bytes()
+    receipt = json.loads(receipt_bytes)
+    require(receipt["state"] in {"PASSED", "FAILED"}, "Attempt has no terminal producer receipt")
+    for key in ("module", "queued", "source_inputs", "config_inputs"):
+        require(receipt[key] == anchor[key], f"Terminal receipt changed its immutable queued {key}")
+    require(receipt["lock_identity"] == LOCK_IDENTITY, "The recorded lock identity differs")
+    module = expected_module
+    source_relative = module.replace(".", "/") + ".lean"
+    planned = [
+        ("native.log", [LAKE, "build", "+" + module, "--fail-fast"]),
+        ("producer-strict.log", [LAKE, "env", "lean", "-j1",
+                                 "-DwarningAsError=true", source_relative]),
+    ]
+    commands = receipt["commands"]
+    require(0 < len(commands) <= len(planned), "Wrong executed-command count")
+    previous = stamp(receipt["started"])
+    require(stamp(receipt["queued"]) <= previous, "Execution predates queue")
+    payload = {"receipt.json": receipt_bytes, "queued-anchor.json": anchor_bytes}
+    command_records = []
+    for index, step in enumerate(commands):
+        expected_log, expected_argv = planned[index]
+        require(step["log"] == expected_log and step["argv"] == expected_argv,
+                "Recorded command is not the frozen planned prefix")
+        require(type(step["exit_code"]) is int, "Actual command exit code missing")
+        require(index == len(commands) - 1 or step["exit_code"] == 0,
+                "Runner continued after its first failure")
+        start, finish = stamp(step["started"]), stamp(step["ended"])
+        require(previous <= start <= finish, "Invalid command timestamps")
+        previous = finish
+        data = (folder / expected_log).read_bytes()
+        payload[expected_log] = data
+        command_records.append({**step, "log_digest": digest(data)})
+    require(previous <= stamp(receipt["ended"]), "Terminal receipt predates the final command")
+    if commands[-1]["exit_code"] == 0:
+        require(len(commands) == len(planned), "A successful command prefix is incomplete")
+    producer = (folder / "producer.lean.txt").read_bytes()
+    require(digest(producer) == anchor["source_inputs"][module],
+            "Saved producer differs from the published queued producer")
+    payload["producer.lean.txt"] = producer
+    expected_inputs = {}
+    for name, expected in anchor["source_inputs"].items():
+        require(re.fullmatch(r"CriticalEmbedding(?:\.[A-Za-z0-9_]+)+", name),
+                "Unexpected source inventory path")
+        expected_inputs[name.replace(".", "/") + ".lean"] = expected
+    require(set(anchor["config_inputs"]) ==
+            {"lakefile.lean", "lake-manifest.json", "lean-toolchain"}, "Wrong config inventory")
+    expected_inputs.update(anchor["config_inputs"])
+    first = {}
+    for relative, expected in expected_inputs.items():
+        data, identity, error = read_input(relative)
+        first[relative] = (identity, error)
+        if identity == expected:
+            payload["inputs/" + relative] = data
+    require(receipt["source_unchanged"] ==
+            (receipt["source_after"] == anchor["source_inputs"][module]),
+            "Source-unchanged flag does not match its recorded identities")
+    expected_state = "PASSED" if commands[-1]["exit_code"] == 0 and receipt["source_unchanged"] else "FAILED"
+    require(receipt["state"] == expected_state, "Terminal state contradicts actual exit/source evidence")
+    require(receipt_path.read_bytes() == receipt_bytes, "Receipt changed during collection")
+    for step in command_records:
+        require(digest((folder / step["log"]).read_bytes()) == step["log_digest"],
+                "A raw command log changed during collection")
+    checks, changed = [], []
+    for relative, expected in expected_inputs.items():
+        _, second_identity, second_error = read_input(relative)
+        first_identity, first_error = first[relative]
+        same = first_identity == second_identity == expected and first_error is None and second_error is None
+        checks.append({
+            "path": relative, "expected": expected,
+            "first_collection_read": first_identity, "first_error": first_error,
+            "second_collection_read": second_identity, "second_error": second_error,
+            "both_reads_match": same,
+        })
+        if not same:
+            changed.append(relative)
+    producer_passed = receipt["state"] == "PASSED" and not changed
+    report = {
+        "attempt": label, "module": module,
+        "anchor": {"commit": ANCHOR_COMMIT, "path": str(ANCHOR_ROOT / label / "receipt.json"),
+                   **digest(anchor_bytes)},
+        "collected_utc": datetime.now(timezone.utc).isoformat(),
+        "recorded_native_state": receipt["state"],
+        "actual_command_records": command_records,
+        "all_queued_inputs_match_both_collection_reads": not changed,
+        "changed_or_missing_inputs": changed, "input_checks": checks,
+        "producer_gates_passed_for_frozen_inputs": producer_passed,
+        "independent_consumer_gate": "NOT_ESTABLISHED_BY_THIS_COLLECTOR",
+        "new_native_commands_run_by_collector": 0,
+        "inventory_provenance": "The exact published waiting receipt, independently checked for recursive import coverage.",
+        "temporal_scope": "Queued hashes and two collection reads are compared. The original runner checked only the top source at finish; this collector does not by itself establish continuous input immutability throughout execution.",
+        "raw_files": [{"path": name, **digest(data)} for name, data in sorted(payload.items())],
+    }
+    destination, report_data, reused = publish_snapshot(folder, report, payload)
+    print(json.dumps({
+        "attempt": label, "snapshot": str(destination), "report": digest(report_data),
+        "actual_exit_codes": [step["exit_code"] for step in commands],
+        "producer_gates_passed_for_frozen_inputs": producer_passed,
+        "changed_or_missing_inputs": changed, "reused_existing_exact_package": reused,
+        "independent_consumer_gate": report["independent_consumer_gate"],
+    }))
+
+
+if __name__ == "__main__":
+    try:
+        require(len(sys.argv) == 2, "Supply exactly one preserved attempt label")
+        collect(sys.argv[1])
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        sys.exit(f"Completion collection refused or incomplete: {error}")

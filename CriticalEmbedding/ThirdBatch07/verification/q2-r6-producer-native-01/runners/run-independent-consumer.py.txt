@@ -1,0 +1,137 @@
+"""Run one strict independent consumer after its producer has passed the shared gate."""
+
+import argparse
+from datetime import datetime, timezone
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+ROOT = Path('/workspace/scratch/d347d43f4c1d')
+REPO = ROOT / 'repo'
+LAKE = Path('/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake')
+LOCK = Path('/workspace/shared/critical-lean-build.lock')
+CONFIGS = ('lakefile.lean', 'lake-manifest.json', 'lean-toolchain')
+STANDARD = {'propext', 'Classical.choice', 'Quot.sound'}
+OWN_NAME = r'CriticalEmbedding\.ThirdBatch07\.(?:[A-Za-z_][A-Za-z0-9_]*\.)*[A-Za-z_][A-Za-z0-9_]*'
+IMPORT_LINE = re.compile(r'^\s*(?:(?:public|private|meta)\s+)*import\s+([^\n]+)', re.MULTILINE)
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def digest(data):
+    return {'bytes': len(data), 'git': hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest(),
+            'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def source_path(module):
+    return Path(*module.split('.')).with_suffix('.lean')
+
+
+def inputs(module):
+    todo = [module]
+    sources = {}
+    while todo:
+        name = todo.pop()
+        if name in sources:
+            continue
+        path = source_path(name)
+        data = (REPO / path).read_bytes()
+        sources[name] = digest(data)
+        for imports in IMPORT_LINE.findall(data.decode('utf-8')):
+            todo.extend(dep for dep in imports.partition('--')[0].split() if dep.startswith('CriticalEmbedding.'))
+    return {'sources': sources, 'configs': {name: digest((REPO / name).read_bytes()) for name in CONFIGS}}
+
+
+def parse_axioms(output, theorem):
+    pattern = (r"^'" + re.escape(theorem) + r"'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$")
+    matches = list(re.finditer(pattern, output, re.MULTILINE))
+    if len(matches) != 1:
+        raise ValueError(f'Expected exactly one kernel axiom answer for {theorem}, found {len(matches)}')
+    entries = matches[0].group(1)
+    return sorted(entry.strip() for entry in entries.split(',')) if entries else []
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('label')
+    parser.add_argument('module')
+    parser.add_argument('theorem')
+    parser.add_argument('--private-proof', action='store_true',
+                        help='Check the private theorem declared in this consumer module.')
+    args = parser.parse_args()
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', args.label):
+        parser.error('The run label must be a directory basename.')
+    if not all(re.fullmatch(OWN_NAME, name) for name in (args.module, args.theorem)):
+        parser.error('The consumer and expected theorem must belong to the ThirdBatch07 namespace.')
+    # Lean.mkPrivateNameCore uses this exact module prefix and numeric component.
+    kernel_name = f'_private.{args.module}.0.{args.theorem}' if args.private_proof else args.theorem
+    logs = ROOT / 'build-logs' / args.label
+    logs.mkdir(exist_ok=False)
+    before = inputs(args.module)
+    source = source_path(args.module)
+    consumer = (REPO / source).read_bytes()
+    (logs / 'consumer.lean.txt').write_bytes(consumer)
+    raw_log = logs / 'consumer-strict.log'
+    argv = [str(LAKE), 'env', 'lean', '-j1', '-DwarningAsError=true', str(source)]
+    receipt = {'state': 'WAITING_FOR_LOCK', 'queued': now(), 'consumer': args.module,
+               'theorem': kernel_name, 'argv': argv, 'cwd': str(REPO), 'before': before,
+               'log': raw_log.name, 'started': None, 'ended': None, 'exit_code': None}
+    if args.private_proof:
+        receipt['private_source_name'] = args.theorem
+
+    def save():
+        pending = logs / 'receipt.tmp'
+        pending.write_text(json.dumps(receipt, indent=2) + '\n')
+        pending.replace(logs / 'receipt.json')
+
+    save()
+    try:
+        with LOCK.open('r') as lock:
+            identity = os.fstat(lock.fileno())
+            receipt['lock'] = {'path': str(LOCK), 'dev': identity.st_dev, 'inode': identity.st_ino}
+            if (identity.st_dev, identity.st_ino) != (65040, 934756):
+                raise RuntimeError('Shared lock identity changed.')
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            receipt['lock_acquired'] = now()
+            if inputs(args.module) != before or digest(consumer) != before['sources'][args.module]:
+                raise RuntimeError('Consumer, imported project sources or pinned configuration changed while queued.')
+            receipt['state'] = 'RUNNING'
+            receipt['started'] = now()
+            save()
+            env = dict(os.environ, PATH=f'{LAKE.parent}:/usr/local/bin:/usr/bin:/bin', LEAN_NUM_THREADS='1')
+            with raw_log.open('xb') as out:
+                result = subprocess.run(argv, cwd=REPO, env=env, stdout=out, stderr=subprocess.STDOUT)
+            receipt['exit_code'] = result.returncode
+            receipt['ended'] = now()
+            data = raw_log.read_bytes()
+            receipt['log_digest'] = digest(data)
+            receipt['after'] = inputs(args.module)
+            receipt['inputs_unchanged'] = receipt['after'] == before
+            if result.returncode:
+                raise RuntimeError(f'Strict Lean exited {result.returncode}.')
+            if not receipt['inputs_unchanged']:
+                raise RuntimeError('Consumer, transitive project sources or configuration changed during execution.')
+            axioms = parse_axioms(data.decode('utf-8'), kernel_name)
+            receipt['axioms'] = {kernel_name: axioms}
+            if not set(axioms) <= STANDARD:
+                raise RuntimeError('The kernel reported a nonstandard axiom.')
+            receipt['state'] = 'PASSED'
+    except (OSError, RuntimeError, UnicodeError, ValueError) as err:
+        receipt['state'] = 'FAILED'
+        receipt['diagnostic'] = str(err)
+    receipt['collected'] = now()
+    save()
+    print(json.dumps({k: receipt.get(k) for k in ('state', 'consumer', 'started', 'ended', 'exit_code', 'axioms', 'diagnostic')}))
+    return 0 if receipt['state'] == 'PASSED' else receipt.get('exit_code') or 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

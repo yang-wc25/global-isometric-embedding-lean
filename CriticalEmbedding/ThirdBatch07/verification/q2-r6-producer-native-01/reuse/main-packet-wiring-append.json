@@ -1,0 +1,26 @@
+{
+  "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+  "base_commit": "af1ffdddd046c60f47a354c4df2da7b631ce3024",
+  "old_prefix": {
+    "bytes": 34112,
+    "git": "207341ad9f59b534a77ca3d56d12d9e7f7eacd1a",
+    "sha256": "d0816b4eb7bf30dfde025129ec3f6e791895f9fb51ae2f6310ef21f18bd0971a"
+  },
+  "appendix": {
+    "bytes": 13041,
+    "git": "a0700ee802557bb60ded9b774f421f44778f1bca",
+    "sha256": "5dfd44899beb7c7e35abf4bb6009eb1ecbd447aebcecf1fb7e3d628cc389537d"
+  },
+  "new": {
+    "bytes": 47153,
+    "git": "60aab0c2cfbeded6ca247edf2fb2416080b70235",
+    "sha256": "2cc31ae684d36c454ec6d9d7c6b6375f8dcbdd8ea8e0b444b5acb85e99f4b82e"
+  },
+  "old_prefix_preserved": true,
+  "reviewed_note": {
+    "bytes": 12812,
+    "git": "a99fa376b0e093069103ffc025a34f0c707dda9c",
+    "sha256": "e89783f579e8d7e47776257e24bbba9aff4f09f04d1824679abdeb2651de2c36"
+  },
+  "proof_status": "SOURCE_INTERFACE_HANDOFF_ONLY"
+}

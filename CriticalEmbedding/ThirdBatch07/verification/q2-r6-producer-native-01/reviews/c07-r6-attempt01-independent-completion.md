@@ -1,0 +1,16 @@
+# Independent R6 producer review
+
+At 21:55:15 UTC on 6 December 2026, C verified all 32 files (358774 bytes) in `r6-attempt01/completion-audit`. The 31 payloads matched the original files and all recorded byte lengths, Git blobs and SHA-256 digests. The 30329-byte report has Git blob `9257894b7da505ca446e3a7f5e4f49fa00749052` and SHA-256 `81de5ada7df893e50a3bc013c2e01724f6ec606b4ab088f6d4f717b1f419e760`. All 23 original project sources and three configurations matched the published waiting anchor `c04f595147f4aaae3b11d1dd0356fafa05d7f70e` at `5dbe31fd39682adbf37ac63462b4b302421a42c8`, both collector reads, archived inputs and C's own read.
+
+The accepted producer bytes for this gate are 9498 bytes, Git `0ad4f75df8818508de4a7963def5953c8fef69fd`. The 7205-byte original terminal receipt, Git `42cbd1f5994dc2d8dc280d00a1c0a032e883b48a`, records PASSED for the producer and unchanged top-source bytes.
+
+| Actual producer gate | UTC start and finish | Exit | Raw bytes | Raw SHA-256 |
+| --- | --- | ---: | ---: | --- |
+| Lake build of MaskedFourModeFastVelocity | 21:36:35.518353 to 21:43:30.507599 | 0 | 56757 | `4c01e1079dff9110c46cf24efdaf8791c91f51bbd7b1296f5f4f8d6e39cc96fa` |
+| Strict Lean on MaskedFourModeFastVelocity | 21:43:30.518178 to 21:49:34.243196 | 0 | 1012 | `6fcae1f7d2a4b8fb0dae080764b3874d1267b758a81bde1975e87ffd89e6cffe` |
+
+Lake reports 3762 completed jobs and 396 seconds on the target. The strict log contains only the Lake dependency worktree notices. This pair of commands provided producer evidence. Its consumer and named public axiom query remain separate.
+
+C read the 10872-byte successor runner `run-r6-r11-successor.py`, Git `215252a7dbed3f3f55c0029efff4159176ac4e96`, and independently verified the R6 consumer closure (24 project sources) and R11 source closure (22), with 25 project sources in the union and three configurations. R11 imports neither R5 nor R6. Three frozen target files match the `5dbe31fd` archive. On the completed R6 receipt the runner's read-only preflight returned five original artifacts with matching bytes. The first gated query is the R6 public theorem. R11 then has a Lake build and a single strict elaboration of its complete original source, including the independently written anonymous example. Its axiom query names the retained private proof `_private.CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks.0.CriticalEmbedding.ThirdBatch07.strong_coefficient_budget_consumer`. A successful strict run must be reported once. Complete raw type rendering and the anonymous body's own axiom evidence are separate observations.
+
+After root launched successor session 29720, C independently read its original 13908-byte waiting receipt. The receipt has Git blob `0594d034b7b3915a6729db2363e1ca0785e5294f` and SHA-256 `08762f55b75daa6da900e4b84c1fa76df2b34f35baf15ec70ba6f90fc376c492`. It records `WAITING_FOR_LOCK` at 2026-12-06T21:55:36.795147+00:00, zero actual commands and the same shared lock device 65040/inode 934756. All 25 project and three configuration hashes, three copied target files, three runner hashes, five original prerequisite artifacts and the complete three-command plan matched this review. The queued public and private query names have distinct scopes; neither had yielded a result at this captured time.
