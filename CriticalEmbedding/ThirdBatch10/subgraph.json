@@ -204,7 +204,67 @@
         "actual symbol and determinant guard",
         "mixed inverse and original residual budgets"
       ],
-      "main_theorem_proved": false
+      "main_theorem_proved": false,
+      "additional_anonymous_consumers": [
+        {
+          "id": "TB10.N02.J6c",
+          "claim": 7462140899,
+          "new_public_declarations": 0,
+          "path": "CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean",
+          "header": "interfaces/N02Tree.lean.txt",
+          "header_bytes": 992,
+          "header_sha256": "647f1cc25db2d0f53fccba8b021ad090d531e4d102f57387a2ef26329c69ac5a",
+          "status": "phase_one_specification_no_proof_body",
+          "implementation_gate": "published_and_fully_read_back",
+          "native_results": [],
+          "main_theorem_proved": false,
+          "nodes": [
+            {
+              "id": "T1",
+              "requires": [
+                "Mathlib.Finsupp.prod_mapDomain_index",
+                "Mathlib.zpow_add\u2080",
+                "Mathlib.Complex.exp_ne_zero"
+              ],
+              "goal": "original occurrence product equals net product as a complete function"
+            },
+            {
+              "id": "T2",
+              "requires": [
+                "T1",
+                "Mathlib.Complex.exp_int_mul",
+                "Mathlib.Complex.exp_sum"
+              ],
+              "goal": "same carrier equals the exact N02 exponential"
+            },
+            {
+              "id": "T3",
+              "requires": [
+                "Mathlib.Finsupp.sum_mapDomain_index",
+                "finite_sum_order"
+              ],
+              "goal": "actual net absolute integer budget contracts under label merging"
+            },
+            {
+              "id": "T4",
+              "requires": [
+                "T2",
+                "T3",
+                "TB10.N02.J5"
+              ],
+              "goal": "same original carrier normalized derivative has k-jet at most 4H"
+            },
+            {
+              "id": "T5",
+              "requires": [
+                "T4",
+                "TB10.N02.J7"
+              ],
+              "goal": "actual native proof, exact replay and standard-axiom query"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

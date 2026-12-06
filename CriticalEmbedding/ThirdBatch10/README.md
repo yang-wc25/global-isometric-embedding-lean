@@ -141,3 +141,7 @@ The queued post-publication validation subsequently ran on `4b104ddf41c74d879a4e
 `TB10.N02` now specifies one complementary actual-carrier derivative theorem plus two anonymous consumers. The exact scope, headers, fine DAG and reuse decisions are in `CARRIER_PHASE1.md`; the existing local graph is extended without changing the public DAG. At this phase-one publication N02 has no proof bodies, native compilation or axiom-query results. The original three roles proceed only after complete phase-one publication readback.
 
 `MANIFEST.json` is preserved as the historical first-source-packet manifest and is valid for the immutable 0c08d07a snapshot. It does not claim to hash later README/BLUEPRINT/subgraph revisions. `CARRIER_PHASE1_MANIFEST.json` separately lists the current phase-one additions/changes. The main theorem remains OPEN; original #8 keeps physical carrier instances, sampled guards and mixed inverses.
+
+## Original-occurrence consumer specification
+
+N02.J6c adds one anonymous consumer specification in CARRIER_TREE_PHASE1.md (claim 7462140899). It starts from the literal original occurrence product, computes net integer multiplicities with mapDomain, and needs positive wavelengths and phase regularity only for surviving labels. This phase-one extension adds no public theorem and has no native result. The earlier N02 phase-one manifest remains historical to commit 6463e385; CARRIER_TREE_PHASE1_MANIFEST.json separately lists this extension. The exact f2a3f777 reuse-publication readbacks are archived alongside it.

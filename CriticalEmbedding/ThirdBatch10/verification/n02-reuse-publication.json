@@ -1,0 +1,66 @@
+{
+  "kind": "Post-publication readback of seven existing-API handoff files",
+  "commit": "f2a3f7770347903f61be5ca191c9b8105d02107d",
+  "parent": "741b3a1b6f603e15db528825c61c7bcdd5e96a84",
+  "tree": "43f78d29526cc9eea55c3830ac20551db2036b41",
+  "full_readback_files": 7,
+  "packet_bytes": 24872,
+  "new_paths": 7,
+  "modified_paths": 0,
+  "preserved_old_owned_files": 55,
+  "current_owned_files": 62,
+  "foreign_changes": 0,
+  "root_entries": 13,
+  "critical_entries": 30,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/net-carrier-product-reuse.md",
+      "bytes": 5114,
+      "git_blob": "050ac6eae7ec495ba687b1342f259a09a01fb84f",
+      "sha256": "c2c01cb4aea5b3c62cebded46e281ac91955612cb1e4125b9215eaf0e7216b78",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-transport-reuse.md",
+      "bytes": 3511,
+      "git_blob": "1e0c11da5ce6719aa98b04b79701b95294050895",
+      "sha256": "c47432d459b38373c6101360f40942ad007f59a42b50c1e7750eaedf6f244bef",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-api-errata.md",
+      "bytes": 1854,
+      "git_blob": "ae87659a62abe6eae2c22f377b8669880765f9e4",
+      "sha256": "ca2aa00e3501730a5e964075f21f68ca685fc6b64c2ead832748b9d0f9db6426",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/CarrierNativeVerificationPlan.md",
+      "bytes": 3000,
+      "git_blob": "e1c5c99cbce9bdaef7809cce6e88693c4dce1ea6",
+      "sha256": "525fea6c981838314d5b3012868baa97b6ed848630ed813620010131dca06033",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/n02-phase1-independent.md",
+      "bytes": 2047,
+      "git_blob": "56fc25967886c60211d87229c386d27291344874",
+      "sha256": "c4c871e1dfff636d2bab48963d284243a66e076aba8efe23f94be7762d7dca66",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/n02-phase1-publication.json",
+      "bytes": 7366,
+      "git_blob": "326d98e5dfd83e552a15af05ff2d098943d6c278",
+      "sha256": "2a9ac9869b4981bff4856bb0a8c5917304cba46b1c7671a1435531b34ec665f9",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/CARRIER_REUSE_PACKET.json",
+      "bytes": 1980,
+      "git_blob": "ac8b5c6bfa8f704f39b408f92a434fac4d1e92f5",
+      "sha256": "2a35a2b19b5a787f22ac7f528595ec84f4324d73a7658e84c2ef6f77163bdb7a",
+      "content_equal": true
+    }
+  ]
+}

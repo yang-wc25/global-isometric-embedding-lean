@@ -1,0 +1,77 @@
+{
+  "kind": "N02.J6c phase-one additions/changes only; excludes this manifest",
+  "claim": 7462140899,
+  "reviewed_base": "621e2f0496b338654b7cadf9d2e280243748096a",
+  "new_public_declarations": 0,
+  "new_proof_bodies": 0,
+  "new_native_results": 0,
+  "main_theorem_status": "OPEN",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/BLUEPRINT.md",
+      "bytes": 8792,
+      "git_blob": "7034785eab06715eca2ec9f8c390b9ea80c743db",
+      "sha256": "7e57ad5ff161f807d387333feeb161f4aee77f3cd91d2deba5daad76c7c18b13"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/CARRIER_TREE_PHASE1.md",
+      "bytes": 8001,
+      "git_blob": "24fa9e891830f0e56349012c93c14dd9bb7460ed",
+      "sha256": "07ca20f1c8cf8c8ae8d2bce9c278d5e6b0b70384ed28812d33e06b96e44cdeec"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 14186,
+      "git_blob": "9f8d78253730c1eae51d921bf5f7f8aca039a02f",
+      "sha256": "28e3bef50f5a1297c87cd285cad7e1e739537eada180d8c84b74c8794db2df2c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/interfaces/N02Tree.lean.txt",
+      "bytes": 992,
+      "git_blob": "0335237ba0641a6d9164b1c9d8e3bb618598a8a4",
+      "sha256": "647f1cc25db2d0f53fccba8b021ad090d531e4d102f57387a2ef26329c69ac5a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-tree-independent.md",
+      "bytes": 2932,
+      "git_blob": "be1cc2be2da9122f8f65845fad5a1e152774ba62",
+      "sha256": "75385c6c8b48bad60a0e3a1a835a4021903b7ee9ac586badab692f02d34a5b55"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-tree-plan.md",
+      "bytes": 3641,
+      "git_blob": "eb79b7e5f5c592ef3cc35b79bec8d6d9f6a71483",
+      "sha256": "d51a60eae8427e4c7bd7082eaccd23a9a08a5f10bfc73ca9de2ff28f460ac9f2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-tree-proof-review.md",
+      "bytes": 3854,
+      "git_blob": "ac8122dd83559c62f68b99cd7f4bb78ef5683dcc",
+      "sha256": "bf08049dd063904a6eb370ce2471b081ea2ec94b75a2df1153f4be5886186761"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "bytes": 8397,
+      "git_blob": "7f1d3651fda1ffa636c688c40b6302a3dc90c691",
+      "sha256": "10632fa5e2400be71f701a951b030ee37e1dfa339d78103ee15b012ee03149bd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/CARRIER_TREE_PHASE1_PREFLIGHT.json",
+      "bytes": 475,
+      "git_blob": "c8bc9e856c80f0a243126903dba9e6b8414b433f",
+      "sha256": "d52c4e500498d28ef54ef538ad39d41da6578e84596b37dad5540db64c6c9cbd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/n02-reuse-independent.md",
+      "bytes": 2063,
+      "git_blob": "e3661fe9c99c05be2196a31ce76c526183704d82",
+      "sha256": "7af5b5134bc416e7d114bb037ac6cd6bdbe0ca24de48b60a506ebb779706196d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/n02-reuse-publication.json",
+      "bytes": 2537,
+      "git_blob": "ae42dfa4a1717e516e13d067314e83e5059764a1",
+      "sha256": "5a94c60f9e802bf31df7e4e3de293a97a4be8144548b9220e025c2bf657c9d88"
+    }
+  ]
+}
