@@ -107,3 +107,29 @@ dimension is `2*C`. Applying it to general physical real covector fibers
 requires a suitable model and smooth identifications for each dimension
 used. The original Stress group retains the geometric atlas and immersion.
 [Mathlib quotient chart construction](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Geometry/Manifold/Instances/Quotient.lean) · [Yang smooth quotient](https://github.com/yang-wc25/global-embedding-lean/blob/3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b/src/Foundations/GlobalEmbedding/Paper/PlanarAntipodalSmoothAtlas.lean)
+
+## Further exact reuse checks while the existing native queue waits
+
+These reviews add no Lean declarations and claim no new native executions.
+They narrow the remaining input obligations by reading the actual public
+contracts and their fixed-source dependencies.
+
+- `CANCELLATION_REUSE_REVIEW.md` records the actual single-step rotation,
+  unit-homotopy transport, finite cancellation and smooth original-order
+  material-kernel comparison already supplied by Installation and NewBatch05.
+  A caller of `exists_original_material_kernel_comparison` provides the real
+  held-row family, its joint smoothness and all-mark surjectivity, the metric,
+  fixed mark and dimension inequality. That caller need not separately
+  reconstruct the unit homotopies, finite rotations, cancellation or final
+  smoothing. The subsequent onto map from the fixed material kernel to the
+  residual bundle is a distinct geometric input.
+- `EMBEDDING_REUSE_REVIEW.md` records the existing Reference height margins,
+  perturbation budgets and Endpoint assembly for the same physical limiting
+  map. The remaining work is to construct the actual correction history and
+  pay its value, Riemannian derivative and original-metric residual budgets;
+  no new generic embedding-openness wrapper is needed.
+- `TARGET_CONTRACT_REVIEW.md` compares the actual target definitions with
+  manuscript Theorem 1, including disconnected, nonorientable and empty
+  sources, exact target dimension, the same map and prescribed metric, and
+  the universe-parametric threshold witness. The target remains a Prop
+  definition, not a proved endpoint theorem.

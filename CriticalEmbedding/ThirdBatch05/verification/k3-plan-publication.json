@@ -1,0 +1,68 @@
+{
+  "schema": "third-batch05-plan-publication-v1",
+  "plan": "K3",
+  "commit": "cf896296a9687a6ccdf0c8a1c79b2e484d5986cf",
+  "parent": "f14d0776b310e34f9efbed1e3a87f78ceb7eaecb",
+  "tree": "182364c3202f981479f418e84527d33b4be2f976",
+  "expected_sha": "f14d0776b310e34f9efbed1e3a87f78ceb7eaecb",
+  "force": false,
+  "update_ref_success": true,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/K3_BLUEPRINT.md",
+      "bytes": 6592,
+      "git_blob": "655916b0b061661e6466c0f83bd309cf13b42189",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/k3-declaration.txt",
+      "bytes": 686,
+      "git_blob": "c48c7380f4cabf385867b40bb4294898259b7ab8",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 8584,
+      "git_blob": "6abad8e7a72070c1805e34fa50b5d00da48d0cec",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/BLUEPRINT.md",
+      "bytes": 12836,
+      "git_blob": "4424c4c1f80692daa8e4ea5348b518072c9a571e",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/REUSE.md",
+      "bytes": 11973,
+      "git_blob": "90ed14cfade4205d5987d09aee2aea0e27ae7521",
+      "equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet18-publication.json",
+      "bytes": 51601,
+      "git_blob": "ede198d19d26b67497a729f3cd106676f31d346e",
+      "equal": true
+    }
+  ],
+  "independent_full_readback": {
+    "reviewer": "original direct audit agent",
+    "files": 6,
+    "bytes": 92272,
+    "full_content_and_git_equal": true
+  },
+  "tree_preservation": {
+    "root_siblings": 12,
+    "critical_siblings": 29,
+    "old_owned_leaves": 121,
+    "new_owned_leaves": 124,
+    "modified": 3,
+    "added": 3,
+    "foreign_changes": 0,
+    "method": "complete root+CriticalEmbedding siblings and full owned recursive subtree"
+  },
+  "proof_implementation_began_only_after_root_full_readback": true,
+  "K3_native_results_at_publication": 0,
+  "K3_canonical_source_at_publication": false,
+  "original_K2_frozen_blob": "456bcbed80802f45f8c917e87f9cd553361853b5"
+}

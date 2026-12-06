@@ -1,0 +1,12 @@
+{
+  "purpose": "Read-only exact materialization of the owner-verified C1 candidate for local K2 development; not a main source or publication claim",
+  "owner_source": "/workspace/scratch/378bf485b28d/repo/CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean",
+  "local_read_materialization": "/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean",
+  "bytes": 3239,
+  "git_blob": "3947d5d401d1d04e8c8f9e4a543e4fadcf697b52",
+  "sha256": "cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd",
+  "remote_base": "eec8e0561ac6299fbdd98d447f60ca8b032091f7",
+  "source_on_main_at_intake": false,
+  "remote_publish_permission": "owner ThirdBatch01 only; this file excluded from our publication",
+  "gate": "Before K2 release require actual C1 main publication, identity comparison and native verification against that main input"
+}
