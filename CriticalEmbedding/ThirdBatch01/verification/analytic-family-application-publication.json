@@ -1,0 +1,154 @@
+{
+  "schema": "third-batch-01-application-audit-publication-v1",
+  "checked_at_utc": "2026-12-06 23:01:08 UTC",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "060f20a9604f43dd6fc6e2fb63af825674c463c4",
+  "parent": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+  "expected_sha": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+  "force": false,
+  "update_success": true,
+  "immediate_main": "060f20a9604f43dd6fc6e2fb63af825674c463c4",
+  "root": "bc89c7fe752ada881b54593d80acd097a1a48f53",
+  "critical_embedding_tree": "4557f04cede4dabe176a7979fd137bec274004c0",
+  "owned_tree": "0fd292bcae9fee25f2366b71a982666ff9bf0fa1",
+  "content_readbacks": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterHandoff.md",
+      "bytes": 22111,
+      "characters": 21968,
+      "git_blob": "83aaed87f66fe7482f71ad93501bc627f5a4a76c",
+      "sha256": "eae2867b395117ea83071ebffac2b45d03818d570f63f04cee2c2b7486fe8e89",
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-family-recovery-01/publication.json",
+      "bytes": 4467,
+      "characters": 4467,
+      "git_blob": "b688ec5cc62a3739d90bdf343ef93ae76dd785b8",
+      "sha256": "f584d183cad39ff002de01ccb0297f5f25c63835ee077534dd9778e5a52617de",
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-family-recovery-01/independent-readback.json",
+      "bytes": 2490,
+      "characters": 2490,
+      "git_blob": "518bc5f96fe0e1fc740f169fa614d94f5bc42230",
+      "sha256": "a9ce0b02fff43ec1705e9d068d440515d1e19799aa7e38c0f9d2815349eb4006",
+      "full_text_equal": true
+    }
+  ],
+  "total_utf8_bytes": 29068,
+  "old_handoff_prefix": {
+    "bytes": 16583,
+    "characters": 16458,
+    "git_blob": "18c3729d60030428e37e20fe95b07be5b233927d",
+    "sha256": "46b5a2b9a0b24649326806f15b32ea10446b295a4f8b3a114b3cf2b421b606dd"
+  },
+  "appendix": {
+    "bytes": 5528,
+    "characters": 5510,
+    "git_blob": "0328d62538e79750a3cb302a5ae9e070b7730901",
+    "sha256": "2376c038b27cd30ad46ba07db34c3cb8e8f285db8a9da689bff2c3f9d6b6f3af"
+  },
+  "changed_paths": [
+    "MovingRegisterHandoff.md",
+    "verification/analytic-family-recovery-01/publication.json",
+    "verification/analytic-family-recovery-01/independent-readback.json"
+  ],
+  "tree_verifications": [
+    {
+      "tree": "old-own",
+      "path": "",
+      "sha": "2df5c93e4ae3216bae1e8d2fb7b84da9a2f18883",
+      "verified": true,
+      "entries": 22
+    },
+    {
+      "tree": "old-own",
+      "path": "verification",
+      "sha": "5019c6443b54db6cc9788edf05e1252422874d2c",
+      "verified": true,
+      "entries": 21
+    },
+    {
+      "tree": "old-own",
+      "path": "verification/analytic-family-recovery-01",
+      "sha": "14b68f459d94bfb5c17bbe144aa39345df0b265a",
+      "verified": true,
+      "entries": 4
+    },
+    {
+      "tree": "new-own",
+      "path": "",
+      "sha": "0fd292bcae9fee25f2366b71a982666ff9bf0fa1",
+      "verified": true,
+      "entries": 22
+    },
+    {
+      "tree": "new-own",
+      "path": "verification",
+      "sha": "e6fc149ab2b4b376a93ab5e0918d07a3c035aabd",
+      "verified": true,
+      "entries": 21
+    },
+    {
+      "tree": "new-own",
+      "path": "verification/analytic-family-recovery-01",
+      "sha": "9087de752ceee94332840d4b738f88df5a7476c7",
+      "verified": true,
+      "entries": 6
+    },
+    {
+      "tree": "finalParentRoot",
+      "sha": "3ca115813b8b90aba727a142cae88b5eeea709d8",
+      "verified": true,
+      "entries": 13
+    },
+    {
+      "tree": "finalParentCE",
+      "sha": "96d8b42f768c4511216f389bcef7870d0eeb8302",
+      "verified": true,
+      "entries": 30
+    },
+    {
+      "tree": "newRoot",
+      "sha": "bc89c7fe752ada881b54593d80acd097a1a48f53",
+      "verified": true,
+      "entries": 13
+    },
+    {
+      "tree": "newCE",
+      "sha": "4557f04cede4dabe176a7979fd137bec274004c0",
+      "verified": true,
+      "entries": 30
+    }
+  ],
+  "scope": {
+    "old_owned_leaves": 45,
+    "new_owned_leaves": 47,
+    "unchanged_old_leaves": 44,
+    "append_only_files": 1,
+    "new_files": 2,
+    "deleted_files": 0,
+    "root_siblings_unchanged": 12,
+    "critical_embedding_siblings_unchanged": 29,
+    "new_public_declarations": 0,
+    "new_math_claims": 0,
+    "new_native_acceptances": 0
+  },
+  "native": {
+    "last_session_id": 77845,
+    "lease": "analytic-family-lease-01",
+    "final_outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "queue_restarted": false,
+    "runner_replaced": false,
+    "canonical_family_source_published": false
+  },
+  "notes": [
+    "The three candidate content GETs using an uncommitted tree ref returned 404; actual blobs were subsequently read in full and matched before publication.",
+    "The prepared parent advanced before commit creation; fresh parent trees were read and rebuilt. There was one create_commit and one force=false CAS.",
+    "The two archived prior post-readback receipts are original exact texts, not new native output.",
+    "Independent final post-readback is pending separately; this receipt records the root's actual checks only."
+  ],
+  "theorem1": "OPEN"
+}

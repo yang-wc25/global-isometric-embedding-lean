@@ -1,0 +1,207 @@
+{
+  "checked_at_utc": "2026-12-06T23:27:14.642420+00:00",
+  "method": "Independent Python strict JSON/base64, single gzip member, source and raw-record byte comparisons; not the packer verify-only routine.",
+  "archive": {
+    "bytes": 115894,
+    "git_blob": "fc8dae123fd5b287e85858e937be7387da7b77b4",
+    "sha256": "acea65756bfb5185a92f82bf93c9c43bc2f8315697be22fa933d6fd087714a28"
+  },
+  "gzip": {
+    "bytes": 79353,
+    "git_blob": "0860cdf9de9ad373ddb40d2b24dc2a180c6e5e44",
+    "sha256": "55cade2e115a70658f3ecc0c58eafce739cdb713dcf92c02a85b6ee950ed702c"
+  },
+  "payload": {
+    "bytes": 349143,
+    "git_blob": "3d894f381a2d957b1626314ef7e9d7325ae81905",
+    "sha256": "b9296afaaf77919fb9af3a0c1c7ad276ac923661ffecf286f229a4ad6d677bc1"
+  },
+  "file_count": 22,
+  "total_original_bytes": 337753,
+  "files": [
+    {
+      "path": "intake/analytic-family-final-input-guard.json",
+      "bytes": 5539,
+      "git_blob": "b50ccd9645f614c48c580bfd700ac87b1658ccea",
+      "sha256": "9f2977850671f61e49ad8ccd63f675107030762c9b2d276dfd4e382deb6165ff"
+    },
+    {
+      "path": "intake/analytic-family-native-preflight.json",
+      "bytes": 1822,
+      "git_blob": "752e8506a4cd4a5d1a0a4d4d1f876f8c8bb1181d",
+      "sha256": "467103bff367f22f1e6b6e00279806340d7e18c3ed8b162df57ab49fb02c09a1"
+    },
+    {
+      "path": "intake/analytic-family-restore-preflight.json",
+      "bytes": 5371,
+      "git_blob": "839c6bdfefd46125e5ef117e8c1d01c359875f07",
+      "sha256": "6338486d61bebc57d477e94b128587367938bdd40ca395628b2d14a4a3cf63c0"
+    },
+    {
+      "path": "intake/analytic-family-restore-preparation.json",
+      "bytes": 1636,
+      "git_blob": "9c346fd3929abe1c0aba054397de7e1fbbd50884",
+      "sha256": "7f11968fc9192b4381a477a462d42c81d29143190ff4db3517428b0ecc8ab677"
+    },
+    {
+      "path": "intake/analytic-pivot-family-query-identity.json",
+      "bytes": 2322,
+      "git_blob": "5674c6a02bb68f2086d6052159f90528c2adcade",
+      "sha256": "153e0221ebcd3e6982f6a3894b4b4af8924ba31a58cc2341002d703f59194ef4"
+    },
+    {
+      "path": "intake/native_lease.py",
+      "bytes": 6038,
+      "git_blob": "f5e728e0357e1c43e9178d977b8485092e2ebb9c",
+      "sha256": "76edce934a2b2314c92c61f4ae618da84ad83f2bf87249a37da8c03e3eeaeb4e"
+    },
+    {
+      "path": "intake/native_lease_family_recovery-v1.py.txt",
+      "bytes": 7295,
+      "git_blob": "b5e50313bfc2e0a972fa473be9f231702250c2f7",
+      "sha256": "b4395540ca62d67ee3f3ee97b606843b35ad39d3431339fb52849701b4e89b1e"
+    },
+    {
+      "path": "intake/native_lease_family_recovery.py",
+      "bytes": 7571,
+      "git_blob": "621b173463c27baf32f48b69f129d79060a2fc72",
+      "sha256": "1f4dd5f98aad20778f62609d65fe0b58bbaf708cf1c4fe5d56767fcd771e16c2"
+    },
+    {
+      "path": "intake/prepare_analytic_family_query.py",
+      "bytes": 5198,
+      "git_blob": "44d9de8e86086c0d8a2cbcdbda4d10df0f732198",
+      "sha256": "cf8e0704f29fa0468ff868b95cfc0f4243c008e46cc444a38ffcbbbc0fb9cab1"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-01.json",
+      "bytes": 267,
+      "git_blob": "a25879bd9d635953065d4d3d0bba489490d66326",
+      "sha256": "136771a1cba88b57ed108f5be004d6bebffc4e99c74f8e15383b3b5ea8703210"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-02-build-01.json",
+      "bytes": 7447,
+      "git_blob": "316f6e5edc31b3320e2636fbc4df9e0fd6b28d1c",
+      "sha256": "16d7867fb435cc392e66772fafc5257d2aad844905697560cbb9ed5f031be7f4"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-02-build-01.log",
+      "bytes": 2962,
+      "git_blob": "80292d67131fcf8d0c2e3db9ba9812fb7a2912aa",
+      "sha256": "285c6a1ff49c38b7e45027f06b7b04f314e8ed5c2fbd284ed153a68d500671de"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-02-build-01.sources.json",
+      "bytes": 83613,
+      "git_blob": "e92ab574df3830b4ee525466ef5dfef6d7cb8baf",
+      "sha256": "89aa99fc3181bcef4d4e1da6d8a75619b943b03897c875445111f545cf19d868"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-02-build-02.json",
+      "bytes": 7444,
+      "git_blob": "09ecdab9d636d4798c0277a79fe03a7b449a61be",
+      "sha256": "2986606cc2d637171e2d9b9f4839cb9a4eafd612e094d317a514de1cddc150af"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-02-build-02.log",
+      "bytes": 956,
+      "git_blob": "1a677404fae912eb1601b00971b5069523cf2ab5",
+      "sha256": "0230be7a5f9653f64799c919ae98f17759f261fb0494eaf357a774890bd21f01"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-02-build-02.sources.json",
+      "bytes": 83655,
+      "git_blob": "2b3ddb548fb8b44bdb7da3e79a06d75368ec6031",
+      "sha256": "7890bed612258276b1f29c39c95407816b3653e6f68d54167a39904bde92f157"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-02-query-01.json",
+      "bytes": 7809,
+      "git_blob": "3064cb87f4e9c0a013696c42bc83b629557c3a4c",
+      "sha256": "572914e31cc128ebf4041bb265f9ddd79224026244415df2ad7c0bdf66355b0c"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-02-query-01.log",
+      "bytes": 4698,
+      "git_blob": "f955e60703dfc31f411ea649c803bf130c50350d",
+      "sha256": "d44ac27764103290e741f571b22234f98d327fa0eb07bdfc65b5f6c0ad3d6d95"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-02-query-01.sources.json",
+      "bytes": 90835,
+      "git_blob": "f3d6d49513e1a8ffc2d9226a7d20ca2ebbab223c",
+      "sha256": "d74e1d22555a749710c4b3932ad39233a9652b45ca2f9e481b6beb54631cc9a9"
+    },
+    {
+      "path": "native-logs/analytic-family-lease-02.json",
+      "bytes": 1719,
+      "git_blob": "191d72c98f3aed1bee0cfe28dc94b6e79c35ee6d",
+      "sha256": "acf219068961bcbcbc411260390b95c7a539504a5ae89d20691e6a4df222bd5d"
+    },
+    {
+      "path": "repo/lake-manifest.json",
+      "bytes": 3531,
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "repo/lean-toolchain",
+      "bytes": 25,
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  ],
+  "commands": [
+    {
+      "label": "analytic-family-lease-02-build-01",
+      "exit_code": 1,
+      "sources": 25,
+      "log": {
+        "bytes": 2962,
+        "git_blob": "80292d67131fcf8d0c2e3db9ba9812fb7a2912aa",
+        "sha256": "285c6a1ff49c38b7e45027f06b7b04f314e8ed5c2fbd284ed153a68d500671de"
+      },
+      "snapshot": {
+        "bytes": 83613,
+        "git_blob": "e92ab574df3830b4ee525466ef5dfef6d7cb8baf",
+        "sha256": "89aa99fc3181bcef4d4e1da6d8a75619b943b03897c875445111f545cf19d868"
+      }
+    },
+    {
+      "label": "analytic-family-lease-02-build-02",
+      "exit_code": 0,
+      "sources": 25,
+      "log": {
+        "bytes": 956,
+        "git_blob": "1a677404fae912eb1601b00971b5069523cf2ab5",
+        "sha256": "0230be7a5f9653f64799c919ae98f17759f261fb0494eaf357a774890bd21f01"
+      },
+      "snapshot": {
+        "bytes": 83655,
+        "git_blob": "2b3ddb548fb8b44bdb7da3e79a06d75368ec6031",
+        "sha256": "7890bed612258276b1f29c39c95407816b3653e6f68d54167a39904bde92f157"
+      }
+    },
+    {
+      "label": "analytic-family-lease-02-query-01",
+      "exit_code": 0,
+      "sources": 26,
+      "log": {
+        "bytes": 4698,
+        "git_blob": "f955e60703dfc31f411ea649c803bf130c50350d",
+        "sha256": "d44ac27764103290e741f571b22234f98d327fa0eb07bdfc65b5f6c0ad3d6d95"
+      },
+      "snapshot": {
+        "bytes": 90835,
+        "git_blob": "f3d6d49513e1a8ffc2d9226a7d20ca2ebbab223c",
+        "sha256": "d74e1d22555a749710c4b3932ad39233a9652b45ca2f9e481b6beb54631cc9a9"
+      }
+    }
+  ],
+  "source_entries_checked": 76,
+  "original_native_outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "recovery_lease_released": true,
+  "native_commands_during_this_verification": 0,
+  "scope": "R6.F only; Theorem 1 remains open."
+}

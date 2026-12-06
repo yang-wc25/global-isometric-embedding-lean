@@ -1,0 +1,42 @@
+{
+  "reviewed_at_utc": "2026-12-06T23:24:46.042367+00:00",
+  "method": "Independent Python strict base64 decoding, single-member gzip validation, duplicate-free JSON parsing, and bytewise comparison with each source file. No archive producer or native runner was invoked.",
+  "archive": {
+    "bytes": 115894,
+    "git_blob": "fc8dae123fd5b287e85858e937be7387da7b77b4",
+    "sha256": "acea65756bfb5185a92f82bf93c9c43bc2f8315697be22fa933d6fd087714a28"
+  },
+  "compressed": {
+    "bytes": 79353,
+    "git_blob": "0860cdf9de9ad373ddb40d2b24dc2a180c6e5e44",
+    "sha256": "55cade2e115a70658f3ecc0c58eafce739cdb713dcf92c02a85b6ee950ed702c"
+  },
+  "gzip_header_mtime": 0,
+  "single_member_eof_checked": true,
+  "raw_json": {
+    "bytes": 349143,
+    "git_blob": "3d894f381a2d957b1626314ef7e9d7325ae81905",
+    "sha256": "b9296afaaf77919fb9af3a0c1c7ad276ac923661ffecf286f229a4ad6d677bc1"
+  },
+  "exact_text_files": 22,
+  "total_unpacked_file_bytes": 337753,
+  "all_22_file_bytes_git_blob_sha256_match": true,
+  "verified_source_entries_per_command": [
+    25,
+    25,
+    26
+  ],
+  "total_independently_matched_source_entries": 76,
+  "per_command_exit_codes": [
+    1,
+    0,
+    0
+  ],
+  "predecessor_recorded_commands": 0,
+  "predecessor_native_exit_code": null,
+  "predecessor_outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "package_revisions_matched": 10,
+  "lease_state": "RELEASED",
+  "lease_release_reason": "explicit root release",
+  "new_native_runs_by_this_audit": 0
+}

@@ -1,0 +1,62 @@
+{
+  "phase_one_commit": "7f9a8e57a588793efb260807a2a099aed038a02c",
+  "plan_header": {
+    "bytes": 1863,
+    "git_blob": "80812296fff0737f9aa9bd7b9220110d1731b8b4",
+    "sha256": "e44d52a531e5d2d9ffa008d41429e831b8986695dc57290368f6bb5de777172a"
+  },
+  "canonical": {
+    "path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotFamilyChecks.lean",
+    "bytes": 6646,
+    "git_blob": "6eeee0d139ff402e78e23c3f700ee9a6fc7fa116",
+    "sha256": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0"
+  },
+  "private_query": {
+    "path": "CriticalEmbedding/ThirdBatch01/verification/AnalyticPivotFamilySignatureQuery.lean",
+    "bytes": 6932,
+    "git_blob": "e499c021ddd7a177f5e60b87cf9dfb049daa0fe0",
+    "sha256": "5010b2f347bbeead484b17b91af9ac80a3f25688f1d43124b4aa212a95b88b93"
+  },
+  "build_input_sha256_supplied": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0",
+  "binders_and_conclusion": {
+    "canonical": {
+      "bytes": 1641,
+      "git_blob": "bf47934191c208066b617919167b878b57696cdd",
+      "sha256": "e0f5aecb390517481c4559ee5b4a3648a449b51f33abf1da667e05c7961f79e2"
+    },
+    "query": {
+      "bytes": 1641,
+      "git_blob": "bf47934191c208066b617919167b878b57696cdd",
+      "sha256": "e0f5aecb390517481c4559ee5b4a3648a449b51f33abf1da667e05c7961f79e2"
+    }
+  },
+  "body_from_header_end_through_source_eof": {
+    "canonical_offset": 1863,
+    "query_offset": 1896,
+    "canonical": {
+      "bytes": 4783,
+      "git_blob": "826f4206d9c679e67b0c7b0dc2be0e57ba302296",
+      "sha256": "7feb360ff2edb86f58f3244c56d92a55d41c34a3fad384bf953307347f492904"
+    },
+    "query": {
+      "bytes": 4783,
+      "git_blob": "826f4206d9c679e67b0c7b0dc2be0e57ba302296",
+      "sha256": "7feb360ff2edb86f58f3244c56d92a55d41c34a3fad384bf953307347f492904"
+    }
+  },
+  "declaration_rename_offset": 214,
+  "query_trailer": {
+    "bytes": 253,
+    "git_blob": "857625e7c1f1c9000dfd015941f70da10d1424dc",
+    "sha256": "2862e582802fb65d47cd93d1cdc60edee63abb2f20b0c0539835569cea2937a9"
+  },
+  "full_source_recovered_byte_for_byte": true,
+  "planned_query_command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "CriticalEmbedding/ThirdBatch01/verification/AnalyticPivotFamilySignatureQuery.lean"
+  ],
+  "scope": "Source identity only. Native results belong to the two command receipts."
+}

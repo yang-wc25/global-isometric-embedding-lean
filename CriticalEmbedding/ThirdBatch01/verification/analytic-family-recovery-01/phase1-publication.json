@@ -1,0 +1,203 @@
+{
+  "commit": "7f9a8e57a588793efb260807a2a099aed038a02c",
+  "sole_parent": "fc78b79558df23e508b5bfba48847156e1a956f8",
+  "expected_sha": "fc78b79558df23e508b5bfba48847156e1a956f8",
+  "force": false,
+  "update_ref_success": true,
+  "immediate_main_matched": true,
+  "root_tree": "ab7d1fe744a9057cbf97c665ca7a7fbd06b28a3e",
+  "file_count": 5,
+  "total_bytes": 55104,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotFamilyCheckPlan.md",
+      "bytes": 9013,
+      "git_blob": "c5b77398cb7d1c58eda9bc45b5138a76cf5a40d7",
+      "sha256": "5d200147662b63b05b4e348f135dac835b5ad78a64a610d0acd967e17982f88e",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/INTERFACES.md",
+      "bytes": 5558,
+      "git_blob": "d2359eefc4d6027f3ce1248b29c999d41068fb5c",
+      "sha256": "f74337f64c978fd13d9fbf126b87a74ca370eb4e7d23132519ef97915daef39f",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "bytes": 19318,
+      "git_blob": "b8e7e9aa41844e702960b377896dd82bde589682",
+      "sha256": "047679b0d592c9a4669d1883890c95f006670f81834f1a4c6fc508fc80f4d426",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-pivot-publication.json",
+      "bytes": 15238,
+      "git_blob": "bc453a4c3c1e4f35487dc345224294b3633a5e7a",
+      "sha256": "9dcdb873bbf7c4f46b03d99e658d68fcbc9b136e1a287bc25303768e8a258a16",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-pivot-independent-readback.json",
+      "bytes": 5977,
+      "git_blob": "6cc3af4b34c0dd47f2fe9fae0e3254820be0806c",
+      "sha256": "3ce9b15dbd0abd5bd14384f633736d64831b59a8d2504cc0c4797ef29369ee7b",
+      "full_content_equal": true
+    }
+  ],
+  "metadata": {
+    "claim": 7465702482,
+    "status": "PHASE_ONE_NO_PROOF_BODY_NO_NATIVE_RESULT",
+    "preparation_parent": "d7e43854f46adb41acd43ab09fa7796da2901e01",
+    "original_owned_tree": "7d10837e525607195c0bb8b74b658b6732f0f99e",
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotFamilyCheckPlan.md",
+        "relative_path": "AnalyticPivotFamilyCheckPlan.md",
+        "change": "add",
+        "bytes": 9013,
+        "characters": 8867,
+        "git_blob_sha": "c5b77398cb7d1c58eda9bc45b5138a76cf5a40d7",
+        "sha256": "5d200147662b63b05b4e348f135dac835b5ad78a64a610d0acd967e17982f88e"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/INTERFACES.md",
+        "relative_path": "INTERFACES.md",
+        "change": "append",
+        "bytes": 5558,
+        "characters": 5381,
+        "git_blob_sha": "d2359eefc4d6027f3ce1248b29c999d41068fb5c",
+        "sha256": "f74337f64c978fd13d9fbf126b87a74ca370eb4e7d23132519ef97915daef39f",
+        "parent_blob": "903f1c86e3f46c3154a8d033fb6c2a1fed3d6cd2",
+        "parent_bytes": 4633
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/README.md",
+        "relative_path": "README.md",
+        "change": "append",
+        "bytes": 19318,
+        "characters": 19241,
+        "git_blob_sha": "b8e7e9aa41844e702960b377896dd82bde589682",
+        "sha256": "047679b0d592c9a4669d1883890c95f006670f81834f1a4c6fc508fc80f4d426",
+        "parent_blob": "bd85a09ccd76661573a000366eb6cfa4239c034d",
+        "parent_bytes": 17657
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-pivot-publication.json",
+        "relative_path": "verification/analytic-pivot-publication.json",
+        "change": "add",
+        "bytes": 15238,
+        "characters": 15238,
+        "git_blob_sha": "bc453a4c3c1e4f35487dc345224294b3633a5e7a",
+        "sha256": "9dcdb873bbf7c4f46b03d99e658d68fcbc9b136e1a287bc25303768e8a258a16"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-pivot-independent-readback.json",
+        "relative_path": "verification/analytic-pivot-independent-readback.json",
+        "change": "add",
+        "bytes": 5977,
+        "characters": 5977,
+        "git_blob_sha": "6cc3af4b34c0dd47f2fe9fae0e3254820be0806c",
+        "sha256": "3ce9b15dbd0abd5bd14384f633736d64831b59a8d2504cc0c4797ef29369ee7b"
+      }
+    ],
+    "file_count": 5,
+    "total_bytes": 55104,
+    "added": 3,
+    "appended": 2,
+    "original_blob_count": 38,
+    "resulting_blob_count": 41,
+    "unchanged_original_blobs": 36,
+    "new_public_declarations": 0,
+    "future_anonymous_consumers": 1,
+    "frozen_head": {
+      "bytes": 1863,
+      "characters": 1758,
+      "git_blob_sha": "80812296fff0737f9aa9bd7b9220110d1731b8b4",
+      "sha256": "e44d52a531e5d2d9ffa008d41429e831b8986695dc57290368f6bb5de777172a"
+    },
+    "Theorem_1": "OPEN"
+  },
+  "initial_tree_guard": {
+    "parent": "f182a8b8d3ca060e865b3326c327b94dac23b1db",
+    "tree_positions_verified": [
+      {
+        "label": "oldRoot",
+        "sha": "f18db606a4b538cf9a0876bfe6dc2a14989d1508",
+        "entries": 13
+      },
+      {
+        "label": "oldCe",
+        "sha": "fe5ecec2fcaf183223e5e81b14adeac1e4a13c83",
+        "entries": 30
+      },
+      {
+        "label": "oldOwn",
+        "sha": "7d10837e525607195c0bb8b74b658b6732f0f99e",
+        "entries": 21
+      },
+      {
+        "label": "newRoot",
+        "sha": "4c8256ff260e62639e922c44b189ff00620322bd",
+        "entries": 13
+      },
+      {
+        "label": "newCe",
+        "sha": "c81887528a00f83b9714fc3f003a04e41ab32710",
+        "entries": 30
+      },
+      {
+        "label": "newOwn",
+        "sha": "a65554424068893ee70ff976ff25698075008b96",
+        "entries": 22
+      },
+      {
+        "label": "oldOwn/verification",
+        "sha": "3e81ce90d9329e7be0b2f8420f4fcb029da7af3d",
+        "entries": 18
+      },
+      {
+        "label": "newOwn/verification",
+        "sha": "6cb92263fe0555f754d89d595a66902543ef5d4c",
+        "entries": 20
+      }
+    ],
+    "root_siblings_preserved": 12,
+    "critical_siblings_preserved": 29,
+    "old_leaves": 38,
+    "unchanged_old_leaves": 36,
+    "new_leaves": 41
+  },
+  "final_tree_guard": {
+    "parent": "fc78b79558df23e508b5bfba48847156e1a956f8",
+    "tree_positions_verified": [
+      {
+        "label": "oldRoot",
+        "sha": "bd2efad81629bf47806374ade1b8d6aa36bebf4e",
+        "entries": 13
+      },
+      {
+        "label": "oldCe",
+        "sha": "35cedcee06b44f785265a74d9ddaa55f5561c93e",
+        "entries": 30
+      },
+      {
+        "label": "newRoot",
+        "sha": "ab7d1fe744a9057cbf97c665ca7a7fbd06b28a3e",
+        "entries": 13
+      },
+      {
+        "label": "newCe",
+        "sha": "7475a820dd34dfe9cdb01c910288b7c832fa4c3f",
+        "entries": 30
+      }
+    ],
+    "root_siblings_preserved": 12,
+    "critical_siblings_preserved": 29
+  },
+  "frozen_head_exact_once": true,
+  "new_lean_sources": 0,
+  "native_results_added": 0,
+  "Theorem_1": "OPEN",
+  "checked_at_utc": "2026-12-06T22:01:34.714642+00:00"
+}

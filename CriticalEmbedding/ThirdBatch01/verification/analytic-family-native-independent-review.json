@@ -1,0 +1,216 @@
+{
+  "reviewed_at_utc": "2026-12-06T23:22:58.220513+00:00",
+  "review_scope": "Independent read-only audit of stored raw results, canonical input bytes, query identity, pins and final lock release.",
+  "old_attempt": {
+    "session": 77845,
+    "collection": "Unknown process id 77845 (reported by root)",
+    "receipt": {
+      "bytes": 267,
+      "git_blob": "a25879bd9d635953065d4d3d0bba489490d66326",
+      "sha256": "136771a1cba88b57ed108f5be004d6bebffc4e99c74f8e15383b3b5ea8703210"
+    },
+    "last_recorded_state": "WAITING_FOR_LOCK",
+    "recorded_commands": [],
+    "command_artifacts_present": false,
+    "native_exit_code": null,
+    "native_outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS"
+  },
+  "recovery_lease": {
+    "session": 40923,
+    "receipt": {
+      "bytes": 1719,
+      "git_blob": "191d72c98f3aed1bee0cfe28dc94b6e79c35ee6d",
+      "sha256": "acf219068961bcbcbc411260390b95c7a539504a5ae89d20691e6a4df222bd5d"
+    },
+    "runner": {
+      "bytes": 7571,
+      "git_blob": "621b173463c27baf32f48b69f129d79060a2fc72",
+      "sha256": "1f4dd5f98aad20778f62609d65fe0b58bbaf708cf1c4fe5d56767fcd771e16c2"
+    },
+    "lock_device": 65040,
+    "lock_inode": 934756,
+    "acquired_at_utc": "2026-12-06T23:17:12.186020+00:00",
+    "released_at_utc": "2026-12-06T23:20:50.677304+00:00",
+    "state": "RELEASED",
+    "release_reason": "explicit root release",
+    "wrapper_exit_code_reported_by_root": 0,
+    "predecessor_hash_at_acquisition": "136771a1cba88b57ed108f5be004d6bebffc4e99c74f8e15383b3b5ea8703210",
+    "process_identity": {
+      "pid": 2,
+      "parent_pid": 1,
+      "boot_id": "b268997c-a3cc-4f40-b620-6d57c22a7205",
+      "pid_namespace": "pid:[4026532474]",
+      "proc_stat": "2 (python3) R 1 1 1 0 -1 4194304 3859 772 0 0 3 2 0 0 20 0 1 0 2563391 39194624 2876 18446744073709551615 8159232 30288704 140720660114224 0 0 0 0 16781312 2 0 0 0 17 7 0 0 0 0 0 20971520 30288704 137793536 140720660122225 140720660122300 140720660122300 140720660127662 0"
+    }
+  },
+  "commands": [
+    {
+      "label": "analytic-family-lease-02-build-01",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotFamilyChecks"
+      ],
+      "started_at_utc": "2026-12-06T23:17:17.498235+00:00",
+      "finished_at_utc": "2026-12-06T23:17:31.799266+00:00",
+      "exit_code": 1,
+      "immutable_source_count": 25,
+      "start_finish_snapshot_values_equal": true,
+      "receipt": {
+        "bytes": 7447,
+        "git_blob": "316f6e5edc31b3320e2636fbc4df9e0fd6b28d1c",
+        "sha256": "16d7867fb435cc392e66772fafc5257d2aad844905697560cbb9ed5f031be7f4"
+      },
+      "log": {
+        "bytes": 2962,
+        "git_blob": "80292d67131fcf8d0c2e3db9ba9812fb7a2912aa",
+        "sha256": "285c6a1ff49c38b7e45027f06b7b04f314e8ed5c2fbd284ed153a68d500671de"
+      },
+      "source_archive": {
+        "bytes": 83613,
+        "git_blob": "e92ab574df3830b4ee525466ef5dfef6d7cb8baf",
+        "sha256": "89aa99fc3181bcef4d4e1da6d8a75619b943b03897c875445111f545cf19d868"
+      }
+    },
+    {
+      "label": "analytic-family-lease-02-build-02",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotFamilyChecks"
+      ],
+      "started_at_utc": "2026-12-06T23:18:34.527521+00:00",
+      "finished_at_utc": "2026-12-06T23:18:42.012232+00:00",
+      "exit_code": 0,
+      "immutable_source_count": 25,
+      "start_finish_snapshot_values_equal": true,
+      "receipt": {
+        "bytes": 7444,
+        "git_blob": "09ecdab9d636d4798c0277a79fe03a7b449a61be",
+        "sha256": "2986606cc2d637171e2d9b9f4839cb9a4eafd612e094d317a514de1cddc150af"
+      },
+      "log": {
+        "bytes": 956,
+        "git_blob": "1a677404fae912eb1601b00971b5069523cf2ab5",
+        "sha256": "0230be7a5f9653f64799c919ae98f17759f261fb0494eaf357a774890bd21f01"
+      },
+      "source_archive": {
+        "bytes": 83655,
+        "git_blob": "2b3ddb548fb8b44bdb7da3e79a06d75368ec6031",
+        "sha256": "7890bed612258276b1f29c39c95407816b3653e6f68d54167a39904bde92f157"
+      }
+    },
+    {
+      "label": "analytic-family-lease-02-query-01",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/ThirdBatch01/verification/AnalyticPivotFamilySignatureQuery.lean"
+      ],
+      "started_at_utc": "2026-12-06T23:19:34.232912+00:00",
+      "finished_at_utc": "2026-12-06T23:19:42.518884+00:00",
+      "exit_code": 0,
+      "immutable_source_count": 26,
+      "start_finish_snapshot_values_equal": true,
+      "receipt": {
+        "bytes": 7809,
+        "git_blob": "3064cb87f4e9c0a013696c42bc83b629557c3a4c",
+        "sha256": "572914e31cc128ebf4041bb265f9ddd79224026244415df2ad7c0bdf66355b0c"
+      },
+      "log": {
+        "bytes": 4698,
+        "git_blob": "f955e60703dfc31f411ea649c803bf130c50350d",
+        "sha256": "d44ac27764103290e741f571b22234f98d327fa0eb07bdfc65b5f6c0ad3d6d95"
+      },
+      "source_archive": {
+        "bytes": 90835,
+        "git_blob": "f3d6d49513e1a8ffc2d9226a7d20ca2ebbab223c",
+        "sha256": "d74e1d22555a749710c4b3932ad39233a9652b45ca2f9e481b6beb54631cc9a9"
+      }
+    }
+  ],
+  "repair": {
+    "failed": {
+      "bytes": 6605,
+      "git_blob": "47e1a76fef383fcbd0a2ce70196cc2bdc075ea39",
+      "sha256": "f2278eb613f7be35c44a30df5d88a710beaceec6a586d9dea833631b260e184e"
+    },
+    "accepted": {
+      "bytes": 6646,
+      "git_blob": "6eeee0d139ff402e78e23c3f700ee9a6fc7fa116",
+      "sha256": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0"
+    },
+    "frozen_header": {
+      "bytes": 1863,
+      "git_blob": "80812296fff0737f9aa9bd7b9220110d1731b8b4",
+      "sha256": "e44d52a531e5d2d9ffa008d41429e831b8986695dc57290368f6bb5de777172a"
+    },
+    "diagnostic": "143:73 Application type mismatch in congrArg Prod.snd heq",
+    "only_edited_source": "CriticalEmbedding/ThirdBatch01/AnalyticPivotFamilyChecks.lean",
+    "only_proof_edit": "Supplied the Matrix M N ℂ × Z × T source type on projection to the second component in the reverse rank-image witness.",
+    "reported_lake_job_count": 2566
+  },
+  "private_query": {
+    "source": {
+      "bytes": 6932,
+      "git_blob": "e499c021ddd7a177f5e60b87cf9dfb049daa0fe0",
+      "sha256": "5010b2f347bbeead484b17b91af9ac80a3f25688f1d43124b4aa212a95b88b93"
+    },
+    "generator": {
+      "bytes": 5198,
+      "git_blob": "44d9de8e86086c0d8a2cbcdbda4d10df0f732198",
+      "sha256": "cf8e0704f29fa0468ff868b95cfc0f4243c008e46cc444a38ffcbbbc0fb9cab1"
+    },
+    "printed_declaration": "_private.CriticalEmbedding.ThirdBatch01.verification.AnalyticPivotFamilySignatureQuery.0.analyticPivotFamilyAudit",
+    "actual_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ellipsis_counts": {
+      "⋯": 0,
+      "…": 0,
+      "...": 0
+    },
+    "printed_warning_count": 0,
+    "printed_error_count": 0,
+    "readable_conclusion_checked": true,
+    "implicit_arguments_may_be_inferred": true,
+    "declaration_rename_offset": 214,
+    "binders_and_conclusion": {
+      "bytes": 1641,
+      "git_blob": "bf47934191c208066b617919167b878b57696cdd",
+      "sha256": "e0f5aecb390517481c4559ee5b4a3648a449b51f33abf1da667e05c7961f79e2"
+    },
+    "same_canonical_body": {
+      "bytes": 4783,
+      "git_blob": "826f4206d9c679e67b0c7b0dc2be0e57ba302296",
+      "sha256": "7feb360ff2edb86f58f3244c56d92a55d41c34a3fad384bf953307347f492904"
+    },
+    "appended_trailer": {
+      "bytes": 253,
+      "git_blob": "857625e7c1f1c9000dfd015941f70da10d1424dc",
+      "sha256": "2862e582802fb65d47cd93d1cdc60edee63abb2f20b0c0539835569cea2937a9"
+    },
+    "full_source_recovered_byte_for_byte": true,
+    "canonical_public_names_added": 0
+  },
+  "final_input_guard": {
+    "file": {
+      "bytes": 5539,
+      "git_blob": "b50ccd9645f614c48c580bfd700ac87b1658ccea",
+      "sha256": "9f2977850671f61e49ad8ccd63f675107030762c9b2d276dfd4e382deb6165ff"
+    },
+    "source_count": 26,
+    "all_actual_source_bytes_match_final_query": true,
+    "matching_tracked_clean_package_revisions": 10,
+    "lean_toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "acceptance": {
+    "targeted_consumer_build": "PASS",
+    "same_body_private_type_and_axiom_query": "PASS",
+    "Theorem_1": "OPEN"
+  }
+}

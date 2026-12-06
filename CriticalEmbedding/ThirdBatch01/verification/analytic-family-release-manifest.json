@@ -1,0 +1,497 @@
+{
+  "schema": "third-batch-01-analytic-family-release-v1",
+  "prepared_at_utc": "2026-12-06T23:29:37.021298+00:00",
+  "status": "ACCEPTED_TARGETED_CONSUMER_AND_EXACT_BODY_AXIOM_QUERY",
+  "theorem1_status": "OPEN",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "prepared_base_commit": "d16b9438de7a2bc567c054a4f393a1cec12b7ccb",
+  "owned_prefix": "CriticalEmbedding/ThirdBatch01/",
+  "claim_issue": 7465702482,
+  "phase_one_commit": "7f9a8e57a588793efb260807a2a099aed038a02c",
+  "phase_one_publication_issue": 7465781537,
+  "offline_recovery_commit": "85ba525578e17e87303da246165ca0b163053815",
+  "application_handoff_commit": "060f20a9604f43dd6fc6e2fb63af825674c463c4",
+  "scope": {
+    "new_public_names": [],
+    "anonymous_consumers": 1,
+    "private_audit_copy_names": [
+      "analyticPivotFamilyAudit"
+    ],
+    "whole_project_build": false,
+    "exact_global_theorem_proved": false,
+    "module": "CriticalEmbedding.ThirdBatch01.AnalyticPivotFamilyChecks",
+    "canonical_source": {
+      "bytes": 6646,
+      "git_blob": "6eeee0d139ff402e78e23c3f700ee9a6fc7fa116",
+      "sha256": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0"
+    },
+    "private_query": {
+      "bytes": 6932,
+      "git_blob": "e499c021ddd7a177f5e60b87cf9dfb049daa0fe0",
+      "sha256": "5010b2f347bbeead484b17b91af9ac80a3f25688f1d43124b4aa212a95b88b93"
+    },
+    "frozen_head": {
+      "bytes": 1863,
+      "git_blob": "80812296fff0737f9aa9bd7b9220110d1731b8b4",
+      "sha256": "e44d52a531e5d2d9ffa008d41429e831b8986695dc57290368f6bb5de777172a"
+    },
+    "type_and_body_identity": {
+      "phase_one_commit": "7f9a8e57a588793efb260807a2a099aed038a02c",
+      "plan_header": {
+        "bytes": 1863,
+        "git_blob": "80812296fff0737f9aa9bd7b9220110d1731b8b4",
+        "sha256": "e44d52a531e5d2d9ffa008d41429e831b8986695dc57290368f6bb5de777172a"
+      },
+      "canonical": {
+        "path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotFamilyChecks.lean",
+        "bytes": 6646,
+        "git_blob": "6eeee0d139ff402e78e23c3f700ee9a6fc7fa116",
+        "sha256": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0"
+      },
+      "private_query": {
+        "path": "CriticalEmbedding/ThirdBatch01/verification/AnalyticPivotFamilySignatureQuery.lean",
+        "bytes": 6932,
+        "git_blob": "e499c021ddd7a177f5e60b87cf9dfb049daa0fe0",
+        "sha256": "5010b2f347bbeead484b17b91af9ac80a3f25688f1d43124b4aa212a95b88b93"
+      },
+      "build_input_sha256_supplied": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0",
+      "binders_and_conclusion": {
+        "canonical": {
+          "bytes": 1641,
+          "git_blob": "bf47934191c208066b617919167b878b57696cdd",
+          "sha256": "e0f5aecb390517481c4559ee5b4a3648a449b51f33abf1da667e05c7961f79e2"
+        },
+        "query": {
+          "bytes": 1641,
+          "git_blob": "bf47934191c208066b617919167b878b57696cdd",
+          "sha256": "e0f5aecb390517481c4559ee5b4a3648a449b51f33abf1da667e05c7961f79e2"
+        }
+      },
+      "body_from_header_end_through_source_eof": {
+        "canonical_offset": 1863,
+        "query_offset": 1896,
+        "canonical": {
+          "bytes": 4783,
+          "git_blob": "826f4206d9c679e67b0c7b0dc2be0e57ba302296",
+          "sha256": "7feb360ff2edb86f58f3244c56d92a55d41c34a3fad384bf953307347f492904"
+        },
+        "query": {
+          "bytes": 4783,
+          "git_blob": "826f4206d9c679e67b0c7b0dc2be0e57ba302296",
+          "sha256": "7feb360ff2edb86f58f3244c56d92a55d41c34a3fad384bf953307347f492904"
+        }
+      },
+      "declaration_rename_offset": 214,
+      "query_trailer": {
+        "bytes": 253,
+        "git_blob": "857625e7c1f1c9000dfd015941f70da10d1424dc",
+        "sha256": "2862e582802fb65d47cd93d1cdc60edee63abb2f20b0c0539835569cea2937a9"
+      },
+      "full_source_recovered_byte_for_byte": true,
+      "planned_query_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/ThirdBatch01/verification/AnalyticPivotFamilySignatureQuery.lean"
+      ],
+      "scope": "Source identity only. Native results belong to the two command receipts."
+    }
+  },
+  "actual_commands": [
+    {
+      "label": "analytic-family-lease-02-build-01",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotFamilyChecks"
+      ],
+      "started_at_utc": "2026-12-06T23:17:17.498235+00:00",
+      "finished_at_utc": "2026-12-06T23:17:31.799266+00:00",
+      "seconds": 14.300351044999843,
+      "exit_code": 1,
+      "log_bytes": 2962,
+      "log_sha256": "285c6a1ff49c38b7e45027f06b7b04f314e8ed5c2fbd284ed153a68d500671de",
+      "source_snapshot_sha256": "89aa99fc3181bcef4d4e1da6d8a75619b943b03897c875445111f545cf19d868",
+      "source_count": 25,
+      "sources_unchanged": true,
+      "family_source": {
+        "bytes": 6605,
+        "git_blob": "47e1a76fef383fcbd0a2ce70196cc2bdc075ea39",
+        "sha256": "f2278eb613f7be35c44a30df5d88a710beaceec6a586d9dea833631b260e184e"
+      }
+    },
+    {
+      "label": "analytic-family-lease-02-build-02",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotFamilyChecks"
+      ],
+      "started_at_utc": "2026-12-06T23:18:34.527521+00:00",
+      "finished_at_utc": "2026-12-06T23:18:42.012232+00:00",
+      "seconds": 7.48388457100009,
+      "exit_code": 0,
+      "log_bytes": 956,
+      "log_sha256": "0230be7a5f9653f64799c919ae98f17759f261fb0494eaf357a774890bd21f01",
+      "source_snapshot_sha256": "7890bed612258276b1f29c39c95407816b3653e6f68d54167a39904bde92f157",
+      "source_count": 25,
+      "sources_unchanged": true,
+      "family_source": {
+        "bytes": 6646,
+        "git_blob": "6eeee0d139ff402e78e23c3f700ee9a6fc7fa116",
+        "sha256": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0"
+      }
+    },
+    {
+      "label": "analytic-family-lease-02-query-01",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/ThirdBatch01/verification/AnalyticPivotFamilySignatureQuery.lean"
+      ],
+      "started_at_utc": "2026-12-06T23:19:34.232912+00:00",
+      "finished_at_utc": "2026-12-06T23:19:42.518884+00:00",
+      "seconds": 8.285472488998494,
+      "exit_code": 0,
+      "log_bytes": 4698,
+      "log_sha256": "d44ac27764103290e741f571b22234f98d327fa0eb07bdfc65b5f6c0ad3d6d95",
+      "source_snapshot_sha256": "d74e1d22555a749710c4b3932ad39233a9652b45ca2f9e481b6beb54631cc9a9",
+      "source_count": 26,
+      "sources_unchanged": true,
+      "family_source": {
+        "bytes": 6646,
+        "git_blob": "6eeee0d139ff402e78e23c3f700ee9a6fc7fa116",
+        "sha256": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0"
+      }
+    }
+  ],
+  "original_request": {
+    "label": "analytic-family-lease-01",
+    "last_receipt_state": "WAITING_FOR_LOCK",
+    "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "recorded_command_count": 0,
+    "recorded_command_exit_code": null
+  },
+  "recovery": {
+    "lease": "analytic-family-lease-02",
+    "collected_session": 40923,
+    "old_session_collection": "Unknown process id 77845",
+    "old_historical_outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "guard": "Original existing flock opened r+; exact device/inode and unchanged predecessor bytes rechecked inside the lock; any new predecessor command artifacts stop the retry before native execution. No prior receipt overwritten.",
+    "serial_native_execution": true,
+    "claim_of_old_process_death": false,
+    "claim_of_global_exactly_once": false,
+    "lease_final_state": "RELEASED",
+    "released_at_utc": "2026-12-06T23:20:50.677304+00:00",
+    "release_reason": "explicit root release",
+    "wrapper_exit_code": 0,
+    "wrapper_evidence_source": "Root write_stdin collection for session 40923, after explicit release; no separate raw wrapper-output file is claimed."
+  },
+  "repair": {
+    "prior_source": {
+      "bytes": 6605,
+      "git_blob": "47e1a76fef383fcbd0a2ce70196cc2bdc075ea39",
+      "sha256": "f2278eb613f7be35c44a30df5d88a710beaceec6a586d9dea833631b260e184e"
+    },
+    "prior_exit": 1,
+    "change": "Only the last congrArg projection was given its explicit source product Matrix M N Complex x Z x T; the frozen statement and all assumptions are unchanged.",
+    "new_source": {
+      "bytes": 6646,
+      "git_blob": "6eeee0d139ff402e78e23c3f700ee9a6fc7fa116",
+      "sha256": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0"
+    },
+    "public_signature_changed": false
+  },
+  "kernel_query": {
+    "actual_private_declaration": "_private.CriticalEmbedding.ThirdBatch01.verification.AnalyticPivotFamilySignatureQuery.0.analyticPivotFamilyAudit",
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log_bytes": 4698,
+    "log_sha256": "d44ac27764103290e741f571b22234f98d327fa0eb07bdfc65b5f6c0ad3d6d95",
+    "ellipsis_count": 0,
+    "errors": 0,
+    "warnings": 0,
+    "printer": "pp.universes=true, pp.explicit=false, pp.proofs=true, pp.deepTerms=true, pp.maxSteps=1000000; inferable arguments remain implicit."
+  },
+  "runtime": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lake_version": "5.0.0-src+eb6cafb",
+    "workspace_kind": "Targeted source overlay with 24 prior accepted inputs, one new consumer and one exact-body query; not represented as a full main checkout.",
+    "packages": [
+      {
+        "name": "globalEmbedding",
+        "rev": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "tracked_clean": true
+      },
+      {
+        "name": "mathlib",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "tracked_clean": true
+      },
+      {
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "tracked_clean": true
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "tracked_clean": true
+      },
+      {
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "tracked_clean": true
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "tracked_clean": true
+      },
+      {
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "tracked_clean": true
+      },
+      {
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "tracked_clean": true
+      },
+      {
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "tracked_clean": true
+      },
+      {
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "tracked_clean": true
+      }
+    ],
+    "last_source_count": 26,
+    "source_snapshots_entry_count": 76,
+    "final_guard_sha256": "9f2977850671f61e49ad8ccd63f675107030762c9b2d276dfd4e382deb6165ff"
+  },
+  "native_archive": {
+    "path": "verification/analytic-family-native-records.json",
+    "bytes": 115894,
+    "git_blob": "fc8dae123fd5b287e85858e937be7387da7b77b4",
+    "sha256": "acea65756bfb5185a92f82bf93c9c43bc2f8315697be22fa933d6fd087714a28",
+    "file_count": 22,
+    "total_original_bytes": 337753,
+    "payload": {
+      "bytes": 349143,
+      "git_blob": "3d894f381a2d957b1626314ef7e9d7325ae81905",
+      "sha256": "b9296afaaf77919fb9af3a0c1c7ad276ac923661ffecf286f229a4ad6d677bc1"
+    },
+    "gzip": {
+      "bytes": 79353,
+      "git_blob": "0860cdf9de9ad373ddb40d2b24dc2a180c6e5e44",
+      "sha256": "55cade2e115a70658f3ecc0c58eafce739cdb713dcf92c02a85b6ee950ed702c",
+      "compression_level": 9,
+      "mtime": 0
+    },
+    "root_independent_decode": {
+      "bytes": 7883,
+      "git_blob": "5bd3e401d5917b8500cde68a36b8e38490df7317",
+      "sha256": "90878faf52b003b98428a7ef5a9ee5862a5f5c7b023b847c96f650d5ddd9e6ef"
+    },
+    "audit_independent_decode": {
+      "bytes": 1469,
+      "git_blob": "d460b40a4d51c2957a3f327e35edb77a5c6e1b0b",
+      "sha256": "be16c848ec3d7ef6a2686ffbfc3971bed912658e28e717d6230b8dc5768e36e8"
+    }
+  },
+  "original_phase_one_root_receipt_recovered": {
+    "bytes": 6915,
+    "git_blob": "062c0e7012e78492bf431ac9232db841de43dda5",
+    "sha256": "888e01492622bec70d75ff8a12138136586626975dcfd2465d09a8ef9949ba99"
+  },
+  "doc_append_guards": [
+    {
+      "path": "README.md",
+      "old": {
+        "bytes": 21469,
+        "git_blob": "3ecd4b1aa0146039650268846b3075f5a5a3aca2",
+        "sha256": "1de284f1c7a9cfa208fe8677238baae4f3009492ff049fe962b78ab4afc1a3f4"
+      },
+      "new": {
+        "bytes": 24580,
+        "git_blob": "25f5f51924b077ac892489e122af67d14a439ae2",
+        "sha256": "279bae9c8f03d5698af872518799e2408892c225d467043f5e9d2a05fe405f0c"
+      },
+      "append": {
+        "bytes": 3111,
+        "git_blob": "c56c7521545d737b11d54c9b27550bca1fb351a6",
+        "sha256": "6a67f41fd29aff16eb84ed073b0b556aeb7bba6bc02297453c7e99f5f64cf89c"
+      },
+      "old_prefix_preserved_byte_for_byte": true
+    },
+    {
+      "path": "INTERFACES.md",
+      "old": {
+        "bytes": 5558,
+        "git_blob": "d2359eefc4d6027f3ce1248b29c999d41068fb5c",
+        "sha256": "f74337f64c978fd13d9fbf126b87a74ca370eb4e7d23132519ef97915daef39f"
+      },
+      "new": {
+        "bytes": 6839,
+        "git_blob": "e562c6853f4026252550823c752b79316719c9c8",
+        "sha256": "aade8102ff3055e3190a77e5e3012b80418cf5512b72f7323275ac1c9057b592"
+      },
+      "append": {
+        "bytes": 1281,
+        "git_blob": "1548eb4eda3b3eb3f7b2651506b715822fe83e9d",
+        "sha256": "f2604dc82f0cd1fcd8513ef5d7c1bc7b8a97d218d426bb856baf9a23c43f3328"
+      },
+      "old_prefix_preserved_byte_for_byte": true
+    },
+    {
+      "path": "MovingRegisterHandoff.md",
+      "old": {
+        "bytes": 22111,
+        "git_blob": "83aaed87f66fe7482f71ad93501bc627f5a4a76c",
+        "sha256": "eae2867b395117ea83071ebffac2b45d03818d570f63f04cee2c2b7486fe8e89"
+      },
+      "new": {
+        "bytes": 23453,
+        "git_blob": "e96aa473a583c49e73944a4c6c936335e92c1440",
+        "sha256": "bde9eca80861ee3c3655ec08455cc7b6d67fc68959465c07ff99a0b5cee0c5d1"
+      },
+      "append": {
+        "bytes": 1342,
+        "git_blob": "eb7083ccc50a1e0dae9650e352cd0d84094ec89a",
+        "sha256": "ccc4f9ff7b8ba84ba9fe4aa3e5bf95070e840ee37d7e57fa1442631c7c34c485"
+      },
+      "old_prefix_preserved_byte_for_byte": true
+    },
+    {
+      "path": "AnalyticPivotFamilyCheckPlan.md",
+      "old": {
+        "bytes": 9013,
+        "git_blob": "c5b77398cb7d1c58eda9bc45b5138a76cf5a40d7",
+        "sha256": "5d200147662b63b05b4e348f135dac835b5ad78a64a610d0acd967e17982f88e"
+      },
+      "new": {
+        "bytes": 11011,
+        "git_blob": "98e9b738037cab46001de51d4f3c335959f40bc6",
+        "sha256": "3be47994d4c61bf6cbac46bc1f8f118634618253cd3d5fc79cb5a00f04da56ae"
+      },
+      "append": {
+        "bytes": 1998,
+        "git_blob": "f544bfe383008b82710a624d8b6f35657515deb3",
+        "sha256": "cad19f43f182731460a0ae290665eb821279e57ccbe97da001e84336be1fa8d5"
+      },
+      "old_prefix_preserved_byte_for_byte": true
+    }
+  ],
+  "mathematical_boundaries": [
+    "Arbitrary real normed host P and only smoothness on open O; no finite dimension, completeness, injectivity or submersion assumed.",
+    "The same p and A(p) occur in both directions and all rank-stratum image equalities.",
+    "Exact rank A(p)=r remains on both bad sets, including the rank-zero pivot.",
+    "Open O may be empty.",
+    "This consumer gives no algebraic, projective or real-locus dimension theorem and no actual common raw-parameter election."
+  ],
+  "files_except_this_manifest": [
+    {
+      "path": "README.md",
+      "bytes": 24580,
+      "git_blob": "25f5f51924b077ac892489e122af67d14a439ae2",
+      "sha256": "279bae9c8f03d5698af872518799e2408892c225d467043f5e9d2a05fe405f0c"
+    },
+    {
+      "path": "INTERFACES.md",
+      "bytes": 6839,
+      "git_blob": "e562c6853f4026252550823c752b79316719c9c8",
+      "sha256": "aade8102ff3055e3190a77e5e3012b80418cf5512b72f7323275ac1c9057b592"
+    },
+    {
+      "path": "MovingRegisterHandoff.md",
+      "bytes": 23453,
+      "git_blob": "e96aa473a583c49e73944a4c6c936335e92c1440",
+      "sha256": "bde9eca80861ee3c3655ec08455cc7b6d67fc68959465c07ff99a0b5cee0c5d1"
+    },
+    {
+      "path": "AnalyticPivotFamilyCheckPlan.md",
+      "bytes": 11011,
+      "git_blob": "98e9b738037cab46001de51d4f3c335959f40bc6",
+      "sha256": "3be47994d4c61bf6cbac46bc1f8f118634618253cd3d5fc79cb5a00f04da56ae"
+    },
+    {
+      "path": "AnalyticPivotFamilyChecks.lean",
+      "bytes": 6646,
+      "git_blob": "6eeee0d139ff402e78e23c3f700ee9a6fc7fa116",
+      "sha256": "a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0"
+    },
+    {
+      "path": "verification/AnalyticPivotFamilySignatureQuery.lean",
+      "bytes": 6932,
+      "git_blob": "e499c021ddd7a177f5e60b87cf9dfb049daa0fe0",
+      "sha256": "5010b2f347bbeead484b17b91af9ac80a3f25688f1d43124b4aa212a95b88b93"
+    },
+    {
+      "path": "verification/analytic-family-query-identity.json",
+      "bytes": 2322,
+      "git_blob": "5674c6a02bb68f2086d6052159f90528c2adcade",
+      "sha256": "153e0221ebcd3e6982f6a3894b4b4af8924ba31a58cc2341002d703f59194ef4"
+    },
+    {
+      "path": "verification/analytic-family-native-records.json",
+      "bytes": 115894,
+      "git_blob": "fc8dae123fd5b287e85858e937be7387da7b77b4",
+      "sha256": "acea65756bfb5185a92f82bf93c9c43bc2f8315697be22fa933d6fd087714a28"
+    },
+    {
+      "path": "verification/analytic-family-native-independent-review.json",
+      "bytes": 8225,
+      "git_blob": "7ff699cdc83facdc5ab816c02269c6097cd049cf",
+      "sha256": "43eb6e79deba819bd139b32b4a7546347717a1de5dd9c283e715f6f554962cd3"
+    },
+    {
+      "path": "verification/analytic-family-proof-review.md",
+      "bytes": 3132,
+      "git_blob": "e75e9834453d419ed18c7a92525c9865106156ee",
+      "sha256": "a23a89b0dfcbd3fe214d8dd7898c4cb7f6530238bcc55035cf9ac1ae8031603e"
+    },
+    {
+      "path": "verification/analytic-family-native-records-independent-decode.json",
+      "bytes": 1469,
+      "git_blob": "d460b40a4d51c2957a3f327e35edb77a5c6e1b0b",
+      "sha256": "be16c848ec3d7ef6a2686ffbfc3971bed912658e28e717d6230b8dc5768e36e8"
+    },
+    {
+      "path": "verification/analytic-family-native-records-root-verification.json",
+      "bytes": 7883,
+      "git_blob": "5bd3e401d5917b8500cde68a36b8e38490df7317",
+      "sha256": "90878faf52b003b98428a7ef5a9ee5862a5f5c7b023b847c96f650d5ddd9e6ef"
+    },
+    {
+      "path": "verification/analytic-family-recovery-01/phase1-publication.json",
+      "bytes": 6915,
+      "git_blob": "062c0e7012e78492bf431ac9232db841de43dda5",
+      "sha256": "888e01492622bec70d75ff8a12138136586626975dcfd2465d09a8ef9949ba99"
+    },
+    {
+      "path": "verification/analytic-family-application-publication.json",
+      "bytes": 5139,
+      "git_blob": "e9578f3a4a53e309ab1a9107e9d5dd03b9977112",
+      "sha256": "456288421caa7a87e2297041e128f603422d4ed97bbe3e748fa12aefd98e1386"
+    },
+    {
+      "path": "verification/analytic-family-application-independent-readback.json",
+      "bytes": 2387,
+      "git_blob": "3b5962955ee54e4cf3cf60adc7aed0cd1a55d25a",
+      "sha256": "837843eec2e21167e3c707a4165cfd03a41a32ce916eec0da63f1cf0c6d11272"
+    }
+  ],
+  "publication_gate": "Publish on fresh main with expected_sha and force=false, preserving all foreign paths; root and original audit must each read back every final file at the immutable commit. This manifest does not fabricate its own later commit or readback."
+}

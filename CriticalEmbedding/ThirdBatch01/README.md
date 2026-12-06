@@ -293,3 +293,19 @@ uses rank A = r. Normalizing all original Q entries covers the D = 0, z ≠ 0
 axis and must include off-diagonal entries. Actual held-intersection dimensions,
 real descent and the common parameter election remain open. No new public
 mathematical claim or Theorem 1 completion is asserted.
+
+## R6.F accepted: smooth families on an open parameter set
+
+The family consumer `AnalyticPivotFamilyChecks.lean` has now passed both planned native gates. It is one anonymous example and adds no public declaration. The final source has 6646 UTF-8 bytes and SHA-256 `a32438df07b08ea81f73ec2aed716782886baf5b3115c51083c365be8ad252e0`. Its entire 1863-byte frozen header is unchanged. It transports the accepted R6 chart along the same locally smooth A(p), over any real normed parameter space and an arbitrary open O. Both directions preserve p, and the image equality holds for every rank cutoff on the same exact-rank stratum.
+
+The original `analytic-family-lease-01` was uncollectable after the transport loss. Restoration found only its unchanged 267-byte waiting receipt, with no command artifacts; its historical native outcome remains UNKNOWN. The recovered managed session ID returned `Unknown process id 77845`. An explicitly labelled recovery attempt used the original shared flock, checked the old receipt and lock identity inside that lock, and left the old records untouched. The first recovery build failed at the final projection because Lean inferred its source product incorrectly. The sole repair supplies that source type; it changes only the proof body.
+
+| Actual recovery command | Exit | Duration | Evidence |
+|---|---:|---:|---|
+| `02-build-01`: original family source | 1 | 14.300351 s | 2962-byte failure log; original 25-source snapshot retained |
+| `02-build-02`: repaired family target | 0 | 7.483885 s | 2566 jobs; 956-byte log; 25 inputs unchanged |
+| `02-query-01`: exact-body private type/axiom query | 0 | 8.285472 s | 4698-byte log; 26 inputs unchanged |
+
+The query reversibly renames the anonymous declaration, preserving all 1641 type bytes and all 4783 proof-body bytes. Its actual axiom output is exactly `propext`, `Classical.choice`, `Quot.sound`; the complete readable type contains no ellipsis. The normal printer setting `pp.explicit=false` still omits inferable arguments. The final guard rechecked the 24 previously accepted sources, the two new Lean inputs and all ten tracked-clean dependency pins. The recovery lease explicitly released at `2026-12-06T23:20:50.677304+00:00`; the root collected wrapper exit 0.
+
+[Release manifest](verification/analytic-family-release-manifest.json), [exact native records](verification/analytic-family-native-records.json), [same-body identity](verification/analytic-family-query-identity.json), [independent native review](verification/analytic-family-native-independent-review.json) and [mathematical review](verification/analytic-family-proof-review.md) retain the actual evidence. The previously unavailable 6915-byte phase-one root readback was recovered exactly after restoration and is preserved in [its original receipt](verification/analytic-family-recovery-01/phase1-publication.json). Historical UNKNOWN records retain their original meaning. No whole-project or Theorem 1 acceptance is claimed: the actual common elections, algebraic/real-locus dimension estimates, geometric assembly and global endpoint remain open.

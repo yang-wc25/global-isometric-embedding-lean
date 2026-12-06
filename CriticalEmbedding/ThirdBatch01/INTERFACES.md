@@ -88,3 +88,9 @@ the held/raw equations and downstream dimension estimates remain obligations of
 the original Coefficients host. This is not a new generic pullback theorem and
 does not change the public namespace. At this phase-one publication the future
 consumer and its private audit query have no proof body or native result.
+
+## Accepted anonymous R6.F consumer
+
+`AnalyticPivotFamilyChecks.lean` consumes `registerRestrictionAnalyticPivotChart` for an arbitrary real normed host P, an open O and only `ContDiffOn ℝ ∞ A O`. Its 1863-byte published header is unchanged. The resulting open partial homeomorphism has source/target defined using the same p in O and the same nonzero selected minor of A(p). It is smooth forward on O × univ and smooth backward on its target; both coordinate directions literally preserve p. The same fixed complement Z and the rank-set image equality for every k are retained with rank A(p)=r on both sides. There is no injectivity, submersion, finite-dimensionality or completeness assumption on P or A.
+
+The canonical module contains one anonymous example, no new public name. Its targeted Lake build and its reversibly renamed private query both actually exited 0. The latter checks the exact type and proof body and prints only the three standard axioms. [Identity and hashes](verification/analytic-family-query-identity.json) and [native acceptance](verification/analytic-family-release-manifest.json) specify the checked source. This interface supplies smooth coordinate transport; it does not supply a dimension theorem or the paper's actual raw-parameter election.
