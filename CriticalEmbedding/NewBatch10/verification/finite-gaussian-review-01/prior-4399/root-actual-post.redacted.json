@@ -1,0 +1,232 @@
+{
+  "kind": "B10_public_redacted_copy_of_prior_actual_post_receipt",
+  "source_identity": {
+    "bytes": 9934,
+    "git_sha": "d3fd9e22a6548af0c8ea657e163297b70864dd5c",
+    "sha256": "e68f70418ef9f6e7e1909f80289f17aa011d799a90b49e1fdecbd66d063b4b41"
+  },
+  "source_status": "The source is the unchanged root actual post-publication receipt for 4399197c. This public copy is distinct; it does not claim the source bytes or its Git identity.",
+  "redactions": [
+    {
+      "json_path": "manual_read_only_entry_probe.error",
+      "original_string_utf8_bytes": 350,
+      "original_string_sha256": "6d146fcfebb64ce2d82641ff71526e48d12d7c5acb1e7d1b90620970afd2386b",
+      "change": "internal websocket route replaced"
+    }
+  ],
+  "preserved_receipt": {
+    "kind": "root_actual_reviews_postCAS_full_readback",
+    "started_utc": "2026-12-06 14:16:17 UTC",
+    "completed_utc": "2026-12-06 14:16:22 UTC",
+    "actual_CAS": {
+      "started_utc": "2026-12-06 14:15:21 UTC",
+      "completed_utc": "2026-12-06 14:15:22 UTC",
+      "expected_sha": "c6953b1cf3c0248e4258628adcf4c069f5687f1d",
+      "force": false,
+      "returned_success": true
+    },
+    "main_before": "4399197c02501ab2f9bf7fa7001a93bbd31d182c",
+    "main_after": "4399197c02501ab2f9bf7fa7001a93bbd31d182c",
+    "commit": "4399197c02501ab2f9bf7fa7001a93bbd31d182c",
+    "parent": "c6953b1cf3c0248e4258628adcf4c069f5687f1d",
+    "tree": "19dc74608e6adb3f9d322d1eb7e9cfa7593ef205",
+    "complete_parent_files": 11303,
+    "complete_current_files": 11329,
+    "old_files_preserved": 11303,
+    "added_full_reads": 26,
+    "added_utf8_bytes": 193208,
+    "new_lean_sources": 0,
+    "new_names": 0,
+    "new_claims": 0,
+    "package_native_commands": 0,
+    "manual_read_only_entry_probe": {
+      "status": "failed_before_process_creation",
+      "error": "exec_command failed: CreateProcess { message: \"Io(Custom { kind: Other, error: \\\"failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket `wss://<redacted-internal-route>/`: HTTP error: 502 Bad Gateway\\\" })\" }"
+    },
+    "Theorem1": "OPEN",
+    "full_reads": [
+      {
+        "path": "CriticalEmbedding/NewBatch10/FirstJetConsumerReuseReview.md",
+        "bytes": 15574,
+        "git_sha": "8cbce12031cc611bd5a4229f1c3735e5fd432943",
+        "sha256": "ac2843afc1cfaaf91bb64a066d0a9b4c6a057e6f2f8c1cf3d3c7f18d8b01f09f",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/P02ReuseBoundaryReview.md",
+        "bytes": 15555,
+        "git_sha": "fe4bb26310165f7cccee214f20fd2c9097534b9c",
+        "sha256": "d91ade627f6a5f24cf614e3933e0a67d00670af1983837a3a71fc2ca71ff196c",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/first-jet-candidate-v1.md",
+        "bytes": 14414,
+        "git_sha": "461ea851489db085e0f0477c1533c966fd7b62de",
+        "sha256": "eea25cd0ae9903486675a3eabe50cb733ea5e7cf776f13de0039f59eb4fe618f",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/first-jet-candidate-v2.md",
+        "bytes": 14952,
+        "git_sha": "eeda1022302bacd984325719be9086ea01f61b3d",
+        "sha256": "8a62afc43274435c84b1cdf9c1481437c0118f05104e08963c559342ca500b4a",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/first-jet-v1-independent-changes-requested.json",
+        "bytes": 1220,
+        "git_sha": "6a25263d59b3eda414509ea9288ac59151f157a7",
+        "sha256": "6d44905b4cdae776f3af3c9214fa9d0d8fe4abce8f59cec7dad7a890719848c5",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/first-jet-v2-definitions-review.json",
+        "bytes": 744,
+        "git_sha": "3b1c00a35bc28258efa043f5c12bd27a21a10606",
+        "sha256": "66dace6049c66c6225f2dc8cfc3f22c4653b1fc80b45f46811f9ca09af0208c2",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/p02-candidate-v1.md",
+        "bytes": 14267,
+        "git_sha": "21255b467f45bc79e35bca506f22b4ac285a9de9",
+        "sha256": "8b9d8d5d6d0304a3e3c1fab0621c87c406efa0b65624963ce9b156e9201999ef",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/p02-candidate-v2.md",
+        "bytes": 15398,
+        "git_sha": "9e20341b01906884c436de30f8f6a3e01f4ce78b",
+        "sha256": "99d5dbc04326b5f80452296b129215b8fd58b7e9ca5651de00bd689aedf6b77e",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/p02-v1-definitions-clarifications.json",
+        "bytes": 622,
+        "git_sha": "aa348b9e4e26317765949b8e4529020308bec8f8",
+        "sha256": "c7b47914afb9f5b2033c02ef1b31253d28616ffa302f51f8d4805a34188385d3",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/foreign-main-c695-root-readback.json",
+        "bytes": 7162,
+        "git_sha": "176e3eed18ada8c47944e0eeffafd1befbce1b82",
+        "sha256": "6cd10de056239657ab2f6f89eab3c31bb1f52ba7f0d9551c68862bfda565565c",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/p02-planned-paths-at-b304.json",
+        "bytes": 1718,
+        "git_sha": "d1e8f450b361d892735b9c4e17abdf9cd927982f",
+        "sha256": "1c2da9f41b06f69b45bcc20507e63a3d6eb6de9c6c6fcf4aaa2a3b3d8e463f93",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/original-entry-probe.json",
+        "bytes": 830,
+        "git_sha": "215affadb09693433962ffbc87e527f3d4bd7283",
+        "sha256": "0495f147313b89598a5d19426a5fdc451e4b6cc8694849a4902e3c73082f8474",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/prior-b304/root-actual-post-readback.json",
+        "bytes": 50034,
+        "git_sha": "57549f5a8a6bce0d41be2a9575408ee182060659",
+        "sha256": "e8beb09ef0e55e5686cf71c289b498cc74a4242141536d44ec5a4f866b76014b",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/prior-b304/independent-actual-post-readback.json",
+        "bytes": 1284,
+        "git_sha": "58a7ffe3838900df92ab944838a2ea3533f1395e",
+        "sha256": "29f54ee368123e1d53979be361f8f529c5b693201f7a0607712c7b2baabdc840",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/prior-b304/independent-notice-readback.json",
+        "bytes": 1053,
+        "git_sha": "ea70ed329a8d589f6636f8527fb3a4ce57484c4c",
+        "sha256": "8f1c7a01cb7f8a95f43b5b515736a6c17cd8ffc7550c2fc16adf5b6742ccbfa0",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/prior-b304/publication-notice.body.md",
+        "bytes": 4948,
+        "git_sha": "d01e8a20c9a4355879ed9e4128225a99f45d5e8a",
+        "sha256": "0c9143a51480dcf38c4e341bcf70d2baa467b8501f97339601172e15f654fafb",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/first-jet-v3-definitions-review.json",
+        "bytes": 478,
+        "git_sha": "fd747a043452568a70b5a95a4ab5ac6e005cc496",
+        "sha256": "8c3cbcacbe0d6591eeba4f338d9b5c6dbe6050b39c66d2aabb3e4913b87db01f",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/first-jet-v3-proof-review.json",
+        "bytes": 818,
+        "git_sha": "89f7b9001906112091cf197145d128ad042da409",
+        "sha256": "667016fc4ad3c365d7960e8833befcda1c91da0cc25283fd20c86a7a04872567",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/first-jet-v3-independent-review.json",
+        "bytes": 1286,
+        "git_sha": "ef18755d15912de0b162a41d297bb1872083697f",
+        "sha256": "91ef6d717208cd4a1b8bbe21f8fdc788290b0f5bb656a3bcb91c1a1675583d85",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/p02-v3-definitions-review.json",
+        "bytes": 513,
+        "git_sha": "1d93a47f56d1de73bbf8b4914e43e8074312ab97",
+        "sha256": "4bdbe6c3271497a126f1aa83dc9640b3b4a94ab2e74adfeab3d361764d81fbf8",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/p02-v3-proof-review.json",
+        "bytes": 777,
+        "git_sha": "3b8f8a68ea5438d9dcd8a6a981030a29bb3ff30a",
+        "sha256": "e20df505fadc2985e753dd6d210a8df50c72d08e55009797be0e66f590dd4ce5",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/p02-v3-independent-review.json",
+        "bytes": 1362,
+        "git_sha": "2020a2974ded1bd2fb9671f918c217bfc5685ee5",
+        "sha256": "d5ff8530ce2208144c8cc395b46c5a76d1c59839a20c029c4a29e56bdb0e9b61",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/p02-v1-independent-changes-requested.json",
+        "bytes": 1271,
+        "git_sha": "a9dd4c1aad0a45d538bfb476aaf23e6e7652b854",
+        "sha256": "bcc3db9e2e7b9c766fd37932d3bc58d29ccebbdd9644ca64e2a61db295008b01",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/primary-source-inventory.json",
+        "bytes": 14777,
+        "git_sha": "971ae05c2dd417702cc1c4508489f540b484ddda",
+        "sha256": "baab67e222eb15ce7973967706d68a8a64a6dc716d56ba2b9d06b4a1c3f27962",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/README.md",
+        "bytes": 2712,
+        "git_sha": "132f37f6c87857e6913066f9e159563127fdabfa",
+        "sha256": "fa2b74256d48dd90508c4e82d363b0bb9f7f34f45f94bcbaabae3864368f016b",
+        "exact_original_bytes": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/consumer-reuse-review-01/publication-manifest.json",
+        "bytes": 9439,
+        "git_sha": "74bc4d0cc6c0545bf622204a747eb77963c82c58",
+        "sha256": "cf9e984d52bc5f2dc7dd30a15f16d8ab4576a8547d4d718bd5e977797f87f7e8",
+        "exact_original_bytes": true
+      }
+    ]
+  }
+}

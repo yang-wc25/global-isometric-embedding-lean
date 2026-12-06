@@ -1,0 +1,20 @@
+{
+  "kind": "B10_original_entry_readonly_probe_public_redaction",
+  "started_at_utc": "2026-12-06 14:30:57 UTC",
+  "completed_at_utc": "2026-12-06 14:31:02 UTC",
+  "command": {
+    "cmd": "pwd",
+    "workdir": "/workspace/scratch/b4ae3891f810",
+    "shell": "/bin/bash",
+    "login": false,
+    "yield_time_ms": 1000
+  },
+  "original_error_identity": {
+    "utf8_bytes": 350,
+    "sha256": "6d146fcfebb64ce2d82641ff71526e48d12d7c5acb1e7d1b90620970afd2386b"
+  },
+  "diagnostic": "exec_command failed: CreateProcess { message: \"Io(Custom { kind: Other, error: \\\"failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket `wss://<redacted-internal-route>/`: HTTP error: 502 Bad Gateway\\\" })\" }",
+  "result": "Capability query failed before process creation with HTTP 502. No process, native execution, or exit code exists for this attempt.",
+  "redaction": "Only the internal websocket route is omitted from the diagnostic. The original tool-returned error string is retained in the conversation record and hashed above.",
+  "native_lean_or_lake_runs": 0
+}

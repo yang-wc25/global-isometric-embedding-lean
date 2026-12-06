@@ -1,0 +1,44 @@
+{
+  "kind": "B10_finite_gaussian_public_diagnostic_provenance",
+  "assembled_at_utc": "2026-12-06 14:53:16 UTC",
+  "superseded_candidate": "a547c770a7d65c04157865a2d2a49e70300f91a1",
+  "superseded_candidate_main_update_attempts": 0,
+  "reason": "Independent prepublication review found internal websocket routes in two diagnostics. The replacement packet omits those routes while preserving exact source identities and all substantive facts.",
+  "original_error_string": {
+    "utf8_bytes": 350,
+    "sha256": "6d146fcfebb64ce2d82641ff71526e48d12d7c5acb1e7d1b90620970afd2386b"
+  },
+  "original_tool_return_location": "conversation tool record",
+  "current_probe_public_record": {
+    "bytes": 1125,
+    "git_sha": "024e5201d427165ac0be4fdf8829aa9e565bd4dc",
+    "sha256": "c5b65f62d0cca3cdfc6314b4ee917abf550a92663d1b09e19f28beea620b28bb"
+  },
+  "prior_4399_root_original_receipt": {
+    "bytes": 9934,
+    "git_sha": "d3fd9e22a6548af0c8ea657e163297b70864dd5c",
+    "sha256": "e68f70418ef9f6e7e1909f80289f17aa011d799a90b49e1fdecbd66d063b4b41"
+  },
+  "prior_4399_root_public_redacted_copy": {
+    "bytes": 11041,
+    "git_sha": "f5f570cc7c1e2df38e2e289a4e7a9787d64d675d",
+    "sha256": "dc03ff4ae2f5752ab9132af35ec9b2361bdbd60283bd98b770c6ae10670b8c7e"
+  },
+  "historical_independent_original_receipt": {
+    "bytes": 1177,
+    "git_sha": "70d284959c4008b29d6ae20e586c44dce94319c8",
+    "sha256": "eb7ef8c5afb9e06bc11e838ed5be2bc10ffcb0a022fe7c6dd94e036144803b76"
+  },
+  "historical_notice_original_receipt": {
+    "bytes": 1104,
+    "git_sha": "a8908efef7c76d2a64904c6ee036a1f321397926",
+    "sha256": "50d45bd5ee42a821dd46b340ded24fec7cd35505e75d67dae9f487f5066e0633"
+  },
+  "other_prior_files_unchanged": true,
+  "mathematical_text_v3_to_v4_unchanged": true,
+  "only_document_change_line": 231,
+  "raw_diagnostics_not_in_this_public_packet": true,
+  "native_commands": 0,
+  "new_claims": 0,
+  "theorem_1": "OPEN"
+}

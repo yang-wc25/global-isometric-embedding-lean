@@ -1,0 +1,230 @@
+{
+  "kind": "B10_finite_gaussian_review_primary_sources",
+  "assembled_at_utc": "2026-12-06 14:45:08 UTC",
+  "project_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+  "content_rule": "Full source bodies were read from their pinned revisions or retained unchanged from 4399197c; all project content identities were compared with the complete 4b43 tree. Source review is not native compilation.",
+  "count": 22,
+  "total_full_content_bytes": 604097,
+  "sources": [
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/Correction/Phase1/PROOF_BLUEPRINT.md",
+      "bytes": 39851,
+      "git_sha": "0ad4c6d53de15cfb94b9ff029734b2c0d92e4f27",
+      "sha256": "f12d17b514a98b4a24340fb3b49370080ca9f5f16d4051ddb47742a506abbdb6",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/NewBatch10/HermiteSubstitutionHandoff.md",
+      "bytes": 13659,
+      "git_sha": "58ec0524051dcede6a0000579d6c159c85f54b09",
+      "sha256": "34dbd032819414f1a8a9d9c50e1d3037d11ddba44d6fe14e5fc3a3f03233b266",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding",
+      "pinned_reference": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+      "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+      "bytes": 262476,
+      "git_sha": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+      "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": false
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/Correction/Phase1/GaussianPolynomialRows.lean",
+      "bytes": 6177,
+      "git_sha": "4058df96ab3e4c8165abd4ffb92abb117d2627b9",
+      "sha256": "3a4b150837369a5fd8dc6b2c8fc7d5daaee4ad710bbd2eaef9ee10a81d19fcfe",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean",
+      "bytes": 6035,
+      "git_sha": "5f582d963631ec4eb871c051872c4a2c1d0f430e",
+      "sha256": "267ad13c7aba94f8c1bc875d9ea2b7f034b2233c3e5fb7224bbc0a6866ab61b6",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pinned_reference": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/MvPolynomial/Basic.lean",
+      "bytes": 8835,
+      "git_sha": "f473278c9f12fe8fa940d044c46849ff14f430a1",
+      "sha256": "935a8f967e0268ced4e2265f8b4112380b1fc105bde662a0ba1ae7eef559acd9",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": false
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pinned_reference": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/MvPolynomial/Homogeneous.lean",
+      "bytes": 28979,
+      "git_sha": "192a45c4da74cd530119215b49b638a90a87c6af",
+      "sha256": "b39c0dfe5de107efdb5ec74c13e248777ba5d8d0acf9d37e363d9b2159a6148f",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": false
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean",
+      "bytes": 4626,
+      "git_sha": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "sha256": "3ac3ccebd11c88ba262a9a38bed85368cdcea3440af8436b92bde6607828479a",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickOperators.lean",
+      "bytes": 4821,
+      "git_sha": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98",
+      "sha256": "3bcc973efe465e0f593cbe61d728188ec6f7f77fad5b3b2edc43dc61872a980f",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.lean",
+      "bytes": 1371,
+      "git_sha": "23ed53006b6862bef48bf9543b2ab370098530ec",
+      "sha256": "a35e2a54416dca1200a702b635383a342360079a149a3a0d5acc36a8d18ef78f",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean",
+      "bytes": 1351,
+      "git_sha": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be",
+      "sha256": "df14db4335d1b9135783d522cfa62e387a08b9fe194b4c58df52a65b484119bc",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pinned_reference": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Matrix/Block.lean",
+      "bytes": 21686,
+      "git_sha": "bfcbb5849c83fd4d16faa5cf4a71bfe863db33da",
+      "sha256": "69d2dbc8ce383ea5ed9c42590a91b3fbca53c588bcf0885ef687052321350dd8",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": false
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pinned_reference": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean",
+      "bytes": 32769,
+      "git_sha": "ed214e519f9c71ca72817ab8e78108c833721177",
+      "sha256": "c8fae71669172ff1aadacfa7bf5e87f1a43484b757b71729010a40a46c44e99b",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": false
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/Correction/Phase1/HermiteFiniteCurlInverse.lean",
+      "bytes": 5875,
+      "git_sha": "a88d1488a00fd179342d809213e5d86b4440c802",
+      "sha256": "d7f38b5db593ed7b479d5d5c3aa39fdacadbb3b7a5afbc77aea9e297e5e74108",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pinned_reference": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/MvPolynomial/WeightedHomogeneous.lean",
+      "bytes": 31830,
+      "git_sha": "17cbeeb3b51b5d5b59c8044ad636fc92fc1686aa",
+      "sha256": "8b4377fe0e85e65f68fa96c15a0563578421c6e9c5d7eed279a43c1c729d47bc",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": false
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pinned_reference": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/MvPolynomial/EulerIdentity.lean",
+      "bytes": 3247,
+      "git_sha": "5d1fd6fb04d517c860806a48b9e23f2ce52ebe17",
+      "sha256": "4ac5663c805b72917ca8bb1b778101a8e82cd9be3d8c74ac5fb7f614d5eed037",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": false
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean",
+      "bytes": 12473,
+      "git_sha": "cfcdb2bcd3d272418977def9f196c30bec81a83b",
+      "sha256": "304738562f76ebe60f3d436e229c15859bd78be27ea33cd8e7af1856c7a04772",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pinned_reference": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Complex/Basic.lean",
+      "bytes": 27253,
+      "git_sha": "715a26a47ce2ed5ed78ce6fef11fcc25e1063700",
+      "sha256": "b0853cb846060f8762aa1e292c97e3c0bd35fc7bc84f8ddffdd744fc0326bdee",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": false
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pinned_reference": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+      "bytes": 48056,
+      "git_sha": "c36d516222b580b03d899cddcf972f6447575dc9",
+      "sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": false
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean",
+      "bytes": 8546,
+      "git_sha": "38b46fa873711af668ae2c8bd6147e3b68e3fa85",
+      "sha256": "85e8f1f18a0f5fbcb401b5a82e89d2588c04c012943527cd5fa43f1c3f3736b7",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/Correction/Phase1/INDEPENDENT_AUDIT.md",
+      "bytes": 27588,
+      "git_sha": "124bfd9468f8f86debbb6e2700bd164195ffc57f",
+      "sha256": "6f7027dbaaff623bab0f371041c16ba53add5e956abe7ed00ab0213bd685873b",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "pinned_reference": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+      "path": "CriticalEmbedding/Correction/Phase1/QuarticLowDefectBounds.lean",
+      "bytes": 6593,
+      "git_sha": "eb7055c5b87a389e2b647380bc77ea19592dc877",
+      "sha256": "bf55c1d6ddb1462c7487a7db7c4fb479bb1b4409dee343f303ef15b57f79c93c",
+      "full_content_read": true,
+      "current_project_tree_identity_checked": true
+    }
+  ]
+}

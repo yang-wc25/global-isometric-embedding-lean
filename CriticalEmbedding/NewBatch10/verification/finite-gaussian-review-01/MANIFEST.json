@@ -1,0 +1,257 @@
+{
+  "kind": "B10_finite_gaussian_source_review_manifest",
+  "publication_base": "4b43bf5e17bad031dba8bbac4737139e5252b038",
+  "canonical_document_version": 4,
+  "scope": "Original #8 finite solver reuse; no new implementation claim",
+  "files_excluding_this_manifest": 26,
+  "bytes_excluding_this_manifest": 183996,
+  "new_lean_files": 0,
+  "new_accepted_names": 0,
+  "new_claims": 0,
+  "new_native_commands": 0,
+  "accepted_B10_names": 106,
+  "source_review_tickets": 11,
+  "source_inventory_count": 22,
+  "source_inventory_full_bytes": 604097,
+  "superseded_candidate_not_submitted_to_main": "a547c770a7d65c04157865a2d2a49e70300f91a1",
+  "public_diagnostic_copies_explicitly_redacted": true,
+  "historical_R3_R4": "UNKNOWN",
+  "original_full_main_R5": "UNEXECUTED",
+  "theorem_1": "OPEN",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FiniteGaussianPolynomialReuseReview.md",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 30491,
+      "git_sha": "1329e4cd3f5a1818529d3619df3fa4bed8f614df",
+      "sha256": "93da8cc8ea6f3b381de4408533409ba22991808c1a7a7941166c768c4db548be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/draft-v1.md",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 28783,
+      "git_sha": "59e5167b82bd3fccc7c61da0d445fdc0b153f527",
+      "sha256": "56dbff45fd9f84732ef6474731107fbe4980b9cdab4be1621a0ce83e922ea77c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/draft-v2.md",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 29765,
+      "git_sha": "9bf0e21c5faf20b31cfe0935d2f1d6e8c1913b71",
+      "sha256": "f413b5554e6e3dfa4c43ce7db1cc36115c1554cf6035cb3f79f94510825043c7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/finite-filtration-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 1552,
+      "git_sha": "f5bf5e6e27e9460c3462469c91469db99863e4f8",
+      "sha256": "2ae2823e3f821506272b1882496867487da56f8f739e7c395e8d05b367312c7d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/active-degree-primitive-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 1184,
+      "git_sha": "b9ef440ace0164dd998f2900eb31fcee453c8faf",
+      "sha256": "b30bef41503f4f869181888097d2f9f18c82b4894baed711a74cad41435c0881"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/v2-definitions-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 825,
+      "git_sha": "8b3b1b765c0139884158a0e533a1ccd8318b3af6",
+      "sha256": "e5b849f12b0b4720b7737c67b98eb258f7498b20b022ca59a9cbca56797dd246"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/v2-proof-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 921,
+      "git_sha": "7d60b9ad6a19e19cb4426c367a9976d215ed18cb",
+      "sha256": "c01120afc8611cea1d9dd18be1a387d85163e96cd107a0199175e236214a759d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/v2-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 1478,
+      "git_sha": "0697170dd699244d71df3033b54e76172f74babd",
+      "sha256": "bdc5a31ab6c14263eda9366556625098d51b5e68bbfe2aa8e30719cb55b21a94"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/v3-definitions-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 756,
+      "git_sha": "5c20eb06f52722628402ad2a6c67898ae5a16fd7",
+      "sha256": "c91026266e1838546f98e7c8809675cdc705045ea96dd1f5632acc71e9a79caf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/v3-proof-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 661,
+      "git_sha": "73f01a99e09bd7523a3d4afd1b622362da65e36b",
+      "sha256": "431a12c34fb9e3741e2e26430e7fd1020e246d91e959caf9ee8c4bd10b1ba29a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/v3-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 1165,
+      "git_sha": "43cb559d4e8e181bfb0cee879969901bdbbde13f",
+      "sha256": "2d7e0c27ce0f244e6e3a861d9839686480e27df4c2af54862642c9bc429c65ec"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/primary-source-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 10790,
+      "git_sha": "bc9d181a435e0f7245f7c272e03545d4ad1bab15",
+      "sha256": "63063af8a0a6e18d4d01d30793e0e12fcb98783a065f2b151a1702de9ebfa20b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/foreign-main-4b43-root-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 10302,
+      "git_sha": "129e6ba940bbefb52c555c6ea3b28b730fd8012f",
+      "sha256": "29cfffd5e16226ca57ec58ac9adeda28e360123f27d76a8afa0f81c24f1c5a23"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/original-entry-probe.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 1125,
+      "git_sha": "024e5201d427165ac0be4fdf8829aa9e565bd4dc",
+      "sha256": "c5b65f62d0cca3cdfc6314b4ee917abf550a92663d1b09e19f28beea620b28bb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/prior-4399/root-actual-post.redacted.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 11041,
+      "git_sha": "f5f570cc7c1e2df38e2e289a4e7a9787d64d675d",
+      "sha256": "dc03ff4ae2f5752ab9132af35ec9b2361bdbd60283bd98b770c6ae10670b8c7e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/prior-4399/independent-actual-post.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 1177,
+      "git_sha": "70d284959c4008b29d6ae20e586c44dce94319c8",
+      "sha256": "eb7ef8c5afb9e06bc11e838ed5be2bc10ffcb0a022fe7c6dd94e036144803b76"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/prior-4399/notice-independent-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 1104,
+      "git_sha": "a8908efef7c76d2a64904c6ee036a1f321397926",
+      "sha256": "50d45bd5ee42a821dd46b340ded24fec7cd35505e75d67dae9f487f5066e0633"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/prior-4399/publication-comment.md",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 4473,
+      "git_sha": "d944396cd349e4decd471d135ab36224c4a1ecb5",
+      "sha256": "186e38fdc3727b3766e3ad408ff94deb9c3e9194aa069d29047be5533fbfd182"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 4127,
+      "git_sha": "b86a6355c47a8b03eb6d2efcb52bbc05b7e2c6c7",
+      "sha256": "c0b3566a82213ebb77add019b7e2da8d513726ebd28af340d6b5bd5efb997699"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/draft-v3.md",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 30369,
+      "git_sha": "0bf17f526aa727e8f69770723abc4c0f9a8243b3",
+      "sha256": "e2c0740d4909a38460f18136398709ba3ec5ee648b437255412c174aa78544c6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/v4-definitions-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 447,
+      "git_sha": "974f4889c4bbbad94453ab427f5fed45e87f14a5",
+      "sha256": "3d9963261c85224a71894f893868608eb2985849b5a5fd0d2491c3a95c4ec1fd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/v4-proof-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 429,
+      "git_sha": "b60c3098af45a6fc11b1bf45c280fde823abc94b",
+      "sha256": "3fe3f0d0a202410356f99e7bbf16575c98ac7459b41dbe3dd41405f13e5f0506"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/v4-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 684,
+      "git_sha": "d5e4d9c7fd7b14cd27b4828a047c72e6d0b75364",
+      "sha256": "6f20e13857260cd598d3433cc763b1fc4aefbb3875f00f792adedd841d66992c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/superseded-candidate/root-pre.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 7058,
+      "git_sha": "96c31a78dd5e9a89a7a568c6201c28c7065ca982",
+      "sha256": "f5275f2eeb5b355e59fa7bcdee5f9d6d3cf25d6c719c2aee4907f4954d398e2c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/superseded-candidate/independent-pre-changes.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 1372,
+      "git_sha": "636848301b0b0433d1c55fa5ce2977abfb330eec",
+      "sha256": "038a4b5ff4d78f9e8e646e61eb6c32b48b8061a658501b6717db98ceb2c3e9cd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/finite-gaussian-review-01/public-diagnostic-provenance.json",
+      "mode": "100644",
+      "type": "blob",
+      "encoding": "utf-8",
+      "bytes": 1917,
+      "git_sha": "8abb66879b572bd754ce7773a8173851876ee0ca",
+      "sha256": "3c5167faed68af8ca664137ca1f7f7afb52580333a91029c044d0b66ee991807"
+    }
+  ]
+}
