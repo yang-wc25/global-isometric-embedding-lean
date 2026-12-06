@@ -1,0 +1,188 @@
+{
+  "recorded_utc": "2026-12-06T21:03:28.301041+00:00",
+  "phase1_commit": "bd5f994351397e0706c5235ebc975831b04e2d84",
+  "claim_comment": 7464538224,
+  "candidate_status": "IMPLEMENTED_UNCOMPILED",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/sources/StrongDonorUniformGramChecks.lean.source.txt",
+      "original": "repo/CriticalEmbedding/ThirdBatch07/StrongDonorUniformGramChecks.lean",
+      "bytes": 5326,
+      "git": "b46d1fc9b0a4b33b3d52537d16fb14df14bd501c",
+      "sha256": "3c8194208d91b99e36234740cbad9121a1d48d22e8de5743410724a7b6c3fd8e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/assembly/private-first.lean.source.txt",
+      "original": "intake/c07-r12-private-first.lean.txt",
+      "bytes": 4217,
+      "git": "5fa14bbd682bca7d36e4ed92f93d0869db13532a",
+      "sha256": "6777623339107631c57cdc193dfd30584754bbecbe8fe85938f86dd68ce55284"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/assembly/independent-example.lean.source.txt",
+      "original": "intake/c07-r12-independent-example.lean.txt",
+      "bytes": 1108,
+      "git": "f6dabf9fb1f73e7376973394b400df8f27e3d496",
+      "sha256": "7c4f5f37283a3b0136f3503405a202bf37741aabffdf2f367208df5f4d80e1ce"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/assembly/assembly.json",
+      "original": "intake/c07-r12-assembly.json",
+      "bytes": 1596,
+      "git": "631f83e35309bd665a42992831548dd26c34bbe5",
+      "sha256": "e0c858e76f069b9d3c7acff1a523c3a3969878148d3f80bcf870b662a10198bb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/imports.json",
+      "original": "intake/c07-r12-import-closure.json",
+      "bytes": 9351,
+      "git": "660d79767ffe6f5ebd04c890750e048dc1e64c4c",
+      "sha256": "efa10765883b1fdc9f18b1ee4458e25700c86b3713c75b258ec19ed0d2dc66e1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/phase1/root-post.json",
+      "original": "repo/CriticalEmbedding/ThirdBatch07/verification/strong-donor-uniform-gram-phase1-post.json",
+      "bytes": 5167,
+      "git": "bb95bd4bfec7ff2abb80c267e28a85caf16710fd",
+      "sha256": "ac2eec5899cbe7509cc76839533678b0a61feaae31762abd49d80d48dd20d221"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/phase1/independent-post.json",
+      "original": "intake/c07-r12-phase1-audit-readback.json",
+      "bytes": 2723,
+      "git": "56c99fa33673afe49582a06ce7ea69af6ae72fea",
+      "sha256": "7f3f8c452dab3e79e818a68dbe7372099daa40ced36e2c7444a6d9f0102280ee"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/future-all-minimal-imports.md",
+      "original": "intake/c07-future-all-minimal-imports.md",
+      "bytes": 4463,
+      "git": "a434fb0c63e99564c64d5f97b7ff521bc91ba3cd",
+      "sha256": "c56b2b54c3fefaede1de5ac3d23a08b315946c2d6d01df75aec9236c4ed97593"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/native-verification-order.md",
+      "original": "intake/c07-pending-native-verification-order.md",
+      "bytes": 11761,
+      "git": "fc84943c69404ff1860b24013eb5ee9169f4d8a9",
+      "sha256": "73deb1a14b9129e55cc1affc0512976ebe0ab1593333ad4a2d73431add7c049a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/native-verification-order-first.md",
+      "original": "intake/c07-pending-native-verification-order-first-2ad6ee94.md",
+      "bytes": 9828,
+      "git": "2ad6ee94cfba4e562f24b5907cd8332a3c07cedb",
+      "sha256": "5c09a8c89fe8d71aec7ccea8a63c77dbc469a3eb498b38619db445aa8cc08f8c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/plans/complete-type-and-anonymous-evidence.md",
+      "original": "intake/c07-complete-type-and-anonymous-evidence.md",
+      "bytes": 6877,
+      "git": "945155748f47b20a3ac61ba34f9779ea83c3a794",
+      "sha256": "8b4b4274c962eacfef607f1acec5acb4a358d8fde2148108e43bb168fe979782"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/current.py.source.txt",
+      "original": "build-logs/collect-producer-completion.py",
+      "bytes": 11494,
+      "git": "b8e463cc0d15f0ecd3f8dedb67ab627779216951",
+      "sha256": "9e7a1f72085d9bdf4d0de07030e95aa23391b6d32a045389f611de298bd416dc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/first.py.source.txt",
+      "original": "build-logs/collect-producer-completion-first-831b13b1.py.txt",
+      "bytes": 7534,
+      "git": "831b13b19f777a781b4aa2d388ab58e26a7f85b6",
+      "sha256": "f883ff1d190547e3e4411b4cb6a0a1954e861cdea87feb6f973c90bfed873f78"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/second.py.source.txt",
+      "original": "build-logs/collect-producer-completion-second-c8c07520.py.txt",
+      "bytes": 11643,
+      "git": "c8c075204e70a216e6f87a90ba750ef80203d04a",
+      "sha256": "d29bcf21f206a921aa2a8da40112aa8c6f7f4b61030db2629eefb4a7379ec34a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/independent-review.md",
+      "original": "intake/c07-producer-collector-static-review.md",
+      "bytes": 2253,
+      "git": "cd7d1534892ab0510920d208b25e6561f580454a",
+      "sha256": "b3a94f9b327383834c68985b0ea249a180fdaec6d5fcb7be624607b6eab6553e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r12-candidate-and-validation-01/collectors/atomic-filesystem-check.json",
+      "original": "intake/c07-collector-atomic-publish-check.json",
+      "bytes": 504,
+      "git": "42ab8522f3386a6cd72fe1e3ac4d8ccaba3ca612",
+      "sha256": "95cfd705a2cd1e245100575cb9af276877a226c81a00b07767085e1df470eec7"
+    }
+  ],
+  "payload_files": 16,
+  "payload_bytes": 95845,
+  "current_queue_observed": [
+    {
+      "label": "q1-attempt02",
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "receipt": {
+        "bytes": 6473,
+        "git": "8302fb69ff5230da4a270643dd8ab6ac5cdac15f",
+        "sha256": "46e18440a5e34d855b1debf582ab8a972b8d57bbee74675ecb5076fa07619f37"
+      },
+      "recursive_project_inputs": 25,
+      "config_inputs": 3,
+      "changed_inputs": []
+    },
+    {
+      "label": "r4-attempt02",
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "receipt": {
+        "bytes": 6024,
+        "git": "c69779729e6eacba0257b2ed9a5d0b69bbc79c00",
+        "sha256": "3c2efa198395e6afa2b8393b9292d59c98827c76e3d1fe8de81044034e54d561"
+      },
+      "recursive_project_inputs": 23,
+      "config_inputs": 3,
+      "changed_inputs": []
+    },
+    {
+      "label": "q2-attempt02",
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "receipt": {
+        "bytes": 6013,
+        "git": "30b327e81cb48a09a5ab1bb79453e89294f71d5d",
+        "sha256": "cfa9578b32184665f719c1754ff756158fa8de9aee1157fd055707a4c8bc6e1a"
+      },
+      "recursive_project_inputs": 23,
+      "config_inputs": 3,
+      "changed_inputs": []
+    },
+    {
+      "label": "r6-attempt01",
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "receipt": {
+        "bytes": 6035,
+        "git": "c04f595147f4aaae3b11d1dd0356fafa05d7f70e",
+        "sha256": "f848deec5dc3746b135d9360eb4667f273d1fb0c1f8813e2b3e5711ca7658be9"
+      },
+      "recursive_project_inputs": 23,
+      "config_inputs": 3,
+      "changed_inputs": []
+    }
+  ],
+  "new_canonical_lean_files_in_archive": 0,
+  "new_public_names": 0,
+  "new_native_acceptances": 0,
+  "accepted_public_theorems": 10,
+  "accepted_public_definitions": 5,
+  "theorem1": "OPEN",
+  "notes": [
+    "R12 private proof was written only after root and independent complete phase-one readbacks.",
+    "The producer-completion collector was not invoked. Only its atomic no-replace filesystem function was tested in temporary directories.",
+    "The nine ordinary examples are strict type consumers; their named public axiom queries do not name the erased examples. Optional same-body private diagnostics remain a plan.",
+    "All.lean, Checks.lean, four native requests and their recursive source/configuration inputs remain unchanged."
+  ]
+}

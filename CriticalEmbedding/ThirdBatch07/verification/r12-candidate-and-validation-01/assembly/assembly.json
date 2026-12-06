@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-06T20:42:22.456297+00:00",
+  "phase1_commit": "bd5f994351397e0706c5235ebc975831b04e2d84",
+  "proof_authorization_after_root_and_C_full_readback": true,
+  "private_source": {
+    "path": "/workspace/scratch/d347d43f4c1d/intake/c07-r12-private-first.lean.txt",
+    "bytes": 4217,
+    "git": "5fa14bbd682bca7d36e4ed92f93d0869db13532a",
+    "sha256": "6777623339107631c57cdc193dfd30584754bbecbe8fe85938f86dd68ce55284"
+  },
+  "independent_fragment": {
+    "path": "/workspace/scratch/d347d43f4c1d/intake/c07-r12-independent-example.lean.txt",
+    "bytes": 1108,
+    "git": "f6dabf9fb1f73e7376973394b400df8f27e3d496",
+    "sha256": "7c4f5f37283a3b0136f3503405a202bf37741aabffdf2f367208df5f4d80e1ce"
+  },
+  "combined": {
+    "path": "/workspace/scratch/d347d43f4c1d/repo/CriticalEmbedding/ThirdBatch07/StrongDonorUniformGramChecks.lean",
+    "bytes": 5326,
+    "git": "b46d1fc9b0a4b33b3d52537d16fb14df14bd501c",
+    "sha256": "3c8194208d91b99e36234740cbad9121a1d48d22e8de5743410724a7b6c3fd8e"
+  },
+  "context_unchanged": true,
+  "private_head_unchanged": true,
+  "example_head_unchanged": true,
+  "only_operation": "Insert complete independent fragment before original namespace end; original private source prefix and one-LF namespace ending unchanged.",
+  "prewrite_guard_attempt": {
+    "exit": 1,
+    "reason": "The first assembly guard expected two final LF bytes; actual inspected private source ends with one LF. The assertion occurred before canonical write.",
+    "canonical_absent_after_guard": true,
+    "native_executed": false
+  },
+  "native_executed": false
+}

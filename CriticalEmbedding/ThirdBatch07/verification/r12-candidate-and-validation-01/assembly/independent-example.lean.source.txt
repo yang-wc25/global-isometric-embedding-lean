@@ -1,0 +1,22 @@
+example
+    (J : ℕ) (L : Finset κ) (B : κ → ℝ) (hB : ∀ j ∈ L, 0 ≤ B j) :
+    ∃ K > (0 : ℝ), ∀ (Q : κ → ℝ), (∀ j ∈ L, 0 ≤ Q j) →
+      ∃ δ > (0 : ℝ), δ = (1 + ∑ j ∈ L, Q j)⁻¹ ∧ δ ≤ 1 ∧
+      ∀ (μ C t : ℝ), 0 < μ → 1 ≤ C → 0 ≤ t → t ≤ δ →
+        ∀ (O S : Set D) (b : κ → D → ℝ) (Vd : κ → D → V),
+          IsOpen O → S ⊆ O →
+          (∀ j ∈ L, JetBudget (J+1) nativeScale O S (b j) (B j)) →
+          (∀ j ∈ L, ContDiffOn ℝ (J+1 : ℕ) (Vd j) O) →
+          (∀ j ∈ L, ∀ x ∈ S, ‖Vd j x‖ ≤ 1) →
+          (∀ j ∈ L, positiveJets J S (Vd j) (t * Q j)) →
+          let strong := (μ/(2*C)) • packetPosition L b Vd
+          JetBudget J nativeScale O S
+            (fun x => (μ^2)⁻¹ • gramOperator strong x) (K / C^2) :=
+  strong_donor_uniform_gram_consumer (n := n) (N := N) (κ := κ) J L B hB
+
+set_option pp.all true in
+#check @strong_donor_uniform_gram_consumer
+
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms strong_donor_uniform_gram_consumer

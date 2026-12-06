@@ -1,0 +1,11 @@
+# Independent review of the C07 producer completion collector
+
+Reviewed the full source of `build-logs/collect-producer-completion.py` and its diff against the preserved second version. The final file is 11494 bytes, Git blob `b8e463cc0d15f0ecd3f8dedb67ab627779216951`, SHA-256 `9e7a1f72085d9bdf4d0de07030e95aa23391b6d32a045389f611de298bd416dc`. Its Python syntax tree parsed. The earlier versions remain available as Git blobs `831b13b19f777a781b4aa2d388ab58e26a7f85b6` and `c8c075204e70a216e6f87a90ba750ef80203d04a`.
+
+The final change is confined to `verify_existing`. It first requires the existing report's collection time to parse with a time zone. It then compares all fields in both report mappings except that time, including the consumer-gate status, zero new commands, inventory provenance and temporal scope. Each expected payload file must also match byte for byte. Previously these four fields were outside the reuse comparison.
+
+The collector matches each label and module to the original published waiting receipt at `5dbe31fd39682adbf37ac63462b4b302421a42c8`. I recomputed all four anchor blobs and confirmed the module mappings. A terminal receipt must preserve that inventory, plan and lock identity. The recorded command prefix, exit and timestamp sequence, top-source identity, and stable raw logs are checked. Two collection-time reads of each queued project/configuration input are compared to the anchor. A changed or missing input prevents the positive producer verdict. Publication reads back a private temporary snapshot and installs it with an atomic no-replace rename.
+
+At 2026-12-06 21:00:50 UTC, all four original receipts still recorded `WAITING_FOR_LOCK`, zero commands and no completion snapshot. Q1 listed 25 project inputs, Q2/R4/R6 listed 23 each, and each listed three configuration files. The waiting-state rejection precedes any snapshot creation. I did not invoke the collector or run a Lean command.
+
+The source is approved for collection after a terminal producer receipt exists. A positive report records the original producer command results and matching input observations. It leaves the independent consumer gate to its own run and makes no claim that every input was immutable throughout native execution.

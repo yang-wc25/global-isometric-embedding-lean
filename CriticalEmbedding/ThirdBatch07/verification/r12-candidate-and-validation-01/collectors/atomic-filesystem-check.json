@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-12-06T21:01:55.204459+00:00",
+  "scope": "Only rename_without_replace on directories created by this check; collect/publish_snapshot not invoked.",
+  "collector_git": "b8e463cc0d15f0ecd3f8dedb67ab627779216951",
+  "collision_errno": 17,
+  "existing_destination_and_source_preserved": true,
+  "fresh_destination_atomic_rename_succeeded": true,
+  "temporary_directory_removed_on_exit": true,
+  "producer_receipts_modified": false,
+  "lean_commands": 0,
+  "native_acceptances": 0
+}

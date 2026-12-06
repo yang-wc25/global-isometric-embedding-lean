@@ -1,0 +1,73 @@
+{
+  "reviewer": "C",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "bd5f994351397e0706c5235ebc975831b04e2d84",
+  "fixed_parent": "320affb4cd9c4e282a0b8b8d834c79b1b1675d2d",
+  "recorded_at": "2026-12-06T20:40:41.732412+00:00",
+  "method": "Full GitHub UTF-8 fetch for each fixed-commit path compared to its complete local body and expected remote Git blob. SHA-256, Git and UTF-8 length independently recomputed on the local matching bytes.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/STRONG_DONOR_UNIFORM_GRAM_BLUEPRINT.md",
+      "bytes": 9204,
+      "git": "a0990d9a0c22f044ad2b2e012328de5afaec57f3",
+      "sha256": "6575d7cdf6fe35aeefd860962e25df7ee39861ce57faaed62bce5a175febdfac",
+      "full_utf8_equal": true,
+      "remote_git_equals_expected": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_STRONG_GRAM_WIRING.md",
+      "bytes": 16735,
+      "git": "b3a7ea22c8ca10027540e4964dcb89251b0bde64",
+      "sha256": "f5c813215213718fe35345009abaeee5200c841b4d9adff21d2325ff811cabf2",
+      "full_utf8_equal": true,
+      "remote_git_equals_expected": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01-independent-readback.json",
+      "bytes": 11897,
+      "git": "1d99fb3d72ba247dfa436ff911a5fbfa6b97d88f",
+      "sha256": "dc3c1ebc5b9a2a6a895f4d4731251e12762a3a2a95a084294b29901cc126a4c9",
+      "full_utf8_equal": true,
+      "remote_git_equals_expected": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01-post.json",
+      "bytes": 14983,
+      "git": "4bfef51e1ceebde79bcf8ca3196c6d8e61e33cdc",
+      "sha256": "06dd27aeff6839bac25f253e97c92d09f9b02b24e406f624629de419b07d6323",
+      "full_utf8_equal": true,
+      "remote_git_equals_expected": true
+    }
+  ],
+  "count": 4,
+  "bytes": 52819,
+  "comparison": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "only_changes": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/H7_STRONG_GRAM_WIRING.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/STRONG_DONOR_UNIFORM_GRAM_BLUEPRINT.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01-independent-readback.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01-post.json",
+        "status": "added"
+      }
+    ]
+  },
+  "canonical_probe": {
+    "path": "CriticalEmbedding/ThirdBatch07/StrongDonorUniformGramChecks.lean",
+    "github_status": 404,
+    "absent_locally_at_readback": true
+  },
+  "native_commands": 0
+}
