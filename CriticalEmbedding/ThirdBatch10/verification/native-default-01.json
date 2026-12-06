@@ -1,0 +1,20 @@
+{
+  "task": "TB10 native command",
+  "native_started": true,
+  "source_base": "26ba8dabbf2117d6f66bd659dd1e9c6acc55caca",
+  "status": "COMPLETED",
+  "lock": "/workspace/shared/lean435-build.lock",
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+    "build"
+  ],
+  "source_hashes": {
+    "CriticalEmbedding/ThirdBatch10/Checks.lean": "b8d3ba36925b704f73a48996f9fe7bdcc46de938da8160df979cd85d4912a1d0",
+    "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean": "77d562a7eb85df3f87c0a78f037f654c47943ac18ff32b31d294434dfa45e7ef"
+  },
+  "start_utc": "2026-12-06T16:47:34Z",
+  "exit_code": 0,
+  "source_unchanged": true,
+  "log_sha256": "e12c026006c91c3821f23b5a992ee7e5dfafa004b8c2924e0109e6509f90390c",
+  "finish_utc": "2026-12-06T16:47:55Z"
+}

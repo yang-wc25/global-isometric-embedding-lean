@@ -49,3 +49,32 @@ The original owner still must produce the actual spectral ratio, a containing re
 At this phase-one publication there are **zero new Lean proof sources, zero proof compilations, and zero axiom queries**. Version commands in an earlier execution environment succeeded, then that environment changed; those are not native proof receipts. The local interface is frozen for implementation only after this document is published and read back. The public graph remains unfrozen and the public entry point is unchanged.
 
 Implementation will reuse fixed Lean 4.35.0, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`, globalEmbedding `3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b`, and the existing manifest. A source-only target build is not Theorem 1. Record exact command, exit status, source hashes, full type and actual `#print axioms`; only standard Lean axioms are acceptable. No sorry/admit/custom axiom, shared-entry change, branch or forced update is permitted.
+
+
+## Implementation and anonymous consumer checkpoint
+
+The historical phase-one statements above describe the state at commit
+`26ba8dabbf2117d6f66bd659dd1e9c6acc55caca`. Implementation then followed
+that exact header and N1–N7 graph. The first explicit Lake target, the
+independent complete-type/axiom query, and the separate default build
+subsequently exited 0. Source hashes, exact commands, warnings, and raw
+outputs are recorded in `README.md` and `verification/`.
+
+Before implementing the optional consumer, all three roles separately
+reviewed its 811-byte anonymous declaration header, SHA-256
+`d4a17bb43f088a45dbf0d785fabd4bee63369989830e86133f963e26dd282a96`.
+It lives in the already registered `Checks.lean` scope and adds no public
+name or arithmetic/probability claim. Its four dependency steps are:
+
+1. The actual affine map `(y,t) ↦ (b + δ • y, s + δ*t)` is continuous.
+2. The positive physical derivative floor yields genuine differentiability
+   of the same scalar reading, and the chain rule gives the floor `δ*c`.
+3. N01 applies to that same composition and the original product-box measure.
+4. Existing B07 `map_withDensity_le_of_map_le_smul` transfers this bound
+   to the same measure with the actual a.e. bounded density `w`.
+
+The source is an anonymous integration proof, not a new opaque interface.
+The exact proof is replayed under a temporary private name only for the
+independent axiom query. All queried axioms are standard; no actual
+spectral ratio or physical sampling law is inferred from this generic
+consumer. See `REMAINING_INPUTS.md` for those remaining obligations.

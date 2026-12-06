@@ -1,0 +1,133 @@
+# Third batch 10: derivative-to-density slicing
+
+`TB10.N01` is a proved, independently checked support lemma for Q02.03. It turns a lower bound on the **actual derivative of the same scalar function on every whole real slice** into an inequality of measures. The initial explicit Lake build and the independent full-type/axiom query both exited with code 0. The public theorem uses only `propext`, `Classical.choice`, and `Quot.sound`.
+
+This checkpoint does not prove the manuscript's Theorem 1. The global DAG is still unfrozen, and the public project entry remains unchanged. The actual spectral ratio, physical chart, sampling measure and constants required by the original Q02.03 owner are identified in `REMAINING_INPUTS.md`; they are not inserted as unchecked instances or axioms.
+
+## Sources and ownership
+
+The fixed manuscript is `yang-wc25/global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff1d`, file `papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex`, blob `c823daa54a9eac94ac2c2fc5926082c84ab415ab`. Relevant passages are 2428–2441, 2808–2829 and 2846–2851. The only public declaration added by this window is registered in [Issue #1, comment 7460598164](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460598164).
+
+The four phase-one documents were published and completely read back at commit `26ba8dabbf2117d6f66bd659dd1e9c6acc55caca`, before proof implementation. `BLUEPRINT.md` records the exact public interface and N1–N7 graph. `PHASE1_REVIEW.md` is retained as a historical preimplementation review. No other owner's path, Lake dependency, public entry, branch or existing claim has been changed.
+
+Third-batch #8 retains its arithmetic bad set, quantitative Lebesgue estimate, already-dominated-law consumer and probability normalization. This window's originally contemplated arithmetic leaf was withdrawn before registration or proof writing. The new derivative-to-density producer complements that work.
+
+## Public theorem
+
+In `SubmersionSlicing.lean`, namespace `CriticalEmbedding.ThirdBatch10`:
+
+```lean
+theorem map_restrict_prod_Icc_le_of_abs_deriv_ge
+    {Y : Type*} [MeasurableSpace Y] (μ : MeasureTheory.Measure Y)
+    {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)
+    {f : Y × ℝ → ℝ} (hf : Measurable f)
+    (hfloor : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi,
+      c ≤ |deriv (fun u : ℝ => f (y, u)) t|) :
+    MeasureTheory.Measure.map f
+        ((μ.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi)) ≤
+      (μ B * (ENNReal.ofReal c)⁻¹) • MeasureTheory.volume
+```
+
+The 507-byte header matches the frozen interface byte for byte; SHA-256 is `d6313d814834e6cde22933c8df3f8ac43ec897f5c0adeb71cc94cf55da6a1443`. The independent Lean query also checks its complete type at an arbitrary universe `u`.
+
+There is no finite-measure or SFinite assumption on the transverse measure, no condition `lo ≤ hi`, no inverse-map input, and no supplied sign or continuity assumption on the derivative. Empty and singleton intervals, empty bases, infinite transverse mass, and arbitrary measurable targets are retained. Positivity of `c` excludes the totalized derivative's nondifferentiable case, so genuine differentiability follows from the stated hypotheses.
+
+The proof first applies the real mean value theorem to any distinct pair with equal image. This would give a zero derivative in the same interval, contradicting the positive absolute floor; hence each slice is injective. Mathlib's one-dimensional Jacobian formula applied to the measurable preimage of an arbitrary target yields
+
+```text
+ofReal(c) * volume(slice preimage) ≤ volume(target).
+```
+
+Only the positive finite factor `ofReal(c)` is inverted. Existing B07 `prod_measure_le_of_section_le` then integrates the slice bound, and the map/restrict formulas give the inequality of measures. No second Fubini or inverse-function development is introduced.
+
+The whole-interval hypothesis matters. On the disconnected set `[-2,-1] ∪ [1,2]`, the function `t ↦ t²` has absolute derivative at least 2, but the preimage of `[1,4]` has length 2, exceeding `3/2`. This example marks the boundary of the claimed statement; it is not a counterexample to N01.
+
+## Checked weighted contraction
+
+`Checks.lean` contains one anonymous consumer, with its interface reviewed before implementation. It uses the actual affine contraction
+
+```text
+Tδ(y,t) = (b + δ • y, s + δ*t),       δ > 0,
+σ = (volume.prod volume).restrict (B ×ˢ Icc lo hi).
+```
+
+For an actual longitudinal derivative floor `c > 0` on `Tδ(B ×ˢ Icc lo hi)` and an actual source density `w ≤ᵐ[σ] D`, it proves
+
+```text
+Measure.map (f ∘ Tδ) (σ.withDensity w)
+  ≤ (D * (volume B * (ENNReal.ofReal (δ*c))⁻¹)) • volume.
+```
+
+The chain rule produces the floor `δ*c` for this same composed function. B07 `map_withDensity_le_of_map_le_smul` transfers N01 to the same weighted source measure. It works for `d = 0`, `D = 0`, and infinite transverse mass; no such factor is canceled. With a fixed normalized source and `δ = r_S h^σ`, this supplies the required inverse-contraction price once the physical inputs and uniform constants have been established.
+
+The independent query replays this anonymous proof byte for byte except for replacing its declaration introducer with a temporary private name. That permits an actual transitive axiom query on the whole proof, in addition to querying N01 and the extra B07 weighted dependency. All three outputs contain only the standard three axioms. The temporary name is not a second public theorem.
+
+## Native verification and reproducibility
+
+Lean is 4.35.0 (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`); Lake is 5.0.0-src+eb6cafb. Existing pins remain Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` and globalEmbedding `3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b`, with the same ten dependency pins. The initial local copies of the three control files contain one additional terminal line feed; their exact bytes and canonical hashes are recorded in `verification/INITIAL_CONTROL_COPIES.json`, and those local formatting differences are not proposed for publication. All ten dependency HEADs and their tracked source cleanliness were checked after filling the missing Mathlib cache.
+
+The first explicit command was:
+
+```bash
+lake build CriticalEmbedding.ThirdBatch10.Checks
+```
+
+It ran from 2026-12-06 16:41:59 to 16:42:46 UTC, completed 2,838 Lake jobs, and exited 0. Both new sources were actually compiled. The independent fresh Lean process ran from 16:45:32 to 16:45:45 UTC, checked the full polymorphic type, replayed the weighted proof, printed all three axiom sets, and exited 0. Raw logs, receipts, query input and source hashes are in `verification/`.
+
+The target build emits module-system migration warnings from existing legacy dependencies and one such warning from the new producer. Its legacy import style is compatible with those dependencies. The independent query emits one unused instance-binder-name warning. These warnings are recorded rather than suppressed; neither command reports a proof error or a use of `sorryAx`.
+
+To reproduce the independent query from a checkout, copy `verification/NativeVerification.lean.txt` to a temporary `.lean` file, then invoke `lake env lean -j 1 -R` with that file's containing directory and its path. The copy must preserve the archived bytes. `verification/SOURCE_MANIFEST.json` identifies the actual project source closure used in the initial build.
+
+Default `lake build` ran from 16:47:34 to 16:47:55 UTC, completed 2,608 jobs, and exited 0; it is recorded separately. After this run, the three local control copies were restored to their exact canonical bytes, as recorded in `verification/CANONICAL_CONTROLS.json`. Its root currently imports only `Foundations.Target`, which defines the theorem's proposition; success there is not a proof of Theorem 1 or a build of every unimported project module. Publication requires another current-main/claim comparison and a nonforced expected-SHA update, followed by complete readback. Initial local native receipts do not claim a later remote HEAD.
+
+## Remaining proof work
+
+The original geometry owner must identify the same spectral ratio in the same broad sampling chart, supply a fixed transverse direction whose derivative floor holds on the whole relevant rectangle, and identify the actual normalized source density. Constants must be chosen over the fixed finite menu before the grid is refined. The arithmetic bad-set estimate is then consumed from third-batch #8.
+
+The manuscript's main theorem additionally needs the actual global reference and update producers, compatible bundle/index constructions, and all original residual and height budgets on one physical sequence. No result in this directory supplies those missing constructions or triggers the main-theorem release gate.
+
+
+## Current-base validation and further reuse
+
+At synchronized main `4de6e08e7730b58b10643f4c2e6af3dbc7e8c3ca`
+(tree `520fd79036b6ffcf2e94be9fd5289bdc19a826a3`), the full tree had
+12,471 entries and was not truncated. The 650-comment claim snapshot was
+reviewed before renewal comment 7461142721. None of this theorem's existing
+source dependencies, shared control files, target, or dependency pins had
+changed. `verification/CURRENT_BASE.json` records their exact blob identities.
+
+With canonical control bytes restored, four commands ran under the shared
+build locks from 16:57:40 to 16:58:02 UTC. The explicit target build, a fresh
+Lean compilation of `SubmersionSlicing.lean`, the independent full-type and
+three-axiom query, and the default build all exited 0. The target and default
+builds explicitly report replayed results; the two `lake env lean` commands
+start fresh Lean processes. The production-source process is silent and
+successful. All 21 recorded inputs are identical before and after, and all
+ten package HEADs match the manifest with clean tracked sources.
+`verification/rebased-native-01.json` and its four raw logs record this run.
+The independent reviewer separately recalculated the hashes and package
+state in `verification/rebased-independent-review.md`.
+
+The continuing mathematical reviews are in `reviews/`. They check smooth
+zero extension of the mixed inverse on the same closed forcing support,
+net-label dispatch, and the complete old neutral quartic coefficient,
+including cross-ancestor cancellations. These are proof reviews, not new
+Lean theorems. The subsequent inverse-jet reuse search found the existing
+`GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets_on_samples`
+and the earlier B10/Q03 handoff. Its normalization already yields the
+single inverse-gap price at each fixed grade; no duplicate wrapper or new
+claim was introduced. Actual carrier and symbol derivative inputs remain
+the original owner's work.
+
+
+The next synchronized baseline was `a5ff86a016203157b07e9ddd28cec088fa480428`.
+With exactly the same 21 source/query inputs and ten package pins, a further
+actual explicit target and default build ran 17:04:43–17:04:51 UTC; both exited
+0. Those receipts are `verification/rebased-native-02.json` and its two logs.
+The final publication preflight records the newest parent and full tree,
+compares every actual tracked input and the four existing local-scope files
+by immutable Git blob, and preserves all other contributors' changes.
+This establishes input identity with the successful native run; it does not
+relabel the recorded run as having occurred at a later commit. A further
+already-queued validation remains a post-publication check, with no success
+claimed before its command actually starts and finishes.

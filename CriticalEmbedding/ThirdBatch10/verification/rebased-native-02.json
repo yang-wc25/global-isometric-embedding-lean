@@ -1,0 +1,347 @@
+{
+  "task": "TB10 validation against current synchronized main",
+  "source_base": "a5ff86a016203157b07e9ddd28cec088fa480428",
+  "source_tree": "a190ea6cb7a912011e00a32f08cfc15f67fceb40",
+  "native_started": true,
+  "repo_source_mode": "exact actual dependency closure; entire remote tree preserved at publication",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch10.Checks"
+      ],
+      "log": "rebased-native-02-01.log",
+      "start_utc": "2026-12-06T17:04:43Z",
+      "exit_code": 0,
+      "finish_utc": "2026-12-06T17:04:49Z",
+      "log_sha256": "ba2bff1023d8abfd9120da32104a686bc7db05214992961d585f00e492dc9a95"
+    },
+    {
+      "command": [
+        "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "log": "rebased-native-02-02.log",
+      "start_utc": "2026-12-06T17:04:49Z",
+      "exit_code": 0,
+      "finish_utc": "2026-12-06T17:04:51Z",
+      "log_sha256": "6292ce8f121b855381620d80d94436ea5a57e873ed86c73fd4366323a0d869e0"
+    }
+  ],
+  "status": "COMPLETED",
+  "lock": "/workspace/shared/lean435-build.lock",
+  "sources_before": [
+    {
+      "path": "COORDINATION.md",
+      "bytes": 2276,
+      "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2"
+    },
+    {
+      "path": "COORDINATOR_REVIEW.md",
+      "bytes": 3655,
+      "git_blob": "a353d08e47f144bcb2030b1695f248919b04e908",
+      "sha256": "3d4cd8074d0e93f90dd6ef5a6451bba7374227cbb679ad716410983b3abdce13"
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "bytes": 44,
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "bytes": 1675,
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean",
+      "bytes": 4825,
+      "git_blob": "78f18ee38a7555ece329753a473ae08de9fbdf8c",
+      "sha256": "dc169dc6af4f283cb5b1d7d047c8bfcb1b62a34b7c076ba7d62afb814e29d6fc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean",
+      "bytes": 2831,
+      "git_blob": "1b5717e281aa9a7d039f6a21d0f5870a98aef29d",
+      "sha256": "43df203b2901a6f0c2a45d68354decc7f4f2a67e8502b6deb209efe5a0fb01ed"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean",
+      "bytes": 3599,
+      "git_blob": "4509b6d75b801b9b3cf79166841473d2074f8b40",
+      "sha256": "ef065a3079a14c85b3f73c2ee28200ceb407765984871b6fe7923f805c0d279b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean",
+      "bytes": 6882,
+      "git_blob": "99bb82c832a1a663c4aee7a1d3fad2e1ea0e4c68",
+      "sha256": "7c50f4b3365f18dba7f5f5f62dcf042f4ee0d80bd966168588395dd4d455f948"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean",
+      "bytes": 3633,
+      "git_blob": "e47d9c3b9ab18e60be1f055536ddfb723cb95b4f",
+      "sha256": "8b8253aee345373b591ab7c871bfca5c8b7a6e8cba8621731d80b2b75cf98ce5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Measure.lean",
+      "bytes": 3430,
+      "git_blob": "3e25562e646111abd6d6c16e1e4940fb0016efe2",
+      "sha256": "b0fd73fe1278376f28eff030649ad097a99a8427ae77855599babe82526b6a04"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Packing.lean",
+      "bytes": 2528,
+      "git_blob": "b52f20d0f9db942c6fa37a517e74f3beb8076207",
+      "sha256": "06fbfec96e4b503186a3fc3440cbaef8b554665d3b0ae9651ba54d9f349b2629"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean",
+      "bytes": 7560,
+      "git_blob": "8f97069823963a4c475abec9c4f69fca22658c6d",
+      "sha256": "d6c8bb9f14420eba1f221e40851f56950826554abf29bc1e36cfcd8720667857"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/Checks.lean",
+      "bytes": 2361,
+      "git_blob": "258a7db6fea7fdcf57ae3e631a0b03d9094bff96",
+      "sha256": "b8d3ba36925b704f73a48996f9fe7bdcc46de938da8160df979cd85d4912a1d0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
+      "bytes": 4485,
+      "git_blob": "3cd89cfff3484a29c8370215d146bf67856eca7f",
+      "sha256": "77d562a7eb85df3f87c0a78f037f654c47943ac18ff32b31d294434dfa45e7ef"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "bytes": 3843,
+      "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20"
+    },
+    {
+      "path": "REUSE.md",
+      "bytes": 4085,
+      "git_blob": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+      "sha256": "84a41776f0a70c480281f20a8a8ed520eacfaea18721588124f16b80f4bca49d"
+    },
+    {
+      "path": "dag.json",
+      "bytes": 11573,
+      "git_blob": "8e91636437cb07cc7a0418b9979b5af2b3388e3d",
+      "sha256": "8e0ea8c6985e7b7da718e391d994abf8d41f3dfe7fbbffe41c40a95f4727ea33"
+    },
+    {
+      "path": "lake-manifest.json",
+      "bytes": 3531,
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "lakefile.lean",
+      "bytes": 360,
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "../notes/audit/NativeVerification.lean",
+      "bytes": 3048,
+      "git_blob": "9d21b64508d57fb30fa4f8af0e0f86a5efe74d0e",
+      "sha256": "07f679ed21cbf87d4d81ffe4ed38b0ded9836c213ead9e5c2cd1103dbc79edc5"
+    }
+  ],
+  "packages": [
+    {
+      "name": "globalEmbedding",
+      "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "tracked_clean": true
+    },
+    {
+      "name": "mathlib",
+      "head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "tracked_clean": true
+    },
+    {
+      "name": "plausible",
+      "head": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "tracked_clean": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "head": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "tracked_clean": true
+    },
+    {
+      "name": "importGraph",
+      "head": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "tracked_clean": true
+    },
+    {
+      "name": "proofwidgets",
+      "head": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "tracked_clean": true
+    },
+    {
+      "name": "aesop",
+      "head": "4a174c490d8707121c4a9290800489f105d85e07",
+      "tracked_clean": true
+    },
+    {
+      "name": "Qq",
+      "head": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "tracked_clean": true
+    },
+    {
+      "name": "batteries",
+      "head": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "tracked_clean": true
+    },
+    {
+      "name": "Cli",
+      "head": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "tracked_clean": true
+    }
+  ],
+  "validation_mode": "incremental rebase; exact inputs unchanged since fresh source and axiom checks",
+  "start_utc": "2026-12-06T17:04:43Z",
+  "sources_after": [
+    {
+      "path": "COORDINATION.md",
+      "bytes": 2276,
+      "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2"
+    },
+    {
+      "path": "COORDINATOR_REVIEW.md",
+      "bytes": 3655,
+      "git_blob": "a353d08e47f144bcb2030b1695f248919b04e908",
+      "sha256": "3d4cd8074d0e93f90dd6ef5a6451bba7374227cbb679ad716410983b3abdce13"
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "bytes": 44,
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "bytes": 1675,
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean",
+      "bytes": 4825,
+      "git_blob": "78f18ee38a7555ece329753a473ae08de9fbdf8c",
+      "sha256": "dc169dc6af4f283cb5b1d7d047c8bfcb1b62a34b7c076ba7d62afb814e29d6fc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean",
+      "bytes": 2831,
+      "git_blob": "1b5717e281aa9a7d039f6a21d0f5870a98aef29d",
+      "sha256": "43df203b2901a6f0c2a45d68354decc7f4f2a67e8502b6deb209efe5a0fb01ed"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean",
+      "bytes": 3599,
+      "git_blob": "4509b6d75b801b9b3cf79166841473d2074f8b40",
+      "sha256": "ef065a3079a14c85b3f73c2ee28200ceb407765984871b6fe7923f805c0d279b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean",
+      "bytes": 6882,
+      "git_blob": "99bb82c832a1a663c4aee7a1d3fad2e1ea0e4c68",
+      "sha256": "7c50f4b3365f18dba7f5f5f62dcf042f4ee0d80bd966168588395dd4d455f948"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean",
+      "bytes": 3633,
+      "git_blob": "e47d9c3b9ab18e60be1f055536ddfb723cb95b4f",
+      "sha256": "8b8253aee345373b591ab7c871bfca5c8b7a6e8cba8621731d80b2b75cf98ce5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Measure.lean",
+      "bytes": 3430,
+      "git_blob": "3e25562e646111abd6d6c16e1e4940fb0016efe2",
+      "sha256": "b0fd73fe1278376f28eff030649ad097a99a8427ae77855599babe82526b6a04"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Packing.lean",
+      "bytes": 2528,
+      "git_blob": "b52f20d0f9db942c6fa37a517e74f3beb8076207",
+      "sha256": "06fbfec96e4b503186a3fc3440cbaef8b554665d3b0ae9651ba54d9f349b2629"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean",
+      "bytes": 7560,
+      "git_blob": "8f97069823963a4c475abec9c4f69fca22658c6d",
+      "sha256": "d6c8bb9f14420eba1f221e40851f56950826554abf29bc1e36cfcd8720667857"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/Checks.lean",
+      "bytes": 2361,
+      "git_blob": "258a7db6fea7fdcf57ae3e631a0b03d9094bff96",
+      "sha256": "b8d3ba36925b704f73a48996f9fe7bdcc46de938da8160df979cd85d4912a1d0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
+      "bytes": 4485,
+      "git_blob": "3cd89cfff3484a29c8370215d146bf67856eca7f",
+      "sha256": "77d562a7eb85df3f87c0a78f037f654c47943ac18ff32b31d294434dfa45e7ef"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "bytes": 3843,
+      "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20"
+    },
+    {
+      "path": "REUSE.md",
+      "bytes": 4085,
+      "git_blob": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+      "sha256": "84a41776f0a70c480281f20a8a8ed520eacfaea18721588124f16b80f4bca49d"
+    },
+    {
+      "path": "dag.json",
+      "bytes": 11573,
+      "git_blob": "8e91636437cb07cc7a0418b9979b5af2b3388e3d",
+      "sha256": "8e0ea8c6985e7b7da718e391d994abf8d41f3dfe7fbbffe41c40a95f4727ea33"
+    },
+    {
+      "path": "lake-manifest.json",
+      "bytes": 3531,
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "lakefile.lean",
+      "bytes": 360,
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "../notes/audit/NativeVerification.lean",
+      "bytes": 3048,
+      "git_blob": "9d21b64508d57fb30fa4f8af0e0f86a5efe74d0e",
+      "sha256": "07f679ed21cbf87d4d81ffe4ed38b0ded9836c213ead9e5c2cd1103dbc79edc5"
+    }
+  ],
+  "exit_code": 0,
+  "source_unchanged": true,
+  "finish_utc": "2026-12-06T17:04:51Z"
+}

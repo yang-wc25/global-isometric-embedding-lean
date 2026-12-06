@@ -1,0 +1,108 @@
+from pathlib import Path
+import os, fcntl, subprocess, json, time, sys, hashlib
+
+root = Path('/workspace/scratch/e114f55accdf')
+repo = root / 'repo'
+runtime = Path('/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin')
+tag = sys.argv[1]
+sync = json.loads((root / 'recon/phase2-sync.json').read_text())
+logs = root / 'logs'
+record = {
+    'task': 'TB10 validation against current synchronized main',
+    'source_base': sync['head'],
+    'source_tree': sync['tree'],
+    'native_started': False,
+    'repo_source_mode': 'exact actual dependency closure; entire remote tree preserved at publication',
+    'commands': [],
+}
+
+def utc():
+    return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+
+def persist():
+    (logs / f'{tag}.json').write_text(json.dumps(record, indent=2) + '\n')
+
+def blob(data):
+    return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+
+expected = {x['path']: x['sha'] for x in sync['controls'] + sync['project_dependencies']}
+expected.update({
+    'CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean': '3cd89cfff3484a29c8370215d146bf67856eca7f',
+    'CriticalEmbedding/ThirdBatch10/Checks.lean': '258a7db6fea7fdcf57ae3e631a0b03d9094bff96',
+})
+
+def sources():
+    result = []
+    for path, wanted in sorted(expected.items()):
+        data = (repo / path).read_bytes()
+        actual = blob(data)
+        if actual != wanted:
+            raise RuntimeError(f'Unexpected source blob: {path}: {actual}, wanted {wanted}')
+        result.append({'path': path, 'bytes': len(data), 'git_blob': actual,
+                       'sha256': hashlib.sha256(data).hexdigest()})
+    query = root / 'notes/audit/NativeVerification.lean'
+    qdata = query.read_bytes()
+    qsha = hashlib.sha256(qdata).hexdigest()
+    if qsha != '07f679ed21cbf87d4d81ffe4ed38b0ded9836c213ead9e5c2cd1103dbc79edc5':
+        raise RuntimeError('Independent query changed')
+    result.append({'path': '../notes/audit/NativeVerification.lean', 'bytes': len(qdata),
+                   'git_blob': blob(qdata), 'sha256': qsha})
+    return result
+
+held = []
+try:
+    for name in ['/workspace/shared/critical-lean-build.lock', '/workspace/shared/lean435-build.lock']:
+        lock = open(name, 'a+')
+        record.update(status='WAITING_FOR_LOCK', lock=name)
+        persist()
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        held.append(lock)
+    record['sources_before'] = sources()
+    packages = []
+    for item in json.loads((repo / 'lake-manifest.json').read_text())['packages']:
+        package = repo / '.lake/packages' / item['name']
+        actual = subprocess.check_output(['git', '-C', str(package), 'rev-parse', 'HEAD'], text=True).strip()
+        dirty = subprocess.check_output(['git', '-C', str(package), 'status', '--porcelain', '--untracked-files=no'], text=True)
+        if actual != item['rev'] or dirty:
+            raise RuntimeError(f'Package pin or tracked source mismatch: {item["name"]}')
+        packages.append({'name': item['name'], 'head': actual, 'tracked_clean': not bool(dirty)})
+    record['packages'] = packages
+    env = os.environ.copy()
+    env['PATH'] = str(runtime) + ':' + env['PATH']
+    env['LEAN_NUM_THREADS'] = '1'
+    commands = [
+        ['build', 'CriticalEmbedding.ThirdBatch10.Checks'],
+        ['env', 'lean', '-j', '1', 'CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean'],
+        ['env', 'lean', '-j', '1', '-R', '../notes/audit', '../notes/audit/NativeVerification.lean'],
+        ['build'],
+    ]
+    record.update(status='RUNNING', native_started=True, start_utc=utc())
+    persist()
+    final_exit = 0
+    for index, tail in enumerate(commands, 1):
+        command = [str(runtime / 'lake'), *tail]
+        log = logs / f'{tag}-{index:02d}.log'
+        step = {'command': command, 'log': log.name, 'start_utc': utc()}
+        record['commands'].append(step)
+        persist()
+        with log.open('w') as stream:
+            result = subprocess.run(command, cwd=repo, env=env, stdout=stream, stderr=subprocess.STDOUT)
+        step.update(exit_code=result.returncode, finish_utc=utc(),
+                    log_sha256=hashlib.sha256(log.read_bytes()).hexdigest())
+        persist()
+        if result.returncode:
+            final_exit = result.returncode
+            break
+    record['sources_after'] = sources()
+    record.update(status='COMPLETED', exit_code=final_exit,
+                  source_unchanged=record['sources_before'] == record['sources_after'], finish_utc=utc())
+    persist()
+    print(json.dumps({'receipt': str(logs / f'{tag}.json'), 'exit_code': final_exit,
+                      'source_unchanged': record['source_unchanged'],
+                      'commands': len(record['commands'])}))
+    sys.exit(final_exit)
+except Exception as exc:
+    record.update(status='FAILED', error=str(exc), finish_utc=utc())
+    persist()
+    print(json.dumps({'receipt': str(logs / f'{tag}.json'), 'error': str(exc)}))
+    sys.exit(1)

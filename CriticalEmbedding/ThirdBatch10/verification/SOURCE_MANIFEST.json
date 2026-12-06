@@ -1,0 +1,80 @@
+[
+  {
+    "path": "CriticalEmbedding/Foundations/Target.lean",
+    "bytes": 1675,
+    "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+    "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean",
+    "bytes": 4825,
+    "git_blob": "78f18ee38a7555ece329753a473ae08de9fbdf8c",
+    "sha256": "dc169dc6af4f283cb5b1d7d047c8bfcb1b62a34b7c076ba7d62afb814e29d6fc"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean",
+    "bytes": 2831,
+    "git_blob": "1b5717e281aa9a7d039f6a21d0f5870a98aef29d",
+    "sha256": "43df203b2901a6f0c2a45d68354decc7f4f2a67e8502b6deb209efe5a0fb01ed"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean",
+    "bytes": 3599,
+    "git_blob": "4509b6d75b801b9b3cf79166841473d2074f8b40",
+    "sha256": "ef065a3079a14c85b3f73c2ee28200ceb407765984871b6fe7923f805c0d279b"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean",
+    "bytes": 6882,
+    "git_blob": "99bb82c832a1a663c4aee7a1d3fad2e1ea0e4c68",
+    "sha256": "7c50f4b3365f18dba7f5f5f62dcf042f4ee0d80bd966168588395dd4d455f948"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean",
+    "bytes": 3633,
+    "git_blob": "e47d9c3b9ab18e60be1f055536ddfb723cb95b4f",
+    "sha256": "8b8253aee345373b591ab7c871bfca5c8b7a6e8cba8621731d80b2b75cf98ce5"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch07/Sublevel/Measure.lean",
+    "bytes": 3430,
+    "git_blob": "3e25562e646111abd6d6c16e1e4940fb0016efe2",
+    "sha256": "b0fd73fe1278376f28eff030649ad097a99a8427ae77855599babe82526b6a04"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch07/Sublevel/Packing.lean",
+    "bytes": 2528,
+    "git_blob": "b52f20d0f9db942c6fa37a517e74f3beb8076207",
+    "sha256": "06fbfec96e4b503186a3fc3440cbaef8b554665d3b0ae9651ba54d9f349b2629"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean",
+    "bytes": 7560,
+    "git_blob": "8f97069823963a4c475abec9c4f69fca22658c6d",
+    "sha256": "d6c8bb9f14420eba1f221e40851f56950826554abf29bc1e36cfcd8720667857"
+  },
+  {
+    "path": "CriticalEmbedding/ThirdBatch10/Checks.lean",
+    "bytes": 2361,
+    "git_blob": "258a7db6fea7fdcf57ae3e631a0b03d9094bff96",
+    "sha256": "b8d3ba36925b704f73a48996f9fe7bdcc46de938da8160df979cd85d4912a1d0"
+  },
+  {
+    "path": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
+    "bytes": 4485,
+    "git_blob": "3cd89cfff3484a29c8370215d146bf67856eca7f",
+    "sha256": "77d562a7eb85df3f87c0a78f037f654c47943ac18ff32b31d294434dfa45e7ef"
+  },
+  {
+    "path": "CriticalEmbedding.lean",
+    "bytes": 44,
+    "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+    "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+  },
+  {
+    "path": "lakefile.lean",
+    "bytes": 361,
+    "git_blob": "d406b0ff54d9e4706d3e1d8e1b3d99f2d93a5299",
+    "sha256": "39f6bc578c6f1119e907a098dcf3c5ccc3e0470ed30acdeaf95ace9dfb6098e5"
+  }
+]
