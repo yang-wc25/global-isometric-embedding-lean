@@ -1,0 +1,59 @@
+{
+  "status": "Phase-one anonymous interfaces published and completely read back",
+  "commit": "379875e23c58499afe01c5362aa7309fb4ab1fc3",
+  "parent": "114505e4dac5c4e472e221b1eb34c5d91adc1647",
+  "tree": "1877daff8fa7b64a0ecab46c77199e8015838c4e",
+  "update_ref": {
+    "expected_sha": "114505e4dac5c4e472e221b1eb34c5d91adc1647",
+    "force": false,
+    "success": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/PhysicalCubicConsumerPlan.md",
+      "blob": "11e16f86472aa4bcb079093ba7655c1466048894",
+      "sha256": "0bba3ddf38d62c6b5101326440f788ccb8e7b407e8521804826ea775e3e9e7e5",
+      "bytes": 5007
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/PhysicalCubicConsumerReview.md",
+      "blob": "c3fc22935f343c8882465bd51851c85949ffc64e",
+      "sha256": "aa21f55a63cdf002a4a6a64344b2fba94d8a64830fc1f508db284476ce89a137",
+      "bytes": 4035
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "blob": "ce37625f49ac9d70573bd492d03398c69563853d",
+      "sha256": "60f64a5209678f9be42a87162b9e1779e6b36ea46663d62ea6613182ae459af9",
+      "bytes": 7276
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cp-phase1-publication.json",
+      "blob": "13d9b6079315ec5f20b820025eae2a9275839554",
+      "sha256": "e37f925a30a83d8dcbb4a6bbb4f79e153629f9455d30d5fff9a870fd849e2797",
+      "bytes": 2403
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/cp-phase1-independent-readback.json",
+      "blob": "cea812aa98801a9080e838c591ab0c4ffceaba6a",
+      "sha256": "ecf48aa96812315399678ea9b25e508d78c0019de81ff407228d6e85eade0db9",
+      "bytes": 1583
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-release-publication.json",
+      "blob": "95353dbac2fa18644f963f2aa4908ed3d7072f8e",
+      "sha256": "fc6b8b437d7f63393ca1dd9ebd96dae35ded720b3fd9c20f39b749dfd083d76c",
+      "bytes": 14772
+    }
+  ],
+  "complete_owned_file_count": 80,
+  "foreign_changes": 0,
+  "scope_verification": "Complete root and CriticalEmbedding sibling trees preserve path/mode/type/size/SHA; complete recursive own subtree matches the prepared snapshot.",
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "file_count": 6
+  },
+  "observed_main_after_update": "379875e23c58499afe01c5362aa7309fb4ab1fc3",
+  "note": "Formed after this commit; archive in a subsequent publication. No new Lean source in this phase."
+}

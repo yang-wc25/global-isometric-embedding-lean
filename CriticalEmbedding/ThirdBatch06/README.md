@@ -34,3 +34,15 @@ FrozenWitness's four-header blueprint was published and fully read back in 02d8e
 CubicTensor remains at phase one in this release, with two definition headers and two theorem headers. It connects the actual masked outer-product columns to the same frozen witness; it does not presume those columns span. Its blueprint is published and read back before proof implementation. The original seven source declarations and the four FrozenWitness declarations remain unchanged.
 
 A default Lake success checks the existing target proposition and its imports; it does not prove Theorem 1. This folder changes no root target, common definition, Lake file, manifest, existing module or claim.
+
+## Later registered successors and source-level handoff
+
+The CubicPolynomial interfaces were published and fully read back at `b3bac41089c463c89203b89e805d67d391adc85d`. The two anonymous physical consumers were published as complete body-free signatures at `379875e23c58499afe01c5362aa7309fb4ab1fc3`. Their reserved files are CubicPolynomial.lean, CubicPolynomialChecks.lean and PhysicalCubicChecks.lean, within the same existing subgraph. The complete CT/CP/physical proof package remains under native verification. This handoff changes no Lean source or accepted declaration count.
+
+Three checked source-level notes support the original SignedPencils consumers:
+
+- [CubicConsumerBoundaryAudit.md](CubicConsumerBoundaryAudit.md) identifies the exact fixed-pair, fixed-witness and whole-P frozen-level substitutions in TeX 1605–1617. It distinguishes the affine zero equation in a frozen slice from the joint level through a nonzero base, and requires the rank lower bound on every allowed frozen table before its parameters are released.
+- [ComplexificationReuse.md](ComplexificationReuse.md) gives the pinned bilinear-form extension and existing flat-kernel equivalence. Actual complex model identifications still require commuting measurement maps; taking a new kernel at a complex direction does not by itself identify it with the extension of a real directional kernel.
+- [CubicBidegreeReuse.md](CubicBidegreeReuse.md) identifies Mathlib's existing pair-valued weighted-homogeneity predicate for row/witness degrees `(2,1)`. It adds no wrapper, formal claim or node, and retains the nonzero hypothesis needed for equality of the actual highest weight.
+
+The proof and reuse roles cross-reviewed these notes against the fixed manuscript and pinned primary sources; the root reviewed the corrections. Each note records its historical review snapshot and zero native invocations in that review. They give reuse routes and outstanding producer obligations, not new formal proof results. The two post-publication Physical phase-one readback receipts are archived with this handoff.

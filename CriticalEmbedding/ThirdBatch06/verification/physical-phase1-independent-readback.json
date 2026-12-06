@@ -1,0 +1,26 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "immutable_ref": "379875e23c58499afe01c5362aa7309fb4ab1fc3",
+  "read_at_utc": "2026-12-06T17:49:29.595446+00:00",
+  "scope": "PhysicalCubicConsumer stage-one plan and review, read in full at this immutable commit and compared with local bytes and recomputed Git blob hashes.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/PhysicalCubicConsumerPlan.md",
+      "bytes": 5007,
+      "reported_git_blob": "11e16f86472aa4bcb079093ba7655c1466048894",
+      "recomputed_git_blob": "11e16f86472aa4bcb079093ba7655c1466048894",
+      "sha256": "0bba3ddf38d62c6b5101326440f788ccb8e7b407e8521804826ea775e3e9e7e5",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/PhysicalCubicConsumerReview.md",
+      "bytes": 4035,
+      "reported_git_blob": "c3fc22935f343c8882465bd51851c85949ffc64e",
+      "recomputed_git_blob": "c3fc22935f343c8882465bd51851c85949ffc64e",
+      "sha256": "aa21f55a63cdf002a4a6a64344b2fba94d8a64830fc1f508db284476ce89a137",
+      "local_bytes_equal": true
+    }
+  ],
+  "native_lean_commands": 0,
+  "record_status": "Generated after the subject commit."
+}
