@@ -1,0 +1,326 @@
+import CriticalEmbedding.Reference.InterfaceDraft
+import CriticalEmbedding.Reference.PrimitiveMetricIdentity
+import CriticalEmbedding.Coefficients.Continuation.CompactChartBuffers
+import CriticalEmbedding.Coefficients.Continuation.ManifoldFiniteOrder
+import GlobalEmbedding.Paper.NormalSpace
+
+open Bundle GlobalEmbedding.Paper Manifold Set
+open scoped Bundle ContDiff InnerProductSpace Topology
+
+namespace CriticalEmbedding.ThirdBatch02
+
+open CriticalEmbedding.Reference
+
+open Filter ContinuousLinearMap
+open scoped BigOperators
+
+private theorem materialDerivativeBound {p n : ℕ} {M Y : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _)]
+    [IsContinuousRiemannianBundle (E n) (TangentSpace 𝓘(ℝ, E n) : M → Type _)]
+    (K : Set (E p)) (hK : IsCompact K) (O : Set (E p × M)) (hO : IsOpen O)
+    (hKO : K ×ˢ (Set.univ : Set M) ⊆ O) (F : E p × M → Y)
+    (hF : ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, Y) ∞ F O) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ q ∈ K, ∀ x (v : TangentSpace 𝓘(ℝ, E n) x),
+      ‖mvfderiv 𝓘(ℝ, E n) (fun y ↦ F (q, y)) x v‖ ≤ C * ‖v‖ := by
+  classical
+  obtain ⟨t, B, hB, hchart, hcover⟩ :=
+    Coefficients.Continuation.existsCoveringCompactChartBuffers (M := M) 𝓘(ℝ, E n)
+  have hF₁ : ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, Y) 1 F O :=
+    hF.of_le (by simp)
+  obtain ⟨A, hA, hb⟩ := Coefficients.Continuation.compactManifoldParameterFiniteOrders
+    (I := 𝓘(ℝ, E n)) (V := fun _ : t ↦ Y) 1 (fun _ : t ↦ F)
+    (fun i : t ↦ (i : M)) K B hK hB hchart (fun _ ↦ O) (fun _ ↦ hO)
+    (fun _ z hz ↦ hKO ⟨hz.1, Set.mem_univ z.2⟩) (fun _ ↦ hF₁)
+  have perChart (i : t) : ∃ L : ℝ, 0 ≤ L ∧ ∀ x ∈ B i,
+      ∀ v : TangentSpace 𝓘(ℝ, E n) x,
+        ‖mvfderiv 𝓘(ℝ, E n) (extChartAt 𝓘(ℝ, E n) (i : M)) x v‖ ≤ L * ‖v‖ := by
+    apply Reference.exists_bound_mvfderiv_on_compact (hB i)
+    intro x hx
+    apply contMDiffAt_extChartAt'
+    simpa only [extChartAt_source] using hchart i hx
+  choose L hL hLbound using perChart
+  let D := ∑ i : t, L i
+  have hD : 0 ≤ D := Finset.sum_nonneg (fun j _ ↦ hL j)
+  refine ⟨A * D, mul_nonneg hA.le hD, ?_⟩
+  intro q hq x v
+  obtain ⟨i, hi⟩ := hcover x
+  have hx : x ∈ B i := interior_subset hi
+  let e := extChartAt 𝓘(ℝ, E n) (i : M)
+  let H (y : E n) := F (q, e.symm y)
+  have hxS : x ∈ e.source := hchart i hx
+  have hex : MDifferentiableAt 𝓘(ℝ, E n) 𝓘(ℝ, E n) e x := by
+    apply mdifferentiableAt_extChartAt
+    simpa only [extChartAt_source] using hchart i hx
+  obtain ⟨W, hW, hWfield, hWmem⟩ := Coefficients.Continuation.existsOpenJointChartDomain
+    (I := 𝓘(ℝ, E n)) 1 F (i : M) O hO hF₁
+  have hH : DifferentiableAt ℝ H (e x) :=
+    ((hWfield.contDiffAt (hW.mem_nhds (hWmem q x hxS (hKO ⟨hq, Set.mem_univ x⟩)))).differentiableAt
+      (by simp)).comp (e x) ((differentiableAt_const q).prodMk differentiableAt_id)
+  have hgerm : (fun y : M ↦ F (q, y)) =ᶠ[𝓝 x] H ∘ e := by
+    filter_upwards [(isOpen_extChartAt_source (I := 𝓘(ℝ, E n)) (i : M)).mem_nhds hxS] with y hy
+    exact congrArg (fun z : M ↦ F (q, z)) (e.left_inv hy).symm
+  have heval : mvfderiv 𝓘(ℝ, E n) (fun y ↦ F (q, y)) x v =
+      fderiv ℝ H (e x) (mvfderiv 𝓘(ℝ, E n) e x v) := by
+    have h₁ := congrArg
+      (fun T : TangentSpace 𝓘(ℝ, E n) x →L[ℝ] TangentSpace 𝓘(ℝ, Y) (F (q, x)) ↦
+        (NormedSpace.fromTangentSpace (𝕜 := ℝ) (F (q, x))) (T v))
+      (hgerm.mfderiv_eq (I := 𝓘(ℝ, E n)) (I' := 𝓘(ℝ, Y)))
+    calc
+      _ = mvfderiv 𝓘(ℝ, E n) (H ∘ e) x v := h₁
+      _ = _ := by
+        rw [mvfderiv_comp_apply x hH.mdifferentiableAt hex, mvfderiv_eq_fderiv] <;> rfl
+  have hnorm : ‖fderiv ℝ H (e x)‖ ≤ A := by
+    simpa only [norm_iteratedFDeriv_one] using hb i 1 le_rfl q hq x hx
+  have hiD : L i ≤ D := Finset.single_le_sum (fun j _ ↦ hL j) (Finset.mem_univ i)
+  rw [heval]
+  calc
+    _ ≤ ‖fderiv ℝ H (e x)‖ * ‖mvfderiv 𝓘(ℝ, E n) e x v‖ := (fderiv ℝ H (e x)).le_opNorm _
+    _ ≤ A * (D * ‖v‖) := mul_le_mul hnorm
+      ((hLbound i x hx v).trans (mul_le_mul_of_nonneg_right hiD (norm_nonneg v)))
+      (norm_nonneg _) hA.le
+    _ = _ := (mul_assoc _ _ _).symm
+
+private theorem materialGramBound {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    (jv jw bv bw : X) {s J B : ℝ} (hs : 0 ≤ s)
+    (hjv : ‖jv‖ ≤ J) (hjw : ‖jw‖ ≤ J) (hbv : ‖bv‖ ≤ B) (hbw : ‖bw‖ ≤ B) :
+    |s * (inner ℝ jv bw + inner ℝ bv jw) + s^2 * inner ℝ bv bw| ≤
+      2 * s * J * B + s^2 * B^2 := by
+  have hJ := (norm_nonneg jv).trans hjv
+  have hB := (norm_nonneg bv).trans hbv
+  have hcross : |inner ℝ jv bw + inner ℝ bv jw| ≤ J * B + B * J :=
+    (abs_add_le _ _).trans (add_le_add
+      ((abs_real_inner_le_norm _ _).trans (mul_le_mul hjv hbw (norm_nonneg _) hJ))
+      ((abs_real_inner_le_norm _ _).trans (mul_le_mul hbv hjw (norm_nonneg _) hB)))
+  have hslow : |inner ℝ bv bw| ≤ B * B :=
+    (abs_real_inner_le_norm _ _).trans (mul_le_mul hbv hbw (norm_nonneg _) hB)
+  calc
+    _ ≤ |s * (inner ℝ jv bw + inner ℝ bv jw)| + |s^2 * inner ℝ bv bw| := abs_add_le _ _
+    _ ≤ s * (J * B + B * J) + s^2 * (B * B) := by
+      simp only [abs_mul, abs_of_nonneg hs, abs_of_nonneg (sq_nonneg s)]
+      exact add_le_add (mul_le_mul_of_nonneg_left hcross hs) (mul_le_mul_of_nonneg_left hslow (sq_nonneg _))
+    _ = _ := by ring
+
+private theorem materialWeightedRemainder
+    {n m : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    (freq : ℝ) (a φ : M → ℝ) (e₀ e₁ : M → E m) (x : M)
+    (ha : MDifferentiableAt 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) a x)
+    (h₀ : MDifferentiableAt 𝓘(ℝ, E n) 𝓘(ℝ, E m) e₀ x)
+    (h₁ : MDifferentiableAt 𝓘(ℝ, E n) 𝓘(ℝ, E m) e₁ x)
+    (v : TangentSpace 𝓘(ℝ, E n) x) :
+    primitiveRemainder freq a φ e₀ e₁ x v =
+      Real.cos (freq * φ x) • mvfderiv 𝓘(ℝ, E n) (a • e₀) x v +
+      Real.sin (freq * φ x) • mvfderiv 𝓘(ℝ, E n) (a • e₁) x v := by
+  rw [mvfderiv_smul ha h₀, mvfderiv_smul ha h₁]
+  simp only [primitiveRemainder, primitiveCircle, _root_.add_apply,
+    _root_.smul_apply, ContinuousLinearMap.smulRight_apply]
+  match_scalars <;> ring
+
+theorem exists_common_material_primitive_frequency
+    {p n m : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (g : Draft.Metric n M) (K : Set (E p)) (hK : IsCompact K)
+    (U V : Set (E p × M)) (hU : IsOpen U) (hV : IsOpen V)
+    (hKU : K ×ˢ (univ : Set M) ⊆ U)
+    (G : E p × M → E m) (a φ : E p × M → ℝ) (e : Fin 2 → E p × M → E m)
+    (hG : ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, E m) ∞ G U)
+    (ha : ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, ℝ) ∞ a U)
+    (hφ : ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, ℝ) ∞ φ U)
+    (he : ∀ i, ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, E m) ∞ (e i) V)
+    (hKV : (K ×ˢ (univ : Set M)) ∩ tsupport a ⊆ V)
+    (hframe : ∀ q ∈ K, ∀ x ∈ tsupport (fun y : M ↦ a (q, y)),
+      (∀ i, e i (q, x) ∈ normalSpace (I := 𝓘(ℝ, E n)) (fun y ↦ G (q, y)) x) ∧
+        Orthonormal ℝ (fun i ↦ e i (q, x)))
+    {ε τ : ℝ} (hε : 0 < ε) (hτ : 0 < τ) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let Z := fun (freq : ℝ) (q : E p) ↦ primitiveCorrection freq (fun y : M ↦ a (q, y))
+      (fun y ↦ φ (q, y)) (fun y ↦ e 0 (q, y)) (fun y ↦ e 1 (q, y))
+    (∀ freq : ℝ, ContMDiffOn ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, E m) ∞
+      (fun z : E p × M ↦ G z + Z freq z.1 z.2) (U ∩ (V ∪ (tsupport a)ᶜ))) ∧
+    ∃ L ≥ (1 : ℝ), ∀ freq ≥ L, ∀ q ∈ K, ∀ x : M,
+      ‖Z freq q x‖ < τ ∧
+      (∀ v : TangentSpace 𝓘(ℝ, E n) x, ‖v‖ ≤ 1 →
+        ‖mvfderiv 𝓘(ℝ, E n) (Z freq q) x v‖ ≤
+          |a (q, x) * mvfderiv 𝓘(ℝ, E n) (fun y ↦ φ (q, y)) x v| + τ) ∧
+      ∀ v w : TangentSpace 𝓘(ℝ, E n) x, ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+        |inducedMetric (I := 𝓘(ℝ, E n)) ((fun y ↦ G (q, y)) + Z freq q) x v w -
+          inducedMetric (I := 𝓘(ℝ, E n)) (fun y ↦ G (q, y)) x v w -
+          a (q, x)^2 * mvfderiv 𝓘(ℝ, E n) (fun y ↦ φ (q, y)) x v *
+            mvfderiv 𝓘(ℝ, E n) (fun y ↦ φ (q, y)) x w| < ε := by
+  classical
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  letI : IsContinuousRiemannianBundle (E n) (TangentSpace 𝓘(ℝ, E n) : M → Type _) :=
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+  let I := 𝓘(ℝ, E n)
+  let IP := (𝓘(ℝ, E p)).prod I
+  let O := U ∩ (V ∪ (tsupport a)ᶜ)
+  let W (i : Fin 2) (z : E p × M) := a z • e i z
+  let Z (f : ℝ) (q : E p) := primitiveCorrection f (fun y : M ↦ a (q, y))
+    (fun y ↦ φ (q, y)) (fun y ↦ e 0 (q, y)) (fun y ↦ e 1 (q, y))
+  have hO : IsOpen O := hU.inter (hV.union (isClosed_tsupport a).isOpen_compl)
+  have hKO : K ×ˢ (univ : Set M) ⊆ O := by
+    intro z hz
+    refine ⟨hKU hz, ?_⟩
+    by_cases hs : z ∈ tsupport a
+    · exact Or.inl (hKV ⟨hz, hs⟩)
+    · exact Or.inr hs
+  have smulSmooth {u : E p × M → ℝ} {b : E p × M → E m} {z : E p × M}
+      (hu : ContMDiffAt IP 𝓘(ℝ, ℝ) ∞ u z) (hb : ContMDiffAt IP 𝓘(ℝ, E m) ∞ b z) :
+      ContMDiffAt IP 𝓘(ℝ, E m) ∞ (fun y ↦ u y • b y) z :=
+    ((ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] E m →L[ℝ] E m).contDiff.comp_contMDiffAt hu).clm_apply hb
+  have hW (i : Fin 2) : ContMDiffOn IP 𝓘(ℝ, E m) ∞ (W i) O := by
+    intro z hz
+    by_cases h : z ∈ V
+    · exact (smulSmooth (ha.contMDiffAt (hU.mem_nhds hz.1))
+        ((he i).contMDiffAt (hV.mem_nhds h))).contMDiffWithinAt
+    · have hn : z ∉ tsupport a := hz.2.resolve_left h
+      apply ContMDiffAt.contMDiffWithinAt
+      apply (contMDiffAt_const (c := (0 : E m))).congr_of_eventuallyEq
+      filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hn] with y hy
+      change a y • e i y = 0
+      change a y = 0 at hy
+      rw [hy, zero_smul]
+  change (∀ f : ℝ, ContMDiffOn IP 𝓘(ℝ, E m) ∞
+      (fun z : E p × M ↦ G z + Z f z.1 z.2) O) ∧ _
+  constructor
+  · intro f
+    have heq : (fun z : E p × M ↦ G z + Z f z.1 z.2) =
+        (fun z ↦ G z + f⁻¹ •
+          (Real.cos (f * φ z) • W 0 z + Real.sin (f * φ z) • W 1 z)) := by
+      funext z
+      rcases z with ⟨q, x⟩
+      dsimp only [Z, W, primitiveCorrection, primitiveCircle]
+      rw [div_eq_inv_mul]
+      match_scalars <;> ring
+    rw [heq]
+    intro z hz
+    have hθ : ContMDiffAt IP 𝓘(ℝ, ℝ) ∞ (fun y ↦ f * φ y) z :=
+      contMDiffAt_const.mul (hφ.contMDiffAt (hU.mem_nhds hz.1))
+    have hc := smulSmooth (Real.contDiff_cos.comp_contMDiffAt hθ)
+      ((hW 0).contMDiffAt (hO.mem_nhds hz))
+    have hs := smulSmooth (Real.contDiff_sin.comp_contMDiffAt hθ)
+      ((hW 1).contMDiffAt (hO.mem_nhds hz))
+    exact ((hG.contMDiffAt (hU.mem_nhds hz.1)).add
+      (smulSmooth (u := fun _ ↦ f⁻¹) contMDiffAt_const (hc.add hs))).contMDiffWithinAt
+  · have bound {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+        (F : E p × M → Y) (hF : ContMDiffOn IP 𝓘(ℝ, Y) ∞ F O) :
+        ∃ C : ℝ, 0 ≤ C ∧ ∀ q ∈ K, ∀ x (v : TangentSpace I x), ‖v‖ ≤ 1 →
+          ‖mvfderiv I (fun y ↦ F (q, y)) x v‖ ≤ C := by
+      obtain ⟨C, hC, hb⟩ := materialDerivativeBound K hK O hO hKO F hF
+      refine ⟨C, hC, fun q hq x v hv ↦ (hb q hq x v).trans ?_⟩
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left hv hC
+    obtain ⟨Cg, _, bG⟩ := bound G (hG.mono (inter_subset_left : O ⊆ U))
+    obtain ⟨Cs, _, bφ⟩ := bound φ (hφ.mono (inter_subset_left : O ⊆ U))
+    obtain ⟨C₀, _, b₀⟩ := bound (W 0) (hW 0)
+    obtain ⟨C₁, _, b₁⟩ := bound (W 1) (hW 1)
+    obtain ⟨A, bA⟩ := (hK.prod (isCompact_univ : IsCompact (univ : Set M))).exists_bound_of_continuousOn
+      (f := a) (ha.continuousOn.mono hKU)
+    have bAbs (q : E p) (hq : q ∈ K) (x : M) : |a (q, x)| ≤ |A| :=
+      (bA (q, x) ⟨hq, mem_univ x⟩).trans (le_abs_self _)
+    let B := C₀ + C₁
+    let J := Cg + |A| * Cs
+    have hAc : ContinuousAt (fun s : ℝ ↦ s * |A|) 0 := by fun_prop
+    have hBc : ContinuousAt (fun s : ℝ ↦ s * B) 0 := by fun_prop
+    have hEc : ContinuousAt (fun s : ℝ ↦ 2 * s * J * B + s^2 * B^2) 0 := by fun_prop
+    have hsmall : ∀ᶠ s : ℝ in 𝓝 0, s * |A| < τ ∧ s * B < τ ∧ 2*s*J*B + s^2*B^2 < ε :=
+      (hAc.eventually_lt_const (by simpa using hτ)).and
+        ((hBc.eventually_lt_const (by simpa using hτ)).and (hEc.eventually_lt_const (by simpa using hε)))
+    obtain ⟨L, hL⟩ := Filter.eventually_atTop.1
+      ((Filter.eventually_gt_atTop (0 : ℝ)).and (tendsto_inv_atTop_zero hsmall))
+    refine ⟨max 1 L, le_max_left _ _, ?_⟩
+    intro f hf q hq x
+    obtain ⟨hfpos, hsA, hsB, hsE⟩ := hL f ((le_max_right _ _).trans hf)
+    let Gq := fun y : M ↦ G (q, y)
+    let aq := fun y : M ↦ a (q, y)
+    let φq := fun y : M ↦ φ (q, y)
+    let eqv := fun (i : Fin 2) (y : M) ↦ e i (q, y)
+    let Zq := primitiveCorrection f aq φq (eqv 0) (eqv 1)
+    change ‖Zq x‖ < τ ∧
+      (∀ v : TangentSpace I x, ‖v‖ ≤ 1 →
+        ‖mvfderiv I Zq x v‖ ≤ |aq x * mvfderiv I φq x v| + τ) ∧
+      ∀ v w : TangentSpace I x, ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+        |inducedMetric (I := I) (Gq + Zq) x v w - inducedMetric (I := I) Gq x v w -
+          (aq x)^2 * mvfderiv I φq x v * mvfderiv I φq x w| < ε
+    by_cases hx : x ∈ tsupport aq
+    · have hzU := hKU (show (q, x) ∈ K ×ˢ (univ : Set M) from ⟨hq, mem_univ x⟩)
+      have hzS : (q, x) ∈ tsupport a :=
+        tsupport_comp_subset_preimage (f := fun y : M ↦ (q, y)) a
+          (continuous_const.prodMk continuous_id) hx
+      have hzV := hKV (show (q, x) ∈ (K ×ˢ (univ : Set M)) ∩ tsupport a from
+        ⟨⟨hq, mem_univ x⟩, hzS⟩)
+      have sliceD {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+          {S : Set (E p × M)} {F : E p × M → Y} (hS : IsOpen S)
+          (hF : ContMDiffOn IP 𝓘(ℝ, Y) ∞ F S) (hz : (q, x) ∈ S) :
+          MDifferentiableAt I 𝓘(ℝ, Y) (fun y : M ↦ F (q, y)) x :=
+        ((hF.contMDiffAt (hS.mem_nhds hz)).comp x
+          (contMDiffAt_const.prodMk contMDiffAt_id)).mdifferentiableAt (by simp)
+      have dg : MDifferentiableAt I 𝓘(ℝ, E m) Gq x := sliceD hU hG hzU
+      have da : MDifferentiableAt I 𝓘(ℝ, ℝ) aq x := sliceD hU ha hzU
+      have dφ : MDifferentiableAt I 𝓘(ℝ, ℝ) φq x := sliceD hU hφ hzU
+      have de (j : Fin 2) : MDifferentiableAt I 𝓘(ℝ, E m) (eqv j) x :=
+        sliceD hV (he j) hzV
+      have orth := orthonormal_iff_ite.mp (hframe q hq x hx).2
+      have oo : inner ℝ (eqv 0 x) (eqv 0 x) = 1 := by simpa [eqv] using orth 0 0
+      have ii : inner ℝ (eqv 1 x) (eqv 1 x) = 1 := by simpa [eqv] using orth 1 1
+      have oi : inner ℝ (eqv 0 x) (eqv 1 x) = 0 := by simpa [eqv] using orth 0 1
+      have perp (j : Fin 2) (v : TangentSpace I x) :
+          inner ℝ (mvfderiv I Gq x v) (eqv j x) = 0 :=
+        (Submodule.mem_orthogonal _ _).mp ((hframe q hq x hx).1 j) _ ⟨v, rfl⟩
+      let T := primitiveTangent (f * φq x) (eqv 0 x) (eqv 1 x)
+      let slow := primitiveRemainder f aq φq (eqv 0) (eqv 1) x
+      let principal (w : TangentSpace I x) := mvfderiv I Gq x w + (aq x * mvfderiv I φq x w) • T
+      have hT : inner ℝ T T = 1 := (primitive_circle_frame_unit _ _ _ oo ii oi).2
+      rw [real_inner_self_eq_norm_sq] at hT
+      have hTnorm : ‖T‖ = 1 := by nlinarith [norm_nonneg T]
+      have hslow (v : TangentSpace I x) (hv : ‖v‖ ≤ 1) : ‖slow v‖ ≤ B := by
+        change ‖primitiveRemainder f aq φq (eqv 0) (eqv 1) x v‖ ≤ C₀ + C₁
+        rw [materialWeightedRemainder f aq φq (eqv 0) (eqv 1) x da (de 0) (de 1) v]
+        refine (norm_add_le _ _).trans ?_
+        simp only [norm_smul, Real.norm_eq_abs]
+        apply add_le_add
+        · have hc : |Real.cos (f * φq x)| ≤ 1 :=
+            abs_le.mpr ⟨Real.neg_one_le_cos _, Real.cos_le_one _⟩
+          simpa only [one_mul] using
+            mul_le_mul hc (b₀ q hq x v hv) (norm_nonneg _) zero_le_one
+        · have hs : |Real.sin (f * φq x)| ≤ 1 :=
+            abs_le.mpr ⟨Real.neg_one_le_sin _, Real.sin_le_one _⟩
+          simpa only [one_mul] using
+            mul_le_mul hs (b₁ q hq x v hv) (norm_nonneg _) zero_le_one
+      have hprincipal (v : TangentSpace I x) (hv : ‖v‖ ≤ 1) : ‖principal v‖ ≤ J := by
+        refine (norm_add_le _ _).trans ?_
+        rw [norm_smul, Real.norm_eq_abs, hTnorm, mul_one, abs_mul]
+        exact add_le_add (bG q hq x v hv) (mul_le_mul (bAbs q hq x)
+          (bφ q hq x v hv) (abs_nonneg _) (abs_nonneg A))
+      dsimp only [Zq]
+      refine ⟨?_, ?_, ?_⟩
+      · rw [(primitiveCorrection_norm_bounds hfpos aq φq (eqv 0) (eqv 1) x da dφ
+          (de 0) (de 1) oo ii oi 0).1, div_eq_inv_mul]
+        exact (mul_le_mul_of_nonneg_left (bAbs q hq x) (inv_nonneg.mpr hfpos.le)).trans_lt hsA
+      · intro v hv
+        rw [mvfderiv_primitiveCorrection hfpos.ne' aq φq (eqv 0) (eqv 1) x da dφ (de 0) (de 1) v]
+        refine (norm_add_le _ _).trans ?_
+        change ‖(aq x * mvfderiv I φq x v) • T‖ + ‖f⁻¹ • slow v‖ ≤ _
+        rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, hTnorm, mul_one,
+          abs_of_pos (inv_pos.mpr hfpos)]
+        exact add_le_add le_rfl ((mul_le_mul_of_nonneg_left (hslow v hv)
+          (inv_nonneg.mpr hfpos.le)).trans hsB.le)
+      · intro v w hv hw
+        rw [inducedMetric_primitiveCorrection hfpos.ne' Gq aq φq (eqv 0) (eqv 1) x dg da dφ
+          (de 0) (de 1) oo ii oi (perp 0) (perp 1) v w]
+        exact (materialGramBound (principal v) (principal w) (slow v) (slow w)
+          (inv_nonneg.mpr hfpos.le) (hprincipal v hv) (hprincipal w hw)
+          (hslow v hv) (hslow w hw)).trans_lt hsE
+    · obtain ⟨hz, hd, hg⟩ := primitiveCorrection_outside_tsupport (n := n) f Gq aq φq (eqv 0) (eqv 1) hx
+      have hax : aq x = 0 := image_eq_zero_of_notMem_tsupport hx
+      refine ⟨by simpa only [Zq, hz, norm_zero] using hτ, ?_, ?_⟩
+      · intro v _
+        simpa only [Zq, hd, _root_.zero_apply, norm_zero, hax, zero_mul, abs_zero, zero_add]
+          using hτ.le
+      · intro v w _ _
+        simpa only [Zq, hg, sub_self, hax, zero_pow (by decide : 2 ≠ 0), zero_mul, sub_zero, abs_zero]
+          using hε
+
+#print axioms exists_common_material_primitive_frequency
+
+end CriticalEmbedding.ThirdBatch02

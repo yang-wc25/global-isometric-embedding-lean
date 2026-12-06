@@ -1,0 +1,99 @@
+{
+  "status": "RECOVERY_ONLY_FULL_READBACK_NO_NATIVE_ACCEPTANCE",
+  "commit": "f9255bceac22de75c95c90a981a76064402ed5c4",
+  "expected_sha": "d5bd7f13d56d0e5a4dcc2704125b59f18b25d028",
+  "force": false,
+  "ref_response": {
+    "success": true
+  },
+  "immediate_head": "f9255bceac22de75c95c90a981a76064402ed5c4",
+  "tree": "35eef1a0fb79229fd72c081a41e922688680fb90",
+  "readbacks": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/checkpoint-2116.json",
+      "bytes": 263170,
+      "git_blob": "c0b7a49d519dc1d5638840b256b47c350bb0e575",
+      "sha256": "319e3c3ce6fab9814e6e1d2ae420fee64445e870cc5a872802662de54fe3f3f9",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/MatrixBall.lean.txt",
+      "bytes": 4890,
+      "git_blob": "0fb1157a6906d82680920346a05dcf8717d4a9f0",
+      "sha256": "028a0d2a0373ebc54c0a46411950b9a0e11c68b7f33242f42569d0c1a68f32af",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/MatrixChecks.lean.txt",
+      "bytes": 2544,
+      "git_blob": "39ebd9db92775cf9500d16f4b453ec036958539f",
+      "sha256": "eea5342a46d8ba73af1f5d1e66f0cc3756a49beeef39fa68a282605d1dcad57e",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/Compact-repair03.lean.txt",
+      "bytes": 7770,
+      "git_blob": "6c45ca7a9c2994eb8b7d6ce52ae40bb8cf8e5218",
+      "sha256": "db4e9185372de3e11e82720bbc55c76e83e65570e0e69ae0de03ea6add4ef116",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/next-overlay-recipe.sh.txt",
+      "bytes": 6092,
+      "git_blob": "63fb1f55ce5c508a34117775dd365f6cb05c7d0e",
+      "sha256": "0ce6c177f20cae092f33941e3314f6f6fdab3e4cf9a0387ccd2e98def1b43079",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/observed-executor-state.json",
+      "bytes": 1246,
+      "git_blob": "0b3320a8357d5fa8bada72749d7547f69eac976a",
+      "sha256": "2de9cb35314f0c977231f1c63a8ad68f4d983f5218626b056b1a5dc77750c6e0",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/um-phase1-root-readback.json",
+      "bytes": 2741,
+      "git_blob": "07c3db93dab468b9e730b7b614640c209444c352",
+      "sha256": "153239121aa0d575844de98364c91dcee440735ec22424ad885df5a39016c9c4",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/um-phase1-independent-readback.json",
+      "bytes": 2556,
+      "git_blob": "afdd7026d1e381bdcb6b52fb3abc764a173b189a",
+      "sha256": "c7ca84558cf61dbaf1123465cb420fe986b9370fc00fc82d8ac2e2017a76c0e6",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/manifest.json",
+      "bytes": 14456,
+      "git_blob": "acf47096e53ebcea582372a215e38055ce04c6df",
+      "sha256": "d2bf6c2bad7918c90a580d2721940509583a3fcd2db40e5835a0b9f6cc56ba47",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/README.md",
+      "bytes": 2237,
+      "git_blob": "128ceed67a409c36308e622c3081a43725092e07",
+      "sha256": "77cc60fbf008f79ea6818fc4a17d7fb9b7276c837ccf86c3277eab683292ea45",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/mp-phase1-root-recovered-packet.json",
+      "bytes": 31425,
+      "git_blob": "a59a11435f80e0f0a3f173d08e5dd956fa7285f8",
+      "sha256": "8392b110723915db3e3d7a68442f5aa7e0476c485efb66d7f61c57724e812bb1",
+      "full_content_equal": true
+    }
+  ],
+  "root_siblings_preserved": 12,
+  "critical_siblings_preserved": 29,
+  "old_own_blobs_preserved": 130,
+  "new_own_blobs": 141,
+  "only_11_added_recovery_files": true,
+  "checkpoint_members_verified": 27,
+  "attempt02_terminal": "UNKNOWN",
+  "new_native_acceptance": false,
+  "theorem1": "OPEN"
+}

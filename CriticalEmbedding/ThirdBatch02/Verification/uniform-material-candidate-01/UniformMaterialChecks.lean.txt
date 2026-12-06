@@ -1,0 +1,73 @@
+import CriticalEmbedding.ThirdBatch02.NormalFrame.UniformMaterial
+
+open Bundle GlobalEmbedding.Paper Manifold Set
+open scoped Bundle ContDiff InnerProductSpace Topology
+
+namespace CriticalEmbedding.ThirdBatch02
+
+open CriticalEmbedding.Reference
+
+example {p n m : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (g : Draft.Metric n M) (K : Set (E p)) (hK : IsCompact K)
+    (P : M → E m) (hP : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ P)
+    (ℓ : E p →L[ℝ] ℝ) (u : E p) (hu : ℓ u = 1)
+    (c : Fin 2 → E m) (hc : Orthonormal ℝ c)
+    (hn : ∀ x i, c i ∈ normalSpace (I := 𝓘(ℝ, E n)) P x)
+    (a φ : E p × M → ℝ)
+    (ha : ContMDiff ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, ℝ) ∞ a)
+    (hφ : ContMDiff ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, ℝ) ∞ φ)
+    {ε τ : ℝ} (hε : 0 < ε) (hτ : 0 < τ) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let G := fun z : E p × M ↦ P z.2 + ℓ z.1 • c 0
+    let Z := fun (freq : ℝ) (q : E p) ↦ primitiveCorrection freq (fun y : M ↦ a (q, y))
+      (fun y ↦ φ (q, y)) (fun _ ↦ c 0) (fun _ ↦ c 1)
+    (∀ (q : E p) (x : M), inner ℝ (c 0) (fderiv ℝ (fun y : E p ↦ G (y, x)) q u) = 1) ∧
+    (∀ freq : ℝ, ContMDiff ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, E m) ∞
+      (fun z : E p × M ↦ G z + Z freq z.1 z.2)) ∧
+    ∃ L ≥ (1 : ℝ), ∀ freq ≥ L, ∀ q ∈ K, ∀ x : M,
+      ‖Z freq q x‖ < τ ∧
+      (∀ v : TangentSpace 𝓘(ℝ, E n) x, ‖v‖ ≤ 1 →
+        ‖mvfderiv 𝓘(ℝ, E n) (Z freq q) x v‖ ≤
+          |a (q, x) * mvfderiv 𝓘(ℝ, E n) (fun y ↦ φ (q, y)) x v| + τ) ∧
+      ∀ v w : TangentSpace 𝓘(ℝ, E n) x, ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+        |inducedMetric (I := 𝓘(ℝ, E n)) ((fun y ↦ G (q, y)) + Z freq q) x v w -
+          inducedMetric (I := 𝓘(ℝ, E n)) (fun y ↦ G (q, y)) x v w -
+          a (q, x)^2 * mvfderiv 𝓘(ℝ, E n) (fun y ↦ φ (q, y)) x v *
+            mvfderiv 𝓘(ℝ, E n) (fun y ↦ φ (q, y)) x w| < ε
+  := by
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let J : E p →L[ℝ] E m := ℓ.smulRight (c 0)
+  let G := fun z : E p × M ↦ P z.2 + ℓ z.1 • c 0
+  have hG : ContMDiff ((𝓘(ℝ, E p)).prod 𝓘(ℝ, E n)) 𝓘(ℝ, E m) ∞ G :=
+    (hP.comp contMDiff_snd).add (J.contMDiff.comp contMDiff_fst)
+  have hmaterial (q : E p) (x : M) :
+      mvfderiv 𝓘(ℝ, E n) (fun y : M ↦ G (q, y)) x = mvfderiv 𝓘(ℝ, E n) P x := by
+    change mvfderiv 𝓘(ℝ, E n) (P + fun _ : M ↦ J q) x = _
+    rw [mvfderiv_add (hP.mdifferentiableAt (by simp)) mdifferentiableAt_const,
+      mvfderiv_const, add_zero]
+  have hnormal (q : E p) (x : M) (i : Fin 2) :
+      c i ∈ normalSpace (I := 𝓘(ℝ, E n)) (fun y : M ↦ G (q, y)) x := by
+    change c i ∈ (LinearMap.range (mvfderiv 𝓘(ℝ, E n) (fun y : M ↦ G (q, y)) x).toLinearMap)ᗮ
+    rw [hmaterial q x]
+    exact hn x i
+  obtain ⟨hsmooth, hprices⟩ := exists_common_material_primitive_frequency g K hK
+    univ univ isOpen_univ isOpen_univ (subset_univ _) G a φ (fun i _ ↦ c i)
+    hG.contMDiffOn ha.contMDiffOn hφ.contMDiffOn (fun _ ↦ contMDiff_const.contMDiffOn)
+    (subset_univ _) (fun q _ x _ ↦ ⟨hnormal q x, hc⟩) hε hτ
+  refine ⟨?_, ?_, hprices⟩
+  · intro q x
+    have hparam : HasFDerivAt (fun y : E p ↦ G (y, x)) J q := J.hasFDerivAt.const_add (P x)
+    rw [hparam.fderiv]
+    change inner ℝ (c 0) (ℓ u • c 0) = 1
+    rw [hu, one_smul]
+    simpa using (orthonormal_iff_ite.mp hc (0 : Fin 2) 0)
+  · intro freq
+    simpa only [Set.univ_union, Set.inter_univ, contMDiffOn_univ] using hsmooth freq
+
+-- For the axiom audit, name the example privately and enable the following query.
+-- #print axioms uniformMaterialTranslationConsumer
+end CriticalEmbedding.ThirdBatch02
+
+#check @CriticalEmbedding.ThirdBatch02.exists_common_material_primitive_frequency
+#print axioms CriticalEmbedding.ThirdBatch02.exists_common_material_primitive_frequency

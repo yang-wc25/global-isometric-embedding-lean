@@ -1,0 +1,80 @@
+{
+  "status": "CANDIDATE_ONLY_NOT_NATIVELY_VALIDATED",
+  "node": "C02-UM",
+  "claim_issue_comment": 7466176961,
+  "phase1_commit": "eff0a09e8c0bfa138987913c2c709ebcfe9f20f0",
+  "phase1_root_and_independent_full_readback": true,
+  "canonical_producer": "CriticalEmbedding/ThirdBatch02/NormalFrame/UniformMaterial.lean",
+  "canonical_consumer": "CriticalEmbedding/ThirdBatch02/NormalFrame/UniformMaterialChecks.lean",
+  "canonical_sources_published": false,
+  "source_identity": {
+    "producer": {
+      "bytes": 19088,
+      "git_blob": "f8e439b113b8c8c04570e3a33fbf83b8e1041a5b",
+      "sha256": "976b26a53139ca5e6e2a56cafadd70075d7fabd99ab051ff511336cd57abf7c2"
+    },
+    "consumer": {
+      "bytes": 4187,
+      "git_blob": "7ec13ccbea3d8a2ec7e66b3415940f8252a69670",
+      "sha256": "15f22dd6623a441953f2638e581cd488be0b0b6aac7b7fc14076f3b1138f7f42"
+    },
+    "frozen_producer_full_header": {
+      "bytes": 2720,
+      "git_blob": "72f48e053aaefc5de7bf5a9bd530f5e9ea5a778e",
+      "sha256": "d19f1457fdd73fa6ac8c5a4dc6eb63bc5b948f204a1d085ba5a3370b12df3131"
+    },
+    "producer_declaration": {
+      "bytes": 2247,
+      "git_blob": "5f46654b89e284dc5e51f900720bcd4cfbda0950",
+      "sha256": "ea4ee8b097b99fce0ba7ceca48248ddd8ff9a2c602cff8c9e8de562a45cf969a"
+    },
+    "actual_producer_declaration": {
+      "bytes": 2247,
+      "git_blob": "5f46654b89e284dc5e51f900720bcd4cfbda0950",
+      "sha256": "ea4ee8b097b99fce0ba7ceca48248ddd8ff9a2c602cff8c9e8de562a45cf969a"
+    },
+    "producer_full_original_import_namespace_prefix_preserved": true,
+    "additional_private_helpers_inserted_before_public_theorem": 3,
+    "producer_decl_head_equal": true,
+    "consumer_frozen_full_prefix_equal": true,
+    "source_forbidden_token_matches": [],
+    "native_executed": false
+  },
+  "implementation": {
+    "public_declarations": [
+      "CriticalEmbedding.ThirdBatch02.exists_common_material_primitive_frequency"
+    ],
+    "private_helpers": [
+      "materialDerivativeBound",
+      "materialGramBound",
+      "materialWeightedRemainder"
+    ],
+    "reuse": [
+      "materialDerivativeBound calls existing compact chart buffers, actual compact-parameter spatial-jet bounds, the existing physical-g compact derivative bound, and actual chart chain rules.",
+      "materialGramBound reuses the exact private abs_primitive_metric_error_le proof from Reference/PrimitiveMetricIdentity.lean blob 38ab39f6c58e7a02de7342bac4ec3dc55bff11a5 with only the private name changed. That original scalar helper is private, so no new public wrapper or geometry is introduced.",
+      "materialWeightedRemainder expands the actual derivative of a • e_i; the original true Gram identity and derivative formulas remain the inputs.",
+      "A single inverse-frequency convergence argument chooses L before q, x and both material tangent vectors."
+    ],
+    "consumer": "Same G(q,x)=P(x)+ℓ(q)c0. The actual material derivative is DP, while inner(c0,DqG(u))=1. One UM invocation supplies joint smoothness and all prices."
+  },
+  "pending": [
+    "First independent source review of the complete new producer; fixed API checks do not replace execution.",
+    "Recover the original attempt02 receipt/process/lock/input state before queueing any later native request.",
+    "Actual pinned Lean/Lake compile of the exact producer and consumer, strict independent consumption, and actual #check/#print axioms output including the anonymous consumer through a reversible private name.",
+    "Accept only standard Lean axioms; no sorry/admit/custom axiom or weakened theorem."
+  ],
+  "environment": {
+    "status": "offline",
+    "latest_probe": {
+      "observed": "2026-12-06 22:38 UTC",
+      "probe": "exec_command pwd in existing cwd",
+      "result": "CreateProcess failed: failed to query exec-server capabilities; failed to connect to exec-server websocket: HTTP error 502 Bad Gateway",
+      "native_started": false,
+      "note": "A read-only connection probe, no replacement native request."
+    },
+    "original_session": 18408,
+    "original_terminal": "UNKNOWN",
+    "new_native_request_started": false
+  },
+  "theorem1": "OPEN"
+}
