@@ -384,5 +384,76 @@
         }
       ]
     }
+  ],
+  "additional_anonymous_consumers": [
+    {
+      "id": "TB10.N01.C2",
+      "claim": 7464546208,
+      "new_public_declarations": 0,
+      "path": "CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean",
+      "header": "interfaces/N01SpectralRatio.lean.txt",
+      "header_bytes": 878,
+      "header_git_blob": "ce6bdb92464868decf6198dd75ea8912c8731953",
+      "header_sha256": "99ac2b72b452dc8dc5749533d03660ddc91ba5e4553f57328a274fc4b2bcb5e5",
+      "status": "phase_one_specification_no_proof_body",
+      "implementation_gate": "published_and_fully_read_back_by_root_and_independent_reviewer",
+      "native_results": [],
+      "main_theorem_proved": false,
+      "nodes": [
+        {
+          "id": "C1",
+          "requires": [
+            "B06.spectralRatio_eq_square",
+            "Mathlib.Real.continuous_sqrt"
+          ],
+          "goal": "same existing spectral function has its exact radical formula and global continuity"
+        },
+        {
+          "id": "C2",
+          "requires": [
+            "C1",
+            "B06.spectral_gap",
+            "Mathlib.HasDerivAt.sqrt"
+          ],
+          "goal": "actual HasDerivAt slope 2 beta squared divided by s"
+        },
+        {
+          "id": "C3",
+          "requires": [
+            "C2",
+            "actual_abs_u_le_U",
+            "nonnegative_U"
+          ],
+          "goal": "same slope has the explicit uniform cubic lower bound"
+        },
+        {
+          "id": "C4",
+          "requires": [
+            "C2",
+            "C3",
+            "Mathlib.differentiableAt_of_deriv_ne_zero",
+            "Mathlib.HasDerivAt.comp"
+          ],
+          "goal": "actual composed closed-interval slice has floor alpha divided by (1+U) cubed"
+        },
+        {
+          "id": "C5",
+          "requires": [
+            "C1",
+            "C4",
+            "TB10.N01.N6"
+          ],
+          "goal": "same-map restricted-product pushforward domination for arbitrary transverse measure"
+        },
+        {
+          "id": "C6",
+          "requires": [
+            "C5",
+            "TB10.N01.N7"
+          ],
+          "goal": "actual target/strict/private-body full-type and standard-axiom/default checks"
+        }
+      ]
+    }
   ]
 }

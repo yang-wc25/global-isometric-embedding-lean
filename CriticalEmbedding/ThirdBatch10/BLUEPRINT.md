@@ -98,3 +98,8 @@ Issue #1 comment 7462578794 adds one anonymous consumer at IntegerCarrierSegment
 ## N02.J6e: actual quadratic carrier and exact width cancellation
 
 Claim 7464028117 adds one anonymous consumer at IntegerCarrierQuadraticCheck.lean. CARRIER_QUADRATIC_PHASE1.md publishes its exact 869-byte no-body interface and Q1–Q4 micrograph before implementation. Existing P04 actual phase derivatives feed N02's single-label k=0 identity at w=d squared; the resulting normalized field is exactly affine in x and has increment at most norm H times distance. No public wrapper or physical selection is added. The original Gaussian/Schwartz release request remains pending. The body is allowed only after this phase-one packet is published and fully read back by root and the independent reviewer.
+
+
+## N01.C2: actual scalar spectral-ratio slice law
+
+Claim 7464546208 extends the original N01 graph with one anonymous consumer at SpectralRatioMeasureCheck.lean. SPECTRAL_RATIO_PHASE1.md gives the exact 878-byte no-body head and C1–C6 micrograph. B06's literal spectralRatio (u z) 4 has slope at least (1+U)^(-3) on abs u <= U; the actual slice chain rule gives the derivative floor c=alpha/(1+U)^3, and N01 gives mu(B) times (ofReal c)^(-1) as the pushforward density bound. Arbitrary transverse measures, closed-interval endpoints and degenerate intervals remain in scope. This packet has no C2 body or native result; implementation begins after root and independent full publication readback. Existing N01.N1–N7 and the separate N02 graph are unchanged.

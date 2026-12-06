@@ -1,0 +1,340 @@
+{
+  "operation": "TB10.N02.J6e phase-one publication and complete root readback",
+  "branch": "main",
+  "force": false,
+  "actual_parent": "1fa89f9435aa79a0248ed6c41c71debd0d42faff",
+  "expected_sha": "1fa89f9435aa79a0248ed6c41c71debd0d42faff",
+  "published_commit": "06f0899858c6ca963db590e536507b299bcbda48",
+  "published_tree": "b219d0d6fd8780e00e451e5d60d47589e0ce54d7",
+  "update_ref": {
+    "success": true
+  },
+  "immediate_main_read": "06f0899858c6ca963db590e536507b299bcbda48",
+  "claim": 7464028117,
+  "claim_full_readback": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/BLUEPRINT.md",
+      "bytes": 10397,
+      "git_blob": "d4b1d702b87adea299166fd3b00496eb30b67cc4",
+      "sha256": "9bf7f1637dcbb8c677b6f0841c77de5721a1127a3a7f94e485bab06bd6de2a37"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/CARRIER_QUADRATIC_PHASE1.md",
+      "bytes": 9306,
+      "git_blob": "3d3aab64564769fac7b530335cf4d047204cfa67",
+      "sha256": "5873116060ba7504e6029e3eba6cf61d3e26c976176dcbbd3e95ecd8277a8342"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/CARRIER_QUADRATIC_PHASE1_MANIFEST.json",
+      "bytes": 4049,
+      "git_blob": "4bfa7507ae2b42f5c580acb4c6630349cbd72d8c",
+      "sha256": "6b8b0e039a7ba31a3c471744bc28771f912a22e8de4334687ddfabc97d38fbc9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 16558,
+      "git_blob": "d7a9748445d97532775df2e1def0358a24dc8852",
+      "sha256": "3659e1de98ff1e9c977d1aa73927e4f41f0ee09f5e33c41c735903a7b3a28ab9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/interfaces/N02Quadratic.lean.txt",
+      "bytes": 869,
+      "git_blob": "a35acf5a767af08c5900619c6080b4f78dc4b9e4",
+      "sha256": "0cdce93ab92c4817c7f36c346d9f8b3a22c68d447061e2ac79aacbb4d0e0d4b5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-envelope-width-interface.md",
+      "bytes": 2583,
+      "git_blob": "df4d1f40c295f6677c38faf0352b46fdce6b65af",
+      "sha256": "cfe87bc479379407c68268b97fbd9a993e79430161d689b53dc26493f7d0a2ff"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/quadratic-carrier-independent.md",
+      "bytes": 2198,
+      "git_blob": "26a2b928bf7089bc39d734120adbf5aed7a5ee1e",
+      "sha256": "1d3b845c0ed873eaa289b85cea7e098a50946b52103ff4cc5fd220d2bdf48352"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/quadratic-carrier-module-compatibility.md",
+      "bytes": 2929,
+      "git_blob": "92fcb0051a61d5ba19dae009294ae4ddbb11e140",
+      "sha256": "4bb833cd78bc389afb58b6ff9ac35b7a8466c289c56235ada4772aedfc476725"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/quadratic-carrier-plan.md",
+      "bytes": 2865,
+      "git_blob": "d53697ed48c383cae38a583733c651dc1b86fe6f",
+      "sha256": "3801ffb52c3ba24063034fc6c45ce488c6ae29232b9ae34d068a6359599ad3ec"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/quadratic-carrier-reuse.md",
+      "bytes": 1664,
+      "git_blob": "a953546dbfac2a90cae76804ecafc889a46c0963",
+      "sha256": "7227a4e42533d5b137e0d94892f919d3e90d58e40bcb536f38dcd6c8e24988ab"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "bytes": 12546,
+      "git_blob": "d11026c065312997e7d86543927b42e09e66913a",
+      "sha256": "2805c4d95927356da445a734b2c615c02cd18eac3c987d89231ea2015d824168"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/CARRIER_QUADRATIC_PHASE1_PREFLIGHT.json",
+      "bytes": 11194,
+      "git_blob": "dff23fe6aab4701d040391a151bd1537c1dbd131",
+      "sha256": "d0854b01a6afee1fec371ebb7bb6b8015e28eb44d8401c9ef3670b86ba8b47a5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-envelope-publication-independent.md",
+      "bytes": 3650,
+      "git_blob": "419d4ab72ab2113e19e07135d38e314fe9bfa182",
+      "sha256": "06953110c6bf52b5d851b32a5f19f68a062fa3d907c7492d17479190341bd1f1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-envelope-publication.json",
+      "bytes": 6154,
+      "git_blob": "27e202c2e29d4f34a2ea4c5a37e22261406eed38",
+      "sha256": "cc335602b573793d7058719f08c8dfa772a89635f3ab0fc9857187ce1a032737"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/n02-archive-timeout-review.md",
+      "bytes": 1042,
+      "git_blob": "940f5c1e2e6de9d5bdfa9a0f977bc542ebaa65e8",
+      "sha256": "8b57b9184c2bc4e34e6f23d8d30066e076463a5bb83ab6614a9a8ea82e70ab83"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/n02-author-02-archive.py.txt",
+      "bytes": 8192,
+      "git_blob": "5dcdd024632a77bd07026f5d4b85b6894e291b9e",
+      "sha256": "44e0997a44402b079656beee9da7433a8409012ac00d83eccdef359b5c276172"
+    }
+  ],
+  "total_bytes": 96196,
+  "full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/BLUEPRINT.md",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 10397,
+      "sha256": "9bf7f1637dcbb8c677b6f0841c77de5721a1127a3a7f94e485bab06bd6de2a37"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/CARRIER_QUADRATIC_PHASE1.md",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 9306,
+      "sha256": "5873116060ba7504e6029e3eba6cf61d3e26c976176dcbbd3e95ecd8277a8342"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/CARRIER_QUADRATIC_PHASE1_MANIFEST.json",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 4049,
+      "sha256": "6b8b0e039a7ba31a3c471744bc28771f912a22e8de4334687ddfabc97d38fbc9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 16558,
+      "sha256": "3659e1de98ff1e9c977d1aa73927e4f41f0ee09f5e33c41c735903a7b3a28ab9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/interfaces/N02Quadratic.lean.txt",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 869,
+      "sha256": "0cdce93ab92c4817c7f36c346d9f8b3a22c68d447061e2ac79aacbb4d0e0d4b5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/carrier-envelope-width-interface.md",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 2583,
+      "sha256": "cfe87bc479379407c68268b97fbd9a993e79430161d689b53dc26493f7d0a2ff"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/quadratic-carrier-independent.md",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 2198,
+      "sha256": "1d3b845c0ed873eaa289b85cea7e098a50946b52103ff4cc5fd220d2bdf48352"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/quadratic-carrier-module-compatibility.md",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 2929,
+      "sha256": "4bb833cd78bc389afb58b6ff9ac35b7a8466c289c56235ada4772aedfc476725"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/quadratic-carrier-plan.md",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 2865,
+      "sha256": "3801ffb52c3ba24063034fc6c45ce488c6ae29232b9ae34d068a6359599ad3ec"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/quadratic-carrier-reuse.md",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 1664,
+      "sha256": "7227a4e42533d5b137e0d94892f919d3e90d58e40bcb536f38dcd6c8e24988ab"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 12546,
+      "sha256": "2805c4d95927356da445a734b2c615c02cd18eac3c987d89231ea2015d824168"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/CARRIER_QUADRATIC_PHASE1_PREFLIGHT.json",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 11194,
+      "sha256": "d0854b01a6afee1fec371ebb7bb6b8015e28eb44d8401c9ef3670b86ba8b47a5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-envelope-publication-independent.md",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 3650,
+      "sha256": "06953110c6bf52b5d851b32a5f19f68a062fa3d907c7492d17479190341bd1f1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/carrier-envelope-publication.json",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 6154,
+      "sha256": "cc335602b573793d7058719f08c8dfa772a89635f3ab0fc9857187ce1a032737"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/n02-archive-timeout-review.md",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 1042,
+      "sha256": "8b57b9184c2bc4e34e6f23d8d30066e076463a5bb83ab6614a9a8ea82e70ab83"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/n02-author-02-archive.py.txt",
+      "contentMatch": true,
+      "gitMatch": true,
+      "bytes": 8192,
+      "sha256": "44e0997a44402b079656beee9da7433a8409012ac00d83eccdef359b5c276172"
+    }
+  ],
+  "tree_preservation": {
+    "parent": "1fa89f9435aa79a0248ed6c41c71debd0d42faff",
+    "commit": "06f0899858c6ca963db590e536507b299bcbda48",
+    "tree": "b219d0d6fd8780e00e451e5d60d47589e0ce54d7",
+    "rootEntries": 13,
+    "criticalEntries": 30,
+    "beforeOwnFiles": 112,
+    "afterOwnFiles": 125,
+    "newFiles": 13,
+    "changedOldFiles": [
+      "BLUEPRINT.md",
+      "README.md",
+      "subgraph.json"
+    ],
+    "unchangedOldFiles": 109,
+    "foreignRoot": [],
+    "foreignCE": [],
+    "missing": [],
+    "wrong": [],
+    "unexpected": [],
+    "canonicalQuadraticExists": false,
+    "complete": true
+  },
+  "recomputed_git_trees": [
+    {
+      "tree": "before/root",
+      "sha": "e980311eb7001c3632091116421f9cbb2572c907",
+      "entries": 13
+    },
+    {
+      "tree": "before/critical",
+      "sha": "a71cef137c7d932ad29e0ffb04973848fa73fb98",
+      "entries": 30
+    },
+    {
+      "tree": "before/own/",
+      "sha": "682a34709aaf9007d4833996badc071724db7348",
+      "entries": 23
+    },
+    {
+      "tree": "before/own/interfaces",
+      "sha": "52d4d0d04200228859760c853755310d3ae441d1",
+      "entries": 4
+    },
+    {
+      "tree": "before/own/reviews",
+      "sha": "b2f2da6fd4bec591dcb716f9e51e7cc25ae3110f",
+      "entries": 37
+    },
+    {
+      "tree": "before/own/verification",
+      "sha": "61cc0ecd0f263850e5961a6e3ad4665efa5343f4",
+      "entries": 44
+    },
+    {
+      "tree": "before/own/verification/carrier-native01",
+      "sha": "a5dca03cf1b989b7d0d10a1a0223672c97940332",
+      "entries": 8
+    },
+    {
+      "tree": "after/root",
+      "sha": "b219d0d6fd8780e00e451e5d60d47589e0ce54d7",
+      "entries": 13
+    },
+    {
+      "tree": "after/critical",
+      "sha": "7b9fd042fb9478a8ea10cde89be1c23e9eafcc5d",
+      "entries": 30
+    },
+    {
+      "tree": "after/own/",
+      "sha": "0e267bd246a4a9b7f4734de3a89c3ba3e80f7979",
+      "entries": 25
+    },
+    {
+      "tree": "after/own/interfaces",
+      "sha": "6abb502d348d2693fb8611df61133c0c80487697",
+      "entries": 5
+    },
+    {
+      "tree": "after/own/reviews",
+      "sha": "a6fca8328e95dbf3e9cc670d1aba2ed7891b4f9a",
+      "entries": 42
+    },
+    {
+      "tree": "after/own/verification",
+      "sha": "cb91a4583f3a5566be4f3685ea5432f7a79f3886",
+      "entries": 49
+    },
+    {
+      "tree": "after/own/verification/carrier-native01",
+      "sha": "a5dca03cf1b989b7d0d10a1a0223672c97940332",
+      "entries": 8
+    }
+  ],
+  "old_README_BLUEPRINT_prefixes_preserved": true,
+  "subgraph_only_appended_J6e": true,
+  "source_absent_at_published_tree": true,
+  "new_canonical_lean_files": 0,
+  "new_public_names": 0,
+  "new_native_acceptance": 0,
+  "schwartz_release_request": {
+    "comment": 7463918262,
+    "claimed": false,
+    "explicit_release_received": false
+  },
+  "claims_review": {
+    "fully_read_comments": 822,
+    "last_comment": 7464113766
+  },
+  "root_readback_finished_utc": "2026-12-06 20:18:41 UTC",
+  "theorem1": "OPEN"
+}

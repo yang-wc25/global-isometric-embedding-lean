@@ -159,3 +159,8 @@ N02.J6d adds an anonymous, finite-order segment consumer (claim 7462578794). Its
 ## Quadratic carrier integration specification
 
 N02.J6e (claim 7464028117) tests the original N02 interface on the actual P04 quadratic real carrier at wavelength d squared. CARRIER_QUADRATIC_PHASE1.md gives the full anonymous head, fixed reuse, exact normalized-field formula and constant-one endpoint bound. This packet adds no canonical Lean proof or native acceptance. It records the width distinction between a stripped envelope and a full fast wave, the previous d01c3f7a dual readbacks and the reviewed manual archive helper. The distinct Schwartz proposal remains unclaimed pending explicit original-owner release. All earlier manifests retain their original scope.
+
+
+## Scalar spectral-ratio integration specification
+
+N01.C2 (claim 7464546208) consumes the accepted slicing theorem and the existing B06 spectralRatio directly. Its exact head and six-node proof plan are in SPECTRAL_RATIO_PHASE1.md. The input is the range and actual slice derivative floor of the same normalized scalar u; the final ratio's floor is derived with explicit cubic price. Actual geometric u, chart, branch and sampling inputs remain their original producers' work. This phase-one packet contains no canonical C2 source or new native acceptance. It also preserves the preceding J6e dual readbacks. Earlier manifests keep their historical scope; Theorem 1 remains OPEN.

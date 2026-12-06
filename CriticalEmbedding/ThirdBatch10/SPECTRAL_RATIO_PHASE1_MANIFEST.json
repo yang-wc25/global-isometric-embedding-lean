@@ -1,0 +1,104 @@
+{
+  "packet": "TB10.N01.C2 phase-one actual scalar spectral-ratio measure consumer",
+  "preparation_main": "320affb4cd9c4e282a0b8b8d834c79b1b1675d2d",
+  "claim": 7464546208,
+  "new_canonical_lean_files": 0,
+  "new_public_names": 0,
+  "native_results": [],
+  "files": [
+    {
+      "path": "BLUEPRINT.md",
+      "bytes": 11160,
+      "git_blob": "8f447f7bf57ae17c843276c94333b5a91b58430f",
+      "sha256": "c64948ef812e176f074180ff60d99f043047b13ec397bd20ed9baa3ac1a4c219"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17241,
+      "git_blob": "ee6ed128fb421aaf6eff351f54a23cebbec2a712",
+      "sha256": "081ed1d8a2431d1096afb621bcb0fed8e41737f86eef002b7e66cbf17c141574"
+    },
+    {
+      "path": "SPECTRAL_RATIO_PHASE1.md",
+      "bytes": 10431,
+      "git_blob": "d593eebb88a1512b9ee88463efd3280cd433c57e",
+      "sha256": "f01363d52f77d575638db2df08d1834280c9f90074f2c48b9ce36cff4ae01696"
+    },
+    {
+      "path": "interfaces/N01SpectralRatio.lean.txt",
+      "bytes": 878,
+      "git_blob": "ce6bdb92464868decf6198dd75ea8912c8731953",
+      "sha256": "99ac2b72b452dc8dc5749533d03660ddc91ba5e4553f57328a274fc4b2bcb5e5"
+    },
+    {
+      "path": "reviews/spectral-ratio-algebra.md",
+      "bytes": 2070,
+      "git_blob": "3cbb00de761c51382504fc4ef169ce9812d20981",
+      "sha256": "38f3a4ef3a14828bb1192b793c21ce1515c599ee3e6b0286bb3730c36336c489"
+    },
+    {
+      "path": "reviews/spectral-ratio-interface-independent.md",
+      "bytes": 1658,
+      "git_blob": "14462b4780a9b72525f67551ca8369f5ded08e35",
+      "sha256": "6439220422cdd4ce18b03922e8e550cb83703fce9f970c94c8ffb15c1b7d3ab9"
+    },
+    {
+      "path": "reviews/spectral-ratio-mathematical-independent.md",
+      "bytes": 1953,
+      "git_blob": "28061c139d86dcdb890c5181866dac419fe226c2",
+      "sha256": "3055a62ee649c2f63f048bc3688309a48b02da300d955af17ad60ee14044eb73"
+    },
+    {
+      "path": "reviews/spectral-ratio-measure-plan.md",
+      "bytes": 2792,
+      "git_blob": "ecb94c5d0d9343d93ba67866cadfcb55a8abb804",
+      "sha256": "58eab9d2d3823f2b783077fbea7f980525cca3971478f5c0c3c463e2f61f9aad"
+    },
+    {
+      "path": "reviews/spectral-ratio-measure-reuse.md",
+      "bytes": 2404,
+      "git_blob": "e711e0f49bb9625bc2458f39141bf360f550d369",
+      "sha256": "03d56676d66392a588e632a9b35bef927f44249b52bd87be6fe91060c7a7b9cc"
+    },
+    {
+      "path": "reviews/spectral-ratio-native-inputs.md",
+      "bytes": 3566,
+      "git_blob": "bcd3a246e50bea061db25b7f89bc976ba6f93273",
+      "sha256": "846b7879248a4e93acb10774ba16ad6a87bba1bee36e39810cdb08ee30b8ac34"
+    },
+    {
+      "path": "subgraph.json",
+      "bytes": 14772,
+      "git_blob": "34ab9ac417e9354202eb2cfad25d6f95de36d642",
+      "sha256": "6e8b19198a62b473bcffbfae196e8dc1c865a3d0c3e049f2c4cd720551623ed2"
+    },
+    {
+      "path": "verification/SPECTRAL_RATIO_PHASE1_PREFLIGHT.json",
+      "bytes": 11395,
+      "git_blob": "b27a2b1546ce68cf9c71ff9febc1925467658ce4",
+      "sha256": "9206f0a29b3ce351b87b354b134d71112263cce9e00a7c0aefeacf6a3d81bdda"
+    },
+    {
+      "path": "verification/carrier-quadratic-phase1-publication-independent.md",
+      "bytes": 5118,
+      "git_blob": "e5e965d0f87a9264a72d243e4688190a97bb2a45",
+      "sha256": "c650a987ffc485c72246ed293862f3343a0e3b4f0efd73f72a8a850e8bd1380a"
+    },
+    {
+      "path": "verification/carrier-quadratic-phase1-publication.json",
+      "bytes": 11822,
+      "git_blob": "52309e005dc174593cb3a805f44c04da52701e0c",
+      "sha256": "62b346dfc922a606922eabfe0b80d3486a0b8d75cccf7a91e4d1f661122da840"
+    }
+  ],
+  "old_manifests_unchanged": [
+    "CARRIER_ENVELOPE_REUSE_MANIFEST.json",
+    "CARRIER_FAILURE_MANIFEST.json",
+    "CARRIER_PHASE1_MANIFEST.json",
+    "CARRIER_QUADRATIC_PHASE1_MANIFEST.json",
+    "CARRIER_SEGMENT_PHASE1_MANIFEST.json",
+    "CARRIER_TREE_PHASE1_MANIFEST.json",
+    "MANIFEST.json",
+    "verification/SOURCE_MANIFEST.json"
+  ]
+}
