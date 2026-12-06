@@ -1,0 +1,132 @@
+{
+  "kind": "independent_local_attempt05_evidence_readback",
+  "verdict": "PASS_ONE_INDEPENDENT_AH40_PRODUCER_GATE_AND_CONFIRM_ALL_TIMEOUT",
+  "outer_exit": {
+    "session": 4899,
+    "exit": 1,
+    "source": "root collection report; two per-Lean-command results read directly"
+  },
+  "files": {
+    "top_level": 9,
+    "bytes": 13736299,
+    "identity": {
+      "001-CriticalEmbedding_NewBatch01_BroadQuadratic_SecondHost.json": {
+        "bytes": 2059,
+        "sha256": "a5fc2a6a8726543abc6eaf58dc19be96f408ca4127a4fa6280cecf4e214fe0ff",
+        "git": "e0a94430d89d994756318ba540debd654d6a7f21"
+      },
+      "001-CriticalEmbedding_NewBatch01_BroadQuadratic_SecondHost.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "001-CriticalEmbedding_NewBatch01_BroadQuadratic_SecondHost.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "002-CriticalEmbedding_NewBatch01_BroadQuadratic_All.json": {
+        "bytes": 1728,
+        "sha256": "a9d469e447de1a249645426f85aa1d376e84d1210e061c93dc565c9f6163265e",
+        "git": "c9e14f85336c030e5cafe82b80416df7877df7e3"
+      },
+      "002-CriticalEmbedding_NewBatch01_BroadQuadratic_All.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "002-CriticalEmbedding_NewBatch01_BroadQuadratic_All.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "input-view.json": {
+        "bytes": 13659526,
+        "sha256": "1a786ceaf079c2b33ee3dd3800a96f088aff534e5fe3189db34d6c4747b3414c",
+        "git": "8127aad92b93dcb674d5ca5a00812ef00e73e52d"
+      },
+      "summary.json": {
+        "bytes": 70913,
+        "sha256": "a5246916fb7e30189c3d7e9b5f1800ed300a9a1ad2c4ea54fb0e5e87a6c27d14",
+        "git": "85e248ddfbffe64a6799771856b566e55406174e"
+      },
+      "verified-source-supplement.json": {
+        "bytes": 2073,
+        "sha256": "9285e0669e12e01df3f18ed03c1be9208d2c6193605bfcbc1a5395200a4df691",
+        "git": "d5884ec865d81edef0cbca5706003306de2ad4d7"
+      }
+    }
+  },
+  "input_view": {
+    "modules": 5879,
+    "artifacts": 28707,
+    "compared_to": "previously audited attempt04 initial view plus its successful module additions",
+    "new_or_changed_inherited_artifact_entries": 0,
+    "prior_targets_excluded": [
+      "CriticalEmbedding.NewBatch01.BroadQuadratic.All",
+      "CriticalEmbedding.NewBatch01.BroadQuadratic.SecondHost",
+      "CriticalEmbedding.NewBatch01.OpenFamilySublevel.All",
+      "CriticalEmbedding.NewBatch01.OpenFamilySublevel.Checks",
+      "CriticalEmbedding.NewBatch01.OpenFamilySublevel.Gram",
+      "CriticalEmbedding.NewBatch01.OpenFamilySublevel.SecondHostConsumer"
+    ],
+    "prior_built_modules_verified": 138,
+    "prior_artifacts_rehashed": 274,
+    "prior_artifact_bytes_rehashed": 80378184,
+    "final_link_count": 28708,
+    "final_view": "All target paths and sizes checked; the sole addition links to the actual new stage file. External package/runtime content hashes inherited unchanged from earlier checked manifests."
+  },
+  "producer": {
+    "start_utc": "2026-12-06T18:08:27.164019+00:00",
+    "end_utc": "2026-12-06T18:12:08.822551+00:00",
+    "seconds": 221.65853293100008,
+    "native_exit": 0,
+    "strict": true,
+    "source": {
+      "bytes": 5185,
+      "sha256": "04fe35c2fb5e64e17430f5be371870157bd3cc1fe816ee0a20f6283dba9b3c9e",
+      "git": "bfc5534d4b0fb60295db236684e50f5c3b5a168f"
+    },
+    "artifact": {
+      "bytes": 311296,
+      "sha256": "b608c03eb5e11fc87dd6c1b92e8dfc8c796de4dd7722b29bf291f895bdcc9535",
+      "git": "dc9d448a7e8e6cc2acbee66606f4d6375cf31f5d"
+    },
+    "byte_identical_to_attempt02": true,
+    "separate_regular_single_link_file": true
+  },
+  "all_import": {
+    "start_utc": "2026-12-06T18:12:08.830489+00:00",
+    "end_utc": "2026-12-06T18:16:09.001848+00:00",
+    "seconds": 240.17136722399937,
+    "native_exit": null,
+    "timed_out": true,
+    "strict_requested": true,
+    "source": {
+      "bytes": 62,
+      "sha256": "40967f0081216f365d463d0e931788a40327600869ce870a7a19f507c105184c",
+      "git": "6b6ae8058c6885fade4e3505ad06206517bc4661"
+    },
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "artifacts": 0,
+    "diagnosis": "Wall-clock limit; no Lean type/proof diagnostic or exit code. Actual timeout cause cannot be inferred from empty streams."
+  },
+  "scope": {
+    "strict_independent_passes": 1,
+    "commands": 2,
+    "fresh_queries_executed": 0,
+    "AH41_independent_commands": 0,
+    "Lake_commands": 0,
+    "AH40_consumer_or_Checks": 0,
+    "four_streams_checked_empty": true,
+    "source_intake": "Two missing_other_branch_inputs entries describe the earlier intake. All four supplemental source/target pairs match their original identities.",
+    "old_62332": "UNKNOWN",
+    "Theorem1": "OPEN"
+  },
+  "reviewer": {
+    "Lean_Lake_commands": 0,
+    "remote_requests": 0,
+    "locks_acquired": 0
+  }
+}

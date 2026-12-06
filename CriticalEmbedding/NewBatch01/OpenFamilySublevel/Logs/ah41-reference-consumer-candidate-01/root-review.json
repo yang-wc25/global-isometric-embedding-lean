@@ -1,0 +1,24 @@
+{
+  "kind": "ROOT_CANDIDATE_PROGRESS_STATIC_REVIEW",
+  "status": "READY_FOR_INDEPENDENT_PACKET_REVIEW_NOT_PUBLISHED",
+  "checkpoint_utc": "2026-12-06 19:36:57 UTC",
+  "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
+  "updated_paths": [
+    "BLUEPRINT.md",
+    "REUSE.md",
+    "ReferenceConsumerPlan.md",
+    "dag.json"
+  ],
+  "canonical_lean_sources_added": 0,
+  "new_public_names": 0,
+  "new_native_successes": 0,
+  "original_eight_candidate_sources_changed": 0,
+  "reference_candidate_bytes": 7452,
+  "reference_head_unchanged": true,
+  "actual_attempt05_outcome": "AH40 independent producer exit0; All external timeout and null; remaining targets not executed",
+  "archive05_members": 11,
+  "archive05_member_bytes": 13760322,
+  "archive05_parts": 36,
+  "phase_one_publication_receipts_preserved_verbatim": true,
+  "Theorem1": "OPEN"
+}

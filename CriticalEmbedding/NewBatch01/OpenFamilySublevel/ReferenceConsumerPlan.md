@@ -1,5 +1,15 @@
 # AH41.RC: same-reference anonymous verification
 
+## Current reference-consumer candidate checkpoint
+
+This checkpoint was prepared at 2026-12-06 19:36:57 UTC. The registered reference-consumer proof text was written only after phase-one commit `53776d536f3f47b5194761ee45647e5593457ac9` and both actual full publication readbacks. The [complete candidate](Logs/ah41-reference-consumer-candidate-01/ReferenceConsumer.lean.txt) has 7452 bytes, Git `13369d1756cb87ecb47b072999d15916028fb7c3`. Removing its single 2458-byte proof block restores the entire 4994-byte frozen file. It adds one anonymous example and no public name. Its proof and staging reviews are static; the additional consumer has zero observed native or Lake results and is not a canonical Lean module.
+
+The [same-native-family handoff](NativeFamilyReuse.md) and [material/angle quantifier audit](MaterialQuantifierAudit.md) keep the actual witnesses, reference record, measure and physical event obligations explicit. The latter has independent mathematical review. They establish no new formal geometric or probability result and identify no fatal paper counterexample.
+
+[Candidate checkpoint and attempt05 evidence](Logs/ah41-reference-consumer-candidate-01/README.md) preserves the original eight-source gate contract, the actual independent timeout and both phase-one publication receipts. The original serial recovery batch remains a separate active task; this checkpoint infers no result from a queued script. Earlier phase-one descriptions below are historical. **Theorem 1 remains OPEN.**
+
+## Historical registration and frozen declaration
+
 Registered in [Issue 1 / 7462560929](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7462560929), an additive extension of AH41. It adds zero public names and one anonymous verification file. The current eight source inputs and their gates remain fixed.
 
 The full proposed file is [ReferenceConsumer.lean.header.txt](Logs/ah41-reference-consumer-phase1-01/ReferenceConsumer.lean.header.txt), 4994 bytes, Git `7d5be49c9d39933809400f9c24bcc8c5f9823b94`. It has no proof body. Root read the complete current tree (13072 entries, 12239 leaves) at `8af627fbbff082f9bf6f72f49736efc8788897ed` and 741 Issue comments through 7462538433 before registration. The target was absent and no same-reference consumer claim was found. Root controls, pins and all original B01 sources are unchanged.

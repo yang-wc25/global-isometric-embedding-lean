@@ -1,0 +1,130 @@
+import CriticalEmbedding.NewBatch01.ReferenceSublevel.Gram
+import CriticalEmbedding.NewBatch01.OpenFamilySublevel.Gram
+import CriticalEmbedding.NewBatch01.BroadQuadratic.SecondHost
+
+noncomputable section
+
+open GlobalEmbedding.Paper CriticalEmbedding.Phase1 Set Filter Topology Module MeasureTheory Measure
+open scoped ContDiff
+
+namespace CriticalEmbedding.NewBatch01
+
+variable {D E F Z V S Y : Type*}
+  [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [Nontrivial Z] [MeasurableSpace Z] [BorelSpace Z]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+
+example
+    (R : D × E → F) (σ₀ : Z → E) (Ψ : E → Z) (p₀ : D) (z₀ : Z)
+    {O : Set (D × E)} (hO : IsOpen O) (hbase : (p₀, σ₀ z₀) ∈ O)
+    (hR : ContDiffOn ℝ ∞ R O)
+    (hσ : AnalyticAt ℝ σ₀ z₀) (hΨ : AnalyticAt ℝ Ψ (σ₀ z₀))
+    (hroot : (fun z => R (p₀, σ₀ z)) =ᶠ[𝓝 z₀] 0)
+    (hleft : Ψ ∘ σ₀ =ᶠ[𝓝 z₀] id)
+    (honto : Function.Surjective (fderiv ℝ (fun x => R (p₀, x)) (σ₀ z₀)))
+    (hdim : finrank ℝ E = finrank ℝ F + finrank ℝ Z)
+    {B : Set Z} (hB : IsOpen B) (hzB : z₀ ∈ B)
+    (hquad : ∀ Q : QuadraticForm ℝ (ℝ × E), Q ≠ 0 → ∀ z ∈ B,
+      ¬ (fun y => Q (1, σ₀ y)) =ᶠ[𝓝 z] 0)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] Y)
+    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V) (G : D → QuadraticForm ℝ (StrongDual ℝ V))
+    {P : Set D} (hP : IsOpen P) (hpP : p₀ ∈ P)
+    (hcoeff : ContDiffOn ℝ ∞ (fun p : D => quadraticCoefficientFunctional
+      ((G p).comp (e.symm.trans (homogeneousCoordinateEquiv E)).symm.toLinearMap)) P)
+    (hG : ∀ p ∈ P, (G p).PosDef) :
+    ∃ (U : Set D) (W : Set Z) (X : Set E) (ψ : D × Z → E),
+      IsOpen U ∧ p₀ ∈ U ∧ IsOpen W ∧ z₀ ∈ W ∧ W ⊆ B ∧
+      IsOpen X ∧ σ₀ z₀ ∈ X ∧ U ×ˢ X ⊆ O ∧
+      ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧
+      (∀ p ∈ U, ∀ z ∈ W, ψ (p, z) ∈ X ∧ R (p, ψ (p, z)) = 0 ∧
+        Ψ (ψ (p, z)) = z ∧ ∀ x ∈ X, (R (p, x) = 0 ∧ Ψ x = z) ↔ ψ (p, z) = x) ∧
+      (∀ z ∈ W, ψ (p₀, z) = σ₀ z) ∧ AnalyticOnNhd ℝ (fun z => ψ (p₀, z)) W ∧
+      (∀ Q : QuadraticForm ℝ (StrongDual ℝ V), Q ≠ 0 → ∀ z ∈ W,
+        ¬ (fun y => Q (e (1, ψ (p₀, y)))) =ᶠ[𝓝 z] 0) ∧
+      ∃ δ : ℝ, 0 < δ ∧
+        let K := Metric.closedBall z₀ δ
+        IsCompact K ∧ K ⊆ W ∧
+        ∃ V₀ : Set D, IsOpen V₀ ∧ p₀ ∈ V₀ ∧ V₀ ⊆ U ∩ P ∧
+          let ξ := fun w : D × Z => e (1, ψ w)
+          let ν := fun w : D × Z => (Real.sqrt (G w.1 (ξ w)))⁻¹ • ξ w
+          (∀ p ∈ V₀, ∀ z ∈ W, G p (ν (p, z)) = 1 ∧
+            (mixedStressPencil j C (ν (p, z))).ker = (mixedStressPencil j C (ξ (p, z))).ker) ∧
+          (∀ T : Set D, IsCompact T → T ⊆ V₀ →
+            ∀ μ : Measure Z, IsAddHaarMeasure μ →
+              ∃ (C₀ ε : ℝ) (A : ℕ), 0 < C₀ ∧ 0 < ε ∧ 0 < A ∧
+                ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+                  homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →
+                    ∀ t : ℝ, 0 < t → t < ε →
+                      μ {z ∈ K | |Q (ν (p, z))| ≤ t} ≤
+                        ENNReal.ofReal (C₀ * t ^ ((A : ℝ)⁻¹))) ∧
+          ∀ μ : Measure Z, IsAddHaarMeasure μ →
+            ∃ (Vμ : Set D) (C₀ ε : ℝ) (N : ℕ),
+              IsOpen Vμ ∧ p₀ ∈ Vμ ∧ Vμ ⊆ V₀ ∧ 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧
+              (∀ p ∈ Vμ, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+                homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →
+                  ∀ t : ℝ, 0 < t → t < ε →
+                    μ {z ∈ K | |Q (ν (p, z))| ≤ t} ≤
+                      ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))) ∧
+              ∀ (b M : ℝ), 0 < b → 0 < M →
+                let L := (homogeneousCoordinateEquiv E).toContinuousLinearMap.comp
+                  e.symm.toContinuousLinearMap
+                let m := b / (((1 + ‖L‖) * M) ^ 2)
+                let s := (N : ℝ)⁻¹
+                0 < m ∧ 0 < s ∧ 0 < C₀ * m ^ (-s) ∧ 0 < m * ε ∧
+                  ∀ p ∈ Vμ, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+                    (∃ v : StrongDual ℝ V, ‖v‖ ≤ M ∧ b ≤ |Q v|) →
+                      ∀ t : ℝ, 0 < t → t < m * ε →
+                        μ {z ∈ K | |Q (ν (p, z))| ≤ t} ≤
+                          ENNReal.ofReal ((C₀ * m ^ (-s)) * t ^ s)
+  := by
+  obtain ⟨U, W, X, ψ, hU, hpU, hW, hzW, hWB, hX, hxX, hUX, hψ, hpoints,
+    href, han, hphysical, δ, hδ, hball⟩ :=
+    exists_reference_family_gram_unit_sublevel_guard
+      R σ₀ Ψ p₀ z₀ hO hbase hR hσ hΨ hroot hleft honto hdim hB hzB hquad
+      j C e G hP hpP hcoeff hG
+  let K := Metric.closedBall z₀ δ
+  obtain ⟨hK, hKW, V₀, hV₀, hpV₀, hV₀UP, hread, hcompact⟩ := hball
+  let ξ := fun w : D × Z => e (1, ψ w)
+  let ν := fun w : D × Z => (Real.sqrt (G w.1 (ξ w)))⁻¹ • ξ w
+  refine ⟨U, W, X, ψ, hU, hpU, hW, hzW, hWB, hX, hxX, hUX, hψ, hpoints,
+    href, han, hphysical, δ, hδ, hK, hKW, V₀, hV₀, hpV₀, hV₀UP, hread, hcompact, ?_⟩
+  intro μ hμ
+  let O' : Set (D × Z) := V₀ ×ˢ W
+  have hO' : IsOpen O' := hV₀.prod hW
+  have hguard : {p₀} ×ˢ K ⊆ O' := by
+    rintro ⟨p, z⟩ ⟨hp, hz⟩
+    have hpp : p = p₀ := hp
+    subst p
+    exact ⟨hpV₀, hKW hz⟩
+  have hψ' : ContDiffOn ℝ ∞ ψ O' :=
+    hψ.mono (Set.prod_mono (hV₀UP.trans inter_subset_left) Subset.rfl)
+  have hcoeff' : ContDiffOn ℝ ∞ (fun w : D × Z => quadraticCoefficientFunctional
+      ((G w.1).comp (e.symm.trans (homogeneousCoordinateEquiv E)).symm.toLinearMap)) O' :=
+    hcoeff.comp contDiffOn_fst (fun _ hw => (hV₀UP hw.1).2)
+  have hopen :
+      ∃ (V' : Set D) (C₀ ε : ℝ) (N : ℕ),
+        IsOpen V' ∧ p₀ ∈ V' ∧ V' ×ˢ K ⊆ O' ∧ 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧
+        ∀ p ∈ V', ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+          homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →
+            ∀ t : ℝ, 0 < t → t < ε →
+              μ {z ∈ K | |Q (ν (p, z))| ≤ t} ≤
+                ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹)) :=
+    exists_open_gram_unit_mixedStress_sublevel_bound
+      j C e G ψ p₀ (K := K) (O := O') hK hO' hguard hψ' hcoeff'
+      (fun w hw => hG w.1 (hV₀UP hw.1).2) (fun z hz => han z (hKW hz))
+      (fun Q hQ z hz => hphysical Q hQ z (hKW hz)) μ hμ
+  obtain ⟨V', C₀, ε, N, hV', hpV', _, hC₀, hε, hN, hunit⟩ := hopen
+  let Vμ : Set D := V' ∩ V₀
+  have hunitμ (p : D) (hp : p ∈ Vμ) := hunit p hp.1
+  refine ⟨Vμ, C₀, ε, N, hV'.inter hV₀, ⟨hpV', hpV₀⟩, inter_subset_right,
+    hC₀, hε, hN, hunitμ, ?_⟩
+  intro b M hb hM
+  exact second_host_sublevel_of_bounded_directional_witness
+    e ν μ Vμ K (C := C₀) (ε := ε) (N := N) hC₀ hε hN hunitμ b M hb hM
+
+end CriticalEmbedding.NewBatch01

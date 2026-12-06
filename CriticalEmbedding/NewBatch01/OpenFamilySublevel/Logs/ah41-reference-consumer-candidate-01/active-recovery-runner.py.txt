@@ -1,0 +1,500 @@
+import os, json, fcntl, subprocess, sys, datetime, pathlib, hashlib
+lock_specs=[('/workspace/shared/critical-lean-build.lock',65040,934756),('/workspace/shared/lean435-build.lock',65040,934757)]
+fds=[]
+try:
+  for idx,(path,dev,ino) in enumerate(lock_specs):
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+    fds.append(fd)
+    st=os.fstat(fd)
+    if (st.st_dev,st.st_ino)!=(dev,ino): raise RuntimeError('LOCK_IDENTITY_CHANGED '+path)
+    if idx==0: print(json.dumps({'status':'WAITING_EXISTING_PRIMARY_LOCK','holds_other_locks':False}),flush=True)
+    try: fcntl.flock(fd,fcntl.LOCK_EX if idx==0 else fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:
+      print(json.dumps({'status':'SECONDARY_BUSY_NO_WORKLOAD'}),flush=True)
+      sys.exit(73)
+    live=os.stat(path,follow_symlinks=False)
+    if (live.st_dev,live.st_ino)!=(dev,ino): raise RuntimeError('LOCK_PATH_CHANGED '+path)
+  for (path,dev,ino),fd in zip(lock_specs,fds):
+    live=os.stat(path,follow_symlinks=False)
+    actual=os.fstat(fd)
+    if (live.st_dev,live.st_ino)!=(dev,ino) or (actual.st_dev,actual.st_ino)!=(dev,ino): raise RuntimeError('LOCK_CHANGED_BEFORE_WORKLOAD')
+  root=pathlib.Path('/workspace/scratch/bba1b095a077')
+  recovery=root/'recovery'/'ah41-original-entry-recovery'
+  if not (recovery/'entry-runtime.json').is_file(): raise RuntimeError('RECOVERY_IDENTITY_MISSING')
+
+  ATTEMPT='attempt05-resume01'
+  SOURCE_VERSION='sources-independent-v1'
+  PRIOR_ATTEMPTS=['attempt01','attempt02','attempt04','attempt05']
+  REUSE_TARGET_GATES=['AH40_independent_producer']
+  CANDIDATE_OVERRIDES=[]
+  SOURCE_SUPPLEMENT=[{"path":"CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean","bytes":2707,"git":"42fd25dbab1d5256eb4ace5631d6d6dde971b628"},{"path":"CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean","bytes":7007,"git":"e5e1f814fedc447814ceffac47632d0bdd76d91a"},{"path":"CriticalEmbedding/Stress/KernelSurjectivity.lean","bytes":3520,"git":"c3722abbfa214e303b9342bad9dbd2b2f817078b"},{"path":"CriticalEmbedding/Stress/Phase1/FiberInterface.lean","bytes":2707,"git":"3d5f18f043b17903762e10abdd2882c350bb062c"}]
+  import re,time,stat
+  setup=json.loads((recovery/'entry-runtime.json').read_text())
+  intake=json.loads((recovery/'verified-import-snapshot-01.json').read_text())
+  repo=root/'repo'
+  work=root/'recovery'/'ah40-ah41-native'
+  logs=work/ATTEMPT
+  logs.mkdir(parents=True,exist_ok=False)
+  view=logs/'view'/'lib'/'lean'
+  stage=logs/'outputs'/'lib'/'lean'
+  view.mkdir(parents=True); stage.mkdir(parents=True)
+  candidate_root=work/SOURCE_VERSION
+  runtime=pathlib.Path(setup['runtime_target'])
+  lean=runtime/'bin'/'lean'
+  pubspec={e['path']:e for e in intake['copied_verified_published_files']}
+  candidates={e['path']:e for e in intake['candidate_sources_outside_canonical_repo']}
+  source_supplement=[]
+  donor=pathlib.Path('/workspace/scratch/b1a940cedd9f/repo')
+  for spec in SOURCE_SUPPLEMENT:
+    origin=donor/spec['path']; raw=origin.read_bytes()
+    actual=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+    if actual!=spec['git'] or len(raw)!=spec['bytes']: raise RuntimeError('SUPPLEMENT_SOURCE_MISMATCH '+spec['path'])
+    dest=repo/spec['path']
+    if dest.is_symlink(): raise RuntimeError('SUPPLEMENT_DEST_LINK')
+    if dest.exists():
+      if dest.read_bytes()!=raw: raise RuntimeError('SUPPLEMENT_DEST_DIFFERS')
+    else:
+      dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(raw)
+    record={**spec,'source':str(origin),'destination':str(dest),'sha256':hashlib.sha256(raw).hexdigest(),'verified_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    source_supplement.append(record); pubspec[spec['path']]=spec
+  (logs/'verified-source-supplement.json').write_text(json.dumps(source_supplement,indent=2)+'\n')
+  for override in CANDIDATE_OVERRIDES: candidates[override['path']]=override
+  pkgs=[pathlib.Path(e['path']) for e in setup['package_pins']]
+  extra=pathlib.Path('/workspace/scratch/b1a940cedd9f/vendor/mathlib')
+  pins=list(setup['package_pins'])+[{'path':str(extra),'expected':'56a005855ea17e0b0958f73ec801ae140b0a1679'}]
+  pin_checks=[]
+  for spec in pins:
+    cp=subprocess.run(['git','--no-optional-locks','-C',spec['path'],'rev-parse','HEAD'],text=True,capture_output=True,timeout=20)
+    pin_checks.append({'path':spec['path'],'expected':spec['expected'],'exit_code':cp.returncode,'stdout':cp.stdout,'stderr':cp.stderr})
+    if cp.returncode!=0 or cp.stdout.strip()!=spec['expected']: raise RuntimeError('PACKAGE_PIN_CHANGED '+spec['path'])
+  source_roots=[(p,p) for p in pkgs]
+  for p in pkgs:
+    lakefile=p/'lakefile.lean'
+    if lakefile.is_file():
+      for srcdir in sorted(set(re.findall(r'srcDir\s*:=\s*"([^"]+)"',lakefile.read_text()))):
+        src=(p/srcdir).resolve(strict=True)
+        if not src.is_relative_to(p.resolve()): raise RuntimeError('SRC_DIR_OUTSIDE_PINNED_PACKAGE')
+        source_roots.append((src,p))
+  cache_roots=[extra/'.lake/build/lib/lean']+[p/'.lake/build/lib/lean' for p in pkgs]
+  cache_roots=[p for p in cache_roots if p.is_dir()]
+  env=os.environ.copy(); env['LEAN_PATH']=str(view); env['GIT_OPTIONAL_LOCKS']='0'
+  records=[]; done=set(); visiting=set(); source_identities=[]; linked={}; prior_reuse=[]; incomplete=[]
+  def blob(raw): return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+  def imports_of(text):
+    out=[]; depth=0; clean=[]; i=0
+    while i<len(text):
+      if text[i:i+2]=='/-': depth+=1; i+=2; continue
+      if depth and text[i:i+2]=='-/': depth-=1; i+=2; continue
+      if depth:
+        if text[i]=='\n': clean.append('\n')
+        i+=1; continue
+      clean.append(text[i]); i+=1
+    for line in ''.join(clean).splitlines():
+      line=line.split('--',1)[0].strip()
+      if not line: continue
+      if line=='prelude' or line=='module': continue
+      m=re.match(r'^(?:(?:public|private|meta)\s+)*import\s+(.+)$',line)
+      if not m: break
+      for n in m.group(1).split():
+        if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_.]*',n): raise RuntimeError('UNSUPPORTED_IMPORT_SYNTAX '+line)
+        out.append(n)
+    return out
+  def bundle(main):
+    paths=[main]
+    for suffix in ['.olean.server','.olean.private','.ir.sig','.ir']:
+      p=main.with_suffix(suffix)
+      if p.is_file(): paths.append(p)
+    names={p.suffix if p.suffix!='.sig' else '.ir.sig' for p in paths}
+    if main.with_suffix('.olean.server').is_file()!=main.with_suffix('.olean.private').is_file(): return None
+    if main.with_suffix('.ir.sig').is_file()!=main.with_suffix('.ir').is_file(): return None
+    return paths
+  def link_bundle(main,srcroot,producer):
+    rel=main.relative_to(srcroot)
+    mod=str(rel)[:-6].replace('/','.')
+    if mod in linked: return False
+    paths=bundle(main)
+    if paths is None:
+      incomplete.append({'module':mod,'producer':producer,'main':str(main)}); return False
+    leaves=[]
+    for p in paths:
+      resolved=p.resolve(strict=True); st=resolved.stat()
+      if not stat.S_ISREG(st.st_mode): raise RuntimeError('NONREGULAR_INPUT_ARTIFACT '+str(p))
+      dest=view/p.relative_to(srcroot)
+      dest.parent.mkdir(parents=True,exist_ok=True)
+      if dest.exists() or dest.is_symlink(): raise RuntimeError('VIEW_LEAF_COLLISION '+str(dest))
+      raw=resolved.read_bytes()
+      dest.symlink_to(resolved)
+      leaves.append({'relative':str(dest.relative_to(view)),'source':str(p),'resolved':str(resolved),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
+    linked[mod]={'producer':producer,'artifacts':leaves}; return True
+  for cache in cache_roots:
+    for main in sorted(cache.rglob('*.olean')):
+      if main.relative_to(cache).parts[0]=='CriticalEmbedding' or main.name=='CriticalEmbedding.olean': raise RuntimeError('FOREIGN_PROJECT_CACHE_REFUSED')
+      link_bundle(main,cache,'borrowed_cache_same_pinned_package')
+  core=runtime/'lib'/'lean'
+  for main in sorted(core.rglob('*.olean')):
+    rel=main.relative_to(core)
+    if rel.parts[0] in ['Init','Std','Lean','Lake'] or str(rel) in ['Init.olean','Std.olean','Lean.olean','Lake.olean']:
+      link_bundle(main,core,'verified_runtime')
+  for prior_name in PRIOR_ATTEMPTS:
+    prior=json.loads((work/prior_name/'summary.json').read_text())
+    for rec in prior['records']:
+      if rec['exit_code']!=0 or (rec['gate']!='published_dependency_rebuild' and rec['gate'] not in REUSE_TARGET_GATES): continue
+      if rec['module'] in linked: continue
+      original=pathlib.Path(rec['source']['path']).read_bytes()
+      if blob(original)!=rec['source']['git'] or hashlib.sha256(original).hexdigest()!=rec['source']['sha256']: raise RuntimeError('REUSED_SOURCE_CHANGED')
+      for art in rec['output_artifacts']:
+        p=pathlib.Path(art['path'])
+        if p.is_symlink() or not p.is_file() or p.stat().st_nlink!=1: raise RuntimeError('PRIOR_OWN_ARTIFACT_NOT_REGULAR')
+        raw=p.read_bytes()
+        if len(raw)!=art['bytes'] or hashlib.sha256(raw).hexdigest()!=art['sha256']: raise RuntimeError('PRIOR_ARTIFACT_CHANGED')
+      main=next(pathlib.Path(a['path']) for a in rec['output_artifacts'] if a['path'].endswith('.olean'))
+      rel=pathlib.Path(rec['module'].replace('.','/')+'.olean')
+      srcroot=main
+      for _ in rel.parts: srcroot=srcroot.parent
+      link_bundle(main,srcroot,'actual_prior_dependency_command:'+prior_name)
+      prior_reuse.append({'module':rec['module'],'receipt':prior_name,'source':rec['source']})
+  initial_modules=set(linked)
+  input_manifest=logs/'input-view.json'
+  input_bytes=(json.dumps(linked,indent=2,ensure_ascii=False)+'\n').encode()
+  input_manifest.write_bytes(input_bytes)
+  input_identity={'path':str(input_manifest),'bytes':len(input_bytes),'sha256':hashlib.sha256(input_bytes).hexdigest(),'git':blob(input_bytes)}
+  def save(status):
+    summary={'kind':'actual_current_generation_AH40_AH41_native','attempt':ATTEMPT,'status':status,'snapshot':intake['snapshot'],'tree':intake['tree'],'runtime':str(lean),'LEAN_PATH':env['LEAN_PATH'],'locks':setup['locks'],'package_pin_checks':pin_checks,'records':records,'source_identities':source_identities,'initial_input_view_manifest':input_identity,'module_view_additions':{m:v for m,v in linked.items() if m not in initial_modules},'verified_source_supplement':source_supplement,'incomplete_cached_bundles_skipped':incomplete,'prior_dependency_reuse':prior_reuse,'historical_unavailable_sources_in_original_intake':intake['unavailable_sources'],'current_source_supplement_paths':[x['path'] for x in source_supplement],'original_session_62332':'UNKNOWN','Theorem1':'OPEN'}
+    (logs/'summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
+  print(json.dumps({'status':'UNIFIED_INPUT_VIEW_READY','modules':len(linked),'prior_dependencies_reused':len(prior_reuse),'incomplete_skipped':len(incomplete)}),flush=True)
+  save('PREPARED_BEFORE_LEAN')
+  def run_compile(mod,srcroot,rel,strict,gate):
+    src=srcroot/rel; raw=src.read_bytes()
+    out=stage/pathlib.Path(str(rel)[:-5]+'.olean')
+    out.parent.mkdir(parents=True,exist_ok=True)
+    for parent in [out.parent]+list(out.parent.parents):
+      if parent.is_symlink(): raise RuntimeError('SYMLINK_OUTPUT_PARENT '+str(parent))
+      if parent==root: break
+    for p in [out,out.with_suffix('.olean.server'),out.with_suffix('.olean.private'),out.with_suffix('.ir.sig'),out.with_suffix('.ir')]:
+      if p.exists() or p.is_symlink(): raise RuntimeError('OUTPUT_LEAF_NOT_FRESH '+str(p))
+    argv=[str(lean),'-j1','-DmaxRecDepth=4096','-DmaxHeartbeats=8000000']
+    timeout_seconds=900 if mod=='CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Reference' else 240
+    if strict: argv.append('-DwarningAsError=true')
+    argv+=['-o',str(out),str(rel)]
+    start=datetime.datetime.now(datetime.timezone.utc).isoformat(); tick=time.monotonic()
+    print(json.dumps({'status':'RUNNING','module':mod,'gate':gate}),flush=True)
+    try:
+      cp=subprocess.run(argv,cwd=str(srcroot),env=env,text=True,capture_output=True,timeout=timeout_seconds)
+      code=cp.returncode; stdout=cp.stdout; stderr=cp.stderr; timed=False
+    except subprocess.TimeoutExpired as ex:
+      code=None; stdout=ex.stdout.decode() if isinstance(ex.stdout,bytes) else (ex.stdout or ''); stderr=ex.stderr.decode() if isinstance(ex.stderr,bytes) else (ex.stderr or ''); timed=True
+    n=len(records)+1; stem=logs/(str(n).zfill(3)+'-'+mod.replace('.','_'))
+    op=pathlib.Path(str(stem)+'.stdout'); ep=pathlib.Path(str(stem)+'.stderr')
+    op.write_text(stdout); ep.write_text(stderr)
+    rec={'module':mod,'gate':gate,'argv':argv,'cwd':str(srcroot),'LEAN_PATH':env['LEAN_PATH'],'source':{'path':str(src),'bytes':len(raw),'git':blob(raw),'sha256':hashlib.sha256(raw).hexdigest()},'start_utc':start,'end_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'duration_seconds':time.monotonic()-tick,'exit_code':code,'timed_out':timed,'configured_timeout_seconds':timeout_seconds,'stdout_path':str(op),'stderr_path':str(ep),'stdout_bytes':len(stdout.encode()),'stderr_bytes':len(stderr.encode()),'stdout_sha256':hashlib.sha256(stdout.encode()).hexdigest(),'stderr_sha256':hashlib.sha256(stderr.encode()).hexdigest(),'output_artifacts':[]}
+    if code==0:
+      paths=bundle(out)
+      if paths is None: raise RuntimeError('INCOMPLETE_OWN_SUCCESS_ARTIFACTS')
+      for p in paths:
+        if p.is_symlink() or not p.is_file() or p.stat().st_nlink!=1: raise RuntimeError('OWN_OUTPUT_NOT_SINGLE_REGULAR_FILE')
+        b=p.read_bytes(); rec['output_artifacts'].append({'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+    records.append(rec); pathlib.Path(str(stem)+'.json').write_text(json.dumps(rec,indent=2,ensure_ascii=False)+'\n')
+    print(json.dumps({'status':'FINISHED','module':mod,'gate':gate,'exit_code':code,'timed_out':timed,'seconds':rec['duration_seconds'],'stdout_bytes':rec['stdout_bytes'],'stderr_bytes':rec['stderr_bytes']}),flush=True)
+    if code!=0:
+      print(stdout+stderr,flush=True); save('FAILED_ACTUAL_COMMAND'); raise RuntimeError('LEAN_COMMAND_FAILED '+mod)
+    if mod in linked: raise RuntimeError('NEW_OUTPUT_SHADOWS_EXISTING_MODULE '+mod)
+    link_bundle(out,stage,'actual_this_attempt:'+gate)
+    save('RUNNING_WITH_COMPLETED_COMMANDS')
+    return rec,stdout,stderr
+  def ensure(mod):
+    if mod in done: return
+    if mod in visiting: raise RuntimeError('IMPORT_CYCLE '+mod)
+    rel=pathlib.Path(mod.replace('.','/')+'.lean')
+    own=mod=='CriticalEmbedding' or mod.startswith('CriticalEmbedding.')
+    if not own and mod in linked: done.add(mod); return
+    visiting.add(mod)
+    if own:
+      srcroot=repo; expected=pubspec.get(str(rel))
+      if expected is None: raise RuntimeError('PUBLISHED_PROJECT_SOURCE_UNAVAILABLE '+mod)
+    else:
+      found=[(s,p) for s,p in source_roots if (s/rel).is_file()]
+      if not found: raise RuntimeError('PINNED_EXTERNAL_SOURCE_UNAVAILABLE '+mod)
+      srcroot,pkgroot=found[0]
+      gitrel=(srcroot/rel).relative_to(pkgroot)
+      gp=subprocess.run(['git','--no-optional-locks','-C',str(pkgroot),'rev-parse','HEAD:'+str(gitrel)],text=True,capture_output=True,timeout=20)
+      if gp.returncode!=0: raise RuntimeError('EXTERNAL_TRACKED_BLOB_UNAVAILABLE '+mod)
+      expected={'git':gp.stdout.strip()}
+    raw=(srcroot/rel).read_bytes()
+    if blob(raw)!=expected['git'] or ('bytes' in expected and len(raw)!=expected['bytes']): raise RuntimeError('NATIVE_SOURCE_INPUT_MISMATCH '+mod)
+    source_identities.append({'module':mod,'root':str(srcroot),'path':str(rel),'bytes':len(raw),'git':blob(raw),'sha256':hashlib.sha256(raw).hexdigest()})
+    if mod not in linked:
+      for dep in imports_of(raw.decode()): ensure(dep)
+      run_compile(mod,srcroot,rel,False,'published_dependency_rebuild')
+    visiting.remove(mod); done.add(mod)
+  def target(mod,gate):
+    rel=pathlib.Path(mod.replace('.','/')+'.lean')
+    raw=(candidate_root/rel).read_bytes()
+    if blob(raw)!=candidates[str(rel)]['git']: raise RuntimeError('FROZEN_CANDIDATE_CHANGED '+mod)
+    for dep in imports_of(raw.decode()):
+      if dep not in linked: ensure(dep)
+    return run_compile(mod,candidate_root,rel,True,gate)
+  
+  try:
+    
+    for mod,gate in [
+      ('CriticalEmbedding.NewBatch01.BroadQuadratic.All','AH40_independent_All'),
+      ('CriticalEmbedding.NewBatch01.OpenFamilySublevel.Gram','AH41_independent_producer'),
+      ('CriticalEmbedding.NewBatch01.OpenFamilySublevel.SecondHostConsumer','AH41_independent_consumer'),
+      ('CriticalEmbedding.NewBatch01.OpenFamilySublevel.All','AH41_independent_All'),
+      ('CriticalEmbedding.NewBatch01.OpenFamilySublevel.Checks','AH41_independent_Checks')]:
+      rec,stdout,stderr=target(mod,gate)
+      if gate.endswith('_Checks'):
+        print(stdout,flush=True)
+        if 'sorryAx' in stdout or '⋯' in stdout: raise RuntimeError('AXIOM_OR_TRUNCATED_TYPE_REQUIRES_REVIEW')
+    qrel=pathlib.Path('AH40AH41IndependentPublicQuery.lean')
+    qtext='import CriticalEmbedding.NewBatch01.BroadQuadratic.All\nimport CriticalEmbedding.NewBatch01.OpenFamilySublevel.All\n\nset_option pp.deepTerms true\nset_option pp.universes true\nset_option pp.maxSteps 100000\n\n#print sig CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness\n#print axioms CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness\n#print sig CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound\n#print axioms CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound\n'
+    qpath=candidate_root/qrel
+    if qpath.exists():
+      if qpath.read_text()!=qtext: raise RuntimeError('FRESH_QUERY_SOURCE_COLLISION')
+    else: qpath.write_text(qtext)
+    rec,stdout,stderr=run_compile('AH40AH41IndependentPublicQuery',candidate_root,qrel,True,'AH40_AH41_independent_fresh_public_query')
+    print(stdout,flush=True)
+    if 'sorryAx' in stdout or '⋯' in stdout: raise RuntimeError('AXIOM_OR_TRUNCATED_TYPE_REQUIRES_REVIEW')
+    
+    target('CriticalEmbedding.NewBatch01.BroadQuadratic.NativeConsumer','AH40_independent_consumer')
+    rec,stdout,stderr=target('CriticalEmbedding.NewBatch01.BroadQuadratic.Checks','AH40_independent_Checks')
+    print(stdout,flush=True)
+    if 'sorryAx' in stdout or '⋯' in stdout: raise RuntimeError('AXIOM_OR_TRUNCATED_TYPE_REQUIRES_REVIEW')
+    save('ALL_REMAINING_INDEPENDENT_CORE_CONSUMER_ALL_CHECKS_AND_FRESH_QUERY_COMPLETED; LAKE_PENDING')
+    print(json.dumps({'status':'INDEPENDENT_PHASE_COMPLETED','commands':len(records),'summary':str(logs/'summary.json')}),flush=True)
+    
+  except Exception as ex:
+    save('FAILED_WITH_ACTUAL_DIAGNOSTIC: '+str(ex))
+    raise
+  
+  ATTEMPT='attempt04-resume02'
+  SOURCE_VERSION='sources-v1'
+  PRIOR_ATTEMPTS=['attempt01','attempt02','attempt04','attempt05-resume01']
+  REUSE_TARGET_GATES=['AH40_author_producer','AH40_author_All','AH41_author_producer','AH41_author_consumer','AH41_author_All','AH41_author_Checks']
+  CANDIDATE_OVERRIDES=[]
+  SOURCE_SUPPLEMENT=[{"path":"CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean","bytes":2707,"git":"42fd25dbab1d5256eb4ace5631d6d6dde971b628"},{"path":"CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean","bytes":7007,"git":"e5e1f814fedc447814ceffac47632d0bdd76d91a"},{"path":"CriticalEmbedding/Stress/KernelSurjectivity.lean","bytes":3520,"git":"c3722abbfa214e303b9342bad9dbd2b2f817078b"},{"path":"CriticalEmbedding/Stress/Phase1/FiberInterface.lean","bytes":2707,"git":"3d5f18f043b17903762e10abdd2882c350bb062c"}]
+  import re,time,stat
+  setup=json.loads((recovery/'entry-runtime.json').read_text())
+  intake=json.loads((recovery/'verified-import-snapshot-01.json').read_text())
+  repo=root/'repo'
+  work=root/'recovery'/'ah40-ah41-native'
+  logs=work/ATTEMPT
+  logs.mkdir(parents=True,exist_ok=False)
+  view=logs/'view'/'lib'/'lean'
+  stage=logs/'outputs'/'lib'/'lean'
+  view.mkdir(parents=True); stage.mkdir(parents=True)
+  candidate_root=work/SOURCE_VERSION
+  runtime=pathlib.Path(setup['runtime_target'])
+  lean=runtime/'bin'/'lean'
+  pubspec={e['path']:e for e in intake['copied_verified_published_files']}
+  candidates={e['path']:e for e in intake['candidate_sources_outside_canonical_repo']}
+  source_supplement=[]
+  donor=pathlib.Path('/workspace/scratch/b1a940cedd9f/repo')
+  for spec in SOURCE_SUPPLEMENT:
+    origin=donor/spec['path']; raw=origin.read_bytes()
+    actual=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+    if actual!=spec['git'] or len(raw)!=spec['bytes']: raise RuntimeError('SUPPLEMENT_SOURCE_MISMATCH '+spec['path'])
+    dest=repo/spec['path']
+    if dest.is_symlink(): raise RuntimeError('SUPPLEMENT_DEST_LINK')
+    if dest.exists():
+      if dest.read_bytes()!=raw: raise RuntimeError('SUPPLEMENT_DEST_DIFFERS')
+    else:
+      dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(raw)
+    record={**spec,'source':str(origin),'destination':str(dest),'sha256':hashlib.sha256(raw).hexdigest(),'verified_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    source_supplement.append(record); pubspec[spec['path']]=spec
+  (logs/'verified-source-supplement.json').write_text(json.dumps(source_supplement,indent=2)+'\n')
+  for override in CANDIDATE_OVERRIDES: candidates[override['path']]=override
+  pkgs=[pathlib.Path(e['path']) for e in setup['package_pins']]
+  extra=pathlib.Path('/workspace/scratch/b1a940cedd9f/vendor/mathlib')
+  pins=list(setup['package_pins'])+[{'path':str(extra),'expected':'56a005855ea17e0b0958f73ec801ae140b0a1679'}]
+  pin_checks=[]
+  for spec in pins:
+    cp=subprocess.run(['git','--no-optional-locks','-C',spec['path'],'rev-parse','HEAD'],text=True,capture_output=True,timeout=20)
+    pin_checks.append({'path':spec['path'],'expected':spec['expected'],'exit_code':cp.returncode,'stdout':cp.stdout,'stderr':cp.stderr})
+    if cp.returncode!=0 or cp.stdout.strip()!=spec['expected']: raise RuntimeError('PACKAGE_PIN_CHANGED '+spec['path'])
+  source_roots=[(p,p) for p in pkgs]
+  for p in pkgs:
+    lakefile=p/'lakefile.lean'
+    if lakefile.is_file():
+      for srcdir in sorted(set(re.findall(r'srcDir\s*:=\s*"([^"]+)"',lakefile.read_text()))):
+        src=(p/srcdir).resolve(strict=True)
+        if not src.is_relative_to(p.resolve()): raise RuntimeError('SRC_DIR_OUTSIDE_PINNED_PACKAGE')
+        source_roots.append((src,p))
+  cache_roots=[extra/'.lake/build/lib/lean']+[p/'.lake/build/lib/lean' for p in pkgs]
+  cache_roots=[p for p in cache_roots if p.is_dir()]
+  env=os.environ.copy(); env['LEAN_PATH']=str(view); env['GIT_OPTIONAL_LOCKS']='0'
+  records=[]; done=set(); visiting=set(); source_identities=[]; linked={}; prior_reuse=[]; incomplete=[]
+  def blob(raw): return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+  def imports_of(text):
+    out=[]; depth=0; clean=[]; i=0
+    while i<len(text):
+      if text[i:i+2]=='/-': depth+=1; i+=2; continue
+      if depth and text[i:i+2]=='-/': depth-=1; i+=2; continue
+      if depth:
+        if text[i]=='\n': clean.append('\n')
+        i+=1; continue
+      clean.append(text[i]); i+=1
+    for line in ''.join(clean).splitlines():
+      line=line.split('--',1)[0].strip()
+      if not line: continue
+      if line=='prelude' or line=='module': continue
+      m=re.match(r'^(?:(?:public|private|meta)\s+)*import\s+(.+)$',line)
+      if not m: break
+      for n in m.group(1).split():
+        if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_.]*',n): raise RuntimeError('UNSUPPORTED_IMPORT_SYNTAX '+line)
+        out.append(n)
+    return out
+  def bundle(main):
+    paths=[main]
+    for suffix in ['.olean.server','.olean.private','.ir.sig','.ir']:
+      p=main.with_suffix(suffix)
+      if p.is_file(): paths.append(p)
+    names={p.suffix if p.suffix!='.sig' else '.ir.sig' for p in paths}
+    if main.with_suffix('.olean.server').is_file()!=main.with_suffix('.olean.private').is_file(): return None
+    if main.with_suffix('.ir.sig').is_file()!=main.with_suffix('.ir').is_file(): return None
+    return paths
+  def link_bundle(main,srcroot,producer):
+    rel=main.relative_to(srcroot)
+    mod=str(rel)[:-6].replace('/','.')
+    if mod in linked: return False
+    paths=bundle(main)
+    if paths is None:
+      incomplete.append({'module':mod,'producer':producer,'main':str(main)}); return False
+    leaves=[]
+    for p in paths:
+      resolved=p.resolve(strict=True); st=resolved.stat()
+      if not stat.S_ISREG(st.st_mode): raise RuntimeError('NONREGULAR_INPUT_ARTIFACT '+str(p))
+      dest=view/p.relative_to(srcroot)
+      dest.parent.mkdir(parents=True,exist_ok=True)
+      if dest.exists() or dest.is_symlink(): raise RuntimeError('VIEW_LEAF_COLLISION '+str(dest))
+      raw=resolved.read_bytes()
+      dest.symlink_to(resolved)
+      leaves.append({'relative':str(dest.relative_to(view)),'source':str(p),'resolved':str(resolved),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
+    linked[mod]={'producer':producer,'artifacts':leaves}; return True
+  for cache in cache_roots:
+    for main in sorted(cache.rglob('*.olean')):
+      if main.relative_to(cache).parts[0]=='CriticalEmbedding' or main.name=='CriticalEmbedding.olean': raise RuntimeError('FOREIGN_PROJECT_CACHE_REFUSED')
+      link_bundle(main,cache,'borrowed_cache_same_pinned_package')
+  core=runtime/'lib'/'lean'
+  for main in sorted(core.rglob('*.olean')):
+    rel=main.relative_to(core)
+    if rel.parts[0] in ['Init','Std','Lean','Lake'] or str(rel) in ['Init.olean','Std.olean','Lean.olean','Lake.olean']:
+      link_bundle(main,core,'verified_runtime')
+  for prior_name in PRIOR_ATTEMPTS:
+    prior=json.loads((work/prior_name/'summary.json').read_text())
+    for rec in prior['records']:
+      if rec['exit_code']!=0 or (rec['gate']!='published_dependency_rebuild' and rec['gate'] not in REUSE_TARGET_GATES): continue
+      if rec['module'] in linked: continue
+      original=pathlib.Path(rec['source']['path']).read_bytes()
+      if blob(original)!=rec['source']['git'] or hashlib.sha256(original).hexdigest()!=rec['source']['sha256']: raise RuntimeError('REUSED_SOURCE_CHANGED')
+      for art in rec['output_artifacts']:
+        p=pathlib.Path(art['path'])
+        if p.is_symlink() or not p.is_file() or p.stat().st_nlink!=1: raise RuntimeError('PRIOR_OWN_ARTIFACT_NOT_REGULAR')
+        raw=p.read_bytes()
+        if len(raw)!=art['bytes'] or hashlib.sha256(raw).hexdigest()!=art['sha256']: raise RuntimeError('PRIOR_ARTIFACT_CHANGED')
+      main=next(pathlib.Path(a['path']) for a in rec['output_artifacts'] if a['path'].endswith('.olean'))
+      rel=pathlib.Path(rec['module'].replace('.','/')+'.olean')
+      srcroot=main
+      for _ in rel.parts: srcroot=srcroot.parent
+      link_bundle(main,srcroot,'actual_prior_dependency_command:'+prior_name)
+      prior_reuse.append({'module':rec['module'],'receipt':prior_name,'source':rec['source']})
+  initial_modules=set(linked)
+  input_manifest=logs/'input-view.json'
+  input_bytes=(json.dumps(linked,indent=2,ensure_ascii=False)+'\n').encode()
+  input_manifest.write_bytes(input_bytes)
+  input_identity={'path':str(input_manifest),'bytes':len(input_bytes),'sha256':hashlib.sha256(input_bytes).hexdigest(),'git':blob(input_bytes)}
+  def save(status):
+    summary={'kind':'actual_current_generation_AH40_AH41_native','attempt':ATTEMPT,'status':status,'snapshot':intake['snapshot'],'tree':intake['tree'],'runtime':str(lean),'LEAN_PATH':env['LEAN_PATH'],'locks':setup['locks'],'package_pin_checks':pin_checks,'records':records,'source_identities':source_identities,'initial_input_view_manifest':input_identity,'module_view_additions':{m:v for m,v in linked.items() if m not in initial_modules},'verified_source_supplement':source_supplement,'incomplete_cached_bundles_skipped':incomplete,'prior_dependency_reuse':prior_reuse,'historical_unavailable_sources_in_original_intake':intake['unavailable_sources'],'current_source_supplement_paths':[x['path'] for x in source_supplement],'original_session_62332':'UNKNOWN','Theorem1':'OPEN'}
+    (logs/'summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
+  print(json.dumps({'status':'UNIFIED_INPUT_VIEW_READY','modules':len(linked),'prior_dependencies_reused':len(prior_reuse),'incomplete_skipped':len(incomplete)}),flush=True)
+  save('PREPARED_BEFORE_LEAN')
+  def run_compile(mod,srcroot,rel,strict,gate):
+    src=srcroot/rel; raw=src.read_bytes()
+    out=stage/pathlib.Path(str(rel)[:-5]+'.olean')
+    out.parent.mkdir(parents=True,exist_ok=True)
+    for parent in [out.parent]+list(out.parent.parents):
+      if parent.is_symlink(): raise RuntimeError('SYMLINK_OUTPUT_PARENT '+str(parent))
+      if parent==root: break
+    for p in [out,out.with_suffix('.olean.server'),out.with_suffix('.olean.private'),out.with_suffix('.ir.sig'),out.with_suffix('.ir')]:
+      if p.exists() or p.is_symlink(): raise RuntimeError('OUTPUT_LEAF_NOT_FRESH '+str(p))
+    argv=[str(lean),'-j1','-DmaxRecDepth=4096','-DmaxHeartbeats=8000000']
+    timeout_seconds=900 if mod=='CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Reference' else 240
+    if strict: argv.append('-DwarningAsError=true')
+    argv+=['-o',str(out),str(rel)]
+    start=datetime.datetime.now(datetime.timezone.utc).isoformat(); tick=time.monotonic()
+    print(json.dumps({'status':'RUNNING','module':mod,'gate':gate}),flush=True)
+    try:
+      cp=subprocess.run(argv,cwd=str(srcroot),env=env,text=True,capture_output=True,timeout=timeout_seconds)
+      code=cp.returncode; stdout=cp.stdout; stderr=cp.stderr; timed=False
+    except subprocess.TimeoutExpired as ex:
+      code=None; stdout=ex.stdout.decode() if isinstance(ex.stdout,bytes) else (ex.stdout or ''); stderr=ex.stderr.decode() if isinstance(ex.stderr,bytes) else (ex.stderr or ''); timed=True
+    n=len(records)+1; stem=logs/(str(n).zfill(3)+'-'+mod.replace('.','_'))
+    op=pathlib.Path(str(stem)+'.stdout'); ep=pathlib.Path(str(stem)+'.stderr')
+    op.write_text(stdout); ep.write_text(stderr)
+    rec={'module':mod,'gate':gate,'argv':argv,'cwd':str(srcroot),'LEAN_PATH':env['LEAN_PATH'],'source':{'path':str(src),'bytes':len(raw),'git':blob(raw),'sha256':hashlib.sha256(raw).hexdigest()},'start_utc':start,'end_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'duration_seconds':time.monotonic()-tick,'exit_code':code,'timed_out':timed,'configured_timeout_seconds':timeout_seconds,'stdout_path':str(op),'stderr_path':str(ep),'stdout_bytes':len(stdout.encode()),'stderr_bytes':len(stderr.encode()),'stdout_sha256':hashlib.sha256(stdout.encode()).hexdigest(),'stderr_sha256':hashlib.sha256(stderr.encode()).hexdigest(),'output_artifacts':[]}
+    if code==0:
+      paths=bundle(out)
+      if paths is None: raise RuntimeError('INCOMPLETE_OWN_SUCCESS_ARTIFACTS')
+      for p in paths:
+        if p.is_symlink() or not p.is_file() or p.stat().st_nlink!=1: raise RuntimeError('OWN_OUTPUT_NOT_SINGLE_REGULAR_FILE')
+        b=p.read_bytes(); rec['output_artifacts'].append({'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+    records.append(rec); pathlib.Path(str(stem)+'.json').write_text(json.dumps(rec,indent=2,ensure_ascii=False)+'\n')
+    print(json.dumps({'status':'FINISHED','module':mod,'gate':gate,'exit_code':code,'timed_out':timed,'seconds':rec['duration_seconds'],'stdout_bytes':rec['stdout_bytes'],'stderr_bytes':rec['stderr_bytes']}),flush=True)
+    if code!=0:
+      print(stdout+stderr,flush=True); save('FAILED_ACTUAL_COMMAND'); raise RuntimeError('LEAN_COMMAND_FAILED '+mod)
+    if mod in linked: raise RuntimeError('NEW_OUTPUT_SHADOWS_EXISTING_MODULE '+mod)
+    link_bundle(out,stage,'actual_this_attempt:'+gate)
+    save('RUNNING_WITH_COMPLETED_COMMANDS')
+    return rec,stdout,stderr
+  def ensure(mod):
+    if mod in done: return
+    if mod in visiting: raise RuntimeError('IMPORT_CYCLE '+mod)
+    rel=pathlib.Path(mod.replace('.','/')+'.lean')
+    own=mod=='CriticalEmbedding' or mod.startswith('CriticalEmbedding.')
+    if not own and mod in linked: done.add(mod); return
+    visiting.add(mod)
+    if own:
+      srcroot=repo; expected=pubspec.get(str(rel))
+      if expected is None: raise RuntimeError('PUBLISHED_PROJECT_SOURCE_UNAVAILABLE '+mod)
+    else:
+      found=[(s,p) for s,p in source_roots if (s/rel).is_file()]
+      if not found: raise RuntimeError('PINNED_EXTERNAL_SOURCE_UNAVAILABLE '+mod)
+      srcroot,pkgroot=found[0]
+      gitrel=(srcroot/rel).relative_to(pkgroot)
+      gp=subprocess.run(['git','--no-optional-locks','-C',str(pkgroot),'rev-parse','HEAD:'+str(gitrel)],text=True,capture_output=True,timeout=20)
+      if gp.returncode!=0: raise RuntimeError('EXTERNAL_TRACKED_BLOB_UNAVAILABLE '+mod)
+      expected={'git':gp.stdout.strip()}
+    raw=(srcroot/rel).read_bytes()
+    if blob(raw)!=expected['git'] or ('bytes' in expected and len(raw)!=expected['bytes']): raise RuntimeError('NATIVE_SOURCE_INPUT_MISMATCH '+mod)
+    source_identities.append({'module':mod,'root':str(srcroot),'path':str(rel),'bytes':len(raw),'git':blob(raw),'sha256':hashlib.sha256(raw).hexdigest()})
+    if mod not in linked:
+      for dep in imports_of(raw.decode()): ensure(dep)
+      run_compile(mod,srcroot,rel,False,'published_dependency_rebuild')
+    visiting.remove(mod); done.add(mod)
+  def target(mod,gate):
+    rel=pathlib.Path(mod.replace('.','/')+'.lean')
+    raw=(candidate_root/rel).read_bytes()
+    if blob(raw)!=candidates[str(rel)]['git']: raise RuntimeError('FROZEN_CANDIDATE_CHANGED '+mod)
+    for dep in imports_of(raw.decode()):
+      if dep not in linked: ensure(dep)
+    return run_compile(mod,candidate_root,rel,True,gate)
+  
+  try:
+    
+    target('CriticalEmbedding.NewBatch01.BroadQuadratic.NativeConsumer','AH40_author_consumer')
+    rec,stdout,stderr=target('CriticalEmbedding.NewBatch01.BroadQuadratic.Checks','AH40_author_Checks')
+    print(stdout,flush=True)
+    if 'sorryAx' in stdout or '⋯' in stdout: raise RuntimeError('AXIOM_OR_TRUNCATED_TYPE_REQUIRES_REVIEW')
+    save('AH40_AUTHOR_CONSUMER_CHECKS_COMPLETED; ALL_NATIVE_GATES_REQUIRE_AGGREGATE_REVIEW_AND_LAKE_PENDING')
+    print(json.dumps({'status':'AUTHOR_RESUME_PHASE_COMPLETED','commands':len(records),'summary':str(logs/'summary.json')}),flush=True)
+    
+  except Exception as ex:
+    save('FAILED_WITH_ACTUAL_DIAGNOSTIC: '+str(ex))
+    raise
+  
+  print(json.dumps({'status':'TWO_NATIVE_RECOVERY_PHASES_COMPLETED','Theorem1':'OPEN','Lake':'PENDING'}),flush=True)
+  
+finally:
+  for fd in reversed(fds):
+    fcntl.flock(fd,fcntl.LOCK_UN)
+    os.close(fd)

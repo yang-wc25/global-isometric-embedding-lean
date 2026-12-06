@@ -1,0 +1,69 @@
+{
+  "verdict": "ACCEPT_AS_CONDITIONAL_MATHEMATICAL_HANDOFF",
+  "recorded_utc": "2026-12-06T19:29:59.250631+00:00",
+  "reviewed_document": {
+    "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/supporting-evidence/ah41-material-quantifier-audit.md",
+    "bytes": 11275,
+    "sha256": "496769c0b3f50a98aef3647cb8d323215eb351456b6fdcb7ef271f22c9a78419",
+    "git_blob": "ac1f344451360f37f798546f0cbb253c338baf76"
+  },
+  "paper": {
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "/workspace/scratch/d347d43f4c1d/intake/critical-dimension-prescribed-metric.tex",
+    "bytes": 262476,
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+    "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
+  },
+  "family_interfaces_read": [
+    {
+      "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1/CriticalEmbedding/NewBatch01/OpenFamilySublevel/Gram.lean",
+      "bytes": 5491,
+      "sha256": "f7b1791adde3031766e4a9dceab06eab352e003a2deded4d0f4d0432530acc2e",
+      "git_blob": "720c92dbdd851b87e82133bd60f07c5c4ef7d14b"
+    },
+    {
+      "path": "/workspace/scratch/bba1b095a077/recovery/ah40-ah41-native/sources-v1/CriticalEmbedding/NewBatch01/OpenFamilySublevel/SecondHostConsumer.lean",
+      "bytes": 3650,
+      "sha256": "984077e53f6dd33b713c6ca1020a1a891315c559d82f1459043bc0ee4712d126",
+      "git_blob": "623813b02d3afc0c2ac480830feb42e8eee00101"
+    }
+  ],
+  "findings": [
+    {
+      "subject": "One elected family and a positive distance in each material chart",
+      "paper_lines": "1950–1965, 1987–1993, 2382–2425, 2481–2504",
+      "result": "AH41 fixes the chart, compact angular guard, Gram-normalized family and a particular angular Haar measure before it returns U, C, ε, N. A compact reference class can be covered by finitely many smaller patches whose compact closures map into their assigned U, provided the chart records and this map have actually been identified continuously there. For each nonempty compact image P and nonempty closed complement, dist(P,Uᶜ)>0. Empty patches can be discarded and an empty complement adds no restriction. The bound on the native derivative of the installed mark map controls a spatial neighborhood, independent of the eventual number of physical charts. This does not use compactness of a material norm ball or convergence of all comparisons to a single point."
+    },
+    {
+      "subject": "Installation, low motion, and the first threshold",
+      "paper_lines": "2201–2286, 2343–2379, 2443–2454, 3398–3422, 3438–3469, 3636–3658",
+      "result": "First book model margins, uniform low coordinate bounds and the smoothing C³ operator bound. For actual admission, charge H7, the separate multiplier discrepancy, identifications/transports and variation in both the true row and the Gram form. Require their sum with C_low max(1,C_S)ρ below the common chart reserve. Price ρ and the uniform first correction/height/total-motion budgets before fixing h₀; price the late installation parameters against those margins. The signed temporal displacement can have a fixed nonzero O(ρ) size while h decreases. Shrinking U or worsening its cutoff afterwards requires rechecking the initial threshold, the same installed reference, its normalized initial defect and the block quotas."
+    },
+    {
+      "subject": "Condition before drawing the two labels",
+      "paper_lines": "2519–2542, 2801–2830, 2832–2844, 2853–2874",
+      "result": "For the operation fix the comparison map (including earlier history), chart and label-determined nominal site z. The complete stress-kernel frame Π_z, coordinate identifications and row determine one homogeneous polynomial p_z(ξ)=det(Π_z(ξ⊙·)) for all ξ. After holding other labels fixed, one can slice in the first broad angular direction u. Q(v)=D²p_z(u)[v,v]/2 is then independent of the second integration variable u′, even though Q varies with u. The Schur-normal derivative giving a witness is an ambient derivative. The physical producer must supply uniform b,M>0 on the eligible cores, including frame/pivot and coordinate norm comparisons. No measurable selection of a witness is needed: the bad event is defined by the evaluated polynomial, jointly measurable in the sampling coordinates."
+    },
+    {
+      "subject": "Full joint law and interpolation",
+      "paper_lines": "2808–2830, 2857–2894, 3225–3250",
+      "result": "Homogeneity of degree n excludes k₀ from the coefficient of α⁽ⁿ⁻²⁾(α′)², leaving c₁⁽ⁿ⁻²⁾c₂² Q(u′). For t=h^(η/2), the exceptional angular measure on the finite bounded broad boxes is O(h^(sη/2)) by the uniform second-host bound, integrated over u. Elsewhere the absolute coefficient is at least ϱⁿh^(η/2), since |cᵢ|≥ϱ. On bounded radial rectangles the two successive degree-n interpolation bounds give at most Cϱⁿh^η l^(−2n) when the radial bad area l is positive. Cancelling gives l≤C h^(η/(4n)); l=0 costs nothing. The two distinct labels carry independent whole draws. A one-label joint density bound C_P h^(−d_vσ), used twice with bounded coordinate Jacobians, therefore gives C′_P h^(c_*η−2d_vσ), c_*=min(s/2,1/(4n),1). No within-label conditional angular-density bound follows. Cubature weights are chosen after the draws. Constants absorb fixed box volumes and the two density constants."
+    },
+    {
+      "subject": "Admission of actual supports",
+      "paper_lines": "2598–2601, 2853–2856, 2896–2911, 3225–3235",
+      "result": "Fix nominal sites, normalized parameter continuations and spatial buffers before sampling all tuples. Costs C d₁h^(−ν)/b for low data and C d₁h^(−ν) for the actual phase gradient are made small relative to Δ=h^(2nβ+η), using d₁/b=h^γ, bounded determinant coefficients and γ−ν−σ>2nβ+η. This is what transfers a deterministic-site margin to points on the realized common support. The example w−p on [0,1] rules out passing directly from fixed-p estimates to an adaptive p(w)."
+    },
+    {
+      "subject": "Thresholds and remaining ownership",
+      "result": "On a finite family fix compatible coordinate Haar measures, bounds b,M, and the charts before sampling. AH40 yields m_j=b/(((1+‖L_j‖) M)²), cutoff m_j ε_j and exponent 1/N_j. A common bound uses min_j 1/N_j on t≤1 and h^(η/2)<min_j(m_j ε_j), with the worst coefficient prefactor. These choices must fit the original grading and installation order and remain uniform under all choices still pending at h₀. The compact-material alternative requires actual containment in admitted compact sets. Original #6 retains the ordinary point/full Hessian floors, #7 the true installed comparison and uniform drift, #8 with B07 as applicable the actual joint sampling and transfer. The audited document treats these as interface obligations. I found no forced correction to its text and no counterexample to the paper in these passages."
+    }
+  ],
+  "scope": {
+    "new_claims": 0,
+    "lean_or_lake_commands": 0,
+    "remote_writes": 0,
+    "mathematical_production_sources_modified": 0,
+    "scope_of_result": "Independent reading of the stated application and reported paper passages. This review does not close an owner’s missing formal interface or Theorem 1."
+  }
+}

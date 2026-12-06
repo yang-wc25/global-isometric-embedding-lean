@@ -1,0 +1,199 @@
+{
+  "kind": "AH41_RC_PHASE_ONE_ROOT_ACTUAL_POST",
+  "status": "PASS",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "53776d536f3f47b5194761ee45647e5593457ac9",
+  "sole_parent": "808c645bc5e823720b2b890875630906ad3ab32d",
+  "tree": "67615fe7e209f87952028ff07ea9f654a06b9176",
+  "publication": {
+    "expected_sha": "808c645bc5e823720b2b890875630906ad3ab32d",
+    "force": false,
+    "start_utc": "2026-12-06 18:38:44 UTC",
+    "end_utc": "2026-12-06 18:38:46 UTC",
+    "actual_update_ref_success": true
+  },
+  "full_root_readback": {
+    "start_utc": "2026-12-06 18:39:04 UTC",
+    "end_utc": "2026-12-06 18:39:06 UTC",
+    "fresh_main": "53776d536f3f47b5194761ee45647e5593457ac9",
+    "fresh_commit_parent_and_tree_verified": true,
+    "full_blob_count": 17,
+    "bytes": 131204,
+    "manifest_other_members": 16,
+    "files": [
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/BLUEPRINT.md",
+        "bytes": 11571,
+        "git_blob": "68b08a9f1191ed7d6ddc94eae5d71854b950bd1c",
+        "sha256": "70674f837444bb02b30f54098756c33c1fc2bd59e2d43cae3b132021d3f0225e",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/REUSE.md",
+        "bytes": 6368,
+        "git_blob": "e009cdbf220711ae318804cc6e8d471854058da9",
+        "sha256": "6299da23459bd55067b36a3eaab35f71b9bf1e12b6da6d829db98bf6b9e32890",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/declarations.txt",
+        "bytes": 2172,
+        "git_blob": "6d90499b9895994b82b78629ca8e815547485273",
+        "sha256": "b1861732f75d356e6b3fe2c3ef22205eb46e7c948615c8a5d0dd2bd50e17bdcd",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/dag.json",
+        "bytes": 13963,
+        "git_blob": "2c00319255e6b02e745bdee6341ac54564bd3982",
+        "sha256": "6e33e5083ae2d140b1a95591e8b6027e0f0ad2ffcb856104049b85f42e0d1e92",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/ReferenceConsumerPlan.md",
+        "bytes": 8022,
+        "git_blob": "f51cdbd3bedaddd2fd7dd68f9d42357490128e07",
+        "sha256": "3930686567093aa9e2c59375c864829ce293375115258b50992adb06f664c966",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/ReferenceConsumer.lean.header.txt",
+        "bytes": 4994,
+        "git_blob": "7d5be49c9d39933809400f9c24bcc8c5f9823b94",
+        "sha256": "0a9f0146b445a0ab389bff71da00fb5592f7fc1ba342b89998813972dfe20e11",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/PROPOSAL.md",
+        "bytes": 5801,
+        "git_blob": "3a3ffcfcf610aa804344b295f9ef96dbf048149d",
+        "sha256": "eef4770eb1fbecc64b1f40a7e4cf0f29c6ba34df089a2452be082a605e629066",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/review-proof.json",
+        "bytes": 3446,
+        "git_blob": "86bd8eaa551b9c96deb22dd25da6a0ec92a78626",
+        "sha256": "cfbef6947624b7054edef1f4be387e346f9f622a391400a62f8bfbd4c3e2b09a",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/review-reuse.json",
+        "bytes": 2904,
+        "git_blob": "6adaf31602d5ddf04d78b3f5f4255429cbf248d2",
+        "sha256": "6aece5c055ea655fa91a853a239a560bc3b27b7abe2db680bdf7d845631159f0",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/review-audit.json",
+        "bytes": 2958,
+        "git_blob": "80ba9c0e90929f58e30aeb57b5a3c822d4549c6f",
+        "sha256": "69d1b8d83040116bff32d41f7322b54644366751ab3947dce80aa5a5befd7094",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/claim.md",
+        "bytes": 8860,
+        "git_blob": "0174e1d6de97ec9e25ad1090cb8b1111bd7e8ae1",
+        "sha256": "64fce802a17db7f6dfec66962c77f716d8a2fb39e392266974afe9038f096f66",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/registration.json",
+        "bytes": 728,
+        "git_blob": "dc730d4e7d75b9a0e4c4e02702a5cfe1996ed90f",
+        "sha256": "bf71d0db761e4da58f5b3c4c28649a7a5ba025adc58660970225fe2bd2e3fa0a",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/previous-progress-root-actual-post.json",
+        "bytes": 28113,
+        "git_blob": "567ef683b1f7096ded576a233c2f0aa7a5b590f6",
+        "sha256": "f22184672d54e13add2ffd12cb6ba3ff348e118358817417137ff66bf33c92e4",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/previous-progress-independent-actual-post.json",
+        "bytes": 21419,
+        "git_blob": "0c1a94a8974708aa73e2e76a92948ed165602e5c",
+        "sha256": "f9387ee3c1a92ac46b39c796c1541602308da54327df2d8e424b3bc5ce34b46c",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/previous-progress-publication-notice.md",
+        "bytes": 2668,
+        "git_blob": "f6435dd5c6fcd39fbda7f433933fffcee95f1595",
+        "sha256": "8f2a946e1dc81693eec02c74cb9fa3ab656e497c5aa1f1be5445780c7cb69dd6",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/root-review.json",
+        "bytes": 1357,
+        "git_blob": "bae9bc717876685e5ccee372d3a4257c1922be6c",
+        "sha256": "980a6113d8f66e2dbf6c530dad154a36f78c98f6bf06ebc4cff35ae4d51486c5",
+        "full_body_equal": true
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/Logs/ah41-reference-consumer-phase1-01/MANIFEST.json",
+        "bytes": 5860,
+        "git_blob": "189b4dc2185bff5d5b76f9a28e4287b15cad48d0",
+        "sha256": "9cd6b2d2e989d0f2df514c2fa9773edbeff672cf77899c32e722d7a5efdc6bc5",
+        "full_body_equal": true
+      }
+    ]
+  },
+  "root_tree_scope_checks": {
+    "base_commit": "808c645bc5e823720b2b890875630906ad3ab32d",
+    "base_tree": "75e23269fa6ee08913e9e9d7471827a02e2cf0c5",
+    "new_tree": "67615fe7e209f87952028ff07ea9f654a06b9176",
+    "checks": [
+      {
+        "prefix": "",
+        "sha": "67615fe7e209f87952028ff07ea9f654a06b9176",
+        "siblings_unchanged": 12
+      },
+      {
+        "prefix": "CriticalEmbedding",
+        "sha": "1e3490cd217d6ce5330739c78a5a15f468e09616",
+        "siblings_unchanged": 29
+      },
+      {
+        "prefix": "CriticalEmbedding/NewBatch01",
+        "sha": "5aa5443219d7ca1f2b6f9c0d6860794b01854478",
+        "siblings_unchanged": 60
+      }
+    ],
+    "old_scope_files": 92,
+    "new_scope_files": 105,
+    "changed_files": 17,
+    "updated": 4,
+    "added": 13,
+    "unchanged_old": 88,
+    "foreign_changes": 0,
+    "new_canonical_lean_files": 0,
+    "claims_read": 748
+  },
+  "independent_actual_post": {
+    "path": "independent-actual-post.json",
+    "bytes": 8011,
+    "git_blob": "0d1864e0c4f580b5369c32a2f5482421dcc3d15f",
+    "sha256": "5f99dc45442ed230cf85445ade57c13e64b37117d268077f32b5ab6d762a9785",
+    "status": "PASS",
+    "start_utc": "2026-12-06 18:38:58 UTC",
+    "end_utc": "2026-12-06 18:39:56 UTC",
+    "full_blob_count": 17,
+    "bytes_read": 131204
+  },
+  "phase_boundary": {
+    "phase_one_only": true,
+    "new_public_names": 0,
+    "new_implementation_bodies": 0,
+    "new_canonical_lean_sources": 0,
+    "new_lean_or_lake_gates": 0,
+    "original_eight_sources_unchanged": true,
+    "reference_consumer_proof_body_authorized_only_after_both_actual_post_readbacks": true,
+    "Theorem_1": "OPEN"
+  },
+  "recovery_status_at_receipt": "Existing native session 91843 was still running with no new stdout on the latest poll; no successful completion inferred. No duplicate native queue."
+}

@@ -1,0 +1,98 @@
+{
+  "decision": "PASS_STATIC_CANDIDATE_FOR_SEPARATE_NATIVE_VALIDATION",
+  "claim": 7462560929,
+  "published_phase_one": "53776d536f3f47b5194761ee45647e5593457ac9",
+  "candidate": {
+    "bytes": 7452,
+    "git": "13369d1756cb87ecb47b072999d15916028fb7c3",
+    "sha256": "fa024218423b0691fd59328457871c588d9936b49b66ff932697fa57fe42d0bd",
+    "LF": 130
+  },
+  "implementation_note": {
+    "bytes": 2975,
+    "git": "d7317f97b41c481a01fe829d96606fbfe9a6a116",
+    "sha256": "f882ed62d787916adf59f6b676d2f39d6fe5eb386769f986bed7ac8e5a77663d"
+  },
+  "published_context_and_header": {
+    "bytes": 4994,
+    "git": "7d5be49c9d39933809400f9c24bcc8c5f9823b94",
+    "sha256": "0a9f0146b445a0ab389bff71da00fb5592f7fc1ba342b89998813972dfe20e11"
+  },
+  "anonymous_head_including_LF": {
+    "bytes": 4031,
+    "git": "2fe815f8f3d5b87d4d71e53d9f0a76b1d0e0c22a",
+    "sha256": "c6643ec4c01ebd636a83f7e3624551452a02ba0b524ae5001aa172390fc75c29"
+  },
+  "proof_block_bytes_added": 2458,
+  "strip_one_proof_block_reproduces_all_header_bytes": true,
+  "direct_producers_in_call_order": [
+    {
+      "name": "exists_reference_family_gram_unit_sublevel_guard",
+      "bytes": 6111,
+      "git": "38237481664c4bb00410c4d99d8b58e3d2070327",
+      "sha256": "54da038c05190e497fe982be6493e5c1bbc6927380845f5429a4491164141ab9",
+      "calls_in_body": 1
+    },
+    {
+      "name": "exists_open_gram_unit_mixedStress_sublevel_bound",
+      "bytes": 5491,
+      "git": "720c92dbdd851b87e82133bd60f07c5c4ef7d14b",
+      "sha256": "f7b1791adde3031766e4a9dceab06eab352e003a2deded4d0f4d0432530acc2e",
+      "calls_in_body": 1
+    },
+    {
+      "name": "second_host_sublevel_of_bounded_directional_witness",
+      "bytes": 5185,
+      "git": "bfc5534d4b0fb60295db236684e50f5c3b5a168f",
+      "sha256": "04fe35c2fb5e64e17430f5be371870157bd3cc1fe816ee0a20f6283dba9b3c9e",
+      "calls_in_body": 1
+    }
+  ],
+  "static_verification": [
+    "AH19 alone selects U,W,X,psi,positive delta and V0. K is the identical closed ball, xi and nu the same e/G/psi formulas. The residual, readout uniqueness, reference agreement, analytic and physical nonzero germs, and Gram-unit/kernel identities pass through with their original witnesses.",
+    "hcompact is supplied intact before intro mu hmu. It quantifies over every compact T in V0 with its own A, including T outside Vmu. The new Haar-specific branch shares its earlier geometry; its new N is unconstrained by A.",
+    "On V0 x W, the singleton product guard uses p0 membership and K subset W, smoothness restricts from U x W, the actual coefficient family composes with fst into P, and G positivity, reference analyticity and nonzero germs restrict on the same data. No compact neighborhood in D is used.",
+    "AH41 receives exactly this mu, K, product domain, psi, G and e. Vmu is V-prime intersect V0; membership in V-prime restricts hunit, membership in V0 preserves the original span. The proof never deduces V-prime subset V0 from a nonempty K.",
+    "Only after obtaining Vmu,C0,epsilon,N and its unit estimate does the proof introduce every b,M>0 and call AH40 on the same e,nu,mu,Vmu,K,C0,epsilon,N. The bound applies to each original Q with a pointwise bounded-direction witness. No cross-parameter choice, new regularity assumption or public declaration."
+  ],
+  "pending_elaboration": [
+    "rcases/obtain and nested dependent let reductions for K, xi and nu",
+    "product-set projection and regularity type inference; typed AH41 output conversion and the inferred type of hunitmu",
+    "strict warning-as-error, source imports, independent and Lake gates are separate future evidence"
+  ],
+  "phase_one_actual_post_crosscheck": {
+    "root_receipt": {
+      "bytes": 8467,
+      "git": "f510b3387b76359fd7450267b85f21a8e2931ba2",
+      "sha256": "7a0541be28e343d28f78005a111f5151fa2d151f234706812d0393826862f61f"
+    },
+    "independent_receipt": {
+      "bytes": 8011,
+      "git": "0d1864e0c4f580b5369c32a2f5482421dcc3d15f",
+      "sha256": "5f99dc45442ed230cf85445ade57c13e64b37117d268077f32b5ab6d762a9785"
+    },
+    "all_17_path_size_git_sha_match_both_receipts_and_frozen_packet": true,
+    "bytes": 131204,
+    "sole_parent": "808c645bc5e823720b2b890875630906ad3ab32d",
+    "child_tree": "67615fe7e209f87952028ff07ea9f654a06b9176",
+    "old_and_new_scope_leaves": [
+      92,
+      105
+    ],
+    "unchanged_old_modified_added": [
+      88,
+      4,
+      13
+    ],
+    "sibling_counts": [
+      12,
+      29,
+      60
+    ],
+    "receipt_scope": "Root operation and clock attestations remain root-origin; my independently observed immutable publication was checked against its recorded 17-item table."
+  },
+  "writes": "Only this exclusive new local review file.",
+  "lean_or_lake_commands": 0,
+  "remote_actions": 0,
+  "Theorem1": "OPEN"
+}

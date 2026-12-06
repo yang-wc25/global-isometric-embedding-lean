@@ -1,0 +1,28 @@
+{
+  "decision": "PASS_STATIC_RC_TWO_STAGE_NATIVE_PLAN",
+  "runner": {
+    "file": "native-consumer-v1-PREPARED-NOT-RUN.py.txt",
+    "bytes": 33078,
+    "git_blob": "02227ea785bfe26c262bf96a8fd48465b3f503dd",
+    "sha256": "36cf6ece4060fb2f19c8d9aabeeab4bd4a4227e77565bfc54f91bf42201ec5d6"
+  },
+  "candidate": {
+    "bytes": 7452,
+    "git_blob": "13369d1756cb87ecb47b072999d15916028fb7c3",
+    "sha256": "fa024218423b0691fd59328457871c588d9936b49b66ff932697fa57fe42d0bd"
+  },
+  "fresh_query": {
+    "bytes": 731,
+    "git_blob": "3f16bd720d0d8926afaad874af8c75aae2e9211d",
+    "sha256": "15e8a5de6c3eb0977322a57e712f5d1cfed003381d8678cb742c15b9454d8115"
+  },
+  "source_map": "Both source directories contain exactly the frozen candidate at its module-relative path and the same temporary public query. Each file is a regular independent copy with matching bytes; the corresponding files in the two directories have different inodes. The prior 73 project-module provenance records in NATIVE_INPUTS.json all satisfy this runner's prior-attempt and successful-gate filter. Its three direct imports resolve to AH19 from 04#116, AH41 from 04#062 and AH40 from 02#014. AH38 is absent from that project closure.",
+  "replay_boundary": "Author and fresh phases each use a separately created view and output stage, each publishing its own candidate object only after successful execution before running its query. Both allow prior attempts 01/02/04, admitting exit-zero published dependencies and the AH40/AH41 author producers. Neither stage seeds a previous RC object, and the fresh phase cannot inherit the author RC artifact. A successful fresh RC execution would re-verify the anonymous consumer against those input producers; it would not recompile or certify an independently built AH41 producer.",
+  "query_review": "Each query imports its own freshly produced ReferenceConsumer, then asks #check @ and #print axioms for CriticalEmbedding.NewBatch01.exists_reference_family_gram_unit_sublevel_guard, CriticalEmbedding.NewBatch01.exists_open_gram_unit_mixedStress_sublevel_bound and CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness. The script rejects sorryAx and either ellipsis marker. Root still has to inspect all three full types and actual axiom lists; no axiom or output is certified by this review.",
+  "remaining": "The original eight-source gates, including AH40 NativeConsumer's separate AH38 prerequisite, independent AH41 producer gates and Lake, retain their own status and receipts. The two new RC runs, their queries and postchecks are prospective.",
+  "runner_executed_by_reviewer": false,
+  "new_native_commands": 0,
+  "new_queue_entries": 0,
+  "remote_operations": 0,
+  "review_write": "Only this new static-review receipt."
+}

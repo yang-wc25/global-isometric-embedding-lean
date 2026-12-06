@@ -1,6 +1,14 @@
 # AH41: a sublevel bound on a smaller open material neighborhood
 
-## Current additive reference-consumer plan
+## Current reference-consumer candidate checkpoint
+
+This checkpoint was prepared at 2026-12-06 19:36:57 UTC. The registered reference-consumer proof text was written only after phase-one commit `53776d536f3f47b5194761ee45647e5593457ac9` and both actual full publication readbacks. The [complete candidate](Logs/ah41-reference-consumer-candidate-01/ReferenceConsumer.lean.txt) has 7452 bytes, Git `13369d1756cb87ecb47b072999d15916028fb7c3`. Removing its single 2458-byte proof block restores the entire 4994-byte frozen file. It adds one anonymous example and no public name. Its proof and staging reviews are static; the additional consumer has zero observed native or Lake results and is not a canonical Lean module.
+
+The [same-native-family handoff](NativeFamilyReuse.md) and [material/angle quantifier audit](MaterialQuantifierAudit.md) keep the actual witnesses, reference record, measure and physical event obligations explicit. The latter has independent mathematical review. They establish no new formal geometric or probability result and identify no fatal paper counterexample.
+
+[Candidate checkpoint and attempt05 evidence](Logs/ah41-reference-consumer-candidate-01/README.md) preserves the original eight-source gate contract, the actual independent timeout and both phase-one publication receipts. The original serial recovery batch remains a separate active task; this checkpoint infers no result from a queued script. Earlier phase-one descriptions below are historical. **Theorem 1 remains OPEN.**
+
+## Published additive phase-one record
 
 The original phase-one description below is retained as a historical record of commit `d168aac74c00c613596481203a011b8d9bff09c8`. Actual later author gates and full proof texts are preserved in [native progress archive 01](Logs/ah41-native-progress-01/README.md), published at `6f35c247ea166a6eac10aa9b839dc17486d273d1`. The public theorem has passed its four author-side targets. Independent and Lake acceptance remain unfinished; canonical AH41 Lean sources are still absent.
 
