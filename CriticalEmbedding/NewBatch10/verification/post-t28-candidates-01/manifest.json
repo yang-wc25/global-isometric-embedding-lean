@@ -1,0 +1,35 @@
+{
+  "schema": "B10.post-T28.candidate-archive.manifest.v1",
+  "created_utc": "2026-12-06T20:36:35.358529+00:00",
+  "status": "IMPLEMENTED_UNCOMPILED",
+  "accepted_public_names": 106,
+  "new_canonical_lean_files": 0,
+  "new_native_runs": 0,
+  "Theorem1": "OPEN",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-candidates-01/CandidateReview.md",
+      "bytes": 5819,
+      "git_sha": "e702f4dc6085f8ff528309edf91cf996b4bdaab5",
+      "sha256": "1e3a30afcaeb75b183941438f7b0b4300b1db8ffe934ae99a8e0390b70bbe792"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-candidates-01/records.json",
+      "bytes": 55291,
+      "git_sha": "39f25adcc6d0b1cd9a38d3247d693159280ef40e",
+      "sha256": "c7680b25a501c6583f9635da3432c1c3676b059f078431b84b12dd98be247c4d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-candidates-01/scalar-hessian-branch-api.md",
+      "bytes": 6914,
+      "git_sha": "3e00e22387292e2a9fd9e86c17c7c0fbcca09603",
+      "sha256": "edc2a1a4c15ada625c722ea1dc4bf45b69e4a9eab6e89abf480513ceb7ec59a6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/post-t28-candidates-01/sources.json",
+      "bytes": 17280,
+      "git_sha": "1c88ff8efafa39bccf8b824a3ff86dbe51924029",
+      "sha256": "6aac03a9ea1493be8719ba047632f528ff322d40dfe1c09f61aa537751f6dc6c"
+    }
+  ]
+}
