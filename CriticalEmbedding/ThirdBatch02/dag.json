@@ -1,0 +1,46 @@
+{
+  "extends": "DEPENDENCY_GRAPH.md + CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+  "phase": "local_interfaces_checked_not_public_DAG_freeze",
+  "nodes": [
+    {
+      "id": "C02-H2.scalar",
+      "parent": "R02.k/L55",
+      "depends": [
+        "ordered real arithmetic"
+      ],
+      "output": "private scalar three bounds"
+    },
+    {
+      "id": "C02-H2",
+      "parent": "R02.k/L54-L55",
+      "depends": [
+        "C02-H2.scalar",
+        "Reference.mvfderiv_const_scale",
+        "Reference.exists_metric_for_debit"
+      ],
+      "file": "ContractionReserve/Physical.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.contracted_horizontal_metric_reserve"
+    },
+    {
+      "id": "C02-NT",
+      "parent": "R02/L19 local normal-tube input",
+      "depends": [
+        "NewBatch10.exists_local_chord_tangent_coercivity",
+        "ContDiffAt.fderiv_right",
+        "ContDiffAt.exists_lipschitzOnWith",
+        "Submodule.inner_left_of_mem_orthogonal"
+      ],
+      "file": "NormalTube/OffsetChord.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.exists_local_normal_offset_chord_lower"
+    },
+    {
+      "id": "C02-checks",
+      "depends": [
+        "C02-H2",
+        "C02-NT"
+      ],
+      "file": "Checks.lean",
+      "output": "exact signatures, axioms and anonymous normal-addition injectivity consumer"
+    }
+  ]
+}

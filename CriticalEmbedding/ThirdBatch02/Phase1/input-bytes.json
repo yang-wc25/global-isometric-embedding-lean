@@ -1,0 +1,130 @@
+[
+  {
+    "path": "intake/critical-dimension-prescribed-metric.tex",
+    "bytes": 262476,
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+    "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "expected": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "match": true
+  },
+  {
+    "path": "repo/COORDINATION.md",
+    "bytes": 2276,
+    "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+    "blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+    "expected": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+    "match": true
+  },
+  {
+    "path": "repo/CriticalEmbedding.lean",
+    "bytes": 44,
+    "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+    "expected": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+    "match": true
+  },
+  {
+    "path": "repo/lake-manifest.json",
+    "bytes": 3531,
+    "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+    "expected": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+    "match": true
+  },
+  {
+    "path": "repo/REUSE.md",
+    "bytes": 4085,
+    "sha256": "84a41776f0a70c480281f20a8a8ed520eacfaea18721588124f16b80f4bca49d",
+    "blob": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+    "expected": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+    "match": true
+  },
+  {
+    "path": "repo/BUILD_STATUS.md",
+    "bytes": 836,
+    "sha256": "63549a7c5a8a04e193972ef6ee904b04b14f04d95aa4049c0c561e49e17d3d11",
+    "blob": "915eb0d1c5fb79ddf3d53f8b89e41aaa2e7d22a6",
+    "expected": "915eb0d1c5fb79ddf3d53f8b89e41aaa2e7d22a6",
+    "match": true
+  },
+  {
+    "path": "repo/lakefile.lean",
+    "bytes": 360,
+    "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+    "expected": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+    "match": true
+  },
+  {
+    "path": "repo/lean-toolchain",
+    "bytes": 25,
+    "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+    "expected": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+    "match": true
+  },
+  {
+    "path": "repo/COORDINATOR_REVIEW.md",
+    "bytes": 3655,
+    "sha256": "3d4cd8074d0e93f90dd6ef5a6451bba7374227cbb679ad716410983b3abdce13",
+    "blob": "a353d08e47f144bcb2030b1695f248919b04e908",
+    "expected": "a353d08e47f144bcb2030b1695f248919b04e908",
+    "match": true
+  },
+  {
+    "path": "repo/DEPENDENCY_GRAPH.md",
+    "bytes": 3843,
+    "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+    "blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+    "expected": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+    "match": true
+  },
+  {
+    "path": "repo/DISPATCH.md",
+    "bytes": 2187,
+    "sha256": "5997eef2c68abb2da56d7dab7bd89189853fd04f5b32ec4f5c6bad5816364aab",
+    "blob": "4ef5be31861bc4bb27e7ba45528043cf3e648464",
+    "expected": "4ef5be31861bc4bb27e7ba45528043cf3e648464",
+    "match": true
+  },
+  {
+    "path": "repo/CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+    "bytes": 31827,
+    "sha256": "44ca4a096e3a4203cbc73503bd7cb60414a6151383b5e2162f7ccc3dfb1fe999",
+    "blob": "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+    "expected": "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+    "match": true
+  },
+  {
+    "path": "repo/CriticalEmbedding/Reference/README.md",
+    "bytes": 9711,
+    "sha256": "6341a7abb874dd1494c2009174bf3e6c7c2cc11a7cfc0a417bb8960c28ad428f",
+    "blob": "389f68a27b9badf227aa707c31ef3edfd35c6418",
+    "expected": "389f68a27b9badf227aa707c31ef3edfd35c6418",
+    "match": true
+  },
+  {
+    "path": "repo/CriticalEmbedding/Foundations/Target.lean",
+    "bytes": 1675,
+    "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+    "expected": "ed0881b479ad7be23df395174b1b3fe962363e71",
+    "match": true
+  },
+  {
+    "path": "repo/CriticalEmbedding/NewBatch02/CONTINUOUS_STABLE_ADAPTER_DAG.md",
+    "bytes": 7744,
+    "sha256": "b384dfe6c54685ac0efe3c1e9284b986df18a151fa3ba85f94f4486dbceb2228",
+    "blob": "87e8a690b2392d925649ddd05687f6b3abb73098",
+    "expected": "87e8a690b2392d925649ddd05687f6b3abb73098",
+    "match": true
+  },
+  {
+    "path": "repo/CriticalEmbedding/NewBatch02/README.md",
+    "bytes": 10119,
+    "sha256": "52ed4afc120f142b2e911595d5d8db53e456e5c66b430884f1db95392b282eb1",
+    "blob": "77b40cdae79c230b133c6c0876bcdd5b00906259",
+    "expected": "77b40cdae79c230b133c6c0876bcdd5b00906259",
+    "match": true
+  }
+]
