@@ -1,0 +1,58 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "immutable_ref": "d0ec2707e700a314bcbb668288c7f52f08c3329d",
+  "read_at_utc": "2026-12-06T17:29:13.852901+00:00",
+  "scope": "Two FrozenWitness Lean sources, the release record, independent audit and the supplemental rebase record with its native log. Full remote base64 reads compared with local bytes and recomputed Git blobs.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean",
+      "bytes": 5168,
+      "reported_git_blob": "4a87afc6d95f6c41efa2b39d370870a3b72f7266",
+      "recomputed_git_blob": "4a87afc6d95f6c41efa2b39d370870a3b72f7266",
+      "sha256": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean",
+      "bytes": 4337,
+      "reported_git_blob": "584cf10bbbecedc220d54a8660b3722966cda0c7",
+      "recomputed_git_blob": "584cf10bbbecedc220d54a8660b3722966cda0c7",
+      "sha256": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FROZEN_RELEASE.md",
+      "bytes": 5884,
+      "reported_git_blob": "55ac36a2ba9b0b2a98829ed9a33549eb3491478c",
+      "recomputed_git_blob": "55ac36a2ba9b0b2a98829ed9a33549eb3491478c",
+      "sha256": "7da340fa6d5ef05aa590366f6c56ad539c76f6798b763c8d60cb291133eb8b06",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-independent-audit.json",
+      "bytes": 3421,
+      "reported_git_blob": "a284bf6edf5ff8c8c208e3a22fe35965ba6599c8",
+      "recomputed_git_blob": "a284bf6edf5ff8c8c208e3a22fe35965ba6599c8",
+      "sha256": "3ab1ec4da9703405359c474d632fd2f90906ab4d0bafef1bedfb14c5101c6968",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170736.429641Z-frozen-rebase-build-02.json",
+      "bytes": 1764,
+      "reported_git_blob": "4c14995d131bf0bcde257e9b7385a9473e7b7339",
+      "recomputed_git_blob": "4c14995d131bf0bcde257e9b7385a9473e7b7339",
+      "sha256": "7044fee969ce552bb740eab58bc8654de9a21e925a79908f3847f1535d3a322a",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170736.429641Z-frozen-rebase-build-02.log",
+      "bytes": 17461,
+      "reported_git_blob": "09ac460a407fe0f342ba9332672af720399b4cd5",
+      "recomputed_git_blob": "09ac460a407fe0f342ba9332672af720399b4cd5",
+      "sha256": "45f83b4689daf2eadce484ab5f260562ae56011b2e1371dff76f84713a719f89",
+      "local_bytes_equal": true
+    }
+  ],
+  "native_lean_commands": 0,
+  "record_status": "Generated after the subject commit for a subsequent publication."
+}

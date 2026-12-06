@@ -1,0 +1,3 @@
+CriticalEmbedding.ThirdBatch06.cubicWitnessPolynomial
+CriticalEmbedding.ThirdBatch06.eval_cubicWitnessPolynomial
+CriticalEmbedding.ThirdBatch06.totalDegree_cubicWitnessPolynomial

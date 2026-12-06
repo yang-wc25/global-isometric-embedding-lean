@@ -1,0 +1,345 @@
+{
+  "status": "Published with expected-parent non-force CAS and complete changed-file readback",
+  "commit": "d0ec2707e700a314bcbb668288c7f52f08c3329d",
+  "parent": "a01a62f60a43ed02e7ffd19735c09ee1aa4693da",
+  "tree": "0306edff95f758997355d14bec316ee16e3b204c",
+  "update_ref": {
+    "expected_sha": "a01a62f60a43ed02e7ffd19735c09ee1aa4693da",
+    "force": false,
+    "success": true
+  },
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/AUDIT.md",
+      "blob": "fd49a448765cb59ea209b61fa1587d5a5fc92559",
+      "sha256": "c82a22223c449a24df192028d357f5515662272aa0dd8d5ee69f067de2f8af18",
+      "bytes": 5110
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/README.md",
+      "blob": "e62644ddce4fdba8d5fd18afc5324ea9d94afedc",
+      "sha256": "d4ecc77eb553a426a94d0c15a78570fa987a64f54e87cec7e9fa01876ad3ff99",
+      "bytes": 5419
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "blob": "4ef908d9f96aadc4c983cb8437387f6186481ab4",
+      "sha256": "4317b34447032309298cbd4b3d86ba218dc24ff6b29a2ee2b4de7f7b4a38f0ea",
+      "bytes": 5225
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FROZEN_RELEASE.md",
+      "blob": "55ac36a2ba9b0b2a98829ed9a33549eb3491478c",
+      "sha256": "7da340fa6d5ef05aa590366f6c56ad539c76f6798b763c8d60cb291133eb8b06",
+      "bytes": 5879
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean",
+      "blob": "584cf10bbbecedc220d54a8660b3722966cda0c7",
+      "sha256": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+      "bytes": 4197
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean",
+      "blob": "4a87afc6d95f6c41efa2b39d370870a3b72f7266",
+      "sha256": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+      "bytes": 4998
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/frozen-declarations.txt",
+      "blob": "7899bfecc1b9022896d6380b8b8246220926fd89",
+      "sha256": "ef6061b7311068fdc91a010209b83b4c1fd154d4a32479b651c3d057e6a11a7d",
+      "bytes": 225
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164530.742663Z-frozen-01.json",
+      "blob": "27c615344f4c06ca9501ad588cf595dab4999f9d",
+      "sha256": "9f229d0742c0fd12df029a911d9d5ca1dbbcc218f9719d487df0039114301528",
+      "bytes": 1488
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164530.742663Z-frozen-01.log",
+      "blob": "05b88746c7a444af0b2d9a4c028d7d5a44495842",
+      "sha256": "e4e0c548272e04d831efa825f03c0db9c0f8de5a7155cb234d84f57496b4f200",
+      "bytes": 1012
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164834.777367Z-frozen-explicit-01.json",
+      "blob": "ed3bbb65e5a207e9afcdd262082ced99e1b1a18e",
+      "sha256": "332024f347be851e1ba59a00e1a7f26a77106dc7a4bfdcfa0f5a407720bae79e",
+      "bytes": 1734
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164834.777367Z-frozen-explicit-01.log",
+      "blob": "5e2b4bdf03d8efa65e20413946f0c86629155b55",
+      "sha256": "8d8c6e95a7c73d24e58f00db7ffe1eddab8e002351186e662381604280086bba",
+      "bytes": 15431
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165200.193768Z-frozen-strict-01.json",
+      "blob": "8ae257a5164d2b9142546c35c91f87434271c9c0",
+      "sha256": "d0e7a8acb340ac9bf3e49efbe8a3b0d5b8aaa1f542de604279a09f2ff8527775",
+      "bytes": 1743
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165200.193768Z-frozen-strict-01.log",
+      "blob": "3dad38800c9a42378f32709de756f49e5cc870b6",
+      "sha256": "4360551beb74594ebbbafaccc66988b979f893499bcaa49a70fef975e087dec7",
+      "bytes": 3495
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165355.264782Z-default-release-02.json",
+      "blob": "856d13c65c5f600f0b2980107516c47080dcf9db",
+      "sha256": "7e887ddda4cafcf654ae35e38db442454b193415f87e02669e50ba1ed6c6b8e7",
+      "bytes": 1639
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165355.264782Z-default-release-02.log",
+      "blob": "48449ca4ac10a219b64a5bc2838ffaa2f6b96231",
+      "sha256": "ca84070c344d971bf893f863efb8e4b5f63b89b9d05be828d19e1814fac82d40",
+      "bytes": 2867
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/first-release-independent-readback.json",
+      "blob": "406c5d0d498ad6874eec0d5708d1a5369d83c024",
+      "sha256": "5c7b07dd724ec35240db4b16b3bd4d923dcc77333d778548dce6f0cb15502cde",
+      "bytes": 3145
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/first-release-publication.json",
+      "blob": "ae746000ca37e4e4531df0abf7f8978826361df8",
+      "sha256": "7628712481819af2dc0553fed27e14849298b542fc4ef9f9a8b13f07fe0a2365",
+      "bytes": 12871
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-independent-audit.json",
+      "blob": "a284bf6edf5ff8c8c208e3a22fe35965ba6599c8",
+      "sha256": "3ab1ec4da9703405359c474d632fd2f90906ab4d0bafef1bedfb14c5101c6968",
+      "bytes": 3421
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/verify-frozen-release-receipt.json",
+      "blob": "8e57d727fdb556fbdb6ed7527a75ea11211a9fe5",
+      "sha256": "31c68ca2d23bab76ea21a1ea9517aba46a0d13805d436e43d479ab76794e897b",
+      "bytes": 794
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/verify-frozen-release.py",
+      "blob": "ad2e060642d9e5c673e226b29886cfec68c42e74",
+      "sha256": "a2b222f5d7a1c27060ecaccdd0541c368dca42a42863b2b09afc43fedc9afa9c",
+      "bytes": 4369
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/source-sync-before-frozen-release.json",
+      "blob": "45f43bd3b4b47c59292cc005d2121f9a1c0a74b9",
+      "sha256": "01de64dc3708595482b28009c11f998f58532c517242d3ced7df93fe43af79e9",
+      "bytes": 11522
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170154.337480Z-frozen-rebase-build-01.json",
+      "blob": "ec8adaf2c6a51e06e528509100317cecec609858",
+      "sha256": "5f8e869706e7d96c87f6c2aff421379b69a0dd40e9c8210646bda98d3363d8f8",
+      "bytes": 1764
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170154.337480Z-frozen-rebase-build-01.log",
+      "blob": "51bf7158020c68de6530060d2209145d98375516",
+      "sha256": "fd5c2b2d7ce7bdb781adabdd13a291e31f63a1a3a03b2c7ecfdeefaafb77a259",
+      "bytes": 17168
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170736.429641Z-frozen-rebase-build-02.json",
+      "blob": "4c14995d131bf0bcde257e9b7385a9473e7b7339",
+      "sha256": "7044fee969ce552bb740eab58bc8654de9a21e925a79908f3847f1535d3a322a",
+      "bytes": 1764
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170736.429641Z-frozen-rebase-build-02.log",
+      "blob": "09ac460a407fe0f342ba9332672af720399b4cd5",
+      "sha256": "45f83b4689daf2eadce484ab5f260562ae56011b2e1371dff76f84713a719f89",
+      "bytes": 17168
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/ct-phase1-independent-readback.json",
+      "blob": "8b064037d74f4e413783838dd533afb5f289e492",
+      "sha256": "2fb1c69550b28237bb39045231eb3ad97a6fda15c50ccd008e38976f211a61f1",
+      "bytes": 1240
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/ct-phase1-publication.json",
+      "blob": "77afee66bf8c88c652ba62cac8c1b4d44203f8db",
+      "sha256": "1049bc31c51d4a8baa1daa66318a3cac1a6f784fa7a0eb513e5a34b5f94cd7ff",
+      "bytes": 1632
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-publication-attempt-01.json",
+      "blob": "f23377ea2c96ab4024f08c93ffa2515429c96cbb",
+      "sha256": "128599b0518f94f3baa844a6b1a0cd6f68839aa0714a3dd656c2f40d26cd6b86",
+      "bytes": 1183
+    }
+  ],
+  "changed_file_count": 28,
+  "total_owned_files": 71,
+  "commit_readback": {
+    "tree": "0306edff95f758997355d14bec316ee16e3b204c",
+    "parents": [
+      "a01a62f60a43ed02e7ffd19735c09ee1aa4693da"
+    ]
+  },
+  "compare": {
+    "status": "ahead",
+    "ahead": 1,
+    "behind": 0,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/AUDIT.md",
+        "status": "modified",
+        "sha": "fd49a448765cb59ea209b61fa1587d5a5fc92559"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/FROZEN_RELEASE.md",
+        "status": "added",
+        "sha": "55ac36a2ba9b0b2a98829ed9a33549eb3491478c"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean",
+        "status": "added",
+        "sha": "584cf10bbbecedc220d54a8660b3722966cda0c7"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean",
+        "status": "added",
+        "sha": "4a87afc6d95f6c41efa2b39d370870a3b72f7266"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/README.md",
+        "status": "modified",
+        "sha": "e62644ddce4fdba8d5fd18afc5324ea9d94afedc"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+        "status": "modified",
+        "sha": "4ef908d9f96aadc4c983cb8437387f6186481ab4"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/frozen-declarations.txt",
+        "status": "added",
+        "sha": "7899bfecc1b9022896d6380b8b8246220926fd89"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164530.742663Z-frozen-01.json",
+        "status": "added",
+        "sha": "27c615344f4c06ca9501ad588cf595dab4999f9d"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164530.742663Z-frozen-01.log",
+        "status": "added",
+        "sha": "05b88746c7a444af0b2d9a4c028d7d5a44495842"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164834.777367Z-frozen-explicit-01.json",
+        "status": "added",
+        "sha": "ed3bbb65e5a207e9afcdd262082ced99e1b1a18e"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T164834.777367Z-frozen-explicit-01.log",
+        "status": "added",
+        "sha": "5e2b4bdf03d8efa65e20413946f0c86629155b55"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165200.193768Z-frozen-strict-01.json",
+        "status": "added",
+        "sha": "8ae257a5164d2b9142546c35c91f87434271c9c0"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165200.193768Z-frozen-strict-01.log",
+        "status": "added",
+        "sha": "3dad38800c9a42378f32709de756f49e5cc870b6"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165355.264782Z-default-release-02.json",
+        "status": "added",
+        "sha": "856d13c65c5f600f0b2980107516c47080dcf9db"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T165355.264782Z-default-release-02.log",
+        "status": "added",
+        "sha": "48449ca4ac10a219b64a5bc2838ffaa2f6b96231"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170154.337480Z-frozen-rebase-build-01.json",
+        "status": "added",
+        "sha": "ec8adaf2c6a51e06e528509100317cecec609858"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170154.337480Z-frozen-rebase-build-01.log",
+        "status": "added",
+        "sha": "51bf7158020c68de6530060d2209145d98375516"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170736.429641Z-frozen-rebase-build-02.json",
+        "status": "added",
+        "sha": "4c14995d131bf0bcde257e9b7385a9473e7b7339"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/attempts/20261206T170736.429641Z-frozen-rebase-build-02.log",
+        "status": "added",
+        "sha": "09ac460a407fe0f342ba9332672af720399b4cd5"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/ct-phase1-independent-readback.json",
+        "status": "added",
+        "sha": "8b064037d74f4e413783838dd533afb5f289e492"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/ct-phase1-publication.json",
+        "status": "added",
+        "sha": "77afee66bf8c88c652ba62cac8c1b4d44203f8db"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/first-release-independent-readback.json",
+        "status": "added",
+        "sha": "406c5d0d498ad6874eec0d5708d1a5369d83c024"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/first-release-publication.json",
+        "status": "added",
+        "sha": "ae746000ca37e4e4531df0abf7f8978826361df8"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-independent-audit.json",
+        "status": "added",
+        "sha": "a284bf6edf5ff8c8c208e3a22fe35965ba6599c8"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/frozen-publication-attempt-01.json",
+        "status": "added",
+        "sha": "f23377ea2c96ab4024f08c93ffa2515429c96cbb"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/source-sync-before-frozen-release.json",
+        "status": "added",
+        "sha": "45f43bd3b4b47c59292cc005d2121f9a1c0a74b9"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/verify-frozen-release-receipt.json",
+        "status": "added",
+        "sha": "8e57d727fdb556fbdb6ed7527a75ea11211a9fe5"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch06/verification/verify-frozen-release.py",
+        "status": "added",
+        "sha": "ad2e060642d9e5c673e226b29886cfec68c42e74"
+      }
+    ]
+  },
+  "preserved_foreign_tree": {
+    "method": "Complete root and CriticalEmbedding sibling Merkle-tree entry comparisons, followed by full own recursive subtree verification; mode/type/size/SHA preserved for every unmodified entry.",
+    "root_entries": 13,
+    "critical_entries": 30,
+    "owned_entries": 73,
+    "foreign_changes": 0
+  },
+  "observed_main_after_update": "d0ec2707e700a314bcbb668288c7f52f08c3329d",
+  "note": "This post-publication receipt was created after the commit and will be archived in a later package. CubicTensor production was excluded; four definitions/theorems remain phase-one plans."
+}

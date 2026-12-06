@@ -184,6 +184,56 @@
         "T306.CT3"
       ],
       "status": "planned-not-run"
+    },
+    {
+      "id": "T306.CP1",
+      "file": "CubicPolynomial.lean",
+      "names": [
+        "cubicWitnessPolynomial"
+      ],
+      "dependencies": [
+        "T306.CT1",
+        "Mathlib.Algebra.MvPolynomial.Degrees",
+        "Mathlib.LinearAlgebra.Basis.Defs"
+      ],
+      "consumer": "SignedPencils:P01.04.b/P01.05.a fixed witness equations",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.CP2",
+      "file": "CubicPolynomial.lean",
+      "names": [
+        "eval_cubicWitnessPolynomial"
+      ],
+      "dependencies": [
+        "T306.CP1",
+        "T306.CT2"
+      ],
+      "consumer": "SignedPencils:P01.04.b/P01.05.a fixed witness equations",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.CP3",
+      "file": "CubicPolynomial.lean",
+      "names": [
+        "totalDegree_cubicWitnessPolynomial"
+      ],
+      "dependencies": [
+        "T306.CP1",
+        "Mathlib.Algebra.MvPolynomial.Degrees"
+      ],
+      "consumer": "SignedPencils:P01.04.b/P01.05.a fixed witness equations",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.CP-AUDIT",
+      "file": "CubicPolynomialChecks.lean",
+      "dependencies": [
+        "T306.CP1",
+        "T306.CP2",
+        "T306.CP3"
+      ],
+      "status": "planned-not-run"
     }
   ]
 }
