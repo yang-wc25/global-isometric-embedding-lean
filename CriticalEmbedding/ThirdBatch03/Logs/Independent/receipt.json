@@ -1,0 +1,79 @@
+{
+  "source_base": "32d12f687fa5d20aa58f3775a057953751a44e15",
+  "scope": "local proof sources after phase-one publication, before publication of implementation",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "sources_sha256": {
+    "RectangularLossTwo.lean": "8c503c1f04b7ec530534f3ff96ed314e1b71b8ccc3f20814f1444d4d89f88b32",
+    "SparseKernelBridge.lean": "989427d21a7b0bfa81c2f3e582fdd47ba4d04f26f0ce88d8d71a1d7540add5a9",
+    "Checks.lean": "8e701f2c901c92dbc9209d033b52bbb621191dd003973d3ef15aea7294ae2eb0"
+  },
+  "public_signature_text_matches_sha256": {
+    "rectangularLossTwo_projection_null": "3d0843272827ab0bce7f77dfc50ff7709aaf283509fb8e7e6c914a10281c4aa8",
+    "short_support_rank_codimension": "bd977826fff2089c1fd75480afc039f5a2b3777a7663e41ee71309dc838c01f0",
+    "rectangularLossTwo_projection_null_of_short_support": "2c84be8fc7d7e3a3985c0092e4d55601095c73a963e35dfb24a70af4bdc0606f",
+    "supportedFirstKernel_finrank_le_one_of_columnRank": "c2257779839d127c248ff576f13d8ca4803fead7a84515d1b78ae40a8aaf139f",
+    "uniqueShortNull_of_columnRanks": "f7ef2ad264e1b51956717e3400c80cd8be175766ea73631f2bca7b07fc356b5e"
+  },
+  "inputs_outputs_sha256": {
+    "FreshAudit.lean.txt": "5eba6882753f2ed1e0da1bd5025137f3bacffb126af6ae24540e38be16a6e720",
+    "audit-checks-01.log": "bd642f270276a29b88a15f698868481991216dab54ed947b92eb8e47d91072d7",
+    "audit-checks-02.log": "bcc621095bda5189555346bb093d16a3fd04969782827ee16295fcca67affbaf",
+    "audit-checks-03.log": "1b75cc05c9ab9bbb5cc2dfe25f102eb9b0e88b7b810368a7f45b1978b672ea5c",
+    "audit-fresh-sigs-axioms.log": "1cfec9c248daef3f74af935eefee6ca6cce4d6cdeaec9f67272263adc8ed654c",
+    "audit-lake-checks.log": "239bea798b1062d546e84dd236f8d66a821e3fc83822dcf8625ef99402c5df0c"
+  },
+  "native_axioms": {
+    "CriticalEmbedding.ThirdBatch03.rectangularLossTwo_projection_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.ThirdBatch03.short_support_rank_codimension": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.ThirdBatch03.rectangularLossTwo_projection_null_of_short_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.ThirdBatch03.supportedFirstKernel_finrank_le_one_of_columnRank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.ThirdBatch03.uniqueShortNull_of_columnRanks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "named_theorem_signatures": 5,
+  "exact_type_consumers": 5,
+  "additional_boundary_examples": 6,
+  "runs": {
+    "audit-checks-01.log": {
+      "start": "2026-12-06T16:23:48.320011+00:00",
+      "end_exit": "END 2026-12-06T16:23:52.362917+00:00 EXIT 1"
+    },
+    "audit-checks-02.log": {
+      "start": "2026-12-06T16:24:10.313896+00:00",
+      "end_exit": "END 2026-12-06T16:24:14.732881+00:00 EXIT 1"
+    },
+    "audit-checks-03.log": {
+      "start": "2026-12-06T16:24:27.915188+00:00",
+      "end_exit": "END 2026-12-06T16:24:31.938378+00:00 EXIT 0"
+    },
+    "audit-lake-checks.log": {
+      "start": "2026-12-06T16:24:42.090812+00:00",
+      "end_exit": "END 2026-12-06T16:24:47.252488+00:00 EXIT 0"
+    },
+    "audit-fresh-sigs-axioms.log": {
+      "start": "2026-12-06T16:24:47.283040+00:00",
+      "end_exit": "END 2026-12-06T16:24:50.921183+00:00 EXIT 0"
+    }
+  },
+  "global_endpoint": "open"
+}

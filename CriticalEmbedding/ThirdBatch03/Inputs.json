@@ -1,0 +1,279 @@
+{
+  "source_base": "49a027ffa94a282ffe89fb7d72fb12d05785ea1e",
+  "target_source_files": 23,
+  "export_source_files": 5,
+  "native_scope": "owned proof/Checks imports and default Target import closure; excludes unrelated repository modules",
+  "inputs": [
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/ActualJetIncidence.lean",
+      "bytes": 7395,
+      "sha256": "cb4b3619e340310f38ee27be024ebbaa9bdaf1a2a1b46ed4ee033389d38d7d71",
+      "git_blob": "fe94ab80bf8f830af30fa3a2c4e9920914b9fe5e"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean",
+      "bytes": 5163,
+      "sha256": "2a18645c5e15e032146e86e06592277adf0ba333b6f1a75b70813b50a633c551",
+      "git_blob": "d7084685f34e275f2b420ab9b7d16e5aad1feedc"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean",
+      "bytes": 3616,
+      "sha256": "eea9dce39e3c4a89bbbd05642298bcf450b4981fca58dcec9e3ddb14e5232d34",
+      "git_blob": "f14064543b49acddf286bbadcc618947b8d1e773"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/CommonElection.lean",
+      "bytes": 5323,
+      "sha256": "20fadf507d7ecbd7853784df8c78bd7621308fff0e8e746fa196b76c359c5330",
+      "git_blob": "f7abb1e736bd2a037a94d7d34d7b351272c02352"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean",
+      "bytes": 3422,
+      "sha256": "f472787ba13cd7f936de0ba65d6a7af965d79d90ba99281a8226f313e525703d",
+      "git_blob": "d8adac9c930d4b454de7bf6cfa04674153351ff9"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean",
+      "bytes": 4565,
+      "sha256": "eb77014091af6b2dc67d721c8382f1520811274edb1727fe90fb40f89492c367",
+      "git_blob": "bb42381ecbe35acfe0f79d866e5422993f7c1989"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean",
+      "bytes": 5860,
+      "sha256": "b64cc5556ebba9339c95258a244bab811cfd184b9fac965e8f22f7b1bac04e50",
+      "git_blob": "85284379fe7e11be4367371bbf07f0143c868634"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetIncidence.lean",
+      "bytes": 5912,
+      "sha256": "a10ae36f66e393a8572e2e351d2d05e6d2946ce388c0a603f32bf208c55f7a4e",
+      "git_blob": "e47e126c9501b423f1c539622de6f65139a522c0"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean",
+      "bytes": 2263,
+      "sha256": "0138c5da45c75a214ef6f51d9731736b0b43031ea9f158d2e17b33be62f44f0d",
+      "git_blob": "35d056f0de41208c2c33aa07207121bb59d48330"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean",
+      "bytes": 3850,
+      "sha256": "ab044800a0239c8baf6783e643d0bf2d977fb3f5002e7a9c862c61cb57ab5a90",
+      "git_blob": "8c41be7da9f1f6c160e61022cbc6dbd2200aed16"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/RectangularRankIncidence.lean",
+      "bytes": 4761,
+      "sha256": "77605b4b8bfcd1dd2e388b2a0d02d1dc7e71552c8a080f697bb349320245d9ee",
+      "git_blob": "0a01094449bd7e91c2e6a38d3190d425922dd545"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean",
+      "bytes": 6379,
+      "sha256": "f038d5964d17695ed6915a1675882310bed005835c37404c4ead373abf4827d2",
+      "git_blob": "a96c618885316203c51db6f362157b9627b314db"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean",
+      "bytes": 3079,
+      "sha256": "6c34df6604d89ddc21ef699d26b5c43902e51bc9595c59e711ff025879be32e4",
+      "git_blob": "d221da6c8b960bb58312680cf2c2abf6a108e21b"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "bytes": 1675,
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Incidence/AlgebraTargets.lean",
+      "bytes": 2683,
+      "sha256": "75e3cfc03a022897b78fd7b8bdf4f651a42ec744ed548c66d5b836e9383bc51a",
+      "git_blob": "2873a8814fdb9c6c52fa5073432041064833ca4d"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Incidence/BoundaryConsistency.lean",
+      "bytes": 4971,
+      "sha256": "b8e6044a72e5b9283e70686ca0960d9939e92ac10821d869a77a3795976caa10",
+      "git_blob": "7eb29d14e50c5ca65bcd542aea825bf18488ab19"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Incidence/FiniteJetFamily.lean",
+      "bytes": 11292,
+      "sha256": "0ef4c35355455ef141cf775e8bc345e1b1f4e574c41f2c1608c7dc67d05442e8",
+      "git_blob": "26d06b2cf3aaa345fbd719789c4d2b86b0a7497d"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Incidence/FlagSecondJets.lean",
+      "bytes": 9861,
+      "sha256": "ab0b8a6d3f07e3193c95c93bc8718aaf35e52553e753d22f712a882c2a6074e7",
+      "git_blob": "3b30634ecee8a1edcf340f6fdca02bf1b838ad68"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Incidence/Interfaces.lean",
+      "bytes": 7736,
+      "sha256": "6218df0e66c13a2f92f1e01c2126f62927d1dd54f7a31e145edd631009788db4",
+      "git_blob": "b105a8d5bb797c170a80d11f243941eb083934cd"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Incidence/JointJetFamily.lean",
+      "bytes": 9789,
+      "sha256": "36e12cef89c6b4ef3a6790804964503aaa7c9148e7945808ad610d29a4d41369",
+      "git_blob": "1a22e99583909a989db937d936c2332e1dbc809e"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Incidence/ShortNullReduction.lean",
+      "bytes": 11098,
+      "sha256": "84cc53b5f5fa6cc7961f30df9a5a7f6de8072af08eb40463b99686844beb5997",
+      "git_blob": "d61bb7806b6fc67df18aec94d732c1b1a6ad42e6"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding/Incidence/SparseNull.lean",
+      "bytes": 10301,
+      "sha256": "8b2a3b92a78ced4ea5b0569eb20566ed8b3d475ae6d93384109e8bbf2f73d2ab",
+      "git_blob": "e9007e78d28f3debb9996433a07d880ff847c7a6"
+    },
+    {
+      "origin": "target",
+      "path": "CriticalEmbedding.lean",
+      "bytes": 44,
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    {
+      "origin": "globalEmbedding",
+      "path": "src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean",
+      "bytes": 1878,
+      "sha256": "3e22e7e1a8cb54590071fefe3d6e78d43879aff2528d168e6ded9e11c78c46a1",
+      "git_blob": "291e193832e830dfc57b9943dcad15858c0ea080"
+    },
+    {
+      "origin": "globalEmbedding",
+      "path": "src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean",
+      "bytes": 1817,
+      "sha256": "241e93129e21688f4688527436f881b094ef275d0e10056cf69f2ebf899726da",
+      "git_blob": "2d7afeda0cfc1cbd3e2505bff4aaa41ca8bb18d0"
+    },
+    {
+      "origin": "globalEmbedding",
+      "path": "src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean",
+      "bytes": 3600,
+      "sha256": "a7d0b7ede0b3db491960934c84cfe588cb3d492d35d25f02cb2efe0cb59973b3",
+      "git_blob": "f4018933922524a993ffc642f57fc8cbddc038b0"
+    },
+    {
+      "origin": "globalEmbedding",
+      "path": "src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean",
+      "bytes": 4642,
+      "sha256": "a88ad6c5df846f54a27f8ce75e45d9c9e472cad61c4a541bf2bfe85f43479e90",
+      "git_blob": "e400be1d6a55ae45ca2fcb341842f470d1cb16c5"
+    },
+    {
+      "origin": "globalEmbedding",
+      "path": "src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean",
+      "bytes": 7098,
+      "sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732",
+      "git_blob": "47549bd8825463e0667aebfefadf76709de97932"
+    }
+  ],
+  "mathlib_direct_import_roots": [
+    "Mathlib.Analysis.Calculus.ContDiff.Comp",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.Analysis.Calculus.FDeriv.Add",
+    "Mathlib.Analysis.Calculus.FDeriv.Prod",
+    "Mathlib.Analysis.Calculus.Implicit",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.Matrix.Order",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Data.Matrix.Basic",
+    "Mathlib.Geometry.Manifold.Algebra.Monoid",
+    "Mathlib.Geometry.Manifold.BumpFunction",
+    "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+    "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "Mathlib.Geometry.Manifold.MFDeriv.Atlas",
+    "Mathlib.Geometry.Manifold.MFDeriv.Basic",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+    "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+    "Mathlib.LinearAlgebra.BilinearForm.Hom",
+    "Mathlib.LinearAlgebra.BilinearForm.Properties",
+    "Mathlib.LinearAlgebra.Dimension.Constructions",
+    "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.LinearAlgebra.Matrix.Rank",
+    "Mathlib.LinearAlgebra.Matrix.SchurComplement",
+    "Mathlib.LinearAlgebra.Matrix.Symmetric",
+    "Mathlib.LinearAlgebra.Projection",
+    "Mathlib.MeasureTheory.Measure.Count",
+    "Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
+    "Mathlib.MeasureTheory.Measure.Prod",
+    "Mathlib.RingTheory.Finiteness.Prod",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.Module.FiniteDimension",
+    "Mathlib.Topology.Compactness.Lindelof",
+    "Mathlib.Topology.MetricSpace.HausdorffDimension"
+  ],
+  "pins": {
+    "Lean": "4.35.0",
+    "Mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "owned_source_files": 3,
+  "total_source_files": 31,
+  "owned_sources": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch03/RectangularLossTwo.lean",
+      "bytes": 6870,
+      "sha256": "8c503c1f04b7ec530534f3ff96ed314e1b71b8ccc3f20814f1444d4d89f88b32",
+      "git_blob": "ef9c6038307c5734a49997c9518f43359d863a0b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch03/SparseKernelBridge.lean",
+      "bytes": 4240,
+      "sha256": "989427d21a7b0bfa81c2f3e582fdd47ba4d04f26f0ce88d8d71a1d7540add5a9",
+      "git_blob": "4c9d29f925bbd7baf2d1058154c597d73d29ad07"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch03/Checks.lean",
+      "bytes": 5187,
+      "sha256": "8e701f2c901c92dbc9209d033b52bbb621191dd003973d3ef15aea7294ae2eb0",
+      "git_blob": "fa4227d43396ae3c6a6ba521ba160f318e0bd3ee"
+    }
+  ],
+  "toolchain_direct_imports": [
+    "Lean.Elab.Tactic.Omega"
+  ],
+  "source_sync": "32d12f..49a027f contains 65 added documentation files only; upstream source bytes and pins unchanged. Owned source candidates are listed separately from immutable upstream inputs."
+}

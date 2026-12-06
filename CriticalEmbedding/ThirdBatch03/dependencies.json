@@ -1,6 +1,6 @@
 {
   "window": "third-batch-03",
-  "phase": 1,
+  "phase": 2,
   "local_interfaces_frozen": true,
   "public_dag_frozen": false,
   "claim_issue": 1,
@@ -22,14 +22,14 @@
       "deps": [
         "Coefficients.Continuation.existsInvertibleRectangularPivot"
       ],
-      "status": "planned"
+      "status": "native verified (local implementation)"
     },
     {
       "id": "TB03.R2",
       "deps": [
         "Coefficients.Continuation.rectangularRankBadProjectionNull"
       ],
-      "status": "planned"
+      "status": "native verified (local implementation)"
     },
     {
       "id": "TB03.R3",
@@ -37,14 +37,14 @@
         "TB03.R1",
         "TB03.R2"
       ],
-      "status": "planned"
+      "status": "native verified (local implementation)"
     },
     {
       "id": "TB03.R4",
       "deps": [
         "TB03.R3"
       ],
-      "status": "planned"
+      "status": "native verified (local implementation)"
     },
     {
       "id": "TB03.K1",
@@ -52,7 +52,7 @@
         "Incidence.Funded.supportedFirstKernel",
         "Mathlib matrix rank-nullity"
       ],
-      "status": "planned"
+      "status": "native verified (local implementation)"
     },
     {
       "id": "TB03.K2",
@@ -60,14 +60,26 @@
         "TB03.K1",
         "Incidence.Funded.proportional_of_supported_kernel_union"
       ],
-      "status": "planned"
+      "status": "native verified (local implementation)"
+    },
+    {
+      "id": "TB03.C1",
+      "deps": [
+        "TB03.R4",
+        "TB03.K2",
+        "Mathlib.MeasureTheory.ae_all_iff"
+      ],
+      "status": "interface frozen; canonical implementation pending",
+      "declaration": "CriticalEmbedding.ThirdBatch03.ae_uniqueShortNull_on_chart",
+      "file": "CommonShortNull.lean",
+      "claim_comment": 7460985613
     }
   ],
   "native_acceptance": {
-    "owned_source_builds": "NOT RUN",
-    "owned_aggregate": "NOT RUN",
-    "axioms": "NOT RUN",
-    "root_build": "NOT RUN",
+    "owned_source_builds": "PASS",
+    "owned_aggregate": "PASS, Checks 3128 jobs",
+    "axioms": "PASS, standard Lean axioms only",
+    "root_build": "PASS, 2608 jobs; Target proposition only",
     "main_theorem": "OPEN"
   },
   "team": {

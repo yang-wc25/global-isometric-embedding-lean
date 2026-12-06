@@ -1,0 +1,11 @@
+COMMAND ["/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake", "env", "lean", "-j", "1", "-DwarningAsError=true", "--stdin"]
+QUEUED 2026-12-06T16:23:53.701491+00:00
+START 2026-12-06T16:23:53.701580+00:00
+'CriticalEmbedding.ThirdBatch03.supportedFirstKernel_finrank_le_one_of_columnRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch03.uniqueShortNull_of_columnRanks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+END 2026-12-06T16:23:56.922493+00:00
+EXIT 0

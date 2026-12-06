@@ -1,0 +1,16 @@
+import CriticalEmbedding.ThirdBatch03.Checks
+
+set_option pp.all true
+set_option pp.proofs false
+
+#print sig CriticalEmbedding.ThirdBatch03.rectangularLossTwo_projection_null
+#print sig CriticalEmbedding.ThirdBatch03.short_support_rank_codimension
+#print sig CriticalEmbedding.ThirdBatch03.rectangularLossTwo_projection_null_of_short_support
+#print sig CriticalEmbedding.ThirdBatch03.supportedFirstKernel_finrank_le_one_of_columnRank
+#print sig CriticalEmbedding.ThirdBatch03.uniqueShortNull_of_columnRanks
+
+#print axioms CriticalEmbedding.ThirdBatch03.rectangularLossTwo_projection_null
+#print axioms CriticalEmbedding.ThirdBatch03.short_support_rank_codimension
+#print axioms CriticalEmbedding.ThirdBatch03.rectangularLossTwo_projection_null_of_short_support
+#print axioms CriticalEmbedding.ThirdBatch03.supportedFirstKernel_finrank_le_one_of_columnRank
+#print axioms CriticalEmbedding.ThirdBatch03.uniqueShortNull_of_columnRanks

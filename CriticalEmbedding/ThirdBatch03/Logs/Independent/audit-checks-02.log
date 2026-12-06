@@ -1,0 +1,83 @@
+COMMAND ['lake', 'env', 'lean', '-j1', '-DwarningAsError=true', 'CriticalEmbedding/ThirdBatch03/Checks.lean'] QUEUED 2026-12-06T16:24:10.313849+00:00
+START 2026-12-06T16:24:10.313896+00:00
+CriticalEmbedding/ThirdBatch03/Checks.lean:84:75: error: unsolved goals
+κ : Type u_1
+P : Matrix κ (Fin 1) ℝ
+i : Fin 1
+⊢ i = 0
+@rectangularLossTwo_projection_null.{u_1} : ∀ {p n j : ℕ} {X : Type u_1} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [FiniteDimensional.{0, u_1} ℝ X] (U : Set.{u_1} X),
+  IsOpen.{u_1} U →
+    ∀ (a : Prod.{0, u_1} (Fin p → ℝ) X → Fin n → Fin j → ℝ),
+      ContDiffOn.{0, u_1, 0} ℝ ∞ a (SProd.sprod.{0, u_1, u_1} univ.{0} U) →
+        (∀ (z : Prod.{0, u_1} (Fin p → ℝ) X),
+            Membership.mem.{u_1, u_1} U z.2 →
+              LE.le.{0} (HAdd.hAdd.{0, 0, 0} (Matrix.rank.{0, 0, 0} (Matrix.of.{0, 0, 0} (a z))) 2) j →
+                Function.Surjective.{1, 1} ⇑(fderiv.{0, 0, 0} ℝ (fun q => a (Prod.mk.{0, u_1} q z.2)) z.1)) →
+          (∀ (r : ℕ),
+              LE.le.{0} r n →
+                LE.le.{0} (HAdd.hAdd.{0, 0, 0} r 2) j →
+                  LT.lt.{0} (Module.finrank.{0, u_1} ℝ X)
+                    (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} n r) (HSub.hSub.{0, 0, 0} j r))) →
+            Eq.{1}
+              (volume.{0}
+                (image.{u_1, 0} Prod.fst.{0, u_1}
+                  (ofPred.{u_1} fun z =>
+                    Membership.mem.{u_1, u_1} U z.2 ∧
+                      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (Matrix.rank.{0, 0, 0} (Matrix.of.{0, 0, 0} (a z))) 2) j)))
+              0
+@short_support_rank_codimension : ∀ {n d j r : ℕ},
+  LT.lt.{0} (HMul.hMul.{0, 0, 0} 4 d) (HAdd.hAdd.{0, 0, 0} n 4) →
+    LE.le.{0} j (HMul.hMul.{0, 0, 0} 2 d) →
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} r 2) j →
+        LT.lt.{0} n (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} n r) (HSub.hSub.{0, 0, 0} j r))
+@rectangularLossTwo_projection_null_of_short_support.{u_1} : ∀ {p n j d : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} X] [inst_1 : NormedSpace.{0, u_1} ℝ X] [FiniteDimensional.{0, u_1} ℝ X],
+  Eq.{1} (Module.finrank.{0, u_1} ℝ X) n →
+    LT.lt.{0} (HMul.hMul.{0, 0, 0} 4 d) (HAdd.hAdd.{0, 0, 0} n 4) →
+      LE.le.{0} j (HMul.hMul.{0, 0, 0} 2 d) →
+        ∀ (U : Set.{u_1} X),
+          IsOpen.{u_1} U →
+            ∀ (a : Prod.{0, u_1} (Fin p → ℝ) X → Fin n → Fin j → ℝ),
+              ContDiffOn.{0, u_1, 0} ℝ ∞ a (SProd.sprod.{0, u_1, u_1} univ.{0} U) →
+                (∀ (z : Prod.{0, u_1} (Fin p → ℝ) X),
+                    Membership.mem.{u_1, u_1} U z.2 →
+                      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (Matrix.rank.{0, 0, 0} (Matrix.of.{0, 0, 0} (a z))) 2) j →
+                        Function.Surjective.{1, 1} ⇑(fderiv.{0, 0, 0} ℝ (fun q => a (Prod.mk.{0, u_1} q z.2)) z.1)) →
+                  Eq.{1}
+                    (volume.{0}
+                      (image.{u_1, 0} Prod.fst.{0, u_1}
+                        (ofPred.{u_1} fun z =>
+                          Membership.mem.{u_1, u_1} U z.2 ∧
+                            LE.le.{0} (HAdd.hAdd.{0, 0, 0} (Matrix.rank.{0, 0, 0} (Matrix.of.{0, 0, 0} (a z))) 2) j)))
+                    0
+@supportedFirstKernel_finrank_le_one_of_columnRank.{u_1,
+    u_2} : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype.{u_1} ι] (P : Matrix.{u_2, u_1, 0} κ ι ℝ)
+  (S : Finset.{u_1} ι),
+  LE.le.{0} (Finset.card.{u_1} S)
+      (HAdd.hAdd.{0, 0, 0}
+        (Matrix.rank.{u_2, u_1, 0} (Matrix.submatrix.{0, u_2, u_2, u_1, u_1} P id.{u_2 + 1} fun i => ↑i)) 1) →
+    LE.le.{0} (Module.finrank.{0, u_1} ℝ ↥(Funded.supportedFirstKernel.{u_1, u_2} P ↑S)) 1
+@uniqueShortNull_of_columnRanks.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] {n : ℕ}
+  (P : Matrix.{0, u_1, 0} (Fin n) ι ℝ) (d : ℕ),
+  (∀ (S : Finset.{u_1} ι),
+      LE.le.{0} 2 (Finset.card.{u_1} S) →
+        LE.le.{0} (Finset.card.{u_1} S) (HMul.hMul.{0, 0, 0} 2 d) →
+          LE.le.{0} (Finset.card.{u_1} S)
+            (HAdd.hAdd.{0, 0, 0} (Matrix.rank.{0, u_1, 0} (Matrix.submatrix.{0, 0, 0, u_1, u_1} P id.{1} fun i => ↑i))
+              1)) →
+    UniqueShortNull.{u_1} P d
+'CriticalEmbedding.ThirdBatch03.rectangularLossTwo_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch03.short_support_rank_codimension' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.ThirdBatch03.rectangularLossTwo_projection_null_of_short_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch03.supportedFirstKernel_finrank_le_one_of_columnRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch03.uniqueShortNull_of_columnRanks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+END 2026-12-06T16:24:14.732881+00:00 EXIT 1

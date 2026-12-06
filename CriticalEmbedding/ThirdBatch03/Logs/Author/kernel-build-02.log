@@ -1,0 +1,25 @@
+COMMAND ["/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake", "build", "CriticalEmbedding.ThirdBatch03.SparseKernelBridge"]
+QUEUED 2026-12-06T16:23:16.553112+00:00
+START 2026-12-06T16:23:17.202070+00:00
+⚠ [1237/1373] Replayed CriticalEmbedding.Incidence.AlgebraTargets
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1899/1964] Replayed CriticalEmbedding.Incidence.Interfaces
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2812/2814] Replayed CriticalEmbedding.Incidence.SparseNull
+warning: CriticalEmbedding/Incidence/SparseNull.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/SparseNull.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/SparseNull.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2813/2814] Replayed CriticalEmbedding.Incidence.ShortNullReduction
+warning: CriticalEmbedding/Incidence/ShortNullReduction.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2814/2814] Building CriticalEmbedding.ThirdBatch03.SparseKernelBridge (387ms)
+trace: .> LEAN_PATH=/workspace/scratch/b1a940cedd9f/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b1a940cedd9f/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b1a940cedd9f/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b1a940cedd9f/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b1a940cedd9f/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b1a940cedd9f/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b1a940cedd9f/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b1a940cedd9f/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b1a940cedd9f/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/b1a940cedd9f/vendor/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b1a940cedd9f/repo/.lake/build/lib/lean /workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/ThirdBatch03/SparseKernelBridge.lean -o /workspace/scratch/b1a940cedd9f/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch03/SparseKernelBridge.olean -i /workspace/scratch/b1a940cedd9f/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch03/SparseKernelBridge.ilean -c /workspace/scratch/b1a940cedd9f/repo/.lake/build/ir/CriticalEmbedding/ThirdBatch03/SparseKernelBridge.c --setup /workspace/scratch/b1a940cedd9f/repo/.lake/build/ir/CriticalEmbedding/ThirdBatch03/SparseKernelBridge.setup.json --json
+error: CriticalEmbedding/ThirdBatch03/SparseKernelBridge.lean:1:0: cannot import non-`module` CriticalEmbedding.Incidence.Interfaces from `module`
+Some required targets logged failures:
+- CriticalEmbedding.ThirdBatch03.SparseKernelBridge
+error: build failed
+END 2026-12-06T16:23:19.731260+00:00
+EXIT 1

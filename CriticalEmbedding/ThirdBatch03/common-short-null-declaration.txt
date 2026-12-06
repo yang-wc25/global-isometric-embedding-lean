@@ -1,0 +1,21 @@
+namespace CriticalEmbedding.ThirdBatch03
+
+open Set MeasureTheory CriticalEmbedding.Incidence
+open scoped ContDiff
+
+theorem ae_uniqueShortNull_on_chart
+    {p n d : ℕ} {ι X : Type*} [Fintype ι]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (hX : Module.finrank ℝ X = n) (hd : 4 * d < n + 4)
+    (U : Set X) (hU : IsOpen U)
+    (P : (Fin p → ℝ) × X → (Fin n → ι → ℝ))
+    (hP : ContDiffOn ℝ ∞ P (univ ×ˢ U))
+    (hsub : ∀ (S : Finset ι), 2 ≤ S.card → S.card ≤ 2 * d →
+      ∀ (z : (Fin p → ℝ) × X), z.2 ∈ U →
+      ((Matrix.of (P z)).submatrix id (fun k : S => (k : ι))).rank + 2 ≤ S.card →
+      Function.Surjective
+        (fderiv ℝ (fun q (i : Fin n) (k : S) => P (q, z.2) i (k : ι)) z.1)) :
+    ∀ᵐ (q : Fin p → ℝ) ∂volume,
+      ∀ x ∈ U, UniqueShortNull (Matrix.of (P (q, x))) d
+
+end CriticalEmbedding.ThirdBatch03

@@ -1,0 +1,5 @@
+COMMAND ["/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake", "env", "lean", "-j", "1", "-DwarningAsError=true", "CriticalEmbedding/ThirdBatch03/SparseKernelBridge.lean"]
+QUEUED 2026-12-06T16:23:37.047760+00:00
+START 2026-12-06T16:23:37.047815+00:00
+END 2026-12-06T16:23:40.594756+00:00
+EXIT 0
