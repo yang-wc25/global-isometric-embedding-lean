@@ -1,0 +1,60 @@
+{
+  "status": "verified_postpublication_phase_one",
+  "observed_at_utc": "2026-12-06 03:02:38 UTC",
+  "branch": "main",
+  "commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+  "observed_head": "2d06e071983c8bce106f1a2df065f7a408610197",
+  "sole_parent": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+  "tree": "84600eaf0151d7bb7c6d7e6962e080f4645615a5",
+  "parent_tree": "b72dc6739783f354be88f5ccea3951811b1980b6",
+  "full_tree_nontruncated": true,
+  "old_blobs": 10843,
+  "new_blobs": 10848,
+  "added": 5,
+  "modified": 0,
+  "deleted": 0,
+  "all_existing_blob_modes_and_sizes_preserved": true,
+  "files_fulltext_git_sha1_sha256_verified": 5,
+  "total_utf8_bytes": 62278,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetParameterPlan.md",
+      "bytes": 18033,
+      "git_blob_sha1": "ec09d439da3ac7404e99f20dba0e798167cfc68b",
+      "sha256": "0d436a00a7eaa74573d2613729d4a112834d5a7a148fcfe1a3b4d772de3960c5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-reuse-inventory.json",
+      "bytes": 22955,
+      "git_blob_sha1": "6c43e94710efbf4ed8e4506faf0ea26af517abad",
+      "sha256": "1ff37e6cfb63bea82ea06b306bf5525d4de5288dd6a4e884808e16ad80a34308"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-phase1-registration.json",
+      "bytes": 17566,
+      "git_blob_sha1": "a747691629e915421da8daeca64cae7c981b94da",
+      "sha256": "b8d3f629767615552bfc1cf24bfdf4fbde7647940642a017e433ad6287192fb0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-publication-root.json",
+      "bytes": 2716,
+      "git_blob_sha1": "00428d22a6005b9666a8d690751cb0810103cab6",
+      "sha256": "98a82471d0e545da206313b03e1d4df319be6e06af882791020c5ea4bc35ca5f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-publication-independent.json",
+      "bytes": 1008,
+      "git_blob_sha1": "6152f09951c93cc23e22e8a6a58132e276710e64",
+      "sha256": "a65291471786af79d7bf1c13dbedfb5e4ee47b7ec4cfbbc05e71a3a514ffdebf"
+    }
+  ],
+  "actual_CAS_success": true,
+  "expected_sha": "ba67e4b9a90c647852772ae372deaee24ad698a7",
+  "force": false,
+  "T20_complete_candidates": 0,
+  "T20_canonical_Lean_files": 0,
+  "T20_Lean_commands": 0,
+  "T20_native_axiom_queries": 0,
+  "T18_postpublication_round3_exit": null,
+  "Theorem1": "OPEN"
+}

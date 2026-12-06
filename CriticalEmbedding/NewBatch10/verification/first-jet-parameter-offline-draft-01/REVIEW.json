@@ -1,0 +1,270 @@
+{
+  "schema": "B10-T20-uncompiled-draft-review-v1",
+  "prepared_at_utc": "2026-12-06 03:14:14 UTC",
+  "status": "UNCOMPILED OFFLINE DRAFT",
+  "authorization": {
+    "registration": 7450314156,
+    "registration_body_bytes": 5150,
+    "registration_body_sha256": "854aaa1ef0f3b9ee4a4e6499abb06dc704cc8b02f4e85ec651e2c961dd384048",
+    "phase_one_commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+    "phase_one_actual_postpublication_root_utc": "2026-12-06 03:02:38 UTC",
+    "phase_one_actual_postpublication_independent_utc": "2026-12-06 03:02:46 UTC",
+    "subsequent_preparation_notice": 7450417845,
+    "notice_body_sha256": "36f09c48307300301644b3ff4045698e185d1bf6be2b50445e49f617c9e6f090",
+    "exact_plan_blob": "ec09d439da3ac7404e99f20dba0e798167cfc68b",
+    "plan_bytes": 18033,
+    "plan_sha256": "0d436a00a7eaa74573d2613729d4a112834d5a7a148fcfe1a3b4d772de3960c5",
+    "candidate_preparation_after_stage_one_publication": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameter.lean.txt",
+      "bytes": 2046,
+      "git_blob_sha1": "4818833abfad6aec7f81196f8d8c56f83a492c82",
+      "sha256": "1d999c99b9fd0b43880deaed15f02abdfd98bce4aa4356db47b724eb8017a205"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameterChecks.lean.txt",
+      "bytes": 2114,
+      "git_blob_sha1": "243d6ae7c5a38936c08a8afe1c08076dd494bea5",
+      "sha256": "6b017ac49a09554005233b16c054a407172989d4c69d72fa9a02a9c1da14c9a9"
+    }
+  ],
+  "complete_frozen_headers": [
+    {
+      "role": "producer",
+      "text": "theorem hasFDerivAt_firstJet_sum_smul {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]\n    (g : ι → X → F) (x : X) (hg : ∀ i, DifferentiableAt ℝ (g i) x)\n    (c₀ : ι → ℝ) :\n    HasFDerivAt\n      (fun c : ι → ℝ ↦\n        ((∑ i, c i • g i x), fderiv ℝ (fun y ↦ ∑ i, c i • g i y) x))\n      (LinearMap.toContinuousLinearMap\n        (Fintype.linearCombination ℝ (fun i ↦ (g i x, fderiv ℝ (g i) x))))\n      c₀",
+      "bytes": 521,
+      "sha256": "a6ad5be9fffeb6597bc62b6c5b074fdf61ad631bb09218be807af9a9b131a524"
+    },
+    {
+      "role": "anonymous_affine_consumer",
+      "text": "example {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]\n    (g : ι → X → F) (u₀ : X → F) (x : X)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) x)\n    (hu₀ : DifferentiableAt ℝ u₀ x)\n    (hspan : Submodule.span ℝ\n      (Set.range fun i ↦ (g i x, fderiv ℝ (g i) x)) = ⊤)\n    (c₀ : ι → ℝ) :\n    Function.Surjective\n      (fderiv ℝ (fun c : ι → ℝ ↦\n        (u₀ x + (∑ i, c i • g i x),\n          fderiv ℝ (fun y ↦ u₀ y + ∑ i, c i • g i y) x)) c₀)",
+      "bytes": 572,
+      "sha256": "883867709388922d2807c496260fc7d85979b02f4fc5ecd0ef5e87e8c8f0499c"
+    }
+  ],
+  "root_source_intake": {
+    "files": 2,
+    "total_utf8_bytes": 4160,
+    "fulltext_equal": true,
+    "git_sha1_sha256_equal": true,
+    "at_utc": "2026-12-06 03:08:54 UTC",
+    "head": "2d06e071983c8bce106f1a2df065f7a408610197"
+  },
+  "root_lexical_checks": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameter.lean.txt",
+      "first_line": "-- UNCOMPILED OFFLINE DRAFT",
+      "header_bytes": 521,
+      "header_sha256": "a6ad5be9fffeb6597bc62b6c5b074fdf61ad631bb09218be807af9a9b131a524",
+      "literal_equal_to_plan": true,
+      "imports": [
+        "public import Mathlib.Analysis.Calculus.FDeriv.Add",
+        "public import Mathlib.Topology.Algebra.Module.FiniteDimension"
+      ],
+      "declarations": [
+        "theorem hasFDerivAt_firstJet_sum_smul {X F ι : Type*}"
+      ],
+      "global_variable_lines": [],
+      "placeholder_tokens": [],
+      "native_status": "UNCOMPILED; text checks only"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameterChecks.lean.txt",
+      "first_line": "-- UNCOMPILED OFFLINE DRAFT",
+      "header_bytes": 572,
+      "header_sha256": "883867709388922d2807c496260fc7d85979b02f4fc5ecd0ef5e87e8c8f0499c",
+      "literal_equal_to_plan": true,
+      "imports": [
+        "import CriticalEmbedding.NewBatch10.FirstJetParameter"
+      ],
+      "declarations": [
+        "example {X F ι : Type*}"
+      ],
+      "global_variable_lines": [],
+      "placeholder_tokens": [],
+      "native_status": "UNCOMPILED; text checks only"
+    }
+  ],
+  "root_static_conclusions": {
+    "public_declarations_in_candidate": 1,
+    "anonymous_examples": 1,
+    "caller_class_binders": 5,
+    "hidden_caller_premises_found": false,
+    "mathematical_argument": [
+      "The producer computes the actual material derivative at x for every coefficient array c using each generator's supplied differentiability.",
+      "The same coefficient array forms both coordinates of J, and the entire function J is identified with the continuous synthesis Q.",
+      "Q.hasFDerivAt is applied at the arbitrary c0 only after this function identity.",
+      "The observer uses hu0 to split the actual material derivative of the background plus the same finite sum; that background jet is then a constant in the coefficient variable.",
+      "The actual coefficient derivative is Q and the exact joint-jet span supplies surjectivity of that same Q. There is no T19 import or geometric frame premise."
+    ],
+    "scope": "Static source and mathematical review only; no assertion that elaboration, typeclass search, kernel checking or the linter succeeded."
+  },
+  "independent_review": {
+    "bytes": 2407,
+    "git_blob_sha1": "832e82c474b6c196d51ec3892e286b877d898835",
+    "sha256": "0603a15b6795c864cbd69b4a337786ea8d242f6267203bc0c89b0580de450f33",
+    "exact_single_line_utf8_no_final_lf": "{\"status\":\"approved_for_uncompiled_offline_draft_archive\",\"observed_at_utc\":\"2026-12-06 03:09:05 UTC\",\"phase_one_commit\":\"2d06e071983c8bce106f1a2df065f7a408610197\",\"registration\":7450314156,\"drafts\":[{\"role\":\"sole_public_producer\",\"bytes\":2046,\"git_blob_sha1\":\"4818833abfad6aec7f81196f8d8c56f83a492c82\",\"sha256\":\"1d999c99b9fd0b43880deaed15f02abdfd98bce4aa4356db47b724eb8017a205\",\"header_bytes\":521,\"header_sha256\":\"a6ad5be9fffeb6597bc62b6c5b074fdf61ad631bb09218be807af9a9b131a524\",\"header_literal_matches\":1,\"imports\":[\"public import Mathlib.Analysis.Calculus.FDeriv.Add\",\"public import Mathlib.Topology.Algebra.Module.FiniteDimension\"]},{\"role\":\"anonymous_affine_observer\",\"bytes\":2114,\"git_blob_sha1\":\"243d6ae7c5a38936c08a8afe1c08076dd494bea5\",\"sha256\":\"6b017ac49a09554005233b16c054a407172989d4c69d72fa9a02a9c1da14c9a9\",\"header_bytes\":572,\"header_sha256\":\"883867709388922d2807c496260fc7d85979b02f4fc5ecd0ef5e87e8c8f0499c\",\"header_literal_matches\":1,\"imports\":[\"import CriticalEmbedding.NewBatch10.FirstJetParameter\"]}],\"source_shape\":\"One public theorem, one anonymous example, no extra caller premises or placeholders. The producer and observer contain two total pending #print axioms commands and the observer contains one pending #check.\",\"static_mathematics\":\"For each same c the producer computes the material derivative at x, identifies the entire coefficient function with its continuous linear synthesis Q, and only then takes its derivative at arbitrary c0. The observer differentiates the background at x, removes its fixed jet in the coefficient variable, and applies hspan to the same Q. Empty family, trivial spaces and infinite-dimensional X/F are allowed.\",\"api_readback\":{\"mathlib\":\"56a005855ea17e0b0958f73ec801ae140b0a1679\",\"actual_complete_fixed_sources\":6,\"utf8_bytes\":118170},\"first_native_check\":\"Producer lines 33-36: elaboration of fderiv_fun_sum and fderiv_fun_const_smul for the same coefficient array. Next, lines 43-46 reduce product smul and the continuous linear synthesis. Observer lines 26-30 require generated HasFDerivAt.fun_sum with u, A, A'; lines 36-45 require the material/parameter rewrites and map coercions.\",\"T20_complete_candidate_texts\":2,\"T20_canonical_Lean_files\":0,\"T20_Lean_commands\":0,\"T20_native_type_queries\":0,\"T20_native_axiom_queries\":0,\"T20_compiler_exit\":null,\"T20_axioms\":null,\"published_B10_names\":98,\"last_joint_native_scope\":96,\"Theorem1\":\"OPEN\"}"
+  },
+  "source_APIs": {
+    "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "key_complete_source_count": 6,
+    "key_complete_source_bytes": 118170,
+    "inventory_commit": "2d06e071983c8bce106f1a2df065f7a408610197",
+    "inventory_path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-reuse-inventory.json",
+    "inventory_git_blob_sha1": "6c43e94710efbf4ed8e4506faf0ea26af517abad",
+    "inventory_sha256": "1ff37e6cfb63bea82ea06b306bf5525d4de5288dd6a4e884808e16ad80a34308",
+    "root_additional_focus": "The pinned FDeriv.Add source declares the finite-sum variables u, A and A' and uses @[to_fun] on HasFDerivAt.sum. Its actual fderiv_const_add removes a target constant only in the function's current domain variable.",
+    "no_new_imports_or_packages": true,
+    "no_new_external_implementation_copy": true
+  },
+  "pending_native_focus": [
+    {
+      "file": "FirstJetParameter.lean.txt",
+      "lines": "33-36",
+      "area": "Finite material-sum and constant-smul derivative elaboration."
+    },
+    {
+      "file": "FirstJetParameter.lean.txt",
+      "lines": "43-46",
+      "area": "Product smul and continuous-linear synthesis coercions in the all-c equality."
+    },
+    {
+      "file": "FirstJetParameterChecks.lean.txt",
+      "lines": "26-30",
+      "area": "Generated HasFDerivAt.fun_sum named arguments u, A, A' and the local u definition."
+    },
+    {
+      "file": "FirstJetParameterChecks.lean.txt",
+      "lines": "36-45",
+      "area": "Background material derivative, Prod.add definitional conversion, parameter derivative rewrites and LC-to-CLM coercion."
+    }
+  ],
+  "correction_or_failure_history": {
+    "complete_candidate_revisions": 1,
+    "source_text_changes_after_submission": 0,
+    "placeholder_fragment_submissions": 0,
+    "compiler_attempts": 0,
+    "compiler_failures": 0,
+    "explanation": "The two complete submitted texts are the only T20 proof candidates in this archive. A count of zero failed compiler attempts does not mean any compilation was attempted or passed."
+  },
+  "latest_original_executor_probe": {
+    "started_at_utc": "2026-12-06 03:01:21 UTC",
+    "observed_end_utc": "2026-12-06 03:01:26 UTC",
+    "command": "pwd",
+    "workdir": "/workspace/scratch/b4ae3891f810",
+    "result": "HTTP 502 before process creation",
+    "raw_diagnostic_bytes": 348,
+    "raw_diagnostic_sha256": "8ad8daf1a14adbc483a754d4e18771b85a4051bf9b67a88bf4cf6290863c04b7",
+    "public_redaction": "Internal connection endpoint omitted; the original tool response remains the raw evidence."
+  },
+  "execution_state": {
+    "replacement_environment_created": false,
+    "T20_complete_draft_texts": 2,
+    "T20_canonical_Lean_files": 0,
+    "T20_actual_Lean_commands": 0,
+    "T20_native_type_queries": 0,
+    "T20_native_axiom_queries": 0,
+    "T20_compiler_exit": null,
+    "T20_axioms": null,
+    "T19_complete_uncompiled_texts": 2,
+    "T19_canonical_Lean_files": 0,
+    "T19_actual_Lean_commands": 0,
+    "T18_postpublication_round3_exit": null,
+    "T18_postpublication_round3_status": "UNKNOWN",
+    "first_recovery_action": "Inspect original session 84598, its receipt, raw logs, processes and objects before any retry or overwrite.",
+    "last_complete_observed_local_foreign_sync": {
+      "commit": "f0c850cff2b84692d17d762f44a7e0209e06e466",
+      "files": 2151
+    },
+    "current_remote_head_materialized_locally": false,
+    "completed_published_B10_names": 98,
+    "last_joint_native_scope": 96,
+    "Theorem1": "OPEN"
+  },
+  "remote_baseline": {
+    "observed_at_utc": "2026-12-06 03:12:19 UTC",
+    "head": "2d06e071983c8bce106f1a2df065f7a408610197",
+    "tree": "84600eaf0151d7bb7c6d7e6962e080f4645615a5",
+    "full_tree_nontruncated": true,
+    "blobs": 10848,
+    "tree_provenance": "Exact immutable 2d06 complete tree from root's publication readback, reused after fresh main confirmed the same commit.",
+    "all_two_canonical_paths_absent": true,
+    "issue_comments": 541,
+    "last_issue_comment": 7450417845,
+    "issue_id_body_pairs_sha256": "7763f8edab0d03f1f1857b1042849a0c48b97c0b393c8814a5841085e05321c4",
+    "issue_hash_method": "SHA256 UTF8(JSON.stringify(comments.map(c=>[c.id,c.body]))) in API order",
+    "all_previous_540_bodies_unchanged": true,
+    "new_comment_scope": "Only the B10 T20 phase-one publication notice 7450417845, which assigns the two already registered candidate preparations.",
+    "AGENTS_md_paths": [],
+    "claims_directory_paths": [],
+    "root_controls": [
+      {
+        "path": "CriticalEmbedding.lean",
+        "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+        "mode": "100644",
+        "size": 44
+      },
+      {
+        "path": "CriticalEmbedding/Foundations/Target.lean",
+        "sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "mode": "100644",
+        "size": 1675
+      },
+      {
+        "path": "lakefile.lean",
+        "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+        "mode": "100644",
+        "size": 360
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+        "mode": "100644",
+        "size": 3531
+      },
+      {
+        "path": "lean-toolchain",
+        "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "mode": "100644",
+        "size": 25
+      }
+    ]
+  },
+  "planned_actual_gates": {
+    "compiler": "root",
+    "shared_lock": "/workspace/shared/critical-lean-build.lock",
+    "Lean_threads": 1,
+    "commands": [
+      "lake build Mathlib.Analysis.Calculus.FDeriv.Add Mathlib.Topology.Algebra.Module.FiniteDimension",
+      "lake env lean -j 1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch10/FirstJetParameter.olean CriticalEmbedding/NewBatch10/FirstJetParameter.lean",
+      "lake env lean -j 1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch10/FirstJetParameterChecks.olean CriticalEmbedding/NewBatch10/FirstJetParameterChecks.lean",
+      "lake build CriticalEmbedding.NewBatch10.FirstJetParameterChecks CriticalEmbedding"
+    ],
+    "executed": [],
+    "required_raw_observations": "Read the entire printed producer type, including the five class inputs, all g/x/hg/c0 parameters and the actual HasFDerivAt statement with its exact Q. Require actual anonymous affine elaboration and actual native axiom outputs containing only permitted standard Lean axioms."
+  },
+  "phase_one_publication_receipts": {
+    "root": {
+      "bytes": 2422,
+      "git_blob_sha1": "81926bbcd43af15eee94c109eac4fe19082075b5",
+      "sha256": "70f33b4c641c572ea958d8413cbc15c546e9a3a1dd3ccb102a68ec77a4c42822",
+      "serialization": "Exact root archival JSON with two-space indentation and final LF."
+    },
+    "independent": {
+      "bytes": 1040,
+      "git_blob_sha1": "85e8e2afb8c893843fb1da5683426f77d996a33e",
+      "sha256": "2ea69305eaae618ecd0261d8bcb5f6680eac245f7d0ee942b686e978b6b0e5b1",
+      "serialization": "Exact actual compact transmitted JSON, no final LF."
+    },
+    "scope": "These two historical publication readbacks observed zero T20 complete candidates at phase-one publication. Later candidate preparation does not rewrite that historical state."
+  },
+  "publication_intent": {
+    "branch": "main",
+    "expected_sha": "2d06e071983c8bce106f1a2df065f7a408610197",
+    "force": false,
+    "scope": "Six new owned archive/receipt files; no canonical source, root controls, package changes or other owner's files. Full independent pre-CAS and actual postpublication readbacks required.",
+    "actual_CAS_asserted_by_this_record": false
+  }
+}
