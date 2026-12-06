@@ -1,0 +1,49 @@
+{
+  "schema": "B10.runtime-interruption.v1",
+  "observed_utc": "2026-12-06 22:14:23 UTC",
+  "environment_status_updates": [
+    "reconnecting",
+    "offline"
+  ],
+  "sessions": [
+    {
+      "session": 38046,
+      "actual_tool_result": {
+        "status": "rejected",
+        "reason": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s"
+      }
+    },
+    {
+      "session": 4038,
+      "actual_tool_result": {
+        "status": "rejected",
+        "reason": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s"
+      }
+    },
+    {
+      "session": 86928,
+      "actual_tool_result": {
+        "status": "rejected",
+        "reason": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s"
+      }
+    }
+  ],
+  "latest_command_sessions": "None reported after failed recovery",
+  "last_successful_S1_receipt": {
+    "state": "WAITING_FOR_EXISTING_LOCKS",
+    "native_started": false,
+    "commands": [],
+    "bytes": 38129,
+    "git_sha": "3688fbcf80f32d5ab086de8b2acaf00be111e7a5",
+    "sha256": "af773a92b0ab9187562a9d4c62044b1af998573cdb17529535a983aec822ba1d"
+  },
+  "interpretation": "Transport loss is not a Lean exit code, completion or acceptance. Do not infer that any shared lock was released or a foreign process ended.",
+  "restoration": "When the original environment is available, read the original receipt and outputs, recheck the immutable S1 freeze and package pins, and resolve actual process/lock state before any continuation. Preserve the original attempt; do not overwrite it or queue a duplicate while state is unknown.",
+  "canonical_publication": "1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+  "accepted_public_names": 107,
+  "S1_T29": "UNACCEPTED",
+  "Theorem1": "OPEN",
+  "new_native_commands": 0,
+  "new_teams": 0,
+  "automations": 0
+}

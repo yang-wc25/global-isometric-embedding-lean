@@ -1,0 +1,141 @@
+{
+  "scope": "Actual API responses for publication 1c81c436 only",
+  "prepared_parent": "1b080c00800a7333a683627f3576c51539f63fa6",
+  "final_parent": "bdac39ba234f85204ed4022ba3c3abe9689850d3",
+  "created_tree": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "e305b6b0ec65a4097afd5c591ac8a13ee29d29af"
+    },
+    "isError": false
+  },
+  "created_commit": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "1c81c4366b9fa1595f0370048f72fdffa2453ac4"
+    },
+    "isError": false
+  },
+  "pre_cas_ref": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "{\"ref\":\"refs/heads/main\",\"node_id\":\"REF_kwDOWG6pJK9yZWZzL2hlYWRzL21haW4\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/refs/heads/main\",\"object\":{\"sha\":\"bdac39ba234f85204ed4022ba3c3abe9689850d3\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/bdac39ba234f85204ed4022ba3c3abe9689850d3\"}}",
+      "title": "main",
+      "modified_date": null,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main",
+      "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main",
+      "display_title": "main",
+      "structuredContent": {
+        "title": "main",
+        "content": "{\"ref\":\"refs/heads/main\",\"node_id\":\"REF_kwDOWG6pJK9yZWZzL2hlYWRzL21haW4\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/refs/heads/main\",\"object\":{\"sha\":\"bdac39ba234f85204ed4022ba3c3abe9689850d3\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/bdac39ba234f85204ed4022ba3c3abe9689850d3\"}}",
+        "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main"
+      }
+    },
+    "isError": false
+  },
+  "cas": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "success": true
+    },
+    "isError": false
+  },
+  "immediate_ref": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "{\"ref\":\"refs/heads/main\",\"node_id\":\"REF_kwDOWG6pJK9yZWZzL2hlYWRzL21haW4\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/refs/heads/main\",\"object\":{\"sha\":\"1c81c4366b9fa1595f0370048f72fdffa2453ac4\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/1c81c4366b9fa1595f0370048f72fdffa2453ac4\"}}",
+      "title": "main",
+      "modified_date": null,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main",
+      "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main",
+      "display_title": "main",
+      "structuredContent": {
+        "title": "main",
+        "content": "{\"ref\":\"refs/heads/main\",\"node_id\":\"REF_kwDOWG6pJK9yZWZzL2hlYWRzL21haW4\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/refs/heads/main\",\"object\":{\"sha\":\"1c81c4366b9fa1595f0370048f72fdffa2453ac4\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/1c81c4366b9fa1595f0370048f72fdffa2453ac4\"}}",
+        "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main"
+      }
+    },
+    "isError": false
+  },
+  "actual_fixed_commit": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "{\"sha\":\"1c81c4366b9fa1595f0370048f72fdffa2453ac4\",\"node_id\":\"C_kwDOWG6pJNoAKDFjODFjNDM2NmI5ZmExNTk1ZjAzNzAwNDhmNzJmZGZmYTI0NTNhYzQ\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/1c81c4366b9fa1595f0370048f72fdffa2453ac4\",\"html_url\":\"https://github.com/yang-wc25/global-isometric-embedding-lean/commit/1c81c4366b9fa1595f0370048f72fdffa2453ac4\",\"author\":{\"name\":\"yang-wc25\",\"email\":\"yang-wen-chang@qq.com\",\"date\":\"2026-12-06T22:08:58Z\"},\"committer\":{\"name\":\"yang-wc25\",\"email\":\"yang-wen-chang@qq.com\",\"date\":\"2026-12-06T22:08:58Z\"},\"tree\":{\"sha\":\"e305b6b0ec65a4097afd5c591ac8a13ee29d29af\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/e305b6b0ec65a4097afd5c591ac8a13ee29d29af\"},\"message\":\"NewBatch10: archive audited Sard, convergence and real-pencil handoffs\",\"parents\":[{\"sha\":\"bdac39ba234f85204ed4022ba3c3abe9689850d3\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/bdac39ba234f85204ed4022ba3c3abe9689850d3\",\"html_url\":\"https://github.com/yang-wc25/global-isometric-embedding-lean/commit/bdac39ba234f85204ed4022ba3c3abe9689850d3\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+      "title": "1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+      "modified_date": null,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+      "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+      "display_title": "1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+      "structuredContent": {
+        "title": "1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+        "content": "{\"sha\":\"1c81c4366b9fa1595f0370048f72fdffa2453ac4\",\"node_id\":\"C_kwDOWG6pJNoAKDFjODFjNDM2NmI5ZmExNTk1ZjAzNzAwNDhmNzJmZGZmYTI0NTNhYzQ\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/1c81c4366b9fa1595f0370048f72fdffa2453ac4\",\"html_url\":\"https://github.com/yang-wc25/global-isometric-embedding-lean/commit/1c81c4366b9fa1595f0370048f72fdffa2453ac4\",\"author\":{\"name\":\"yang-wc25\",\"email\":\"yang-wen-chang@qq.com\",\"date\":\"2026-12-06T22:08:58Z\"},\"committer\":{\"name\":\"yang-wc25\",\"email\":\"yang-wen-chang@qq.com\",\"date\":\"2026-12-06T22:08:58Z\"},\"tree\":{\"sha\":\"e305b6b0ec65a4097afd5c591ac8a13ee29d29af\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/e305b6b0ec65a4097afd5c591ac8a13ee29d29af\"},\"message\":\"NewBatch10: archive audited Sard, convergence and real-pencil handoffs\",\"parents\":[{\"sha\":\"bdac39ba234f85204ed4022ba3c3abe9689850d3\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/bdac39ba234f85204ed4022ba3c3abe9689850d3\",\"html_url\":\"https://github.com/yang-wc25/global-isometric-embedding-lean/commit/bdac39ba234f85204ed4022ba3c3abe9689850d3\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+        "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/1c81c4366b9fa1595f0370048f72fdffa2453ac4"
+      }
+    },
+    "isError": false
+  },
+  "notice_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": 7465983491
+    },
+    "isError": false
+  },
+  "notice_readback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "{\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7465983491\",\"html_url\":\"https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465983491\",\"issue_url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1\",\"id\":7465983491,\"node_id\":\"IC_kwDOWG6pJM8AAAABvQHeAw\",\"user\":{\"login\":\"yang-wc25\",\"id\":255954657,\"node_id\":\"U_kgDOD0GO4Q\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/255954657?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/yang-wc25\",\"html_url\":\"https://github.com/yang-wc25\",\"followers_url\":\"https://api.github.com/users/yang-wc25/followers\",\"following_url\":\"https://api.github.com/users/yang-wc25/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/yang-wc25/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/yang-wc25/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/yang-wc25/subscriptions\",\"organizations_url\":\"https://api.github.com/users/yang-wc25/orgs\",\"repos_url\":\"https://api.github.com/users/yang-wc25/repos\",\"events_url\":\"https://api.github.com/users/yang-wc25/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/yang-wc25/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"created_at\":\"2026-12-06T22:16:02Z\",\"updated_at\":\"2026-12-06T22:16:02Z\",\"author_association\":\"OWNER\",\"body\":\"【新增批 #10｜19件数学交接实际双读回；执行环境离线状态归档与原认领续期】\\n\\n实际提交1c81c4366b9fa1595f0370048f72fdffa2453ac4，sole parent/expected_sha=bdac39ba234f85204ed4022ba3c3abe9689850d3，root e305b6b0ec65a4097afd5c591ac8a13ee29d29af。准备父1b080推进后先重读root/CE并重建，只向fresh父一次CAS、force=false、success:true，即时GET main同SHA。仅新增CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/19件174221B；17历史原文162402B与README/manifest，未动canonical Lean、DAG、root/pins或他窗。\\n\\nroot与原audit各固定commit完整GET19件，逐UTF8/Git/SHA重算与冻结载荷同；独立复算父子124/125棵owned树和root/CE，957旧叶全保留→976，仅19新增，12根/29CE旁支保持。原audit真实票1857B/Gitfb4904ac5c46fb8d20fda97826b1b466edc5fde9/SHA7578d378958e020da24d37714c54d4fb9df7fa33b4fda533123218b8c2f83255。root本地POST调用38046未取得结果，故另在可用V8上从原完整GET与冻结载荷重新实算；新cloud POST8344B/Gitab78cebefc34220d96b29410a51628b5aa4ea3fc/SHAadd1114a0fc8c053f3633c561c2b28f7a6d5d7a56abfda56f6dccdce93d3378d，不冒称38046成功或其文件已写成。\\n\\n交接保留余一维Sard分支、最终Theorem1原签名、同一收敛序列及实矩阵铅笔审查。铅笔v2与独审补记优先；环境投影乘积只在像丛上为恒等，环境可逆需补1−P。连续可逆符号及其逆可供双边Toeplitz参数逆，但同一Hardy模型的两向等变和实际分级指标仍须原owner支付。正秩Sard/非零Hessian、实际安装/返回/收敛和原#6铅笔归属保持，不增新claim。\\n\\n执行器随后由reconnecting转offline。平台先标38046/4038/原唯一86928为exited；收取三个既有session均实际返回“write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s”，随后session表None。没有Lean退出码、wrapper终态或新原生日志。最后成功读取的S1收据仍38129B/Git3688fbcf80f32d5ab086de8b2acaf00be111e7a5、WAITING_FOR_EXISTING_LOCKS、native_started=false、commands=[]；不能从断连推通过、数学失败或共享锁已释放。原冻结93路径及v3输入不改；恢复原入口后先读原收据/产物、核冻结与pins、确定真实进程/锁状态，再决定同一串行序列的续行，不抢锁或重复排队。T29仍在S1真实验收之后。\\n\\n最新main仍1c81，认领已完整补读至905条/7465963787，旧页正文逐段核同。原三直属继续远端源码/数学审查，重点查首块阈值先于后选C/rᵢ/μᵢ的统一性；仅每个成品各有阈值不能替代该量词。新报告将区分条件性接口和实际构造。累计仍107公名=90定理（含4历史named checks）+17定义；S1/T29未验收，精确Theorem1与全部依赖端到端OPEN。无新团队、孙代理、并发native、分支、强推、定时或自动唤醒，不停止他窗，继续推进。\\n\\nhttps://github.com/yang-wc25/global-isometric-embedding-lean/tree/1c81c4366b9fa1595f0370048f72fdffa2453ac4/CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01\",\"reactions\":{\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7465983491/reactions\",\"total_count\":0,\"+1\":0,\"-1\":0,\"laugh\":0,\"hooray\":0,\"confused\":0,\"heart\":0,\"rocket\":0,\"eyes\":0},\"performed_via_github_app\":{\"id\":1144995,\"slug\":\"chatgpt-codex-connector\",\"node_id\":\"A_kwHOAOQ6Gs4AEXij\",\"owner\":{\"login\":\"openai\",\"id\":14957082,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/14957082?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/openai\",\"html_url\":\"https://github.com/openai\",\"followers_url\":\"https://api.github.com/users/openai/followers\",\"following_url\":\"https://api.github.com/users/openai/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/openai/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/openai/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/openai/subscriptions\",\"organizations_url\":\"https://api.github.com/users/openai/orgs\",\"repos_url\":\"https://api.github.com/users/openai/repos\",\"events_url\":\"https://api.github.com/users/openai/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/openai/received_events\",\"type\":\"Organization\",\"user_view_type\":\"public\",\"site_admin\":false},\"name\":\"ChatGPT Codex Connector\",\"description\":\"Bring ChatGPT and Codex to your GitHub repositories.\",\"external_url\":\"https://www.chatgpt.com\",\"html_url\":\"https://github.com/apps/chatgpt-codex-connector\",\"created_at\":\"2025-02-14T01:37:05Z\",\"updated_at\":\"2026-09-23T18:52:59Z\",\"permissions\":{\"actions\":\"write\",\"checks\":\"read\",\"contents\":\"write\",\"emails\":\"read\",\"issues\":\"write\",\"metadata\":\"read\",\"pull_requests\":\"write\",\"statuses\":\"read\",\"workflows\":\"write\"},\"events\":[\"check_run\",\"check_suite\",\"commit_comment\",\"issues\",\"issue_comment\",\"pull_request\",\"pull_request_review\",\"pull_request_review_comment\",\"pull_request_review_thread\",\"repository\",\"status\",\"sub_issues\"]},\"minimized\":null,\"pin\":null}",
+      "title": "7465983491",
+      "modified_date": null,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7465983491",
+      "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7465983491",
+      "display_title": "7465983491",
+      "structuredContent": {
+        "title": "7465983491",
+        "content": "{\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7465983491\",\"html_url\":\"https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465983491\",\"issue_url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1\",\"id\":7465983491,\"node_id\":\"IC_kwDOWG6pJM8AAAABvQHeAw\",\"user\":{\"login\":\"yang-wc25\",\"id\":255954657,\"node_id\":\"U_kgDOD0GO4Q\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/255954657?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/yang-wc25\",\"html_url\":\"https://github.com/yang-wc25\",\"followers_url\":\"https://api.github.com/users/yang-wc25/followers\",\"following_url\":\"https://api.github.com/users/yang-wc25/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/yang-wc25/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/yang-wc25/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/yang-wc25/subscriptions\",\"organizations_url\":\"https://api.github.com/users/yang-wc25/orgs\",\"repos_url\":\"https://api.github.com/users/yang-wc25/repos\",\"events_url\":\"https://api.github.com/users/yang-wc25/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/yang-wc25/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"created_at\":\"2026-12-06T22:16:02Z\",\"updated_at\":\"2026-12-06T22:16:02Z\",\"author_association\":\"OWNER\",\"body\":\"【新增批 #10｜19件数学交接实际双读回；执行环境离线状态归档与原认领续期】\\n\\n实际提交1c81c4366b9fa1595f0370048f72fdffa2453ac4，sole parent/expected_sha=bdac39ba234f85204ed4022ba3c3abe9689850d3，root e305b6b0ec65a4097afd5c591ac8a13ee29d29af。准备父1b080推进后先重读root/CE并重建，只向fresh父一次CAS、force=false、success:true，即时GET main同SHA。仅新增CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/19件174221B；17历史原文162402B与README/manifest，未动canonical Lean、DAG、root/pins或他窗。\\n\\nroot与原audit各固定commit完整GET19件，逐UTF8/Git/SHA重算与冻结载荷同；独立复算父子124/125棵owned树和root/CE，957旧叶全保留→976，仅19新增，12根/29CE旁支保持。原audit真实票1857B/Gitfb4904ac5c46fb8d20fda97826b1b466edc5fde9/SHA7578d378958e020da24d37714c54d4fb9df7fa33b4fda533123218b8c2f83255。root本地POST调用38046未取得结果，故另在可用V8上从原完整GET与冻结载荷重新实算；新cloud POST8344B/Gitab78cebefc34220d96b29410a51628b5aa4ea3fc/SHAadd1114a0fc8c053f3633c561c2b28f7a6d5d7a56abfda56f6dccdce93d3378d，不冒称38046成功或其文件已写成。\\n\\n交接保留余一维Sard分支、最终Theorem1原签名、同一收敛序列及实矩阵铅笔审查。铅笔v2与独审补记优先；环境投影乘积只在像丛上为恒等，环境可逆需补1−P。连续可逆符号及其逆可供双边Toeplitz参数逆，但同一Hardy模型的两向等变和实际分级指标仍须原owner支付。正秩Sard/非零Hessian、实际安装/返回/收敛和原#6铅笔归属保持，不增新claim。\\n\\n执行器随后由reconnecting转offline。平台先标38046/4038/原唯一86928为exited；收取三个既有session均实际返回“write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s”，随后session表None。没有Lean退出码、wrapper终态或新原生日志。最后成功读取的S1收据仍38129B/Git3688fbcf80f32d5ab086de8b2acaf00be111e7a5、WAITING_FOR_EXISTING_LOCKS、native_started=false、commands=[]；不能从断连推通过、数学失败或共享锁已释放。原冻结93路径及v3输入不改；恢复原入口后先读原收据/产物、核冻结与pins、确定真实进程/锁状态，再决定同一串行序列的续行，不抢锁或重复排队。T29仍在S1真实验收之后。\\n\\n最新main仍1c81，认领已完整补读至905条/7465963787，旧页正文逐段核同。原三直属继续远端源码/数学审查，重点查首块阈值先于后选C/rᵢ/μᵢ的统一性；仅每个成品各有阈值不能替代该量词。新报告将区分条件性接口和实际构造。累计仍107公名=90定理（含4历史named checks）+17定义；S1/T29未验收，精确Theorem1与全部依赖端到端OPEN。无新团队、孙代理、并发native、分支、强推、定时或自动唤醒，不停止他窗，继续推进。\\n\\nhttps://github.com/yang-wc25/global-isometric-embedding-lean/tree/1c81c4366b9fa1595f0370048f72fdffa2453ac4/CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01\",\"reactions\":{\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7465983491/reactions\",\"total_count\":0,\"+1\":0,\"-1\":0,\"laugh\":0,\"hooray\":0,\"confused\":0,\"heart\":0,\"rocket\":0,\"eyes\":0},\"performed_via_github_app\":{\"id\":1144995,\"slug\":\"chatgpt-codex-connector\",\"node_id\":\"A_kwHOAOQ6Gs4AEXij\",\"owner\":{\"login\":\"openai\",\"id\":14957082,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/14957082?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/openai\",\"html_url\":\"https://github.com/openai\",\"followers_url\":\"https://api.github.com/users/openai/followers\",\"following_url\":\"https://api.github.com/users/openai/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/openai/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/openai/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/openai/subscriptions\",\"organizations_url\":\"https://api.github.com/users/openai/orgs\",\"repos_url\":\"https://api.github.com/users/openai/repos\",\"events_url\":\"https://api.github.com/users/openai/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/openai/received_events\",\"type\":\"Organization\",\"user_view_type\":\"public\",\"site_admin\":false},\"name\":\"ChatGPT Codex Connector\",\"description\":\"Bring ChatGPT and Codex to your GitHub repositories.\",\"external_url\":\"https://www.chatgpt.com\",\"html_url\":\"https://github.com/apps/chatgpt-codex-connector\",\"created_at\":\"2025-02-14T01:37:05Z\",\"updated_at\":\"2026-09-23T18:52:59Z\",\"permissions\":{\"actions\":\"write\",\"checks\":\"read\",\"contents\":\"write\",\"emails\":\"read\",\"issues\":\"write\",\"metadata\":\"read\",\"pull_requests\":\"write\",\"statuses\":\"read\",\"workflows\":\"write\"},\"events\":[\"check_run\",\"check_suite\",\"commit_comment\",\"issues\",\"issue_comment\",\"pull_request\",\"pull_request_review\",\"pull_request_review_comment\",\"pull_request_review_thread\",\"repository\",\"status\",\"sub_issues\"]},\"minimized\":null,\"pin\":null}",
+        "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7465983491"
+      }
+    },
+    "isError": false
+  }
+}

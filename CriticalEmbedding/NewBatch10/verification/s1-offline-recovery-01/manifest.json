@@ -1,0 +1,90 @@
+{
+  "schema": "B10.s1-offline-recovery.v1",
+  "scope": "Owned source-review and transport-recovery evidence only",
+  "prefix": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/",
+  "reviewed_previous_publication": "1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+  "listed_files": 10,
+  "listed_utf8_bytes": 68613,
+  "identity_encoding": "sorted full repository path<TAB>UTF8 bytes<TAB>Git blob<TAB>SHA256<LF>",
+  "identity_table": {
+    "bytes": 2088,
+    "git_sha": "03ce2ee2dd7bd8bfc5208479c0bf3a206bae2d65",
+    "sha256": "4cb64c3ae24424c00457239769e549bd046b43bf959cf6f45d45b7554a2eb5d3"
+  },
+  "independent_math_review": {
+    "bytes": 2595,
+    "git_sha": "1c04ef960cb56ed4fd2145273d329aefc614b6db",
+    "sha256": "1dd679f3ace735b0d9c2ba2976d22baebedf3bf5d6962e091e2152c0d40b1ef6"
+  },
+  "reading_priority": "The independent supplement qualifies implementation/validation status and uniform inverse inputs in the unchanged two math reports.",
+  "local_storage": "This package was assembled in the cloud runtime after the execution environment became offline. No local materialization is asserted.",
+  "accepted_public_names": 107,
+  "T28": "Previously accepted",
+  "S1_T29": "UNACCEPTED",
+  "Theorem1": "OPEN",
+  "new_lean_declarations": 0,
+  "new_native_commands": 0,
+  "new_claims": 0,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/README.md",
+      "bytes": 3530,
+      "git_sha": "ffe632b4c9a35c60b4a94a7702380ee0fe219b1a",
+      "sha256": "99e094bb8c04b887f80121312821d4a4f23400712e9c9a3849ea631ad732c26e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/finite-correction-independent-supplement-01.json",
+      "bytes": 2595,
+      "git_sha": "1c04ef960cb56ed4fd2145273d329aefc614b6db",
+      "sha256": "1dd679f3ace735b0d9c2ba2976d22baebedf3bf5d6962e091e2152c0d40b1ef6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/finite-correction-initial-scale-audit-01.md",
+      "bytes": 9991,
+      "git_sha": "c91df9da0ec2494512bd251b31dcfa864b23f1df",
+      "sha256": "44890c1c7a87e72b1640c6633e128a8c9511383271d3922b3056751b8a68f71b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/finite-correction-reuse-audit-01.md",
+      "bytes": 11580,
+      "git_sha": "ab4884492bf4138390350affa6c5d9e4d52c30e9",
+      "sha256": "2ee58a16a18ba998678874b0519a2ee0dba1a5d656e619b09003fbc0610281f2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/handoff-publication-api-responses.json",
+      "bytes": 22296,
+      "git_sha": "8dfec044d3be18e841f8519ad2807d31c8a0051d",
+      "sha256": "5ba3827e073b99f420448862de8c07a5a05bcae49c6e10be37c5c9f0b7d945db"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/independent-actual-post.json",
+      "bytes": 1857,
+      "git_sha": "fb4904ac5c46fb8d20fda97826b1b466edc5fde9",
+      "sha256": "7578d378958e020da24d37714c54d4fb9df7fa33b4fda533123218b8c2f83255"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/root-cloud-actual-post.json",
+      "bytes": 8344,
+      "git_sha": "ab78cebefc34220d96b29410a51628b5aa4ea3fc",
+      "sha256": "add1114a0fc8c053f3633c561c2b28f7a6d5d7a56abfda56f6dccdce93d3378d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/root-cloud-hash-function-body.txt",
+      "bytes": 4522,
+      "git_sha": "4c058717974bb6f59be05303a5413edae13c98af",
+      "sha256": "abce1f96ac767b267729c531155ac69257d5040f67efe640649de936f6466b4e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/runtime-interruption.json",
+      "bytes": 2066,
+      "git_sha": "cb240a2bcdf15da4a89818bc2b93c109874b2d44",
+      "sha256": "cc5f5ee4b1cabc98df7f36b4873562497819a8bcadd794c781f2572052b7f9d3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-offline-recovery-01/unavailable-local-records.json",
+      "bytes": 1832,
+      "git_sha": "c0738f390b6c129a8250000ac7a6dd02a9e1b436",
+      "sha256": "df52e458a050f154d3d4e4c8e21cb76256590bd54312410594af4e6e85f8a15f"
+    }
+  ]
+}

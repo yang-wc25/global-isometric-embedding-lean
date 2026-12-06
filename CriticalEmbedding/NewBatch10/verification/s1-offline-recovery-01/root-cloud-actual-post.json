@@ -1,0 +1,194 @@
+{
+  "decision": "PASS_ACTUAL_POST_CLOUD",
+  "observed_utc": "2026-12-06 22:14:23 UTC",
+  "commit": "1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+  "sole_parent_expected_sha": "bdac39ba234f85204ed4022ba3c3abe9689850d3",
+  "cas_attempts": 1,
+  "force": false,
+  "api_success_true": true,
+  "immediate_main_exact": true,
+  "prepared_old_parent": "1b080c00800a7333a683627f3576c51539f63fa6",
+  "prepared_old_parent_cas_attempts": 0,
+  "full_immutable_GET_files": 19,
+  "utf8_bytes": 174221,
+  "all_19_raw_GET_strings_equal_frozen_payloads": true,
+  "all_19_utf8_git_sha256_recomputed": true,
+  "hash_implementation": {
+    "bytes": 4522,
+    "git_sha": "4c058717974bb6f59be05303a5413edae13c98af",
+    "sha256": "abce1f96ac767b267729c531155ac69257d5040f67efe640649de936f6466b4e"
+  },
+  "known_hash_vectors": [
+    "SHA1 empty",
+    "SHA1 abc",
+    "SHA256 empty",
+    "SHA256 abc"
+  ],
+  "own": {
+    "before": "aa4392b4b04261dcee4132be0b71e1e08e1f0b00",
+    "after": "b59860a571af0008bf0efd7dbad5f96b91db66e1",
+    "parent_blobs": 957,
+    "child_blobs": 976,
+    "parent_tree_positions": 124,
+    "child_tree_positions": 125,
+    "all_tree_hashes_recomputed": true,
+    "all_957_old_leaves_unchanged": true,
+    "added": 19,
+    "modified": 0,
+    "deleted": 0
+  },
+  "root_ce": [
+    {
+      "scope": "root",
+      "before": "079a79d2cfc6bb52fd4fe1989106e127f7fa9ca4",
+      "after": "e305b6b0ec65a4097afd5c591ac8a13ee29d29af",
+      "siblings_preserved": 12
+    },
+    {
+      "scope": "CE",
+      "before": "f62363a9a8aee32880189365ada1434ecce4b224",
+      "after": "25bdedc2ab913af792581732091e6f198041439a",
+      "siblings_preserved": 29
+    }
+  ],
+  "manifest_18_entries_verified": true,
+  "original_17_manifest_utf8_bytes": 162402,
+  "original_source_comparison": "Prior actual local content PRE command checked all 17 originals byte-for-byte and exited 0 before disconnection. This cloud POST rehashes the archived files against those frozen identities; it does not claim a fresh local-file read.",
+  "ordered_identity": {
+    "bytes": 3914,
+    "git_sha": "303bfe3d4c62e589be861d27fb9721f7bac03584",
+    "sha256": "391675b08771c6d3528e899056baebdff47bfdd384b71d46398a9fe128c83270"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/README.md",
+      "bytes": 3168,
+      "git_sha": "0703ed219562aec3953093e350c9a4248859e505",
+      "sha256": "7f7af7734ceef7e48d2096f0826e68ed3e5f51ff4a23eb6f13bad44b48a1fbfa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/ad925355-independent-actual-post.json",
+      "bytes": 6973,
+      "git_sha": "0042940e700bb053d989fe97befef31ccbec6a49",
+      "sha256": "31babb9e4bdae246165b3cde3fa77f22995f64fba20c38ac2f1f1a129e63d9c5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/ad925355-root-actual-post.json",
+      "bytes": 10697,
+      "git_sha": "96f6fedeadc037c6dfcc18ceb85cd8540f1fc8fc",
+      "sha256": "d5bb1b410ae729402f21142b4e146bba8bf622061081894c4e0a67cee28a57ee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-independent-audit-01.md",
+      "bytes": 7127,
+      "git_sha": "f6f1c4581463f0ef656b5d5b62fd4035c2251700",
+      "sha256": "039aaefd72597c53ad99805760c9f485d344541639680150057bcb54dded72e4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-independent-format-delta-01.json",
+      "bytes": 972,
+      "git_sha": "33794a7969e565d91286f0269b69f4f4683e9eba",
+      "sha256": "d408fca4ef3478080f66546dad5eb83fbc05bcd7b8d170fa23529956e7d14cf1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-quantifier-audit-01.md",
+      "bytes": 8446,
+      "git_sha": "a695be453ea544e822b92801770fbac671f739f5",
+      "sha256": "d5dd7dd54b7df8d1e0a7f04e867bedfa2da99a92a6b4dfb01d7243e93e4793a6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-reuse-audit-01-before-format.md",
+      "bytes": 15543,
+      "git_sha": "c384dd74ae6766562a9cd7d473ced37a9fea58ac",
+      "sha256": "f793574d4b19cdb0d0b1951646751ff9ee2db765d3893e3fe03f9674ec4837e0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-reuse-audit-01.md",
+      "bytes": 15543,
+      "git_sha": "967383e9baf13bff860032c7bec775288d85f9e7",
+      "sha256": "19557cb679115786652a7c6f56377ce964345e89b684352f59095d5e2cb9c5a1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/convergence-uniform-residual-note-01.md",
+      "bytes": 2037,
+      "git_sha": "291c512d33703ff87d4287185d024ac0228ae6c0",
+      "sha256": "0340e90aff3e1cd597a5803e0a9c177ce43087085a3600a2a8bc0b073d70ffc8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/lean-bridge-next-goals-reuse-review.md",
+      "bytes": 7035,
+      "git_sha": "e8efbb51e9418c42c8250f0934c037f47cf3c9c3",
+      "sha256": "d17c27c917759208b49199137fbdbca1740ba8f29b74c8364633df935e117e67"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/lean-bridge-next-goals.md",
+      "bytes": 9811,
+      "git_sha": "96b79c4ede826d87857de52af0b5c99de479b984",
+      "sha256": "f003f3da80a09ecc41a5be1ea0ef4a7a679316f6248318fb7c6ea6bc6d1ee85b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/manifest.json",
+      "bytes": 8651,
+      "git_sha": "973e03c2709e6f2fb24c903ed6f6f3ef61cb6ee0",
+      "sha256": "8074aad1f390cc260efed035d3ed7cbe603acb746b232f0a2430ad4f6d1a9c62"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/real-pencil-independent-audit-01.md",
+      "bytes": 7143,
+      "git_sha": "c47751c81a11ab413750b87cb18e02bde8309e5c",
+      "sha256": "f5ba11085be099652a9eda74fc62b7a424566b477e01797101794de23d61e8d1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/real-pencil-independent-audit-02.md",
+      "bytes": 2931,
+      "git_sha": "ac8352c70a7ffaed7b3b38914061e4d3cb4ba7d0",
+      "sha256": "a55230e705133ae9d9509ef88de00dc7b89ea14cd7ceceaf89fa1be79b1e209e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/real-pencil-mathematical-audit-01.md",
+      "bytes": 9307,
+      "git_sha": "7bd106304d0a3ad788850afdb3f1d95e3182761b",
+      "sha256": "230248649d10edd63849b6d4d27573289a22a21cab39d00642a796b988f6a8a0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/real-pencil-mathematical-audit-02.md",
+      "bytes": 9535,
+      "git_sha": "508dc0b20db66bde4c2748c565610011aaf20816",
+      "sha256": "218fc4419e504bc0185246df9d8fb173f69f28a6e679b6c4229ace916f25d2c4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/real-pencil-reuse-audit-01.md",
+      "bytes": 16482,
+      "git_sha": "6fc11f24a577fa3bd18765d0d1d9064f28778849",
+      "sha256": "ef724c36cb84ead12a0755b8127257deea4d6090ad039015d8560f9777e8735d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/s1-light-recovery-2147.json",
+      "bytes": 26226,
+      "git_sha": "ad81da265515a87153718f4fa460981f133334ae",
+      "sha256": "64eed9aafd20e12a9a97c430258b86dc202bb7840f8c193ab0b487b1e89f6498"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-wait-handoffs-01/theorem1-signature-audit-01.md",
+      "bytes": 6594,
+      "git_sha": "5b4406f20fb37ef6274735c1b7c502aecf7fbdab",
+      "sha256": "ca35da9abed8f6197c815dc49d68fc5bec89be6ba7fb53999db6cc72fc828ce9"
+    }
+  ],
+  "independent_actual_post": {
+    "bytes": 1857,
+    "git_sha": "fb4904ac5c46fb8d20fda97826b1b466edc5fde9",
+    "sha256": "7578d378958e020da24d37714c54d4fb9df7fa33b4fda533123218b8c2f83255"
+  },
+  "local_post_attempt": {
+    "session": 38046,
+    "result": "UNOBSERVED: exec-server transport disconnected; recovery timed out after 45s",
+    "file_written": "unknown; not represented as successful"
+  },
+  "S1": "Unaccepted; native session recovery failed without a Lean exit code",
+  "T29": "Unaccepted; native not started",
+  "accepted_public_names": 107,
+  "new_native_commands": 0,
+  "new_claims": 0,
+  "Theorem1": "OPEN"
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "Exact identities recorded before the execution transport was lost. No source text is reconstructed here.",
+  "records": [
+    {
+      "path": "recovery-20261206-03/finite-correction-order-audit-01.md",
+      "bytes": 8474,
+      "git_sha": "e6ccab9d7c2bde1831c1279b845060db6d4918bb",
+      "sha256": "c1b70f791f4d1011d77784c19f181ab4a884f02dfb9c2315b64aa709ca033ccd",
+      "status": "Created and read locally before disconnection; exact original not retained in this cloud package"
+    },
+    {
+      "path": "recovery-20261206-03/finite-correction-independent-audit-01.md",
+      "bytes": 5699,
+      "git_sha": "70d31a50dd9ca691bf7f0589bab51893e5078f16",
+      "sha256": "37081ae4a8e80fbc1b602e4bebc90d50be8e49f8f1d46fbc0fb32f80ebfe5871",
+      "status": "Created and re-read locally before disconnection; subsequent root read session4038 returned only transport failure; exact original not retained here"
+    },
+    {
+      "path": "recovery-20261206-03/s1-wait-handoffs-publish-01/root-actual-post.json",
+      "session": 38046,
+      "status": "File creation and command exit unobserved; do not assume this file was written. The separate root-cloud-actual-post.json records a new completed calculation."
+    },
+    {
+      "path": "recovery-20261206-03/s1-wait-handoffs-publish-01/independent-actual-post.json",
+      "bytes": 1857,
+      "git_sha": "fb4904ac5c46fb8d20fda97826b1b466edc5fde9",
+      "sha256": "7578d378958e020da24d37714c54d4fb9df7fa33b4fda533123218b8c2f83255",
+      "status": "Never written locally. Original complete cloud string is included here byte-for-byte, without a final LF."
+    }
+  ],
+  "restoration_rule": "Read any recovered original and check all recorded identities. Preserve missing or unverified states if unavailable. Do not replace a historical file with a rewritten text."
+}
