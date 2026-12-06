@@ -1,0 +1,90 @@
+'CriticalEmbedding.ThirdBatch05.exists_uniform_mark_chord_lower_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch05.isClosed_root_exception_parameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch05.equatorialRetraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.ThirdBatch05.equatorialRetraction_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.ThirdBatch05.equatorialRetraction_of_inner_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch05.equatorialRetraction_neg_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch05.equatorialRetraction_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.ThirdBatch05.equatorialRetraction_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.ThirdBatch05.equatorialRetraction_nonpolar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch05.equatorialRetraction_zero_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch05.continuousAt_equatorialRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch05.exists_uniform_mark_chord_lower_of_bound.{u_1, u_2,
+    u_3} : ∀ {P : Type u_1} {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup.{u_1} P]
+  [inst_1 : NormedSpace.{0, u_1} ℝ P] [inst_2 : NormedAddCommGroup.{u_2} E] [inst_3 : NormedSpace.{0, u_2} ℝ E]
+  [inst_4 : NormedAddCommGroup.{u_3} F] [inst_5 : NormedSpace.{0, u_3} ℝ F] {f : Prod.{u_1, u_2} P E → F}
+  {D : ContinuousLinearMap.{0, 0, max u_2 u_1, u_3} (RingHom.id.{0} ℝ) (Prod.{u_1, u_2} P E) F} {p₀ : P} {z₀ : E}
+  {μ : ℝ},
+  HasStrictFDerivAt.{0, max u_1 u_2, u_3} f D (Prod.mk.{u_1, u_2} p₀ z₀) →
+    LT.lt.{0} 0 μ →
+      (∀ (v : E), LE.le.{0} (HMul.hMul.{0, 0, 0} μ (norm.{u_2} v)) (norm.{u_3} (D (Prod.mk.{u_1, u_2} 0 v)))) →
+        ∃ U,
+          Membership.mem.{u_1, u_1} (nhds.{u_1} p₀) U ∧
+            ∃ V,
+              Membership.mem.{u_2, u_2} (nhds.{u_2} z₀) V ∧
+                ∀ (p : P),
+                  Membership.mem.{u_1, u_1} U p →
+                    ∀ (z : E),
+                      Membership.mem.{u_2, u_2} V z →
+                        ∀ (z' : E),
+                          Membership.mem.{u_2, u_2} V z' →
+                            LE.le.{0}
+                              (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} μ 2)
+                                (norm.{u_2} (HSub.hSub.{u_2, u_2, u_2} z z')))
+                              (norm.{u_3}
+                                (HSub.hSub.{u_3, u_3, u_3} (f (Prod.mk.{u_1, u_2} p z)) (f (Prod.mk.{u_1, u_2} p z'))))
+@CriticalEmbedding.ThirdBatch05.isClosed_root_exception_parameters.{u_1,
+    u_2} : ∀ {P : Type u_1} {K : Type u_2} [inst : TopologicalSpace.{u_1} P] [inst_1 : TopologicalSpace.{u_2} K]
+  [CompactSpace.{u_2} K] {R S : Set.{max u_2 u_1} (Prod.{u_1, u_2} P K)},
+  IsClosed.{max u_1 u_2} R →
+    IsClosed.{max u_1 u_2} S →
+      (∀ (p : P) (z : K),
+          Membership.mem.{max u_2 u_1, max u_1 u_2} R (Prod.mk.{u_1, u_2} p z) →
+            Prod.mk.{u_1, u_2} p z ∉ S →
+              ∃ U,
+                IsOpen.{u_1} U ∧
+                  Membership.mem.{u_1, u_1} U p ∧
+                    ∃ V,
+                      IsOpen.{u_2} V ∧
+                        Membership.mem.{u_2, u_2} V z ∧
+                          ∀ (q : P),
+                            Membership.mem.{u_1, u_1} U q →
+                              ∀ (a : K),
+                                Membership.mem.{u_2, u_2} V a →
+                                  ∀ (b : K),
+                                    Membership.mem.{u_2, u_2} V b →
+                                      Membership.mem.{max u_2 u_1, max u_1 u_2} R (Prod.mk.{u_1, u_2} q a) →
+                                        Membership.mem.{max u_2 u_1, max u_1 u_2} R (Prod.mk.{u_1, u_2} q b) →
+                                          Eq.{u_2 + 1} a b) →
+        IsClosed.{u_1}
+          (Set.ofPred.{u_1} fun p =>
+            (∃ z, Membership.mem.{max u_2 u_1, max u_1 u_2} S (Prod.mk.{u_1, u_2} p z)) ∨
+              ∃ a b,
+                Ne.{u_2 + 1} a b ∧
+                  Membership.mem.{max u_2 u_1, max u_1 u_2} R (Prod.mk.{u_1, u_2} p a) ∧
+                    Membership.mem.{max u_2 u_1, max u_1 u_2} R (Prod.mk.{u_1, u_2} p b))
+@CriticalEmbedding.ThirdBatch05.equatorialRetraction_norm.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] (t : ℝ) (u a : E),
+  Eq.{1} (norm.{u_1} u) 1 →
+    Ne.{u_1 + 1} (HSub.hSub.{u_1, u_1, u_1} a (HSMul.hSMul.{0, u_1, u_1} (inner.{0, u_1} ℝ u a) u)) 0 →
+      Membership.mem.{0, 0} (Set.Icc.{0} 0 1) t →
+        Eq.{1} (norm.{u_1} (CriticalEmbedding.ThirdBatch05.equatorialRetraction.{u_1} t u a)) (norm.{u_1} a)
+@CriticalEmbedding.ThirdBatch05.continuousAt_equatorialRetraction.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] (t : ℝ) (u a : E),
+  Ne.{u_1 + 1} (HSub.hSub.{u_1, u_1, u_1} a (HSMul.hSMul.{0, u_1, u_1} (inner.{0, u_1} ℝ u a) u)) 0 →
+    ContinuousAt.{u_1, u_1} (fun p => CriticalEmbedding.ThirdBatch05.equatorialRetraction.{u_1} p.1 p.2.1 p.2.2)
+      (Prod.mk.{0, u_1} t (Prod.mk.{u_1, u_1} u a))

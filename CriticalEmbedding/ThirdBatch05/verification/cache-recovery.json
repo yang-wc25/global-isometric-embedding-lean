@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+    "exe",
+    "cache",
+    "get",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+    "Mathlib.Analysis.InnerProductSpace.Continuous",
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.LinearAlgebra.BilinearForm.Properties",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Constructions.SumProd"
+  ],
+  "exit_code": 0,
+  "seconds": 36.24544596672058,
+  "lock_inode": 934756
+}

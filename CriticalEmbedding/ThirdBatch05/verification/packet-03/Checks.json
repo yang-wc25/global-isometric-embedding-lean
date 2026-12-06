@@ -1,0 +1,26 @@
+{
+  "module": "Checks",
+  "base_sha": "bad0dc039942362c6f631a15e9348c697ef54f04",
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/Checks.olean",
+    "CriticalEmbedding/ThirdBatch05/Checks.lean"
+  ],
+  "cwd": "/workspace/scratch/ec7446f7885e/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 2.7325539588928223,
+  "source_sha256": "b6b6530f4bc77980c60e3543c1fb9fa03059257d1240ebc1382ef3ed680f048a",
+  "source_git_blob": "dc061ce1e6370bb0352ade2a9c75b724fdbeb489",
+  "source_unchanged": true,
+  "lock_device": 65040,
+  "lock_inode": 934756,
+  "log_bytes": 8054,
+  "log_sha256": "d3d4088b3f3d4ad373f76a411849a65fa44ef5e1884f98fefa2b911d57247c4e",
+  "olean_sha256": "1dbe3510f2cee94f0d061e8dd2a037c061b2bbebc0575154267089e53684d339"
+}

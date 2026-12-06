@@ -8,7 +8,8 @@ No shared definition, lakefile, root DAG, old module, branch, or other lease is 
 
 Exactly three direct gpt-6.2-astra ultra agents:
 - reuse_bridge: exact reuse and actual-radius equatorial formula;
-- proof: the arbitrary-dimensional uniform marked chord bound only;
+- proof: the arbitrary-dimensional uniform marked chord bound and the later
+  registered K2 consumer; no duplicate finite-dimensional producer;
 - audit: independent source/signature/axiom review.
 No child agents, additional teams, periodic reporting or automatic wakes.
 
@@ -23,7 +24,8 @@ The initial commit contained only phase-one documents. Subsequent native gates
 and the independent U1 source release are recorded in U1_RELEASE.md. Other
 local packets continue separately; their historical or pending results are not
 counted as part of that one-declaration release. See BLUEPRINT.md and dag.json
-for precise edges.
+for precise edges. RELEASE.md records the later 18-declaration packet and
+its actual independent-prefix checks; K2 remains outside that release.
 Theorem1 remains open; no fatal counterexample has been independently verified.
 
 ## Simultaneous-claim correction

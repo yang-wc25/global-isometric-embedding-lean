@@ -1,0 +1,6 @@
+CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean:81:0: error: Not a definitional equality: the left-hand side
+  ↑((nonpolarEquatorialHomotopy u R hu) (t, a))
+is not definitionally equal to the right-hand side
+  equatorialRetraction (↑t) u ↑a
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.

@@ -1,19 +1,15 @@
-# Third batch 05: model leaves for BadCover and Equator
+# Third batch 05: complementary marked-root and equator leaves
 
-Status at 2026-12-06 16:45 UTC: U1, K1, and E1 have each passed native Lean
-compilation with `-DwarningAsError=true` at the pinned toolchain. The first
-All/Checks entry and all eleven actual axiom queries passed; only the standard
-`propext`, `Classical.choice`, and `Quot.sound` were reported. E1H first returned native exit 1 for an incorrect explicit argument to
-`ContinuousAt.comp`. The exact failed source and diagnostic were preserved;
-the one-argument repair is awaiting recompilation. Its expanded reader,
-Lake integration/default build and fresh-prefix verification are pending.
-The published phase-one snapshot is commit `9ada607fcffe86521c6c8625c0f011717e5c8e41`.
-The GitHub API resumed at 16:42 UTC. Main was refreshed to
-`65a491cb1d53bda4c78cf98d9eb5d318b7bb3c5b` (12,232 nontruncated tree entries,
-639 Issue comments); all shared control, root-entry and pinned configuration
-blobs match the previous intake. The mathematical sources remain local at this
-checkpoint. Exact successful and unsuccessful process receipts are in the local
-`verification/` directory; historical failures are retained.
+Status at 2026-12-06 17:19 UTC: the five U1/K1/E1/E1H/E1N production
+modules have 18 declarations verified by strict native Lean, explicit owned
+Lake with --wfail, all actual axiom queries and a fresh nine-module output
+prefix. U1 is already on main at 7793831c64ea1a9e96f47eb5c00ccff357395841;
+the other seventeen declarations are the current continuation packet.
+The unchanged default lake build passed separately. See RELEASE.md and
+AUDIT.md for precise scope, byte identities, actual receipts and retained
+failures. K2 remains a separate unverified local consumer candidate; the
+prescribed-metric endpoint remains open.
+
 This is an extension of the existing DAG, not a replacement ledger.
 The public DAG and theorem entry remain unfrozen and unchanged.
 
@@ -209,8 +205,10 @@ to have been established. The finite-dimensional producer is not duplicated.
 `E1N_BLUEPRINT.md` specifies the actual E1 formula's naturality under a real
 linear isometry. It adds no moving-incidence or projective-gluing ownership.
 These heads were registered in Issue 1 comment 7461022390 after the latest
-claim review. The exact heads and dependency edges were reviewed before implementation;
-their Lean proof bodies remain unwritten at this checkpoint.
+claim review. The exact heads and dependency edges were reviewed before implementation,
+when both proof bodies were still unwritten. E1N is now included in the verified
+18-declaration packet. K2 has a complete local candidate but has not undergone
+native verification and is excluded from that packet.
 
 ## Execution and release gates
 

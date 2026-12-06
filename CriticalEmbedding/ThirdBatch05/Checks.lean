@@ -1,0 +1,39 @@
+module
+
+public import CriticalEmbedding.ThirdBatch05.All
+
+#print axioms CriticalEmbedding.ThirdBatch05.exists_uniform_mark_chord_lower_of_bound
+#print axioms CriticalEmbedding.ThirdBatch05.isClosed_root_exception_parameters
+#print axioms CriticalEmbedding.ThirdBatch05.equatorialRetraction
+#print axioms CriticalEmbedding.ThirdBatch05.equatorialRetraction_one
+#print axioms CriticalEmbedding.ThirdBatch05.equatorialRetraction_of_inner_eq_zero
+#print axioms CriticalEmbedding.ThirdBatch05.equatorialRetraction_neg_axis
+#print axioms CriticalEmbedding.ThirdBatch05.equatorialRetraction_inner
+#print axioms CriticalEmbedding.ThirdBatch05.equatorialRetraction_norm
+#print axioms CriticalEmbedding.ThirdBatch05.equatorialRetraction_nonpolar
+#print axioms CriticalEmbedding.ThirdBatch05.equatorialRetraction_zero_inner
+#print axioms CriticalEmbedding.ThirdBatch05.continuousAt_equatorialRetraction
+#print axioms CriticalEmbedding.ThirdBatch05.NonpolarSphere
+#print axioms CriticalEmbedding.ThirdBatch05.nonpolarEquator
+#print axioms CriticalEmbedding.ThirdBatch05.equatorProjection
+#print axioms CriticalEmbedding.ThirdBatch05.equatorProjection_comp_subtypeVal
+#print axioms CriticalEmbedding.ThirdBatch05.nonpolarEquatorialHomotopy
+#print axioms CriticalEmbedding.ThirdBatch05.nonpolarEquatorialHomotopy_apply
+#print axioms CriticalEmbedding.ThirdBatch05.equatorialRetraction_map_linearIsometry
+
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.exists_uniform_mark_chord_lower_of_bound
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.isClosed_root_exception_parameters
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.equatorialRetraction_norm
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.continuousAt_equatorialRetraction
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.equatorProjection_comp_subtypeVal
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.nonpolarEquatorialHomotopy
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.nonpolarEquatorialHomotopy_apply
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.equatorialRetraction_map_linearIsometry

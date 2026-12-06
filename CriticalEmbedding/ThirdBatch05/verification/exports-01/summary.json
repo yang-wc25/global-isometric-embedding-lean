@@ -1,0 +1,54 @@
+[
+  {
+    "module": "All",
+    "base_sha": "9ada607fcffe86521c6c8625c0f011717e5c8e41",
+    "command": [
+      "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/All.olean",
+      "CriticalEmbedding/ThirdBatch05/All.lean"
+    ],
+    "cwd": "/workspace/scratch/ec7446f7885e/repo",
+    "exit_code": 0,
+    "elapsed_seconds": 45.94669151306152,
+    "source_sha256": "7890d4f46333d1ac3a466713fc2e6e5030769cf6b52961cdade2380cba4bdb1a",
+    "source_git_blob": "2e4a9707d2cd6948ecc07fb499316c5f0dc357d7",
+    "source_unchanged": true,
+    "lock_device": 65040,
+    "lock_inode": 934756,
+    "log_bytes": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "olean_sha256": "eec288485075bf67f1235a311eb83ec9ce4ab30df89d3cc4d4c2d02b9a32d9f9"
+  },
+  {
+    "module": "Checks",
+    "base_sha": "9ada607fcffe86521c6c8625c0f011717e5c8e41",
+    "command": [
+      "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/Checks.olean",
+      "CriticalEmbedding/ThirdBatch05/Checks.lean"
+    ],
+    "cwd": "/workspace/scratch/ec7446f7885e/repo",
+    "exit_code": 0,
+    "elapsed_seconds": 5.037126064300537,
+    "source_sha256": "e8f6c3175f16438fbbc4bc6c54dfecc2321aee614d7e7c45f4fa2019f8889f42",
+    "source_git_blob": "085e9627b44282f7d7e0e25a947eb027b6560dde",
+    "source_unchanged": true,
+    "lock_device": 65040,
+    "lock_inode": 934756,
+    "log_bytes": 5590,
+    "log_sha256": "023f9dacbd9ab5330124618588ed8c66a4a3aefeeb2487c53c63c38b0198e456",
+    "olean_sha256": "1dbe3510f2cee94f0d061e8dd2a037c061b2bbebc0575154267089e53684d339"
+  }
+]

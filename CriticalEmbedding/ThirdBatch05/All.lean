@@ -1,0 +1,7 @@
+module
+
+public import CriticalEmbedding.ThirdBatch05.UniformMarkSeparation
+public import CriticalEmbedding.ThirdBatch05.CompactRootExceptions
+public import CriticalEmbedding.ThirdBatch05.EquatorialRetraction
+public import CriticalEmbedding.ThirdBatch05.EquatorialHomotopy
+public import CriticalEmbedding.ThirdBatch05.EquatorialNaturality

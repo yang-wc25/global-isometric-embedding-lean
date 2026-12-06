@@ -1,0 +1,9 @@
+CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean:43:6: error: Application type mismatch: The argument
+  Continuous.continuousAt hinputs
+has type
+  ContinuousAt inputs ?m.204
+but is expected to have type
+  ContinuousAt (Prod.mk ↑q.1) (u, ↑q.2)
+in the application
+  ContinuousAt.comp (continuousAt_equatorialRetraction (↑q.1) u (↑q.2) q.2.property.right)
+    (Continuous.continuousAt hinputs)

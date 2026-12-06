@@ -1,0 +1,38 @@
+{
+  "commit": "bad0dc039942362c6f631a15e9348c697ef54f04",
+  "parent": "dd24510992004554d6ee579f8712a73d3d8a8e8e",
+  "tree": "fa725949bf89537b4676989db0f80198bc706e04",
+  "checks": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/BLUEPRINT.md",
+      "exact": true,
+      "sha": "5ed1f96d7ccd52dad765d0b21129c611016d6169",
+      "chars": 12004
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "exact": true,
+      "sha": "f9c77dec5d62446a11895ce4381e545aacc7d104",
+      "chars": 5371
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/K2_BLUEPRINT.md",
+      "exact": true,
+      "sha": "c903f475ac4dda1d06aafb3f1401abd095b9a038",
+      "chars": 5013
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/E1N_BLUEPRINT.md",
+      "exact": true,
+      "sha": "b55e6a2bc127fe9771e766680f06a8030e738c48",
+      "chars": 2201
+    }
+  ],
+  "unowned_changes": [],
+  "additions": [
+    "CriticalEmbedding/ThirdBatch05/E1N_BLUEPRINT.md",
+    "CriticalEmbedding/ThirdBatch05/K2_BLUEPRINT.md"
+  ],
+  "expected_sha": "dd24510992004554d6ee579f8712a73d3d8a8e8e",
+  "force": false
+}

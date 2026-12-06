@@ -4,7 +4,7 @@
   "parent_graph": "CriticalEmbedding/Stress/Phase1/Nodes.json",
   "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460505316",
   "namespace": "CriticalEmbedding.ThirdBatch05",
-  "phase": "U1-independent-release-verified-other-local-packets-continue",
+  "phase": "eighteen-declarations-native-and-fresh-verified",
   "nodes": [
     {
       "id": "T05-U1",
@@ -21,11 +21,13 @@
       ],
       "output": "shared parameter/mark neighborhoods and mu/2 chord lower bound",
       "owner": "proof",
-      "status": "strict-library-default-and-actual-axiom-gates-passed",
+      "status": "strict-library-actual-standard-axioms-and-fresh-prefix-verified",
       "verification": "verification/first-06/UniformMarkSeparation.json",
-      "axiom_reader": "verification/u1-release-01/U1OnlyChecks.log",
+      "axiom_reader": "verification/independent-18-01/CriticalEmbedding__ThirdBatch05__Checks.log",
       "release_note": "U1_RELEASE.md",
-      "source_git_blob": "cce69086805b2272fc2b5551a08025aea4907535"
+      "source_git_blob": "cce69086805b2272fc2b5551a08025aea4907535",
+      "fresh_verification": "verification/independent-18-01/summary.json",
+      "library_verification": "verification/packet-05/lake-owned.json"
     },
     {
       "id": "T05-K1",
@@ -43,9 +45,11 @@
       ],
       "output": "closed projection of singular roots union parameters with distinct double roots",
       "owner": "root",
-      "status": "strict-compiled-actual-standard-axioms-verified",
+      "status": "strict-library-actual-standard-axioms-and-fresh-prefix-verified",
       "verification": "verification/first-06/CompactRootExceptions.json",
-      "axiom_reader": "verification/exports-01/Checks.log"
+      "axiom_reader": "verification/independent-18-01/CriticalEmbedding__ThirdBatch05__Checks.log",
+      "fresh_verification": "verification/independent-18-01/summary.json",
+      "library_verification": "verification/packet-05/lake-owned.json"
     },
     {
       "id": "T05-E1",
@@ -62,9 +66,12 @@
       ],
       "output": "actual-radius nonpolar single-sphere equatorial deformation, axis-sign invariant",
       "owner": "reuse_bridge",
-      "status": "strict-compiled-actual-standard-axioms-verified",
-      "verification": "verification/equator-repair-01/EquatorialRetraction.json",
-      "axiom_reader": "verification/exports-01/Checks.log"
+      "status": "strict-library-actual-standard-axioms-and-fresh-prefix-verified",
+      "verification": "verification/packet-05/EquatorialRetraction.json",
+      "axiom_reader": "verification/independent-18-01/CriticalEmbedding__ThirdBatch05__Checks.log",
+      "fresh_verification": "verification/independent-18-01/summary.json",
+      "library_verification": "verification/packet-05/lake-owned.json",
+      "historical_verification": "verification/equator-repair-01/EquatorialRetraction.json"
     },
     {
       "id": "T05-E1H",
@@ -76,11 +83,14 @@
       ],
       "output": "typed continuous projection and equator-relative homotopy on the same nonpolar sphere",
       "owner": "reuse_bridge",
-      "status": "first-native-failed-api-argument-repaired-recompile-queued",
+      "status": "strict-library-actual-standard-axioms-and-fresh-prefix-verified",
       "claim_scope": "refinement of already claimed E1 single-sphere output; no new geometric ownership",
       "local_interface_recorded_utc": "2026-12-06T16:37:37Z",
       "remote_registration": "refinement of existing E1; appendix written before local proof during API rate-limit interruption",
-      "first_native": "verification/packet-01/EquatorialHomotopy.json"
+      "first_native": "verification/packet-01/EquatorialHomotopy.json",
+      "fresh_verification": "verification/independent-18-01/summary.json",
+      "axiom_reader": "verification/independent-18-01/CriticalEmbedding__ThirdBatch05__Checks.log",
+      "library_verification": "verification/packet-05/lake-owned.json"
     },
     {
       "id": "T05-K2",
@@ -95,10 +105,12 @@
       ],
       "output": "closed double-or-singular zero parameter set for one actual ambient C1 equation on a compact mark subset",
       "owner": "proof",
-      "status": "reviewed-head-zero-proof-bodies",
+      "status": "complete-local-candidate-native-not-run-not-in-eighteen-release",
       "upstream_public_name": "CriticalEmbedding.ThirdBatch01.exists_uniform_vertical_chord_lower",
       "upstream_module": "CriticalEmbedding.ThirdBatch01.ParametricRootSeparation",
-      "upstream_status": "owner confirmed exact local producer blob 3947d5d401d1d04e8c8f9e4a543e4fadcf697b52; awaiting its main publication"
+      "upstream_status": "owner confirmed exact local producer blob 3947d5d401d1d04e8c8f9e4a543e4fadcf697b52; awaiting its main publication",
+      "candidate_source_git_blob": "456bcbed80802f45f8c917e87f9cd553361853b5",
+      "publication_gate": "actual ThirdBatch01 source on main, then strict/native/axiom gates; no placeholder dependency"
     },
     {
       "id": "T05-E1N",
@@ -112,7 +124,10 @@
       ],
       "output": "equivariance of the same total formula under an arbitrary real linear isometry",
       "owner": "reuse_bridge",
-      "status": "reviewed-head-zero-proof-bodies"
+      "status": "strict-library-actual-standard-axioms-and-fresh-prefix-verified",
+      "fresh_verification": "verification/independent-18-01/summary.json",
+      "axiom_reader": "verification/independent-18-01/CriticalEmbedding__ThirdBatch05__Checks.log",
+      "library_verification": "verification/packet-05/lake-owned.json"
     }
   ],
   "unpaid": [
@@ -137,8 +152,10 @@
       "completion": "not claimed"
     }
   ],
-  "local_status_time_utc": "2026-12-06T16:45:21Z",
+  "local_status_time_utc": "2026-12-06T17:19:34Z",
   "published_phase_one_commit": "9ada607fcffe86521c6c8625c0f011717e5c8e41",
-  "latest_intake_main": "65a491cb1d53bda4c78cf98d9eb5d318b7bb3c5b",
-  "continuation_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461022390"
+  "latest_intake_main": "9d5a55c5e917aadd5a58b73e2bd4b43a7b47fa99",
+  "continuation_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461022390",
+  "release_note": "RELEASE.md",
+  "published_U1_commit": "7793831c64ea1a9e96f47eb5c00ccff357395841"
 }

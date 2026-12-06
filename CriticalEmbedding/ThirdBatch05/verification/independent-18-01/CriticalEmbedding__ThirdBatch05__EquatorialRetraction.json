@@ -1,0 +1,24 @@
+{
+  "module": "CriticalEmbedding.ThirdBatch05.EquatorialRetraction",
+  "base_sha": "7793831c64ea1a9e96f47eb5c00ccff357395841",
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/independent-18-01/compiled/CriticalEmbedding/ThirdBatch05/EquatorialRetraction.olean",
+    "CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean"
+  ],
+  "cwd": "/workspace/scratch/ec7446f7885e/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 3.267017126083374,
+  "source_sha256": "7a4009c0210f9e8b28d6ef32126490500eb4b7427f21ac7f1a7366cdaa59ae63",
+  "source_git_blob": "475c7841a52000cfa31f9b96dcf33d66cfe295b8",
+  "source_unchanged": true,
+  "log_bytes": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "olean_sha256": "df341b76ddb14a86160ce08eb368cb3da78b3dba48efa84a810e884c6ecfbc6a",
+  "lock_device": 65040,
+  "lock_inode": 934756
+}

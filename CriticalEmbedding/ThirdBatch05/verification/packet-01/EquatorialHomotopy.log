@@ -1,0 +1,8 @@
+CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean:42:80: error: Application type mismatch: The argument
+  q
+has type
+  ↑unitInterval × NonpolarSphere u R
+of sort `Type u_1` but is expected to have type
+  ContinuousAt (Prod.mk ↑q.1) (u, ↑q.2)
+of sort `Prop` in the application
+  ContinuousAt.comp (continuousAt_equatorialRetraction (↑q.1) u (↑q.2) q.2.property.right) q

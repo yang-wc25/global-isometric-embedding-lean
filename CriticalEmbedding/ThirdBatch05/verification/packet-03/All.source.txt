@@ -1,0 +1,4 @@
+import CriticalEmbedding.ThirdBatch05.UniformMarkSeparation
+import CriticalEmbedding.ThirdBatch05.CompactRootExceptions
+import CriticalEmbedding.ThirdBatch05.EquatorialRetraction
+import CriticalEmbedding.ThirdBatch05.EquatorialHomotopy

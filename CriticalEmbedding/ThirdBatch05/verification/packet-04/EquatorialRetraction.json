@@ -1,0 +1,26 @@
+{
+  "module": "EquatorialRetraction",
+  "base_sha": "bad0dc039942362c6f631a15e9348c697ef54f04",
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/EquatorialRetraction.olean",
+    "CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean"
+  ],
+  "cwd": "/workspace/scratch/ec7446f7885e/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 10.027221441268921,
+  "source_sha256": "fc4b84569af536b90e1399382530d9b68877b2348d2b034e2f167c686c3d033b",
+  "source_git_blob": "1e66cf4457665aeb6319717db38625473b7fda06",
+  "source_unchanged": true,
+  "lock_device": 65040,
+  "lock_inode": 934756,
+  "log_bytes": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "olean_sha256": "d1d2fac131ca711841543b35d0174838502f5ccc62ddc5a8983221d5a1254bc4"
+}

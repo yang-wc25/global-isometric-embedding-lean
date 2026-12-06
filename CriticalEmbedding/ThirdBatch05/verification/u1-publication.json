@@ -1,0 +1,126 @@
+{
+  "commit": "7793831c64ea1a9e96f47eb5c00ccff357395841",
+  "parent": "6eac20c2136966738c8c63d65b1ac4aaf117f73e",
+  "tree": "42667ee2abf3439ffb554c9891d4f6a3f758baf7",
+  "expected_sha": "6eac20c2136966738c8c63d65b1ac4aaf117f73e",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean",
+      "sha": "cce69086805b2272fc2b5551a08025aea4907535",
+      "exact": true,
+      "chars": 2041
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/U1OnlyChecks.lean",
+      "sha": "96c395922e1b95ce8fb45b476e40a586c2cc0d15",
+      "exact": true,
+      "chars": 275
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/U1_RELEASE.md",
+      "sha": "49d5bc51ce89008d18961f17bce301742147f061",
+      "exact": true,
+      "chars": 4768
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verify.py",
+      "sha": "a45af5ffaf4d2996343c3fc19b6f4c7c9793e8a1",
+      "exact": true,
+      "chars": 5811
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "sha": "ce8d1d03374ff2c9d05088041382125d9615f00d",
+      "exact": true,
+      "chars": 5709
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/CLAIM.md",
+      "sha": "956796b713ae6d6da974021e26a1cfb1a06d455c",
+      "exact": true,
+      "chars": 1944
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/UniformMarkSeparation.json",
+      "sha": "1ae59cd79353d6cff5fac9413c7900460d067d14",
+      "exact": true,
+      "chars": 986
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/UniformMarkSeparation.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "exact": true,
+      "chars": 0
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/pre-release-environment.json",
+      "sha": "4bd90bada37bd47e3328e7190f3bc7281158c765",
+      "exact": true,
+      "chars": 4632
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/U1OnlyChecks.json",
+      "sha": "1a02a76052fe73f66c4990c8562e0bd2cccb18c9",
+      "exact": true,
+      "chars": 962
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/U1OnlyChecks.log",
+      "sha": "0e884929243df291cc66db7bf500e488741c98f3",
+      "exact": true,
+      "chars": 1622
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-default.json",
+      "sha": "7d35af5ba7831dd1c7894eebc9635659e2fd5f69",
+      "exact": true,
+      "chars": 2016
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-default.log",
+      "sha": "013e0532c2a80994a5affeb99923fcf980ccd0e0",
+      "exact": true,
+      "chars": 1904
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-u1.json",
+      "sha": "e6c0cc6685d1a5ee6c2e6c0a6df9367ec4789858",
+      "exact": true,
+      "chars": 2138
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-u1.log",
+      "sha": "88f0c16aecfcac12d4388af591170a3828d1ef29",
+      "exact": true,
+      "chars": 1855
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/summary.json",
+      "sha": "50aaa693cade1695738e076f1cfccc374bf61b58",
+      "exact": true,
+      "chars": 5304
+    }
+  ],
+  "unowned_changes": [],
+  "added": [
+    "CriticalEmbedding/ThirdBatch05/U1OnlyChecks.lean",
+    "CriticalEmbedding/ThirdBatch05/U1_RELEASE.md",
+    "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean",
+    "CriticalEmbedding/ThirdBatch05/verification/first-06/UniformMarkSeparation.json",
+    "CriticalEmbedding/ThirdBatch05/verification/first-06/UniformMarkSeparation.log",
+    "CriticalEmbedding/ThirdBatch05/verification/pre-release-environment.json",
+    "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/U1OnlyChecks.json",
+    "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/U1OnlyChecks.log",
+    "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-default.json",
+    "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-default.log",
+    "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-u1.json",
+    "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/lake-u1.log",
+    "CriticalEmbedding/ThirdBatch05/verification/u1-release-01/summary.json",
+    "CriticalEmbedding/ThirdBatch05/verify.py"
+  ],
+  "modified": [
+    "CriticalEmbedding/ThirdBatch05/dag.json",
+    "CriticalEmbedding/ThirdBatch05/CLAIM.md"
+  ]
+}

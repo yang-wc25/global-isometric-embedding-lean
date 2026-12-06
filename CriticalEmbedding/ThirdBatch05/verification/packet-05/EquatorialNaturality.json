@@ -1,0 +1,26 @@
+{
+  "module": "EquatorialNaturality",
+  "base_sha": "bad0dc039942362c6f631a15e9348c697ef54f04",
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/EquatorialNaturality.olean",
+    "CriticalEmbedding/ThirdBatch05/EquatorialNaturality.lean"
+  ],
+  "cwd": "/workspace/scratch/ec7446f7885e/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 3.0883407592773438,
+  "source_sha256": "b6b9a7a13ed97708c0d03c28f86f106ed9abb0b7a89e1b3e6c706d8c8b2d0d27",
+  "source_git_blob": "3241146c0ffb6d4470c7e1963cd3a301885296f8",
+  "source_unchanged": true,
+  "lock_device": 65040,
+  "lock_inode": 934756,
+  "log_bytes": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "olean_sha256": "751b5008811b1a65e81bbf112af11b04038b06a6bca3b189b28147e03b8b67bf"
+}

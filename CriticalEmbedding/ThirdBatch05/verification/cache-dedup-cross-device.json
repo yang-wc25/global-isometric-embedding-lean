@@ -1,0 +1,12 @@
+{
+  "action": "replace only owned cross-device duplicate cache objects by symlinks to the stable shared cache paths",
+  "content_equality_checked_before_every_replacement": true,
+  "other_owner_file_contents_unchanged": true,
+  "files": 34058,
+  "duplicate_logical_bytes": 2049112677,
+  "skipped": 0,
+  "available_before": 427036672,
+  "available_after": 2446483456,
+  "seconds": 39.28923964500427,
+  "file_manifest_sha256": "5ca528727d50f613266de991239082aab75381142050e0a97387aeddb54bb99b"
+}

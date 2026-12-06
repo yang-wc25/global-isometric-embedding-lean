@@ -26,3 +26,36 @@ The initial 601-comment snapshot was superseded by the explicit simultaneous-cla
 split in Issue comment 7460570369. See BLUEPRINT.md: this window implements only
 U1; ThirdBatch01 receives the finite-dimensional and filter consumers. K1 is a
 new generic compact-mark topological bridge, not ownership of geometric T.
+
+## Proper projection of the surviving incidence at TeX line 1531
+
+Let `P` and `K` be topological spaces with `[CompactSpace K]`, and let
+`hR : IsClosed R` for `R : Set (P × K)`. The first projection on `R` is
+proper even when a parameter has multiple roots. The pinned Mathlib proof
+combines `isProperMap_fst_of_compactSpace` with `IsProperMap.restrict`.
+Its closed image follows from `IsProperMap.isClosed_range`.
+[Proper-map declarations](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Maps/Proper/Basic.lean#L278-L286) · [First projection](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Maps/Proper/Basic.lean#L322-L325)
+
+When each parameter has at most one root, equality of the first coordinates
+forces equality of the marks. `Prod.ext` and `Subtype.ext` then give
+`hinj : Function.Injective (fun x : R ↦ x.val.1)`. The anonymous use at the
+geometric call site has the following form.
+
+```lean
+have hp : IsProperMap (fun x : R ↦ x.val.1) :=
+  isProperMap_fst_of_compactSpace.restrict hR
+have he : Topology.IsClosedEmbedding (fun x : R ↦ x.val.1) :=
+  Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
+    hp.continuous hinj hp.isClosedMap
+have hΔ : IsClosed (Set.range (fun x : R ↦ x.val.1)) := hp.isClosed_range
+```
+
+This argument allows empty fibers and an empty mark space. It uses neither
+a Hausdorff assumption on the spaces nor compactness of the parameter space.
+The original Stress application must identify the given topology of its
+surviving incidence `J′` with the subtype topology on the actual closed zero
+locus in `H′ × B`, verify unique marks there, and prove that the projection
+is a smooth immersion. The normal quotient and transversality of the small
+slice remain geometric inputs as well. This is a source-level reuse note with
+no additional Lean declaration or build.
+[Closed embedding criterion](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Maps/Basic.lean#L847-L857) · [Fixed manuscript](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex#L1531)

@@ -1,0 +1,26 @@
+{
+  "module": "EquatorialHomotopy",
+  "base_sha": "bad0dc039942362c6f631a15e9348c697ef54f04",
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.olean",
+    "CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean"
+  ],
+  "cwd": "/workspace/scratch/ec7446f7885e/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 4.474375247955322,
+  "source_sha256": "e2f4781565c4827a52bd56c3c80c5de31d427cb686a708637956a51a8a025e86",
+  "source_git_blob": "140a552889437316262e97a608501faa4e743506",
+  "source_unchanged": true,
+  "lock_device": 65040,
+  "lock_inode": 934756,
+  "log_bytes": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "olean_sha256": "d861daf9106013c08cbf5fa08d2efe71e32089a81d896703e9d743856c803aee"
+}

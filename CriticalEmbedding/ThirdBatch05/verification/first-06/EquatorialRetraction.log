@@ -1,0 +1,26 @@
+CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean:32:30: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean:32:34: error: Unused tactic linter: `abel` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean:44:48: error: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_sub_right, real_inner_smul_right, hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean:49:32: error: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [equatorialRetraction, inner_add_right, real_inner_smul_right, inner_perpendicular u a hu, hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean:77:21: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean:77:25: error: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

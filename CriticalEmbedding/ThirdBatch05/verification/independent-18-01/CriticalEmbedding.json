@@ -1,0 +1,24 @@
+{
+  "module": "CriticalEmbedding",
+  "base_sha": "7793831c64ea1a9e96f47eb5c00ccff357395841",
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/verification/independent-18-01/compiled/CriticalEmbedding.olean",
+    "CriticalEmbedding.lean"
+  ],
+  "cwd": "/workspace/scratch/ec7446f7885e/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 4.775733709335327,
+  "source_sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+  "source_git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+  "source_unchanged": true,
+  "log_bytes": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "olean_sha256": "ab8cc13b6d714f0d64d08da431085c30a704c6286b2bf5a0055661ffedc5a3e2",
+  "lock_device": 65040,
+  "lock_inode": 934756
+}

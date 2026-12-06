@@ -1,0 +1,143 @@
+✔ [2107/2112] Built CriticalEmbedding.ThirdBatch05.CompactRootExceptions (1.2s)
+✔ [2108/2112] Built CriticalEmbedding.ThirdBatch05.UniformMarkSeparation (2.3s)
+⚠ [2109/2112] Building CriticalEmbedding.ThirdBatch05.EquatorialRetraction (2.0s)
+warning: CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean: imports `Mathlib.Analysis.InnerProductSpace.Continuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/ec7446f7885e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean /workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean -o /workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/EquatorialRetraction.olean -i /workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/EquatorialRetraction.ilean -c /workspace/scratch/ec7446f7885e/repo/.lake/build/ir/CriticalEmbedding/ThirdBatch05/EquatorialRetraction.c --setup /workspace/scratch/ec7446f7885e/repo/.lake/build/ir/CriticalEmbedding/ThirdBatch05/EquatorialRetraction.setup.json --json
+⚠ [2110/2112] Building CriticalEmbedding.ThirdBatch05.EquatorialHomotopy (2.4s)
+warning: CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean: imports `Mathlib.Topology.Homotopy.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/ec7446f7885e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean /workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/ec7446f7885e/repo/CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean -o /workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.olean -i /workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.ilean -c /workspace/scratch/ec7446f7885e/repo/.lake/build/ir/CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.c --setup /workspace/scratch/ec7446f7885e/repo/.lake/build/ir/CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.setup.json --json
+✔ [2111/2112] Built CriticalEmbedding.ThirdBatch05.All (1.8s)
+ℹ [2112/2112] Built CriticalEmbedding.ThirdBatch05.Checks (1.8s)
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:3:0: 'CriticalEmbedding.ThirdBatch05.exists_uniform_mark_chord_lower_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:4:0: 'CriticalEmbedding.ThirdBatch05.isClosed_root_exception_parameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:5:0: 'CriticalEmbedding.ThirdBatch05.equatorialRetraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:6:0: 'CriticalEmbedding.ThirdBatch05.equatorialRetraction_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:7:0: 'CriticalEmbedding.ThirdBatch05.equatorialRetraction_of_inner_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:8:0: 'CriticalEmbedding.ThirdBatch05.equatorialRetraction_neg_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:9:0: 'CriticalEmbedding.ThirdBatch05.equatorialRetraction_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:10:0: 'CriticalEmbedding.ThirdBatch05.equatorialRetraction_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:11:0: 'CriticalEmbedding.ThirdBatch05.equatorialRetraction_nonpolar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:12:0: 'CriticalEmbedding.ThirdBatch05.equatorialRetraction_zero_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:13:0: 'CriticalEmbedding.ThirdBatch05.continuousAt_equatorialRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:14:0: 'CriticalEmbedding.ThirdBatch05.NonpolarSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:15:0: 'CriticalEmbedding.ThirdBatch05.nonpolarEquator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:16:0: 'CriticalEmbedding.ThirdBatch05.equatorProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:17:0: 'CriticalEmbedding.ThirdBatch05.equatorProjection_comp_subtypeVal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:18:0: 'CriticalEmbedding.ThirdBatch05.nonpolarEquatorialHomotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:19:0: 'CriticalEmbedding.ThirdBatch05.nonpolarEquatorialHomotopy_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:22:0: @CriticalEmbedding.ThirdBatch05.exists_uniform_mark_chord_lower_of_bound.{u_1, u_2,
+    u_3} : ∀ {P : Type u_1} {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup.{u_1} P]
+  [inst_1 : NormedSpace.{0, u_1} ℝ P] [inst_2 : NormedAddCommGroup.{u_2} E] [inst_3 : NormedSpace.{0, u_2} ℝ E]
+  [inst_4 : NormedAddCommGroup.{u_3} F] [inst_5 : NormedSpace.{0, u_3} ℝ F] {f : Prod.{u_1, u_2} P E → F}
+  {D : ContinuousLinearMap.{0, 0, max u_2 u_1, u_3} (RingHom.id.{0} ℝ) (Prod.{u_1, u_2} P E) F} {p₀ : P} {z₀ : E}
+  {μ : ℝ},
+  HasStrictFDerivAt.{0, max u_1 u_2, u_3} f D (Prod.mk.{u_1, u_2} p₀ z₀) →
+    LT.lt.{0} 0 μ →
+      (∀ (v : E), LE.le.{0} (HMul.hMul.{0, 0, 0} μ (norm.{u_2} v)) (norm.{u_3} (D (Prod.mk.{u_1, u_2} 0 v)))) →
+        ∃ U,
+          Membership.mem.{u_1, u_1} (nhds.{u_1} p₀) U ∧
+            ∃ V,
+              Membership.mem.{u_2, u_2} (nhds.{u_2} z₀) V ∧
+                ∀ (p : P),
+                  Membership.mem.{u_1, u_1} U p →
+                    ∀ (z : E),
+                      Membership.mem.{u_2, u_2} V z →
+                        ∀ (z' : E),
+                          Membership.mem.{u_2, u_2} V z' →
+                            LE.le.{0}
+                              (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} μ 2)
+                                (norm.{u_2} (HSub.hSub.{u_2, u_2, u_2} z z')))
+                              (norm.{u_3}
+                                (HSub.hSub.{u_3, u_3, u_3} (f (Prod.mk.{u_1, u_2} p z)) (f (Prod.mk.{u_1, u_2} p z'))))
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:24:0: @CriticalEmbedding.ThirdBatch05.isClosed_root_exception_parameters.{u_1,
+    u_2} : ∀ {P : Type u_1} {K : Type u_2} [inst : TopologicalSpace.{u_1} P] [inst_1 : TopologicalSpace.{u_2} K]
+  [CompactSpace.{u_2} K] {R S : Set.{max u_2 u_1} (Prod.{u_1, u_2} P K)},
+  IsClosed.{max u_1 u_2} R →
+    IsClosed.{max u_1 u_2} S →
+      (∀ (p : P) (z : K),
+          Membership.mem.{max u_2 u_1, max u_1 u_2} R (Prod.mk.{u_1, u_2} p z) →
+            Prod.mk.{u_1, u_2} p z ∉ S →
+              ∃ U,
+                IsOpen.{u_1} U ∧
+                  Membership.mem.{u_1, u_1} U p ∧
+                    ∃ V,
+                      IsOpen.{u_2} V ∧
+                        Membership.mem.{u_2, u_2} V z ∧
+                          ∀ (q : P),
+                            Membership.mem.{u_1, u_1} U q →
+                              ∀ (a : K),
+                                Membership.mem.{u_2, u_2} V a →
+                                  ∀ (b : K),
+                                    Membership.mem.{u_2, u_2} V b →
+                                      Membership.mem.{max u_2 u_1, max u_1 u_2} R (Prod.mk.{u_1, u_2} q a) →
+                                        Membership.mem.{max u_2 u_1, max u_1 u_2} R (Prod.mk.{u_1, u_2} q b) →
+                                          Eq.{u_2 + 1} a b) →
+        IsClosed.{u_1}
+          (Set.ofPred.{u_1} fun p =>
+            (∃ z, Membership.mem.{max u_2 u_1, max u_1 u_2} S (Prod.mk.{u_1, u_2} p z)) ∨
+              ∃ a b,
+                Ne.{u_2 + 1} a b ∧
+                  Membership.mem.{max u_2 u_1, max u_1 u_2} R (Prod.mk.{u_1, u_2} p a) ∧
+                    Membership.mem.{max u_2 u_1, max u_1 u_2} R (Prod.mk.{u_1, u_2} p b))
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:26:0: @CriticalEmbedding.ThirdBatch05.equatorialRetraction_norm.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] (t : ℝ) (u a : E),
+  Eq.{1} (norm.{u_1} u) 1 →
+    Ne.{u_1 + 1} (HSub.hSub.{u_1, u_1, u_1} a (HSMul.hSMul.{0, u_1, u_1} (inner.{0, u_1} ℝ u a) u)) 0 →
+      Membership.mem.{0, 0} (Set.Icc.{0} 0 1) t →
+        Eq.{1} (norm.{u_1} (CriticalEmbedding.ThirdBatch05.equatorialRetraction.{u_1} t u a)) (norm.{u_1} a)
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:28:0: @CriticalEmbedding.ThirdBatch05.continuousAt_equatorialRetraction.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] (t : ℝ) (u a : E),
+  Ne.{u_1 + 1} (HSub.hSub.{u_1, u_1, u_1} a (HSMul.hSMul.{0, u_1, u_1} (inner.{0, u_1} ℝ u a) u)) 0 →
+    ContinuousAt.{u_1, u_1} (fun p => CriticalEmbedding.ThirdBatch05.equatorialRetraction.{u_1} p.1 p.2.1 p.2.2)
+      (Prod.mk.{0, u_1} t (Prod.mk.{u_1, u_1} u a))
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:30:0: @CriticalEmbedding.ThirdBatch05.equatorProjection_comp_subtypeVal.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] (u : E) (R : ℝ)
+  (hu : Eq.{1} (norm.{u_1} u) 1),
+  Eq.{u_1 + 1}
+    (ContinuousMap.comp.{u_1, u_1, u_1} (CriticalEmbedding.ThirdBatch05.equatorProjection.{u_1} u R hu)
+      (ContinuousMap.subtypeVal.{u_1} (CriticalEmbedding.ThirdBatch05.nonpolarEquator.{u_1} u R)))
+    (ContinuousMap.id.{u_1} ↑(CriticalEmbedding.ThirdBatch05.nonpolarEquator.{u_1} u R))
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:32:0: @CriticalEmbedding.ThirdBatch05.nonpolarEquatorialHomotopy.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} E] →
+    [inst_1 : InnerProductSpace.{0, u_1} ℝ E] →
+      (u : E) →
+        (R : ℝ) →
+          (hu : Eq.{1} (norm.{u_1} u) 1) →
+            ContinuousMap.HomotopyRel.{u_1, u_1}
+              (ContinuousMap.comp.{u_1, u_1, u_1}
+                (ContinuousMap.subtypeVal.{u_1} (CriticalEmbedding.ThirdBatch05.nonpolarEquator.{u_1} u R))
+                (CriticalEmbedding.ThirdBatch05.equatorProjection.{u_1} u R hu))
+              (ContinuousMap.id.{u_1} (CriticalEmbedding.ThirdBatch05.NonpolarSphere.{u_1} u R))
+              (CriticalEmbedding.ThirdBatch05.nonpolarEquator.{u_1} u R)
+info: CriticalEmbedding/ThirdBatch05/Checks.lean:34:0: @CriticalEmbedding.ThirdBatch05.nonpolarEquatorialHomotopy_apply.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] (u : E) (R : ℝ)
+  (hu : Eq.{1} (norm.{u_1} u) 1) (t : ↑unitInterval) (a : CriticalEmbedding.ThirdBatch05.NonpolarSphere.{u_1} u R),
+  Eq.{u_1 + 1} (↑((CriticalEmbedding.ThirdBatch05.nonpolarEquatorialHomotopy.{u_1} u R hu) (Prod.mk.{0, u_1} t a)))
+    (CriticalEmbedding.ThirdBatch05.equatorialRetraction.{u_1} (↑t) u ↑a)
+Some required targets logged failures:
+- CriticalEmbedding.ThirdBatch05.EquatorialRetraction
+- CriticalEmbedding.ThirdBatch05.EquatorialHomotopy
+error: build failed

@@ -1,0 +1,13 @@
+{
+  "action": "replace only owned duplicate cache files by hard links to byte-identical pinned shared objects",
+  "source_content_unchanged": true,
+  "other_owner_paths_unchanged": true,
+  "files": 4429,
+  "duplicate_logical_bytes": 251643620,
+  "skipped_different": 0,
+  "skipped_changed": 34058,
+  "available_before": 178089984,
+  "available_after": 441905152,
+  "seconds": 8.290594816207886,
+  "file_manifest_sha256": "3f7ea4e10973fbe243b12a2e6f020bd5dbb9bebb60969e1ec801b9dc7575e7c5"
+}

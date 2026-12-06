@@ -1,0 +1,26 @@
+{
+  "module": "CompactRootExceptions",
+  "base_sha": "9ada607fcffe86521c6c8625c0f011717e5c8e41",
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/CompactRootExceptions.olean",
+    "CriticalEmbedding/ThirdBatch05/CompactRootExceptions.lean"
+  ],
+  "cwd": "/workspace/scratch/ec7446f7885e/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 2.9737040996551514,
+  "source_sha256": "8e42b81a32445c6b76cb75a9157e5b70d5585e986106fe1eaa12b213e48ab46b",
+  "source_git_blob": "d273031f1f2ed9a1b6d560881bffe3b53a63096a",
+  "source_unchanged": true,
+  "lock_device": 65040,
+  "lock_inode": 934756,
+  "log_bytes": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "olean_sha256": "ae81660535f8ca01d6141a82fc3395ebf4173a2e3a0cba137df9e23973cdff90"
+}

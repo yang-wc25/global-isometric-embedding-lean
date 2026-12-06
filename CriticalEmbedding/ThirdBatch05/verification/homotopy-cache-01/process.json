@@ -1,0 +1,18 @@
+{
+  "base_sha": "9ada607fcffe86521c6c8625c0f011717e5c8e41",
+  "command": [
+    "lake",
+    "exe",
+    "cache",
+    "get",
+    "Mathlib.Topology.Homotopy.Basic"
+  ],
+  "cwd": "/workspace/scratch/ec7446f7885e/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 14.97304391860962,
+  "lock_device": 65040,
+  "lock_inode": 934756,
+  "log_bytes": 3245,
+  "log_sha256": "eceb408c236e30bc6a496d012f3b8c875401ab2de76bc4e0cf622a77eb818ad1",
+  "sources": {}
+}
