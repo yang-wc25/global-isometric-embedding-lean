@@ -66,3 +66,11 @@ theorem not_injective_vertical_fderiv_of_coalescing_collisions
     (heq : ∀ᶠ i in l, f (a i, y i) = f (a i, z i)) :
     ¬ Function.Injective (fderiv ℝ (fun v : E ↦ f (p, v)) x)
 ```
+
+## Analytic pivot chart and import paths
+
+`CriticalEmbedding.ThirdBatch01.registerRestrictionAnalyticPivotChart` constructs one chart for the named pivot over an `RCLike` field. Its forward map is analytic everywhere and its inverse is analytic on the open target. The chart uses the fixed kernel of the ordinary-transpose pullback by `E`, restricted to symmetric forms. On the stratum `rank A = r`, the same chart carries the actual pullback rank test to the selected-coordinate rank test for every `k`. [Producer](MovingRegisterAnalyticPivot.lean)
+
+The complex checks cover the empty pivot and the sign of `[I]ᵀ Q [I]`. The accepted anonymous real consumer retains the same complex chart, kernel, forward and inverse formulas, and all rank cylinders. It exhibits global real `C∞` regularity of the forward map and real `C∞` regularity of the inverse on `e.target`. Real-locus dimension bounds and the common numerical and raw parameter election remain obligations of the original Coefficients nodes. [Complex checks](AnalyticPivotChecks.lean) · [Real check](AnalyticPivotRealChecks.lean)
+
+`ThirdBatch01.All` adds the public R6 import and thereby exposes R4 alongside R1–R3 and C1–C2. R5 is available by the legacy `ThirdBatch01.MovingRegisterKernelDimension` import, with `ThirdBatch01.KernelChecks` as its native consumer while G4 retains the legacy module format. The R6, aggregate and consumer records are indexed in the packet. [Release manifest](verification/analytic-pivot-release-manifest.json) · [Native records](verification/analytic-pivot-native-records.json)

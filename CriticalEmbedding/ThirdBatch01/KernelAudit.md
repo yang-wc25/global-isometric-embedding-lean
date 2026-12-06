@@ -23,3 +23,30 @@ The first consumer uses the empty pivot for the zero two-by-three matrix over `Z
 The dimension theorem file emitted one module-system warning for `Mathlib.LinearAlgebra.FiniteDimensional.Defs` and five style warnings on its local `letI` instances at lines 46–50. The check file emitted two module-system warnings for `Mathlib.Algebra.Field.ZMod` and `Mathlib.LinearAlgebra.Dimension.Finite`. The imported window 04 dimension module emitted three module-system warnings for its matrix sesquilinear-form, dimension-constructions and symmetric-cardinality imports. The two producers and their check file contain no proof placeholders or custom axiom declarations.
 
 At this audit, the dedicated top-level Lake release command for the two kernel theorems was pending. The accepted kernel proofs concern a finite-dimensional matrix restriction. Theorem 1 remains open.
+
+## Readable kernel query accepted on 2026-12-06
+
+`successors-lease-02-kernel-query-01` executed
+`lake env lean -j1 CriticalEmbedding/ThirdBatch01/verification/KernelSignatureQuery.lean`
+and exited 0 in 273.635721456998 seconds. The 22 source digests at command start and
+finish were identical. The exact query has 581 bytes and SHA-256
+`39ca1b605cbf2a44cae4242080ac76f7b279c823546fa4f95dd78baab00bf79b`.
+The complete 3237-byte raw output has SHA-256
+`11a60862872d50078228862a4a5ea7e526875e3a526f9b453d6cb55d934e3114`.
+The root and original independent reviewer each read both mathematical conclusions
+and both axiom lists: zero printer ellipses, zero warnings or errors, and exactly
+`[propext, Classical.choice, Quot.sound]` for each theorem.
+
+The query uses `pp.explicit=false`, so Lean still omits ordinary inferable arguments
+and some existential binder types. It is a readable complete conclusion without
+ellipsis markers, not a claim to expand every internal instance dictionary.
+The public source heads remain complete and unchanged. The original explicit R4
+output with 38 ellipses is retained as historical evidence.
+
+This pure query does not turn the earlier joint exit-1 command into exit 0, and
+does not report a new kernel-only or whole-repository build. The R4/R5 producer and
+anonymous-consumer acceptance recorded above is unchanged. R5 continues to use
+its legacy import path pending the original G4 owner's module migration. The
+new local `All` can import R6 and, transitively, R4; it does not import R5.
+The full new query receipt, raw log and source archive are preserved in
+`verification/analytic-pivot-native-records.json`.

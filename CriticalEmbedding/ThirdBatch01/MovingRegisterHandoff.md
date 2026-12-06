@@ -216,3 +216,11 @@ q'+k_0-N+1-a_0-b_0-2(Delta+1), exactly two below the old expression only
 after the new special-rank and ordinary-independence inputs are proved.
 This section does not assert those geometric inputs or the final common
 election, and leaves Theorem 1 open.
+
+## Native verification of the analytic chart and its real consumer
+
+The fixed Lean 4.35.0 build accepted `registerRestrictionAnalyticPivotChart` and both complex boundary examples. The empty pivot example checks the rank-zero cylinder. The one-dimensional example uses ordinary transpose and computes the selected form coordinate at the constant register `[I]` as `−Q₀₀`. The theorem's axiom query reported `propext`, `Classical.choice` and `Quot.sound`. [Native records](verification/analytic-pivot-native-records.json)
+
+`AnalyticPivotRealChecks.lean` applies the complex theorem to the same chart `e`. Restriction of scalars gives `ContDiff ℝ ∞ e` on the whole ambient space and `ContDiffOn ℝ ∞ e.symm e.target`. The consumer preserves the fixed kernel `Z = ker(p_E|Sym)`, both coordinate formulas, and the image equality for every threshold `k` on the pivot stratum `rank A = r`. Its standalone build exited 0. The original Coefficients owners still supply the real-locus dimension estimate and the common election of numerical and raw data. [Real consumer](AnalyticPivotRealChecks.lean)
+
+The `ThirdBatch01.All` build also exited 0. Its added public import of R6 exports R4 transitively. The R5 dimension theorem remains accessible through the legacy `MovingRegisterKernelDimension` and `KernelChecks` imports while the G4 dimension dependency uses the legacy format. The real consumer is an anonymous example. The package has one new public mathematical declaration, R6. [Release manifest](verification/analytic-pivot-release-manifest.json)

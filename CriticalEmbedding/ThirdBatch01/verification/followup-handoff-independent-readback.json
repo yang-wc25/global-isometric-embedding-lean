@@ -1,0 +1,57 @@
+{
+  "fixed_commit": "92e1092aa84bc7bcbe359a0c4ea3ea541f7251e9",
+  "checked_at_utc": "2026-12-06T19:51:39.804167+00:00",
+  "file_count": 8,
+  "total_bytes": 46167,
+  "files": {
+    "MovingRegisterHandoff.md": {
+      "bytes": 12391,
+      "git_blob": "80db3223fbd997366ef0c656b1d5e5873d6aa16c",
+      "sha256": "4d536beadabec0f7ff42d4ed32179f9d1386895462a01bcc26ed89be5459e56a",
+      "full_remote_utf8_matches_local": true
+    },
+    "AnalyticPivotRealCheckPlan.md": {
+      "bytes": 7778,
+      "git_blob": "d69bf1fd800166532827ad904b97f09a4fd23a21",
+      "sha256": "0948f65930f37a824769e2589d37e1e5c72ba57525d013281b850d21625f2276",
+      "full_remote_utf8_matches_local": true
+    },
+    "AnalyticPivotAudit.md": {
+      "bytes": 2762,
+      "git_blob": "0fc789c9aaa4f397cc049a4d12359340a3290c9a",
+      "sha256": "4778ced1c683f31e216cd7b3798af9f8845c8e1fba094f1610beec328c7e063c",
+      "full_remote_utf8_matches_local": true
+    },
+    "README.md": {
+      "bytes": 13518,
+      "git_blob": "2ee85e14a264cd21d988c7c3c930eb90ce2f49d5",
+      "sha256": "e643d90c937b6867e530ec67f2966ece32d62a5392da094445e314f12fc3409e",
+      "full_remote_utf8_matches_local": true
+    },
+    "verification/kernel-release-publication.json": {
+      "bytes": 5674,
+      "git_blob": "43eda9aa1aff882d66adda757931b9803a75e589",
+      "sha256": "f2398090945ee9dd4db0011589b8c8929eeb54f2611527ae884684bae0aea83c",
+      "full_remote_utf8_matches_local": true
+    },
+    "verification/kernel-release-independent-readback.json": {
+      "bytes": 2289,
+      "git_blob": "9991edae76600338fdac1620d3e24fefd57cb0fb",
+      "sha256": "638448ccfa62804390330562b6f879dc6ea75091308f72dca4823b6c459e1abf",
+      "full_remote_utf8_matches_local": true
+    },
+    "verification/analytic-pivot-real-plan-publication.json": {
+      "bytes": 1096,
+      "git_blob": "2688910e9cc3808f7f7e7cb0764257727f6a590b",
+      "sha256": "ba84980ff54560c248b1729ae06d515b8f4293be3a95122b5f77c767923999fc",
+      "full_remote_utf8_matches_local": true
+    },
+    "verification/analytic-pivot-real-plan-independent-readback.json": {
+      "bytes": 659,
+      "git_blob": "49b686ab8af40ed7e73fd9f9526b0396ec029952",
+      "sha256": "fd1ce2976bc3e7e61fbddd4323a71416fb9ffbac061b80c9c5bf7b056d91c767",
+      "full_remote_utf8_matches_local": true
+    }
+  },
+  "native_results_added": 0
+}

@@ -169,3 +169,66 @@ publication receipts for the accepted kernel bundle at
 readback records, not new Lean runs. The R4 readable signature query, R6,
 its complex examples, and the real-smooth consumer remain pending at this
 follow-up. Theorem 1 remains open.
+
+## Accepted analytic pivot and real smooth consumer, 2026-12-06
+
+`MovingRegisterAnalyticPivot.lean` now proves the previously frozen R6 declaration
+`registerRestrictionAnalyticPivotChart`. The accepted 13923-byte source preserves
+the complete 1578-byte public head. It gives one open partial homeomorphism on the
+chosen nonzero-minor chart, with a fixed symmetric kernel coordinate, a globally
+analytic forward map, an analytic inverse on the actual target, and the two
+specified coordinate formulas. For every cutoff k its image identity still
+requires the same register matrix to have rank r on both sides. Complex matrices
+use ordinary transpose.
+
+The producer built in `successors-lease-02-build-04`; that command exited 1 because
+the first complex consumers failed. After their recorded proof repairs,
+`successors-lease-02-build-06` built both `All` and `AnalyticPivotChecks`, exiting 0
+with 2583 jobs. The two accepted anonymous consumers cover the empty pivot with
+the rank-zero condition retained and the one-by-one matrix `[Complex.I]`, whose
+readout is `-Q`. The final 2874-byte Checks file preserves both original example
+statements.
+
+`AnalyticPivotRealChecks.lean` is a third, anonymous consumer. Its final 2444-byte
+source retains the entire frozen 1727-byte head. It restricts the same complex
+analytic chart to real scalars, obtaining a globally real C-infinity forward map
+and a real C-infinity inverse on `e.target`, together with the same formulas and
+every rank-cutoff image equality. The initial concrete `ContinuousSMul` inference
+failure was repaired inside the proof by applying the open-set smoothness fact
+through abstract real normed spaces. `successors-lease-02-build-07` exited 0 with
+2562 jobs. No new public declaration is introduced by the three consumers.
+
+The dedicated 581-byte kernel query and 414-byte analytic query both exited 0.
+Their readable outputs contain zero printer-ellipsis markers. They retain Lean's
+normal omission of inferable arguments under `pp.explicit=false`; the complete
+public source heads remain in the published interface plans. Each queried theorem
+has exactly `[propext, Classical.choice, Quot.sound]`. The earlier R4 output with
+38 ellipses and the R6 explicit output with 21 ellipses are preserved as historical
+outputs, rather than relabeled as complete printouts.
+
+`All.lean` now has 222 bytes: the old 149 bytes followed by one public import of
+R6, which itself publicly imports R4. This module entry therefore covers R1--R4,
+R6 and C1/C2. R5 remains available through the accepted legacy
+`MovingRegisterKernelDimension` and `KernelChecks` entry, because its upstream G4
+source is still legacy. This packet neither changes that upstream file nor
+converts the old module entry to legacy. The 144-byte figure in Issue comment
+7464837376 was a transcription error; the correct historical size is 149 bytes,
+with the already recorded blob `464ce1687d13a33a6d600394a93f351760777b7e`.
+
+`verification/analytic-pivot-release-manifest.json` records the actual commands,
+accepted sources, dependency guard, public heads and remaining boundaries.
+`verification/analytic-pivot-native-records.json` losslessly preserves every
+command receipt, raw log and complete source snapshot from this native lease,
+including every exit-1 attempt and the accidental replay of the old producer.
+It states its compression format and includes per-file digests. Earlier kernel
+and first-packet records remain byte-for-byte unchanged. The original shared lock
+was explicitly released after the accepted real consumer; no additional native
+request was started for this release.
+
+These are accepted component proofs and actual consumers. This packet does not
+perform a new whole-repository build or change the root `CriticalEmbedding.lean`,
+which still imports the target definition. Real scalar restriction is not a
+real-locus dimension descent. Rank-stratum charts, projective witness dimensions,
+the common numerical choice on the actual raw parameter fiber, the physical
+geometry and the final Theorem 1 assembly remain with their original owners and
+remain open. No endpoint completion is claimed.

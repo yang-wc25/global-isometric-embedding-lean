@@ -1,0 +1,650 @@
+{
+  "status": "TARGETED_NATIVE_ACCEPTANCE",
+  "scope": "One newly accepted public theorem and three anonymous consumers. Public name: CriticalEmbedding.ThirdBatch01.registerRestrictionAnalyticPivotChart.",
+  "issue_native_results": 7464928373,
+  "fixed_paper": {
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "tex_git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "location": "TeX 1322–1335"
+  },
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "accepted_lean_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterAnalyticPivot.lean",
+      "bytes": 13923,
+      "git_blob": "e5341b3587a35ff9ce8c7dd7c6d9fbfce105b193",
+      "sha256": "bbee81b6130050362df382ae6602721d32ed23becfdf78b74b71e5e8303936a9",
+      "role": "sole new public theorem",
+      "accepting_command": "successors-lease-02-build-04",
+      "accepting_command_exit": 1,
+      "individual_result": "Built"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotChecks.lean",
+      "bytes": 2874,
+      "git_blob": "d3def077e48a3610470557676848273d565b89ca",
+      "sha256": "31827e6999dd97f65fd8572cb7bcce04a82dbda6429e123d96be20f1bc1811de",
+      "role": "two anonymous complex consumers",
+      "accepting_command": "successors-lease-02-build-06",
+      "accepting_command_exit": 0,
+      "individual_result": "exit 0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/AnalyticPivotRealChecks.lean",
+      "bytes": 2444,
+      "git_blob": "bb9e5d5740d7b5167502ab3b86da084a03f89321",
+      "sha256": "d004fbbde93d13cdf03b7a115650fd2780aed9ed0607f169ea20332512bad7cb",
+      "role": "one anonymous real-smooth consumer",
+      "accepting_command": "successors-lease-02-build-07",
+      "accepting_command_exit": 0,
+      "individual_result": "exit 0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/All.lean",
+      "bytes": 222,
+      "git_blob": "ad218e0480bf31a4e2e70ded24e1d7fccf4593f5",
+      "sha256": "eeb69ee0e192ac42f26e5a0c9f4e449c23df2e8cce4c9199f457346fcb578ff4",
+      "role": "aggregate module",
+      "accepting_command": "successors-lease-02-build-06",
+      "accepting_command_exit": 0,
+      "individual_result": "exit 0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/KernelSignatureQuery.lean",
+      "bytes": 581,
+      "git_blob": "7d5bfc7aa2305b19a63f71cbfd7cb4b26731963f",
+      "sha256": "39ca1b605cbf2a44cae4242080ac76f7b279c823546fa4f95dd78baab00bf79b",
+      "role": "pure R4/R5 readable type and axiom query",
+      "accepting_command": "successors-lease-02-kernel-query-01",
+      "accepting_command_exit": 0,
+      "individual_result": "exit 0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/AnalyticPivotSignatureQuery.lean",
+      "bytes": 414,
+      "git_blob": "0ab22982871e2d9ba862c542c1018255dfc927c7",
+      "sha256": "b13affbe045b2887b09022ada590cd39386e5465c86900d492871ef0621bba81",
+      "role": "pure R6 readable type and axiom query",
+      "accepting_command": "successors-lease-02-analytic-query-01",
+      "accepting_command_exit": 0,
+      "individual_result": "exit 0"
+    }
+  ],
+  "frozen_headers": {
+    "R6": {
+      "plan_commit": "3c5c8e161897fd0893fbfbdb8c1edfbf15902493",
+      "plan_git_blob": "64ad66fd96265f0f6f1ccf7ba8137c09ac82182d",
+      "boundary": "From theorem through its proposition, before the proof delimiter.",
+      "bytes": 1578,
+      "git_blob": "d6408864c2d0de6be0e0bcb684c9cd37035125b8",
+      "sha256": "9055f7ae59d6dee7a6e6e801f0dd5bef3f363d6b9ca1372ff6bbcef657c06afa",
+      "utf8": "theorem registerRestrictionAnalyticPivotChart {𝕜 M N : Type*} [RCLike 𝕜]\n    [Fintype M] [Fintype N] [DecidableEq M] {r : ℕ}\n    (i : Fin r ↪ M) (j : Fin r ↪ N) :\n    let Aspace := Matrix M N 𝕜\n    let S := selfAdjointMatricesSubmodule (1 : Matrix M M 𝕜)\n    let T := selfAdjointMatricesSubmodule (1 : Matrix (Fin r) (Fin r) 𝕜)\n    let E := (1 : Matrix M M 𝕜).submatrix (Equiv.refl M) i\n    let Z := LinearMap.ker ((registerFormPullback E).domRestrict S)\n    let C := fun A : Aspace => A.submatrix id j\n    let L := fun A : Aspace => (A.submatrix i j)⁻¹ * E.transpose\n    let U := {x : Aspace × S | (x.1.submatrix i j).det ≠ 0}\n    let V := {w : Aspace × Z × T | (w.1.submatrix i j).det ≠ 0}\n    ∃ e : OpenPartialHomeomorph (Aspace × S) (Aspace × Z × T),\n      e.source = U ∧ e.target = V ∧\n      AnalyticOnNhd 𝕜 e Set.univ ∧ AnalyticOnNhd 𝕜 e.symm V ∧\n      (∀ x : Aspace × S,\n        (e x).1 = x.1 ∧\n        ((e x).2.1.val : Matrix M M 𝕜) =\n          x.2.val - registerFormPullback E.transpose (registerFormPullback E x.2.val) ∧\n        (e x).2.2.val = registerFormPullback (C x.1) x.2.val) ∧\n      (∀ w ∈ V,\n        (e.symm w).1 = w.1 ∧\n        (e.symm w).2.val = w.2.1.val.val +\n          registerFormPullback (L w.1)\n            (w.2.2.val - registerFormPullback (C w.1) w.2.1.val.val)) ∧\n      ∀ k : ℕ, e '' {x : Aspace × S | x ∈ U ∧ x.1.rank = r ∧\n        (registerFormPullback x.1 x.2.val).rank ≤ k} =\n        {w : Aspace × Z × T | w ∈ V ∧ w.1.rank = r ∧ w.2.2.val.rank ≤ k}"
+    },
+    "real_anonymous_consumer": {
+      "plan_commit": "bd96b4002e9908c6f53c4d659eb5de3fd60c1cb7",
+      "plan_git_blob": "9ed5673aca260c5d37128c735526e89d378e24be",
+      "boundary": "Complete file prefix from module through the final newline before the proof delimiter.",
+      "bytes": 1727,
+      "git_blob": "77836849b52f9b94b9dba0a63310616fc882e0d9",
+      "sha256": "e9d9a780bbb8eb94bf11af714369a2dd9038c359d9ede69234ff1f13a1af5e29",
+      "utf8": "module\n\nimport CriticalEmbedding.ThirdBatch01.MovingRegisterAnalyticPivot\nimport Mathlib.Analysis.Calculus.ContDiff.Defs\n\nopen CriticalEmbedding.ThirdBatch01 Matrix Set\nopen scoped ContDiff Matrix.Norms.Frobenius\n\nexample {M N : Type*}\n    [Fintype M] [Fintype N] [DecidableEq M] {r : ℕ}\n    (i : Fin r ↪ M) (j : Fin r ↪ N) :\n    let Aspace := Matrix M N ℂ\n    let S := selfAdjointMatricesSubmodule (1 : Matrix M M ℂ)\n    let T := selfAdjointMatricesSubmodule (1 : Matrix (Fin r) (Fin r) ℂ)\n    let E := (1 : Matrix M M ℂ).submatrix (Equiv.refl M) i\n    let Z := LinearMap.ker ((registerFormPullback E).domRestrict S)\n    let C := fun A : Aspace => A.submatrix id j\n    let L := fun A : Aspace => (A.submatrix i j)⁻¹ * E.transpose\n    let U := {x : Aspace × S | (x.1.submatrix i j).det ≠ 0}\n    let V := {w : Aspace × Z × T | (w.1.submatrix i j).det ≠ 0}\n    ∃ e : OpenPartialHomeomorph (Aspace × S) (Aspace × Z × T),\n      e.source = U ∧ e.target = V ∧\n      ContDiff ℝ ∞ e ∧ ContDiffOn ℝ ∞ e.symm e.target ∧\n      (∀ x : Aspace × S,\n        (e x).1 = x.1 ∧\n        ((e x).2.1.val : Matrix M M ℂ) =\n          x.2.val - registerFormPullback E.transpose (registerFormPullback E x.2.val) ∧\n        (e x).2.2.val = registerFormPullback (C x.1) x.2.val) ∧\n      (∀ w ∈ V,\n        (e.symm w).1 = w.1 ∧\n        (e.symm w).2.val = w.2.1.val.val +\n          registerFormPullback (L w.1)\n            (w.2.2.val - registerFormPullback (C w.1) w.2.1.val.val)) ∧\n      ∀ k : ℕ, e '' {x : Aspace × S | x ∈ U ∧ x.1.rank = r ∧\n        (registerFormPullback x.1 x.2.val).rank ≤ k} =\n        {w : Aspace × Z × T | w ∈ V ∧ w.1.rank = r ∧ w.2.2.val.rank ≤ k}\n"
+    },
+    "complex_anonymous_consumers": {
+      "boundary": "Each source slice starts at example and includes the proof-opening bytes (space, := by). Both agree with the original consumer source.",
+      "examples": [
+        {
+          "test": "rank-zero empty pivot",
+          "bytes": 573,
+          "git_blob": "58be5e3159095b958a7a0af6a28c8e4167e61dbf",
+          "sha256": "779138625b4f483ae73378b669667ae1d9c05e7ec7c6057aeeaa87ab2fa5dd0f",
+          "utf8": "example :\n    let i : Fin 0 ↪ Fin 1 := Function.Embedding.ofIsEmpty\n    let E := (1 : Mat₁).submatrix (Equiv.refl (Fin 1)) i\n    let Z := LinearMap.ker ((registerFormPullback E).domRestrict Sym₁)\n    let T := selfAdjointMatricesSubmodule (1 : Matrix (Fin 0) (Fin 0) ℂ)\n    ∃ e : OpenPartialHomeomorph (Mat₁ × Sym₁) (Mat₁ × Z × T),\n      e.source = univ ∧ e.target = univ ∧\n      e '' {x : Mat₁ × Sym₁ | x.1.rank = 0 ∧ (registerFormPullback x.1 x.2.val).rank ≤ 0} =\n        {w : Mat₁ × Z × T | w.1.rank = 0 ∧ w.2.2.val.rank ≤ 0} := by"
+        },
+        {
+          "test": "one-by-one complex ordinary transpose sign",
+          "bytes": 407,
+          "git_blob": "6a994016490a59f555e70d2f16dc6553c3e474c9",
+          "sha256": "2ebd8aa42e8330dad5689efbb62f967244242eb77a6775e0cacee363eed1a9ab",
+          "utf8": "example :\n    let i := Function.Embedding.refl (Fin 1)\n    let E := (1 : Mat₁).submatrix (Equiv.refl (Fin 1)) i\n    let Z := LinearMap.ker ((registerFormPullback E).domRestrict Sym₁)\n    let A : Mat₁ := fun _ _ => Complex.I\n    ∃ e : OpenPartialHomeomorph (Mat₁ × Sym₁) (Mat₁ × Z × Sym₁),\n      AnalyticOnNhd ℂ e univ ∧\n      ∀ Q : Sym₁, (e (A,Q)).2.2.val 0 0 = -(Q.val 0 0) := by"
+        }
+      ]
+    }
+  },
+  "mathematical_contract": "The same chart has globally analytic forward map and analytic inverse on the pivot target. It keeps the fixed symmetric-form kernel determined by E and uses ordinary transpose. For every threshold k and rank A = r, the image equality identifies the original pullback cylinder with the selected-form cylinder. The real consumer restricts scalars on this same complex chart and returns a globally real smooth forward map, a real smooth inverse on its open target, both coordinate formulas and all rank cylinders.",
+  "local_aggregate": {
+    "public_import_added": "CriticalEmbedding/ThirdBatch01/MovingRegisterAnalyticPivot.lean",
+    "transitive_public_module": "CriticalEmbedding/ThirdBatch01/MovingRegisterKernel.lean",
+    "old_imports": [
+      "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean",
+      "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean"
+    ],
+    "R5_entry": "CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean",
+    "R5_consumer": "CriticalEmbedding/ThirdBatch01/KernelChecks.lean",
+    "reason": "R5 imports the legacy G4 module and continues to use the legacy entry. Only the R6 import was appended to the local All."
+  },
+  "unchanged_prior_sources": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterKernel.lean",
+      "bytes": 5851,
+      "git_blob": "b0d3288332d4f84b3c02ad6ede43e78739fa3af6",
+      "sha256": "8ad10d743e4a9d4679548f782c0a0e100379c0346515d0cb38afa93e5c7d64cb",
+      "immutable_source_commit": "bea66577f7887b89401dccf32474ce948d21fba3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean",
+      "bytes": 3062,
+      "git_blob": "2f70e19fe2416db558da90722bd6b97eb82047ba",
+      "sha256": "08c85d4e538dc8630c53a60dd458690aa5bb3b2215240d59d5e7191ca9b9495d",
+      "immutable_source_commit": "bea66577f7887b89401dccf32474ce948d21fba3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/KernelChecks.lean",
+      "bytes": 2107,
+      "git_blob": "6c7d0464ecd7da860531a03d9901653f7e012b77",
+      "sha256": "7cc8181122f61a32e1b251ca358a26e59c38a26c2b95d56a669899d336fb6ecb",
+      "immutable_source_commit": "bea66577f7887b89401dccf32474ce948d21fba3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean",
+      "bytes": 2084,
+      "git_blob": "d1a84e6596b530958cc61c1f2a21cfec1d733604",
+      "sha256": "fe5a1a8072da48a2e015a3e88a705b468fdde689b14926cfd16dccc59a083c7e",
+      "immutable_source_commit": "4de6e08e7730b58b10643f4c2e6af3dbc7e8c3ca"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean",
+      "bytes": 2213,
+      "git_blob": "cce69086805b2272fc2b5551a08025aea4907535",
+      "sha256": "35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e",
+      "immutable_source_commit": "7793831c64ea1a9e96f47eb5c00ccff357395841"
+    }
+  ],
+  "unchanged_prior_source_receipts": [
+    "CriticalEmbedding/ThirdBatch01/verification/kernel-release-manifest.json",
+    "CriticalEmbedding/ThirdBatch01/verification/upstream-u1-publication.json"
+  ],
+  "commands": [
+    {
+      "label": "successors-lease-02-build-01",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.KernelChecks",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotChecks"
+      ],
+      "started_at_utc": "2026-12-06T20:39:57.614778+00:00",
+      "finished_at_utc": "2026-12-06T20:40:39.152578+00:00",
+      "seconds": 41.53737975200056,
+      "exit_code": 1,
+      "source_count": 21,
+      "sources_unchanged": true,
+      "receipt": {
+        "archive_member": "native-logs/successors-lease-02-build-01.json",
+        "bytes": 6340,
+        "git_blob": "edf84408426713111d2ebdd6869054d61b5f25f5",
+        "sha256": "b41cb91b8426ff32b07da814fb7fef3b526451e449bef7af40c81ac78806a030"
+      },
+      "raw_log": {
+        "archive_member": "native-logs/successors-lease-02-build-01.log",
+        "bytes": 134199,
+        "git_blob": "cca591dafa023fb305ffc5a9b8b2e1f80c6ffe1f",
+        "sha256": "906f95c40c53b877c7e82fcfe84c46a67c168ad89b588eb55c2c2827a7f1a3cc"
+      },
+      "full_sources": {
+        "archive_member": "native-logs/successors-lease-02-build-01.sources.json",
+        "bytes": 72841,
+        "git_blob": "8243e40adb454b0c9eaccd58c5739d785a365247",
+        "sha256": "f20590329c1593070db6f055502a6c98f0b17abcac4651158da590284a1ed9b4"
+      },
+      "outcome": "The frozen repair02 producer timed out in whnf at the final rank comparison and at the theorem, with 200000 heartbeats."
+    },
+    {
+      "label": "successors-lease-02-build-02",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.KernelChecks",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotChecks"
+      ],
+      "started_at_utc": "2026-12-06T20:44:06.248632+00:00",
+      "finished_at_utc": "2026-12-06T20:44:52.678512+00:00",
+      "seconds": 46.4284066500004,
+      "exit_code": 1,
+      "source_count": 21,
+      "sources_unchanged": true,
+      "receipt": {
+        "archive_member": "native-logs/successors-lease-02-build-02.json",
+        "bytes": 6339,
+        "git_blob": "4d3345296bd8fa8144cbd428954edb7c606b015e",
+        "sha256": "d53d085a260c93f93d5da900fe5612f3a63802dcbb8d4731595a872d06c867c2"
+      },
+      "raw_log": {
+        "archive_member": "native-logs/successors-lease-02-build-02.log",
+        "bytes": 134199,
+        "git_blob": "5386a89534817acd68e829fbf3e90f362f5682c4",
+        "sha256": "e72c9f1045174e0125069c32ae496ad5ed295566c7d82b3f50dcb2088a1133a5"
+      },
+      "full_sources": {
+        "archive_member": "native-logs/successors-lease-02-build-02.sources.json",
+        "bytes": 72841,
+        "git_blob": "8243e40adb454b0c9eaccd58c5739d785a365247",
+        "sha256": "f20590329c1593070db6f055502a6c98f0b17abcac4651158da590284a1ed9b4"
+      },
+      "outcome": "The intended promotion did not occur before the command. The copy guard left the same repair02 producer and all 21 inputs from build-01 in place. The same two timeouts recurred."
+    },
+    {
+      "label": "successors-lease-02-build-03",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.KernelChecks",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotChecks"
+      ],
+      "started_at_utc": "2026-12-06T20:45:11.183156+00:00",
+      "finished_at_utc": "2026-12-06T20:46:31.479136+00:00",
+      "seconds": 80.29532600699895,
+      "exit_code": 1,
+      "source_count": 21,
+      "sources_unchanged": true,
+      "receipt": {
+        "archive_member": "native-logs/successors-lease-02-build-03.json",
+        "bytes": 6340,
+        "git_blob": "181e59621c29685e2b2dfa725a89b6b1e9d7833c",
+        "sha256": "0d240613ec73dd5ab54b9dc9b7b664a3ede97e37067787bcb66d4c5752bec425"
+      },
+      "raw_log": {
+        "archive_member": "native-logs/successors-lease-02-build-03.log",
+        "bytes": 134199,
+        "git_blob": "4b6b9543f7ae0542188823b4c63b2f32f8a75075",
+        "sha256": "a16c8cd9f394fe3ffd9576615fa9c025e7740ab884cd5f61347da42deec10364"
+      },
+      "full_sources": {
+        "archive_member": "native-logs/successors-lease-02-build-03.sources.json",
+        "bytes": 72877,
+        "git_blob": "55d41cc22e68505e11e7b528e70c516108e3cc32",
+        "sha256": "680f2460a64207d0a0e2ceac273f74c0c09d955d19839ad74a8f515400917cec"
+      },
+      "outcome": "The new local 800000-heartbeat budget was active. The final rank comparison and the theorem still timed out in whnf."
+    },
+    {
+      "label": "successors-lease-02-kernel-query-01",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/ThirdBatch01/verification/KernelSignatureQuery.lean"
+      ],
+      "started_at_utc": "2026-12-06T20:46:57.131975+00:00",
+      "finished_at_utc": "2026-12-06T20:51:30.768582+00:00",
+      "seconds": 273.635721456998,
+      "exit_code": 0,
+      "source_count": 22,
+      "sources_unchanged": true,
+      "receipt": {
+        "archive_member": "native-logs/successors-lease-02-kernel-query-01.json",
+        "bytes": 6630,
+        "git_blob": "5f49c1fa855d087aa428ed39f1ccf2371c826e95",
+        "sha256": "1ab67fabbb0d3d3f252b7cecebe4e59b5f88a2a816e3c2d61988f67b679930e6"
+      },
+      "raw_log": {
+        "archive_member": "native-logs/successors-lease-02-kernel-query-01.log",
+        "bytes": 3237,
+        "git_blob": "27805e9bd5fe16f00a2f545cf7bb832b3c27656f",
+        "sha256": "11a60862872d50078228862a4a5ea7e526875e3a526f9b453d6cb55d934e3114"
+      },
+      "full_sources": {
+        "archive_member": "native-logs/successors-lease-02-kernel-query-01.sources.json",
+        "bytes": 73552,
+        "git_blob": "b7ecbfcd285bfcfe94ec747529ae277e24ba22f3",
+        "sha256": "ec38d7d4ec4e96b7aa8a8201964eba9d72e8b6fd56bb7451f7170b97872fe800"
+      },
+      "outcome": "The standalone query printed readable R4 and R5 conclusions and their axiom lists."
+    },
+    {
+      "label": "successors-lease-02-build-04",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotChecks"
+      ],
+      "started_at_utc": "2026-12-06T20:52:59.659594+00:00",
+      "finished_at_utc": "2026-12-06T20:53:52.700890+00:00",
+      "seconds": 53.03989111299961,
+      "exit_code": 1,
+      "source_count": 22,
+      "sources_unchanged": true,
+      "receipt": {
+        "archive_member": "native-logs/successors-lease-02-build-04.json",
+        "bytes": 6578,
+        "git_blob": "d36ee6d25edec37c993a58c484b01ac63ab04fde",
+        "sha256": "00401aa3b69ca6409a512eb0f440288fbfb14cca6ac270fecc32d8eee87df933"
+      },
+      "raw_log": {
+        "archive_member": "native-logs/successors-lease-02-build-04.log",
+        "bytes": 95633,
+        "git_blob": "b29992e5c8653317b1c1852cadc1e7f09814c35c",
+        "sha256": "04152db6608d67ffa6dc06044c31fef3274af8a054d8b628b1cbe5d99f588c00"
+      },
+      "full_sources": {
+        "archive_member": "native-logs/successors-lease-02-build-04.sources.json",
+        "bytes": 73553,
+        "git_blob": "c4e592db8c9ab28476cc29b0009a51eb7848f654",
+        "sha256": "342f1764bfe026ac707216754136eaebcdf267a554b9d44f9616b2539a6a21d0"
+      },
+      "outcome": "Lean built the accepted R6 producer in 29 seconds. The command exited 1 on the two original complex consumers, at the empty-pivot image simplification and scalar evaluation of the one-by-one submatrix."
+    },
+    {
+      "label": "successors-lease-02-analytic-query-01",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/ThirdBatch01/verification/AnalyticPivotSignatureQuery.lean"
+      ],
+      "started_at_utc": "2026-12-06T20:55:11.458809+00:00",
+      "finished_at_utc": "2026-12-06T20:55:50.173577+00:00",
+      "seconds": 38.71403430999999,
+      "exit_code": 0,
+      "source_count": 23,
+      "sources_unchanged": true,
+      "receipt": {
+        "archive_member": "native-logs/successors-lease-02-analytic-query-01.json",
+        "bytes": 6946,
+        "git_blob": "ad44bd088fd1beb9ccacc86c4b8ee7541448bc80",
+        "sha256": "f148c52b31127d04ccba9b585ef8fc5f336e3eca9b08b3d6a5bd8e44a3dd951b"
+      },
+      "raw_log": {
+        "archive_member": "native-logs/successors-lease-02-analytic-query-01.log",
+        "bytes": 5166,
+        "git_blob": "08fd619f25637703fc08c8c44912133e918fd7e4",
+        "sha256": "4aa2a72a9e7404838e1cfc3b15969b599e8795b8495619c0daedf7f9e22e7c4c"
+      },
+      "full_sources": {
+        "archive_member": "native-logs/successors-lease-02-analytic-query-01.sources.json",
+        "bytes": 74067,
+        "git_blob": "617c62fb7b2e6fc1cdc3aba5f99511663d3ea521",
+        "sha256": "ccfa5b9566d9015e5bf73e8d4768c7553451966a87fc245029dc06e0127493f2"
+      },
+      "outcome": "The standalone query printed the accepted R6 conclusion and its axiom list."
+    },
+    {
+      "label": "successors-lease-02-build-05",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotChecks",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotRealChecks"
+      ],
+      "started_at_utc": "2026-12-06T20:56:47.252708+00:00",
+      "finished_at_utc": "2026-12-06T20:57:23.189282+00:00",
+      "seconds": 35.935903140001756,
+      "exit_code": 1,
+      "source_count": 24,
+      "sources_unchanged": true,
+      "receipt": {
+        "archive_member": "native-logs/successors-lease-02-build-05.json",
+        "bytes": 7215,
+        "git_blob": "aea4676a30c86abc0b2729b821d785d72da2310f",
+        "sha256": "ae332d1adf8aa43fa33803ffcb659fc3efa77b3398aa261ea903e114dbcb9ee3"
+      },
+      "raw_log": {
+        "archive_member": "native-logs/successors-lease-02-build-05.log",
+        "bytes": 96027,
+        "git_blob": "e7897213b33d8fcc28bd9d734344929993050f24",
+        "sha256": "d8bf7394e9bb126c2f29aa54cd6bebe382516d82c55dd6554820d92e386cc6a4"
+      },
+      "full_sources": {
+        "archive_member": "native-logs/successors-lease-02-build-05.sources.json",
+        "bytes": 76433,
+        "git_blob": "1ed2e4e4c9718a5a8a2d24adf9adcc7f75da516e",
+        "sha256": "0aeec3a4513a5a24642c5caf10140cc18b98dcd3b60598896992a7a1a6d0595f"
+      },
+      "outcome": "The empty-pivot conjunction still failed. The one-by-one sign proof passed. The real consumer failed to synthesize ContinuousSMul in the open-target proof."
+    },
+    {
+      "label": "successors-lease-02-build-06",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.All",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotChecks"
+      ],
+      "started_at_utc": "2026-12-06T21:01:22.182967+00:00",
+      "finished_at_utc": "2026-12-06T21:01:54.839348+00:00",
+      "seconds": 32.654692005999095,
+      "exit_code": 0,
+      "source_count": 24,
+      "sources_unchanged": true,
+      "receipt": {
+        "archive_member": "native-logs/successors-lease-02-build-06.json",
+        "bytes": 7195,
+        "git_blob": "2f6ea68a8b5241a5c4a94fa07f30508857adfd0d",
+        "sha256": "366b0810df324c92f83834ab77d4c5c9fd44217093df178128ac5a847d9755ff"
+      },
+      "raw_log": {
+        "archive_member": "native-logs/successors-lease-02-build-06.log",
+        "bytes": 91504,
+        "git_blob": "9c465790079a7a062eb024ab96699448bcda82d8",
+        "sha256": "0897f0b0433914bd07fdad1b6ac8cd8d596082594c21c9936c45accb5bd78229"
+      },
+      "full_sources": {
+        "archive_member": "native-logs/successors-lease-02-build-06.sources.json",
+        "bytes": 76539,
+        "git_blob": "aabcf77a8266a0317bcfc901f2a9fe02a674d5d4",
+        "sha256": "cd1ee221c6ff1160212dc10ad5703b6eac990472222e3f0c9cc91953c9febd8f"
+      },
+      "outcome": "All and AnalyticPivotChecks each built in 25 seconds. Both complex examples elaborated. Lake reported 2583 jobs and exit 0."
+    },
+    {
+      "label": "successors-lease-02-build-07",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.ThirdBatch01.AnalyticPivotRealChecks"
+      ],
+      "started_at_utc": "2026-12-06T21:02:31.853703+00:00",
+      "finished_at_utc": "2026-12-06T21:02:57.329623+00:00",
+      "seconds": 25.475444441002765,
+      "exit_code": 0,
+      "source_count": 24,
+      "sources_unchanged": true,
+      "receipt": {
+        "archive_member": "native-logs/successors-lease-02-build-07.json",
+        "bytes": 7155,
+        "git_blob": "3605286ce1161524af4bfedf761d9afd842a096d",
+        "sha256": "651abc419e823c1f0ab90a8e2c363f453398445ebfb48c722d02915a844fcdcf"
+      },
+      "raw_log": {
+        "archive_member": "native-logs/successors-lease-02-build-07.log",
+        "bytes": 953,
+        "git_blob": "8d74c517b5e91798c5acfd3869cbdc18cb247603",
+        "sha256": "4212a1bb95a9cde0188ec78f13f3e0d70c60a90799eefcec825182282b41746e"
+      },
+      "full_sources": {
+        "archive_member": "native-logs/successors-lease-02-build-07.sources.json",
+        "bytes": 76794,
+        "git_blob": "598f47fd8c05de44938891eac0e2e107bd69c6ef",
+        "sha256": "7dc7811891220c7fcf27bffbfe678ce04e91b29fd63493f12e8fb9f85164142e"
+      },
+      "outcome": "AnalyticPivotRealChecks built in 21 seconds. Lake reported 2562 jobs and exit 0."
+    }
+  ],
+  "command_summary": {
+    "total": 9,
+    "exit_1": 5,
+    "exit_0": 4,
+    "lease_requested_at_utc": "2026-12-06T18:31:59.775617+00:00",
+    "lease_acquired_at_utc": "2026-12-06T20:39:57.598155+00:00",
+    "lease_released_at_utc": "2026-12-06T21:03:47.785239+00:00",
+    "lease_state": "RELEASED"
+  },
+  "readable_queries": [
+    {
+      "command": "successors-lease-02-kernel-query-01",
+      "declarations": [
+        "registerSymmetricKernelCoordinates",
+        "registerSymmetricKernelFinrank"
+      ],
+      "pp_explicit": false,
+      "pp_universes_for_check": true,
+      "pp_proofs": true,
+      "pp_deepTerms": true,
+      "pp_maxSteps": 1000000,
+      "printer_ellipses_in_query_log": 0,
+      "historical_explicit_printer_ellipses": {
+        "registerSymmetricKernelCoordinates": 38
+      },
+      "axioms_for_each": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "command": "successors-lease-02-analytic-query-01",
+      "declarations": [
+        "registerRestrictionAnalyticPivotChart"
+      ],
+      "pp_explicit": false,
+      "pp_universes_for_check": true,
+      "pp_proofs": true,
+      "pp_deepTerms": true,
+      "pp_maxSteps": 1000000,
+      "printer_ellipses_in_query_log": 0,
+      "historical_explicit_printer_ellipses": {
+        "registerRestrictionAnalyticPivotChart": 21
+      },
+      "axioms_for_each": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "query_display": "The dedicated queries set pp.explicit=false. Their readable conclusions have zero printer ellipses. Lean leaves inferable arguments implicit and may omit inferable types of existential binders. The quoted frozen source headers specify their binders independently of this rendering.",
+  "environment_guard": {
+    "checked_at_utc": "2026-12-06T21:03:47.630782+00:00",
+    "source_count": 24,
+    "source_sha256": {
+      "CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean": "41f780d820c7b222a4d56da95e917c7c8fe2259dbdfeede069ed06e0d28757cd",
+      "CriticalEmbedding/Coefficients/Continuation/MovingBilinearCompression.lean": "3b64fa4c9b6e303ddd6ee96250df6d5edf0d835192b6569c8adc138b1a157714",
+      "CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean": "0138c5da45c75a214ef6f51d9731736b0b43031ea9f158d2e17b33be62f44f0d",
+      "CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean": "ab044800a0239c8baf6783e643d0bf2d977fb3f5002e7a9c862c61cb57ab5a90",
+      "CriticalEmbedding/Coefficients/Continuation/RectangularRankIncidence.lean": "77605b4b8bfcd1dd2e388b2a0d02d1dc7e71552c8a080f697bb349320245d9ee",
+      "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean": "f038d5964d17695ed6915a1675882310bed005835c37404c4ead373abf4827d2",
+      "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "CriticalEmbedding/ThirdBatch01/All.lean": "eeb69ee0e192ac42f26e5a0c9f4e449c23df2e8cce4c9199f457346fcb578ff4",
+      "CriticalEmbedding/ThirdBatch01/AnalyticPivotChecks.lean": "31827e6999dd97f65fd8572cb7bcce04a82dbda6429e123d96be20f1bc1811de",
+      "CriticalEmbedding/ThirdBatch01/AnalyticPivotRealChecks.lean": "d004fbbde93d13cdf03b7a115650fd2780aed9ed0607f169ea20332512bad7cb",
+      "CriticalEmbedding/ThirdBatch01/Checks.lean": "b8083acca67a69c5447823cdf9f420091075f731358204efd6819ce62a5c0bcc",
+      "CriticalEmbedding/ThirdBatch01/KernelChecks.lean": "7cc8181122f61a32e1b251ca358a26e59c38a26c2b95d56a669899d336fb6ecb",
+      "CriticalEmbedding/ThirdBatch01/MatrixChecks.lean": "57106979fd8979e389eabc791ead077e7d8dcacdcb1a1200a0852b1f4ec28695",
+      "CriticalEmbedding/ThirdBatch01/MovingRegisterAnalyticPivot.lean": "bbee81b6130050362df382ae6602721d32ed23becfdf78b74b71e5e8303936a9",
+      "CriticalEmbedding/ThirdBatch01/MovingRegisterKernel.lean": "8ad10d743e4a9d4679548f782c0a0e100379c0346515d0cb38afa93e5c7d64cb",
+      "CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean": "08c85d4e538dc8630c53a60dd458690aa5bb3b2215240d59d5e7191ca9b9495d",
+      "CriticalEmbedding/ThirdBatch01/MovingRegisterRestriction.lean": "15250823ea7835dc3d21c9e5eb7190470ebfeaa8ecaf0ddc7469d1485f7e9872",
+      "CriticalEmbedding/ThirdBatch01/ParametricRootSeparation.lean": "cf6f76879e8a06a098bbb61518b37d6916339a6e760791207f5739b747be95bd",
+      "CriticalEmbedding/ThirdBatch01/verification/AnalyticPivotSignatureQuery.lean": "b13affbe045b2887b09022ada590cd39386e5465c86900d492871ef0621bba81",
+      "CriticalEmbedding/ThirdBatch01/verification/KernelSignatureQuery.lean": "39ca1b605cbf2a44cae4242080ac76f7b279c823546fa4f95dd78baab00bf79b",
+      "CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean": "fe5a1a8072da48a2e015a3e88a705b468fdde689b14926cfd16dccc59a083c7e",
+      "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean": "35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e",
+      "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "package_count": 10,
+    "packages": [
+      {
+        "package": "globalEmbedding",
+        "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "manifest_rev": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "tracked_clean": true
+      },
+      {
+        "package": "mathlib",
+        "head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "manifest_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "tracked_clean": true
+      },
+      {
+        "package": "plausible",
+        "head": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "manifest_rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "tracked_clean": true
+      },
+      {
+        "package": "LeanSearchClient",
+        "head": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "manifest_rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "tracked_clean": true
+      },
+      {
+        "package": "importGraph",
+        "head": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "manifest_rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "tracked_clean": true
+      },
+      {
+        "package": "proofwidgets",
+        "head": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "manifest_rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "tracked_clean": true
+      },
+      {
+        "package": "aesop",
+        "head": "4a174c490d8707121c4a9290800489f105d85e07",
+        "manifest_rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "tracked_clean": true
+      },
+      {
+        "package": "Qq",
+        "head": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "manifest_rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "tracked_clean": true
+      },
+      {
+        "package": "batteries",
+        "head": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "manifest_rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "tracked_clean": true
+      },
+      {
+        "package": "Cli",
+        "head": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "manifest_rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "tracked_clean": true
+      }
+    ],
+    "lake_manifest": {
+      "path": "lake-manifest.json",
+      "bytes": 3531,
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lean_toolchain_file": {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "native_archive": {
+    "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-pivot-native-records.json",
+    "bytes": 300190,
+    "git_blob": "b2d9f8ac60bb6f09ad9408bcc152ea0c9e91eab8",
+    "sha256": "6f21c9edf716a616ffac4c72b4b5f4b41c66faa527bf28a7669fbb92ae1e4aab",
+    "raw_file_count": 30,
+    "total_original_bytes": 1437727,
+    "decoded_payload_sha256": "4cbc6005d9e40d43cd0bd4fea1dca84c1b8289d0c031945bb3c3be198a8df677",
+    "verified_all_raw_bytes": true
+  },
+  "boundary": {
+    "new_public_mathematical_declarations": 1,
+    "new_anonymous_consumers": 3,
+    "new_R7": false,
+    "repository_default_build_in_this_lease": false,
+    "root_module_import": "CriticalEmbedding.Foundations.Target",
+    "real_locus_dimension_and_common_raw_numerical_election": "Remain with the original Coefficients owners.",
+    "Theorem_1": "OPEN"
+  }
+}
