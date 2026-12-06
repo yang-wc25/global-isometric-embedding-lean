@@ -1,0 +1,54 @@
+{
+  "schema": "candidate-snapshot-manifest",
+  "captured_utc": "2026-12-06T20:24:47.936902+00:00",
+  "source_file_count": 16,
+  "evidence_file_count": 14,
+  "actual_canonical_paths_at_capture": 10,
+  "source_snapshot_sha256": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": "bde718f8a7e01695f8b6b5ddec769fa9ab05a8d8afad8711e7458d2a18bcb767",
+    "CriticalEmbedding/ThirdBatch06/CubicTensor.lean": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": "405906037c13ddfee3efc3224ff1d04d55092ea42e99f6a793eb10c6574522bb",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": "5ac724f00975d3d6bb3ba8c37f1e074d1c7ef9e77ae28df8796e599cec42095f",
+    "CriticalEmbedding/ThirdBatch06/ProjectiveWitnessChecks.lean": "8d55395d0b4b080cc2aaa68036a0eb07c0527d52444e1713856b0f4600926764",
+    "CriticalEmbedding/ThirdBatch06/WholePComplexReadingsChecks.lean": "2ad093aba89da106950abb5eedf71419b20bea58501acd29d2097ac7ff422691",
+    "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreChecks.lean": "4895d412e39454ce180660cdf916fbc8e6ad04a4a8e194e330cc3f0134957620",
+    "PJAuditReplay/Source_9e192374f70bf8568b88/ProjectiveWitnessAxiomAudit.lean": "25a2e02f09f41e083c866d9cc1c14a911838262f217b0288fcbb4d578154689c",
+    "PJAuditReplay/Source_9e192374f70bf8568b88/WholePComplexReadingsAxiomAudit.lean": "26f76c41e3488785d85402af9a0f2305c0877673ecbebb4da7d90732aa098f90",
+    "PJAuditReplay/Source_9e192374f70bf8568b88/ComplexSquareScoreAxiomAudit.lean": "a1557c41c40f4b085c1eb6c514776d3cd6114734f3491b9444b997b6c9177cc6"
+  },
+  "joint_before_sha256": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": "bde718f8a7e01695f8b6b5ddec769fa9ab05a8d8afad8711e7458d2a18bcb767",
+    "CriticalEmbedding/ThirdBatch06/CubicTensor.lean": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": "405906037c13ddfee3efc3224ff1d04d55092ea42e99f6a793eb10c6574522bb",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": "5ac724f00975d3d6bb3ba8c37f1e074d1c7ef9e77ae28df8796e599cec42095f"
+  },
+  "historically_accepted_public": 11,
+  "historically_accepted_anonymous": 6,
+  "snapshot_adds_canonical_lean_paths": 0,
+  "snapshot_adds_native_acceptances": 0,
+  "triple_replay_tag": "9e192374f70bf8568b88",
+  "files": {
+    "sources.json": {
+      "utf8_bytes": 72220,
+      "sha256": "2847dab21f3c43b2f22d656ec53d8b47a27b69d07f0a916c59520aeed3ccc656",
+      "git_blob": "3277784feed28037c380d7318106b1caeea06422"
+    },
+    "records.json": {
+      "utf8_bytes": 86359,
+      "sha256": "f8bf1a167b7ed344f98663d49fab0b3da17d4a1be677ec34f182d38482421937",
+      "git_blob": "ee3a011a9aaa7b7b4f076aae6543462c58a8b384"
+    }
+  }
+}

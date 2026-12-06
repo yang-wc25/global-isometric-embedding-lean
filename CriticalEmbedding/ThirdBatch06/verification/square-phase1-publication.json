@@ -1,0 +1,123 @@
+{
+  "schema": "publication-full-readback",
+  "status": "verified",
+  "commit": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+  "parent": "d8b933786ca9e369e14772bed36036033ea39108",
+  "expected_sha": "d8b933786ca9e369e14772bed36036033ea39108",
+  "force": false,
+  "update_success": true,
+  "tree": "6789b948c4aae79c91f74d1bb60ceb4df4819e4c",
+  "critical_embedding_tree": "3e370ebe0cb7b4310d1098d395a0af19ee3f9daa",
+  "own_tree": "5109256c68928834b1d89eef59b84de441655f1b",
+  "verified_utc": "2026-12-06T19:57:32.200492+00:00",
+  "full_readback_count": 10,
+  "utf8_bytes": 75979,
+  "own_file_count": 102,
+  "foreign_changed_paths": [],
+  "root_siblings_preserved": 12,
+  "critical_embedding_siblings_preserved": 29,
+  "merkle_objects": [
+    {
+      "object": "parent_root",
+      "sha": "cd48425f543b2d3f4532c07deb4f20b8422b552f"
+    },
+    {
+      "object": "parent_ce",
+      "sha": "9d29c09cbade9b9e2bc12511ba03e36d1173ba93"
+    },
+    {
+      "object": "root",
+      "sha": "6789b948c4aae79c91f74d1bb60ceb4df4819e4c"
+    },
+    {
+      "object": "ce",
+      "sha": "3e370ebe0cb7b4310d1098d395a0af19ee3f9daa"
+    },
+    {
+      "object": "parent_own",
+      "sha": "09459dff4923f9c7787f1ae54000825c135178c8"
+    },
+    {
+      "object": "parent_own/verification",
+      "sha": "e075074f6e10917a73e3eafe6156f65538f4c839"
+    },
+    {
+      "object": "parent_own/verification/attempts",
+      "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+    },
+    {
+      "object": "own",
+      "sha": "5109256c68928834b1d89eef59b84de441655f1b"
+    },
+    {
+      "object": "own/verification",
+      "sha": "ed25daef417b60c51670ad26a7db0bb1e19a8e35"
+    },
+    {
+      "object": "own/verification/attempts",
+      "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+    }
+  ],
+  "files": {
+    "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreConsumerPlan.md": {
+      "bytes": 6969,
+      "sha256": "587248a31823c34ea74f6d603e24881191542d26169b499211f3ef48465b91d2",
+      "git_blob": "4c6d5444f6b7d0271606d1d0efda2edfe7f8f093"
+    },
+    "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreConsumerReview.md": {
+      "bytes": 3274,
+      "sha256": "058741cdf582eb5c7704d875944468c71c94e88557ef87e305f6b6f20ee57c36",
+      "git_blob": "467409d2d41978d22b72e5a148c7127060c4f850"
+    },
+    "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreNaturalityAudit.md": {
+      "bytes": 5461,
+      "sha256": "7b8d3ae9fd04c1233602dd9c0a4625a400c485ce6564a472262cd199b1e21e3b",
+      "git_blob": "1e5ce16f1e614456c20e47834c366fabd3983e4c"
+    },
+    "CriticalEmbedding/ThirdBatch06/CubicSquareAndSliceReuseReview.md": {
+      "bytes": 3490,
+      "sha256": "08765b2c74b984e1aabe87b2c94d48ea9c3918cdc86ae4bed7b59da4533b7a17",
+      "git_blob": "aa72ab22274190102376847876911b053ea70b18"
+    },
+    "CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md": {
+      "bytes": 20672,
+      "sha256": "29f862b93c395f4daa36e87786a769d48e3e11cb3a8219366f70a10b7eff5812",
+      "git_blob": "9f4864bfc10fd03c74fe02d41187fa87a6ce072b"
+    },
+    "CriticalEmbedding/ThirdBatch06/CubicConsumerBoundaryAudit.md": {
+      "bytes": 14691,
+      "sha256": "b1d4c9f35d51b35c4cd5be9afaaa4bc092c07758a5e8439fa91cf9ad439444c3",
+      "git_blob": "caed0931e4932b3c0e60ae962e850eae9e9f6809"
+    },
+    "CriticalEmbedding/ThirdBatch06/dag.json": {
+      "bytes": 9212,
+      "sha256": "0e71c1bc825571602be79e1b1495a45b5217fa15bc3e265d36cdce07d4ce3d6a",
+      "git_blob": "1da2546165da2dd4fd8fc553cf9f813424dbfa34"
+    },
+    "CriticalEmbedding/ThirdBatch06/verification/whole-p-phase1-publication.json": {
+      "bytes": 2764,
+      "sha256": "e1d685e25326a03f31a97d1974f6a66e707ac9b5dd761d31a7c85aadbf617432",
+      "git_blob": "4065585e2520b07bb16269ec72c191bbe30bfb82"
+    },
+    "CriticalEmbedding/ThirdBatch06/verification/whole-p-phase1-independent-readback.json": {
+      "bytes": 5336,
+      "sha256": "93ac5148c4a43109bf30bf50773fcd32f6e945c4aed05b81ee8e0d05725eff1c",
+      "git_blob": "0859aa8252ee4aa6efffd6ca877f4eb772c7a436"
+    },
+    "CriticalEmbedding/ThirdBatch06/verification/square-phase1-attempt-01.json": {
+      "bytes": 4110,
+      "sha256": "54e3ba061dba1d65c987c46715ca9de6d65742d97f3d0869c7478372a7343b0b",
+      "git_blob": "c4af1ae621d3c433cb8174d371bbdd215edf3dd2"
+    }
+  },
+  "claims_read_count_before_retry": 807,
+  "claims_read_through_before_retry": 7463823704,
+  "native_invocations": 0,
+  "lean_source_changes": 0,
+  "public_name_changes": 0,
+  "sq1_proof_body_present_at_publication": false,
+  "mathematical_header_bytes": 1233,
+  "mathematical_header_sha256": "2fc78570d0fd2b5503fabf69e4218a254e83c3ff7aac0f713ad9a37dfbc86bc9",
+  "retained_failed_publication_attempt": "verification/square-phase1-attempt-01.json",
+  "global_theorem_status": "OPEN"
+}

@@ -1,0 +1,226 @@
+{
+  "kind": "Independent immutable SQ1 stage-one file readback",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "verified_utc": "2026-12-06T19:58:02.622592+00:00",
+  "commit": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+  "files": [
+    {
+      "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+      "path": "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreConsumerPlan.md",
+      "utf8_bytes": 6969,
+      "sha256": "587248a31823c34ea74f6d603e24881191542d26169b499211f3ef48465b91d2",
+      "git_blob": "4c6d5444f6b7d0271606d1d0efda2edfe7f8f093",
+      "exact_local_bytes": true
+    },
+    {
+      "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+      "path": "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreConsumerReview.md",
+      "utf8_bytes": 3274,
+      "sha256": "058741cdf582eb5c7704d875944468c71c94e88557ef87e305f6b6f20ee57c36",
+      "git_blob": "467409d2d41978d22b72e5a148c7127060c4f850",
+      "exact_local_bytes": true
+    },
+    {
+      "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+      "path": "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreNaturalityAudit.md",
+      "utf8_bytes": 5461,
+      "sha256": "7b8d3ae9fd04c1233602dd9c0a4625a400c485ce6564a472262cd199b1e21e3b",
+      "git_blob": "1e5ce16f1e614456c20e47834c366fabd3983e4c",
+      "exact_local_bytes": true
+    },
+    {
+      "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+      "path": "CriticalEmbedding/ThirdBatch06/CubicSquareAndSliceReuseReview.md",
+      "utf8_bytes": 3490,
+      "sha256": "08765b2c74b984e1aabe87b2c94d48ea9c3918cdc86ae4bed7b59da4533b7a17",
+      "git_blob": "aa72ab22274190102376847876911b053ea70b18",
+      "exact_local_bytes": true
+    },
+    {
+      "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+      "path": "CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md",
+      "utf8_bytes": 20672,
+      "sha256": "29f862b93c395f4daa36e87786a769d48e3e11cb3a8219366f70a10b7eff5812",
+      "git_blob": "9f4864bfc10fd03c74fe02d41187fa87a6ce072b",
+      "exact_local_bytes": true
+    },
+    {
+      "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+      "path": "CriticalEmbedding/ThirdBatch06/CubicConsumerBoundaryAudit.md",
+      "utf8_bytes": 14691,
+      "sha256": "b1d4c9f35d51b35c4cd5be9afaaa4bc092c07758a5e8439fa91cf9ad439444c3",
+      "git_blob": "caed0931e4932b3c0e60ae962e850eae9e9f6809",
+      "exact_local_bytes": true
+    },
+    {
+      "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "utf8_bytes": 9212,
+      "sha256": "0e71c1bc825571602be79e1b1495a45b5217fa15bc3e265d36cdce07d4ce3d6a",
+      "git_blob": "1da2546165da2dd4fd8fc553cf9f813424dbfa34",
+      "exact_local_bytes": true
+    },
+    {
+      "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+      "path": "CriticalEmbedding/ThirdBatch06/verification/whole-p-phase1-publication.json",
+      "utf8_bytes": 2764,
+      "sha256": "e1d685e25326a03f31a97d1974f6a66e707ac9b5dd761d31a7c85aadbf617432",
+      "git_blob": "4065585e2520b07bb16269ec72c191bbe30bfb82",
+      "exact_local_bytes": true
+    },
+    {
+      "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+      "path": "CriticalEmbedding/ThirdBatch06/verification/whole-p-phase1-independent-readback.json",
+      "utf8_bytes": 5336,
+      "sha256": "93ac5148c4a43109bf30bf50773fcd32f6e945c4aed05b81ee8e0d05725eff1c",
+      "git_blob": "0859aa8252ee4aa6efffd6ca877f4eb772c7a436",
+      "exact_local_bytes": true
+    },
+    {
+      "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+      "path": "CriticalEmbedding/ThirdBatch06/verification/square-phase1-attempt-01.json",
+      "utf8_bytes": 4110,
+      "sha256": "54e3ba061dba1d65c987c46715ca9de6d65742d97f3d0869c7478372a7343b0b",
+      "git_blob": "c4af1ae621d3c433cb8174d371bbdd215edf3dd2",
+      "exact_local_bytes": true
+    }
+  ],
+  "verified_files": 10,
+  "verified_total_utf8_bytes": 75979,
+  "parent_file_readbacks": [
+    {
+      "ref": "d8b933786ca9e369e14772bed36036033ea39108",
+      "path": "CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md",
+      "utf8_bytes": 15736,
+      "sha256": "7b5a3deea1de11bc98f0ca57a0afb34f8749041035dc17f111ad7f4f0137ea74",
+      "git_blob": "d4f3df282431d5dfbc844bf455fb4953dd4b184e"
+    },
+    {
+      "ref": "d8b933786ca9e369e14772bed36036033ea39108",
+      "path": "CriticalEmbedding/ThirdBatch06/CubicConsumerBoundaryAudit.md",
+      "utf8_bytes": 11763,
+      "sha256": "8b071f29770d7271e85699ea8c23705cbfbf73a77a3b80587f258822361f1a67",
+      "git_blob": "56ca37a2ad6ac0f95d0ec0f54dc3fe97273f33a6"
+    },
+    {
+      "ref": "d8b933786ca9e369e14772bed36036033ea39108",
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "utf8_bytes": 8538,
+      "sha256": "7a7fb682a2beee86ebe1c11312f73b6f398997066fc90413e40612c4a7ef91ee",
+      "git_blob": "e9811917040ae91a2df01d3ccdb5f70b4a340616"
+    }
+  ],
+  "fixed_base_comparison": {
+    "base": "d8b933786ca9e369e14772bed36036033ea39108",
+    "head": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "files": [
+      [
+        "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreConsumerPlan.md",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreConsumerReview.md",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreNaturalityAudit.md",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/ComplexificationReuse.md",
+        "modified"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/CubicConsumerBoundaryAudit.md",
+        "modified"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/CubicSquareAndSliceReuseReview.md",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/dag.json",
+        "modified"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/square-phase1-attempt-01.json",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/whole-p-phase1-independent-readback.json",
+        "added"
+      ],
+      [
+        "CriticalEmbedding/ThirdBatch06/verification/whole-p-phase1-publication.json",
+        "added"
+      ]
+    ]
+  },
+  "foreign_changed_paths": 0,
+  "lean_changed_paths": 0,
+  "absent_body": {
+    "path": "CriticalEmbedding/ThirdBatch06/ComplexSquareScoreChecks.lean",
+    "ref": "1dc19d2af4d757501fbcbe859578f586fff7821a",
+    "contents_api_result": "404 NOT_FOUND"
+  },
+  "frozen_lean_header": {
+    "utf8_bytes": 1233,
+    "sha256": "2fc78570d0fd2b5503fabf69e4218a254e83c3ff7aac0f713ad9a37dfbc86bc9"
+  },
+  "append_only_documents": [
+    {
+      "path": "ComplexificationReuse.md",
+      "prefix_bytes": 15736,
+      "prefix_sha256": "7b5a3deea1de11bc98f0ca57a0afb34f8749041035dc17f111ad7f4f0137ea74",
+      "separator_hex": "0a",
+      "appendix": "ComplexSquareScoreReuseAppend.md",
+      "appendix_bytes": 4935,
+      "appendix_sha256": "c82c75fbb8f9f181106d7c20a0792eff12c2025cc88878bd252fd95407bebaf1"
+    },
+    {
+      "path": "CubicConsumerBoundaryAudit.md",
+      "prefix_bytes": 11763,
+      "prefix_sha256": "8b071f29770d7271e85699ea8c23705cbfbf73a77a3b80587f258822361f1a67",
+      "separator_hex": "0a",
+      "appendix": "FrozenSliceCalculusReuseAppend.md",
+      "appendix_bytes": 2927,
+      "appendix_sha256": "f37fa7fa83f592540f9c3fdf0877fc2706e769e6ecc7b88e5b164241e215aaf0"
+    }
+  ],
+  "dag_comparison": {
+    "unchanged_parent_nodes": 21,
+    "unchanged_other_fields": true,
+    "new_total": 22,
+    "appended_node": {
+      "id": "T306.SQ1",
+      "file": "ComplexSquareScoreChecks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "Mathlib.LinearAlgebra.Complex.Module",
+        "Mathlib.LinearAlgebra.BilinearForm.TensorProduct",
+        "Mathlib.LinearAlgebra.Dual.BaseChange",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower",
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ],
+      "interfaceAlignment": "Actual complex square covectors for T306.CW1 and T306.PHYSICAL1",
+      "consumer": "SignedPencils:P01.04.b same-label real square scores on an arbitrary complex stress subspace",
+      "status": "specified-uncompiled"
+    }
+  },
+  "first_candidate_vs_observed_main": {
+    "status": "diverged",
+    "ahead_by": 1,
+    "behind_by": 1,
+    "base": "35b6753c1e5c5654d064a3ca6aa273940cb58c3b",
+    "head": "d8b933786ca9e369e14772bed36036033ea39108",
+    "merge_base": "23d00dcc5ed1054293f44aa739183e13cc155c10"
+  },
+  "native_invocations": 0,
+  "scope": "Complete bytes from ten immutable head files and three predecessor files, commit comparisons and the published header. This receipt was created after the checked commit."
+}

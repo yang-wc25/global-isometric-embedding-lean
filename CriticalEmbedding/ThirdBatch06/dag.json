@@ -308,6 +308,21 @@
       "interfaceAlignment": "Actual complex square covectors for T306.CW1 and T306.PHYSICAL1",
       "consumer": "SignedPencils:P01.04.b same-label real square scores on an arbitrary complex stress subspace",
       "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.SM1",
+      "file": "CubicJointSmoothnessChecks.lean",
+      "names": [],
+      "kind": "anonymous-consumer",
+      "dependencies": [
+        "T306.CP2",
+        "Mathlib.Analysis.Analytic.Polynomial",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.LinearAlgebra.Matrix.FiniteDimensional"
+      ],
+      "consumer": "SignedPencils:P01.04.b/c fixed-coefficient joint smoothness in the same row table and witness",
+      "status": "specified-uncompiled"
     }
   ]
 }
