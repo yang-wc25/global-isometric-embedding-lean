@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "as-of-2026-12-06T19:37:50Z: V1-strict-query-and-canonical-module-pass; V2-canonical-module-pass; containing-Checks-and-independent-package-pending; SC1-LG1-SF1-C2-WPR1-WSR1-HG1-implementation-uncompiled; AC1-phase1-no-body",
+  "proof_status": "as-of-2026-12-06T20:01:52Z: candidate-data-snapshot-01; V1-strict-query-and-canonical-module-pass; V2-canonical-module-pass; containing-Checks-and-independent-package-pending; all-later-candidates-implemented-uncompiled; exact-Theorem1-open",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -509,7 +509,7 @@
       "claim": 7463565451,
       "kind": "anonymous-actual-coefficient-consumer",
       "public_constants_added": 0,
-      "status": "phase1-no-body",
+      "status": "implementation-uncompiled",
       "contract_sha256": "bab997b3efb3a20b8cdbe459fc769d01b11b9f91e287d07c820ddfa54cfbf763",
       "contract_git_blob": "328a5a4f1c9bbe98dd39bcb2466fb2943de697ed",
       "review_sha256": "4bb21338f02db46d037c69220583a1f24c30771f8e8828ec254cac9c49dae2bf",
@@ -555,7 +555,8 @@
         "forcing in actual row image for exact strain",
         "legal Q04 and finite correction",
         "exact Theorem 1"
-      ]
+      ],
+      "implementation_sha256": "195429a6674c4eaec7720cd670009775d25418434fc66844a0d5e901720f418d"
     }
   ],
   "additional_claims": [
@@ -567,5 +568,14 @@
     7462944129,
     7463250213,
     7463565451
-  ]
+  ],
+  "candidate_source_archive": {
+    "path": "verification/candidate-snapshot-01/manifest.json",
+    "captured_utc": "2026-12-06T20:01:52.874751+00:00",
+    "source_count": 17,
+    "new_canonical_lean_files": 0,
+    "new_public_names": 0,
+    "package_native_status": "PENDING",
+    "theorem1_status": "OPEN"
+  }
 }

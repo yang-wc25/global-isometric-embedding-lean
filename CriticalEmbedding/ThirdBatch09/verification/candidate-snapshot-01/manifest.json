@@ -1,0 +1,989 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-06T20:01:52.874751+00:00",
+  "status": "CANDIDATES_AND_PARTIAL_EVIDENCE_ONLY",
+  "source_count": 17,
+  "raw_record_count": 112,
+  "running_prefix_count": 2,
+  "new_public_names": 0,
+  "new_canonical_lean_files": 0,
+  "theorem1_status": "OPEN",
+  "package_native_status": "PENDING",
+  "original_manifest_sha256": "0f11d461c359b8637477744bc1df2000a5caaa6d72bbdaf204c5293f4877fa05",
+  "documents": {
+    "sources.json": {
+      "bytes": 132627,
+      "sha256": "456325d6eff8a0f38780a568ec860484b511ac9adfe166ffe6d0a23369ded54f",
+      "git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462"
+    },
+    "records.json": {
+      "bytes": 554724,
+      "sha256": "420195fe4c766992173d0b24545fc8ed50889609ad371046e4226d24a2299569",
+      "git_blob": "f32859c36986891f169bb1ecc1036ba64a2e94c7"
+    }
+  },
+  "sources": [
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/NativeVelocityJets.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.NativeVelocityJets",
+      "node": "V1",
+      "bytes": 2690,
+      "sha256": "2b45b1a2702968db6de1fac09eda148e567e813005cd3257cfaf486b8c514a96",
+      "git_blob": "75e41e756b3dcd61b44abf8073e31048496eb8c8",
+      "status": "STRICT_SOURCE_AND_INDEPENDENT_V1_QUERY_PASSED; CANONICAL_MODULE_BUILT; PACKAGE_PENDING"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/ScheduledChartJets.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.ScheduledChartJets",
+      "node": "V2",
+      "bytes": 3413,
+      "sha256": "73d0d5e09376bb26a8d9dc82513e73835aaf0d6e73bc8b8cd27b0358f541db2f",
+      "git_blob": "483b818f28bd9d0f58d672aef716dcb183b77bd1",
+      "status": "CANONICAL_MODULE_BUILT; INDEPENDENT_FULL_TYPE_AXIOMS_AND_PACKAGE_PENDING"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/Checks.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.Checks",
+      "node": "C",
+      "bytes": 5439,
+      "sha256": "d3d878f4d2c2b28a89ee58f974ff0780c1230a6ff2bea6c5f06dec1704ac47a1",
+      "git_blob": "312853b859b9acf83958e8595cb524d51b7fba6d",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonFirstArray.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonFirstArray",
+      "node": "SC1",
+      "bytes": 9170,
+      "sha256": "f9788948ce4a8e8a0fb9aa6b600409080fbe08829d9636a8f80818d222edfbfa",
+      "git_blob": "5ed4b28d178a3c3c4ab829d682b8280585336e78",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonFirstArrayChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonFirstArrayChecks",
+      "node": "SC1.C",
+      "bytes": 4516,
+      "sha256": "c914630f24b0584cd5a6c990a3b95714f125dac932b97d2967ca3ee3693e687d",
+      "git_blob": "60253f41d9782c09c9848291179d5a89d9760c32",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonLowGuard.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+      "node": "LG1",
+      "bytes": 8460,
+      "sha256": "f9b6c55e2f468301b5e36454bd6736af0feba67ed98d588e8e80be787cbe1a5e",
+      "git_blob": "b33cd9689e860c9e8787b6272b8dce0ab2a42d7d",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonLowGuardChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuardChecks",
+      "node": "LG1.C",
+      "bytes": 5228,
+      "sha256": "3b4a7611fc32263c68862ffaec817e9ab57c3c7fe08fc9e5907083735b1cfcf8",
+      "git_blob": "2d908ceb6bd1762d685fcb617de19e2bfa308fbc",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+      "node": "SF1",
+      "bytes": 11022,
+      "sha256": "9a7081d6ea7b88347d85e7efdea0a78f43e9960c28d56ce9472315e3c99a8e00",
+      "git_blob": "f13438ccac62b686c1a8ea4ad331c39bb15fb1c3",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloorChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks",
+      "node": "SF1.C",
+      "bytes": 5456,
+      "sha256": "d60e658194c871d51ba6dbf96446c1ad9c88effae9b321f264bd4f8391f7c869",
+      "git_blob": "ffa3352b991d771465322e92124dc68ce660e298",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonSmoothColumnsChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks",
+      "node": "SF1.C2",
+      "bytes": 8949,
+      "sha256": "f50795cde06aecfae774306d3c9d76b7a6274556b9410a101b3df5bee4e01cf9",
+      "git_blob": "c60909fb18abcdd30bb206938075fdefefb01dd2",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.WeightedPolarResponse",
+      "node": "WPR1",
+      "bytes": 8659,
+      "sha256": "ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174",
+      "git_blob": "fd58ade1a91613665d30da47b8eb56a299587337",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/WeightedPolarResponseChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.WeightedPolarResponseChecks",
+      "node": "WPR1.C",
+      "bytes": 3363,
+      "sha256": "890e60d6233bedd28d5da2d7ea2500a42658f79953fe3b5f63b31d81c50a40ce",
+      "git_blob": "9c1001191391dffaf26c95c96965f35af711be07",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/TransportedShapeRowJets.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets",
+      "node": "WSR1",
+      "bytes": 4540,
+      "sha256": "48e4de95ad11772638bdc7405695b385d88ff3e2b7cb3bb3676bfe79c43a9a3c",
+      "git_blob": "bad44ea6009ac3cc13979215da953de4317630f3",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/TransportedShapeRowJetsChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJetsChecks",
+      "node": "WSR1.C",
+      "bytes": 5401,
+      "sha256": "16ba43c9ebd6b8ec93ecab77e3a8102a15da6a2095dd83820ee9b50ac6025b92",
+      "git_blob": "58254188270fe813eebfda17bededc75431f6974",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJets",
+      "node": "HG1",
+      "bytes": 9807,
+      "sha256": "acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8",
+      "git_blob": "8101f2fc9af4c2bdd80497c4957590946a6b072b",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJetsChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJetsChecks",
+      "node": "HG1.C",
+      "bytes": 7351,
+      "sha256": "97c9a43fbf2319d39cc2c9525d616e0adbf9e898ef7d8a96b46eaa93fcb1367e",
+      "git_blob": "1baf7e636e0cb7d5ecccd5ead863869f1af3b784",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonCoefficientChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonCoefficientChecks",
+      "node": "AC1",
+      "bytes": 16083,
+      "sha256": "195429a6674c4eaec7720cd670009775d25418434fc66844a0d5e901720f418d",
+      "git_blob": "2b9c3b29f2505a38fdf596b170b47424e4171d2c",
+      "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+    }
+  ],
+  "raw_records": [
+    {
+      "path": "runtime/strict-initial-result.json",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 1303,
+      "sha256": "9e95cbcc373e215e4aff9c3da651a22f9532fa9b1fcbb1c74093fa0c3718afde",
+      "git_blob": "12f84efab9b56a53daaa6ae346e486451adbecd0"
+    },
+    {
+      "path": "audit-notes/V1-interface-query.lean",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 220,
+      "sha256": "02803bf5dfcf5461708fa0017741cf7091ee6ae6ace0c77a457ba5c5b2d90ce2",
+      "git_blob": "bb9ae78e564cb45ab3170b3f6d87cdfd56976817"
+    },
+    {
+      "path": "audit-notes/V1-interface-query.log",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 1416,
+      "sha256": "e16600ec36aee1ecb270e95a4cb6deb6f5a9f8d7023bee80e9b9f6fb8da10246",
+      "git_blob": "b60e2d29920d45d7336aeffa3bd2e5184df4fe70"
+    },
+    {
+      "path": "audit-notes/V1-independent-query-receipt.json",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 4068,
+      "sha256": "ca37b145911ca4b4d735ba5d61cd99b2c7131eba07c90bfd540be8c8e5aefd9a",
+      "git_blob": "a4d9901434ab03b9694f6d4e00ff007f579d6c46"
+    },
+    {
+      "path": "audit-notes/verification-manifest.json",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 43939,
+      "sha256": "0f11d461c359b8637477744bc1df2000a5caaa6d72bbdaf204c5293f4877fa05",
+      "git_blob": "78b0bee1103b08bfecce311429bf2ca318a9f103"
+    },
+    {
+      "path": "audit-notes/independent_compile.py",
+      "role": "PREPARED_VERIFIER_OR_QUERY_NOT_EXECUTION",
+      "bytes": 14576,
+      "sha256": "6909792f56ef26877f482006ca65bde1f39225fcc5e164c652f5d22e75febe48",
+      "git_blob": "896e899b75a942dcfb8a909d6275097f44999bef"
+    },
+    {
+      "path": "audit-notes/query_specs.py",
+      "role": "PREPARED_VERIFIER_OR_QUERY_NOT_EXECUTION",
+      "bytes": 5420,
+      "sha256": "a5daabe86d8565d54ce21ecb0718b64be2c7338331ebd83111edb6ceec16e955",
+      "git_blob": "814a227d223f9e36e040504a9734aa3cd568cf99"
+    },
+    {
+      "path": "runtime/canonical-checks-01-interrupted.json",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 1060,
+      "sha256": "28a38087067ee8e8e9ce8128a3a8172a6f750602d8a5f47862261319a36f3386",
+      "git_blob": "63109c3e103d7ca00a8e582fb62f0d2c0fa89f81"
+    },
+    {
+      "path": "runtime/before-scheduling-switch-20261206T180608507944Z/state.json",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 12198,
+      "sha256": "8a471e21204eec8b9944de6874d7d4fa1de05f7f5ed1b417a5381c506360c3bb",
+      "git_blob": "74c150f62d06aab9f07439001e163398dfa10038"
+    },
+    {
+      "path": "runtime/before-scheduling-switch-20261206T180608507944Z/pinned-old-inputs.json",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 16419,
+      "sha256": "3587c76c225802418875c4dffd9f57e5819ab8289183ae5f84b431728ec7bc78",
+      "git_blob": "0a31b747f97f0ae24c69ce62349ecbf475133735"
+    },
+    {
+      "path": "runtime/before-scheduling-switch-20261206T180608507944Z/executor-terminal-results.json",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 322,
+      "sha256": "1acd39f56b3f6aa8e4079d0241d3fb5c71015509623af76f07bc02b37355a111",
+      "git_blob": "ff6b24c6da74780c78838be01a2c2a982b365977"
+    },
+    {
+      "path": "runtime/canonical-inherited-build.py",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 5581,
+      "sha256": "9d0884981468e448b2a43e226ee2331959559f350bc817fb8e6530e691937d56",
+      "git_blob": "ec620aa6e48c6f5e4fc08877f00b10e7eb41637c"
+    },
+    {
+      "path": "runtime/lake-layout-inherited.py",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 4234,
+      "sha256": "e61528f5435ab923f6f2056ce6f8c685c826cd9ed05490ee11f3f9bbd9952760",
+      "git_blob": "73d88cd010e2dcbdd401e0f9e3825788a136e5be"
+    },
+    {
+      "path": "runtime/lake-lean-worker-inherited",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 2704,
+      "sha256": "e4c56d993f1b4f3f124693d423610040f0f80cd442e6f6328b1b8299a0e5c37d",
+      "git_blob": "10cf694f42429b51195d42b574088f7e1d2c7831"
+    },
+    {
+      "path": "runtime/lean-readonly",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 469,
+      "sha256": "233cd2d4c21295a2ae23aee481b47f3741c12359d85ec2e37d8531609ff2f5f9",
+      "git_blob": "cc1de2455f6c3703e684dbf4d41d64144dab2374"
+    },
+    {
+      "path": "runtime/active-build-recovery.md",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 3483,
+      "sha256": "fd21c387ca0ea2f9a355cbad32d22e3787d03f60b4da8ec02d3c7b214db63101",
+      "git_blob": "f29c07a96ec44c251f6be2a0663560f04d06c406"
+    },
+    {
+      "path": "repo/lean-toolchain",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "path": "repo/lakefile.lean",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    {
+      "path": "repo/lake-manifest.json",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    {
+      "path": "repo/CriticalEmbedding.lean",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 44,
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/root-static-hg1-ac1-review.json",
+      "role": "RAW_RECORD_OR_FIXED_INPUT_READ_SCOPE_AND_ORIGINAL_STATUS",
+      "bytes": 7818,
+      "sha256": "2fad23fc9ebc396a77fa20293a94c8424e32597f6aef4022fc3741688e06a1db",
+      "git_blob": "3620f77892294e71c5c4ff9d6daae8795fba56a2"
+    },
+    {
+      "path": "audit-notes/velocity-query-preparation/query-preparation.json",
+      "role": "PREPARED_VERIFIER_OR_QUERY_NOT_EXECUTION",
+      "bytes": 1828,
+      "sha256": "eaef15f72d438f0f931ae7ced3e495547f43fd293a2fa51a774c3cd78bf20ad1",
+      "git_blob": "180e92377ee8795693329d22024fa747ee227d74"
+    },
+    {
+      "path": "audit-notes/velocity-query-preparation/FullPublicTypes.lean",
+      "role": "PREPARED_VERIFIER_OR_QUERY_NOT_EXECUTION",
+      "bytes": 497,
+      "sha256": "fe568db23431e11a408cb6cb97b929fa03ff8ade1806fa5315b95cce012e6b92",
+      "git_blob": "9b807838687ef32df2c5bf25c13a4dc3a520f766"
+    },
+    {
+      "path": "audit-notes/velocity-query-preparation/PrivateConsumers.lean",
+      "role": "PREPARED_VERIFIER_OR_QUERY_NOT_EXECUTION",
+      "bytes": 5873,
+      "sha256": "d400db1f6476543c47f71da7eb76ad83ccd8ff86ec12864dfed30afd4433350b",
+      "git_blob": "0093ef8c0810dad625e55b67d1e4e067358dd826"
+    },
+    {
+      "path": "audit-notes/ac-query-preparation/query-preparation.json",
+      "role": "PREPARED_VERIFIER_OR_QUERY_NOT_EXECUTION",
+      "bytes": 1412,
+      "sha256": "7a34d13dcbe256bf05feb6c66fbad1f81db0a5d050b46155c58c447234e34d81",
+      "git_blob": "3453a673d3526b6a809d2d276490a1ecc04bd0dc"
+    },
+    {
+      "path": "audit-notes/ac-query-preparation/FullPublicTypes.lean",
+      "role": "PREPARED_VERIFIER_OR_QUERY_NOT_EXECUTION",
+      "bytes": 386,
+      "sha256": "3ba88eff7cf071f21347bbba910fda1feb53d51a40d80ccf3338f5fae1d20575",
+      "git_blob": "c5cdfbd33770f1de9fa2c876ad92d913e0166985"
+    },
+    {
+      "path": "audit-notes/ac-query-preparation/PrivateConsumers.lean",
+      "role": "PREPARED_VERIFIER_OR_QUERY_NOT_EXECUTION",
+      "bytes": 16416,
+      "sha256": "6c8600dc2e888afd1ce7e639bcb91e2e78f73954f2cf71b0a449f7ee63aa0ffd",
+      "git_blob": "d337937116548e7af0aed840c1e9a386385f79dc"
+    },
+    {
+      "path": "audit-notes/ac-independent-immutable-readback.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 5063,
+      "sha256": "e7aa8c9bf4eb43d435a3353702f35b42935f815365dbaae62c6ad3d7c58d7278",
+      "git_blob": "97b7cbfaf8cd47d9a3f1aa54b6181d29555ecf26"
+    },
+    {
+      "path": "audit-notes/hg-independent-immutable-readback.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 3369,
+      "sha256": "fa4fb72b64a189a2969477f2a33c0482d4aebe492e41d26a259d8fe0151a5a1f",
+      "git_blob": "e3eca3952631bc9575769d1d1c1e90e0e0a7ace4"
+    },
+    {
+      "path": "audit-notes/lg1-independent-immutable-readback.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 1873,
+      "sha256": "349ee5908872facf5b88493928b2f2c39814679d52d482ab350954b1fb0d8f11",
+      "git_blob": "d06c5f2b08a322d7be87c55f1f350964d320468d"
+    },
+    {
+      "path": "audit-notes/sc2-independent-immutable-readback.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 2517,
+      "sha256": "4ffc2abbbc0b16cbb6f602a4c6217efae1755f91ac036a9fbe45eff0225bb752",
+      "git_blob": "a3cb7cc52f6398407be2fcb6efad7d943126d8e8"
+    },
+    {
+      "path": "audit-notes/sf1-independent-immutable-readback.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 1871,
+      "sha256": "4d038d16e0e5fae3dfe6e5fd5d9c4b74e3fe8410c9eb15ca48ff6d661a6eca9c",
+      "git_blob": "c6ce0c13fc5ed6e5957234c1fee95d7f043b56e4"
+    },
+    {
+      "path": "audit-notes/wpr-independent-immutable-readback.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 2852,
+      "sha256": "be51f0c21bf924cc3ea08d57d466e4a3d2bb5a06ec1b1ed5af4694497435f088",
+      "git_blob": "44697edf8dbf700b82101c738d8827c7ea9cb49b"
+    },
+    {
+      "path": "audit-notes/wsr-independent-immutable-readback.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 4451,
+      "sha256": "9f014657a4d6aa9bf67c2aeec57f619cbd46747beb645819e5e2ff97a54149e4",
+      "git_blob": "3ef9b7a21a93c66b27454ea160b675827c0e67c5"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/phase1-ac-publication.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 2168,
+      "sha256": "4047d9a2dd1111e0d66732abb4c35edabd09c76ea78af9f213937119fda8b5e3",
+      "git_blob": "3a925c398eb759a7e37b7b52df169d030b6b6404"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/phase1-hg-publication.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 2881,
+      "sha256": "25662a103bb568fae8e090e6be4d74566e08561bd9b493b9ef6d2b0b4e45198e",
+      "git_blob": "819c8c2adfa637a28da0746c20670c4802ed2e85"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/phase1-lg1-publication.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 6296,
+      "sha256": "91d9e321700dcfc3997562c1005ffb909edee3695b6456b4f9e89f8c7603a0e0",
+      "git_blob": "a4e8b44eed0fc7a3f8261a18c2a0b06d32275dbc"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/phase1-sc1-publication.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 835,
+      "sha256": "d005fcefdc37164cb21bca90a75359e92b9dc4f49ca02c3c1a21aeb791d6c4d5",
+      "git_blob": "99ff9cd2ba2213eda44521b8f4ad9b415ff2ed2f"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/phase1-sc2-publication.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 2075,
+      "sha256": "98b2c629578c396da5a0f5463be64c9002657dc2cc10387a5d52be806bae037e",
+      "git_blob": "c5f11e7ed950e7d548e089eec619d9f3e397c672"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/phase1-sf1-publication.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 6249,
+      "sha256": "95d13bec8df30afe9bbf32f12dbb1fc76057b77ee78a9d093bef274371a29303",
+      "git_blob": "bc1d5fd7fd89bbe78ecd0838b54c702ed7501792"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/phase1-v1v2-publication.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 1169,
+      "sha256": "8e42d5d31240d13e515284f4fd34bfa75cb30df9c64492e81a0fb439755f621a",
+      "git_blob": "5219a6ce72e65fa77b3f8ef59e56ee7af244ccee"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/phase1-wpr-publication.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 2036,
+      "sha256": "16f296d8f54b11de7acd0e980d9d5bb46bc7a2f450903ea52fe96a1f0b028eb3",
+      "git_blob": "be942ab7173d5fec848c2ca1d0f3ae5e1980f2df"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/verification/phase1-wsr-publication.json",
+      "role": "COMPLETED_DOCUMENT_PUBLICATION_RECEIPT_NOT_LEAN_VALIDATION",
+      "bytes": 2044,
+      "sha256": "26cfcbaf2e49be5641162f10fa3bf5e8ee8f371100660dc325ecd3b1d309281d",
+      "git_blob": "9f9880f95a485f74182da9b4931455caf0cc329b"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Convergence.BlockSchedule.1796574661392488599.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 917,
+      "sha256": "0951df65de18471f8762cd4caa89e226bf2bd634d4cc756b336fc2780510cabd",
+      "git_blob": "b83349aeb86cd8827b43ed3502deebf7c71993ee"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Convergence.Checks.BlockBudget.1796574388550875513.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 821,
+      "sha256": "1a3eb5626e0f23f398e2d8e0b6f4ebd085d8a475abc034ae8c6462713ecbb0c6",
+      "git_blob": "abd78820bbe07a25ef0e49e36a211a1c35cc29e2"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Convergence.Checks.BlockControl.1796574066281380844.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 571,
+      "sha256": "a521d4ee4d064a5a35a51abfbac360f62c94f4145beef6dc7f8ae7c8b144cc28",
+      "git_blob": "7f660e52ae089996a4481f4228139266994d5f73"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Convergence.Checks.ScaleMargins.1796573979965854776.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 459,
+      "sha256": "226a10bcb414ba0a0c7845feab73b71d3c084380ff8d42c927c9d5d5d2863a67",
+      "git_blob": "da3416b2e9f38716eecd322850ffe1cc7f35a658"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Convergence.Checks.ScaleMargins.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 500,
+      "sha256": "6b1b86ac3b822cb47b3be0e6d8569e7d7c22d85d6014eccaf66268ad9f84075c",
+      "git_blob": "cb77707d932f820cf834147697e06873f7199826"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Convergence.ScaleDecay.1796574909052368919.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 794,
+      "sha256": "88ec178fb45681806a4a8328c9cf79fe34d0706035c498ecbb2140f1c514763f",
+      "git_blob": "d58169076407e6adb49a792dca80f3126a44b6f4"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Convergence.Scales.1796574036843780602.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 1997,
+      "sha256": "23f8ea6cce724c95358cdc2f7972aeab495502dd26c37665f37cffecd7d6d1c8",
+      "git_blob": "5394f103ba9c1f776896769bb8eff3e6e7c8fa61"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Correction.Phase1.InterfaceChecks.1796576413933734528.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 8263,
+      "sha256": "04859ff8bfc77d2bb7737554a5a701489d052cd1d2532daeba2706522859e739",
+      "git_blob": "aa088b88709ad7352e891dc622f1abbd41827961"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds.1796575086550611331.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 1104,
+      "sha256": "1a2fe111055361f73c24534353ad4e53ff6af9d51f3a71b0c9c447c025c47627",
+      "git_blob": "097e365b138ca1635bdaddc3d348e4d55bd4364e"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Correction.Phase1.NativeFiniteReturnBounds.1796576432911655734.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 1013,
+      "sha256": "b15f8f730a179c4c7f5336b8fd467d74d628d8b5eef3bdc24dcfaedca7824004",
+      "git_blob": "f0ba71964f4b7d8ca3e9d12a66c8664508e24fd9"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Correction.Phase1.NativeMetricBridge.1796575371833069331.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 1620,
+      "sha256": "9cd9c8e7d97092e32effbe6bc21e2046aa4e1dcd1acd65a927152ef189e12ba1",
+      "git_blob": "16f889e4352a23b58934f8c053fcf70264c36457"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Correction.Phase1.NativeQuarticTail.1796576428329277686.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 972,
+      "sha256": "ee055ab97795843943709d3bbb9e7c65511d3e4418cd7620ab82c8ec322ed108",
+      "git_blob": "74590c78f52f10bc8dd067a856fa26dff45dfc00"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Correction.Phase1.QuarticCorrection.1796576420459444157.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 1473,
+      "sha256": "29dc3acdf560dcbea1b083ac7035679be4a59037004b9002d82deba5fb10f666",
+      "git_blob": "c97d37c321a9f20c3da1220c30bbb137587bc637"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.Endpoint.PhysicalScaling.1796575382727026572.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 552,
+      "sha256": "c02d8a54a844be17c4cf865fa073cf3737f562bb825e83deff3391429cf59deb",
+      "git_blob": "1cc826f855019a14550adf4c7e6c67d43ec185c1"
+    },
+    {
+      "path": "runtime/module-logs/CriticalEmbedding.ThirdBatch09.NativeVelocityJets.1796576439088739636.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 591,
+      "sha256": "dabc4fd5cf9d8ceec5fc2fba964f7d527d236219f404f6c2e41aa36aa5e46dd8",
+      "git_blob": "e49e9053a14b31d9f4056a4ab0a306c6e7e89674"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Offline.CompactParametricIntegral.1796575387731442268.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 654,
+      "sha256": "8111f954c9086ea64c6c5952e9ba9d785a81309ddd7d48e5877d806da9e95caf",
+      "git_blob": "89ac3405dbe1a63eafc6e25002400f576861f891"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Offline.FiniteBlockSchedule.1796574616956933436.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 1794,
+      "sha256": "11213777f160eca2e3bc068b37ebda35fcdc75c1140d0f5674643a26f10c4a85",
+      "git_blob": "9ebb249b7184d957c54f5d0e728e51520acb8162"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Offline.FiniteWait.1796574501590452289.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 965,
+      "sha256": "f9493fd4cb12ff60ca6cf2c6ad766601b6c664b14613d416dded867f41a30233",
+      "git_blob": "e8a3b94ef9ec1297ae48b2dacd86516f5faf64c0"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Offline.FixedSmoothingKernel.1796576638495690486.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 626,
+      "sha256": "08472baa5c84ae2ed631a9b99f7598889d500b97418cbec7036ba85ecc04af97",
+      "git_blob": "6cef906997c416fb0494d788ae71fd4e33a15bf1"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Offline.IteratedJetNorms.1796575530485064744.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 636,
+      "sha256": "a5c6f35c9b4e9778b550d592444fd52fe740fd716fd86b6314a7094638f90a46",
+      "git_blob": "b6b69c9d6dc8b9e42f2c9d06963cf16579fb9182"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Offline.IterationScales.1796574578610636278.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 981,
+      "sha256": "a9ad04f5d15087c2aa5764107e893a0351e34934a077c764dadcc64c6c5e377d",
+      "git_blob": "f5297364f6fb5e0efa17fb2365f459b76e7bdfc0"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Offline.MomentCoefficients.1796575384862457840.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 640,
+      "sha256": "b09d851c1494b801788ce69b99569033bdd9b4b217f2409a79be2dc807367f41",
+      "git_blob": "ef69a67388a8c1bad072248e816b56a256e3726b"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Offline.MomentKernel.1796576556281090443.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 610,
+      "sha256": "ac41f251bd4bebca6b4e73c62646e8d28a1afcd6880c8ebab1665026f1b3e5b7",
+      "git_blob": "f13347b45346d97ec3b1b8cd47c3f673e504f211"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Offline.MomentKernelExistence.1796576641812944512.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 628,
+      "sha256": "f34405fb860ee5173a31f784ae7bede9033e1370f40470aca27ef61769d34f38",
+      "git_blob": "730c080886bae35e1a095b5b2ea8549f3232c22e"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Offline.RepairSequenceScales.1796574595343988578.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 1398,
+      "sha256": "8819696c46179afa93aa1076889ccc03a82e690dfbdd700d82f1daef3613b405",
+      "git_blob": "e6a6a7f6e890b521247af7f84c76196b37ff6ed0"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Paper.BufferedAtlas.1796576548368739318.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 608,
+      "sha256": "68aeb7ab347d36f2f840844dbb4f67c2432e509e65be4c196e72f03d79b6550b",
+      "git_blob": "fedcc86064cc9a1ebb002c1d3e3ce248b5eca59c"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Paper.FrameGramInverseIdentities.1796575375470636620.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 652,
+      "sha256": "a7d05e6aaab71291620d28b722af8d83186ad26eea7fe9bc882a21ee4fa25108",
+      "git_blob": "cb809866017cce78911be83aa472bdd20a26f3da"
+    },
+    {
+      "path": "runtime/module-logs/GlobalEmbedding.Paper.IncrementsGramLinearizedMetric.1796575378163551315.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 660,
+      "sha256": "759cdb708bb400ef5176f5d68364542707fa0810a658ff43af48ca258c971e05",
+      "git_blob": "b3dac248e2d77a82f4e8f2500862644eaeee8c2c"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.BoundedVariation.1796577446232963543.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 912,
+      "sha256": "bf0a538ac368f461cf7a8c09b20166f3a3eb0b01c5594e32aebdc6b6bf98246d",
+      "git_blob": "43f44946534229b6523b64439d283949f202acc3"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.Calculus.BumpFunction.Normed.1796576552672569309.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 936,
+      "sha256": "716d08db06c2607b64afa63a2f37b81e8b3bdc56ab5418fbe8b223ede868825a",
+      "git_blob": "a68e101a45e3db1db4a510034d46e49df888660e"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.Calculus.Monotone.1796577420601717752.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 914,
+      "sha256": "d30637ae14ab1097f05019e297b3966c3ac53aa1c41f323f3180fbc5cb7b692c",
+      "git_blob": "b74b49beafad86cf60659484d487876de7c4360d"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.Convex.Deriv.1796575559414382236.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 548,
+      "sha256": "438ee953f47a2d04f626d9fd7c7a181a31f530b79a3231632164cc21493134df",
+      "git_blob": "f6a17719f03c21bb4bb67e5c33f3c953dfdbf54f"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.Convex.PartitionOfUnity.1796576020013282927.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 570,
+      "sha256": "a64c57b1a91d797f14af96253dc317234db8f804c4da24ce7015d0aad47f81aa",
+      "git_blob": "abc9e1a7d752c23931c29dc94af3decc5a28503d"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.Distribution.SchwartzSpace.Basic.1796576171621478558.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 1258,
+      "sha256": "87b029f776f61f48bbcb2de535e1c8f797f26914b04d6d7772ead6ad2cb5cfe5",
+      "git_blob": "221a2c1f24725ab646f7b4ccb49ca1e1fe1117b6"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.Distribution.SchwartzSpace.Basic.1796576241774239160.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 944,
+      "sha256": "f47d9cb9f6c2d0e155cc81eb759f1e8e3d689157ffe2cc13be693acb32b3c9d2",
+      "git_blob": "696c18bff63b7a07dd76de788844724dac8b5f7f"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.Distribution.TemperateGrowth.1796575697233096592.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 580,
+      "sha256": "9e4a36c6239521a124b01fef57c6ddd3a6d3c24ae25af7b998d4410ca4529a72",
+      "git_blob": "c418a74650bc6a60c8d768161329adf4779699ef"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality.1796576323782086927.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 950,
+      "sha256": "c56f6ec615dd90d43aad8460e2f7a72602d93ecdc104ac4acbc4f98234aca779",
+      "git_blob": "847b935fca73810f949345aaa9ba02b84bec4bfb"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.InnerProductSpace.GramMatrix.1796575708269601540.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 580,
+      "sha256": "bdf74844cb5c68f15d7c0eff59cbde7a0b3b176f5e01828c3d45b24b5c086e68",
+      "git_blob": "54222706b6ef6991b8e56a0f319919c535128c00"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.Normed.Lp.SmoothApprox.1796576169193514200.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 568,
+      "sha256": "179935eb4f6cb0140d2dd29fa6f06ca95a2b2b2ab7f8397168393bdb134c965c",
+      "git_blob": "93eaea12e5cd164e04f186d888c207ec6227e786"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.RCLike.Inner.1796576318860642000.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 904,
+      "sha256": "f873e56f2e4e4bbfc8dd7543f6a3f13e8d419c15ac90f7b810a340a04d47b1c4",
+      "git_blob": "f85d50c6e81f0c9abec60427b018f1b377977f3b"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.SpecialFunctions.Integrability.Basic.1796575687184628803.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 596,
+      "sha256": "7f119f18d074af1ab775b62e9596b4199f9ee7ca7f974d81c258ec5325cbf75e",
+      "git_blob": "d43db47707e789b8c3f74d00835fcd0ce9b0d3b8"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.SpecialFunctions.JapaneseBracket.1796575694549670513.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 588,
+      "sha256": "cdcc22eba73b9f4a4c9ae24eb0a3a1ce2ad2c9c2cd4c8d0cd46faa3ad02b7bcd",
+      "git_blob": "d361b57a5b7d25b7418ccc7a89066277f6024216"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Analysis.SpecialFunctions.Log.NegMulLog.1796575684294144001.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 584,
+      "sha256": "f3364da96f15780eb6844d65dc9ed595daf49581ca6a4bbdfccf59536d3bf8a2",
+      "git_blob": "032be26b9a8ac91d53d5505f7e0a51ead4c5094d"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Combinatorics.SimpleGraph.Dart.1796576442451210115.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 922,
+      "sha256": "512de2f7d2d5301ebded43f84a67475d122dc8bf70049fa993ef7211544ae362",
+      "git_blob": "1ff063b5723457cef35b731139e3dd80c5ad4ba0"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Combinatorics.SimpleGraph.Finite.1796576542581750771.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 926,
+      "sha256": "edab756e9800b775ff1db09d1629302d73129ad5bd789fb9b1dc3b3073437b9a",
+      "git_blob": "7bbcd91e8ac71114dedeb4bbdc75768055008aaf"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Combinatorics.SimpleGraph.Maps.1796576537773125780.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 922,
+      "sha256": "5ea1db40a37778b1ad44391887a9001850a8cb4c73e35a7b3ccc7f104777dc58",
+      "git_blob": "e97785161b58ab1b4ed4a47c35102e5c46046ea9"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Data.FunLike.Fintype.1796576536977207980.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 902,
+      "sha256": "4931b29fa6c516b2779054e1b6dd8f66d992c58650c92f2702dd3af9d68e94af",
+      "git_blob": "16844e550779f4d08d3a717b4854e01d62d0d03a"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Geometry.Manifold.Algebra.Structures.1796576025247652408.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 578,
+      "sha256": "47d72c8f6e1f9ad5b4a9b0e9bf089c660c9db2eb84ae5dfcffffb7b16b33dfa7",
+      "git_blob": "9919b9c7f1ad77ca3b39dcb971ed878c71eab7da"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Geometry.Manifold.PartitionOfUnity.1796576027512201260.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 574,
+      "sha256": "f8b35fb4dc9e1197dc47895c1c2ac0184482856a9cf7e6df4fd412d688734601",
+      "git_blob": "9dd71e98bbabf1ce538139be40f56021a9b8bd71"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Geometry.Manifold.SmoothApprox.1796576163521035253.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 566,
+      "sha256": "8d8ffcdd3d68e7bc5f19ca149008ece4a9536a404832f385cd1ba0e80eb92042",
+      "git_blob": "0ec3ebb287ec728a1902e83c13f91abd1bbc98ae"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.MeasureTheory.Covering.DensityTheorem.1796576648405636822.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 936,
+      "sha256": "88679d0cadc0e92225f7cad4cd4f5e9ff8102f6371588638530692a1d01b870d",
+      "git_blob": "725c1643f6f6b224ada73ac4584a0a2ebc76bec8"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.MeasureTheory.Covering.OneDim.1796576650895445545.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 920,
+      "sha256": "10bc32110cd60072d96edb39965fce5ddcd4ba835320f6883d6f8efce28c8f82",
+      "git_blob": "9590fb2cdc792a7ab3cf6e7060697975ceb2c430"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.MeasureTheory.Covering.Vitali.1796576644594265687.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 920,
+      "sha256": "0057f4ec6205f3ca3d7c2f40f56a9ce594e94daf3da56f73de1f5e78418a87aa",
+      "git_blob": "5753ab0894f5abf1f6e8ec91a828f1fd40dcd6ff"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.MeasureTheory.Function.AbsolutelyContinuous.1796577453694380308.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 837,
+      "sha256": "192961507d5889a15c7ea97a5fceae3df1b44b04ee935f3ea00791d94cc1d9be",
+      "git_blob": "32785b73c6b062d298624cb908d84c7feb281f3c"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.MeasureTheory.Function.ContinuousMapDense.1796576165577614122.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 588,
+      "sha256": "33ce6161ade941990a98fc7dcec67db93ad5290f8ff5993bf69e5f447308e671",
+      "git_blob": "ee546b2f1799ecbc140745737668c2a9bd779eb6"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.MeasureTheory.Function.L2Space.1796575898446468736.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 566,
+      "sha256": "0b8e873cd1e43d135d383cdb05271eaeaf14cdaaf1c62fbb2561d9a5e3916202",
+      "git_blob": "fde9560cdfc564a7b8da4da2982f958a5f4cab95"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions.1796575891243097358.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 606,
+      "sha256": "3c134870a50398cdbf2a603e9981c05a1a40141c94280703866c16da30dfd8ea",
+      "git_blob": "caa7578dc371873b30eb52455fb96dbdf50b9f35"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner.1796575896389763379.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 600,
+      "sha256": "284930e2e2e59e540b977c029f0074db8b095979e58daf43431477cc57c0b532",
+      "git_blob": "ef759fc2ad9ea389a456358e0d050487e71d25bd"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.MeasureTheory.Integral.Layercake.1796575690912976301.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 570,
+      "sha256": "b13da81a213949d1cbda6e746c87c9e27417434f631382f95f32295a109816ae",
+      "git_blob": "e353bd4593e99f30d5e195e04fca3a2e5f4842f5"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Order.Monotone.Extension.1796576652833175947.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 910,
+      "sha256": "5e2c4a59ae8c9cfaa19f0bdfed3bce5dc50eeded11c9679ff077bc6604250d8f",
+      "git_blob": "64517c2568962a3f1c6ea399aed18b35bfa16577"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Order.SuccPred.IntervalSucc.1796577451536807679.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 916,
+      "sha256": "d38efe074463b7cb2a185815164d8bffd1ed081a4aeee6787e3716f7040d2db2",
+      "git_blob": "754bf434a72f411a473f79d745ac2b077c82cde0"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Topology.Compactness.Paracompact.1796575910044169989.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 570,
+      "sha256": "a5442d5b7e22dd78c86f0183f3e0b159050493127102d1bcf2a35b208b96d7ae",
+      "git_blob": "021bb65bdd1edf9d97e5fdd6049c63929b6ecc23"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Topology.ContinuousMap.ZeroAtInfty.1796575903557426252.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 574,
+      "sha256": "45a1470041da4117a4179d45dc7bdf0bcb4565c1cdd0a65714a379e6c09cc19c",
+      "git_blob": "f204528fe11a41be7dd840270d7eaf526f64d0b1"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Topology.EMetricSpace.BoundedVariation.1796577427238109843.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 938,
+      "sha256": "ecd8dfa9d7f13c168201d4646a97cac50583706e06fe23bcc67350db444900e5",
+      "git_blob": "5b0dc70841bb6494dfdf1aba4137b08c484dd3f3"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Topology.EMetricSpace.Paracompact.1796576021345862191.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 572,
+      "sha256": "161d878fb063773badeaf110a903d22934b9cb6f8aacff093c8933e7f5f51e85",
+      "git_blob": "29c2458efc255fe62ac910fd1538c2b458aa5bd3"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Topology.EMetricSpace.VariationOnFromTo.1796577442891111065.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 940,
+      "sha256": "9fabd79cb3099664d217698d5b9a797ff1425d5efb8f924f07118f9ad8265b82",
+      "git_blob": "02bd6fe3cda67f3586017f138ca07394afb31211"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Topology.MetricSpace.PartitionOfUnity.1796576023497136196.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 580,
+      "sha256": "f3a4a36202d0801fd5d6527426e01222d03e20be651e0c470e95a6cba5393153",
+      "git_blob": "33d2aa1cd2d6f52d98c9c8a1999125697b5df772"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Topology.PartitionOfUnity.1796576015965601905.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 556,
+      "sha256": "a61d17e2baab4156ad70e9a275a77f701e80ad2c0bd2bdda3611d7a3185a2f32",
+      "git_blob": "0326992923871cb0b548cd8a6a9c1d9d0b820e37"
+    },
+    {
+      "path": "runtime/module-logs/Mathlib.Topology.ShrinkingLemma.1796575911914313421.log",
+      "role": "HISTORICAL_RAW_MODULE_LOG_KEEP_FAILURES_AND_PENDING",
+      "bytes": 552,
+      "sha256": "de2ab21a6c11f29749ecd8d968e03d31ec7746a80229ac62366776c7f2a2e857",
+      "git_blob": "32e53bb2931566bb4bb4d86138639a3cebf2ebe6"
+    }
+  ],
+  "running_prefixes": [
+    {
+      "path": "runtime/canonical-checks-02.log",
+      "role": "RUNNING_DIAGNOSTIC_PREFIX_NOT_FINAL_COMMAND_OUTPUT",
+      "bytes": 102332,
+      "sha256": "f3cb09d0ce6694a5565a615ee3691a9a767d88f0d808137623d5af2e19403aa3",
+      "git_blob": "8260c537f9a2f610d4d6b29a79ca358dd26f4fdf",
+      "complete_lines": 804,
+      "captured_utc": "2026-12-06T20:01:52.930761+00:00",
+      "target_exit_code": null
+    },
+    {
+      "path": "/tmp/third-batch09-5766e829245c-lake/lean-workers-inherited.log",
+      "role": "RUNNING_DIAGNOSTIC_PREFIX_NOT_FINAL_COMMAND_OUTPUT",
+      "bytes": 123601,
+      "sha256": "e981b280c765a4d160bc796376e41adcf694e831e30437fd74a2a0aa769cacaa",
+      "git_blob": "c9e227f40670d4a3efd32bc2556e78a88a30fa89",
+      "complete_lines": 249,
+      "captured_utc": "2026-12-06T20:01:52.931217+00:00",
+      "target_exit_code": null
+    }
+  ],
+  "restoration": "Restore content_utf8 from sources.json to its stated relative path only after respecting scope ownership and comparing current main. Do not infer a native pass from this data archive."
+}
