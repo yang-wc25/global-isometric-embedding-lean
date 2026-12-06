@@ -1,0 +1,301 @@
+{
+  "kind": "Independent fixed-commit NI1 phase-one full readback",
+  "verified_utc": "2026-12-06T20:56:33.780149+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+  "sole_parent": "370099103b6161810073936d43088248d60fd0d3",
+  "tree": "c6132ca15713a9430b40db893634720ad82f83aa",
+  "method": "Read every changed file at the fixed commit, decoded the complete base64 with validation, compared local bytes and recomputed UTF-8 length, Git blob and SHA-256. Read the immutable commit, parent comparison, full parent DAG and two prospective Lean paths separately.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceBlueprint.md",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "utf8_bytes": 11289,
+      "sha256": "296836042afbf9db3516189fe01cda21baf3be0e6464b988e48cd2a3a5be82a7",
+      "git_blob": "afeeabd34f523628c3d96a42f189ae5053dbd4ec",
+      "matches_full_local_bytes": true,
+      "matches_reported_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicZeroLocusReuse.md",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "utf8_bytes": 7838,
+      "sha256": "5f8c5d7ffcb517e13f56ead3501a646cf6285d21f6847fe54418c6cb89d2baa8",
+      "git_blob": "18244722f71fbc994a85ccd0a210356ffb84ceb9",
+      "matches_full_local_bytes": true,
+      "matches_reported_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceProposalReview.md",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "utf8_bytes": 5072,
+      "sha256": "ed40153ad50009dd99cb84338241840cb27cb24425d577d17b2cc2dad6d4a41b",
+      "git_blob": "4804622a68691934b14f0152ee23da8f7a5945b0",
+      "matches_full_local_bytes": true,
+      "matches_reported_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceConsumerReview.md",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "utf8_bytes": 3824,
+      "sha256": "236d995a88ab50b4e67e5bd163ed748638f953920d09df9702b6d45e714f8e1c",
+      "git_blob": "106830ee6e3cd15e85959a81c214f64f75400086",
+      "matches_full_local_bytes": true,
+      "matches_reported_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidencePublicProposalReview.md",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "utf8_bytes": 1829,
+      "sha256": "4353184c4f3a37f1f16fee3ac1c6ff681b5117cebe19497f3ec650088ada375b",
+      "git_blob": "3e6a3b8d08f13202a3d09331a61e9c14b035ec27",
+      "matches_full_local_bytes": true,
+      "matches_reported_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidencePublicConsumerReview.md",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "utf8_bytes": 2126,
+      "sha256": "eb8bf1ac976be79e8b00dce6fac5042e28d9c772e9008a3121e04df75953dc71",
+      "git_blob": "3f1b6cf304b0001a31a7b18648734ae971127b08",
+      "matches_full_local_bytes": true,
+      "matches_reported_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/nonzero-incidence-declarations.txt",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "utf8_bytes": 62,
+      "sha256": "716c59606bfff3bca3eeafa592ee63499ed79215db0f08e726376c1b24ffcc94",
+      "git_blob": "107d255c15e71ad9625c87f6433506232d2bf872",
+      "matches_full_local_bytes": true,
+      "matches_reported_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "utf8_bytes": 10534,
+      "sha256": "c0edf50ed7b3e83d9f46e4c63be4a5ecdc709e098029b6881b614c429e7ea8af",
+      "git_blob": "f1bca1f84344c50fd68f79fe881a38d2c8b3d3b4",
+      "matches_full_local_bytes": true,
+      "matches_reported_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/smooth-archive-publication.json",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "utf8_bytes": 4996,
+      "sha256": "428392f0916e22e53f7d4ca0a65fc92a1398baab279c3b9f62973392e5351a30",
+      "git_blob": "ecea6555d319bfe37324eee8ad23503ff0644361",
+      "matches_full_local_bytes": true,
+      "matches_reported_blob": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/smooth-archive-independent-readback.json",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "utf8_bytes": 8176,
+      "sha256": "1c1e15e14d1a911122d0009dbb94731ed2ac8175db3ddcdd2d278163c568237b",
+      "git_blob": "a8ace25ff83fb2f562ba8eebd2d4f2e225d4f898",
+      "matches_full_local_bytes": true,
+      "matches_reported_blob": true
+    }
+  ],
+  "verified_files": 10,
+  "verified_utf8_bytes": 55746,
+  "fixed_compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "files": [
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceBlueprint.md",
+        "status": "added",
+        "additions": 88,
+        "deletions": 0,
+        "changes": 88,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceConsumerReview.md",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceProposalReview.md",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidencePublicConsumerReview.md",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidencePublicProposalReview.md",
+        "status": "added",
+        "additions": 12,
+        "deletions": 0,
+        "changes": 12,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/CubicZeroLocusReuse.md",
+        "status": "added",
+        "additions": 47,
+        "deletions": 0,
+        "changes": 47,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/dag.json",
+        "status": "modified",
+        "additions": 24,
+        "deletions": 0,
+        "changes": 24,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/nonzero-incidence-declarations.txt",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/smooth-archive-independent-readback.json",
+        "status": "added",
+        "additions": 182,
+        "deletions": 0,
+        "changes": 182,
+        "previous_filename": null
+      },
+      {
+        "filename": "CriticalEmbedding/ThirdBatch06/verification/smooth-archive-publication.json",
+        "status": "added",
+        "additions": 160,
+        "deletions": 0,
+        "changes": 160,
+        "previous_filename": null
+      }
+    ]
+  },
+  "added": 9,
+  "modified": 1,
+  "foreign_changed_paths": 0,
+  "lean_changed_paths": 0,
+  "parent_dag": {
+    "ref": "370099103b6161810073936d43088248d60fd0d3",
+    "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+    "utf8_bytes": 9764,
+    "sha256": "71502c87a7b1f29e51641ad36194dad0cdfdb308df755481429447f3e48680d6",
+    "git_blob": "1c68cd7fb1b8a7f1ef7618e544a70f8163a087ff"
+  },
+  "dag_comparison": {
+    "old_nodes_preserved_in_order": 23,
+    "all_other_fields_equal": true,
+    "new_nodes": [
+      {
+        "id": "T306.NI1",
+        "file": "CubicNonzeroIncidence.lean",
+        "names": [
+          "cubicWitness_nonzero_incidence"
+        ],
+        "dependencies": [
+          "T306.CP1",
+          "T306.CP2",
+          "Mathlib.RingTheory.Nullstellensatz",
+          "Mathlib.RingTheory.Spectrum.Prime.ConstructibleSet"
+        ],
+        "consumer": "SignedPencils:P01.04.c/P01.05 fixed-data nonzero-witness incidence before projections and dimension estimates",
+        "status": "specified-uncompiled"
+      },
+      {
+        "id": "T306.NI-AUDIT",
+        "file": "CubicNonzeroIncidenceChecks.lean",
+        "dependencies": [
+          "T306.NI1"
+        ],
+        "consumer": "One full importing anonymous contract and actual public type/axiom audit",
+        "status": "planned-not-run"
+      }
+    ],
+    "resulting_node_count": 25
+  },
+  "absent_implementation_paths": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidence.lean",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "http_status": 404,
+      "response": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceChecks.lean",
+      "ref": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+      "http_status": 404,
+      "response": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    }
+  ],
+  "frozen_headers": {
+    "producer": {
+      "utf8_bytes": 1120,
+      "sha256": "2b0585eb913aa4baf39905ee7650e5e0cef0283afc66d071ad7c0d8fcbdccbfc",
+      "git_blob": "6cb29f89a148da611c02a0e40f6c1bc6e5b853e8"
+    },
+    "reader": {
+      "utf8_bytes": 995,
+      "sha256": "9d251ee99949726f3a71afc08fd7b49fbf5bec19532fb8eed8efe76827e8bba0",
+      "git_blob": "49871224cd7f34529c589e9ecde64f96b2ee7796"
+    },
+    "historical_anonymous": {
+      "utf8_bytes": 1089,
+      "sha256": "c3b8d8d0cd65934df19e4daf34ba424c6f902b14b2aef3d33e19d03268692301",
+      "git_blob": "02b94e1bac02332b4f4bbed7ab97e83b502c9282"
+    },
+    "shared_type_suffix": {
+      "utf8_bytes": 884,
+      "sha256": "23e75ff994e27b94031a9347e26da271c41a9e84f2bd77d23200e7a520af0885",
+      "git_blob": "1402a5218fdb5508d312d6b22e44c24896cf24e9"
+    }
+  },
+  "frozen_intake_prefixes": [
+    {
+      "remote_path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceBlueprint.md",
+      "intake_original": "intake/CubicNonzeroIncidence-PublicPlan.md",
+      "utf8_bytes": 9258,
+      "sha256": "ddc0dfefd50cd7f4f19628f3606dd763beb8a6f3da9de7a85a4d242635735e59",
+      "git_blob": "08635d52a561eb702cdb2ca712e2468c0c9dd137"
+    },
+    {
+      "remote_path": "CriticalEmbedding/ThirdBatch06/CubicZeroLocusReuse.md",
+      "intake_original": "intake/CubicZeroLocusReuse.md",
+      "utf8_bytes": 7466,
+      "sha256": "8ef51f97c61efe9e4deb4ff7bd2a259b48091c0e127a44fd5d11f97c0eeea7f7",
+      "git_blob": "8d6322956f30f58e275ec0225fd6ded78f110c44"
+    }
+  ],
+  "registered_public_name": "CriticalEmbedding.ThirdBatch06.cubicWitness_nonzero_incidence",
+  "intake_reviews_preserved": [
+    "CubicNonzeroIncidenceProposalReview.md",
+    "CubicNonzeroIncidenceConsumerReview.md",
+    "CubicNonzeroIncidencePublicProposalReview.md",
+    "CubicNonzeroIncidencePublicConsumerReview.md"
+  ],
+  "earlier_sm1_archive_receipts": {
+    "archive_commit": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+    "paths": [
+      "CriticalEmbedding/ThirdBatch06/verification/smooth-archive-publication.json",
+      "CriticalEmbedding/ThirdBatch06/verification/smooth-archive-independent-readback.json"
+    ]
+  },
+  "native_invocations_or_acceptances_added_in_this_readback": 0,
+  "scope": "The two NI interfaces are specified in documents. No NI producer or reader implementation was returned at the fixed commit. This receipt was produced after the publication."
+}

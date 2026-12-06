@@ -1,0 +1,240 @@
+{
+  "kind": "coordinator-nonzero-incidence-phase-one-full-readback",
+  "verified_utc": "2026-12-06T20:56:41.675154+00:00",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+  "sole_parent_expected_sha": "370099103b6161810073936d43088248d60fd0d3",
+  "force": false,
+  "update_success": true,
+  "immediate_head": "dd9bbe6ea516aea44e61a615c1b1398a5ad39c03",
+  "root_tree": "c6132ca15713a9430b40db893634720ad82f83aa",
+  "critical_embedding_tree": "226f9d48cb60c3787b8b9faeb98f521880bd494c",
+  "owned_tree": "59f417fe6ab082e09d781f5c1d7b4597c51a64fc",
+  "tree_reconstructions": {
+    "parent_root": [
+      {
+        "path": "",
+        "sha": "aac8fece9793e80ee6dfaf11c63a6d54ca79390f"
+      }
+    ],
+    "parent_ce": [
+      {
+        "path": "",
+        "sha": "84f246537621069048d9c5b278608d50e62a776c"
+      }
+    ],
+    "parent_own": [
+      {
+        "path": "",
+        "sha": "8896bc895f47b821cc099ea1371fa9dd4f53a275"
+      },
+      {
+        "path": "verification",
+        "sha": "cac7d47458310fa8547c3131b7ba65319a796b4d"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      }
+    ],
+    "root": [
+      {
+        "path": "",
+        "sha": "c6132ca15713a9430b40db893634720ad82f83aa"
+      }
+    ],
+    "ce": [
+      {
+        "path": "",
+        "sha": "226f9d48cb60c3787b8b9faeb98f521880bd494c"
+      }
+    ],
+    "own": [
+      {
+        "path": "",
+        "sha": "59f417fe6ab082e09d781f5c1d7b4597c51a64fc"
+      },
+      {
+        "path": "verification",
+        "sha": "814e25b15d2129a1ae9827d04fc80431479b9fd2"
+      },
+      {
+        "path": "verification/attempts",
+        "sha": "224118c0b3aeae3b3a90ae34843f3964fa1cd412"
+      },
+      {
+        "path": "verification/cubic-candidate-snapshot-01",
+        "sha": "2c78a3a23a7ec9bf9267f2df86c023ec82324cd6"
+      },
+      {
+        "path": "verification/smooth-candidate-snapshot-01",
+        "sha": "209a49f9fe7df2e638440c0a084602577b2a2ef0"
+      }
+    ]
+  },
+  "tree_positions_verified": 14,
+  "foreign_siblings_unchanged": {
+    "root": 12,
+    "CriticalEmbedding": 29
+  },
+  "old_owned_leaves": 114,
+  "new_owned_leaves": 123,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceBlueprint.md",
+      "bytes": 11289,
+      "sha256": "296836042afbf9db3516189fe01cda21baf3be0e6464b988e48cd2a3a5be82a7",
+      "git_blob": "afeeabd34f523628c3d96a42f189ae5053dbd4ec",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceConsumerReview.md",
+      "bytes": 3824,
+      "sha256": "236d995a88ab50b4e67e5bd163ed748638f953920d09df9702b6d45e714f8e1c",
+      "git_blob": "106830ee6e3cd15e85959a81c214f64f75400086",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceProposalReview.md",
+      "bytes": 5072,
+      "sha256": "ed40153ad50009dd99cb84338241840cb27cb24425d577d17b2cc2dad6d4a41b",
+      "git_blob": "4804622a68691934b14f0152ee23da8f7a5945b0",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidencePublicConsumerReview.md",
+      "bytes": 2126,
+      "sha256": "eb8bf1ac976be79e8b00dce6fac5042e28d9c772e9008a3121e04df75953dc71",
+      "git_blob": "3f1b6cf304b0001a31a7b18648734ae971127b08",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidencePublicProposalReview.md",
+      "bytes": 1829,
+      "sha256": "4353184c4f3a37f1f16fee3ac1c6ff681b5117cebe19497f3ec650088ada375b",
+      "git_blob": "3e6a3b8d08f13202a3d09331a61e9c14b035ec27",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/CubicZeroLocusReuse.md",
+      "bytes": 7838,
+      "sha256": "5f8c5d7ffcb517e13f56ead3501a646cf6285d21f6847fe54418c6cb89d2baa8",
+      "git_blob": "18244722f71fbc994a85ccd0a210356ffb84ceb9",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/dag.json",
+      "bytes": 10534,
+      "sha256": "c0edf50ed7b3e83d9f46e4c63be4a5ecdc709e098029b6881b614c429e7ea8af",
+      "git_blob": "f1bca1f84344c50fd68f79fe881a38d2c8b3d3b4",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/nonzero-incidence-declarations.txt",
+      "bytes": 62,
+      "sha256": "716c59606bfff3bca3eeafa592ee63499ed79215db0f08e726376c1b24ffcc94",
+      "git_blob": "107d255c15e71ad9625c87f6433506232d2bf872",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/smooth-archive-independent-readback.json",
+      "bytes": 8176,
+      "sha256": "1c1e15e14d1a911122d0009dbb94731ed2ac8175db3ddcdd2d278163c568237b",
+      "git_blob": "a8ace25ff83fb2f562ba8eebd2d4f2e225d4f898",
+      "full_remote_content_equals_local": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch06/verification/smooth-archive-publication.json",
+      "bytes": 4996,
+      "sha256": "428392f0916e22e53f7d4ca0a65fc92a1398baab279c3b9f62973392e5351a30",
+      "git_blob": "ecea6555d319bfe37324eee8ad23503ff0644361",
+      "full_remote_content_equals_local": true
+    }
+  ],
+  "full_readback_utf8_bytes": 55746,
+  "added": 9,
+  "modified": 1,
+  "deleted": 0,
+  "foreign_changed_paths": [],
+  "lean_source_changes": 0,
+  "old_dag_nodes_preserved": 23,
+  "other_dag_fields_preserved": true,
+  "added_dag_nodes": [
+    {
+      "id": "T306.NI1",
+      "file": "CubicNonzeroIncidence.lean",
+      "names": [
+        "cubicWitness_nonzero_incidence"
+      ],
+      "dependencies": [
+        "T306.CP1",
+        "T306.CP2",
+        "Mathlib.RingTheory.Nullstellensatz",
+        "Mathlib.RingTheory.Spectrum.Prime.ConstructibleSet"
+      ],
+      "consumer": "SignedPencils:P01.04.c/P01.05 fixed-data nonzero-witness incidence before projections and dimension estimates",
+      "status": "specified-uncompiled"
+    },
+    {
+      "id": "T306.NI-AUDIT",
+      "file": "CubicNonzeroIncidenceChecks.lean",
+      "dependencies": [
+        "T306.NI1"
+      ],
+      "consumer": "One full importing anonymous contract and actual public type/axiom audit",
+      "status": "planned-not-run"
+    }
+  ],
+  "headers": [
+    {
+      "bytes": 1120,
+      "sha256": "2b0585eb913aa4baf39905ee7650e5e0cef0283afc66d071ad7c0d8fcbdccbfc"
+    },
+    {
+      "bytes": 995,
+      "sha256": "9d251ee99949726f3a71afc08fd7b49fbf5bec19532fb8eed8efe76827e8bba0"
+    }
+  ],
+  "prospective_public_names": [
+    "CriticalEmbedding.ThirdBatch06.cubicWitness_nonzero_incidence"
+  ],
+  "canonical_ni_sources_present": false,
+  "blueprint_original_prefix_bytes": 9258,
+  "historical_reuse_prefix_bytes": 7466,
+  "native_acceptances_added": 0,
+  "public_declarations_accepted": 11,
+  "anonymous_examples_accepted": 6,
+  "preflight": {
+    "parent": "370099103b6161810073936d43088248d60fd0d3",
+    "root": "aac8fece9793e80ee6dfaf11c63a6d54ca79390f",
+    "ce": "84f246537621069048d9c5b278608d50e62a776c",
+    "own": "8896bc895f47b821cc099ea1371fa9dd4f53a275",
+    "oldOwnedFiles": 114,
+    "newOwnedFiles": 123,
+    "changedFiles": 10,
+    "totalChangedBytes": 55746,
+    "oldDagNodes": 23,
+    "newDagNodes": 25,
+    "claimsReadCount": 853,
+    "claimsReadThrough": 7464743439,
+    "claim": 7464723785,
+    "claimProseCorrection": 7464726053,
+    "producerHeaderSHA": "2b0585eb913aa4baf39905ee7650e5e0cef0283afc66d071ad7c0d8fcbdccbfc",
+    "readerHeaderSHA": "9d251ee99949726f3a71afc08fd7b49fbf5bec19532fb8eed8efe76827e8bba0",
+    "leanSourceChanges": 0,
+    "nativeAcceptanceAdded": 0
+  },
+  "native_invocations_for_this_readback": 0,
+  "input_sha256": "549f4d8c42245de673f0b28b5366121e23a2ade421bcedfd663dfdb6ef5153c2",
+  "pure_tree_helper_source_sha256": "55c1304233bac055ebaa58e1bd33868c4e056173a585c309023560aa4abc8561",
+  "global_theorem_status": "OPEN"
+}

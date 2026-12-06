@@ -1,0 +1,83 @@
+{
+  "schema": "ni1-candidate-snapshot-manifest",
+  "captured_utc": "2026-12-06T21:07:44.773540+00:00",
+  "snapshot_file": "snapshot.json",
+  "snapshot_utf8_bytes": 21038,
+  "snapshot_sha256": "d049f1c965d95797c7195a43748d93ab711a6892ca2be9506f18209d4be7077d",
+  "snapshot_git_blob": "e0a8e5ad195dcbde748d743d2999fa9587723b0c",
+  "source_count": 2,
+  "source_raw_utf8_bytes": 4785,
+  "evidence_count": 4,
+  "evidence_raw_utf8_bytes": 12584,
+  "canonical_lean_count_at_capture": 10,
+  "canonical_sha256_at_capture": {
+    "CriticalEmbedding/ThirdBatch06/Checks.lean": "a4ea1b96f46c494ded1683b850f481475756a8cf7e7411fe8d5b82584ea5237f",
+    "CriticalEmbedding/ThirdBatch06/FrozenChecks.lean": "6c5d0234ddd8c2cc83cc15775f67e437bef2a08a3cea4ddfeafbd2923d7749ca",
+    "CriticalEmbedding/ThirdBatch06/CubicTensorChecks.lean": "405906037c13ddfee3efc3224ff1d04d55092ea42e99f6a793eb10c6574522bb",
+    "CriticalEmbedding/ThirdBatch06/PhysicalCubicChecks.lean": "5ac724f00975d3d6bb3ba8c37f1e074d1c7ef9e77ae28df8796e599cec42095f",
+    "CriticalEmbedding/ThirdBatch06/ContractionCoordinates.lean": "1e66f7d48374637fd41cdfaeb629b1204509a4c4bd2752e19173ac16aa63a112",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomial.lean": "759abbf5d1edb299338c860c3e983b567dae382f24f34b81e0c3c7542e50dbbe",
+    "CriticalEmbedding/ThirdBatch06/CubicWitness.lean": "0702cee6d4c88b38023e6c8a71c0d137fea5f1a3aa97bcb1a11aee24d2654607",
+    "CriticalEmbedding/ThirdBatch06/FrozenWitness.lean": "c12fea5e628f45a836b317002f1a35be010ddc63ce98b47127aa7850ba12c6df",
+    "CriticalEmbedding/ThirdBatch06/CubicTensor.lean": "3f3b98de954e451ea0b136c082978970589f5497ac1200b36e01f64636bf8a35",
+    "CriticalEmbedding/ThirdBatch06/CubicPolynomialChecks.lean": "bde718f8a7e01695f8b6b5ddec769fa9ab05a8d8afad8711e7458d2a18bcb767"
+  },
+  "source_identifiers": {
+    "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidence.lean": {
+      "utf8_bytes": 3477,
+      "sha256": "543c05591ca4e7d86f18baeefadd026ef97133e65672fd617bbf9e7aa58f2334",
+      "git_blob": "758aeed21b7fdfaa7fbf2a71a1633ceb799c6c4b"
+    },
+    "CriticalEmbedding/ThirdBatch06/CubicNonzeroIncidenceChecks.lean": {
+      "utf8_bytes": 1308,
+      "sha256": "5be5ab85c97400ef685c749a510bffa22e2fbb6ec1859711fdd519b2deb9ce4b",
+      "git_blob": "e3dd0ae8798cdc8962414f4c719398d7f8e73b0b"
+    }
+  },
+  "evidence_identifiers": {
+    "candidate-audit": {
+      "utf8_bytes": 2883,
+      "sha256": "e7ae31aee60f3ce8599355118c88733615d0af264927933b5cc7ac178f343338",
+      "git_blob": "d6fa916ef86090943440571948640b7f204fb3e9"
+    },
+    "dependency-inventory": {
+      "utf8_bytes": 2537,
+      "sha256": "52724545a8a3954e1350a000b0201dfe4d73dba195b548c71bb4f6473b6dcd6e",
+      "git_blob": "c02b532c54eb4155884ae88463cf76348741ca4f"
+    },
+    "pending-ni1-adapter": {
+      "utf8_bytes": 4631,
+      "sha256": "9f0994e864d90db918149aad55f884b4f190b226cbcf18e5e933b83f9cdad99d",
+      "git_blob": "85ce299cb680741aa51334a1574c98204ad628ce"
+    },
+    "adapter-static-review": {
+      "utf8_bytes": 2533,
+      "sha256": "76ede85282e23e27646d74770b68bd145caf6e0a25a3df2fd8fe998516e88246",
+      "git_blob": "ef3584031b39ccf2ddde907b850f37f651eb76e9"
+    }
+  },
+  "joint_native_summary_at_capture": {
+    "session": 21021,
+    "created_utc": "2026-12-06T18:34:47.145645+00:00",
+    "status": "waiting-for-existing-lock",
+    "record_count": 0,
+    "exit_code": null
+  },
+  "predecessor_archives": [
+    {
+      "commit": "9dedc0d0a99ab6fcef84d7d57ddb7e3251541b93",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/cubic-candidate-snapshot-01"
+    },
+    {
+      "commit": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "directory": "CriticalEmbedding/ThirdBatch06/verification/smooth-candidate-snapshot-01"
+    }
+  ],
+  "intended_later_canonical_count": 16,
+  "private_replay_inputs_for_ni1": 0,
+  "actual_native_acceptances_added": 0,
+  "canonical_lean_paths_added": 0,
+  "public_names_added_to_canonical_source": 0,
+  "historically_accepted_public": 11,
+  "historically_accepted_anonymous": 6
+}
