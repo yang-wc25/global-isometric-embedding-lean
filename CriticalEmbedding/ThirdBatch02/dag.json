@@ -62,7 +62,7 @@
     {
       "id": "C02-DK",
       "parent": "Reference L44, TeX241-255 compact matrix cone input",
-      "status": "phase1_frozen_not_implemented",
+      "status": "candidate_frozen_first_native_dependency_build_running",
       "file": "MetricDictionary/Compact.lean",
       "name": "CriticalEmbedding.ThirdBatch02.exists_smooth_square_dictionary_of_isCompact",
       "depends": [
@@ -79,7 +79,7 @@
     {
       "id": "C02-BD",
       "parent": "Reference L44, TeX249-255 actual buffered phases",
-      "status": "phase1_frozen_not_implemented",
+      "status": "candidate_frozen_awaiting_DK_native",
       "file": "MetricDictionary/Buffered.lean",
       "name": "CriticalEmbedding.ThirdBatch02.exists_buffered_primitive_dictionary",
       "depends": [
@@ -90,6 +90,20 @@
       ],
       "plan": "MetricDictionary/BufferedPlan.md",
       "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461527620"
+    },
+    {
+      "id": "C02-NP",
+      "parent": "Reference L44/H1, TeX257-258 fixed support normal pair",
+      "status": "phase1_frozen_not_implemented",
+      "file": "NormalFrame/Ball.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.exists_smooth_orthonormal_normal_pair_on_ball",
+      "depends": [
+        "actual derivative normal projection smoothness",
+        "center normal rank and actual orthonormal basis",
+        "compact radial path uniform continuity and a common finite mesh",
+        "actualPolarOperator and actualNormalPolarEquiv_operator finite transport"
+      ],
+      "plan": "NormalFrame/PLAN.md"
     }
   ],
   "native_status": {
