@@ -1,0 +1,663 @@
+{
+  "purpose": "Read-only proof handoff for original window #8 Q01.04d-g / Q01.05a-h. Full files retrieved; selected declarations examined. This is not a full import closure or native Lean validation.",
+  "paper": {
+    "repository": "yang-wc25/global-isometric-embedding",
+    "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "bytes": 262476,
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+    "full_text_retrieved": true
+  },
+  "toolchain": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "mathlib_sources": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean",
+      "git_blob": "8642bb731c6c7d7982c045bce1fced92b98765f1",
+      "bytes": 26407,
+      "sha256": "3f90bba2eb49b295a4dd7bb80f5434f66c31ebdd2801a0bc82e5c9476c9b54e4",
+      "lines": 554,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Function/AEEqOfLIntegral.lean",
+      "git_blob": "aa0f041b45d2d1151d0fe936d0c058d96ee3ebc2",
+      "bytes": 11568,
+      "sha256": "2552df1639364d2b59e3b87997cffb9317a446a0772f22d823f3e8fda44e7705",
+      "lines": 224,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/SpecialFunctions/Gaussian/FourierTransform.lean",
+      "git_blob": "a42a28e88da15a38e3404e5a91a6d9d778ddb830",
+      "bytes": 17125,
+      "sha256": "8db4ba1f529c8b8351cddd5e80861c5f93eda4af09aee2737c8b7eb4328d4248",
+      "lines": 361,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Probability/Moments/IntegrableExpMul.lean",
+      "git_blob": "9762a0c75e83f3608a4cf67366a04e4e6a4b09ce",
+      "bytes": 27380,
+      "sha256": "9ddfb99776091f424dc7e1a86b6a456180e8186cae9ca1084541eff41aa9e3a8",
+      "lines": 603,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Integral/DominatedConvergence.lean",
+      "git_blob": "e384bc77a1bc4f99b7184616b59ab61a3a881364",
+      "bytes": 40304,
+      "sha256": "56394aacfe591230d26a1d93641f2a1d3e3a3eae4fcfe772775533a1da295833",
+      "lines": 721,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean",
+      "git_blob": "6ccb3957c68e72ccad1e597a2d56ff0de900e9da",
+      "bytes": 18221,
+      "sha256": "272fbf423443f1cd4aa032396f85a19c2f4f80b9fe9df655de16b0df655a22c3",
+      "lines": 358,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Function/L2Space.lean",
+      "git_blob": "77e0d3526db347b58cdd46fe666067be7e4fbe35",
+      "bytes": 13817,
+      "sha256": "c5737e32b9b1e2a6a0d04b411244ed90d0fcf25aab0449b51865d39182eb4593",
+      "lines": 303,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Function/L1Space/Integrable.lean",
+      "git_blob": "8bb1c1fb5176ecb216db25ce04dfd1af4bc522a0",
+      "bytes": 57662,
+      "sha256": "eb58a9036c9d7d38ad8b0f8b12b757bf598fcd056a5dd0f2ee2d6a0c4d619500",
+      "lines": 1258,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Normed/Algebra/Exponential.lean",
+      "git_blob": "e4adb33837a7705d2688e4dcae4d0990b64b39db",
+      "bytes": 31695,
+      "sha256": "ddc85fb24fa3adf41a1a713499047dca108a4ab45583147dbf99bef31ae24df5",
+      "lines": 697,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/Polynomial/Hermite/Gaussian.lean",
+      "git_blob": "54dc34b2d488645ca05046c303261d9517807238",
+      "bytes": 2482,
+      "sha256": "6c3f34d10ecfcabbc7203cbc6e3eeb67fa44455aba3cc82bf5f91b0fe93f2d74",
+      "lines": 70,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/Polynomial/Hermite/Basic.lean",
+      "git_blob": "82dc6c0255decc97eb4a84a8fcd8b6225505a81f",
+      "bytes": 7106,
+      "sha256": "c5cf084030004a05182a1d7ffd6b8580515bd05c8f08da05c29f713e49099124",
+      "lines": 203,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Integral/IntegralEqImproper.lean",
+      "git_blob": "c99b407050ff381e60b8452d943b9a8e6dada64e",
+      "bytes": 77968,
+      "sha256": "619b5f32eadbae869058af27d1693cad71445160d0beb6292a24c52cd8e3bcc2",
+      "lines": 1446,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/SpecialFunctions/Gaussian/GaussianIntegral.lean",
+      "git_blob": "a665de01d143910d06a1a336315c3fb63e0899d8",
+      "bytes": 17695,
+      "sha256": "4378f161cf5d482be77941cc9aea0195d2e83fe54eeb51b2ab33db1a318ccb9c",
+      "lines": 346,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean",
+      "git_blob": "1735ccf92ca2bf835aa699a19c5be7bdd7c598ef",
+      "bytes": 58406,
+      "sha256": "cad465cf14a50d4c4b6d6ec132a6519d830864d5091e3e1e20199de094529370",
+      "lines": 1412,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/WithDensity.lean",
+      "git_blob": "eb903a31a76bc17f66d718db95ea55ea8db3e892",
+      "bytes": 40643,
+      "sha256": "cb47f52f610d82f9ad76e1146e551839d4b762f7157800d12a16b0d2e618e6d3",
+      "lines": 817,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
+      "git_blob": "6d573efb31faf3d1b410397bc79db9110d50e547",
+      "bytes": 45675,
+      "sha256": "1335b6781b84b0c918fa3cf710d3780288851dca125d8f453f59c0333b32f296",
+      "lines": 1068,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+      "git_blob": "19442aedbfc1558f989ec33ee6df119e0f1f5508",
+      "bytes": 72737,
+      "sha256": "7e46dfb89df86399622c463d2ac657ab679eb2c0151266c82e896634be6d5965",
+      "lines": 1426,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Integral/Pi.lean",
+      "git_blob": "b3c25bf06d8f65f099cd65501eee61b34e1d9a2d",
+      "bytes": 7770,
+      "sha256": "43c50a9d9a683b2050e145154410a7260c3dd84f3ec3010630cc6b90572afcd9",
+      "lines": 158,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+      "git_blob": "5d2cacca1c0e11ff3241bbef69c4b6349caf7672",
+      "bytes": 27733,
+      "sha256": "a1f1ee1e3ccf60f3ae8a1734e25058b844fae1cee232641de724c6fb66c8030c",
+      "lines": 598,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Algebra/MvPolynomial/Basic.lean",
+      "git_blob": "41581a91eb4057e8e08dd2a4f3b8f29276b058e3",
+      "bytes": 41680,
+      "sha256": "704a2138feea2e2ec33dfd70484a27ed6b580c714294a90b771b7bbf974cee41",
+      "lines": 1089,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Algebra/MvPolynomial/Eval.lean",
+      "git_blob": "a989da1d27f92162de80a26a05f8554146de6d76",
+      "bytes": 34072,
+      "sha256": "fb0dd2f7f249f9234abcf7cba2deca0cbdcc6cbf05e07adc18714579ba3a3e72",
+      "lines": 890,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Algebra/MvPolynomial.lean",
+      "git_blob": "de1e51bab2e27308d8942b025c359d23a30bd813",
+      "bytes": 697,
+      "sha256": "85ac5d20944ed63164f486576a0a346cf471412a5b77e56fbfbe209b591cb093",
+      "lines": 30,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/MvPolynomial/Basic.lean",
+      "git_blob": "f473278c9f12fe8fa940d044c46849ff14f430a1",
+      "bytes": 8835,
+      "sha256": "935a8f967e0268ced4e2265f8b4112380b1fc105bde662a0ba1ae7eef559acd9",
+      "lines": 234,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Span/Basic.lean",
+      "git_blob": "41164b1b77c2207f7d074a7cb3894c142869adb7",
+      "bytes": 41079,
+      "sha256": "fa19daee6f4397fff5f4cd846dd494c1a313064da5323e8e0a24f271095e2478",
+      "lines": 938,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Pi.lean",
+      "git_blob": "6a972a7d5173b038866dbc073a26cfcad051c9af",
+      "bytes": 31551,
+      "sha256": "8f9b29c8d36b7a82438e50a8978646ae7567af913b0378aa81738cde1324477f",
+      "lines": 794,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/InnerProductSpace/Orthogonal.lean",
+      "git_blob": "9c0e1935f7d2c3b11bec0ecee72e3624a61841ea",
+      "bytes": 22154,
+      "sha256": "46f6a9a92e895d143095aa2b57e1d8825c3bf99441612b43995d393dd5e36a9d",
+      "lines": 555,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Probability/Distributions/Gaussian/Real.lean",
+      "git_blob": "e24fd0e94cd86aa843693fb83be7f42a104e924d",
+      "bytes": 29856,
+      "sha256": "9edebfff169cb577b6dab1a7912f2e8fec0e70a8dac39db105263e1a0f31b383",
+      "lines": 663,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/SmoothSeries.lean",
+      "git_blob": "b93d83a2e88250624ffcb235ce89e9d7ec55bc8b",
+      "bytes": 16189,
+      "sha256": "65b62c3619c8f8c4fac4f8e3d65e723633510a219814ad25bd999bb428d64d04",
+      "lines": 286,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Normed/Group/FunctionSeries.lean",
+      "git_blob": "9482b52e344a889824d570509b3ebf192734d8f1",
+      "bytes": 6613,
+      "sha256": "a9235d69ae20f4792282138e50afb92f47b868c2c3d3c82c7556035df2d685ef",
+      "lines": 128,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Normed/Group/InfiniteSum.lean",
+      "git_blob": "05770dd472a444f6a6adc8e64b95cde81afdeb79",
+      "bytes": 10704,
+      "sha256": "4b42d95c8c08ee19760bb661804f19f722275ccea410da3b432a0985b732739d",
+      "lines": 202,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Normed/Module/Multilinear/Basic.lean",
+      "git_blob": "c72a086cfbd5a468c945c872de837040e5e6e4ae",
+      "bytes": 63615,
+      "sha256": "72bcb044cb13410220bdd0c73916db1c6a9abbe14cb3bd4982cf14c38d62258c",
+      "lines": 1295,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "git_blob": "faca794e57c6dbf186f94af4036b58d449d0d0d9",
+      "bytes": 58210,
+      "sha256": "09f7411be71df0ce97a761db4551b3d9cf090fd5d771492a570dfa8b6c1de57a",
+      "lines": 1299,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Normed/Lp/PiLp.lean",
+      "git_blob": "7f5da5784f6f866c9597a76bf2b065ce5313f333",
+      "bytes": 56692,
+      "sha256": "b573a60e0758ea132788afdb10426972a3c554b06d6762cde7472020ded12a1e",
+      "lines": 1320,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Multilinear/Basic.lean",
+      "git_blob": "3842e60ece19cedf0d500627c7a14c33aa922694",
+      "bytes": 64815,
+      "sha256": "70655842479d0c5e0a8e36ac8886bdb0193eef9ea41a81d671814ad8a66eae00",
+      "lines": 1442,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/FTaylorSeries.lean",
+      "git_blob": "992f465e952bbf3a7d723f3421e210b6bc1fd891",
+      "bytes": 52908,
+      "sha256": "b76fad8ad3d657b57eb6bb03fbdbeae1f128ebf8d9f3f753aca4488511e4c204",
+      "lines": 1009,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Symmetric.lean",
+      "git_blob": "f3da0a804eb29ca03cbfac32fb669b1a7857c22b",
+      "bytes": 33340,
+      "sha256": "057d4dca1f26961a0866fc5ebc506a50a0baa4b3c56950e9e2721935d27ba65f",
+      "lines": 613,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.lean",
+      "git_blob": "bab9ff6cd203388097953b632e37414a4094231c",
+      "bytes": 15051,
+      "sha256": "93be7b89b16ff48d15135dad5eb73107f36cf40711e0357d135a8273ed00c305",
+      "lines": 360,
+      "full_text_retrieved": true,
+      "declarations_examined": true
+    }
+  ],
+  "project_sources": [
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "6f06d59f61eda1506c36e9dda9ea482a30c4727d",
+      "path": "CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean",
+      "git_blob": "f11cf3ae388e1ef00ea08d93e01d54b50f7c9bbc",
+      "bytes": 8922,
+      "sha256": "d36e91ecd6585332a9154d41163e654caed45437b90ecff8e6aa4a454bd3970d",
+      "lines": 179,
+      "full_text_retrieved": true,
+      "declarations_examined": true,
+      "identity_at_29a308": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean",
+      "git_blob": "3086dedc99d6922791072b3aff84003d2a5c5465",
+      "bytes": 6803,
+      "sha256": "5e8f59f1b39e004a9ca68be89e4bd3ed3aafc256b7fab59e6cda3686eb8fc565",
+      "lines": 149,
+      "full_text_retrieved": true,
+      "declarations_examined": true,
+      "identity_at_29a308": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "CriticalEmbedding/Correction/Phase1/HermiteFiniteCurlInverse.lean",
+      "git_blob": "a88d1488a00fd179342d809213e5d86b4440c802",
+      "bytes": 5875,
+      "sha256": "d7f38b5db593ed7b479d5d5c3aa39fdacadbb3b7a5afbc77aea9e297e5e74108",
+      "lines": 103,
+      "full_text_retrieved": true,
+      "declarations_examined": true,
+      "identity_at_29a308": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean",
+      "git_blob": "f6f471afd396beed241c067ab0dd91bf5a9ef6a8",
+      "bytes": 9186,
+      "sha256": "10b628fc3fb9b9d134854ea963d64257cdc4fd28bd518b8eeeb83d32723d4c9d",
+      "lines": 187,
+      "full_text_retrieved": true,
+      "declarations_examined": true,
+      "identity_at_29a308": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean",
+      "git_blob": "cfcdb2bcd3d272418977def9f196c30bec81a83b",
+      "bytes": 12473,
+      "sha256": "304738562f76ebe60f3d436e229c15859bd78be27ea33cd8e7af1856c7a04772",
+      "lines": 263,
+      "full_text_retrieved": true,
+      "declarations_examined": true,
+      "identity_at_29a308": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean",
+      "git_blob": "38b46fa873711af668ae2c8bd6147e3b68e3fa85",
+      "bytes": 8546,
+      "sha256": "85e8f1f18a0f5fbcb401b5a82e89d2588c04c012943527cd5fa43f1c3f3736b7",
+      "lines": 162,
+      "full_text_retrieved": true,
+      "declarations_examined": true,
+      "identity_at_29a308": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "CriticalEmbedding/Correction/Phase1/PROOF_BLUEPRINT.md",
+      "git_blob": "0ad4c6d53de15cfb94b9ff029734b2c0d92e4f27",
+      "bytes": 39851,
+      "sha256": "f12d17b514a98b4a24340fb3b49370080ca9f5f16d4051ddb47742a506abbdb6",
+      "full_text_retrieved": true,
+      "same_identity_verified_in_baseline_tree": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "CriticalEmbedding/Correction/Phase1/GaussianPolynomialRows.lean",
+      "git_blob": "4058df96ab3e4c8165abd4ffb92abb117d2627b9",
+      "bytes": 6177,
+      "sha256": "3a4b150837369a5fd8dc6b2c8fc7d5daaee4ad710bbd2eaef9ee10a81d19fcfe",
+      "full_text_retrieved": true,
+      "same_identity_verified_in_baseline_tree": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "COORDINATION.md",
+      "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "bytes": 2276,
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+      "full_text_retrieved": true,
+      "same_identity_verified_in_baseline_tree": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "DEPENDENCY_GRAPH.md",
+      "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "bytes": 3843,
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+      "full_text_retrieved": true,
+      "same_identity_verified_in_baseline_tree": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29a30878ba1051788a94edca2d887d8459144842",
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "git_blob": "d7263f57441fa022c41cf7ccc3f513bafa039a20",
+      "bytes": 42924,
+      "sha256": "f2d075e57e2aee64e78c5fd20b370fc702ccd4ad37daea34fcca0f605766d3ab",
+      "full_text_retrieved": true,
+      "same_identity_verified_in_baseline_tree": true
+    }
+  ],
+  "coordination": {
+    "main_read": "29a30878ba1051788a94edca2d887d8459144842",
+    "issue": 1,
+    "comments": 564,
+    "unique": 564,
+    "ordered_id_body_utf8_json_sha256": "ebba3dd51ffb769fc6a0d1df2b69c37a87a73784ece1a50c050b2a97feb20b2a",
+    "previous_562_bodies_unchanged": true,
+    "new_comment_ids": [
+      7452426900,
+      7452480075
+    ],
+    "new_claims_in_this_change": 0,
+    "original_Q01_owner": 8,
+    "write_scope": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/",
+    "AGENTS_md_or_claims_directory_in_baseline_tree": []
+  },
+  "foreign_delta": {
+    "root": {
+      "parentBlobs": 10912,
+      "newBlobs": 10917,
+      "oldChanged": [],
+      "added": [
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-01/FirstJetCoordinateChange.lean.txt",
+          "sha": "8d99c58f33fb6cdd1301237934378f9d1283ccce",
+          "size": 2405
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-01/REVIEW.json",
+          "sha": "344ab50f69aacbfd1af6178e40abdc5c1be0f1c3",
+          "size": 47437
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-01/STATUS.md",
+          "sha": "2614d704c07becc1d50e8cee1f81492b145a14e3",
+          "size": 11371
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-phase1-publication-independent.json",
+          "sha": "da2490efc80868b5aee1f91761528d2a67a82ae6",
+          "size": 975
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-phase1-publication-root.json",
+          "sha": "106c05a07b75b55784898519d1c27764170d8b6b",
+          "size": 2472
+        }
+      ]
+    },
+    "independent": {
+      "review": "B10 T23 foreign immutable increment",
+      "result": "PASS",
+      "commit": "29a30878ba1051788a94edca2d887d8459144842",
+      "sole_parent": "6f06d59f61eda1506c36e9dda9ea482a30c4727d",
+      "parent_tree": "84921d1cbd6c296843dc53784c706eac0b9b4b9b",
+      "child_tree": "3c6e69719c2440c1fa0ef8f48da61dbadb96ed84",
+      "verified_main_ref": true,
+      "compare": {
+        "ahead": 1,
+        "behind": 0,
+        "exact_added_paths_and_blobs": 5
+      },
+      "full_trees": {
+        "untruncated": true,
+        "parent_blobs": 10912,
+        "child_blobs": 10917,
+        "old_path_mode_type_size_sha_preserved": 10912,
+        "removed": 0,
+        "modified": 0
+      },
+      "fulltext_dual_hash_verified": 5,
+      "utf8_bytes": 64660,
+      "all_modes": "100644",
+      "scope": "CriticalEmbedding/NewBatch10/verification/",
+      "files_bytes": [
+        2405,
+        47437,
+        11371,
+        975,
+        2472
+      ],
+      "candidate_git": "8d99c58f33fb6cdd1301237934378f9d1283ccce",
+      "candidate_sha256": "7979a71e5446e7e4f19e64777adf01f57b70ae4eeba72cea11639d3f364f337c",
+      "candidate_status": "UNCOMPILED .lean.txt",
+      "ledger_count": 564,
+      "ledger_distinct": 564,
+      "prior_562_bodies_unchanged": true,
+      "new_comment_ids": [
+        7452426900,
+        7452480075
+      ],
+      "ordered_id_body_sha256": "ebba3dd51ffb769fc6a0d1df2b69c37a87a73784ece1a50c050b2a97feb20b2a",
+      "B01_control_pin_or_canonical_Lean_change": false,
+      "current_Lean_commands": 0,
+      "reviewer_remote_writes": 0
+    }
+  },
+  "execution": {
+    "native_lean_commands": 0,
+    "lake_commands": 0,
+    "full_type_queries": 0,
+    "axiom_queries": 0,
+    "latest_original_executor_probe": {
+      "started_utc": "2026-12-06 05:43:17 UTC",
+      "finished_utc": "2026-12-06 05:43:17 UTC",
+      "command": "pwd",
+      "workdir": "/workspace/scratch/bba1b095a077",
+      "processCreated": false,
+      "http502": true
+    },
+    "source_retrieval_is_not_compilation": true
+  }
+}

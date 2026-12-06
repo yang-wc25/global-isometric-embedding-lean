@@ -1,0 +1,55 @@
+{
+  "recorded_by": "B01 root",
+  "recorded_utc": "2026-12-06 06:01:55 UTC",
+  "record_kind": "Actual received final review messages for exact mathematical handoff v2. Not a Lean execution receipt.",
+  "v1": {
+    "bytes": 24989,
+    "sha256": "ae7dbc7baefb14bf2186ac5ebd5fb7e5e1d405957eef47d40c621b4671b97c1f",
+    "git": "519de16c5bf189e69194396194dbfed62a4370ad",
+    "lines": 261
+  },
+  "v1_published_to_main": false,
+  "v2": {
+    "bytes": 28337,
+    "sha256": "5b8be90b644161003b7a3b473ebbae41481b50462b621056c292d38610b1f4cb",
+    "git": "733c000f2be9a2c05cfd141d7fb77fec60d18f05",
+    "lines": 279
+  },
+  "proof_message": "批准 v2 归档。已读回完整 blob 733c000f2be9a2c05cfd141d7fb77fec60d18f05，并逐行与已审v1比对；独算28337 UTF8B、279行含末尾空项、SHA256 5b8be90b644161003b7a3b473ebbae41481b50462b621056c292d38610b1f4cb。新增全域L²识别因2⌊n/2⌋+2>n有效；Pi/Euclid和NNReal→ℝ显式转换、根名N:ℕ∞、固定权和实际mixed derivative两个API（逐头读835/534）、X满列秩与detG乘积皆正确。L_j/J、P_{N−1,N,N+1}、一次h^{-η}未改；未见需再修的数学/状态问题。0文件改动，0 Lean/Lake。",
+  "reuse_message": "APPROVE v2，0必须修正。完整10节/278 LF行（单末LF）已独立逐段读及与v1比对，UTF8 28337B / SHA256 5b8be90b644161003b7a3b473ebbae41481b50462b621056c292d38610b1f4cb / Git 733c000f2be9a2c05cfd141d7fb77fec60d18f05 均实算。v1两处已闭：L76 AEStronglyMeasurable、L83 NNReal→ENNReal建μ与→ℝ取差。L173–175的k>n/2给同一全局L²极限；L182–186欧氏与Pi-sup常数、真实C²换位正确；L209–211 Z=XJX*在满列秩时λ+|λ−|=4 det(X*X)正确。额外重读SmoothSeries:215/:225（N:ℕ∞、hf/hv/h'f及Complete F）、FunctionSeries:91与InfiniteSum:149，完全匹配。原#8生产义务及实际新Lean/查询0保留，本次远写0。",
+  "independent_audit_message": {
+    "review": "Original #8 Gaussian–Hermite–Schwartz mathematical handoff v2 independent full-text review",
+    "result": "APPROVED AS EXACT DOCUMENTATION; no further substantive corrections identified",
+    "git_blob": "733c000f2be9a2c05cfd141d7fb77fec60d18f05",
+    "utf8_bytes": 28337,
+    "sha256": "5b8be90b644161003b7a3b473ebbae41481b50462b621056c292d38610b1f4cb",
+    "newline_split_entries_including_final_empty": 279,
+    "source_files_resolved_from_inline_links": 33,
+    "checks": {
+      "Gaussian_Jacobian_Rodrigues_non_circular_ON": true,
+      "real_and_imag_moments_positive_measure_charFunDual_density": true,
+      "NNReal_ENNReal_coercions_and_AE_strong_measurability": true,
+      "L_j_and_J_s_explicit_weighted_estimates": true,
+      "root_contDiff_tsum_uniform_derivative_series_and_global_weighted_L2_limit": true,
+      "weighted_Pi_to_Euclidean_comparison_fixed_dimension": true,
+      "rotated_CCR_adjoint_vacuum_normalization_and_exact_degree_blocks": true,
+      "X_full_column_rank_one_excitation_transpose_and_lambda_product": true,
+      "X_norm_upper_and_Gram_lower_windows": true,
+      "two_rotations_in_order_complex_shear_counterexample_and_Diophantine_constant": true,
+      "one_diagonal_divisor_same_primitive_Nminus1_N_Nplus1_cutoffs": true,
+      "uniform_single_h_minus_eta_tail_to_actual_physical_equations": true
+    },
+    "scope": "Read-only mathematical and pinned-source review. The proposed physical intertwiner, completed Schwartz inverse and uniform-window integration remain original #8 work; AH39 has four uncompiled candidate texts. Theorem 1 remains open.",
+    "new_claims": 0,
+    "Lean_Lake_type_axiom_commands": 0,
+    "reviewer_remote_writes": 0
+  },
+  "resolved_before_publication": [
+    "NNReal positive-part subtraction explicitly coerced to real numbers; density input separately coerced to ENNReal.",
+    "Lp representatives only assumed AE strongly measurable, exactly as the dominated-convergence theorem requires.",
+    "Rotated ON argument correctly cites original ON, actual adjoints, CCR and the same vacuum.",
+    "One global weighted L2 bound identifies the smooth series with the original Hilbert expansion.",
+    "Actual X operator norm upper bound and Gram lower bound explicitly retained as original window obligations.",
+    "Exact root-level smooth-series APIs and Pi-to-Euclidean transport recorded."
+  ]
+}

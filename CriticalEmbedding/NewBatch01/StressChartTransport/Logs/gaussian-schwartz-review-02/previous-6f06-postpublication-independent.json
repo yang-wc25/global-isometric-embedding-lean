@@ -1,0 +1,57 @@
+{
+  "kind": "B01 physical-input review v2 independent immutable postpublication readback",
+  "result": "PASS",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "6f06d59f61eda1506c36e9dda9ea482a30c4727d",
+  "observed_refs_heads_main": "6f06d59f61eda1506c36e9dda9ea482a30c4727d",
+  "sole_parent": "6aae862cb5e539d41c8ab7ef46022f37865edd2a",
+  "parent_tree": "5a7af2b1b7176541e8a12d2887a379c95751e316",
+  "child_tree": "84921d1cbd6c296843dc53784c706eac0b9b4b9b",
+  "frozen_packet_refetched": {
+    "git_blob": "e5a4e419065260364441ffe40ac5b683ddea536d",
+    "bytes": 141792,
+    "sha256": "c9f4ebc0dc8a24d71f8d78893c4011db1eaec6bb50d33c9eff09637dc0ea537b"
+  },
+  "immutable_contents": {
+    "method": "Resolved each pathname in the immutable child tree, fetched all 13 complete blobs by their tree SHA, compared literal UTF-8 to the frozen packet and independently recomputed size, Git blob SHA-1 and SHA-256.",
+    "distinct_full_files": 13,
+    "literal_matches": 13,
+    "mode_type_size_and_blob_matches": 13,
+    "utf8_bytes": 134047,
+    "all_modes_types": "100644 blob",
+    "published_manifest_blob": "c63fc68360d1273d06ca74abb61b2bf67014d26e",
+    "published_manifest_bytes": 4208,
+    "published_manifest_sha256": "d071e267ca8215b44ba8a68b194768a239dd09ceeb1d5b02a39231b7c9bc6323",
+    "all_12_nonself_manifest_rows_dual_hash_match": true,
+    "payload_bytes_excluding_manifest": 129839,
+    "six_original_issue_bodies_carried_verbatim": true,
+    "two_e33_original_receipts_carried_verbatim": true,
+    "errata_issue": 7452314340,
+    "errata_blob": "77517d103b5aab34ef10e98c5eea5168f9a31537",
+    "errata_sha256": "4db8603a0ecbe59f9c60cff5805023059fd88aaf73833b8c84183f12321397ff"
+  },
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "commits": 1,
+    "merge_base_is_sole_parent": true,
+    "all_13_paths_exact_added_status_and_child_blobs": true
+  },
+  "full_trees": {
+    "both_untruncated": true,
+    "parent_blobs": 10899,
+    "child_blobs": 10912,
+    "added": 13,
+    "changed": 0,
+    "deleted": 0,
+    "parent_path_mode_type_size_sha_preserved": 10899,
+    "all_additions_under": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/"
+  },
+  "AH39_uncompiled_candidate_texts": 4,
+  "AH39_canonical_Lean_sources": 0,
+  "new_public_names": 0,
+  "new_claims": 0,
+  "current_Lean_Lake_type_axiom_commands": 0,
+  "reviewer_remote_writes": 0,
+  "Theorem1": "OPEN"
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "Documentation-only mathematics and pinned-source handoff; original window #8 retains all Q01 ownership.",
+  "prepared_utc": "2026-12-06 06:01:55 UTC",
+  "baseline_main": "29a30878ba1051788a94edca2d887d8459144842",
+  "baseline_tree": "3c6e69719c2440c1fa0ef8f48da61dbadb96ed84",
+  "scope": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/gaussian-schwartz-review-02/",
+  "new_claims": 0,
+  "new_public_names": 0,
+  "new_Lean_sources": 0,
+  "changed_existing_files": 0,
+  "deleted_files": 0,
+  "native_execution": {
+    "Lean_commands": 0,
+    "Lake_commands": 0,
+    "full_type_queries": 0,
+    "axiom_queries": 0,
+    "original_executor": {
+      "started_utc": "2026-12-06 05:43:17 UTC",
+      "finished_utc": "2026-12-06 05:43:17 UTC",
+      "command": "pwd",
+      "workdir": "/workspace/scratch/bba1b095a077",
+      "processCreated": false,
+      "http502": true
+    },
+    "no_replacement_execution_environment": true
+  },
+  "B01_proof_state": {
+    "last_actual_proof_release": "a69a96586741466ef1421610e27ea22ec6d5e19e",
+    "last_actual_public_count": 29,
+    "AH39_complete_candidates": 4,
+    "AH39_native_validation": "UNCOMPILED",
+    "AH39_canonical_sources_created": false,
+    "AH39_claim_extension": false
+  },
+  "mathematical_results_not_yet_Lean_integrated": [
+    "Actual Gaussian normalized measure and scaled polynomial-to-L2 map.",
+    "Noncircular Rodrigues/IBP orthonormality and positive finite measure charFunDual density.",
+    "Explicit L_j=j+ceil(3n/4)+1 and J(s)=2s+floor(n/2)+1; both physical/occupation estimates.",
+    "Direct SchwartzMap construction via actual smooth-series APIs and identification of one L2 limit.",
+    "One actual two-row equation, two distinct total-degree-preserving rotations, and fixed N-1/N/N+1 truncations.",
+    "One h^(-eta) loss for every output seminorm, with finite larger input order."
+  ],
+  "counterexample_scope": "The complex shear example refutes an incorrect early GL2 change of both derivative and adjoint columns. It is not a counterexample to the paper or Theorem 1.",
+  "open_original_producers": [
+    "Original #8 actual Gaussian L2/physical intertwiner, degree-wise unitaries, Schwartz series, and two-row assembled inverse.",
+    "Original I04/P04 same-point actual stress/phase data and common windows.",
+    "Original Q02 simultaneous physical sampling condition (A); original full-row and finite same-V correction."
+  ],
+  "target_theorem_1": "OPEN",
+  "verified_fatal_counterexample": false,
+  "prohibited_shortcuts_used": false,
+  "coordination": {
+    "count": 564,
+    "unique": 564,
+    "old_bodies_unchanged": true,
+    "changed_ids": [],
+    "new_ids": [],
+    "sha256": "ebba3dd51ffb769fc6a0d1df2b69c37a87a73784ece1a50c050b2a97feb20b2a"
+  },
+  "carried_previous_postpublication_receipts": {
+    "commit": "6f06d59f61eda1506c36e9dda9ea482a30c4727d",
+    "root": {
+      "bytes": 10019,
+      "sha256": "d44892231eb479e4056423acfd1a53163919e0bce15c52e99270227e75dad6f7",
+      "git_sha": "2e4735915136526cdb29187769e1be115be60f19"
+    },
+    "independent": {
+      "bytes": 2407,
+      "sha256": "44976d490fb3b1d9e1510979efd88eddf12ac06a58d785a210f14a2261c3b956",
+      "git_sha": "8d1be63986ce759a1f32829fe3b3006087952474"
+    },
+    "note": "These are actual postpublication receipts for the previous commit, carried verbatim. They are not postpublication checks of this forthcoming archive."
+  },
+  "continuation": {
+    "same_three_direct_agents": true,
+    "new_agents": 0,
+    "descendant_agents": 0,
+    "branches_created": 0,
+    "force_push": false,
+    "timers_or_automations": 0,
+    "next_read_only_focus": "Original #8 Q02.02 stable positive cubature and its fixed-source reuse; no new claim."
+  }
+}
