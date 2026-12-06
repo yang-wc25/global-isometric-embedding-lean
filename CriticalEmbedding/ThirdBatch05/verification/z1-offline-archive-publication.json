@@ -1,0 +1,313 @@
+{
+  "schema": "tb05-z1-offline-archive-root-publication-v1",
+  "recorded_utc": "2026-12-06 22:20:07 UTC",
+  "commit": "ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+  "sole_parent_expected_sha": "1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+  "force": false,
+  "actual_update_ref": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "success": true
+    },
+    "isError": false
+  },
+  "immediate_main": "ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+  "root": "51960df21347b343cdb9e90e3f186b41d4b4df37",
+  "critical_embedding": "9e1aa01ae7d863bb75d91d2f27bde3639dfac25c",
+  "owned": "954a2bdb180394658be2216033b06ed505c21fae",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-phase1-publication.json",
+      "bytes": 12113,
+      "git_blob": "9ff2205ef8ab22f1bfb7e9d7a96853c3729b05f6",
+      "sha256": "a36cd9bf92b3458f9958b1512dbfe1eadb7b89164ecd4c7f04f5043b24c1602b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-phase1-independent-publication.json",
+      "bytes": 18028,
+      "git_blob": "c712d0d7e2f811b4a26b464fc6825adada763971",
+      "sha256": "688e71b858929cb511b8e6976c5109308c75da19abb4207c6222dbca2a7dbac9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-candidate-snapshot-01.json",
+      "bytes": 20619,
+      "git_blob": "9479fb3300841d7a7de4ab502f111ebddc05f243",
+      "sha256": "86317180ebb1f801229437661500821a04673166f3a4f56646b5d1dead54e9f9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/offline-recovery-01.json",
+      "bytes": 25823,
+      "git_blob": "77dea3af54ecd78f524015f9a5976c139789de19",
+      "sha256": "56703e5a73669fbb32a11fae7e1066ffcd96992c48411e479b23b25d7c75862b"
+    }
+  ],
+  "actual_root_full_readback": {
+    "full_files": 4,
+    "total_utf8_bytes": 76583,
+    "nested_full_content_records": [
+      {
+        "location": "CriticalEmbedding/ThirdBatch05/verification/z1-candidate-snapshot-01.json/sources/0",
+        "bytes": 11821,
+        "git_blob": "de05e93d3839c8c6b4bff78d0e3469f62a44bab0",
+        "sha256": "ad93bb2a1d5318dd6abab865a7b8a6a0d9bdf6ef02dcdaf67eb0e56b21ea7cf4"
+      },
+      {
+        "location": "CriticalEmbedding/ThirdBatch05/verification/z1-candidate-snapshot-01.json/sources/1",
+        "bytes": 2527,
+        "git_blob": "df97016cb8165a1130bec34d1dd08bb9144f4239",
+        "sha256": "d4ff5374fbed3c4fe599c2080f6fd5a23abbd096d8ce845e4792c33281879c9e"
+      },
+      {
+        "location": "CriticalEmbedding/ThirdBatch05/verification/z1-candidate-snapshot-01.json/frozen_heads/0",
+        "bytes": 679,
+        "git_blob": "33ef578513ac268a9e8edbddbbbb9f3fed0db686",
+        "sha256": "04847d53737c40288d725caf7f6e768ba9937c6074b3f64326327df5879f6964"
+      },
+      {
+        "location": "CriticalEmbedding/ThirdBatch05/verification/z1-candidate-snapshot-01.json/frozen_heads/1",
+        "bytes": 841,
+        "git_blob": "7df9f35209583c8558916c389b9892e0d8795e0c",
+        "sha256": "72424d1461d9fb1e5dfcb3c65b9546a874ff6f251f6310c262917197669640f4"
+      },
+      {
+        "location": "CriticalEmbedding/ThirdBatch05/verification/offline-recovery-01.json/code_mode_hash_program",
+        "bytes": 2944,
+        "git_blob": "21382b3efeaea0595e100f18cea994f968d308d3",
+        "sha256": "b6b41b40ff265ecfc3b785d935082bb1c6df464ec43d5b9a357a77c7be161092"
+      },
+      {
+        "location": "CriticalEmbedding/ThirdBatch05/verification/offline-recovery-01.json/code_mode_tree_program",
+        "bytes": 1436,
+        "git_blob": "6e4dc5524729b1668ee8e64c042c923a6d90d5c2",
+        "sha256": "d6a3e60f937a7c9a641320ce1d25cb0719e1b67c0503455c22175681149dbe3c"
+      }
+    ],
+    "tree_positions": [
+      {
+        "where": "parent:.",
+        "sha": "e305b6b0ec65a4097afd5c591ac8a13ee29d29af"
+      },
+      {
+        "where": "parent:CriticalEmbedding",
+        "sha": "25bdedc2ab913af792581732091e6f198041439a"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05",
+        "sha": "519e681eff2d54a30c27e2688394d2e5d03b01df"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification",
+        "sha": "598bf98db3c99872d32d3e4c2152afded47aa9ee"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/equator-repair-01",
+        "sha": "4f78aa69118caab5e953c05e1c798ede66708632"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/exports-01",
+        "sha": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/first-01",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/first-02",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/first-03",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/first-04",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/first-05",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/first-06",
+        "sha": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/fresh20-01",
+        "sha": "4b32635efd69be4baabd8a24fad3fd2d321df97e"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/fresh20-02",
+        "sha": "402e1cebb30803b03a7c6cd70f56caf889327882"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/homotopy-cache-01",
+        "sha": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/independent-18-01",
+        "sha": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/k2-development-01",
+        "sha": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/packet-01",
+        "sha": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/packet-02",
+        "sha": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/packet-03",
+        "sha": "5b99beead36c081f84d44c0e9a0576d457713038"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/packet-04",
+        "sha": "b811474a0681268884b1ae8f53dd883db5ef7661"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/packet-05",
+        "sha": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/pending-candidates-01",
+        "sha": "603fb52bb9e9397a972881301a6a3672efe74651"
+      },
+      {
+        "where": "parent:CriticalEmbedding/ThirdBatch05/verification/u1-release-01",
+        "sha": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+      },
+      {
+        "where": "child:.",
+        "sha": "51960df21347b343cdb9e90e3f186b41d4b4df37"
+      },
+      {
+        "where": "child:CriticalEmbedding",
+        "sha": "9e1aa01ae7d863bb75d91d2f27bde3639dfac25c"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05",
+        "sha": "954a2bdb180394658be2216033b06ed505c21fae"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification",
+        "sha": "cf4e73010b4ce1fbf1d0b1c70fdf85a05ee87696"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/equator-repair-01",
+        "sha": "4f78aa69118caab5e953c05e1c798ede66708632"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/exports-01",
+        "sha": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/first-01",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/first-02",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/first-03",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/first-04",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/first-05",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/first-06",
+        "sha": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/fresh20-01",
+        "sha": "4b32635efd69be4baabd8a24fad3fd2d321df97e"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/fresh20-02",
+        "sha": "402e1cebb30803b03a7c6cd70f56caf889327882"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/homotopy-cache-01",
+        "sha": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/independent-18-01",
+        "sha": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/k2-development-01",
+        "sha": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/packet-01",
+        "sha": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/packet-02",
+        "sha": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/packet-03",
+        "sha": "5b99beead36c081f84d44c0e9a0576d457713038"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/packet-04",
+        "sha": "b811474a0681268884b1ae8f53dd883db5ef7661"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/packet-05",
+        "sha": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/pending-candidates-01",
+        "sha": "603fb52bb9e9397a972881301a6a3672efe74651"
+      },
+      {
+        "where": "child:CriticalEmbedding/ThirdBatch05/verification/u1-release-01",
+        "sha": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+      }
+    ],
+    "tree_position_count": 48,
+    "distinct_tree_objects": 24,
+    "parent_leaves": 188,
+    "child_leaves": 192,
+    "unchanged_old_leaves": 188,
+    "new_files": [
+      "verification/offline-recovery-01.json",
+      "verification/z1-candidate-snapshot-01.json",
+      "verification/z1-phase1-independent-publication.json",
+      "verification/z1-phase1-publication.json"
+    ],
+    "modified_files": [],
+    "deleted_files": [],
+    "root_siblings_preserved": 12,
+    "critical_siblings_preserved": 29,
+    "canonical_z1_lean_paths_absent": true,
+    "native_validation_added": 0
+  },
+  "independent_review_status": "PASS reported by original audit; its own full JSON record awaiting transfer into root store",
+  "native_2020": {
+    "tool_session_removed": true,
+    "actual_lean_exit_code": null,
+    "actual_summary_obtained": false,
+    "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "restart_authorized": false
+  },
+  "z1_native_results": 0,
+  "accepted_public_objects": 18,
+  "exact_theorem1": "OPEN"
+}

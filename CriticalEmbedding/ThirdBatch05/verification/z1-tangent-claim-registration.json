@@ -1,0 +1,178 @@
+{
+  "schema": "third-batch05.z1t-claim.v1",
+  "recorded_utc": "2026-12-06 22:42:52 UTC",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "intake": {
+    "main": "f9255bceac22de75c95c90a981a76064402ed5c4",
+    "root": "35eef1a0fb79229fd72c081a41e922688680fb90",
+    "critical_embedding": "909504b844d58f69397f9c87a3d7753eeae62006",
+    "owned": "954a2bdb180394658be2216033b06ed505c21fae",
+    "last_comment_fully_read_before_registration": 7466309971,
+    "root_controls_unchanged": true,
+    "upstream_trees_unchanged": [
+      "NewBatch01",
+      "Stress",
+      "Foundations"
+    ],
+    "planned_three_paths_absent": true,
+    "actual_merkle_checks": [
+      {
+        "where": "root",
+        "sha": "9eabecf1e2dccb838512a53be0e898bc358c1fa0"
+      },
+      {
+        "where": "CriticalEmbedding",
+        "sha": "f01f4b322db27f99ce6f88b68ab9beab9a42b2f5"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05",
+        "sha": "954a2bdb180394658be2216033b06ed505c21fae"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification",
+        "sha": "cf4e73010b4ce1fbf1d0b1c70fdf85a05ee87696"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/equator-repair-01",
+        "sha": "4f78aa69118caab5e953c05e1c798ede66708632"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/exports-01",
+        "sha": "3c97100bd5d5ea35b685cc87f852e16d6492eccf"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/first-01",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/first-02",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/first-03",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/first-04",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/first-05",
+        "sha": "d334b179e6bcb5574372a95724823305dd8c8843"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/first-06",
+        "sha": "aa0cbfc109b13eb2e257654e4476428ed71ba643"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/fresh20-01",
+        "sha": "4b32635efd69be4baabd8a24fad3fd2d321df97e"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/fresh20-02",
+        "sha": "402e1cebb30803b03a7c6cd70f56caf889327882"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/homotopy-cache-01",
+        "sha": "d1d7f9e493892622a568b24052fed4b3fa1d73a4"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01",
+        "sha": "bd03bf781993a55d4b95495ee9e81b52c2ff2946"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/k2-development-01",
+        "sha": "b43da218cb15b78b5e2191fda580cdd2b8732c37"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/packet-01",
+        "sha": "24cfde297fec7f07c507a3740ed65d6471f3020a"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/packet-02",
+        "sha": "6e028ba52cbe6f3317a9cca82fce0f42724b9ccb"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/packet-03",
+        "sha": "5b99beead36c081f84d44c0e9a0576d457713038"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/packet-04",
+        "sha": "b811474a0681268884b1ae8f53dd883db5ef7661"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/packet-05",
+        "sha": "0fa84e2e22519e96fb66b8c8706a4ebb754eedaf"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/pending-candidates-01",
+        "sha": "603fb52bb9e9397a972881301a6a3672efe74651"
+      },
+      {
+        "where": "CriticalEmbedding/ThirdBatch05/verification/u1-release-01",
+        "sha": "9d77d112e992d2b9ed0a679f2aa1d3a3872e0864"
+      },
+      {
+        "where": "root",
+        "sha": "35eef1a0fb79229fd72c081a41e922688680fb90"
+      },
+      {
+        "where": "CriticalEmbedding",
+        "sha": "909504b844d58f69397f9c87a3d7753eeae62006"
+      }
+    ]
+  },
+  "actual_claim": {
+    "id": 7466339739,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7466339739",
+    "created_at": "2026-12-06T22:40:26Z",
+    "updated_at": "2026-12-06T22:40:26Z",
+    "body": "【第三批 #5/10｜T05-Z1T 同一正则零集的切空间像：互补匿名消费者先图认领】\n\n已实际补读 Issue #1 新登记至 7466309971，并同步 main f9255bceac22de75c95c90a981a76064402ed5c4；根控制/pins、NewBatch01/Stress/Foundations 和本窗 own 954a2bdb180394658be2216033b06ed505c21fae 不变。三个拟用路径均未存在。先前完整复用盘点、原三角色数学复核及刚完成的 7923B 全蓝图独审，未发现下列实际切空间像合同已有生产者或冲突认领。#6 新 R1.F、原 Stress incidence/projection/gluing/normal/Thom 与本窗 T1 ambient tangent cone 的归属全部保留。\n\n唯一新增子节点 T05-Z1T，父节点为现有 T05-Z1；规范路径 CriticalEmbedding/ThirdBatch05/Z1TangentChecks.lean，只有一个 anonymous example，publicNames=[]。使用 Z1 返回的同一 A、同一包含映射和原方程 f，输出每个实际零点的 mvfderiv range = 原 fderiv ker。两个普通 import 为本窗 RegularZeroManifold 和 Mathlib.Geometry.Manifold.MFDeriv.NormedSpace；后者已在原 Z1 私有传递源码闭包中，不新增包或改 Z1 冻结头。不是重新构造图册或另写通用公开包装。\n\n冻结以下 744 UTF-8B 匿名完整头（含末 LF）：Git 580d0b2e92987835f8e966ca33d3f570678d2b62，SHA256 b96af28e08d23895e7ccbfb28e65078d979cedb8addb3df9dd35e3fd7f583464。原蓝图 7923B/69 LF，Git 058daf0b672bcbc126eb53b2e584ea13e0ef3461，SHA256 7d2d01b469f39111a887e671cdcbad4680bfa9a439d3056ba9e16ef30171f7fe。六义务：一次取得并保留 Z1 的 A；在实际 z 上微分原复合常零式；按真实 mvfderiv_comp 的外 mvfderiv/内 mfderiv 得 range≤ker；包含映射浸入给实际微分单射；首选切丛纤维连续线性等价与原 fderiv 满射的秩零化度公式给等维；有限维子空间包含加等维给相等。只在 z∈Z 使用 hreg，保留空零集、零维、双 universe、任意开 U，无非空/连通/全局光滑等新假设。\n\n先将完整计划、冻结头、复用与登记证据、原离线归档实际双读回票及既有 dag.json 的最小状态补正发布 main；root 和原 audit 固定最终提交全文读回后才授权正文。DAG 仅刷新本窗 K2/K3 的 UNKNOWN 运行状态、Z1 已归档但未编译候选状态，并添加这个消费者，原数学头/依赖与其余十节点不变。新正文目前未写，四道实际验收未执行。\n\n执行器仍 offline。原 session 2020/fresh20-02 末态 UNKNOWN_AFTER_TRANSPORT_LOSS，不能从平台移除 session 推出完成、失败或锁释放；不启动后继 native。Z1 的 11821B producer / 2527B level-shift reader 已在 ec22347ccca133f7ed8cb636f3c19d670a546fc5 完整候选归档，尚未获得 native 验收。恢复后先对账原请求/进程/锁/收据和冻结输入，原串行队列实际通过 Z1 后，才依次严格编译匿名原文、同体可逆私名完整类型/公理查询、显式 --no-cache --wfail reader Lake、分别记录默认 Lake。匿名 example 不留可查询声明，不能用生产者 axioms 代替消费者。\n\n已验收公共声明仍为18；新增 native 接受0。精确 Theorem1 端到端 OPEN。原三直属继续，不开新团队/孙代理/分支/强推/定时或自动唤醒，不停止他窗。\n\n```lean\nexample\n    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    (hreg : ∀ x ∈ U, f x = 0 → Function.Surjective (fderiv ℝ f x)) :\n    let Z := {x : E // x ∈ U ∧ f x = 0}\n    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ\n    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A\n      IsManifold 𝓘(ℝ, D) ∞ Z ∧\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E) ∧\n        ∀ z : Z, (mvfderiv 𝓘(ℝ, D) (Subtype.val : Z → E) z).range = (fderiv ℝ f z.val).ker\n```\n",
+    "bytes": 4019,
+    "git_blob": "771924d28d7d8e1c88d175fc9499caba6054188b",
+    "sha256": "ca59bf9f75fb1cfb9ae90c98c5494f4caa90e3ebc189f7f7cec3b13f6e90b9f0",
+    "fixed_readback_matches_exactly": true
+  },
+  "phase_one_source": {
+    "original_prefix": {
+      "path": "Z1_TANGENT_BLUEPRINT.md",
+      "bytes": 7923,
+      "git_blob": "058daf0b672bcbc126eb53b2e584ea13e0ef3461",
+      "sha256": "7d2d01b469f39111a887e671cdcbad4680bfa9a439d3056ba9e16ef30171f7fe"
+    },
+    "head": {
+      "path": "z1-tangent-declaration.txt",
+      "bytes": 744,
+      "git_blob": "580d0b2e92987835f8e966ca33d3f570678d2b62",
+      "sha256": "b96af28e08d23895e7ccbfb28e65078d979cedb8addb3df9dd35e3fd7f583464"
+    },
+    "body_started": false,
+    "final_packet_dual_readback": "PENDING; this preparation record does not claim the packet has been published or accepted."
+  },
+  "prior_archive": {
+    "commit": "ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+    "dual_readback_completed_utc": "2026-12-06 22:21:39 UTC",
+    "root_record": {
+      "path": "verification/z1-offline-archive-publication.json",
+      "bytes": 12088,
+      "git_blob": "73b621344027581184e4be815abbe52f3af7266f",
+      "sha256": "272a5f98fce1bea21989146e84b7c8bf8a6c907f59e1f6d00c218806be43bd70"
+    },
+    "independent_record": {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/z1-offline-archive-independent-publication.json",
+      "bytes": 3962,
+      "git_blob": "5fc47f7e59beecb23dea6d1f329e1c267d3ce6b7",
+      "sha256": "3051cae1d51b2d08dd56e22c29556386021aafbb87898d8e9ac782a9e65721df"
+    },
+    "timing_note": "Both original records are preserved exactly. Root's 22:20:07 record reports the independent full-record transfer pending at that time; the later successful 22:21:39 full-transfer gate is separately recorded here."
+  },
+  "execution_status": {
+    "tool_session_removed": true,
+    "actual_lean_exit_code": null,
+    "actual_summary_obtained": false,
+    "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "restart_authorized": false
+  },
+  "accepted_public_objects": 18,
+  "exact_theorem1": "OPEN"
+}

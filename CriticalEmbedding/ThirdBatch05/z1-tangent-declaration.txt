@@ -1,0 +1,11 @@
+example
+    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)
+    (hreg : ∀ x ∈ U, f x = 0 → Function.Surjective (fderiv ℝ f x)) :
+    let Z := {x : E // x ∈ U ∧ f x = 0}
+    let D := Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ
+    ∃ A : ChartedSpace D Z, letI : ChartedSpace D Z := A
+      IsManifold 𝓘(ℝ, D) ∞ Z ∧
+        Manifold.IsSmoothEmbedding 𝓘(ℝ, D) 𝓘(ℝ, E) ∞ (Subtype.val : Z → E) ∧
+        ∀ z : Z, (mvfderiv 𝓘(ℝ, D) (Subtype.val : Z → E) z).range = (fderiv ℝ f z.val).ker

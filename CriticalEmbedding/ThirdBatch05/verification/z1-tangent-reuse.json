@@ -1,0 +1,149 @@
+{
+  "schema": "third-batch05.z1t-source-reuse.v1",
+  "recorded_utc": "2026-12-06 22:42:52 UTC",
+  "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7466339739",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "method": "Root full fixed-commit GitHub file retrieval, preserved UTF-8 content and independent code-mode recomputation of bytes, Git blob and SHA-256. The host is offline; this is source evidence only.",
+  "root_full_readbacks": [
+    {
+      "path": "Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean",
+      "bytes": 46097,
+      "git_blob": "b1ec1dd904929e996fe376f7ebbfcdab40246e57",
+      "sha256": "856146e6f387754f8d7d9d3a169bc687987efd48da226a3ce759243d11818e15"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/VectorBundle/Tangent.lean",
+      "bytes": 24883,
+      "git_blob": "08a2bb52fbe4ccf7d8e96ce3a185ef61d4ccc476",
+      "sha256": "aff67c451b1a2f4de0b73bbf4db5f547a448ec0234f0365bb48dda988f48f722"
+    },
+    {
+      "path": "Mathlib/Topology/VectorBundle/Basic.lean",
+      "bytes": 45356,
+      "git_blob": "1d7abae47792f25c6c5902929043d0e78a8d9b14",
+      "sha256": "46d087d777ebeb41ba6a240f69d82a583bd220500044045880f05047685fc218"
+    },
+    {
+      "path": "Mathlib/Topology/FiberBundle/Basic.lean",
+      "bytes": 45365,
+      "git_blob": "8c1c5960a68db43ca6964bacb9e71e8c0b1d6948",
+      "sha256": "bd37af190377797a11806509d0e65230748bcd7de6dfd32911fafb5d360b991e"
+    },
+    {
+      "path": "Mathlib/LinearAlgebra/Dimension/Finrank.lean",
+      "bytes": 6176,
+      "git_blob": "fd96f2b223c7551d3618da2068b027bd7bc63520",
+      "sha256": "64aee88f08c6b8f5ff078a7d29f197297f04a29ad25ccb877697f2bdef2bd7cb"
+    },
+    {
+      "path": "Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean",
+      "bytes": 27621,
+      "git_blob": "e6592f1d73e5a8375877ae5b0c6b53fd073d916a",
+      "sha256": "4504cba5829596cca4973261a450ff4172bbafe742f90b1e5573406e827e2cab"
+    },
+    {
+      "path": "Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
+      "bytes": 19652,
+      "git_blob": "df7fee03d9459669352f630d7631741e9f96314c",
+      "sha256": "2b8605db6e6ab3af905c1eeef5e66b3cffe59218ec0a0b7d7569e802d2271b54"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/IsManifold/Basic.lean",
+      "bytes": 51284,
+      "git_blob": "2c081d80c7c20d4e342c71cf6b8184de91425e8c",
+      "sha256": "a347cfaa327c73060ceb8305f392d736957288fd7556f57348f9443b39b3175b"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/Immersion.lean",
+      "bytes": 56389,
+      "git_blob": "535373e822f5049e9bce389afa334629c395d72a",
+      "sha256": "2f47696f76c61bc9407869773df41ad59592ddd34afe1113c7adbfad776468e8"
+    }
+  ],
+  "root_full_readback_bytes": 322823,
+  "reuse_role_scan": {
+    "indexed_manifold_modules": 79,
+    "additional_implicit_inverse_tangent_modules": 18,
+    "parsed_declarations": 3289,
+    "mathlib_index_git_blob": "f55f770e9eae34dfd1daf536e9d1021ee4e990e0",
+    "finding": "No direct native regular-level inclusion range/kernel producer found in the scanned fixed sources.",
+    "scope": "Recorded by the original reuse role; root separately read the nine files above, not the whole 97-file scan."
+  },
+  "existing_closure": {
+    "project_b01_sources": 14,
+    "mathlib_sources": 2338,
+    "other_package_sources": 280,
+    "provenance": "verification/z1-reuse-dependencies.json",
+    "second_ordinary_import_already_in_z1_private_transitive_closure": true,
+    "new_project_module_only": "CriticalEmbedding.ThirdBatch05.Z1TangentChecks",
+    "new_packages": []
+  },
+  "import_reason": "Immersion.lean privately imports MFDeriv.NormedSpace at line 12. Explicit ordinary import exposes mvfderiv in the anonymous consumer without editing the frozen Z1 producer. ContMDiff.NormedSpace is a different module.",
+  "dependent_sources": {
+    "z1_plan_commit": "66946b1e200430e6e62fca66f76831aebafd5aab",
+    "z1_candidate_archive_commit": "ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+    "producer": {
+      "path": "CriticalEmbedding/ThirdBatch05/RegularZeroManifold.lean",
+      "bytes": 11821,
+      "git_blob": "de05e93d3839c8c6b4bff78d0e3469f62a44bab0",
+      "sha256": "ad93bb2a1d5318dd6abab865a7b8a6a0d9bdf6ef02dcdaf67eb0e56b21ea7cf4"
+    },
+    "existing_reader": {
+      "path": "CriticalEmbedding/ThirdBatch05/Z1Checks.lean",
+      "bytes": 2527,
+      "git_blob": "df97016cb8165a1130bec34d1dd08bb9144f4239",
+      "sha256": "d4ff5374fbed3c4fe599c2080f6fd5a23abbd096d8ce845e4792c33281879c9e"
+    },
+    "native_accepted": false
+  },
+  "api_checks": [
+    "mvfderiv is fromTangentSpace at the codomain value composed with mfderiv",
+    "mvfderiv_comp has inner mfderiv, not inner mvfderiv; mvfderiv_eq_fderiv aligns the ambient intermediate tangent equivalence",
+    "IsImmersion.mfderiv_injective requires smoothness order at least 1",
+    "IsManifold infinity supplies IsManifold 1, giving the actual TangentSpace vector bundle",
+    "VectorBundle.continuousLinearEquivAt uses the preferred trivialization, already with its base membership",
+    "LinearMap.finrank_range_of_inj computes image dimension from actual injectivity",
+    "rank-nullity and actual derivative surjectivity give kernel dimension without a global base point",
+    "Submodule.eq_of_le_of_finrank_eq requires finite dimensionality of the containing kernel, supplied by E"
+  ],
+  "paper": {
+    "repository": "yang-wc25/global-isometric-embedding",
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "remote_full_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "root_read_line_range": [
+      1490,
+      1545
+    ],
+    "purpose_line_range": [
+      1513,
+      1531
+    ],
+    "evidence_scope": "The selected range was retrieved, not the entire source blob in this read. Actual incidence J, projection, moving bundle charts, normal bundle and Thom remain with the existing Stress owners."
+  },
+  "independent_blueprint_review": {
+    "reviewer": "original /root/audit",
+    "full_prefix_bytes": 7923,
+    "full_prefix_git_blob": "058daf0b672bcbc126eb53b2e584ea13e0ef3461",
+    "full_prefix_sha256": "7d2d01b469f39111a887e671cdcbad4680bfa9a439d3056ba9e16ef30171f7fe",
+    "head": {
+      "path": "z1-tangent-declaration.txt",
+      "bytes": 744,
+      "git_blob": "580d0b2e92987835f8e966ca33d3f570678d2b62",
+      "sha256": "b96af28e08d23895e7ccbfb28e65078d979cedb8addb3df9dd35e3fd7f583464"
+    },
+    "full_prefix_status": "PASS: static source/plan review only",
+    "seven_api_file_blobs_recomputed_by_audit": true,
+    "forwarding_typo": "An extra 8 ASCII bytes ' (c : F)' in the first forwarded audit copy were explicitly removed; the independently reconstructed full original then matched. The root's original frozen text never contained the typo.",
+    "appendix_and_dag_review": "Pending separate final packet review."
+  },
+  "native": {
+    "new_commands_started": 0,
+    "session_2020": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "z1_accepted": false,
+    "z1t_accepted": false,
+    "accepted_public_objects": 18,
+    "exact_theorem1": "OPEN"
+  }
+}

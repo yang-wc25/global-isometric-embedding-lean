@@ -102,7 +102,7 @@
       ],
       "output": "closed double-or-singular zero parameter set for one actual ambient C1 equation on a compact mark subset",
       "owner": "proof",
-      "status": "id-map-candidate-frozen-in-fresh20-02-native-pending",
+      "status": "id-map-candidate-frozen-in-fresh20-02-outcome-unknown-after-transport-loss",
       "upstream_public_name": "CriticalEmbedding.ThirdBatch01.exists_uniform_vertical_chord_lower",
       "upstream_module": "CriticalEmbedding.ThirdBatch01.ParametricRootSeparation",
       "upstream_status": "actual source published on main at 3228ff877023a81e4a83f22b55725fae5d70a810; exact 3947d5d4 blob independently matched",
@@ -123,7 +123,15 @@
       "development_result": "U1 and K1 strict exits 0; C1 import exit 1 for missing RCLike.olean; K2 and reader not reached",
       "cache_restoration": "verification/k23-cache-restoration.json",
       "fresh20_01_result": "Not reached: six strict predecessors passed and K3 stopped the fail-fast runner with the haveILetI linter error.",
-      "fresh20_01_archive": "verification/fresh20-01/records.json"
+      "fresh20_01_archive": "verification/fresh20-01/records.json",
+      "fresh20_02_status": {
+        "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+        "lean_exit_code": null,
+        "wrapper_exit_code": null,
+        "final_summary_obtained": false,
+        "archive": "verification/offline-recovery-01.json",
+        "restart_started": false
+      }
     },
     {
       "id": "T05-E1N",
@@ -156,7 +164,7 @@
       ],
       "output": "closed preimage of actual singular-or-two-zero parameters using only ambient C1 germs along a continuous parameter map",
       "owner": "proof",
-      "status": "one-byte-style-corrected-candidate-frozen-in-fresh20-02-native-pending",
+      "status": "one-byte-style-corrected-candidate-frozen-in-fresh20-02-outcome-unknown-after-transport-loss",
       "public_name": "CriticalEmbedding.ThirdBatch05.isClosed_two_or_singular_marked_zero_preimage",
       "no_duplication": "K3 is the single proof producer; K2 becomes its id-map instance",
       "publication_gate": "plan exact head and full readback before implementation; actual C1 main input and strict/native/axiom gates before source release",
@@ -170,7 +178,15 @@
       "previous_candidate_source_git_blob": "96fb9f3a21c216972dc8fec524c43aa34d01c2ff",
       "candidate_source_sha256": "6b4af562b6ad0c36de01b1ea94573a950106f07931e060822be91d1b319104c0",
       "candidate_source_bytes": 4179,
-      "style_revision": "verification/letI-style-corrections.json"
+      "style_revision": "verification/letI-style-corrections.json",
+      "fresh20_02_status": {
+        "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+        "lean_exit_code": null,
+        "wrapper_exit_code": null,
+        "final_summary_obtained": false,
+        "archive": "verification/offline-recovery-01.json",
+        "restart_started": false
+      }
     },
     {
       "id": "T05-K4",
@@ -490,7 +506,7 @@
       },
       "output": "one native smooth atlas on the actual regular zero subtype with its inherited topology, and native smooth embedding of the same literal inclusion",
       "owner": "proof",
-      "status": "phase-one-claimed-complete-heads-and-plan-awaiting-fixed-commit-dual-readback",
+      "status": "complete-archived-candidate-static-reviewed-native-not-started",
       "public_name": "CriticalEmbedding.ThirdBatch05.exists_regular_zero_set_smooth_embedding",
       "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465652930",
       "claim_intake_main": "ad925355140465b3f258efca84231fbf17e86b27",
@@ -501,8 +517,106 @@
       "reuse_inventory": "verification/z1-reuse-dependencies.json",
       "registration_history": "verification/z1-claim-registration.json",
       "publication_gate": "full root and independent fixed-commit phase-one readback before bodies; actual fresh strict producer/reader, full type and standard-axiom query, explicit --no-cache --wfail Lake and separately scoped default Lake before proved canonical release",
+      "implementation_started": true,
+      "native_started": false,
+      "published_plan_commit": "66946b1e200430e6e62fca66f76831aebafd5aab",
+      "phase_one_dual_readback_completed_utc": "2026-12-06 22:04:02 UTC",
+      "candidate_archive_commit": "ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+      "candidate_archive": "verification/z1-candidate-snapshot-01.json",
+      "candidate_source": {
+        "path": "CriticalEmbedding/ThirdBatch05/RegularZeroManifold.lean",
+        "bytes": 11821,
+        "git_blob": "de05e93d3839c8c6b4bff78d0e3469f62a44bab0",
+        "sha256": "ad93bb2a1d5318dd6abab865a7b8a6a0d9bdf6ef02dcdaf67eb0e56b21ea7cf4"
+      },
+      "candidate_reader": {
+        "path": "CriticalEmbedding/ThirdBatch05/Z1Checks.lean",
+        "bytes": 2527,
+        "git_blob": "df97016cb8165a1130bec34d1dd08bb9144f4239",
+        "sha256": "d4ff5374fbed3c4fe599c2080f6fd5a23abbd096d8ce845e4792c33281879c9e"
+      }
+    },
+    {
+      "id": "T05-Z1T",
+      "parent": "T05-Z1",
+      "file": "Z1TangentChecks.lean",
+      "plan": "Z1_TANGENT_BLUEPRINT.md",
+      "frozen_head": "z1-tangent-declaration.txt",
+      "frozen_head_bytes": 744,
+      "frozen_head_git_blob": "580d0b2e92987835f8e966ca33d3f570678d2b62",
+      "frozen_head_sha256": "b96af28e08d23895e7ccbfb28e65078d979cedb8addb3df9dd35e3fd7f583464",
+      "public_names": [],
+      "anonymous_examples": 1,
+      "owner": "reuse_bridge",
+      "status": "phase-one-claimed-complete-head-and-plan-awaiting-fixed-commit-dual-readback",
+      "dependencies": [
+        "T05-Z1",
+        "Mathlib.mvfderiv_comp",
+        "Mathlib.mvfderiv_eq_fderiv",
+        "Mathlib.mvfderiv_const",
+        "Mathlib.Manifold.IsImmersion.mfderiv_injective",
+        "Mathlib.VectorBundle.continuousLinearEquivAt",
+        "Mathlib.LinearMap.finrank_range_of_inj",
+        "Mathlib.LinearMap.finrank_range_add_finrank_ker",
+        "Mathlib.Submodule.eq_of_le_of_finrank_eq"
+      ],
+      "ordinary_imports": [
+        "CriticalEmbedding.ThirdBatch05.RegularZeroManifold",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace"
+      ],
+      "private_obligations": [
+        "Z1T.1 obtain Z1 once and install its same actual atlas/manifold/embedding",
+        "Z1T.2 fix a zero point; differentiate the actual composite constant-zero equation",
+        "Z1T.3 use outer mvfderiv and inner mfderiv in the chain rule to prove range inclusion in the actual derivative kernel",
+        "Z1T.4 immersion injectivity and fromTangentSpace give injectivity of the actual inclusion mvfderiv",
+        "Z1T.5 preferred tangent-fiber continuous linear equivalence and rank-nullity give equal dimensions",
+        "Z1T.6 finite-dimensional subspace inclusion and equal dimensions give the same range/kernel equality"
+      ],
+      "private_dependency_edges": {
+        "Z1T.1": [
+          "T05-Z1"
+        ],
+        "Z1T.2": [
+          "Z1T.1",
+          "openness and ContDiffOn",
+          "actual zero-subtype property"
+        ],
+        "Z1T.3": [
+          "Z1T.2",
+          "vector-valued manifold chain rule"
+        ],
+        "Z1T.4": [
+          "Z1T.1",
+          "native immersion mfderiv injectivity"
+        ],
+        "Z1T.5": [
+          "Z1T.4",
+          "native tangent vector bundle",
+          "regularity at the same zero point",
+          "rank-nullity"
+        ],
+        "Z1T.6": [
+          "Z1T.3",
+          "Z1T.5"
+        ]
+      },
+      "output": "same Z1 atlas and same literal inclusion with its actual vector-valued manifold derivative range equal to the original equation derivative kernel at every zero",
+      "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7466339739",
+      "claim_intake_main": "f9255bceac22de75c95c90a981a76064402ed5c4",
+      "reuse_inventory": "verification/z1-tangent-reuse.json",
+      "registration_history": "verification/z1-tangent-claim-registration.json",
+      "ownership_boundary": "anonymous fixed-target consumer only; T1 ambient tangent cone, ThirdBatch06 R1/F containing graph and original Stress actual incidence/projection/gluing/normal/Thom ownership retained",
+      "semantic_boundary": "same actual zero subtype, existing topology, Z1-returned atlas, inclusion and original equation; zero-point-only regularity, arbitrary open U, empty/disconnected/zero-dimensional cases and separate universes retained",
+      "future_gates": [
+        "fresh strict canonical anonymous reader",
+        "mechanically reversible same-body private theorem copy with actual full type and standard-only axiom output",
+        "explicit lake --no-cache --wfail build CriticalEmbedding.ThirdBatch05.Z1TangentChecks",
+        "separately recorded default lake build"
+      ],
+      "publication_gate": "root and original independent full fixed-final-commit phase-one readbacks before body; reconcile original session 2020 and require actual Z1 native acceptance before this reader's original serial native gates",
       "implementation_started": false,
-      "native_started": false
+      "native_started": false,
+      "native_accepted": false
     }
   ],
   "unpaid": [
@@ -527,9 +641,9 @@
       "completion": "not claimed"
     }
   ],
-  "local_status_time_utc": "2026-12-06T21:27:21.132588+00:00",
+  "local_status_time_utc": "2026-12-06 22:42:52 UTC",
   "published_phase_one_commit": "9ada607fcffe86521c6c8625c0f011717e5c8e41",
-  "latest_intake_main": "b9168e342030df8a1ed78ca6c948c9ea14aa172e",
+  "latest_intake_main": "f9255bceac22de75c95c90a981a76064402ed5c4",
   "continuation_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461022390",
   "release_note": "RELEASE.md",
   "published_U1_commit": "7793831c64ea1a9e96f47eb5c00ccff357395841",
@@ -540,6 +654,14 @@
     "status_at_2026_12_06_212532_utc": "waiting for the existing shared lock; no native outcome observed",
     "frozen_inputs_archive": "verification/fresh20-02/input-records.json",
     "previous_actual_failure_archive": "verification/fresh20-01/records.json",
-    "accepted_public_declarations": 18
-  }
+    "accepted_public_declarations": 18,
+    "outcome": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "lean_exit_code": null,
+    "wrapper_exit_code": null,
+    "final_summary_obtained": false,
+    "environment_state": "offline",
+    "transport_loss_record": "verification/offline-recovery-01.json",
+    "restart_started": false
+  },
+  "z1t_claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7466339739"
 }
