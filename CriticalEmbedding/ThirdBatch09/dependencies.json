@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "as-of-2026-12-06T20:01:52Z: candidate-data-snapshot-01; V1-strict-query-and-canonical-module-pass; V2-canonical-module-pass; containing-Checks-and-independent-package-pending; all-later-candidates-implemented-uncompiled; exact-Theorem1-open",
+  "proof_status": "as-of-2026-12-06T20:21:13Z: canonical-Checks-exit0; V1-prior-independent-full-type-and-standard-axioms; V1-V2-endpoint-canonical-standard-axioms; V2-canonical-type-abbreviated; fresh-independent-package-and-later-targets-pending; exact-Theorem1-open",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -28,7 +28,7 @@
         "3474-3495",
         "3571-3584"
       ],
-      "status": "source-native-strict-exit0; independent-full-type-and-standard-axioms-exit0; canonical-Lake-module-Built; containing-Checks-target-pending"
+      "status": "source-native-strict-exit0; prior-independent-full-type-and-standard-axioms-exit0; canonical-Checks-target-exit0; fresh-independent-package-pending"
     },
     {
       "id": "T3.09.V2",
@@ -46,7 +46,7 @@
         "3308-3326",
         "3636-3675"
       ],
-      "status": "canonical-Lake-module-Built; full-type-axioms-independent-and-containing-Checks-pending"
+      "status": "canonical-Checks-target-exit0-and-standard-axioms; canonical-type-abbreviated; fresh-full-type-and-independent-package-pending"
     },
     {
       "id": "T3.09.C",
@@ -63,7 +63,7 @@
         "FixedChartResidualBounds of the original g",
         "same increment derivative/value budgets and retained height margins"
       ],
-      "status": "implementation-uncompiled"
+      "status": "canonical-Checks-target-exit0; fresh-independent-strict-and-same-body-private-type-axiom-gates-pending"
     },
     {
       "id": "T3.09.SC1",
@@ -577,5 +577,13 @@
     "new_public_names": 0,
     "package_native_status": "PENDING",
     "theorem1_status": "OPEN"
+  },
+  "canonical_checks02_evidence": {
+    "path": "verification/canonical-checks-02/manifest.json",
+    "exit": 0,
+    "finished": "2026-12-06T20:21:13.534593+00:00",
+    "full_log_sha256": "20235ff1af26439da0bf54126947c12ce8e58a2326a822990c5266c74be7e39e",
+    "independent_package": "PENDING",
+    "theorem1": "OPEN"
   }
 }

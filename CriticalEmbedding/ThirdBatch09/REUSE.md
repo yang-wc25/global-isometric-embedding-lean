@@ -335,3 +335,61 @@ AC1 directly calls the already owned public LG1/SF1/HG1/WPR1/WSR1 results and or
 Static import review of the five imports after HG1: zero new old-project sources, zero new earlier owned predecessors, zero new external roots or missing external native objects. The future body contributes just one module. This is not an import/build result. All original Lean/Mathlib/globalEmbedding/parallelization/local and SphereEversion source pins and reuse/license boundaries above remain unchanged; no lakefile change is needed for this consumer.
 
 Original actual forcing image membership is still needed for exact normal-strain identities downstream. It is not needed for the stated smoothness and norm bound of the canonical coefficient, and is not silently claimed here.
+
+
+## 2026-12-06: reuse of the actual finite normal displacement
+
+The source of this note is the target tree `yang-wc25/global-isometric-embedding-lean@d168aac74c00c613596481203a011b8d9bff09c8` and its manifest-pinned dependency `yang-wc25/global-embedding-lean@3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b`. The AC1 anonymous candidate at local source SHA256 `195429a6674c4eaec7720cd670009775d25418434fc66844a0d5e901720f418d` has undergone source review. Its native check is pending. Its anonymous declaration supplies no exported theorem name. The following is a source-level route for a caller with its coefficient conclusion and the associated actual column data.
+
+## Displacement and position price
+
+On the same open native set O, let F be AC1's actual fbar, U_i its actual transported νnew_i, W the actual forcing, and c the vector-valued `NewBatch09.inImageNormalCoefficient μ F U W`. The canonical finite correction field NC is exactly `NewBatch09.inImageNormalDisplacement μ F U W`, defined by `NC(x)=Σ_i c_i(x) • U_i(x)`. For x∈O, the new column normality already obtained by the compression formula makes every summand and the full sum belong to the new normal space. The supported global version of this assertion is a separate public theorem.
+
+Full smoothness of c on O and of the columns on O gives full smoothness of NC by continuous-linear coordinate evaluation, scalar multiplication and the finite sum. The published `NewBatch09.contDiffOn_inImageNormalDisplacement` proves this from row and forcing smoothness, column smoothness and injectivity of the actual entry map, all available in the construction behind AC1. Its injectivity follows from the positive synthesis floor via `norm_le_bilinearEntries` and `Installation.UniformPolar.injective_of_lower`. The quantitative coefficient table together with its smoothness gives `JetBudget J σ O O c KC`, where KC is the exact `halfCoefficientJetBudget` used in AC1.
+
+The old true ν_i had price V_i and its actual divided transported response had price Q_i. The identity `ShapeResponse.transportedColumn_eq` and `0<μ≤1` give `JetBudget J σ O O U_i (V_i+Q_i)` via `JetBudget.const_smul`, `JetBudget.add` and `JetBudget.le`. These component prices are available from the quantitative WPR/WSR construction inside AC1. A bare coefficient budget by itself contains no column prices.
+
+For a reader with these actual component tables, define the fixed evaluation `L_i(v,z)=v_i • z` on `E q × E p`. The coordinate CLM `PiLp.proj 2 (fun _ : Fin q => ℝ) i` has norm at most one by `PiLp.norm_apply_le`; the scalar multiplication CLM has norm at most one by `ContinuousLinearMap.opNorm_lsmul_le`. Composing them gives the norm-at-most-one bilinear operator used in `JetBudget.bilinear`. Each actual summand has price `2^J KC (V_i+Q_i)`. Apply the public `NewBatch08.weighted_finset_sum_jet_le` with S=univ at every grade j≤J, using the open-set identity for iterated derivatives within O. Along with smoothness this gives the complete local position table
+
+`JetBudget J σ O O NC (2^J * KC * Σ_i (V_i+Q_i))`.
+
+The corresponding coordinate norm and the same finite-sum transfer to ambient derivatives are used in `NewBatch09.normalRowEntryMap_weightedJetBound`. Where a producer already supplies a genuine factorization `U_i(x)=frame(x)(strength(x)(single i 1))` and prices KE,KA for those actual factors, `NewBatch09.inImageNormalDisplacement_frame_jetBudget` directly gives `2^J (2^J KE KA) KC`. The AC1 componentwise route uses the transported columns without introducing any independently chosen factorization.
+
+## Linear strain and the actual range
+
+Write `A(x)=normalRowEntryMap μ F U x`, `w(x)=bilinearEntries n (W x)`. In the entry Hilbert space `EuclideanSpace ℝ (Fin n × Fin n)` the definition gives the exact coefficient `c=½(A* A)⁻¹ A* w`. On O the previous positive floor gives injectivity of A. Part 2 of `GlobalEmbedding.Paper.frame_gram_inverse_identities` says that the reverse Gram composition is `(range A).starProjection`. Hence, for every forcing, `2 A c=P_range(A) w` pointwise. The two complete slots in `NewBatch09.normalRowEntryMap_apply` identify this with the entry vector of twice the true synthesized row.
+
+The local `NewBatch09.finite_normal_strain_eqOn` uses true new-column normality and first derivatives on the same O to give `μ⁻¹ • normalMixedTensor F NC = −2 • Σ_i c_i • normalizedNormalShapeRow μ F U_i`. Its entry vector is therefore `−P_range(A) w`. The orthogonality here uses the Euclidean norm of all ordered entries. The original tensor uses its bilinear operator norm. Recovering a form from its faithful entries preserves equality; the two norms induce distinct notions, and this calculation asserts orthogonal projection only for the ordered-entry inner product.
+
+If the upstream forcing also satisfies `bilinearEntries n (W x) ∈ (A x).range` throughout O, `NewBatch09.twice_normalRowSynthesis_inImageNormalCoefficient` gives twice the original tensor synthesis equal to W, and `NewBatch09.inImage_normal_strain_eqOn` gives the exact normalized strain `−W` on O. AC1 prices c for arbitrary forcing and does not establish this range condition. This note supplies neither a forcing decomposition nor a Q04 correction.
+
+## Support and one derivative of velocity
+
+The inclusion `tsupport NC ⊆ tsupport W` holds unconditionally by the zero-forcing formula. A global-model-space conclusion needs the actual supporting condition `tsupport W ⊆ O`. With this condition, `inImageNormalDisplacement_mem_normal` gives global normality from local column normality, `contDiff_inImageNormalDisplacement_of_tsupport` gives global model-space smoothness under its existing regularity hypotheses, and `inImageNormalDisplacement_weightedJetBound_univ` extends the paid position table with the same price. The global strain identity `inImage_normal_strain_eq_of_tsupport` also requires the image condition on O. The single chart's global model-space extension does not provide a compatible field on all charts of M.
+
+`NewBatch09.velocity_selfGram_jetBudget` accepts `JetBudget (J+1) σ O S NC P`, with O open and S⊆O. It gives `JetBudget J σ O S (fderiv ℝ NC) (P/σ)` and the full ordered self-Gram table at price `2^J (P/σ)^2`. To use it at grade J with the component route, prepay the coefficient and actual column inputs at grade J+1. A position table only through grade J does not pay this additional derivative.
+
+## Pinned definitions and proof APIs
+
+Paths below are relative to `CriticalEmbedding/` in the target unless the dependency is explicit.
+
+| Source | Exact use and Git blob |
+|---|---|
+| NewBatch09/Normal/SupportedNormalField.lean 17, 38 | Actual finite sum and support containment, `afce30072d5a2ff932a821537967e766c680328f` |
+| NewBatch09/Normal/SupportedNormalRegularity.lean 25, 42 | Open-set and supported global smoothness, `0935a5572850eecd404298a48cd2f1812d6c2655` |
+| NewBatch09/Normal/FramePositionBudget.lean 22 | Position with actual frame and strength, `52b5310a35225079145760a255846737e0174460` |
+| Installation/NativeAccelerationJets.lean 27, 36, 73, 86 | `JetBudget`, bilinear product, addition, scalar multiplication, `ee71b7160c7c263dea1551c6d3897382b15b3701` |
+| Installation/ShapeResponse.lean 126 | `transportedColumn_eq` for the very same field, `7a17ee19ebf224cfc03a92d97366811fc6c2a068` |
+| NewBatch08/PacketFamilyJets.lean 23 | `weighted_finset_sum_jet_le`, `3e85dcd8156a4a22fc6d3f263970bd0701024540` |
+| NewBatch09/Normal/ShapeRowJetBudgets.lean 69–77, 102–109 | True coordinate norm and finite weighted sum as used by the existing row map, `a50a5338e08c53845dec20ff9789bcc44224dc63` |
+| NewBatch09/Normal/ShapeFloorCoefficients.lean 32, 51–55 | Actual coefficient price and lower-bound-to-entry map, `18f1ab6a86a9404e44db071658e021df06d9263d` |
+| NewBatch09/Normal/ShapeRowSynthesis.lean 34, 49, 54 | Tensor synthesis and true ordered-entry map, `038a4c1c4586eaa20541bb61622fd69db74e9a28` |
+| NewBatch09/Normal/InImageCoefficients.lean 19, 23 | Explicit half and in-image recovery, `9a6461651a36cac6fdc0c59b4f893dab936a7300` |
+| Dependency src/Foundations/GlobalEmbedding/Paper/FrameGramInverseIdentities.lean 12 | True range projection identity, `4a80c1e315f31fed761aeaf7d51d5e7bb4c42e05` |
+| NewBatch09/Normal/FrameNormalStrain.lean 38 | Canonical two-slot strain with factor −2, `d3dbeb0ca4059845c0bba5f468bc47bb8c6b3f22` |
+| NewBatch09/Normal/InImageNormalStrain.lean 28, 46, 58 | Actual coefficient, faithful tensor equality and local in-image normalized strain, `271f2e18c8e814031977974148f304e672980786` |
+| NewBatch09/Normal/SupportedNormalStrain.lean 27, 44 | Global normality and supported in-image strain, `73a39b992b7fa0b63d5469e6dc292aaa0a8c0b7f` |
+| NewBatch09/Normal/SupportedNormalJets.lean 19 | Same-price extension to univ, `52e96ecb6027e88d32f483b912f05c1f955b22fc` |
+| NewBatch09/Normal/VelocitySelfGramBudget.lean 32 | Velocity and full self-Gram from grade J+1 position, `7b78a42926a9262a903d7faff914cc855148e9a9` |
+
+All source-level steps use existing definitions and estimates. The substantive external inputs for moving beyond this local price include the forcing's image or complementary component, the supporting/gluing data of the actual correction, and the extra pointwise and derivative prices needed by a later operation. No new public proof or scheduled work is proposed here.

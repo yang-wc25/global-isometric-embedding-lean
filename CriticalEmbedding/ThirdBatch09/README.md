@@ -49,3 +49,14 @@ After AC1's immutable phase-one commit and both full readbacks, its sole anonymo
 The accompanying records preserve 112 complete original evidence/input files, including historical failures, interrupted queues with null target exits, and the actual V1 strict/type/axiom results. Two precisely bounded running-log prefixes retain their capture times and null target exits. Prepared full-type and mechanically identical private-consumer probes are labelled unexecuted. The manifest indexes every source, record and prefix by UTF-8 byte count, SHA256 and Git blob.
 
 At the archive capture, only V1's strict source and independent type/standard-axiom query, and the V1/V2 canonical module builds, were completed owned gates. The containing Checks command, fresh independent V1/V2/consumer package, all later candidates and default Lake gates were pending. The current 17-source/8-public/9-consumer-module/10-anonymous-body/9-type-query/52-named-axiom-query counts describe static coverage, not accepted proofs. The same three agents continue the original serial native queue. Theorem 1 remains OPEN.
+
+
+## Actual canonical Checks success; independent package pending
+
+The original explicit `lake --no-cache --fail-fast build CriticalEmbedding.ThirdBatch09.Checks` completed successfully with actual exit0 at 20:21:13 UTC on 2026-12-06. It compiled the unchanged V1, V2 and two anonymous Checks consumers; the corresponding module times were 107, 98 and 362 seconds. The target reported 3886 jobs. This is an actual completed target, distinct from the earlier running-prefix archive.
+
+The canonical query outputs for V1, V2 and the existing scheduled endpoint theorem list only `propext`, `Classical.choice` and `Quot.sound`. V2's default type display still contains a literal ellipsis. Fresh independent strict compilation, expanded full public types, and exact private copies of both anonymous proofs with their own type/axiom queries are a separate pending trial. The next explicit targets and default Lake also remain pending; Theorem 1 remains OPEN.
+
+`verification/canonical-checks-02/` preserves the complete target log, receipt, original executor terminal object, worker log, source texts, independent reviews and product-index correction. The executor terminal display itself was truncated by its original output limit; that object is retained exactly, while the native target log is complete. The corrected product index identifies 45 attributable canonical products among the 75 pinned old project sources; the other 30 remain explicitly future work. The historical first index is preserved.
+
+The added REUSE section connects the actual coefficient and transported columns to existing normal-displacement, strain, support and velocity APIs. It makes no new claim or public wrapper. Exact forcing-image membership, true support/gluing data and the additional derivative budget remain obligations of their original producers.
