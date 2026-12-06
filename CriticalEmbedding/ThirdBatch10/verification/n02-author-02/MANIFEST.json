@@ -1,0 +1,109 @@
+{
+  "packet": "N02 and original-occurrence consumer actual native acceptance, with historical candidate captures",
+  "prepared_utc": "2026-12-06T21:25:45Z",
+  "preparation_main": "0d15805485ff565dbad158b764bee1d405d503a8",
+  "preparation_own_tree": "1d3665f65fe0fb178a1f492a05130a490ce3fe98",
+  "paths_relative_to": "CriticalEmbedding/ThirdBatch10",
+  "new_public_theorems": 1,
+  "new_anonymous_consumers": 3,
+  "new_canonical_lean_files": 3,
+  "historical_manifest_files_unchanged": [
+    "CARRIER_ENVELOPE_REUSE_MANIFEST.json",
+    "CARRIER_FAILURE_MANIFEST.json",
+    "CARRIER_PHASE1_MANIFEST.json",
+    "CARRIER_QUADRATIC_PHASE1_MANIFEST.json",
+    "CARRIER_SEGMENT_PHASE1_MANIFEST.json",
+    "CARRIER_TREE_PHASE1_MANIFEST.json",
+    "MANIFEST.json",
+    "SPECTRAL_RATIO_PHASE1_MANIFEST.json",
+    "verification/SOURCE_MANIFEST.json"
+  ],
+  "main_theorem_proved": false,
+  "public_dag_frozen": false,
+  "files": [
+    {
+      "path": "IntegerCarrierChecks.lean",
+      "bytes": 3018,
+      "git_blob": "3e14131f1d886362f9b943f45c2ddad725645539",
+      "sha256": "68f2f7485734fd859bb76359658f4e8487d98a72fa3d5942ac237a37cf84b3ab"
+    },
+    {
+      "path": "IntegerCarrierJets.lean",
+      "bytes": 5752,
+      "git_blob": "a37c7b0978e710ce6af9c4ce8e98c7d459ec9cb0",
+      "sha256": "d779be772f2907128d3c0c4a57ab3958b24b53ed5ab67fc154bc8e14d8648ea8"
+    },
+    {
+      "path": "IntegerCarrierTreeCheck.lean",
+      "bytes": 3781,
+      "git_blob": "d1aa4195cee7343d1c7bd7fc9788630438223f84",
+      "sha256": "fee3f335c53adc9598475b72e26cc0d197a8baba0dab85b4becc3e2593ee7a67"
+    },
+    {
+      "path": "README.md",
+      "bytes": 18842,
+      "git_blob": "aac812a866dc1167b87fa7f296a3110aa45fed4b",
+      "sha256": "000a2ab409965aadd312c8c21f33b73852ca0cbf092d16138ffdb7e5458689ff"
+    },
+    {
+      "path": "reviews/physical-ratio-normalization-independent.md",
+      "bytes": 4149,
+      "git_blob": "ee18bfcae6b576c5c4806eabe35611876c33eb5d",
+      "sha256": "81d29a7e89a830061a741d8bccb6b7699e497571fef48b46da87a21a394cc317"
+    },
+    {
+      "path": "reviews/physical-ratio-normalization.md",
+      "bytes": 4175,
+      "git_blob": "169990c5bca27e61e64f9838f27a4b7b99052865",
+      "sha256": "4eeaa43d94c90df3ab591899ae32bc3dcbf4023da2dfeea785dc27734ef1dc48"
+    },
+    {
+      "path": "subgraph.json",
+      "bytes": 18356,
+      "git_blob": "8eccaf82d452926bd848effd7db824b70f47f09c",
+      "sha256": "423eee1b2597c5848a98971e4ff89f8d4bbf5af787bebe119b164590a654d075"
+    },
+    {
+      "path": "verification/candidate-snapshot-01/MANIFEST.json",
+      "bytes": 1083,
+      "git_blob": "1f4fc7954bb96d64e6bbb3fe23f8eb4422a1be57",
+      "sha256": "693cc47f10a8651ea7cd270bbd9f0b2299961475dca67a278b8df9ddd431d4b8"
+    },
+    {
+      "path": "verification/candidate-snapshot-01/STATUS.md",
+      "bytes": 8245,
+      "git_blob": "8a416d5b744e9c850b41698d990da5229a14fecf",
+      "sha256": "0a76d1788f48ec648cf7f7b2c314622752a68f386e3eb74f37729202d0486eb9"
+    },
+    {
+      "path": "verification/candidate-snapshot-01/records.json",
+      "bytes": 75483,
+      "git_blob": "38aed9b7b6c1abbfd97345c45028d9916c379479",
+      "sha256": "545bdffb31e021558bdf51b76aef5af3f56ed3066214ab3c0d9254e04f0adf90"
+    },
+    {
+      "path": "verification/candidate-snapshot-01/sources.json",
+      "bytes": 62520,
+      "git_blob": "deb3995b9784f745fa4029426a6d917c5ff520e5",
+      "sha256": "20302d6e5f77868869b5e25973abc43b4a01655958e2ee1e41077ac73911030f"
+    },
+    {
+      "path": "verification/n02-author-02/STATUS.md",
+      "bytes": 5884,
+      "git_blob": "3b482a8173992bc6f39ca7d1a0e41b03117ec99e",
+      "sha256": "288b01631867418ce9b8cb8e7f58e25e39c2ff34dae8db494daa3c302ce2277e"
+    },
+    {
+      "path": "verification/n02-author-02/independent-native-review.md",
+      "bytes": 6367,
+      "git_blob": "32433b3ce5f955b58558566dae29ce590baadeda",
+      "sha256": "63f4cc71333002a36a3ef4301828dcca1cf3a84580cf04425f96053298ab708c"
+    },
+    {
+      "path": "verification/n02-author-02/original-records.json",
+      "bytes": 158309,
+      "git_blob": "5bf49700660337a4352755efd218c5878298f160",
+      "sha256": "0228c92c19df4decb94555bf26ba8e9ed1acdcba2b7bc426a5cda86d5072bfa1"
+    }
+  ]
+}

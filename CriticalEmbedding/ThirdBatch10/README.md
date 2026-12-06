@@ -164,3 +164,12 @@ N02.J6e (claim 7464028117) tests the original N02 interface on the actual P04 qu
 ## Scalar spectral-ratio integration specification
 
 N01.C2 (claim 7464546208) consumes the accepted slicing theorem and the existing B06 spectralRatio directly. Its exact head and six-node proof plan are in SPECTRAL_RATIO_PHASE1.md. The input is the range and actual slice derivative floor of the same normalized scalar u; the final ratio's floor is derived with explicit cubic price. Actual geometric u, chart, branch and sampling inputs remain their original producers' work. This phase-one packet contains no canonical C2 source or new native acceptance. It also preserves the preceding J6e dual readbacks. Earlier manifests keep their historical scope; Theorem 1 remains OPEN.
+
+
+## N02 and original-occurrence consumer: actual native acceptance
+
+The repaired normalized_carrier_fderiv_and_jet_bound and its three original anonymous consumers now have five actual successful gates (2026-12-06, 21:13:53–21:16:27 UTC). The targeted Lake build completed 2195 jobs; the producer separately passed warning-as-error source checking; both exact private replay queries and the default 2608-job build exited 0. Actual transitive axioms for the producer and all three replays are only propext, Classical.choice and Quot.sound. The consumer warnings are retained with their true non-strict scope.
+
+verification/n02-author-02/ preserves the complete 35-file completed snapshot, exact source identities, all raw logs and the independent native review. The three canonical Lean sources have the same published heads. The first failed source and its real failure logs remain separate. verification/candidate-snapshot-01/ keeps the earlier six source candidates, five private queries, six interfaces and 15 review records, including the historical waiting receipt; those captures are not retroactively changed into completed results.
+
+J6d, J6e and N01.C2 remain outside the completed run and await their own native validation. The two new physical-ratio review files describe the determinant derivative required by normalization and the direct N01 route when B06 already gives the final-ratio floor. Original producer ownership and all nine historical manifests are preserved. The default entry remains a target proposition definition, the public DAG remains unfrozen, and Theorem 1 is OPEN.

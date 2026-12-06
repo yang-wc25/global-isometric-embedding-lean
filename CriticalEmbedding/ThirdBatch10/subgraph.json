@@ -119,7 +119,7 @@
         "2929-2966",
         "3132-3154"
       ],
-      "status": "phase_one_specification_no_implementation",
+      "status": "native_checked_and_independently_reviewed; canonical_source_in_this_publication",
       "interface_reviewed": true,
       "implementation_gate": "phase_one_published_and_fully_read_back",
       "declaration": "CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound",
@@ -133,33 +133,56 @@
       "anonymous_header_sha256": "8f85522ab58de64bb14161597baba0251797f7838994f6cecd65e8b4525b692f",
       "new_public_theorems": 1,
       "new_public_structures": 0,
-      "native_checks": [],
+      "native_checks": [
+        {
+          "archive": "verification/n02-author-02/original-records.json",
+          "independent_review": "verification/n02-author-02/independent-native-review.md",
+          "actual_command_exits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "strict_source_scope": "public producer only",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "default_entry_scope": "Foundations.Target proposition definition only"
+        }
+      ],
       "nodes": [
         {
           "id": "J1",
           "requires": [],
-          "goal": "positive surviving ratios and finite-order phase neighborhood"
+          "goal": "positive surviving ratios and finite-order phase neighborhood",
+          "status": "native_checked"
         },
         {
           "id": "J2",
           "requires": [
             "J1"
           ],
-          "goal": "actual normalized complex derivative equals D(ofReal composed with S) on a neighborhood"
+          "goal": "actual normalized complex derivative equals D(ofReal composed with S) on a neighborhood",
+          "status": "native_checked"
         },
         {
           "id": "J3",
           "requires": [
             "J2"
           ],
-          "goal": "actual real CLM coefficient identity at x"
+          "goal": "actual real CLM coefficient identity at x",
+          "status": "native_checked"
         },
         {
           "id": "J4",
           "requires": [
             "J2"
           ],
-          "goal": "germ transfer and derivative/embedding isometries"
+          "goal": "germ transfer and derivative/embedding isometries",
+          "status": "native_checked"
         },
         {
           "id": "J5",
@@ -167,7 +190,8 @@
             "J1",
             "J4"
           ],
-          "goal": "exact weighted sum bound for every fixed jet"
+          "goal": "exact weighted sum bound for every fixed jet",
+          "status": "native_checked"
         },
         {
           "id": "J6a",
@@ -175,7 +199,8 @@
             "Mathlib.Complex.exp_int_mul",
             "Mathlib.Complex.exp_sum"
           ],
-          "goal": "literal signed integer product equals exponential as a full function"
+          "goal": "literal signed integer product equals exponential as a full function",
+          "status": "native_checked"
         },
         {
           "id": "J6b",
@@ -184,7 +209,8 @@
             "J5",
             "J6a"
           ],
-          "goal": "literal-product normalized field has k-jet at most 4H"
+          "goal": "literal-product normalized field has k-jet at most 4H",
+          "status": "native_checked"
         },
         {
           "id": "J7",
@@ -194,7 +220,8 @@
             "J6a",
             "J6b"
           ],
-          "goal": "native source, consumers, complete type, axioms and independent review"
+          "goal": "native source, consumers, complete type, axioms and independent review",
+          "status": "native_checked"
         }
       ],
       "remaining_owner_obligations": [
@@ -214,9 +241,17 @@
           "header": "interfaces/N02Tree.lean.txt",
           "header_bytes": 992,
           "header_sha256": "647f1cc25db2d0f53fccba8b021ad090d531e4d102f57387a2ef26329c69ac5a",
-          "status": "phase_one_specification_no_proof_body",
+          "status": "native_checked_and_independently_reviewed; canonical_source_in_this_publication",
           "implementation_gate": "published_and_fully_read_back",
-          "native_results": [],
+          "native_results": [
+            {
+              "archive": "verification/n02-author-02/original-records.json",
+              "target_step": 1,
+              "private_type_and_axiom_step": 4,
+              "default_step": 5,
+              "strict_source": false
+            }
+          ],
           "main_theorem_proved": false,
           "nodes": [
             {
@@ -226,7 +261,8 @@
                 "Mathlib.zpow_add\u2080",
                 "Mathlib.Complex.exp_ne_zero"
               ],
-              "goal": "original occurrence product equals net product as a complete function"
+              "goal": "original occurrence product equals net product as a complete function",
+              "status": "native_checked"
             },
             {
               "id": "T2",
@@ -235,7 +271,8 @@
                 "Mathlib.Complex.exp_int_mul",
                 "Mathlib.Complex.exp_sum"
               ],
-              "goal": "same carrier equals the exact N02 exponential"
+              "goal": "same carrier equals the exact N02 exponential",
+              "status": "native_checked"
             },
             {
               "id": "T3",
@@ -243,7 +280,8 @@
                 "Mathlib.Finsupp.sum_mapDomain_index",
                 "finite_sum_order"
               ],
-              "goal": "actual net absolute integer budget contracts under label merging"
+              "goal": "actual net absolute integer budget contracts under label merging",
+              "status": "native_checked"
             },
             {
               "id": "T4",
@@ -252,7 +290,8 @@
                 "T3",
                 "TB10.N02.J5"
               ],
-              "goal": "same original carrier normalized derivative has k-jet at most 4H"
+              "goal": "same original carrier normalized derivative has k-jet at most 4H",
+              "status": "native_checked"
             },
             {
               "id": "T5",
@@ -260,9 +299,11 @@
                 "T4",
                 "TB10.N02.J7"
               ],
-              "goal": "actual native proof, exact replay and standard-axiom query"
+              "goal": "actual native proof, exact replay and standard-axiom query",
+              "status": "native_checked"
             }
-          ]
+          ],
+          "candidate_snapshot": "verification/candidate-snapshot-01/sources.json"
         },
         {
           "id": "TB10.N02.J6d",
@@ -272,7 +313,7 @@
           "header": "interfaces/N02Segment.lean.txt",
           "header_bytes": 957,
           "header_sha256": "f041068565f194c9545458ba96c45842400b392cd2a71bfdd7fef68769c6fda9",
-          "status": "phase_one_specification_no_proof_body",
+          "status": "implemented_candidate_with_private_replay; native_acceptance_pending",
           "implementation_gate": "published_and_fully_read_back",
           "native_results": [],
           "main_theorem_proved": false,
@@ -327,7 +368,8 @@
           "verification_requires": [
             "S5",
             "TB10.N02.J7"
-          ]
+          ],
+          "candidate_snapshot": "verification/candidate-snapshot-01/sources.json"
         },
         {
           "id": "TB10.N02.J6e",
@@ -337,7 +379,7 @@
           "header": "interfaces/N02Quadratic.lean.txt",
           "header_bytes": 869,
           "header_sha256": "0cdce93ab92c4817c7f36c346d9f8b3a22c68d447061e2ac79aacbb4d0e0d4b5",
-          "status": "phase_one_specification_no_proof_body",
+          "status": "implemented_candidate_with_private_replay; native_acceptance_pending",
           "implementation_gate": "published_and_fully_read_back_by_root_and_independent_reviewer",
           "native_results": [],
           "main_theorem_proved": false,
@@ -380,7 +422,48 @@
               ],
               "goal": "actual native checks, full type and identical private-body standard-axiom query"
             }
-          ]
+          ],
+          "candidate_snapshot": "verification/candidate-snapshot-01/sources.json"
+        }
+      ],
+      "candidate_snapshot": {
+        "sources": "verification/candidate-snapshot-01/sources.json",
+        "records": "verification/candidate-snapshot-01/records.json",
+        "source_capture_utc": "2026-12-06T21:03:35Z",
+        "accepted": false,
+        "canonical_lean_published": false,
+        "scope": "historical status at source capture; completed result recorded separately"
+      },
+      "native_attempt_history": [
+        {
+          "attempt": "n02-author-01",
+          "status": "COMPLETED_FAILED",
+          "exit_code": 1,
+          "first_target_finish_utc": "2026-12-06T18:35:47Z",
+          "failed_producer_blob": "b418c5d57fb756cf906321db47683623e83242ca",
+          "archive": "verification/carrier-native01/original-records.json",
+          "archive_commit": "e6d37a1cb76196aac7d446af6a9934164f8f861e"
+        },
+        {
+          "attempt": "n02-author-02",
+          "status_at_capture": "WAITING_FOR_EXISTING_LOCKS",
+          "receipt_observed_utc": "2026-12-06T21:05:48.594446Z",
+          "native_started_at_capture": false,
+          "command_count_at_capture": 0,
+          "exit_code_at_capture": null,
+          "repaired_producer_blob": "a37c7b0978e710ce6af9c4ce8e98c7d459ec9cb0",
+          "receipt_container": "verification/candidate-snapshot-01/records.json",
+          "receipt_original_path": "logs/n02-author-02.json"
+        },
+        {
+          "attempt": "n02-author-02",
+          "status": "COMPLETED",
+          "exit_code": 0,
+          "start_utc": "2026-12-06T21:13:53Z",
+          "finish_utc": "2026-12-06T21:16:27Z",
+          "actual_commands": 5,
+          "unchanged_inputs": 26,
+          "archive": "verification/n02-author-02/original-records.json"
         }
       ]
     }
@@ -395,7 +478,7 @@
       "header_bytes": 878,
       "header_git_blob": "ce6bdb92464868decf6198dd75ea8912c8731953",
       "header_sha256": "99ac2b72b452dc8dc5749533d03660ddc91ba5e4553f57328a274fc4b2bcb5e5",
-      "status": "phase_one_specification_no_proof_body",
+      "status": "implemented_candidate_with_private_replay; native_acceptance_pending",
       "implementation_gate": "published_and_fully_read_back_by_root_and_independent_reviewer",
       "native_results": [],
       "main_theorem_proved": false,
@@ -453,7 +536,8 @@
           ],
           "goal": "actual target/strict/private-body full-type and standard-axiom/default checks"
         }
-      ]
+      ],
+      "candidate_snapshot": "verification/candidate-snapshot-01/sources.json"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "kind": "Immutable historical candidate capture containers and dated scope explanation",
+  "paths_relative_to": "CriticalEmbedding/ThirdBatch10",
+  "source_capture_utc": "2026-12-06T21:03:35Z",
+  "receipt_observed_utc": "2026-12-06T21:05:48.594446Z",
+  "later_native_evidence": "verification/n02-author-02/original-records.json",
+  "files": [
+    {
+      "path": "verification/candidate-snapshot-01/sources.json",
+      "bytes": 62520,
+      "git_blob": "deb3995b9784f745fa4029426a6d917c5ff520e5",
+      "sha256": "20302d6e5f77868869b5e25973abc43b4a01655958e2ee1e41077ac73911030f"
+    },
+    {
+      "path": "verification/candidate-snapshot-01/records.json",
+      "bytes": 75483,
+      "git_blob": "38aed9b7b6c1abbfd97345c45028d9916c379479",
+      "sha256": "545bdffb31e021558bdf51b76aef5af3f56ed3066214ab3c0d9254e04f0adf90"
+    },
+    {
+      "path": "verification/candidate-snapshot-01/STATUS.md",
+      "bytes": 8245,
+      "git_blob": "8a416d5b744e9c850b41698d990da5229a14fecf",
+      "sha256": "0a76d1788f48ec648cf7f7b2c314622752a68f386e3eb74f37729202d0486eb9"
+    }
+  ]
+}
