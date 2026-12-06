@@ -1,0 +1,64 @@
+{
+  "schema": "B10.T22.phase1-root-postpublication.v1",
+  "observed_at_utc": "2026-12-06 04:39:14 UTC",
+  "observed_main": "a672aa06be69413903c51074d59e525d337160f2",
+  "sole_parent": "8877b8baf671d4dd63861a22fe93174ee8357e27",
+  "tree": "ea6712ec38cf77220ca902769847c42e4a77f0ad",
+  "full_nontruncated_tree_blobs": [
+    10884,
+    10889
+  ],
+  "all_old_modes_shas_sizes_preserved": true,
+  "added_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetScalarWeightPlan.md",
+      "bytes": 19897,
+      "git_blob_sha1": "0110eff1006ec9c4a73d680a1b9f74271c45e9d0",
+      "sha256": "16c6d4e765293bcc6b6cfd14406abc4e9b9f1987dd89db07dd755d33774a7ce4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-reuse-inventory.json",
+      "bytes": 34160,
+      "git_blob_sha1": "8e5021c7945677c74faa78e9644d2afa8ba46a52",
+      "sha256": "7268e556e5970b088748d0cbf8c52f49931834e1b4688fc04c404abb39aa9882"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-registration.json",
+      "bytes": 26610,
+      "git_blob_sha1": "f8e1196f003fede3c5d803b7d1f33a8092b01d83",
+      "sha256": "846b304d2dea29cea031dc1d0525c37422b84366da1fd0db79e4bcb71ab624ab"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-offline-draft-publication-root.json",
+      "bytes": 2492,
+      "git_blob_sha1": "f86da2c0029d85684abe52160dc59bd869518d26",
+      "sha256": "8069a851c241cdd423dcd9cc05c4a36a93996d2f8619ed889400788d3c51978a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-offline-draft-publication-independent.json",
+      "bytes": 982,
+      "git_blob_sha1": "c689109a1c6b8b16135da75e9ec54c416683eeb7",
+      "sha256": "e06d4f3aafd8b83cf3daec9e661495c59192f17bbe2ce2d2585100a6819a6cf0"
+    }
+  ],
+  "added_total_bytes": 84141,
+  "modified_existing": 0,
+  "deleted": 0,
+  "actual_update": {
+    "expected_sha": "8877b8baf671d4dd63861a22fe93174ee8357e27",
+    "force": false,
+    "observed_success_at_utc": "2026-12-06 04:38:50 UTC"
+  },
+  "claim": 7451610876,
+  "planned_new_public_names": 1,
+  "actual_new_accepted_public_names": 0,
+  "T22_complete_candidates": 0,
+  "T22_canonical_sources": 0,
+  "T22_Lean_or_native_queries": 0,
+  "T19_T20_complete_uncompiled_candidates_each": 2,
+  "T21_complete_uncompiled_candidates": 1,
+  "T18_postpublication_round3": "UNKNOWN",
+  "completed_published_B10_names": 98,
+  "last_joint_native_scope": 96,
+  "Theorem1": "OPEN"
+}

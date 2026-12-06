@@ -1,0 +1,414 @@
+{
+  "schema": "critical-embedding.newbatch10.first-jet-scalar-weight.offline-draft-review.v1",
+  "prepared_at_utc": "2026-12-06 04:50:47 UTC",
+  "status": "UNCOMPILED_OFFLINE_DRAFT",
+  "ownership": {
+    "writer": "new batch #10/10",
+    "prefix": "CriticalEmbedding/NewBatch10/",
+    "claim_issue": 1,
+    "claim_comment": 7451610876,
+    "original_global_family_owner": "Reference R02.b / L15-L16; claim 7415607827 retained",
+    "direct_agents": [
+      "definitions_bridge",
+      "theorem_proof",
+      "independent_audit"
+    ],
+    "new_agents_or_descendants": 0,
+    "no_new_claim": true,
+    "no_automation": true
+  },
+  "phase_order": {
+    "phase1_commit": "a672aa06be69413903c51074d59e525d337160f2",
+    "phase1_sole_parent": "8877b8baf671d4dd63861a22fe93174ee8357e27",
+    "phase1_tree": "ea6712ec38cf77220ca902769847c42e4a77f0ad",
+    "actual_root_postpublication_at": "2026-12-06 04:39:14 UTC",
+    "actual_independent_postpublication_at": "2026-12-06 04:39:31 UTC",
+    "proof_body_authorized_after_both_actual_readbacks": true,
+    "phase1_files": [
+      {
+        "path": "CriticalEmbedding/NewBatch10/FirstJetScalarWeightPlan.md",
+        "bytes": 19897,
+        "git_blob_sha1": "0110eff1006ec9c4a73d680a1b9f74271c45e9d0",
+        "sha256": "16c6d4e765293bcc6b6cfd14406abc4e9b9f1987dd89db07dd755d33774a7ce4"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-reuse-inventory.json",
+        "bytes": 34160,
+        "git_blob_sha1": "8e5021c7945677c74faa78e9644d2afa8ba46a52",
+        "sha256": "7268e556e5970b088748d0cbf8c52f49931834e1b4688fc04c404abb39aa9882"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-registration.json",
+        "bytes": 26610,
+        "git_blob_sha1": "f8e1196f003fede3c5d803b7d1f33a8092b01d83",
+        "sha256": "846b304d2dea29cea031dc1d0525c37422b84366da1fd0db79e4bcb71ab624ab"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-offline-draft-publication-root.json",
+        "bytes": 2492,
+        "git_blob_sha1": "f86da2c0029d85684abe52160dc59bd869518d26",
+        "sha256": "8069a851c241cdd423dcd9cc05c4a36a93996d2f8619ed889400788d3c51978a"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-offline-draft-publication-independent.json",
+        "bytes": 982,
+        "git_blob_sha1": "c689109a1c6b8b16135da75e9ec54c416683eeb7",
+        "sha256": "e06d4f3aafd8b83cf3daec9e661495c59192f17bbe2ce2d2585100a6819a6cf0"
+      }
+    ],
+    "phase1_notice": {
+      "id": 7451698652,
+      "created_at": "2026-12-06T04:41:30Z",
+      "exact_body_readback": true,
+      "bytes": 3254,
+      "git_blob_sha1": "dc3588a252bf38d65f5357fe243a3269bac89215",
+      "sha256": "b4d5aca180b2335d1fc666e529d0731ffee12d65b4d310e55c047abb1e31ddb4"
+    }
+  },
+  "preparation_checkpoint": {
+    "at": "2026-12-06 04:49:53 UTC",
+    "head": "a672aa06be69413903c51074d59e525d337160f2",
+    "tree": "ea6712ec38cf77220ca902769847c42e4a77f0ad",
+    "blobs": 10889,
+    "issue_count": 554,
+    "read_comments": 554,
+    "last_comment": 7451729622,
+    "comments_sha256": "4321947d5433c960900818852ca3e89b23a72dd4569daf931c3a12ce602d19fb",
+    "AGENTS_or_claims": [],
+    "prior_ids_edited": []
+  },
+  "full_issue_body_digest_algorithm": "SHA-256 of UTF-8(JSON.stringify(comments.map(c => [c.id, c.body]))) in API page order; full comments read, ID-set delta, not numeric-ID threshold",
+  "coordination_controls": [
+    {
+      "path": "COORDINATION.md",
+      "bytes": 2276,
+      "git_blob_sha1": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "bytes": 3843,
+      "git_blob_sha1": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20"
+    },
+    {
+      "path": "lakefile.lean",
+      "bytes": 360,
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "lake-manifest.json",
+      "bytes": 3531,
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  ],
+  "candidate": {
+    "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-offline-draft-01/FirstJetScalarWeight.lean.txt",
+    "bytes": 2051,
+    "lines": 49,
+    "git_blob": "1b1995ca674fb74d3805e048dd700faea710ead7",
+    "sha256": "6aae9735430a101d7a36c6c74c4dfb9a336dd8f292427c69ec325e9cb5aab54c",
+    "trailingLFCount": 1,
+    "status": "UNCOMPILED_OFFLINE_DRAFT",
+    "publicDeclarations": 1,
+    "anonymousExamples": 0,
+    "namedPrivateHelpers": 0,
+    "nativeCommands": 0
+  },
+  "frozen_header": {
+    "bytes": 504,
+    "lines": 9,
+    "terminal_LF": false,
+    "git_blob_sha1": "d9a590b2ea7f590471765b1b9ec034ae5298e2ce",
+    "sha256": "6a7646ab89f4f621e5105c50b4a4986202be5edabd171da392df83dc3e57228a",
+    "text": "theorem span_firstJets_smul_eq_top_iff {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (η : X → ℝ) (g : ι → X → F) (x : X)\n    (hη : DifferentiableAt ℝ η x)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) x) (hηx : η x ≠ 0) :\n    Submodule.span ℝ (Set.range fun i ↦\n      (η x • g i x, fderiv ℝ (fun y ↦ η y • g i y) x)) = ⊤ ↔\n    Submodule.span ℝ (Set.range fun i ↦ (g i x, fderiv ℝ (g i) x)) = ⊤",
+    "exact_occurrences": 1,
+    "changed": false
+  },
+  "declarations": {
+    "only_public_name": "CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff",
+    "only_public_import": "Mathlib.Analysis.Calculus.FDeriv.Mul",
+    "module_and_expose_public_section": true,
+    "named_private_helpers": 0,
+    "anonymous_examples": 0,
+    "canonical_sources": 0,
+    "accepted_new_names": 0,
+    "textual_unexecuted_print_axioms": 1,
+    "no_dependent_T19_T20_T21_imports": true
+  },
+  "source_reuse": {
+    "mathlib_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "lean_ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "phase1_frozen_files": 22,
+    "phase1_frozen_bytes": 540593,
+    "implementation_additional_files": 2,
+    "implementation_additional_bytes": 35719,
+    "selected_total_files": 24,
+    "selected_total_bytes": 576312,
+    "complete_transitive_closure": false,
+    "extra_root_full_sources": [
+      {
+        "repository_full_name": "leanprover-community/mathlib4",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "path": "Mathlib/Algebra/GroupWithZero/Units/Basic.lean",
+        "bytes": 20990,
+        "git_blob_sha1": "2f646d87fae7e4f7219c2ddac7313976fadf9f5d",
+        "sha256": "1e7324f9db0a7a93972e83d49fee90d9503d27bca407912a7ad30191430d302f",
+        "root_provenance": "Full body fetched during implementation review; additional to frozen 22 selected sources; not counted as fresh reread of existing source bodies"
+      },
+      {
+        "repository_full_name": "leanprover-community/mathlib4",
+        "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "path": "Mathlib/Data/Set/Operations.lean",
+        "bytes": 14729,
+        "git_blob_sha1": "c8d37b5684f97ea8f8646f51caa7c0df0bad27fd",
+        "sha256": "31debc87dc0be454510687be236b85f49994ee7ad8f970a09115e68681e25328",
+        "root_provenance": "Full body fetched during implementation review; additional to frozen 22 selected sources; not counted as fresh reread of existing source bodies"
+      }
+    ],
+    "prior_complete_body_reads_reused": true,
+    "root_did_not_reread_all_297_broad_scan_bodies": true,
+    "optional_range_comp_alternative": {
+      "inspected_by": "definitions_bridge",
+      "used_by_candidate": false,
+      "extra_files": 3,
+      "extra_bytes": 78437,
+      "in_required_selected_count": false
+    },
+    "extra_independent_read": {
+      "at_utc": "2026-12-06 04:48:18 UTC",
+      "same_two_full_sources_verified": true,
+      "bytes": 35719,
+      "existing_1811_byte_receipt_unchanged": true
+    },
+    "source_exposure_scope": "Definitions reviewer verified six public import-header edges from already inventoried Span/Basic to Units/Basic. Their header reads are attributed in that receipt; root's 24-file count counts selected complete source identities, not the complete import closure."
+  },
+  "root_static_review": {
+    "status": "ROOT_STATIC_REVIEW_ONLY",
+    "header_exact": true,
+    "one_public_import": true,
+    "public_theorems": 1,
+    "named_private_helpers": 0,
+    "anonymous_examples": 0,
+    "sorry_admit_custom_axiom_tokens": [],
+    "unsafe_tokens": [],
+    "actual_product_fderiv": true,
+    "finite_or_complete_or_nontrivial_added": false,
+    "source_based_findings": [
+      "The 504-byte exact frozen statement is preserved; arbitrary index type, exactly four user class assumptions.",
+      "Both diagonal CLEs use the same nonzero real unit; lower block is the rank-one map applied to the original value.",
+      "ContinuousLinearMap.mkContinuous₂OfExists retains its input function literally; existential continuity evidence does not replace its function.",
+      "hjet evaluates the symmetry of fderiv_fun_smul at an arbitrary direction; the derivative order is scalar times original derivative plus weight derivative times original value.",
+      "Both range inclusions use the same original index; no inhabitance assumption is introduced.",
+      "The exact image/span map equality and linear equivalence map_eq_top_iff match the target orientation."
+    ],
+    "native_pending": [
+      "Elaboration of unit scalar actions on both CLEs and their implicit instances",
+      "Kernel definitional reductions through smulRightL/skewProd and hjet exact",
+      "Set.image coercion and protected Submodule.map_eq_top_iff implicit arguments",
+      "Fresh import full type, actual #print axioms, warning-as-error and Lake gates"
+    ],
+    "native_commands_executed": 0,
+    "accepted_new_names": 0,
+    "Theorem1": "OPEN"
+  },
+  "roles": {
+    "author": {
+      "receipt_hash": {
+        "bytes": 856,
+        "git_blob": "60d235381bd1de086a77f589b72ef109b895787d",
+        "sha256": "ae197cc3f79cdb9da54ed05b29e39c614a04b08995c937cd8c069bcbfbed1b40"
+      },
+      "receipt_text": "{\"role\":\"theorem_proof\",\"scope\":\"T22 offline source self-audit\",\"source_git_blob\":\"1b1995ca674fb74d3805e048dd700faea710ead7\",\"source_sha256\":\"6aae9735430a101d7a36c6c74c4dfb9a336dd8f292427c69ec325e9cb5aab54c\",\"utf8_bytes\":2051,\"lf_terminated_lines\":49,\"terminal_lf\":1,\"header_git_blob\":\"d9a590b2ea7f590471765b1b9ec034ae5298e2ce\",\"header_occurrences\":1,\"mathlib_pin\":\"56a005855ea17e0b0958f73ec801ae140b0a1679\",\"public_imports\":1,\"public_theorems\":1,\"named_helpers\":0,\"anonymous_examples\":0,\"full_remote_blob_matches_author_text\":true,\"hjet_definitional_chain\":\"checked_at_direction_h\",\"product_rule_orientation\":\"symmetric\",\"range_witnesses\":\"same_i_both_directions\",\"span_transport\":\"same_E_toLinearEquiv\",\"concrete_static_defects\":0,\"canonical_sources_created\":0,\"native_commands_run\":0,\"native_status\":\"uncompiled\",\"decision\":\"approve_uncompiled_archive\"}"
+    },
+    "definitions_bridge": {
+      "receipt_hash": {
+        "bytes": 3474,
+        "git_blob_sha1": "656084f576eb8c4efb61fbc28f280340c3320f03",
+        "sha256": "50fbf73a6ac430ca7b9157871a3d1aa5c2739f2cce40ac10ce07a353fca99a82"
+      },
+      "receipt_text": "{\"role\":\"definitions_bridge\",\"decision\":\"approve_unchanged_for_uncompiled_offline_archive\",\"candidate\":{\"repository\":\"yang-wc25/global-isometric-embedding-lean\",\"git_blob_sha1\":\"1b1995ca674fb74d3805e048dd700faea710ead7\",\"bytes\":2051,\"sha256\":\"6aae9735430a101d7a36c6c74c4dfb9a336dd8f292427c69ec325e9cb5aab54c\",\"lines\":49,\"trailing_LF\":1,\"frozen_header\":{\"occurrences\":1,\"bytes\":504,\"git_blob_sha1\":\"d9a590b2ea7f590471765b1b9ec034ae5298e2ce\",\"sha256\":\"6a7646ab89f4f621e5105c50b4a4986202be5edabd171da392df83dc3e57228a\"},\"imports\":[\"public import Mathlib.Analysis.Calculus.FDeriv.Mul\"],\"public_theorem\":\"CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff\",\"public_theorems\":1,\"named_private_helpers\":0,\"anonymous_examples\":0,\"caller_classes\":4,\"print_axioms_commands_present_unexecuted\":1},\"implementation_evidence\":{\"repository\":\"leanprover-community/mathlib4\",\"ref\":\"56a005855ea17e0b0958f73ec801ae140b0a1679\",\"newly_full_read_sources\":[{\"path\":\"Mathlib/Algebra/GroupWithZero/Units/Basic.lean\",\"bytes\":20990,\"git_blob_sha1\":\"2f646d87fae7e4f7219c2ddac7313976fadf9f5d\",\"sha256\":\"1e7324f9db0a7a93972e83d49fee90d9503d27bca407912a7ad30191430d302f\",\"source_lines\":{\"expose_public_section\":23,\"Units.mk0\":[210,211],\"Units.val_mk0\":[219,220]},\"forward_value\":\"rfl\"},{\"path\":\"Mathlib/Data/Set/Operations.lean\",\"bytes\":14729,\"git_blob_sha1\":\"c8d37b5684f97ea8f8646f51caa7c0df0bad27fd\",\"sha256\":\"31debc87dc0be454510687be236b85f49994ee7ad8f970a09115e68681e25328\",\"witness_API_lines\":{\"Set.mem_image\":146,\"Set.range\":172,\"Set.mem_range\":174}}],\"public_import_path_from_existing_witness\":\"Mathlib/LinearAlgebra/Span/Basic.lean:9 -> Mathlib/Algebra/GroupWithZero/NonZeroDivisors.lean:11 -> Mathlib/Algebra/GroupWithZero/Associated.lean:9 -> Mathlib/Algebra/Prime/Lemmas.lean:10 -> Mathlib/Algebra/Prime/Defs.lean:9 -> Mathlib/Algebra/GroupWithZero/Divisibility.lean:10 -> Mathlib/Algebra/GroupWithZero/Units/Basic.lean\",\"path_evidence_scope\":\"All six displayed lines are exact public imports at the pin. Import-header reads are distinguished from complete selected source reads; no new public import required.\",\"frozen_stage_one\":{\"files\":22,\"bytes\":540593},\"required_implementation_supplement\":{\"files\":2,\"bytes\":35719},\"root_selected_total\":{\"files\":24,\"bytes\":576312,\"complete_transitive_closure\":false},\"optional_range_comp_alternative\":{\"files\":3,\"bytes\":78437,\"actually_used_by_candidate\":false,\"included_in_required_counts\":false}},\"static_findings\":[\"Units.mk0 supplies the actual scalar a as its forward value by rfl. Existing unit action on CLE.refl and skewProd give (a•v,a•D+T v) for the original v; Equiv/Basic:270–275,683–689,795–803.\",\"Bilinear:150–159 builds mkContinuous₂OfExists with actual toFun a b=f a b; 485–486,511–512 and ContinuousLinearMap/Basic:1084–1085 reduce (T v) h to Dη(h)•v. Lines 29–34 apply the symmetric fderiv_fun_smul identity evaluated on h; no reverse or scaled-value error.\",\"Lines 35–42 use explicit witnesses in both directions for range/image; forward uses hjet, reverse hjet.symm. Equiv/Basic:163–164 gives the same function after coercion to LinearEquiv. Set.range_comp' is not called.\",\"Lines 43–45 use span_image_linearEquiv in the image-to-map direction and Submodule.map_eq_top_iff with implicit e and p; @[expose] public section exports only the requested named theorem. No source-level defect found.\"],\"native_Lean_commands_executed\":0,\"elaboration\":\"unverified\",\"actual_accepted_new_public_names\":0}"
+    },
+    "independent_audit": {
+      "receipt_hash": {
+        "bytes": 1811,
+        "git_blob": "e94555935e26d8031ceee716957149dd39f644af",
+        "sha256": "003c0ff89f5b2c1c5e06ca73ccd16837bf4a92fcabeb8d5d876ae6f3723e8e98"
+      },
+      "receipt_text": "{\"at\":\"2026-12-06 04:46:34 UTC\",\"status\":\"APPROVE_UNCOMPILED_CANDIDATE_FOR_ARCHIVAL\",\"candidate\":[2051,49,\"one terminal LF\",\"1b1995ca674fb74d3805e048dd700faea710ead7\",\"6aae9735430a101d7a36c6c74c4dfb9a336dd8f292427c69ec325e9cb5aab54c\"],\"sole_header\":[504,9,\"d9a590b2ea7f590471765b1b9ec034ae5298e2ce\",\"6a7646ab89f4f621e5105c50b4a4986202be5edabd171da392df83dc3e57228a\"],\"scope\":{\"producer\":1,\"public_theorem_in_text\":1,\"named_private\":0,\"anonymous\":0,\"caller_classes\":4,\"only_public_import\":\"Mathlib.Analysis.Calculus.FDeriv.Mul\",\"placeholders_or_new_axioms_detected\":0},\"static_review\":[\"Lines 19-28: Units.mk0 acts on each refl; skewProd applies T to the original v. smulRightL fixes Deta, with h mapped to Deta(h) smul v. mkContinuous₂OfExists preserves the given underlying function.\",\"Lines 29-34: scalar component by definitional equality; evaluation of the reversed actual fderiv_fun_smul gives the derivative component.\",\"Lines 35-42: forward image witness is jet i, with E(jet i)=weighted i; reverse range witness is i, with its symmetric equality. No index selection or nonempty assumption.\",\"Lines 43-45: span_image_linearEquiv rewrites the left span to a map; map_eq_top_iff matches its iff orientation and the same E.toLinearEquiv.\"],\"native_pending\":\"Original executor must verify unit/skew-product and rank-one definitional reduction, the two coercions and range witnesses, the final rewrite and complete public type/axioms. No concrete mathematical defect identified.\",\"arbitrary_index\":true,\"added_Finite_Complete_or_positivity\":false,\"textual_print_axioms\":1,\"actual_T22_complete_uncompiled_candidates\":1,\"actual_T22_canonical_files\":0,\"actual_T22_Lean_commands\":0,\"actual_T22_native_queries\":0,\"published_B10\":98,\"last_joint_native\":96,\"T18_postpublication_round3\":\"UNKNOWN\",\"Theorem1\":\"OPEN\"}"
+    }
+  },
+  "mathematical_boundary": {
+    "actual_product_derivative": true,
+    "same_weight_for_every_index": true,
+    "one_fixed_point": true,
+    "arbitrary_index_including_empty": true,
+    "zero_target_space_allowed": true,
+    "extra_finite_complete_nontrivial_positivity_assumptions": false,
+    "block_formula": "(v,A) ↦ (a • v, a • A + ℓ.smulRight v), a=η(x), ℓ=fderiv ℝ η x",
+    "lower_block_input": "original v",
+    "inverse_formula_from_existing_equivalence": "(w,B) ↦ (a⁻¹ • w, a⁻¹ • (B - ℓ.smulRight (a⁻¹ • w)))",
+    "range_transport": "same original index i in both directions",
+    "not_produced": [
+      "global smooth cutoff or global finite supported frame",
+      "bundle chart compatibility or jointly smooth family",
+      "uniform bound on inverse as η tends to zero",
+      "uniform C1 coefficient buffer",
+      "parameter incidence or avoidance",
+      "one common regular coefficient parameter"
+    ]
+  },
+  "other_team_update": {
+    "id": 7451729622,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7451729622",
+    "created_at": "2026-12-06T04:44:12Z",
+    "bytes": 10570,
+    "git_blob": "4f732383a2c1d3b8e4002a903ab81b1b9dfc86dd",
+    "sha256": "6ba045df4dd135241d0b460f9258145a33f17f2875afdda4dd0db02892e2922a",
+    "root_read_full_body": true,
+    "attributed_summary": "B01 read-only review keeps original Installation/Correction owners. It distinguishes uniform finite normalized-record bounds before h0 from bounds chosen after an actual map F, preserves strict window/pivot/speed floors, rejects a uniform inverse bound for D_C as C grows, and retains Q04.05 and I03.actualClassMembership as open obligations. No new claim or Lean source; no T22 overlap.",
+    "independent_mathematical_validation_by_this_packet": false
+  },
+  "executor_probe": {
+    "started_at": "2026-12-06 04:47:26 UTC",
+    "finished_at": "2026-12-06 04:47:30 UTC",
+    "command": "pwd",
+    "workdir": "/workspace/scratch/b4ae3891f810",
+    "result": "tool_failure",
+    "pre_process_http502": true,
+    "raw_bytes": 348,
+    "raw_sha256": "8ad8daf1a14adbc483a754d4e18771b85a4051bf9b67a88bf4cf6290863c04b7",
+    "Lean_commands": 0
+  },
+  "runtime_limits": {
+    "probe_created_Lean_process": false,
+    "T22_actual_Lean_commands": 0,
+    "T22_actual_Lake_commands": 0,
+    "T22_actual_type_queries": 0,
+    "T22_actual_axiom_queries": 0,
+    "raw_diagnostic_not_published": "internal endpoint omitted; original length and digest retained",
+    "T18_round2": "actual prior successful native run, not a T22 result",
+    "T18_postpublication_round3": "UNKNOWN",
+    "old_session_probe": "Unknown process id 84598 gives no recovered exit status or log",
+    "manual_recovery_first": "inspect original T18 round-3 logs/receipt/processes/objects before retry or overwrite"
+  },
+  "future_native_gate": {
+    "status": "PENDING_NOT_EXECUTED",
+    "compiler": "root only",
+    "shared_lock": "/workspace/shared/critical-lean-build.lock",
+    "strict_lean_options": [
+      "-j",
+      "1",
+      "-DwarningAsError=true"
+    ],
+    "must_preserve_each_attempt_input_log_exit": true,
+    "single_import": "CriticalEmbedding.NewBatch10.FirstJetScalarWeight",
+    "full_type_command": "#check @CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff",
+    "type_options": [
+      "pp.all",
+      "pp.deepTerms"
+    ],
+    "axiom_command": "#print axioms CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff",
+    "allowed_axioms": "standard Lean axioms only; no sorryAx/admit/custom axiom",
+    "future_multi_target_count": 44,
+    "future_multi_targets": [
+      "CriticalEmbedding.NewBatch10.FirstJetScalarWeight",
+      "CriticalEmbedding.NewBatch10.All",
+      "CriticalEmbedding.NewBatch10.BundleProductProjections",
+      "CriticalEmbedding.NewBatch10.BundleProductProjectionsChecks",
+      "CriticalEmbedding.NewBatch10.CancellationChecks",
+      "CriticalEmbedding.NewBatch10.Checks",
+      "CriticalEmbedding.NewBatch10.ExtensionChecks",
+      "CriticalEmbedding.NewBatch10.HermiteWickChecks",
+      "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+      "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+      "CriticalEmbedding.NewBatch10.LocalImmersionCoercivity",
+      "CriticalEmbedding.NewBatch10.LocalImmersionCoercivityChecks",
+      "CriticalEmbedding.NewBatch10.NormalInclusionExportChecks",
+      "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+      "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+      "CriticalEmbedding.NewBatch10.OperatorEvaluationRange",
+      "CriticalEmbedding.NewBatch10.OperatorEvaluationRangeChecks",
+      "CriticalEmbedding.NewBatch10.PolynomialFactorialPairing",
+      "CriticalEmbedding.NewBatch10.PolynomialFactorialPairingChecks",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegreeChecks",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative",
+      "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivativeChecks",
+      "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+      "CriticalEmbedding.NewBatch10.PublishedAll",
+      "CriticalEmbedding.NewBatch10.PublishedChecks",
+      "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+      "CriticalEmbedding.NewBatch10.SectionZeroDerivativeChecks",
+      "CriticalEmbedding.NewBatch10.SectionZeroNaturality",
+      "CriticalEmbedding.NewBatch10.SectionZeroNaturalityChecks",
+      "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+      "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+      "CriticalEmbedding.NewBatch10.StabilizedNormalChecks",
+      "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+      "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+      "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+      "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+      "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+      "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "CriticalEmbedding"
+    ],
+    "default_lake_build_required": true,
+    "multi_target_build_is_not_joint_all_names_query": true,
+    "PublishedAll_documented_legacy_declarations": 91,
+    "current_completed_B10_names": 98,
+    "last_fresh_joint_native_scope": 96,
+    "T19_T20_T21_drafts_not_canonical_dependencies": true
+  },
+  "carried_historical_actual_postpublication_receipts": {
+    "root": {
+      "bytes": 2517,
+      "git_blob_sha1": "de4218b82d2803b44cf97617a406311cfe5e0826",
+      "sha256": "072be4091a3cceae047a0da5ba315c7b6595c94c164562e3db7642b930142a68"
+    },
+    "independent": {
+      "bytes": 1078,
+      "git_blob_sha1": "ff3d5452c4050e9b9fb75884dfa2fbe015ce15af",
+      "sha256": "147859711483f17e259f606d706fdef186c717ccef7a5607ee0ea856498a4381"
+    },
+    "files_will_preserve_original_bytes": true,
+    "candidate_count_in_these_historical_receipts": 0,
+    "current_candidate_count": 1,
+    "no_retroactive_edit": true
+  },
+  "current_counts": {
+    "T19_complete_uncompiled_files": 2,
+    "T20_complete_uncompiled_files": 2,
+    "T21_complete_uncompiled_files": 1,
+    "T22_complete_uncompiled_files": 1,
+    "T22_canonical": 0,
+    "T22_native": 0,
+    "T22_accepted_names": 0,
+    "published_B10": 98,
+    "last_joint_native": 96,
+    "T18_R3": "UNKNOWN",
+    "Theorem1": "OPEN"
+  },
+  "publication_gate": {
+    "fresh_nontruncated_current_main_tree_and_complete_issue_required": true,
+    "all_old_path_mode_size_sha_preserved": true,
+    "only_five_new_B10_files": true,
+    "expected_sha_required": true,
+    "force": false,
+    "independent_preCAS_review_required": true,
+    "actual_root_and_independent_postpublication_readback_required": true
+  },
+  "continuation": "Archiving is not a stopping condition. Continue authorized work and warranted manual recovery checks with the original three direct agents; no descendants, new branches, timers, or automatic wakeups."
+}
