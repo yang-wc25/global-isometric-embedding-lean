@@ -1,0 +1,625 @@
+{
+  "schema": "B01.reference-zero-set.selected-source-evidence.v1",
+  "status": "FULL_SELECTED_FIXED_SOURCE_RETRIEVAL; NOT_NATIVE_VALIDATION",
+  "prepared_at_utc": "2026-12-06 07:15:08 UTC",
+  "checkpoint": "b02fa7c2046136c67374f41b11af461aefca437b",
+  "selected_input_count": 44,
+  "selected_input_utf8_bytes": 1039543,
+  "body_unique_linked_files": 42,
+  "body_linked_source_bytes": 1021865,
+  "additional_table_API_files": [
+    "Mathlib/Data/Finset/Sort.lean",
+    "Mathlib/Data/Fintype/Prod.lean"
+  ],
+  "additional_table_API_bytes": 17678,
+  "not_transitive_import_closure": true,
+  "root_full_content_identity_verified": true,
+  "reuse_independent_full_files": 44,
+  "source_groups": {
+    "yang-wc25/global-isometric-embedding-lean": {
+      "files": 18,
+      "utf8_bytes": 161311
+    },
+    "yang-wc25/global-isometric-embedding": {
+      "files": 1,
+      "utf8_bytes": 262476
+    },
+    "yang-wc25/global-embedding-lean": {
+      "files": 3,
+      "utf8_bytes": 11524
+    },
+    "leanprover-community/mathlib4": {
+      "files": 22,
+      "utf8_bytes": 604232
+    }
+  },
+  "sources": [
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "actual_root_fetch_ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "utf8_bytes": 1675,
+      "split_lines": 43,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+      "actual_root_fetch_ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+      "git_blob": "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+      "sha256": "44ca4a096e3a4203cbc73503bd7cb60414a6151383b5e2162f7ccc3dfb1fe999",
+      "utf8_bytes": 31827,
+      "split_lines": 126,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding",
+      "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+      "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+      "actual_root_fetch_ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+      "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+      "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+      "utf8_bytes": 262476,
+      "split_lines": 3729,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/FirstJetGeometryHandoff.md",
+      "actual_root_fetch_ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+      "git_blob": "daaa956517392086bcc383a3d379276364b87b3c",
+      "sha256": "567946113803d04f2c7bf11c7f08925f7f0cb947ad9ab29defc932bb6d243112",
+      "utf8_bytes": 20926,
+      "split_lines": 104,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/LocalNormalChordReuse.md",
+      "actual_root_fetch_ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "git_blob": "f477614c5bde7a74784f0d5190848117fa309b81",
+      "sha256": "9ab7485a29d75d7cfa3fd4c3446bcbc29728ddb881966b8de2e121f6bbf9b923",
+      "utf8_bytes": 12926,
+      "split_lines": 63,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/NormalZeroInverseReuse.md",
+      "actual_root_fetch_ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "git_blob": "06d8fdc231e7da079cb2a4483621567e9346fd00",
+      "sha256": "bfb63b4eb5725ad5ce55ae2a89a904e1a5730097e74e9d138ba1036e5f917e6f",
+      "utf8_bytes": 11640,
+      "split_lines": 48,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Incidence/FiniteJetFamily.lean",
+      "actual_root_fetch_ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+      "git_blob": "26d06b2cf3aaa345fbd719789c4d2b86b0a7497d",
+      "sha256": "0ef4c35355455ef141cf775e8bc345e1b1f4e574c41f2c1608c7dc67d05442e8",
+      "utf8_bytes": 11292,
+      "split_lines": 212,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean",
+      "actual_root_fetch_ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+      "git_blob": "85284379fe7e11be4367371bbf07f0143c868634",
+      "sha256": "b64cc5556ebba9339c95258a244bab811cfd184b9fac965e8f22f7b1bac04e50",
+      "utf8_bytes": 5860,
+      "split_lines": 129,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean",
+      "actual_root_fetch_ref": "e89483d3f9ed66cbd529be82be0c7b6b3adda5b0",
+      "git_blob": "d7084685f34e275f2b420ab9b7d16e5aad1feedc",
+      "sha256": "2a18645c5e15e032146e86e06592277adf0ba333b6f1a75b70813b50a633c551",
+      "utf8_bytes": 5163,
+      "split_lines": 90,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+      "actual_root_fetch_ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "git_blob": "810ffaf26e495d5b8e9b61b5d02032272a409a42",
+      "sha256": "044d86937fc34bda2aa2cb832d2e2b2ba3ee32dbcedc27c1f59795fdb8a9c9ba",
+      "utf8_bytes": 1930,
+      "split_lines": 39,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean",
+      "actual_root_fetch_ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+      "git_blob": "3808fc3964eb0c7e934359a421fdba27e5101b73",
+      "sha256": "6037a0e72eb1747b2a78a7837ed672d2c519fd1f88c6890fc3bc199792dba4dd",
+      "utf8_bytes": 10040,
+      "split_lines": 183,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelLift.lean",
+      "actual_root_fetch_ref": "e89483d3f9ed66cbd529be82be0c7b6b3adda5b0",
+      "git_blob": "d35287772137295745ffe73082429163b1705761",
+      "sha256": "8f4a67042fd79264d090a6d72d151a13e3705fe2a929383d1cc1cd3579ce9294",
+      "utf8_bytes": 5202,
+      "split_lines": 104,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Foundations/Phase1/NormalGeometry.lean",
+      "actual_root_fetch_ref": "e89483d3f9ed66cbd529be82be0c7b6b3adda5b0",
+      "git_blob": "9ddf508e26f1280486a34a8551a893ec699b9eec",
+      "sha256": "3fac0bcc11a98f15ac51205be467cd3b6dfd11a0618aa306d2a524310c1cfff0",
+      "utf8_bytes": 4944,
+      "split_lines": 94,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean",
+      "actual_root_fetch_ref": "e89483d3f9ed66cbd529be82be0c7b6b3adda5b0",
+      "git_blob": "a96c618885316203c51db6f362157b9627b314db",
+      "sha256": "f038d5964d17695ed6915a1675882310bed005835c37404c4ead373abf4827d2",
+      "utf8_bytes": 6379,
+      "split_lines": 130,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Coefficients/Continuation/ActualJetIncidence.lean",
+      "actual_root_fetch_ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+      "git_blob": "fe94ab80bf8f830af30fa3a2c4e9920914b9fe5e",
+      "sha256": "cb4b3619e340310f38ee27be024ebbaa9bdaf1a2a1b46ed4ee033389d38d7d71",
+      "utf8_bytes": 7395,
+      "split_lines": 124,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/Coefficients/Continuation/CommonElection.lean",
+      "actual_root_fetch_ref": "f19a61260201345cc11fd2fd2a2abdd66ba22964",
+      "git_blob": "f7abb1e736bd2a037a94d7d34d7b351272c02352",
+      "sha256": "20fadf507d7ecbd7853784df8c78bd7621308fff0e8e746fa196b76c359c5330",
+      "utf8_bytes": 5323,
+      "split_lines": 105,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean",
+      "actual_root_fetch_ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "git_blob": "47549bd8825463e0667aebfefadf76709de97932",
+      "sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732",
+      "utf8_bytes": 7098,
+      "split_lines": 150,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/DiscreteSubset.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "b443c47a5660a9b42d64dd3a552fd47ee39c7629",
+      "sha256": "7004af947929fdc143ff77b7658bb48cbf2e67bd500d60aeae383f4461af4df3",
+      "utf8_bytes": 28234,
+      "split_lines": 607,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Compactness/Compact.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "bc10c2cf9ae9bc1ad939d49e94c53238a00f51c1",
+      "sha256": "7ef84d960ea9d82555538957ff85cdfefd5e1814f626e95d5477810450c2cfd6",
+      "utf8_bytes": 65709,
+      "split_lines": 1258,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/Implicit.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "6c2c4a59ebd7f881cda286d6ee9091e25811c678",
+      "sha256": "48af4b857719364e1475aca041a9c0f0e807837ecde78017f6886020d51d371a",
+      "utf8_bytes": 26519,
+      "split_lines": 540,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Data/Finset/Preimage.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "0dc0cf36a8d93818e361acb91e9a55138b568668",
+      "sha256": "cbc253e2a63fd353a462614d49243bf43dac1a574795b852e2cd6a038406380b",
+      "utf8_bytes": 9801,
+      "split_lines": 226,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Data/Finset/Max.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "154fc91f3a3ef423fbb545114b4bdf7ec37bf643",
+      "sha256": "620b0e39a5a7d623087b9e9777d85281321f99c501600048c9154d42aaf01a7d",
+      "utf8_bytes": 16493,
+      "split_lines": 418,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Order/DenselyOrdered.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "bbb1a0f1afb8bd72411c4ac71e406cf49a66c322",
+      "sha256": "45e23755ea8ca4189b8bbed3274c865201d1ebb30fd734a80c5c2057e5c5fcbe",
+      "utf8_bytes": 10827,
+      "split_lines": 254,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Order/IntermediateValue.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "1635b5c20e7716464de9d2735340336c49794dc7",
+      "sha256": "f1c23f59f154056092641ff65e22290c61951d1899830eda0c2e6d067ef66733",
+      "utf8_bytes": 55649,
+      "split_lines": 1000,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Connected/Clopen.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "6faa2805fbec83d4f764c807d0647209c7410545",
+      "sha256": "698a457bcb58f17a37a2ef9bab84d0ecfe9914e62ec29f4f01365f6df4c82650",
+      "utf8_bytes": 35477,
+      "split_lines": 716,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Separation/Hausdorff.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "7abf16a7dfbdf1f3404c52c9e956265221bbd7b3",
+      "sha256": "f529db59bda43219340fa0762ad09abfe75ed15ead897e5d38a22b60dca6d203",
+      "utf8_bytes": 36047,
+      "split_lines": 727,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "1cdf5007c7c49a68a86da30d136b76c791e29a57",
+      "sha256": "45b548e8d8491da4820c71eb29b0a2c92786f98e300d947e677f6fbe16e6f78a",
+      "utf8_bytes": 53127,
+      "split_lines": 1168,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean",
+      "actual_root_fetch_ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "git_blob": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "sha256": "c1463328581026732f544b4bee7cd1ea7df8cd727477a6965df6a425b718d3ee",
+      "utf8_bytes": 4231,
+      "split_lines": 86,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean",
+      "actual_root_fetch_ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "git_blob": "dc00dfb06226074bd800fb5e0809fce5a28ac2fe",
+      "sha256": "98bdf881cca05cf1f7a22738cac1d048080c2768b2906495769d5fe925d1e490",
+      "utf8_bytes": 4980,
+      "split_lines": 105,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "actual_root_fetch_ref": "e89483d3f9ed66cbd529be82be0c7b6b3adda5b0",
+      "git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+      "sha256": "f303f456da824cd2da63dc2099c7d4c0bd49f216ba1deffe6b43fb81c4dc66c8",
+      "utf8_bytes": 7666,
+      "split_lines": 160,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Orientation.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "e7e493d7de536ef9f7b8b5e9d56988eab9ea6544",
+      "sha256": "b2d901ad85e7f8e99aa54c101b4939b2bfefcebac953f93b802e477959ccd511",
+      "utf8_bytes": 17155,
+      "split_lines": 410,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Basis/Prod.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "f4cf63a91e5f424b85af0811d5835fc66528ff5f",
+      "sha256": "d94ea6b9d1ed54084064d4f6e16dae9237ead8a3c1188bd9437a86865368dedf",
+      "utf8_bytes": 3594,
+      "split_lines": 105,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Determinant.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "e03c49acb2606f1fdea96b02297efce79c179690",
+      "sha256": "439e26123730417666a1359ac1a47b45b0a4ea5e4416b2e0caf3e1b26fd55a9b",
+      "utf8_bytes": 35856,
+      "split_lines": 837,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "1c51151d114eb9c0cd40f0f640167585f42e1fe6",
+      "sha256": "ebe677eb09cc7c2a51402ed26d918d01e547eb5cb00e822d6aadd63acc4ed3cd",
+      "utf8_bytes": 37724,
+      "split_lines": 832,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Instances/Matrix.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "a0a3ed020a77d174483622f1276b69f7173b4c9a",
+      "sha256": "ac497268bcceab1bec286c4837554ebda1cead3cf6286f546b1decfb06771bc8",
+      "utf8_bytes": 20955,
+      "split_lines": 459,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Connected/Basic.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "06e332292e04337e1f3eb5aa761ee2954a35b1bb",
+      "sha256": "a3f6ce641e7948c80da79b6148d6e45728d687d053d1c1947839831d601caa4c",
+      "utf8_bytes": 43143,
+      "split_lines": 816,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean",
+      "actual_root_fetch_ref": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "git_blob": "65f72476ddbd37e08817ea56ee6c7a6e7000b873",
+      "sha256": "96159a1b4aea144d5891f7ffe3a77a0794c6fc8164201713998a62ddeb14b6a4",
+      "utf8_bytes": 3842,
+      "split_lines": 80,
+      "full_content_available": true,
+      "project_head_identity_matched": true
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/FixedChartNormalRange.lean",
+      "actual_root_fetch_ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "git_blob": "05bfe95638563821358eb05b92ac1a71d5f8fae7",
+      "sha256": "7ff35b814fd376e1d3d58a7d9ed0c16692c7eb8a8ee140b2906e7e96ae5fc15f",
+      "utf8_bytes": 2496,
+      "split_lines": 53,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ImplicitContDiff.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "74332e2d31d4a6543bb76f65e97b1bf82670ebd8",
+      "sha256": "308611fd7f41cbf58cf72a284a5324b27a76088672b2fc148129eec5e064368f",
+      "utf8_bytes": 4984,
+      "split_lines": 103,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "c395ae01086c6082615ff210dc321f0bfa40cc86",
+      "sha256": "346ea5406bfca9843619b9f683b737a71da605f00204490fbfc2e29fd62ace6f",
+      "utf8_bytes": 25075,
+      "split_lines": 572,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/GroupTheory/Perm/Cycle/Type.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "b8f7351c4446f8949672f5420e78b4ffeac983dc",
+      "sha256": "9213f3ffe6322ec7bcc36f80c552bc72b43fe7d1db68cf0d28f48c351f238902",
+      "utf8_bytes": 34823,
+      "split_lines": 792,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/GroupTheory/Perm/Support.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "1fe6a14a8ff8c28450fdce4fe7a3b6dfc4f4af4a",
+      "sha256": "dcca0205fcc89d2a3059effa74c5ebe00c570ca18f5054f7b83edd183b3824b0",
+      "utf8_bytes": 25362,
+      "split_lines": 666,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Data/Finset/Sort.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "d9b5dc2dd9bab8fcad6bb4fd9ef23bda06f97cda",
+      "sha256": "7406405adb644f84405b1bbbf7ec3c8cedf9a61901e0c8e0a75d5de701cb6eeb",
+      "utf8_bytes": 14051,
+      "split_lines": 353,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Data/Fintype/Prod.lean",
+      "actual_root_fetch_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_blob": "e6a59a32942f53acf57eb1a9da377c65236e91ac",
+      "sha256": "692da82a7d1a8ed42d1895eccc53d376dc5f089899e7aa65f058c7657e58bf12",
+      "utf8_bytes": 3627,
+      "split_lines": 109,
+      "full_content_available": true,
+      "project_head_identity_matched": null
+    }
+  ],
+  "control_and_target_guards": [
+    {
+      "path": "COORDINATION.md",
+      "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "utf8_bytes": 2276,
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "utf8_bytes": 3843,
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "git_blob": "d7263f57441fa022c41cf7ccc3f513bafa039a20",
+      "utf8_bytes": 42924,
+      "sha256": "f2d075e57e2aee64e78c5fd20b370fc702ccd4ad37daea34fcca0f605766d3ab"
+    },
+    {
+      "path": "lakefile.lean",
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "utf8_bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "lake-manifest.json",
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "utf8_bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "lean-toolchain",
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "utf8_bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "utf8_bytes": 44,
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "utf8_bytes": 1675,
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    }
+  ],
+  "dependencies_already_in_lakefile": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "new_dependencies": 0,
+  "changed_lake_or_toolchain_files": 0,
+  "native_commands_this_review": 0,
+  "prior_native_receipts_not_rerun": true,
+  "uncompiled_B10_T19_to_T24_not_used_as_proved_dependencies": true
+}

@@ -1,0 +1,165 @@
+{
+  "kind": "actual-root-postpublication-readback",
+  "observed_utc": "2026-12-06 06:39:20 UTC",
+  "commit": "e89483d3f9ed66cbd529be82be0c7b6b3adda5b0",
+  "sole_parent": [
+    "f19a61260201345cc11fd2fd2a2abdd66ba22964"
+  ],
+  "tree": "21e25bd50281cba27a7d5bfa0366b8cfdd70db8e",
+  "observed_main": "e89483d3f9ed66cbd529be82be0c7b6b3adda5b0",
+  "packet": {
+    "path": "packet-v2.json",
+    "utf8_bytes": 86643,
+    "sha256": "8f934a33a6fd346a885306d8e765c9a15d9c23d96d8bc6017c4aeba70a6ce531",
+    "git_blob": "da1469b3060bc44909e6a8005b43e20af1b134b1"
+  },
+  "actual_CAS": {
+    "success": true
+  },
+  "CAS_started_utc": "2026-12-06 06:38:53 UTC",
+  "all_files_literal_equal": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/HANDOFF.md",
+      "utf8_bytes": 24983,
+      "sha256": "d911f205d1380b86ba7e684a9663053e4d9cc65adc3cdf14fd8b04b16aca3f6b",
+      "git_blob": "b1eb1fbef4a8214b9d3fee0fe807e33e5d8944cb",
+      "literal_equal": true,
+      "metadata_equal": true,
+      "source_sha_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/SOURCE_EVIDENCE.json",
+      "utf8_bytes": 25677,
+      "sha256": "aa4c5c1d1cda75866b362e3e18c5270ba2e97cd6802017ef0fde4b0c6b5f0291",
+      "git_blob": "ebce67dc9a139997e00c1a71864b45b9f5a081be",
+      "literal_equal": true,
+      "metadata_equal": true,
+      "source_sha_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/STATUS.json",
+      "utf8_bytes": 6091,
+      "sha256": "d26ab1ee42fcc1be84637a6704fdcbe0abfc6f7bbc3cee9dde08c2f869c0d2ff",
+      "git_blob": "14e064d99df94a305b785bb6832f7cb414dfd508",
+      "literal_equal": true,
+      "metadata_equal": true,
+      "source_sha_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/README.md",
+      "utf8_bytes": 2223,
+      "sha256": "02517e129b0544a3f9b662662f1993126f0a0311576f0365d36eea18bc1288db",
+      "git_blob": "8a45d1304722c20ff44a4024f2eabdb9b88362d1",
+      "literal_equal": true,
+      "metadata_equal": true,
+      "source_sha_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/REVIEW.json",
+      "utf8_bytes": 4911,
+      "sha256": "5074594e44661d1aab0d0f83b4cf7a2ff9bfaa09042494b1ab15f7b0f44971ff",
+      "git_blob": "57a6ab7df412bc8306bd517f3ecdc21a40279ffd",
+      "literal_equal": true,
+      "metadata_equal": true,
+      "source_sha_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/previous-d769-postpublication-root.json",
+      "utf8_bytes": 6454,
+      "sha256": "50e3fccd00f81a553d503f59c59713cd8ae31f8b9b357b2d6933e9050c77f8f8",
+      "git_blob": "6e63c9c4e5ba4dd6d0c67b8c89df6641d7cd5ecd",
+      "literal_equal": true,
+      "metadata_equal": true,
+      "source_sha_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/previous-d769-postpublication-independent.json",
+      "utf8_bytes": 2397,
+      "sha256": "d982148f63e0571b2d93b2bd3a24b0ba15bce335338b56cb2a79fe2e3b22ae97",
+      "git_blob": "55ce59d73cf8aff8004b1e033d1f2ea935d144e8",
+      "literal_equal": true,
+      "metadata_equal": true,
+      "source_sha_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/ERRATA.md",
+      "utf8_bytes": 2493,
+      "sha256": "ed618389e78874aa9db4368cc6958f328a94a7e90f8740ad8319aa4a20126dd4",
+      "git_blob": "df2825069705c7cfc8622c1c7bc43411d2bda188",
+      "literal_equal": true,
+      "metadata_equal": true,
+      "source_sha_match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/MANIFEST.json",
+      "utf8_bytes": 2564,
+      "sha256": "d293ada0e9df512e7ced8ea991f5519ad49b3ed4aa06d266125a7b07b2bbffa6",
+      "git_blob": "0732ed6e46a02ce8400d273906f1a5c9e1922b0b",
+      "literal_equal": true,
+      "metadata_equal": true,
+      "source_sha_match": true
+    }
+  ],
+  "old_tree_untruncated": true,
+  "new_tree_untruncated": true,
+  "old_blobs": 10930,
+  "new_blobs": 10939,
+  "all_old_path_mode_type_size_sha_preserved": true,
+  "added_files": 9,
+  "added_bytes": 77793,
+  "compare_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/ERRATA.md",
+      "status": "added",
+      "sha": "df2825069705c7cfc8622c1c7bc43411d2bda188"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/HANDOFF.md",
+      "status": "added",
+      "sha": "b1eb1fbef4a8214b9d3fee0fe807e33e5d8944cb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/MANIFEST.json",
+      "status": "added",
+      "sha": "0732ed6e46a02ce8400d273906f1a5c9e1922b0b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/README.md",
+      "status": "added",
+      "sha": "8a45d1304722c20ff44a4024f2eabdb9b88362d1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/REVIEW.json",
+      "status": "added",
+      "sha": "57a6ab7df412bc8306bd517f3ecdc21a40279ffd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/SOURCE_EVIDENCE.json",
+      "status": "added",
+      "sha": "ebce67dc9a139997e00c1a71864b45b9f5a081be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/STATUS.json",
+      "status": "added",
+      "sha": "14e064d99df94a305b785bb6832f7cb414dfd508"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/previous-d769-postpublication-independent.json",
+      "status": "added",
+      "sha": "55ce59d73cf8aff8004b1e033d1f2ea935d144e8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/poisson-mean-review-03/previous-d769-postpublication-root.json",
+      "status": "added",
+      "sha": "6e63c9c4e5ba4dd6d0c67b8c89df6641d7cd5ecd"
+    }
+  ],
+  "new_Lean_sources": 0,
+  "new_claims": 0,
+  "new_public_names": 0,
+  "current_Lean_lake_type_axiom_commands": 0,
+  "AH39_candidate_status": "all four remain UNCOMPILED",
+  "Theorem1": "OPEN",
+  "count_metadata_correction": "Historical cumulative public count 29 explicitly withdrawn; no replacement total asserted."
+}

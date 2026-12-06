@@ -1,0 +1,272 @@
+{
+  "schema": "B01.reference-zero-set.review.v1",
+  "prepared_at_utc": "2026-12-06 07:15:08 UTC",
+  "kind": "MATHEMATICAL_HANDOFF_AND_SELECTED_SOURCE_REVIEW",
+  "final_handoff": {
+    "bytes": 40422,
+    "sha256": "c72c28b98d5965045fe0eba24d0d8390d5ae8d06e561d3e1ba99190c337ee7d4",
+    "git_blob": "d9766884771c623f42144266b28248283f53eed1",
+    "lines": 336
+  },
+  "full_role_tickets": {
+    "proof": {
+      "literal": "{\"reviewer\":\"proof\",\"version\":\"v3\",\"decision\":\"ACCEPT\",\"full_blob_readback\":true,\"git_blob_recomputed\":\"d9766884771c623f42144266b28248283f53eed1\",\"utf8_bytes\":40422,\"sha256_recomputed\":\"c72c28b98d5965045fe0eba24d0d8390d5ae8d06e561d3e1ba99190c337ee7d4\",\"split_lines\":336,\"read_lines_inclusive\":[1,336],\"sections_reviewed\":10,\"changed_lines_relative_to_v2\":[91],\"unchanged_lines_relative_to_v2\":335,\"math_scope\":\"Reference L15–L21 for n≥3. The tube supplies a shared parameter neighborhood and a time neighborhood of the stationary collars. A larger preassigned compact buffer requires spatial good jets at zero parameter throughout that buffer.\",\"lean_commands\":0,\"new_claims\":0,\"new_files\":0,\"writes\":0,\"native_verification\":\"not performed\"}",
+      "serialization": "exact one-line agent message, no terminal LF",
+      "utf8_bytes": 745,
+      "sha256": "766ea5f7b4f7e1d99db84190c39a7fd4f4b8c2dead7ff65ca9aad3a880025f92",
+      "git_blob": "fb6b311915a6cf78ddc97aa241b9fa7516fd777f"
+    },
+    "reuse_bridge": {
+      "literal": "{\"reviewer\":\"B01-reuse\",\"revision\":\"v3\",\"decision\":\"ACCEPT\",\"full_blob_read\":true,\"git_blob\":\"d9766884771c623f42144266b28248283f53eed1\",\"sha256\":\"c72c28b98d5965045fe0eba24d0d8390d5ae8d06e561d3e1ba99190c337ee7d4\",\"utf8_bytes\":40422,\"split_lines\":336,\"trailing_lf\":true,\"changed_lines_from_v2\":[91],\"identical_lines_from_v2\":335,\"buffer_quantifiers\":\"PASS: choose the auxiliary buffer inside the produced V, or prove baseline goodness on every point of a separately prescribed compact B before taking its tube\",\"source_reference_labels\":46,\"distinct_sources_retrieved\":44,\"source_utf8_bytes\":1039543,\"source_git_blob_matches\":44,\"coverage\":\"same-immersion finite jet fields, second-sheet quotient and full value equations, actual inverse zero charts, incidence-preserving arcs, relative determinant signs, common-window push-off with original-pair involution\",\"scope\":\"fixed-source mathematical handoff only; original Reference #2 retains L14–L21; AH39 four candidates remain uncompiled; Theorem 1 remains open\",\"native_commands\":0,\"new_claims\":0,\"repository_writes\":0}",
+      "serialization": "exact one-line agent message, no terminal LF",
+      "utf8_bytes": 1069,
+      "sha256": "f0451a8174c28011a9a16a5de4fabd4994ad5dddfe500e17fec5a5798a655f53",
+      "git_blob": "1766b741701ea0dba872c6e479fcfc2df75dc1e9"
+    },
+    "audit": {
+      "literal": "{\"kind\":\"B01 independent final full-text review of Reference L14–L21 mathematical handoff\",\"result\":\"ACCEPT v3 for documentation\",\"reviewer\":\"/root/audit\",\"repository\":\"yang-wc25/global-isometric-embedding-lean\",\"final_immutable_handoff\":{\"git_blob\":\"d9766884771c623f42144266b28248283f53eed1\",\"utf8_bytes\":40422,\"sha256\":\"c72c28b98d5965045fe0eba24d0d8390d5ae8d06e561d3e1ba99190c337ee7d4\",\"split_lines_including_final_empty\":336,\"sections\":10,\"final_LF\":true},\"method\":\"Independently fetched the complete v3 Git blob, recomputed both UTF-8 Git blob identity and SHA-256, and compared all split entries against the previously reviewed complete v2.\",\"prior_versions\":{\"v1\":\"9f28315db6586fb95b672fe3a9596c4a78dd1c73\",\"v2\":\"0b7751d15683f37214b51104ef0b347584b26085\",\"v2_review\":\"historical, superseded by this v3 review\"},\"comparison\":{\"changed_lines_from_v2\":[91],\"unchanged_split_entries\":335},\"corrected_quantifiers\":\"Compact M first gives an open parameter–time neighborhood on which the spatial good-jet condition holds for every point of M. Compact T and the base-parameter condition then give one U and V with U×V×M good. Any additional buffer chosen afterwards may be taken inside V. For a previously prescribed larger compact B, its base-parameter goodness on all B×M must be established separately before applying the tube lemma. No uniform lower bound for eta on the free interval is used.\",\"retained_review\":\"The same projected normal jets, two-slot homotopy, second-sheet quotient rank, genuine inverse zero charts, finite-arc incidence parity, squared-basis indices, augmented-kernel endpoint signs, common small-epsilon counting and original-only swap remain as reviewed. Actual geometric instance assembly stays with original Reference owner #2.\",\"new_claims\":0,\"new_Lean_sources_or_accepted_declarations\":0,\"current_Lean_Lake_type_axiom_commands\":0,\"reviewer_remote_writes\":0,\"Theorem1\":\"OPEN\"}",
+      "serialization": "exact one-line agent message, no terminal LF",
+      "utf8_bytes": 1913,
+      "sha256": "b030f8f7f40a0baa9eb6f4e5fcf555223b787903584ce1301094569a22b9964f",
+      "git_blob": "1d9d2157c81a0a063eaf66c7cee54c06df281bc7"
+    }
+  },
+  "root": {
+    "final_blob_readback_literal_equal": true,
+    "selected_sources_full_retrieved_and_git_verified": 44,
+    "selected_source_utf8_bytes": 1039543,
+    "full_control_and_target_files_retrieved": 8,
+    "actual_Lean_Lake_type_axiom_commands": 0,
+    "original_executor_probe": {
+      "started_utc": "2026-12-06 07:00:59 UTC",
+      "ended_utc": "2026-12-06 07:01:04 UTC",
+      "command": "pwd",
+      "workdir": "/workspace/scratch/bba1b095a077",
+      "processCreated": false,
+      "http502": true,
+      "status": "request_failed_before_process_creation",
+      "native_commands": 0
+    }
+  },
+  "unpublished_revisions": [
+    {
+      "version": "v1",
+      "identity": {
+        "bytes": 39747,
+        "sha256": "757a25f075d8ef7197b00f7dd2847ad9fb847ac1eb448d71888baf68905667e2",
+        "git_blob": "9f28315db6586fb95b672fe3a9596c4a78dd1c73",
+        "lines": 336
+      },
+      "ever_on_main": false,
+      "decision": "REVISE",
+      "findings": [
+        "Specify paper's n>=3 range; a nonempty zero-dimensional source in R^0 has no far disjoint translate, so the parity argument is not dimension-free.",
+        "The closed support of eta can meet stationary T at a,b; only the actual time endpoints are separated from the support.",
+        "Choose the closed arcs pointwise with the point in their relative interior to obtain a cover.",
+        "Use each same shrunken IFT spatial window for branch containment, uniqueness and the compact remainder."
+      ],
+      "exact_revisions_to_v2": [
+        {
+          "from": "The target uses the full Euclidean source model, arbitrary compact Hausdorff smooth M, and the independently prescribed metric. It assumes neither connectedness nor orientability. In this part of the paper, i:M→A=R^(2n) is the already chosen smooth immersion with transverse off-diagonal ordered double points; its existence and finite-double-point result remain L12–L13 inputs.",
+          "to": "The target uses the full Euclidean source model, arbitrary compact Hausdorff smooth M, and the independently prescribed metric. It assumes neither connectedness nor orientability. This handoff works in the paper's horizontal-start range n≥3, in particular n>0; that range is already available in its eventual-dimension argument. In this part of the paper, i:M→A=R^(2n) is the already chosen smooth immersion with transverse off-diagonal ordered double points; its existence and finite-double-point result remain L12–L13 inputs."
+        },
+        {
+          "from": "One can first smoothly reparametrize an ordinary homotopy to make these plateaus, then keep the perturbation supported away from them.",
+          "to": "One can first smoothly reparametrize an ordinary homotopy to make these plateaus, then keep the perturbation identically zero on T, including its interfaces a,b. Its closed support is contained in [a,b], away from the actual time endpoints 0,1; it may meet T at a,b."
+        },
+        {
+          "from": "1. In every interior chart choose a nondegenerate compact coordinate interval; in every endpoint chart choose [0,r] inside its half-interval domain. Their interiors **in Z** cover Z.",
+          "to": "1. For each point of Z choose a chart and a nondegenerate closed coordinate arc with that point in its **interior in Z**: use a compact interval inside an interior chart, or [0,r] inside a half-interval chart at an endpoint. These interiors cover Z by this pointwise choice."
+        },
+        {
+          "from": "First take a product box within that neighborhood; intersect its spatial side with N_q. Then shrink the parameter interval again, using ψ_q's continuity and ψ_q(0)=q, so that the branch actually remains in this fixed N_q.",
+          "to": "First take a product box within that neighborhood; intersect its spatial side with the previously separated N_q, and rename this smaller open intersection N_q here and in the definition of K below. Then shrink the parameter interval again, using ψ_q's continuity and ψ_q(0)=q, so that the branch actually remains in this same fixed N_q."
+        }
+      ]
+    },
+    {
+      "version": "v2",
+      "identity": {
+        "bytes": 40237,
+        "sha256": "b5fcb294f877b34bddbe7ea45ab52759e071799f2579f713ec1500416084d0bf",
+        "git_blob": "0b7751d15683f37214b51104ef0b347584b26085",
+        "lines": 336
+      },
+      "ever_on_main": false,
+      "decision": "SUPERSEDED_BY_v3",
+      "historical_review": "proof and audit initially accepted v2; reuse required the optional buffer quantifier to be corrected. Those v2 approvals are not final-publication tickets.",
+      "finding": "A tube around T produces a new neighborhood V of T, not coverage of an arbitrary preselected compact buffer. A larger fixed B requires baseline goodness on all B first.",
+      "exact_revisions_to_v3": [
+        {
+          "from": "If an additional preselected compact buffer must remain good, one can also obtain a uniform small coefficient ball. The open good-jet set consists of points where the section is nonzero or its spatial derivative is onto. It contains {0}×T×M for transverse stationary endpoints. Generalized tube lemmas give an open parameter neighborhood U and a time neighborhood V of T with U×V×M good; select the common parameter from a ball contained in U. This optional buffer argument does not create a uniform η^{-1} hypothesis. Exact unchanged collars themselves need no such bound.",
+          "to": "If a uniform neighborhood of the stationary collars is desired, one can choose that neighborhood and a small coefficient ball together. The open good-jet set consists of points where the section is nonzero or its spatial derivative is onto. It contains {0}×T×M for transverse stationary endpoints. Generalized tube lemmas give an open parameter neighborhood U and a time neighborhood V of T with U×V×M good; choose any additional collar buffer inside this V and select the common parameter from a ball contained in U. For a prescribed larger compact time buffer B, the same argument applies only after proving {0}×B×M is good. This optional buffer argument does not create a uniform η^{-1} hypothesis. Exact unchanged collars themselves need no such bound."
+        }
+      ]
+    }
+  ],
+  "all_revisions_are_to_unpublished_B01_documentation": true,
+  "manuscript_or_Theorem1_fatal_counterexamples": 0,
+  "mathematical_reuse_choices": [
+    "Published multi-slot scalar atlas directly followed by the actual normal projection, rather than relying on uncompiled B10 T19–T24 candidates.",
+    "Existing normal-chord coercivity plus fixed-chart normal-range identity for L19, without a new tubular producer.",
+    "Actual partial-homeomorphism zero coordinates rather than image equality alone.",
+    "Finite closed arcs and half-edge incidence count rather than an unavailable complete one-manifold classification theorem.",
+    "Same-basis determinant squared and the actual augmented-kernel orientation without a global orientation of M.",
+    "Existing parameter implicit function with its joint iff, one shrunken family of windows, and compact exclusion for the same epsilon."
+  ],
+  "foreign_main_advance_readback": {
+    "root": {
+      "review_kind": "read-only foreign publication readback, not native verification",
+      "observed_at": "2026-12-06 06:58:06 UTC",
+      "commit": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "parent": "e89483d3f9ed66cbd529be82be0c7b6b3adda5b0",
+      "tree": "2db11f633982f53aba76a8b885c26ed0c69764e7",
+      "old_blob_count": 10939,
+      "new_blob_count": 10944,
+      "added": 5,
+      "modified": 0,
+      "deleted": 0,
+      "files": [
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-01/FirstJetReparametrization.lean.txt",
+          "bytes": 2271,
+          "git_blob": "0a4cb7bcde745ae0606707d7f26818b589f990f2",
+          "sha256": "80f2fef0f554738fa0b12fd8b61b6d7a8bf569d30d1e52c2cacd764ba69c946a",
+          "lines": 56
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-01/REVIEW.json",
+          "bytes": 62882,
+          "git_blob": "558c67fba8858f352e6c45d1fea29211757d4e37",
+          "sha256": "7987ae7875608a740a51558758c106404842945aceae7f465e7d06ab6b6ca795",
+          "lines": 1279
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-01/STATUS.md",
+          "bytes": 10985,
+          "git_blob": "3a3d1a2a21c6eea7a462a8dca844f6f60a784b97",
+          "sha256": "3eff98fd95868ca7785e73039e071c5e02fb8ccdd9924e664df6a9febcc1ec5a",
+          "lines": 77
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-phase1-publication-independent.json",
+          "bytes": 983,
+          "git_blob": "7cb2a2b9e25109b10379139a5520c0e9808bc413",
+          "sha256": "11d54007263ce9184a2af10fbbe516f4fe650c5b3041efc8118ad59e441be87c",
+          "lines": 1
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-phase1-publication-root.json",
+          "bytes": 2630,
+          "git_blob": "ebba307defff7deb8299b7e5f5ee4de881134462",
+          "sha256": "7f32a0bb536c760ecafde3d93f88f5182e08b1eced40cf582ff4c91250dc2ff9",
+          "lines": 67
+        }
+      ],
+      "total_bytes": 79751,
+      "candidate_status": "UNCOMPILED OFFLINE DRAFT",
+      "canonical_absent": true,
+      "native_commands": 0
+    },
+    "independent": {
+      "literal": "{\"kind\":\"B01 independent immutable readback of B10 T24 offline archive\",\"result\":\"PASS\",\"observed_refs_heads_main\":\"b02fa7c2046136c67374f41b11af461aefca437b\",\"sole_parent\":\"e89483d3f9ed66cbd529be82be0c7b6b3adda5b0\",\"parent_tree\":\"21e25bd50281cba27a7d5bfa0366b8cfdd70db8e\",\"child_tree\":\"2db11f633982f53aba76a8b885c26ed0c69764e7\",\"compare\":{\"ahead\":1,\"behind\":0,\"commit_count\":1,\"sole_parent_is_merge_base\":true,\"exact_five_added\":true},\"full_trees\":{\"both_recursive_untruncated\":true,\"parent_blobs\":10939,\"child_blobs\":10944,\"old_path_mode_type_size_git_preserved\":10939,\"B01_changed\":0,\"old_files_modified_or_deleted\":0},\"files_read_full\":5,\"all_tree_mode_type\":\"100644 blob\",\"total_utf8_bytes\":79751,\"prefix\":\"CriticalEmbedding/NewBatch10/verification/\",\"columns\":[\"relative_path\",\"utf8_bytes\",\"git_blob\",\"sha256\"],\"rows\":[[\"first-jet-reparametrization-offline-draft-01/FirstJetReparametrization.lean.txt\",2271,\"0a4cb7bcde745ae0606707d7f26818b589f990f2\",\"80f2fef0f554738fa0b12fd8b61b6d7a8bf569d30d1e52c2cacd764ba69c946a\"],[\"first-jet-reparametrization-offline-draft-01/REVIEW.json\",62882,\"558c67fba8858f352e6c45d1fea29211757d4e37\",\"7987ae7875608a740a51558758c106404842945aceae7f465e7d06ab6b6ca795\"],[\"first-jet-reparametrization-offline-draft-01/STATUS.md\",10985,\"3a3d1a2a21c6eea7a462a8dca844f6f60a784b97\",\"3eff98fd95868ca7785e73039e071c5e02fb8ccdd9924e664df6a9febcc1ec5a\"],[\"first-jet-reparametrization-phase1-publication-independent.json\",983,\"7cb2a2b9e25109b10379139a5520c0e9808bc413\",\"11d54007263ce9184a2af10fbbe516f4fe650c5b3041efc8118ad59e441be87c\"],[\"first-jet-reparametrization-phase1-publication-root.json\",2630,\"ebba307defff7deb8299b7e5f5ee4de881134462\",\"7f32a0bb536c760ecafde3d93f88f5182e08b1eced40cf582ff4c91250dc2ff9\"]],\"issue_comment\":{\"id\":7453294178,\"body_bytes\":4802,\"body_sha256\":\"1320ac4833c67498c60ce2a45c62ef824df09e493586f358bb5d7b8d95f52fdd\"},\"candidate\":{\"uncompiled_txt\":1,\"lines\":55,\"first_line\":\"-- UNCOMPILED OFFLINE DRAFT\",\"canonical_FirstJetReparametrization_lean_exists\":false,\"new_native_acceptances\":0},\"audit_Lean_commands\":0,\"audit_remote_writes\":0}",
+      "serialization": "exact one-line independent agent message, no terminal LF"
+    }
+  },
+  "ownership": {
+    "retained_original_issue": 7415607827,
+    "retained_original_paths": [
+      "CriticalEmbedding/Reference/"
+    ],
+    "new_B01_claims": 0,
+    "modified_other_owner_paths": 0
+  },
+  "native": {
+    "commands": [],
+    "exit_codes": [],
+    "printed_types": [],
+    "axiom_reports": [],
+    "document_approval_is_not_Lean_acceptance": true
+  },
+  "publication_review_scope": "Final packet/tree/current-head checks and actual postpublication readback are separate later events; this file does not pre-report them.",
+  "final_preparation_utc": "2026-12-06 07:19:58 UTC",
+  "foreign_advance_after_first_packet": {
+    "root": {
+      "kind": "B01 root full immutable readback of B10 projected-normal-jet documentation increment",
+      "observed_at_utc": "2026-12-06 07:19:26 UTC",
+      "commit": "48773311d9566c2abf31105b44a02c4772d69c98",
+      "parent": "b02fa7c2046136c67374f41b11af461aefca437b",
+      "tree": "7f25cc68fb4ea01d17063ad9560ecf2a59b7b3ab",
+      "old_blobs": 10944,
+      "new_blobs": 10950,
+      "old_files_all_preserved": true,
+      "added": 6,
+      "modified": 0,
+      "deleted": 0,
+      "files": [
+        {
+          "path": "CriticalEmbedding/NewBatch10/ProjectedNormalJetReuseHandoff.md",
+          "utf8_bytes": 8851,
+          "git_blob": "1e4a524b916e0d4a7c026b17a914255525f8759c",
+          "sha256": "eeed3c4ab3762606a2b8dfe39e5402c33d7b856685e8040493596812c06d5fe3"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/accepted-public-names-audit-2026-12-06.json",
+          "utf8_bytes": 52403,
+          "git_blob": "4dca5bf1d395832ec207f0559c3fcc862d092ed8",
+          "sha256": "844229c6249e1d578b1a1c8a6c0f9721fae333563181d094122e2fa0f0223361"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-cross-module-static-review.json",
+          "utf8_bytes": 2097,
+          "git_blob": "f88602a7b31af2d81ed48de3b2bb9e670a3c0156",
+          "sha256": "f7f58d8d53a87f621539f6894f14c87ba174305338d20ce1eef6d96786cddf69"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-publication-independent.json",
+          "utf8_bytes": 999,
+          "git_blob": "670c4ccbf86c7ec62a8db1a8f1771f1d42434b2e",
+          "sha256": "41154b408eb1d58e8a27267ba6302a0605f6e5343ea79d6dbaeb12137a93dafa"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-publication-root.json",
+          "utf8_bytes": 3752,
+          "git_blob": "40d6d5a77d48d071f08dbe6c31641b2e2c17b344",
+          "sha256": "54c7cb9acc66079117f8d1c3d2d4a4bd819ae55789b3a9767f02f416dbf9cd53"
+        },
+        {
+          "path": "CriticalEmbedding/NewBatch10/verification/projected-normal-jet-reuse-handoff-review.json",
+          "utf8_bytes": 28969,
+          "git_blob": "a4de13ac2931ad4a8e7ec7d2b29973b8acffec06",
+          "sha256": "68f782492a25da72d8303d833a1e3d8923348dc91999e22a6f55756d48a88e57"
+        }
+      ],
+      "total_utf8_bytes": 97071,
+      "new_Lean_sources": 0,
+      "new_native_results": 0,
+      "root_Lean_commands": 0,
+      "readback_does_not_import_B10_uncompiled_T19_to_T24": true
+    },
+    "independent": {
+      "literal": "{\"kind\":\"B01 independent immutable readback of B10 projected-normal-jet documentation increment\",\"result\":\"PASS\",\"observed_main\":\"48773311d9566c2abf31105b44a02c4772d69c98\",\"sole_parent\":\"b02fa7c2046136c67374f41b11af461aefca437b\",\"parent_tree\":\"2db11f633982f53aba76a8b885c26ed0c69764e7\",\"child_tree\":\"7f25cc68fb4ea01d17063ad9560ecf2a59b7b3ab\",\"compare\":{\"ahead\":1,\"behind\":0,\"added\":6,\"modified\":0,\"deleted\":0},\"complete_nontruncated_trees\":[10944,10950],\"all_10944_old_paths_mode_type_size_git_unchanged\":true,\"new_files_fulltext_hashes_match_tree\":6,\"total_added_utf8_bytes\":97071,\"all_mode_type\":\"100644 blob\",\"paths_relative_to\":\"CriticalEmbedding/NewBatch10/\",\"columns\":[\"path\",\"bytes\",\"git_blob\",\"sha256\"],\"files\":[[\"ProjectedNormalJetReuseHandoff.md\",8851,\"1e4a524b916e0d4a7c026b17a914255525f8759c\",\"eeed3c4ab3762606a2b8dfe39e5402c33d7b856685e8040493596812c06d5fe3\"],[\"verification/accepted-public-names-audit-2026-12-06.json\",52403,\"4dca5bf1d395832ec207f0559c3fcc862d092ed8\",\"844229c6249e1d578b1a1c8a6c0f9721fae333563181d094122e2fa0f0223361\"],[\"verification/first-jet-cross-module-static-review.json\",2097,\"f88602a7b31af2d81ed48de3b2bb9e670a3c0156\",\"f7f58d8d53a87f621539f6894f14c87ba174305338d20ce1eef6d96786cddf69\"],[\"verification/first-jet-reparametrization-offline-draft-publication-independent.json\",999,\"670c4ccbf86c7ec62a8db1a8f1771f1d42434b2e\",\"41154b408eb1d58e8a27267ba6302a0605f6e5343ea79d6dbaeb12137a93dafa\"],[\"verification/first-jet-reparametrization-offline-draft-publication-root.json\",3752,\"40d6d5a77d48d071f08dbe6c31641b2e2c17b344\",\"54c7cb9acc66079117f8d1c3d2d4a4bd819ae55789b3a9767f02f416dbf9cd53\"],[\"verification/projected-normal-jet-reuse-handoff-review.json\",28969,\"a4de13ac2931ad4a8e7ec7d2b29973b8acffec06\",\"68f782492a25da72d8303d833a1e3d8923348dc91999e22a6f55756d48a88e57\"]],\"issue_comment\":{\"id\":7453560991,\"utf8_bytes\":3371,\"sha256\":\"e9931d7ce406a94b69958b2b246ddd61c42cd91519729ee1dc793e6c1c827ef3\"},\"B01_payload_or_sources_or_pins_changed\":0,\"interpretation\":\"B10 explicitly preserves original Reference #2 and reports source/documentation only. Its discussion of earlier uncompiled T19–T24 is not a new compiled dependency.\",\"reviewer_remote_writes_or_Lean_commands\":0}",
+      "serialization": "exact one-line independent agent message, no terminal LF"
+    },
+    "unpublished_first_packet": {
+      "path": "publication packet",
+      "utf8_bytes": 111458,
+      "sha256": "ad972e336025b8bd2a907f11b53e04489829f14235aa4ef45f7f986dfa1db2d6",
+      "git_blob": "a03a08b835f3f3ac1f30969c934fb8a2afd7bd63"
+    },
+    "old_packet_ever_on_main": false,
+    "old_packet_tree_commit_or_ref_mutations": 0,
+    "current_expected_parent": "48773311d9566c2abf31105b44a02c4772d69c98",
+    "latest_complete_ledger": {
+      "count": 570,
+      "unique": 570,
+      "sha256": "f5739705e88e1f76ab8e5abb27a839189c4f969e635fc4fca7f413916a7a5bb3",
+      "old_bodies_unchanged": true,
+      "new_comment": 7453560991
+    },
+    "unchanged_math_handoff_selected_source_evidence_and_historical_receipts": true
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "B01.reference-zero-set.status.v1",
+  "prepared_at_utc": "2026-12-06 07:19:58 UTC",
+  "status": "MATHEMATICAL_SOURCE_HANDOFF_ONLY",
+  "Theorem1": "OPEN",
+  "scope": {
+    "original_owner_issue": 7415607827,
+    "original_nodes": [
+      "L14",
+      "L15",
+      "L16",
+      "L17",
+      "L18",
+      "L19",
+      "L20",
+      "L21"
+    ],
+    "write_prefix": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/",
+    "new_claims": 0,
+    "public_Lean_names": 0,
+    "canonical_Lean_files": 0,
+    "new_Lean_candidates": 0,
+    "actual_assembler_implementations": 0
+  },
+  "claim_ledger_checkpoint": {
+    "head": "48773311d9566c2abf31105b44a02c4772d69c98",
+    "comments": 570,
+    "unique": 570,
+    "old_body_changes": [],
+    "new_comments": [
+      {
+        "id": 7453560991
+      }
+    ],
+    "sha256": "f5739705e88e1f76ab8e5abb27a839189c4f969e635fc4fca7f413916a7a5bb3"
+  },
+  "last_observed_main": "48773311d9566c2abf31105b44a02c4772d69c98",
+  "handoff": {
+    "bytes": 40422,
+    "sha256": "c72c28b98d5965045fe0eba24d0d8390d5ae8d06e561d3e1ba99190c337ee7d4",
+    "git_blob": "d9766884771c623f42144266b28248283f53eed1",
+    "lines": 336
+  },
+  "native": {
+    "Lean_commands": 0,
+    "lake_commands": 0,
+    "type_queries": 0,
+    "axiom_queries": 0,
+    "exit_codes": [],
+    "new_logs": [],
+    "latest_original_executor_probe": {
+      "started_utc": "2026-12-06 07:00:59 UTC",
+      "ended_utc": "2026-12-06 07:01:04 UTC",
+      "command": "pwd",
+      "workdir": "/workspace/scratch/bba1b095a077",
+      "processCreated": false,
+      "http502": true,
+      "status": "request_failed_before_process_creation",
+      "native_commands": 0
+    },
+    "remote_source_read_is_not_local_sync_or_build": true,
+    "alternate_execution_environment_started": false
+  },
+  "B01_proof_state": {
+    "last_actual_accepted_release": "AH38",
+    "last_actual_accepted_release_commit": "a69a96586741466ef1421610e27ea22ec6d5e19e",
+    "AH39_candidates": 4,
+    "AH39_candidate_status": "UNCOMPILED; FROZEN",
+    "AH39_canonical_promotion": 0,
+    "new_A4_or_wrapper_claims": 0,
+    "no_cumulative_accepted_count_asserted": true,
+    "prior_29_count_withdrawal": "poisson-mean-review-03/ERRATA.md remains authoritative"
+  },
+  "mathematical_scope": {
+    "dimension": "paper horizontal-start n>=3",
+    "empty_zero_sets": true,
+    "disconnected_manifolds": true,
+    "nonorientable_manifolds": true,
+    "no_global_frame_assumed": true,
+    "metric_target_unchanged": true
+  },
+  "remaining_actual_inputs": [
+    "L12-L14 same immersion, finite original ordered double points and actual normal bundle",
+    "Actual projected atlas family and normal-jet incidence instances, one common parameter",
+    "Same selected normal/difference homotopies, exact stationary collars and endpoint spatial transversality",
+    "Actual zero subtypes and mutually inverse interior/half-interval charts",
+    "Finite closed arcs, endpoint incidence count, compatible smooth tangent directions and signed endpoint identities",
+    "Actual same-section push-off derivatives, branch windows, common epsilon and componentwise counting",
+    "L22-L29 degree modification/cancellation/stable cancellation and all subsequent critical embedding nodes"
+  ],
+  "fatal_counterexamples_verified": 0,
+  "original_team": [
+    "/root/reuse_bridge",
+    "/root/proof",
+    "/root/audit"
+  ],
+  "new_agents": 0,
+  "descendants": 0,
+  "schedules_or_automations": 0,
+  "publication_constraints": {
+    "branch": "main",
+    "expected_sha_required": true,
+    "force": false,
+    "existing_files_to_modify": 0,
+    "other_owner_paths_to_modify": 0
+  },
+  "carried_postpublication_receipts": {
+    "commit": "e89483d3f9ed66cbd529be82be0c7b6b3adda5b0",
+    "root_utf8_bytes": 6636,
+    "independent_utf8_bytes": 3167,
+    "status": "actual previous postpublication receipts, unchanged bytes"
+  },
+  "continuation": "This handoff and its publication are not stopping conditions. Continue original-owner actual dependency analysis while the original executor is unavailable; resume native work only after genuine recovery.",
+  "foreign_advance_after_initial_preparation": {
+    "old_expected_parent": "b02fa7c2046136c67374f41b11af461aefca437b",
+    "new_expected_parent": "48773311d9566c2abf31105b44a02c4772d69c98",
+    "full_foreign_files_read_root_and_independent": 6,
+    "foreign_new_bytes": 97071,
+    "old_files_preserved": 10944,
+    "guard_stopped_before_tree_commit_or_ref_mutation": true
+  }
+}

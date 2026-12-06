@@ -1,0 +1,49 @@
+{
+  "schema": "B01.reference-zero-set.manifest.v1",
+  "scope": "seven non-manifest files; manifest excluded from its own digest list",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/HANDOFF.md",
+      "utf8_bytes": 40422,
+      "sha256": "c72c28b98d5965045fe0eba24d0d8390d5ae8d06e561d3e1ba99190c337ee7d4",
+      "git_blob": "d9766884771c623f42144266b28248283f53eed1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/SOURCE_EVIDENCE.json",
+      "utf8_bytes": 27562,
+      "sha256": "30ddd00c0d4fe4f58c482838ef895257a041100605ec4e8e95ac7292a81e153c",
+      "git_blob": "39fa81c6f8510d466ee5c8f3a604ebeb6c510766"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/REVIEW.json",
+      "utf8_bytes": 23509,
+      "sha256": "440ac00ba5d5a807e030dc3e9751e90658d0945518fd96ac2d38922d284008a6",
+      "git_blob": "0c7b93254383396a2595e29c445e0cf45c4b105c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/STATUS.json",
+      "utf8_bytes": 4509,
+      "sha256": "88c20f79bec186ec01e28fffa1027c85437356cabc10439fc9f8db41703ef66e",
+      "git_blob": "a14b7a28e7bcaddf3a06198dd45a450dbacc5741"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/README.md",
+      "utf8_bytes": 2718,
+      "sha256": "ce6faab180554fd68efdc985d4fee29ac721b5b33aad63ef59ccf2c4bb5b7401",
+      "git_blob": "fd7a2517e2b8a8a7e370b83b6aec2d2368719517"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/previous-e894-postpublication-root.json",
+      "utf8_bytes": 6636,
+      "sha256": "dba15ce97b54496a8bf041041b3f3506e44071252806e40de74f2627a0915a88",
+      "git_blob": "3550238ace75b93d38138bbd691a2a3e4ab20d4a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/previous-e894-postpublication-independent.json",
+      "utf8_bytes": 3167,
+      "sha256": "38d54bf9c8c712e9d0395b8f951ae24abc9f68e8a79b3d70474ea3633d6e625a",
+      "git_blob": "f75b565be3286cc12bffa522766a4544e3e14b88"
+    }
+  ],
+  "total_utf8_bytes": 108523
+}
