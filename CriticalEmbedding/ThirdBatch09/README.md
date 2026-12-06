@@ -99,3 +99,12 @@ Issue 7465852355 reserves only NativeRowTrueRank and its one anonymous consumer.
 ### PI3 v2 offline recovery status
 
 The preceding PI3 paragraph is the original pre-disconnect draft, kept verbatim. The executor is now offline. Session 89980 was reported terminated by the platform, but its only terminal read returned a transport error, so the Lean and wrapper exit codes remain UNKNOWN. The mathematical plan, headers, reuse note and DAG were recovered with their original hashes. The new AUDIT records this v2 recovery and the unavailable v1 records explicitly. The original auditor will independently read the immutable candidate documents before publication; root and independent full main readbacks still precede any proof implementation. No PI3 native result or Theorem1 closure is asserted.
+
+
+### PI3 candidate implementation after the completed phase-one gate
+
+Phase-one commit 62accf91a6ff3405d1917ddf94b9619f7bcd54a5 has complete root and independent fixed-ref readbacks. Only after both receipts were received did the original three roles implement and review the two frozen contracts. Their complete 4124-byte producer and 2868-byte anonymous consumer are preserved as data in `verification/pi3-candidate-snapshot-01/sources.json`. Status is **IMPLEMENTED_UNCOMPILED**. Both original headers are byte-identical; no new premise or public wrapper was introduced. No canonical Lean file is added by this checkpoint.
+
+The producer derives the rank lower bound on the actual physical second form from the complete native entry injection. The consumer uses the real pointwise immersion and full row count, then the existing physical onto criterion and kernel dimension formula. Two prepared queries retain the complete original consumer under a reversible private name; their directives have no Lean output yet. Original reviews, phase-one receipts and complete immutable readback are preserved beside the sources.
+
+The execution environment remains offline. The original 89980 Lean and wrapper exits are UNKNOWN after transport loss. Recover the original receipts, products, lock and source identities before continuing the existing serial verification order. The earlier actual canonical success, abbreviated V2 type and independent import failure remain separate historical results. This snapshot adds zero native acceptance. Exact Theorem1 remains OPEN.

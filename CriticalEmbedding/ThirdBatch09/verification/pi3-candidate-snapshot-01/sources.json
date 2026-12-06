@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "scope": "CriticalEmbedding/ThirdBatch09",
+  "claim": 7465852355,
+  "claim_import_wording_correction": 7465859648,
+  "phase1_commit": "62accf91a6ff3405d1917ddf94b9619f7bcd54a5",
+  "captured_utc": "2026-12-06 22:40:33 UTC",
+  "status": "TWO_ADDITIONAL_CANDIDATES_IMPLEMENTED_UNCOMPILED",
+  "phase1_dual_gate": {
+    "commit": "62accf91a6ff3405d1917ddf94b9619f7bcd54a5",
+    "root_receipt_sha256": "6823945305c678ff470c113caef2e37d9cf73a84f2b050955be60bef6c515a7a",
+    "independent_receipt_sha256": "a093ee08e834406206bc965ec94951f6d3ee6ea8406fdb5b10ab3e974e26b77d",
+    "root_full_read": true,
+    "independent_full_read": true,
+    "body_authorized": true,
+    "native_authorized": false,
+    "status": "PHASE1_ONLY_COMPLETE_NO_NEW_NATIVE_ACCEPTANCE"
+  },
+  "previous_source_archives": [
+    {
+      "commit": "1fa89f9435aa79a0248ed6c41c71debd0d42faff",
+      "path": "verification/candidate-snapshot-01/sources.json",
+      "sources": 17
+    },
+    {
+      "commit": "844703e0a3920be3a4ec03133ed5d5ab0f7ba75f",
+      "path": "verification/pi1-candidate-snapshot-01/sources.json",
+      "sources": 2
+    },
+    {
+      "commit": "1b080c00800a7333a683627f3576c51539f63fa6",
+      "path": "verification/pi2-candidate-snapshot-01/sources.json",
+      "sources": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/NativeRowTrueRank.lean",
+      "role": "OWNED_CANDIDATE_IMPLEMENTED_UNCOMPILED",
+      "bytes": 4124,
+      "sha256": "f0f01e11d62d3b395d702580d493611502498fa21d024bdaf1b3ed1b32e380f8",
+      "git_blob": "f6f02099f67e6c8da7b4caa04b6dbe3f23875a6c",
+      "content_utf8": "import CriticalEmbedding.Installation.NativeShapeTransform\nimport CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis\nimport Mathlib.LinearAlgebra.Dual.Lemmas\n\nnoncomputable section\nopen Manifold GlobalEmbedding.Paper\nopen scoped ContDiff\nnamespace CriticalEmbedding.ThirdBatch09\n\nopen Installation NewBatch09\n\nvariable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]\n\ntheorem native_row_count_le_finrank_true_second_form_range\n    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)\n    (e : OpenPartialHomeomorph M (E n))\n    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)\n    (c : E n) (s : {r : ℝ // 0 < r}) (z : e.target)\n    (μ : ℝ) (U : Fin q → E n → E p) :\n    let x := e.symm (z : E n)\n    let y := (s : ℝ)⁻¹ • ((z : E n) - c)\n    let f := nativePosition (F ∘ (e.symm : E n → M)) c s\n    Function.Injective (normalRowEntryMap μ f U y) →\n      q ≤ Module.finrank ℝ (trueSecondForm F hF x).range\n    := by\n  classical\n  intro x y f hinj\n  let T := TangentSpace 𝓘(ℝ, E n) x\n  let N := normalSpace (I := 𝓘(ℝ, E n)) F x\n  let II := trueSecondForm F hF x\n  let R := II.range\n  let row (i : Fin q) : Module.Dual ℝ R :=\n    (innerSL ℝ (U i y)).toLinearMap.comp (N.subtype.comp R.subtype)\n  let J : (Fin q → ℝ) →ₗ[ℝ] Module.Dual ℝ R :=\n    Finset.univ.sum fun i : Fin q =>\n      (LinearMap.proj i : (Fin q → ℝ) →ₗ[ℝ] ℝ).smulRight (row i)\n  have hread (a : Fin q → ℝ) (t : R) :\n      J a t = Finset.univ.sum (fun i : Fin q =>\n        a i * inner ℝ (U i y) ((t : N) : E p)) := by\n    simp only [J, LinearMap.sum_apply, LinearMap.smulRight_apply,\n      LinearMap.smul_apply, smul_eq_mul] <;> rfl\n  have hx : x ∈ e.source := e.map_target z.property\n  have hy : c + (s : ℝ) • y = e x := by\n    change c + (s : ℝ) • ((s : ℝ)⁻¹ • ((z : E n) - c)) = e (e.symm (z : E n))\n    rw [smul_smul, mul_inv_cancel₀ s.property.ne', one_smul, e.right_inv z.property] <;> abel\n  let D := mvfderiv 𝓘(ℝ, E n) (e : M → E n) x\n  have hchart : e.MDifferentiable 𝓘(ℝ, E n) 𝓘(ℝ, E n) :=\n    ⟨(contMDiffOn_of_mem_maximalAtlas he).mdifferentiableOn (by simp),\n      (contMDiffOn_symm_of_mem_maximalAtlas he).mdifferentiableOn (by simp)⟩\n  have hD : Function.Surjective D :=\n    ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (e x)).bijective.comp\n      (hchart.mfderiv_bijective hx)).surjective\n  let coords := EuclideanSpace.equiv (Fin q) ℝ\n  have hcoord (a : Fin q → ℝ) (i : Fin q) : coords.symm a i = a i := rfl\n  let value (v w : T) : R :=\n    ⟨II (symmetricSquareProduct T v w), ⟨symmetricSquareProduct T v w, rfl⟩⟩\n  have hslot (a : Fin q → ℝ) (v w : T) :\n      normalRowSynthesis μ f U y (coords.symm a) (D v) (D w) =\n        (μ⁻¹ * (s : ℝ)) * J a (value v w) := by\n    have hII : nativeSecondFormArray f y (D v) (D w) =\n        (s : ℝ) • ((value v w : N) : E p) :=\n      nativeProjectedHessian_chart_tangents F hF e he x hx c s y hy v w\n    rw [normalRowSynthesis_apply, hread]\n    simp only [_root_.sum_apply, _root_.smul_apply, normalizedNormalShapeRow,\n      normalHessianPair_apply, smul_eq_mul, hcoord, hII, real_inner_smul_right, Finset.mul_sum]\n    apply Finset.sum_congr rfl\n    intro i _\n    ring\n  have hJ : Function.Injective J := by\n    intro a b hab\n    have hforms : normalRowSynthesis μ f U y (coords.symm a) =\n        normalRowSynthesis μ f U y (coords.symm b) := by\n      apply ContinuousLinearMap.ext\n      intro u\n      apply ContinuousLinearMap.ext\n      intro t\n      obtain ⟨v, hv⟩ := hD u\n      obtain ⟨w, hw⟩ := hD t\n      rw [← hv, ← hw, hslot a v w, hslot b v w, hab]\n    exact coords.symm.injective (hinj (congrArg (bilinearEntries n) hforms))\n  calc\n    q = Module.finrank ℝ (Fin q → ℝ) := by simp [Module.finrank_pi]\n    _ ≤ Module.finrank ℝ (Module.Dual ℝ R) :=\n      LinearMap.finrank_le_finrank_of_injective (f := J) hJ\n    _ = Module.finrank ℝ R := by rw [Subspace.dual_finrank_eq]\n\nend CriticalEmbedding.ThirdBatch09\n",
+      "module": "CriticalEmbedding.ThirdBatch09.NativeRowTrueRank",
+      "status": "IMPLEMENTED_UNCOMPILED",
+      "frozen_head": {
+        "bytes": 1058,
+        "sha256": "6edcc3f3a75dc0703d6ff7d884eecb99e5a4acb4e331b57ec0c7e7e7124a4652",
+        "git_blob": "4e657dce06219d9a52a2a65a384e8a955fe574d4"
+      }
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/NativeRowTrueRankChecks.lean",
+      "role": "OWNED_CANDIDATE_IMPLEMENTED_UNCOMPILED",
+      "bytes": 2868,
+      "sha256": "370554db1fcd8babe021262b1c2673e7a8089489a520f71bcf67269dd4c2f8c3",
+      "git_blob": "cd61409b4ce7719050647920ae2803eb73963c33",
+      "content_utf8": "import CriticalEmbedding.ThirdBatch09.NativeRowTrueRank\nimport CriticalEmbedding.Foundations.Phase1.Interfaces\nimport Upgrade.ProtectionSupported\n\nnoncomputable section\nopen Manifold GlobalEmbedding.Paper\nopen scoped ContDiff\nnamespace CriticalEmbedding.ThirdBatch09\n\nopen Installation NewBatch09\n\nvariable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]\n\nexample\n    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)\n    (e : OpenPartialHomeomorph M (E n))\n    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)\n    (c : E n) (s : {r : ℝ // 0 < r}) (z : e.target)\n    (μ : ℝ) (U : Fin q → E n → E p) (hcount : q = p - n) :\n    let x := e.symm (z : E n)\n    let y := (s : ℝ)⁻¹ • ((z : E n) - c)\n    let f := nativePosition (F ∘ (e.symm : E n → M)) c s\n    Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E p) F x) →\n    Function.Injective (normalRowEntryMap μ f U y) →\n    Function.Surjective (trueSecondForm F hF x) ∧\n      (p = criticalDim n → Module.finrank ℝ (trueSecondForm F hF x).ker = n)\n    := by\n  intro x y f himm hentry\n  have hrank : q ≤ Module.finrank ℝ (trueSecondForm F hF x).range :=\n    native_row_count_le_finrank_true_second_form_range F hF e he c s z μ U hentry\n  have honto : Function.Surjective (trueSecondForm F hF x) := by\n    apply (GlobalEmbedding.Upgrade.trueSecondForm_surjective_iff_finrank_ge F hF x himm).2\n    simpa only [hcount, finrank_euclideanSpace_fin] using hrank\n  refine ⟨honto, ?_⟩\n  intro hcritical\n  have hT : Module.finrank ℝ (TangentSpace 𝓘(ℝ, E n) x) = n := by\n    simpa only [finrank_euclideanSpace_fin] using\n      (tangentSpaceCastModel 𝓘(ℝ, E n) x).toLinearEquiv.finrank_eq\n  have hN : Module.finrank ℝ (normalSpace (I := 𝓘(ℝ, E n)) F x) = p - n := by\n    simpa only [finrank_euclideanSpace_fin] using immersion_normal_rank F x himm\n  have hkernel := CriticalEmbedding.Phase1.stress_kernel_finrank hT hN\n    (trueSecondForm F hF x) honto\n  have hA : Module.finrank ℝ (TangentSpace 𝓘(ℝ, E p) (F x)) = p := by\n    simpa only [finrank_euclideanSpace_fin] using\n      (tangentSpaceCastModel 𝓘(ℝ, E p) (F x)).toLinearEquiv.finrank_eq\n  have hnp : n ≤ p := by\n    have hd := LinearMap.finrank_le_finrank_of_injective\n      (f := (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E p) F x).toLinearMap) himm\n    simpa only [hT, hA] using hd\n  rw [hkernel, ← hcritical]\n  omega\n\n#check @native_row_count_le_finrank_true_second_form_range\n#print axioms native_row_count_le_finrank_true_second_form_range\n#print axioms GlobalEmbedding.Upgrade.trueSecondForm_surjective_iff_finrank_ge\n#print axioms GlobalEmbedding.Paper.immersion_normal_rank\n#print axioms CriticalEmbedding.Phase1.stress_kernel_finrank\n\nend CriticalEmbedding.ThirdBatch09\n",
+      "module": "CriticalEmbedding.ThirdBatch09.NativeRowTrueRankChecks",
+      "status": "IMPLEMENTED_UNCOMPILED",
+      "frozen_head": {
+        "bytes": 1156,
+        "sha256": "fb6c6c4699510d5c172746d31cd426e9661ce3176da7ab113185474643910754",
+        "git_blob": "210523e9799d3ec7f4c314814af4d6eefb75fb5e"
+      }
+    }
+  ],
+  "static_combined_coverage": {
+    "source_files": 23,
+    "public_modules": 11,
+    "consumer_modules": 12,
+    "anonymous_examples": 13,
+    "type_directives_in_candidate_modules": 12,
+    "axiom_directives_in_candidate_modules": 61,
+    "status": "STATIC_COUNTS_ONLY_NOT_ACTUAL_EXECUTION"
+  },
+  "new_canonical_lean_files": 0,
+  "new_native_commands": 0,
+  "new_accepted_proofs": 0,
+  "exact_theorem1": "OPEN"
+}
