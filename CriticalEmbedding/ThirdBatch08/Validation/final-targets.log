@@ -1,0 +1,7 @@
+ℹ [2604/2604] Built CriticalEmbedding.ThirdBatch08.IndependentChecks (2.4s)
+info: CriticalEmbedding/ThirdBatch08/IndependentChecks.lean:61:0: 'CriticalEmbedding.ThirdBatch08.boundedRatioBadSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch08/IndependentChecks.lean:62:0: 'CriticalEmbedding.ThirdBatch08.measurableSet_boundedRatioBadSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch08/IndependentChecks.lean:63:0: 'CriticalEmbedding.ThirdBatch08.volume_boundedRatioBadSet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2604 jobs).

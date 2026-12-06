@@ -1,0 +1,93 @@
+# Third batch #8: verified arithmetic support and next consumer
+
+## Verified T8-A
+
+`DiophantineBadSet.lean` contains one public definition and two public theorems in
+`CriticalEmbedding.ThirdBatch08`. For the actual set
+
+\[
+B(R,\varepsilon)=[-R,R]\cap\{r:\exists j\in\mathbb N,\ j>0,
+\ \exists i\in\mathbb Z,\ |jr-i|<\varepsilon/j^2\},
+\]
+
+the producer proves Borel measurability for every real tolerance and, for
+`0 ≤ ε ≤ 1`, the bound
+
+\[
+\operatorname{volume}(B(R,\varepsilon))
+\le \operatorname{ofReal}\bigl(4(2R+3)\varepsilon\bigr).
+\]
+
+The denominator quantifier is infinite. Each denominator has a finite integer
+numerator menu; the interval lengths are summed using the existing Mathlib
+reciprocal-square estimate, then the proof passes to the increasing union.
+There is no assumed bad-set measure bound or finite denominator truncation in
+the public statement. The source reuses `Int.card_Icc_of_le`, `Real.volume_Ioo`
+and `sum_Ioo_inv_sq_le` from the fixed Mathlib revision.
+
+The five independent anonymous consumers check zero tolerance, the zero-radius
+window, a negative numerator, the same pushed-forward source law, and the
+existence of one positive ratio meeting the floor for every denominator at
+once. The last consumer uses the interval `[1/2,1]` and tolerance `1/100`.
+
+The exact current source hashes are in `Validation/FINAL_INPUTS.json`.
+`INDEPENDENT_AUDIT.md` records the independent verdict and all earlier failures.
+The final producer and independent checks introduce no `sorry`, `admit`, custom
+axiom, `unsafe` declaration or `native_decide`.
+
+## Actual validation
+
+| Gate | Actual result | Scope |
+| --- | --- | --- |
+| `producer-04`, native Lean with `-j1 -DwarningAsError=true` | exit 0 | Final arithmetic producer |
+| `checks-02`, fresh native Lean with the same strict flags | exit 0 | Final independent file, including three actual axiom queries |
+| `lake-A-03`, explicit two-module Lake build | exit 0, 2604 jobs, no warnings in this output | Final producer and checks |
+| `lake-default-01`, original default Lake build | exit 0, 2608 jobs | Unchanged public root and its target-definition dependencies |
+
+Every actual query for `boundedRatioBadSet`,
+`measurableSet_boundedRatioBadSet` and `volume_boundedRatioBadSet_le` reports only
+`propext`, `Classical.choice` and `Quot.sound`. The default build retains seven
+module-format warnings in the existing `GlobalEmbedding.Paper.InducedMetric`
+and `CriticalEmbedding.Foundations.Target` files. It does not import T8-A.
+Its success is not a proof of Theorem 1 or a build of every separately owned
+module in the repository. The final two-line module-format edit affected only
+the independent check file; the default root and its imports were unchanged.
+
+The native and Lake jobs used the existing shared build lock. Lake reused the
+ten original pinned packages inside a read-only filesystem view with private
+copy-on-write package outputs; the root Lake config, manifest, target and
+package revisions were not changed. The raw commands, full outputs, source
+snapshots and exit statuses are retained in the validation archive. Failed
+attempts remain failures: missing cache, redundant tactic diagnostics, a cast
+error in an independent consumer, and the initial sandbox device failure.
+
+## Reuse and remaining obligations
+
+This is the T8-A support leaf under the original `Q02.03`, tied to source commit
+`60a95780c6dbbfca98a43b67b6837965cf17ff1d`, TeX blob
+`c823daa54a9eac94ac2c2fc5926082c84ab415ab`, lines 2693–2696 and 2846–2851.
+`CONDITION_A_REUSE.md` identifies the original owner's actual
+`DiophantineRatio` predicate and the already proved occupation-division
+consumers. Passing to the complement needs the same ratio's interval range;
+uniform spectral inverse constants require the actual uniform spectral
+margins.
+
+T8-B is separately registered in Issue #1 comment `7461030493`. Its frozen
+interface and independent phase-one review were published in commit
+`e4b399082d0f71d09c8aede4f4550cf04016db79` and fully read back by both reviewers.
+It will combine this arithmetic bound with third-batch #10's genuine
+`map_restrict_prod_Icc_le_of_abs_deriv_ge` and domination of the same actual
+source law. This packet does not publish a T8-B proof. A candidate body is not
+accepted until the actual upstream module has been obtained and verified.
+
+The original owners retain the geometric ratio map, its uniform submersion
+floor, the actual stratum density and coordinates, the two-width joint sample,
+the full local-lemma construction and the physical Schwartz inverse. No new
+global geometry, manifold, orientation or parallelization premise is being
+used to claim the main theorem. Theorem 1 and the complete Q02.03 remain OPEN.
+
+The earlier T8-A phase-one commit is
+`e9a525cda412393dcc6947c2d804ebec87f4dcfc`, registered in Issue #1 comment
+`7460520651`. All additions remain inside `CriticalEmbedding/ThirdBatch08/`;
+the original Correction, NewBatch08, root graph, public entry and dependency
+pins keep their existing ownership. The same three direct agents continue.

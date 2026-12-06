@@ -1,0 +1,5 @@
+'CriticalEmbedding.ThirdBatch08.boundedRatioBadSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.ThirdBatch08.measurableSet_boundedRatioBadSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.ThirdBatch08.volume_boundedRatioBadSet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
