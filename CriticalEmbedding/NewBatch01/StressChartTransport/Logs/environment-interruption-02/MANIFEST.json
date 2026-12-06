@@ -1,0 +1,24 @@
+{
+  "schema": "B01.environment-interruption-02.manifest.v2",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/environment-interruption-02/CHECKPOINT.json",
+      "mode": "100644",
+      "type": "blob",
+      "utf8_bytes": 78221,
+      "git_blob": "1b0947fcea3b8277235ee1d4fda5635a4e4356b0",
+      "sha256": "4464f805e60306e972b029ad1427cf084cc79a27013a20b6b0ac43412b18fbf1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/environment-interruption-02/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "utf8_bytes": 3652,
+      "git_blob": "0eb3b2d14d25295c67a82920b9c5b149a9bbc3d3",
+      "sha256": "9c1273d877519d3a294dfb565fa1f4739734c0f4d5e34a683f1122ca3628c3dd"
+    }
+  ],
+  "file_count": 2,
+  "file_bytes": 81873
+}

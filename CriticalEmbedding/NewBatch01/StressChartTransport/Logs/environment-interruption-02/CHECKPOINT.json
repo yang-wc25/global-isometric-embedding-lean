@@ -1,0 +1,390 @@
+{
+  "schema": "B01.AH39.selected-environment-interruption-02.v2",
+  "prepared_utc": "2026-12-06 10:25:51 UTC",
+  "preparation_main": "14dfb70d7df289c68fc57680ca11e62f2fa0d91a",
+  "preparation_tree": "c4f3c862aee36f4831073c79fa67676553ce1c40",
+  "scope": "Preserve source identities, actual environment interruption evidence, previously published receipts, and one unexecuted copy of the existing A2 diagnostic. No canonical Lean module is added or modified.",
+  "Theorem1": "OPEN",
+  "AH39": "OPEN: no complete author/final/independent joint gate, no AH39 accepted proof release.",
+  "registrations": {
+    "producer_and_A1": 7448951142,
+    "A2": 7449805655,
+    "A3": 7450803116,
+    "new_claims": 0,
+    "new_public_names": 0,
+    "new_canonical_Lean_files": 0
+  },
+  "current_environment": {
+    "selected_environment": "ccarenv_b64_Y2NhcmVudl82YWM2MWEwZjRjYTg4MTkxOTBmZDI5NjkzM2RkYTc5MQ",
+    "intended_cwd": "/workspace/scratch/bba1b095a077",
+    "reported_status_sequence": [
+      "reconnecting",
+      "offline"
+    ],
+    "lightweight_check": {
+      "shell": "/bin/bash",
+      "login": false,
+      "workdir": "/",
+      "result": "exec_command failed: CreateProcess { message: \"Rejected(\\\"Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s\\\")\" }"
+    },
+    "existing_job": {
+      "label": "native-cast-stages-01",
+      "former_exec_session": 62332,
+      "last_observed_console": "waiting_for_shared_lock",
+      "last_observed_native_log_present": false,
+      "session_inventory_sequence": [
+        "running",
+        "exited; poll to collect",
+        "None"
+      ],
+      "result_collection": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+      "Lean_exit_code": null,
+      "Lean_result": "UNKNOWN",
+      "interpretation": "The former job's actual native execution, log and exit cannot be inferred from the transport failure. Do not relabel it as a Lean timeout, a success, or a known non-start.",
+      "display_summary": "python3 recovery/run_native_command_v3.py --label native-cast-stages-01 --purpose Nonproduction_same_A2_explicit_cast_and_target_boundary_diagnostics --verified-prefix repo/.b01-ah39-author-02 -- lean -j 1 -DwarningAsError=true /workspace/scratch/bba1b095a077/recovery/NativeStages02.lean",
+      "display_summary_provenance": "Display shorthand carried by the condensed handoff summary. It is not the original invocation JSON, is not an exact argv record, and must not be replayed verbatim.",
+      "exact_invocation_argv": null,
+      "exact_invocation_status": "Not retrieved while the original selected filesystem is inaccessible. Recover the original call/receipt before treating an invocation as exact.",
+      "future_invocation_requirement": "For any fresh job, use verified absolute paths to the Lean executable and author prefix in the same selected environment. v3 resolves the executable argument as a filesystem path; a bare 'lean' display word is not an executable fingerprint specification."
+    },
+    "executor_changes": 0,
+    "additional_native_workers_started_after_interruption": 0,
+    "filesystem_status": "Currently inaccessible through the selected executor. No assertion of deletion or persistence is made."
+  },
+  "actual_interruption_tool_results": [
+    {
+      "status": "rejected",
+      "reason": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s"
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\"ref\":\"refs/heads/main\",\"node_id\":\"REF_kwDOWG6pJK9yZWZzL2hlYWRzL21haW4\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/refs/heads/main\",\"object\":{\"sha\":\"14dfb70d7df289c68fc57680ca11e62f2fa0d91a\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/14dfb70d7df289c68fc57680ca11e62f2fa0d91a\"}}",
+          "title": "main",
+          "modified_date": null,
+          "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main",
+          "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main",
+          "display_title": "main",
+          "structuredContent": {
+            "title": "main",
+            "content": "{\"ref\":\"refs/heads/main\",\"node_id\":\"REF_kwDOWG6pJK9yZWZzL2hlYWRzL21haW4\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/refs/heads/main\",\"object\":{\"sha\":\"14dfb70d7df289c68fc57680ca11e62f2fa0d91a\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/14dfb70d7df289c68fc57680ca11e62f2fa0d91a\"}}",
+            "display_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/ref/heads/main"
+          }
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "current_time": "2026-12-06 10:06:12 UTC"
+      }
+    }
+  ],
+  "shared_lock": {
+    "path": "/workspace/shared/critical-lean-build.lock",
+    "last_root_nonblocking_observation": "held_by_an_existing_process; owner_unknown",
+    "later_coordination_report": {
+      "comment_id": 7455572898,
+      "created_at": "2026-12-06T10:03:43Z",
+      "updated_at": "2026-12-06T10:03:43Z",
+      "body": "【新增 B10 恢复／续租｜T18 两个 strict 门已重新实跑通过，43目标与98名联合门继续；原三直属不变】\n\nTheorem 1 仍 OPEN。本窗继续既有 CriticalEmbedding/NewBatch10/ 的 T18 恢复及已登记 T19–T26；没有新认领、没有新增团队或孙代理，也没有定时任务／自动唤醒。此条前重新读取当前 main 14dfb70d7df289c68fc57680ca11e62f2fa0d91a、完整父子树及 Issue #1 全579条；旧578正文逐字不变，新B01公告7455542167不改变本窗或原Reference归属。\n\n1. 原执行入口恢复事实。最初原cwd缺失而报ENOENT；同一选定 exec_command 入口使用明确 /bin/bash、login=false、workdir=/ 后真实 pwd 成功。没有创建／选择另一个执行器，物理宿主连续性无法证明，明确保留这一边界。原T18 R3 session84598及其退出状态仍 UNKNOWN，未重写、未把新轮冒充旧轮。B10原路径 /workspace/scratch/b4ae3891f810/repo 已重新物化；原工具链路径f5a…仅保留为历史，实际新路径是本窗 toolchain/lean-4.35.0-linux/bin。\n\n2. 复用固定输入而不触其他窗口。对B01已存在工具链／依赖只读复制到本窗独立目录，未改B01内容或进程。10包实际HEAD均匹配manifest。Mathlib固定提交56a00585的9397个跟踪文件、globalEmbedding固定3f5c2a6的3802个跟踪文件已逐字节Git哈希核对；该结论不扩展成其他8包全部跟踪文件或全部工具链产物的逐字节审计。真实lean --version为4.35.0/eb6cafb，Lake为5.0.0-src+eb6cafb。\n\n3. 最新main已完整同步。短暂API限流时只有882个辅助文档缺失，全部1538个项目Lean源和配置当时已匹配；API恢复后补齐。09:55:48 UTC的c29快照10987文件／122843057B全匹配。随后14df新增11个B01文档／177497B，旧blob全部保持、零Lean增改；10:01:19 UTC对最新10998文件／123020554B再次全核，0缺失、0内容变更。B01最终HANDOFF的T25路线也已由本窗证明角色与冻结合同对读：共同参数、联合开域、实际竖直材料芽和自由时间区间条件一致；实际几何组装和端点计数仍由原Reference承担。\n\n4. T18 R4真实进程，非静态验收。最初锁忙尝试exit75、零native，单独保留；随后现有一个root runner于09:38:17 UTC取得 /workspace/shared/critical-lean-build.lock。该R4目前仍持锁，其他窗口继续既有队列即可，不需重复起进程。普通Lake任务池设置LEAN_NUM_THREADS=1；严格Lean叶显式-j 1，不声称这给所有Lake子进程施加了全局线程硬上限。\n   - lean/lake版本两个门均exit0。\n   - dependencies实际exit0，2838jobs，859.083977s；40条依赖构建warning如实保留，不算strict零warning。\n   - T18 producer strict实际exit0，5.163207s；raw124B，SHA256 8eb4880337075aff4b2730b5ecd8fb3d58a8e68adb26c8dac563626618928164。\n   - T18 observer strict实际exit0，3.406449s；raw895B，SHA256 2ddbac96c1d36657ee2ab24987942bb6e6024d4bc2a2c1c163a20b2afc493304。\n   - 两strict均0warning/0error；每个实际#print axioms均恰为propext、Classical.choice、Quot.sound。独审完整读取10行类型、8个caller实例、固定向量A(x)w及全部前提；与历史R2输出正文一致。\n   - 截至10:02:46 UTC，43目标联合lake build仍RUNNING，98名独立联合公理查询尚未开始；不预写成功。完整命令、日志、输入守护及旧失败保存在本窗 verification/operator-evaluation-range-2026-12-06/round-4-post-publication-recovery/。\n\n5. 后续验证准备。T19/T20四份归档原稿已对固定本地Mathlib复审，尚未创建canonical或执行其native。T19下一轮先等待R4真实PASS，使用同一共享锁，保留完整旧归档；仅去掉首行28B离线状态注释后，源码其余字节保持。已修复独审发现的重复启动覆盖receipt风险：新runner首份receipt排他创建，旧runner和旧准备plan完整保留且从未启动。预定45目标、99名称，完整类型另由raw log独审；这不是宣告99已经通过。T20–T26仍按各自已冻结合同继续，T25/T26不会互换维数或前提。\n\nB10已发布累计仍98（81 theorem＋17 def，含4历史named checks）；本轮98名联合native gate完成前，最新已完成的历史联合公理审计仍96。没有用默认root定义的构建代替主定理证明。恢复、续租和单项strict通过都不是停止条件；继续实际编译、修补及后续基于即时main、expected_sha、force=false的发布与双重完整读回。\n",
+      "body_utf8_bytes": 4526,
+      "body_sha256": "11da1856751da752472a2a1b7dcd67d96151ee72a1bd686f3da72fe10d83fcd6"
+    },
+    "qualification": "B10's later report identifies its R4 acquisition at 09:38:17 UTC and a running joint build as of 10:02:46 UTC. This is attributed coordination evidence, not root process-holder verification or a claim about present runtime state.",
+    "no_lock_bypass": true,
+    "no_other_team_interrupted": true
+  },
+  "historical_native_evidence": {
+    "basis": "Actual preceding native observations already recorded in Issue comment 7455542167. The original local raw logs and receipts are presently inaccessible; this checkpoint does not re-run commands, regenerate raw logs, or upgrade historical author checks to independent acceptance.",
+    "published_coordination_comment": {
+      "id": 7455542167,
+      "created_at": "2026-12-06T10:01:19Z",
+      "updated_at": "2026-12-06T10:01:19Z",
+      "body": "## B01 / 新增批 #1：几何交接 review-06 实际发布、租约续期；AH39 继续原生攻坚\n\n**Theorem 1 仍 OPEN。AH39 尚未整体验收。** 本次没有领取新节点、没有增加公开 Lean 名称，也没有修改原团队的路径。仍只使用既有三个直属（定义/复用桥接、证明、独立审查），不派生团队或定时任务。\n\n### 1. 已实际发布与双重发布后读回\n\n- main 以 `expected_sha=c29a2e4576ae77a33ac5e26565be19cf7c23e4d1`、`force=false` 快进到 **`14dfb70d7df289c68fc57680ca11e62f2fa0d91a`**，单亲为 c29；新树 `c4f3c862aee36f4831073c79fa67676553ce1c40`。\n- CAS 前即时重读 main 及 Issue #1 的全部 6 页、578 条完整评论。有序 `(id, body)` SHA-256 为 `903a48175b9876664ecb44bdb2fbaeeccd1899a38a64beafcaabb490556051fe`，与准备快照逐字一致。\n- 仅新增 `CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/` 下 11 件文档、177497 UTF-8 字节。10987 个旧 leaf 的 path/type/mode/size/SHA 全保留；新树共 10998 leaves。0 旧文件修改、0 删除、0 Lean 文件、0 新声明、0 新认领。\n- 冻结发布包：Git blob `d92ee1413bf7259c6cb4dbf9f4e97bc0ef52b3b1`，192533B，SHA-256 `df47eb7204922c6918a5c2e6222f7bc90e0f47a373c058281ed98e3f1d77b88c`。根与审查者都实际远端全文读回。候选审票与实际 post-CAS 审票分别执行。\n- 根实际发布后读回：09:57:45 UTC，主线/父子提交/完整树/全部 11 正文；收据 blob `4dcc420464df109363da84fc759ec24567f98140`，5099B，SHA-256 `6f9f644c7a9b120b46efa16dc9b45ae3416627aaaf3042f83c32c744610075d1`。\n- 独立实际发布后读回：09:58:14 UTC，再次读取实际 main、完整父子树、compare、冻结包及 11 正文；收据 blob `099beae31b3e733800be66a781a1c2be53c4e396`，5540B，SHA-256 `9167b98a82272d87edd98703385dc8804d0fa7cd6afdc6064467b328c393ac93`。两份实际 post 收据均已由根上传为不可变 blob 并再全文读回；这不是把候选票冒充发布后票。\n\n提交：https://github.com/yang-wc25/global-isometric-embedding-lean/commit/14dfb70d7df289c68fc57680ca11e62f2fa0d91a\n\n### 2. review-06 交接给原 Reference #2 的实际数学内容\n\n依赖链为原 L19–L20 的同一 ε 推离及起端空间横截 → 本地第一张浸入片与共同参数族 → 条件消费 B10 T25 → 原 L21 的实际紧一维零集、边界半图和奇偶性。原 owner、目标和后续义务不转移。\n\n1. 对带实际源点标记的浸入片构造一个 IFT 开映射、同一个逆函数 ψ 及固定法空间柱 W。得到 Π、ρ；只在已选片 U 内使用 `z=i(x) ↔ ρ(z)=0 ∧ Π(z)=x`，允许 W 内存在其他浸入分支，绝不假定 `i⁻¹(W)=U`。\n2. 同一有限参数空间与原全局有限 jet family 保持不变。每个局部参数方向在整个材料芽上都落在该固定法空间，使用柱上的精确竖直恒等式产生 `(value, material derivative)` 的任意目标一阶 jet；只在标记点要求指定 jet，不凭空把方向函数当成整个芽上的仿射函数，也不丢弃一般方向的 Hessian 项。\n3. 同一共同参数在自由时间区间 J 内同时处理全部实际带标记重合点。初始闭静止端区使用已付的空间横截，末端闭静止区用远平移无零点；接口时间也明确覆盖。初稿把自由区间误写为所有内部时间，独立审查发现后仅修订两行，原稿与审票一并保留。\n4. T25 在这里仍是已登记、尚待原生实现的条件合同。T26 的等维零点合同不适用于此 `n+1 → n` 同伦材料维度。实际零集的一维流形、端点半图、紧性和有限端点奇偶性仍未被这个归约替代。\n\n主 HANDOFF.md 29872B，SHA-256 `4951d683c7ded6de205e41466d7a74b197b1c94c71d31ca44833ae9d9dbfe84b`。33 个固定源文件共 935744B：25 个实际本地固定 Git 对象 559144B，8 份此前完整取回的远端正文 376600B。一次新的远端来源读取遭 API 限流后未伪称 fresh GET；来源表明确区分保存全文与本地重新读取。三角色均通过修订稿审查。本包同时落盘前次 6b 发布的两份真实 post 收据。\n\n### 3. AH39 的真实原生进展与当前阻塞\n\n正式范围仍为已有认领 7448951142 / 7449805655 / 7450803116：唯一 Fixed producer，及三个已登记的匿名 Consumer / NativeConsumer / SchurConsumer。没有 A4、额外包装声明或额外调用。以下只是作者临时前缀结果，最终四源冻结、独立新前缀、All/Checks 联合门禁与主线发布尚未完成。\n\n| 项目 | 实际结果 | 保留的修正或缺口 |\n| --- | --- | --- |\n| Fixed 作者严格编译 | exit 0，4.765230135s | 4608B 源；1159B 公开头保持。新进程完整类型及 `#print axioms` exit 0、2.416913804s，仅 propext / Classical.choice / Quot.sound |\n| Consumer 作者严格编译第 3 次 | exit 0，5.536711759s | 仅四个未使用头绑定变量加 `_` 的 alpha 更名，合并相邻 intro；所有类型、前提与结论保持 |\n| SchurConsumer 作者严格编译第 2 次 | exit 0，23.413139856s | 只加局部 `maxHeartbeats 800000`；2721B 头和既有证明正文保持；FD Y 仍从满射局部推导 |\n| NativeConsumer 作者编译 | 200000 与 800000 心跳分别 exit 1 | 后者 77.480590853s；未生成验收产物，4208B 头及17个调用者类保持，无新增 FD Y 前提 |\n| 同一 A2 的非生产分段诊断 | exit 1，82.926453893s | 八个阶段全部到 `hfamily elaborated` 后发生 800000 心跳 whnf 超时。完整 dependent NativeOut 与目标的源码字段和量词已由三方对照 |\n\n严格编译均实际使用 `-j 1 -DwarningAsError=true`；默认配置依赖构建的警告没有被改写为严格通过。最新 AH38 依赖构建 exit 0、3226 jobs、329.211441347s，只是依赖构建结果。所有失败、源快照、raw log、退出码和 v3 输入/产物守卫回执保留于本地 `Logs/native-recovery-01/`，待 AH39 实际通过统一归档，不把未发布的本地日志冒充本次 11 文档内容。\n\n当前同一 A2 的下一诊断把最后一步拆成有显式 `NativeOut Km` 类型的 cast 和目标匹配两个标记；唯一已有命令 session 62332 尚未输出 `running` 或 native log。共享锁持有者未知；不能把这段等待记作 Lean 超时。没有绕过 `/workspace/shared/critical-lean-build.lock`，也没有重复启动另一个 native worker。源码分析已准备直接使用同一 motive 的 Eq 消去及受控展开两类最小分支，等真实阶段结果决定。\n\n继续推进现有 AH39 原生合龙及 Reference 的可复用接口；本次文档发布不是停止条件。\n",
+      "body_utf8_bytes": 6660,
+      "body_sha256": "6996317f6d000c812c0a2810d333dc11703acd776528ff43f9589f47da09a0c3"
+    },
+    "source_bound_observations": [
+      {
+        "source": "Fixed",
+        "label": "fixed-author-02",
+        "strict": true,
+        "exit_code": 0,
+        "seconds": 4.765230135,
+        "source_git_blob": "5295966ce89bf35fefe20db70a5f74b89358af8f",
+        "full_type_and_axioms": {
+          "label": "fixed-query-01",
+          "exit_code": 0,
+          "seconds": 2.416913804,
+          "raw_bytes": 1562,
+          "raw_sha256": "370b188f71f01f112cc1729069152069cff252b3ee513f0e5f76b5238a2e4f28",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "source": "Consumer",
+        "label": "consumer-author-03",
+        "strict": true,
+        "exit_code": 0,
+        "seconds": 5.536711759,
+        "source_git_blob": "265d2845447945444ecd6637cbbfaab2f7e2849a"
+      },
+      {
+        "source": "SchurConsumer",
+        "label": "schur-author-02",
+        "strict": true,
+        "exit_code": 0,
+        "seconds": 23.413139856,
+        "source_git_blob": "1f2e2682009a2fc73cedfe5203f46bb92cee5cac"
+      },
+      {
+        "source": "NativeConsumer",
+        "label": "native-author-02",
+        "strict": true,
+        "exit_code": 1,
+        "seconds": 77.480590853,
+        "source_git_blob": "b9074dad3cfeb5fe2507878ace75f1a2ff77ccee",
+        "failure": "800000 heartbeat whnf timeout"
+      },
+      {
+        "source": "same A2 nonproduction diagnostic",
+        "label": "native-stages-02",
+        "strict": true,
+        "exit_code": 1,
+        "seconds": 82.926453893,
+        "observed_markers": 8,
+        "last_marker": "hfamily elaborated",
+        "failure": "800000 heartbeat whnf timeout"
+      },
+      {
+        "source": "same A2 nonproduction diagnostic",
+        "label": "native-cast-stages-01",
+        "exit_code": null,
+        "status": "UNKNOWN after result-collection transport failure",
+        "requested_strict_check_only": true
+      }
+    ],
+    "v3_runner": {
+      "path": "recovery/run_native_command_v3.py",
+      "bytes": 8631,
+      "sha256": "1e3ff4fa52f85ebb6482a20f2abdf29213ddab33315b65786cd1bb9a3c87d265",
+      "reviewed_scope": "Serialized shared lock; source/control/dependency and selected prefix artifact guards; raw log and distinct native/wrapper status. It does not claim to fingerprint every transitive Mathlib artifact."
+    },
+    "v4_observability": "Proposed only; no v4 runner implementation or native execution is claimed here."
+  },
+  "reconstruction": {
+    "method": "Fresh GitHub full-body reads of the four immutable originals; repeat only the previously recorded unique alpha/intro/resource-budget edits. Full resulting Git blob, SHA256 and UTF-8 size match the previously recorded native source identities.",
+    "no_new_native_checks": true,
+    "old_status_comments": "The historical UNCOMPILED OFFLINE DRAFT first lines are retained byte-for-byte to preserve source identity. The separate historical observation table states the actual later author-side results; final publication comments and final revalidation are pending.",
+    "changes": {
+      "Fixed": "No change.",
+      "Consumer": "Only (hO : / (hp₀ : / (hB : / (honto : in the anonymous header receive leading underscores. The unique proof text ' hB honto\\n  intro E J R Bfix hJ' becomes ' hB honto E J R Bfix hJ'.",
+      "NativeConsumer": "Insert exactly 'set_option maxHeartbeats 800000 in\\n' immediately before the unique maxSynthPendingDepth line, +35 UTF-8 bytes. Registered head and proof body unchanged.",
+      "SchurConsumer": "Same +35-byte local budget line; registered head and proof body unchanged."
+    },
+    "sources": [
+      {
+        "name": "Fixed",
+        "original_git_blob": "5295966ce89bf35fefe20db70a5f74b89358af8f",
+        "current_utf8_bytes": 4608,
+        "current_git_blob": "5295966ce89bf35fefe20db70a5f74b89358af8f",
+        "current_sha256": "3ccef8108b9040fa1a7510899b7159a642cc61f5d1b3fb574ac1e7c0ad4fa324",
+        "head": {
+          "name": "Fixed",
+          "bytes": 1159,
+          "sha256": "a946528db98bcaa6200bdafc82b9c6f3dfd682c6d19a49ff12e29a237e57c8d7",
+          "git_blob": "cf3c3b23ca2a3314199a691cc688d7b5ad2768ba"
+        },
+        "content": "/- UNCOMPILED OFFLINE DRAFT. This candidate has not been elaborated or compiled. -/\nimport CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading\nimport CriticalEmbedding.Foundations.Phase1.BundleKernel\n\nnoncomputable section\n\nopen GlobalEmbedding.Paper CriticalEmbedding.Phase1 Set\nopen scoped ContDiff\n\nnamespace CriticalEmbedding.NewBatch01\n\ntheorem fixed_row_data_of_moving_stress_chart\n    {D S V Y : Type*}\n    [NormedAddCommGroup D] [NormedSpace ℝ D]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    (j : D → S ≃ₗ[ℝ] SymmetricSquare V) (B : D → S →L[ℝ] Y)\n    (p₀ : D) {O : Set D} (hO : IsOpen O) (hp₀ : p₀ ∈ O)\n    (hB : ContDiffOn ℝ ∞ B O) :\n    let E := fun p : D => ((j p).trans (j p₀).symm).toContinuousLinearEquiv\n    let J := fun p : D => (E p).toContinuousLinearMap\n    let R := fun p : D => (E p).symm.toContinuousLinearMap\n    let Bfix := fun p : D => (B p).comp (R p)\n    ContDiffOn ℝ ∞ J O →\n      Bfix p₀ = B p₀ ∧ ContDiffOn ℝ ∞ Bfix O ∧\n      (∀ (p : D) (q : S), Bfix p (J p q) = B p q) ∧\n      (∀ (p : D) (ξ : StrongDual ℝ V),\n        (normedMixedStressPencil (j p₀) (Bfix p) ξ).ker =\n          (normedMixedStressPencil (j p) (B p) ξ).ker) ∧\n      ∀ (v : D) (q : S), ((fderiv ℝ Bfix p₀) v) q =\n        ((fderiv ℝ B p₀) v) q - B p₀ (((fderiv ℝ J p₀) v) q)\n  := by\n  classical\n  intro E J R Bfix hJ\n  have hj (p : D) (q : S) : j p₀ (J p q) = j p q := by\n    change j p₀ ((j p₀).symm (j p q)) = j p q\n    exact (j p₀).apply_symm_apply _\n  have hJ₀ (q : S) : J p₀ q = q := by\n    change (j p₀).symm (j p₀ q) = q\n    exact (j p₀).symm_apply_apply q\n  have hbase : Bfix p₀ = B p₀ := by\n    ext q\n    change B p₀ ((j p₀).symm (j p₀ q)) = B p₀ q\n    rw [(j p₀).symm_apply_apply]\n  have hrow (p : D) (q : S) : Bfix p (J p q) = B p q := by\n    change B p ((E p).symm (E p q)) = B p q\n    rw [(E p).symm_apply_apply]\n  let : CompleteSpace S := FiniteDimensional.complete ℝ S\n  have hRdef : R = fun p : D => (J p).inverse := by\n    funext p\n    exact (ContinuousLinearMap.inverse_equiv (E p)).symm\n  have hR : ContDiffOn ℝ ∞ R O := by\n    rw [hRdef]\n    apply hO.contDiffOn_iff.mpr\n    intro p hp\n    exact (contDiffAt_map_inverse (n := ∞) (E p)).comp p\n      (hJ.contDiffAt (hO.mem_nhds hp))\n  have hfix : ContDiffOn ℝ ∞ Bfix O := hB.clm_comp hR\n  refine ⟨hbase, hfix, hrow, ?_, ?_⟩\n  · intro p ξ\n    let k : (B p).ker ≃L[ℝ] (Bfix p).ker :=\n      bundleRowKernelEquiv (B p) (Bfix p) (E p) (ContinuousLinearEquiv.refl ℝ Y)\n        (fun q => hrow p q)\n    apply SetLike.ext\n    intro b\n    simp only [mem_normedMixedStressPencil_ker_iff]\n    have hread (x : (B p).ker) :\n        mixedStressCovector (j p₀) ξ b (k x : S) = mixedStressCovector (j p) ξ b (x : S) := by\n      have hval : (k x : S) = J p (x : S) := rfl\n      simp only [mixedStressCovector_apply, hval, hj]\n    constructor\n    · intro hb q hq\n      let x : (B p).ker := ⟨q, hq⟩\n      exact (hread x).symm.trans (hb (k x : S) (k x).property)\n    · intro hb q hq\n      let y : (Bfix p).ker := ⟨q, hq⟩\n      obtain ⟨x, hx⟩ := k.surjective y\n      have hval : (k x : S) = q := congrArg Subtype.val hx\n      rw [← hval]\n      exact (hread x).trans (hb (x : S) x.property)\n  · intro v q\n    have hB' := ((hB.contDiffAt (hO.mem_nhds hp₀)).differentiableAt (by simp)).hasFDerivAt\n    have hJ' := ((hJ.contDiffAt (hO.mem_nhds hp₀)).differentiableAt (by simp)).hasFDerivAt\n    have hfix' := ((hfix.contDiffAt (hO.mem_nhds hp₀)).differentiableAt (by simp)).hasFDerivAt\n    have hJq : HasFDerivAt (fun p : D => J p q)\n        ((ContinuousLinearMap.apply ℝ S q).comp (fderiv ℝ J p₀)) p₀ :=\n      (ContinuousLinearMap.apply ℝ S q).hasFDerivAt.comp p₀ hJ'\n    have hBq : HasFDerivAt (fun p : D => B p q)\n        ((ContinuousLinearMap.apply ℝ Y q).comp (fderiv ℝ B p₀)) p₀ :=\n      (ContinuousLinearMap.apply ℝ Y q).hasFDerivAt.comp p₀ hB'\n    have hprod := hfix'.clm_apply hJq\n    have hfun : (fun p : D => Bfix p (J p q)) = fun p : D => B p q :=\n      funext fun p => hrow p q\n    rw [hfun] at hprod\n    have he := congrArg (fun T : D →L[ℝ] Y => T v) (hprod.unique hBq)\n    change Bfix p₀ (fderiv ℝ J p₀ v q) + fderiv ℝ Bfix p₀ v (J p₀ q) =\n      fderiv ℝ B p₀ v q at he\n    rw [hbase, hJ₀] at he\n    exact eq_sub_iff_add_eq.mpr ((add_comm _ _).trans he)\n\nend CriticalEmbedding.NewBatch01\n"
+      },
+      {
+        "name": "Consumer",
+        "original_git_blob": "55e4be8fe793502ab7591d917651d0e4a3e65b15",
+        "current_utf8_bytes": 2745,
+        "current_git_blob": "265d2845447945444ecd6637cbbfaab2f7e2849a",
+        "current_sha256": "15837c145a20808d69cb07893cf1e71a52af8bdc42313146b44cf375ca159ca4",
+        "head": {
+          "name": "Consumer",
+          "bytes": 1534,
+          "sha256": "80f1e6418e606c3641aa0fc473d3035b11a1410999afde030a0bd93cac2bf93b",
+          "git_blob": "69b2cc0d24e5a2d38bfabc39e73fc5f4775636cc"
+        },
+        "content": "/- UNCOMPILED OFFLINE DRAFT. This anonymous consumer has not been checked by Lean. -/\nimport CriticalEmbedding.NewBatch01.StressChartTransport.Fixed\nimport CriticalEmbedding.NewBatch01.MovingPencil.Family\n\nnoncomputable section\n\nopen GlobalEmbedding.Paper CriticalEmbedding.Phase1 Set\nopen scoped ContDiff\n\nnamespace CriticalEmbedding.NewBatch01\n\nset_option maxSynthPendingDepth 4 in\nexample :\n    ∀ {D S V Y : Type*}\n      [NormedAddCommGroup D] [NormedSpace ℝ D]\n      [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n      [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n      [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]\n      (j : D → S ≃ₗ[ℝ] SymmetricSquare V) (B : D → S →L[ℝ] Y)\n      (p₀ : D) {O : Set D} (_hO : IsOpen O) (_hp₀ : p₀ ∈ O)\n      (_hB : ContDiffOn ℝ ∞ B O) (_honto : Function.Surjective (B p₀)),\n    let E := fun p : D => ((j p).trans (j p₀).symm).toContinuousLinearEquiv\n    let J := fun p : D => (E p).toContinuousLinearMap\n    let R := fun p : D => (E p).symm.toContinuousLinearMap\n    let Bfix := fun p : D => (B p).comp (R p)\n    ContDiffOn ℝ ∞ J O →\n      Bfix p₀ = B p₀ ∧\n      ∃ (c : KernelAtlasChart Bfix (Bfix p₀).ker p₀)\n        (L : D → StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] (Bfix p₀).ker),\n        c.domain ⊆ O ∧ c.inclusion p₀ = (Bfix p₀).ker.subtypeL ∧\n        c.coordinates = (Bfix p₀).ker.orthogonalProjectionOnto ∧\n        ContDiffOn ℝ ∞ L c.domain ∧\n        L p₀ = mixedStressRieszPencil (j p₀) (Bfix p₀) ∧\n        ∀ p ∈ c.domain, ∀ ξ : StrongDual ℝ V,\n          L p ξ = (InnerProductSpace.toDual ℝ (Bfix p₀).ker).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp\n            (coordinatePencilOperator (j p₀) ξ (c.inclusion p)) ∧\n          (L p ξ).ker = (normedMixedStressPencil (j p) (B p) ξ).ker\n  := by\n  intro D S V Y _ _ _ _ _ _ _ _ _ _ j B p₀ O hO hp₀ hB honto E J R Bfix hJ\n  obtain ⟨hcenter, hsmooth, _, hker, _⟩ :=\n    fixed_row_data_of_moving_stress_chart j B p₀ hO hp₀ hB hJ\n  have hfixedOnto : Function.Surjective (Bfix p₀) := by\n    rw [show Bfix p₀ = B p₀ from hcenter]\n    exact honto\n  obtain ⟨c, L, hdomain, hinclusion, hcoordinates, hL, hLcenter, hfiber⟩ :=\n    exists_smooth_central_kernel_mixedStress_family (j p₀) Bfix p₀ hO hp₀ hsmooth hfixedOnto\n  refine ⟨hcenter, c, L, hdomain, hinclusion, hcoordinates, hL, hLcenter, ?_⟩\n  intro p hp ξ\n  obtain ⟨hformula, hfixed⟩ := hfiber p hp ξ\n  refine ⟨hformula, ?_⟩\n  change (L p ξ).ker = (normedMixedStressPencil (j p₀) (Bfix p) ξ).ker at hfixed\n  exact hfixed.trans (hker p ξ)\n\nend CriticalEmbedding.NewBatch01\n"
+      },
+      {
+        "name": "NativeConsumer",
+        "original_git_blob": "f601931363e17a24051ad9ff8ac9392a61356c61",
+        "current_utf8_bytes": 9367,
+        "current_git_blob": "b9074dad3cfeb5fe2507878ace75f1a2ff77ccee",
+        "current_sha256": "cdd3c18c896d9a36276a03675274d1c1efe9a6071e4f417c88efa4d09c94e5c0",
+        "head": {
+          "name": "NativeConsumer",
+          "bytes": 4208,
+          "sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+          "git_blob": "bded5bbfa6440d5e94a4939d855fef3aac009566"
+        },
+        "content": "/- UNCOMPILED OFFLINE DRAFT. This native consumer has not been elaborated or compiled. -/\nimport CriticalEmbedding.NewBatch01.StressChartTransport.Fixed\nimport CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Reference\n\nnoncomputable section\n\nopen GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.Phase1\nopen CriticalEmbedding.Coefficients.Continuation Bundle Manifold\nopen Set Filter Topology Module MeasureTheory Measure\nopen scoped ContDiff ENNReal\n\nnamespace CriticalEmbedding.NewBatch01\n\nset_option maxHeartbeats 800000 in\nset_option maxSynthPendingDepth 4 in\nexample :\n    ∀ {D E V S Y M : Type*}\n    [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D]\n    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]\n    [TopologicalSpace M] [ChartedSpace V M] [IsManifold 𝓘(ℝ, V) ∞ M]\n    {r : ℕ} (_hr : 4 ≤ r)\n    (j : D → S ≃ₗ[ℝ] SymmetricSquare V) (B : D → S →L[ℝ] Y) (p₀ : D)\n    {O : Set D} (_hO : IsOpen O) (_hpO : p₀ ∈ O)\n    (_hB : ContDiffOn ℝ ∞ B O) (_honto : Function.Surjective (B p₀))\n    (_hsquare : finrank ℝ S = finrank ℝ Y + finrank ℝ V)\n    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)\n    (_hcorank : finrank ℝ (normedMixedStressPencil (j p₀) (B p₀) (e (1,0))).ker = r)\n    (_hn : Function.Surjective\n      ((rankQNormalBlock (mixedStressRieszPencil (j p₀) (B p₀) (e (1,0)))).comp\n        (mixedStressRieszPencil (j p₀) (B p₀)))),\n    let C := fun p : D => ((j p).trans (j p₀).symm).toContinuousLinearEquiv\n    let J := fun p : D => (C p).toContinuousLinearMap\n    ContDiffOn ℝ ∞ J O →\n    let κ := fun p : D => fun θ : E =>\n      finrank ℝ (normedMixedStressPencil (j p) (B p) (e (1,θ))).ker\n    ∃ (d : ℕ) (U₀ : Set E), IsOpen U₀ ∧ (0 : E) ∈ U₀ ∧\n      (0 : E) ∈ closure (U₀ ∩ {θ : E | κ p₀ θ = 2}) ∧\n      let Z := RectPivotData (r - 2) 2 2 × (Fin d → ℝ)\n      finrank ℝ Z + 5 = finrank ℝ V ∧\n      ∀ θ ∈ U₀, κ p₀ θ = 2 →\n        ∃ (H : OpenPartialHomeomorph Z {y : E // κ p₀ y = 2})\n          (Ψ : E → Z) (z₀ : Z),\n          z₀ ∈ H.source ∧ (H z₀).val = θ ∧ AnalyticAt ℝ Ψ θ ∧\n          ∀ (g : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V\n              (TangentSpace 𝓘(ℝ, V) : M → Type _))\n            (x : D → M) (P : Set D), IsOpen P → p₀ ∈ P →\n            ContMDiffOn 𝓘(ℝ, D) 𝓘(ℝ, V) ∞ x P →\n            let Fₜ := (TangentSpace 𝓘(ℝ, V) : M → Type _)\n            let i := x p₀\n            let P' := P ∩ x ⁻¹' (trivializationAt V Fₜ i).baseSet\n            let A := fun p : D => ContinuousLinearMap.inCoordinates V Fₜ\n              (StrongDual ℝ V) (fun y => StrongDual ℝ (Fₜ y))\n              i (x p) i (x p) (g.inner (x p))\n            let G := fun p : D => LinearMap.BilinMap.toQuadraticMap\n              (CriticalEmbedding.Phase1.dualMetricInCoordinates (A p)).toLinearMap₁₂\n            ∃ (U : Set D) (W : Set Z) (X : Set E) (ψ : D × Z → E) (δ : ℝ),\n              IsOpen U ∧ p₀ ∈ U ∧ U ⊆ O ∩ P' ∧\n              IsOpen W ∧ z₀ ∈ W ∧ W ⊆ H.source ∧ IsOpen X ∧ θ ∈ X ∧\n              0 < δ ∧ IsCompact (Metric.closedBall z₀ δ) ∧\n              Metric.closedBall z₀ δ ⊆ W ∧ ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧\n              (∀ z ∈ W, ψ (p₀,z) = (H z).val) ∧\n              (∀ p ∈ U, ∀ z ∈ W, ψ (p,z) ∈ X ∧ Ψ (ψ (p,z)) = z ∧\n                ∀ y ∈ X, (κ p y = 2 ∧ Ψ y = z) ↔ ψ (p,z) = y) ∧\n              let ξ := fun q : D × Z => e (1, ψ q)\n              let ν := fun q : D × Z => (Real.sqrt (G q.1 (ξ q)))⁻¹ • ξ q\n              ContDiffOn ℝ ∞ ν (U ×ˢ W) ∧\n              (∀ q ∈ U ×ˢ W, G q.1 (ν q) = 1 ∧\n                (normedMixedStressPencil (j q.1) (B q.1) (ν q)).ker =\n                  (normedMixedStressPencil (j q.1) (B q.1) (ξ q)).ker ∧\n                finrank ℝ (normedMixedStressPencil (j q.1) (B q.1) (ν q)).ker = 2) ∧\n              ∀ T : Set D, IsCompact T → T ⊆ U → ∀ μ : Measure Z, IsAddHaarMeasure μ →\n                ∃ (C₀ ε : ℝ) (N : ℕ), 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧\n                  ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),\n                    homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →\n                    ∀ t : ℝ, 0 < t → t < ε →\n                      μ {z ∈ Metric.closedBall z₀ δ | |Q (ν (p,z))| ≤ t} ≤\n                        ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))\n  := by\n  intro D E V S Y M _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n    r hr j B p₀ O hO hpO hB honto hsquare e hcorank hn C J hJ\n  let R := fun p : D => (C p).symm.toContinuousLinearMap\n  let Bfix := fun p : D => (B p).comp (R p)\n  obtain ⟨hbase, hfixedSmooth, _, hker, _⟩ :=\n    fixed_row_data_of_moving_stress_chart j B p₀ hO hpO hB hJ\n  have hcenter : Bfix p₀ = B p₀ := hbase\n  have hfixedOnto : Function.Surjective (Bfix p₀) := by\n    rw [hcenter]\n    exact honto\n  have hfixedCorank : finrank ℝ (mixedStressPencil (j p₀) (Bfix p₀) (e (1,0))).ker = r := by\n    rw [hcenter]\n    exact hcorank\n  let NormalOnto (T : S →L[ℝ] Y) : Prop :=\n    Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil (j p₀) T (e (1,0)))).comp\n      (mixedStressRieszPencil (j p₀) T))\n  have hfixedNormal : NormalOnto (Bfix p₀) := (congrArg NormalOnto hcenter).mpr hn\n  let Kf (p : D) (ξ : StrongDual ℝ V) : Submodule ℝ (StrongDual ℝ V) :=\n    (mixedStressPencil (j p₀) (Bfix p) ξ).ker\n  let Km (p : D) (ξ : StrongDual ℝ V) : Submodule ℝ (StrongDual ℝ V) :=\n    (normedMixedStressPencil (j p) (B p) ξ).ker\n  have hK : Kf = Km := by\n    funext p ξ\n    change (normedMixedStressPencil (j p₀) (Bfix p) ξ).ker =\n      (normedMixedStressPencil (j p) (B p) ξ).ker\n    exact hker p ξ\n  -- The kernel family indexes both the codomain of H and the normalized physical readings.\n  let NativeOut (K : D → StrongDual ℝ V → Submodule ℝ (StrongDual ℝ V)) : Prop :=\n    let κ := fun p : D => fun θ : E =>\n      finrank ℝ (K p (e (1,θ)))\n    ∃ (d : ℕ) (U₀ : Set E), IsOpen U₀ ∧ (0 : E) ∈ U₀ ∧\n      (0 : E) ∈ closure (U₀ ∩ {θ : E | κ p₀ θ = 2}) ∧\n      let Z := RectPivotData (r - 2) 2 2 × (Fin d → ℝ)\n      finrank ℝ Z + 5 = finrank ℝ V ∧\n      ∀ θ ∈ U₀, κ p₀ θ = 2 →\n        ∃ (H : OpenPartialHomeomorph Z {y : E // κ p₀ y = 2})\n          (Ψ : E → Z) (z₀ : Z),\n          z₀ ∈ H.source ∧ (H z₀).val = θ ∧ AnalyticAt ℝ Ψ θ ∧\n          ∀ (g : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V\n              (TangentSpace 𝓘(ℝ, V) : M → Type _))\n            (x : D → M) (P : Set D), IsOpen P → p₀ ∈ P →\n            ContMDiffOn 𝓘(ℝ, D) 𝓘(ℝ, V) ∞ x P →\n            let Fₜ := (TangentSpace 𝓘(ℝ, V) : M → Type _)\n            let i := x p₀\n            let P' := P ∩ x ⁻¹' (trivializationAt V Fₜ i).baseSet\n            let A := fun p : D => ContinuousLinearMap.inCoordinates V Fₜ\n              (StrongDual ℝ V) (fun y => StrongDual ℝ (Fₜ y))\n              i (x p) i (x p) (g.inner (x p))\n            let G := fun p : D => LinearMap.BilinMap.toQuadraticMap\n              (CriticalEmbedding.Phase1.dualMetricInCoordinates (A p)).toLinearMap₁₂\n            ∃ (U : Set D) (W : Set Z) (X : Set E) (ψ : D × Z → E) (δ : ℝ),\n              IsOpen U ∧ p₀ ∈ U ∧ U ⊆ O ∩ P' ∧\n              IsOpen W ∧ z₀ ∈ W ∧ W ⊆ H.source ∧ IsOpen X ∧ θ ∈ X ∧\n              0 < δ ∧ IsCompact (Metric.closedBall z₀ δ) ∧\n              Metric.closedBall z₀ δ ⊆ W ∧ ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧\n              (∀ z ∈ W, ψ (p₀,z) = (H z).val) ∧\n              (∀ p ∈ U, ∀ z ∈ W, ψ (p,z) ∈ X ∧ Ψ (ψ (p,z)) = z ∧\n                ∀ y ∈ X, (κ p y = 2 ∧ Ψ y = z) ↔ ψ (p,z) = y) ∧\n              let ξ := fun q : D × Z => e (1, ψ q)\n              let ν := fun q : D × Z => (Real.sqrt (G q.1 (ξ q)))⁻¹ • ξ q\n              ContDiffOn ℝ ∞ ν (U ×ˢ W) ∧\n              (∀ q ∈ U ×ˢ W, G q.1 (ν q) = 1 ∧\n                K q.1 (ν q) = K q.1 (ξ q) ∧\n                finrank ℝ (K q.1 (ν q)) = 2) ∧\n              ∀ T : Set D, IsCompact T → T ⊆ U → ∀ μ : Measure Z, IsAddHaarMeasure μ →\n                ∃ (C₀ ε : ℝ) (N : ℕ), 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧\n                  ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),\n                    homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →\n                    ∀ t : ℝ, 0 < t → t < ε →\n                      μ {z ∈ Metric.closedBall z₀ δ | |Q (ν (p,z))| ≤ t} ≤\n                        ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))\n  have hfamily : NativeOut Kf :=\n    exists_native_ordinary_family_at_elected_mixedStress_angle (M := M) hr (j p₀) Bfix p₀\n      hO hpO hfixedSmooth hfixedOnto hsquare e hfixedCorank hfixedNormal\n  exact Eq.mp (congrArg NativeOut hK) hfamily\n\nend CriticalEmbedding.NewBatch01\n"
+      },
+      {
+        "name": "SchurConsumer",
+        "original_git_blob": "3acb0153c434d8944fc66379840427b4436cf81b",
+        "current_utf8_bytes": 8108,
+        "current_git_blob": "1f2e2682009a2fc73cedfe5203f46bb92cee5cac",
+        "current_sha256": "55e1248d18520751726c6bf262f8236d2644b86d383dd3ec2fde5a2a11c3b004",
+        "head": {
+          "name": "SchurConsumer",
+          "bytes": 2721,
+          "sha256": "a050428923e68e4844eaba31f9cfae8606185f93502a28d6113c51770a3ea224",
+          "git_blob": "2e3117ea8a9796e2b2f9427f88d65bd709ff8e06"
+        },
+        "content": "/- UNCOMPILED OFFLINE DRAFT. This Schur consumer has not been elaborated or compiled. -/\nimport CriticalEmbedding.NewBatch01.StressChartTransport.Fixed\nimport CriticalEmbedding.NewBatch01.MovingSchur.Transport\n\nnoncomputable section\n\nopen GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.Phase1 Set Filter\nopen scoped ContDiff Topology\n\nnamespace CriticalEmbedding.NewBatch01\n\nset_option maxHeartbeats 800000 in\nset_option maxSynthPendingDepth 4 in\nexample :\n    ∀ {D S V Y P : Type*}\n      [NormedAddCommGroup D] [NormedSpace ℝ D]\n      [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n      [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n      [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]\n      [NormedAddCommGroup P] [NormedSpace ℝ P]\n      (j : D → S ≃ₗ[ℝ] SymmetricSquare V) (B : D → S →L[ℝ] Y)\n      (p₀ : D) {O : Set D} (_hO : IsOpen O) (_hp₀ : p₀ ∈ O)\n      (_hB : ContDiffOn ℝ ∞ B O) (honto : Function.Surjective (B p₀)),\n    letI : FiniteDimensional ℝ Y := FiniteDimensional.of_surjective (B p₀).toLinearMap honto\n    let E := fun p : D => ((j p).trans (j p₀).symm).toContinuousLinearEquiv\n    let J := fun p : D => (E p).toContinuousLinearMap\n    let Bfix := fun p : D => (B p).comp (E p).symm.toContinuousLinearMap\n    let K := (Bfix p₀).ker\n    ContDiffOn ℝ ∞ J O →\n      Bfix p₀ = B p₀ ∧\n      ∃ (c : KernelAtlasChart Bfix K p₀)\n        (L : D → StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] K),\n        c.domain ⊆ O ∧ c.inclusion p₀ = K.subtypeL ∧\n        c.coordinates = K.orthogonalProjectionOnto ∧ ContDiffOn ℝ ∞ L c.domain ∧\n        L p₀ = mixedStressRieszPencil (j p₀) (Bfix p₀) ∧\n        (∀ p ∈ c.domain, ∀ ξ : StrongDual ℝ V,\n          L p ξ = (InnerProductSpace.toDual ℝ K).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp\n            (coordinatePencilOperator (j p₀) ξ (c.inclusion p)) ∧\n          (L p ξ).ker = (normedMixedStressPencil (j p) (B p) ξ).ker) ∧\n        ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (θ₀ : P),\n          let ξ₀ := e (1, θ₀)\n          let M := fun w : D × P => L w.1 (e (1, w.2))\n          let M₀ := M (p₀, θ₀)\n          let Ω : Set (D × P) := (c.domain ×ˢ (Set.univ : Set P)) ∩\n            M ⁻¹' {C | (rankQBlockA M₀ C).IsInvertible}\n          let R := fun w : D × P => rankQSchur M₀ (M w)\n          IsOpen Ω ∧ (p₀, θ₀) ∈ Ω ∧ ContDiffOn ℝ ∞ R Ω ∧\n            (∀ (δp : D) (δθ : P), fderiv ℝ R (p₀, θ₀) (δp, δθ) =\n              rankQNormalBlock M₀ (((fderiv ℝ L p₀) δp) ξ₀ + L p₀ (e (0, δθ)))) ∧\n            ∀ (δp : D) (b : StrongDual ℝ V),\n              b ∈ (normedMixedStressPencil (j p₀) (B p₀) ξ₀).ker →\n              ∀ u : K, -(inner ℝ ((((fderiv ℝ L p₀) δp) ξ₀) b) u) =\n                metricRowCoefficient (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv\n                  (B p₀) (mixedStressCovector (j p₀) ξ₀ b)\n                  (((fderiv ℝ B p₀) δp) (u : S) - B p₀ (((fderiv ℝ J p₀) δp) (u : S)))\n  := by\n  intro D S V Y P _ _ _ _ _ _ _ _ _ _ _ _ j B p₀ O hO hp₀ hB honto\n  let : FiniteDimensional ℝ Y := FiniteDimensional.of_surjective (B p₀).toLinearMap honto\n  let E := fun p : D => ((j p).trans (j p₀).symm).toContinuousLinearEquiv\n  let J := fun p : D => (E p).toContinuousLinearMap\n  let Bfix := fun p : D => (B p).comp (E p).symm.toContinuousLinearMap\n  let K := (Bfix p₀).ker\n  refine fun (hJ : ContDiffOn ℝ ∞ J O) => ?_\n  obtain ⟨hbase, hfix, _, hker, hder⟩ :=\n    fixed_row_data_of_moving_stress_chart j B p₀ hO hp₀ hB hJ\n  have hcenter : Bfix p₀ = B p₀ := hbase\n  have hfixOnto : Function.Surjective (Bfix p₀) := by\n    rw [hcenter]\n    exact honto\n  obtain ⟨c, L, hcO, hinc, hcoords, hL, hL₀, hframe, hschur⟩ :=\n    exists_central_kernel_mixedStress_joint_schur_data (P := P)\n      (j p₀) Bfix p₀ hO hp₀ hfix hfixOnto\n  refine ⟨hcenter, c, L, hcO, hinc, hcoords, hL, hL₀, ?_, ?_⟩\n  · intro p hp ξ\n    refine ⟨(hframe p hp ξ).1, ?_⟩\n    have hf := (hframe p hp ξ).2\n    change (L p ξ).ker = (normedMixedStressPencil (j p₀) (Bfix p) ξ).ker at hf\n    exact hf.trans (hker p ξ)\n  · intro e θ₀\n    let ξ₀ := e (1, θ₀)\n    obtain ⟨hΩ, hxΩ, hR, hdR⟩ := hschur e θ₀\n    refine ⟨hΩ, hxΩ, hR, hdR, ?_⟩\n    intro δp b hb u\n    let T := coordinatePencilOperator (F := K) (j p₀) ξ₀\n    let N := fun p : D => T (c.inclusion p)\n    have hbN : b ∈ (N p₀).ker := by\n      change b ∈ (coordinatePencilOperator (j p₀) ξ₀ (c.inclusion p₀)).ker\n      rw [c.coordinatePencil_ker (j p₀) ξ₀ p₀ c.center_mem, hker p₀ ξ₀]\n      exact hb\n    have hn := c.isOpen_domain.mem_nhds c.center_mem\n    have hdL : DifferentiableAt ℝ L p₀ :=\n      (hL.contDiffAt hn).differentiableAt (by simp)\n    have hdI : DifferentiableAt ℝ c.inclusion p₀ :=\n      (c.smooth_inclusion.contDiffAt hn).differentiableAt (by simp)\n    have hdT : HasFDerivAt (fun I : K →L[ℝ] S => T I) T (c.inclusion p₀) :=\n      T.hasFDerivAt\n    have hdN : DifferentiableAt ℝ N p₀ := (hdT.comp p₀ hdI.hasFDerivAt).differentiableAt\n    let F : (StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] K) →L[ℝ] ℝ :=\n      (((InnerProductSpace.toDual ℝ K) u).comp (ContinuousLinearMap.apply ℝ K b)).comp\n        (ContinuousLinearMap.apply ℝ (StrongDual ℝ V →L[ℝ] K) ξ₀)\n    let G : (StrongDual ℝ V →L[ℝ] StrongDual ℝ K) →L[ℝ] ℝ :=\n      (ContinuousLinearMap.apply ℝ ℝ u).comp (ContinuousLinearMap.apply ℝ (StrongDual ℝ K) b)\n    have hsame : (fun p : D => F (L p)) =ᶠ[𝓝 p₀] fun p => G (N p) := by\n      filter_upwards [hn] with p hp\n      change inner ℝ u (L p ξ₀ b) = N p b u\n      calc\n        inner ℝ u (L p ξ₀ b) = inner ℝ (L p ξ₀ b) u := real_inner_comm _ _\n        _ = N p b u := by\n          rw [(hframe p hp ξ₀).1]\n          change inner ℝ ((InnerProductSpace.toDual ℝ K).symm (N p b)) u = N p b u\n          exact InnerProductSpace.toDual_symm_apply\n    have dF : HasFDerivAt (fun p : D => F (L p)) (F.comp (fderiv ℝ L p₀)) p₀ :=\n      F.hasFDerivAt.comp p₀ hdL.hasFDerivAt\n    have dG : HasFDerivAt (fun p : D => G (N p)) (G.comp (fderiv ℝ N p₀)) p₀ :=\n      G.hasFDerivAt.comp p₀ hdN.hasFDerivAt\n    have hfg : fderiv ℝ (fun p : D => F (L p)) p₀ = fderiv ℝ (fun p : D => G (N p)) p₀ :=\n      hsame.fderiv_eq\n    rw [dF.fderiv, dG.fderiv] at hfg\n    have hpair : inner ℝ u ((((fderiv ℝ L p₀) δp) ξ₀) b) = ((fderiv ℝ N p₀) δp) b u :=\n      congrArg (fun d : D →L[ℝ] ℝ => d δp) hfg\n    let H := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv\n    let read := mixedStressCovector (j p₀) ξ₀ b\n    have hH (q : S) (hq : q ≠ 0) : 0 < H q q := real_inner_self_pos.mpr hq\n    have hdB : DifferentiableAt ℝ Bfix p₀ :=\n      (hfix.contDiffAt (hO.mem_nhds hp₀)).differentiableAt (by simp)\n    have hreading := c.coordinatePencil_derivative_reading (j p₀) ξ₀ b p₀ c.center_mem\n      hdB hfixOnto H hH hbN δp u\n    have hu : c.inclusion p₀ u = (u : S) :=\n      congrArg (fun I : K →L[ℝ] S => I u) hinc\n    have hcoeff : metricRowCoefficient H (Bfix p₀) read = metricRowCoefficient H (B p₀) read :=\n      congrArg (fun C : S →L[ℝ] Y => metricRowCoefficient H C read) hcenter\n    have hdrow : ((fderiv ℝ Bfix p₀) δp) (c.inclusion p₀ u) =\n        ((fderiv ℝ B p₀) δp) (u : S) - B p₀ (((fderiv ℝ J p₀) δp) (u : S)) :=\n      (congrArg (fun q : S => ((fderiv ℝ Bfix p₀) δp) q) hu).trans (hder δp (u : S))\n    calc\n      -(inner ℝ ((((fderiv ℝ L p₀) δp) ξ₀) b) u) =\n          -(((fderiv ℝ N p₀) δp) b u) := congrArg Neg.neg ((real_inner_comm _ _).trans hpair)\n      _ = metricRowCoefficient H (Bfix p₀) read (((fderiv ℝ Bfix p₀) δp) (c.inclusion p₀ u)) :=\n        hreading\n      _ = _ := by rw [hcoeff, hdrow]\n\nend CriticalEmbedding.NewBatch01\n"
+      }
+    ]
+  },
+  "proposed_recovery_diagnostic": {
+    "name": "NativeStagesRecovery03",
+    "production": false,
+    "compiled": false,
+    "registered_node": "existing AH39 A2",
+    "additional_consumer_or_public_wrapper": false,
+    "bytes": 11054,
+    "sha256": "baec8742e33158abb23738b13d6c598bb2369e0d0cfc14061c062f32c2245622",
+    "git_blob": "b539e36e5c9864c32b0b9c269f2a329b2a6a83e2",
+    "LF": 178,
+    "head_bytes": 4208,
+    "head_sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+    "source": "Independent line assembly from original A2 blob and proof-agent plan; matches proof-agent SHA256.",
+    "content": "/- UNCOMPILED OFFLINE DRAFT. This native consumer has not been elaborated or compiled. -/\nimport CriticalEmbedding.NewBatch01.StressChartTransport.Fixed\nimport CriticalEmbedding.NewBatch01.NativeOrdinaryFamily.Reference\nimport Lean.Util.Heartbeats\n\nnoncomputable section\n\nopen GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.Phase1\nopen CriticalEmbedding.Coefficients.Continuation Bundle Manifold\nopen Set Filter Topology Module MeasureTheory Measure\nopen scoped ContDiff ENNReal\n\nnamespace CriticalEmbedding.NewBatch01\n\nset_option maxHeartbeats 800000 in\nset_option maxSynthPendingDepth 4 in\nexample :\n    ∀ {D E V S Y M : Type*}\n    [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D]\n    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]\n    [TopologicalSpace M] [ChartedSpace V M] [IsManifold 𝓘(ℝ, V) ∞ M]\n    {r : ℕ} (_hr : 4 ≤ r)\n    (j : D → S ≃ₗ[ℝ] SymmetricSquare V) (B : D → S →L[ℝ] Y) (p₀ : D)\n    {O : Set D} (_hO : IsOpen O) (_hpO : p₀ ∈ O)\n    (_hB : ContDiffOn ℝ ∞ B O) (_honto : Function.Surjective (B p₀))\n    (_hsquare : finrank ℝ S = finrank ℝ Y + finrank ℝ V)\n    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)\n    (_hcorank : finrank ℝ (normedMixedStressPencil (j p₀) (B p₀) (e (1,0))).ker = r)\n    (_hn : Function.Surjective\n      ((rankQNormalBlock (mixedStressRieszPencil (j p₀) (B p₀) (e (1,0)))).comp\n        (mixedStressRieszPencil (j p₀) (B p₀)))),\n    let C := fun p : D => ((j p).trans (j p₀).symm).toContinuousLinearEquiv\n    let J := fun p : D => (C p).toContinuousLinearMap\n    ContDiffOn ℝ ∞ J O →\n    let κ := fun p : D => fun θ : E =>\n      finrank ℝ (normedMixedStressPencil (j p) (B p) (e (1,θ))).ker\n    ∃ (d : ℕ) (U₀ : Set E), IsOpen U₀ ∧ (0 : E) ∈ U₀ ∧\n      (0 : E) ∈ closure (U₀ ∩ {θ : E | κ p₀ θ = 2}) ∧\n      let Z := RectPivotData (r - 2) 2 2 × (Fin d → ℝ)\n      finrank ℝ Z + 5 = finrank ℝ V ∧\n      ∀ θ ∈ U₀, κ p₀ θ = 2 →\n        ∃ (H : OpenPartialHomeomorph Z {y : E // κ p₀ y = 2})\n          (Ψ : E → Z) (z₀ : Z),\n          z₀ ∈ H.source ∧ (H z₀).val = θ ∧ AnalyticAt ℝ Ψ θ ∧\n          ∀ (g : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V\n              (TangentSpace 𝓘(ℝ, V) : M → Type _))\n            (x : D → M) (P : Set D), IsOpen P → p₀ ∈ P →\n            ContMDiffOn 𝓘(ℝ, D) 𝓘(ℝ, V) ∞ x P →\n            let Fₜ := (TangentSpace 𝓘(ℝ, V) : M → Type _)\n            let i := x p₀\n            let P' := P ∩ x ⁻¹' (trivializationAt V Fₜ i).baseSet\n            let A := fun p : D => ContinuousLinearMap.inCoordinates V Fₜ\n              (StrongDual ℝ V) (fun y => StrongDual ℝ (Fₜ y))\n              i (x p) i (x p) (g.inner (x p))\n            let G := fun p : D => LinearMap.BilinMap.toQuadraticMap\n              (CriticalEmbedding.Phase1.dualMetricInCoordinates (A p)).toLinearMap₁₂\n            ∃ (U : Set D) (W : Set Z) (X : Set E) (ψ : D × Z → E) (δ : ℝ),\n              IsOpen U ∧ p₀ ∈ U ∧ U ⊆ O ∩ P' ∧\n              IsOpen W ∧ z₀ ∈ W ∧ W ⊆ H.source ∧ IsOpen X ∧ θ ∈ X ∧\n              0 < δ ∧ IsCompact (Metric.closedBall z₀ δ) ∧\n              Metric.closedBall z₀ δ ⊆ W ∧ ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧\n              (∀ z ∈ W, ψ (p₀,z) = (H z).val) ∧\n              (∀ p ∈ U, ∀ z ∈ W, ψ (p,z) ∈ X ∧ Ψ (ψ (p,z)) = z ∧\n                ∀ y ∈ X, (κ p y = 2 ∧ Ψ y = z) ↔ ψ (p,z) = y) ∧\n              let ξ := fun q : D × Z => e (1, ψ q)\n              let ν := fun q : D × Z => (Real.sqrt (G q.1 (ξ q)))⁻¹ • ξ q\n              ContDiffOn ℝ ∞ ν (U ×ˢ W) ∧\n              (∀ q ∈ U ×ˢ W, G q.1 (ν q) = 1 ∧\n                (normedMixedStressPencil (j q.1) (B q.1) (ν q)).ker =\n                  (normedMixedStressPencil (j q.1) (B q.1) (ξ q)).ker ∧\n                finrank ℝ (normedMixedStressPencil (j q.1) (B q.1) (ν q)).ker = 2) ∧\n              ∀ T : Set D, IsCompact T → T ⊆ U → ∀ μ : Measure Z, IsAddHaarMeasure μ →\n                ∃ (C₀ ε : ℝ) (N : ℕ), 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧\n                  ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),\n                    homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →\n                    ∀ t : ℝ, 0 < t → t < ε →\n                      μ {z ∈ Metric.closedBall z₀ δ | |Q (ν (p,z))| ≤ t} ≤\n                        ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))\n  := by\n  run_tac Lean.logInfo m!\"A2-stage: entered proof; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n  intro D E V S Y M _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n    r hr j B p₀ O hO hpO hB honto hsquare e hcorank hn C J hJ\n  run_tac Lean.logInfo m!\"A2-stage: intro complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n  let R := fun p : D => (C p).symm.toContinuousLinearMap\n  let Bfix := fun p : D => (B p).comp (R p)\n  obtain ⟨hbase, hfixedSmooth, _, hker, _⟩ :=\n    fixed_row_data_of_moving_stress_chart j B p₀ hO hpO hB hJ\n  run_tac Lean.logInfo m!\"A2-stage: obtain complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n  have hcenter : Bfix p₀ = B p₀ := hbase\n  have hfixedOnto : Function.Surjective (Bfix p₀) := by\n    rw [hcenter]\n    exact honto\n  have hfixedCorank : finrank ℝ (mixedStressPencil (j p₀) (Bfix p₀) (e (1,0))).ker = r := by\n    rw [hcenter]\n    exact hcorank\n  run_tac Lean.logInfo m!\"A2-stage: central corank complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n  let NormalOnto (T : S →L[ℝ] Y) : Prop :=\n    Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil (j p₀) T (e (1,0)))).comp\n      (mixedStressRieszPencil (j p₀) T))\n  have hfixedNormal : NormalOnto (Bfix p₀) := (congrArg NormalOnto hcenter).mpr hn\n  run_tac Lean.logInfo m!\"A2-stage: normal onto complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n  let Kf (p : D) (ξ : StrongDual ℝ V) : Submodule ℝ (StrongDual ℝ V) :=\n    (mixedStressPencil (j p₀) (Bfix p) ξ).ker\n  let Km (p : D) (ξ : StrongDual ℝ V) : Submodule ℝ (StrongDual ℝ V) :=\n    (normedMixedStressPencil (j p) (B p) ξ).ker\n  have hK : Kf = Km := by\n    funext p ξ\n    change (normedMixedStressPencil (j p₀) (Bfix p) ξ).ker =\n      (normedMixedStressPencil (j p) (B p) ξ).ker\n    exact hker p ξ\n  run_tac Lean.logInfo m!\"A2-stage: kernel equality complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n  -- The kernel family indexes both the codomain of H and the normalized physical readings.\n  let NativeOut (K : D → StrongDual ℝ V → Submodule ℝ (StrongDual ℝ V)) : Prop :=\n    let κ := fun p : D => fun θ : E =>\n      finrank ℝ (K p (e (1,θ)))\n    ∃ (d : ℕ) (U₀ : Set E), IsOpen U₀ ∧ (0 : E) ∈ U₀ ∧\n      (0 : E) ∈ closure (U₀ ∩ {θ : E | κ p₀ θ = 2}) ∧\n      let Z := RectPivotData (r - 2) 2 2 × (Fin d → ℝ)\n      finrank ℝ Z + 5 = finrank ℝ V ∧\n      ∀ θ ∈ U₀, κ p₀ θ = 2 →\n        ∃ (H : OpenPartialHomeomorph Z {y : E // κ p₀ y = 2})\n          (Ψ : E → Z) (z₀ : Z),\n          z₀ ∈ H.source ∧ (H z₀).val = θ ∧ AnalyticAt ℝ Ψ θ ∧\n          ∀ (g : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V\n              (TangentSpace 𝓘(ℝ, V) : M → Type _))\n            (x : D → M) (P : Set D), IsOpen P → p₀ ∈ P →\n            ContMDiffOn 𝓘(ℝ, D) 𝓘(ℝ, V) ∞ x P →\n            let Fₜ := (TangentSpace 𝓘(ℝ, V) : M → Type _)\n            let i := x p₀\n            let P' := P ∩ x ⁻¹' (trivializationAt V Fₜ i).baseSet\n            let A := fun p : D => ContinuousLinearMap.inCoordinates V Fₜ\n              (StrongDual ℝ V) (fun y => StrongDual ℝ (Fₜ y))\n              i (x p) i (x p) (g.inner (x p))\n            let G := fun p : D => LinearMap.BilinMap.toQuadraticMap\n              (CriticalEmbedding.Phase1.dualMetricInCoordinates (A p)).toLinearMap₁₂\n            ∃ (U : Set D) (W : Set Z) (X : Set E) (ψ : D × Z → E) (δ : ℝ),\n              IsOpen U ∧ p₀ ∈ U ∧ U ⊆ O ∩ P' ∧\n              IsOpen W ∧ z₀ ∈ W ∧ W ⊆ H.source ∧ IsOpen X ∧ θ ∈ X ∧\n              0 < δ ∧ IsCompact (Metric.closedBall z₀ δ) ∧\n              Metric.closedBall z₀ δ ⊆ W ∧ ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧\n              (∀ z ∈ W, ψ (p₀,z) = (H z).val) ∧\n              (∀ p ∈ U, ∀ z ∈ W, ψ (p,z) ∈ X ∧ Ψ (ψ (p,z)) = z ∧\n                ∀ y ∈ X, (κ p y = 2 ∧ Ψ y = z) ↔ ψ (p,z) = y) ∧\n              let ξ := fun q : D × Z => e (1, ψ q)\n              let ν := fun q : D × Z => (Real.sqrt (G q.1 (ξ q)))⁻¹ • ξ q\n              ContDiffOn ℝ ∞ ν (U ×ˢ W) ∧\n              (∀ q ∈ U ×ˢ W, G q.1 (ν q) = 1 ∧\n                K q.1 (ν q) = K q.1 (ξ q) ∧\n                finrank ℝ (K q.1 (ν q)) = 2) ∧\n              ∀ T : Set D, IsCompact T → T ⊆ U → ∀ μ : Measure Z, IsAddHaarMeasure μ →\n                ∃ (C₀ ε : ℝ) (N : ℕ), 0 < C₀ ∧ 0 < ε ∧ 0 < N ∧\n                  ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),\n                    homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →\n                    ∀ t : ℝ, 0 < t → t < ε →\n                      μ {z ∈ Metric.closedBall z₀ δ | |Q (ν (p,z))| ≤ t} ≤\n                        ENNReal.ofReal (C₀ * t ^ ((N : ℝ)⁻¹))\n  run_tac Lean.logInfo m!\"A2-stage: NativeOut elaborated; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n  have hfamily : NativeOut Kf :=\n    exists_native_ordinary_family_at_elected_mixedStress_angle (M := M) hr (j p₀) Bfix p₀\n      hO hpO hfixedSmooth hfixedOnto hsquare e hfixedCorank hfixedNormal\n  run_tac Lean.logInfo m!\"A2-stage: hfamily elaborated; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n  have hfinal : NativeOut Km := Eq.mp (congrArg NativeOut hK) hfamily\n  run_tac Lean.logInfo m!\"A2-stage: typed cast complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n  change NativeOut Km\n  run_tac Lean.logInfo m!\"A2-stage: target change complete; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n  run_tac\n    let h : Lean.Ident := Lean.mkIdent `hfinal\n    Lean.Elab.Tactic.withoutRecover do\n      Lean.Elab.Tactic.evalTactic (← `(tactic| exact $h:ident))\n    let goals ← Lean.Elab.Tactic.getUnsolvedGoals\n    unless goals.isEmpty do\n      throwError \"A2-stage: exact left unsolved goals\"\n    Lean.logInfo m!\"A2-stage: exact closed; remaining_user_hb={((← Lean.getRemainingHeartbeats) / 1000)}\"\n\nend CriticalEmbedding.NewBatch01\n",
+    "preserves": "Same 4208-byte A2 head, original Eq.mp, one Fixed call and one AH38 producer call, all NativeOut witnesses and premises.",
+    "changes": "Explicit Lean.Util.Heartbeats import, local 800000 heartbeat budget, eight original stage markers with remaining internal heartbeats /1000, typed NativeOut Km cast, target change, then withoutRecover evalTactic exact using mkIdent hfinal and a check of getUnsolvedGoals before the final marker.",
+    "interpretation": [
+      "Read remaining budget at the preceding stage before blaming the next step. Diagnostic instrumentation itself consumes resources.",
+      "An hfamily marker without a typed-cast marker does not by itself establish a cast bug or justify changing premises.",
+      "If the cast alone is costly with adequate remaining budget, compare a direct same-motive Eq eliminator in a further fresh diagnostic.",
+      "If the target match is costly, consider restricted expansion of NativeOut and Km while retaining dependent let sharing.",
+      "An exact-closed marker records no unsolved tactic goals. It does not alone establish declaration acceptance or identify a later error as kernel failure."
+    ],
+    "API_evidence": [
+      {
+        "repository": "leanprover/lean4",
+        "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "path": "src/Lean/Util/Heartbeats.lean",
+        "git_blob": "41bec21906985cdffc67614bfd80a095258f63de",
+        "bytes": 1902,
+        "sha256": "5260442e9f8f0d41d686418db7317335ae7c5ed0efc91b6c30fa9ebb2df602c9",
+        "checked_line_ranges": [
+          [
+            17,
+            46
+          ]
+        ]
+      },
+      {
+        "repository": "leanprover/lean4",
+        "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "path": "src/Lean/Elab/Tactic/Basic.lean",
+        "git_blob": "fc1cef694b6bd0cea092b380be6226b98bf03132",
+        "bytes": 25612,
+        "sha256": "983fca21c793206cb73fb45d1f1ee62f922b55f3c4c10823330b2f19a19f5a70",
+        "checked_line_ranges": [
+          [
+            70,
+            90
+          ],
+          [
+            184,
+            202
+          ],
+          [
+            378,
+            391
+          ]
+        ]
+      },
+      {
+        "repository": "leanprover/lean4",
+        "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "path": "src/Lean/Elab/Tactic/BuiltinTactic.lean",
+        "git_blob": "d9c4ce60d1060de505789cfdb0c71a1d98dcee8a",
+        "bytes": 30063,
+        "sha256": "21e8b53aec5ff85dd19e15b5ba2eed56d9da9883fdc09b1c410c77b0d1f567b4",
+        "checked_line_ranges": [
+          [
+            673,
+            691
+          ]
+        ]
+      },
+      {
+        "repository": "leanprover/lean4",
+        "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "path": "src/Init/Meta/Defs.lean",
+        "git_blob": "3676599c6dba9924286e3505e8f44355c9290e62",
+        "bytes": 65807,
+        "sha256": "0eaca72186f0ffbabf06707769c041319916d28f557185d865077bfb063fd74d",
+        "checked_line_ranges": [
+          [
+            420,
+            432
+          ],
+          [
+            752,
+            766
+          ]
+        ]
+      }
+    ]
+  },
+  "prior_actual_postpublication_receipts": [
+    {
+      "role": "root",
+      "git_blob": "4dcc420464df109363da84fc759ec24567f98140",
+      "sha256": "6f9f644c7a9b120b46efa16dc9b45ae3416627aaaf3042f83c32c744610075d1",
+      "bytes": 5099,
+      "content": "{\n  \"schema\": \"B01.reference-sheet-reduction.actual-postpublication-root.v1\",\n  \"checked_utc\": \"2026-12-06 09:57:45 UTC\",\n  \"actual_main\": \"14dfb70d7df289c68fc57680ca11e62f2fa0d91a\",\n  \"commit\": \"14dfb70d7df289c68fc57680ca11e62f2fa0d91a\",\n  \"sole_parent\": \"c29a2e4576ae77a33ac5e26565be19cf7c23e4d1\",\n  \"tree\": \"c4f3c862aee36f4831073c79fa67676553ce1c40\",\n  \"compare_to_preparation\": true,\n  \"expected_sha\": \"c29a2e4576ae77a33ac5e26565be19cf7c23e4d1\",\n  \"force\": false,\n  \"ref_update_success\": true,\n  \"packet_git_blob\": \"d92ee1413bf7259c6cb4dbf9f4e97bc0ef52b3b1\",\n  \"packet_sha256\": \"df47eb7204922c6918a5c2e6222f7bc90e0f47a373c058281ed98e3f1d77b88c\",\n  \"recursive_entries\": 11630,\n  \"leaves\": 10998,\n  \"old_leaves_preserved\": 10987,\n  \"modified_old_leaves\": 0,\n  \"deleted_old_leaves\": 0,\n  \"new_only_files\": 11,\n  \"full_remote_new_body_readbacks\": 11,\n  \"new_bytes\": 177497,\n  \"all_new_bodies_literal_equal_to_packet\": true,\n  \"files\": [\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/HANDOFF.md\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 29872,\n      \"git_blob\": \"fef27f2c881d9657bfe34a0c05e0b2d0c22f9fe3\",\n      \"sha256\": \"4951d683c7ded6de205e41466d7a74b197b1c94c71d31ca44833ae9d9dbfe84b\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/INDEPENDENT_REVIEW.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 17453,\n      \"git_blob\": \"22dccf76ef4ff8377a33c2fac5701ac9031c996d\",\n      \"sha256\": \"829c3d9b62e209057fcb7119b9a7aceefcc8766926b5f907592c939e2bd302ae\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/INITIAL_HANDOFF.md\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 29770,\n      \"git_blob\": \"aad1cf117a8b74c0d41bdc91c951f88592f4d6d9\",\n      \"sha256\": \"cbaa40f1057f8bf91e0ec9ae08649fa68909f3fd2c7f1e35665fabae54d9e01e\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/MANIFEST.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 2534,\n      \"git_blob\": \"54fce522c69af369f3442104fa0e12616307a768\",\n      \"sha256\": \"c339dd33e81f68e3a98370b05f15a2f61c6156624dffe7653156b01fa90bc655\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/PROOF_REVIEW.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 2214,\n      \"git_blob\": \"f1d0df694551c5d114a5d441e9498a6b784d2509\",\n      \"sha256\": \"3021cbc64d59c2ef6f661e5bea4cbc59f10e8b7f6978b76e3c85ad7d83d3ac58\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/README.md\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 2703,\n      \"git_blob\": \"114bc58bf2c0d266b8694698468c810e9bb57b6f\",\n      \"sha256\": \"a1941d9aa60b2592c6cfe3529c163d521ef4b7c1d14fa5bca6d78423b4607c82\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/ROOT_SOURCE_REVIEW.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 15262,\n      \"git_blob\": \"ead0f8c41e5ac2ba2de3b5c36aafdd3d8fb3b6ff\",\n      \"sha256\": \"7ca0b1833998d753b4e9e486583c2fca148598e307f912928417990888975aee\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/SOURCE_EVIDENCE.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 61844,\n      \"git_blob\": \"961dc8997b3862582f06713e00134fb9f3d49c49\",\n      \"sha256\": \"2f9495eedf23c305a608ab84398ca1167cdcd1088b6c2b2220fad029bb1f8702\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/STATUS.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 4996,\n      \"git_blob\": \"a30e0e75729e5d19099eda317498f72504a19c98\",\n      \"sha256\": \"65d59d61065ebc597abbc4da4ea104986c57696c8ad023352022a9ae75fd659d\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/previous-6b-postpublication-independent.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 2670,\n      \"git_blob\": \"ddb6c86fd4939719b4dea609f409c0ec009b6b63\",\n      \"sha256\": \"ef54ef321555fa16e6f037630c9dfaaa55ca16d7c4d3be81f1ee41cf3d4ffae3\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/previous-6b-postpublication-root.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"utf8_bytes\": 8179,\n      \"git_blob\": \"3365f140e2f72688d8d8e460de0b7869c3b372f9\",\n      \"sha256\": \"042cf3547ce65ef0432af87c6e898961506556ad0f4415eba355d78aec0c4620\"\n    }\n  ],\n  \"Theorem1\": \"OPEN\",\n  \"new_Lean_declarations\": 0,\n  \"scope\": \"Actual post-CAS GitHub main/commit/tree and each new file body, not only candidate review. AH39 native acceptance remains separate.\"\n}\n"
+    },
+    {
+      "role": "independent",
+      "git_blob": "099beae31b3e733800be66a781a1c2be53c4e396",
+      "sha256": "9167b98a82272d87edd98703385dc8804d0fa7cd6afdc6064467b328c393ac93",
+      "bytes": 5540,
+      "content": "{\n  \"schema\": \"B01.reference-sheet-reduction.independent-postpublication.v1\",\n  \"verdict\": \"PASS_ACTUAL_POSTPUBLICATION\",\n  \"checked_utc\": \"2026-12-06 09:58:14 UTC\",\n  \"repository\": \"yang-wc25/global-isometric-embedding-lean\",\n  \"observed_main\": \"14dfb70d7df289c68fc57680ca11e62f2fa0d91a\",\n  \"commit\": \"14dfb70d7df289c68fc57680ca11e62f2fa0d91a\",\n  \"sole_parent\": \"c29a2e4576ae77a33ac5e26565be19cf7c23e4d1\",\n  \"old_tree\": \"2d5c4da4f091cbad12716819cc02ca08a845e712\",\n  \"new_tree\": \"c4f3c862aee36f4831073c79fa67676553ce1c40\",\n  \"postpublication_source\": \"Fresh GitHub GET for main ref, child and parent commits, both complete recursive trees, exact compare, frozen packet and all 11 child-tree file blobs after publication.\",\n  \"frozen_packet\": {\n    \"git_blob\": \"d92ee1413bf7259c6cb4dbf9f4e97bc0ef52b3b1\",\n    \"sha256\": \"df47eb7204922c6918a5c2e6222f7bc90e0f47a373c058281ed98e3f1d77b88c\",\n    \"bytes\": 192533\n  },\n  \"complete_recursive_tree\": {\n    \"untruncated\": true,\n    \"old_entries\": 11618,\n    \"new_entries\": 11630,\n    \"old_leaves\": 10987,\n    \"new_leaves\": 10998,\n    \"old_leaf_path_type_mode_sha_size_preserved\": 10987\n  },\n  \"compare\": {\n    \"ahead\": 1,\n    \"behind\": 0,\n    \"added\": 11,\n    \"modified\": 0,\n    \"deleted\": 0\n  },\n  \"all_fresh_blob_utf8_literals_match_frozen_packet\": true,\n  \"total_added_bytes\": 177497,\n  \"new_files\": [\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/HANDOFF.md\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 29872,\n      \"sha256\": \"4951d683c7ded6de205e41466d7a74b197b1c94c71d31ca44833ae9d9dbfe84b\",\n      \"git_blob\": \"fef27f2c881d9657bfe34a0c05e0b2d0c22f9fe3\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/INDEPENDENT_REVIEW.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 17453,\n      \"sha256\": \"829c3d9b62e209057fcb7119b9a7aceefcc8766926b5f907592c939e2bd302ae\",\n      \"git_blob\": \"22dccf76ef4ff8377a33c2fac5701ac9031c996d\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/INITIAL_HANDOFF.md\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 29770,\n      \"sha256\": \"cbaa40f1057f8bf91e0ec9ae08649fa68909f3fd2c7f1e35665fabae54d9e01e\",\n      \"git_blob\": \"aad1cf117a8b74c0d41bdc91c951f88592f4d6d9\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/MANIFEST.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 2534,\n      \"sha256\": \"c339dd33e81f68e3a98370b05f15a2f61c6156624dffe7653156b01fa90bc655\",\n      \"git_blob\": \"54fce522c69af369f3442104fa0e12616307a768\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/PROOF_REVIEW.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 2214,\n      \"sha256\": \"3021cbc64d59c2ef6f661e5bea4cbc59f10e8b7f6978b76e3c85ad7d83d3ac58\",\n      \"git_blob\": \"f1d0df694551c5d114a5d441e9498a6b784d2509\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/README.md\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 2703,\n      \"sha256\": \"a1941d9aa60b2592c6cfe3529c163d521ef4b7c1d14fa5bca6d78423b4607c82\",\n      \"git_blob\": \"114bc58bf2c0d266b8694698468c810e9bb57b6f\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/ROOT_SOURCE_REVIEW.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 15262,\n      \"sha256\": \"7ca0b1833998d753b4e9e486583c2fca148598e307f912928417990888975aee\",\n      \"git_blob\": \"ead0f8c41e5ac2ba2de3b5c36aafdd3d8fb3b6ff\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/SOURCE_EVIDENCE.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 61844,\n      \"sha256\": \"2f9495eedf23c305a608ab84398ca1167cdcd1088b6c2b2220fad029bb1f8702\",\n      \"git_blob\": \"961dc8997b3862582f06713e00134fb9f3d49c49\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/STATUS.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 4996,\n      \"sha256\": \"65d59d61065ebc597abbc4da4ea104986c57696c8ad023352022a9ae75fd659d\",\n      \"git_blob\": \"a30e0e75729e5d19099eda317498f72504a19c98\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/previous-6b-postpublication-independent.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 2670,\n      \"sha256\": \"ef54ef321555fa16e6f037630c9dfaaa55ca16d7c4d3be81f1ee41cf3d4ffae3\",\n      \"git_blob\": \"ddb6c86fd4939719b4dea609f409c0ec009b6b63\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/previous-6b-postpublication-root.json\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"bytes\": 8179,\n      \"sha256\": \"042cf3547ce65ef0432af87c6e898961506556ad0f4415eba355d78aec0c4620\",\n      \"git_blob\": \"3365f140e2f72688d8d8e460de0b7869c3b372f9\"\n    }\n  ],\n  \"scope\": \"11 new documents confined to CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/. AH39 sources, existing claims, default imports and Theorem 1 status are unchanged.\",\n  \"lean_commands_by_reviewer\": 0,\n  \"remote_writes_by_reviewer\": 0\n}\n"
+    }
+  ],
+  "coordination_snapshot": {
+    "comments": 580,
+    "ordered_id_body_sha256": "80040af87ae8a82edb5bbfc552763f0c1d81d4078823546b4c15182a4c416d66",
+    "latest_comment": 7455572898
+  },
+  "next_gates": [
+    "Use only the same selected execution environment when it is available; inspect the old label's actual raw log, receipt and output before assigning any result.",
+    "Keep source restoration and new diagnostics distinct from historical raw evidence. Preserve all extant failed attempts.",
+    "Re-establish the shared-lock and exact toolchain/dependency/source guards; use one fresh unique job label. Do not bypass another team's lock.",
+    "Run the proposed diagnostic only as a copy of A2 and select a minimal body repair from actual output.",
+    "After all four author sources pass, freeze the final four files and original public head, run independent fresh-prefix checks, explicit All/Checks, default lake build, and fresh full-type/#print axioms queries before any AH39 proof publication."
+  ],
+  "stopping_conditions_met": false,
+  "prepublication_review_correction": {
+    "prior_packet_blob": "cd83cf4cd5c9da9a63b670feb6cd62c5674d6950",
+    "prior_packet_sha256": "83e39a20eebadf00cf5d20941403168439815903cd9a91edbcad396812145e53",
+    "issue": "The first preparation draft put display shorthand in a command field without distinguishing it from original argv.",
+    "correction": "Record it as non-replayable display_summary, leave exact invocation unavailable, and require verified absolute executable/prefix paths for a fresh run. No inference about the old native outcome is added.",
+    "old_native_result": "UNKNOWN",
+    "canonical_sources_changed": false,
+    "diagnostic_text_changed": false,
+    "prior_post_receipts_changed": false
+  }
+}
