@@ -1,0 +1,95 @@
+{
+  "scope": "FB1\u20132",
+  "base_main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "success": {
+    "receipt_sha256": "e6873146457cc9c2c4873869c719f97ce2026b7d7c751018f886316c1f428753",
+    "runner_sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+    "snapshot_manifest_sha256": "4f28bb4f65db9bfd9673c15a61224039d03718579ceb212e205e3fd6d92ce5ea",
+    "processes": {
+      "lake": {
+        "sha256": "af6e59282b274dc0cf4fe08419c5109881fca4db036e171efd639168b1848ce8",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 20.18
+      },
+      "strict-FinitePhysicalChange": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 9.88
+      },
+      "strict-FinitePhysicalChangeChecks": {
+        "sha256": "865e905bd4afa9e412ad40990a5c712ce6eb2bd391144a96f89f460f6d8108fd",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 7.94
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 3,
+  "sources": {
+    "FinitePhysicalChange": {
+      "sha256": "07c4527d6685a0aca0d8d0ad8cbeef2f33f9bf9889e5a3f981898a1519074be8",
+      "public": [
+        "CriticalEmbedding.NewBatch09.originalResidual_range_update_eq_sum_sub_cross"
+      ],
+      "forbidden": []
+    },
+    "FinitePhysicalChangeChecks": {
+      "sha256": "4d9f3c26d69e27641c8e553c10fc55aea7f969982e937138a039257fc1802ede",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.originalResidual_range_update_eq_sum_sub_cross"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 93,
+      "name": "GlobalEmbedding.Offline.inducedMetric_actual_update",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 94,
+      "name": "GlobalEmbedding.Offline.metricCrossTerm_sub_left",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 95,
+      "name": "GlobalEmbedding.Offline.inducedMetric_const_rescale",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 96,
+      "name": "CriticalEmbedding.NewBatch09.originalResidual_range_update_eq_sum_sub_cross",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 1,
+  "query_count": 4,
+  "reused": [
+    "GlobalEmbedding.Offline.inducedMetric_actual_update",
+    "GlobalEmbedding.Offline.inducedMetric_const_rescale",
+    "GlobalEmbedding.Offline.metricCrossTerm_sub_left"
+  ],
+  "lake_jobs": 2668,
+  "every_query_reports_all_three": true
+}

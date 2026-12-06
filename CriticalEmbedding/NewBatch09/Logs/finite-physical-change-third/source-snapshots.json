@@ -1,0 +1,17 @@
+{
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/sources/FinitePhysicalChange.lean.txt",
+      "sha256": "07c4527d6685a0aca0d8d0ad8cbeef2f33f9bf9889e5a3f981898a1519074be8"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChangeChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/sources/FinitePhysicalChangeChecks.lean.txt",
+      "sha256": "4d9f3c26d69e27641c8e553c10fc55aea7f969982e937138a039257fc1802ede"
+    }
+  ],
+  "runner_sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+  "project_input_count": 5,
+  "snapshotted_before_first_command": true
+}

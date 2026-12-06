@@ -1,0 +1,11 @@
+{
+  "issue": 1,
+  "comment_id": 7448326282,
+  "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7448326282",
+  "main": "2de2f3e8d384b3edb841d19e9eaebbd993950c5c",
+  "claim_count_before_post": 512,
+  "plan_sha256": "1229a0ae115a118d18fd79d0c80e5e7178a30c1d42c181c26a19f8ad187bf246",
+  "phase1_sha256": "b8879963498c28938e063da23e6dd27633f7a15bdae20b1dc8442a0f2a3bd4f1",
+  "complete_public_head_sha256": "66c9223c862a0e3dfc7d49964ff5b04af8c352b269f94289fcd0e0b8de26968b",
+  "production_absent_at_registration": true
+}

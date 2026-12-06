@@ -1,0 +1,86 @@
+{
+  "queued_unix": 1796516058.2902408,
+  "base_main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "FinitePhysicalChange": "07c4527d6685a0aca0d8d0ad8cbeef2f33f9bf9889e5a3f981898a1519074be8",
+    "FinitePhysicalChangeChecks": "4d9f3c26d69e27641c8e553c10fc55aea7f969982e937138a039257fc1802ede"
+  },
+  "project_source_sha256": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChangeChecks.lean": "4d9f3c26d69e27641c8e553c10fc55aea7f969982e937138a039257fc1802ede",
+    "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.lean": "07c4527d6685a0aca0d8d0ad8cbeef2f33f9bf9889e5a3f981898a1519074be8",
+    "CriticalEmbedding/Installation/Bridges.lean": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b"
+  },
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.FinitePhysicalChangeChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796516058.2911074,
+      "finished_unix": 1796516078.4738204,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/lake.log",
+      "log_sha256": "af6e59282b274dc0cf4fe08419c5109881fca4db036e171efd639168b1848ce8"
+    },
+    {
+      "name": "strict-FinitePhysicalChange",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.lean"
+      ],
+      "started_unix": 1796516089.215784,
+      "finished_unix": 1796516099.0949588,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/strict-FinitePhysicalChange.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-FinitePhysicalChangeChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChangeChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChangeChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChangeChecks.lean"
+      ],
+      "started_unix": 1796516099.0966785,
+      "finished_unix": 1796516107.031722,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/strict-FinitePhysicalChangeChecks.log",
+      "log_sha256": "865e905bd4afa9e412ad40990a5c712ce6eb2bd391144a96f89f460f6d8108fd"
+    }
+  ],
+  "scope": "FB1\u20132 actual same-base finite physical changes with all mixed terms",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+  "lock_acquired_unix": 1796516058.2907777,
+  "finished_unix": 1796516107.0326223,
+  "passed": true
+}

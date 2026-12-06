@@ -1,0 +1,21 @@
+# Independent audit of finite physical residual changes
+
+The kernel accepted one whole-tensor identity, \(\Delta_F(\sum_{i<m}N_i)=\sum_{i<m}\Delta_F(N_i)-\mu^2\sum_{j<i<m}C(N_j,N_i)\). Here \(\Delta_F(N)=R_g(F+\mu N)-R_g(F)\), with \(R_g(P)=g-\operatorname{Gram}(dP)\), and \(C\) is the existing physical cross tensor. Both the prescribed metric and the base map are the same in every term. [Public source](Normal/FinitePhysicalChange.lean) · [Registered head](FINITE_PHYSICAL_CHANGE_PLAN.md)
+
+In \(C(N_j,N_i)(v,w)\) the first inner product reads \(dN_j(v),dN_i(w)\), and the second reads \(dN_i(v),dN_j(w)\). The proof counts each pair once using \(j<i\). No disjoint-support restriction is required. The identity holds for arbitrary real \(\mu\), including zero and negative values. The smoothness assumption on the family ends at \(i<m\). It applies to zero-dimensional manifolds and empty batches. Pricing the interactions and obtaining the Q04 gain remain separate analytic tasks. [Finite family implementation](Normal/FinitePhysicalChange.lean)
+
+## Actual checks
+
+1. The first anonymous consumer applies the public theorem to two genuine smooth physical maps, with arbitrary common base \(F\), and recovers exactly one complete cross tensor at coefficient \(-\mu^2\).
+2. The second uses the actual identity map \(P\) on \(E^1\), a prescribed smooth metric \(g\), amplitude \(2\), and old map \(3P\). On the unit tangent vector at the origin, the update by \(2P\) changes the residual by \(-16\), while the update by \(-2P\) changes it by \(8\). Repeating \(P\) gives simultaneous change \(-40\), eight below the sum of independent changes. Taking \(P,-P\) restores the original endpoint and gives zero, eight above that sum. The native manifold derivative of \(P\) evaluated at the typed tangent vector and its canonical target cast supplies the unit Gram reading.
+3. The last consumer checks the original residual at a zero-amplitude endpoint and at an empty-prefix endpoint. It proves zero on both arbitrary tangent slots of the physical covariant section. [All three consumers](Normal/FinitePhysicalChangeChecks.lean)
+
+## Verification history
+
+| Attempt | Actual commands | Result |
+|---|---|---|
+| First | Lake, 15.09 seconds | Exit 1. Five diagnostics occurred at four producer proof locations. Typeclass cancellation on the dependent bilinear form, the zero cross term, an underinstantiated subtraction rewrite, and the zero-prefix identity were repaired by evaluating at arbitrary slots. The consumer did not run. Its zero/empty proof was adjusted preventively using the same scalar-slot cancellation. [First receipt](Logs/finite-physical-change-first/receipts.json) |
+| Second | Lake, 26.63 seconds | Exit 1. The producer built. The consumer failed to rewrite the actual identity Gram when the model-space vector and its tangent-space type were compared under restricted transparency. This run also reported an unused manifold instance in each of two private auxiliary proofs. [Second receipt](Logs/finite-physical-change-second/receipts.json) |
+| Third | Lake, 20.18 seconds. Strict producer, 9.88 seconds. Strict consumer, 7.94 seconds. | All three exited 0. The revised example evaluated the native derivative identity on a vector explicitly typed in the tangent space. The two private statements omitted their unused section instance. The public theorem header and all three consumer statements were preserved. [Third receipt](Logs/finite-physical-change-third/receipts.json) |
+
+The coordinator preserved six source snapshots and three runner snapshots across the three attempts. Each actual command froze five recursive project source files and three build controls. The final Lake result covered 2,668 jobs. The final strict runs were fresh and emitted no warnings. The final Lake and strict outputs agree on the full native public type and all four axiom queries. Each reported exactly \(\mathrm{propext}\), \(\mathrm{Classical.choice}\), and \(\mathrm{Quot.sound}\). The successful scan covers the public theorem and the three reused physical identities for the actual induced-metric update, first-slot subtraction, and constant rescaling. [Audit receipt](Logs/finite-physical-change-audit.json) · [Source scan](Logs/finite-physical-change-source-scan.json) · [Reproducible validator](Verification/validate_finite_physical_change.py)

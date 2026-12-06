@@ -1,0 +1,15 @@
+@originalResidual_range_update_eq_sum_sub_cross : ∀ {n : ℕ} {M : Type u_2} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace D M] [inst_2 : IsManifold 𝓘(ℝ, D) ∞ M]
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ, D) ∞ D (TangentSpace 𝓘(ℝ, D))) (m : ℕ) (F : M → Y) (N : ℕ → M → Y),
+  ContMDiff 𝓘(ℝ, D) 𝓘(ℝ, Y) ∞ F →
+    (∀ i < m, ContMDiff 𝓘(ℝ, D) 𝓘(ℝ, Y) ∞ (N i)) →
+      ∀ (μ : ℝ),
+        originalResidual g (F + μ • ∑ i ∈ Finset.range m, N i) - originalResidual g F =
+          ∑ i ∈ Finset.range m, (originalResidual g (F + μ • N i) - originalResidual g F) -
+            μ ^ 2 • ∑ i ∈ Finset.range m, ∑ j ∈ Finset.range i, metricCrossTerm (N j) (N i)
+'GlobalEmbedding.Offline.inducedMetric_actual_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.metricCrossTerm_sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.inducedMetric_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.originalResidual_range_update_eq_sum_sub_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

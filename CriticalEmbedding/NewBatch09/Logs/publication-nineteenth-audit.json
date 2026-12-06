@@ -1,0 +1,302 @@
+{
+  "scope": "original35",
+  "base_main": "2de2f3e8d384b3edb841d19e9eaebbd993950c5c",
+  "manifest_sha256": "6bc20e83fb655dd0dd543becfc00653d93a35d9d9375c1e21544d420fc33b621",
+  "serialized_payload_sha256": "d1af01ffdb0cdcd287ac71a643e3e6b77306debf61535a720f0b1895f54df63b",
+  "serialized_payload_utf8_bytes": 321780,
+  "serialized_payload_codepoints": 318229,
+  "net_file_utf8_bytes": 309821,
+  "net_file_codepoints": 306270,
+  "file_count": 35,
+  "changes": {
+    "modified": 2,
+    "added": 33
+  },
+  "modified_files": [
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+    "CriticalEmbedding/NewBatch09/README.md"
+  ],
+  "lean_source_sha256": {
+    "FinitePhysicalChange": "07c4527d6685a0aca0d8d0ad8cbeef2f33f9bf9889e5a3f981898a1519074be8",
+    "FinitePhysicalChangeChecks": "4d9f3c26d69e27641c8e553c10fc55aea7f969982e937138a039257fc1802ede"
+  },
+  "verified_file_digests": {
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md": {
+      "sha256": "091d4c114fb55642ea53dae4c273f48c17b8519c63180f50a70d520f326a284f",
+      "git_blob": "796a0b72e260153c6aca75da7e6f0c6029d36402",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_BUDGET_PLAN.md": {
+      "sha256": "1229a0ae115a118d18fd79d0c80e5e7178a30c1d42c181c26a19f8ad187bf246",
+      "git_blob": "96c94b7b241b893eadc6fcd41bb5f99529831b08",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_CHANGE_AUDIT.md": {
+      "sha256": "4550dfa31da93ab66085a23a0741bf1bd31d41368861ddca1b5cda7aba668ec8",
+      "git_blob": "e51067d9f03c3a7f0773c0fbd9c24191a3537c83",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-budget-phase1.json": {
+      "sha256": "b8879963498c28938e063da23e6dd27633f7a15bdae20b1dc8442a0f2a3bd4f1",
+      "git_blob": "5d4443068af08cd24f1fb86b6654222c1a979413",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-budget-registration.json": {
+      "sha256": "4d14dc9e39e071b0f75fbb74c92349d3123a0bd9fcc1d143e9a663f1a0388684",
+      "git_blob": "d9d4c71a03d2e57ab046ead2216aa9afd7046ccb",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-audit.json": {
+      "sha256": "7c69dedeea4699c55d215146a65d26c88d7b622cb2bb76f8b4642af155f47486",
+      "git_blob": "a2b3a72c9574c41eb68210e628d1345c3068dd03",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/lake.log": {
+      "sha256": "15c5e19243f32bd65c5009ffc99ac0338f803106dfcf6ec640b067516219c36d",
+      "git_blob": "861bf10cf89d0a0ea02399178bafc7ebfea6e935",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/receipts.json": {
+      "sha256": "7dcc48da3d9d4ae6ff270cd3e351df2bb08a15a0bc6f73fd889120a4e440f316",
+      "git_blob": "48620467089af4972fd74dd51993181a5cc35ec6",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/runner.py": {
+      "sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+      "git_blob": "8eb11ad1faf32320d4efd3f329ffc27e1f29064b",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/source-snapshots.json": {
+      "sha256": "29d75228975f61695b191594666662dc804282bd1b3eb0d3667b96cfbd48c81e",
+      "git_blob": "f1d946872deb94ca57f5cb53459e79292fe53aca",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/sources/FinitePhysicalChange.lean.txt": {
+      "sha256": "c0b5c5c8cfae8bc38a7a8d21f1397f65e9620a7d8a6d4471e7f97d1cad65bcd4",
+      "git_blob": "6fe711b6afcb5d6b74458dd1be56e627a719cc36",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-first/sources/FinitePhysicalChangeChecks.lean.txt": {
+      "sha256": "796fab9fdd49862c68777e9ed8a9ae86079396e0bc38fbf4e8bd78ea2b41dd52",
+      "git_blob": "b0254dc04fc34dab39afcf04da23bb5bc3a8fe6b",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/lake.log": {
+      "sha256": "67c36788873f53dc1f8262e394e4337bd6c10eba69d0f9a3bf491da2e097be00",
+      "git_blob": "40af859b81971efbe2a206fe6cf5a2a5061fc8a9",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/receipts.json": {
+      "sha256": "b7fa4be9e1f84ec01cc966035acd66dc0ea46e44f8e8e2abd313d495c33d5607",
+      "git_blob": "043d82b9084cdeea4c19ddea3590c029d286892a",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/runner.py": {
+      "sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+      "git_blob": "8eb11ad1faf32320d4efd3f329ffc27e1f29064b",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/source-snapshots.json": {
+      "sha256": "0dd3aa2aaa360b6228b096abb2828f6d01fe2eaa583304a180ad220c7ca1b423",
+      "git_blob": "bb554d5acc5ef290295088a7eab4a24ea07c1242",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/sources/FinitePhysicalChange.lean.txt": {
+      "sha256": "a9b1b248528cf997bb735c0c6d0447df258fe9facaed7120c1cb74fc4bc86505",
+      "git_blob": "bcd392576e999ec34d1baa6627768b1cc40d8961",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/sources/FinitePhysicalChangeChecks.lean.txt": {
+      "sha256": "1ac5fbc45310fcbc54190378ad7ab3e283861617dda0097851bdc4bae0f0ef2e",
+      "git_blob": "0b9ac650c581345be0da52199f307c077ebdf59e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-source-scan.json": {
+      "sha256": "505472db408e69033350504013f98978e751418549045a8143533ee4fce95c9e",
+      "git_blob": "7c13ef59d16306a9af1081033c0846a45f105eb0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/lake.log": {
+      "sha256": "af6e59282b274dc0cf4fe08419c5109881fca4db036e171efd639168b1848ce8",
+      "git_blob": "5e7f94edf8def06a7e0f5dab0d56d973b4fcd9bd",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/receipts.json": {
+      "sha256": "e6873146457cc9c2c4873869c719f97ce2026b7d7c751018f886316c1f428753",
+      "git_blob": "0bee74b6b910ee887a0bd0235df85d923ccfef26",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/runner.py": {
+      "sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+      "git_blob": "8eb11ad1faf32320d4efd3f329ffc27e1f29064b",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/source-snapshots.json": {
+      "sha256": "4f28bb4f65db9bfd9673c15a61224039d03718579ceb212e205e3fd6d92ce5ea",
+      "git_blob": "d8993ec095f8abc7a328e79830bef63a71357c86",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/sources/FinitePhysicalChange.lean.txt": {
+      "sha256": "07c4527d6685a0aca0d8d0ad8cbeef2f33f9bf9889e5a3f981898a1519074be8",
+      "git_blob": "80d9b7d0f4b5eda6f9f166014a5b929eb9c9b7f5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/sources/FinitePhysicalChangeChecks.lean.txt": {
+      "sha256": "4d9f3c26d69e27641c8e553c10fc55aea7f969982e937138a039257fc1802ede",
+      "git_blob": "0c897750701a8ce38bf551a92573cb7148464add",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/strict-FinitePhysicalChange.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-third/strict-FinitePhysicalChangeChecks.log": {
+      "sha256": "865e905bd4afa9e412ad40990a5c712ce6eb2bd391144a96f89f460f6d8108fd",
+      "git_blob": "3bcd29fdf80c56510b8ac6df7fbdfd0020253aa5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/main-sync-2de.json": {
+      "sha256": "53537dc1748b7b7695d0e5e0968803da3801510dba551d5fa7b5b0e8f906bbb4",
+      "git_blob": "1932dee3eeda3f5f9d1678d872cef3c448d63fae",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/publication-readback-eighteenth.json": {
+      "sha256": "5a89fae812ed5fbc0130f8d54e4b2c0d297c6c1a5c8cd466aca0d2a729c6f511",
+      "git_blob": "e370c24e539af39ef7ec5c160657538ce9501aaa",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.lean": {
+      "sha256": "07c4527d6685a0aca0d8d0ad8cbeef2f33f9bf9889e5a3f981898a1519074be8",
+      "git_blob": "80d9b7d0f4b5eda6f9f166014a5b929eb9c9b7f5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChangeChecks.lean": {
+      "sha256": "4d9f3c26d69e27641c8e553c10fc55aea7f969982e937138a039257fc1802ede",
+      "git_blob": "0c897750701a8ce38bf551a92573cb7148464add",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/README.md": {
+      "sha256": "cfc5a1cdc8d350e0e190a0915f42dcf7ac4b7fa9b7ced17dc1a48941ea310c36",
+      "git_blob": "7b8e68efb81697c6b829b1f0c0f4d48f9a647548",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/FINITE_PHYSICAL_CHANGE_BUILD_REPORT.md": {
+      "sha256": "293200c5e4f63de5f8f911d4fa43d2883dc4aa0add8cf03e50d4576f7374eeb4",
+      "git_blob": "f5c234f9c38118b1c7e6f79467edd1c6755afbe5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/validate_finite_physical_change.py": {
+      "sha256": "e588eacfda64eb797c08f181259c4e0808f41b1681b5b9936002f4e86db47801",
+      "git_blob": "1ec36cd62d94ce4a9cbf970f8d9fbb91617388ec",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/verify_finite_physical_change.py": {
+      "sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+      "git_blob": "8eb11ad1faf32320d4efd3f329ffc27e1f29064b",
+      "status": "added"
+    }
+  },
+  "cumulative": {
+    "lean_sources": 112,
+    "distinct_public": 233,
+    "axiom_queries": 314,
+    "reused_queries": 81
+  },
+  "baseline_own_files": 1111,
+  "non_document_unchanged": 1109,
+  "actual_compiler_attempts": {
+    "first": {
+      "receipt_sha256": "7dcc48da3d9d4ae6ff270cd3e351df2bb08a15a0bc6f73fd889120a4e440f316",
+      "runner_sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+      "snapshot_manifest_sha256": "29d75228975f61695b191594666662dc804282bd1b3eb0d3667b96cfbd48c81e",
+      "processes": {
+        "lake": {
+          "sha256": "15c5e19243f32bd65c5009ffc99ac0338f803106dfcf6ec640b067516219c36d",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 15.09
+        }
+      }
+    },
+    "second": {
+      "receipt_sha256": "b7fa4be9e1f84ec01cc966035acd66dc0ea46e44f8e8e2abd313d495c33d5607",
+      "runner_sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+      "snapshot_manifest_sha256": "0dd3aa2aaa360b6228b096abb2828f6d01fe2eaa583304a180ad220c7ca1b423",
+      "processes": {
+        "lake": {
+          "sha256": "67c36788873f53dc1f8262e394e4337bd6c10eba69d0f9a3bf491da2e097be00",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 26.63
+        }
+      }
+    },
+    "third": {
+      "receipt_sha256": "e6873146457cc9c2c4873869c719f97ce2026b7d7c751018f886316c1f428753",
+      "runner_sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+      "snapshot_manifest_sha256": "4f28bb4f65db9bfd9673c15a61224039d03718579ceb212e205e3fd6d92ce5ea",
+      "processes": {
+        "lake": {
+          "sha256": "af6e59282b274dc0cf4fe08419c5109881fca4db036e171efd639168b1848ce8",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 20.18
+        },
+        "strict-FinitePhysicalChange": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 9.88
+        },
+        "strict-FinitePhysicalChangeChecks": {
+          "sha256": "865e905bd4afa9e412ad40990a5c712ce6eb2bd391144a96f89f460f6d8108fd",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 7.94
+        }
+      }
+    }
+  },
+  "total_actual_processes": 5,
+  "precommand_sources": 6,
+  "precommand_runners": 3,
+  "checked_public": 1,
+  "anonymous_regressions": 3,
+  "native_queries": 4,
+  "external_queries": [
+    "GlobalEmbedding.Offline.inducedMetric_actual_update",
+    "GlobalEmbedding.Offline.inducedMetric_const_rescale",
+    "GlobalEmbedding.Offline.metricCrossTerm_sub_left"
+  ],
+  "all_actual_axioms_standard_three": true,
+  "project_inputs_each_attempt": 5,
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "independent_plan_header": "5f6be617bf19f642480a405f7c6fb82f881a1f28d826eb77fcab067f0ef37c78",
+  "math_boundary": "Each pair j<i contributes both true map-derivative orders once with the raw residual factor minus mu squared. No cross-size estimate or gain is claimed in FB.",
+  "all_payload_markdown_links": {
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md": 0,
+    "CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_BUDGET_PLAN.md": 0,
+    "CriticalEmbedding/NewBatch09/FINITE_PHYSICAL_CHANGE_AUDIT.md": 10,
+    "CriticalEmbedding/NewBatch09/README.md": 0,
+    "CriticalEmbedding/NewBatch09/Verification/FINITE_PHYSICAL_CHANGE_BUILD_REPORT.md": 41
+  },
+  "total_markdown_links": 51,
+  "prior_postreadback": {
+    "commit": "7b318b60e5a9b453e08a76d76500ca70d4e5832f",
+    "preaudit": 48,
+    "full_postreadback": 51
+  },
+  "foreign_sync_files": 64,
+  "FL_scope": "Three planning records only, two paths absent at phase one and registration. Later local FL sources are outside this payload.",
+  "passed": true,
+  "independent_remote_compare": {
+    "base": "7b318b60e5a9b453e08a76d76500ca70d4e5832f",
+    "head": "2de2f3e8d384b3edb841d19e9eaebbd993950c5c",
+    "all_64_paths_statuses_and_git_blobs_match": true
+  }
+}

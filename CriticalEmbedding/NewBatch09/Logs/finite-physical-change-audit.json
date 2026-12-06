@@ -1,0 +1,168 @@
+{
+  "scope": "FB1\u20132",
+  "base_main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "success": {
+    "receipt_sha256": "e6873146457cc9c2c4873869c719f97ce2026b7d7c751018f886316c1f428753",
+    "runner_sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+    "snapshot_manifest_sha256": "4f28bb4f65db9bfd9673c15a61224039d03718579ceb212e205e3fd6d92ce5ea",
+    "processes": {
+      "lake": {
+        "sha256": "af6e59282b274dc0cf4fe08419c5109881fca4db036e171efd639168b1848ce8",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 20.18
+      },
+      "strict-FinitePhysicalChange": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 9.88
+      },
+      "strict-FinitePhysicalChangeChecks": {
+        "sha256": "865e905bd4afa9e412ad40990a5c712ce6eb2bd391144a96f89f460f6d8108fd",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 7.94
+      }
+    }
+  },
+  "passed": true,
+  "failed_attempts": {
+    "first": {
+      "receipt_sha256": "7dcc48da3d9d4ae6ff270cd3e351df2bb08a15a0bc6f73fd889120a4e440f316",
+      "runner_sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+      "snapshot_manifest_sha256": "29d75228975f61695b191594666662dc804282bd1b3eb0d3667b96cfbd48c81e",
+      "processes": {
+        "lake": {
+          "sha256": "15c5e19243f32bd65c5009ffc99ac0338f803106dfcf6ec640b067516219c36d",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 15.09
+        }
+      }
+    },
+    "second": {
+      "receipt_sha256": "b7fa4be9e1f84ec01cc966035acd66dc0ea46e44f8e8e2abd313d495c33d5607",
+      "runner_sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+      "snapshot_manifest_sha256": "0dd3aa2aaa360b6228b096abb2828f6d01fe2eaa583304a180ad220c7ca1b423",
+      "processes": {
+        "lake": {
+          "sha256": "67c36788873f53dc1f8262e394e4337bd6c10eba69d0f9a3bf491da2e097be00",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 26.63
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "FinitePhysicalChange": "07c4527d6685a0aca0d8d0ad8cbeef2f33f9bf9889e5a3f981898a1519074be8",
+    "FinitePhysicalChangeChecks": "4d9f3c26d69e27641c8e553c10fc55aea7f969982e937138a039257fc1802ede"
+  },
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "local_project_inputs_each_attempt": 5,
+  "public_producers": 1,
+  "anonymous_regressions": 3,
+  "source_snapshots": 6,
+  "archived_runners": 3,
+  "actual_processes": 5,
+  "exact_registered_header_sha256": "5f6be617bf19f642480a405f7c6fb82f881a1f28d826eb77fcab067f0ef37c78",
+  "lake_jobs": 2668,
+  "query_count": 4,
+  "exact_axiom_sets": {
+    "GlobalEmbedding.Offline.inducedMetric_actual_update": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GlobalEmbedding.Offline.metricCrossTerm_sub_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GlobalEmbedding.Offline.inducedMetric_const_rescale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.originalResidual_range_update_eq_sum_sub_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "module_warnings": {
+    "first": [],
+    "second": [
+      "warning: CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.lean:24:8: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch09.Normal.FinitePhysicalChange.0.CriticalEmbedding.NewBatch09.cross_same_scale`:",
+      "warning: CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.lean:43:8: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch09.Normal.FinitePhysicalChange.0.CriticalEmbedding.NewBatch09.cross_range_left`:"
+    ],
+    "third": []
+  },
+  "source_changes": {
+    "first_to_second": [
+      [
+        [
+          34,
+          34,
+          34,
+          41
+        ],
+        [
+          46,
+          46,
+          53,
+          59
+        ],
+        [
+          82,
+          83,
+          95,
+          103
+        ],
+        [
+          101,
+          101,
+          121,
+          126
+        ]
+      ],
+      [
+        [
+          72,
+          72,
+          72,
+          81
+        ]
+      ]
+    ],
+    "second_to_third": [
+      [
+        [
+          24,
+          23,
+          24,
+          24
+        ],
+        [
+          43,
+          42,
+          44,
+          44
+        ]
+      ],
+      [
+        [
+          50,
+          55,
+          50,
+          60
+        ]
+      ]
+    ]
+  }
+}

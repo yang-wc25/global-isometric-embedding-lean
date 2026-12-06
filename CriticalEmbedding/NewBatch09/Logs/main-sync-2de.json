@@ -1,0 +1,351 @@
+{
+  "base": "7b318b60e5a9b453e08a76d76500ca70d4e5832f",
+  "head": "2de2f3e8d384b3edb841d19e9eaebbd993950c5c",
+  "tree": "1cd0251254eae66d273b900f0504fc3955eead27",
+  "commits": [
+    "2de2f3e8d384b3edb841d19e9eaebbd993950c5c"
+  ],
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch05/AUDIT_TORUS_SMOOTHNESS.md",
+      "status": "added",
+      "sha": "291d093cf324e625348e8042c05495139d442e4b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/AllTorusSmoothness.lean",
+      "status": "added",
+      "sha": "9effcbb892d0ea7ff94379b34d802edb8e4766b6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/CLAIM.md",
+      "status": "modified",
+      "sha": "523b08ae7ec1453fcd97a3eb7e44b42e6598f3f0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/COMPACT_ANGULAR_MODULUS_REUSE.md",
+      "status": "added",
+      "sha": "a611316cd834b83466b7368e454f63ce59619852"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean",
+      "status": "added",
+      "sha": "380637295d6f1fbb5e3d0e07b6d03a859d097ab7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/DEPENDENCIES.md",
+      "status": "modified",
+      "sha": "ade77150fb8c6925cf79ff86a92571a30283efd9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/PHYSICAL_OPERATOR_NORM_REUSE.md",
+      "status": "added",
+      "sha": "cef790bfc090470ea49c0a4f666c0f67b3fb65fc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/README.md",
+      "status": "modified",
+      "sha": "14cc689dde5c18fcdca257b955d1a72f7ce934e1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/TORUS_SMOOTHNESS_PACKET_PLAN.md",
+      "status": "added",
+      "sha": "930e42531ac020b88874d6f29bc0be3fb74a6bb7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/TorusSmoothness.lean",
+      "status": "added",
+      "sha": "330e3b714634c9406fadaf2a4f53a826860817ac"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/VERIFICATION.md",
+      "status": "modified",
+      "sha": "ecf5f8960072a859a98829c3538bbb49d10742fc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksTorusSmoothness-01.lean",
+      "status": "added",
+      "sha": "272e3e0265c5476c1585dfc12195ec0c224a01ee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksTorusSmoothness-02.lean",
+      "status": "added",
+      "sha": "380637295d6f1fbb5e3d0e07b6d03a859d097ab7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSmoothness-01.lean",
+      "status": "added",
+      "sha": "d861a89e9d1d77c01f4df89030716635c85fabe9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSmoothness-02.lean",
+      "status": "added",
+      "sha": "330e3b714634c9406fadaf2a4f53a826860817ac"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/TorusSmoothnessReader-01.lean",
+      "status": "added",
+      "sha": "618a38d7c67f79c9c0371e53e928f43fdd08f916"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/checks-torus-smoothness-independent-01.json",
+      "status": "added",
+      "sha": "3f1d93f30f8f6b4f1312a6d43cf4006bd382e5fc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/checks-torus-smoothness-independent-01.log",
+      "status": "added",
+      "sha": "5c6f988eb20f0bf51f313f19dc4aaf1c2fa7ec6c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/checks-torus-smoothness-independent-02.json",
+      "status": "added",
+      "sha": "c30fd83dc7542cdca9b3ec203947f0f0380e43e8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/checks-torus-smoothness-independent-02.log",
+      "status": "added",
+      "sha": "b215e54a27b1d41fa1cce90d84b725fe09170425"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/checks-torus-smoothness-root-review-01.json",
+      "status": "added",
+      "sha": "8fe2e53e6a5e24058f60aef210475c08905de5e6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/main-sync-49.json",
+      "status": "added",
+      "sha": "91f467d48b84954be0802b959c29d8a29fc6026e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/main-sync-50.json",
+      "status": "added",
+      "sha": "51c51b8a9ffc1af30bf0841d030e180c11bf17bb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/main-sync-51.json",
+      "status": "added",
+      "sha": "0ffd655431948f7e1940587d50c841886a26b255"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/main-sync-52.json",
+      "status": "added",
+      "sha": "f7efe1bc6e62e3fbd5b5fd47ac189fcc62084d45"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/main-sync-53.json",
+      "status": "added",
+      "sha": "7e706493d38e19b82de88f700cbbc9cd3feb8491"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet10-post-readback-lake-scope.json",
+      "status": "added",
+      "sha": "fe726e55742e473d9b1985110be19c8d6800863d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet10-post-readback-lake.json",
+      "status": "added",
+      "sha": "7933e8514c34310760c737264ef247ab33593c2c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet10-post-readback-lake.log",
+      "status": "added",
+      "sha": "2cd6dc5c96fa4f7c181a7da4ca0d0239e08e8e4c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet10-readback-01.json",
+      "status": "added",
+      "sha": "7332f9b965ee0595c670d11e4621022bc12eb0e6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-final-selection-audit-01.json",
+      "status": "added",
+      "sha": "b4f8a6f5c626d9f1c1b68efc7400003910ba5fb4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-initial-candidate-01.json",
+      "status": "added",
+      "sha": "d1d218bb1b8c4293b03191fb7425aa173aa6d530"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-initial-manifest-01.json",
+      "status": "added",
+      "sha": "4ecbcf15d201427b2b7353a86d3a48521dcbebcb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-lake-01-scope.json",
+      "status": "added",
+      "sha": "2d7761251b5ee08e50cdb24d6a99b0ec341154a1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-lake-01.json",
+      "status": "added",
+      "sha": "5ea1f78c78778bd75b027a70f9ed764edf556bae"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-lake-01.log",
+      "status": "added",
+      "sha": "0614701e8ec2fe6c3014043f85701e6ec8952ded"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-lake-scope-01.json",
+      "status": "added",
+      "sha": "707d800465e03d2b5856c7399edfce1e2b6c4182"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-manifest.json",
+      "status": "added",
+      "sha": "78e607206db16c424571be46c689c160963343d2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-packing-script-review-01.json",
+      "status": "added",
+      "sha": "1b0ff5576061863bc0198ae7cb034bc064435f59"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-packing-script-review-02.json",
+      "status": "added",
+      "sha": "52da7a917cc7905e73c7b81e153588ef06f4fbc3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-pre-lake-scope.json",
+      "status": "added",
+      "sha": "2ab785f223733b2eabe78fab66c2175ac9abc434"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-object-transition-01.json",
+      "status": "added",
+      "sha": "8416c9f5cfc638546879e158aee79ca74fae1fc2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-reader-01.json",
+      "status": "added",
+      "sha": "ce4fb747c2af98b995dab5f02ab41a634e8f71ff"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-reader-01.log",
+      "status": "added",
+      "sha": "5d9bcc5a8cf3d1a0cfd5041c6c03c1fe8bd8d156"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-reader-02.json",
+      "status": "added",
+      "sha": "b8e2cb590122fcdda87899698a071c0546cb5455"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-reader-02.log",
+      "status": "added",
+      "sha": "35306e6ac29ed0d864bf3042764dc5630bd5bde5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-reader-time-budget-01.json",
+      "status": "added",
+      "sha": "e18c4c07a742ae1b380d66c16e6e277215c1dc4d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-smoothness-01.json",
+      "status": "added",
+      "sha": "28203ea9d130f4a9b91dd74b2e84f2b57c989704"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-smoothness-01.log",
+      "status": "added",
+      "sha": "2c204bd9854d2fda692729fa89887a0ef624beb3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-smoothness-02.json",
+      "status": "added",
+      "sha": "8b12c52e24dfc65e94c39ee7f2c07e396502b991"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-smoothness-02.log",
+      "status": "added",
+      "sha": "d2434eaa5ef1b9388f9b587a8d81f3abb83030e8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-smoothness-03.json",
+      "status": "added",
+      "sha": "37024e3c965e14069200ed2c5f5a917575319a14"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-smoothness-03.log",
+      "status": "added",
+      "sha": "0ca18a491c912aa17838e853e125d314b726d1e7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet11-prebuild-time-budget-01.json",
+      "status": "added",
+      "sha": "db87b54e6587687d8544493143c795aab553d52c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-packet-preclaim-01.json",
+      "status": "added",
+      "sha": "68ef7b7bdba4491e565e83466a26d3e455ffa177"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-packet-registration-01.json",
+      "status": "added",
+      "sha": "70b51a1a06e6734d6c1cfd975945f51784dab94c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-reader-01.json",
+      "status": "added",
+      "sha": "fd2fc6daab22f127bd1ba6c9c65a4b1fda540484"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-reader-01.log",
+      "status": "added",
+      "sha": "fe9a2af065496bd084b57ccf02029b6fae592ce5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-root-review-01.json",
+      "status": "added",
+      "sha": "0037107fb45924cc94dc66b3b8cdeff5bce966d9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-source-01.json",
+      "status": "added",
+      "sha": "42e3203722a8c41a7afeb44783491193e1b296b8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-source-01.log",
+      "status": "added",
+      "sha": "054ecf3106a1b1361302c8bccb5b01fdc78f2312"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-source-02.json",
+      "status": "added",
+      "sha": "750d386c108f24de29fb83c13cd464373488e8eb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/torus-smoothness-source-02.log",
+      "status": "added",
+      "sha": "fe9a2af065496bd084b57ccf02029b6fae592ce5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/torus_smoothness_check.py",
+      "status": "added",
+      "sha": "fdcc06bd09a9fe3caf2befc03f63d020f7275d45"
+    }
+  ],
+  "claim_count": 511,
+  "new_claim_ids": [
+    7448254876,
+    7448271138
+  ],
+  "checked_at": "2026-12-06T00:21:44.177365+00:00",
+  "complete": true,
+  "protected_closures_unchanged": {
+    "physical-observation-fourth": {
+      "project_inputs": 43,
+      "controls": 3
+    },
+    "finite-physical-change-third": {
+      "project_inputs": 5,
+      "controls": 3
+    }
+  },
+  "original_payload_entries_unchanged": 48,
+  "old_non_document_own_files_unchanged": 1109,
+  "existing_lean_modified": [],
+  "audit_chronology": "This synchronization is after the complete P18 readback and before FL registration. It changes only immutable published foreign files and preserves both verified closures and the published original48 entries."
+}

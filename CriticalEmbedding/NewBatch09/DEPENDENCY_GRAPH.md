@@ -504,7 +504,7 @@ unchanged; six native queries have only the standard three axioms.
 Both real error-price and nonlinear-coordinate consumers pass. The
 independent and root validators are zero.
 
-## FB1–2: registered finite physical changes with all mixed terms
+## FB1–2: verified finite physical changes with all mixed terms
 
 `FINITE_PHYSICAL_CHANGE_PLAN.md` (7448018638) fixes one complete public
 head while the two production paths are absent. FB1 uses the original
@@ -520,4 +520,37 @@ normality, injectivity, compactness or nonzero-scale premise is added.
 FB2 audits the full head and real equal/opposite-increment examples,
 including mu=0 and empty ranges. This is an exact identity with no
 numerical mixed-term estimate or Q04 contraction conclusion. The
-eighteenth package includes plan, phase-one and registration only.
+eighteenth package included plan, phase-one and registration only.
+The nineteenth adds both verified sources and all three attempts.
+The first four failing producer proof sites were repaired by evaluating
+both tangent slots before real cancellation. A consumer zero-section
+proof was changed preventively before it first ran. The second producer
+built with two unused-private-instance notices; its consumer failed at
+the actual model-to-tangent rewrite in the identity-map example. Omitting
+only the private unused instances and explicitly evaluating mfderiv_id
+on the true tangent vector repaired those sites. Third Lake2668/20.18s
+and fresh strict producer9.88s/consumer7.94s all passed. The public head
+is unchanged. Three attempts preserve six sources, three runners and
+five actual processes with five project inputs and three controls.
+The complete type, four standard-only queries and three independent
+consumers pass; both validators are zero.
+
+## FL1–2: registered numerical budgets for the same finite raw error
+
+`FINITE_PHYSICAL_BUDGET_PLAN.md` (7448326282) fixes one complete public
+head while both source paths are absent. FB1 identifies the same batch
+error using every individual same-base error and all triangular crosses.
+The original chartTensorField_metricCrossTerm_eqOn reads each actual
+cross as two ordered pairings of the actual coordinate velocities.
+Existing JetBudget.bilinear, add, const_smul and the B08 weighted finite
+sum estimate give sum_i L_i + mu^2 sum_{j<i} 2^J(2 V_j V_i).
+No new tensor, norm, chart or generic sum interface is introduced.
+Forcing symmetry and separate forcing smoothness are unnecessary when
+the individual actual errors have the explicit incoming JetBudget.
+The fixed numerical set B may be empty or a singleton inside the true
+target; singleton prices can vary with the point in separate uses of
+the same declaration. Whole-target C^J regularity remains explicit.
+The positive price does not supply the Q04 cancellation or spatial
+estimates. FL2 independently checks the complete signature, closures
+and physical repeated-increment sharpness. The nineteenth package
+contains only this plan, phase-one and registration.

@@ -778,7 +778,7 @@ public definitions/theorems and 310 successful consumer axiom-query
 occurrences, including 78 queries of reused declarations. These counts
 do not assert completion of Theorem 1.
 
-## Registered finite physical changes
+## Verified finite physical changes
 
 `FINITE_PHYSICAL_CHANGE_PLAN.md` (7448018638) fixes one complete public
 head and two absent production paths before implementation. It expands
@@ -788,9 +788,54 @@ metricCrossTerm, each pair j<i counted once with scale mu^2. Existing
 actual-update, cross-difference and rescaling identities supply the
 proof; no disjointness, orthogonality or nonzero-scale premise is added.
 The independent consumer checks real equal/opposite increments and
-zero-scale/empty-prefix behavior. The eighteenth package includes only
-this plan, phase-one and registration. FB production and runtime are
-excluded from its verified counts and publication payload.
+zero-scale/empty-prefix behavior. The eighteenth package included only
+this plan, phase-one and registration. The nineteenth supplies both
+verified sources and the complete three-attempt runtime record.
+
+First Lake failed in 15.09 seconds at four producer proof sites. Reading
+the existing tensor identities on two arbitrary tangent vectors allowed
+real arithmetic to perform the required cancellations. A corresponding
+zero-section proof in the consumer was changed preventively; that
+consumer had not run in the first attempt. Second Lake built the producer
+but warned about two unused private IsManifold instances. It then failed
+at the independent line example's model-to-tangent rewrite. The final
+producer omits only those two private unused instances, and the example
+evaluates mfderiv_id on the real tangent vector before applying the
+original model cast. The public theorem head stayed unchanged.
+
+Third Lake completed 2,668 jobs in 20.18 seconds. Two fresh strict Lean
+processes passed in 9.88 and 7.94 seconds with no warnings. The five
+actual compiler processes, six pre-command source copies and three
+runner copies are retained, with five project inputs and three controls
+unchanged at every boundary. The full public type and four native axiom
+queries all passed with exactly the standard three axioms. Three
+anonymous consumers include actual repeated and opposite increments
+with nonzero mixed corrections. Independent and root validators passed.
+See `FINITE_PHYSICAL_CHANGE_AUDIT.md` and
+`Verification/FINITE_PHYSICAL_CHANGE_BUILD_REPORT.md`.
+
+Across nineteen verified packages there are 112 Lean sources, 233 distinct
+public definitions/theorems and 314 successful consumer axiom-query
+occurrences, including 81 queries of reused declarations. The exact
+finite identity does not by itself bound the mixed terms or establish
+the main theorem.
+
+## Registered finite physical budgets
+
+`FINITE_PHYSICAL_BUDGET_PLAN.md` (7448326282) fixes one complete head and
+two absent production paths before implementation. FL1 will use the
+same actual finite update and forcing, the original full cross readout,
+existing orderedGram bounds and existing finite weighted sum estimates.
+Given individual error prices L_i and actual coordinate velocity prices
+V_i, its total price retains every pair as
+sum_i L_i + mu^2 sum_{j<i} 2^J(2 V_j V_i). The observation set B only
+needs to lie in the true target. Taking B to be a singleton permits
+point-dependent prices while retaining each single error's stated
+regularity on the whole target. FL2 checks the full public type and
+independent real boundary consumers. The nineteenth package carries
+only this plan, phase-one and registration; FL production and runtime
+are excluded. Actual spatial-decay, local-count and Q04 cancellation
+estimates remain with their existing owners.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Simultaneous global localization and means, Q04 joint

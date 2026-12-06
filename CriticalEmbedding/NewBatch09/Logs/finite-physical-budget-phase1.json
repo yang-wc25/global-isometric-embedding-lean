@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-12-06T00:21:44.402657+00:00",
+  "base_main": "2de2f3e8d384b3edb841d19e9eaebbd993950c5c",
+  "base_tree": "1cd0251254eae66d273b900f0504fc3955eead27",
+  "claim_count": 511,
+  "prior_publication": "7b318b60e5a9b453e08a76d76500ca70d4e5832f",
+  "prior_published_own_files": 1111,
+  "foreign_sync_files": 64,
+  "foreign_sync_sha256": "53537dc1748b7b7695d0e5e0968803da3801510dba551d5fa7b5b0e8f906bbb4",
+  "draft_context_sha256": "728557cac4e4854e3dc5aad7b9e7f90dce3b96ad08282b77e0c59e924135bf3a",
+  "plan_sha256": "1229a0ae115a118d18fd79d0c80e5e7178a30c1d42c181c26a19f8ad187bf246",
+  "production_paths": [
+    "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalBudget.lean",
+    "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalBudgetChecks.lean"
+  ],
+  "production_paths_absent_before_registration": true,
+  "production_files_created": 0,
+  "compiler_processes": 0,
+  "public_declarations": [
+    "CriticalEmbedding.NewBatch09.originalResidual_range_raw_jetBudget"
+  ],
+  "public_definitions": 0,
+  "reviewers": [
+    "root",
+    "reuse_bridge",
+    "proof",
+    "audit"
+  ],
+  "registered": false
+}

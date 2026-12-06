@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-06T00:29:24.800Z",
+  "parent_main": "2de2f3e8d384b3edb841d19e9eaebbd993950c5c",
+  "original_payload_sha256": "d1af01ffdb0cdcd287ac71a643e3e6b77306debf61535a720f0b1895f54df63b",
+  "original_entry_count": 35,
+  "original_manifest_sha256": "6bc20e83fb655dd0dd543becfc00653d93a35d9d9375c1e21544d420fc33b621",
+  "independent_audit_sha256": "985199b39448200efe896a65d3c9e61b608d2735bf914ca4d644b7798233bd20",
+  "claim_count": 514,
+  "new_claim_ids": [
+    7448326282,
+    7448371338
+  ],
+  "post_audit_foreign_sync_count": 0,
+  "audited_included_foreign_sync_count": 64,
+  "protected_inputs": "FB5+3 and running FL43+3 unchanged; original35 and old1109 non-document own paths unchanged",
+  "audit_chronology": "Original35 preaudited; independent audit and this root preflight are two added metadata files.",
+  "unicode_transfer": {
+    "codepoints": 318229,
+    "utf16_units": 318407,
+    "codepoint_count_checked": true
+  },
+  "scope": "FB verified; FL graph/phase1/registration only. FL production and runtime excluded."
+}

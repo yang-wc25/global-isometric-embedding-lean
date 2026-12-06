@@ -1,0 +1,44 @@
+{
+  "queued_unix": 1796515879.6086996,
+  "base_main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "FinitePhysicalChange": "a9b1b248528cf997bb735c0c6d0447df258fe9facaed7120c1cb74fc4bc86505",
+    "FinitePhysicalChangeChecks": "1ac5fbc45310fcbc54190378ad7ab3e283861617dda0097851bdc4bae0f0ef2e"
+  },
+  "project_source_sha256": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChangeChecks.lean": "1ac5fbc45310fcbc54190378ad7ab3e283861617dda0097851bdc4bae0f0ef2e",
+    "CriticalEmbedding/NewBatch09/Normal/FinitePhysicalChange.lean": "a9b1b248528cf997bb735c0c6d0447df258fe9facaed7120c1cb74fc4bc86505",
+    "CriticalEmbedding/Installation/Bridges.lean": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b"
+  },
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.FinitePhysicalChangeChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796515879.6093435,
+      "finished_unix": 1796515906.2364776,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/finite-physical-change-second/lake.log",
+      "log_sha256": "67c36788873f53dc1f8262e394e4337bd6c10eba69d0f9a3bf491da2e097be00"
+    }
+  ],
+  "scope": "FB1\u20132 actual same-base finite physical changes with all mixed terms",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "465abb47cec96fd71107e8b920e2fe4000f3b004c5e130516e2600051e15c57d",
+  "lock_acquired_unix": 1796515879.6090236,
+  "finished_unix": 1796515906.2388873,
+  "passed": false
+}
