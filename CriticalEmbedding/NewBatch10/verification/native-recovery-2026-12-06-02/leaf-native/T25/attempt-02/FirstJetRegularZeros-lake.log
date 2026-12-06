@@ -1,0 +1,27 @@
+⚠ [2473/2584] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2692/2695] Replayed GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2693/2695] Replayed GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2694/2695] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2695/2695] Replayed CriticalEmbedding.NewBatch10.FirstJetRegularZeros
+warning: CriticalEmbedding/NewBatch10/FirstJetRegularZeros.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch10/FirstJetRegularZeros.lean:165:0: 'CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2695 jobs).

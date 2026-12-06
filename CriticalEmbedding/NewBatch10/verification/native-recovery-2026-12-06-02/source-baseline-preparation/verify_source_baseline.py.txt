@@ -1,0 +1,113 @@
+from pathlib import Path
+import subprocess,os,fcntl,hashlib,json,time,datetime,sys,re
+prepared=Path(__file__).resolve().parent
+plan_path=prepared/'plan.json'
+plan=json.loads(plan_path.read_text())
+repo=Path(plan['repo'])
+out=Path(plan['output_dir'])
+out.mkdir(exist_ok=False)
+receipt=out/'receipt.json'
+bindir=Path(plan['toolchain_bin'])
+env=os.environ.copy();env.update(plan['environment'])
+env['PATH']=str(bindir)+os.pathsep+env.get('PATH','')
+def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def file_id(p):
+    data=p.read_bytes()
+    return {'path':str(p),'bytes':len(data),'git_blob_sha1':hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest(),'sha256':hashlib.sha256(data).hexdigest()}
+doc={'schema':'B10.fixed-source-snapshot-baseline-01.receipt.v1','status':'PREPARING','started_utc':utc(),'plan':plan,'steps':[],'R3':'UNKNOWN','R4':'UNKNOWN','Theorem1':'OPEN','new_public_names':0}
+with receipt.open('x') as f:f.write(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
+def save():
+    tmp=out/'receipt.json.tmp';tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n');os.replace(tmp,receipt)
+manifest_path=Path(plan['main_manifest'])
+manifest=json.loads(manifest_path.read_text())
+def verify_main():
+    missing=[];changed=[];total=0;actual=[]
+    for spec in manifest['files']:
+        p=repo/spec['path']
+        if p.is_symlink() or (p.exists() and not p.is_file()):changed.append(spec['path']);continue
+        if not p.is_file():missing.append(spec['path']);continue
+        got=file_id(p);total+=got['bytes']
+        actual_mode='100755' if p.stat().st_mode & 0o111 else '100644'
+        actual.append([spec['path'],actual_mode,got['bytes'],got['git_blob_sha1']])
+        if actual_mode!=spec['mode'] or got['bytes']!=spec['size'] or got['git_blob_sha1']!=spec['sha']:changed.append(spec['path'])
+    return {'at_utc':utc(),'commit':manifest['commit'],'tree':manifest['tree'],'expected_files':len(manifest['files']),'actual_files':len(actual),'actual_bytes':total,'missing':missing,'changed':changed,'ordered_path_mode_size_blob_sha256':hashlib.sha256(json.dumps(actual,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()}
+def source_inventory():
+    specs=[s for s in manifest['files'] if s['path'].endswith('.lean') or s['path'] in ['lake-manifest.json','lean-toolchain']]
+    got=[file_id(repo/s['path']) for s in specs]
+    if any(g['git_blob_sha1']!=s['sha'] or g['bytes']!=s['size'] for g,s in zip(got,specs)):raise RuntimeError('published compilation input mismatch')
+    return got
+def pins():
+    result=[]
+    for p in json.loads((repo/'lake-manifest.json').read_text())['packages']:
+        d=repo/'.lake/packages'/p['name']
+        head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=d,text=True).strip()
+        dirty=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=no'],cwd=d,text=True).strip()
+        if head!=p['rev'] or dirty:raise RuntimeError('dependency changed '+p['name'])
+        result.append({'name':p['name'],'HEAD':head,'tracked_worktree_status':dirty})
+    return result
+def native_axioms(text):
+    rx=re.compile(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]|'([^']+)'\s+does not depend on any axioms",re.S)
+    return [{'name':m.group(1) or m.group(3),'axioms':[x.strip() for x in (m.group(2) or '').split(',') if x.strip()]} for m in rx.finditer(text)]
+def run(label,argv,strict=False,queries=False):
+    entry={'label':label,'argv':argv,'cwd':str(repo),'status':'RUNNING','started_utc':utc(),'environment_overrides':{'PATH_prefix':str(bindir),**plan['environment']}}
+    doc['steps'].append(entry);save()
+    logfile=out/(label+'.log');start=time.monotonic()
+    with logfile.open('xb') as f:p=subprocess.run(argv,cwd=repo,env=env,stdout=f,stderr=subprocess.STDOUT)
+    text=logfile.read_text(errors='replace')
+    entry.update({'exit_code':p.returncode,'seconds':round(time.monotonic()-start,6),'finished_utc':utc(),'raw_log':file_id(logfile),'warning_lines':len(re.findall(r'(?m)^.*\bwarning:',text)),'error_lines':len(re.findall(r'(?m)^.*\berror:',text))})
+    valid=p.returncode==0
+    if strict:valid=valid and entry['warning_lines']==0 and entry['error_lines']==0
+    if queries:
+        actual=native_axioms(text);entry['actual_axioms']=actual
+        entry['names_exact']=[x['name'] for x in actual]==plan['names']
+        entry['only_standard_axioms']=all(set(x['axioms'])<=set(plan['allowed_axioms']) for x in actual)
+        valid=valid and entry['names_exact'] and entry['only_standard_axioms']
+    entry['status']='PASS' if valid else 'FAIL';save()
+    if not valid:raise RuntimeError('native gate failed '+label)
+fd=None
+try:
+    if file_id(manifest_path)['sha256']!=plan['main_manifest_sha256']:raise RuntimeError('manifest identity mismatch')
+    if manifest['commit']!=plan['snapshot_commit'] or manifest['tree']!=plan['snapshot_tree']:raise RuntimeError('snapshot identity mismatch')
+    fd=os.open(plan['lock'],os.O_RDWR);fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    stat=os.fstat(fd);doc['lock']={'path':plan['lock'],'device':stat.st_dev,'inode':stat.st_ino,'acquired_utc':utc()}
+    full=verify_main();doc['full_main_before']=full
+    missing_inputs=[p for p in full['missing'] if p.endswith('.lean') or p in ['lake-manifest.json','lean-toolchain']]
+    doc['unrestored_archives']=full['missing']
+    if full['changed'] or missing_inputs or full['expected_files']!=plan['expected_main_files']:raise RuntimeError('fixed snapshot compilation input mismatch')
+    doc['full_main_gate']='INCOMPLETE_ARCHIVE; original R5 remains unexecuted'
+    doc['remote_current_main_gate']=plan['remote_current_main_gate']
+    query_source=prepared/'Accepted98Axioms.lean.txt';qid=file_id(query_source)
+    if qid['bytes']!=plan['query_bytes'] or qid['git_blob_sha1']!=plan['query_git_blob_sha1'] or qid['sha256']!=plan['query_sha256']:raise RuntimeError('query source mismatch')
+    query=repo/plan['query_relative_path'];query.parent.mkdir(parents=True,exist_ok=True)
+    with query.open('xb') as f:f.write(query_source.read_bytes())
+    doc['query_input']=file_id(query)
+    if doc['query_input']['bytes']!=plan['query_bytes'] or doc['query_input']['git_blob_sha1']!=plan['query_git_blob_sha1'] or doc['query_input']['sha256']!=plan['query_sha256']:raise RuntimeError('round query copy mismatch')
+    doc['controls_before']=[file_id(plan_path),file_id(Path(__file__).resolve()),file_id(manifest_path),file_id(bindir/'lean'),file_id(bindir/'lake'),file_id(query)]
+    doc['source_before']=source_inventory();doc['pins_before']=pins()
+    if len(doc['source_before'])!=plan['expected_compilation_inputs']:raise RuntimeError('compilation input count mismatch')
+    if len(plan['targets'])!=43 or len(set(plan['targets']))!=43 or len(plan['names'])!=98 or len(set(plan['names']))!=98:raise RuntimeError('baseline set mismatch')
+    doc['status']='RUNNING';save()
+    run('joint-43-targets',[str(bindir/'lake'),'build',*plan['targets']])
+    run('accepted-98-axioms-strict',[str(bindir/'lake'),'env','lean',*plan['strict_flags'],'-o',str(out/'Accepted98Axioms.olean'),plan['query_relative_path']],strict=True,queries=True)
+    doc['query_output']=file_id(out/'Accepted98Axioms.olean')
+    doc['status']='PASS_FIXED_SNAPSHOT_43_TARGETS_98_NAMES'
+except BlockingIOError:
+    doc['status']='BLOCKED_BY_EXISTING_SHARED_LOCK'
+except Exception as e:
+    doc['status']='FAIL';doc['error']=str(e)
+finally:
+    if 'source_before' in doc:
+        try:
+            doc['source_after']=source_inventory();doc['pins_after']=pins()
+            query=repo/plan['query_relative_path']
+            doc['controls_after']=[file_id(plan_path),file_id(Path(__file__).resolve()),file_id(manifest_path),file_id(bindir/'lean'),file_id(bindir/'lake'),file_id(query)]
+            doc['inputs_unchanged']=doc['source_before']==doc['source_after'] and doc['pins_before']==doc['pins_after'] and doc['controls_before']==doc['controls_after']
+            if not doc['inputs_unchanged']:doc['status']='FAIL_INPUT_MUTATION'
+        except Exception as e:
+            doc['postcheck_error']=str(e);doc['status']='FAIL_POSTCHECK'
+    if fd is not None:
+        try:fcntl.flock(fd,fcntl.LOCK_UN)
+        finally:os.close(fd)
+    doc['finished_utc']=utc();save()
+print(json.dumps({'status':doc['status'],'steps':[{k:x.get(k) for k in ['label','status','exit_code','seconds','warning_lines','error_lines']} for x in doc['steps']],'receipt':str(receipt),'R3':'UNKNOWN','R4':'UNKNOWN','new_public_names':0},indent=2))
+sys.exit(0 if doc['status']=='PASS_FIXED_SNAPSHOT_43_TARGETS_98_NAMES' else 1)

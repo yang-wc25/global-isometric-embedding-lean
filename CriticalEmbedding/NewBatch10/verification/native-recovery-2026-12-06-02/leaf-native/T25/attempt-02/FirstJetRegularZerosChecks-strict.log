@@ -1,0 +1,200 @@
+theorem CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion.{u_1, u_2} : ∀ {p : ℕ}
+  {X : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [FiniteDimensional ℝ F] (S : Set ((Fin p → ℝ) × X)),
+  IsOpen S →
+    ∀ (f : (Fin p → ℝ) → X → F),
+      ContDiffOn ℝ ∞ (fun z => (f z.1 z.2, fderiv ℝ (f z.1) z.2)) S →
+        (∀ (a : Fin p → ℝ) (x : X),
+            (a, x) ∈ S →
+              f a x = 0 →
+                ¬Function.Surjective ⇑(fderiv ℝ (f a) x) →
+                  Function.Surjective ⇑(fderiv ℝ (fun b => (f b x, fderiv ℝ (f b) x)) a)) →
+          ∀ᵐ (a : Fin p → ℝ), ∀ (x : X), (a, x) ∈ S → f a x = 0 → Function.Surjective ⇑(fderiv ℝ (f a) x) :=
+fun {p} {X} {F} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [FiniteDimensional ℝ F] S hS f hJ hsur =>
+  let P := Fin p → ℝ;
+  let Λ := F →L[ℝ] ℝ;
+  let Y := (P × X) × Λ;
+  let Z := (F × (X →L[ℝ] ℝ)) × ℝ;
+  let b := Module.finBasis ℝ F;
+  let J := fun z => (f z.1 z.2, fderiv ℝ (f z.1) z.2);
+  let bad := {z | z ∈ S ∧ (J z).1 = 0 ∧ ¬Function.Surjective ⇑(J z).2};
+  let W := Prod.fst ⁻¹' S;
+  let α := fun w => w.1.1;
+  let H := fun j w => (((J w.1).1, w.2 ∘SL (J w.1).2), w.2 (b j) - 1);
+  let R := fun j => {w | w.1 ∈ bad ∧ H j w = 0};
+  have separate := fun D hn =>
+    have hproper := fun h => hn (LinearMap.range_eq_top.mp h);
+    Exists.casesOn
+      (Decidable.byContradiction fun h =>
+        hproper
+          ((Submodule.eq_top_iff_forall_basis_mem b).mpr
+            (Eq.mp
+              (Eq.trans (Mathlib.Tactic.Push.not_exists._simp_1 fun j => b j ∉ (↑D).range)
+                (forall_congr fun j => Classical.not_not._simp_2))
+              h)))
+      fun j hj =>
+      Exists.casesOn (Submodule.exists_dual_map_eq_bot_of_notMem hj inferInstance) fun ℓ h =>
+        And.casesOn h fun hℓ hmap =>
+          have hkill := fun u =>
+            LinearMap.mem_ker.mp (LinearMap.le_ker_iff_map.mpr hmap (LinearMap.mem_range_self (↑D) u));
+          Exists.intro j
+            (Exists.intro ((ℓ (b j))⁻¹ • LinearMap.toContinuousLinearMap ℓ)
+              ⟨ContinuousLinearMap.ext fun u =>
+                  id
+                    (Eq.mpr (id (congrArg (fun _a => (ℓ (b j))⁻¹ * _a = 0) (hkill u)))
+                      (Eq.mpr (id (congrArg (fun _a => _a = 0) (mul_zero (ℓ (b j))⁻¹))) (Eq.refl 0))),
+                id (inv_mul_cancel₀ hℓ)⟩);
+  have hW := IsOpen.preimage continuous_fst hS;
+  have hα := ContDiff.contDiffOn (ContDiff.comp contDiff_fst contDiff_fst);
+  have hJs := hJ;
+  have hH := fun j =>
+    have hjw := ContDiffOn.comp hJs (ContDiff.contDiffOn contDiff_fst) fun x hw => hw;
+    have hθ := ContDiff.contDiffOn contDiff_snd;
+    have hev := ContDiffOn.clm_apply hθ contDiffOn_const;
+    ContDiffOn.prodMk (ContDiffOn.prodMk (ContDiffOn.fst hjw) (ContDiffOn.clm_comp hθ (ContDiffOn.snd hjw)))
+      (ContDiffOn.sub hev contDiffOn_const);
+  have onto := fun j w hw =>
+    Prod.casesOn (motive := fun x => x ∈ R j → Function.Surjective ⇑(fderiv ℝ (H j) x)) w
+      (fun fst θ hw =>
+        Prod.casesOn (motive := fun x => (x, θ) ∈ R j → Function.Surjective ⇑(fderiv ℝ (H j) (x, θ))) fst
+          (fun a x hw =>
+            let z := (a, x);
+            let w := (z, θ);
+            have hz := hw.left;
+            have hzero := hw.right;
+            have hkill := congrArg (fun q => q.1.2) hzero;
+            have hnorm :=
+              sub_eq_zero.mp
+                (have this := congrArg (fun q => q.2) hzero;
+                this);
+            have hd :=
+              DifferentiableAt.hasFDerivAt
+                (ContDiffAt.differentiableAt (ContDiffOn.contDiffAt hJs (IsOpen.mem_nhds hS hz.left))
+                  (of_eq_true
+                    (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1))
+                      not_false_eq_true)));
+            have hsliceeq := HasFDerivAt.fderiv (HasFDerivAt.comp a hd (hasFDerivAt_prodMk_left a x));
+            have hfst := hasFDerivAt_fst;
+            have hsnd := hasFDerivAt_snd;
+            have hjw := HasFDerivAt.comp w hd hfst;
+            let ev := (ContinuousLinearMap.apply ℝ ℝ) (b j) ∘SL ContinuousLinearMap.snd ℝ (P × X) Λ;
+            have hev := HasFDerivAt.sub_const 1 (ContinuousLinearMap.hasFDerivAt ev);
+            have hdH :=
+              HasFDerivAt.fderiv
+                (HasFDerivAt.prodMk
+                  (HasFDerivAt.prodMk (HasFDerivAt.fst hjw) (HasFDerivAt.clm_comp hsnd (HasFDerivAt.snd hjw))) hev);
+            have hformula := fun da μ => DFunLike.congr_fun hdH ((da, 0), μ);
+            fun b_1 =>
+            Prod.casesOn b_1 fun fst t =>
+              Prod.casesOn fst fun v ℓ =>
+                Exists.casesOn (hsur a x hz.left hz.right.left hz.right.right (v, ℓ.smulRight (b j))) fun da hda =>
+                  have hvar := Eq.trans (Eq.symm (DFunLike.congr_fun hsliceeq da)) hda;
+                  Exists.intro ((da, 0), t • θ)
+                    (Eq.mpr (id (congrArg (fun _a => _a = ((v, ℓ), t)) (hformula da (t • θ))))
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => ((_a.1, θ ∘SL _a.2 + (t • θ) ∘SL (J z).2), (t • θ) (b j)) = ((v, ℓ), t))
+                            hvar))
+                        (Prod.ext
+                          (Prod.ext
+                            (Eq.refl
+                              (((v, ℓ.smulRight (b j)).1, θ ∘SL (v, ℓ.smulRight (b j)).2 + (t • θ) ∘SL (J z).2),
+                                    (t • θ) (b j)).1.1)
+                            (ContinuousLinearMap.ext fun u =>
+                              have hkillu := DFunLike.congr_fun hkill u;
+                              id
+                                (Eq.mpr
+                                  (id (congrArg (fun _a => _a + t * θ ((J z).2 u) = ℓ u) (map_smul θ (ℓ u) (b j))))
+                                  (Eq.mpr (id (congrArg (fun _a => ℓ u • _a + t * θ ((J z).2 u) = ℓ u) hnorm))
+                                    (Eq.mpr (id (congrArg (fun _a => ℓ u • 1 + t * _a = ℓ u) hkillu))
+                                      (Eq.mpr (id (congrArg (fun _a => ℓ u • 1 + _a = ℓ u) (mul_zero t)))
+                                        (Eq.mpr (id (congrArg (fun _a => _a = ℓ u) (add_zero (ℓ u • 1))))
+                                          (Eq.mpr (id (congrArg (fun _a => _a = ℓ u) (smul_eq_mul (ℓ u) 1)))
+                                            (Eq.mpr (id (congrArg (fun _a => _a = ℓ u) (mul_one (ℓ u))))
+                                              (Eq.refl (ℓ u)))))))))))
+                          (id
+                            (Eq.mpr (id (congrArg (fun _a => t * _a = t) hnorm))
+                              (Eq.mpr (id (congrArg (fun _a => _a = t) (mul_one t))) (Eq.refl t))))))))
+          hw)
+      hw;
+  have rankBound := fun {j} {w} honto =>
+    have hF :=
+      let e := LinearMap.toContinuousLinearMap;
+      Eq.trans (LinearEquiv.finrank_eq e.symm) Subspace.dual_finrank_eq;
+    have hX :=
+      let e := LinearMap.toContinuousLinearMap;
+      Eq.trans (LinearEquiv.finrank_eq e.symm) Subspace.dual_finrank_eq;
+    Eq.mpr (id (congrArg (fun _a => Module.finrank ℝ Y < p + Module.finrank ℝ ↥_a) (LinearMap.range_eq_top.mpr honto)))
+      (Eq.mpr (id (congrArg (fun _a => Module.finrank ℝ Y < p + _a) (finrank_top ℝ Z)))
+        (id
+          (Eq.mpr
+            (id
+              (congr
+                (congrArg LT.lt
+                  (Eq.trans Module.finrank_prod
+                    (congr
+                      (congrArg HAdd.hAdd
+                        (Eq.trans Module.finrank_prod
+                          (congrFun' (congrArg HAdd.hAdd (Module.finrank_fin_fun ℝ)) (Module.finrank ℝ X))))
+                      hF)))
+                (congrArg (HAdd.hAdd p)
+                  (Eq.trans Module.finrank_prod
+                    (congr
+                      (congrArg HAdd.hAdd (Eq.trans Module.finrank_prod (congrArg (HAdd.hAdd (Module.finrank ℝ F)) hX)))
+                      (CommSemiring.finrank_self ℝ))))))
+            (Decidable.byContradiction fun a =>
+              CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion._proof_1_1 a))));
+  have hnull := fun j =>
+    GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume (R j) α fun w hw =>
+      Exists.casesOn
+        (GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null hW (hH j) hα
+          (have this := hw.left.left;
+          this)
+          hw.right (rankBound (onto j w hw)))
+        fun V h =>
+        And.casesOn h fun hVo right =>
+          And.casesOn right fun hwV right =>
+            And.casesOn right fun left hv =>
+              Exists.intro V
+                ⟨hVo,
+                  ⟨hwV,
+                    measure_mono_null
+                      (fun ⦃a⦄ a_1 =>
+                        Exists.casesOn a_1 fun y h =>
+                          And.casesOn h fun left right =>
+                            And.casesOn left fun hy hyV => right ▸ Exists.intro y ⟨⟨hyV, hy.right⟩, rfl⟩)
+                      hv⟩⟩;
+  have hbad :=
+    measure_mono_null
+      (fun ⦃a⦄ a_1 =>
+        Exists.casesOn a_1 fun w h =>
+          Prod.casesOn (motive := fun x => x ∈ bad ∧ x.1 = a → a ∈ ⋃ i, α '' R i) w
+            (fun a_2 x h =>
+              And.casesOn h fun hx right =>
+                right ▸
+                  Exists.casesOn (separate (J (a_2, x)).2 hx.right.right) fun j h =>
+                    Exists.casesOn h fun θ h =>
+                      And.casesOn h fun hk hb =>
+                        mem_iUnion.mpr
+                          (Exists.intro j
+                            (Exists.intro ((a_2, x), θ)
+                              ⟨⟨hx,
+                                  id
+                                    (Eq.mpr
+                                      (id
+                                        (congrArg (fun _a => ((_a, θ ∘SL (J (a_2, x)).2), θ (b j) - 1) = ((0, 0), 0))
+                                          hx.right.left))
+                                      (Eq.mpr (id (congrArg (fun _a => ((0, _a), θ (b j) - 1) = ((0, 0), 0)) hk))
+                                        (Eq.mpr (id (congrArg (fun _a => ((0, 0), _a - 1) = ((0, 0), 0)) hb))
+                                          (Eq.mpr (id (congrArg (fun _a => ((0, 0), _a) = ((0, 0), 0)) (sub_self 1)))
+                                            (Eq.refl ((0, 0), 0))))))⟩,
+                                rfl⟩)))
+            h)
+      (measure_iUnion_null hnull);
+  Filter.mp_mem (measure_eq_zero_iff_ae_notMem.mp hbad)
+    (Filter.univ_mem'
+      (id fun a ha x hx hzero => Decidable.byContradiction fun hn => ha (Exists.intro (a, x) ⟨⟨hx, ⟨hzero, hn⟩⟩, rfl⟩)))
+'CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,29 @@
+from pathlib import Path,PurePosixPath
+import hashlib,json,os,sys,datetime
+root=Path('/workspace/scratch/b4ae3891f810')
+repo=root/'repo'
+batch=Path(sys.argv[1])
+items=json.loads(batch.read_text())
+result={'batch':batch.name,'at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'blobs':len(items),'written_files':0,'already_exact_files':0,'bytes':0,'errors':[]}
+for item in items:
+    data=item['content'].encode('utf-8')
+    sha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+    if sha!=item['sha'] or len(data)!=item['size']:raise RuntimeError('batch blob identity mismatch '+item['sha'])
+    for spec in item['files']:
+        relative=PurePosixPath(spec['path'])
+        if relative.is_absolute() or '..' in relative.parts or '.git' in relative.parts:raise RuntimeError('invalid repository path')
+        target=repo.joinpath(*relative.parts)
+        if spec['mode'] not in ['100644','100755']:raise RuntimeError('unsupported mode')
+        target.parent.mkdir(parents=True,exist_ok=True)
+        if target.exists():
+            if target.is_symlink() or target.read_bytes()!=data:raise RuntimeError('existing path differs '+spec['path'])
+            result['already_exact_files']+=1
+        else:
+            with target.open('xb') as f:f.write(data)
+            os.chmod(target,0o755 if spec['mode']=='100755' else 0o644)
+            result['written_files']+=1
+        result['bytes']+=len(data)
+result['status']='PASS_EXACT_BLOB_MATERIALIZATION'
+receipt=batch.with_suffix('.receipt.json')
+with receipt.open('x') as f:f.write(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result))

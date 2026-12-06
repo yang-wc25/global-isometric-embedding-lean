@@ -1,0 +1,613 @@
+{
+  "schema": "B10.registered-leaf-native-groups.v2",
+  "status": "PREPARED_UNEXECUTED",
+  "repo": "/workspace/scratch/b4ae3891f810/repo",
+  "base": "/workspace/scratch/b4ae3891f810/recovery-2026-12-06-02",
+  "toolchain_bin": "/workspace/scratch/b4ae3891f810/toolchain/lean-4.35.0-linux/bin",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "baseline_receipt": "/workspace/scratch/b4ae3891f810/recovery-2026-12-06-02/source-baseline-02/receipt.json",
+  "snapshot_commit": "49493bf32840d0c663167144b54f886ea71cbeb4",
+  "snapshot_tree": "8ea179cf66ebe82615c7f11523b543ccbed0d24c",
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "LAKE_RESTORE_ARTIFACTS": "true",
+    "TERM": "dumb",
+    "NO_COLOR": "1"
+  },
+  "strict_flags": [
+    "-j",
+    "1",
+    "-DwarningAsError=true"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "public_heads": [
+    {
+      "module": "CriticalEmbedding.NewBatch10.FirstJetProducts",
+      "name": "CriticalEmbedding.NewBatch10.span_firstJets_of_smul",
+      "head": "theorem span_firstJets_of_smul {X F ι κ : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [Finite κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X)\n    (hs : ∀ i, DifferentiableAt ℝ (s i) x) (ht : ∀ j, DifferentiableAt ℝ (t j) x)\n    (hscalar : Submodule.span ℝ (Set.range fun i ↦ (s i x, fderiv ℝ (s i) x)) = ⊤)\n    (hvector : Submodule.span ℝ (Set.range fun j ↦ t j x) = ⊤) :\n    Submodule.span ℝ (Set.range fun p : ι × κ ↦\n      (s p.1 x • t p.2 x, fderiv ℝ (fun y ↦ s p.1 y • t p.2 y) x)) = ⊤",
+      "bytes": 596,
+      "git": "11450e3291ad2cadb299e1d306f59f59973374c6",
+      "sha256": "3528928818e045af4fd32dff5eb32a0719d1f155bdffb0a7bd0a9dd7630d2441"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.FirstJetParameter",
+      "name": "CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul",
+      "head": "theorem hasFDerivAt_firstJet_sum_smul {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]\n    (g : ι → X → F) (x : X) (hg : ∀ i, DifferentiableAt ℝ (g i) x)\n    (c₀ : ι → ℝ) :\n    HasFDerivAt\n      (fun c : ι → ℝ ↦\n        ((∑ i, c i • g i x), fderiv ℝ (fun y ↦ ∑ i, c i • g i y) x))\n      (LinearMap.toContinuousLinearMap\n        (Fintype.linearCombination ℝ (fun i ↦ (g i x, fderiv ℝ (g i) x))))\n      c₀",
+      "bytes": 521,
+      "git": "42928275c9eaad8f15cc8d6618e9abc8b97f74cd",
+      "sha256": "a6ad5be9fffeb6597bc62b6c5b074fdf61ad631bb09218be807af9a9b131a524"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.FirstJetScalarWeight",
+      "name": "CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff",
+      "head": "theorem span_firstJets_smul_eq_top_iff {X F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (η : X → ℝ) (g : ι → X → F) (x : X)\n    (hη : DifferentiableAt ℝ η x)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) x) (hηx : η x ≠ 0) :\n    Submodule.span ℝ (Set.range fun i ↦\n      (η x • g i x, fderiv ℝ (fun y ↦ η y • g i y) x)) = ⊤ ↔\n    Submodule.span ℝ (Set.range fun i ↦ (g i x, fderiv ℝ (g i) x)) = ⊤",
+      "bytes": 504,
+      "git": "d9a590b2ea7f590471765b1b9ec034ae5298e2ce",
+      "sha256": "6a7646ab89f4f621e5105c50b4a4986202be5edabd171da392df83dc3e57228a"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.FirstJetCoordinateChange",
+      "name": "CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff",
+      "head": "theorem span_firstJets_clm_apply_eq_top_iff {X F G ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [NormedAddCommGroup G] [NormedSpace ℝ G]\n    (A : X → F →L[ℝ] G) (g : ι → X → F) (x : X)\n    (hA : DifferentiableAt ℝ A x)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) x) (hAx : (A x).IsInvertible) :\n    Submodule.span ℝ (Set.range fun i ↦\n      (A x (g i x), fderiv ℝ (fun y ↦ A y (g i y)) x)) = ⊤ ↔\n    Submodule.span ℝ (Set.range fun i ↦ (g i x, fderiv ℝ (g i) x)) = ⊤",
+      "bytes": 566,
+      "git": "0d60f89f75598df62f5de7656e73644b48290d38",
+      "sha256": "6299877bb99211a8940b361fa0a92654ad07cd1eb69e4168aea7b0af4cd4e61b"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.FirstJetReparametrization",
+      "name": "CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff",
+      "head": "theorem span_firstJets_comp_eq_top_iff {X Y F ι : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (φ : X → Y) (g : ι → Y → F) (x : X)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) (φ x))\n    (hφ : (fderiv ℝ φ x).IsInvertible) :\n    Submodule.span ℝ (Set.range fun i ↦\n      (g i (φ x), fderiv ℝ (g i ∘ φ) x)) = ⊤ ↔\n    Submodule.span ℝ (Set.range fun i ↦ (g i (φ x), fderiv ℝ (g i) (φ x))) = ⊤",
+      "bytes": 533,
+      "git": "16cf4aab1d18c51db3382abb636b090d1eb16bab",
+      "sha256": "9582d96d70df62e3369b4bcfae099c0395ff4e892e41bbdf796b302c1dbc055e"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.FirstJetRegularZeros",
+      "name": "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion",
+      "head": "theorem ae_surjective_fderiv_at_zero_of_firstJet_submersion\n    {p : ℕ} {X F : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    (S : Set ((Fin p → ℝ) × X)) (hS : IsOpen S)\n    (f : (Fin p → ℝ) → X → F)\n    (hJ : ContDiffOn ℝ ∞\n      (fun z : (Fin p → ℝ) × X ↦\n        (f z.1 z.2, fderiv ℝ (f z.1) z.2)) S)\n    (hsur : ∀ (a : Fin p → ℝ) (x : X), (a, x) ∈ S →\n      f a x = 0 → ¬ Function.Surjective (fderiv ℝ (f a) x) →\n      Function.Surjective (fderiv ℝ (fun b : Fin p → ℝ ↦\n        (f b x, fderiv ℝ (f b) x)) a)) :\n    ∀ᵐ a : (Fin p → ℝ) ∂MeasureTheory.volume,\n      ∀ x : X, (a, x) ∈ S → f a x = 0 →\n        Function.Surjective (fderiv ℝ (f a) x)",
+      "bytes": 832,
+      "git": "1a305e91f80d8d837f04f9147d2e1f0ddae7a0b6",
+      "sha256": "203cb2038af00b8f5b000f4b80efaef060292841be763512ad982cd090396040"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.EqualDimRegularZeros",
+      "name": "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq",
+      "head": "theorem ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq\n    {p : ℕ} {X F : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    (hdim : Module.finrank ℝ X = Module.finrank ℝ F)\n    (S : Set ((Fin p → ℝ) × X)) (hS : IsOpen S)\n    (f : (Fin p → ℝ) × X → F) (hf : ContDiffOn ℝ ∞ f S)\n    (hsur : ∀ z ∈ S, f z = 0 →\n      ¬ Function.Surjective (fderiv ℝ (fun y : X ↦ f (z.1, y)) z.2) →\n      Function.Surjective (fderiv ℝ f z)) :\n    ∀ᵐ a : (Fin p → ℝ) ∂MeasureTheory.volume,\n      ∀ x : X, (a, x) ∈ S → f (a, x) = 0 →\n        Function.Surjective (fderiv ℝ (fun y : X ↦ f (a, y)) x)",
+      "bytes": 756,
+      "git": "a058c256558b53c14330b60e3bdc881a545ed6e0",
+      "sha256": "79636d50094df9a74e4b87ec7be8cc622e514ae43b045565be844f58817c724e"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.FirstJetPostcomposition",
+      "name": "CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse",
+      "head": "theorem surjective_fderiv_firstJet_postcomp_of_rightInverse {X : Type*} {Y : Type*} {Z : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    (ρ : Y → Z) (y : Y) (D : X →L[ℝ] Y) (hρ : ContDiffAt ℝ 2 ρ y)\n    (R : Z →L[ℝ] Y) (hR : (fderiv ℝ ρ y).comp R = ContinuousLinearMap.id ℝ Z) :\n    Function.Surjective\n      (fderiv ℝ (fun j : Y × (X →L[ℝ] Y) ↦\n        (ρ j.1, (fderiv ℝ ρ j.1).comp j.2)) (y, D))",
+      "bytes": 534,
+      "git": "bcb7d3ff91eda9e232fdd75d084e03d4d6de25b5",
+      "sha256": "bc11e941cd7460813857db29a5cafb67811b89d3152a8ce36d663e50ed415475"
+    }
+  ],
+  "candidates": [
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProducts.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetProducts",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetProducts.lean",
+      "archive_bytes": 4320,
+      "archive_git": "8ad659478fee48bbcd0eefeaf09621420906044e",
+      "archive_sha256": "7ceb28bb0e30fa099287168d5ba0b6a08f149de7feaffa2c57f4bb42b8308edc",
+      "canonical_bytes": 4292,
+      "canonical_git": "9bf0972710cf14187d94f299bdd6e72a0ca1766c",
+      "canonical_sha256": "f35d6463f536727b51dcfcb29f5bf801b75b69b433bf55f51494442af922e358",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "Mathlib.Analysis.Calculus.FDeriv.Mul",
+          "style": "public"
+        },
+        {
+          "module": "Mathlib.Topology.Algebra.Module.FiniteDimension",
+          "style": "public"
+        }
+      ],
+      "direct_public_theorem_tokens": [
+        "span_firstJets_of_smul"
+      ],
+      "axiom_directives": [
+        "span_firstJets_of_smul"
+      ],
+      "source_mode": "module",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.span_firstJets_of_smul"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-products-offline-draft-01/FirstJetProductsChecks.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetProductsChecks",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetProductsChecks.lean",
+      "archive_bytes": 2274,
+      "archive_git": "04f537aebacd8d001b1ae05b144bbf4793ef6d55",
+      "archive_sha256": "08d42bbd19ed41087dbeb6061532fd125186475566fd004386b2b2acf5e42dde",
+      "canonical_bytes": 2246,
+      "canonical_git": "3609269bc592ca7e64a3245a293431cf9966ae05",
+      "canonical_sha256": "ddf497c4e98f68c05a914b3ea15db1d37efd29051a078e623ad2d64671992f04",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch10.FirstJetProducts",
+          "style": "ordinary"
+        }
+      ],
+      "direct_public_theorem_tokens": [],
+      "axiom_directives": [
+        "CriticalEmbedding.NewBatch10.span_firstJets_of_smul"
+      ],
+      "source_mode": "module",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.span_firstJets_of_smul"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameter.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetParameter",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetParameter.lean",
+      "archive_bytes": 2046,
+      "archive_git": "4818833abfad6aec7f81196f8d8c56f83a492c82",
+      "archive_sha256": "1d999c99b9fd0b43880deaed15f02abdfd98bce4aa4356db47b724eb8017a205",
+      "canonical_bytes": 2018,
+      "canonical_git": "3e8fd950048b7fada8f2f4333aea82e2774fbc3b",
+      "canonical_sha256": "9a636341e100b73e7e0acc0f7ff71c394662feeff6b7942c5e15e193ecd91457",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "Mathlib.Analysis.Calculus.FDeriv.Add",
+          "style": "public"
+        },
+        {
+          "module": "Mathlib.Topology.Algebra.Module.FiniteDimension",
+          "style": "public"
+        }
+      ],
+      "direct_public_theorem_tokens": [
+        "hasFDerivAt_firstJet_sum_smul"
+      ],
+      "axiom_directives": [
+        "hasFDerivAt_firstJet_sum_smul"
+      ],
+      "source_mode": "module",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-parameter-offline-draft-01/FirstJetParameterChecks.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetParameterChecks",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetParameterChecks.lean",
+      "archive_bytes": 2114,
+      "archive_git": "243d6ae7c5a38936c08a8afe1c08076dd494bea5",
+      "archive_sha256": "6b017ac49a09554005233b16c054a407172989d4c69d72fa9a02a9c1da14c9a9",
+      "canonical_bytes": 2086,
+      "canonical_git": "ebd3d6a9c287727efb39ac6099c03bee7e62110e",
+      "canonical_sha256": "e5a769ec5461563853724ee9ae94577cc997f38743febf2e39d0e11a46d236ba",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch10.FirstJetParameter",
+          "style": "ordinary"
+        }
+      ],
+      "direct_public_theorem_tokens": [],
+      "axiom_directives": [
+        "CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul"
+      ],
+      "source_mode": "module",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-spacetime-offline-draft-01/FirstJetSpacetimeChecks.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetSpacetimeChecks",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetSpacetimeChecks.lean",
+      "archive_bytes": 5976,
+      "archive_git": "f456ee6a54537629aa283f8ac0d325583724552d",
+      "archive_sha256": "f6077ebede7775ada87c1a5f9e66c29076712b5e2f9e7a08f7528a4cc5725844",
+      "canonical_bytes": 5948,
+      "canonical_git": "f2d6e4a58782ce7cfbf7f9694108db56ec781d28",
+      "canonical_sha256": "f521f78f16bc623c15e927ddeb9e572dd9edd63bc61cd15ee3ff0e8280c91427",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch10.FirstJetProducts",
+          "style": "ordinary"
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch10.FirstJetParameter",
+          "style": "ordinary"
+        }
+      ],
+      "direct_public_theorem_tokens": [],
+      "axiom_directives": [
+        "CriticalEmbedding.NewBatch10.span_firstJets_of_smul",
+        "CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul"
+      ],
+      "source_mode": "module",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.span_firstJets_of_smul",
+        "CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-offline-draft-01/FirstJetScalarWeight.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetScalarWeight",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetScalarWeight.lean",
+      "archive_bytes": 2051,
+      "archive_git": "1b1995ca674fb74d3805e048dd700faea710ead7",
+      "archive_sha256": "6aae9735430a101d7a36c6c74c4dfb9a336dd8f292427c69ec325e9cb5aab54c",
+      "canonical_bytes": 2023,
+      "canonical_git": "71abb309e547c55095d36ed23f0f493966700aa6",
+      "canonical_sha256": "e8850605f11aec3c568369f086f8343d1c0732bc25c29d553d43682a02787b1a",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "Mathlib.Analysis.Calculus.FDeriv.Mul",
+          "style": "public"
+        }
+      ],
+      "direct_public_theorem_tokens": [
+        "span_firstJets_smul_eq_top_iff"
+      ],
+      "axiom_directives": [
+        "span_firstJets_smul_eq_top_iff"
+      ],
+      "source_mode": "module",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-offline-draft-01/FirstJetCoordinateChange.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetCoordinateChange",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetCoordinateChange.lean",
+      "archive_bytes": 2405,
+      "archive_git": "8d99c58f33fb6cdd1301237934378f9d1283ccce",
+      "archive_sha256": "7979a71e5446e7e4f19e64777adf01f57b70ae4eeba72cea11639d3f364f337c",
+      "canonical_bytes": 2377,
+      "canonical_git": "8228428df8b82131baa90f1c262c920c7af244f8",
+      "canonical_sha256": "4876e654c16d521196e5ce60ccb7dd95bbdbbaa9938267c71b0713b8c5d11293",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+          "style": "public"
+        }
+      ],
+      "direct_public_theorem_tokens": [
+        "span_firstJets_clm_apply_eq_top_iff"
+      ],
+      "axiom_directives": [
+        "span_firstJets_clm_apply_eq_top_iff"
+      ],
+      "source_mode": "module",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-01/FirstJetReparametrization.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetReparametrization",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetReparametrization.lean",
+      "archive_bytes": 2271,
+      "archive_git": "0a4cb7bcde745ae0606707d7f26818b589f990f2",
+      "archive_sha256": "80f2fef0f554738fa0b12fd8b61b6d7a8bf569d30d1e52c2cacd764ba69c946a",
+      "canonical_bytes": 2243,
+      "canonical_git": "53ea1fc3e3925e230cb5f0d940f0e2ba29f97bf7",
+      "canonical_sha256": "753a81d470643ffffb5cb882334a1fd9673e880e1bda043a5f299fb30364a52e",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "Mathlib.Analysis.Calculus.FDeriv.Add",
+          "style": "public"
+        }
+      ],
+      "direct_public_theorem_tokens": [
+        "span_firstJets_comp_eq_top_iff"
+      ],
+      "axiom_directives": [
+        "span_firstJets_comp_eq_top_iff"
+      ],
+      "source_mode": "module",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/FirstJetRegularZeros.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetRegularZeros",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetRegularZeros.lean",
+      "archive_bytes": 8301,
+      "archive_git": "4e5ac5241a11b2bc34c3840610d56ba0faecb7e7",
+      "archive_sha256": "27b7cc3cf47ea5cf92294161f771a3210e15ed8d14267848081d232f1dbae2ed",
+      "canonical_bytes": 8273,
+      "canonical_git": "9f44e462205cc0b76b28e2c63bbed8311e6c56ee",
+      "canonical_sha256": "7b411e0c21e8b0129a467ae78b29b9d0eb89499052cb712a4d6be9e20a0c5c3d",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull",
+          "style": "ordinary"
+        },
+        {
+          "module": "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+          "style": "ordinary"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+          "style": "ordinary"
+        }
+      ],
+      "direct_public_theorem_tokens": [
+        "ae_surjective_fderiv_at_zero_of_firstJet_submersion"
+      ],
+      "axiom_directives": [
+        "ae_surjective_fderiv_at_zero_of_firstJet_submersion"
+      ],
+      "source_mode": "legacy",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-regular-zeros-offline-draft-01/FirstJetRegularZerosChecks.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetRegularZerosChecks",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetRegularZerosChecks.lean",
+      "archive_bytes": 3938,
+      "archive_git": "1196ededd57231cc4bb7110277b112fc67ce3567",
+      "archive_sha256": "ba4db9f49bb930d3d08d75390fb5ff94dddf23ad899c7a178e9851c54a13002d",
+      "canonical_bytes": 3919,
+      "canonical_git": "1b969800fba759a746e360aa9d8899df6ccca97a",
+      "canonical_sha256": "1319fb780ff00821d3b0364bb336dcee9a7568ede0da40c713a447024832077f",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch10.FirstJetRegularZeros",
+          "style": "ordinary"
+        }
+      ],
+      "direct_public_theorem_tokens": [],
+      "axiom_directives": [
+        "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion"
+      ],
+      "source_mode": "legacy",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion"
+      ],
+      "archived_canonical_identity": {
+        "bytes": 3910,
+        "git_blob_sha1": "7a137a149d941cf17e29a247667fab37d852933a",
+        "sha256": "3b4b52b24768c1f9d1f5124b0b43894d08ae6a28d7b687a3b580cbf09affbb36"
+      },
+      "exact_body_edits": [
+        {
+          "old": "    ∀ᵐ a : (Fin 0 → ℝ) ∂MeasureTheory.volume,\n",
+          "replacement": "    ∀ᵐ _a : (Fin 0 → ℝ) ∂MeasureTheory.volume,\n",
+          "reason": "Prevent same verified unused-binder pattern; observational T25 error was rewrite, not an already observed linter result. Anonymous goal is alpha-equivalent."
+        },
+        {
+          "old": "        (fun _ : V × V ↦ ((0 : V), (0 : V →L[ℝ] V))) := by\n      funext z\n      rw [hmat]\n",
+          "replacement": "        (fun _ : V × V ↦ ((0 : V), (0 : V →L[ℝ] V))) := by\n      funext z\n      rw [hmat z.1 z.2]\n",
+          "reason": "Actual native case a : V after rewrite; supply explicit parameter and material point only in the zero-dimensional example."
+        }
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-offline-draft-01/EqualDimRegularZeros.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.EqualDimRegularZeros",
+      "canonical_path": "CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean",
+      "archive_bytes": 5678,
+      "archive_git": "c17d600f420afafbdc4907b611ef102f8e8cf675",
+      "archive_sha256": "087f7321fdc146f137680b8b68349ae7b7f2d39900c6fd7e22436bb2862d2596",
+      "canonical_bytes": 5650,
+      "canonical_git": "332fd9c63ab975698d2d7d51e5ce4acf5c773a8c",
+      "canonical_sha256": "c9b328ae63578211b2f165f310423e95989c8cc3729a6fe9023f8e6532370610",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "GlobalEmbedding.Paper.RegularLevelLocalGraph",
+          "style": "ordinary"
+        },
+        {
+          "module": "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+          "style": "ordinary"
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Function.Jacobian",
+          "style": "ordinary"
+        }
+      ],
+      "direct_public_theorem_tokens": [
+        "ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq"
+      ],
+      "axiom_directives": [
+        "ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq"
+      ],
+      "source_mode": "legacy",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/equal-dim-regular-zeros-offline-draft-01/EqualDimRegularZerosChecks.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.EqualDimRegularZerosChecks",
+      "canonical_path": "CriticalEmbedding/NewBatch10/EqualDimRegularZerosChecks.lean",
+      "archive_bytes": 3103,
+      "archive_git": "b043d33af3357ece7c01078ecc7c2a6a0ce73439",
+      "archive_sha256": "81133cb6fab0bc1af854e47012b03ed8ba7332fbb3eff5ae4c09729b34252de3",
+      "canonical_bytes": 3076,
+      "canonical_git": "60b6abc3366da8a5a01ac11cb6171159371a09b2",
+      "canonical_sha256": "db621955dbcd9a757e37d7ef92f9c4d968f4ff0036cabe50a0978792b637b783",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch10.EqualDimRegularZeros",
+          "style": "ordinary"
+        }
+      ],
+      "direct_public_theorem_tokens": [],
+      "axiom_directives": [
+        "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq"
+      ],
+      "source_mode": "legacy",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq"
+      ],
+      "archived_canonical_identity": {
+        "bytes": 3075,
+        "git_blob_sha1": "c58c5defb27eb8ee9b99e1dd6549dc87d0f84aa6",
+        "sha256": "6d202202e6d7072b5d1e6710f7ffb9e1a394cfc87739c55796d6535c1c909a3a"
+      },
+      "exact_body_edits": [
+        {
+          "old": "    ∀ᵐ a : (Fin 0 → ℝ) ∂MeasureTheory.volume,\n",
+          "replacement": "    ∀ᵐ _a : (Fin 0 → ℝ) ∂MeasureTheory.volume,\n",
+          "reason": "Actual strict unused AE binder error. Anonymous goal is alpha-equivalent."
+        }
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-postcomposition-offline-draft-01/FirstJetPostcomposition.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetPostcomposition",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetPostcomposition.lean",
+      "archive_bytes": 2313,
+      "archive_git": "b4d5be9209f14feef667dd7b8dea87a8b3bbc9a7",
+      "archive_sha256": "9b13579bc13e76c7eeb89fd279c31a6cb39398b9ec81492da80e5c220dafa8e2",
+      "canonical_bytes": 2285,
+      "canonical_git": "67d46ec778a4c6a0229d5029139a5796cd617868",
+      "canonical_sha256": "cabfd7f0b608f9fbeaceda8ccb376762a3f208985d646466cd47c37f3634c4b2",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "Mathlib.Analysis.Calculus.ContDiff.Comp",
+          "style": "public"
+        }
+      ],
+      "direct_public_theorem_tokens": [
+        "surjective_fderiv_firstJet_postcomp_of_rightInverse"
+      ],
+      "axiom_directives": [
+        "surjective_fderiv_firstJet_postcomp_of_rightInverse"
+      ],
+      "source_mode": "module",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse"
+      ]
+    },
+    {
+      "archive_path": "CriticalEmbedding/NewBatch10/verification/first-jet-postcomposition-offline-draft-01/FirstJetPostcompositionChecks.lean.txt",
+      "module": "CriticalEmbedding.NewBatch10.FirstJetPostcompositionChecks",
+      "canonical_path": "CriticalEmbedding/NewBatch10/FirstJetPostcompositionChecks.lean",
+      "archive_bytes": 5206,
+      "archive_git": "d20a8ac5bf38f0e3924f88c8e76b496e920fddf1",
+      "archive_sha256": "04cde16f2a36603699be058b30d20b85aaf54a9a01092f8db9532e78a67f32e0",
+      "canonical_bytes": 5178,
+      "canonical_git": "af3daa084db087d46422c1e1f4a6e7eefd558cf2",
+      "canonical_sha256": "a0ad5983d7dfb1132031369c2678b029353ef7dc47006a2ef3de5b21d1cf658f",
+      "remove_only_initial_status_bytes": 28,
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch10.FirstJetPostcomposition",
+          "style": "ordinary"
+        },
+        {
+          "module": "CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal",
+          "style": "ordinary"
+        }
+      ],
+      "direct_public_theorem_tokens": [],
+      "axiom_directives": [
+        "CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse"
+      ],
+      "source_mode": "module",
+      "expected_axiom_names": [
+        "CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "template_path": "queries/FirstJetScalarWeightPublicType.lean.txt",
+      "removed_initial_line": "// UNEXECUTED AUDIT QUERY; not a native verification result.\n",
+      "content": "module\n\nimport CriticalEmbedding.NewBatch10.FirstJetScalarWeight\n\nset_option pp.all true\nset_option pp.explicit false\nset_option pp.notation true\nset_option pp.coercions true\nset_option pp.deepTerms true\nset_option pp.piBinderNames true\nset_option pp.maxSteps 50000\n\n#check @CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff\nset_option pp.universes false in\n#print axioms CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff\n",
+      "source_mode": "module",
+      "canonical_bytes": 442,
+      "canonical_git": "32e75a71868c3d7662c0710698b46127bdeb5442",
+      "canonical_sha256": "9b212966b38b2055fd9f40bc42c3acd6dd984a770b4f7ef0ef7e872f52638fb3",
+      "previous_content_sha256": "9c0bf844512dfe2b4e343524768975bc29dade4d295ffdd369f60c8c4a6e0354",
+      "require_zero_type_elisions": true
+    },
+    {
+      "template_path": "queries/FirstJetCoordinateChangePublicType.lean.txt",
+      "removed_initial_line": "// UNEXECUTED AUDIT QUERY; not a native verification result.\n",
+      "content": "module\n\nimport CriticalEmbedding.NewBatch10.FirstJetCoordinateChange\n\nset_option pp.all true\nset_option pp.explicit false\nset_option pp.notation true\nset_option pp.coercions true\nset_option pp.deepTerms true\nset_option pp.piBinderNames true\nset_option pp.maxSteps 50000\n\n#check @CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff\nset_option pp.universes false in\n#print axioms CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff\n",
+      "source_mode": "module",
+      "canonical_bytes": 456,
+      "canonical_git": "31119a47124344572b28ae2ddd1f66852964be3f",
+      "canonical_sha256": "78754e7885aea48cfbd17a3a8aece8f4d15891f3aa483713e861d443b3cdf8a6",
+      "previous_content_sha256": "120548d2256ea42abc8736291db81cc4aea5aa2da1033770532e27e0a5987d29",
+      "require_zero_type_elisions": true
+    },
+    {
+      "template_path": "queries/FirstJetReparametrizationPublicType.lean.txt",
+      "removed_initial_line": "// UNEXECUTED AUDIT QUERY; not a native verification result.\n",
+      "content": "module\n\nimport CriticalEmbedding.NewBatch10.FirstJetReparametrization\n\nset_option pp.all true\nset_option pp.explicit false\nset_option pp.notation true\nset_option pp.coercions true\nset_option pp.deepTerms true\nset_option pp.piBinderNames true\nset_option pp.maxSteps 50000\n\n#check @CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff\nset_option pp.universes false in\n#print axioms CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff\n",
+      "source_mode": "module",
+      "canonical_bytes": 447,
+      "canonical_git": "6508e08e174e4d008eee2202d9e979687858ad2f",
+      "canonical_sha256": "40dc0112a8bbbc9334266f5f1339ab29f056ce3b68930a85b3a1eec302837c7d",
+      "previous_content_sha256": "13112885661b542681a2dae3e3110f20fa658a04297b24d1c945b63206675daa",
+      "require_zero_type_elisions": true
+    }
+  ],
+  "groups": {
+    "T19": [
+      "FirstJetProducts",
+      "FirstJetProductsChecks"
+    ],
+    "T20": [
+      "FirstJetParameter",
+      "FirstJetParameterChecks"
+    ],
+    "T21": [
+      "FirstJetSpacetimeChecks"
+    ],
+    "T22": [
+      "FirstJetScalarWeight"
+    ],
+    "T23": [
+      "FirstJetCoordinateChange"
+    ],
+    "T24": [
+      "FirstJetReparametrization"
+    ],
+    "T25": [
+      "FirstJetRegularZeros",
+      "FirstJetRegularZerosChecks"
+    ],
+    "T26": [
+      "EqualDimRegularZeros",
+      "EqualDimRegularZerosChecks"
+    ],
+    "T27": [
+      "FirstJetPostcomposition",
+      "FirstJetPostcompositionChecks"
+    ]
+  },
+  "scope": "Fixed published source snapshot plus individually registered candidate bodies. Not a current-main or full-main-materialization claim; R3/R4 UNKNOWN, original R5 unexecuted, Theorem1 OPEN.",
+  "staging_policy": "Each attempt uses an exclusive new output directory. Canonical bodies copied only from identity-checked archives after removing exactly the 28-byte status line; no foreign source edits. Strict products outside module search paths; formal Lake build supplies normal import products.",
+  "failure_policy": "Retain real logs and receipts. Abort only current dependency group. Other independent producers may proceed after root inspects failure. Repairs require new immutable attempt inputs preserving frozen theorem heads.",
+  "current_native_new_public_names": 0,
+  "supersedes_without_modifying": "leaf-groups-preparation/plan.json; run_group.py; run_group_v2.py; all attempt-01 receipts and logs retained",
+  "revision_reason": "Native type-query exit 0 was rejected for universe-qualified standard axiom display in T22/T23. Preserve exact whitelist and scope pp.universes=false only for #print axioms; tune type pretty printing and require zero ellipsis. Native T25 observer left an unconstrained rewrite argument; T26 observer's unused AE binder triggered strict linter. Repair only observer proof argument and alpha-renaming, with all eight public theorem headers unchanged."
+}

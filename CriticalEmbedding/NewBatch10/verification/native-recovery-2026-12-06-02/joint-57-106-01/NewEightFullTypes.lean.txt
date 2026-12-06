@@ -1,0 +1,48 @@
+import CriticalEmbedding.NewBatch10.FirstJetProducts
+import CriticalEmbedding.NewBatch10.FirstJetParameter
+import CriticalEmbedding.NewBatch10.FirstJetScalarWeight
+import CriticalEmbedding.NewBatch10.FirstJetCoordinateChange
+import CriticalEmbedding.NewBatch10.FirstJetReparametrization
+import CriticalEmbedding.NewBatch10.FirstJetRegularZeros
+import CriticalEmbedding.NewBatch10.EqualDimRegularZeros
+import CriticalEmbedding.NewBatch10.FirstJetPostcomposition
+
+set_option pp.all true
+set_option pp.explicit false
+set_option pp.notation true
+set_option pp.coercions true
+set_option pp.deepTerms true
+set_option pp.piBinderNames true
+set_option pp.maxSteps 50000
+
+#check @CriticalEmbedding.NewBatch10.span_firstJets_of_smul
+set_option pp.universes false in
+#print axioms CriticalEmbedding.NewBatch10.span_firstJets_of_smul
+
+#check @CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul
+set_option pp.universes false in
+#print axioms CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul
+
+#check @CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff
+set_option pp.universes false in
+#print axioms CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff
+
+#check @CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff
+set_option pp.universes false in
+#print axioms CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff
+
+#check @CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff
+set_option pp.universes false in
+#print axioms CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff
+
+#check @CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion
+set_option pp.universes false in
+#print axioms CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion
+
+#check @CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq
+set_option pp.universes false in
+#print axioms CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq
+
+#check @CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse
+set_option pp.universes false in
+#print axioms CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse

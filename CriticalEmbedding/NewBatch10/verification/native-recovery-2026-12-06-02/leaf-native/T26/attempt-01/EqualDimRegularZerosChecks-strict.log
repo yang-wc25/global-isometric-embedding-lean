@@ -1,0 +1,151 @@
+CriticalEmbedding/NewBatch10/EqualDimRegularZerosChecks.lean:53:7: error: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+theorem CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq.{u_1, u_2} : ∀
+  {p : ℕ} {X : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [FiniteDimensional ℝ F],
+  Module.finrank ℝ X = Module.finrank ℝ F →
+    ∀ (S : Set ((Fin p → ℝ) × X)),
+      IsOpen S →
+        ∀ (f : (Fin p → ℝ) × X → F),
+          ContDiffOn ℝ ∞ f S →
+            (∀ z ∈ S,
+                f z = 0 →
+                  ¬Function.Surjective ⇑(fderiv ℝ (fun y => f (z.1, y)) z.2) → Function.Surjective ⇑(fderiv ℝ f z)) →
+              ∀ᵐ (a : Fin p → ℝ),
+                ∀ (x : X), (a, x) ∈ S → f (a, x) = 0 → Function.Surjective ⇑(fderiv ℝ (fun y => f (a, y)) x) :=
+fun {p} {X} {F} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [FiniteDimensional ℝ F] hdim S hS f hf hsur =>
+  let P := Fin p → ℝ;
+  let R := {z | z ∈ S ∧ f z = 0 ∧ ¬Function.Surjective ⇑(fderiv ℝ (fun y => f (z.1, y)) z.2)};
+  have hnull :=
+    GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume R Prod.fst fun z₀ hz₀ =>
+      let K := (↑(fderiv ℝ f z₀)).ker;
+      And.casesOn
+        (GlobalEmbedding.Paper.regular_level_local_graph hS hf hz₀.left hz₀.right.left
+          (hsur z₀ hz₀.left hz₀.right.left hz₀.right.right))
+        fun hd right =>
+        Exists.casesOn right fun V h =>
+          Exists.casesOn h fun W h =>
+            Exists.casesOn h fun g h =>
+              And.casesOn h fun hV right =>
+                And.casesOn right fun hzV right =>
+                  And.casesOn right fun left right =>
+                    And.casesOn right fun hW right =>
+                      And.casesOn right fun left right =>
+                        And.casesOn right fun hg hgraph =>
+                          have hk :=
+                            Eq.mp
+                              (congrArg (Eq (Module.finrank ℝ ↥(↑(fderiv ℝ f z₀)).ker + Module.finrank ℝ F))
+                                Module.finrank_prod)
+                              hd;
+                          let e :=
+                            ContinuousLinearEquiv.ofFinrankEq
+                              (Decidable.byContradiction fun a =>
+                                CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq._proof_1_1
+                                  hdim f z₀ hk a);
+                          let O := ⇑e ⁻¹' W;
+                          let G := g ∘ ⇑e;
+                          let q := Prod.fst ∘ G;
+                          let B := O ∩ G ⁻¹' R;
+                          have hO := IsOpen.preimage (ContinuousLinearEquiv.continuous e) hW;
+                          have hG :=
+                            ContDiffOn.comp hg (ContDiff.contDiffOn (ContinuousLinearEquiv.contDiff e)) fun x hu => hu;
+                          have hq := ContDiffOn.fst hG;
+                          have hlevel := fun u hu =>
+                            Eq.mpr (id (congrArg (fun _a => G u ∈ _a) (Eq.symm hgraph))) (Exists.intro (e u) ⟨hu, rfl⟩);
+                          have hcover := fun ⦃a⦄ a_1 =>
+                            Exists.casesOn a_1 fun z h =>
+                              And.casesOn h fun hz right =>
+                                right ▸
+                                  have him :=
+                                    Eq.mpr (id (congrArg (fun _a => z ∈ _a) hgraph)) ⟨hz.right, hz.left.right.left⟩;
+                                  Exists.casesOn him fun k h =>
+                                    And.casesOn h fun hkW hgk =>
+                                      have hback :=
+                                        Eq.trans (congrArg g (ContinuousLinearEquiv.apply_symm_apply e k)) hgk;
+                                      Exists.intro (e.symm k)
+                                        ⟨⟨id
+                                              (Eq.mpr
+                                                (id
+                                                  (congrArg (Membership.mem W)
+                                                    ((fun c => ContinuousLinearEquiv.apply_symm_apply e c) k)))
+                                                hkW),
+                                            id (Eq.symm hback ▸ hz.left)⟩,
+                                          congrArg Prod.fst hback⟩;
+                          have hcrit := fun u hu =>
+                            let z := G u;
+                            let L := fderiv ℝ f z;
+                            let T := fderiv ℝ G u;
+                            have hz := hu.right;
+                            have hL :=
+                              DifferentiableAt.hasFDerivAt
+                                (ContDiffAt.differentiableAt (ContDiffOn.contDiffAt hf (IsOpen.mem_nhds hS hz.left))
+                                  (of_eq_true
+                                    (Eq.trans
+                                      (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1))
+                                      not_false_eq_true)));
+                            have hT :=
+                              DifferentiableAt.hasFDerivAt
+                                (ContDiffAt.differentiableAt (ContDiffOn.contDiffAt hG (IsOpen.mem_nhds hO hu.left))
+                                  (of_eq_true
+                                    (Eq.trans
+                                      (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1))
+                                      not_false_eq_true)));
+                            have hgerm :=
+                              Filter.mp_mem (IsOpen.mem_nhds hO hu.left)
+                                (Filter.univ_mem' (id fun v hv => (hlevel v hv).right));
+                            have hzero :=
+                              Eq.trans (Eq.symm (HasFDerivAt.fderiv (HasFDerivAt.comp u hL hT)))
+                                (Eq.trans (Filter.EventuallyEq.fderiv_eq hgerm) (fderiv_const_apply 0));
+                            have hproj := HasFDerivAt.fderiv (HasFDerivAt.fst hT);
+                            have hslice :=
+                              HasFDerivAt.fderiv (HasFDerivAt.comp z.2 hL (hasFDerivAt_prodMk_right z.1 z.2));
+                            have hn := fun hon =>
+                              hz.right.right fun y =>
+                                Exists.casesOn (hsur z hz.left hz.right.left hz.right.right y) fun w hpre =>
+                                  Prod.casesOn (motive := fun x =>
+                                    (fderiv ℝ f z) x = y → ∃ a, (fderiv ℝ (fun y => f (z.1, y)) z.2) a = y) w
+                                    (fun a ξ hpre =>
+                                      Exists.casesOn (hon a) fun h hh =>
+                                        have hfst := Eq.trans (Eq.symm (DFunLike.congr_fun hproj h)) hh;
+                                        have hker := DFunLike.congr_fun hzero h;
+                                        have hpair :=
+                                          Prod.ext
+                                            (id
+                                              (Eq.mpr (id (congrArg (fun _a => a - _a = 0) hfst))
+                                                (Eq.mpr (id (congrArg (fun _a => _a = 0) (sub_self a))) (Eq.refl 0))))
+                                            (Eq.refl ((a, ξ) - T h).2);
+                                        Exists.intro (ξ - (T h).2)
+                                          (Eq.mpr (id (congrArg (fun _a => _a (ξ - (T h).2) = y) hslice))
+                                            (id
+                                              (Trans.trans
+                                                (Trans.trans (congrArg (⇑L) (Eq.symm hpair)) (map_sub L (a, ξ) (T h)))
+                                                (Eq.mpr (id (congrArg (fun _a => L (a, ξ) - _a = y) hker))
+                                                  (Eq.mpr (id (congrArg (fun _a => _a = y) (sub_zero (L (a, ξ)))))
+                                                    hpre))))))
+                                    hpre;
+                            id
+                              (LinearMap.det_eq_zero_iff_ker_ne_bot.mpr fun hkbot =>
+                                hn (LinearMap.range_eq_top.mp (LinearMap.ker_eq_bot_iff_range_eq_top.mp hkbot)));
+                          have hqnull :=
+                            addHaar_image_eq_zero_of_det_fderivWithin_eq_zero volume
+                              (fun u hu =>
+                                HasFDerivAt.hasFDerivWithinAt
+                                  (DifferentiableAt.hasFDerivAt
+                                    (ContDiffAt.differentiableAt (ContDiffOn.contDiffAt hq (IsOpen.mem_nhds hO hu.left))
+                                      (of_eq_true
+                                        (Eq.trans
+                                          (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1))
+                                          not_false_eq_true)))))
+                              hcrit;
+                          Exists.intro V ⟨hV, ⟨hzV, measure_mono_null hcover hqnull⟩⟩;
+  Filter.mp_mem (measure_eq_zero_iff_ae_notMem.mp hnull)
+    (Filter.univ_mem'
+      (id fun a ha x hx hzero => Decidable.byContradiction fun hn => ha (Exists.intro (a, x) ⟨⟨hx, ⟨hzero, hn⟩⟩, rfl⟩)))
+'CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

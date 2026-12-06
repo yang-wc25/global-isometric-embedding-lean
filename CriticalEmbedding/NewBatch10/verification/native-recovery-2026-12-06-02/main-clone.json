@@ -1,0 +1,26 @@
+{
+  "status": "FAIL",
+  "expected_head_at_start": "49493bf32840d0c663167144b54f886ea71cbeb4",
+  "argv": [
+    "git",
+    "clone",
+    "--depth",
+    "1",
+    "--single-branch",
+    "--branch",
+    "main",
+    "https://github.com/yang-wc25/global-isometric-embedding-lean.git",
+    "/workspace/scratch/b4ae3891f810/repo"
+  ],
+  "cwd": "/workspace/scratch/b4ae3891f810",
+  "started_utc": "2026-12-06T12:09:54.446168+00:00",
+  "Lean_Lake_executed": false,
+  "exit_code": 128,
+  "seconds": 3.675356,
+  "log": {
+    "bytes": 138,
+    "sha256": "079fc18bb0a6882a5e17bf2dffe277e8d34fd452998851f1241b15986cd6efb0"
+  },
+  "error": "git clone failed",
+  "finished_utc": "2026-12-06T12:09:58.122223+00:00"
+}

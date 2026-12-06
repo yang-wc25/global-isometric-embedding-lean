@@ -1,0 +1,15 @@
+module
+
+import CriticalEmbedding.NewBatch10.FirstJetReparametrization
+
+set_option pp.all true
+set_option pp.explicit false
+set_option pp.notation true
+set_option pp.coercions true
+set_option pp.deepTerms true
+set_option pp.piBinderNames true
+set_option pp.maxSteps 50000
+
+#check @CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff
+set_option pp.universes false in
+#print axioms CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff

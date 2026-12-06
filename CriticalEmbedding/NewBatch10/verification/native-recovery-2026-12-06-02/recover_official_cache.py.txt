@@ -1,0 +1,97 @@
+from pathlib import Path
+import subprocess,os,fcntl,hashlib,json,time,datetime,sys
+root=Path('/workspace/scratch/b4ae3891f810')
+repo=root/'repo'
+out=root/'recovery-2026-12-06-02/cache-recovery-01'
+out.mkdir(exist_ok=False)
+bindir=root/'toolchain/lean-4.35.0-linux/bin'
+manifest=root/'recovery-2026-12-06-02/expected-main-tree.json'
+frontier=root/'recovery-2026-12-06-02/mathlib-frontier-120.txt'
+plan=json.loads(manifest.read_text())
+env=os.environ.copy()
+env.update({'LEAN_NUM_THREADS':'1','TERM':'dumb','NO_COLOR':'1'})
+env['PATH']=str(bindir)+os.pathsep+env.get('PATH','')
+receipt=out/'receipt.json'
+doc={'status':'PREPARING','snapshot_commit':plan['commit'],'snapshot_tree':plan['tree'],'source_mode':'authorized exact GitHub blob working copy; ordinary private Git clone failed; not a local Git checkout','started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'steps':[],'R3':'UNKNOWN','R4':'UNKNOWN','new_theorem_acceptance':0}
+def save():
+    tmp=out/'receipt.json.tmp'
+    tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
+    os.replace(tmp,receipt)
+with receipt.open('x') as f:f.write(json.dumps(doc,indent=2)+'\n')
+def file_id(p):
+    data=p.read_bytes()
+    return {'path':str(p),'bytes':len(data),'git_blob_sha1':hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest(),'sha256':hashlib.sha256(data).hexdigest()}
+def source_inventory():
+    specs=[s for s in plan['files'] if s['path'].endswith('.lean') or s['path'] in ['lake-manifest.json','lean-toolchain']]
+    found=[]
+    for spec in specs:
+        p=repo/spec['path']
+        got=file_id(p)
+        if got['git_blob_sha1']!=spec['sha'] or got['bytes']!=spec['size']:raise RuntimeError('source mismatch '+spec['path'])
+        found.append(got)
+    return found
+def pins():
+    manifest_data=json.loads((repo/'lake-manifest.json').read_text())
+    result=[]
+    for p in manifest_data['packages']:
+        d=repo/'.lake/packages'/p['name']
+        head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=d,text=True).strip()
+        dirty=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=no'],cwd=d,text=True).strip()
+        if head!=p['rev'] or dirty:raise RuntimeError('package pin/worktree mismatch '+p['name'])
+        result.append({'name':p['name'],'HEAD':head,'tracked_worktree_status':dirty})
+    return result
+def run(label,argv,version=False):
+    entry={'label':label,'argv':argv,'cwd':str(repo),'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'RUNNING','log':label+'.log'}
+    doc['steps'].append(entry);save()
+    start=time.monotonic()
+    log=out/(label+'.log')
+    with log.open('xb') as f:
+        p=subprocess.run(argv,cwd=repo,env=env,stdout=f,stderr=subprocess.STDOUT)
+    entry.update({'exit_code':p.returncode,'seconds':round(time.monotonic()-start,6),'ended_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'raw_log':file_id(log),'status':'COMMAND_EXIT_ZERO' if p.returncode==0 else 'COMMAND_FAILED'})
+    if version:
+        text=log.read_text()
+        entry['fixed_version_text']=text
+        entry['fixed_version_matches']='4.35.0' in text and 'eb6caf' in text
+        if not entry['fixed_version_matches']:entry['status']='VERSION_MISMATCH'
+    save()
+    if p.returncode or entry['status']=='VERSION_MISMATCH':raise RuntimeError('command gate failed '+label)
+fd=None
+try:
+    lock=Path('/workspace/shared/critical-lean-build.lock')
+    fd=os.open(str(lock),os.O_RDWR)
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    st=os.fstat(fd)
+    doc['lock']={'path':str(lock),'device':st.st_dev,'inode':st.st_ino,'acquired_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    doc['status']='RUNNING'
+    doc['source_before']=source_inventory()
+    doc['pins_before']=pins()
+    doc['controls']=[file_id(manifest),file_id(frontier),file_id(Path(__file__).resolve()),file_id(bindir/'lean'),file_id(bindir/'lake')]
+    roots=frontier.read_text().splitlines()
+    if len(roots)!=120 or len(set(roots))!=120 or roots!=sorted(roots) or any(not x.startswith('Mathlib.') for x in roots):raise RuntimeError('invalid explicit Mathlib frontier')
+    doc['root_count']=len(roots)
+    doc['environment_overrides']={'PATH_prefix':str(bindir),'LEAN_NUM_THREADS':'1','TERM':'dumb','NO_COLOR':'1'}
+    save()
+    run('lean-version',[str(bindir/'lean'),'--version'],True)
+    run('lake-version',[str(bindir/'lake'),'--version'],True)
+    run('official-cache-get-120',[str(bindir/'lake'),'exe','cache','get',*roots])
+    doc['status']='CACHE_COMMAND_COMPLETED_NOT_PROOF_ACCEPTANCE'
+except BlockingIOError:
+    doc['status']='BLOCKED_BY_EXISTING_SHARED_LOCK'
+except Exception as e:
+    doc['status']='FAIL';doc['error']=str(e)
+finally:
+    if 'source_before' in doc:
+        try:
+            doc['source_after']=source_inventory()
+            doc['pins_after']=pins()
+            doc['inputs_unchanged']=doc['source_before']==doc['source_after'] and doc['pins_before']==doc['pins_after']
+            if not doc['inputs_unchanged']:doc['status']='FAIL_INPUT_MUTATION'
+        except Exception as e:
+            doc['postcheck_error']=str(e);doc['status']='FAIL_POSTCHECK'
+    if fd is not None:
+        try:fcntl.flock(fd,fcntl.LOCK_UN)
+        finally:os.close(fd)
+    doc['finished_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    save()
+print(json.dumps({'status':doc['status'],'steps':[{k:x.get(k) for k in ['label','status','exit_code','seconds']} for x in doc['steps']],'receipt':str(receipt),'R3':'UNKNOWN','R4':'UNKNOWN','new_theorem_acceptance':0},indent=2))
+sys.exit(0 if doc['status']=='CACHE_COMMAND_COMPLETED_NOT_PROOF_ACCEPTANCE' else 1)

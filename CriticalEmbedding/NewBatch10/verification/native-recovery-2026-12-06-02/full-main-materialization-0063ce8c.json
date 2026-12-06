@@ -1,0 +1,15 @@
+{
+  "at_utc": "2026-12-06T13:20:51.799430+00:00",
+  "snapshot": "0063ce8c2c21cc1b75c8de290796997fb3f2e859",
+  "tree": "4a44b9b0dd0fe804a4803dd01c236a91743ed8cf",
+  "expected_files": 11116,
+  "actual_files": 11116,
+  "actual_bytes": 124501306,
+  "missing": [],
+  "changed": [],
+  "not_git_checkout": true,
+  "candidate_additions_not_part_of_published_snapshot": 14,
+  "foreign_additions": 27,
+  "foreign_lean_additions": 6,
+  "foreign_modified_or_deleted": 0
+}

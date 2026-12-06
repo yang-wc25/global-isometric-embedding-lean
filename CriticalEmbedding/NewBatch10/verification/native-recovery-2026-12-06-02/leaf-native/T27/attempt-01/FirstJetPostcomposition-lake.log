@@ -1,0 +1,5 @@
+ℹ [2075/2075] Built CriticalEmbedding.NewBatch10.FirstJetPostcomposition (2.4s)
+info: CriticalEmbedding/NewBatch10/FirstJetPostcomposition.lean:53:0: 'CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2075 jobs).

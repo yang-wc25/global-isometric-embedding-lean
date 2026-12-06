@@ -1,0 +1,1602 @@
+[
+  {
+    "path": "main-blobs/batch-0000.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "c6cd60e4b82160627199f2de0f91b59813d88deb",
+      "sha256": "71e484aff39664341cc73ef0de459a73d2cfe7164516da26feffb0b828f89aa5"
+    },
+    "receipt": {
+      "batch": "batch-0000.json",
+      "at_utc": "2026-12-06T12:16:37.878957+00:00",
+      "blobs": 95,
+      "written_files": 109,
+      "already_exact_files": 0,
+      "bytes": 504369,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0001.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "4cc6ebb4f9b23e43539c10064de9603cd57e1838",
+      "sha256": "36876982769dba32951672dd8f46bbf6544373b8af2ed373f8791ede96db88e8"
+    },
+    "receipt": {
+      "batch": "batch-0001.json",
+      "at_utc": "2026-12-06T12:17:28.572769+00:00",
+      "blobs": 80,
+      "written_files": 114,
+      "already_exact_files": 0,
+      "bytes": 575418,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0002.receipt.json",
+    "identity": {
+      "bytes": 229,
+      "git_blob_sha1": "804688ae6aca649eb9850b1671b585822dfc0670",
+      "sha256": "f4120b5de9723c99c3509705ea43acb279fcaecac35ac0dfdfbdf9fe0ae73f99"
+    },
+    "receipt": {
+      "batch": "batch-0002.json",
+      "at_utc": "2026-12-06T12:17:30.332036+00:00",
+      "blobs": 80,
+      "written_files": 80,
+      "already_exact_files": 0,
+      "bytes": 382870,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0003.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "b00ca7f3225939badcb42b292d5788666e4d7827",
+      "sha256": "22203141bf215e2cd1d99ae5ad920c73350ae5d75e106e59b9d524226095b72e"
+    },
+    "receipt": {
+      "batch": "batch-0003.json",
+      "at_utc": "2026-12-06T12:17:31.698358+00:00",
+      "blobs": 80,
+      "written_files": 145,
+      "already_exact_files": 0,
+      "bytes": 576707,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0004.receipt.json",
+    "identity": {
+      "bytes": 229,
+      "git_blob_sha1": "db6c1e85c7a9eed282c7239beb723a07ee00ed83",
+      "sha256": "5918ddd3861f96ce775fc40e6d751acef234d183e146edef641e531851264359"
+    },
+    "receipt": {
+      "batch": "batch-0004.json",
+      "at_utc": "2026-12-06T12:17:33.344626+00:00",
+      "blobs": 80,
+      "written_files": 80,
+      "already_exact_files": 0,
+      "bytes": 659315,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0005.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "6452a5bbe9a62f1abd5dd253c0e03b728d73408c",
+      "sha256": "4bf34b2dd7cc2f868af4189670176f996d49c19f1a8b6b7ff6d9691c4cf3dd64"
+    },
+    "receipt": {
+      "batch": "batch-0005.json",
+      "at_utc": "2026-12-06T12:17:55.528151+00:00",
+      "blobs": 150,
+      "written_files": 153,
+      "already_exact_files": 0,
+      "bytes": 1039100,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0006.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "9f65dbbd67941d062d01e531a2b6ad7d1943676f",
+      "sha256": "2b34b662bae78f2b0fad7466fc3f47d579bbdbbdbdca56d3259231bd8c11410a"
+    },
+    "receipt": {
+      "batch": "batch-0006.json",
+      "at_utc": "2026-12-06T12:17:58.111614+00:00",
+      "blobs": 150,
+      "written_files": 150,
+      "already_exact_files": 0,
+      "bytes": 968895,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0007.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "ca469d4f6cc6cbd57c07173becd69ba01fe3cd7c",
+      "sha256": "4eff11a79d1d0854ac68342ae2eef8d272cbdfcc4c27ca45eada8eba94489a25"
+    },
+    "receipt": {
+      "batch": "batch-0007.json",
+      "at_utc": "2026-12-06T12:18:01.299045+00:00",
+      "blobs": 150,
+      "written_files": 191,
+      "already_exact_files": 0,
+      "bytes": 483032,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0008.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "9ba9dc34d9433cd664ec1ea5c532cec5a3e3a5aa",
+      "sha256": "db4edc16406371bd56a6852e61fdc265bfc15bfee80066f76c27f1c7bf597fe6"
+    },
+    "receipt": {
+      "batch": "batch-0008.json",
+      "at_utc": "2026-12-06T12:18:04.796290+00:00",
+      "blobs": 150,
+      "written_files": 158,
+      "already_exact_files": 0,
+      "bytes": 432475,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0009.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "a4df6a101e82d4c9bd4222fb258e6f747bfc1532",
+      "sha256": "6aaa33310bd5f04251140f7ed6ce25948e0f506f0581e43de70e0db702b012df"
+    },
+    "receipt": {
+      "batch": "batch-0009.json",
+      "at_utc": "2026-12-06T12:18:07.595355+00:00",
+      "blobs": 150,
+      "written_files": 179,
+      "already_exact_files": 0,
+      "bytes": 1213736,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0010.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "260da70fe36538cc9405b92716eabace07a62a67",
+      "sha256": "2892aaa4ab7d30943fbedb3bdee27ba56c58a33b55551d4c5328d329c400d85b"
+    },
+    "receipt": {
+      "batch": "batch-0010.json",
+      "at_utc": "2026-12-06T12:18:09.621227+00:00",
+      "blobs": 150,
+      "written_files": 150,
+      "already_exact_files": 0,
+      "bytes": 683139,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0011.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "3e3ecf885bc1d0aa4e9b7777df634c22532b6029",
+      "sha256": "d2ad5a58c38bc4a6a2b7b293d29175db5474640685bf9d2c3c7fca9cdd69dd35"
+    },
+    "receipt": {
+      "batch": "batch-0011.json",
+      "at_utc": "2026-12-06T12:18:12.336320+00:00",
+      "blobs": 150,
+      "written_files": 309,
+      "already_exact_files": 0,
+      "bytes": 1213554,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0012.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "bd4865152cca5e997b978622907bbca9e6f0aab4",
+      "sha256": "1eb4333ce0c7424a2ed7c87623ba1f30895f3c669f080546b5e216c402f6ebfb"
+    },
+    "receipt": {
+      "batch": "batch-0012.json",
+      "at_utc": "2026-12-06T12:18:15.055264+00:00",
+      "blobs": 150,
+      "written_files": 150,
+      "already_exact_files": 0,
+      "bytes": 787839,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0013.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "aad50559aaa4325472220be30d2c88fb555dbb80",
+      "sha256": "923efc21d35c76b7fa8670213edf4d5bf893c9df6d2971a26daa3967a55e55ed"
+    },
+    "receipt": {
+      "batch": "batch-0013.json",
+      "at_utc": "2026-12-06T12:20:18.294603+00:00",
+      "blobs": 150,
+      "written_files": 801,
+      "already_exact_files": 0,
+      "bytes": 338940,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0014.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "e030a3edc0adcde81252a857a1cdf33820fc17da",
+      "sha256": "a514efcba56ba6d18b55ca275e5d97957bb71b760c5fca381eecb01fe7a2a697"
+    },
+    "receipt": {
+      "batch": "batch-0014.json",
+      "at_utc": "2026-12-06T12:20:21.194158+00:00",
+      "blobs": 150,
+      "written_files": 192,
+      "already_exact_files": 0,
+      "bytes": 858063,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0015.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "89ffdcd226ddc2e42584247b8ea6c0cd28ce23b3",
+      "sha256": "8ffa6ab154db43027ec482849729f4a9bd62dc1340564dcdd2ffe26d3756cc94"
+    },
+    "receipt": {
+      "batch": "batch-0015.json",
+      "at_utc": "2026-12-06T12:20:24.179666+00:00",
+      "blobs": 150,
+      "written_files": 151,
+      "already_exact_files": 0,
+      "bytes": 1217516,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0016.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "15c2cf6890fb8ee3ea83486b6e435f940be30528",
+      "sha256": "499c738fb890221141fffa6d375f1019da2edf1a9f750d0de4fc9cc71e09f1dc"
+    },
+    "receipt": {
+      "batch": "batch-0016.json",
+      "at_utc": "2026-12-06T12:20:26.858419+00:00",
+      "blobs": 150,
+      "written_files": 160,
+      "already_exact_files": 0,
+      "bytes": 978787,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0017.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "baa9f4d24685de8a67ea8f4bba5631bcbbfad8cd",
+      "sha256": "5396601baffeb93c6a04d74615b81bbb367286152dea04539837895a5345b473"
+    },
+    "receipt": {
+      "batch": "batch-0017.json",
+      "at_utc": "2026-12-06T12:20:30.025559+00:00",
+      "blobs": 150,
+      "written_files": 179,
+      "already_exact_files": 0,
+      "bytes": 1599486,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0018.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "9a42ef48832e140ac29de53a863a9bc3adc760ac",
+      "sha256": "4c60d4e124e33ecee804203b79327f3ba01fb7ed51cf34d4e831a4dfc113b0be"
+    },
+    "receipt": {
+      "batch": "batch-0018.json",
+      "at_utc": "2026-12-06T12:20:32.373772+00:00",
+      "blobs": 150,
+      "written_files": 169,
+      "already_exact_files": 0,
+      "bytes": 1089144,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0019.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "f8a553c3c1eee0a7efee7bad4b4ea43d93eb6451",
+      "sha256": "b6fc4bf56bc9b18911021585d56eb43b0198d2fe063c4dd7593511c149b3b1f9"
+    },
+    "receipt": {
+      "batch": "batch-0019.json",
+      "at_utc": "2026-12-06T12:20:35.812796+00:00",
+      "blobs": 150,
+      "written_files": 150,
+      "already_exact_files": 0,
+      "bytes": 1438476,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0020.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "f1859c0cc7cf2c89d8392a39ded8a9bda20eb3e2",
+      "sha256": "b59511a266f978f1ee8b64414188700aab77a72f0e31d62c111a2ce34f7adf70"
+    },
+    "receipt": {
+      "batch": "batch-0020.json",
+      "at_utc": "2026-12-06T12:20:38.685562+00:00",
+      "blobs": 150,
+      "written_files": 152,
+      "already_exact_files": 0,
+      "bytes": 1237901,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0021.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "ae51c04ccf5c37e408548e6bf0f40e42860f27b0",
+      "sha256": "259e62ebac8e97f7421ae40605fdb945ed10b8dfb6862e50a3ecea244ebc3c35"
+    },
+    "receipt": {
+      "batch": "batch-0021.json",
+      "at_utc": "2026-12-06T12:23:55.785608+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 1788379,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0022.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "2e16f2f34c9ec072effb679b2e6eebc9347adf05",
+      "sha256": "bbac4f357bb8f51858a5e97850d1fb7e9f2e4827b184161d44fa00d61e31cd9a"
+    },
+    "receipt": {
+      "batch": "batch-0022.json",
+      "at_utc": "2026-12-06T12:24:00.391929+00:00",
+      "blobs": 104,
+      "written_files": 104,
+      "already_exact_files": 0,
+      "bytes": 2471276,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0023.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "4d28d4923164369a04e4a5c551e728991d47bdff",
+      "sha256": "465d856913e22ad30d96f67bfca972eccc3fbeaa15ae3ff0c6da235ddb8d6b00"
+    },
+    "receipt": {
+      "batch": "batch-0023.json",
+      "at_utc": "2026-12-06T12:24:05.076212+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 1623113,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0024.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "2d22bde592d368f67ad3ba25ff306e021bdfd4e1",
+      "sha256": "25adb2d8a131a8dea453cc4c6ccacd933a69ec07bc51c4abbcdf045984b52fba"
+    },
+    "receipt": {
+      "batch": "batch-0024.json",
+      "at_utc": "2026-12-06T12:24:09.939701+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 1583165,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0025.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "d9d354190b5b12d063d8f1b0ea61b07853276746",
+      "sha256": "0046b2920dc247b1c32de537f58a67f2cac6b6315f3c33325325d93144b8bf4f"
+    },
+    "receipt": {
+      "batch": "batch-0025.json",
+      "at_utc": "2026-12-06T12:24:13.518877+00:00",
+      "blobs": 120,
+      "written_files": 121,
+      "already_exact_files": 0,
+      "bytes": 1244097,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0026.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "0a3584772713bd0ec1f5dc1e166e2aa6088e643d",
+      "sha256": "be13fac97f8e233fb83e003fe8aa284ee90e617fdadb70deece0f8ea3e303065"
+    },
+    "receipt": {
+      "batch": "batch-0026.json",
+      "at_utc": "2026-12-06T12:24:17.654374+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 418397,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0027.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "792da40295af77b6f0faacba568b6bf4ab5fd93e",
+      "sha256": "e6e1de92164cba8ac284c5c9163558a5e369212288242a20cffb9782a5a0e3a5"
+    },
+    "receipt": {
+      "batch": "batch-0027.json",
+      "at_utc": "2026-12-06T12:24:21.700218+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 1730959,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0028.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "abdaa479ced6bc00ded34df91b76d0114fd791ee",
+      "sha256": "d05f9741e216572b9d7543c27254842452d33eb631e35c4a84b000c70668f661"
+    },
+    "receipt": {
+      "batch": "batch-0028.json",
+      "at_utc": "2026-12-06T12:24:25.519924+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 589406,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0029.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "8681fe8c71153bdcc17dd2356b3ffcc15d78ef4e",
+      "sha256": "b0a5ba23d4f13ff0bfe15aa57385ef5cf3dcc48dbf1d154d03609e56aa4c4f73"
+    },
+    "receipt": {
+      "batch": "batch-0029.json",
+      "at_utc": "2026-12-06T12:27:25.841010+00:00",
+      "blobs": 51,
+      "written_files": 51,
+      "already_exact_files": 0,
+      "bytes": 2493781,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0030.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "e184f2c7e927fe2d5bf74bd4a809f5e4f05199ad",
+      "sha256": "49b8fa1a3f101280296a0cca2f8617c6452c5bcfe1acdf01c31ff35ccd65b21f"
+    },
+    "receipt": {
+      "batch": "batch-0030.json",
+      "at_utc": "2026-12-06T12:27:30.628136+00:00",
+      "blobs": 120,
+      "written_files": 123,
+      "already_exact_files": 0,
+      "bytes": 1377567,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0031.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "608717d9a48f5e3f10ae1635502fd3a43e80b3c4",
+      "sha256": "cc11de8489ba6a5c62057fbabcac8377f9671ceafbecbe94f3ea6aa144b83d1f"
+    },
+    "receipt": {
+      "batch": "batch-0031.json",
+      "at_utc": "2026-12-06T12:27:34.327160+00:00",
+      "blobs": 120,
+      "written_files": 130,
+      "already_exact_files": 0,
+      "bytes": 1645603,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0032.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "318133dbe32137aa5d4b944e44190ab3e30c9c03",
+      "sha256": "780e6c6b05664c177b3bbec92a099b4e28db9d80d80be4f7e334d90a917007f6"
+    },
+    "receipt": {
+      "batch": "batch-0032.json",
+      "at_utc": "2026-12-06T12:27:38.080785+00:00",
+      "blobs": 120,
+      "written_files": 127,
+      "already_exact_files": 0,
+      "bytes": 1990175,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0033.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "69f80b16b549cb267c0a1ed3e290fb3682fd865d",
+      "sha256": "31c9ca0071f1442e137b7913b25d4c23101bf950146f94fd76fa2d193f392fe4"
+    },
+    "receipt": {
+      "batch": "batch-0033.json",
+      "at_utc": "2026-12-06T12:27:42.363594+00:00",
+      "blobs": 120,
+      "written_files": 128,
+      "already_exact_files": 0,
+      "bytes": 1219855,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0034.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "f305537d835bfb394b945dcb3c19ff131f79e9d5",
+      "sha256": "2ae8f33f21de9e3fd09ea867e5c85c974097bdf855fd0cb6e7862ec6f3c050a0"
+    },
+    "receipt": {
+      "batch": "batch-0034.json",
+      "at_utc": "2026-12-06T12:29:14.721631+00:00",
+      "blobs": 120,
+      "written_files": 124,
+      "already_exact_files": 0,
+      "bytes": 1657455,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0035.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "5c1f615be06b5e3306a74e357d89f6c6c3494767",
+      "sha256": "9c3c676636183bd102ffbf940a90c5c58df8b596b9f223b3729031c470fd9671"
+    },
+    "receipt": {
+      "batch": "batch-0035.json",
+      "at_utc": "2026-12-06T12:29:18.728942+00:00",
+      "blobs": 120,
+      "written_files": 122,
+      "already_exact_files": 0,
+      "bytes": 1754028,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0036.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "ea2c845977e2c20a792d34b6bc1b1617b3b57925",
+      "sha256": "c578b31764ea5848ac51691f535c59505e8f26913ce2bb702aab8aa32ddbacd8"
+    },
+    "receipt": {
+      "batch": "batch-0036.json",
+      "at_utc": "2026-12-06T12:29:23.671431+00:00",
+      "blobs": 120,
+      "written_files": 121,
+      "already_exact_files": 0,
+      "bytes": 1216488,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0037.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "585c8c14cbd385b7eadb700b719eabbad0f244d5",
+      "sha256": "69f758425c0ea7295000241f4f1ccb052f43006b16cb2fd4323887ad35ad199e"
+    },
+    "receipt": {
+      "batch": "batch-0037.json",
+      "at_utc": "2026-12-06T12:29:29.001922+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 1241676,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0038.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "ea173a36304cc1809e6668b74408f4243163e41a",
+      "sha256": "0b2604011274c95ebd96213a1eb30a08bbe7442d39cdb39e51b73f755d62f7eb"
+    },
+    "receipt": {
+      "batch": "batch-0038.json",
+      "at_utc": "2026-12-06T12:30:35.815118+00:00",
+      "blobs": 120,
+      "written_files": 122,
+      "already_exact_files": 0,
+      "bytes": 723315,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0039.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "e7fe00c43143b42d785cd15c9ef89e643ebe9b4f",
+      "sha256": "b0722420d547cee3a30761d3a7efdd4aa14009e0e210205b5ffd2f48e5db08e6"
+    },
+    "receipt": {
+      "batch": "batch-0039.json",
+      "at_utc": "2026-12-06T12:30:40.886173+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 956601,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0040.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "c7a127e605feea07882c52dd90734fba609acaaa",
+      "sha256": "dddf040789669a02e0bc67e0ce508d572e7e9861755ac1bbd43cfccd1ded9c05"
+    },
+    "receipt": {
+      "batch": "batch-0040.json",
+      "at_utc": "2026-12-06T12:30:48.146540+00:00",
+      "blobs": 120,
+      "written_files": 121,
+      "already_exact_files": 0,
+      "bytes": 1393208,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0041.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "aae2f706d557d47285869ba2a9ce2fd280b64329",
+      "sha256": "cfd8abca1dc561c29b02afbf6e2ac853330df195b23e9b400ad730f03b9cdc81"
+    },
+    "receipt": {
+      "batch": "batch-0041.json",
+      "at_utc": "2026-12-06T12:30:52.248819+00:00",
+      "blobs": 120,
+      "written_files": 122,
+      "already_exact_files": 0,
+      "bytes": 439714,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0042.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "00c10302a9f2c289eecbfc8e26babcc2be2dcd0d",
+      "sha256": "2d86b1c6772a551fab417c0df03057fdd28ead2247cfacbf4a71a42181d1dd6a"
+    },
+    "receipt": {
+      "batch": "batch-0042.json",
+      "at_utc": "2026-12-06T12:30:56.617453+00:00",
+      "blobs": 120,
+      "written_files": 121,
+      "already_exact_files": 0,
+      "bytes": 361390,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0043.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "d50b82b495ba82100b014b9129f9a9e65b238bb7",
+      "sha256": "6f61730f49ff21db5d9cda2c2396420c97f350a8b977c631e1643439ef818890"
+    },
+    "receipt": {
+      "batch": "batch-0043.json",
+      "at_utc": "2026-12-06T12:31:00.373957+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 784846,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0044.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "2547483ff71a5c0765517bd8fe4a7a80fe71370e",
+      "sha256": "1fdb89de2990bbf1c5ca7d4a2552ad4909399081e15fa1c3217944f1ec4884b9"
+    },
+    "receipt": {
+      "batch": "batch-0044.json",
+      "at_utc": "2026-12-06T12:31:24.463177+00:00",
+      "blobs": 102,
+      "written_files": 102,
+      "already_exact_files": 0,
+      "bytes": 2493874,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0045.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "17176d9a72e89b3973987d4dcbaa4cc6a04e3553",
+      "sha256": "98bc3dcace4f47742564cb476de880e90188ab5cd5432fd87b072d5ce0909f96"
+    },
+    "receipt": {
+      "batch": "batch-0045.json",
+      "at_utc": "2026-12-06T12:31:29.430331+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 1412138,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0046.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "4f3be31afb482cd2fb0d923b75fb51750703df61",
+      "sha256": "fe735c094751658ecd94befe2b77bd16a16ba9a43911f94968066afd19de5aec"
+    },
+    "receipt": {
+      "batch": "batch-0046.json",
+      "at_utc": "2026-12-06T12:31:34.169310+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 566084,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0047.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "ca35b1e7d6cfa9f7ff87b531162deed873b9e6ec",
+      "sha256": "d0e0a2fd30547368443deb83b9c662deeae0f4dcb4bf0c2d074c3744506c3685"
+    },
+    "receipt": {
+      "batch": "batch-0047.json",
+      "at_utc": "2026-12-06T12:31:41.058026+00:00",
+      "blobs": 120,
+      "written_files": 122,
+      "already_exact_files": 0,
+      "bytes": 2468786,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0048.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "0baedd3b13a1e80e1dd72663daf77ae30d613d71",
+      "sha256": "c5001d808b2ace5429f2eba361e970d888d450a1d7d912330e07ea927f2aa7be"
+    },
+    "receipt": {
+      "batch": "batch-0048.json",
+      "at_utc": "2026-12-06T12:32:23.183798+00:00",
+      "blobs": 111,
+      "written_files": 112,
+      "already_exact_files": 0,
+      "bytes": 2437496,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0049.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "313d12271b2e28a333c28fdacae5fbe9c9c23646",
+      "sha256": "f479b8f5739c8a588b73c39b995485e371bf79b1e61f1728af6f4b781f3e8dd0"
+    },
+    "receipt": {
+      "batch": "batch-0049.json",
+      "at_utc": "2026-12-06T12:32:26.657543+00:00",
+      "blobs": 69,
+      "written_files": 69,
+      "already_exact_files": 0,
+      "bytes": 2495190,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0050.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "85742c28492e32f8c5ebec01dd2a055664812fe6",
+      "sha256": "ff78d9f362c8c45b071f8e30a8f0c077dd3bfd626693d84b9d4fdd2efd8c11cf"
+    },
+    "receipt": {
+      "batch": "batch-0050.json",
+      "at_utc": "2026-12-06T12:32:30.004575+00:00",
+      "blobs": 50,
+      "written_files": 50,
+      "already_exact_files": 0,
+      "bytes": 2414542,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0051.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "e84cfb567e1b010188591288ad33aded5449346b",
+      "sha256": "abe81424c42490bc04f8adb9bca590855344a7b2295d1abf69faa17fdafcd9f8"
+    },
+    "receipt": {
+      "batch": "batch-0051.json",
+      "at_utc": "2026-12-06T12:32:34.550665+00:00",
+      "blobs": 120,
+      "written_files": 121,
+      "already_exact_files": 0,
+      "bytes": 1061523,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0052.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "dc34d9b0dd7e4b06e0adf84a140fee5a3c3341dc",
+      "sha256": "90f2300de21b91c723a71d4f8c0e3c764414db714ef5e1aedf5b28c7730ee52e"
+    },
+    "receipt": {
+      "batch": "batch-0052.json",
+      "at_utc": "2026-12-06T12:32:39.937514+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 998991,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0053.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "a183f2528d8e7790c41de1b5e89af3f4f2e36c27",
+      "sha256": "e5c3eb06394b5060bbddd3369723bad7f57ecb560b1468a849241d53f9540943"
+    },
+    "receipt": {
+      "batch": "batch-0053.json",
+      "at_utc": "2026-12-06T12:32:44.207371+00:00",
+      "blobs": 89,
+      "written_files": 89,
+      "already_exact_files": 0,
+      "bytes": 1590277,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0054.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "60a5e9a44cf653eca5bbf009eef4d9a6dab4cab3",
+      "sha256": "51676a804b4a6ddae771e272a348c1524dcbddc221c12b9cbf10c64a0cc0312f"
+    },
+    "receipt": {
+      "batch": "batch-0054.json",
+      "at_utc": "2026-12-06T12:32:49.763352+00:00",
+      "blobs": 114,
+      "written_files": 147,
+      "already_exact_files": 0,
+      "bytes": 2500521,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0055.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "0f3da62a3960774b5c61f14536edd2a429c7b39b",
+      "sha256": "94899f9e570c589334c22db08f3323724a8c39154d6878dfeff071825a83b4c4"
+    },
+    "receipt": {
+      "batch": "batch-0055.json",
+      "at_utc": "2026-12-06T12:32:55.909268+00:00",
+      "blobs": 120,
+      "written_files": 122,
+      "already_exact_files": 0,
+      "bytes": 1981189,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0056.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "96cc832fc8870d398c5340a705a8257d1d655c7d",
+      "sha256": "a647d3082b6811e7daa36cf89ee90e56760cd0a57e87c47374724954be7732a7"
+    },
+    "receipt": {
+      "batch": "batch-0056.json",
+      "at_utc": "2026-12-06T12:33:29.407366+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 905163,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0057.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "91287081399463d137abf7e38e739841cd41acd5",
+      "sha256": "b692d09607f097e1b700fbb488e610c7af35ebfd26b6a6afe91ab6c582cd6d98"
+    },
+    "receipt": {
+      "batch": "batch-0057.json",
+      "at_utc": "2026-12-06T12:33:33.810421+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 822880,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0058.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "d151966eb01259658c1699a289a66468eae041a3",
+      "sha256": "fa7c8f8bb931cda87468d2fa8411f297353ef1943e806bc2ade1c34dfca7b81f"
+    },
+    "receipt": {
+      "batch": "batch-0058.json",
+      "at_utc": "2026-12-06T12:33:39.281940+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 725051,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0059.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "7e8e1ed2f1e6c08ba1987bf50218506fab516ea8",
+      "sha256": "cd38955d0df9ca82a52d0264160d35aa5e2b3b6c69282e3ba3720b9ee3e2d936"
+    },
+    "receipt": {
+      "batch": "batch-0059.json",
+      "at_utc": "2026-12-06T12:33:44.025243+00:00",
+      "blobs": 111,
+      "written_files": 140,
+      "already_exact_files": 0,
+      "bytes": 1838036,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0060.receipt.json",
+    "identity": {
+      "bytes": 228,
+      "git_blob_sha1": "bf0b961ceb0c12a3a44ee158650404cf5d8ccdc0",
+      "sha256": "560957c79bc91e8b2906cdbfe3f5d0d11e4ea8783d7b94366eb9b3b653e9f297"
+    },
+    "receipt": {
+      "batch": "batch-0060.json",
+      "at_utc": "2026-12-06T12:33:46.397203+00:00",
+      "blobs": 4,
+      "written_files": 4,
+      "already_exact_files": 0,
+      "bytes": 2448549,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0061.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "41f15b54649b306647989c6af63d5c09917639c3",
+      "sha256": "d0e5a69ff9c674ac0b59eeed4f2de4716fce2a35f87d4969ffa7ec8c2a9f6ad8"
+    },
+    "receipt": {
+      "batch": "batch-0061.json",
+      "at_utc": "2026-12-06T12:33:50.006211+00:00",
+      "blobs": 28,
+      "written_files": 28,
+      "already_exact_files": 0,
+      "bytes": 2273769,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0062.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "17b8774ae96215f685e85255f7faac5a7e289b7b",
+      "sha256": "e1f268b1960c8a6eb5ae9ef2ccbb7147050d1943a94fa1ead196d78adb8a2716"
+    },
+    "receipt": {
+      "batch": "batch-0062.json",
+      "at_utc": "2026-12-06T12:33:54.766768+00:00",
+      "blobs": 78,
+      "written_files": 85,
+      "already_exact_files": 0,
+      "bytes": 2828406,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0063.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "999ca1372cf448cbe8897e785c8043cbdfafd9e5",
+      "sha256": "817be5e0591d65b5443cb300cdc9a838fbfee3cb31069b4c538ec9dad5a6ef1b"
+    },
+    "receipt": {
+      "batch": "batch-0063.json",
+      "at_utc": "2026-12-06T12:33:59.558040+00:00",
+      "blobs": 120,
+      "written_files": 125,
+      "already_exact_files": 0,
+      "bytes": 2011156,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0064.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "7fe563bbba09f885951cf5fe88c34bdf59b5b59c",
+      "sha256": "6b35c5e06f23c197e15b1ebc8c600b473f94c0ad5729400cab81019fada352be"
+    },
+    "receipt": {
+      "batch": "batch-0064.json",
+      "at_utc": "2026-12-06T12:34:56.151091+00:00",
+      "blobs": 120,
+      "written_files": 121,
+      "already_exact_files": 0,
+      "bytes": 715356,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0065.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "e040ae10ac1fb46a0dc5a51436b88b579d03aa44",
+      "sha256": "087155ef20c0bfb62a0e1e3459e0df7556bfd2e808e5aa60e705afd3fb4e397f"
+    },
+    "receipt": {
+      "batch": "batch-0065.json",
+      "at_utc": "2026-12-06T12:35:00.652980+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 897810,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0066.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "79bb491ee97b278f8fd8ba1f1fd29182bdd69276",
+      "sha256": "e887cbd7a2be1a55208f1c2be2a5a30d5e7804fe965e837971db651d6eb4b4cf"
+    },
+    "receipt": {
+      "batch": "batch-0066.json",
+      "at_utc": "2026-12-06T12:35:06.011324+00:00",
+      "blobs": 120,
+      "written_files": 124,
+      "already_exact_files": 0,
+      "bytes": 2331987,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0067.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "ca74c2bbafbbc68faad8deadfe4619a492d6dabc",
+      "sha256": "03945319216c7efa727f8a28c48d04c42777569288936a61f750293d34719c86"
+    },
+    "receipt": {
+      "batch": "batch-0067.json",
+      "at_utc": "2026-12-06T12:35:10.102535+00:00",
+      "blobs": 120,
+      "written_files": 142,
+      "already_exact_files": 0,
+      "bytes": 1821991,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0068.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "8d63e9383b3366fc60fff0660f2d255555366bce",
+      "sha256": "0d2972bce01f7167d90b50dbeee25577b266d63c5b9d0f1ed55b8919f9073851"
+    },
+    "receipt": {
+      "batch": "batch-0068.json",
+      "at_utc": "2026-12-06T12:35:16.786153+00:00",
+      "blobs": 88,
+      "written_files": 94,
+      "already_exact_files": 0,
+      "bytes": 2488091,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0069.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "f6781011cdb2316b25e7d298ab42bf6cee10d266",
+      "sha256": "bdbb962c101291f52af95a4d6a0e91afcc0ac4a2ca8bcc2db17a2a08f8f8dd71"
+    },
+    "receipt": {
+      "batch": "batch-0069.json",
+      "at_utc": "2026-12-06T12:35:21.062584+00:00",
+      "blobs": 120,
+      "written_files": 141,
+      "already_exact_files": 0,
+      "bytes": 2232295,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0070.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "2c4ba99b68091d81f678c93a5012e323ca604f0e",
+      "sha256": "26add5831adcce4e4d93571b5fd0bbb07e6c3bbe291c6bf96e97d8bf67f41285"
+    },
+    "receipt": {
+      "batch": "batch-0070.json",
+      "at_utc": "2026-12-06T12:35:25.358442+00:00",
+      "blobs": 120,
+      "written_files": 129,
+      "already_exact_files": 0,
+      "bytes": 1864416,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0071.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "3ce2e2e1bbbc13f2c89194a4c5afe8b664680258",
+      "sha256": "ca06a207ba1fef7598282581279d2a42259a40370e040ea9b7fafdd7599cdd88"
+    },
+    "receipt": {
+      "batch": "batch-0071.json",
+      "at_utc": "2026-12-06T12:35:29.968873+00:00",
+      "blobs": 120,
+      "written_files": 130,
+      "already_exact_files": 0,
+      "bytes": 1930863,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0072.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "6ca26ac3c8426f1c54bc1c68d44f76519741f998",
+      "sha256": "b1d0c02a3616519b1209a0eec8f7667a7898f9a9a56f8c16e2debff421a7a631"
+    },
+    "receipt": {
+      "batch": "batch-0072.json",
+      "at_utc": "2026-12-06T12:35:35.945280+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 1381168,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0073.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "cee019a48d16a05fdf279b232fb63c80a09dbedd",
+      "sha256": "c0e6d12130339d23007eeb86ec8513f9a8b15be97cc3c3cd3bba726bd3666eaf"
+    },
+    "receipt": {
+      "batch": "batch-0073.json",
+      "at_utc": "2026-12-06T12:35:40.522840+00:00",
+      "blobs": 120,
+      "written_files": 125,
+      "already_exact_files": 0,
+      "bytes": 2113344,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0074.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "682a4ce5ba2502a2e0a590fcdb562de7b2bb82d8",
+      "sha256": "2e427b9479aba65e1a77b822b80ad5cf589e154750ea4cce75313d49cf52ada7"
+    },
+    "receipt": {
+      "batch": "batch-0074.json",
+      "at_utc": "2026-12-06T13:02:25.980348+00:00",
+      "blobs": 36,
+      "written_files": 37,
+      "already_exact_files": 0,
+      "bytes": 2389217,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0075.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "09d0f6c060d184462173b1489299103199712291",
+      "sha256": "abf957e66da49460adb7e6df1ca35f371efa9db855974093e6ae8e4ecbf76d74"
+    },
+    "receipt": {
+      "batch": "batch-0075.json",
+      "at_utc": "2026-12-06T13:02:29.525071+00:00",
+      "blobs": 14,
+      "written_files": 14,
+      "already_exact_files": 0,
+      "bytes": 2268216,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0076.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "2ee4225cd372006e04fb1d97f5ff56acf50b2960",
+      "sha256": "cdc758ce9894221a795906b390127ee283b584cfb81e74a4e509bb595a806f56"
+    },
+    "receipt": {
+      "batch": "batch-0076.json",
+      "at_utc": "2026-12-06T13:02:31.998803+00:00",
+      "blobs": 10,
+      "written_files": 10,
+      "already_exact_files": 0,
+      "bytes": 2394802,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0077.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "ed5ba63e45bacb79fc9eb09e979231f5c17add33",
+      "sha256": "cba2be3f1fcde4f5d54232596e6b55f17762dbc16974f4b6fe8b2c3e9f80767d"
+    },
+    "receipt": {
+      "batch": "batch-0077.json",
+      "at_utc": "2026-12-06T13:02:51.921680+00:00",
+      "blobs": 12,
+      "written_files": 12,
+      "already_exact_files": 0,
+      "bytes": 2397072,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0078.receipt.json",
+    "identity": {
+      "bytes": 230,
+      "git_blob_sha1": "2db80438597b47710317e4a415fc17a47196c4db",
+      "sha256": "bbbfd86e6ffc104a74b229734c9a62f0ba258f123b5b87d1cabeff4cba635d2e"
+    },
+    "receipt": {
+      "batch": "batch-0078.json",
+      "at_utc": "2026-12-06T13:02:54.318399+00:00",
+      "blobs": 10,
+      "written_files": 10,
+      "already_exact_files": 0,
+      "bytes": 2439499,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0079.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "e10c49714548746fe9ae692715534d6df517ac64",
+      "sha256": "0c063819349c65b3931cc38f034d48be854c8ba721e5665f191da122c67b849b"
+    },
+    "receipt": {
+      "batch": "batch-0079.json",
+      "at_utc": "2026-12-06T13:03:00.450267+00:00",
+      "blobs": 87,
+      "written_files": 101,
+      "already_exact_files": 0,
+      "bytes": 2585464,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0080.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "a908d28cf3890986d5b6c52bd6bae85c4393f420",
+      "sha256": "11a65cde47ecf8e29eef00d9ac4ef46ab1d8c8f4f3de0ae72df4e7a43a8095a2"
+    },
+    "receipt": {
+      "batch": "batch-0080.json",
+      "at_utc": "2026-12-06T13:03:38.989305+00:00",
+      "blobs": 120,
+      "written_files": 128,
+      "already_exact_files": 0,
+      "bytes": 1269809,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0081.receipt.json",
+    "identity": {
+      "bytes": 232,
+      "git_blob_sha1": "c0961ad823ae4045bf3f1250a21b176a40c92109",
+      "sha256": "7587020ca1f4609fe7e076aa7d98d8c74c99e1b7f7f20142f67ffbbc13e1f493"
+    },
+    "receipt": {
+      "batch": "batch-0081.json",
+      "at_utc": "2026-12-06T13:04:20.590092+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 1049030,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0082.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "bf18e5c9db40ed3b305acf37455f03b8a4ba329b",
+      "sha256": "5a10bf1ba4449b7d93de7ec29b32d71c0609a751ec259e69385bfcb176891d58"
+    },
+    "receipt": {
+      "batch": "batch-0082.json",
+      "at_utc": "2026-12-06T13:04:24.607685+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 179885,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0083.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "4747987289674c2d4fe03d5c837bf55d2202a6d5",
+      "sha256": "01864858a0c606588023f4d041e2dbc3c820c0158ad53075295bd2c8a9ce8dc2"
+    },
+    "receipt": {
+      "batch": "batch-0083.json",
+      "at_utc": "2026-12-06T13:04:30.965039+00:00",
+      "blobs": 120,
+      "written_files": 120,
+      "already_exact_files": 0,
+      "bytes": 392464,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0084.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "cab3735e5a2c608cb9c2b70797f04039a5432e28",
+      "sha256": "1a22a1a7eaf0ed78ac969a8e0f13838e58744660227b3f35e7e7463d41cf8419"
+    },
+    "receipt": {
+      "batch": "batch-0084.json",
+      "at_utc": "2026-12-06T13:04:35.263300+00:00",
+      "blobs": 120,
+      "written_files": 121,
+      "already_exact_files": 0,
+      "bytes": 965683,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0085.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "f1e046cc0b075a9c6040dff84eebd51c138c9d37",
+      "sha256": "4412abd3e73d154941c5ddb540e0d6adb68ddf16c21c44aa536e29cf7838ad6e"
+    },
+    "receipt": {
+      "batch": "batch-0085.json",
+      "at_utc": "2026-12-06T13:04:47.794192+00:00",
+      "blobs": 120,
+      "written_files": 123,
+      "already_exact_files": 0,
+      "bytes": 846995,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0086.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "75ab07b907b891db238575b1cbbe21e01d7e02d7",
+      "sha256": "6a8a01de6761047b4e24be15e4ac81196675ce098caec535a7a994cac698eeae"
+    },
+    "receipt": {
+      "batch": "batch-0086.json",
+      "at_utc": "2026-12-06T13:04:52.632638+00:00",
+      "blobs": 120,
+      "written_files": 133,
+      "already_exact_files": 0,
+      "bytes": 417151,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/batch-0087.receipt.json",
+    "identity": {
+      "bytes": 231,
+      "git_blob_sha1": "8d29fa74294348d3be215d27795eba1ac39b41c0",
+      "sha256": "555c1f8e9208337afb7216040e36a6f40517821025fa4debd27a23bab48e3d74"
+    },
+    "receipt": {
+      "batch": "batch-0087.json",
+      "at_utc": "2026-12-06T13:04:58.571959+00:00",
+      "blobs": 114,
+      "written_files": 118,
+      "already_exact_files": 0,
+      "bytes": 644619,
+      "errors": [],
+      "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+    }
+  },
+  {
+    "path": "main-blobs/binary-da11d5e8.receipt.json",
+    "identity": {
+      "bytes": 386,
+      "git_blob_sha1": "4714fd1bfa7a1640ccb35f75e1e06bdf7c2540bb",
+      "sha256": "dc5089f381836070adc459aef2e402c65b7750fa143149c8a9898993abd4dde2"
+    },
+    "receipt": {
+      "at_utc": "2026-12-06T12:30:33.176426+00:00",
+      "path": "CriticalEmbedding/NewBatch02/Logs/1796487312892946975-CriticalEmbedding_Installation_PulseRotation.log.gz",
+      "bytes": 299492,
+      "git_blob_sha1": "da11d5e8c8d6565b674fea8ed9f0231c15948fc3",
+      "sha256": "4bcd5b69d267e23fa6418453d4db3676daa4e7c0e0943b565babbbc9562d4afa",
+      "status": "PASS_EXACT_BINARY_BLOB_MATERIALIZATION"
+    }
+  }
+]

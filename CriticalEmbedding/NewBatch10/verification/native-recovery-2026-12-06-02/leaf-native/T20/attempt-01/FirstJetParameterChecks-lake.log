@@ -1,0 +1,12 @@
+ℹ [2382/2383] Replayed CriticalEmbedding.NewBatch10.FirstJetParameter
+info: CriticalEmbedding/NewBatch10/FirstJetParameter.lean:51:0: 'CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2383/2383] Built CriticalEmbedding.NewBatch10.FirstJetParameterChecks (1.9s)
+info: CriticalEmbedding/NewBatch10/FirstJetParameterChecks.lean:47:0: @CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul : ∀ {X : Type u_1} {F : Type u_2} {ι : Type u_3}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : Fintype ι] (g : ι → X → F) (x : X),
+  (∀ (i : ι), DifferentiableAt ℝ (g i) x) →
+    ∀ (c₀ : ι → ℝ),
+      HasFDerivAt (fun c => (∑ i, c i • g i x, fderiv ℝ (fun y => ∑ i, c i • g i y) x))
+        (LinearMap.toContinuousLinearMap (Fintype.linearCombination ℝ fun i => (g i x, fderiv ℝ (g i) x))) c₀
+info: CriticalEmbedding/NewBatch10/FirstJetParameterChecks.lean:48:0: 'CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2383 jobs).

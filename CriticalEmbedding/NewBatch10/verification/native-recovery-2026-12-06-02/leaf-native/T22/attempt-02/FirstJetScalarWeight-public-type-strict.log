@@ -1,0 +1,17 @@
+@CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {F : Type u_2} {ι : Type u_3} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℝ F]
+  (η : X → ℝ) (g : ι → X → F) (x : X) (hη : DifferentiableAt.{0, u_1, 0} ℝ η x)
+  (hg : ∀ (i : ι), DifferentiableAt.{0, u_1, u_2} ℝ (g i) x) (hηx : Ne.{1} (η x) 0),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+      (Submodule.span.{0, max u_2 u_1} ℝ
+        (Set.range.{max u_2 u_1, u_3 + 1} fun (i : ι) =>
+          Prod.mk.{u_2, max u_2 u_1} (HSMul.hSMul.{0, u_2, u_2} (η x) (g i x))
+            (fderiv.{0, u_1, u_2} ℝ (fun (y : X) => HSMul.hSMul.{0, u_2, u_2} (η y) (g i y)) x)))
+      Top.top.{max u_1 u_2} ↔
+    Eq.{max (u_1 + 1) (u_2 + 1)}
+      (Submodule.span.{0, max u_2 u_1} ℝ
+        (Set.range.{max u_2 u_1, u_3 + 1} fun (i : ι) =>
+          Prod.mk.{u_2, max u_2 u_1} (g i x) (fderiv.{0, u_1, u_2} ℝ (g i) x)))
+      Top.top.{max u_1 u_2}
+'CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,157 @@
+@CriticalEmbedding.NewBatch10.span_firstJets_of_smul.{u_1, u_2, u_3,
+    u_4} : ∀ {X : Type u_1} {F : Type u_2} {ι : Type u_3} {κ : Type u_4} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℝ F]
+  [Finite.{u_4 + 1} κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X) (hs : ∀ (i : ι), DifferentiableAt.{0, u_1, 0} ℝ (s i) x)
+  (ht : ∀ (j : κ), DifferentiableAt.{0, u_1, u_2} ℝ (t j) x)
+  (hscalar :
+    Eq.{u_1 + 1}
+      (Submodule.span.{0, u_1} ℝ
+        (Set.range.{u_1, u_3 + 1} fun (i : ι) => Prod.mk.{0, u_1} (s i x) (fderiv.{0, u_1, 0} ℝ (s i) x)))
+      Top.top.{u_1})
+  (hvector : Eq.{u_2 + 1} (Submodule.span.{0, u_2} ℝ (Set.range.{u_2, u_4 + 1} fun (j : κ) => t j x)) Top.top.{u_2}),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (Submodule.span.{0, max u_2 u_1} ℝ
+      (Set.range.{max u_2 u_1, max (u_3 + 1) (u_4 + 1)} fun (p : Prod.{u_3, u_4} ι κ) =>
+        Prod.mk.{u_2, max u_2 u_1}
+          (HSMul.hSMul.{0, u_2, u_2} (s (Prod.fst.{u_3, u_4} p) x) (t (Prod.snd.{u_3, u_4} p) x))
+          (fderiv.{0, u_1, u_2} ℝ
+            (fun (y : X) => HSMul.hSMul.{0, u_2, u_2} (s (Prod.fst.{u_3, u_4} p) y) (t (Prod.snd.{u_3, u_4} p) y)) x)))
+    Top.top.{max u_1 u_2}
+'CriticalEmbedding.NewBatch10.span_firstJets_of_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {F : Type u_2} {ι : Type u_3} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℝ F]
+  [inst_4 : Fintype.{u_3} ι] (g : ι → X → F) (x : X) (hg : ∀ (i : ι), DifferentiableAt.{0, u_1, u_2} ℝ (g i) x)
+  (c₀ : ι → ℝ),
+  HasFDerivAt.{0, u_3, max u_2 u_1}
+    (fun (c : ι → ℝ) =>
+      Prod.mk.{u_2, max u_2 u_1} (∑ i : ι, HSMul.hSMul.{0, u_2, u_2} (c i) (g i x))
+        (fderiv.{0, u_1, u_2} ℝ (fun (y : X) => ∑ i : ι, HSMul.hSMul.{0, u_2, u_2} (c i) (g i y)) x))
+    (LinearMap.toContinuousLinearMap.{0, u_3, max u_1 u_2}
+      (Fintype.linearCombination.{u_3, max u_1 u_2, 0} ℝ fun (i : ι) =>
+        Prod.mk.{u_2, max u_1 u_2} (g i x) (fderiv.{0, u_1, u_2} ℝ (g i) x)))
+    c₀
+'CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {F : Type u_2} {ι : Type u_3} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℝ F]
+  (η : X → ℝ) (g : ι → X → F) (x : X) (hη : DifferentiableAt.{0, u_1, 0} ℝ η x)
+  (hg : ∀ (i : ι), DifferentiableAt.{0, u_1, u_2} ℝ (g i) x) (hηx : Ne.{1} (η x) 0),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+      (Submodule.span.{0, max u_2 u_1} ℝ
+        (Set.range.{max u_2 u_1, u_3 + 1} fun (i : ι) =>
+          Prod.mk.{u_2, max u_2 u_1} (HSMul.hSMul.{0, u_2, u_2} (η x) (g i x))
+            (fderiv.{0, u_1, u_2} ℝ (fun (y : X) => HSMul.hSMul.{0, u_2, u_2} (η y) (g i y)) x)))
+      Top.top.{max u_1 u_2} ↔
+    Eq.{max (u_1 + 1) (u_2 + 1)}
+      (Submodule.span.{0, max u_2 u_1} ℝ
+        (Set.range.{max u_2 u_1, u_3 + 1} fun (i : ι) =>
+          Prod.mk.{u_2, max u_2 u_1} (g i x) (fderiv.{0, u_1, u_2} ℝ (g i) x)))
+      Top.top.{max u_1 u_2}
+'CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {X : Type u_1} {F : Type u_2} {G : Type u_3} {ι : Type u_4} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℝ F]
+  [inst_4 : NormedAddCommGroup.{u_3} G] [inst_5 : NormedSpace.{0, u_3} ℝ G]
+  (A : X → ContinuousLinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℝ) F G) (g : ι → X → F) (x : X)
+  (hA : DifferentiableAt.{0, u_1, max u_2 u_3} ℝ A x) (hg : ∀ (i : ι), DifferentiableAt.{0, u_1, u_2} ℝ (g i) x)
+  (hAx : ContinuousLinearMap.IsInvertible.{0, u_2, u_3} (A x)),
+  Eq.{max (u_1 + 1) (u_3 + 1)}
+      (Submodule.span.{0, max u_3 u_1} ℝ
+        (Set.range.{max u_3 u_1, u_4 + 1} fun (i : ι) =>
+          Prod.mk.{u_3, max u_3 u_1} ((A x) (g i x)) (fderiv.{0, u_1, u_3} ℝ (fun (y : X) => (A y) (g i y)) x)))
+      Top.top.{max u_1 u_3} ↔
+    Eq.{max (u_1 + 1) (u_2 + 1)}
+      (Submodule.span.{0, max u_2 u_1} ℝ
+        (Set.range.{max u_2 u_1, u_4 + 1} fun (i : ι) =>
+          Prod.mk.{u_2, max u_2 u_1} (g i x) (fderiv.{0, u_1, u_2} ℝ (g i) x)))
+      Top.top.{max u_1 u_2}
+'CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {X : Type u_1} {Y : Type u_2} {F : Type u_3} {ι : Type u_4} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [inst_2 : NormedAddCommGroup.{u_2} Y] [inst_3 : NormedSpace.{0, u_2} ℝ Y]
+  [inst_4 : NormedAddCommGroup.{u_3} F] [inst_5 : NormedSpace.{0, u_3} ℝ F] (φ : X → Y) (g : ι → Y → F) (x : X)
+  (hg : ∀ (i : ι), DifferentiableAt.{0, u_2, u_3} ℝ (g i) (φ x))
+  (hφ : ContinuousLinearMap.IsInvertible.{0, u_1, u_2} (fderiv.{0, u_1, u_2} ℝ φ x)),
+  Eq.{max (u_1 + 1) (u_3 + 1)}
+      (Submodule.span.{0, max u_3 u_1} ℝ
+        (Set.range.{max u_3 u_1, u_4 + 1} fun (i : ι) =>
+          Prod.mk.{u_3, max u_3 u_1} (g i (φ x))
+            (fderiv.{0, u_1, u_3} ℝ (Function.comp.{u_1 + 1, u_2 + 1, u_3 + 1} (g i) φ) x)))
+      Top.top.{max u_1 u_3} ↔
+    Eq.{max (u_2 + 1) (u_3 + 1)}
+      (Submodule.span.{0, max u_3 u_2} ℝ
+        (Set.range.{max u_3 u_2, u_4 + 1} fun (i : ι) =>
+          Prod.mk.{u_3, max u_3 u_2} (g i (φ x)) (fderiv.{0, u_2, u_3} ℝ (g i) (φ x))))
+      Top.top.{max u_2 u_3}
+'CriticalEmbedding.NewBatch10.span_firstJets_comp_eq_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion.{u_1,
+    u_2} : ∀ {p : ℕ} {X : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [FiniteDimensional.{0, u_1} ℝ X] [inst_3 : NormedAddCommGroup.{u_2} F]
+  [inst_4 : NormedSpace.{0, u_2} ℝ F] [FiniteDimensional.{0, u_2} ℝ F] (S : Set.{u_1} (Prod.{0, u_1} (Fin p → ℝ) X))
+  (hS : IsOpen.{u_1} S) (f : (Fin p → ℝ) → X → F)
+  (hJ :
+    ContDiffOn.{0, u_1, max u_2 u_1} ℝ (↑Top.top.{0})
+      (fun (z : Prod.{0, u_1} (Fin p → ℝ) X) =>
+        Prod.mk.{u_2, max u_2 u_1} (f (Prod.fst.{0, u_1} z) (Prod.snd.{0, u_1} z))
+          (fderiv.{0, u_1, u_2} ℝ (f (Prod.fst.{0, u_1} z)) (Prod.snd.{0, u_1} z)))
+      S)
+  (hsur :
+    ∀ (a : Fin p → ℝ) (x : X),
+      Membership.mem.{u_1, u_1} S (Prod.mk.{0, u_1} a x) →
+        Eq.{u_2 + 1} (f a x) 0 →
+          ¬Function.Surjective.{u_1 + 1, u_2 + 1} ⇑(fderiv.{0, u_1, u_2} ℝ (f a) x) →
+            Function.Surjective.{1, max (u_1 + 1) (u_2 + 1)}
+              ⇑(fderiv.{0, 0, max u_2 u_1} ℝ
+                  (fun (b : Fin p → ℝ) => Prod.mk.{u_2, max u_2 u_1} (f b x) (fderiv.{0, u_1, u_2} ℝ (f b) x)) a)),
+  ∀ᵐ (a : Fin p → ℝ),
+    ∀ (x : X),
+      Membership.mem.{u_1, u_1} S (Prod.mk.{0, u_1} a x) →
+        Eq.{u_2 + 1} (f a x) 0 → Function.Surjective.{u_1 + 1, u_2 + 1} ⇑(fderiv.{0, u_1, u_2} ℝ (f a) x)
+'CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq.{u_1,
+    u_2} : ∀ {p : ℕ} {X : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [FiniteDimensional.{0, u_1} ℝ X] [inst_3 : NormedAddCommGroup.{u_2} F]
+  [inst_4 : NormedSpace.{0, u_2} ℝ F] [FiniteDimensional.{0, u_2} ℝ F]
+  (hdim : Eq.{1} (Module.finrank.{0, u_1} ℝ X) (Module.finrank.{0, u_2} ℝ F))
+  (S : Set.{u_1} (Prod.{0, u_1} (Fin p → ℝ) X)) (hS : IsOpen.{u_1} S) (f : Prod.{0, u_1} (Fin p → ℝ) X → F)
+  (hf : ContDiffOn.{0, u_1, u_2} ℝ (↑Top.top.{0}) f S)
+  (hsur :
+    ∀ (z : Prod.{0, u_1} (Fin p → ℝ) X),
+      Membership.mem.{u_1, u_1} S z →
+        Eq.{u_2 + 1} (f z) 0 →
+          ¬Function.Surjective.{u_1 + 1, u_2 + 1}
+                ⇑(fderiv.{0, u_1, u_2} ℝ (fun (y : X) => f (Prod.mk.{0, u_1} (Prod.fst.{0, u_1} z) y))
+                    (Prod.snd.{0, u_1} z)) →
+            Function.Surjective.{u_1 + 1, u_2 + 1} ⇑(fderiv.{0, u_1, u_2} ℝ f z)),
+  ∀ᵐ (a : Fin p → ℝ),
+    ∀ (x : X),
+      Membership.mem.{u_1, u_1} S (Prod.mk.{0, u_1} a x) →
+        Eq.{u_2 + 1} (f (Prod.mk.{0, u_1} a x)) 0 →
+          Function.Surjective.{u_1 + 1, u_2 + 1} ⇑(fderiv.{0, u_1, u_2} ℝ (fun (y : X) => f (Prod.mk.{0, u_1} a y)) x)
+'CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [inst_2 : NormedAddCommGroup.{u_2} Y] [inst_3 : NormedSpace.{0, u_2} ℝ Y]
+  [inst_4 : NormedAddCommGroup.{u_3} Z] [inst_5 : NormedSpace.{0, u_3} ℝ Z] (ρ : Y → Z) (y : Y)
+  (D : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) X Y) (hρ : ContDiffAt.{0, u_2, u_3} ℝ 2 ρ y)
+  (R : ContinuousLinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℝ) Z Y)
+  (hR :
+    Eq.{u_3 + 1} (ContinuousLinearMap.comp.{0, 0, 0, u_3, u_2, u_3} (fderiv.{0, u_2, u_3} ℝ ρ y) R)
+      (ContinuousLinearMap.id.{0, u_3} ℝ Z)),
+  Function.Surjective.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_3 + 1)}
+    ⇑(fderiv.{0, max u_1 u_2, max u_3 u_1} ℝ
+        (fun (j : Prod.{u_2, max u_2 u_1} Y (ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) X Y)) =>
+          Prod.mk.{u_3, max u_3 u_1} (ρ (Prod.fst.{u_2, max u_1 u_2} j))
+            (ContinuousLinearMap.comp.{0, 0, 0, u_1, u_2, u_3}
+              (fderiv.{0, u_2, u_3} ℝ ρ (Prod.fst.{u_2, max u_1 u_2} j)) (Prod.snd.{u_2, max u_1 u_2} j)))
+        (Prod.mk.{u_2, max u_1 u_2} y D))
+'CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

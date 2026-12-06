@@ -1,0 +1,8 @@
+@CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul : ∀ {X : Type u_1} {F : Type u_2} {ι : Type u_3}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : Fintype ι] (g : ι → X → F) (x : X),
+  (∀ (i : ι), DifferentiableAt ℝ (g i) x) →
+    ∀ (c₀ : ι → ℝ),
+      HasFDerivAt (fun c => (∑ i, c i • g i x, fderiv ℝ (fun y => ∑ i, c i • g i y) x))
+        (LinearMap.toContinuousLinearMap (Fintype.linearCombination ℝ fun i => (g i x, fderiv ℝ (g i) x))) c₀
+'CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul' depends on axioms: [propext, Classical.choice, Quot.sound]

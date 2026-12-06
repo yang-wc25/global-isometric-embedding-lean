@@ -1,0 +1,136 @@
+from pathlib import Path
+import os,sys,json,hashlib,subprocess,fcntl,time,datetime,re
+prepared=Path(__file__).resolve().parent
+plan_path=prepared/'plan.json';plan=json.loads(plan_path.read_text())
+repo=Path(plan['repo']);bindir=Path(plan['toolchain_bin'])
+out=Path(plan['output_dir']);out.mkdir(exist_ok=False);receipt=out/'receipt.json'
+env=os.environ.copy();env.update(plan['environment']);env['PATH']=str(bindir)+os.pathsep+env.get('PATH','')
+def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def fid(p):
+    p=Path(p)
+    if p.is_symlink() or not p.is_file():raise RuntimeError('not a regular file: '+str(p))
+    d=p.read_bytes()
+    return {'path':str(p),'bytes':len(d),'git_blob_sha1':hashlib.sha1(b'blob '+str(len(d)).encode()+b'\0'+d).hexdigest(),'sha256':hashlib.sha256(d).hexdigest()}
+def same(p,expected):
+    got=fid(p)
+    if any(got[k]!=expected[k] for k in ['bytes','git_blob_sha1','sha256']):raise RuntimeError('file identity changed: '+str(p))
+    return got
+doc={'schema':'B10.fixed-main-plus-eight-joint-native-receipt.v1','status':'PREPARING','started_utc':utc(),'scope':plan['scope'],'plan':plan,'steps':[],'R3':'UNKNOWN','R4':'UNKNOWN','original_R5':'UNEXECUTED','Theorem1':'OPEN','published_names_before':98,'candidate_new_names':8}
+def save():
+    tmp=out/'receipt.json.tmp';tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n');os.replace(tmp,receipt)
+save()
+manifest=json.loads(Path(plan['main_manifest']).read_text())
+leaf_plan=json.loads(Path(plan['leaf_plan']).read_text())
+def full_main():
+    actual=[];missing=[];changed=[];total=0
+    for s in manifest['files']:
+        p=repo/s['path']
+        if p.is_symlink() or (p.exists() and not p.is_file()):changed.append(s['path']);continue
+        if not p.is_file():missing.append(s['path']);continue
+        f=fid(p);mode='100755' if p.stat().st_mode&0o111 else '100644';total+=f['bytes']
+        actual.append([s['path'],mode,f['bytes'],f['git_blob_sha1']])
+        if mode!=s['mode'] or f['bytes']!=s['size'] or f['git_blob_sha1']!=s['sha']:changed.append(s['path'])
+    return {'files':len(actual),'bytes':total,'missing':missing,'changed':changed,'ordered_path_mode_size_blob_sha256':hashlib.sha256(json.dumps(actual,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()}
+def check_full_main(x):
+    if x['missing'] or x['changed'] or x['files']!=plan['expected_main_files'] or x['bytes']!=plan['expected_main_bytes']:raise RuntimeError('fixed full-main materialization mismatch')
+def source_inputs():
+    rows=[fid(repo/s['path']) for s in manifest['files'] if s['path'].endswith('.lean') or s['path'] in ['lake-manifest.json','lean-toolchain']]
+    if len(rows)!=1540:raise RuntimeError('base compilation input count changed')
+    for s in leaf_plan['candidates']:
+        p=repo/s['canonical_path'];same(p,{'bytes':s['canonical_bytes'],'git_blob_sha1':s['canonical_git'],'sha256':s['canonical_sha256']})
+        text=p.read_text()
+        if re.search(r'\b(?:sorry|admit)\b|(?m:^\s*(?:axiom|constant)\s)',text):raise RuntimeError('forbidden candidate proof token')
+        for h in leaf_plan['public_heads']:
+            if h['module']==s['module'] and text.count(h['head']+' := by')!=1:raise RuntimeError('frozen public head changed')
+        rows.append(fid(p))
+    if len(rows)!=1554:raise RuntimeError('combined compilation source count changed')
+    return rows
+def pins():
+    rows=[]
+    for p in json.loads((repo/'lake-manifest.json').read_text())['packages']:
+        d=repo/'.lake/packages'/p['name']
+        head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=d,text=True).strip()
+        dirty=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=no'],cwd=d,text=True).strip()
+        if head!=p['rev'] or dirty:raise RuntimeError('package source changed '+p['name'])
+        rows.append({'name':p['name'],'HEAD':head,'tracked_worktree_status':dirty})
+    return rows
+def axioms(text):
+    rx=re.compile(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]|'([^']+)'\s+does not depend on any axioms",re.S)
+    return [{'name':m.group(1) or m.group(3),'axioms':[x.strip() for x in (m.group(2) or '').split(',') if x.strip()]} for m in rx.finditer(text)]
+def run(label,argv,query=None):
+    x={'label':label,'argv':argv,'cwd':str(repo),'status':'RUNNING','started_utc':utc(),'environment_overrides':{'PATH_prefix':str(bindir),**plan['environment']}}
+    doc['steps'].append(x);save();log=out/(label+'.log');start=time.monotonic()
+    with log.open('xb') as f:p=subprocess.run(argv,cwd=repo,env=env,stdout=f,stderr=subprocess.STDOUT)
+    text=log.read_text(errors='replace')
+    x.update({'exit_code':p.returncode,'seconds':round(time.monotonic()-start,6),'finished_utc':utc(),'raw_log':fid(log),'warning_lines':len(re.findall(r'(?m)^.*\bwarning:',text)),'error_lines':len(re.findall(r'(?m)^.*\berror:',text))})
+    valid=p.returncode==0
+    if query:
+        aa=axioms(text);x['actual_axioms']=aa;x['names_exact']=[a['name'] for a in aa]==query['names']
+        x['only_standard_axioms']=all(set(a['axioms'])<=set(plan['allowed_axioms']) for a in aa)
+        x['type_elision_count']=text.count('⋯')
+        valid=valid and x['warning_lines']==0 and x['error_lines']==0 and x['names_exact'] and x['only_standard_axioms']
+        if query['require_zero_elisions']:valid=valid and x['type_elision_count']==0
+    x['status']='PASS' if valid else 'FAIL';save()
+    if not valid:raise RuntimeError('native gate failed '+label)
+fd=None
+try:
+    if fid(plan['main_manifest'])['sha256']!=plan['main_manifest_sha256']:raise RuntimeError('manifest digest mismatch')
+    if manifest['commit']!=plan['snapshot_commit'] or manifest['tree']!=plan['snapshot_tree']:raise RuntimeError('snapshot mismatch')
+    if len(plan['targets'])!=57 or len(set(plan['targets']))!=57 or len(plan['names'])!=106 or len(set(plan['names']))!=106:raise RuntimeError('joint set mismatch')
+    baseline=json.loads(Path(plan['baseline_receipt']).read_text())
+    if baseline['status']!='PASS_FIXED_SNAPSHOT_43_TARGETS_98_NAMES' or not baseline['inputs_unchanged']:raise RuntimeError('old98 source baseline incomplete')
+    material=json.loads(Path(plan['full_materialization_receipt']).read_text())
+    if material['missing'] or material['changed'] or material['actual_files']!=11089:raise RuntimeError('full materialization receipt incomplete')
+    fd=os.open(plan['lock'],os.O_RDWR);doc['status']='WAITING_FOR_EXISTING_SHARED_LOCK';doc['lock_wait_started_utc']=utc();save()
+    print(json.dumps({'status':doc['status'],'at_utc':utc(),'receipt':str(receipt)}),flush=True)
+    fcntl.flock(fd,fcntl.LOCK_EX);st=os.fstat(fd);doc['lock']={'path':plan['lock'],'device':st.st_dev,'inode':st.st_ino,'acquired_utc':utc()}
+    doc['full_main_before']=full_main();check_full_main(doc['full_main_before'])
+    doc['leaf_receipts']=[]
+    for p in plan['leaf_receipts']:
+        r=json.loads(Path(p).read_text())
+        if r['status']!='PASS_GROUP' or not r.get('inputs_unchanged') or not r.get('finished_utc'):raise RuntimeError('leaf group incomplete '+p)
+        for s in r['steps']:
+            if s['status']!='PASS' or s.get('exit_code')!=0:raise RuntimeError('leaf native step incomplete')
+            same(s['raw_log']['path'],s['raw_log'])
+        for m in r['modules']:
+            if m['status']!='PASS':raise RuntimeError('leaf module incomplete')
+            same(m['source_input']['path'],m['source_input'])
+            for product in m['strict_products']+m['formal_products']:same(product['path'],product)
+            if 'public_type_query' in m:
+                q=m['public_type_query'];same(q['source_input']['path'],q['source_input'])
+                for product in q['strict_products']:same(product['path'],product)
+        doc['leaf_receipts'].append(fid(p))
+    doc['query_inputs']=[]
+    for q in plan['queries']:
+        p=repo/q['relative_path'];p.parent.mkdir(parents=True,exist_ok=True)
+        with p.open('xb') as f:f.write(q['content'].encode())
+        doc['query_inputs'].append(same(p,q))
+    control_paths=[str(plan_path),str(Path(__file__).resolve()),plan['main_manifest'],str(bindir/'lean'),str(bindir/'lake'),plan['baseline_receipt'],plan['full_materialization_receipt'],plan['leaf_plan'],*plan['leaf_receipts'],*[str(repo/q['relative_path']) for q in plan['queries']]]
+    doc['controls_before']=[fid(p) for p in control_paths]
+    doc['source_before']=source_inputs();doc['pins_before']=pins()
+    if doc['pins_before']!=baseline['pins_after']:raise RuntimeError('dependency pins changed since98')
+    doc['status']='RUNNING';save()
+    run('joint-57-targets',[str(bindir/'lake'),'build',*plan['targets']])
+    run('whole-default-lake-build',[str(bindir/'lake'),'build'])
+    doc['query_products']=[]
+    for q in plan['queries']:
+        run(q['name']+'-strict',[str(bindir/'lake'),'env','lean',*plan['strict_flags'],'-o',str(out/(q['name']+'.olean')),q['relative_path']],q)
+        doc['query_products'].append(fid(out/(q['name']+'.olean')));save()
+    doc['status']='PASS_FIXED_MAIN_PLUS_14_SOURCES_57_TARGETS_DEFAULT_BUILD_106_NAMES_EIGHT_TYPES'
+except Exception as e:
+    doc['status']='FAIL';doc['error']=str(e)
+finally:
+    if 'source_before' in doc:
+        try:
+            doc['source_after']=source_inputs();doc['pins_after']=pins()
+            doc['controls_after']=[same(p['path'],p) for p in doc['controls_before']]
+            doc['full_main_after']=full_main();check_full_main(doc['full_main_after'])
+            doc['inputs_unchanged']=doc['source_before']==doc['source_after'] and doc['pins_before']==doc['pins_after'] and doc['controls_before']==doc['controls_after'] and doc['full_main_before']==doc['full_main_after']
+            if not doc['inputs_unchanged']:doc['status']='FAIL_INPUT_MUTATION'
+        except Exception as e:doc['status']='FAIL_POSTCHECK';doc['postcheck_error']=str(e)
+    if fd is not None:
+        try:fcntl.flock(fd,fcntl.LOCK_UN)
+        finally:os.close(fd)
+    doc['finished_utc']=utc();save()
+print(json.dumps({'status':doc['status'],'error':doc.get('error'),'inputs_unchanged':doc.get('inputs_unchanged'),'steps':[{k:s.get(k) for k in ['label','status','exit_code','seconds','warning_lines','error_lines','names_exact','only_standard_axioms','type_elision_count']} for s in doc['steps']],'receipt':str(receipt),'Theorem1':'OPEN'},ensure_ascii=False,indent=2),flush=True)
+sys.exit(0 if doc['status']=='PASS_FIXED_MAIN_PLUS_14_SOURCES_57_TARGETS_DEFAULT_BUILD_106_NAMES_EIGHT_TYPES' else 1)

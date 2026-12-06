@@ -1,0 +1,160 @@
+from pathlib import Path
+import os,sys,json,hashlib,subprocess,fcntl,time,datetime,re
+prepared=Path(__file__).resolve().parent
+plan_path=prepared/'plan.json'
+plan=json.loads(plan_path.read_text())
+group,attempt=sys.argv[1:3]
+if group not in plan['groups'] or not re.fullmatch(r'[0-9]{2}',attempt):raise SystemExit('invalid explicit group/attempt')
+repo=Path(plan['repo']);bindir=Path(plan['toolchain_bin'])
+out=Path(plan['base'])/'leaf-native'/group/('attempt-'+attempt);out.mkdir(parents=True,exist_ok=False)
+receipt=out/'receipt.json'
+env=os.environ.copy();env.update(plan['environment']);env['PATH']=str(bindir)+os.pathsep+env.get('PATH','')
+prefix='CriticalEmbedding.NewBatch10.'
+specs={x['module']:x for x in plan['candidates']}
+selected=[specs[prefix+x] for x in plan['groups'][group]]
+def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def fid(p):
+    p=Path(p)
+    if p.is_symlink() or not p.is_file():raise RuntimeError('not a regular file: '+str(p))
+    b=p.read_bytes()
+    return {'path':str(p),'bytes':len(b),'git_blob_sha1':hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest()}
+def same_file(p,want):
+    got=fid(p)
+    for k in ['bytes','git_blob_sha1','sha256']:
+        if got[k]!=want[k]:raise RuntimeError('input identity mismatch '+str(p)+' '+k)
+    return got
+def expected(s,which):
+    return {'bytes':s[which+'_bytes'],'git_blob_sha1':s[which+'_git'],'sha256':s[which+'_sha256']}
+doc={'schema':'B10.registered-leaf-native-attempt.v1','group':group,'attempt':attempt,'status':'PREPARING','started_utc':utc(),'scope':plan['scope'],'steps':[],'modules':[],'R3':'UNKNOWN','R4':'UNKNOWN','original_R5':'UNEXECUTED','Theorem1':'OPEN'}
+def save():
+    tmp=out/'receipt.json.tmp';tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n');os.replace(tmp,receipt)
+save()
+def axioms(s):
+    rx=re.compile(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]|'([^']+)'\s+does not depend on any axioms",re.S)
+    return [{'name':m.group(1) or m.group(3),'axioms':[x.strip() for x in (m.group(2) or '').split(',') if x.strip()]} for m in rx.finditer(s)]
+def run(label,argv,strict=False,names=None):
+    x={'label':label,'argv':argv,'cwd':str(repo),'status':'RUNNING','started_utc':utc(),'environment_overrides':{'PATH_prefix':str(bindir),**plan['environment']}}
+    doc['steps'].append(x);save()
+    log=out/(label+'.log');start=time.monotonic()
+    with log.open('xb') as f:p=subprocess.run(argv,cwd=repo,env=env,stdout=f,stderr=subprocess.STDOUT)
+    s=log.read_text(errors='replace')
+    x.update({'exit_code':p.returncode,'seconds':round(time.monotonic()-start,6),'finished_utc':utc(),'raw_log':fid(log),'warning_lines':len(re.findall(r'(?m)^.*\bwarning:',s)),'error_lines':len(re.findall(r'(?m)^.*\berror:',s))})
+    valid=p.returncode==0
+    if strict:valid=valid and x['warning_lines']==0 and x['error_lines']==0
+    if names is not None:
+        actual=axioms(s);x['actual_axioms']=actual;x['names_exact']=[a['name'] for a in actual]==names
+        x['only_standard_axioms']=all(set(a['axioms'])<=set(plan['allowed_axioms']) for a in actual)
+        valid=valid and x['names_exact'] and x['only_standard_axioms']
+    x['status']='PASS' if valid else 'FAIL';save()
+    if not valid:raise RuntimeError('native gate failed: '+label)
+    return x
+def artifact_set(stem,mode):
+    suffixes=['.olean','.olean.server','.olean.private','.ir.sig','.ir'] if mode=='module' else ['.olean']
+    files=[fid(str(stem)+s) for s in suffixes]
+    if any(x['bytes']==0 for x in files):raise RuntimeError('empty compiler product: '+str(stem))
+    return files
+def pins():
+    rows=[]
+    for p in json.loads((repo/'lake-manifest.json').read_text())['packages']:
+        d=repo/'.lake/packages'/p['name']
+        head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=d,text=True).strip()
+        dirty=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=no'],cwd=d,text=True).strip()
+        if head!=p['rev'] or dirty:raise RuntimeError('dependency input changed: '+p['name'])
+        rows.append({'name':p['name'],'HEAD':head,'tracked_worktree_status':dirty})
+    return rows
+def verify_inputs(rows):
+    return [same_file(x['path'],x) for x in rows]
+def formal_prior(module):
+    want=expected(specs[module],'canonical')
+    candidates=[doc]
+    for p in sorted((Path(plan['base'])/'leaf-native').glob('T*/attempt-*/receipt.json')):
+        if p!=receipt:candidates.append(json.loads(p.read_text()))
+    for r in candidates:
+        if r is not doc and (r.get('inputs_unchanged') is not True or not r.get('finished_utc') or r.get('status') in ['FAIL_INPUT_MUTATION','FAIL_POSTCHECK']):continue
+        for m in r.get('modules',[]):
+            if m.get('module')==module and m.get('status')=='PASS' and m.get('source_input',{}).get('sha256')==want['sha256']:
+                if any(m.get(k,{}).get('status')!='PASS' or m.get(k,{}).get('exit_code')!=0 for k in ['strict_gate','formal_gate']):continue
+                same_file(repo/specs[module]['canonical_path'],want)
+                try:verify_inputs(m['formal_products'])
+                except RuntimeError:continue
+                return {'module':module,'group':r['group'],'attempt':r['attempt'],'source_sha256':want['sha256'],'formal_products':m['formal_products']}
+    raise RuntimeError('candidate ordinary import lacks completed strict and formal producer gates: '+module)
+fd=None
+try:
+    baseline_path=Path(plan['baseline_receipt']);baseline=json.loads(baseline_path.read_text())
+    if baseline['status']!='PASS_FIXED_SNAPSHOT_43_TARGETS_98_NAMES' or not baseline.get('inputs_unchanged'):raise RuntimeError('baseline gate incomplete')
+    if baseline['plan']['snapshot_commit']!=plan['snapshot_commit']:raise RuntimeError('wrong baseline snapshot')
+    doc['baseline_receipt']=fid(baseline_path)
+    doc['controls_before']=[fid(plan_path),fid(Path(__file__).resolve()),fid(bindir/'lean'),fid(bindir/'lake'),fid(baseline_path)]
+    fd=os.open(plan['lock'],os.O_RDWR)
+    doc['status']='WAITING_FOR_EXISTING_SHARED_LOCK';doc['lock_wait_started_utc']=utc();save()
+    print(json.dumps({'group':group,'attempt':attempt,'status':doc['status'],'at_utc':utc(),'receipt':str(receipt)}),flush=True)
+    fcntl.flock(fd,fcntl.LOCK_EX);st=os.fstat(fd)
+    doc['lock']={'path':plan['lock'],'device':st.st_dev,'inode':st.st_ino,'acquired_utc':utc()}
+    doc['source_before']=verify_inputs(baseline['source_after']);doc['pins_before']=pins()
+    if doc['pins_before']!=baseline['pins_after']:raise RuntimeError('package pins differ from baseline')
+    doc['candidate_inputs']=[]
+    for s in selected:
+        archive=repo/s['archive_path'];same_file(archive,expected(s,'archive'))
+        data=archive.read_bytes()
+        if data[:28]!=b'-- UNCOMPILED OFFLINE DRAFT\n':raise RuntimeError('unexpected archived status marker')
+        canonical=repo/s['canonical_path']
+        if not canonical.exists():
+            canonical.parent.mkdir(parents=True,exist_ok=True)
+            with canonical.open('xb') as f:f.write(data[28:])
+        row=same_file(canonical,expected(s,'canonical'));text=canonical.read_text()
+        if re.search(r'\b(?:sorry|admit)\b|(?m:^\s*(?:axiom|constant)\s)',text):raise RuntimeError('forbidden proof token '+s['module'])
+        for h in plan['public_heads']:
+            if h['module']==s['module'] and text.count(h['head']+' := by')!=1:raise RuntimeError('frozen theorem head mismatch')
+        doc['candidate_inputs'].append(row)
+    doc['status']='RUNNING';save()
+    for s in selected:
+        short=s['module'].split('.')[-1]
+        row={'module':s['module'],'source_input':fid(repo/s['canonical_path']),'source_mode':s['source_mode'],'status':'RUNNING'}
+        doc['modules'].append(row);save()
+        internal=[i['module'] for i in s['imports'] if i['module'] in specs]
+        row['accepted_candidate_imports']=[formal_prior(m) for m in internal]
+        external=[i['module'] for i in s['imports'] if i['module'] not in specs]
+        if external:
+            row['dependency_gate']=run(short+'-dependencies',[str(bindir/'lake'),'build',*external])
+        row['source_before_strict']=fid(repo/s['canonical_path'])
+        stage=out/'strict'/short;stage.mkdir(parents=True,exist_ok=False)
+        stem=stage/short
+        row['strict_gate']=run(short+'-strict',[str(bindir/'lake'),'env','lean',*plan['strict_flags'],'-o',str(stem)+'.olean',s['canonical_path']],True,s['expected_axiom_names'])
+        row['strict_products']=artifact_set(stem,s['source_mode'])
+        same_file(repo/s['canonical_path'],row['source_before_strict'])
+        row['formal_gate']=run(short+'-lake',[str(bindir/'lake'),'build',s['module']])
+        formal_stem=repo/'.lake/build/lib/lean'/Path(*s['module'].split('.'))
+        row['formal_products']=artifact_set(formal_stem,s['source_mode'])
+        row['formal_other_products']=[fid(p) for p in sorted(formal_stem.parent.glob(short+'.*')) if p.is_file() and str(p) not in {a['path'] for a in row['formal_products']}]
+        same_file(repo/s['canonical_path'],row['source_before_strict'])
+        row['status']='PASS';save()
+        matches=[q for q in plan['queries'] if q['template_path'].split('/')[-1]==short+'PublicType.lean.txt']
+        for q in matches:
+            relative='CriticalEmbedding/NewBatch10/verification/native-recovery-2026-12-06-02/leaf-native/'+group+'/attempt-'+attempt+'/'+short+'PublicType.lean'
+            source=repo/relative;source.parent.mkdir(parents=True,exist_ok=True)
+            with source.open('xb') as f:f.write(q['content'].encode())
+            qid=same_file(source,{'bytes':q['canonical_bytes'],'git_blob_sha1':q['canonical_git'],'sha256':q['canonical_sha256']})
+            stageq=out/'strict'/(short+'PublicType');stageq.mkdir(exist_ok=False);stemq=stageq/(short+'PublicType')
+            query={'source_input':qid,'strict_gate':run(short+'-public-type-strict',[str(bindir/'lake'),'env','lean',*plan['strict_flags'],'-o',str(stemq)+'.olean',relative],True,s['expected_axiom_names'])}
+            query['strict_products']=artifact_set(stemq,'module');same_file(source,qid);row['public_type_query']=query;save()
+    doc['status']='PASS_GROUP'
+except Exception as e:
+    doc['status']='FAIL';doc['error']=str(e)
+    for m in doc['modules']:
+        if m.get('status')=='RUNNING':m['status']='FAIL';m['error']=str(e)
+finally:
+    if 'source_before' in doc:
+        try:
+            doc['source_after']=verify_inputs(doc['source_before']);doc['pins_after']=pins()
+            doc['controls_after']=verify_inputs(doc['controls_before'])
+            doc['candidate_inputs_after']=verify_inputs(doc.get('candidate_inputs',[]))
+            doc['inputs_unchanged']=doc['source_before']==doc['source_after'] and doc['pins_before']==doc['pins_after'] and doc['controls_before']==doc['controls_after'] and doc.get('candidate_inputs',[])==doc['candidate_inputs_after']
+            if not doc['inputs_unchanged']:doc['status']='FAIL_INPUT_MUTATION'
+        except Exception as e:doc['status']='FAIL_POSTCHECK';doc['postcheck_error']=str(e)
+    if fd is not None:
+        try:fcntl.flock(fd,fcntl.LOCK_UN)
+        finally:os.close(fd)
+    doc['finished_utc']=utc();save()
+print(json.dumps({'group':group,'attempt':attempt,'status':doc['status'],'error':doc.get('error'),'inputs_unchanged':doc.get('inputs_unchanged'),'modules':[{k:m.get(k) for k in ['module','status']} for m in doc['modules']],'steps':[{k:s.get(k) for k in ['label','status','exit_code','seconds','warning_lines','error_lines']} for s in doc['steps']],'receipt':str(receipt)},ensure_ascii=False,indent=2),flush=True)
+sys.exit(0 if doc['status']=='PASS_GROUP' else 1)

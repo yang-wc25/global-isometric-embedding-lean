@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-06T12:09:06.876935+00:00",
+  "root": "/workspace/scratch/b4ae3891f810",
+  "recovery": "/workspace/scratch/b4ae3891f810/recovery-2026-12-06-02",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "lock_action": "created_missing_original_lock_exclusively",
+  "lock_inode": 132391,
+  "lock_device": 65040,
+  "lock_available_at_probe": true,
+  "Lean_Lake_executed": false,
+  "R3": "UNKNOWN",
+  "R4": "UNKNOWN",
+  "physical_host_continuity": "not established"
+}

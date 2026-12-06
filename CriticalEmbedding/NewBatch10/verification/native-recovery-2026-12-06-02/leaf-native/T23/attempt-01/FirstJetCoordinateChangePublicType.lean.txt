@@ -1,0 +1,9 @@
+module
+
+import CriticalEmbedding.NewBatch10.FirstJetCoordinateChange
+
+set_option pp.all true
+set_option pp.deepTerms true
+
+#check @CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff
+#print axioms CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff

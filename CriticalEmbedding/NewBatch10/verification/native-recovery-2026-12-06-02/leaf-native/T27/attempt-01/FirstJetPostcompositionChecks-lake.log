@@ -1,0 +1,45 @@
+ℹ [2074/2281] Replayed CriticalEmbedding.NewBatch10.FirstJetPostcomposition
+info: CriticalEmbedding/NewBatch10/FirstJetPostcomposition.lean:53:0: 'CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2399/2407] Replayed CriticalEmbedding.Coefficients.Continuation.RectangularPivot
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.reconstructRectangularAtPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularRankIffSchurZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2406/2407] Replayed CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal
+warning: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:122:8: This simp argument is unused:
+  Module.finrank_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:124:0: 'CriticalEmbedding.Coefficients.Continuation.isOpen_rectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:125:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_rectangularNormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.fderiv_rectangularNormal_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:127:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularNormalChartSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2407/2407] Built CriticalEmbedding.NewBatch10.FirstJetPostcompositionChecks (2.8s)
+info: CriticalEmbedding/NewBatch10/FirstJetPostcompositionChecks.lean:104:0: theorem CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse.{u_1, u_2, u_3} : ∀
+  {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedAddCommGroup Z] [inst_5 : NormedSpace ℝ Z]
+  (ρ : Y → Z) (y : Y) (D : X →L[ℝ] Y),
+  ContDiffAt ℝ 2 ρ y →
+    ∀ (R : Z →L[ℝ] Y),
+      fderiv ℝ ρ y ∘SL R = ContinuousLinearMap.id ℝ Z →
+        Function.Surjective ⇑(fderiv ℝ (fun j => (ρ j.1, fderiv ℝ ρ j.1 ∘SL j.2)) (y, D)) :=
+<not imported>
+info: CriticalEmbedding/NewBatch10/FirstJetPostcompositionChecks.lean:105:0: 'CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2407 jobs).

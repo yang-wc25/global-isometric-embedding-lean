@@ -1,0 +1,20 @@
+@CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {X : Type u_1} {F : Type u_2} {G : Type u_3} {ι : Type u_4} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : NormedSpace.{0, u_1} ℝ X] [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℝ F]
+  [inst_4 : NormedAddCommGroup.{u_3} G] [inst_5 : NormedSpace.{0, u_3} ℝ G]
+  (A : X → ContinuousLinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℝ) F G) (g : ι → X → F) (x : X)
+  (hA : DifferentiableAt.{0, u_1, max u_2 u_3} ℝ A x) (hg : ∀ (i : ι), DifferentiableAt.{0, u_1, u_2} ℝ (g i) x)
+  (hAx : ContinuousLinearMap.IsInvertible.{0, u_2, u_3} (A x)),
+  Eq.{max (u_1 + 1) (u_3 + 1)}
+      (Submodule.span.{0, max u_3 u_1} ℝ
+        (Set.range.{max u_3 u_1, u_4 + 1} fun (i : ι) =>
+          Prod.mk.{u_3, max u_3 u_1} ((A x) (g i x)) (fderiv.{0, u_1, u_3} ℝ (fun (y : X) => (A y) (g i y)) x)))
+      Top.top.{max u_1 u_3} ↔
+    Eq.{max (u_1 + 1) (u_2 + 1)}
+      (Submodule.span.{0, max u_2 u_1} ℝ
+        (Set.range.{max u_2 u_1, u_4 + 1} fun (i : ι) =>
+          Prod.mk.{u_2, max u_2 u_1} (g i x) (fderiv.{0, u_1, u_2} ℝ (g i) x)))
+      Top.top.{max u_1 u_2}
+'CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

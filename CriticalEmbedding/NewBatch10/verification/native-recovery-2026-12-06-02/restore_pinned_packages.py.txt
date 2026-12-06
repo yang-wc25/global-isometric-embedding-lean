@@ -1,0 +1,40 @@
+from pathlib import Path
+import subprocess,json,datetime,time,hashlib,os,sys
+root=Path('/workspace/scratch/b4ae3891f810')
+out=root/'recovery-2026-12-06-02'
+repo=root/'repo'
+manifest=out/'pinned-package-manifest.json'
+packages=json.loads(manifest.read_text())['packages']
+(repo/'.lake/packages').mkdir(parents=True,exist_ok=True)
+receipt=out/'package-source-recovery.json'
+doc={'status':'PREPARING','started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest(),'packages':[],'Lean_Lake_executed':False}
+with receipt.open('x') as f:f.write(json.dumps(doc,indent=2)+'\n')
+def save():
+    t=out/'package-source-recovery.json.tmp'
+    t.write_text(json.dumps(doc,indent=2)+'\n');os.replace(t,receipt)
+env=os.environ.copy();env['GIT_TERMINAL_PROMPT']='0'
+try:
+    for spec in packages:
+        target=repo/'.lake/packages'/spec['name']
+        if target.exists():raise RuntimeError('package target already exists: '+spec['name'])
+        argv=['git','clone','--revision',spec['rev'],'--depth','1',spec['url'],str(target)]
+        item={'name':spec['name'],'pin':spec['rev'],'argv':argv,'status':'RUNNING','started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        doc['packages'].append(item);doc['status']='RUNNING';save()
+        start=time.monotonic()
+        logfile=out/('clone-package-'+spec['name']+'.log')
+        with logfile.open('xb') as f:p=subprocess.run(argv,cwd=root,env=env,stdout=f,stderr=subprocess.STDOUT)
+        item.update({'exit_code':p.returncode,'seconds':round(time.monotonic()-start,6),'finished_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'log_bytes':logfile.stat().st_size,'log_sha256':hashlib.sha256(logfile.read_bytes()).hexdigest()})
+        if p.returncode:item['status']='FAIL';save();raise RuntimeError('package clone failed: '+spec['name'])
+        item['HEAD']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=target,text=True).strip()
+        item['worktree_status']=subprocess.check_output(['git','status','--porcelain=v1'],cwd=target,text=True).strip()
+        item['branch']=subprocess.check_output(['git','branch','--show-current'],cwd=target,text=True).strip()
+        item['status']='RESTORED_PINNED_SOURCE' if item['HEAD']==spec['rev'] and not item['worktree_status'] and not item['branch'] else 'FAIL'
+        save()
+        if item['status']=='FAIL':raise RuntimeError('package identity mismatch: '+spec['name'])
+    doc['status']='ALL_TEN_PINNED_SOURCES_RESTORED'
+except Exception as e:
+    doc['status']='FAIL';doc['error']=str(e)
+finally:
+    doc['finished_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()
+print(json.dumps(doc,indent=2))
+sys.exit(0 if doc['status']=='ALL_TEN_PINNED_SOURCES_RESTORED' else 1)

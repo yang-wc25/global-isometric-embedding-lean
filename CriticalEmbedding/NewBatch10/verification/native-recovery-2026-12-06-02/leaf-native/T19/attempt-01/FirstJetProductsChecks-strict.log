@@ -1,0 +1,9 @@
+@CriticalEmbedding.NewBatch10.span_firstJets_of_smul : ∀ {X : Type u_1} {F : Type u_2} {ι : Type u_3} {κ : Type u_4}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [Finite κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X),
+  (∀ (i : ι), DifferentiableAt ℝ (s i) x) →
+    (∀ (j : κ), DifferentiableAt ℝ (t j) x) →
+      Submodule.span ℝ (Set.range fun i => (s i x, fderiv ℝ (s i) x)) = ⊤ →
+        Submodule.span ℝ (Set.range fun j => t j x) = ⊤ →
+          Submodule.span ℝ (Set.range fun p => (s p.1 x • t p.2 x, fderiv ℝ (fun y => s p.1 y • t p.2 y) x)) = ⊤
+'CriticalEmbedding.NewBatch10.span_firstJets_of_smul' depends on axioms: [propext, Classical.choice, Quot.sound]

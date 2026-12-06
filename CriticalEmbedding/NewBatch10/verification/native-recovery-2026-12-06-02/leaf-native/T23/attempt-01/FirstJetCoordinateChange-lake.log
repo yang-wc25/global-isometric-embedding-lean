@@ -1,0 +1,5 @@
+ℹ [2033/2033] Built CriticalEmbedding.NewBatch10.FirstJetCoordinateChange (2.0s)
+info: CriticalEmbedding/NewBatch10/FirstJetCoordinateChange.lean:53:0: 'CriticalEmbedding.NewBatch10.span_firstJets_clm_apply_eq_top_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2033 jobs).

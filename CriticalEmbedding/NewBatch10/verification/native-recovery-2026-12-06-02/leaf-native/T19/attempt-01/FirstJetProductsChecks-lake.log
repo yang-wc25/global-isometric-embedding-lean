@@ -1,0 +1,13 @@
+ℹ [2421/2422] Replayed CriticalEmbedding.NewBatch10.FirstJetProducts
+info: CriticalEmbedding/NewBatch10/FirstJetProducts.lean:93:0: 'CriticalEmbedding.NewBatch10.span_firstJets_of_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2422/2422] Built CriticalEmbedding.NewBatch10.FirstJetProductsChecks (1.5s)
+info: CriticalEmbedding/NewBatch10/FirstJetProductsChecks.lean:45:0: @CriticalEmbedding.NewBatch10.span_firstJets_of_smul : ∀ {X : Type u_1} {F : Type u_2} {ι : Type u_3} {κ : Type u_4}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [Finite κ] (s : ι → X → ℝ) (t : κ → X → F) (x : X),
+  (∀ (i : ι), DifferentiableAt ℝ (s i) x) →
+    (∀ (j : κ), DifferentiableAt ℝ (t j) x) →
+      Submodule.span ℝ (Set.range fun i => (s i x, fderiv ℝ (s i) x)) = ⊤ →
+        Submodule.span ℝ (Set.range fun j => t j x) = ⊤ →
+          Submodule.span ℝ (Set.range fun p => (s p.1 x • t p.2 x, fderiv ℝ (fun y => s p.1 y • t p.2 y) x)) = ⊤
+info: CriticalEmbedding/NewBatch10/FirstJetProductsChecks.lean:46:0: 'CriticalEmbedding.NewBatch10.span_firstJets_of_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2422 jobs).

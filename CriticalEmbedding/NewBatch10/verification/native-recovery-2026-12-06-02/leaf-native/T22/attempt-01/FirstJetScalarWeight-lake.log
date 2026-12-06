@@ -1,0 +1,3 @@
+ℹ [2068/2068] Built CriticalEmbedding.NewBatch10.FirstJetScalarWeight (1.8s)
+info: CriticalEmbedding/NewBatch10/FirstJetScalarWeight.lean:46:0: 'CriticalEmbedding.NewBatch10.span_firstJets_smul_eq_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2068 jobs).

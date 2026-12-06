@@ -1,0 +1,12 @@
+theorem CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse.{u_1, u_2, u_3} : ∀
+  {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedAddCommGroup Z] [inst_5 : NormedSpace ℝ Z]
+  (ρ : Y → Z) (y : Y) (D : X →L[ℝ] Y),
+  ContDiffAt ℝ 2 ρ y →
+    ∀ (R : Z →L[ℝ] Y),
+      fderiv ℝ ρ y ∘SL R = ContinuousLinearMap.id ℝ Z →
+        Function.Surjective ⇑(fderiv ℝ (fun j => (ρ j.1, fderiv ℝ ρ j.1 ∘SL j.2)) (y, D)) :=
+<not imported>
+'CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

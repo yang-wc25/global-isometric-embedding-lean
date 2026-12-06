@@ -1,0 +1,10 @@
+{
+  "batch": "foreign-main-0063ce8c-blobs.json",
+  "at_utc": "2026-12-06T13:20:46.807549+00:00",
+  "blobs": 27,
+  "written_files": 27,
+  "already_exact_files": 0,
+  "bytes": 927710,
+  "errors": [],
+  "status": "PASS_EXACT_BLOB_MATERIALIZATION"
+}

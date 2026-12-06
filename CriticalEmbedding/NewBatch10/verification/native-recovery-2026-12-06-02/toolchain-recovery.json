@@ -1,0 +1,73 @@
+{
+  "status": "RESTORED_BYTES_ONLY",
+  "started_utc": "2026-12-06T12:09:44.405499+00:00",
+  "source": "https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst",
+  "expected_bytes": 594481375,
+  "expected_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "steps": [
+    {
+      "label": "official-toolchain-download",
+      "argv": [
+        "curl",
+        "--fail",
+        "--location",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "20",
+        "--max-time",
+        "900",
+        "--output",
+        "/workspace/scratch/b4ae3891f810/downloads/lean-4.35.0-linux.tar.zst",
+        "--write-out",
+        "http_code=%{http_code}\nsize_download=%{size_download}\ntime_total=%{time_total}\n",
+        "https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810",
+      "status": "PASS",
+      "started_utc": "2026-12-06T12:09:44.405766+00:00",
+      "exit_code": 0,
+      "seconds": 18.531266,
+      "ended_utc": "2026-12-06T12:10:02.937221+00:00",
+      "log_bytes": 59,
+      "log_sha256": "dc4758ff6539ff886cd027d6923f371b96a9c2665156a3c1005b1e6e093a4c50"
+    },
+    {
+      "label": "official-toolchain-extract",
+      "argv": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/workspace/scratch/b4ae3891f810/downloads/lean-4.35.0-linux.tar.zst",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/toolchain"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810",
+      "status": "PASS",
+      "started_utc": "2026-12-06T12:10:03.371102+00:00",
+      "exit_code": 0,
+      "seconds": 11.112608,
+      "ended_utc": "2026-12-06T12:10:14.484083+00:00",
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "Lean_Lake_executed": false,
+  "download_identity": {
+    "bytes": 594481375,
+    "sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d"
+  },
+  "executables": [
+    {
+      "path": "/workspace/scratch/b4ae3891f810/toolchain/lean-4.35.0-linux/bin/lean",
+      "bytes": 9024,
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/toolchain/lean-4.35.0-linux/bin/lake",
+      "bytes": 13416,
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    }
+  ],
+  "finished_utc": "2026-12-06T12:10:14.485082+00:00"
+}

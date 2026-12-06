@@ -1,0 +1,1 @@
+'CriticalEmbedding.NewBatch10.hasFDerivAt_firstJet_sum_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
