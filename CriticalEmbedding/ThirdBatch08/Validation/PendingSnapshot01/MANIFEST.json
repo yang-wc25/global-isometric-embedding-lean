@@ -1,0 +1,72 @@
+{
+  "schema": "third-batch08-pending-snapshot-v1",
+  "started_utc": "2026-12-06T20:33:56.331551+00:00",
+  "completed_utc": "2026-12-06T20:33:56.383214+00:00",
+  "kind": "data-only preservation",
+  "new_validation_commands": 0,
+  "new_public_declarations": 0,
+  "new_canonical_lean_files": 0,
+  "acceptance_delta": 0,
+  "main_theorem_status": "OPEN",
+  "observed_current_main": "5dbe31fd39682adbf37ac63462b4b302421a42c8",
+  "required_publication_base": "fresh main at actual publication; force=false and exact expected_sha",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3781,
+      "sha256": "ccf5c9b5b39a4893015398ebb9e3241e9085251cbb481dc3c298b4bc19410503",
+      "git_blob_sha1": "fcbc56a2c7b248e4763779faa62cc0939b8f24fa"
+    },
+    {
+      "path": "attempts.json",
+      "bytes": 303427,
+      "sha256": "b7a07b400b61b46d1fd8913c7ca371aef558108440cddd92837e03874f1e9100",
+      "git_blob_sha1": "0c0b8bcc8ff581d51929ad867e3feaa6a4160890"
+    },
+    {
+      "path": "programs.json",
+      "bytes": 212622,
+      "sha256": "67d72844bf1ec1821523198c858860e2d6034d94c2e17895570997f8367a22a7",
+      "git_blob_sha1": "5c87aedea63e855c147f0fc08684620571166613"
+    },
+    {
+      "path": "reviews.json",
+      "bytes": 41636,
+      "sha256": "83b04b894b7941353d6cd13fe1bbf2744a18c5cb4c476831d6743433479c0362",
+      "git_blob_sha1": "ddfd4172decbaaff6f4de417a2d97b9a7d9670b4"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 33492,
+      "sha256": "6e787ca83f59aac173feb6733da96b567379d7c928af35f60d377fcb28e6c9eb",
+      "git_blob_sha1": "a7c83b7bb1c751ded5747eba294e5a39d07da133"
+    },
+    {
+      "path": "specifications.json",
+      "bytes": 13137,
+      "sha256": "d03df1d574dcff3644f91ebcdb41254164adc4c46023450ce5fda1b3a8bf8044",
+      "git_blob_sha1": "a86cf44fcf21b1110604e7b375d6daca7aeca3a4"
+    }
+  ],
+  "record_counts": {
+    "sources.json": 9,
+    "programs.json": 10,
+    "specifications.json": 9,
+    "attempts.json": 53,
+    "reviews.json": 8
+  },
+  "original_sessions": [
+    9458,
+    63280
+  ],
+  "original_lock": "/workspace/shared/critical-lean-build.lock",
+  "lock_device": 65040,
+  "lock_inode": 934756,
+  "direct_agents": [
+    "/root/reuse",
+    "/root/proof",
+    "/root/audit"
+  ],
+  "descendants_created": 0,
+  "scheduled_tasks_created": 0
+}

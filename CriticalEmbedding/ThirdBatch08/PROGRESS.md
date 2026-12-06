@@ -338,3 +338,63 @@ The E query retains the same-head anonymous consumer, actual `#print sig`, `#che
 The execution order remains the existing B/D requests, actual BCD explicit and default Lake stages, J1 strict native and separate explicit Lake, then E strict native/query and its own two-target Lake. Actual failures retain their original logs and exits before any repair. No additional native queue, lock replacement, team, descendant agent, branch or automation was created.
 
 The unchanged root entry point still imports the proposition definition `PrescribedMetricTarget`. Its threshold precedes the manifold and metric, it keeps the exact critical dimension and the same map for embedding and metric equality, and it has no orientation, connectedness or parallelization assumption. It is not a proved main theorem. Theorem 1 and its remaining geometric/analytic dependencies stay open.
+
+## Pending candidate preservation and AH41.CO reuse — 2026-12-06
+
+`Validation/PendingSnapshot01/` preserves nine already-registered candidate source
+texts, eight exact current validation programs and two helpers, frozen headers
+and configuration, full historical attempts, and existing reviews **as data**.
+The snapshot spans 20:33:56.331551–20:33:56.383214 UTC. Its seven files total
+610390 UTF-8 bytes; every one of the 89 embedded original text records was
+rehashed and compared before and after capture. The six payload files are
+enumerated by `MANIFEST.json` (SHA256
+`f20afd3c4ad8dac527f11dc25f83301d22efb824d3d7e3ffa5309e7462769acf`).
+This is preservation, with no new canonical Lean module, public declaration,
+validation command, or accepted result.
+
+The actual status remains separated by gate. B's b-native-02 producer exited 0;
+its old checks exited 1, and the three reference repairs remain in the original
+b-checks-03 request. C's four c-native-01 stages really exited 0, with the public
+axiom output in their actual logs; C has no explicit Lake result yet. B03 and D01
+at capture both have `waiting-for-existing-lock`, empty steps and null exits.
+Their original sessions 9458/63280 were polled without input after recovery and
+returned the same live sessions with no output. D has no native result. J1/E
+have reviewed proof candidates and programs but no native or Lake command.
+BCD's recorded probe has `is_build=false`; its successful sandbox exit is not a
+proof result. The six explicit BCD targets and original default target are still
+the next common Lake gate after the pending native prerequisites succeed.
+
+Old B failures retain their original source snapshots and complete logs. In
+particular the old source hashes are not retroactively replaced by the repaired
+current source. The data packet preserves the exact E query-printing correction
+and the final E source-directory guard. It does not claim to include binary
+caches or reproduce absent object inventories. Later commands must retain their
+own actual source, input, exit, log, object and axiom evidence.
+
+The new [AH41.CO reuse note](AH41_COMPACT_OPEN_REUSE.md) and
+[independent mathematical review](INDEPENDENT_AH41_COMPACT_OPEN.md) concern the
+fixed upstream phase-one commit `af64a514008c3550ab6013c63aaee3fb0fe3e05b`.
+Its compact-to-open argument works for a pseudometric material space: one compact
+set formed from a convergent sequence and its limit supplies the three common
+parameters, with the real-power comparison in the required direction. This
+mathematical review is not native acceptance of the upstream proposed theorem.
+The frozen import `Mathlib.Data.ENNReal.Real` is deprecated at the actual Mathlib
+pin; the precise replacement `Mathlib.Basic.ENNReal.Real` was sent to the original
+owner in [Issue 1 / 7464487754](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464487754)
+and the full posted body was read back. No upstream source or queued command was
+changed by this window.
+
+The additional native-family head keeps the same AH38 witnesses and all compact
+conclusions, then fixes angular Haar measure before selecting a smaller material
+neighborhood and common constants. That is a proposed Q02.04 second-angle edge.
+It does not identify the physical determinant half-Hessian, admit the installed
+material records, construct the actual joint sampling law, or supply Q02.03's
+full-slice derivative floor for the actual spectral ratio. These original owner
+obligations, and the B/C/J1/E premise boundaries, remain unchanged.
+
+Only the original three direct agents were used. The shared lock inode is
+unchanged; the prior TB09-to-TB02 handoff and TB02's later failed attempt are
+other windows' evidence, not this window's results. No new native queue, branch,
+forced ref update, automation, descendant, or competing claim was created.
+Theorem 1 and its complete end-to-end validation remain OPEN; work continues
+through the original pending requests and the previously frozen next gates.

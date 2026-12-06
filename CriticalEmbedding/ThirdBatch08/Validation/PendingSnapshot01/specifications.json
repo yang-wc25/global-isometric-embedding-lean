@@ -1,0 +1,85 @@
+{
+  "schema": "third-batch08-pending-snapshot-v1",
+  "started_utc": "2026-12-06T20:33:56.331551+00:00",
+  "completed_utc": "2026-12-06T20:33:56.383214+00:00",
+  "kind": "data-only preservation",
+  "new_validation_commands": 0,
+  "new_public_declarations": 0,
+  "new_canonical_lean_files": 0,
+  "acceptance_delta": 0,
+  "main_theorem_status": "OPEN",
+  "records": [
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch08/Specifications/DominatedShiftedCurlChecks.lean.txt",
+      "role": "already-published phase-one declaration",
+      "bytes": 1527,
+      "sha256": "d4ee1e9017e8e0b57d704d395e7877ddb1f178876ddc0b5ddeb12373919d5981",
+      "git_blob_sha1": "7d9014694e00362fb178a024f09a59442a15e395",
+      "content": "import CriticalEmbedding.ThirdBatch08.DominatedDiophantine\nimport CriticalEmbedding.ThirdBatch08.ShiftedCurlEquivalence\n\nopen Set MeasureTheory CriticalEmbedding.Correction.Phase1\nopen scoped ENNReal\n\nnamespace CriticalEmbedding.ThirdBatch08\n\nexample\n    {Y : Type*} [MeasurableSpace Y] (μ : Measure Y) {B : Set Y}\n    (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)\n    {f : Y × ℝ → ℝ} (hf : Measurable f)\n    (hfloor : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi,\n      c ≤ |deriv (fun u : ℝ => f (y, u)) t|)\n    (Q : Measure (Y × ℝ)) (M : ℝ≥0∞)\n    (hdom : Q ≤ M • (μ.prod volume).restrict (B ×ˢ Set.Icc lo hi))\n    (R : ℕ) {ε : ℝ} (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1)\n    (hrange : ∀ᵐ p ∂Q, f p ∈ Set.Icc (-(R : ℝ)) (R : ℝ))\n    (lambdaPlus lambdaMinus : Y × ℝ → ℝ)\n    (hplus : ∀ᵐ p ∂Q, 0 ≤ lambdaPlus p)\n    (hminus : ∀ᵐ p ∂Q, lambdaMinus p < 0)\n    (hguard : ∀ᵐ p ∂Q, ε ≤ lambdaPlus p / |lambdaMinus p|)\n    (hratio : ∀ᵐ p ∂Q, lambdaPlus p / |lambdaMinus p| = f p) :\n    let curlFail : Set (Y × ℝ) :=\n      {p | ¬ ShiftedCurlFloor ε (lambdaPlus p) (lambdaMinus p)}\n    let arithFail : Set (Y × ℝ) :=\n      {p | ∃ j : ℕ, 0 < j ∧ ∃ i : ℤ,\n        |(j : ℝ) * f p - (i : ℝ)| < ε / (j : ℝ)^2}\n    (curlFail =ᵐ[Q] arithFail) ∧\n      Q curlFail = Q arithFail ∧\n        Q curlFail ≤ M * (μ B * (ENNReal.ofReal c)⁻¹) *\n          ENNReal.ofReal (4 * (2 * (R : ℝ) + 3) * ε)\n\nend CriticalEmbedding.ThirdBatch08\n"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch08/Specifications/OrientedPhysicalGram.lean.txt",
+      "role": "already-published phase-one declaration",
+      "bytes": 728,
+      "sha256": "00125684e9d8a5eb23551f5070bfff047ffab2d73719c9a2ccb184d6b265ee45",
+      "git_blob_sha1": "388dce8f6364c4873dbf15b9006107ccc42ccac0",
+      "content": "import CriticalEmbedding.NewBatch06.PhysicalPairRestriction\n\nopen CriticalEmbedding.NewBatch06\n\nnamespace CriticalEmbedding.ThirdBatch08\n\ntheorem phaseRowGram_real_change_signed_ratio\n    {ι : Type*} [Fintype ι] (X F : Matrix ι (Fin 2) ℂ)\n    (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : A.det ≠ 0)\n    (hd : 0 < (phaseRowGram X F).det.re) :\n    let P := A.map Complex.ofReal\n    let T := phaseRowGram X F\n    let T' := phaseRowGram (X * P) (F * P)\n    (T' 0 1).im = A.det * (T 0 1).im ∧\n      T'.det.re = A.det ^ 2 * T.det.re ∧\n      spectralRatio (T' 0 1).im T'.det.re =\n        if 0 < A.det then spectralRatio (T 0 1).im T.det.re\n        else (spectralRatio (T 0 1).im T.det.re)⁻¹\n\nend CriticalEmbedding.ThirdBatch08\n"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch08/Specifications/OrientedPhysicalGramChecks.lean.txt",
+      "role": "already-published phase-one declaration",
+      "bytes": 1554,
+      "sha256": "1443159f2eef73a53b6f6022c47980caf7b53bc92b982468071bfd4fb393bbf5",
+      "git_blob_sha1": "79223c580be4e59d5fc871cc47f5e011fe5efd1d",
+      "content": "import CriticalEmbedding.ThirdBatch08.OrientedPhysicalGram\nimport CriticalEmbedding.NewBatch06.ContinuationChecks\n\nopen CriticalEmbedding.NewBatch06\nopen scoped Matrix\n\nnamespace CriticalEmbedding.ThirdBatch08\n\nexample :\n    let H : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, Complex.I]\n    let X : Matrix (Fin 2) (Fin 2) ℂ := !![1, Complex.I; 0, 1]\n    let A : Matrix (Fin 2) (Fin 2) ℝ := !![2, 1; 0, 1]\n    let P := A.map Complex.ofReal\n    let T := phaseRowGram (X * P) ((H * X) * P)\n    A.det = 2 ∧ T 0 1 = 2 + 2 * Complex.I ∧ T.det.re = 4 ∧\n      spectralRatio (T 0 1).im T.det.re = 3 + 2 * Real.sqrt 2\n\nexample :\n    let H : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, Complex.I]\n    let X : Matrix (Fin 2) (Fin 2) ℂ := !![1, Complex.I; 0, 1]\n    let A : Matrix (Fin 2) (Fin 2) ℝ := !![1, 0; 0, -1]\n    let P := A.map Complex.ofReal\n    let T := phaseRowGram (X * P) ((H * X) * P)\n    A.det = -1 ∧ (T 0 1).im = -1 ∧ T.det.re = 1 ∧\n      spectralRatio (T 0 1).im T.det.re = 3 - 2 * Real.sqrt 2\n\nexample :\n    let H : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, Complex.I]\n    let X : Matrix (Fin 2) (Fin 2) ℂ := 1\n    let P : Matrix (Fin 2) (Fin 2) ℂ := !![1, Complex.I; 0, 1]\n    let T := phaseRowGram X (H * X)\n    let T' := phaseRowGram (X * P) ((H * X) * P)\n    P.det = 1 ∧ spectralRatio (T 0 1).im T.det.re = 1 ∧\n      spectralRatio (T' 0 1).im T'.det.re = 3 + 2 * Real.sqrt 2 ∧\n      spectralRatio (T' 0 1).im T'.det.re ≠ spectralRatio (T 0 1).im T.det.re\n\nend CriticalEmbedding.ThirdBatch08\n"
+    },
+    {
+      "path": "meta/braw-frozen-header.txt",
+      "role": "previously frozen declaration used by the existing phase-one plan",
+      "bytes": 918,
+      "sha256": "c1aed4341273be17f15ec295d4905f486b045ac76d2b2055c2496851372d1347",
+      "git_blob_sha1": "ae30339db9e4ee9ee4dd6dd7d86cbb7a0eb2563a",
+      "content": "open Set MeasureTheory\nopen scoped ENNReal\n\nnamespace CriticalEmbedding.ThirdBatch08\n\ntheorem measure_diophantine_failure_le_of_dominated_prod_Icc\n    {Y : Type*} [MeasurableSpace Y] (μ : Measure Y) {B : Set Y}\n    (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)\n    {f : Y × ℝ → ℝ} (hf : Measurable f)\n    (hfloor : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi,\n      c ≤ |deriv (fun u : ℝ => f (y, u)) t|)\n    (Q : Measure (Y × ℝ)) (M : ℝ≥0∞)\n    (hdom : Q ≤ M • (μ.prod volume).restrict (B ×ˢ Set.Icc lo hi))\n    (R : ℕ) {ε : ℝ} (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1)\n    (hrange : ∀ᵐ p ∂Q, f p ∈ Set.Icc (-(R : ℝ)) (R : ℝ)) :\n    Q {p | ∃ j : ℕ, 0 < j ∧ ∃ i : ℤ,\n        |(j : ℝ) * f p - (i : ℝ)| < ε / (j : ℝ)^2}\n      ≤ M * (μ B * (ENNReal.ofReal c)⁻¹) *\n          ENNReal.ofReal (4 * (2 * (R : ℝ) + 3) * ε)\n\nend CriticalEmbedding.ThirdBatch08\n"
+    },
+    {
+      "path": "meta/c-frozen-header.txt",
+      "role": "previously frozen declaration used by the existing phase-one plan",
+      "bytes": 297,
+      "sha256": "0371a8f7d50e4711fbbfd5479faf35b7aedacb85a5f7f365a24ccca0ffaa2dab",
+      "git_blob_sha1": "b50f46a0366a528d363f0c924589db991329c1d5",
+      "content": "theorem diophantineRatio_iff_le_and_shiftedCurlFloor\n    {ε lambdaPlus lambdaMinus : ℝ}\n    (hp : 0 ≤ lambdaPlus) (hm : lambdaMinus < 0) :\n    DiophantineRatio ε (lambdaPlus / |lambdaMinus|) ↔\n      ε ≤ lambdaPlus / |lambdaMinus| ∧\n        ShiftedCurlFloor ε lambdaPlus lambdaMinus\n\n"
+    },
+    {
+      "path": "repo/lean-toolchain",
+      "role": "unchanged existing configuration or proposition-only root entry; never written by snapshot",
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "content": "leanprover/lean4:v4.35.0\n"
+    },
+    {
+      "path": "repo/lakefile.lean",
+      "role": "unchanged existing configuration or proposition-only root entry; never written by snapshot",
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "content": "import Lake\nopen Lake DSL\n\npackage criticalEmbedding\n\nrequire mathlib from git \"https://github.com/leanprover-community/mathlib4.git\" @ \"56a005855ea17e0b0958f73ec801ae140b0a1679\"\nrequire globalEmbedding from git \"https://github.com/yang-wc25/global-embedding-lean.git\" @ \"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\"\n\n@[default_target]\nlean_lib CriticalEmbedding\n"
+    },
+    {
+      "path": "repo/lake-manifest.json",
+      "role": "unchanged existing configuration or proposition-only root entry; never written by snapshot",
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "content": "{\"version\": \"1.3.0\",\n \"packagesDir\": \".lake/packages\",\n \"packages\":\n [{\"url\": \"https://github.com/yang-wc25/global-embedding-lean.git\",\n   \"type\": \"git\",\n   \"subDir\": null,\n   \"scope\": \"\",\n   \"rev\": \"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\",\n   \"name\": \"globalEmbedding\",\n   \"manifestFile\": \"lake-manifest.json\",\n   \"inputRev\": \"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\",\n   \"inherited\": false,\n   \"configFile\": \"lakefile.lean\"},\n  {\"url\": \"https://github.com/leanprover-community/mathlib4.git\",\n   \"type\": \"git\",\n   \"subDir\": null,\n   \"scope\": \"\",\n   \"rev\": \"56a005855ea17e0b0958f73ec801ae140b0a1679\",\n   \"name\": \"mathlib\",\n   \"manifestFile\": \"lake-manifest.json\",\n   \"inputRev\": \"56a005855ea17e0b0958f73ec801ae140b0a1679\",\n   \"inherited\": false,\n   \"configFile\": \"lakefile.lean\"},\n  {\"url\": \"https://github.com/leanprover-community/plausible\",\n   \"type\": \"git\",\n   \"subDir\": null,\n   \"scope\": \"leanprover-community\",\n   \"rev\": \"dfa4f38190d07c37e315953e08b90fe2d95b3c24\",\n   \"name\": \"plausible\",\n   \"manifestFile\": \"lake-manifest.json\",\n   \"inputRev\": \"main\",\n   \"inherited\": true,\n   \"configFile\": \"lakefile.toml\"},\n  {\"url\": \"https://github.com/leanprover-community/LeanSearchClient\",\n   \"type\": \"git\",\n   \"subDir\": null,\n   \"scope\": \"leanprover-community\",\n   \"rev\": \"d6b4c7be5be75ec4917c873ac50c756dc1436372\",\n   \"name\": \"LeanSearchClient\",\n   \"manifestFile\": \"lake-manifest.json\",\n   \"inputRev\": \"main\",\n   \"inherited\": true,\n   \"configFile\": \"lakefile.toml\"},\n  {\"url\": \"https://github.com/leanprover-community/import-graph\",\n   \"type\": \"git\",\n   \"subDir\": null,\n   \"scope\": \"leanprover-community\",\n   \"rev\": \"a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\",\n   \"name\": \"importGraph\",\n   \"manifestFile\": \"lake-manifest.json\",\n   \"inputRev\": \"main\",\n   \"inherited\": true,\n   \"configFile\": \"lakefile.toml\"},\n  {\"url\": \"https://github.com/leanprover-community/ProofWidgets4\",\n   \"type\": \"git\",\n   \"subDir\": null,\n   \"scope\": \"leanprover-community\",\n   \"rev\": \"df72b022e558978a1c50264cfc4d7fec86fa8e04\",\n   \"name\": \"proofwidgets\",\n   \"manifestFile\": \"lake-manifest.json\",\n   \"inputRev\": \"main\",\n   \"inherited\": true,\n   \"configFile\": \"lakefile.lean\"},\n  {\"url\": \"https://github.com/leanprover-community/aesop\",\n   \"type\": \"git\",\n   \"subDir\": null,\n   \"scope\": \"leanprover-community\",\n   \"rev\": \"4a174c490d8707121c4a9290800489f105d85e07\",\n   \"name\": \"aesop\",\n   \"manifestFile\": \"lake-manifest.json\",\n   \"inputRev\": \"master\",\n   \"inherited\": true,\n   \"configFile\": \"lakefile.toml\"},\n  {\"url\": \"https://github.com/leanprover-community/quote4\",\n   \"type\": \"git\",\n   \"subDir\": null,\n   \"scope\": \"leanprover-community\",\n   \"rev\": \"dce0ad79c486cb1fb504af04f953c3466b0c6db8\",\n   \"name\": \"Qq\",\n   \"manifestFile\": \"lake-manifest.json\",\n   \"inputRev\": \"master\",\n   \"inherited\": true,\n   \"configFile\": \"lakefile.toml\"},\n  {\"url\": \"https://github.com/leanprover-community/batteries\",\n   \"type\": \"git\",\n   \"subDir\": null,\n   \"scope\": \"leanprover-community\",\n   \"rev\": \"66e469188fe07963e5cf666c7d4433f45b8131c5\",\n   \"name\": \"batteries\",\n   \"manifestFile\": \"lake-manifest.json\",\n   \"inputRev\": \"main\",\n   \"inherited\": true,\n   \"configFile\": \"lakefile.toml\"},\n  {\"url\": \"https://github.com/leanprover/lean4-cli\",\n   \"type\": \"git\",\n   \"subDir\": null,\n   \"scope\": \"leanprover\",\n   \"rev\": \"c24fe6078c630e89b489bffe59b3e20ac30d12c8\",\n   \"name\": \"Cli\",\n   \"manifestFile\": \"lake-manifest.json\",\n   \"inputRev\": \"v4.35.0\",\n   \"inherited\": true,\n   \"configFile\": \"lakefile.toml\"}],\n \"name\": \"criticalEmbedding\",\n \"lakeDir\": \".lake\",\n \"fixedToolchain\": false}\n"
+    },
+    {
+      "path": "repo/CriticalEmbedding.lean",
+      "role": "unchanged existing configuration or proposition-only root entry; never written by snapshot",
+      "bytes": 44,
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "content": "import CriticalEmbedding.Foundations.Target\n"
+    }
+  ]
+}
