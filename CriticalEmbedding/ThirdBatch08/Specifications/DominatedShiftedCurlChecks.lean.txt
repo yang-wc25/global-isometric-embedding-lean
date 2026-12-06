@@ -1,0 +1,34 @@
+import CriticalEmbedding.ThirdBatch08.DominatedDiophantine
+import CriticalEmbedding.ThirdBatch08.ShiftedCurlEquivalence
+
+open Set MeasureTheory CriticalEmbedding.Correction.Phase1
+open scoped ENNReal
+
+namespace CriticalEmbedding.ThirdBatch08
+
+example
+    {Y : Type*} [MeasurableSpace Y] (μ : Measure Y) {B : Set Y}
+    (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)
+    {f : Y × ℝ → ℝ} (hf : Measurable f)
+    (hfloor : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi,
+      c ≤ |deriv (fun u : ℝ => f (y, u)) t|)
+    (Q : Measure (Y × ℝ)) (M : ℝ≥0∞)
+    (hdom : Q ≤ M • (μ.prod volume).restrict (B ×ˢ Set.Icc lo hi))
+    (R : ℕ) {ε : ℝ} (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1)
+    (hrange : ∀ᵐ p ∂Q, f p ∈ Set.Icc (-(R : ℝ)) (R : ℝ))
+    (lambdaPlus lambdaMinus : Y × ℝ → ℝ)
+    (hplus : ∀ᵐ p ∂Q, 0 ≤ lambdaPlus p)
+    (hminus : ∀ᵐ p ∂Q, lambdaMinus p < 0)
+    (hguard : ∀ᵐ p ∂Q, ε ≤ lambdaPlus p / |lambdaMinus p|)
+    (hratio : ∀ᵐ p ∂Q, lambdaPlus p / |lambdaMinus p| = f p) :
+    let curlFail : Set (Y × ℝ) :=
+      {p | ¬ ShiftedCurlFloor ε (lambdaPlus p) (lambdaMinus p)}
+    let arithFail : Set (Y × ℝ) :=
+      {p | ∃ j : ℕ, 0 < j ∧ ∃ i : ℤ,
+        |(j : ℝ) * f p - (i : ℝ)| < ε / (j : ℝ)^2}
+    (curlFail =ᵐ[Q] arithFail) ∧
+      Q curlFail = Q arithFail ∧
+        Q curlFail ≤ M * (μ B * (ENNReal.ofReal c)⁻¹) *
+          ENNReal.ofReal (4 * (2 * (R : ℝ) + 3) * ε)
+
+end CriticalEmbedding.ThirdBatch08

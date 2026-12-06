@@ -132,3 +132,70 @@ Neither an isolation probe nor an unchanged target definition proves the main
 theorem. The same shared lock, existing queues and original three direct
 agents continue. Theorem 1, the true all-dimensional sampling construction
 and the complete physical inverse remain OPEN.
+
+## T8-BC.J1: one anonymous test of the actual failure event
+
+The next consumer is registered in [Issue 1 comment 7462895300](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7462895300).
+It extends the original B/C ownership under Q02.03 and adds only
+`DominatedShiftedCurlChecks.lean`, with one anonymous example and no public
+name. `PHASE1_BC_JOINT.md` gives the six-node plan;
+`Specifications/DominatedShiftedCurlChecks.lean.txt` freezes the entire
+1,527-byte file with its proof omitted. The independent review is in
+`INDEPENDENT_BC_JOINT_PHASE1.md`, and `BC_JOINT_REUSE.md` gives the exact
+source-level bridge to existing physical spectral reserves. The two failure
+events are local lets in the conclusion, not new public definitions.
+
+For the same dominated source law Q, the planned conclusion is equality
+almost everywhere of the original shifted-curl failure and the full
+arithmetic failure, equality of their masses, and the original B estimate.
+Every B premise through its Q-almost-everywhere range remains byte for byte
+unchanged. The two spectral signs, scalar guard and ratio identification
+also hold under this same Q. The guard removes the zero-numerator branch
+when proving reverse inclusion. The one-sided bound by itself needs no
+such extra guard. The original predicates, the whole closed interval in
+the derivative floor and the exact extended-real constant are retained.
+No global measurability assumption is added for the spectral fields.
+
+The geometric caller can obtain the guard from the existing branch reserves
+0 < l < u, l < pos < u and l < |neg| < u by taking epsilon <= l/u; the same reserves
+bound the ratio by u/l, for which `exists_nat_ge` supplies a natural window.
+The derivative floor c is a separate input. Identification with the actual
+angular/radial sampling coordinate, its density and Jacobian, and a derivative
+floor on every full slice remain obligations of the original geometry and
+sampling owners. The selected material hitting time does not supply that
+identification. Positive divisor reserves still require positive tolerance.
+
+This phase-one refinement has no new canonical Lean source or native result.
+Its complete declaration, plan and review are published before its proof
+body is written. After coordinator and independent full readback, only that
+new body may be implemented. Its native and explicit Lake checks will follow
+the current B/C/D six-target gate and have separate receipts. D is not a
+mathematical dependency. The six current sources, their 21 frozen inputs,
+the six-target invocation and all previously published A evidence stay fixed.
+
+The preceding queue paragraphs are historical observations from the D
+phase-one packet. Subsequent actual results are distinct: the complete
+b-native-02 run lasted from 2026-12-06 18:23:06.913 to 18:24:08.969 UTC.
+Within it, B's producer exited 0 after 29.632 seconds of strict native
+compilation; the following independent check exited 1 after 32.306 seconds.
+Both steps and the failed check source are preserved. Its three API-name
+repairs are being checked in b-checks-03.
+C's c-native-01 ran at 18:33:28.150-18:35:16.678 UTC: both original Correction
+inputs, the C producer and its independent file each exited 0 under strict
+warnings. The actual public C theorem axiom list contains only propext,
+Classical.choice and Quot.sound. These are native results, not Lake results.
+At the 18:53:17 UTC receipt inspection, b-checks-03 and d-native-01 still had
+no executed steps and were waiting on the original shared lock. The BCD
+isolation probe exited 0 with all 61 read-only and 22 writable boundaries
+checked and all 21 inputs unchanged; it invoked no Lean or Lake build.
+
+Before this registration, root read all 759 Issue comments through
+7462860747, the full root and CriticalEmbedding shallow trees at
+bd96b4002e9908c6f53c4d659eb5de3fd60c1cb7, and the unchanged own subtree.
+The 15 required existing source/configuration files, 52,528 bytes in total,
+were fully read back at dc059d6c94df3949c7ae35cb725dbcf87a5aeb5d and matched
+local bytes and Git blobs. Between those heads only the ThirdBatch01 and
+ThirdBatch07 subtrees changed. There was no competing consumer claim or
+new applicable AGENTS/claims file. The original three direct agents remain
+in place. Theorem 1, the actual sampling construction, the physical inverse
+and end-to-end convergence remain OPEN; work continues.
