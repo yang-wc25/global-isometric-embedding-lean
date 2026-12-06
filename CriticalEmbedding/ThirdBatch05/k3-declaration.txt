@@ -1,0 +1,13 @@
+theorem isClosed_two_or_singular_marked_zero_preimage
+    {Q P E F : Type*} [TopologicalSpace Q]
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (K : Set E) (hK : IsCompact K) (f : P × E → F)
+    (g : Q → P) (hg : Continuous g)
+    (hf : ∀ (q : Q) (z : K), ContDiffAt ℝ 1 f (g q, (z : E))) :
+    IsClosed (g ⁻¹' {p : P |
+      (∃ z : K, f (p, (z : E)) = 0 ∧
+        ¬ Function.Injective
+          ((fderiv ℝ f (p, (z : E))).comp (ContinuousLinearMap.inr ℝ P E))) ∨
+      ∃ a b : K, a ≠ b ∧ f (p, (a : E)) = 0 ∧ f (p, (b : E)) = 0})

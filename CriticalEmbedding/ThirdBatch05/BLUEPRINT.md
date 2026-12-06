@@ -212,6 +212,21 @@ native verification and is excluded from that packet.
 
 ## Execution and release gates
 
+### K3 continuation after the eighteen-declaration release
+
+`K3_BLUEPRINT.md` and `k3-declaration.txt` record the next precise BadCover
+leaf. For a continuous parameter map `g : Q → P`, with Q any topological
+space, it requires ambient joint C1 only at `(g q, z)` for `z : K` and
+proves that the same singular-or-two-root parameter set has closed preimage
+in Q. This covers genuine parameter chart domains without imposing global
+regularity outside the image of g. The future K3 module is the unique general
+proof producer; the frozen K2 public head becomes its `g = id` consumer.
+The current frozen K2 development run must end before its body is refactored.
+K3 has no canonical Lean body or native result at this planning checkpoint.
+The eighteen released declarations and their two entry files are unchanged.
+
+### Gates retained from the initial plan
+
 Only the three originally started direct agents are used. Root serializes native
 Lean/Lake compilation and remote writes. Before integration, publish this diagram
 and the exact intended interfaces; proof implementation follows.

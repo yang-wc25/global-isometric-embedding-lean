@@ -59,3 +59,51 @@ is a smooth immersion. The normal quotient and transversality of the small
 slice remain geometric inputs as well. This is a source-level reuse note with
 no additional Lean declaration or build.
 [Closed embedding criterion](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Maps/Basic.lean#L847-L857) · [Fixed manuscript](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex#L1531)
+
+## Projective marks and sign descent, reviewed after the 18-declaration release
+
+The 18-declaration release is `eec8e0561ac6299fbdd98d447f60ca8b032091f7`. The
+following source review was handed to the original Stress team afterwards. It
+adds no Lean declaration or compilation result to that release. All three
+P02 source blobs below were compared with the immutable target tree.
+[Issue handoff](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461612688)
+
+| Existing producer | What the fixed-mark application can use |
+|---|---|
+| `CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover`, blob `fa13442940172cbd640a234775e8479f300b0f45` | `antipodalSetoid` identifies unit vectors differing by sign. `ProjectiveTestPlane V` is the resulting quotient for an arbitrary real normed space. `projectiveTestPlaneEquiv` identifies its points with `Projectivization ℝ V` as an algebraic equivalence. `projectiveQuotientOpen` proves the sphere projection is an open quotient map and `projectiveTestPlaneT2` supplies the Hausdorff instance. [Source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/22fcd03a065211a384c9747eb23875d787b5e384/CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.lean#L13-L100) |
+| `CriticalEmbedding.SignedPencils.P02.ProjectiveUnitSection`, blob `3204b3194d5265b387a59b9b38beb9f90792f05c` | `projectiveLineVector` projects a fixed vector onto the marked line. Its nonzero locus `projectiveUnitChart` is open. `continuous_projectiveUnitSection`, `projectiveUnitSection_represents` and `exists_local_projectiveUnitSection` supply a continuous unit lift on a neighborhood of every line in a real inner product space. [Source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/22fcd03a065211a384c9747eb23875d787b5e384/CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean#L12-L69) |
+| `CriticalEmbedding.SignedPencils.P02.TautologicalProjector`, blob `3789e5e38d05db68514db71472a66e1af2322c54` | `projectiveTensorProjector` uses `Quotient.lift` with an antipodal identity. `continuous_projectiveTensorProjector` proves joint continuity with a further variable by applying `projectiveQuotientOpen.prodMap IsOpenQuotientMap.id` and `.isQuotientMap.continuous_iff`. [Source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/22fcd03a065211a384c9747eb23875d787b5e384/CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean#L75-L91) |
+
+At a fixed mark, the real Riesz isometry `(InnerProductSpace.toDual ℝ E).symm`
+turns a physical covector into its vector representative.
+`InnerProductSpace.toDual_symm_apply` recovers its evaluation. The first
+conclusion of `Stress.fourHarmonic_energy_coordinates` supplies the nonzero
+transformed angular column. For their four-column Riesz tensor `U`, use the
+unit axis `u = ‖U‖⁻¹ • U` after verifying its actual norm is nonzero.
+`Stress.inner_heightRieszColumns` gives the original reading. Multiplying
+the unit-axis height by `‖U‖` restores that reading at the same mark.
+[Riesz isometry](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/Dual.lean#L133-L179) · [Energy coordinates](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/22fcd03a065211a384c9747eb23875d787b5e384/CriticalEmbedding/Stress/FourHarmonicReadings.lean#L97-L115) · [Physical reading](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/22fcd03a065211a384c9747eb23875d787b5e384/CriticalEmbedding/Stress/NonpolarHeights.lean#L35-L56)
+
+Changing the unit lift of the left line flips its Riesz axis while holding
+the coefficient fixed. `equatorialRetraction_neg_axis` gives exactly that
+identity. For topological descent on the nonpolar locus, keep time and
+coefficient in the product quotient map. The nonpolar condition is invariant
+under sign, so `IsOpenQuotientMap.restrictPreimage` gives the quotient map
+on the restricted domain. Apply the existing joint continuity there.
+`equatorialRetraction_map_linearIsometry` separately transports both axis
+and coefficient across orthogonal changes of coordinates. The full incidence
+still requires the true moving fibers, all named coefficients and the same
+time scaling on the auxiliary polynomial.
+[Restriction of open quotient maps](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/LocalAtTarget.lean#L92-L100) · [Single-sphere source](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex#L1525-L1529)
+
+For the differential argument at line 1531, P02's lifts supply continuity.
+Mathlib's `MulAction.instChartedSpaceQuotient` gives a charted space for a
+free, properly discontinuous action under its stated hypotheses. That module
+leaves existence of a smooth quotient atlas and smooth projection as further
+work. The Yang export proves an actual smooth example through
+`planarRealProjectiveIsManifold` and `planarAntipodal_contMDiff_iff_pullback`
+for spheres in `EuclideanSpace ℂ (Fin C)` with `0 < C`, whose real ambient
+dimension is `2*C`. Applying it to general physical real covector fibers
+requires a suitable model and smooth identifications for each dimension
+used. The original Stress group retains the geometric atlas and immersion.
+[Mathlib quotient chart construction](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Geometry/Manifold/Instances/Quotient.lean) · [Yang smooth quotient](https://github.com/yang-wc25/global-embedding-lean/blob/3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b/src/Foundations/GlobalEmbedding/Paper/PlanarAntipodalSmoothAtlas.lean)

@@ -1,0 +1,1293 @@
+{
+  "schema": "third-batch05-publication-v1",
+  "packet": "eighteen-declarations",
+  "commit": "eec8e0561ac6299fbdd98d447f60ca8b032091f7",
+  "parent": "9d5a55c5e917aadd5a58b73e2bd4b43a7b47fa99",
+  "tree": "72efa7882de96782dadff53b18211c4a2fbe35f4",
+  "force": false,
+  "expected_sha": "9d5a55c5e917aadd5a58b73e2bd4b43a7b47fa99",
+  "update_ref_success": true,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/CompactRootExceptions.lean",
+      "bytes": 3593,
+      "sha256": "8e42b81a32445c6b76cb75a9157e5b70d5585e986106fe1eaa12b213e48ab46b",
+      "git_blob": "d273031f1f2ed9a1b6d560881bffe3b53a63096a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean",
+      "bytes": 5055,
+      "sha256": "7a4009c0210f9e8b28d6ef32126490500eb4b7427f21ac7f1a7366cdaa59ae63",
+      "git_blob": "475c7841a52000cfa31f9b96dcf33d66cfe295b8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean",
+      "bytes": 3609,
+      "sha256": "e2f4781565c4827a52bd56c3c80c5de31d427cb686a708637956a51a8a025e86",
+      "git_blob": "140a552889437316262e97a608501faa4e743506"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/EquatorialNaturality.lean",
+      "bytes": 1088,
+      "sha256": "b6b9a7a13ed97708c0d03c28f86f106ed9abb0b7a89e1b3e6c706d8c8b2d0d27",
+      "git_blob": "3241146c0ffb6d4470c7e1963cd3a301885296f8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/All.lean",
+      "bytes": 338,
+      "sha256": "1630a9abca0e8d136a7b242a36932673ac6f75e1ccfd908f0db39d6700b659b1",
+      "git_blob": "7c57b4c8d7e7982e0e7dba70549a721100a5f37d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/Checks.lean",
+      "bytes": 2229,
+      "sha256": "b26ff117d196a51d117cc413296bf68a80c417f9a9eb9d2ae2522e41a5914634",
+      "git_blob": "7f69f25e226b3d0c634a3a31b59be833c9cc5870"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/run_native.py",
+      "bytes": 2420,
+      "sha256": "bd6ad4b3ac43eba2b9085731b5b6df060ed82cdaffe25a3ac33b3fa211967af2",
+      "git_blob": "bfd26fa91638e1ff9b60e0813d5271ec757d54e1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/fresh_verify.py",
+      "bytes": 4277,
+      "sha256": "f614d0721de3ec759a65fc085a54b471fcc506c5fecb7d5b5cdc8c599269827c",
+      "git_blob": "9176a1549a54e83f54cc907c9c768dff74dbffe2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/BLUEPRINT.md",
+      "bytes": 11980,
+      "sha256": "948e35b774fcc50d6447b1d21d708f93e0d070122cfc3b3c2468c14975d4374f",
+      "git_blob": "d53742d5e88d4076647de9e09464150a223a0196"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/REUSE.md",
+      "bytes": 6163,
+      "sha256": "a7c82e98ba4afbfea4d67b88ba762f2cf379d683db668bcb666ca9a58d8ea907",
+      "git_blob": "95733e9fb8f9bb4e35928befcd00dc7c11aa447c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/CLAIM.md",
+      "bytes": 2146,
+      "sha256": "8856195a5be3616856a8afeb779e1cdb7b1a93c2bbd9f90e2aac8c05f5f5b81e",
+      "git_blob": "5a4cadf87f9df1e90b016fa5178a4032df98a28a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "bytes": 7242,
+      "sha256": "36ce2ac96495ca09d941799c77d6791e34df0fabcdbbf014dcd5b9bf77b2b37a",
+      "git_blob": "ae99c618eafe5a1762da75c6f71cc1dc308e24ac"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/AUDIT.md",
+      "bytes": 10819,
+      "sha256": "f0d7ea868d4fc4c5ac35a22908eda4863bdb546a964f9fa2a6e82001435d8ea3",
+      "git_blob": "577ddcad92a2a13f0b47cc97c3d6f48ac721aff9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/INTEGRATION_REVIEW.md",
+      "bytes": 11305,
+      "sha256": "6d3fdda44ae882262d567d16930eff641062392066b4b4b7440fc498baa7b450",
+      "git_blob": "42d06e6bbd03dd2e179bebedbeab57fdd1e26b1f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/RELEASE.md",
+      "bytes": 6322,
+      "sha256": "fcfa1d8bffe0c61e2c8be0bda0dd85a32116a3f1374ac56318cd27e6094a06e9",
+      "git_blob": "3468fa7a2cd5308ca14e67c4eff9042236101e61"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/cache-dedup-cross-device.json",
+      "bytes": 494,
+      "sha256": "6b42b3cb15480665df9b374cb46d41cd7f39dd9792631a017dacb4a37b215c6a",
+      "git_blob": "7d5e9f87fe43945edeb4fa833d8ac32e0bb505a0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/cache-dedup.json",
+      "bytes": 490,
+      "sha256": "ca61f843b1f12e5ba6f3ea0d3f612fce01396fdf0c4be3dcd55ab1a729d54ce2",
+      "git_blob": "0c11d8d74f7da12426e9fe32ede5b6012b05f456"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/cache-recovery.json",
+      "bytes": 679,
+      "sha256": "2b80f987cb04b39226f09d6c39a8fc3fc60e329dbfee4a058cbb822a328d1c95",
+      "git_blob": "070c926ec46c755b661cebd965895b362b3b85e6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/cache-recovery.log",
+      "bytes": 7331,
+      "sha256": "ca20149c005d6dd51b303a80f32fa17d384d3e0c7adf49cb9fa2bf829581a057",
+      "git_blob": "a9f171d28aeccb48f0c5f21a48406acd45793871"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/continuation-publication.json",
+      "bytes": 1114,
+      "sha256": "ecbf7ea1b508c3fad083cec7f5d47ff9a84a871c78e0fea88f72ccca1207d0ca",
+      "git_blob": "ecce3f7b1b033b602c7e05ab28b44dbdceef7c6b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/equator-repair-01/EquatorialRetraction.json",
+      "bytes": 984,
+      "sha256": "45f8f55a66f4305d08b7d8d06409e114ad25732717ac94bdf1dd085be95c1bc2",
+      "git_blob": "37dc87a982f2baa68c6e5147b9d6a9009572ba6f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/equator-repair-01/EquatorialRetraction.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/equator-repair-01/summary.json",
+      "bytes": 1040,
+      "sha256": "324eea87c2955e570bed913475301f1851d3d8fa05c2cc945f92502ad1000712",
+      "git_blob": "c4c2fcddb34fc40348b8f786dc9362d7658d2daf"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/All.json",
+      "bytes": 932,
+      "sha256": "cf4ef697f7365bee2393f9352bb84632cf9307bbfca6009f3c30e300d1790f5d",
+      "git_blob": "67661676fd048449005f6935b8d7d3a1930a78d6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/All.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/All.source.txt",
+      "bytes": 179,
+      "sha256": "7890d4f46333d1ac3a466713fc2e6e5030769cf6b52961cdade2380cba4bdb1a",
+      "git_blob": "2e4a9707d2cd6948ecc07fb499316c5f0dc357d7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/Checks.json",
+      "bytes": 944,
+      "sha256": "b14ab6b2338d743f9b69f1ca915d6a970689a67b074e9d7eb67f7cda18afa262",
+      "git_blob": "b1cccab3dcb59f8554317e9f1de27fe5bc1ba0bf"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/Checks.log",
+      "bytes": 5590,
+      "sha256": "023f9dacbd9ab5330124618588ed8c66a4a3aefeeb2487c53c63c38b0198e456",
+      "git_blob": "ffddd7b8d72014a9f99425d8c86d9f2adf756dc3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/Checks.source.txt",
+      "bytes": 1298,
+      "sha256": "e8f6c3175f16438fbbc4bc6c54dfecc2321aee614d7e7c45f4fa2019f8889f42",
+      "git_blob": "085e9627b44282f7d7e0e25a947eb027b6560dde"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/summary.json",
+      "bytes": 1985,
+      "sha256": "713c2108f6c89791ed04da8f94e6430bea7b86bb0c423598237c6a3774cb4275",
+      "git_blob": "1601ffad8a187803b9835052166f7ba7aef91936"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-01/not-started.json",
+      "bytes": 56,
+      "sha256": "b0bbd228d49ef4e9eb4e14a1fddb6fac99afc13f9f0be19ee9c46df84803c6c7",
+      "git_blob": "a2caa1a9127658ff954d905c9fec6454d3a363fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-02/not-started.json",
+      "bytes": 56,
+      "sha256": "b0bbd228d49ef4e9eb4e14a1fddb6fac99afc13f9f0be19ee9c46df84803c6c7",
+      "git_blob": "a2caa1a9127658ff954d905c9fec6454d3a363fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-03/not-started.json",
+      "bytes": 56,
+      "sha256": "b0bbd228d49ef4e9eb4e14a1fddb6fac99afc13f9f0be19ee9c46df84803c6c7",
+      "git_blob": "a2caa1a9127658ff954d905c9fec6454d3a363fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-04/not-started.json",
+      "bytes": 56,
+      "sha256": "b0bbd228d49ef4e9eb4e14a1fddb6fac99afc13f9f0be19ee9c46df84803c6c7",
+      "git_blob": "a2caa1a9127658ff954d905c9fec6454d3a363fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-05/not-started.json",
+      "bytes": 56,
+      "sha256": "b0bbd228d49ef4e9eb4e14a1fddb6fac99afc13f9f0be19ee9c46df84803c6c7",
+      "git_blob": "a2caa1a9127658ff954d905c9fec6454d3a363fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/CompactRootExceptions.json",
+      "bytes": 987,
+      "sha256": "a21d619ef408d5eb69a394f0145a6688162d36eca7dba62644eeaee5d395a655",
+      "git_blob": "7025952ab17af2b61403135818d90d520a03276d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/CompactRootExceptions.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/EquatorialRetraction.json",
+      "bytes": 900,
+      "sha256": "daaee24c8b26ce1bf61b6c9fdb365d797099b87aadb24050413548a37e59be81",
+      "git_blob": "114e1bf4fba95ade30bc932055ec1df27db8894f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/EquatorialRetraction.log",
+      "bytes": 1508,
+      "sha256": "5545776b2cb55c189b8e47bd8076c14370a069162964eac8096cde0d9f4c80e8",
+      "git_blob": "211e61604e1a8cad6d571cf85652071d87e82883"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/summary.json",
+      "bytes": 3033,
+      "sha256": "029d847dcf8e08714353466a71b79b98d31600fa8047a4f4e23cef59d9a45bb5",
+      "git_blob": "0c29d932d5ab568f8b174a99f485b53ed16b32d7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/homotopy-cache-01/process.json",
+      "bytes": 443,
+      "sha256": "ce3637b1a68d9a4c65d8480db9bdd228664ee5077946f1ef6527cf876550c80f",
+      "git_blob": "c3a2030c4619bb2a35f0aedd7984c9c92f7e55ff"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/homotopy-cache-01/process.log",
+      "bytes": 3245,
+      "sha256": "eceb408c236e30bc6a496d012f3b8c875401ab2de76bc4e0cf622a77eb818ad1",
+      "git_blob": "f239b30e4ce0418ce08cb33071484caf9f73821b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding.json",
+      "bytes": 939,
+      "sha256": "4266182f4bdd558b4e82ddf31bc5f1231ea807359e36d6be6f5554cf0a13ff77",
+      "git_blob": "0b762baa8f8301da55fb7d91bf0210015a059f6b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__Foundations__Target.json",
+      "bytes": 997,
+      "sha256": "878faeb317c4d2d79035f84ebb7fee66782743d4f3bf92861438c42a7cc62f1e",
+      "git_blob": "edad0499abe92133d4642c76bc6906c5a36f62e4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__Foundations__Target.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__All.json",
+      "bytes": 991,
+      "sha256": "69f4221e9fa14cd941727e8cb6b5b6935b886b6b1508f0d7351d6da50c5b08dd",
+      "git_blob": "7f1c05a88498f8063c618b990daf680b67884c28"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__All.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__Checks.json",
+      "bytes": 1003,
+      "sha256": "f6db2d02b39f193f80a637e5462efd6e4f22efb71613ec1989cc57498ba8f3fd",
+      "git_blob": "d5f2dc4b01411428ce5fbfcd0fac503162c8c86a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__Checks.log",
+      "bytes": 8724,
+      "sha256": "d7e6db3bc0159adfb8fdf9c5bf9ee1464199eb00aa14d60cf4512d3110495c6c",
+      "git_blob": "1c0333673246fcbd4eb2e043154c949093f8556e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__CompactRootExceptions.json",
+      "bytes": 1045,
+      "sha256": "aa3d2be06ae762fd2e17f6688d55d1611e38761d93da54a9ed730d68c2ff43d1",
+      "git_blob": "0ee52b5047235ea7ea4291967c09102de53024d3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__CompactRootExceptions.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialHomotopy.json",
+      "bytes": 1036,
+      "sha256": "c2f9fa7aa4dda9515aa403ac049d50d6e52f9b415542be1a7eb22c39c563e458",
+      "git_blob": "c03e4a83f924af246761a38d7e6b00f9b36b3e50"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialHomotopy.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialNaturality.json",
+      "bytes": 1041,
+      "sha256": "43bbe00a97f746bc4749877945d49ad9c64ec7a3a0bc6d0ea7dd5d61b9e43d52",
+      "git_blob": "708e9f484af95167f62cefe61a5cfe5368c4d86c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialNaturality.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialRetraction.json",
+      "bytes": 1041,
+      "sha256": "f0cb3285f03fa8cccb4a99797bfaf1dd2d82bd3fe4715d073d298eedb174da3f",
+      "git_blob": "ac2a1adc49847d5f30157b2c1772df43aaa22513"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialRetraction.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__UniformMarkSeparation.json",
+      "bytes": 1044,
+      "sha256": "cc1cd6d76fa4bd0792ad205808bec8697403950d07e9aa6ab4f1814c6ab1099c",
+      "git_blob": "11c1671b8054796849dbf8b003547da83e16f649"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__UniformMarkSeparation.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/environment.json",
+      "bytes": 1574,
+      "sha256": "6cdbd495d29489805eea9dd8c1ec1355e937bda70e2f21602b58cbfd02b800ac",
+      "git_blob": "7612034851924c8f5934c8d31ac23c86e3f4f24e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/environment.log",
+      "bytes": 5810,
+      "sha256": "35592331ed4895ba11c5e02f5ba7732ed7393c6a53e7f6d77d36f4789e2a0f4b",
+      "git_blob": "56ca4112c06ef89b6caf79dfa7ae576c45a3c9c0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/summary.json",
+      "bytes": 10077,
+      "sha256": "606f47ae4e21c90864ce83ab24f99ca2bd36b9a6dc7d48246c060e5fdf27550f",
+      "git_blob": "e0b6a8b16976651f7300d63f518502ae94c665a2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-01/EquatorialHomotopy.json",
+      "bytes": 894,
+      "sha256": "b4be53bf046130e5073eecd55d94614e7f639878921884463563ebc5394a04e9",
+      "git_blob": "d19c7457ec0fb030d18c005006ed9ed9a361c6a4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-01/EquatorialHomotopy.log",
+      "bytes": 385,
+      "sha256": "3f2d70258d0291b0cd084d9b826f90007d778293f778317fabc7928f3f2f03cd",
+      "git_blob": "d9576554abc8840be447aeefa0792d48341be622"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-01/EquatorialHomotopy.source.txt",
+      "bytes": 3524,
+      "sha256": "d9fd1b4b20b8a45034a121b813bed71f4541aa166f0543dd4d385adc03a6f50c",
+      "git_blob": "180224eeb336a5b1ac50cf3d835c7449a5b0fa23"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-01/summary.json",
+      "bytes": 948,
+      "sha256": "ede2b73a6e8d3bf76071f64bdfcbce01f398e48a8c19ef8f590cbb7d4bcc5b81",
+      "git_blob": "dd1fde9560e2ff36b2d6ce13e4ebdb49c5378e41"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-02/EquatorialHomotopy.json",
+      "bytes": 894,
+      "sha256": "9af88c66ffa1d530382f4a44979354fc9b9497a476a0e4b30cb3926fe2cebb8d",
+      "git_blob": "0f154b251898e9530646b81c8509194cc83bc8b9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-02/EquatorialHomotopy.log",
+      "bytes": 405,
+      "sha256": "010ff1d6a4229ffd1c2fb30d7af7282ad225c8af37dc822234003cf2c148b7d7",
+      "git_blob": "59b518c38841cc67c0f92dca5d98ae24af798f73"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-02/EquatorialHomotopy.source.txt",
+      "bytes": 3522,
+      "sha256": "d4375ad6aee072ca783d1357b149044bca6d3f3404c0f98e8c192b274a4dc84a",
+      "git_blob": "e9bf26a7c5b48780c5be61dbbf03ae5a18ece92e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-02/summary.json",
+      "bytes": 948,
+      "sha256": "18b86a147a13771099dacfb963d2c47ce41c650ffe8eb3c8d54f75b954d22625",
+      "git_blob": "b6f21e8847957fc050eb6198580d9a77fe367ec6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/All.json",
+      "bytes": 933,
+      "sha256": "1efd5e06565a4852864993e1056603697ce54256fdd8577351cc365dbb189b9f",
+      "git_blob": "25c9f629a280a1b6aee34552eee9a782216bd90f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/All.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/All.source.txt",
+      "bytes": 236,
+      "sha256": "5202c207bd4f9083432b99c596592e6600aa3fd449a43bb5bc3788a39cc0357e",
+      "git_blob": "a03a7bd04f8bc27d2600c4a8cf556caf35fe2387"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/Checks.json",
+      "bytes": 945,
+      "sha256": "4b4a85277c8580197176ed978b92db1e80dff936245f2ec9ed7a561700364ae1",
+      "git_blob": "268dd6cde6399b6d6b32a0eea9cbd5359598735c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/Checks.log",
+      "bytes": 8054,
+      "sha256": "d3d4088b3f3d4ad373f76a411849a65fa44ef5e1884f98fefa2b911d57247c4e",
+      "git_blob": "5ed2d3d846dafb877dc0627c8868c8246a807812"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/Checks.source.txt",
+      "bytes": 2018,
+      "sha256": "b6b6530f4bc77980c60e3543c1fb9fa03059257d1240ebc1382ef3ed680f048a",
+      "git_blob": "dc061ce1e6370bb0352ade2a9c75b724fdbeb489"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/EquatorialHomotopy.json",
+      "bytes": 978,
+      "sha256": "500b6f8116920a2c1f655f134e20ca78c663b586aec870e29cda270e07d2d477",
+      "git_blob": "5209f9d642cb1131ac732be60a59e270d4402984"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/EquatorialHomotopy.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/EquatorialHomotopy.source.txt",
+      "bytes": 3558,
+      "sha256": "5f3b71ab386c76f105c40953a3162c718c1b222fb8c8df33650a86b283d2239c",
+      "git_blob": "64ff0a95476dd71db565226288c6be4e0ec28c94"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/EquatorialRetraction.source.txt",
+      "bytes": 4979,
+      "sha256": "dce0199dbed69cccba34a1a2943af7c9e582379ce8b134d8c79a5fc43e30d85c",
+      "git_blob": "2bdad7f25a05ed07c34ec2825ada56f69bffa903"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/lake-owned.json",
+      "bytes": 1995,
+      "sha256": "f10f8ac1f21ebe44843ce50032785e9a18da9aaf259fb39de8002ac3172aa275",
+      "git_blob": "ed1cf098f4386356064f062f32342c8fb7cd798f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/lake-owned.log",
+      "bytes": 14683,
+      "sha256": "07d270bad96148e2a38959e18cc23f0c38767f05b4c9a243e2f0b3b617dc6b4f",
+      "git_blob": "cfce8d0d8b6e2d494b233a724331e03b832ad8ad"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/summary.json",
+      "bytes": 5080,
+      "sha256": "a78db8bd2c9041cc377c14edf25e4c6a885f3b5113e88d2fc6931f08542f7528",
+      "git_blob": "17cf474240de7a81fb07888a825477f07829456e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialHomotopy.json",
+      "bytes": 893,
+      "sha256": "cce0ad72f6da655146bf517995dc37edb7192a243bca0e76ab0d8dee6f41ea16",
+      "git_blob": "8a7a7b18581ec0a868fa0f657b19659aff2101b4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialHomotopy.log",
+      "bytes": 410,
+      "sha256": "26c6942d346c5546ecd17adee2ab11acbf1bf2f0c1f8336ca44068f56b0ed93b",
+      "git_blob": "3fc0f557adbcf5a3a1ee012fba02fbe1e63602f5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialHomotopy.source.txt",
+      "bytes": 3596,
+      "sha256": "0967807fe19f5634f74f4d34734f425627a3c4382d43e8dbba38dbf4eab53e80",
+      "git_blob": "722ee6361345a64619d2d95586fcc7eb553dd4e7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialRetraction.json",
+      "bytes": 984,
+      "sha256": "5a791ca966d5fdc27433316e0d97853f3cb88890dd889e581d4c8ee66879231a",
+      "git_blob": "5d47f6be5a77c3bcecd79d4ad40a8474086ceeb3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialRetraction.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialRetraction.source.txt",
+      "bytes": 5045,
+      "sha256": "fc4b84569af536b90e1399382530d9b68877b2348d2b034e2f167c686c3d033b",
+      "git_blob": "1e66cf4457665aeb6319717db38625473b7fda06"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/summary.json",
+      "bytes": 1984,
+      "sha256": "3f1c108cb6b71d1668fcae4943eb7802adb0493618b532a6e7e29dd74ee59df2",
+      "git_blob": "d612bb6ebf025baa7e74ccd69003aa8bd2aa2d9f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/All.json",
+      "bytes": 933,
+      "sha256": "19e63fd88bf6d5ef0998ec2f54650220a7cb55f83bc7fce773ee18bce0c99e24",
+      "git_blob": "649ca85664bace9f263a7885cf9245b7845d0867"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/All.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/Checks.json",
+      "bytes": 945,
+      "sha256": "5a62df43e3f0b8b07bbe8902d20b41ab91cef88b21bd9ca4901d87765e3480ea",
+      "git_blob": "b473d6223eb6c6505331ff03d186301644f96fb7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/Checks.log",
+      "bytes": 8724,
+      "sha256": "d7e6db3bc0159adfb8fdf9c5bf9ee1464199eb00aa14d60cf4512d3110495c6c",
+      "git_blob": "1c0333673246fcbd4eb2e043154c949093f8556e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialHomotopy.json",
+      "bytes": 977,
+      "sha256": "74834b901c85297f82c0009b87bcbe62853807f98d7d9fa491ed6ee4452350cf",
+      "git_blob": "081a34ed20a087643b29016e57c3224a2b9cc19a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialHomotopy.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialNaturality.json",
+      "bytes": 984,
+      "sha256": "62a061bdd3f3b78d778d8b3ac152dd9a399ea0972c10339131de8173b472d20e",
+      "git_blob": "6630e3294629241e6ef6c78ea0ea137abadb396f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialNaturality.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialRetraction.json",
+      "bytes": 984,
+      "sha256": "8d15291d98d0ca41db3e18b535c44c42b292c77bf5926c2a3ff57c3fd5e3fbd2",
+      "git_blob": "d402e099f9c395d6a46648039c3dc5f1e58884b0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialRetraction.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/lake-owned.json",
+      "bytes": 2119,
+      "sha256": "9d3ee95a15284f942b90007aa414018e0928b0622d7140e0b16c50028198b9be",
+      "git_blob": "81f39c59d77bcb0a4fea38418177615df04383e1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/lake-owned.log",
+      "bytes": 10563,
+      "sha256": "f17a116bf5243a29cfe5e3693213338b2207b7569dfe4c2e23cacc32a0c122ed",
+      "git_blob": "96cb191bd33c76e45f0dd89cddc86563b7c5d94f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/summary.json",
+      "bytes": 7279,
+      "sha256": "0a935368421988841f7c97959eefcc9f6431268fa5299052ae12f53ba16d7d65",
+      "git_blob": "fb7f00a328c9b2a9bbecf1a67b3ad9b7b332275f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/u1-publication.json",
+      "bytes": 4520,
+      "sha256": "8d580b0cb5c331f022dddc593426d15c561ef8c2179f7ff7479c1f53d61196f6",
+      "git_blob": "d0747cc490b767824d701e2f9ab2a39f1a9a0f35"
+    }
+  ],
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/cache-recovery.log",
+      "equal": true,
+      "bytes": 7331,
+      "git_blob": "a9f171d28aeccb48f0c5f21a48406acd45793871"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/CompactRootExceptions.lean",
+      "equal": true,
+      "bytes": 3593,
+      "git_blob": "d273031f1f2ed9a1b6d560881bffe3b53a63096a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean",
+      "equal": true,
+      "bytes": 5055,
+      "git_blob": "475c7841a52000cfa31f9b96dcf33d66cfe295b8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean",
+      "equal": true,
+      "bytes": 3609,
+      "git_blob": "140a552889437316262e97a608501faa4e743506"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/EquatorialNaturality.lean",
+      "equal": true,
+      "bytes": 1088,
+      "git_blob": "3241146c0ffb6d4470c7e1963cd3a301885296f8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/All.lean",
+      "equal": true,
+      "bytes": 338,
+      "git_blob": "7c57b4c8d7e7982e0e7dba70549a721100a5f37d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/Checks.lean",
+      "equal": true,
+      "bytes": 2229,
+      "git_blob": "7f69f25e226b3d0c634a3a31b59be833c9cc5870"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/run_native.py",
+      "equal": true,
+      "bytes": 2420,
+      "git_blob": "bfd26fa91638e1ff9b60e0813d5271ec757d54e1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/fresh_verify.py",
+      "equal": true,
+      "bytes": 4277,
+      "git_blob": "9176a1549a54e83f54cc907c9c768dff74dbffe2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/BLUEPRINT.md",
+      "equal": true,
+      "bytes": 11980,
+      "git_blob": "d53742d5e88d4076647de9e09464150a223a0196"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/REUSE.md",
+      "equal": true,
+      "bytes": 6163,
+      "git_blob": "95733e9fb8f9bb4e35928befcd00dc7c11aa447c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/CLAIM.md",
+      "equal": true,
+      "bytes": 2146,
+      "git_blob": "5a4cadf87f9df1e90b016fa5178a4032df98a28a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/dag.json",
+      "equal": true,
+      "bytes": 7242,
+      "git_blob": "ae99c618eafe5a1762da75c6f71cc1dc308e24ac"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/AUDIT.md",
+      "equal": true,
+      "bytes": 10819,
+      "git_blob": "577ddcad92a2a13f0b47cc97c3d6f48ac721aff9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/INTEGRATION_REVIEW.md",
+      "equal": true,
+      "bytes": 11305,
+      "git_blob": "42d06e6bbd03dd2e179bebedbeab57fdd1e26b1f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/RELEASE.md",
+      "equal": true,
+      "bytes": 6322,
+      "git_blob": "3468fa7a2cd5308ca14e67c4eff9042236101e61"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/cache-dedup-cross-device.json",
+      "equal": true,
+      "bytes": 494,
+      "git_blob": "7d5e9f87fe43945edeb4fa833d8ac32e0bb505a0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/cache-dedup.json",
+      "equal": true,
+      "bytes": 490,
+      "git_blob": "0c11d8d74f7da12426e9fe32ede5b6012b05f456"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/cache-recovery.json",
+      "equal": true,
+      "bytes": 679,
+      "git_blob": "070c926ec46c755b661cebd965895b362b3b85e6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/continuation-publication.json",
+      "equal": true,
+      "bytes": 1114,
+      "git_blob": "ecce3f7b1b033b602c7e05ab28b44dbdceef7c6b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/equator-repair-01/EquatorialRetraction.json",
+      "equal": true,
+      "bytes": 984,
+      "git_blob": "37dc87a982f2baa68c6e5147b9d6a9009572ba6f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/equator-repair-01/EquatorialRetraction.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/equator-repair-01/summary.json",
+      "equal": true,
+      "bytes": 1040,
+      "git_blob": "c4c2fcddb34fc40348b8f786dc9362d7658d2daf"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/All.json",
+      "equal": true,
+      "bytes": 932,
+      "git_blob": "67661676fd048449005f6935b8d7d3a1930a78d6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/All.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/All.source.txt",
+      "equal": true,
+      "bytes": 179,
+      "git_blob": "2e4a9707d2cd6948ecc07fb499316c5f0dc357d7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/Checks.json",
+      "equal": true,
+      "bytes": 944,
+      "git_blob": "b1cccab3dcb59f8554317e9f1de27fe5bc1ba0bf"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/Checks.log",
+      "equal": true,
+      "bytes": 5590,
+      "git_blob": "ffddd7b8d72014a9f99425d8c86d9f2adf756dc3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/Checks.source.txt",
+      "equal": true,
+      "bytes": 1298,
+      "git_blob": "085e9627b44282f7d7e0e25a947eb027b6560dde"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/exports-01/summary.json",
+      "equal": true,
+      "bytes": 1985,
+      "git_blob": "1601ffad8a187803b9835052166f7ba7aef91936"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-01/not-started.json",
+      "equal": true,
+      "bytes": 56,
+      "git_blob": "a2caa1a9127658ff954d905c9fec6454d3a363fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-02/not-started.json",
+      "equal": true,
+      "bytes": 56,
+      "git_blob": "a2caa1a9127658ff954d905c9fec6454d3a363fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-03/not-started.json",
+      "equal": true,
+      "bytes": 56,
+      "git_blob": "a2caa1a9127658ff954d905c9fec6454d3a363fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-04/not-started.json",
+      "equal": true,
+      "bytes": 56,
+      "git_blob": "a2caa1a9127658ff954d905c9fec6454d3a363fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-05/not-started.json",
+      "equal": true,
+      "bytes": 56,
+      "git_blob": "a2caa1a9127658ff954d905c9fec6454d3a363fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/CompactRootExceptions.json",
+      "equal": true,
+      "bytes": 987,
+      "git_blob": "7025952ab17af2b61403135818d90d520a03276d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/CompactRootExceptions.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/EquatorialRetraction.json",
+      "equal": true,
+      "bytes": 900,
+      "git_blob": "114e1bf4fba95ade30bc932055ec1df27db8894f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/EquatorialRetraction.log",
+      "equal": true,
+      "bytes": 1508,
+      "git_blob": "211e61604e1a8cad6d571cf85652071d87e82883"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/first-06/summary.json",
+      "equal": true,
+      "bytes": 3033,
+      "git_blob": "0c29d932d5ab568f8b174a99f485b53ed16b32d7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/homotopy-cache-01/process.json",
+      "equal": true,
+      "bytes": 443,
+      "git_blob": "c3a2030c4619bb2a35f0aedd7984c9c92f7e55ff"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/homotopy-cache-01/process.log",
+      "equal": true,
+      "bytes": 3245,
+      "git_blob": "f239b30e4ce0418ce08cb33071484caf9f73821b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding.json",
+      "equal": true,
+      "bytes": 939,
+      "git_blob": "0b762baa8f8301da55fb7d91bf0210015a059f6b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__Foundations__Target.json",
+      "equal": true,
+      "bytes": 997,
+      "git_blob": "edad0499abe92133d4642c76bc6906c5a36f62e4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__Foundations__Target.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__All.json",
+      "equal": true,
+      "bytes": 991,
+      "git_blob": "7f1c05a88498f8063c618b990daf680b67884c28"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__All.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__Checks.json",
+      "equal": true,
+      "bytes": 1003,
+      "git_blob": "d5f2dc4b01411428ce5fbfcd0fac503162c8c86a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__Checks.log",
+      "equal": true,
+      "bytes": 8724,
+      "git_blob": "1c0333673246fcbd4eb2e043154c949093f8556e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__CompactRootExceptions.json",
+      "equal": true,
+      "bytes": 1045,
+      "git_blob": "0ee52b5047235ea7ea4291967c09102de53024d3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__CompactRootExceptions.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialHomotopy.json",
+      "equal": true,
+      "bytes": 1036,
+      "git_blob": "c03e4a83f924af246761a38d7e6b00f9b36b3e50"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialHomotopy.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialNaturality.json",
+      "equal": true,
+      "bytes": 1041,
+      "git_blob": "708e9f484af95167f62cefe61a5cfe5368c4d86c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialNaturality.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialRetraction.json",
+      "equal": true,
+      "bytes": 1041,
+      "git_blob": "ac2a1adc49847d5f30157b2c1772df43aaa22513"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__EquatorialRetraction.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__UniformMarkSeparation.json",
+      "equal": true,
+      "bytes": 1044,
+      "git_blob": "11c1671b8054796849dbf8b003547da83e16f649"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/CriticalEmbedding__ThirdBatch05__UniformMarkSeparation.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/environment.json",
+      "equal": true,
+      "bytes": 1574,
+      "git_blob": "7612034851924c8f5934c8d31ac23c86e3f4f24e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/environment.log",
+      "equal": true,
+      "bytes": 5810,
+      "git_blob": "56ca4112c06ef89b6caf79dfa7ae576c45a3c9c0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/independent-18-01/summary.json",
+      "equal": true,
+      "bytes": 10077,
+      "git_blob": "e0b6a8b16976651f7300d63f518502ae94c665a2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-01/EquatorialHomotopy.json",
+      "equal": true,
+      "bytes": 894,
+      "git_blob": "d19c7457ec0fb030d18c005006ed9ed9a361c6a4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-01/EquatorialHomotopy.log",
+      "equal": true,
+      "bytes": 385,
+      "git_blob": "d9576554abc8840be447aeefa0792d48341be622"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-01/EquatorialHomotopy.source.txt",
+      "equal": true,
+      "bytes": 3524,
+      "git_blob": "180224eeb336a5b1ac50cf3d835c7449a5b0fa23"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-01/summary.json",
+      "equal": true,
+      "bytes": 948,
+      "git_blob": "dd1fde9560e2ff36b2d6ce13e4ebdb49c5378e41"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-02/EquatorialHomotopy.json",
+      "equal": true,
+      "bytes": 894,
+      "git_blob": "0f154b251898e9530646b81c8509194cc83bc8b9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-02/EquatorialHomotopy.log",
+      "equal": true,
+      "bytes": 405,
+      "git_blob": "59b518c38841cc67c0f92dca5d98ae24af798f73"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-02/EquatorialHomotopy.source.txt",
+      "equal": true,
+      "bytes": 3522,
+      "git_blob": "e9bf26a7c5b48780c5be61dbbf03ae5a18ece92e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-02/summary.json",
+      "equal": true,
+      "bytes": 948,
+      "git_blob": "b6f21e8847957fc050eb6198580d9a77fe367ec6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/All.json",
+      "equal": true,
+      "bytes": 933,
+      "git_blob": "25c9f629a280a1b6aee34552eee9a782216bd90f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/All.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/All.source.txt",
+      "equal": true,
+      "bytes": 236,
+      "git_blob": "a03a7bd04f8bc27d2600c4a8cf556caf35fe2387"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/Checks.json",
+      "equal": true,
+      "bytes": 945,
+      "git_blob": "268dd6cde6399b6d6b32a0eea9cbd5359598735c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/Checks.log",
+      "equal": true,
+      "bytes": 8054,
+      "git_blob": "5ed2d3d846dafb877dc0627c8868c8246a807812"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/Checks.source.txt",
+      "equal": true,
+      "bytes": 2018,
+      "git_blob": "dc061ce1e6370bb0352ade2a9c75b724fdbeb489"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/EquatorialHomotopy.json",
+      "equal": true,
+      "bytes": 978,
+      "git_blob": "5209f9d642cb1131ac732be60a59e270d4402984"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/EquatorialHomotopy.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/EquatorialHomotopy.source.txt",
+      "equal": true,
+      "bytes": 3558,
+      "git_blob": "64ff0a95476dd71db565226288c6be4e0ec28c94"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/EquatorialRetraction.source.txt",
+      "equal": true,
+      "bytes": 4979,
+      "git_blob": "2bdad7f25a05ed07c34ec2825ada56f69bffa903"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/lake-owned.json",
+      "equal": true,
+      "bytes": 1995,
+      "git_blob": "ed1cf098f4386356064f062f32342c8fb7cd798f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/lake-owned.log",
+      "equal": true,
+      "bytes": 14683,
+      "git_blob": "cfce8d0d8b6e2d494b233a724331e03b832ad8ad"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-03/summary.json",
+      "equal": true,
+      "bytes": 5080,
+      "git_blob": "17cf474240de7a81fb07888a825477f07829456e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialHomotopy.json",
+      "equal": true,
+      "bytes": 893,
+      "git_blob": "8a7a7b18581ec0a868fa0f657b19659aff2101b4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialHomotopy.log",
+      "equal": true,
+      "bytes": 410,
+      "git_blob": "3fc0f557adbcf5a3a1ee012fba02fbe1e63602f5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialHomotopy.source.txt",
+      "equal": true,
+      "bytes": 3596,
+      "git_blob": "722ee6361345a64619d2d95586fcc7eb553dd4e7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialRetraction.json",
+      "equal": true,
+      "bytes": 984,
+      "git_blob": "5d47f6be5a77c3bcecd79d4ad40a8474086ceeb3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialRetraction.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/EquatorialRetraction.source.txt",
+      "equal": true,
+      "bytes": 5045,
+      "git_blob": "1e66cf4457665aeb6319717db38625473b7fda06"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-04/summary.json",
+      "equal": true,
+      "bytes": 1984,
+      "git_blob": "d612bb6ebf025baa7e74ccd69003aa8bd2aa2d9f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/All.json",
+      "equal": true,
+      "bytes": 933,
+      "git_blob": "649ca85664bace9f263a7885cf9245b7845d0867"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/All.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/Checks.json",
+      "equal": true,
+      "bytes": 945,
+      "git_blob": "b473d6223eb6c6505331ff03d186301644f96fb7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/Checks.log",
+      "equal": true,
+      "bytes": 8724,
+      "git_blob": "1c0333673246fcbd4eb2e043154c949093f8556e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialHomotopy.json",
+      "equal": true,
+      "bytes": 977,
+      "git_blob": "081a34ed20a087643b29016e57c3224a2b9cc19a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialHomotopy.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialNaturality.json",
+      "equal": true,
+      "bytes": 984,
+      "git_blob": "6630e3294629241e6ef6c78ea0ea137abadb396f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialNaturality.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialRetraction.json",
+      "equal": true,
+      "bytes": 984,
+      "git_blob": "d402e099f9c395d6a46648039c3dc5f1e58884b0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/EquatorialRetraction.log",
+      "equal": true,
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/lake-owned.json",
+      "equal": true,
+      "bytes": 2119,
+      "git_blob": "81f39c59d77bcb0a4fea38418177615df04383e1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/lake-owned.log",
+      "equal": true,
+      "bytes": 10563,
+      "git_blob": "96cb191bd33c76e45f0dd89cddc86563b7c5d94f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/packet-05/summary.json",
+      "equal": true,
+      "bytes": 7279,
+      "git_blob": "fb7f00a328c9b2a9bbecf1a67b3ad9b7b332275f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch05/verification/u1-publication.json",
+      "equal": true,
+      "bytes": 4520,
+      "git_blob": "d0747cc490b767824d701e2f9ab2a39f1a9a0f35"
+    }
+  ],
+  "independent_full_readback": {
+    "reviewer": "original direct audit agent",
+    "files": 121,
+    "bytes": 295209,
+    "carriage_returns": 121,
+    "result": "all full content, UTF-8 bytes, local SHA256/Git blob and remote blob exactly matched; no normalization; no native process run by reviewer"
+  },
+  "tree_preservation": {
+    "method": "complete root and CriticalEmbedding sibling Merkle comparison plus full owned recursive subtree; no omitted siblings",
+    "outside_changes": 0,
+    "unchanged_leaves": 11908,
+    "owned_leaves": 121,
+    "root_tree": "72efa7882de96782dadff53b18211c4a2fbe35f4",
+    "critical_tree": "2fd862ff848fa6f18905c485e6dca8719aa1385c",
+    "owned_tree": "627433536399f9a77f3d06adac94c39b0da6de77"
+  },
+  "unverified_K2_source_excluded": true,
+  "main_observed_at_readback": "eec8e0561ac6299fbdd98d447f60ca8b032091f7",
+  "default_target_proof": false
+}
