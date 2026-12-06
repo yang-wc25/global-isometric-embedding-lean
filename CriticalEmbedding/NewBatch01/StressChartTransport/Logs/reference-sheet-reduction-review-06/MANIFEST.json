@@ -1,0 +1,69 @@
+{
+  "schema": "B01.nonself-file-manifest.v1",
+  "scope": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/",
+  "entries": [
+    {
+      "path": "HANDOFF.md",
+      "utf8_bytes": 29872,
+      "git_blob": "fef27f2c881d9657bfe34a0c05e0b2d0c22f9fe3",
+      "sha256": "4951d683c7ded6de205e41466d7a74b197b1c94c71d31ca44833ae9d9dbfe84b"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.json",
+      "utf8_bytes": 17453,
+      "git_blob": "22dccf76ef4ff8377a33c2fac5701ac9031c996d",
+      "sha256": "829c3d9b62e209057fcb7119b9a7aceefcc8766926b5f907592c939e2bd302ae"
+    },
+    {
+      "path": "INITIAL_HANDOFF.md",
+      "utf8_bytes": 29770,
+      "git_blob": "aad1cf117a8b74c0d41bdc91c951f88592f4d6d9",
+      "sha256": "cbaa40f1057f8bf91e0ec9ae08649fa68909f3fd2c7f1e35665fabae54d9e01e"
+    },
+    {
+      "path": "PROOF_REVIEW.json",
+      "utf8_bytes": 2214,
+      "git_blob": "f1d0df694551c5d114a5d441e9498a6b784d2509",
+      "sha256": "3021cbc64d59c2ef6f661e5bea4cbc59f10e8b7f6978b76e3c85ad7d83d3ac58"
+    },
+    {
+      "path": "README.md",
+      "utf8_bytes": 2703,
+      "git_blob": "114bc58bf2c0d266b8694698468c810e9bb57b6f",
+      "sha256": "a1941d9aa60b2592c6cfe3529c163d521ef4b7c1d14fa5bca6d78423b4607c82"
+    },
+    {
+      "path": "ROOT_SOURCE_REVIEW.json",
+      "utf8_bytes": 15262,
+      "git_blob": "ead0f8c41e5ac2ba2de3b5c36aafdd3d8fb3b6ff",
+      "sha256": "7ca0b1833998d753b4e9e486583c2fca148598e307f912928417990888975aee"
+    },
+    {
+      "path": "SOURCE_EVIDENCE.json",
+      "utf8_bytes": 61844,
+      "git_blob": "961dc8997b3862582f06713e00134fb9f3d49c49",
+      "sha256": "2f9495eedf23c305a608ab84398ca1167cdcd1088b6c2b2220fad029bb1f8702"
+    },
+    {
+      "path": "STATUS.json",
+      "utf8_bytes": 4996,
+      "git_blob": "a30e0e75729e5d19099eda317498f72504a19c98",
+      "sha256": "65d59d61065ebc597abbc4da4ea104986c57696c8ad023352022a9ae75fd659d"
+    },
+    {
+      "path": "previous-6b-postpublication-independent.json",
+      "utf8_bytes": 2670,
+      "git_blob": "ddb6c86fd4939719b4dea609f409c0ec009b6b63",
+      "sha256": "ef54ef321555fa16e6f037630c9dfaaa55ca16d7c4d3be81f1ee41cf3d4ffae3"
+    },
+    {
+      "path": "previous-6b-postpublication-root.json",
+      "utf8_bytes": 8179,
+      "git_blob": "3365f140e2f72688d8d8e460de0b7869c3b372f9",
+      "sha256": "042cf3547ce65ef0432af87c6e898961506556ad0f4415eba355d78aec0c4620"
+    }
+  ],
+  "nonself_files": 10,
+  "nonself_bytes": 174963,
+  "self_exclusion": "MANIFEST.json is excluded from its own digest table"
+}

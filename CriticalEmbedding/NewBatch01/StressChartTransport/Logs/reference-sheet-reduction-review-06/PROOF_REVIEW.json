@@ -1,0 +1,26 @@
+{
+  "role": "proof",
+  "decision": "ACCEPT_CONDITIONAL_MATHEMATICAL_HANDOFF",
+  "source": "reference-sheet-reduction-handoff-draft.md",
+  "full_readback": true,
+  "bytes": 29872,
+  "sha256": "4951d683c7ded6de205e41466d7a74b197b1c94c71d31ca44833ae9d9dbfe84b",
+  "git_blob": "fef27f2c881d9657bfe34a0c05e0b2d0c22f9fe3",
+  "split_lines": 213,
+  "ends_in_lf": true,
+  "verified": [
+    "The same first-sheet graph, open saturated cylinder, inverse mark and tangent-cast range give identities (1) through (3) on the stated domains, including separate marks at a self-intersection.",
+    "The single finite parameter space is fixed before the marks. At a chosen free mark the atlas and actual invertible second-chart derivative realize both slots. Linear mixing of the common scalar coefficients yields an ambient variation in the fixed sheet-normal space globally.",
+    "On a common material neighborhood the vertical finite difference gives (6). Its value and material derivative at the marked point give (v,K); differentiability of the actual parameter-slice jet yields surjectivity. The jet for a general direction can contain the Hessian of rho.",
+    "S_ij is jointly open and uses J=(c0,c1). Each application of the registered T25 statement gives AE(a) then all q in the slice. Countable intersection and positive mass give one a in the prescribed open region without applying a measure-preservation assertion to the coefficient reencoding.",
+    "The elected parameter handles all marked free-time coincidences. At c0,c1 and the physical endpoints, use the spatial regularity of the single L19-L20 push-off or disjointness of its far translate; no uniform inverse power of eta is used."
+  ],
+  "scope_limits": [
+    "T25 remains a conditional B10 input without new native evidence in this handoff.",
+    "The original owner retains construction of the common push-off epsilon, compactness and actual boundary charts of its zero curve, and boundary parity.",
+    "No claim about any fixed derivative of the perturbed second map as a time slice, a full joint jet of the raw difference, or Theorem 1."
+  ],
+  "lean_lake_commands_for_this_review": 0,
+  "lean_sources_written_for_this_review": 0,
+  "new_claims": 0
+}

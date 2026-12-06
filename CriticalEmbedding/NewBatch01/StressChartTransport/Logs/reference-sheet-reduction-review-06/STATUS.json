@@ -1,0 +1,102 @@
+{
+  "schema": "B01.reference-sheet-reduction.conditional-handoff.v1",
+  "prepared_utc": "2026-12-06T09:47:41.527092+00:00",
+  "status": "CONDITIONAL_MATHEMATICAL_HANDOFF_NOT_A_LEAN_PROOF",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "owned_prefix": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-sheet-reduction-review-06/",
+  "preparation_main": "c29a2e4576ae77a33ac5e26565be19cf7c23e4d1",
+  "preparation_tree": "2d5c4da4f091cbad12716819cc02ca08a845e712",
+  "base_blobs": 10987,
+  "ledger": {
+    "comments": 578,
+    "ordered_id_body_sha256": "903a48175b9876664ecb44bdb2fbaeeccd1899a38a64beafcaabb490556051fe",
+    "latest_comment": 7454950257
+  },
+  "mathematical_boundary": {
+    "paper_pin": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "original_owner": "Reference Issue1 comment7415607827; L16 and L19-L21 remain original-owner obligations",
+    "T25_review_pin": "6b5ad23da08488310346fe7353e5a155d4806949",
+    "T25": "The cited plan and offline archive supply a conditional registered contract, not a compiled theorem",
+    "construction": "Actual marked first-sheet defining functions and one common finite parameter election for the same relative second-sheet family",
+    "endpoints": "The same push-off epsilon with full spatial transversality is an upstream input; terminal translation is disjoint",
+    "after_this_handoff": "Actual Lean producers, T25 native acceptance, compact zero manifold, true boundary charts and parity remain open"
+  },
+  "review": {
+    "final_handoff_bytes": 29872,
+    "final_handoff_sha256": "4951d683c7ded6de205e41466d7a74b197b1c94c71d31ca44833ae9d9dbfe84b",
+    "initial_handoff_bytes": 29770,
+    "initial_handoff_sha256": "cbaa40f1057f8bf91e0ec9ae08649fa68909f3fd2c7f1e35665fabae54d9e01e",
+    "only_changed_lines": [
+      154,
+      157
+    ],
+    "repair": "Apply the AE statement only at free time in (c0,c1); treat both closed stationary collars separately",
+    "paper_counterexample_claim": false,
+    "three_existing_roles": "Author/reuse, proof and independent review accepted the corrected conditional mathematical handoff"
+  },
+  "source_evidence": {
+    "file_anchors": 38,
+    "issue_anchors": 1,
+    "distinct_files": 33,
+    "source_bytes": 935744,
+    "root_full_local_pin_objects": 25,
+    "root_full_saved_remote_bodies": 8,
+    "fresh_remote_recheck": "Attempted and explicitly blocked by GitHub API rate limit; root cached-content comparison is not labeled fresh GET",
+    "subsequent_main_read": "API recovered; preparation main and complete current tree/ledger were freshly read",
+    "current_target_source_guards": [
+      {
+        "path": "CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+        "git_blob": "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+        "bytes": 31827
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/first-jet-regular-zeros-plan.md",
+        "git_blob": "4cf4b66d05a137e701c4cf83bab165f2b85036b9",
+        "bytes": 14237
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/reference-zero-set-review-04/HANDOFF.md",
+        "git_blob": "d9766884771c623f42144266b28248283f53eed1",
+        "bytes": 40422
+      },
+      {
+        "path": "CriticalEmbedding/Incidence/FiniteJetFamily.lean",
+        "git_blob": "26d06b2cf3aaa345fbd719789c4d2b86b0a7497d",
+        "bytes": 11292
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean",
+        "git_blob": "85284379fe7e11be4367371bbf07f0143c868634",
+        "bytes": 5860
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean",
+        "git_blob": "d7084685f34e275f2b420ab9b7d16e5aad1feedc",
+        "bytes": 5163
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/CommonElection.lean",
+        "git_blob": "f7abb1e736bd2a037a94d7d34d7b351272c02352",
+        "bytes": 5323
+      }
+    ]
+  },
+  "proof_scope": {
+    "new_Lean_sources": 0,
+    "new_public_declarations": 0,
+    "new_claims": 0,
+    "handoff_native_commands": 0,
+    "AH39": "Separate actual native runs and failures continue in native-recovery-01; this document release does not accept any AH39 source or count"
+  },
+  "carried_actual_previous_postpublication_receipts": "Both actual 6b5ad23d post receipts are included, not prospective receipts",
+  "publication": {
+    "branch": "main",
+    "expected_sha": "c29a2e4576ae77a33ac5e26565be19cf7c23e4d1",
+    "force": false,
+    "gate": "Fresh main/tree/complete claims before CAS and complete actual root plus independent readback afterwards",
+    "actual_CAS": "Not performed when this immutable preparation file was authored"
+  },
+  "Theorem1": "OPEN",
+  "fatal_main_theorem_counterexample_independently_verified": false,
+  "continuation": "Existing three direct agents continue AH39 native integration and original-owner mathematical handoffs. No new team, descendants, branch, schedule or automatic wake-up."
+}
