@@ -1,0 +1,45 @@
+import CriticalEmbedding.ThirdBatch02.NormalFrame.Chart
+import CriticalEmbedding.Reference.PrimitiveMetricIdentity
+import CriticalEmbedding.Reference.MetricReserve
+
+open Bundle Filter GlobalEmbedding.Paper Manifold Set
+open scoped Bundle ContDiff InnerProductSpace Topology
+
+namespace CriticalEmbedding.ThirdBatch02
+
+open CriticalEmbedding.Reference
+
+theorem exists_normal_pairs_for_fixed_primitive_family
+    {n m k N : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (g : Draft.Metric n M) (hdim : n + 2 ≤ m)
+    (e : Fin k → OpenPartialHomeomorph M (E n))
+    (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (c : Fin k → E n) (s r : Fin k → ℝ)
+    (hball : ∀ i, 0 < s i ∧ s i < r i ∧ Metric.ball (c i) (r i) ⊆ (e i).target)
+    (slot : Fin N → Fin k) (φ : Fin N → M → ℝ)
+    (hφ : ∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (φ j))
+    (P : M → E m) (hP : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ P)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E m) P x)) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let U := fun i ↦ (e i).source ∩ (e i) ⁻¹' Metric.ball (c i) (s i)
+    ∃ (v : Fin k → Fin 2 → M → E m) (κ : ℝ), 0 < κ ∧
+      (∀ i l, ContMDiffOn 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ (v i l) (U i)) ∧
+      (∀ i, ∀ x ∈ U i, (∀ l, v i l x ∈ normalSpace (I := 𝓘(ℝ, E n)) P x) ∧
+        Orthonormal ℝ (fun l ↦ v i l x)) ∧
+      ∀ (a : Fin N → M → ℝ), (∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (a j)) →
+        (∀ j, tsupport (a j) ⊆ U (slot j)) → ∀ τ > (0 : ℝ),
+        ∀ᶠ freq : ℝ in atTop, ∀ j : Fin N,
+          let Z := primitiveCorrection freq (a j) (φ j) (v (slot j) 0) (v (slot j) 1)
+          let Q := P + Z
+          ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ Q ∧
+          (∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E m) Q x)) ∧
+          (∀ x w, κ * g.inner x w w ≤ inducedMetric (I := 𝓘(ℝ, E n)) Q x w w) ∧
+          ∀ x : M, ‖Z x‖ < τ ∧
+            (∀ u : TangentSpace 𝓘(ℝ, E n) x, ‖u‖ ≤ 1 →
+              ‖mvfderiv 𝓘(ℝ, E n) Z x u‖ ≤ |a j x * mvfderiv 𝓘(ℝ, E n) (φ j) x u| + τ) ∧
+            ∀ u w : TangentSpace 𝓘(ℝ, E n) x, ‖u‖ ≤ 1 → ‖w‖ ≤ 1 →
+              |inducedMetric (I := 𝓘(ℝ, E n)) Q x u w -
+                inducedMetric (I := 𝓘(ℝ, E n)) P x u w -
+                (a j x)^2 * mvfderiv 𝓘(ℝ, E n) (φ j) x u *
+                  mvfderiv 𝓘(ℝ, E n) (φ j) x w| < τ

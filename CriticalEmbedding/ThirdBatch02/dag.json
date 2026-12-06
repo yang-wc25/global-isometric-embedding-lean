@@ -119,6 +119,46 @@
         "normalSpace actual range orthogonal complement"
       ],
       "plan": "NormalFrame/ChartPlan.md"
+    },
+    {
+      "id": "C02-PD",
+      "parent": "Reference L44, TeX249-255 one supplied physical mask",
+      "status": "phase1_frozen_no_proof_body",
+      "file": "MetricDictionary/OneChart.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.exists_primitive_squares_on_chart",
+      "depends": [
+        "C02-BD",
+        "NewBatch09.chartSourceIndicator_support_and_germs",
+        "NewBatch09.chartSourceBuffer_of_compact",
+        "NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer",
+        "Installation.exists_native_metric_bounds",
+        "Convergence.Smoothing.maximalTensorCoordinates_contDiffOn",
+        "Convergence.Smoothing.maximalTensorReconstruct_coordinates_self",
+        "GlobalEmbedding.Offline.boundedPositiveTensorSet",
+        "bilinear Cauchy-Schwarz and opNorm_le_bound₂",
+        "actual mvfderiv and nonnegative physical square sum"
+      ],
+      "plan": "MetricDictionary/OneChartPlan.md",
+      "declaration": "MetricDictionary/OneChartDeclaration.txt",
+      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464682843"
+    },
+    {
+      "id": "C02-HF",
+      "parent": "Reference L47-L49, TeX257-288 fixed primitive menu one-slot successors",
+      "status": "phase1_frozen_no_proof_body",
+      "file": "NormalFrame/FixedFamily.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.exists_normal_pairs_for_fixed_primitive_family",
+      "depends": [
+        "C02-MN",
+        "Reference.exists_uniform_immersion_gram_lower",
+        "Reference.eventually_primitiveCorrection_of_compact_support",
+        "actual inducedMetric with the supplied Riemannian metric",
+        "fiberwise homogeneity and differential kernel criterion",
+        "Filter.eventually_all over the given finite slot type"
+      ],
+      "plan": "NormalFrame/FixedFamilyPlan.md",
+      "declaration": "NormalFrame/FixedFamilyDeclaration.txt",
+      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7464682843"
     }
   ],
   "native_status": {

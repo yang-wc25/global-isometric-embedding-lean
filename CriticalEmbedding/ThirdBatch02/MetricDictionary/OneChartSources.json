@@ -1,0 +1,118 @@
+{
+  "project_verification_basis": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+  "sources": [
+    {
+      "repository": "project",
+      "path": "CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean",
+      "pin": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "blob": "2b5b7a5fc51de28cd8ad1281745b97f8cc84ccb6",
+      "sha256": "e7256eb7c1fa1896c9f1c78f65ac0dc854ce8f231bdc2f418cdce0a37299114d",
+      "bytes": 1591,
+      "verified_latest_tree": "3299548d24582ca8b1c1acc024cde78d54507a86"
+    },
+    {
+      "repository": "project",
+      "path": "CriticalEmbedding/NewBatch09/Normal/CompactChartBuffer.lean",
+      "pin": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "blob": "344eea765b90351f1d6e530955af9a8d0ed05dc0",
+      "sha256": "19ddfd89345e16de187cdce893413979e1fffeb94e04e282ed2b43e2c2bce50b",
+      "bytes": 912,
+      "verified_latest_tree": "3299548d24582ca8b1c1acc024cde78d54507a86"
+    },
+    {
+      "repository": "project",
+      "path": "CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean",
+      "pin": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "blob": "34e249d872a47ac25243514b5ed7e613bb2d37e8",
+      "sha256": "b974d357b3594751912fa53706ea277057d8e338ece8eb464c31a17831a36199",
+      "bytes": 2155,
+      "verified_latest_tree": "3299548d24582ca8b1c1acc024cde78d54507a86"
+    },
+    {
+      "repository": "project",
+      "path": "CriticalEmbedding/Installation/NativeMetricBounds.lean",
+      "pin": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "blob": "f0d8cc24c358341583f28ab52aa6965e2243ab0c",
+      "sha256": "cf7f2d85759b1f752e90e70b7d74e0cc1ff36b681d0e154bf2807fc3901d2fc5",
+      "bytes": 6978,
+      "verified_latest_tree": "3299548d24582ca8b1c1acc024cde78d54507a86"
+    },
+    {
+      "repository": "project",
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean",
+      "pin": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "blob": "be5b5404143df24f0f768ecc89c03dae6772f500",
+      "sha256": "fd0a8c80135108812576768c86e3f6392300cb53df0b895ae4721d658a4f7424",
+      "bytes": 11446,
+      "verified_latest_tree": "3299548d24582ca8b1c1acc024cde78d54507a86"
+    },
+    {
+      "repository": "project",
+      "path": "CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean",
+      "pin": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "blob": "c67d06a92f3728d06d1613159273949768d9e8d2",
+      "sha256": "a1cb36b16196a81bdfd4ee458a0ffbc0d44d713bf49c344d96c56f6ff67a67f8",
+      "bytes": 21756,
+      "verified_latest_tree": "3299548d24582ca8b1c1acc024cde78d54507a86"
+    },
+    {
+      "repository": "project",
+      "path": "CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+      "pin": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "blob": "5ec5f4138b381435e822964de9e32b009596fbf7",
+      "sha256": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+      "bytes": 4170,
+      "verified_latest_tree": "3299548d24582ca8b1c1acc024cde78d54507a86"
+    },
+    {
+      "repository": "project",
+      "path": "CriticalEmbedding/Reference/InterfaceDraft.lean",
+      "pin": "0ec1ecefd7404807b7746274ea07069ba04f5315",
+      "blob": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "sha256": "212d7bd7f30b34831e6776de5ab9b443c455394d3c143e6955c3af8f51a9f5d7",
+      "bytes": 3407,
+      "verified_latest_tree": "3299548d24582ca8b1c1acc024cde78d54507a86"
+    },
+    {
+      "repository": "globalEmbedding",
+      "path": "src/Foundations/GlobalEmbedding/Offline/CompactPositiveTensors.lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "blob": "90d3dfafd6c9b89ba7db5911e462e946eb2c298c",
+      "sha256": "ff812b048918750bc18e43dac949fb8675d7b4de07cfe820829391bc820fff64",
+      "bytes": 2769
+    },
+    {
+      "repository": "mathlib",
+      "path": "Mathlib/Analysis/Normed/Operator/Bilinear.lean",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "blob": "756ecf959ff2430a658240b409efae3654e464fe",
+      "sha256": "5c4b2d1576adb8fb6637c468c928c82c5a5b9314da1d28664dc856cdfc27a701",
+      "bytes": 24642
+    },
+    {
+      "repository": "mathlib",
+      "path": "Mathlib/LinearAlgebra/SesquilinearForm/Basic.lean",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "blob": "223a901fb97e22392c2710aabb9d57200266752b",
+      "sha256": "5fda459af542599b1b6f333835fc23f1b1166c9d7c95deb60c67aa40873482cf",
+      "bytes": 35568
+    },
+    {
+      "repository": "mathlib",
+      "path": "Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "blob": "b1ec1dd904929e996fe376f7ebbfcdab40246e57",
+      "sha256": "856146e6f387754f8d7d9d3a169bc687987efd48da226a3ce759243d11818e15",
+      "bytes": 46097
+    },
+    {
+      "repository": "local_frozen",
+      "path": "CriticalEmbedding/ThirdBatch02/MetricDictionary/Buffered.lean",
+      "pin": "attempt02/inputs",
+      "blob": "7739b5922dc89c4b092d263433f59bf37a9800e3",
+      "sha256": "600dce8fad5af252102a716b2e61491650277172f46504ae8878b9e3c8ebfeb5",
+      "bytes": 3930
+    }
+  ],
+  "project_tree": "3299548d24582ca8b1c1acc024cde78d54507a86"
+}

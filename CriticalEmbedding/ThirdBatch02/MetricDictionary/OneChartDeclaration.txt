@@ -1,0 +1,23 @@
+theorem exists_primitive_squares_on_chart
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (g : Reference.Draft.Metric n M)
+    (e : OpenPartialHomeomorph M (E n))
+    (he : e ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (χ : M → ℝ) (hχ : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ χ)
+    (hcχ : HasCompactSupport χ) (hsχ : tsupport χ ⊆ e.source)
+    (lo hi : ℝ) (hlo : 0 < lo) (hle : lo ≤ hi) :
+    ∃ (N : ℕ) (φ : Fin N → M → ℝ),
+      (∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (φ j) ∧
+        HasCompactSupport (φ j) ∧ tsupport (φ j) ⊆ e.source) ∧
+      ∀ T : Phase1.CovariantTwoTensorField n M, Phase1.IsSmoothSymmetricTensor T →
+        (∀ x ∈ tsupport χ, ∀ v, lo * g.inner x v v ≤ T x v v ∧
+          T x v v ≤ hi * g.inner x v v) →
+        ∃ a : Fin N → M → ℝ,
+          (∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (a j) ∧
+            HasCompactSupport (a j) ∧ tsupport (a j) ⊆ tsupport χ ∧
+            ∀ x, |a j x| ≤ 2 * |χ x|) ∧
+          (∀ x v w, (∑ j, (a j x)^2 * mvfderiv 𝓘(ℝ, E n) (φ j) x v *
+            mvfderiv 𝓘(ℝ, E n) (φ j) x w) = (χ x)^2 * T x v w) ∧
+          ∀ j x v, (a j x * mvfderiv 𝓘(ℝ, E n) (φ j) x v)^2 ≤
+            (χ x)^2 * hi * g.inner x v v
