@@ -1,0 +1,355 @@
+{
+  "commit": "813cf55a0c8a4289b81bda547e69b43043448424",
+  "parent_expected_sha": "e4b399082d0f71d09c8aede4f4550cf04016db79",
+  "tree": "f5c79d3aa59068a05f6f8ead54ca818f901c6d6c",
+  "force": false,
+  "success": true,
+  "modified_paths": 75,
+  "all_scope_paths": 82,
+  "foreign_leaves_preserved": 11577,
+  "immutable_full_readbacks": [
+    {
+      "blob": "cc96dea23c0af827353c7ef905ba3b17de260efd",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/BLUEPRINT.md"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "8653fca01f6f0c92a12d922e5d4a17fc14e931d1",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/CLAIM.md"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "c04aaef726b82cfa251475b4ec6eb0d827e4708f",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Checks.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/CriticalEmbedding/ThirdBatch02/Checks.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/CriticalEmbedding/ThirdBatch02/Checks.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/CriticalEmbedding/ThirdBatch02/Checks.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/CriticalEmbedding/ThirdBatch02/Checks.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "006dd30d76536556ea3e91ef277d1c1f8cdb93e8",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "3bb6b50b4453050f55cb3276fb4ee746d17b4bc3",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/INTERFACES.md"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "7130932da7880d43d37e2b95fa0187d1521a9b6e",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "aac145368a58fca6b39178198247808ebb4bc869",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Phase1/Audit.md"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "1b12ef4ed59521941a90b55a24346de253a2715c",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Phase1/Proof.md"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "861c77a91050da901d51621a64da85e4d9f390d4",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Phase1/Reuse.md"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "f083ca882714022bdc65267e519abd009c1c4822",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Phase1/input-bytes.json"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "3503692d3e39117cec9b76425ed426811e847a66",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/README.md"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "36d0b011d2564665d4109764cc02b3d59ed68ba3",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt01/STATUS.md"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "f1eb7e69401edd5f9d72650e44c3993ab29395bf",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/01.log"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "6081cfbd1bdb79493f0c1f89530d0306670dede0",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/02.log"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "d24ff010284e5029cdd7182e068fea2c0712798c",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/03.log"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "ca92a0539045676297fbfbe468fe18ae4b917982",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/04.log"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "5ec5f4138b381435e822964de9e32b009596fbf7",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/CriticalEmbedding/Foundations/Target.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/CriticalEmbedding/Foundations/Target.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/CriticalEmbedding/Foundations/Target.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/CriticalEmbedding/Foundations/Target.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "65f72476ddbd37e08817ea56ee6c7a6e7000b873",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/CriticalEmbedding/Reference/InterfaceDraft.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/CriticalEmbedding/Reference/InterfaceDraft.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/CriticalEmbedding/Reference/InterfaceDraft.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/CriticalEmbedding/Reference/InterfaceDraft.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/CriticalEmbedding/Reference/MetricReserve.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/CriticalEmbedding/Reference/MetricReserve.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/CriticalEmbedding/Reference/MetricReserve.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/CriticalEmbedding/Reference/MetricReserve.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "5f73bd51364733990a0549cbf5307c703a3dc2e5",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/CriticalEmbedding/ThirdBatch02/ContractionReserve/Physical.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "b92ecd8b4df30dd0393a456b058819ca04bc7977",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/CriticalEmbedding/ThirdBatch02/NormalTube/OffsetChord.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/CriticalEmbedding.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/CriticalEmbedding.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/CriticalEmbedding.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/CriticalEmbedding.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/lake-manifest.json",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/lake-manifest.json",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/lake-manifest.json",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/lake-manifest.json"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/lakefile.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/lakefile.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/lakefile.lean",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/lakefile.lean"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/inputs/lean-toolchain",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/inputs/lean-toolchain",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/inputs/lean-toolchain",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/inputs/lean-toolchain"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "0569b7f1f6284b7ead994cdbf2f79a3f9e66c7e4",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt02/receipt.json"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/01.log",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/01.log",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/03.log"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "9644d83e9d0584dc7d5b73cb1396671257c52ba5",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/02.log"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "e038ce1b465b32999c71101a82c218eee73597c4",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt03/receipt.json"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "41ba1ac085d8919f035d6c856d99515d056288f5",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/02.log",
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/04.log"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "e15db4c72274863de09ee37e2ae4fbe609a3ed62",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt04/receipt.json"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "60844752f313c0df401e8e973d22b4973c39ec83",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/01.log"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/02.log"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "af0d8d14270a94167e5ba7fdcbd3592f8d4a93a4",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/05.log"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "6602b89a89b01705357c6a0f09c902affce6cb3a",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/attempt05/receipt.json"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "9d487ff162bd3d6530ae26111970ca9b9941b69c",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/independent-01.md"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "808fa9f892a792b4d4c66138090ca4a2c956ceb6",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/phase1-publication.json"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "1d0e7247b9d24cf23bdfe9b13bacbb2afb19c6bc",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/run_native.py"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "9dba9ebb60a3dd6c2685691ed517d6abe77b8419",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/Verification/validated-packet.json"
+      ],
+      "full_content_equal": true
+    },
+    {
+      "blob": "3d20a1cce82a3facfaf3ce63ae5f98aad0eaccca",
+      "paths": [
+        "CriticalEmbedding/ThirdBatch02/dag.json"
+      ],
+      "full_content_equal": true
+    }
+  ],
+  "abandoned_attempt": {
+    "commit": "1b52deba1ff1ffbc5e3f168b52cac4a128e7c0de",
+    "expected": "bad0dc039942362c6f631a15e9348c697ef54f04",
+    "cas_error": {
+      "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-06T16:49:47Z. Please include `2CD9:53C46:F8FF66F:2CC3D4FF:6B15922A` when reporting this issue.'}]",
+      "error_code": "UNKNOWN"
+    },
+    "reconciliation": "Fresh main was e4b399082d0f71d09c8aede4f4550cf04016db79; compare was diverged, ahead1/behind1, no submitted production source in that main. Recreated commit from fresh base without changing payload."
+  }
+}

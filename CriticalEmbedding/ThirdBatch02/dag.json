@@ -41,6 +41,22 @@
       ],
       "file": "Checks.lean",
       "output": "exact signatures, axioms and anonymous normal-addition injectivity consumer"
+    },
+    {
+      "id": "C02-VI",
+      "parent": "Reference L07, input to L12",
+      "status": "phase1_frozen_not_implemented",
+      "file": "ProjectedImmersion/Local.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.ae_injective_fderiv_linear_postcomp_of_finrank_eq_twice",
+      "depends": [
+        "actual fderiv family on an open set",
+        "SeparatingDual.exists_eq_one",
+        "NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq",
+        "equal-dimensional surjectivity implies injectivity",
+        "actual radial-slice derivative and fderiv_comp"
+      ],
+      "plan": "ProjectedImmersion/PLAN.md",
+      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7461159014"
     }
   ],
   "native_status": {
