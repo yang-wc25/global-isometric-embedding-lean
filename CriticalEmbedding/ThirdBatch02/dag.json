@@ -62,7 +62,7 @@
     {
       "id": "C02-DK",
       "parent": "Reference L44, TeX241-255 compact matrix cone input",
-      "status": "candidate_frozen_first_native_dependency_build_running",
+      "status": "first_native_failed_instance_resolution_repaired_joint_batch_queued",
       "file": "MetricDictionary/Compact.lean",
       "name": "CriticalEmbedding.ThirdBatch02.exists_smooth_square_dictionary_of_isCompact",
       "depends": [
@@ -79,7 +79,7 @@
     {
       "id": "C02-BD",
       "parent": "Reference L44, TeX249-255 actual buffered phases",
-      "status": "candidate_frozen_awaiting_DK_native",
+      "status": "candidate_frozen_joint_native_batch_queued",
       "file": "MetricDictionary/Buffered.lean",
       "name": "CriticalEmbedding.ThirdBatch02.exists_buffered_primitive_dictionary",
       "depends": [
@@ -94,7 +94,7 @@
     {
       "id": "C02-NP",
       "parent": "Reference L44/H1, TeX257-258 fixed support normal pair",
-      "status": "phase1_frozen_not_implemented",
+      "status": "candidate_frozen_joint_native_batch_queued",
       "file": "NormalFrame/Ball.lean",
       "name": "CriticalEmbedding.ThirdBatch02.exists_smooth_orthonormal_normal_pair_on_ball",
       "depends": [
@@ -104,6 +104,21 @@
         "actualPolarOperator and actualNormalPolarEquiv_operator finite transport"
       ],
       "plan": "NormalFrame/PLAN.md"
+    },
+    {
+      "id": "C02-MN",
+      "parent": "Reference L44/H1, TeX257-258 actual fixed original chart",
+      "status": "phase1_frozen_not_implemented",
+      "file": "NormalFrame/Chart.lean",
+      "name": "CriticalEmbedding.ThirdBatch02.exists_smooth_normal_pair_on_fixed_chart_ball",
+      "depends": [
+        "C02-NP",
+        "contMDiffOn_of_mem_maximalAtlas and inverse",
+        "OpenPartialHomeomorph.MDifferentiable.mfderiv_bijective",
+        "actual mvfderiv_comp and mvfderiv_eq_fderiv",
+        "normalSpace actual range orthogonal complement"
+      ],
+      "plan": "NormalFrame/ChartPlan.md"
     }
   ],
   "native_status": {
