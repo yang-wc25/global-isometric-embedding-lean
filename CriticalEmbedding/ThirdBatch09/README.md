@@ -60,3 +60,10 @@ The canonical query outputs for V1, V2 and the existing scheduled endpoint theor
 `verification/canonical-checks-02/` preserves the complete target log, receipt, original executor terminal object, worker log, source texts, independent reviews and product-index correction. The executor terminal display itself was truncated by its original output limit; that object is retained exactly, while the native target log is complete. The corrected product index identifies 45 attributable canonical products among the 75 pinned old project sources; the other 30 remain explicitly future work. The historical first index is preserved.
 
 The added REUSE section connects the actual coefficient and transported columns to existing normal-displacement, strain, support and velocity APIs. It makes no new claim or public wrapper. Exact forcing-image membership, true support/gluing data and the additional derivative budget remain obligations of their original producers.
+
+
+## PI1: physical stress criterion for the actual native row image
+
+Claim 7464743439 refines the comparison-map normal-forcing edge of the existing L01/AC1 graph. The planned `PhysicalStressImage.lean` has one public iff: membership of the same complete ordered-entry row image is equivalent to annihilation of the same physical stress kernel after both true rescaled chart differentials. `PhysicalStressImageChecks.lean` is a single anonymous use of that iff in the existing full normal-strain theorem. Complete body-free heads are in INTERFACES; the source and seven-leaf plan are in BLUEPRINT.
+
+The producer permits arbitrary ambient columns, nonimmersive maps and every nonzero real amplitude. The actual strain consumer retains normality, regularity and entry injectivity. No actual forcing decomposition or geometric spanning property is supplied by this interface. The original 17 candidates, completed canonical Checks evidence and separate pending fresh-independent trial are unchanged. PI1 has no body or native result at this phase-one publication. Theorem 1 remains OPEN.

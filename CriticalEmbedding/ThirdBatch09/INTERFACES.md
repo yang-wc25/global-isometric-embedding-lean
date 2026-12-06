@@ -875,3 +875,87 @@ example (q L : ℕ) (P T B₀ a R α : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T)
 ### Frozen semantic boundaries
 
 The radius precedes every future kernel/jet grade, high observer price and high old Hessian price. The single actual observer table uses the low prices through degree three and future high prices above that degree. It extends through max(3,J+2), including J=0. KH and KP follow the future numerical prices and precede all physical scales and actual fields. The exact three remaining old weighted tables are Hf, V and Rold; forcing retains its genuine infinity regularity and Tf price. No new Hu, du(J+1), Ri, new-row infinity regularity or new floor is an input. The conclusion concerns the same actual coefficient with both sqrt(n) conversions and does not infer an in-image equation or Q04.
+
+
+## PI1: actual physical stress criterion and canonical strain consumer
+
+Claim 7464743439. One public theorem in `PhysicalStressImage.lean`, one anonymous consumer in `PhysicalStressImageChecks.lean`, zero new definitions. Both blocks include their full imports, namespace, section instances and complete proof-free declarations. The 1496-byte producer has SHA256 `9d9c59029c12030a76c6c52eabd07e5c20e0611e9cdf65a67df66f4aecb58341` / Git blob `e2231fa9a88ef578988953ae95b89b69aa590424`. The 1905-byte consumer has SHA256 `cceecf3ff9f083d5ea84364032afd1a64b70e2bd2fcbc0c73f5b1c9f906c874d` / Git blob `13ad4e0abb576cd9f3e6bbe9c8fe2e225fb089a0`. There is no ellipsis or suppressed hypothesis.
+
+### Public producer
+
+```lean
+import CriticalEmbedding.Installation.NativeShapeTransform
+import CriticalEmbedding.Foundations.Phase1.TensorInterfaces
+import CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain
+import Mathlib.LinearAlgebra.Dual.Lemmas
+
+noncomputable section
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+
+open Installation NewBatch09
+
+variable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+
+theorem native_row_image_iff_physical_stress_annihilation
+    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)
+    (e : OpenPartialHomeomorph M (E n))
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (x : M) (hx : x ∈ e.source) (c : E n) (s : {r : ℝ // 0 < r}) (y : E n)
+    (hy : c + (s : ℝ) • y = e x) (μ : ℝ) (hμ : μ ≠ 0)
+    (U : Fin q → E n → E p) (W : E n →L[ℝ] E n →L[ℝ] ℝ)
+    (hW : W.toLinearMap₁₂.IsSymm) :
+    let f := nativePosition (F ∘ (e.symm : E n → M)) c s
+    let L := mvfderiv 𝓘(ℝ, E n) (fun z : M => (s : ℝ)⁻¹ • (e z - c)) x
+    bilinearEntries n W ∈ (normalRowEntryMap μ f U y).range ↔
+      ∀ Q : SymmetricSquare (TangentSpace 𝓘(ℝ, E n) x),
+        (∀ i : Fin q, inner ℝ (U i y) (trueSecondForm F hF x Q : E p) = 0) →
+          symmetricBilinearDescend W.toLinearMap₁₂ hW.eq
+            (symmetricSquareLinearMap L.toLinearMap Q) = 0
+```
+
+### Same-comparison anonymous full-strain recipient
+
+```lean
+import CriticalEmbedding.ThirdBatch09.PhysicalStressImage
+import CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain
+
+noncomputable section
+open Set Manifold GlobalEmbedding.Paper
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.ThirdBatch09
+
+open Installation NewBatch09
+
+variable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+
+example
+    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)
+    (e : OpenPartialHomeomorph M (E n))
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (c : E n) (s : {r : ℝ // 0 < r}) (μ : ℝ) (hμ : μ ≠ 0)
+    (U : Fin q → E n → E p) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ)
+    (O : Set (E n)) (hO : IsOpen O)
+    (hchart : MapsTo (fun y : E n => c + (s : ℝ) • y) O e.target)
+    (hW : ContDiffOn ℝ 1 W O) (hsym : ∀ y ∈ O, (W y).toLinearMap₁₂.IsSymm)
+    (hU : ∀ i, DifferentiableOn ℝ (U i) O) :
+    let f := nativePosition (F ∘ (e.symm : E n → M)) c s
+    (∀ i, ∀ y ∈ O, U i y ∈ (LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ) →
+    (∀ i, ContDiffOn ℝ 1 (normalizedNormalShapeRow μ f (U i)) O) →
+    (∀ y ∈ O, Function.Injective (normalRowEntryMap μ f U y)) →
+    (∀ y, ∀ hy : y ∈ O,
+      let x := e.symm (c + (s : ℝ) • y)
+      let L := mvfderiv 𝓘(ℝ, E n) (fun z : M => (s : ℝ)⁻¹ • (e z - c)) x
+      ∀ Q : SymmetricSquare (TangentSpace 𝓘(ℝ, E n) x),
+        (∀ i : Fin q, inner ℝ (U i y) (trueSecondForm F hF x Q : E p) = 0) →
+          symmetricBilinearDescend (W y).toLinearMap₁₂ (hsym y hy).eq
+            (symmetricSquareLinearMap L.toLinearMap Q) = 0) →
+    EqOn (fun y => μ⁻¹ • normalMixedTensor f
+      (fun z => ∑ i, (inImageNormalCoefficient μ f U W z) i • U i z) y)
+      (fun y => -W y) O
+```
+
+The body will produce the actual image hypothesis from the displayed physical stress readings. The same native F, the same columns and the canonical coefficient remain in the output. The chosen-column joint kernel is not silently replaced by all-normal ker II. No support extension or global manifold update is asserted.

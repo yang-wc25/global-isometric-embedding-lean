@@ -284,3 +284,417 @@ The 75-source products index is an availability/provenance table, not an indepen
 The same evidence directory also contains the preceding candidate publication's root/independent full-readback receipts and both genuine failed-CAS responses/resolutions. The historical 20:01 candidate snapshot remains byte-for-byte unchanged; its then-pending status is not rewritten by this later successful command.
 
 The direct normal-field note, 9380 bytes/SHA256 `1c32ebf6054f7f43990d74548d1fe39a82265c17605b4243dd3552eb656557f0`, was reviewed by root and the original independent reviewer against all 16 fixed source blobs. Its independent receipt is SHA256 `e0396b6d10fd0b934e0e39e7b368bdde42b6855e57fb27aafc12f9e812825093`. The existing actual field is `NC=Σ c_i νnew_i`; same-object bilinear evaluation and the existing finite-sum bound pay `2^J KC Σ(V_i+Q_i)`. The full normalized two-slot strain is `-2` times the actual row synthesis. For arbitrary forcing its ordered-entry vector is the negative range starProjection; only the genuine image premise yields the original tensor `-W`. The actual support condition and one extra derivative with factor `1/σ` are retained. No new Lean declaration, proof body, claim or native result is created by this reuse note. Theorem1 and the original geometric/Q04 producers remain OPEN.
+
+
+## PI1 phase-one source review, before any body
+
+Claim 7464743439 was posted at 20:53:14 UTC on 2026-12-06 and fully read back. The two full no-body declarations are identical to the 1496/1905-byte files and claim blocks; the final detailed review is 13795 bytes. Root has read the complete statements, actual source definitions, exact Mathlib dual/chart APIs and both original independent review receipts. The public result includes arbitrary U, nonimmersive F, negative nonzero μ, empty index sets and zero dimensions; the consumer keeps all true C¹/normality/image-injectivity inputs. The center c need not belong to the chart target because the subtracted value is fixed.
+
+At this gate no PI1 canonical Lean file, proof body, native command or axiom result exists. The 17 previous source candidates and their old heads remain frozen. The completed canonical Checks target remains a real exit0; V2's abbreviated canonical type remains insufficient, and the separate fresh strict/public/private trial is still pending. Future PI1 native work is appended after the already authorized queue, not added as a second concurrent request. Whole default Lake and exact Theorem1 remain OPEN.
+
+The original public-head receipt below remains unchanged, including its historical consumer-pending line; the next receipt supplies the later consumer review. These are static attestations, not runtime logs.
+
+### Original independent public-head review
+
+```json
+{
+  "status": "PASS_CANDIDATE_PUBLIC_HEAD_MATHEMATICAL_SOURCE_REVIEW_ONLY",
+  "utc": "2026-12-06T20:51:13.034401+00:00",
+  "candidate_sha256": "9d9c59029c12030a76c6c52eabd07e5c20e0611e9cdf65a67df66f4aecb58341",
+  "candidate_bytes": 1496,
+  "full_head_utf8": "import CriticalEmbedding.Installation.NativeShapeTransform\nimport CriticalEmbedding.Foundations.Phase1.TensorInterfaces\nimport CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain\nimport Mathlib.LinearAlgebra.Dual.Lemmas\n\nnoncomputable section\nopen Manifold GlobalEmbedding.Paper\nopen scoped ContDiff\nnamespace CriticalEmbedding.ThirdBatch09\n\nopen Installation NewBatch09\n\nvariable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]\n\ntheorem native_row_image_iff_physical_stress_annihilation\n    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)\n    (e : OpenPartialHomeomorph M (E n))\n    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)\n    (x : M) (hx : x ∈ e.source) (c : E n) (s : {r : ℝ // 0 < r}) (y : E n)\n    (hy : c + (s : ℝ) • y = e x) (μ : ℝ) (hμ : μ ≠ 0)\n    (U : Fin q → E n → E p) (W : E n →L[ℝ] E n →L[ℝ] ℝ)\n    (hW : W.toLinearMap₁₂.IsSymm) :\n    let f := nativePosition (F ∘ (e.symm : E n → M)) c s\n    let L := mvfderiv 𝓘(ℝ, E n) (fun z : M => (s : ℝ)⁻¹ • (e z - c)) x\n    bilinearEntries n W ∈ (normalRowEntryMap μ f U y).range ↔\n      ∀ Q : SymmetricSquare (TangentSpace 𝓘(ℝ, E n) x),\n        (∀ i : Fin q, inner ℝ (U i y) (trueSecondForm F hF x Q : E p) = 0) →\n          symmetricBilinearDescend W.toLinearMap₁₂ hW.eq\n            (symmetricSquareLinearMap L.toLinearMap Q) = 0\n",
+  "git_tree_pins": {
+    "target": "d168aac74c00c613596481203a011b8d9bff09c8",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "source_api_attestations": [
+    {
+      "source": "Installation/NativeShapeTransform.lean",
+      "origin": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding",
+      "git_blob": "e0e82b29972b2467250b7a925808c89d2b90d0ef",
+      "apis": [
+        {
+          "api": "mvfderiv_native_chart_coordinates",
+          "line": 48
+        },
+        {
+          "api": "nativeProjectedHessian_rescaled_tangents",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "source": "Installation/InitialShapeRadius.lean",
+      "origin": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding",
+      "git_blob": "cf0ceb413ae3766f8d357873b901fb4c843efab4",
+      "apis": [
+        {
+          "api": "nativeSecondFormArray",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "source": "Installation/NativeNaturality.lean",
+      "origin": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding",
+      "git_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4",
+      "apis": [
+        {
+          "api": "chart_inverse_deriv_surjective",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "source": "Foundations/Phase1/TensorInterfaces.lean",
+      "origin": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding",
+      "git_blob": "5ec5f4138b381435e822964de9e32b009596fbf7",
+      "apis": [
+        {
+          "api": "symmetricSquareLinearMap_product",
+          "line": 27
+        },
+        {
+          "api": "symmetric_contraction_natural",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "source": "NewBatch09/Normal/FrameShapeRows.lean",
+      "origin": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding",
+      "git_blob": "965db55c6b1d37acd26812c3250e58b44fdaa566",
+      "apis": [
+        {
+          "api": "normalizedNormalShapeRow",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "source": "NewBatch09/Normal/ShapeRowSynthesis.lean",
+      "origin": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding",
+      "git_blob": "038a4c1c4586eaa20541bb61622fd69db74e9a28",
+      "apis": [
+        {
+          "api": "normalRowEntryMap_apply",
+          "line": 54
+        },
+        {
+          "api": "normalRowSynthesis_apply",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "source": "NewBatch09/Normal/BilinearEntries.lean",
+      "origin": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding",
+      "git_blob": "9ca8184b4c41b0f86c825bb97ad830b290e63025",
+      "apis": [
+        {
+          "api": "bilinearEntries_injective",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "source": "NewBatch09/Normal/InImageNormalStrain.lean",
+      "origin": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding",
+      "git_blob": "271f2e18c8e814031977974148f304e672980786",
+      "apis": [
+        {
+          "api": "inImage_normal_strain_eqOn",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "source": "LinearAlgebra/Dual/Lemmas.lean",
+      "origin": "runtime/packages/mathlib/Mathlib",
+      "git_blob": "a58f21cdf0d0e6c37697685f7bb5aec73b6e87fd",
+      "apis": [
+        {
+          "api": "range_dualMap_eq_dualAnnihilator_ker",
+          "line": 828
+        }
+      ]
+    },
+    {
+      "source": "Geometry/Manifold/MFDeriv/Atlas.lean",
+      "origin": "runtime/packages/mathlib/Mathlib",
+      "git_blob": "ee96bd21ac23630bf3ff4871463db6b6e61b57c3",
+      "apis": [
+        {
+          "api": "mfderiv_bijective",
+          "line": 180
+        }
+      ]
+    },
+    {
+      "source": "Geometry/Manifold/MFDeriv/NormedSpace.lean",
+      "origin": "runtime/packages/mathlib/Mathlib",
+      "git_blob": "b1ec1dd904929e996fe376f7ebbfcdab40246e57",
+      "apis": [
+        {
+          "api": "mvfderiv",
+          "line": 608
+        }
+      ]
+    },
+    {
+      "source": "TrueSecondFormChart.lean",
+      "origin": "runtime/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper",
+      "git_blob": "09caff13de80c04bdd79ce821eef1b91a88249b9",
+      "apis": [
+        {
+          "api": "trueSecondForm_chart",
+          "line": 14
+        }
+      ]
+    }
+  ],
+  "scale_and_duality": [
+    "L equals s⁻¹ times the forward chart derivative. The latter is bijective after composing with the codomain tangent-space model equivalence. The two inputs use this very same L.",
+    "Writing D(Q)_i=⟨U_i(y), II_F(Q)⟩, the native normalized row on Lv,Lw equals (s μ)⁻¹ D(v⊙w)_i. The input need not be normal, since the row pairs with an already projected Hessian.",
+    "The pulled-back functional kills ker D exactly when it is in range D.dualMap. A dual output ψ gives native coefficients (s μ) ψ(e_i). Conversely a genuine native coefficient pays the reciprocal factor. BilinearEntries is injective on all ordered slots.",
+    "No immersion, floor, column independence or μ positivity is needed, only μ≠0. q=0 or p=0 reduces both sides to W=0. n=0 makes both sides automatic. The original quantification over x is vacuous on an empty M."
+  ],
+  "claim_scan_source": "intake/native-image-bridge-claim-review.json",
+  "claim_scan_source_sha256": "42de57fa8014dfd0eeb35983c423d55f27ecb6a4b4b801669fad2397a0421d5a",
+  "four_prior_reuse_only": {
+    "7416783604": {
+      "title": "【#1/10 阶段一第二批已发布、全包回读与复编｜高扇出 F04 已推进】",
+      "body_sha256": "0eb2a01a43b6c818c43f4c4771da53cb60996d1cc675d720795e146b6266760f"
+    },
+    "7416865379": {
+      "title": "【#6/10 补充回执与精确签名已发布｜42文件回读、8项复编及接续对齐】",
+      "body_sha256": "2709c14c383a80ccafa9341c3dae9b874e3257a9f7a662a5d9b38061ce571da2"
+    },
+    "7443263598": {
+      "title": "【B08 W8真实协向量先截断的点态薄桥｜先图后实现】",
+      "body_sha256": "f4fe16bcc064c14b937ed2c24da2355b1d5b1c8920946fd3af38c47c6e2bd9c7"
+    },
+    "7445035148": {
+      "title": "【新增 B09 EN1–5 真正完整张量entries的锐范数与shape-floor系数价｜先图六名】",
+      "body_sha256": "e711a0b36be154863fe9bb775eba1aa4dc10cc0bf2aeecec30096b46d118c2c9"
+    }
+  },
+  "related_claim_scope": "F04 tensor contraction naturality, signed pencils, covector cutoff, and original B09 entry-map/floor coefficient bounds. No same fixed native-row image iff found in those raw claims or local source; no claim on donor/Q03/actual annihilation.",
+  "native": "none for this candidate",
+  "new_canonical_sources": 0,
+  "new_claims": 0,
+  "consumer_review": "waiting for separate frozen candidate"
+}
+```
+
+### Later independent consumer and corrected note review
+
+```json
+{
+  "status": "PASS_FROZEN_CANDIDATE_CONSUMER_AND_REVISED_REVIEW_SOURCE_ONLY",
+  "utc": "2026-12-06T20:52:16.060120+00:00",
+  "public_head_independent_receipt": "ce79c758aa7cdd057eb8e250710dccd7def5f241283ffe83c5e16520232c04ae",
+  "consumer_source": "phase1/physical-stress-image-consumer.lean.txt",
+  "consumer_utf8": "import CriticalEmbedding.ThirdBatch09.PhysicalStressImage\nimport CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain\n\nnoncomputable section\nopen Set Manifold GlobalEmbedding.Paper\nopen scoped ContDiff BigOperators\nnamespace CriticalEmbedding.ThirdBatch09\n\nopen Installation NewBatch09\n\nvariable {n p q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]\n\nexample\n    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)\n    (e : OpenPartialHomeomorph M (E n))\n    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)\n    (c : E n) (s : {r : ℝ // 0 < r}) (μ : ℝ) (hμ : μ ≠ 0)\n    (U : Fin q → E n → E p) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ)\n    (O : Set (E n)) (hO : IsOpen O)\n    (hchart : MapsTo (fun y : E n => c + (s : ℝ) • y) O e.target)\n    (hW : ContDiffOn ℝ 1 W O) (hsym : ∀ y ∈ O, (W y).toLinearMap₁₂.IsSymm)\n    (hU : ∀ i, DifferentiableOn ℝ (U i) O) :\n    let f := nativePosition (F ∘ (e.symm : E n → M)) c s\n    (∀ i, ∀ y ∈ O, U i y ∈ (LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ) →\n    (∀ i, ContDiffOn ℝ 1 (normalizedNormalShapeRow μ f (U i)) O) →\n    (∀ y ∈ O, Function.Injective (normalRowEntryMap μ f U y)) →\n    (∀ y, ∀ hy : y ∈ O,\n      let x := e.symm (c + (s : ℝ) • y)\n      let L := mvfderiv 𝓘(ℝ, E n) (fun z : M => (s : ℝ)⁻¹ • (e z - c)) x\n      ∀ Q : SymmetricSquare (TangentSpace 𝓘(ℝ, E n) x),\n        (∀ i : Fin q, inner ℝ (U i y) (trueSecondForm F hF x Q : E p) = 0) →\n          symmetricBilinearDescend (W y).toLinearMap₁₂ (hsym y hy).eq\n            (symmetricSquareLinearMap L.toLinearMap Q) = 0) →\n    EqOn (fun y => μ⁻¹ • normalMixedTensor f\n      (fun z => ∑ i, (inImageNormalCoefficient μ f U W z) i • U i z) y)\n      (fun y => -W y) O\n",
+  "consumer_bytes": 1905,
+  "consumer_sha256": "cceecf3ff9f083d5ea84364032afd1a64b70e2bd2fcbc0c73f5b1c9f906c874d",
+  "review_path": "phase1/physical-stress-image-review.md",
+  "review_bytes": 13795,
+  "review_sha256": "71e41c54db5740020612f42027aafb3113a0c35893bd253025ead3bd70280911",
+  "source_consumer": "NewBatch09.Normal.InImageNormalStrain:58 inImage_normal_strain_eqOn",
+  "findings": [
+    "For each y∈O the same x=e.symm(c+s y) is supplied. MapsTo gives the true target membership, inverse identities and the smooth chart germ. The value subtracted at c is constant, so c need not be in e.target.",
+    "Local C² of the centered native comparison follows from hF and local smooth inverse charts. Input W C¹ symmetric, actual column differentiability/normality, row C¹, entry-map injectivity remain visible. The physical stress antecedent gives precisely the missing original B09 range hypothesis.",
+    "The actual canonical coefficient times the very same columns gives the full μ⁻¹ mixed linear strain −W on O. The note explicitly distinguishes ordered entries 2Ac=bilinearEntries W and tensor 2 synthesis c=W, using genuine input image membership and injectivity.",
+    "No support extension, forcing decomposition, fractional/complex solve, energy/infinite-iteration input, or new geometry has been asserted."
+  ],
+  "new_claims": 0,
+  "new_canonical_modules": 0,
+  "runtime": "No native execution for PI in this review."
+}
+```
+
+### Completed previous evidence publication: root receipt
+
+These two original post-publication receipts complete the 320affb4 evidence archive's readback chain. They concern completed canonical Checks only and preserve separate pending native gates. They add no new PI1 result.
+
+```json
+{
+  "status": "PASS_ROOT_IMMUTABLE_DOCUMENT_AND_EVIDENCE_READBACK",
+  "utc": "2026-12-06T20:43:10.956736+00:00",
+  "commit": "320affb4cd9c4e282a0b8b8d834c79b1b1675d2d",
+  "sole_parent": "2c2993bf15ec85ebd665717c88641f42cec2521b",
+  "force": false,
+  "api_success": true,
+  "archive_bytes": 1053018,
+  "archive_sha256": "b8aae968808f20da0704c48fb5f279fb50421bad23add8a96f47e1cd10be2e40",
+  "files": {
+    "README.md": {
+      "bytes": 11481,
+      "sha256": "ec9362e48f21c7dfe999137442c4f02757b349792bfce885cd48c942facb038a",
+      "git_blob": "ca3a074e8c3a0544ce8f50115a4a237f2f16cce0",
+      "characters": 11469
+    },
+    "AUDIT.md": {
+      "bytes": 45919,
+      "sha256": "220a716527da769bc8c2ee1d0ef2f4997f2f7c13b5ce942631438728d6ae15bb",
+      "git_blob": "0bc7b5da347f62ba39bbc059321dd03b15725f63",
+      "characters": 45643
+    },
+    "REUSE.md": {
+      "bytes": 72442,
+      "sha256": "1d3ccc57a557e699cf704d5f7789827ef06d89f2344a2374fe3139ef17c960e1",
+      "git_blob": "8f2c34e96e8c5283d65a27b867cf4665942a2d39",
+      "characters": 71301
+    },
+    "dependencies.json": {
+      "bytes": 26337,
+      "sha256": "04a7c4fb4eafc92b876be4c57547fd91c7e8831135709eb0c1fb4a12d4f5741a",
+      "git_blob": "eb34d8d8121f2f10b168debaf93282a3346999a6",
+      "characters": 26335
+    },
+    "verification/canonical-checks-02/records.json": {
+      "bytes": 557642,
+      "sha256": "be8ffb187d375cd61653c4c4744b02007dd390af405e1f5e883f775ac927481a",
+      "git_blob": "7e49cfbae0811cecc5b288495d372fb675629879",
+      "characters": 555850
+    },
+    "verification/canonical-checks-02/products-v2.json": {
+      "bytes": 240959,
+      "sha256": "64538a2427a6d6318438e4355ed807d442aa19bd007c690b3a02c6e792efc20d",
+      "git_blob": "ace9ed636af3f790cfa03383912316d3061fdf47",
+      "characters": 240959
+    },
+    "verification/canonical-checks-02/manifest.json": {
+      "bytes": 7409,
+      "sha256": "d70c36a247b9858408dec7968d5977d41cf3c3e67ff016674d48b708e3de3e96",
+      "git_blob": "aee9e6adcb936b54b86798ccafcc60edc1dcdc9c",
+      "characters": 7409
+    }
+  },
+  "checked_utf8_bytes": 962189,
+  "trees": {
+    "parent_root": "ed55b73f798dd1c222d73733485511360554c77a",
+    "parent_ce": "69d17c7c2e0a5a294bb2637ebd37b6ee85517564",
+    "parent_own": "434379db9a42726aba364b5ee9f193322f96989c",
+    "parent_verification": "1c47f80fc23419a0f34da9e91b217e96ff146276",
+    "root": "2e7e32b179ea73f1b83de95cd6888a089ea5236c",
+    "ce": "bfd2eacc28392b9f506e670c101af221349f7491",
+    "own": "746284a5a887dc9f8e09908aa5b8ab968f14014a",
+    "verification": "cc7054e245a7d45f778a5a69263c976d4e3e1c5c",
+    "canonical": "e6b57acc5fced9d76c55ec873221895f1bc888ed",
+    "preserved_candidate": "20e00273557c69a5160fa37f9220ad2e1f731af7"
+  },
+  "unchanged_root_siblings": 12,
+  "unchanged_critical_embedding_siblings": 29,
+  "fixed_raw_records": 18,
+  "historical_independent_snapshot": {
+    "status": "pending",
+    "sha256": "ca3837ead14593b6e3d3303a831c732f3cdd7f35560dcbf4aff220fc38064b85",
+    "not_compared_to_future_mutable_report": true
+  },
+  "independent_receipt": {
+    "path": "audit-notes/canonical-checks-02-independent-immutable-readback.json",
+    "bytes": 3781,
+    "sha256": "06cb5cea35546a290c07f08f5ef8e6bed18f2bd535e0a8a91229d808763c7916"
+  },
+  "scope": "Completed canonical Checks only. V2 printed type is abbreviated; fresh strict, full public/private type and axioms gates, later targets, default Lake and Theorem 1 remain separately pending."
+}
+```
+
+### Completed previous evidence publication: independent receipt
+
+```json
+{
+  "status": "PASS_INDEPENDENT_IMMUTABLE_DOCUMENT_AND_EVIDENCE_READBACK",
+  "utc": "2026-12-06T20:39:46.889778+00:00",
+  "commit": "320affb4cd9c4e282a0b8b8d834c79b1b1675d2d",
+  "sole_parent": "2c2993bf15ec85ebd665717c88641f42cec2521b",
+  "force": false,
+  "archive_sha256": "b8aae968808f20da0704c48fb5f279fb50421bad23add8a96f47e1cd10be2e40",
+  "local_prepublication_receipt": "581cf33421e407f74cf737e34518ce3707153b88304932853fa98fdcc76fb332",
+  "content_field": "files[name].raw.content",
+  "files": {
+    "README.md": {
+      "bytes": 11481,
+      "sha256": "ec9362e48f21c7dfe999137442c4f02757b349792bfce885cd48c942facb038a",
+      "git_blob": "ca3a074e8c3a0544ce8f50115a4a237f2f16cce0",
+      "characters": 11469
+    },
+    "AUDIT.md": {
+      "bytes": 45919,
+      "sha256": "220a716527da769bc8c2ee1d0ef2f4997f2f7c13b5ce942631438728d6ae15bb",
+      "git_blob": "0bc7b5da347f62ba39bbc059321dd03b15725f63",
+      "characters": 45643
+    },
+    "REUSE.md": {
+      "bytes": 72442,
+      "sha256": "1d3ccc57a557e699cf704d5f7789827ef06d89f2344a2374fe3139ef17c960e1",
+      "git_blob": "8f2c34e96e8c5283d65a27b867cf4665942a2d39",
+      "characters": 71301
+    },
+    "dependencies.json": {
+      "bytes": 26337,
+      "sha256": "04a7c4fb4eafc92b876be4c57547fd91c7e8831135709eb0c1fb4a12d4f5741a",
+      "git_blob": "eb34d8d8121f2f10b168debaf93282a3346999a6",
+      "characters": 26335
+    },
+    "verification/canonical-checks-02/records.json": {
+      "bytes": 557642,
+      "sha256": "be8ffb187d375cd61653c4c4744b02007dd390af405e1f5e883f775ac927481a",
+      "git_blob": "7e49cfbae0811cecc5b288495d372fb675629879",
+      "characters": 555850
+    },
+    "verification/canonical-checks-02/products-v2.json": {
+      "bytes": 240959,
+      "sha256": "64538a2427a6d6318438e4355ed807d442aa19bd007c690b3a02c6e792efc20d",
+      "git_blob": "ace9ed636af3f790cfa03383912316d3061fdf47",
+      "characters": 240959
+    },
+    "verification/canonical-checks-02/manifest.json": {
+      "bytes": 7409,
+      "sha256": "d70c36a247b9858408dec7968d5977d41cf3c3e67ff016674d48b708e3de3e96",
+      "git_blob": "aee9e6adcb936b54b86798ccafcc60edc1dcdc9c",
+      "characters": 7409
+    }
+  },
+  "checked_utf8_bytes": 962189,
+  "root_unchanged_siblings": 12,
+  "ce_unchanged_siblings": 29,
+  "trees": {
+    "parent_root": "ed55b73f798dd1c222d73733485511360554c77a",
+    "parent_ce": "69d17c7c2e0a5a294bb2637ebd37b6ee85517564",
+    "parent_own": "434379db9a42726aba364b5ee9f193322f96989c",
+    "parent_verification": "1c47f80fc23419a0f34da9e91b217e96ff146276",
+    "root": "2e7e32b179ea73f1b83de95cd6888a089ea5236c",
+    "ce": "bfd2eacc28392b9f506e670c101af221349f7491",
+    "own": "746284a5a887dc9f8e09908aa5b8ab968f14014a",
+    "verification": "cc7054e245a7d45f778a5a69263c976d4e3e1c5c",
+    "canonical": "e6b57acc5fced9d76c55ec873221895f1bc888ed",
+    "preserved_candidate": "20e00273557c69a5160fa37f9220ad2e1f731af7"
+  },
+  "four_changed_status_documents": [
+    "AUDIT.md",
+    "README.md",
+    "REUSE.md",
+    "dependencies.json"
+  ],
+  "new_evidence_files": [
+    "verification/canonical-checks-02/manifest.json",
+    "verification/canonical-checks-02/products-v2.json",
+    "verification/canonical-checks-02/records.json"
+  ],
+  "other_owned_docs_unchanged": [
+    "BLUEPRINT.md",
+    "INTERFACES.md"
+  ],
+  "prior_candidate_tree_preserved": "20e00273557c69a5160fa37f9220ad2e1f731af7",
+  "fixed_raw_records": 18,
+  "independent_historical_Pending_report_sha256": "ca3837ead14593b6e3d3303a831c732f3cdd7f35560dcbf4aff220fc38064b85",
+  "old_and_corrected_indexes": true,
+  "original_direct_cmds_verified": 13,
+  "canonical_exit": 0,
+  "scope": "Only completed canonical Checks is newly recorded. All fresh strict/public/private gates, later targets, default and Theorem 1 retain their own statuses."
+}
+```
