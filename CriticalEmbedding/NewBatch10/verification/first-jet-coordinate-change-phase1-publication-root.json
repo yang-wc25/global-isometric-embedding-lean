@@ -1,0 +1,63 @@
+{
+  "at_utc": "2026-12-06 05:25:01 UTC",
+  "status": "ROOT_T23_PHASE1_ACTUAL_POSTPUBLICATION_READBACK",
+  "published_commit": "6aae862cb5e539d41c8ab7ef46022f37865edd2a",
+  "actual_ref_sha": "6aae862cb5e539d41c8ab7ef46022f37865edd2a",
+  "sole_parent": "4c8d66c363acdd5bfb06424c4fd661c4126811a3",
+  "tree": "5a7af2b1b7176541e8a12d2887a379c95751e316",
+  "tree_truncated": false,
+  "old_blob_count": 10894,
+  "new_blob_count": 10899,
+  "old_modes_shas_sizes_preserved": 10894,
+  "added": 5,
+  "modified": 0,
+  "deleted": 0,
+  "full_payloads_checked": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/FirstJetCoordinateChangePlan.md",
+      "bytes": 22626,
+      "git_blob_sha1": "62dda8df61f4560b57586e320c6ec46589123b55",
+      "sha256": "68d4bc0b12b2be0146ca046a0cff06a1262eb1b311fc1ddbd943509dde0a4a83"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-reuse-inventory.json",
+      "bytes": 52905,
+      "git_blob_sha1": "6e6ead9ac27daa31c0a9de507d02a5e920c2f07d",
+      "sha256": "804ef124363ee3995bff9c561653dd0f16d8b6f2c4185a330ecdd71594b0d698"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-coordinate-change-registration.json",
+      "bytes": 36353,
+      "git_blob_sha1": "72e1681efa306ab3378e4584d180ed11f48ab7af",
+      "sha256": "b5eb8267e51a9e31d86693e0eebfef678b8b220e31c3c61b48d6b6f074a14fe5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-offline-draft-publication-root.json",
+      "bytes": 3133,
+      "git_blob_sha1": "ae4d615142d78cd3e3b35df9c44189ef59ebb1cd",
+      "sha256": "2630ae46851b29c447e30b19222718a918c1f5f175b565af96735e678efbb833"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-scalar-weight-offline-draft-publication-independent.json",
+      "bytes": 1042,
+      "git_blob_sha1": "3b3549edf73d99df593d35e11c7d4c4a6882d01e",
+      "sha256": "aec8c0eb75a9aa9250d7cd7fa190f217093f1998f336669ddae8677e1d1933db"
+    }
+  ],
+  "payload_bytes": 116059,
+  "cas": {
+    "expected_sha": "4c8d66c363acdd5bfb06424c4fd661c4126811a3",
+    "force": false,
+    "actual_success": true
+  },
+  "T23_complete_candidates": 0,
+  "T23_canonical": 0,
+  "T23_native_commands": 0,
+  "T23_accepted_names": 0,
+  "B10_published": 98,
+  "last_joint_native": 96,
+  "T18_R3": "UNKNOWN",
+  "Theorem1": "OPEN",
+  "proof_body_authorized": false,
+  "remaining_gate": "independent actual postpublication readback"
+}
