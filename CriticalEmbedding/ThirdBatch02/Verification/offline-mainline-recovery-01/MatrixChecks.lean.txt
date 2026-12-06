@@ -1,0 +1,51 @@
+import CriticalEmbedding.ThirdBatch02.NormalFrame.MatrixBall
+
+open scoped ContDiff InnerProductSpace
+
+namespace CriticalEmbedding.ThirdBatch02
+
+open Reference
+
+example {k n m : ℕ} (G : E (k+n) → E m) (c : E (k+n))
+    {s r : ℝ} (hs : 0 < s) (hsr : s < r)
+    (hG : ContDiffOn ℝ ∞ G (Metric.ball c r))
+    (hi : ∀ (p : E k) (x : E n), graphConcat k n (p, x) ∈ Metric.ball c r →
+      Function.Injective (fderiv ℝ (fun y : E n ↦ G (graphConcat k n (p, y))) x))
+    (hdim : n + 2 ≤ m) :
+    ∃ e : Fin 2 → E (k+n) → E m,
+      (∀ i, ContDiffOn ℝ ∞ (e i) (Metric.ball c s)) ∧
+      ∀ (p : E k) (x : E n), graphConcat k n (p, x) ∈ Metric.ball c s →
+        (∀ i, e i (graphConcat k n (p, x)) ∈
+          (LinearMap.range
+            (fderiv ℝ (fun y : E n ↦ G (graphConcat k n (p, y))) x).toLinearMap)ᗮ) ∧
+        Orthonormal ℝ (fun i ↦ e i (graphConcat k n (p, x)))
+  := by
+  let J : E n →L[ℝ] E (k+n) :=
+    (graphConcat k n).toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ (E k) (E n))
+  let A (z : E (k+n)) := (fderiv ℝ G z).comp J
+  have hA : ContDiffOn ℝ ∞ A (Metric.ball c r) :=
+    (hG.fderiv_of_isOpen Metric.isOpen_ball (m := ∞) (by simp)).clm_comp contDiffOn_const
+  have hslice (p : E k) (x : E n) (hx : graphConcat k n (p, x) ∈ Metric.ball c r) :
+      fderiv ℝ (fun y : E n ↦ G (graphConcat k n (p, y))) x = A (graphConcat k n (p, x)) := by
+    have hσ : HasFDerivAt (fun y : E n ↦ graphConcat k n (p, y)) J x :=
+      (graphConcat k n).toContinuousLinearMap.hasFDerivAt.comp x (hasFDerivAt_prodMk_right p x)
+    have hGx := (hG.differentiableOn (by simp) _ hx).differentiableAt
+      (Metric.isOpen_ball.mem_nhds hx)
+    exact (hGx.hasFDerivAt.comp x hσ).fderiv
+  have hiA (z : E (k+n)) (hz : z ∈ Metric.ball c r) : Function.Injective (A z) := by
+    obtain ⟨⟨p, x⟩, rfl⟩ := (graphConcat k n).surjective z
+    rw [← hslice p x hz]
+    exact hi p x hz
+  obtain ⟨e, he, hn⟩ :=
+    exists_smooth_normal_pair_for_injective_family_on_ball A c hs hsr hA hiA hdim
+  refine ⟨e, he, ?_⟩
+  intro p x hx
+  rw [hslice p x (Metric.ball_subset_ball hsr.le hx)]
+  exact hn _ hx
+
+-- For the axiom audit, name the example privately and enable the following query.
+-- #print axioms matrixMaterialDerivativeConsumer
+end CriticalEmbedding.ThirdBatch02
+
+#check @CriticalEmbedding.ThirdBatch02.exists_smooth_normal_pair_for_injective_family_on_ball
+#print axioms CriticalEmbedding.ThirdBatch02.exists_smooth_normal_pair_for_injective_family_on_ball

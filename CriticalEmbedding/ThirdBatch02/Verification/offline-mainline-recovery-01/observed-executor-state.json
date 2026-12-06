@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-12-06 22:12:05 UTC",
+  "environment_status": "offline",
+  "attempt": "mainline/attempt02",
+  "former_session_id": 18408,
+  "started_at": "2026-12-06T20:39:15.378253+00:00",
+  "lock_acquired_at": "2026-12-06T21:49:35.365267+00:00",
+  "last_read_at": "2026-12-06 22:06:47 UTC",
+  "last_observed_commands": 1,
+  "last_observed_command_finished": false,
+  "observed_own_builds": [
+    {
+      "module": "CriticalEmbedding.ThirdBatch02.NormalFrame.Ball",
+      "status": "Built",
+      "seconds": 349
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch02.MetricDictionary.Compact",
+      "status": "Building failed",
+      "seconds": 360,
+      "errors": [
+        "107:32: smoothness argument has type ℕ∞ω but expected ℕ∞",
+        "138:4: zero-coefficient branch unresolved as sum of zero smuls"
+      ]
+    }
+  ],
+  "terminal_exit_code": null,
+  "terminal_receipt_available": false,
+  "poll_result": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+  "warning": "No complete native or axiom acceptance is inferred from session removal. Historical 21:16 checkpoint remains a prior waiting snapshot."
+}

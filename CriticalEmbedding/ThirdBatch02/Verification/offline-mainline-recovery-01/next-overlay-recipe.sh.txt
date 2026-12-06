@@ -1,0 +1,94 @@
+python - <<'PY'
+from pathlib import Path
+import re,json,hashlib
+base=Path.cwd(); r=base/'repo'; i=base/'intake'; dir='CriticalEmbedding/ThirdBatch02/'
+H=lambda b:hashlib.sha256(b).hexdigest()
+def gb(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+def read(n):return json.loads((i/n).read_bytes())
+def deps(s):
+ depth=0;out=[]
+ for line in s.splitlines():
+  if depth or '/-' in line or '--' in line:
+   j=0;parts=[]
+   while j<len(line):
+    t=re.search(r'/-|-/|--',line[j:])
+    if not t:
+     if not depth:parts.append(line[j:])
+     break
+    if not depth:parts.append(line[j:j+t.start()])
+    j+=t.end(); op=t.group()
+    if op=='/-':depth+=1
+    elif op=='-/' and depth:depth-=1
+    elif op=='--' and not depth:break
+   line=''.join(parts)
+  z=line.strip()
+  if not z or z in ('module','prelude'):continue
+  m=re.match(r'^(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.]+)\s*$',z)
+  if m:out.append(m[1]);continue
+  break
+ return out
+def pathm(m):return Path(m.replace('.','/')+'.lean')
+
+def mod(p):return p[:-5].replace('/','.')
+def pack(p,s,source,ref):
+ raw=s.encode();return {'path':p,'content':s,'bytes':len(raw),'git_blob':gb(raw),'sha256':H(raw),'source':source,'source_ref':ref}
+pd=read('c02_pd_hf_imports.json');ism=read('c02_is_imports.json')
+isro=ism['roots'];pdro=pd['candidate_roots'];mpro=['CriticalEmbedding.ThirdBatch02.NormalFrame.MatrixBall','CriticalEmbedding.ThirdBatch02.NormalFrame.MatrixChecks']
+roots=pdro+isro+mpro; rows={}; considered={}
+rootnews=list(zip(roots,['one_chart_producer','one_chart_checks','fixed_family_producer','fixed_family_checks','is_producer','is_checks','matrix_pair_producer','matrix_pair_checks'],['PD','PD','HF','HF','IS','IS','MP','MP']))
+phases={k:read(f)['commit'] for k,f in [('PD','pd_hf_phase1_root_receipt.json'),('HF','pd_hf_phase1_root_receipt.json'),('IS','is_phase1_root_receipt.json'),('MP','matrix_phase1_root_receipt.json')]}
+expected=dict(zip(roots,['81d1169bbce3832f6eb5baf74ea15eac2da685968365d5770130ca87aced32ca','607e38d5c6044e247739a9caa03e508629cb8b36ca0a7b47859bed344dafa699','45098eae28c27b605bce148e3b27caf190194e45d55302378f79ca2bbee4d39b','0cfec58ded285b0f8e72178de03649d6253579b48680adfb2a9db6c1b455e475','ded1695b7de7c41c572b7a3e0b34f14d3b990ff81dd0163fa63a685986701e0f','211b48b7bd767d27b40519ac84c60703333b7efc2f888e3bad5dc2ee68f52336','028a0d2a0373ebc54c0a46411950b9a0e11c68b7f33242f42569d0c1a68f32af','eea5342a46d8ba73af1f5d1e66f0cc3756a49beeef39fa68a282605d1dcad57e']))
+for m,stem,k in rootnews:
+ rel=str(pathm(m));p=i/f'c02_{stem}.lean'; raw=p.read_bytes()
+ assert H(raw)==expected[m] and not (r/rel).exists(),m
+ z=pack(rel,raw.decode(),str(p.relative_to(base)),'intake candidate SHA256 '+expected[m]);z.update({'kind':'local_candidate','interface_commit':phases[k]});rows[rel]=z
+refs=['c02_physical_chart_source_readbacks.json','pd_chart_tensor_smoothing_read.json','c02_is_source_readbacks.json','c02_is_additional_source_readbacks.json']
+for n in refs:
+ a=read(n)
+ if not isinstance(a,list):a=[dict(a,path='CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean')]
+ for v in a:
+  rel=v['path'];src=v.get('source',v);ref=v['ref']
+  assert src['encoding'].lower() in ['utf-8','utf8']
+  z=pack(rel,src['content'],'intake/'+n,ref)
+  assert z['git_blob']==src['sha'] and ref in src['display_url'] and rel in src['display_url'],rel
+  z['kind']='fixed_full_get';z['source_url']=src['display_url']
+  if rel in considered:assert considered[rel]['content']==z['content']
+  considered[rel]=z
+old=pd['own_missing_donor_source_modules']+sorted(m for m,x in ism['project'].items() if not x['own_source_exists'] and m not in isro)
+assert len(set(old))==len(old)==15
+for m in old:
+ rel=str(pathm(m));z=considered[rel];prev=pd['all_project_modules'].get(m,ism['project'].get(m))
+ assert prev.get('git_blob',prev.get('git_blob_of_actual_bytes'))==z['git_blob'] and prev['sha256']==z['sha256'] and not (r/rel).exists(),m
+ rows[rel]=z
+importmap={}
+preserved={}
+def walk(roots,use_overlay):
+ seen=set();ex=set()
+ def go(m):
+  if m in seen:return
+  if m!='CriticalEmbedding' and not m.startswith('CriticalEmbedding.'):ex.add(m);return
+  rel=str(pathm(m))
+  if use_overlay and rel in rows: raw=rows[rel]['content'].encode()
+  else:
+   f=r/rel;assert f.is_file(),(m,'source missing')
+   raw=f.read_bytes()
+   if use_overlay:preserved[rel]={'git_blob':gb(raw),'sha256':H(raw)}
+  im=deps(raw.decode());seen.add(m)
+  if use_overlay:importmap[m]=im
+  for n in im:go(n)
+ for m in roots:go(m)
+ return seen,ex
+cur,curx=walk(roots,True)
+assert all(mod(rel) in cur for rel in rows)
+oldinp=r/'CriticalEmbedding/ThirdBatch02/Verification/mainline/attempt02/inputs'
+baseline=sorted(mod(str(p.relative_to(oldinp))) for p in oldinp.rglob('*.lean') if p.name!='Axioms.lean')
+bc,bx=walk(baseline,False)
+boundnew=sorted(curx-bx)
+dest=i/'c02_next_batch_sources.json'
+out={'format':1,'scope':'Source overlay for the eight local candidates; no installation or native result. Fixed project sources carry full-GET refs; candidate refs identify unpublished intake snapshots and their separate published declaration commits.','candidate_modules':roots,'files':list(rows.values()),'project_imports':dict(sorted(importmap.items())),'retained_repo_sources':dict(sorted(preserved.items())),'external_new_boundary_vs_attempt02':boundnew,'external_direct_boundary':sorted(curx),'package_pins':ism['package_pins'],'lean_commit':ism['lean_commit'],'counts':{'candidate_files':len(roots),'fixed_full_GET_files':len(old),'project_import_closure':len(cur),'retained_in_repo':len(preserved),'direct_external_modules':len(curx),'new_external_modules':len(boundnew),'overlay_source_bytes':sum(z['bytes'] for z in rows.values())}}
+data=(json.dumps(out,ensure_ascii=False,indent=2)+'\n').encode()
+dest.write_bytes(data)
+test=json.loads(dest.read_bytes())
+assert len(test['files'])==23 and all(gb(z['content'].encode())==z['git_blob'] and H(z['content'].encode())==z['sha256'] and len(z['content'].encode())==z['bytes'] for z in test['files'])
+print(out['counts']);print('new',boundnew);print(dest,len(data),H(data))
+PY

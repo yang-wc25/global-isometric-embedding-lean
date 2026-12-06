@@ -1,0 +1,91 @@
+{
+  "commit": "eff0a09e8c0bfa138987913c2c709ebcfe9f20f0",
+  "parent": "32cb5ad3823cb640d0aa0810ccce66a0be220404",
+  "tree": "9eabecf1e2dccb838512a53be0e898bc358c1fa0",
+  "compare": [
+    "ahead",
+    1,
+    0,
+    1
+  ],
+  "changed": [
+    [
+      "CriticalEmbedding/ThirdBatch02/NormalFrame/UniformMaterialChecksDeclaration.txt",
+      "added"
+    ],
+    [
+      "CriticalEmbedding/ThirdBatch02/NormalFrame/UniformMaterialDeclaration.txt",
+      "added"
+    ],
+    [
+      "CriticalEmbedding/ThirdBatch02/NormalFrame/UniformMaterialPlan.md",
+      "added"
+    ],
+    [
+      "CriticalEmbedding/ThirdBatch02/dag.json",
+      "modified"
+    ]
+  ],
+  "checks": [
+    [
+      "CriticalEmbedding/ThirdBatch02/NormalFrame/UniformMaterialPlan.md",
+      8055,
+      "9c1be75154bcc591b08f27eb5e395822a55df1d721683e927c8c372ee97a9163",
+      "a04bd6252d3fa09bbbf67cedd5a78e8f6dcb8aa8"
+    ],
+    [
+      "CriticalEmbedding/ThirdBatch02/NormalFrame/UniformMaterialDeclaration.txt",
+      2720,
+      "d19f1457fdd73fa6ac8c5a4dc6eb63bc5b948f204a1d085ba5a3370b12df3131",
+      "72f48e053aaefc5de7bf5a9bd530f5e9ea5a778e"
+    ],
+    [
+      "CriticalEmbedding/ThirdBatch02/NormalFrame/UniformMaterialChecksDeclaration.txt",
+      2187,
+      "604841c947673b7ab94a73ece5275395b75dd33b50b71cfa4f2fa4001e96641d",
+      "8aa6e4eef54b5588b61b2c76d4845ea4f99e2ff3"
+    ],
+    [
+      "CriticalEmbedding/ThirdBatch02/dag.json",
+      10540,
+      "ccde99439c5ec723e681b6995c580ec376ff85360bd642aea35484bdf409b377",
+      "ce97c6d6ec8d99f1d646e9528d469376b4c9748e"
+    ]
+  ],
+  "old_own_blobs_unchanged": 126,
+  "old_own_blobs": 127,
+  "new_own_blobs": 130,
+  "same_root_ce_siblings": {
+    "CriticalEmbedding": 12,
+    "ThirdBatch02": 29
+  },
+  "verified_8_trees": [
+    "9eabecf1e2dccb838512a53be0e898bc358c1fa0",
+    "fe39bda835fce51d6e51c1915da4ddd3d17131e2",
+    "f01f4b322db27f99ce6f88b68ab9beab9a42b2f5",
+    "2e8e0cb387a0cc89638c04090eec93afcc5d79f7",
+    "f81246688fbacba8db4a59c6a4e12839a661814c",
+    "d7ef2eb7a4a0cc805893e0d6cd1e180a3162ca2e",
+    "733639cd94240bdf2cbb288f14d8cd5f18055239",
+    "aa443b092f72a4caed1642c39029fde3be96e63c"
+  ],
+  "dag": [
+    13,
+    14,
+    "C02-UM"
+  ],
+  "consumer_text_equal": true,
+  "absent_requests": [
+    [
+      "CriticalEmbedding/ThirdBatch02/NormalFrame/UniformMaterial.lean",
+      404
+    ],
+    [
+      "CriticalEmbedding/ThirdBatch02/NormalFrame/UniformMaterialChecks.lean",
+      404
+    ]
+  ],
+  "dag_parent_bytes_recover_exact": true,
+  "claim_sole_lean_fence_matches_producer": true,
+  "read_utf8_bytes": 23502
+}

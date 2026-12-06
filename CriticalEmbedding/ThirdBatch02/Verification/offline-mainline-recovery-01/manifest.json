@@ -1,0 +1,298 @@
+{
+  "status": "RECOVERY_DATA_ONLY_NO_NEW_NATIVE_ACCEPTANCE",
+  "theorem1": "OPEN",
+  "environment": "offline",
+  "created_at_utc": "2026-12-06",
+  "phase1_commits": {
+    "PD_HF": "56b4108e2507a22597f4597a726402ee6812ca30",
+    "IS": "419e6d105abbeedf0b7235913dd8c653e714e05a",
+    "MP": "29ac1305beec54be1893c7b9221913d431e660f1",
+    "UM": "eff0a09e8c0bfa138987913c2c709ebcfe9f20f0"
+  },
+  "archive_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/checkpoint-2116.json",
+      "bytes": 263170,
+      "git_blob": "c0b7a49d519dc1d5638840b256b47c350bb0e575",
+      "sha256": "319e3c3ce6fab9814e6e1d2ae420fee64445e870cc5a872802662de54fe3f3f9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/MatrixBall.lean.txt",
+      "bytes": 4890,
+      "git_blob": "0fb1157a6906d82680920346a05dcf8717d4a9f0",
+      "sha256": "028a0d2a0373ebc54c0a46411950b9a0e11c68b7f33242f42569d0c1a68f32af"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/MatrixChecks.lean.txt",
+      "bytes": 2544,
+      "git_blob": "39ebd9db92775cf9500d16f4b453ec036958539f",
+      "sha256": "eea5342a46d8ba73af1f5d1e66f0cc3756a49beeef39fa68a282605d1dcad57e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/Compact-repair03.lean.txt",
+      "bytes": 7770,
+      "git_blob": "6c45ca7a9c2994eb8b7d6ce52ae40bb8cf8e5218",
+      "sha256": "db4e9185372de3e11e82720bbc55c76e83e65570e0e69ae0de03ea6add4ef116"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/next-overlay-recipe.sh.txt",
+      "bytes": 6092,
+      "git_blob": "63fb1f55ce5c508a34117775dd365f6cb05c7d0e",
+      "sha256": "0ce6c177f20cae092f33941e3314f6f6fdab3e4cf9a0387ccd2e98def1b43079"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/observed-executor-state.json",
+      "bytes": 1246,
+      "git_blob": "0b3320a8357d5fa8bada72749d7547f69eac976a",
+      "sha256": "2de9cb35314f0c977231f1c63a8ad68f4d983f5218626b056b1a5dc77750c6e0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/um-phase1-root-readback.json",
+      "bytes": 2741,
+      "git_blob": "07c3db93dab468b9e730b7b614640c209444c352",
+      "sha256": "153239121aa0d575844de98364c91dcee440735ec22424ad885df5a39016c9c4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/um-phase1-independent-readback.json",
+      "bytes": 2556,
+      "git_blob": "afdd7026d1e381bdcb6b52fb3abc764a173b189a",
+      "sha256": "c7ca84558cf61dbaf1123465cb420fe986b9370fc00fc82d8ac2e2017a76c0e6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch02/Verification/offline-mainline-recovery-01/mp-phase1-root-recovered-packet.json",
+      "bytes": 31425,
+      "git_blob": "a59a11435f80e0f0a3f173d08e5dd956fa7285f8",
+      "sha256": "8392b110723915db3e3d7a68442f5aa7e0476c485efb66d7f61c57724e812bb1"
+    }
+  ],
+  "checkpoint": {
+    "path": "checkpoint-2116.json",
+    "format": "UTF-8 JSON object mapping original relative paths to complete UTF-8 text",
+    "historical_observation": "2026-12-06 21:16 UTC",
+    "recovery": "Concatenated the original six base64 chunks, decoded zlib, verified the zlib Adler checksum, 263170-byte UTF-8 SHA-256 and all 27 member files in the surviving JavaScript runtime.",
+    "sha256": "319e3c3ce6fab9814e6e1d2ae420fee64445e870cc5a872802662de54fe3f3f9",
+    "members": [
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/MetricDictionary/Buffered.lean",
+        "bytes": 3930,
+        "git_blob": "7739b5922dc89c4b092d263433f59bf37a9800e3",
+        "sha256": "600dce8fad5af252102a716b2e61491650277172f46504ae8878b9e3c8ebfeb5"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/MetricDictionary/BufferedChecks.lean",
+        "bytes": 3043,
+        "git_blob": "b22fca7f2ea15d8a98053aaf4da45ebf2b4d966c",
+        "sha256": "ece0e971459da4a4cbf3a05b0da117324468c7df876b0c9cd6c56719b458dab3"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/MetricDictionary/Checks.lean",
+        "bytes": 2238,
+        "git_blob": "21008505339b3e4fe9c94bc461c298d3a502023a",
+        "sha256": "bf2d0d057b85b215896fc54c5b1395720c148db9e4cab7e8d04caf088db1280e"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/MetricDictionary/Compact.lean",
+        "bytes": 7709,
+        "git_blob": "f398dcb4c88fc0daf0d0dd6ca1e7851efb22bdc3",
+        "sha256": "101dca2cd02cd12382eb8fe028eea003598c16bdeabd06396e40b55c5d11f671"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/NormalFrame/Ball.lean",
+        "bytes": 7821,
+        "git_blob": "45a477cbf40b0c03b5ab9b401f7a07c46900538c",
+        "sha256": "8fb06a1970020128ad0c69f6a59943dd06247042a6b067112edd23ae4f0a41cb"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/NormalFrame/Chart.lean",
+        "bytes": 4001,
+        "git_blob": "c302194a580cef54f7c3abd9e059a6133aae4599",
+        "sha256": "29e94d15323bd5898196c658142bda3c3f516ce4c29c677d85e510dd215635a1"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/NormalFrame/ChartChecks.lean",
+        "bytes": 5124,
+        "git_blob": "408e717892a60e1dbfcae94c448dbf823f8e4a96",
+        "sha256": "e2aa2c452c867088820e0127a17bb915b152fc8ac3222a5655da621cf3881c98"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/NormalFrame/Checks.lean",
+        "bytes": 3525,
+        "git_blob": "fccdbf95da1616d7449ff193d4e10c8dcbc13887",
+        "sha256": "a25c77faf7fd29e4b759fe2f7594f134195b49d3f02219c446ee99a43468ec70"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/NormalFrame/H1Checks.lean",
+        "bytes": 3607,
+        "git_blob": "b4ee6d496db3b444407b7812630361d1d152c8f1",
+        "sha256": "65c7fb4d482d5fc7ce8889b63afe35d36b30ad0f2ac0a537e5c9a5d83968520d"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/Verification/run_mainline_with_chart.py",
+        "bytes": 4948,
+        "git_blob": "6d85695bba48c408569d1b32d63a8ad903d0c7a0",
+        "sha256": "0a55ccf1c688577cc12162ede05deb0cacbabf922e54f3c0044cd7ccbe42e9eb"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/Verification/mainline/attempt01/receipt.json",
+        "bytes": 4907,
+        "git_blob": "c4e57589772946de3f57b1b926479ab75bc49848",
+        "sha256": "6930164ff8e5bf2d4d251ed834b6b7e82e069b4a3c5ca6ef2921da27a240e9af"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/Verification/mainline/attempt01/command-01.log",
+        "bytes": 61616,
+        "git_blob": "eeb9828568c616120453914d11a0d5cf39c18a83",
+        "sha256": "c630b957356b80d1a04d0d6343cec5a725bafab3096a171c1fa8e370f9484587"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/Verification/mainline/attempt02/receipt.json",
+        "bytes": 2418,
+        "git_blob": "6dd5bdce2b0602bed408303360393040ffa5956a",
+        "sha256": "dd6346386dfa096f8c65fd8e0e7c299a12ea814df1bd9d8389d09f5e0c86ab19"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch02/NormalFrame/AlternativeSplit.md",
+        "bytes": 5426,
+        "git_blob": "a37f51ee7c66700c61061e6c2c39e7232b399623",
+        "sha256": "6dd63ebcfdbcbb390d3f08deeec0446c5207506d9b1ec8865c0935240be7c7a6"
+      },
+      {
+        "path": "intake/c02_one_chart_producer.lean",
+        "bytes": 11703,
+        "git_blob": "3876c61d79aa3fd14be66cd3880cf2be0baed046",
+        "sha256": "81d1169bbce3832f6eb5baf74ea15eac2da685968365d5770130ca87aced32ca"
+      },
+      {
+        "path": "intake/c02_one_chart_checks.lean",
+        "bytes": 5081,
+        "git_blob": "224f75065525a4792a7883fec76b12f0f1659b6a",
+        "sha256": "607e38d5c6044e247739a9caa03e508629cb8b36ca0a7b47859bed344dafa699"
+      },
+      {
+        "path": "intake/c02_fixed_family_producer.lean",
+        "bytes": 6938,
+        "git_blob": "1c0cc9f36727673786276f88f4eee80bb158d5dc",
+        "sha256": "45098eae28c27b605bce148e3b27caf190194e45d55302378f79ca2bbee4d39b"
+      },
+      {
+        "path": "intake/c02_fixed_family_checks.lean",
+        "bytes": 5935,
+        "git_blob": "97379cdb5b9a581c8a304bd3c975d31483677697",
+        "sha256": "0cfec58ded285b0f8e72178de03649d6253579b48680adfb2a9db6c1b455e475"
+      },
+      {
+        "path": "intake/c02_is_producer.lean",
+        "bytes": 8875,
+        "git_blob": "6744c314eee15dcb3291c8fbd7b49fc2ede9a78c",
+        "sha256": "ded1695b7de7c41c572b7a3e0b34f14d3b990ff81dd0163fa63a685986701e0f"
+      },
+      {
+        "path": "intake/c02_is_checks.lean",
+        "bytes": 5882,
+        "git_blob": "079f8a80f48aceef8444d18d4f685680152e422a",
+        "sha256": "211b48b7bd767d27b40519ac84c60703333b7efc2f888e3bad5dc2ee68f52336"
+      },
+      {
+        "path": "intake/pd_hf_phase1_root_receipt.json",
+        "bytes": 2257,
+        "git_blob": "c4b7d872d5e760c78a37390dc350029bf804d9d0",
+        "sha256": "d3ef16b884b9ce9638099e7f87aae05861b96341c9dcdc45f22d7a7f356493c9"
+      },
+      {
+        "path": "intake/pd_hf_phase1_independent_readback.json",
+        "bytes": 2743,
+        "git_blob": "649ee1f190b5135c8837b772727378d7de6ec456",
+        "sha256": "fd6ea52656d0b56e9151d80f1db0c1ea5a0f203e02d202fbb758cc771fbe4173"
+      },
+      {
+        "path": "intake/is_phase1_root_receipt.json",
+        "bytes": 1438,
+        "git_blob": "09f374ac5175837c591afbfee6bd9d2b7a22b027",
+        "sha256": "50a9dfa82c438323c59eb903a8cfbdd203dcbbb8a2f6852f383507e0e2444fe7"
+      },
+      {
+        "path": "intake/is_phase1_independent_readback.json",
+        "bytes": 1415,
+        "git_blob": "4e68eda4983af34cc95a6f1d8ba79aab8bf6d88f",
+        "sha256": "69c45ff005414efebe8b519a587a9aef3218ae196412ff791a83048628e42888"
+      },
+      {
+        "path": "intake/c02_pd_hf_imports.json",
+        "bytes": 36808,
+        "git_blob": "ff3c615498b6dceadefe00501916ae971b983e64",
+        "sha256": "dab4f0815d49bf0cfeabf06d8c7dc4f1a74c02743ebb7d9d9cde49e47c6f1d68"
+      },
+      {
+        "path": "intake/c02_is_imports.json",
+        "bytes": 41486,
+        "git_blob": "0b151410dd9d6d52f282d8a46fd44e7cf97f23f7",
+        "sha256": "369389d2805b9a1d2fa86e13e2794c1761c9f3738d7f851efc08b5b1cd1d5f3a"
+      },
+      {
+        "path": "intake/c02_kappa2_actual_held.md",
+        "bytes": 2521,
+        "git_blob": "8b9554772f359e8955eb852b3bdddad4856b2366",
+        "sha256": "a746231f4837a4faaec107debe9d0c21d15a775e478bf75d5a7d7fba3becbbec"
+      }
+    ],
+    "warning": "Its attempt02 receipt is a historical waiting snapshot. It does not overwrite the later 22:06:47 observation and is not a terminal receipt."
+  },
+  "dk_minimal_repair": {
+    "inputSha256": "101dca2cd02cd12382eb8fe028eea003598c16bdeabd06396e40b55c5d11f671",
+    "outputSha256": "db4e9185372de3e11e82720bbc55c76e83e65570e0e69ae0de03ea6add4ef116",
+    "outputGitBlob": "6c45ca7a9c2994eb8b7d6ce52ae40bb8cf8e5218",
+    "bytes": 7770,
+    "uniqueReplacements": [
+      [
+        "ρ.contMDiff_smul (n := ∞)",
+        "ρ.contMDiff_smul (n := (⊤ : ℕ∞))"
+      ],
+      [
+        "    · simp [b, weight, hz]\n",
+        "    · ext v w\n      simp [sum_apply, smul_apply, smul_eq_mul, b, weight, hz]\n"
+      ]
+    ],
+    "archive_path": "Compact-repair03.lean.txt",
+    "canonical_source_mutated": false,
+    "native_status": "NEVER EXECUTED; fixes two observed elaboration/tactic errors only"
+  },
+  "matrix_candidates": {
+    "producer": "MatrixBall.lean.txt",
+    "consumer": "MatrixChecks.lean.txt",
+    "canonical_source_on_main": false,
+    "native_status": "NOT RUN"
+  },
+  "overlay": {
+    "recipe_path": "next-overlay-recipe.sh.txt",
+    "previous_generated_bytes": 217871,
+    "previous_generated_sha256": "a60d0c697aa1ad368b717cf952bb0bb07a4d119cea7eb457da080e89f71d7bc6",
+    "full_generated_json_preserved_here": false,
+    "records": 23,
+    "candidates": 8,
+    "missing_existing_project_sources": 15,
+    "note": "Recipe and all eight candidate texts are preserved. The 15 existing source files remain retrievable at the fixed Git refs recorded in the recipe/import manifests. Reconstruct and verify the generated JSON before installation; no assertion that it was newly generated on the offline executor. The MP root readback packet supplies the phase-one commit for recreating that small input receipt; this packet is not labeled the original disk receipt."
+  },
+  "native": {
+    "former_session_id": 18408,
+    "original_request": "python3 CriticalEmbedding/ThirdBatch02/Verification/run_mainline_with_chart.py attempt02",
+    "terminal_exit_code": null,
+    "terminal_receipt_available": false,
+    "latest_complete_attempt02_raw_log_available": false,
+    "last_observed_command_count": 1,
+    "observed_ball_build_seconds": 349,
+    "observed_compact_failure_seconds": 360,
+    "replacement_request_started": false,
+    "lock_path": "/workspace/shared/critical-lean-build.lock",
+    "lock_device": 65040,
+    "lock_inode": 934756,
+    "warning": "Only the last successful observation is archived separately. Session removal and transport disconnection do not establish successful execution, final failure, lock release, completed commands, or any axiom acceptance."
+  },
+  "resumption": [
+    "Recover the original executor and inspect the actual attempt02 receipt, full raw log, processes, original lock, 16 frozen inputs and pins before deciding on any successor request.",
+    "Preserve all real failed outputs. Do not rerun or replace a request that remains active.",
+    "Install the exact Compact repair and the separately hash-verified downstream overlay only after the preceding request is terminal.",
+    "Run one original-lock sequence: explicit Lake including the old five Checks, new PD/HF/IS/MP Checks and root; four exact private consumer types/axioms; eight public producer types/axioms plus Reference.eventually_primitiveCorrection_of_compact_support; final default Lake.",
+    "A generated future driver existed only on the offline executor. It is not claimed recovered byte for byte here and has never run. Regenerate or recover it with its terminal-predecessor, frozen-input, fail-stop and exact axiom-name checks.",
+    "UM body work is now authorized by the two full readbacks in this archive; UM has no implementation or native result in this recovery publication."
+  ]
+}

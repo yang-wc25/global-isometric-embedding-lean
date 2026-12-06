@@ -1,0 +1,98 @@
+import CriticalEmbedding.ThirdBatch02.NormalFrame.Ball
+import CriticalEmbedding.Reference.GraphSeed
+
+open scoped ContDiff InnerProductSpace
+
+namespace CriticalEmbedding.ThirdBatch02
+
+theorem exists_smooth_normal_pair_for_injective_family_on_ball
+    {d n m : ℕ} (A : E d → E n →L[ℝ] E m) (c : E d)
+    {s r : ℝ} (hs : 0 < s) (hsr : s < r)
+    (hA : ContDiffOn ℝ ∞ A (Metric.ball c r))
+    (hi : ∀ z ∈ Metric.ball c r, Function.Injective (A z))
+    (hdim : n + 2 ≤ m) :
+    ∃ e : Fin 2 → E d → E m,
+      (∀ i, ContDiffOn ℝ ∞ (e i) (Metric.ball c s)) ∧
+      ∀ z ∈ Metric.ball c s,
+        (∀ i, e i z ∈ (LinearMap.range (A z).toLinearMap)ᗮ) ∧
+        Orthonormal ℝ (fun i ↦ e i z)
+  := by
+  classical
+  let U (t : ℝ) := Metric.ball (c, (0 : E n)) t
+  let C := Reference.graphConcat m d
+  let V (p : E d × E n) := A p.1 p.2
+  let P (p : E d × E n) := C (V p, p.1)
+  have hfst {p : E d × E n} (hp : p ∈ U r) : p.1 ∈ Metric.ball c r := by
+    change p ∈ Metric.ball (c, (0 : E n)) r at hp
+    rw [← ball_prod_same] at hp
+    exact hp.1
+  have hslice {t : ℝ} {z : E d} (hz : z ∈ Metric.ball c t) : (z, (0 : E n)) ∈ U t := by
+    simpa only [U, Metric.mem_ball, dist_prod_same_right] using hz
+  have hV : ContDiffOn ℝ ∞ V (U r) :=
+    (hA.comp (f := Prod.fst) contDiff_fst.contDiffOn (fun _ hp ↦ hfst hp)).clm_apply
+      contDiff_snd.contDiffOn
+  have hP : ContDiffOn ℝ ∞ P (U r) :=
+    C.toContinuousLinearMap.contDiff.comp_contDiffOn (hV.prodMk contDiff_fst.contDiffOn)
+  have hDP (p : E d × E n) (hp : p ∈ U r) (w : E d × E n) :
+      fderiv ℝ P p w = C (A p.1 w.2 + (fderiv ℝ A p.1 w.1) p.2, w.1) := by
+    have hD := ((hA.contDiffAt (Metric.isOpen_ball.mem_nhds (hfst hp))).differentiableAt
+      (by simp)).hasFDerivAt
+    have hf₁ : HasFDerivAt (Prod.fst : E d × E n → E d) (ContinuousLinearMap.fst ℝ (E d) (E n)) p :=
+      hasFDerivAt_fst
+    have hf₂ : HasFDerivAt (Prod.snd : E d × E n → E n) (ContinuousLinearMap.snd ℝ (E d) (E n)) p :=
+      hasFDerivAt_snd
+    have heval := (hD.comp p hf₁).clm_apply hf₂
+    have h := (C.toContinuousLinearMap.hasFDerivAt.comp p (heval.prodMk hf₁)).fderiv
+    exact DFunLike.congr_fun h w
+  have hiP (p : E d × E n) (hp : p ∈ U r) : Function.Injective (fderiv ℝ P p) := by
+    intro u v huv
+    have hpair := C.injective ((hDP p hp u).symm.trans (huv.trans (hDP p hp v)))
+    have h₁ : u.1 = v.1 := congrArg Prod.snd hpair
+    have h₂ : A p.1 u.2 + (fderiv ℝ A p.1 u.1) p.2 =
+        A p.1 v.2 + (fderiv ℝ A p.1 v.1) p.2 := congrArg Prod.fst hpair
+    rw [h₁] at h₂
+    exact Prod.ext h₁ (hi p.1 (hfst hp) (add_right_cancel h₂))
+  have hcodim : Module.finrank ℝ (E d × E n) + 2 ≤ Module.finrank ℝ (E (m+d)) := by
+    rw [Module.finrank_prod]
+    simp only [finrank_euclideanSpace_fin]
+    omega
+  obtain ⟨b, hb, hbN⟩ :=
+    exists_smooth_orthonormal_normal_pair_on_ball P (c, (0 : E n)) hs hsr hP hiP hcodim
+  let e (i : Fin 2) (z : E d) := Reference.graphHorizontal m d (b i (z, 0))
+  refine ⟨e, ?_, ?_⟩
+  · intro i
+    exact (Reference.graphHorizontal m d).contDiff.comp_contDiffOn <|
+      (hb i).comp (f := fun z : E d ↦ (z, (0 : E n))) (contDiff_id.prodMk contDiff_const).contDiffOn
+        (fun _ hz ↦ hslice hz)
+  · intro z hz
+    have hs₀ := hslice hz
+    have hr₀ := hslice (Metric.ball_subset_ball hsr.le hz)
+    let height (i : Fin 2) := Reference.graphHeight m d (b i (z, 0))
+    have hsplit (i : Fin 2) : C (e i z, height i) = b i (z, 0) :=
+      C.apply_symm_apply _
+    have htest (i : Fin 2) (h : E d) (k : E n) :
+        inner ℝ (A z k) (e i z) + inner ℝ h (height i) = 0 := by
+      have ht := (Submodule.mem_orthogonal _ _).mp ((hbN (z, 0) hs₀).1 i)
+        _ ⟨(h, k), rfl⟩
+      change inner ℝ (fderiv ℝ P (z, 0) (h, k)) (b i (z, 0)) = 0 at ht
+      rw [hDP (z, 0) hr₀ (h, k), ← hsplit i] at ht
+      simpa only [map_zero, add_zero, C, Reference.graphConcat_inner] using ht
+    have hzero (i : Fin 2) : height i = 0 := by
+      apply inner_self_eq_zero.mp
+      simpa only [map_zero, inner_zero_left, zero_add] using htest i (height i) 0
+    refine ⟨?_, orthonormal_iff_ite.mpr ?_⟩
+    · intro i
+      apply (Submodule.mem_orthogonal _ _).mpr
+      rintro _ ⟨k, rfl⟩
+      simpa only [inner_zero_left, add_zero] using htest i 0 k
+    · intro i j
+      calc
+        inner ℝ (e i z) (e j z) = inner ℝ (C (e i z, height i)) (C (e j z, height j)) := by
+          rw [show inner ℝ (C (e i z, height i)) (C (e j z, height j)) =
+            inner ℝ (e i z) (e j z) + inner ℝ (height i) (height j) from
+            Reference.graphConcat_inner _ _ _ _, hzero j, inner_zero_right, add_zero]
+        _ = _ := by
+          rw [hsplit i, hsplit j]
+          exact orthonormal_iff_ite.mp (hbN (z, 0) hs₀).2 i j
+
+end CriticalEmbedding.ThirdBatch02

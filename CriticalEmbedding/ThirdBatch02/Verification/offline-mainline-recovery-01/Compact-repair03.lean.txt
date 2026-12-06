@@ -1,0 +1,157 @@
+import GlobalEmbedding.Offline.GoodRankOneDictionary
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+
+open Set GlobalEmbedding.Offline
+open scoped BigOperators ContDiff Manifold Topology
+
+namespace CriticalEmbedding.ThirdBatch02
+
+private abbrev FormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :=
+  V →L[ℝ] V →L[ℝ] ℝ
+
+private abbrev EdgeIndex (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :=
+  EdgePair (Module.finrank ℝ V + 1)
+
+private theorem localSquareDictionary
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (B : FormSpace V) (hsym : ∀ x y, B x y = B y x)
+    (hpos : ∀ x : V, x ≠ 0 → 0 < B x x) :
+    ∃ (U : Set (FormSpace V)) (ξ : EdgeIndex V → V →L[ℝ] ℝ)
+      (a : EdgeIndex V → FormSpace V → ℝ),
+      IsOpen U ∧ B ∈ U ∧ (∀ i, ξ i ≠ 0) ∧
+      (∀ i, ContDiffOn ℝ ∞ (a i) U) ∧
+      (∀ i A, A ∈ U → 0 ≤ a i A ∧ a i A ≤ 2) ∧
+      ∀ A ∈ U, (∀ v w, A v w = A w v) →
+        (∑ i, (a i A) ^ 2 • (ξ i).smulRight (ξ i)) = A := by
+  classical
+  obtain ⟨ξ, D, hξ, _, _, hr, hcenter⟩ := positive_continuous_rank_one_basis B hsym hpos
+  have hDc (i : EdgeIndex V) : D B i = 1 := congrFun hcenter i
+  obtain ⟨μ, hμ, W, hW, hBW, hres⟩ :=
+    coefficient_common_positive_neighborhood D B (fun i ↦ by rw [hDc i]; norm_num)
+  obtain ⟨hs, hrec⟩ := dictionary_positive_square_root_amplitudes ξ D hr hμ hres
+  let T : Set (FormSpace V) := ⋂ i : EdgeIndex V, {A | D A i < 2}
+  have hT : IsOpen T := isOpen_iInter_of_finite fun i ↦
+    isOpen_lt ((continuous_apply i).comp D.continuous) continuous_const
+  have hBT : B ∈ T := mem_iInter.mpr fun i ↦ by
+    change D B i < 2
+    rw [hDc]
+    norm_num
+  refine ⟨W ∩ T, ξ, fun i A ↦ Real.sqrt (D A i), hW.inter hT, ⟨hBW, hBT⟩, hξ,
+    fun i ↦ (hs i).mono inter_subset_left, ?_, ?_⟩
+  · intro i A hA
+    have hu : D A i < 2 := mem_iInter.mp hA.2 i
+    exact ⟨Real.sqrt_nonneg _, Real.sqrt_le_iff.mpr ⟨by norm_num, by linarith⟩⟩
+  · intro A hA hsymA
+    exact hrec A hA.1 hsymA
+
+/-- On a compact family of positive definite symmetric forms, a fixed finite
+family of covectors reconstructs each form using globally smooth bounded amplitudes. -/
+theorem exists_smooth_square_dictionary_of_isCompact
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (K : Set (V →L[ℝ] V →L[ℝ] ℝ)) (hK : IsCompact K)
+    (hsymm : ∀ A ∈ K, ∀ v w, A v w = A w v)
+    (hpos : ∀ A ∈ K, ∀ v : V, v ≠ 0 → 0 < A v v) :
+    ∃ (N : ℕ) (α : Fin N → V →L[ℝ] ℝ)
+      (b : Fin N → (V →L[ℝ] V →L[ℝ] ℝ) → ℝ),
+      (∀ j, α j ≠ 0) ∧
+      (∀ j, ContDiff ℝ ∞ (b j)) ∧
+      (∀ j A, 0 ≤ b j A ∧ b j A ≤ 2) ∧
+      ∀ A ∈ K, (∑ j, (b j A) ^ 2 • (α j).smulRight (α j)) = A := by
+  classical
+  let B := FormSpace V
+  let : FiniteDimensional ℝ B :=
+    inferInstanceAs (FiniteDimensional ℝ (V →L[ℝ] V →L[ℝ] ℝ))
+  let : ProperSpace B := FiniteDimensional.proper ℝ B
+  let : LocallyCompactSpace B := locallyCompact_of_proper (α := B)
+  let : SecondCountableTopology B := secondCountable_of_proper (α := B)
+  let : SigmaCompactSpace B := sigmaCompactSpace_of_locallyCompact_secondCountable (X := B)
+  let I := EdgeIndex V
+  choose U ξ a ho hc hξ hs ha hr using fun q : K ↦
+    localSquareDictionary q.val (hsymm q.val q.property) (hpos q.val q.property)
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover U ho
+    (fun A hA ↦ mem_iUnion.mpr ⟨⟨A, hA⟩, hc ⟨A, hA⟩⟩)
+  let J := ↥t
+  -- The extra open patch supplies a positive denominator even far from K.
+  let O (o : Option J) : Set B := o.elim Kᶜ (fun j ↦ U j.val)
+  have hO (o : Option J) : IsOpen (O o) := by
+    cases o with
+    | none => exact hK.isClosed.isOpen_compl
+    | some j => exact ho j.val
+  have hcover : (univ : Set B) ⊆ ⋃ o, O o := by
+    intro A _
+    by_cases hA : A ∈ K
+    · obtain ⟨q, hq, hAq⟩ := mem_iUnion₂.mp (ht hA)
+      exact mem_iUnion.mpr ⟨some (⟨q, hq⟩ : J), hAq⟩
+    · exact mem_iUnion.mpr ⟨none, hA⟩
+  obtain ⟨ρ, hρ⟩ := SmoothPartitionOfUnity.exists_isSubordinate 𝓘(ℝ, B)
+    isClosed_univ O hO hcover
+  let S (A : B) := ∑ o : Option J, ρ o A ^ 2
+  have hsq (o : Option J) (A : B) : ρ o A ^ 2 ≤ S A :=
+    Finset.single_le_sum (fun k _ ↦ sq_nonneg (ρ k A)) (Finset.mem_univ o)
+  have hS (A : B) : 0 < S A := by
+    obtain ⟨o, hp⟩ := ρ.exists_pos_of_mem (mem_univ A)
+    exact (sq_pos_of_pos hp).trans_le (hsq o A)
+  have hden (A : B) : 0 < Real.sqrt (S A) := Real.sqrt_pos.mpr (hS A)
+  have hSd : ContDiff ℝ ∞ S := ContDiff.sum fun o _ ↦ (ρ o).contMDiff.contDiff.pow 2
+  have hds := hSd.sqrt fun A ↦ (hS A).ne'
+  let weight (o : Option J) (A : B) := ρ o A / Real.sqrt (S A)
+  let α (z : J × I) := ξ z.1.val z.2
+  let b (z : J × I) (A : B) := (ρ (some z.1) A * a z.1.val z.2 A) / Real.sqrt (S A)
+  have hfactor (j : J) (i : I) (A : B) :
+      b (j, i) A = weight (some j) A * a j.val i A := by
+    dsimp only [b, weight]
+    ring
+  have hbs (z : J × I) : ContDiff ℝ ∞ (b z) := by
+    have hnum : ContDiff ℝ ∞ (fun A : B ↦ ρ (some z.1) A * a z.1.val z.2 A) := by
+      simpa only [smul_eq_mul] using
+        (ρ.contMDiff_smul (n := (⊤ : ℕ∞)) (i := some z.1) (g := a z.1.val z.2)
+          (fun A hA ↦ ((hs z.1.val z.2).contDiffAt
+            ((ho z.1.val).mem_nhds (hρ (some z.1) hA))).contMDiffAt)).contDiff
+    exact hnum.div hds fun A ↦ (hden A).ne'
+  have hbound (z : J × I) (A : B) : 0 ≤ b z A ∧ b z A ≤ 2 := by
+    rcases z with ⟨j, i⟩
+    rw [hfactor]
+    by_cases hz : ρ (some j) A = 0
+    · simp [weight, hz]
+    · have hU : A ∈ U j.val := hρ (some j) (subset_tsupport _ hz)
+      have h0 : 0 ≤ weight (some j) A := div_nonneg (ρ.nonneg _ _) (hden A).le
+      have h1 : weight (some j) A ≤ 1 :=
+        (div_le_one (hden A)).mpr (Real.le_sqrt_of_sq_le (hsq (some j) A))
+      obtain ⟨ha0, ha2⟩ := ha j.val i A hU
+      exact ⟨mul_nonneg h0 ha0, (mul_le_mul_of_nonneg_right h1 ha0).trans (by simpa using ha2)⟩
+  let e := (Fintype.equivFin (J × I)).symm
+  refine ⟨Fintype.card (J × I), fun k ↦ α (e k), fun k ↦ b (e k),
+    fun k ↦ hξ (e k).1.val (e k).2, fun k ↦ hbs (e k), fun k A ↦ hbound (e k) A, ?_⟩
+  intro A hA
+  have hn : ρ none A = 0 := by
+    by_contra hn
+    exact (hρ none (subset_tsupport _ hn)) hA
+  have hweight : (∑ j : J, weight (some j) A ^ 2) = 1 := by
+    have hsum : (∑ j : J, ρ (some j) A ^ 2) = S A := by
+      simp [S, Fintype.sum_option, hn]
+    simp only [weight, div_pow, ← Finset.sum_div, hsum, Real.sq_sqrt (hS A).le,
+      div_self (hS A).ne']
+  have hblock (j : J) :
+      (∑ i : I, (b (j, i) A) ^ 2 • (α (j, i)).smulRight (α (j, i))) =
+        weight (some j) A ^ 2 • A := by
+    by_cases hz : ρ (some j) A = 0
+    · ext v w
+      simp [sum_apply, smul_apply, smul_eq_mul, b, weight, hz]
+    · have hU : A ∈ U j.val := hρ (some j) (subset_tsupport _ hz)
+      calc
+        _ = weight (some j) A ^ 2 •
+              (∑ i : I, (a j.val i A) ^ 2 • (ξ j.val i).smulRight (ξ j.val i)) := by
+          rw [Finset.smul_sum]
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [hfactor, mul_pow, mul_smul]
+        _ = _ := by rw [hr j.val A hU (hsymm A hA)]
+  let term (z : J × I) := (b z A) ^ 2 • (α z).smulRight (α z)
+  change (∑ k, term (e k)) = A
+  rw [e.sum_comp term, Fintype.sum_prod_type]
+  calc
+    _ = ∑ j : J, weight (some j) A ^ 2 • A :=
+      Finset.sum_congr rfl fun j _ ↦ hblock j
+    _ = A := by rw [← Finset.sum_smul, hweight, one_smul]
+
+end CriticalEmbedding.ThirdBatch02
